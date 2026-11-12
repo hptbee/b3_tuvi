@@ -149,3 +149,47 @@ The 5 minute target is plausible for PRs that do not touch backend, and not guar
   The timings file is written only when the concurrent phase passed, so a failing run cannot record partial times.
 - Test-cost floor: total CPU is about 2650 s, so four workers cannot go below about 660 s. Further gains need less work per
   test (the hot spots are `visit`/`copy`/`canonicalJson` in application code, deliberately untouched here), not more scheduling.
+
+## Local parallel QA orchestrator (`npm run qa:parallel`)
+
+Local execution optimization only. It runs the independent QA groups at the same time under one worker budget, writes one log
+pair per group and reports an honest verdict. It adds no gate and removes none: the backend suite still runs every registered file
+through the runner's `TEST_JOBS` pool with per-file execution evidence, and the release checks keep their own fail-closed behaviour.
+Hosted CI is unchanged and remains `PENDING_QUOTA`; a local PASS is not a hosted PASS.
+
+```bash
+npm run qa:parallel                                  # all groups, --jobs auto, audit in check mode
+npm run qa:parallel:check                            # same, audit explicitly in check mode
+node scripts/qa/run-parallel.mjs --jobs 4            # explicit worker budget (1 to 16)
+node scripts/qa/run-parallel.mjs --only frontend,release
+node scripts/qa/run-parallel.mjs --audit skip        # leave the (slow) release audit out; it is reported NOT_RUN
+node scripts/qa/run-parallel.mjs --audit write       # regenerate RELEASE_AUDIT.md (see below)
+node scripts/qa/run-parallel.mjs --plan              # print the job plan and exit; nothing is run
+npm run qa:parallel:test                             # orchestrator tests (synthetic child processes)
+```
+
+| Group | What runs |
+| --- | --- |
+| Backend | `backend/scripts/runTests.mjs all` with `B3_TEST_PHASE=pooled` beside the other groups, then `serial` alone |
+| Frontend | `npm --prefix frontend test -- --run --maxWorkers=N`, then `npm --prefix frontend run build` |
+| Release checks | `p2Decisions2Served.integration` (skipped here only if the backend registry already runs it), `buildV3Release --check`, `check-star-ledger`, `build-chinhtinh-coverage --check` |
+| Release audit | `audit-released.mjs --check` (default), or `--write` then `--check` with `--audit write` |
+
+- **Isolation of wall-clock-sensitive tests.** `B3_TEST_PHASE` (`all` default, `pooled`, `serial`) is an additive runner hook. The
+  `pooled` and `serial` phases partition the registry exactly (tested); the serial-only files (`serialTests`) run last, with the
+  whole worker budget reserved, so no other job overlaps them. Each phase validates its own per-file evidence against its own file
+  list, and the final runner checks belong to the `serial` phase.
+- **Budget.** `--jobs auto` is half the logical CPUs, at most 6. The backend gets about half, vitest at most 2 workers, each light
+  job 1. Jobs start when their weight fits; the previous run's measured durations (from `.b3/qa-parallel`) only order the starts.
+- **Verdict.** Overall PASS only when every group passed. Any FAIL is FAIL (exit 1); BLOCKED, NOT_RUN or CANCELLED (missing
+  dependency, timeout, signal, an unselected group) is INCOMPLETE (exit 2), never PASS. A zero exit code is not trusted alone:
+  failing TAP/vitest counters, absent test evidence or incomplete backend execution evidence turn a step into FAIL. Exit 64 is a usage
+  error, 130 a cancellation.
+- **Audit writes.** The default run never rewrites a tracked report. `--audit write` takes a lock in `.b3/qa-parallel`, waits for every
+  other job, runs `--write`, then `--check`, and reports whether `RELEASE_AUDIT.md` changed. Review and commit that change yourself.
+- **Cancellation.** Ctrl+C / SIGTERM aborts all jobs, kills each child tree (`taskkill /T /F` on Windows, the process group elsewhere)
+  and exits 130 with unfinished groups marked CANCELLED. Children are started with `shell:false`.
+- **Evidence.** `.b3/qa-parallel/<run-id>/` (git-ignored) holds `backend|frontend|release-checks|audit.stdout|stderr.log`,
+  `summary.json` and `summary.md` with HEAD, a working-tree fingerprint, per-step timing and status, executed-case counts and the
+  concurrency used. The run FAILs if HEAD or any tracked/untracked file changes while it runs (other than the audit report in
+  `write` mode). Derived release metrics (released/withheld counts) are labelled DERIVED and are never counted as test execution.
