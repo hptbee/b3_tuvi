@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
 import {DECISIONS2_UNIT_IDS,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
-import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_PALACE_SOURCE_SUCCESSORS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -138,6 +138,9 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const ref of JSON.parse(read(ql3Cohort)).sources)put(ref.path,read(ref.path));
  const dt4Cohort='docs/engineering/release-preparation/dien-trach-batch4-cohort/candidates.authored.json';put(dt4Cohort,read(dt4Cohort));
  for(const ref of JSON.parse(read(dt4Cohort)).sources)put(ref.path,read(ref.path));
+ // Same-ID palace source successors (V3_PALACE_SOURCE_SUCCESSORS): the encoding registry, each successor cohort and its cited sources.
+ put('backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json',read('backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json'));
+ for(const pin of V3_PALACE_SOURCE_SUCCESSORS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
  for(const c of ["dien-trach","huynh-de","phu-the","phuc-duc","tai-bach","tat-ach","tu-tuc"]){const p=`docs/engineering/release-preparation/${c}-d2-cohort/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
 const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json';put(hd1Cohort,read(hd1Cohort));
  for(const ref of JSON.parse(read(hd1Cohort)).sources)put(ref.path,read(ref.path));

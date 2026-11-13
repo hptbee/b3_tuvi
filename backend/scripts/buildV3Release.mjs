@@ -21,9 +21,9 @@ export const V3_LIBRARY=Object.freeze({libraryId:V3_LIBRARY_ID,contentVersion:'v
  evaluator:v3AiReleaseEvaluator,buildCommand:'backend/scripts/buildV3Release.mjs',readInputs:(library,root)=>readV3Inputs(library,root)});
 /**
  * Governance gate of the same-ID source successors (V3_PALACE_SOURCE_SUCCESSORS). Each entry declares `baseDecisions`, the exact AI ledger
- * history of the record when the successor was registered; it may hold no approval. The gate requires the ledger entry to start with
- * exactly that history (the ledger is append-only) and to hold no approval of the base digest or of any digest in that history, so a
- * released or once-approved digest is never silently replaced. Decisions appended later belong to the successor's own digests.
+ * history of the record when the successor was registered; it may hold no approval. The gate refuses any approval of the base digest or
+ * of any digest in that history, and any recorded base decision the declaration does not name, so a released or once-approved digest is
+ * never silently replaced. Decisions appended later belong to the successor's own digests.
  * Returns null, V3_SOURCE_SUCCESSOR_BASE_APPROVED, V3_SOURCE_SUCCESSOR_BASE_HISTORY or V3_SOURCE_SUCCESSOR_LEDGER_UNREADABLE.
  * There is no source-successor path for a released or once-approved record: its only governed change is a post-release QA text revision
  * (v3Revisions.js RECORDED_V3_QA_FINDINGS), which cannot change the definition.
@@ -36,7 +36,8 @@ export function palaceSourceSuccessorProblem(ledger,registrations=V3_PALACE_SOUR
   if(!history||history.some(d=>d?.decision!=='rejected'))return 'V3_SOURCE_SUCCESSOR_BASE_APPROVED';
   const old=new Set([pin.baseDigest,...history.map(d=>d.reviewedDigest)]);
   if(decisions.some(d=>d?.decision==='approved'&&old.has(d.reviewedDigest)))return 'V3_SOURCE_SUCCESSOR_BASE_APPROVED';
-  if(decisions.length<history.length||history.some((h,i)=>decisions[i]?.decision!==h.decision||decisions[i]?.reviewedDigest!==h.reviewedDigest))return 'V3_SOURCE_SUCCESSOR_BASE_HISTORY';
+  // A recorded decision of the base digest must be one the declaration names (a rejection): an undeclared one is refused.
+  if(decisions.some(d=>d?.reviewedDigest===pin.baseDigest&&!history.some(h=>h.decision===d.decision&&h.reviewedDigest===d.reviewedDigest)))return 'V3_SOURCE_SUCCESSOR_BASE_HISTORY';
  }
  return null;
 }

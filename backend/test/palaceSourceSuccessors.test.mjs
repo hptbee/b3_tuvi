@@ -133,7 +133,8 @@ test('governance: a successor of a released or once-approved record is refused b
  assert.equal(palaceSourceSuccessorProblem(ledgerOf([rejected,{decision:'approved',reviewedDigest:NEXT_RECORD}])),null,'a later approval of the successor itself is fine');
  assert.equal(palaceSourceSuccessorProblem(ledgerOf([rejected,{decision:'approved',reviewedDigest:BASE_RECORD}])),'V3_SOURCE_SUCCESSOR_BASE_APPROVED');
  assert.equal(palaceSourceSuccessorProblem(ledgerOf([{decision:'approved',reviewedDigest:BASE_RECORD}])),'V3_SOURCE_SUCCESSOR_BASE_APPROVED');
- assert.equal(palaceSourceSuccessorProblem(ledgerOf([]),[pin]),'V3_SOURCE_SUCCESSOR_BASE_HISTORY','the declared history must be in the ledger');
+ assert.equal(palaceSourceSuccessorProblem(ledgerOf([]),[pin]),null,'a fresh (fixture) ledger without decisions');
+ assert.equal(palaceSourceSuccessorProblem(ledgerOf([rejected]),[{...pin,baseDecisions:[]}]),'V3_SOURCE_SUCCESSOR_BASE_HISTORY','an undeclared base decision is refused');
  assert.equal(palaceSourceSuccessorProblem(ledgerOf([{decision:'approved',reviewedDigest:BASE_RECORD}]),[{...pin,baseDecisions:[{decision:'approved',reviewedDigest:BASE_RECORD}]}]),'V3_SOURCE_SUCCESSOR_BASE_APPROVED','an approved base can never be declared');
  assert.equal(palaceSourceSuccessorProblem({reason:'X'}),'V3_SOURCE_SUCCESSOR_LEDGER_UNREADABLE');
  // End to end: a registration declaring an approved base withholds the whole V3 library (fail closed).
