@@ -4,14 +4,20 @@
 
 ## Finding
 
-During supporting-star research (wave 2), two lines of the Qing 《紫微斗數全書》 卷二 that B3 pins in `docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt` (iztro transcription) read differently in the Ming 葆和堂 新鋟 edition on 識典古籍 (SDZJ0170, 卷四). The difference is in the **subject stars** of the line, not just in wording.
+During supporting-star research (wave 2), four lines of the Qing 《紫微斗數全書》 read differently in the Ming 葆和堂 新鋟 edition on 識典古籍 (SDZJ0170). B3 pins the Qing lines in the iztro transcriptions `derived-juan2.txt` (J2) and `derived-juan3.txt` (J3). V1 to V3 are in 卷四 of SDZJ0170 and change the **subject stars** of a line, not just its wording. V4, in 卷五, differs in wording only.
 
-| Id | Section | Qing (B3 pin) | Ming SDZJ0170 卷四 | Effect |
+| Id | Section | Qing (B3 pin) | Ming SDZJ0170 | Effect |
 | --- | --- | --- | --- | --- |
 | V1 | 疾厄 (Tật Ách) | `J2-685` 羊鈴主一生災少，身體健旺伶俐。 | 魁鉞主一生灾少 | A favourable "few calamities" line moves from the Kình Dương/Linh Tinh pair (adverse stars) to the Thiên Khôi/Thiên Việt pair (auspicious stars). |
-| V2 | 父母 (Phụ Mẫu) | `J2-845` 魁鉞主父母榮貴同吉星雙全。 | 魁鈴主父母榮貴 | The Ming text pairs Khôi with Linh Tinh. This may be an OCR or print error. |
+| V2 | 父母 (Phụ Mẫu) | `J2-845` 魁鉞主父母榮貴同吉星雙全。 | 魁鈴主父母榮貴 | The Ming text pairs Khôi with Linh Tinh. This is probably a transcription error. |
+| V3 | 妻妾 (Phu Thê) | `J2-598` 天魁天鉞多主夫婦美麗，坐妻宮必主得妻財，加吉星同主貴美夫婦。 | 天魁、天鉞多主夫婦美麗。天馬坐妻宫，必主得妻才 | The Ming text adds 天馬. Whether 得妻財 then belongs to Thiên Mã rests on the platform's modern punctuation and is unverified. No B3 unit cites J2-598. |
+| V4 | 魁鉞 section (Qing 卷三, Ming 卷五) | `J3:495` 魁鉞重逢殺湊痼疾尤多 | 重逢殺凑，痼疾烟霞 | 痼疾烟霞 reads as an idiom of a recluse's love of landscape, not as chronic illness. The polarity of the clause may differ, so neither reading may be shown alone. Its use in B3 units was not checked. |
 
-The Ming readings come from a WebFetch-summarised read of the platform pages. They have **not** been checked character by character in a browser or against the W1 National Archives of Japan print images. Both need an image check before anyone relies on them.
+**How these readings were seen.**
+- A first wave-2 pass read the platform through WebFetch summaries.
+- A second pass, the same day, rendered the pages in an anonymous browser (no login, no CAPTCHA, no download). It saw all four lines character by character in the platform's standardized traditional-character display.
+- The platform marks this transcription 粗校 (rough proofread).
+- Neither pass checked the woodblock scan: its viewer could not be made legible. None of the four lines has been checked against the W1 National Archives of Japan print images either. All four need an image check before anyone relies on them.
 
 ## Released main-star units that cite these lines
 
