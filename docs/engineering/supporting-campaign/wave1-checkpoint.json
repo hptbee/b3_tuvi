@@ -1,0 +1,58 @@
+{
+  "schema": "b3.supporting-campaign-checkpoint/1",
+  "wave": 1,
+  "date": "2026-11-13",
+  "integrationBase": "5e10add631d367258dc83027ef452ed3a049915d",
+  "kind": "research-only",
+  "counts": {
+    "identities": 79,
+    "general": {"canonical": 52, "released": 44, "withheld": 8, "unregistered": 27},
+    "supportingContextual": {"canonical": 8, "released": 7, "withheld": 1},
+    "v3": {"candidates": 135, "released": 122, "served": 113, "servedBasis": "PR #569 description; not recomputed in this wave"}
+  },
+  "sources": {
+    "nihai-tianji-corpus": {"repo": "Renhuai123/nihai-tianji-corpus", "commit": "462faa4c70af40b8b87ad82ffa82a5823a485e94", "license": "CC BY-NC-SA 4.0 (compiler); lecture copyright with the heirs", "independent": true},
+    "ziwei-doushu": {"repo": "Renhuai123/ziwei-doushu", "commit": "dc6c0029dc10857790a74a4f1cb8e05375b41d04", "license": "code MIT; NHH quotes CC BY-NC-SA 4.0", "independent": false, "copyOf": "nihai-tianji-corpus@462faa4"},
+    "NiShiSanJi": {"repo": "hoverfu/NiShiSanJi", "commit": "cf8e0b67a4e706f9c670560302cd1bf213f6940a", "license": "none (personal-study notice only)", "independent": "separate transcript of the same lectures"},
+    "quanshu-wikisource": {"work": "紫微斗數全書", "juan": "1-3", "juan2Oldid": 1963110, "editionVerified": false, "transcriptionLicense": "CC BY-SA 4.0 (Wikisource)", "rightsStatus": "UNRESOLVED"},
+    "quanshu-iztro": {"repo": "SylarLong/iztro", "commit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb", "path": "docs/zh_TW/learn/ancientBook*", "note": "B3 baseline; same family as Wikisource; writes 斗 as 鬥", "rightsStatus": "UNRESOLVED"},
+    "daozang-ziwei": {"work": "紫微斗數 (萬曆續道藏, DZ1485)", "note": "different 18-star system; name clashes; ring positions carry no meaning; individual lines (天哭, 天虛, 紅鸞, 天貴, 台輔) are alias-risk; no transfer", "transcriptionLicense": "CC BY-SA 4.0 (Wikisource)", "rightsStatus": "UNRESOLVED"},
+    "SDZJ0170": {"work": "紫微斗數全書 (Ming 葆和堂 新鋟, 7 卷)", "agreesWithW1": true, "readVia": "WebFetch summary; spot-check before character-exact citation", "unread": ["卷六", "most of 卷四"]},
+    "modern-web-pages": {"pages": ["vocus.cc anonymous promotional blog (pair-dependency claim)", "masterseanchan.com per-palace pages for 天魁 / 天鉞"], "rights": "unknown", "evidence": false, "note": "unattributed; no identifiable school"},
+    "W1-images": {"holder": "National Archives of Japan 子060-0001", "items": {"冊1": 4468520, "冊2": 4469314}, "manifest": "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json", "framesInManifest": false}
+  },
+  "w1Readings": [
+    {"point": "將軍 element list", "locator": "冊1 f.0084 (卷之三)", "w1": "將軍屬木主威猛欠和", "qing": "欠合", "reads": 2, "grade": "clear", "independentReads": "two (one AI reader, one independent AI second reader)", "secondReadCrop": "4430,1650,240,580", "secondReadSha256": "21b93c7d47aaa2f9dcaa131e55b6fd9319d90b460268765e328c2f993f8a700b"},
+    {"point": "太微賦 官府/官符", "locator": "冊1 f.0007", "w1": "官府加刑殺於遷移; 羊鈴憑太歲", "reads": 1, "grade": "clear"},
+    {"point": "地劫入限", "locator": "冊1 f.0122", "w1": "官符星遇有官府", "reads": 1, "grade": "clear"},
+    {"point": "吊客 placement", "locator": "冊1 f.0079", "w1": "吊客對照安官府 in the rule text and in the verse; section heading also 官府; 目錄 (f.0003) 官符", "qing": "官府 (same)", "reads": 1, "grade": "clear"},
+    {"point": "歲君", "locator": "冊1 f.0127", "w1": "財破身亡…可免死亡", "qing": "財破人亡…惡多死亡", "reads": 1, "grade": "clear"},
+    {"point": "兄弟 斗君", "locator": "冊2 f.0004", "w1": "year-scoped reading", "note": "wording variant after 有刑: W1 若不見刑…, Qing (Wikisource oldid 1963110) 者不見刑…; both carry the clause", "reads": 1, "grade": "clear"}
+  ],
+  "adjudication": {
+    "adjudicatorModel": "claude-fable-5-2",
+    "advisoryOnly": true,
+    "predatesW1ImageReadings": true,
+    "note": "written before the W1 image readings and did not verify them; the Tướng Quân approval was conditional on a clear two-pass image read, met afterwards by two AI reads and not re-adjudicated",
+    "statusAssignedBy": "campaign operator, not the adjudicator",
+    "decisions": [
+      {"candidate": "tuong_quan (全書-scoped, separate record)", "verdict": "APPROVED", "status": "OWNER_AUTHORIZATION_REQUIRED", "ownerDecision": "OD-SUP-TQ-01", "conditions": ["existing Tân Biên §3.67 record untouched", "show 欠合 and 欠和 without precedence", "no Han in public text", "disclose Tân Biên readings not covered"]},
+      {"candidate": "dau_quan 12-palace readings", "verdict": "WITHHOLD", "status": "OWNER_AUTHORIZATION_REQUIRED", "ownerDecision": "OD-SUP-DQ-01", "reason": "period-bound, annually placed; temporal prose deferred"},
+      {"candidate": "thai_tue annual 歲君", "verdict": "WITHHOLD", "status": "DOMAIN_BLOCKED", "ownerDecision": "OD-SUP-TT-01 (only if an annual identity is wanted)"},
+      {"candidate": "thien_khoi", "verdict": "MORE_RESEARCH_REQUIRED", "status": "SOURCE_BLOCKED", "ownerDecision": "OD-SUP-NHH-01"},
+      {"candidate": "thien_viet", "verdict": "MORE_RESEARCH_REQUIRED", "status": "SOURCE_BLOCKED", "ownerDecision": "OD-SUP-NHH-01"},
+      {"candidate": "hong_loan (contextual by palace and sex)", "verdict": "APPROVED_CONDITIONAL", "status": "OWNER_AUTHORIZATION_REQUIRED", "ownerDecision": "OD-SUP-NHH-01", "conditions": ["audio verification", "placement check vs B3", "independently written Vietnamese attributed to the lecturer"]},
+      {"candidate": "thien_tai, thieu_am, pha_toai, giai_than, quan_phu_f9", "verdict": "WITHHOLD", "status": "SOURCE_BLOCKED"},
+      {"candidate": "24 other unregistered identities", "verdict": "WITHHOLD", "status": "SOURCE_BLOCKED"}
+    ]
+  },
+  "nextLeads": [
+    "human collation of the 2012 NXB Thời Đại print of Tân Biên (Thiếu Âm, Tướng Quân contexts)",
+    "SDZJ0170 卷六 and the rest of 卷四",
+    "Renhuai123/ziwei-doushu lib/classics/data/ (全集 text; finding aid)",
+    "Thiên Lương, Tử Vi Nghiệm Lý (Thái Tuế ring positions) and Nguyễn Phát Lộc, Tử Vi Tổng Hợp / Tử Vi Hàm Số (Vietnamese-only minor stars): catalogued, text not located; relevance from general knowledge, unverified",
+    "a printed copy of 王亭之's Zhongzhou primer",
+    "unopened NiShiSanJi textbooks; ctext.org by a human reader"
+  ],
+  "campaignStatus": "CAMPAIGN_INCOMPLETE"
+}
