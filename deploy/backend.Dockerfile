@@ -174,6 +174,10 @@ COPY docs/engineering/release-preparation/phu-the-f-cohort/candidates.authored.j
 COPY docs/knowledge/research/v3-p2-batch-f-units/phu-the-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
 COPY docs/engineering/release-preparation/tu-tuc-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-f-cohort/
 COPY docs/knowledge/research/v3-p2-batch-f-units/tu-tuc-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/quan-loc-g-cohort/candidates.authored.json /app/docs/engineering/release-preparation/quan-loc-g-cohort/
+COPY docs/knowledge/research/v3-p2-batch-g-units/quan-loc-units-g.json /app/docs/knowledge/research/v3-p2-batch-g-units/
+COPY docs/engineering/release-preparation/tu-tuc-g-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-g-cohort/
+COPY docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json /app/docs/knowledge/research/v3-p2-batch-g-units/
 COPY docs/planning/adoption/M3-D3.ai-delegated.json /app/docs/planning/adoption/
 COPY docs/planning/adoption/P2-SETS.ai-delegated.json /app/docs/planning/adoption/
 COPY docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-mau-batch2-cohort/
