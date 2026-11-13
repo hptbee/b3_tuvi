@@ -141,13 +141,26 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw': '8ba57ec3f5f92bbb3441fbddde10d6d30729db12149f72890bf0435948177653',
     'v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ': '5b5488145ea279dced32d9ebc2f74ecf7d2531cf238411df880021b8a17bb005',
     'v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE': 'a3c373280323d125721c1a797cb64801df0b1dad58f6e4f2609268bf2c194562', // REVISIONS-18 successor (2026-11-13 review), AUTHORITY_V2-cited, unserved while the lane is off
+    // Batch E palace cohorts (*-e-cohort, independent AI reviews 2026-11-13): decision-gated units cite AUTHORITY_V2 and stay unserved while
+    // V3_DOMAIN_AUTHORITY_V2_BASE is null; the presence-only Vu Khuc / No Boc pairs :2/:4/:5 (READY, no servedUnder) are served.
+    'v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE': 'e83bba9fd628e364bda95ee58438c0ce1094b7b7194e7600726f4a334d13fe56', // P2:that_sat:tu_tuc:1
+    'v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI': '7e9978271998a77b8ba08cfe48be139aebf3ef1ef0f0f0dea4f1ae0a891e134b', // P2:that_sat:tu_tuc:2
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6Mg': 'f91d00eb6acd058a8bb0f07beffada55d650ffd6452d27c8508f3972c18bcde6', // P2:vu_khuc:no_boc:2
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw': 'b94698fe52f091b559a6e82a11e4a546c9d97df43243dffa971221069e7d2183', // P2:vu_khuc:no_boc:3
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6NA': '0099e8d4230c69c71d7abbe8e1ef7e46019f095783c620a5ea12fda817be30f8', // P2:vu_khuc:no_boc:4
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6NQ': '6f68423eadf21a1c97c5d344910ab03967fe78f4494c4c1d1ce09d8f16b4bec3', // P2:vu_khuc:no_boc:5
+    'v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ': '6b40f334f5e94422136136c71e85d9137f2d3dced9802fbf102456c36ee7e0bb', // P2:thien_dong:no_boc:1
+    'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE': 'f3d3bdd03aacfbcbc2a40653c8709dd3086e764493c14648225653bc8d0da42b', // P2:vu_khuc:dien_trach:1
+    'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI': '33ecf90a6c673826d8b51a28368e42837fdd9e7fa7bcb37261ace8e2b8484350', // P2:vu_khuc:dien_trach:2
+    'v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox': '424e09c5f581c56ba86ddccd37f91958c33d02684a99cf92594a68b5a4e7d91d', // P2:liem_trinh:huynh_de:1
+    'v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy': '4e2df7ad136affa97a433157002612e936c442a1eb16c4e5145e86e67eeef9a9', // P2:liem_trinh:huynh_de:2
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
 // The v1 base (#430 merge, D-8a and D-8 S1/S2) serves every v1-declared release, Thien Co 03a included; the listed records cite
 // AUTHORITY_V2 decisions and stay unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null. The real runtime serves
 // V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
-export const V3_COMMITTED_UNSERVED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE"]);
+export const V3_COMMITTED_UNSERVED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI", "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy"]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE",
+  "reviewedDigest": "e83bba9fd628e364bda95ee58438c0ce1094b7b7194e7600726f4a334d13fe56",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:31:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:621 七殺主孤一人之分 faithfully (cô quạnh trong đường con cái, phận một người con). The entry tail 見羊陀火鈴空劫全無，縱有不成器，必強橫敗家之子 is rendered fully and accurately (không có con; dù có cũng không nên người, ắt là người con ngang ngược, làm bại hoại gia nghiệp). J2:601 and J2:604 notices match the cited lines. All J2 citation span hashes and the unit/arm line hashes match refs.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The J2:604 notice renders 必然絕祀 as 'tất yếu tuyệt tự' and names the word as 'tất nhiên'; the Hán-Việt reading is given rather than the original characters. The 必然 vs 恐 contrast required by P2-J2-604 is explicitly kept, so meaning and strength are preserved.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Public condition matches the encoding: host_stars exact [that_sat] (solo, branches Tý/Dần/Thìn/Ngọ/Thân/Tuất, correct for Thất Sát), Vũ Khúc and Liêm Trinh seats UNRESOLVED, Tử Vi seat not served (own pair clause). No brightness, sex, stem or Tứ Hóa condition is invented; the text states the entry has no grade arm, which is correct for J2:621.",
+          "locator": "conditionVi; definition.condition"
+        },
+        {
+          "severity": "LOW",
+          "text": "Internally the Tử Vi seat evaluates DOES_NOT_APPLY while Vũ Khúc/Liêm Trinh are UNRESOLVED; the public text describes all three co-host cases as undecided. The served outcome is identical (not shown), and SCOPE-1 is disclosed as open, so this is a wording simplification only.",
+          "locator": "conditionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity kept at source strength for the opening and for the adverse tail (OD-INTERP-02); 必 is attributed to the book, not softened or omitted. Caution does not weaken the reading.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; classical terms (chủ cô, nhất nhân chi phận, toàn vô, bất thành khí, cường hoành bại gia chi tử, tuyệt tự) are kept with glosses.",
+          "locator": "all fields"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "SCOPE-1 (co-host scope) and EX-1 (entry-level vs pair-level attachment of the tail) are disclosed as open with both readings. Opposite palace: six malefics only in the đối cung give UNRESOLVED (not dropped) with the HOST_PLUS_OPPOSITE consequence stated; tam hợp is disclosed as not evaluated with the adverse alternative stated (P2-KIAN). Supporting-star arms (J2:623-627) disclosed as withholding; J2:628-630 subsumed. Conventions are labelled AI-proposed and not owner-approved.",
+          "locator": "exclusionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The supporting-star sentence quotes the two-word terms 'phá sát' and 'chư sát' from peer entries J2:623/J2:627. These are operand terms, not peer readings, so no unreleased peer clause is reproduced.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain fertility or kin prediction: every child-count and 'không có con' statement is attributed to the book, the number is called a traditional expression, and cautionVi states it is not a certain prediction (Rule G).",
+          "locator": "conditionVi; cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Tử Tức section, Thất Sát entry is correct. sourceAuthentication and rights are UNRESOLVED in the definition and not claimed in public text; no internal codes, rights status or reviewer provenance appear in public text.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully renders the opening of the Thất Sát entry in Tử Tức (J2:621 七殺主孤一人之分) as an unfavourable, attributed classical reading served only when Thất Sát is the sole main star, matching the encoded condition. The adverse end tail (全無，縱有不成器，必強橫敗家之子) is shown at full strength as the exclusion, with the EX-1 attachment dispute disclosed. Opposite-palace malefics give UNRESOLVED and tam hợp is disclosed as not evaluated, per P2-KIAN. Supporting-star arms withhold. The J2:601 and J2:604 notices are attributed, unresolved and non-excluding, keeping the 必然/恐 contrast. SCOPE-1 stays open. No certain fertility prediction, no internal codes, no rights claims. Only LOW/INFO findings.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 31d2ef8ae17db6e0 (read in full), derived-juan2.txt b824c61e1bdec55e (J2:598-635 read, span hashes checked), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f and P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read), conventions.json 87c7cae61c1ce108 (SCOPE-1, EX-1, CO-1, B3-ADJ-v1-016, RU.UNDEFINED_SET read), p2-conventions.json 57157f09ce3b0bac, P6 contract ec54d07a5c660ee1, P2-SETS adoption 557dbe290c9ce055 (read), tu-tuc-units-e.json c403a84311502f4a (unit compared), relations.json e269428566242f34 (searched), RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (hash-checked). An initial glob in this session printed partial output from one other unit's review directory (v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox); that output was not used in this review. The same session reviewed three other units separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

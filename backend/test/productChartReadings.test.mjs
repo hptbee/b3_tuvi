@@ -52,7 +52,7 @@ test('synthetic approved P2 records produce real chart-scoped source paragraphs,
  // Every synthetic approval is honoured except M3:menh:thien_dong:04a, whose candidate text states a rights status in sourceDisclosureVi:
  // the release policy refuses it (V3_PUBLIC_RIGHTS_WORDING). That text belongs to the Mệnh session and is not fixed here, so it is the one expected exception.
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
- assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:thien_tuong:tu_tuc:1',['REGRESSION_PREDICTION']]]); // the d2 Tu Tuc unit: J2:604 notice wording (regression gate)
+ assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[]); // no record is policy-blocked: the d2 Tu Tuc unit's REVISIONS-18 text (released) no longer trips the regression gate
  assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared-policyBlocked.filter(r=>unitIdOf(r.starId)!=='P2:thien_tuong:tu_tuc:1').length);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');

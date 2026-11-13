@@ -1,0 +1,80 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox",
+  "reviewedDigest": "424e09c5f581c56ba86ddccd37f91958c33d02684a99cf92594a68b5a4e7d91d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:32:42Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2:559 貪狼同招怨 faithfully (chiêu oán = siblings bear grudges). The end tail 見羊陀火鈴空劫有克且不和 is quoted in Hán-Việt and translated correctly (có hình khắc và không hòa thuận). The J2:562 Tham Lang entry's 加羊陀火鈴空劫孤單 is correctly described as an adverse arm with the same malefics. The 入廟二人 opening and the plain-language line ending (CSI-D-025, suspected modern gloss) are disclosed as not used, not silently dropped.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the encoded condition (liem_trinh present + same_palace with tham_lang). Exclusion text matches the definition: six malefics in the palace exclude (EX-1 entry level); opposite-palace presence is UNRESOLVED and stated as 'lời luận không được đưa ra'; tam hợp is not evaluated and is disclosed with the wider reading; Xương/Khúc/Phù/Bật/Lộc Tồn presence is UNRESOLVED and stated as not shown. The Tỵ/Hợi note is standard chart structure, not an invented condition.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Câu cuối mục: cuối mục Liêm Trinh, sách ghi …' is redundant, and 'các sao ấy không bị bỏ qua: lời luận không được đưa ra' is a little stiff. Meaning is clear; no change to substance.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The closing sentence names the 見 reading, the end-tail reading and the zone choice as unapproved AI project conventions, but not the CO-1 choice to withhold the reading when a supporting star (Xương, Khúc, Phù, Bật, Lộc Tồn) is present. The withholding itself and its reason are disclosed, so this is a completeness nit only.",
+          "locator": "exclusionVi (last sentence)"
+        },
+        {
+          "severity": "INFO",
+          "text": "EX-1 attachment dispute (entry-level vs Thiên Phủ pair-level) is shown neutrally; opposite-palace and tam hợp gaps are disclosed per P2-KIAN; grade-keyed arms disclosed as not evaluated; relation notice keeps the Tham Lang entry's same-direction clause separate without quoting it and without netting (SCOPE-1 left open)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư quyển 2 (iztro transcription), Liêm Trinh entry of Huynh Đệ, is correct. Public text has no internal codes, rights status or authentication claim; citations keep sourceAuthentication and rights UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit (P2:liem_trinh:huynh_de:1, J2:559 貪狼同招怨) presents the unfavourable sibling-resentment reading at the source's strength with an accurate gloss. Public text matches the encoded condition and exclusion tree: malefics in the palace exclude under the end-of-entry tail (EX-1), opposite-palace malefics withhold the reading (UNRESOLVED), tam hợp is disclosed as not evaluated with the wider reading named, and supporting-star presence withholds it. The EX-1 attachment dispute, the brightness-keyed opening, the suspected modern gloss and the Tham Lang reciprocal clause are disclosed neutrally without quoting unreleased peers. The caution avoids certain prediction. Only LOW findings: slight redundancy in wording and the CO-1 supporting-star convention not named in the closing convention sentence.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json e0bc605db339c666; INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2; RELEASE_GOVERNANCE_V2.md 37506bc65978ea04; RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f; P2_DECISION_CONTRACT_SETS.md d417c5a13670de28; derived-juan2.txt b824c61e1bdec55e; huynh-de-units-e.json 5274fc7f62ff92d8; relations.json e269428566242f34; conventions.json 87c7cae61c1ce108; p2-conventions.json 57157f09ce3b0bac; contract.authored.json ec54d07a5c660ee1; P2-SETS.ai-delegated.v2.json 557dbe290c9ce055. Read: bundle.json in full; J2 source lines cited; policy, decisions, contract, conventions, relations, packet and adoption record. The same session reviewed three other units separately. API request ids are not visible in this session. An initial wildcard listing printed MANIFEST hash prefixes of other units' review directories; those were not opened or used in this review.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

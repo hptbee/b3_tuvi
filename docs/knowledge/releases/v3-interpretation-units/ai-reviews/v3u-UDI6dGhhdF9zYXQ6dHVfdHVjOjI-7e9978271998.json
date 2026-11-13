@@ -1,0 +1,90 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI",
+  "reviewedDigest": "7e9978271998a77b8ba08cfe48be139aebf3ef1ef0f0f0dea4f1ae0a891e134b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:33:04Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2:621 紫微同再吉星有三人 accurately. The tail 見羊陀火鈴空劫全無，縱有不成器，必強橫敗家之子 is translated at full strength (không có con; dù có cũng không nên người, ắt là người con ngang ngược, làm bại hoại gia nghiệp). J2:601 and J2:604 notices are rendered faithfully, keeping the 必然 / 恐 contrast. The J2:605 Tử Vi entry claims (no 七殺同 clause; 左右昌曲 count beside a grade-keyed opening; adverse malefic arm) are checked and correct.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the definition: co-location with Tử Vi plus at least one JI-B′ member in the palace, host and co-host never counted, Lộc Tồn as the UNRESOLVED wider arm. Exclusion matches: six malefics in palace exclude; opposite-palace malefics UNRESOLVED (justified by J2:601 次看對宮); Xương/Khúc/Phù/Bật/Lộc Tồn presence UNRESOLVED. The text states the consequence plainly (only Khôi, Việt or Mã can release it), so the condition and exclusion do not contradict each other.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Polarity is labelled neutral. Against the entry opening 七殺主孤一人之分, three children with Tử Vi and an auspicious star reads as mildly favourable. The paragraph itself states only the count, so no text is softened or inflated; the label is a classification choice, not a fidelity error.",
+          "locator": "polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "J2:631 魁鉞單守主有貴子 (the Khôi/Việt own entry) is not mentioned, although the text concludes the reading is released only when Khôi, Việt or Mã is the auspicious star. It is a solo (單守) clause and so is not met with two main stars present, but a one-line disclosure would complete the supporting-star account.",
+          "locator": "exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "H5-A asks that 必然絕祀 be quoted verbatim. The text quotes 'tất nhiên' and 'e' and paraphrases 絕祀 as 'tuyệt tự, không có con nối dõi'; meaning, strength and contrast are kept, but the phrase is not given as one quoted Hán-Việt span.",
+          "locator": "relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "EX-1 attachment is disclosed (both readings reach this clause); opposite and tam hợp gaps per P2-KIAN; JI and zone choices named as unapproved AI conventions; J2:601 and J2:604 notices shown with UNRESOLVED conditions, never excluding. The luminary arm of J2:604 appears only inside the required notice, not as a reading for this star."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Rule G respected: the child count is framed as the book's traditional statement ('con số trong câu là cách nói truyền thống của sách'); 'tất' and 必然絕祀 are explicitly not certain predictions; cautionVi denies certainty about real children."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư quyển 2 (iztro), Thất Sát entry of Tử Tức, and to the Tử Tức opening for the notices, is correct. No internal codes, rights status or authentication claim in public text."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit (P2:that_sat:tu_tuc:2, J2:621 紫微同再吉星有三人) states the three-children reading as a traditional count, with the JI-B′ auspicious-star membership, the UNRESOLVED Lộc Tồn arm and the in-palace requirement encoded and described exactly. The harsh tail (no children; if any, unruly and ruinous to the family) is shown at full strength as the governing exclusion, with 'tất' framed as the book's word. Opposite-palace malefics withhold the reading; tam hợp is disclosed as not evaluated. The J2:601 and J2:604 palace notices are attributed, keep the 必然/恐 contrast and are non-excluding, as P2-J2-604 requires. Rule G is respected. LOW findings only: neutral polarity label is arguable, the Khôi/Việt solo entry J2:631 is not mentioned, and 必然絕祀 is paraphrased rather than quoted as one span.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 8387e12d697b5611; INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2; RELEASE_GOVERNANCE_V2.md 37506bc65978ea04; RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f; P2_DECISION_CONTRACT_SETS.md d417c5a13670de28; derived-juan2.txt b824c61e1bdec55e; tu-tuc-units-e.json c403a84311502f4a; relations.json e269428566242f34; conventions.json 87c7cae61c1ce108; p2-conventions.json 57157f09ce3b0bac; contract.authored.json ec54d07a5c660ee1; P2-SETS.ai-delegated.v2.json 557dbe290c9ce055. Read: bundle.json in full; J2 source lines cited; policy, decisions, contract, conventions, relations, packet and adoption record. The same session reviewed three other units separately. API request ids are not visible in this session. An initial wildcard listing printed MANIFEST hash prefixes of other units' review directories; those were not opened or used in this review.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
