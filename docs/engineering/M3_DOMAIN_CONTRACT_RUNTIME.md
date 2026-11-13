@@ -1,4 +1,10 @@
-# M3 domain-contract runtime (authority-gated, not adopted)
+# M3 domain-contract runtime (authority-gated; current lane state and historical design)
+
+> **Current lane state (2026-11-13, `main` `8bb268903`):** `V3_DOMAIN_AUTHORITY_BASE=57eee2073cd44fc8c19cfb8aad15f92f2804af3f` (v1) and `V3_DOMAIN_AUTHORITY_V2_BASE=null`. V1 D-8a/D-8 decisions are active at the accepted base; the separately defined AUTHORITY_V2 lane remains **inactive**. Nine released V3 palace units that cite v2 decisions are **not runtime-served** (see [current status](../planning/CURRENT_STATUS.md) and [coverage matrix](../planning/chinhtinh-campaign/COVERAGE_MATRIX.md)). Merged [#560](https://github.com/hptbee/b3_tuvi/pull/560) explicitly restricts D-1 brightness authority to Mệnh; do not extend it to P2 palace targets by inference. This is a documentation observation, not an adoption or runtime test.
+>
+> **Historical reading note:** The pre-adoption statements beginning with "No decision is adopted" below describe the original mechanism implementation checkpoint (`ecad6c3f`), **not current release authority**. Preserve their original assumptions as design history. Current authorization is determined by the pinned runtime configuration and its tests, not by this prose.
+
+## Historical pre-adoption implementation checkpoint
 
 > **Active mechanism (#340 Owner directive):** explicit GitHub/written decision records, pinned LF SHA-256, accepted main-base ancestry and immutable Git history. No Owner signing, OA-0/OA-1 or M0/M1 prerequisite. No decision is adopted by this implementation; all canonical adoption pins remain empty. Historical spec/proposal transport and pin-format notes are superseded by this authority workflow; their domain statements are unchanged.
 
