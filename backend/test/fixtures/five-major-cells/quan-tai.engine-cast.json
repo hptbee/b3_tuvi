@@ -1,0 +1,93 @@
+{
+  "schema": "b3.engine-cast-structural-controls/1",
+  "classification": "ENGINE_CAST",
+  "scope": "STRUCTURAL_ONLY_NOT_INTERPRETATION_APPLICABILITY",
+  "cells": [
+    {
+      "starId": "vu_khuc",
+      "palaceId": "quan_loc",
+      "cohost": "tham_lang",
+      "positive": {
+        "input": {
+          "day": 15,
+          "month": 3,
+          "year": 1961,
+          "hour": 10,
+          "gender": 1
+        },
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc"
+        ]
+      },
+      "negative": {
+        "input": {
+          "day": 15,
+          "month": 1,
+          "year": 1960,
+          "hour": 0,
+          "gender": 1
+        },
+        "branchId": 6,
+        "stars": [
+          "vu_khuc"
+        ]
+      }
+    },
+    {
+      "starId": "thai_am",
+      "palaceId": "tai_bach",
+      "cohost": "thien_dong",
+      "positive": {
+        "input": {
+          "day": 15,
+          "month": 2,
+          "year": 1960,
+          "hour": 20,
+          "gender": 1
+        },
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong"
+        ]
+      },
+      "negative": {
+        "input": {
+          "day": 15,
+          "month": 1,
+          "year": 1960,
+          "hour": 2,
+          "gender": 1
+        },
+        "branchId": 9,
+        "stars": [
+          "thai_am"
+        ]
+      }
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 737,
+      "endLine": 743,
+      "sha256": "0efdbf0cec53c4bebced20245e42c38e363c24557f465dba2d110cf575e77840"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 633,
+      "endLine": 645,
+      "sha256": "09072dcec33039c44ab03489d53531301ff24cee683361c09414536027144870"
+    }
+  ],
+  "publication": "NOT_REGISTERED",
+  "uncertainInput": {
+    "day": 20,
+    "month": 7,
+    "year": 1967,
+    "hour": 6,
+    "gender": 1
+  }
+}

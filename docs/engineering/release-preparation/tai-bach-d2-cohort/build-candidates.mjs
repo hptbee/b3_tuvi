@@ -24,8 +24,8 @@ const sources=[...LINES.map(span),
  file('P1-RELATIONS','docs/knowledge/research/v3-domain-rulings-p1/relations.json','runtime relations and separate cell-dispute signals'),
  file('P1-CONVENTIONS','docs/knowledge/research/v3-domain-rulings-p1/conventions.json','source convention registry'),
  file('P2-CONVENTIONS','docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json','frozen P2 alternatives'),
- file('DECISION-RECORD:M3-D3','docs/planning/adoption/M3-D3.ai-delegated.json','decision record for MDC-D3/1 (L-10)'),
- file('DECISION-RECORD:P2-SETS','docs/planning/adoption/P2-SETS.ai-delegated.json','decision record for MDC-P2SETS/1 (P2-HAO)'),
+ file('DECISION-RECORD:M3-D3','docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json','decision record for MDC-D3/1 (L-10)'),
+ file('DECISION-RECORD:P2-SETS','docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json','decision record for MDC-P2SETS/1 (P2-HAO)'),
  file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
  file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract')];
 const DISCLOSURE='Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro.';

@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ",
+  "reviewedDigest": "b84ceef3545250fbb531e892df32ba7c73554085e20aa9d96a35ceac29f51523",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T20:07:16Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The J2-564 and J2-568..J2-572 originals match refs derived-juan2.txt lines 564 and 568-572 word for word. Each line's LF sha256 matches its citation, and the full-file sha256 b824c61e... matches. The opening 天相和平有二三人，見殺全無 is rendered as 'anh chị em êm thuận, có hai ba người' plus 'kiến sát toàn vô ... không có anh chị em nào'. The end tail 見羊陀火鈴空劫孤單 is rendered with all six stars named. The supporting-star entries J2:568-571 and the malefics' own graded entries J2:572-574 are now referred to by pointer only, with no peer counts. Only short clauses are quoted.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; citations J2-564..J2-572"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the condition host_stars exact [thien_tuong] in huynh_de. Its branches Sửu, Mão, Tỵ, Mùi, Dậu and Hợi agree with engineObservedBranchIds 2/4/6/8/10/12. The claim that every SCOPE-1 reading (REPLACE, ADD, DIRECTIONAL) gives the same result when the star is solo is correct. Each exclusionVi case matches the encoded tree. Tứ sát in the palace: EXCLUDED (items[0].items[0] and items[1]). Tứ sát only in the opposite palace: UNRESOLVED, withheld (items[0].items[1]). Thất Sát, Không, Kiếp and Kiếp Sát in the palace: UNRESOLVED (items[0].items[2]), with Không/Kiếp also EXCLUDED by the end tail (items[1]). Không/Kiếp only in the opposite palace: not evaluated. Trine-only malefics: not evaluated. Xương, Khúc, Phụ, Bật and Lộc Tồn in the palace: UNRESOLVED (items[2]). No age, sex, brightness or Tứ Hóa condition is invented.",
+          "locator": "definition.condition; definition.exclusion; conditionVi; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The tứ sát case says without qualification that the end tail 'cũng cho lời cô đơn trong trường hợp này'. Only the next case explains that this depends on the entry-level reading of the tail (EX-1), against the pair-level alternative. The outcome for this unit is the same either way, because the tứ sát exclude through 見殺全無. A forward qualifier such as 'theo cách hiểu dưới đây' would still be tidier.",
+          "locator": "exclusionVi: Tứ sát ở cung Huynh Đệ"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading (êm thuận, hai ba người) and both adverse readings are kept at full strength: 全無 as 'không có anh chị em nào' and 孤單 as 'cô đơn, lẻ loi, ít hoặc không có anh chị em'. The adverse readings are also named for the opposite-only and trine-only cases under the wider readings. The text states that neither adverse reading is dropped, and that this reading is never netted against other stars' readings. Nothing is softened or amplified. The paragraph's polarity of neutral, mixing favourable and adverse, matches valence NEUTRAL.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The terms tứ sát, sát tinh, đồng cung, đối cung (xung chiếu), tam hợp, tam phương tứ chính, độ sáng and bình hòa are used correctly. Rendering 和平 as êm thuận and the transliteration 'Thiên Tướng hòa bình hữu nhị tam nhân, kiến sát toàn vô' are accurate. The by-case labels added in r3 make exclusionVi easier to follow.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi is still very long, about 3,200 characters. It is accurate, but dense for a general reader. This is a style point, not a fidelity point.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The previous MEDIUM is fixed by disclosure. exclusionVi now states up front that stars are tested in the Huynh Đệ palace itself. It says that when Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không or Địa Kiếp sit only in the two tam hợp palaces, the app does not evaluate them and the reading may still be shown. It also names the adverse readings that would apply under the tam phương tứ chính reading: 'kiến sát toàn vô' for tứ sát and 'cô đơn' for all six. This meets S7 (P2-KIAN): an adverse star found only in the opposite palace or 三方 is 'disclosed or UNRESOLVED, never dropped'. It also meets B3-ADJ-v1-016: 'the wider zone is not evaluated (disclosed)'. The other open questions stay disclosed as alternatives. These are SCOPE-1 (three readings), EX-1 entry-level versus the Liêm Trinh-only attachment, the readings of 殺 (Thất Sát, Không Kiếp, Kiếp Sát), the brightness reading of 和平, and the opposite-palace reading of 見.",
+          "locator": "exclusionVi; conditionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "S2 (P2-SISHA) words presence that reaches the palace only from the opposite palace or 三方 as UNRESOLVED. The encoding withholds opposite-only tứ sát but serves trine-only tứ sát with a disclosure. The decision record allows this under S7 ('disclosed or UNRESOLVED'), and the adversarial condition 'S2 presence rule shared with S7' supports it. The public text accurately states which case is withheld and which is only disclosed. The asymmetry is still an encoding choice that a future definition revision could harmonise; a text revision cannot change it.",
+          "locator": "definition.exclusion $.items[0].items[1]; exclusionVi: Sao chỉ ở hai cung tam hợp"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the text as a classical reading, not a certain prediction about the actual family. The sibling count is presented as the book's statement, not as fact about the reader. There is no medical, mortality or fertility claim. The readings of 殺 and 見, and the host-only zone, are disclosed as project conventions recommended by AI, not the book's words, and not approved by the owner. This matches the P2-SETS record (AI_DECISION_PENDING_OWNER_ADOPTION, ONLY_AFTER_OWNER_MERGE_TO_MAIN). The public text has no internal codes; the only Latin capitals are 'AI'. The conditional sentences about withholding describe other chart configurations and do not contradict the reading being shown.",
+          "locator": "cautionVi; exclusionVi; conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The EX-1 entry-level attachment of the end tail is introduced as 'ở đây câu được hiểu là áp dụng cho cả mục', and its alternatives are disclosed. Unlike the 殺/見/host-only readings, it is not explicitly labelled as a project convention rather than the book's statement. It is clear enough from context, but an explicit label would be more consistent with Rule D.",
+          "locator": "exclusionVi: Câu cuối mục"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Tử Vi Đẩu Số Toàn Thư, quyển 2, Huynh Đệ section, via the iztro transcription, which matches the registered sourceDescriptor. Source authentication and rights stay UNRESOLVED and are not claimed. The peer entries J2:568-574 are now referred to without their counts. This resolves the earlier advisory LOW about the P6 NO_WITHHELD_PEER_TEXT partition and the serving rule against quoting an unreleased peer. No human reviewer or approval is claimed.",
+          "locator": "attributionVi; sourceDisclosureVi; exclusionVi; relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Revision r3 fixes the single MEDIUM that rejected r2 (disputes_and_gaps), which was that the trine palaces were neither evaluated nor disclosed. exclusionVi now says up front that presence is tested in the Huynh Đệ palace itself. It states that the six malefics found only in the two tam hợp palaces are not evaluated and the reading may still be shown. It also names, at full strength, the adverse readings that would apply under the tam phương tứ chính reading. This satisfies S7 (P2-KIAN, 'disclosed or UNRESOLVED, never dropped') and B3-ADJ-v1-016. r3 also fixes both earlier LOWs: exclusionVi is reorganised by case, and the peer entry J2:572 and its counts are replaced by a pointer. I checked every public exclusion statement against the encoded tree, and each one matches: what is EXCLUDED, what is UNRESOLVED or withheld, and what is not evaluated. The cited lines match the source and their hashes. Polarity is preserved, with favourable 二三人 and adverse 全無 and 孤單. Conventions are attributed as AI-recommended and not owner-approved. Authentication and rights stay UNRESOLVED. Only LOW points remain. These are an unqualified forward reference to the end tail in the tứ sát case, the length of exclusionVi, the trine-versus-opposite asymmetry relative to the strict S2 wording (allowed by S7), and the EX-1 attachment not being labelled explicitly as a project convention. All seven dimensions PASS, so the decision is approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 68abc7acbf3430a5 (all fields); derived-juan2 b824c61e1bdec55e (lines 555-574, per-line sha checked); EDITORIAL_POLICY cf165d06b829a9a2 (full); RECOMMENDED_DECISIONS 6a4e68c6e1ff804f (full); P2_DECISION_CONTRACT_SETS d417c5a13670de28 (full); P2-SETS record 557dbe290c9ce055 (full); p1 conventions 87c7cae61c1ce108 (SCOPE-1, EX-1, EX-2, CO-1, R-GRADE, B3-ADJ-v1-016, RU.UNDEFINED_SET); p2-conventions 57157f09ce3b0bac (full); huynh-de-units-d2 c2d8596526993111 (unit entry); P6 contract ec54d07a5c660ee1 (full); relations e269428566242f34 (searched, no thien_tuong:huynh_de entry); prior review 4130497ed09ff350 (full); RELEASE_GOVERNANCE_V2 37506bc65978ea04 (hash verified only, not read). API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

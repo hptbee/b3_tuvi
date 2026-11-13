@@ -1,0 +1,57 @@
+{
+  "scope": "STRUCTURAL_ENGINE_CAST_AND_SOURCE_BLOCKERS_ONLY",
+  "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+  "sourceLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+  "decisionPath": "docs/planning/adoption/M3-D1-D6.ai-delegated.json",
+  "decisionSha256": "77007cff8a4465b34e863a0d296c10d5c60df397e9c4ec803126e5a5bcfdda51",
+  "cells": [
+    {
+      "starId": "tham_lang",
+      "palaceId": "phu_the",
+      "unresolved": [
+        "DK.D1 extension to P2 palace units",
+        "grade scope of 入廟宜遲娶 versus adverse opening and 廉貞 pair",
+        "吉星 set in reciprocal 紫微 entry J2:577"
+      ],
+      "sourceSpans": [
+        {
+          "line": 577,
+          "original": "紫微晚聘諧老性剛，天府同諧老，天相同年少，破軍同刑克，加羊陀火鈴亦刑，貪狼同有吉星免刑。",
+          "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0"
+        },
+        {
+          "line": 586,
+          "original": "貪狼男女不得美，三次作新郎，入廟宜遲娶，廉貞同主克，加羊陀火鈴主生離，紫微同年長方可對。",
+          "lfSha256": "bb69e72c6fd0009eb50d1a1bbba250421c43bba11afb6890acfec305488088c8"
+        }
+      ]
+    },
+    {
+      "starId": "thien_co",
+      "palaceId": "no_boc",
+      "unresolved": [
+        "DK.D1 extension to P2 palace units",
+        "grade scope of 入廟/陷 across the host and pair clauses",
+        "空 in 陷空 and 吉星 are undefined",
+        "reciprocal 天梁 entry is a distinct reading, never polarity-netted"
+      ],
+      "sourceSpans": [
+        {
+          "line": 714,
+          "original": "天機入廟得力，陷空怨主，天梁同晚招，太陰同欠力，巨門加吉星有奴婢，加擎陀火鈴空劫全難。",
+          "lfSha256": "ec0d012a8e84bceb4ee57dd2c85b32c8dbfaf9e8856e2d0ad4f0c2799a1c6232"
+        },
+        {
+          "line": 720,
+          "original": "太陰廟地得力成行，太陽同多奴多婢，天機同欠力，天同同旺主，加羊陀火鈴空劫，雖有而走，陷地全無。",
+          "lfSha256": "551281568e7fef69677e34a4694e7883e3b3cea9dd94803d73e7e10f48694757"
+        },
+        {
+          "line": 724,
+          "original": "天梁奴多旺主，天同同有衛家之奴，天機同不一心。",
+          "lfSha256": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989"
+        }
+      ]
+    }
+  ]
+}

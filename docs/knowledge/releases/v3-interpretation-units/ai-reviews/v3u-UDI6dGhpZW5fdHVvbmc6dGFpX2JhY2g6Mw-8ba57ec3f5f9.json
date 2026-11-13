@@ -1,0 +1,94 @@
+{
+ "schema": "b3.ai-review-report/1",
+ "libraryId": "v3-interpretation-units",
+ "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw",
+ "reviewedDigest": "8ba57ec3f5f92bbb3441fbddde10d6d30729db12149f72890bf0435948177653",
+ "profileId": "claude-opus-editorial",
+ "model": "claude-opus-5-5",
+ "rubricVersion": "b3-ai-editorial-rubric/1",
+ "reviewedAt": "2026-11-12T15:40:36Z",
+ "decision": "approved",
+ "dimensions": {
+  "source_fidelity": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "Clause 紫微同財氣橫進 matches derived-juan2.txt line 648 exactly; all six cited lines (634, 648, 653-656) match refs byte-for-text. Rendering 'tài khí hoành tiến' as wealth arriving abundantly and unexpectedly is faithful to 橫進."
+    }
+   ]
+  },
+  "conditional_applicability": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "Condition (Thiên Tướng present and same palace as Tử Vi in Tài Bạch) matches the clause; Thìn/Tuất note is correct. Exclusion encodes the line-648 tail (Dương Đà Hỏa Linh Không Kiếp Hao Kỵ) with Hao = Đại/Tiểu Hao and Kỵ = Hóa Kỵ, and withholds via UNRESOLVED when Xương/Khúc/Phụ/Bật/Lộc Tồn co-occur; opposite-palace and pair-level alternatives are carried as alternatives rather than silently dropped."
+    }
+   ]
+  },
+  "polarity_preservation": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "Favourable polarity preserved; the adverse tail 'thành bại vô tích tụ' is stated plainly and given precedence, and caution states the adverse readings are not erased."
+    }
+   ]
+  },
+  "vietnamese_accuracy": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "LOW",
+     "text": "exclusionVi is very long and dense for a public reader, but accurate."
+    },
+    {
+     "severity": "LOW",
+     "text": "J2-654 source reads 家忌 (likely variant of 耗忌); Vietnamese 'gia Kỵ' paraphrase is acceptable and the case is withheld anyway."
+    }
+   ]
+  },
+  "disputes_and_gaps": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "Discloses EX-1 pair-level dispute, Đại Hao-only reading, Đà La minority reading of Kỵ, Canh-stem Hóa Kỵ school disagreement, missing brightness table, opposite-palace convention, and the parallel Tử Vi-entry clause (J2-634 天相同財帛蓄積) without merging or netting."
+    }
+   ]
+  },
+  "unsupported_assertions": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "No certain financial prediction; caution disclaims guarantee. sourceExplanationVi correctly notes the clause states no age/gender/brightness conditions."
+    },
+    {
+     "severity": "LOW",
+     "text": "'Phá Quân không được tính là Hao' is a convention choice stated without explicit attribution, but it narrows rather than inflates the exclusion."
+    }
+   ]
+  },
+  "provenance_and_rights_constraints": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "Attributed to Toàn Thư quyển 2 (iztro transcription); sourceAuthentication and rights remain UNRESOLVED; no claim of authentication or rights clearance."
+    },
+    {
+     "severity": "LOW",
+     "text": "cautionVi exposes internal decision identifiers (MDC-P2SETS/1, MDC-D3/1) and gating language in public text; harmless but internal."
+    }
+   ]
+  }
+ },
+ "summary": "The unit P2:thien_tuong:tai_bach:3 faithfully renders Toàn Thư 紫微同財氣橫進 as a favourable wealth reading conditioned on Thiên Tướng and Tử Vi sharing Tài Bạch, with the line-648 adverse tail encoded as a governing exclusion, uncertain co-star cases withheld as UNRESOLVED, and all school/convention disputes and the parallel Tử Vi-entry clause disclosed without netting. Only LOW findings (verbosity, internal identifiers in public caution, an unattributed Phá Quân convention note). Approved.",
+ "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files in the review directory were read. sha256 verified against MANIFEST.txt (all OK): bundle.json 940e717724c968c730338e236008b185e3c95ec19ca11d1cb665a82d513c83a9 (read publicContent, definition, editorialDefinition, citations, rubric, servingRules, reportTemplate); refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (read lines 634, 648, 653-656); refs/docs__knowledge__research__v3-p2-tai-bach-units-d2__tai-bach-units-d2.json 3925c9e7a0dba1a6234cb3a9ec4f0a7333646f0928871a01d768d72b841724fa (searched for unit id); verified-not-read-in-full: refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624, refs/docs__tuvi__RELEASE_GOVERNANCE_V2.md 37506bc65978ea044e69f16116f2bbe5282b1ccfefb7e45768c555655ea282b3, refs/docs__knowledge__research__v3-domain-rulings-p1__relations.json e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362, refs/docs__knowledge__research__v3-domain-rulings-p1__conventions.json 87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe, refs/docs__knowledge__research__v3-p2-ref001-star-specs__p2-conventions.json 57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e, refs/docs__planning__adoption__v2__M3-D3.ai-delegated.v2.json 8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc, refs/docs__planning__adoption__v2__P2-SETS.ai-delegated.v2.json 557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67, refs/docs__knowledge__research__v3-p6-editorial-presentation__contract.authored.json ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7. API request ids are not visible in this session.",
+ "unresolved": {
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+ }
+}

@@ -288,14 +288,20 @@ try {
         assert.deepEqual(semanticsLines(V3_INPUTS), [
             "import {compileP2Placement,quanLocRelationDigest} from '../semantics/interpretationV3/p2Encoding.js';",
             "import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../semantics/interpretationV3/quanLocRelations.js';",
-            "import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';"
+            "import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';",
+            // Pure contract metadata (no imports, env or I/O); added by the reviewed P2-SETS decision hook (954b2ac4) to validate servedUnder.
+            "import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';"
         ], 'v3Inputs.js compiles frozen units and derives the pinned Quan Loc relation successor and reviewed digests only');
         // The V3 gateway takes only the owner-capability loader and its inspectors (gateway amendment of 2026-11-05).
         const V3_RUNTIME = 'knowledge/v3Release/v3Runtime.js';
         assert.deepEqual(semanticsLines(V3_RUNTIME), [
             "import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';",
-            "import {inspectAuthority,activeDecisions} from '../semantics/domainContracts/authority.js';"
-        ], 'the V3 gateway imports only the owner-capability loader and inspectors');
+            "import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';",
+            // AUTHORITY_V2 wiring (switched off: V3_DOMAIN_AUTHORITY_V2_BASE is null): the pure v2 file loader and the pure combiner that
+            // unions a genuine v1 and a genuine v2 capability into one minted capability; both are read-only and adopt nothing.
+            "import {loadDomainContractAuthorityV2} from '../semantics/domainContracts/loadAuthorityV2.js';",
+            "import {combineDomainAuthority} from '../semantics/domainContracts/authorityCombined.js';"
+        ], 'the V3 gateway imports only the owner-capability loaders, the v1+v2 combiner and inspectors');
         assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3 && f !== V3_INPUTS && f !== V3_RUNTIME), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();

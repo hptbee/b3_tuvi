@@ -1,0 +1,38 @@
+{
+  "schema": "b3.private-menh-readiness/1",
+  "sourcePins": [
+    {
+      "path": "docs/planning/adoption/M3-D3.ai-delegated.json",
+      "sha256": "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2"
+    },
+    {
+      "path": "docs/planning/M3_DECISION_CONTRACT_D3.md",
+      "sha256": "5904e9906979c947230b28c2374a8300177bb92025b4fcf19a05b847812e5b95"
+    },
+    {
+      "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "sha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230"
+    },
+    {
+      "path": "docs/engineering/release-preparation/menh-thai-duong-20a/simulation.observed.json",
+      "sha256": "4a7b494f8bcfa426a7ce57d3ffd4f530d1211a43b4e89c0c50227bc3b43dcba0"
+    }
+  ],
+  "rows": [
+    {
+      "unitId": "M3:menh:thai_duong:20a",
+      "disposition": "UNSELECTED_LEXICAL_CONVENTION",
+      "publication": "NOT_REGISTERED_BY_THIS_PACKET"
+    },
+    {
+      "unitId": "M3:menh:that_sat:17a",
+      "disposition": "SOURCE_BRIGHTNESS_UNRESOLVED",
+      "publication": "NOT_REGISTERED_BY_THIS_PACKET"
+    },
+    {
+      "unitId": "M3:menh:that_sat:20",
+      "disposition": "RELATION_SCOPE_UNRESOLVED",
+      "publication": "NOT_REGISTERED_BY_THIS_PACKET"
+    }
+  ]
+}

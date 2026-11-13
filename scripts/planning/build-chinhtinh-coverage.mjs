@@ -4,7 +4,16 @@
 //   node scripts/planning/build-chinhtinh-coverage.mjs [--check]
 // Inputs: v3-release.v1.json (publication), ai-release-ledger.json (latest AI decision per digest), the newest
 // docs/knowledge/research/v3-p2-cell-coverage-ledger-vN snapshot (source located / registered units / dispositions),
-// candidates.authored.json files (servedUnder declarations), and V3_DOMAIN_AUTHORITY_BASE in v3Runtime.js.
+// candidates.authored.json files (servedUnder declarations, under docs/knowledge/research and docs/engineering/release-preparation),
+// V3_DOMAIN_AUTHORITY_BASE and V3_DOMAIN_AUTHORITY_V2_BASE in v3Runtime.js, and the v1 / AUTHORITY_V2 record pins (adoptionPins*.json).
+// A servedUnder that cites AUTHORITY_V2 records (sha pinned in adoptionPins.v2.json, records under docs/planning/adoption/v2/) is
+// runtime-served only while V3_DOMAIN_AUTHORITY_V2_BASE is a full SHA; with it null (the lane off) such a released unit is NOT served.
+// With the lane on, a v2-cited unit is counted served only when every one of its servedUnder decisions is in the scope.decisionKeys of
+// the cited v2 records (records matched to their pinned sha by LF sha256). Limitation: whether those records, their genesis and pins are
+// actually on V3_DOMAIN_AUTHORITY_V2_BASE (ancestry, append-only pin history, requires closure) is checked only by the runtime's
+// trusted-base loader; this script does not read the repository at that base, so a "yes" there is a static upper bound, labelled as such.
+// The derived unserved set is cross-checked against backend/test/fixtures/v3CommittedRelease.mjs V3_COMMITTED_UNSERVED; a mismatch
+// fails --check.
 // Coverage classes: every cell also gets exactly one class (RELEASED ... NOT_RESEARCHED) computed from the artifact plus the committed
 // research input docs/planning/chinhtinh-campaign/coverage-research-input.json (clause matrix, shortlist ranks, Tai Bach configuration
 // rows, Menh units, with provenance). A cell takes the BEST class of any non-released clause in it. Impact tables list what each
@@ -14,6 +23,7 @@
 // Runtime-served is DERIVED from declarations and the pin, not executed against a chart: executing needs the backend runtime
 // with node_modules and a Git-capable trusted base, which this documentation script does not require.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -28,7 +38,23 @@ const ledgerDir = dirs.sort((a, b) => ver(a) - ver(b)).at(-1);
 const ledger = js(`docs/knowledge/research/${ledgerDir}/cell-ledger.generated.json`);
 const release = js('backend/src/knowledge/v3Release/v3-release.v1.json');
 const aiLedger = js('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json');
-const pin = /V3_DOMAIN_AUTHORITY_BASE='([0-9a-f]{40})'/.exec(rd('backend/src/knowledge/v3Release/v3Runtime.js'))?.[1] ?? 'UNKNOWN';
+const runtimeSrc = rd('backend/src/knowledge/v3Release/v3Runtime.js');
+const pin = /V3_DOMAIN_AUTHORITY_BASE='([0-9a-f]{40})'/.exec(runtimeSrc)?.[1] ?? 'UNKNOWN';
+// AUTHORITY_V2 lane pin: null (lane off), a full SHA (lane on, subject to the runtime's trusted-base checks) or UNKNOWN (unparsed).
+const v2PinMatch = /export const V3_DOMAIN_AUTHORITY_V2_BASE\s*=\s*(null|'([0-9a-f]{40})')\s*;/.exec(runtimeSrc);
+const v2Pin = !v2PinMatch ? 'UNKNOWN' : v2PinMatch[1] === 'null' ? null : v2PinMatch[2];
+const V1_PINS = new Set(js('backend/src/knowledge/semantics/domainContracts/adoptionPins.json'));
+const V2_PINS = new Set(js('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'));
+const laneOf = (sha) => (V2_PINS.has(sha) ? 'V2' : V1_PINS.has(sha) ? 'V1' : null);
+// Pinned AUTHORITY_V2 record sha -> its scope.decisionKeys (records under docs/planning/adoption/v2/, LF sha256 as the runtime pins them).
+const V2_DIR = 'docs/planning/adoption/v2/';
+const V2_SCOPE = new Map();
+for (const n of readdirSync(new URL(V2_DIR, ROOT)).filter((x) => x.endsWith('.json'))) {
+  const text = rd(`${V2_DIR}${n}`), sha = createHash('sha256').update(text, 'utf8').digest('hex');
+  if (!V2_PINS.has(sha)) continue;
+  const keys = JSON.parse(text)?.scope?.decisionKeys;
+  if (Array.isArray(keys)) V2_SCOPE.set(sha, keys);
+}
 
 const STARS = ledger.starOrder, PALACES = ledger.palaceOrder;
 const unitIdOf = (cid) => Buffer.from(cid.slice(4), 'base64url').toString('utf8');
@@ -40,13 +66,16 @@ function parseUnit(u) {
   if (p[0] === 'P2') return { star: p[1], palace: p[2], key: p[3] };
   return null;
 }
-// servedUnder declarations -> unit id -> decisions
+// servedUnder declarations -> unit id -> { decisions, lanes (of the cited decision records) }
 const served = new Map();
-const tracked = execFileSync('git', ['ls-files', 'docs/knowledge/research'], { cwd: fileURLToPath(ROOT), encoding: 'utf8' }).split('\n');
+const tracked = execFileSync('git', ['ls-files', 'docs/knowledge/research', 'docs/engineering/release-preparation'], { cwd: fileURLToPath(ROOT), encoding: 'utf8' }).split('\n');
 for (const f of tracked.filter((x) => x.endsWith('candidates.authored.json'))) {
   const walk = (o) => {
     if (o && typeof o === 'object') {
-      if (o.servedUnder && (o.unitId || o.id)) served.set(o.unitId || o.id, o.servedUnder.decisions);
+      if (o.servedUnder && (o.unitId || o.id)) {
+        const shas = [...(o.servedUnder.adoptionRecordSha256s ?? []), ...(o.servedUnder.adoptionRecordSha256 ? [o.servedUnder.adoptionRecordSha256] : [])];
+        served.set(o.unitId || o.id, { decisions: o.servedUnder.decisions, shas, lanes: [...new Set(shas.map(laneOf))] });
+      }
       Object.values(o).forEach(walk);
     }
   };
@@ -57,6 +86,23 @@ const D8A_ACTIVE = true;  // MDC-D8A/1 adopted in #391; the pin carries it (CURR
 const D8_BASES = new Set(['57eee2073cd44fc8c19cfb8aad15f92f2804af3f']);
 const D8_ACTIVE = D8_BASES.has(pin);
 const decisionActive = (d) => (d.startsWith('MDC-D8A/') ? D8A_ACTIVE : d.startsWith('MDC-D8/') ? D8_ACTIVE : null);
+// Runtime-served state of a released unit's servedUnder declaration.
+function runtimeOf(decl) {
+  if (!decl) return 'yes (derived)';
+  if (decl.lanes.includes(null) || decl.lanes.length !== 1) return 'unknown (cited record not in one pinned lane)';
+  if (decl.lanes[0] === 'V2') {
+    if (v2Pin === null) return 'no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null)';
+    if (v2Pin === 'UNKNOWN') return 'unknown (V3_DOMAIN_AUTHORITY_V2_BASE unparsed)';
+    if (!decl.shas.every((sha) => V2_SCOPE.has(sha))) return 'unknown (cited AUTHORITY_V2 record not found under docs/planning/adoption/v2/)';
+    const scoped = new Set(decl.shas.flatMap((sha) => V2_SCOPE.get(sha)));
+    const decisions = decl.decisions ?? [];
+    const outside = decisions.filter((d) => !scoped.has(d));
+    if (outside.length || !decisions.length) return `no (decision not in the cited AUTHORITY_V2 record scope: ${outside.join(', ') || 'none declared'})`;
+    return 'yes (derived, AUTHORITY_V2 lane; record presence at V3_DOMAIN_AUTHORITY_V2_BASE not checked statically)';
+  }
+  const act = decl.decisions.map(decisionActive);
+  return act.every((x) => x === true) ? 'yes (derived)' : act.some((x) => x === null) ? 'unknown' : 'no (decision after pin)';
+}
 
 const lastAi = (id) => {
   const e = aiLedger.entries.find((x) => x.starId === id);
@@ -71,16 +117,9 @@ const aiState = (id) => {
 };
 const units = release.candidates.map((c) => {
   const unitId = unitIdOf(c.candidateId), p = parseUnit(unitId);
-  const decs = served.get(unitId);
-  let runtime = 'no';
-  if (c.publication === 'released') {
-    if (!decs) runtime = 'yes (derived)';
-    else {
-      const act = decs.map(decisionActive);
-      runtime = act.every((x) => x === true) ? 'yes (derived)' : act.some((x) => x === null) ? 'unknown' : 'no (decision after pin)';
-    }
-  }
-  return { unitId, ...p, publication: c.publication, runtime, decisions: decs ?? [], ai: lastAi(c.candidateId), aiState: aiState(c.candidateId) };
+  const decl = served.get(unitId);
+  const runtime = c.publication === 'released' ? runtimeOf(decl) : 'no';
+  return { unitId, candidateId: c.candidateId, ...p, publication: c.publication, runtime, decisions: decl?.decisions ?? [], ai: lastAi(c.candidateId), aiState: aiState(c.candidateId) };
 });
 const decoded = units.every((u) => u.star && STARS.includes(u.star) && PALACES.includes(u.palace));
 
@@ -93,6 +132,7 @@ for (const palace of PALACES) for (const star of STARS) {
   const art = rel.length && wh.length ? 'RELEASED+WITHHELD' : rel.length ? 'RELEASED' : wh.length ? 'WITHHELD' : 'NONE';
   const runtimeUnits = rel.filter((u) => u.runtime.startsWith('yes'));
   const runtime = !rel.length ? 'n/a (nothing released)' : runtimeUnits.length === rel.length ? 'yes' : runtimeUnits.length ? 'partial' : 'no';
+  const runtimeServed = !rel.length ? '-' : `${runtimeUnits.length}/${rel.length}`;
   const source = !L ? 'UNKNOWN' : L.sourceLocated === 'LOCATED' ? 'LOCATED' : 'SOURCE_LIMITED';
   const disp = {};
   for (const u of L?.units ?? []) disp[u.disposition] = (disp[u.disposition] ?? 0) + 1;
@@ -111,7 +151,7 @@ for (const palace of PALACES) for (const star of STARS) {
   else if (rel.length) next = 'Released; further units only on new source or decision';
   else if (registered) next = `Registered, not released (${dispTxt}); needs predicate/decision/research per disposition, then editorial review`;
   else next = palace === 'menh' ? 'Author units (agent chinhtinh/menh)' : palace === 'tai_bach' ? 'Author units (agent chinhtinh/tai-bach)' : 'Palace research in progress; no units yet';
-  rows.push({ palace, star, cell: `${palace}:${star}`, rel, wh, art, runtime, source, registered, dispTxt, notes, next, ledgerState: L?.state ?? 'UNKNOWN', disputed: L?.disputed ?? 'UNKNOWN' });
+  rows.push({ palace, star, cell: `${palace}:${star}`, rel, wh, art, runtime, runtimeServed, source, registered, dispTxt, notes, next, ledgerState: L?.state ?? 'UNKNOWN', disputed: L?.disputed ?? 'UNKNOWN' });
 }
 
 // ---- metrics (reported separately) ----
@@ -128,6 +168,9 @@ const M = {
   withheldOnlyCells: cellsWith((r) => r.wh.length && !r.rel.length).length,
   runtimeUnits: units.filter((u) => u.runtime.startsWith('yes')).length,
   runtimeCells: cellsWith((r) => r.runtime === 'yes' || r.runtime === 'partial').length,
+  releasedUnservedUnits: units.filter((u) => u.publication === 'released' && !u.runtime.startsWith('yes')),
+  releasedUnservedCells: cellsWith((r) => r.rel.length && r.runtime !== 'yes' && r.runtime !== 'partial').map((r) => r.cell),
+  partialCells: cellsWith((r) => r.runtime === 'partial').map((r) => r.cell),
   menhReleasedStars: cellsWith((r) => r.palace === 'menh' && r.rel.length).length,
   menhRuntimeStars: cellsWith((r) => r.palace === 'menh' && (r.runtime === 'yes' || r.runtime === 'partial')).length,
   disputedCells: cellsWith((r) => r.disputed === 'DISPUTED').length,
@@ -349,7 +392,7 @@ const sym = (r) => (r.art === 'RELEASED' ? (r.runtime === 'yes' ? 'R' : 'r') : r
 const out = [];
 out.push('# Chinh tinh coverage matrix (14 stars x 12 functional palaces)', '');
 out.push('> GENERATED by `node scripts/planning/build-chinhtinh-coverage.mjs`; do not hand-edit. Documentation only: it adopts, releases and decides nothing.', '');
-out.push(`Inputs: \`v3-release.v1.json\` (${M.registeredCandidates} candidates), \`ai-release-ledger.json\`, \`${ledgerDir}\` (source status and registered units; a point-in-time snapshot, baseline \`${ledger.baselineCommit}\`), \`candidates.authored.json\` servedUnder declarations, \`coverage-research-input.json\` (committed AI research input with provenance: clause matrix, shortlist, Tai Bach and Menh blocker evidence; not a decision or approval), runtime pin \`V3_DOMAIN_AUTHORITY_BASE=${pin.slice(0, 8)}\`.`, '');
+out.push(`Inputs: \`v3-release.v1.json\` (${M.registeredCandidates} candidates), \`ai-release-ledger.json\`, \`${ledgerDir}\` (source status and registered units; a point-in-time snapshot, baseline \`${ledger.baselineCommit}\`), \`candidates.authored.json\` servedUnder declarations, \`coverage-research-input.json\` (committed AI research input with provenance: clause matrix, shortlist, Tai Bach and Menh blocker evidence; not a decision or approval), runtime pins \`V3_DOMAIN_AUTHORITY_BASE=${pin.slice(0, 8)}\` and \`V3_DOMAIN_AUTHORITY_V2_BASE=${v2Pin === null ? 'null' : v2Pin.slice(0, 8)}\`${v2Pin === null ? ' (AUTHORITY_V2 lane off)' : ''}.`, '');
 const short = (s, n = 110) => { const t = String(s ?? ''); return t.length > n ? `${t.slice(0, n)}...` : t; };
 const evid = (ci) => {
   if (ci.rcSrc) return `${ci.rcSrc.blockers.map((b) => `${b.type}${b.j2Line ? ` J2:${b.j2Line}` : ''} ${short(b.verbatim, 60)}`).join('; ')}; ${ci.reason}`;
@@ -398,16 +441,21 @@ out.push(`| Cells with located source | ${M.located} / ${M.cells} | ${ledgerDir}
 out.push(`| Artifact RELEASED units | ${M.releasedUnits} / ${M.registeredCandidates} candidates | \`v3-release.v1.json\` |`);
 out.push(`| Artifact RELEASED cells | ${M.releasedCells} / ${M.cells} | distinct star x palace with at least one released unit |`);
 out.push(`| Artifact WITHHELD units | ${M.withheldUnits} | in ${M.withheldCells} cells (${M.withheldOnlyCells} with nothing released) |`);
-out.push(`| Runtime-authorized units | ${M.runtimeUnits} | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |`);
-out.push(`| Runtime-authorized cells | ${M.runtimeCells} | derived as above |`);
+out.push(`| Runtime-served units | ${M.runtimeUnits} / ${M.releasedUnits} released | DERIVED (released, and every servedUnder decision is active at the pins: v1 decisions at \`V3_DOMAIN_AUTHORITY_BASE\`, AUTHORITY_V2-cited decisions only while \`V3_DOMAIN_AUTHORITY_V2_BASE\` is set); not executed |`);
+out.push(`| Runtime-served cells | ${M.runtimeCells} / ${M.releasedCells} artifact-released cells | cells with at least one runtime-served unit (${M.partialCells.length} partial: ${M.partialCells.map((c) => `\`${c}\``).join(', ') || 'none'}) |`);
+out.push(`| Artifact-released, not runtime-served | ${M.releasedUnservedUnits.length} units; ${M.releasedUnservedCells.length} cells with nothing served | ${M.releasedUnservedUnits.map((u) => `\`${u.unitId}\` ${u.runtime}`).join('; ') || 'none'}${M.releasedUnservedCells.length ? `. Cells: ${M.releasedUnservedCells.map((c) => `\`${c}\``).join(', ')}` : ''} |`);
 out.push(`| Menh stars with a released reading | ${M.menhReleasedStars} / 14 | artifact |`);
-out.push(`| Menh stars runtime-authorized | ${M.menhRuntimeStars} / 14 | derived as above |`);
+out.push(`| Menh stars runtime-served | ${M.menhRuntimeStars} / 14 | derived as above |`);
 out.push(`| Cells with a recorded school/source dispute | ${M.disputedCells} | ledger snapshot |`, '');
-const dm = M.runtimeUnits !== 45 || M.runtimeCells !== 23 || M.menhRuntimeStars !== 11;
-out.push(dm
-  ? `> MISMATCH: derived runtime figures (${M.runtimeUnits} units / ${M.runtimeCells} cells / ${M.menhRuntimeStars} Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.`
-  : '> Derived runtime figures agree with the CURRENT_STATUS statement (45 units, 23 cells, 11 of 14 Menh stars). Every released unit is served; Thien Co 03a (`MDC-D8/1#D8-REG`) is active from the #430 base.');
-out.push('', '`runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pin; it also needs an evaluable real chart. It is not a deployment claim.', '');
+// Cross-check: the derived unserved set equals the engineering regression fixture of released-but-unserved records.
+const fixtureSrc = rd('backend/test/fixtures/v3CommittedRelease.mjs');
+const fixtureMatch = /export const V3_COMMITTED_UNSERVED = Object\.freeze\((\[[^\]]*\])\);/.exec(fixtureSrc);
+const fixtureUnserved = fixtureMatch ? JSON.parse(fixtureMatch[1]).sort() : null;
+const derivedUnserved = M.releasedUnservedUnits.map((u) => u.candidateId).sort();
+out.push(fixtureUnserved && JSON.stringify(fixtureUnserved) === JSON.stringify(derivedUnserved)
+  ? `> Derived runtime-served figures agree with \`backend/test/fixtures/v3CommittedRelease.mjs\` \`V3_COMMITTED_UNSERVED\` (${fixtureUnserved.length} released records not served).`
+  : `> MISMATCH: the derived unserved set (${derivedUnserved.length}) differs from \`V3_COMMITTED_UNSERVED\` (${fixtureUnserved ? fixtureUnserved.length : 'unparsed'}). Treat the runtime columns as UNKNOWN until reconciled.`);
+out.push('', '`runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pins; it also needs an evaluable real chart and a Git-capable trusted runtime. It is not a deployment claim. Artifact RELEASED and runtime-served are reported separately: a released unit whose servedUnder cites AUTHORITY_V2 records is not served while the v2 lane is off.', '');
 out.push('## Grid (artifact publication view)', '', 'R released and runtime-served (derived); r released, not runtime-served; R+W released plus a withheld sibling; W withheld only; c registered units in the snapshot, none in the artifact; SL source limited; . no unit and nothing registered.', '');
 out.push(`| Palace \\ Star | ${STARS.join(' | ')} |`, `|---|${STARS.map(() => ':-:').join('|')}|`);
 for (const p of PALACES) out.push(`| ${p} | ${STARS.map((s) => sym(rows.find((r) => r.palace === p && r.star === s))).join(' | ')} |`);
@@ -416,9 +464,9 @@ out.push('Evidence is the best clause (J2 line and text, or the unit or configur
 out.push('| Palace | Star | Class | Blocker / source evidence (J2 line + clause) | Owner | Next action | Gain now | Gain if unblocked | Also unlocks alone |', '|---|---|---|---|---|---|--:|--:|---|');
 for (const c of ciList) out.push(`| ${c.palace} | ${c.star} | ${CODE[c.cls]} | ${esc(c.cls === 'RELEASED' ? '-' : evid(c))} | ${esc(c.owner)} | ${esc(c.next)} | ${c.gainNow} | ${c.gainIfUnblocked} | ${c.cls === 'RELEASED' || GAIN_NOW.has(c.cls) ? '-' : c.sufficient.map((f) => DEC[f][0]).join(', ') || '-'} |`);
 out.push('', '## Artifact detail per cell (168)', '');
-out.push('| Palace | Star | Artifact units | Artifact status | Runtime-served | Source | Registered (snapshot) | Blockers / notes | Next action |', '|---|---|---|---|---|---|---|---|---|');
+out.push('| Palace | Star | Artifact units | Artifact status | Runtime-served | Runtime-served units | Source | Registered (snapshot) | Blockers / notes | Next action |', '|---|---|---|---|---|--:|---|---|---|---|');
 for (const r of rows) {
-  out.push(`| ${r.palace} | ${r.star} | ${ids([...r.rel, ...r.wh])} | ${r.art} | ${r.runtime} | ${r.source}${r.disputed === 'DISPUTED' ? ' (disputed)' : ''} | ${r.registered ? esc(`${r.registered} (${r.ledgerState}; ${r.dispTxt})`) : '0'} | ${r.notes.length ? esc(r.notes.join('; ')) : '-'} | ${esc(r.next)} |`);
+  out.push(`| ${r.palace} | ${r.star} | ${ids([...r.rel, ...r.wh])} | ${r.art} | ${r.runtime} | ${r.runtimeServed} | ${r.source}${r.disputed === 'DISPUTED' ? ' (disputed)' : ''} | ${r.registered ? esc(`${r.registered} (${r.ledgerState}; ${r.dispTxt})`) : '0'} | ${r.notes.length ? esc(r.notes.join('; ')) : '-'} | ${esc(r.next)} |`);
 }
 // Remaining-cell evidence: the committed research packet docs/knowledge/research/chinhtinh-remaining-cells (per-cell J2 re-read).
 // Only cells the artifact does not show released are listed; a packet row for a now-released cell is counted as superseded.
@@ -445,7 +493,9 @@ out.push(`- The registered-units column is the ${ledgerDir} snapshot and can lag
 out.push('- Decisions not adopted (D-1/D-6 brightness, D-3 Tu Hoa, D-5 S3, CO-1, EX-1, source variants) are not listed per cell because the artifacts do not name them per unit; dispositions such as READY_PENDING_DECISION mark where a decision gates a unit.');
 out.push(`- ${decoded ? 'All candidate ids decoded to a known star and palace.' : 'WARNING: some candidate ids did not decode to a known star/palace.'}`, '');
 const text = out.join('\n');
+const fixtureAgrees = !!fixtureUnserved && JSON.stringify(fixtureUnserved) === JSON.stringify(derivedUnserved);
 if (process.argv.includes('--check')) {
+  if (!fixtureAgrees) { console.error(`derived unserved set differs from backend/test/fixtures/v3CommittedRelease.mjs V3_COMMITTED_UNSERVED (${derivedUnserved.join(', ')})`); process.exit(1); }
   if (rd(OUT) !== text) { console.error(`${OUT} is stale; run node scripts/planning/build-chinhtinh-coverage.mjs`); process.exit(1); }
   console.log('coverage matrix up to date');
 } else {
