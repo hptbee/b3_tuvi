@@ -196,6 +196,6 @@ Real engine-cast charts serve each unit only when its exact predicate holds (mat
 
 ## Checkpoint 2026-11-13 — Tướng Quân released from its Toàn Thư record (OD-SUP-TQ-01)
 
-The release pipeline now supports one code-declared secondary general record per star (`supporting-stars-v1.<starId>.<scope>`). The only one is `tuong_quan.toan_thu`, bound solely to the 全書 element-list entry: Qing 欠合 and Ming 欠和, shown without precedence. Two independent registered `claude-opus-editorial` reviewers approved digest `efd80952fd53` (model identity self-reported; no API request id). The Tân Biên §3.67 primary record is unchanged and stays WITHHELD.
+The release pipeline now supports one code-declared secondary general record per star (`supporting-stars-v1.<starId>.<scope>`). The only one is `tuong_quan.toan_thu`, bound solely to the 全書 element-list entry: Qing 欠合 and Ming 欠和, shown without precedence. Two independent registered `claude-opus-editorial` reviewers approved digest `cc66ec53bd76` (model identity self-reported; no API request id). The Tân Biên §3.67 primary record is unchanged and stays WITHHELD.
 
-General supporting records: 52 canonical stars, **45 RELEASED**, 7 WITHHELD, 27 unregistered. The campaign inventory clock (`EVALUATION_AS_OF`) moved to `2026-11-13T08:45:00Z`. Source authentication and rights stay UNRESOLVED.
+General supporting records: 52 canonical stars, **45 RELEASED**, 7 WITHHELD, 27 unregistered. The campaign inventory clock (`EVALUATION_AS_OF`) moved to `2026-11-13T15:15:00Z`. Source authentication and rights stay UNRESOLVED.

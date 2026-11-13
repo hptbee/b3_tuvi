@@ -4,11 +4,11 @@
   "libraryId": "supporting-stars-v1",
   "contentVersion": "supporting-stars-v1",
   "derivedFrom": {
-    "packetSha256": "c49b1c81f6569eedcf59dc20438a588830ca25a44840a923e105898d04f826c6",
-    "aiLedgerSha256": "a4e3b862e0488e3c8532ce2379d7979d8712dfb8e8c4ca7e4c27ad0a3ec6c2a1",
+    "packetSha256": "1b2b4a6af7d21cb84e4b9c4897265c98e6e4585dc5ebcd22c1cdbc7fef137a97",
+    "aiLedgerSha256": "85d63c61a700cd432053c89dd42de484ad1270859aee217151af5344211fbced",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "aceceb519f86502dd5f83c9e08d814653c9694a6bd04cc59f51a3c231d2f6987",
+    "reportsSha256": "4ab54ea2f85331e7573472a0fdf8dec4de58c1841f5a3446852841eb15c897c9",
     "revisionsSha256": "6ca05b1ea4d88a82b3d5380c25b2ecddd9d973279a6748bfd527ec948578fa5c"
   },
   "stars": [
@@ -3580,14 +3580,14 @@
     {
       "starId": "tuong_quan",
       "publication": "released",
-      "contentDigest": "efd80952fd5338979e7e401cc66914aedc7b0059c9215e7e9db3da851d209fc0",
+      "contentDigest": "cc66ec53bd76ef4e65292141e77796b0f338b794b2ee2b60bef0d656ee93e196",
       "publicContent": {
         "sections": [
           {
             "key": "overview",
             "titleVi": "Tổng quan",
             "paragraphs": [
-              "Trong danh sách ngũ hành các sao của Tử Vi Đẩu Số Toàn Thư, Tướng Quân được ghi thuộc Mộc, chủ uy mãnh, kèm một điều còn thiếu ở cuối câu; hai dòng bản ghi chữ cuối cùng khác nhau. Phần này chỉ trình bày riêng mục ấy. Đây là lời truyền thống của sách, không phải kết luận về tính cách của người xem lá số."
+              "Trong danh sách ngũ hành các sao của Tử Vi Đẩu Số Toàn Thư, Tướng Quân được ghi thuộc Mộc, chủ uy mãnh, kèm một điều còn thiếu nêu ở cuối câu; hai dòng bản ghi khác nhau ở chữ cuối cùng. Phần này chỉ trình bày riêng mục ấy. Đây là lời truyền thống của sách, không phải kết luận về tính cách của người xem lá số."
             ]
           },
           {
@@ -3615,7 +3615,7 @@
             "key": "disputes",
             "titleVi": "Khác biệt nguồn",
             "paragraphs": [
-              "Hai bản in khác nhau ở chữ cuối: bản chép thuộc dòng in thời Thanh ghi thiếu hợp; bản in thời Minh lưu tại Văn khố Quốc gia Nhật Bản, theo hai lần đọc ảnh do AI thực hiện độc lập, ghi thiếu hòa. Phần này nêu cả hai cách đọc và không chọn bên nào."
+              "Hai dòng bản khác nhau ở chữ cuối: bản chép thuộc dòng in thời Thanh ghi thiếu hợp; bản in thời Minh lưu tại Văn khố Quốc gia Nhật Bản, theo hai lần đọc ảnh do AI thực hiện độc lập, ghi thiếu hòa. Phần này nêu cả hai cách đọc và không chọn bên nào."
             ]
           },
           {
@@ -3652,7 +3652,7 @@
             },
             {
               "key": "lacking_harmony",
-              "labelVi": "Thiếu hợp hoặc thiếu hòa, tùy bản in",
+              "labelVi": "Thiếu hợp hoặc thiếu hòa, tùy dòng bản",
               "polarity": "unfavourable",
               "conditional": false,
               "disputed": true

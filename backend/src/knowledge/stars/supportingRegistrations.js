@@ -292,7 +292,7 @@ export const SUPPORTING_LUU_HA = Object.freeze({
 // secondary record `supporting-stars-v1.tuong_quan.toan_thu`; the Tân Biên §3.67 primary record is not revised.
 export const SUPPORTING_TOAN_THU_TUONG_QUAN = Object.freeze({
   "path": "docs/engineering/release-preparation/supporting-toan-thu-tuong-quan/registration.json",
-  "sha256": "5eda824bea7665be0afe8c497ccd3d70749b93e1def8f28af6fec69cc02d10be",
+  "sha256": "9ef44637ab1458052355cdf406f993689f54a4adb4a6df38b632182d8dfeb5bd",
   "ids": [
     "tuong_quan"
   ],

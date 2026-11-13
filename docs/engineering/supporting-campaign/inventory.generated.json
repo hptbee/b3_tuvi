@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-campaign-inventory/1",
-  "evaluationAsOf": "2026-11-13T08:45:00.000Z",
+  "evaluationAsOf": "2026-11-13T15:15:00.000Z",
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
@@ -1371,8 +1371,8 @@
           {
             "recordId": "supporting-stars-v1.tuong_quan.toan_thu",
             "sourceRevision": "72fefe191936626da09c3a4b5930858628d73043f889c4cf753f4b0d57ba77ea",
-            "contentDigest": "efd80952fd5338979e7e401cc66914aedc7b0059c9215e7e9db3da851d209fc0",
-            "editorialVersion": "supporting-toan-thu-tuong-quan.2",
+            "contentDigest": "cc66ec53bd76ef4e65292141e77796b0f338b794b2ee2b60bef0d656ee93e196",
+            "editorialVersion": "supporting-toan-thu-tuong-quan.3",
             "publication": "RELEASED",
             "releaseReasons": [],
             "sourceAuthentication": "unverified",
@@ -20250,7 +20250,7 @@
     }
   ],
   "pins": {
-    "effectiveSupportingPacketSha256": "c49b1c81f6569eedcf59dc20438a588830ca25a44840a923e105898d04f826c6",
+    "effectiveSupportingPacketSha256": "1b2b4a6af7d21cb84e4b9c4897265c98e6e4585dc5ebcd22c1cdbc7fef137a97",
     "effectiveV3PacketSha256": "46810049792a4d6b2544d4c31928922530c381f9ba978665ceec681256125777",
     "files": [
       {
@@ -20307,11 +20307,11 @@
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
-        "sha256": "45ba7d05e3f46223ff7441fc54eea828cda43657f8ddd65ab5bd53ad093bfd79"
+        "sha256": "be2683548cffa2eb2cc4c8a0b17870955da494f56e64b3960e808b0e5b6bebf7"
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",
-        "sha256": "1809c235bcc58f05fc966823896aa2bb00c8d48fe8b88f4d8cc74812dde02aeb"
+        "sha256": "a47db9a19d7edde473b2ee7038791263d186932ef77252f059cc12c6518445bd"
       },
       {
         "file": "backend/src/knowledge/stars/supportingStarContent.js",
