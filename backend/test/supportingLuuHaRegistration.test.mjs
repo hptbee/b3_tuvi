@@ -1,4 +1,5 @@
 // SOURCE_COMPARATIVE: exact working-edition spans; ENGINE_CAST witness reused from the existing independent profile suite.
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ import {composeSupportingPacket} from '../src/knowledge/stars/supportingAddition
 import {revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
 import {sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
-import {SUPPORTING_LUU_HA as d,SUPPORTING_TOAN_THU_TUONG_QUAN} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_LUU_HA as d,SUPPORTING_TOAN_THU_TUONG_QUAN,SUPPORTING_KHOI_VIET_JOINT} from '../src/knowledge/stars/supportingRegistrations.js';
 import {buildSupportingPublicContent,supportingReleaseContentProblems} from '../src/knowledge/stars/supportingStarContent.js';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {createApp} from '../src/app.js';
@@ -20,7 +21,9 @@ const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),record=
 const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu';
 const isPrimary=r=>r.recordId===`supporting-stars-v1.${r.starId}`;
 function assertOnlySecondaryLast(items){assert.deepEqual(items.filter(r=>!isPrimary(r)).map(r=>[r.recordId,r.starId]),[[SECONDARY_ID,'tuong_quan']]);assert.equal(items.at(-1).recordId,SECONDARY_ID);}
-const withoutSecondary=p=>{const x=structuredClone(p);x.records=x.records.filter(isPrimary);for(const id of Object.keys(SUPPORTING_TOAN_THU_TUONG_QUAN.sources))delete x.sourceFiles[id];return x;};
+// The packet as it was right after the Lưu Hà append: later additions (Thiên Khôi / Thiên Việt, OD-SUP-KV-01) and the
+// Tướng Quân secondary record (OD-SUP-TQ-01) removed in memory, with their sources.
+const withoutSecondary=p=>{const x=structuredClone(p);x.records=x.records.filter(r=>isPrimary(r)&&!SUPPORTING_KHOI_VIET_JOINT.ids.includes(r.starId));for(const id of [...Object.keys(SUPPORTING_TOAN_THU_TUONG_QUAN.sources),...Object.keys(SUPPORTING_KHOI_VIET_JOINT.sources)])delete x.sourceFiles[id];return x;};
 const BASE='c52fb6cddd13001a6154a490a71c4c6a2421f6ce',historical=p=>JSON.parse(execFileSync('git',['show',`${BASE}:${p}`],{cwd:root,encoding:'utf8'}));
 // ---- lifecycle helpers (derived from committed files; no literal release counts or post-review digests)
 // Registration was pinned before any genuine review: it is checked against the historical base and a freshly synced,
@@ -53,16 +56,17 @@ function assertIdentityAdvancedByRevisions(priorEntry,entry){
 }
 const before=()=>{const p=withoutSecondary(packet);p.records=p.records.filter(r=>r.starId!=='luu_ha');for(const id of Object.keys(d.sources))delete p.sourceFiles[id];return p;};
 test('append only Luu Ha, preserving every previous artifact row and ledger decision/status byte-equivalently',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.filter(isPrimary).length,52);assertOnlySecondaryLast(packet.records);assert.equal(record.recordId,'supporting-stars-v1.luu_ha');
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.filter(isPrimary).length,CANONICAL_SUPPORTING_STAR_IDS.length);assertOnlySecondaryLast(packet.records);assert.equal(record.recordId,'supporting-stars-v1.luu_ha');
  const prior=historical('backend/src/knowledge/stars/supporting-star-release.v1.json'),actual=current.artifact;
  assert.deepEqual(actual,JSON.parse(read('backend/src/knowledge/stars/supporting-star-release.v1.json')));
- assert.deepEqual(actual.stars.map(s=>s.starId),[...prior.stars.map(s=>s.starId),'luu_ha']);
+ // Later canonical additions (e.g. Thiên Khôi / Thiên Việt, OD-SUP-KV-01) append after Lưu Hà.
+ const LH=prior.stars.length;assert.deepEqual(actual.stars.map(s=>s.starId).slice(0,LH+1),[...prior.stars.map(s=>s.starId),'luu_ha']);assert.deepEqual(actual.stars.map(s=>s.starId),CANONICAL_SUPPORTING_STAR_IDS);
  // Rows released before the addition are immutable; rows then withheld (and Luu Ha itself) follow the evaluator.
  prior.stars.forEach((row,i)=>{if(row.publication==='released')assert.deepEqual(actual.stars[i],row,row.starId);else assertRowFollowsEvaluator(actual.stars[i]);});
- assertRowFollowsEvaluator(actual.stars.at(-1));
- assert.deepEqual(deriveSupportingStarRelease(preReviewInputs).artifact.stars.at(-1),{starId:'luu_ha',publication:'withheld'});
+ assertRowFollowsEvaluator(actual.stars[LH]);
+ assert.deepEqual(deriveSupportingStarRelease(preReviewInputs).artifact.stars.find(s=>s.starId==='luu_ha'),{starId:'luu_ha',publication:'withheld'});
  const ledger=JSON.parse(inputs.aiLedger),old=historical('docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json');
- assert.deepEqual(ledger.entries.filter(isPrimary).map(e=>e.starId),[...old.entries.map(e=>e.starId),'luu_ha']);assertOnlySecondaryLast(ledger.entries);
+ assert.deepEqual(ledger.entries.filter(isPrimary).map(e=>e.starId).slice(0,old.entries.length+1),[...old.entries.map(e=>e.starId),'luu_ha']);assertOnlySecondaryLast(ledger.entries);
  // Historical decisions, source/rights status and record ids are immutable; identities advance only through committed
  // revisions (e.g. the REVISIONS-7 wording successor), and any later decision is an appended committed report.
  for(const priorEntry of old.entries){
@@ -74,8 +78,8 @@ test('append only Luu Ha, preserving every previous artifact row and ledger deci
   const {aiVerification:a,contentDigest:b,sourceRevision:c,editorialVersion:v,...rest}=entry,{aiVerification:a0,contentDigest:b0,sourceRevision:c0,editorialVersion:v0,...rest0}=priorEntry;assert.deepEqual(rest,rest0,entry.starId);
  }
  // Luu Ha was appended with no decision (pre-review); its current decisions are committed reports only.
- const preLast=JSON.parse(preReviewInputs.aiLedger).entries.filter(isPrimary).at(-1);assert.equal(preLast.starId,'luu_ha');assert.deepEqual(preLast.aiVerification,[]);assert.deepEqual(preLast.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(preLast.rights,{status:'UNRESOLVED'});
- const last=ledger.entries.filter(isPrimary).at(-1);assert.equal(last.starId,'luu_ha');assert.deepEqual(identityOf(last),identityOf(record));assertDecisionsBackedByReports(last);assert.deepEqual(last.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(last.rights,{status:'UNRESOLVED'});
+ const preLast=JSON.parse(preReviewInputs.aiLedger).entries.find(e=>e.recordId==='supporting-stars-v1.luu_ha');assert.equal(preLast.starId,'luu_ha');assert.deepEqual(preLast.aiVerification,[]);assert.deepEqual(preLast.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(preLast.rights,{status:'UNRESOLVED'});
+ const last=ledger.entries.find(e=>e.recordId==='supporting-stars-v1.luu_ha');assert.equal(last.starId,'luu_ha');assert.deepEqual(identityOf(last),identityOf(record));assertDecisionsBackedByReports(last);assert.deepEqual(last.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(last.rights,{status:'UNRESOLVED'});
  assert.deepEqual({...last,aiVerification:[]},preLast);
  assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(withoutSecondary(packet),null,2)+'\n');
 });

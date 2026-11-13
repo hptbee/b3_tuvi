@@ -53,5 +53,5 @@ test('uncertain or invalid solar input never certifies a source/meaning; leap co
  assert.equal(castLocalChart({year:1967,month:7,day:20,hour:0,gender:1}).calendar.certainty,'BOUNDARY_UNCERTAIN');
  assert.throws(()=>castLocalChart({year:2023,month:2,day:30,hour:0,gender:1}),/INVALID_BIRTH_INPUT/);
  for(const day of [14,15,16]){const a=chart(0,1,day,12,12,1,true),b=chart(0,1,day,12,12);for(const n of ['Thiên Không','Địa Không','Thiên Khôi','Thiên Việt','Thiên Quý'])assert.deepEqual(at(a,n),at(b,n));}
- for(const id of ['thien_quy','thien_vu','thien_nguyet','am_sat','thien_khoi','thien_viet'])assert.equal(defaultSupportingStarRelease.entry(id),null,'placement/legacy catalog never expands the published knowledge library');
+ for(const id of ['thien_quy','thien_vu','thien_nguyet','am_sat','hong_loan','thien_khoc'])assert.equal(defaultSupportingStarRelease.entry(id),null,'placement/legacy catalog never expands the published knowledge library');
 });
