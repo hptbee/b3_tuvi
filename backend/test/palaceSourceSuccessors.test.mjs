@@ -123,7 +123,10 @@ test('the registry is append-only and a new successor of a released unit is refu
  assert.equal(releasedBaseProblem({families:[]},pins,new Set()),null);
  assert.equal(releasedBaseProblem({families:[]},pins,new Set([TOKEN])),'PALACE_SUCCESSOR_OF_RELEASED_UNIT');
  assert.equal(releasedBaseProblem(pins,pins,new Set([TOKEN])),null,'an already-registered family is not re-judged once its own successor is released');
- assert.equal(releasedBaseProblem({families:[]},pins),null,'the committed artifact does not release P2:thien_dong:phu_the:1');
+ // The committed artifact now releases P2:thien_dong:phu_the:1 (its REVISIONS-19 successor text was approved): registering it afresh is refused,
+ // while the already-committed registry is not re-judged.
+ assert.equal(releasedBaseProblem({families:[]},pins),'PALACE_SUCCESSOR_OF_RELEASED_UNIT','a fresh successor of the now-released unit is refused');
+ assert.equal(releasedBaseProblem(pins,pins),null,'the committed registry is not re-judged');
 });
 
 test('governance: a successor of a released or once-approved record is refused by the build (ledger gate)',()=>{
@@ -164,7 +167,7 @@ test('append-only: the committed successor registry extends the registry at the 
  assert.equal(appendOnlyProblem(at===null?null:JSON.parse(at),pins),null,`registry at ${base} must be a prefix of the committed one`);
 });
 
-test('release: the successor record replaces the frozen base record in place, WITHHELD, citing AUTHORITY_V2',()=>{
+test('release: the successor record replaces the frozen base record in place and, once its own digest is approved, is released citing AUTHORITY_V2',()=>{
  const inputs=readV3Inputs(V3_LIBRARY,root);assert.equal(inputs.revisionProblem,null);
  const r=JSON.parse(inputs.packet).records.find(x=>x.starId===TOKEN);
  // The registered successor digest was rejected and then revised in text only (REVISIONS-19): the effective record chains to it.
@@ -172,7 +175,9 @@ test('release: the successor record replaces the frozen base record in place, WI
  assert.equal(r.editorialDefinition.revision.baseDigest,NEXT_RECORD);
  assert.deepEqual([...inputs.supersededByRecord.get(TOKEN)],[NEXT_RECORD],'only the successor digest is superseded, never the base');
  const ledger=JSON.parse(lf('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json')).entries.find(e=>e.starId===TOKEN);
- assert.deepEqual(ledger.aiVerification.map(d=>[d.decision,d.reviewedDigest]),[['rejected',BASE_RECORD],['rejected',NEXT_RECORD]]);
+ // Base rejected, successor rejected, then the REVISIONS-19 text of the successor approved: no decision ever approves the base.
+ assert.deepEqual(ledger.aiVerification.map(d=>[d.decision,d.reviewedDigest]),[['rejected',BASE_RECORD],['rejected',NEXT_RECORD],['approved',r.contentDigest]]);
+ assert.ok(!ledger.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===BASE_RECORD));
  assert.equal(palaceSourceSuccessorProblem({value:new Map([[TOKEN,ledger]])},V3_PALACE_SOURCE_SUCCESSORS,new Map([[TOKEN,new Set([NEXT_RECORD,r.contentDigest])]])),null);
  assert.deepEqual(r.definition.lineage.unit.supersedes,{unitDigest:BASE_UNIT},'the record names the superseded original');
  assert.deepEqual(r.editorialDefinition.servedUnder,{decisions:['MDC-P2SETS/1#P2-SISHA'],adoptionRecordSha256s:['557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67']});

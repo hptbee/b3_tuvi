@@ -4673,6 +4673,25 @@
             "unsupported_assertions": "FAIL",
             "provenance_and_rights_constraints": "FAIL"
           }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T02:39:38Z",
+          "reviewedDigest": "4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE-4005f715361b.json",
+          "reportSha256": "0432661fb0949acda340df01259c6da82a7e0c2afd6e130b469fd93f6689aa33",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
         }
       ],
       "sourceAuthentication": {
