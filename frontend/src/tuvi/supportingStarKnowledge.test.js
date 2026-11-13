@@ -75,7 +75,7 @@ describe('supporting star identity', () => {
   });
   it.each([
     null, 'loc_ton', {}, { starId: 'thien_khong', name: 'Địa Không' }, { starId: 'ta_phu', name: 'Tả Phụ' },
-    { starId: 'thien_khoi', name: 'Thiên Khôi' }, { starId: 'hoa_loc', name: 'Hóa Lộc' },
+    { starId: 'hong_loan', name: 'Hồng Loan' }, { starId: 'hoa_loc', name: 'Hóa Lộc' },
     // Alias or confusable names in chart data are not identity.
     { starId: 'dia_khong', name: 'Thiên Không' }, { starId: 'hoa_tinh', name: 'Hóa Tinh' },
     { starId: 'hoa_tinh', name: 'Linh Tinh' }, { starId: 'van_xuong', name: 'Văn Khúc' }, { starId: 'LOC_TON', name: 'Lộc Tồn' },
@@ -121,7 +121,7 @@ describe('supporting envelope normalization', () => {
   });
   it('returns unsupported without inspecting the body for ids outside the cohort, including main ids', () => {
     expect(normalizeSupportingStarKnowledge(released(), 'tu_vi')).toEqual({ status: 'unsupported' });
-    expect(normalizeSupportingStarKnowledge(released(), 'thien_khoi')).toEqual({ status: 'unsupported' });
+    expect(normalizeSupportingStarKnowledge(released(), 'hong_loan')).toEqual({ status: 'unsupported' });
   });
   it('keeps main and supporting adapters from accepting each other’s envelope', () => {
     expect(normalizeStarKnowledge(released(), 'kinh_duong')).toEqual({ status: 'unsupported' });
@@ -213,7 +213,7 @@ describe('supporting transport', () => {
   it('treats unknown, deferred and unconfigured supporting ids as unsupported without a request', async () => {
     const fetcher = vi.fn();
     const api = client(fetcher);
-    for (const id of ['thien_khoi', 'thien_viet', 'annual_thien_khong', 'Loc_Ton', '__proto__', '']) expect(await api.load(id)).toEqual({ status: 'unsupported' });
+    for (const id of ['hong_loan', 'thien_khoc', 'annual_thien_khong', 'Loc_Ton', '__proto__', '']) expect(await api.load(id)).toEqual({ status: 'unsupported' });
     expect(await createStarKnowledgeClient({ fetcher, endpointForStar: () => '/fixture-main' }).load('loc_ton')).toEqual({ status: 'unsupported' });
     expect(fetcher).not.toHaveBeenCalled();
   });
