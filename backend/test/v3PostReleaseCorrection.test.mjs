@@ -17,7 +17,9 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const committedRevs=readV3Inputs(V3_LIBRARY,root).revisions;
 const firstQa=Math.min(...Object.entries(committedRevs).filter(([,t])=>t.includes('"post_release_correction"')).map(([p])=>revisionFileNumber(p.split('/').pop())));
 const preQa=Object.fromEntries(Object.entries(committedRevs).filter(([p])=>revisionFileNumber(p.split('/').pop())<firstQa));
-const preQaInputs=readV3Inputs(V3_LIBRARY,root,{revisions:preQa});
+// Same-ID source successors are skipped for this pre-revision read (as in v3Publication, #572): their ledger gate binds approvals to the
+// successor's text-revision chain, which does not exist without the later revision files (the gate is covered by palaceSourceSuccessors).
+const preQaInputs=readV3Inputs(V3_LIBRARY,root,{revisions:preQa,sourceSuccessors:[]});
 assert.equal(preQaInputs.revisionProblem,null,'the pre-QA revision files are numbered without a gap');
 const base=JSON.parse(preQaInputs.packet);
 const lf=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
@@ -66,7 +68,7 @@ test('the path cannot be used without a recorded, matching QA finding',()=>{
 });
 
 test('a listed finding withholds its digest (fail closed) and nothing else',()=>{
- const pre=readV3Inputs(V3_LIBRARY,root,{revisions:preQa});
+ const pre=readV3Inputs(V3_LIBRARY,root,{revisions:preQa,sourceSuccessors:[]}); // pre-revision read without source successors (see above)
  // The ledger as it stood before the corrected digests were reviewed: drop decisions bound to a corrected digest.
  const synced=syncAiLedger(V3_LIBRARY,pre.packet,pre.aiLedger),found=new Map(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.starId,e.reviewedDigest]));
  for(const entry of synced.entries)if(found.has(entry.starId)){const i=entry.aiVerification.findLastIndex(d=>d.reviewedDigest===found.get(entry.starId));entry.aiVerification=entry.aiVerification.slice(0,i+1);}
