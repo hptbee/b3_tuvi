@@ -6,7 +6,7 @@
 //    capability, and never with no capability or with the v2 lane off.
 //  - The four presence-only READY units serve exactly on their APPLIES witnesses whatever the capability.
 // This proves nothing about the committed artifact: there eleven batch-E digests are RELEASED on recorded AI reviews (the eight
-// decision-gated ones unserved while the v2 lane is off) and the five r2 successors are WITHHELD (AI_NO_DECISION).
+// decision-gated ones unserved while the v2 lane is off) and the five rejected digests are WITHHELD (AI_REJECTED).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -48,11 +48,7 @@ test('batch E: every unit serves exactly on its APPLIES engine-cast witnesses; d
     const on = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => sim.combined});
     const off = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => null});
     const v1Lane = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => sim.v1Only});
-    // Witnesses: the batch-E packet, with the five same-ID source successors (r2) replacing their superseded base units' witnesses.
-    const load = p => JSON.parse(fs.readFileSync(`${root}docs/knowledge/research/${p}/witness-inputs.json`, 'utf8')).cases;
-    const r2 = load('v3-p2-batch-e-units-r2'), replaced = new Set(r2.map(c => c.unitId));
-    assert.deepEqual([...replaced].sort(), ['P2:liem_trinh:huynh_de:3', 'P2:thien_dong:no_boc:2', 'P2:thien_dong:no_boc:3', 'P2:vu_khuc:dien_trach:3', 'P2:vu_khuc:no_boc:1']);
-    const w = {cases: [...load('v3-p2-batch-e-units').filter(c => !replaced.has(c.unitId)), ...r2]};
+    const w = JSON.parse(fs.readFileSync(`${root}docs/knowledge/research/v3-p2-batch-e-units/witness-inputs.json`, 'utf8'));
     const served = new Set();
     let positives = 0, negatives = 0;
     for (const c of w.cases) {
@@ -78,12 +74,12 @@ test('batch E: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 4);
 });
 
-test('batch E: the committed artifact releases exactly the approved batch-E digests; the r2 successors are withheld with no decision', () => {
+test('batch E: the committed artifact releases exactly the approved batch-E digests; the five rejected digests are withheld', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     for (const id of BATCH_E_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
         if (V3_COMMITTED_RELEASED.includes(tokenOf(id))) { assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); }
-        else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_NO_DECISION'], id); }
+        else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); }
     }
     assert.equal(BATCH_E_UNIT_IDS.filter(id => V3_COMMITTED_RELEASED.includes(tokenOf(id))).length, 11);
 });

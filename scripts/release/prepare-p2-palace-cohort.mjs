@@ -65,11 +65,6 @@ const COHORTS=Object.freeze({
  'no-boc-e-cohort':{ids:NO_BOC_E_UNIT_IDS,lines:[716,717,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735]},
  'dien-trach-e-cohort':{ids:DIEN_TRACH_E_UNIT_IDS,lines:[769,770,773,775,780,781,782,783,784,785,786,787]},
  'huynh-de-e-cohort':{ids:HUYNH_DE_E_UNIT_IDS,lines:[559,560,562,566,568,569,570,571,572,573,574]},
- 'no-boc-e-r2-vk1-cohort':{ids:['P2:vu_khuc:no_boc:1'],lines:[716,717,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735]},
- 'no-boc-e-r2-td2-cohort':{ids:['P2:thien_dong:no_boc:2'],lines:[716,717,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735]},
- 'no-boc-e-r2-td3-cohort':{ids:['P2:thien_dong:no_boc:3'],lines:[716,717,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735]},
- 'dien-trach-e-r2-vk3-cohort':{ids:['P2:vu_khuc:dien_trach:3'],lines:[769,770,773,775,780,781,782,783,784,785,786,787]},
- 'huynh-de-e-r2-lt3-cohort':{ids:['P2:liem_trinh:huynh_de:3'],lines:[559,560,562,566,568,569,570,571,572,573,574]},
 });
 const config=id=>{if(!Object.hasOwn(COHORTS,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...COHORTS[id],dir:'docs/engineering/release-preparation/'+id};};
 const rawRead=(root,p)=>{
