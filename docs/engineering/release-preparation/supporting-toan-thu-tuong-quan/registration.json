@@ -1,0 +1,267 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "tuong_quan"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "TT-TQ-QING": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 104,
+      "endLine": 104,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "locator": "紫微斗數全書 卷二 in the iztro pinned transcription (derived-juan2.txt line 104), element list of the stars; Qing family. The W1 Ming print places the same list in 卷之三",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "TT-TQ-MING-1": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 156,
+      "endLine": 156,
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "lfSha256": "a56ade2a2b1ae31c2f14212b65a5fdc85e167df485f3164a429039791289352c",
+      "family": "MING_NAJ_AI_TRANSCRIPTION",
+      "witnessKind": "single_pass_ai_visual_transcription",
+      "editionId": "Ming-NAJ-子060-0001-冊1",
+      "locator": "retained first AI read, crop K line 156; 冊1 (item 4468520) frame 0084 right half, column 5",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "TT-TQ-MING-2": {
+      "path": "docs/engineering/release-preparation/supporting-toan-thu-tuong-quan/evidence/w1-f0084-second-read.txt",
+      "startLine": 1,
+      "endLine": 1,
+      "fileLfSha256": "44d6409f0823f2c7330088f1469783eaecb9deb4e5f510baf687aa2ea740032b",
+      "lfSha256": "25aeb7186f2ed36e18fd1a4a661b24750b40f3c10a41701b44b24f300f86538d",
+      "family": "MING_NAJ_AI_TRANSCRIPTION",
+      "witnessKind": "independent_second_ai_image_read",
+      "editionId": "Ming-NAJ-子060-0001-冊1",
+      "locator": "second independent AI read (2026-11-13) of 冊1 (item 4468520) frame 0084, IIIF region 4430,1650,240,580 (image sha256 21b93c7d47aaa2f9dcaa131e55b6fd9319d90b460268765e328c2f993f8a700b); reading clear: the last character has 禾 and 口 and no 亼 roof. The frame is not yet an entry of witness-image-manifest.json.",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "TT-TQ-PLACEMENT": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+      "startLine": 1,
+      "endLine": 12,
+      "fileLfSha256": "cfaffa2a7dbd8244526f57af6460ae225d5429a56279922406fe25e8121206bf",
+      "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a",
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-toan-thu-tuong-quan.tuong_quan",
+      "starId": "tuong_quan",
+      "nameVi": "Tướng Quân",
+      "nameHan": "將軍",
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "The 將軍 of the 全書 element list is the fifth star of the 博士 (Lộc Tồn) ring, the same ring and ordinal as the B3 natal placement; no temporal alias. Scope: OD-SUP-TQ-01, the 全書 element-list entry only.",
+        "evidence": [
+          {
+            "source": "TT-TQ-QING",
+            "startLine": 104,
+            "endLine": 104,
+            "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+          },
+          {
+            "source": "TT-TQ-MING-1",
+            "startLine": 156,
+            "endLine": 156,
+            "lfSha256": "a56ade2a2b1ae31c2f14212b65a5fdc85e167df485f3164a429039791289352c"
+          },
+          {
+            "source": "TT-TQ-MING-2",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "25aeb7186f2ed36e18fd1a4a661b24750b40f3c10a41701b44b24f300f86538d"
+          },
+          {
+            "source": "TT-TQ-PLACEMENT",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Mộc"
+          ],
+          "evidence": [
+            {
+              "source": "TT-TQ-QING",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            },
+            {
+              "source": "TT-TQ-MING-2",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "25aeb7186f2ed36e18fd1a4a661b24750b40f3c10a41701b44b24f300f86538d"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "martial_force",
+          "labelVi": "Uy mãnh theo mục ngũ hành của Toàn Thư",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TT-TQ-QING",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            },
+            {
+              "source": "TT-TQ-MING-2",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "25aeb7186f2ed36e18fd1a4a661b24750b40f3c10a41701b44b24f300f86538d"
+            }
+          ]
+        },
+        {
+          "key": "lacking_harmony",
+          "labelVi": "Thiếu hợp hoặc thiếu hòa, tùy dòng bản",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TT-TQ-QING",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            },
+            {
+              "source": "TT-TQ-MING-1",
+              "startLine": 156,
+              "endLine": 156,
+              "lfSha256": "a56ade2a2b1ae31c2f14212b65a5fdc85e167df485f3164a429039791289352c"
+            },
+            {
+              "source": "TT-TQ-MING-2",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "25aeb7186f2ed36e18fd1a4a661b24750b40f3c10a41701b44b24f300f86538d"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "qian_he_edition_variant",
+          "affects": [
+            "theme:lacking_harmony"
+          ],
+          "editorialKind": "source_reading_uncertainty",
+          "note": "Qing family 欠合 (TT-TQ-QING) vs Ming NAJ print 欠和 (two independent AI image reads, TT-TQ-MING-1 and TT-TQ-MING-2). Both shown; no precedence adopted (OD-SUP-TQ-01).",
+          "evidence": [
+            {
+              "source": "TT-TQ-QING",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            },
+            {
+              "source": "TT-TQ-MING-1",
+              "startLine": 156,
+              "endLine": 156,
+              "lfSha256": "a56ade2a2b1ae31c2f14212b65a5fdc85e167df485f3164a429039791289352c"
+            },
+            {
+              "source": "TT-TQ-MING-2",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "25aeb7186f2ed36e18fd1a4a661b24750b40f3c10a41701b44b24f300f86538d"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "TAN_BIEN_SECTION_3_67_READINGS_NOT_COVERED"
+        },
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "MING_READING_FROM_AI_IMAGE_READS_ONLY",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "EXISTING_SOURCE_DERIVED_VERIFICATION_REUSED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "sourceEvidence": {
+        "kind": "PINNED_CLASSICAL_LINE_AND_AI_IMAGE_READS",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-TQ-01.decision.md",
+        "scope": "ONE_CLASSICAL_ENTRY_ONLY",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "fullOriginalReviewRequired": false
+      },
+      "editorial": {
+        "overviewVi": "Trong danh sách ngũ hành các sao của Tử Vi Đẩu Số Toàn Thư, Tướng Quân được ghi thuộc Mộc, chủ uy mãnh, kèm một điều còn thiếu nêu ở cuối câu; hai dòng bản ghi khác nhau ở chữ cuối cùng. Phần này chỉ trình bày riêng mục ấy. Đây là lời truyền thống của sách, không phải kết luận về tính cách của người xem lá số.",
+        "favourableVi": "Mục này không nêu nghĩa cát riêng. Uy mãnh được ghi là điều sao chủ về, nhưng sách không nói đó là tốt hay xấu, nên ở đây không xếp vào cát hay hung.",
+        "unfavourableVi": "Hai chữ cuối của mục nêu một sự thiếu đi kèm uy mãnh. Bản chép thuộc dòng in thời Thanh ghi là thiếu hợp, có thể hiểu là kém hòa hợp; bản in thời Minh ghi là thiếu hòa, có thể hiểu là kém ôn hòa hoặc kém hòa thuận. Cả hai cách đọc đều là nét bất lợi; sách không nói rõ thiếu trong việc gì.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Hai dòng bản khác nhau ở chữ cuối: bản chép thuộc dòng in thời Thanh ghi thiếu hợp; bản in thời Minh lưu tại Văn khố Quốc gia Nhật Bản, theo hai lần đọc ảnh do AI thực hiện độc lập, ghi thiếu hòa. Phần này nêu cả hai cách đọc và không chọn bên nào.",
+        "limitationsVi": [
+          "Đây chỉ là một mục cổ điển trong Toàn Thư. Các lời luận trong mục riêng của Tân Biên về Tướng Quân, gồm nét can đảm và kiêu căng, trường hợp gặp Tuần, Triệt và câu riêng cho đàn bà có sao tại Mệnh, không được trình bày ở đây.",
+          "Phần này là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-toan-thu-tuong-quan.3"
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 4,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "TT-TQ-PLACEMENT",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -38,26 +38,30 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
     const records = packet.records.map(record => {
         // A record that needs the complete original context is never reviewable; if its registered base content is also not
         // releasable (for example it still carries Han glosses), no review bundle can be built, and it is simply source-blocked.
+        // A declared secondary record (OD-SUP-TQ-01) is audited under its own record key `<starId>.<scope>`.
+        const key = LIBRARIES.supportingStarsV1.evaluator.recordKeyOf(record);
         let bundle;
-        try { bundle = buildBundle('supporting', record.starId, {root}); } catch (error) {
+        try { bundle = buildBundle('supporting', key, {root}); } catch (error) {
             if (record.sourceEvidence?.fullOriginalReviewRequired !== true || !/not intact/.test(error.message)) throw error;
             bundle = {citations: [], reviewInputReadiness: 'BLOCKED_FULL_ORIGINAL_CONTEXT', blockedByRecordIntegrity: true};
         }
-        const entry = ledger.entries.find(e => e.starId === record.starId);
+        const entry = ledger.entries.find(e => e.recordId === record.recordId);
         for (const key of ['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion']) if (entry?.[key] !== record[key]) throw Error(`LEDGER_IDENTITY:${record.starId}:${key}`);
         if (getStarById(record.starId)?.displayName !== record.nameVi) throw Error(`CATALOG_IDENTITY:${record.starId}`);
-        const result = evaluation.records.find(r => r.starId === record.starId);
-        const publication = committed.stars.find(s => s.starId === record.starId)?.publication;
+        const result = evaluation.records.find(r => (r.recordKey ?? r.starId) === key);
+        const item = committed.stars.find(s => s.starId === record.starId);
+        // Per record: a star is served from at most one record, so a record is released only when the artifact carries its digest.
+        const publication = item?.publication === 'released' && item.contentDigest !== record.contentDigest ? 'withheld' : item?.publication;
         const decisions = entry.aiVerification.filter(d => d.reviewedDigest === record.contentDigest);
         const rejectionValidated = decisions.at(-1)?.decision === 'rejected' && decisionProblem(decisions.at(-1), {
             libraryId: packet.libraryId, starId: record.starId, contentDigest: record.contentDigest,
             profiles: registries.profiles, reports: inputs.reports, now: Date.now(), requireApproval: false
         }) === null;
-        const revisionBases = new Set(Object.values(inputs.revisions ?? {}).flatMap(text => (JSON.parse(text).revisions ?? []).filter(r => r.starId === record.starId).map(r => r.base.contentDigest)));
+        const revisionBases = new Set(Object.values(inputs.revisions ?? {}).flatMap(text => (JSON.parse(text).revisions ?? []).filter(r => r.starId === record.starId && r.base?.recordId === record.recordId).map(r => r.base.contentDigest)));
         const latestOlder = entry.aiVerification.at(-1);
         const supersededByRevision = decisions.length === 0 && latestOlder !== undefined && latestOlder.reviewedDigest !== record.contentDigest && revisionBases.has(latestOlder.reviewedDigest);
         const classification = classifyReadiness({result, citations: bundle.citations, decisions, publication, rejectionValidated, supersededByRevision, fullSourceContextAvailable: bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT'});
-        if (writeBundles && bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT') writeBundle(root, 'supporting', record.starId, bundle);
+        if (writeBundles && bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT') writeBundle(root, 'supporting', key, bundle);
         return {
             starId: record.starId, recordId: record.recordId, sourceRevision: record.sourceRevision,
             editorialVersion: record.editorialVersion, contentDigest: record.contentDigest,
@@ -67,8 +71,8 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
                 fidelity: 'REQUIRES_INDEPENDENT_EDITORIAL_VERDICT', authentication: entry.sourceAuthentication.status, rights: entry.rights.status},
             regression: result.checks.regression ? 'PASS' : 'FAIL', review: decisions.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED',
             currentDecisions: decisions, release: publication, blockers: [...result.reasons, ...(bundle.reviewInputReadiness ? [bundle.reviewInputReadiness] : [])],
-            handoff: {path: `.b3/ai-review/supporting/${record.starId}.json`, canonicalJsonSha256: sha256Hex(canonicalJson(bundle)),
-                command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${record.starId}`}, pr: null
+            handoff: {path: `.b3/ai-review/supporting/${key}.json`, canonicalJsonSha256: sha256Hex(canonicalJson(bundle)),
+                command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${key}`}, pr: null
         };
     });
     const ready = records.filter(r => r.classification === 'REVIEW_READY');

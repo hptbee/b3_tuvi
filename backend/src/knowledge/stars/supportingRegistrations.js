@@ -288,4 +288,22 @@ export const SUPPORTING_LUU_HA = Object.freeze({
   },
   "requiredMeaning": "BOUNDED_SOURCE_READY"
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources),SUPPORTING_VAN_TINH.path,...Object.values(SUPPORTING_VAN_TINH.sources),SUPPORTING_COHORT_A_PATH,...Object.values(SUPPORTING_COHORT_A_SOURCES),SUPPORTING_D_COMPLETION.path,...Object.values(SUPPORTING_D_COMPLETION.sources),SUPPORTING_INDIVIDUAL_SUCCESSORS.path,...Object.values(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),SUPPORTING_SOURCE_CLOSURE_1.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_1.sources),SUPPORTING_SOURCE_CLOSURE_2.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_2.sources),SUPPORTING_LUU_HA.path,...Object.values(SUPPORTING_LUU_HA.sources)])]);
+// OD-SUP-TQ-01: a separate general record of Tướng Quân bound solely to the 全書 element-list entry. It is the star's
+// secondary record `supporting-stars-v1.tuong_quan.toan_thu`; the Tân Biên §3.67 primary record is not revised.
+export const SUPPORTING_TOAN_THU_TUONG_QUAN = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-toan-thu-tuong-quan/registration.json",
+  "sha256": "9ef44637ab1458052355cdf406f993689f54a4adb4a6df38b632182d8dfeb5bd",
+  "ids": [
+    "tuong_quan"
+  ],
+  "recordPrefix": "proposal.supporting-toan-thu-tuong-quan.",
+  "recordScope": "toan_thu",
+  "sources": {
+    "TT-TQ-QING": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "TT-TQ-MING-1": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+    "TT-TQ-MING-2": "docs/engineering/release-preparation/supporting-toan-thu-tuong-quan/evidence/w1-f0084-second-read.txt",
+    "TT-TQ-PLACEMENT": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt"
+  },
+  "requiredMeaning": "BOUNDED_SOURCE_READY"
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources),SUPPORTING_VAN_TINH.path,...Object.values(SUPPORTING_VAN_TINH.sources),SUPPORTING_COHORT_A_PATH,...Object.values(SUPPORTING_COHORT_A_SOURCES),SUPPORTING_D_COMPLETION.path,...Object.values(SUPPORTING_D_COMPLETION.sources),SUPPORTING_INDIVIDUAL_SUCCESSORS.path,...Object.values(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),SUPPORTING_SOURCE_CLOSURE_1.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_1.sources),SUPPORTING_SOURCE_CLOSURE_2.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_2.sources),SUPPORTING_LUU_HA.path,...Object.values(SUPPORTING_LUU_HA.sources),SUPPORTING_TOAN_THU_TUONG_QUAN.path,...Object.values(SUPPORTING_TOAN_THU_TUONG_QUAN.sources)])]);

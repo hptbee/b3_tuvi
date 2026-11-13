@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease,servedResultOf} from '../scripts/buildStarRelease.mjs';
 import {SUPPORTING_FIVE_CORE} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
@@ -16,6 +16,11 @@ import {contentDigestOf} from '../src/knowledge/stars/supportingStarContent.js';
 import {aiReportPath,reportSha256Of} from '../src/knowledge/stars/aiReleasePolicy.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
+// OD-SUP-TQ-01: one declared secondary record (Tướng Quân, Toàn Thư) is appended last; every other record is a star's primary record.
+const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu';
+const isPrimary=r=>r.recordId===`supporting-stars-v1.${r.starId}`;
+const primaryOf=p=>p.records.filter(isPrimary);
+function assertOnlySecondaryLast(p){const others=p.records.filter(r=>!isPrimary(r));assert.deepEqual(others.map(r=>[r.recordId,r.starId]),[[SECONDARY_ID,'tuong_quan']]);assert.equal(p.records.at(-1).recordId,SECONDARY_ID);}
 // packet = the EFFECTIVE packet (committed per-record revisions applied); base = the composed packet before any revision.
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),base=JSON.parse(composeSupportingPacket(inputs.rawPacket,read)),ids=['thien_hinh','thien_dieu','thien_hy'];
 const proposal=JSON.parse(read(SUPPORTING_FIVE_CORE.path));
@@ -24,8 +29,9 @@ const NO_DECISION={reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:
 const CLAIM_KEYS=['nameVi','nameHan','aliases','classification','attributes','themes','conditions','limitationsVi','excludedScopes','gaps','sourceCorrections'];
 const revisionChain=id=>Object.values(inputs.revisions).flatMap(t=>JSON.parse(t).revisions).filter(r=>r.starId===id);
 // An effective record differs from its base only through its committed, report-motivated revision chain (wording only).
-function assertOnlyCommittedRevisions(id){
- const b=base.records.find(r=>r.starId===id),e=packet.records.find(r=>r.starId===id),chain=revisionChain(id);
+// Keyed by record (the star's primary record by default); revisions target primary records only.
+function assertOnlyCommittedRevisions(id,b=base.records.find(r=>r.starId===id&&isPrimary(r))){
+ const e=packet.records.find(r=>r.recordId===b.recordId),chain=isPrimary(b)?revisionChain(id):[];
  if(!chain.length)return assert.deepEqual(e,b,id);
  let current={recordId:b.recordId,contentDigest:b.contentDigest,sourceRevision:b.sourceRevision,editorialVersion:b.editorialVersion};
  for(const rev of chain){
@@ -44,11 +50,11 @@ function historicalBundle(id){
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('three bounded original cores preserve all23 preceding records byte-equivalently and exclude limited Dao/Hong',()=>{
- assert.equal(inputs.revisionProblem,null);assert.deepEqual(packet.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(base.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(primaryOf(packet).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(packet);assert.deepEqual(primaryOf(base).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(base);
  assert.equal(sha256Hex(canonicalJson(base.records.slice(0,23))),'29b6cf6d4ab2c966b9b9f857f1bf60898109b859ff6db4714ec970f8f702d403');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_FIVE_CORE)).records,base.records.slice(0,26));
- for(const r of base.records)assertOnlyCommittedRevisions(r.starId);
- assert.deepEqual(packet.records.map(r=>r.starId),base.records.map(r=>r.starId));
+ for(const r of base.records)assertOnlyCommittedRevisions(r.starId,r);
+ assert.deepEqual(packet.records.map(r=>r.recordId),base.records.map(r=>r.recordId));
  assert.deepEqual(proposal.records.map(r=>r.starId),ids);
  for(const id of ['hong_loan'])assert.ok(!packet.records.some(r=>r.starId===id));
  const originals=prepareSupportingFive().prepared;
@@ -101,9 +107,10 @@ test('canonical evaluator and current-digest bundles verify integrity but grant 
   if(result.eligible)assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===r.contentDigest),id);
  }
  const artifact=derived.artifact;assert.deepEqual(artifact.stars.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
- for(const s of artifact.stars){const result=derived.evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
-  assert.equal(s.publication,result.eligible?'released':'withheld',s.starId);
-  if(result.eligible){assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}else assert.equal(Object.hasOwn(s,'publicContent'),false,s.starId);}
+ // A star is served from its only eligible record (primary or declared secondary).
+ for(const s of artifact.stars){const result=servedResultOf(derived.evaluation.records,s.starId),r=result&&packet.records.find(x=>x.recordId===`supporting-stars-v1.${result.recordKey}`);
+  assert.equal(s.publication,result?'released':'withheld',s.starId);
+  if(result){assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}else assert.equal(Object.hasOwn(s,'publicContent'),false,s.starId);}
 });
 test('real canonical HTTP only serves withheld metadata despite query toggles; private paths and aliases stay unavailable',async t=>{
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const host=`http://127.0.0.1:${server.address().port}`;

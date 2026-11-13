@@ -30,7 +30,7 @@ const PLACEMENT = 'docs/engineering/supporting-campaign/placement/coverage.gener
 const HEADINGS = 'docs/engineering/supporting-campaign/palace-source-index/census.generated.json';
 const ARTIFACT = 'backend/src/knowledge/stars/supporting-star-release.v1.json';
 // Timestamp of the verified integration baseline; explicit and deterministic, not a floating approval clock.
-export const EVALUATION_AS_OF = '2026-11-11T12:00:00.000Z';
+export const EVALUATION_AS_OF = '2026-11-13T15:15:00.000Z';
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const unique = (rows, key, label) => {
   assert.equal(new Set(rows.map(row => row[key])).size, rows.length, `Duplicate ${label}`);
@@ -184,9 +184,16 @@ export function buildSupportingCampaign(input) {
   const stars = unique(catalog, 'starId', 'catalog identity');
   assert.equal(palaceIds.length, 12); assert.equal(new Set(palaceIds).size, 12);
   assert.equal(new Set(canonicalIds).size, canonicalIds.length, 'Duplicate canonical identity');
-  const canonical = new Set(canonicalIds), sourceRecords = unique(records, 'starId', 'canonical source record');
+  // A star's primary record is `supporting-stars-v1.<starId>`; a declared secondary record (OD-SUP-TQ-01) is
+  // `supporting-stars-v1.<starId>.<scope>` and is reported beside it, never in its place.
+  const isPrimary = record => record.recordId === `supporting-stars-v1.${record.starId}`;
+  const canonical = new Set(canonicalIds), sourceRecords = unique(records.filter(isPrimary), 'starId', 'canonical source record');
+  const secondaryRecords = records.filter(record => !isPrimary(record));
   const items = unique(artifact.stars, 'starId', 'artifact identity');
-  const assessed = unique(evaluation.records, 'starId', 'evaluation identity');
+  const keyOf = result => result.recordKey ?? result.starId;
+  const assessed = unique(evaluation.records.filter(result => keyOf(result) === result.starId), 'starId', 'evaluation identity');
+  const assessedSecondary = new Map(evaluation.records.filter(result => keyOf(result) !== result.starId).map(result => [`supporting-stars-v1.${keyOf(result)}`, result]));
+  assert.deepEqual([...assessedSecondary.keys()].sort(), secondaryRecords.map(record => record.recordId).sort(), 'Secondary record identity mismatch');
   for (const set of [new Set(sourceRecords.keys()), new Set(items.keys()), new Set(assessed.keys())]) assert.deepEqual([...set].sort(), [...canonical].sort(), 'Canonical identity mismatch');
   assert.ok(canonicalIds.every(id => stars.has(id)), 'Canonical identity outside supporting catalog');
   assert.deepEqual(evaluation.fileReasons, [], 'Invalid source/review inputs');
@@ -197,15 +204,22 @@ export function buildSupportingCampaign(input) {
   assert.equal(runtime.artifactValid, true);
   const rows = catalog.map(({starId, displayName}) => {
     const record = sourceRecords.get(starId), item = items.get(starId), result = assessed.get(starId), previous = prior.get(starId);
+    const secondary = secondaryRecords.filter(other => other.starId === starId).map(other => ({record: other, result: assessedSecondary.get(other.recordId)}));
     if (record) {
       assert.equal(record.contentDigest, contentDigestOf(record.publicContent), `Current content digest mismatch: ${starId}`);
-      assert.equal(item.publication, result.eligible ? 'released' : 'withheld', `Release evaluation mismatch: ${starId}`);
-      if (result.eligible) assert.equal(item.contentDigest, record.contentDigest, `Artifact digest mismatch: ${starId}`);
+      const eligible = [{record, result}, ...secondary].filter(pair => pair.result.eligible);
+      assert.equal(item.publication, eligible.length === 1 ? 'released' : 'withheld', `Release evaluation mismatch: ${starId}`);
+      if (eligible.length === 1) assert.equal(item.contentDigest, eligible[0].record.contentDigest, `Artifact digest mismatch: ${starId}`);
       assert.equal(runtime.entry(starId)?.publication.state, item.publication, `Runtime projection mismatch: ${starId}`);
-    }
+    } else assert.equal(secondary.length, 0, `Secondary record without a primary record: ${starId}`);
+    const recordState = (pair) => pair.result.eligible && item.publication === 'released' && item.contentDigest === pair.record.contentDigest ? 'RELEASED' : 'WITHHELD';
     return {starId, displayName, identity: record ? {nameHan: record.nameHan ?? null, aliases: record.aliases ?? [], status: record.identity?.status ?? null} : {nameHan: null, aliases: [], status: 'CATALOG_IDENTITY_ONLY_IN_THIS_REPORT'},
       general: record ? {canonical: true, recordId: record.recordId, sourceRevision: record.sourceRevision, contentDigest: record.contentDigest,
-        editorialVersion: record.editorialVersion, publication: item.publication.toUpperCase(), runtimeProjection: runtime.entry(starId).publication.state.toUpperCase(),
+        editorialVersion: record.editorialVersion, publication: item.publication.toUpperCase(),
+        ...(secondary.length ? {primaryRecordPublication: recordState({record, result}), secondaryRecords: secondary.map(pair => ({recordId: pair.record.recordId,
+          sourceRevision: pair.record.sourceRevision, contentDigest: pair.record.contentDigest, editorialVersion: pair.record.editorialVersion, publication: recordState(pair),
+          releaseReasons: pair.result.reasons, sourceAuthentication: pair.result.provenance?.sourceAuthentication ?? 'unverified', rights: pair.result.rightsStatus}))} : {}),
+        runtimeProjection: runtime.entry(starId).publication.state.toUpperCase(),
         releaseReasons: result.reasons, sourceAuthentication: result.provenance?.sourceAuthentication ?? 'unverified',
         rights: result.rightsStatus, realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'} : {canonical: false, publication: 'NOT_REGISTERED', runtimeProjection: 'NOT_REGISTERED',
         blockers: ['NOT_REGISTERED', 'INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED'], realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'},

@@ -74,11 +74,17 @@ export function recordReview(library, reportFile, { root = REPO_ROOT, now = Date
     if (drift.length) throw new Error(`AI ledger refused: ${drift.join('; ')}`);
     const evaluation = library.evaluator.evaluate({ ...inputs, now });
     if (evaluation.fileReasons.length) throw new Error(`Release files refused: ${evaluation.fileReasons.join(', ')}`);
-    const result = evaluation.records.find((r) => r.starId === report.starId);
+    // A star may have a declared secondary record (OD-SUP-TQ-01): the report binds its record by the reviewed digest.
+    const ofStar = evaluation.records.filter((r) => r.starId === report.starId);
+    const byDigest = ofStar.filter((r) => r.contentDigest === report.reviewedDigest);
+    if (ofStar.length > 1 && byDigest.length > 1) throw new Error('Report refused: reviewedDigest matches more than one record of this star');
+    const result = ofStar.length === 1 ? ofStar[0] : byDigest[0];
+    if (!result) throw new Error('Report refused: reviewedDigest is the current digest of no record of this star');
     if (!result.checks.integrity || !result.contentDigest) throw new Error(`Record refused: ${result.reasons.join(', ')}`);
     const registries = library.evaluator.readRegistries({ ...inputs, now });
     const ledger = parseStrictJson(inputs.aiLedger);
-    const entry = ledger.entries.find((e) => e.starId === report.starId);
+    const entry = ledger.entries.find((e) => e.recordId === `${library.libraryId}.${result.recordKey ?? result.starId}`);
+    if (!entry) throw new Error('AI ledger refused: no entry for this record');
     let decision = decisionFromReport(report, text, { libraryId: library.libraryId });
     // OD-PP-1: a digest that already holds a decision accepts a second report only as a commissioned post-publication
     // rejection listed in RECORDED_POST_PUBLICATION_REVIEWS, stored at its own -pp path. Re-recording the report already

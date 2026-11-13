@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {HELD_IDS,heldHandoff} from './prepare-supporting-held-handoff.mjs';
-import {readSupportingInputs,deriveSupportingStarRelease} from '../../backend/scripts/buildStarRelease.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease,servedResultOf} from '../../backend/scripts/buildStarRelease.mjs';
 import {revisionFileNumber} from '../../backend/src/knowledge/stars/recordRevisions.js';
 import {sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
@@ -22,8 +22,10 @@ test('held handoff binds exact current canonical ledger identities without publi
  assert.deepEqual(ledger,read('docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json'));
  assert.deepEqual(result.records.map(r=>r.starId),HELD_IDS);
  for(const row of result.records){
-  const entry=ledger.entries.find(r=>r.starId===row.starId),record=packet.records.find(r=>r.starId===row.starId);
-  const ev=derived.evaluation.records.find(r=>r.starId===row.starId),item=artifact.stars.find(r=>r.starId===row.starId);
+  // Held rows are primary records (`supporting-stars-v1.<starId>`); a star may also have a secondary record (OD-SUP-TQ-01).
+  const entry=ledger.entries.find(r=>r.recordId===row.recordId),record=packet.records.find(r=>r.recordId===row.recordId);
+  const ev=derived.evaluation.records.find(r=>(r.recordKey??r.starId)===row.starId),item=artifact.stars.find(r=>r.starId===row.starId);
+  assert.equal(row.recordId,'supporting-stars-v1.'+row.starId);
   assert.deepEqual(identityOf(entry),identityOf(record),row.starId);
   // Identity at handoff, then any later identity only through a contiguous committed revision chain from it.
   const own=revisions.filter(r=>r.starId===row.starId),k=own.findIndex(r=>JSON.stringify(r.base)===JSON.stringify(identityOf(row)));
@@ -44,8 +46,11 @@ test('held handoff binds exact current canonical ledger identities without publi
    const rep=JSON.parse(text);assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[row.starId,d.reviewedDigest,d.decision]);}
   assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
   // Publication only by the evaluator: release requires an approval of the exact current digest.
-  assert.equal(item.publication,ev.eligible?'released':'withheld',row.starId);
-  if(ev.eligible){assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===record.contentDigest),row.starId);assert.equal(item.contentDigest,record.contentDigest);}
+  // The star is served from its only eligible record; this primary record is served only when it is that record.
+  const served=servedResultOf(derived.evaluation.records,row.starId);
+  assert.equal(item.publication,served?'released':'withheld',row.starId);
+  if(ev.eligible&&served===ev){assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===record.contentDigest),row.starId);assert.equal(item.contentDigest,record.contentDigest);}
+  else if(served){assert.notEqual(item.contentDigest,record.contentDigest,row.starId);assert.equal(item.contentDigest,served.contentDigest,row.starId);}
   else assert.deepEqual(item,{starId:row.starId,publication:'withheld'});
   // The handoff itself never carries review input or publishes anything.
   assert.equal(row.publication,'withheld');assert.equal(row.source.authentication,'UNRESOLVED');assert.equal(row.source.rights,'UNRESOLVED');

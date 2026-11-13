@@ -168,12 +168,21 @@ export function reportsSha256(reports = {}) {
     return sha256Hex(entries.map(([p, value]) => `${p}\n${sha256Hex(typeof value === 'string' ? lf(value) : '')}\n`).join(''));
 }
 
+/**
+ * The evaluation result a star is served from: its only eligible record (primary or declared secondary), else null.
+ * Two eligible records of one star are withheld, because no precedence between them is adopted (OD-SUP-TQ-01).
+ */
+export function servedResultOf(results, starId) {
+    const eligible = results.filter((result) => result.starId === starId && result.eligible);
+    return eligible.length === 1 ? eligible[0] : null;
+}
+
 /** Pure derivation for one library: { artifact, evaluation }. Content and provenance are copied only for released records. */
 export function deriveRelease(library, texts, { now = Date.now() } = {}) {
     const inputs = { packet: texts.packet ?? null, aiLedger: texts.aiLedger ?? null, aiReviewers: texts.aiReviewers ?? null, reviewers: texts.reviewers ?? null, reports: texts.reports ?? {} };
     const evaluation = library.evaluator.evaluate({ ...inputs, now });
     const records = new Map();
-    if (!evaluation.fileReasons.length) for (const record of JSON.parse(inputs.packet).records) records.set(record.starId, record);
+    if (!evaluation.fileReasons.length) for (const record of JSON.parse(inputs.packet).records) records.set(library.evaluator.recordKeyOf(record), record);
     const hash = (value) => (value === null || value === undefined ? null : sha256Hex(value));
     const artifact = {
         schema: STAR_RELEASE_SCHEMA,
@@ -185,9 +194,14 @@ export function deriveRelease(library, texts, { now = Date.now() } = {}) {
             reviewersSha256: hash(inputs.reviewers), reportsSha256: reportsSha256(inputs.reports), revisionsSha256: reportsSha256(texts.revisions ?? {})
         },
         // The rights status is internal (OD-REL-03): never copied here.
-        stars: evaluation.records.map((result) => (result.eligible
-            ? { starId: result.starId, publication: 'released', contentDigest: result.contentDigest, publicContent: records.get(result.starId).publicContent, provenance: publicProvenance(result.provenance.sourceAuthentication) }
-            : { starId: result.starId, publication: 'withheld' }))
+        // One item per star. A star is released when exactly one of its records (its primary record and any declared
+        // secondary record, OD-SUP-TQ-01) is eligible; with two eligible records no precedence is adopted, so it is withheld.
+        stars: library.starIds.map((starId) => {
+            const result = servedResultOf(evaluation.records, starId);
+            return result
+                ? { starId, publication: 'released', contentDigest: result.contentDigest, publicContent: records.get(result.recordKey ?? starId).publicContent, provenance: publicProvenance(result.provenance.sourceAuthentication) }
+                : { starId, publication: 'withheld' };
+        })
     };
     return { artifact, evaluation };
 }
@@ -220,7 +234,7 @@ export function futureTimestamps(texts, now = Date.now()) {
 
 // ---------------------------------------------------------------- AI ledgers (policy V2)
 
-const verificationOf = (ledger) => Object.fromEntries((ledger?.entries ?? []).map((e) => [e.starId, { aiVerification: e.aiVerification, sourceAuthentication: e.sourceAuthentication, rights: e.rights }]));
+const verificationOf = (ledger) => Object.fromEntries((ledger?.entries ?? []).map((e) => [e.recordId, { aiVerification: e.aiVerification, sourceAuthentication: e.sourceAuthentication, rights: e.rights }]));
 
 /**
  * One library's AI ledger with identity fields aligned to the packet. Refuses (throws) unless the current AI ledger
@@ -235,17 +249,21 @@ export function syncAiLedger(library, packetText, aiLedgerText) {
         if (checked.reason) throw new Error(checked.starId ? `duplicate AI ledger entry for ${checked.starId}` : `AI ledger fails validation (${checked.reason})`);
         current = parseStrictJson(aiLedgerText);
     }
-    const existing = new Map((current?.entries ?? []).map((entry) => [entry.starId, entry]));
+    const { evaluator } = library;
+    const keyOfEntry = (entry) => (typeof entry?.recordId === 'string' && entry.recordId.startsWith(`${library.libraryId}.`) ? entry.recordId.slice(library.libraryId.length + 1) : entry?.starId);
+    const existing = new Map((current?.entries ?? []).map((entry) => [keyOfEntry(entry), entry]));
     const synced = {
         schema: AI_RELEASE_LEDGER_SCHEMA,
         libraryId: library.libraryId,
         policy: current?.policy ?? library.aiPolicy,
-        entries: library.starIds.map((starId) => {
-            const record = packet.records.find((item) => item.starId === starId);
-            if (!record) throw new Error(`packet has no record for ${starId}`);
-            const before = existing.get(starId);
+        // One entry per record key: each star's primary record, then any declared secondary record.
+        // A declared secondary record gets an entry only when the packet carries it.
+        entries: (evaluator.recordKeys ?? library.starIds).filter((key) => library.starIds.includes(key) || packet.records.some((item) => evaluator.recordKeyOf(item) === key)).map((key) => {
+            const record = packet.records.find((item) => evaluator.recordKeyOf(item) === key);
+            if (!record) throw new Error(`packet has no record for ${key}`);
+            const before = existing.get(key);
             return {
-                recordId: record.recordId, starId, contentDigest: record.contentDigest, sourceRevision: record.sourceRevision, editorialVersion: record.editorialVersion,
+                recordId: record.recordId, starId: record.starId, contentDigest: record.contentDigest, sourceRevision: record.sourceRevision, editorialVersion: record.editorialVersion,
                 aiVerification: before?.aiVerification ?? [],
                 sourceAuthentication: before?.sourceAuthentication ?? { ...UNRESOLVED_STATUS },
                 rights: before?.rights ?? { ...UNRESOLVED_STATUS }
@@ -255,7 +273,7 @@ export function syncAiLedger(library, packetText, aiLedgerText) {
     if (current && synced.entries.length < current.entries.length) throw new Error('sync would drop an AI ledger entry');
     const before = verificationOf(current);
     const after = verificationOf(synced);
-    for (const [starId, value] of Object.entries(before)) if (JSON.stringify(value) !== JSON.stringify(after[starId])) throw new Error(`sync would change the decisions or statuses of ${starId}`);
+    for (const [recordId, value] of Object.entries(before)) if (JSON.stringify(value) !== JSON.stringify(after[recordId])) throw new Error(`sync would change the decisions or statuses of ${recordId}`);
     return synced;
 }
 export const syncMainAiLedger = (packetText, aiLedgerText) => syncAiLedger(LIBRARIES.starLibraryV2, packetText, aiLedgerText);
@@ -343,10 +361,12 @@ export function symlinkedInputs(library, root = REPO_ROOT) {
  */
 export function releaseWarnings(library, texts, evaluation) {
     let entries = new Map();
-    try { entries = new Map(parseStrictJson(texts.aiLedger).entries.map((e) => [e.starId, e])); } catch { /* no release without a valid ledger */ }
-    return evaluation.records.filter((r) => r.eligible).map((r) => {
-        const d = entries.get(r.starId)?.aiVerification?.at(-1) ?? {};
-        return `WARNING ${library.libraryId}.${r.starId} is RELEASED (public) on the AI approval of profile ${d.profileId} (model ${d.model}), report ${d.reportPath}. `
+    try { entries = new Map(parseStrictJson(texts.aiLedger).entries.map((e) => [e.recordId, e])); } catch { /* no release without a valid ledger */ }
+    // A star with two eligible records is withheld (deriveRelease), so only a sole eligible record is warned about.
+    return evaluation.records.filter((r) => r.eligible && servedResultOf(evaluation.records, r.starId) === r).map((r) => {
+        const recordId = `${library.libraryId}.${r.recordKey ?? r.starId}`;
+        const d = entries.get(recordId)?.aiVerification?.at(-1) ?? {};
+        return `WARNING ${recordId} is RELEASED (public) on the AI approval of profile ${d.profileId} (model ${d.model}), report ${d.reportPath}. `
             + 'Merging publishes it: confirm the report, its provenanceEvidence and the owner branch ruleset (RELEASE_GOVERNANCE_V2.md section 7).';
     });
 }
@@ -396,7 +416,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         console.log(`[${library.libraryId}] ${RELEASE_POLICY}`);
         for (const record of evaluation.records) {
             const state = record.eligible ? `RELEASED  provenance=${record.provenance.sourceAuthentication}` : `WITHHELD  ${record.reasons.join(', ')}`;
-            console.log(`${record.starId.padEnd(12)} ${state}  (internal rights: ${record.rightsStatus})`);
+            console.log(`${(record.recordKey ?? record.starId).padEnd(12)} ${state}  (internal rights: ${record.rightsStatus})`);
         }
     }
     const future = [...new Set(builds.flatMap(({ texts }) => futureTimestamps(texts, now))), ...libraries.flatMap((library) => symlinkedInputs(library)),
@@ -417,7 +437,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             problems.push(...aiLedgerDrift(library, texts.packet, texts.aiLedger), ...legacyLedgerProblems(library, texts.ledger));
             const committedText = readText(REPO_ROOT, library.paths.artifact);
             if (committedText !== serialize(artifact)) problems.push(staleArtifactMessage(library, committedText, artifact));
-            summaries.push(`${library.paths.artifact} is up to date (${evaluation.eligibleStarIds.length} released, ${library.starIds.length - evaluation.eligibleStarIds.length} withheld; ${RELEASE_POLICY})`);
+            const released = artifact.stars.filter((item) => item.publication === 'released').length;
+            summaries.push(`${library.paths.artifact} is up to date (${released} released, ${library.starIds.length - released} withheld; ${RELEASE_POLICY})`);
         }
         if (problems.length) { for (const item of problems) console.error(`FAIL ${item}`); process.exit(1); }
         for (const line of summaries) console.log(line);

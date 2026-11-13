@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger} from '../scripts/buildStarRelease.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger,servedResultOf} from '../scripts/buildStarRelease.mjs';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {SUPPORTING_SOURCE_CLOSURE_2 as d} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
@@ -17,6 +17,11 @@ const dir='docs/engineering/release-preparation/supporting-source-closure-2/';
 const t=readSupportingInputs(root),p=JSON.parse(t.packet),baseline=JSON.parse(read(dir+'baseline.json'));
 const canonicalText=composeSupportingPacket(t.rawPacket,read),canonical=JSON.parse(canonicalText);
 const preReviewInputs={...t,packet:canonicalText,aiLedger:JSON.stringify(syncAiLedger(LIBRARIES.supportingStarsV1,canonicalText,null)),reports:{}};
+// OD-SUP-TQ-01: one declared secondary record (Tướng Quân, Toàn Thư) is appended last; every other record is a star's primary record.
+const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu';
+const isPrimary=r=>r.recordId===`supporting-stars-v1.${r.starId}`;
+const primaryOf=x=>x.records.filter(isPrimary);
+function assertOnlySecondaryLast(x){assert.deepEqual(x.records.filter(r=>!isPrimary(r)).map(r=>[r.recordId,r.starId]),[[SECONDARY_ID,'tuong_quan']]);assert.equal(x.records.at(-1).recordId,SECONDARY_ID);}
 // ---- lifecycle helpers (derived from committed files; no literal release counts or post-review digests)
 // The handoff was pinned on the pre-revision canonical records before any genuine review. It is reproduced byte-exactly
 // from those records and a freshly synced, decision-free ledger; the current lifecycle (committed revisions,
@@ -33,8 +38,9 @@ function intakeBundle(id){
 }
 // Current lifecycle of one record: wording changes only through a contiguous chain of committed, rejection-motivated
 // revisions; every decision is a committed report; publication follows the evaluator; source/rights stay unresolved.
-function assertCurrentLifecycle(id){
- const r=p.records.find(x=>x.starId===id),c=canonical.records.find(x=>x.starId===id),chain=revisionChain(id),e=JSON.parse(t.aiLedger).entries.find(x=>x.starId===id);
+// Keyed by record (the star's primary record by default); revisions target primary records only.
+function assertCurrentLifecycle(id,r=p.records.find(x=>x.starId===id&&isPrimary(x))){
+ const c=canonical.records.find(x=>x.recordId===r.recordId),chain=isPrimary(r)?revisionChain(id):[],e=JSON.parse(t.aiLedger).entries.find(x=>x.recordId===r.recordId);
  if(!chain.length)assert.deepEqual(r,c,id);
  else{
   assert.deepEqual(chain[0].base,identityOf(c),id);for(let i=1;i<chain.length;i++)assert.equal(chain[i].base.editorialVersion,chain[i-1].editorialVersion,id);
@@ -46,8 +52,10 @@ function assertCurrentLifecycle(id){
  for(const x of e.aiVerification){const text=t.reports[x.reportPath];assert.equal(typeof text,'string',x.reportPath);assert.equal(sha256Hex(text),x.reportSha256,x.reportPath);
   const rep=JSON.parse(text);assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[id,x.reviewedDigest,x.decision]);assert.equal(x.reportPath,aiReportPath(lib.libraryId,id,x.reviewedDigest));}
  assert.deepEqual(e.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(e.rights,{status:'UNRESOLVED'});
- const ev=current.evaluation.records.find(x=>x.starId===id),s=current.artifact.stars.find(x=>x.starId===id);
- if(ev.eligible){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);assert.ok(e.aiVerification.some(x=>x.decision==='approved'&&x.reviewedDigest===r.contentDigest),id);}
+ const ev=current.evaluation.records.find(x=>x.recordKey===lib.evaluator.recordKeyOf(r)),s=current.artifact.stars.find(x=>x.starId===id),served=servedResultOf(current.evaluation.records,id);
+ // A star is served from its only eligible record; an ineligible record is never served, though another record of the same star may be.
+ if(served&&!ev.eligible){assert.notEqual(served.recordKey,ev.recordKey,id);assert.equal(s.publication,'released');assert.equal(s.contentDigest,served.contentDigest);assert.notEqual(s.contentDigest,r.contentDigest);}
+ else if(ev.eligible){assert.equal(served,ev,id);assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);assert.ok(e.aiVerification.some(x=>x.decision==='approved'&&x.reviewedDigest===r.contentDigest),id);}
  else assert.deepEqual(s,{starId:id,publication:'withheld'});
  return ev;
 }
@@ -78,7 +86,7 @@ async function assertServed(base,id,query){
 }
 const before=()=>{const b=structuredClone(p);b.records=b.records.slice(0,49);for(const k of Object.keys(d.sources))delete b.sourceFiles[k];return b;};
 test('two source-scoped successors preserve all49 earlier full records, source definitions, decisions and releases',()=>{
- assert.equal(t.revisionProblem,null);assert.deepEqual(p.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
+ assert.equal(t.revisionProblem,null);assert.deepEqual(primaryOf(p).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(p);
  // Keep the historical checksum intact. Remove only the separately registered R7
  // successor in memory, prove the old49-record baseline, then replay that exact
  // rejection-motivated successor to account for the current wording identities.
@@ -127,7 +135,7 @@ test('two source-scoped successors preserve all49 earlier full records, source d
  assert.equal(sha256Hex(canonicalJson(a.stars.slice(0,49))),baseline.artifactEntriesSha256);assert.equal(a.stars.slice(0,49).filter(r=>r.publication==='released').length,baseline.released);
  assert.ok(a.stars.slice(49,51).every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
  // Current lifecycle: every record's wording, decisions and publication follow committed revisions, reports and the evaluator.
- for(const r of p.records)assertCurrentLifecycle(r.starId);
+ for(const r of p.records)assertCurrentLifecycle(r.starId,r);
  // The cohort registers the pre-revision records; their later wording comes only from committed revisions (above).
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,d)),{...p,records:[...p.records.slice(0,49),...canonical.records.slice(49,51)]});
 });

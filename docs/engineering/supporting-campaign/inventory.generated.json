@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-campaign-inventory/1",
-  "evaluationAsOf": "2026-11-11T12:00:00.000Z",
+  "evaluationAsOf": "2026-11-13T15:15:00.000Z",
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
@@ -10,10 +10,10 @@
   "totals": {
     "identities": 79,
     "canonical": 52,
-    "generalReleased": 44,
-    "generalWithheld": 8,
+    "generalReleased": 45,
+    "generalWithheld": 7,
     "unregistered": 27,
-    "generalRuntimeProjectedReleased": 44,
+    "generalRuntimeProjectedReleased": 45,
     "contextualPotentialCells": 948,
     "contextualSourceLocatedCells": 11,
     "contextualHeadingDiscovery": {
@@ -1365,8 +1365,21 @@
         "sourceRevision": "c2ff7b8c46cc3d570c99d5604e5b3d48ddec12d7c99d438229f76b0b096a1ca5",
         "contentDigest": "b382cd7ac2a630b57c7b1ec54d1c6c32ecfb2c05fbeb3bfd87856b9bbe4d1b08",
         "editorialVersion": "supporting-individual-successors.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
+        "publication": "RELEASED",
+        "primaryRecordPublication": "WITHHELD",
+        "secondaryRecords": [
+          {
+            "recordId": "supporting-stars-v1.tuong_quan.toan_thu",
+            "sourceRevision": "72fefe191936626da09c3a4b5930858628d73043f889c4cf753f4b0d57ba77ea",
+            "contentDigest": "cc66ec53bd76ef4e65292141e77796b0f338b794b2ee2b60bef0d656ee93e196",
+            "editorialVersion": "supporting-toan-thu-tuong-quan.3",
+            "publication": "RELEASED",
+            "releaseReasons": [],
+            "sourceAuthentication": "unverified",
+            "rights": "UNRESOLVED"
+          }
+        ],
+        "runtimeProjection": "RELEASED",
         "releaseReasons": [
           "RECORD_MALFORMED"
         ],
@@ -20237,7 +20250,7 @@
     }
   ],
   "pins": {
-    "effectiveSupportingPacketSha256": "63517fbda5a42373a5c928bf9b5fd142ffd29dfbaac77e75b1d64e898a7d9260",
+    "effectiveSupportingPacketSha256": "1b2b4a6af7d21cb84e4b9c4897265c98e6e4585dc5ebcd22c1cdbc7fef137a97",
     "effectiveV3PacketSha256": "46810049792a4d6b2544d4c31928922530c381f9ba978665ceec681256125777",
     "files": [
       {
@@ -20294,15 +20307,15 @@
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
-        "sha256": "9fbb0adf86b2fc25e3271aac3b643d6e3dad1d263409181c1d0c1fce78dd3e1d"
+        "sha256": "be2683548cffa2eb2cc4c8a0b17870955da494f56e64b3960e808b0e5b6bebf7"
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",
-        "sha256": "e00039338032a97a5877f19dcbc0c313066d1316fddb030c6051d1d43e01854a"
+        "sha256": "a47db9a19d7edde473b2ee7038791263d186932ef77252f059cc12c6518445bd"
       },
       {
         "file": "backend/src/knowledge/stars/supportingStarContent.js",
-        "sha256": "fba359ee1337e185e77848556e115c0a7b9aa299e8b02e3bd7a39680f1d987e2"
+        "sha256": "c920430586f6d70dd17708daaaea2b336bbb0074f931cb1fd635785affcc102e"
       },
       {
         "file": "backend/src/knowledge/stars/supportingStarRelease.js",
@@ -20431,6 +20444,10 @@
       {
         "file": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
         "sha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-toan-thu-tuong-quan/evidence/w1-f0084-second-read.txt",
+        "sha256": "44d6409f0823f2c7330088f1469783eaecb9deb4e5f510baf687aa2ea740032b"
       },
       {
         "file": "docs/engineering/release-preparation/supporting-tru-tho-1/evidence/thien_tho.txt",
