@@ -100,6 +100,27 @@ V3 text revisions (`b3.v3-editorial-revisions/1`, `backend/src/knowledge/v3Relea
 - **Trade-off (stated plainly).** This is the K1b shape of that document: the genuine earlier approval is cited only by sha256 and stays outside the append-only ledger. That weakens the review-shopping control (§7 "Known limits") for this one unit; the K1a shape would have kept it in the ledger as non-publishing history, but needs checker changes for a chained approval.
 - **Unchanged.** The corrected digest is withheld until its own independent review is recorded. One review per digest, the rubric, digest binding, regression validation and automatic publication (OD-REL-02) apply as before. The correction carries no review and grants nothing.
 
+#### V3 same-ID source successor (palace families, 2026-11-13)
+
+A V3 text revision never changes a unit's encoded definition or `servedUnder`. A **source successor** can: a new encoding of the same unit id replaces a frozen unit in place. It generalises the Quan Lộc r2 successor (`quanLocSuccessors.js`, unchanged in behaviour) through `sameIdSuccessors.js`.
+
+- **Encoding registry.** `palace-successor-pins.v1.json` (`palaceSuccessors.js`) is written only by `backend/scripts/registerPalaceSuccessors.mjs`.
+  - It is append-only: an existing entry is never rewritten or removed.
+  - Each entry pins the successor packet, the frozen base family, the base packet's bytes and the base unit digest. The frozen packet, its generator and `palace-registry-pins.v1.json` stay byte-identical; editing them refuses the successor.
+  - One successor per unit id.
+  - The encode status is `READY`, or `READY_PENDING_DECISION` on `P2_REACHABLE_DECISION_KEYS` only (`MDC-D1-D6/1#D1` is refused).
+  - The compiler matches id **and** digest, so the frozen bytes still resolve to the frozen registration.
+- **Release record.** `V3_PALACE_SOURCE_SUCCESSORS` (`v3Inputs.js`) pins the successor cohort, the base record digest, both unit digests and the new content digest.
+  - The base cohort is still derived and verified.
+  - The record's lineage carries `supersedes`.
+  - Its decision-record citations must pass the existing `citationLane` (v1 or AUTHORITY_V2, never mixed).
+  - The published executor loads the same successor.
+- **Released units.** No source-successor path exists for a released or once-approved record.
+  - The registrar refuses a new successor of a record released in the committed artifact.
+  - The build refuses every registered successor (`V3_SOURCE_SUCCESSOR_BASE_APPROVED`, which withholds the library) when the record's ledger holds an approval of the base or of any digest in its declared `baseDecisions` history. That history may contain only rejections.
+  - The only governed change of a released digest remains the post-release QA-finding text revision, which cannot change the definition.
+- **Unchanged.** A successor carries no review. Its new digest is WITHHELD (`AI_NO_DECISION`) until its own independent review is recorded, and no decision on the base transfers. The first entry is `P2:thien_dong:phu_the:1`: rejected `145e7882…` becomes `a30ebd31…`.
+
 #### V3 post-publication rejection (OD-PP-1)
 
 Owner decision [OD-PP-1](../planning/adoption/OD-PP-1.decision.md) (K-PP-1 of the [Mệnh post-publication audit](../engineering/release-preparation/menh-post-publication-audit/README.md)) opens one narrow exception to "one review per digest" for a digest that is already approved and released.

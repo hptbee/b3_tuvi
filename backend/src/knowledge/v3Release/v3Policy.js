@@ -85,7 +85,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Huynh Đệ batch 2 (huynh-de-batch2-cohort, palace family), in HUYNH_DE_BATCH2_UNIT_IDS order.
  "1ec3ea58367b602f7661059efd84e4bac6c093969041897c22e50aab2c400859",
  // Decisions-2 palace cohorts (*-d2-cohort), in DECISIONS2_UNIT_IDS order.
- "b85e4ac6c26bccd70064c5688f581febcbcb1ec6297b375c5f631f4dd23e3dc6","12c402a242565829ca0d6cbeda51c4db955eb81fb7c0adfce162207d312acbff","7fdf6064be5474d677c7d48d018450e1276911dbc9125987da989895f2cb5a53","800f8c071f14e95c5fd6f88da3ce63e1f547902ac355faa8213862612f98ba1c","5332faec21833be92b31afd742e7664ddaad3769304a30c3aaf7f846a11b98dc","3e7cad926623442e2ddfddcb0834fef6f742f7d2f76f233e023677d197ff21b3","b5438b5dd473f960ca15fef03efff253cb43fbad7ac9515e9fa279e8b5e1b7ae","1205c68cba536fe9fa72d06052f5edcf4ca7a15b45e4f19a2658e1f6831947a6","44348ac46bd3791f2b8eb27c0d1b3c83e449d62ba4999e1c4c489244c1e74280","9fb9c56c58df0ccfcbbd8de1a36a71e9579afa4f6e5b37055356218a30d58e18"]);
+ // P2:thien_dong:phu_the:1 is bound to its same-ID source successor definition (phu-the-d2-r2-cohort, V3_PALACE_SOURCE_SUCCESSORS); the
+ // phu-the-d2-cohort definition 800f8c071f14e95c5fd6f88da3ce63e1f547902ac355faa8213862612f98ba1c it supersedes is no longer a current definition.
+ "b85e4ac6c26bccd70064c5688f581febcbcb1ec6297b375c5f631f4dd23e3dc6","12c402a242565829ca0d6cbeda51c4db955eb81fb7c0adfce162207d312acbff","7fdf6064be5474d677c7d48d018450e1276911dbc9125987da989895f2cb5a53","36fe8ad6a0af1edb0b9083a933f1c47f9b0523828ee5dc7e2c19cec867a58fb0","5332faec21833be92b31afd742e7664ddaad3769304a30c3aaf7f846a11b98dc","3e7cad926623442e2ddfddcb0834fef6f742f7d2f76f233e023677d197ff21b3","b5438b5dd473f960ca15fef03efff253cb43fbad7ac9515e9fa279e8b5e1b7ae","1205c68cba536fe9fa72d06052f5edcf4ca7a15b45e4f19a2658e1f6831947a6","44348ac46bd3791f2b8eb27c0d1b3c83e449d62ba4999e1c4c489244c1e74280","9fb9c56c58df0ccfcbbd8de1a36a71e9579afa4f6e5b37055356218a30d58e18"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

@@ -50,6 +50,7 @@ export const unitTests = [
     'test/v3PublicRightsWording.test.mjs',
     'test/v3TrineDisclosure.test.mjs',
     'test/v3RevisionsSuperseded.test.mjs',
+    'test/palaceSourceSuccessors.test.mjs',
     'test/v3PostPublicationRejection.test.mjs',
     'test/v3PrePublicationCorrection.test.mjs',
     'test/m2VuKhucFixtures.test.mjs',

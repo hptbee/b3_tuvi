@@ -85,8 +85,10 @@ function taiBachRegistry(root){
  return {registries:[loaded.registry],cells,corpus:loaded.corpus};
 }
 /** P2 palace families (Phúc Đức, Điền Trạch, ...; wave 5): same shape as the Tài Bạch family, one registry beside the full corpus. */
+// Same-ID source successors (palace-successor-pins.v1.json) replace their frozen units in place, so the executed definition is the one
+// the release record carries (v3Inputs.js V3_PALACE_SOURCE_SUCCESSORS substitutes the same successor).
 function palaceRegistry(root,corpus){
- const loaded=loadP2Palaces(root,{corpus}),cells=new Map();
+ const loaded=loadP2Palaces(root,{corpus,unitSuccessors:true}),cells=new Map();
  for(const id of PALACE_FAMILY_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');

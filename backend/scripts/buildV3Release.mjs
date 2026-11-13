@@ -4,8 +4,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {RELEASE_POLICY,publicProvenance,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {AI_REVIEWERS_PATH,aiLedgerPath,aiReviewsDir,aiReportPath,decisionProblem,isCommissionedRejectionAt} from '../src/knowledge/stars/aiReleasePolicy.js';
-import {V3_LIBRARY_ID,V3_ARTIFACT_SCHEMA,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
-import {deriveV3Packet} from '../src/knowledge/v3Release/v3Inputs.js';
+import {V3_LIBRARY_ID,V3_ARTIFACT_SCHEMA,V3_RECORD_IDS,tokenOf} from '../src/knowledge/v3Release/v3Content.js';
+import {deriveV3Packet,V3_PALACE_SOURCE_SUCCESSORS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {revisionFileNumber,revisionFilesProblem} from '../src/knowledge/stars/recordRevisions.js';
 import {applyV3Revisions,RECORDED_V3_QA_FINDINGS} from '../src/knowledge/v3Release/v3Revisions.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -19,12 +19,37 @@ export const V3_AI_LEDGER_POLICY=AI_LEDGER_POLICY
 export const V3_LIBRARY=Object.freeze({libraryId:V3_LIBRARY_ID,contentVersion:'v3-interpretation-units/1',starIds:V3_RECORD_IDS,paths:V3_PATHS,
  reviewsDir:aiReviewsDir(V3_LIBRARY_ID),revisionsDir:`docs/knowledge/releases/${V3_LIBRARY_ID}/revisions`,aiPolicy:V3_AI_LEDGER_POLICY,
  evaluator:v3AiReleaseEvaluator,buildCommand:'backend/scripts/buildV3Release.mjs',readInputs:(library,root)=>readV3Inputs(library,root)});
+/**
+ * Governance gate of the same-ID source successors (V3_PALACE_SOURCE_SUCCESSORS). Each entry declares `baseDecisions`, the exact AI ledger
+ * history of the record when the successor was registered; it may hold no approval. The gate requires the ledger entry to start with
+ * exactly that history (the ledger is append-only) and to hold no approval of the base digest or of any digest in that history, so a
+ * released or once-approved digest is never silently replaced. Decisions appended later belong to the successor's own digests.
+ * Returns null, V3_SOURCE_SUCCESSOR_BASE_APPROVED, V3_SOURCE_SUCCESSOR_BASE_HISTORY or V3_SOURCE_SUCCESSOR_LEDGER_UNREADABLE.
+ * There is no source-successor path for a released or once-approved record: its only governed change is a post-release QA text revision
+ * (v3Revisions.js RECORDED_V3_QA_FINDINGS), which cannot change the definition.
+ */
+export function palaceSourceSuccessorProblem(ledger,registrations=V3_PALACE_SOURCE_SUCCESSORS){
+ if(!registrations.length)return null;
+ if(ledger.reason||!ledger.value)return 'V3_SOURCE_SUCCESSOR_LEDGER_UNREADABLE';
+ for(const pin of registrations){
+  const history=Array.isArray(pin.baseDecisions)?pin.baseDecisions:null,decisions=ledger.value.get(tokenOf(pin.unitId))?.aiVerification??[];
+  if(!history||history.some(d=>d?.decision!=='rejected'))return 'V3_SOURCE_SUCCESSOR_BASE_APPROVED';
+  const old=new Set([pin.baseDigest,...history.map(d=>d.reviewedDigest)]);
+  if(decisions.some(d=>d?.decision==='approved'&&old.has(d.reviewedDigest)))return 'V3_SOURCE_SUCCESSOR_BASE_APPROVED';
+  if(decisions.length<history.length||history.some((h,i)=>decisions[i]?.decision!==h.decision||decisions[i]?.reviewedDigest!==h.reviewedDigest))return 'V3_SOURCE_SUCCESSOR_BASE_HISTORY';
+ }
+ return null;
+}
 export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
  const read=options.read??(p=>readV3Text(root,p)),reports=options.reports??readReports(library,root),revisions=options.revisions??readRevisions(library,root),derivation=deriveV3Packet(read);
+ const registrations=options.sourceSuccessors??V3_PALACE_SOURCE_SUCCESSORS;
  let packet=derivation.packet,revisionProblem=null,superseded=new Set(),supersededByRecord=new Map(),postReleaseBases=new Map();
  try{if(symlinkedUnder(root,library.revisionsDir)||symlinkedUnder(root,library.reviewsDir))throw Error('V3_SYMLINKED_INPUT');
   const names=revisionFilesProblem(Object.keys(revisions));if(names)throw Error(names);if(!packet)throw Error(derivation.problem);const registries=v3AiReleaseEvaluator.readRegistries({aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers),now:Date.now()});
   const ledger=v3AiReleaseEvaluator.readLedger(read(library.paths.aiLedger));
+  // Same-ID source successors never replace a released or once-approved digest: refused while the record's ledger entry holds any
+  // approval (a readable ledger is required). A recorded rejection of the base stays history only and is not carried to the successor.
+  const sourceSuccessorProblem=palaceSourceSuccessorProblem(ledger,registrations);if(sourceSuccessorProblem)throw Error(sourceSuccessorProblem);
   // A motivating report is a recorded, fully valid decision; one at a path other than the ordinary one must be a recorded
   // commissioned post-publication rejection in its ledger context (OD-PP-1).
   const verify=(reportPath,digest,starId)=>{const entry=ledger.value?.get(starId),i=entry?entry.aiVerification.findIndex(d=>d?.reportPath===reportPath):-1,d=i>=0?entry.aiVerification[i]:null;
