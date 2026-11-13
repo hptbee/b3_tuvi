@@ -50,6 +50,8 @@ The adjudication was written before the W1 image readings and did not verify the
 
 ## Owner decision drafts (only the owner may adopt; agents must not record them)
 
+**Update 2026-11-13:** the owner answered two drafts in chat. An AI agent recorded them from the owner's chat answer; the agent did not adopt them. The records are [`OD-SUP-TQ-01.decision.md`](../../planning/adoption/OD-SUP-TQ-01.decision.md) (adopted) and [`OD-SUP-NHH-01.decision.md`](../../planning/adoption/OD-SUP-NHH-01.decision.md) (points 1, 2, 3, 5 and 6 adopted; point 4 answered no, so no B3 material adapts the corpus). OD-SUP-DQ-01 and OD-SUP-TT-01 remain drafts. The wave-1 tables and checkpoint below are kept as written at the time.
+
 > **OD-SUP-TQ-01.** For `tuong_quan`, a separate general record bound solely to the 全書 element-list entry may be registered alongside the existing Tân Biên §3.67 record. The existing record is not revised, superseded or deleted and remains WITHHELD. If the 全書 record is released while the Tân Biên record is withheld, the public text states that it reports one classical entry only. No precedence between the Qing and Ming readings is adopted. This does not authenticate either edition or clear rights.
 
 > **OD-SUP-DQ-01.** The 全書 斗君 palace readings are period-bound readings of the annually placed star. They are not meanings of the natal `dau_quan` record. They remain research notes until the owner reactivates temporal interpretation. On reactivation they are modelled as a distinct annual identity with a period anchor, never as natal star × palace units.
