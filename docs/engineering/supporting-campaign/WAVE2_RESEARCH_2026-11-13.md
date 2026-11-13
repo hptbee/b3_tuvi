@@ -14,7 +14,7 @@ There were three research tracks, run in parallel, over the 34 stars without a r
 - 27 unregistered: Tiểu Hao, Tang Môn, Tử Phù, Long Đức, Bạch Hổ, Phúc Đức, Trực Phù, Quan Phủ, Thiên Khôi, Thiên Việt, Hồng Loan, Thiên Khốc, Thiên Hư, Cô Thần, Quả Tú, Tam Thai, Bát Tọa, Ân Quang, Thiên Quý, Thiên La, Địa Võng, Địa Giải, Thiên Giải, Thai Phụ, Phong Cáo, Nguyệt Đức, Thiên Đức.
 - 7 withheld: Thái Tuế, Thiếu Âm, Quan Phù, Giải Thần, Thiên Tài, Phá Toái, Đẩu Quân.
 
-No track repeated a wave-1 search.
+Wave-1 sources (the iztro 全書, the 天紀 corpus, the Daozang text) were re-read only for new questions; no wave-1 query was repeated.
 
 ## Sources examined
 
@@ -22,10 +22,10 @@ No track repeated a wave-1 search.
 | --- | --- | --- | --- |
 | Khôi/Việt | 《紫微斗數全書》 卷一–三, zh.wikisource (卷一 oldid 7913704, 卷二 oldid 1963110, 卷三 oldid 2268626); iztro `2f00e2ab…` | web read | Thiên Khôi: four lines name 天魁 with or without other stars (see below). Thiên Việt: no individual line. About 30 joint 魁鉞 lines |
 | Khôi/Việt | Nghê Hải Hạ 《天紀》 corpus `462faa4c…` (finding aid; OD-SUP-NHH-01 use model) | GitHub read | Thiên Việt: no palace-specific natal statement; one possible contrast with 昌曲 (subtitles only, not audio-verified) |
-| SDZJ0170 | 識典古籍 Ming 葆和堂 新鋟 全書: 卷四 (11 palaces), 卷五, 命圖 (113 chart cases; no 「卷之六」 label), 卷七 | anonymous browser render; no login, CAPTCHA or download | Read character-exact in the platform's 粗校 (rough-proofread) transcription. **The scan was not legible, so no line is image-checked.** No general-rule line gives any of the 34 stars a new natal individual meaning |
+| SDZJ0170 | 識典古籍 Ming 葆和堂 新鋟 全書: 卷四 (11 palaces), 卷五, 命圖 (about 113 chart cases; no 「卷之六」 label), 卷七 | anonymous browser render; no login, CAPTCHA or download | Read character-exact in the platform's 粗校 (rough-proofread) transcription, in its standardized-traditional display. **The scan was not legible, so no line is image-checked.** No general-rule line gives any of the 34 stars a new natal individual meaning |
 | 全集 | `Renhuai123/ziwei-doushu` `d4ae2ac2…` `lib/classics/data/quanji.ts` | GitHub API read | **Not a source.** Modern simplified-Chinese paraphrase of about 2,000 characters; edition claims inconsistent. No other digitised 全集 found; ctext.org refuses automated reading |
-| 全集 | 萬曆續道藏 《紫微斗數》, zh.wikisource oldid 11135824 | web read | Different star system and placement rules (wave 1). Its 太歲 ring order matches the Vietnamese Thái Tuế ring slot for slot (placement lineage only; the Vietnamese ring is from general knowledge, not a source read here). No meaning transfers |
-| Vietnamese | Nguyễn Phát Lộc, *Tử-vi hàm-số* (OCLC 9449353) and *Tử-vi tổng hợp* (OCLC 9449374), Saigon 1974, US reprint 1980; Thiên Lương, *Tử Vi Nghiệm Lý* (Open Library OL13885769M, 1985) | catalogue records only | In copyright; no lawful open copy found; unauthorised copies were not used or linked |
+| 全集 | 萬曆續道藏 《紫微斗數》, zh.wikisource oldid 11135824 | web read | Different star system and placement rules (wave 1). Its 太歲 ring has the same twelve-slot structure as the Vietnamese Thái Tuế ring: eight names in common, four slots named differently (太陽, 太陰, 福星, 病符). This is placement lineage only, and the Vietnamese ring comes from general knowledge, not from a source read here. No meaning transfers |
+| Vietnamese | Nguyễn Phát Lộc, *Tử-vi hàm-số* (OCLC 9449353) and *Tử-vi tổng hợp* (OCLC 9449374), Saigon 1974, US reprint 1980; Thiên Lương, *Tử Vi Nghiệm Lý* (Open Library OL13885769M, 1985) | catalogue records only | Treated as in copyright; rights UNRESOLVED. No lawful open copy found; unauthorised copies were not used or linked. OL13885769M is titled *Tu vi nghiem toan thu* (truncated); its identity with *Tử Vi Nghiệm Lý* is probable, not confirmed |
 
 ## Independent adjudication (Fable sub-agent `claude-fable-5-2`, advisory)
 
@@ -67,7 +67,7 @@ Four lines differ between the Qing 全書 and the SDZJ0170 platform text. Three 
 > 4. *Variants.* Where the Ming and Qing witnesses differ (妻妾 得妻財; 疾厄 魁鉞 / 羊鈴; 父母 魁鈴 / 魁鉞; 痼疾烟霞 / 痼疾尤多), nothing is encoded until the Ming reading is read from the page image. After that, both readings are shown without precedence unless the owner decides otherwise.
 > 5. *Limits.* This does not authenticate any edition or clear rights. It registers, reviews and releases nothing. It does not make any Nghê Hải Hạ statement classical support.
 
-OD-SUP-DQ-01 and OD-SUP-TT-01 from wave 1 already cover the 斗君 and 太歲 temporal material found in this wave. No new decision is needed for them.
+The wave-1 drafts OD-SUP-DQ-01 and OD-SUP-TT-01 (not adopted) already address the 斗君 and 太歲 temporal material found in this wave. No additional draft is needed.
 
 ## Next leads (none repeats a searched source)
 
@@ -82,6 +82,6 @@ OD-SUP-DQ-01 and OD-SUP-TT-01 from wave 1 already cover the 斗君 and 太歲 te
 
 Most remaining leads need a person with a printed book. Hồng Loan stays blocked on the audio check required by OD-SUP-NHH-01.
 
-The research packets are session files and are not durably archived. Quotes of modern third-party text in them are kept to 15 characters or fewer; classical lines are quoted in full.
+The research packets are session files and are not durably archived.
 
 Campaign status: **CAMPAIGN_INCOMPLETE**.

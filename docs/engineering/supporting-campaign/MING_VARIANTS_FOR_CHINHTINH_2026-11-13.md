@@ -14,7 +14,7 @@ During supporting-star research (wave 2), four lines of the Qing 《紫微斗數
 | V4 | 魁鉞 section (Qing 卷三, Ming 卷五) | `J3:495` 魁鉞重逢殺湊痼疾尤多 | 重逢殺凑，痼疾烟霞 | 痼疾烟霞 reads as an idiom of a recluse's love of landscape, not as chronic illness. The polarity of the clause may differ, so neither reading may be shown alone. Its use in B3 units was not checked. |
 
 **How these readings were seen.**
-- A first wave-2 pass read the platform through WebFetch summaries.
+- A first wave-2 pass read the platform's server-rendered chapter HTML (卷四 and 命圖 only) and found V1 and V2.
 - A second pass, the same day, rendered the pages in an anonymous browser (no login, no CAPTCHA, no download). It saw all four lines character by character in the platform's standardized traditional-character display.
 - The platform marks this transcription 粗校 (rough proofread).
 - Neither pass checked the woodblock scan: its viewer could not be made legible. None of the four lines has been checked against the W1 National Archives of Japan print images either. All four need an image check before anyone relies on them.
