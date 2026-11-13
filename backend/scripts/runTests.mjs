@@ -188,6 +188,7 @@ export const unitTests = [
     'test/supportingVanTinhRegistration.test.mjs',
     'test/supportingDCompletion.test.mjs',
     'test/supportingIndividualSuccessors.test.mjs',
+    'test/supportingSecondaryRecord.test.mjs',
     'test/supportingSourceContext.test.mjs',
     'test/supportingSourceClosure1.test.mjs',
     'test/supportingSourceClosure2.test.mjs',

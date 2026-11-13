@@ -101,6 +101,7 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 - `v3PostPublicationRejection.test.mjs`: immutable post-publication rejection and digest-bound withholding controls using isolated fixtures; no real decisions written.
 - `supportingSourceContext.test.mjs`: source-context and lexical scope fidelity for canonical supporting records; no source authentication.
 - `supportingIndividualSuccessors.test.mjs`: individual successor source/identity and canonical-registration regressions; no independent natal oracle.
+- `supportingSecondaryRecord.test.mjs`: secondary general records (OD-SUP-TQ-01): declaration, composition, per-record evaluation and ledger, one-served-record rule, revision and review-bundle targeting; no editorial approval.
 - `supportingSourceClosure1.test.mjs`: scoped individual meaning and registration/source-pin regressions; source/editorial/release gates stay separate.
 - `supportingSourceClosure2.test.mjs`: Thiên Không/Đào Hoa identity, scoped source and withholding regressions; no merged identities or invented shared meaning.
 

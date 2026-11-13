@@ -97,19 +97,23 @@ export function requiresFullOriginalContext(record, citations) {
 }
 
 /** The review bundle of one record (pure apart from reading the cited source files under `root`). */
-export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
+export function buildBundle(libraryName, recordKey, { root = REPO_ROOT } = {}) {
     if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName)) throw new Error(`Unknown library (${LIBRARY_USAGE})`);
     const library = REVIEW_LIBRARIES[libraryName];
-    if (!library.starIds.includes(starId)) throw new Error(`Unknown star for ${libraryName}`);
-    if (library === CONTEXTUAL_LIBRARY) return buildContextualBundle(starId, { root });
-    if (library === V3_LIBRARY) return buildV3Bundle(starId, { root });
+    if (library === CONTEXTUAL_LIBRARY && library.starIds.includes(recordKey)) return buildContextualBundle(recordKey, { root });
+    if (library === V3_LIBRARY && library.starIds.includes(recordKey)) return buildV3Bundle(recordKey, { root });
+    // A general library accepts a starId (its primary record) or a declared secondary record key `<starId>.<scope>`.
+    const recordKeys = library.evaluator?.recordKeys ?? library.starIds;
+    if (!recordKeys.includes(recordKey)) throw new Error(`Unknown star for ${libraryName}`);
+    const starId = library.evaluator?.starIdOf ? library.evaluator.starIdOf(recordKey) : recordKey;
+    const keyOf = (r) => (library.evaluator?.recordKeyOf ? library.evaluator.recordKeyOf(r) : r?.starId);
     const inputs = readLibraryInputs(library, root);
     let packet;
     try { packet = parseStrictJson(inputs.packet); } catch { throw new Error('Packet missing or malformed'); }
-    const record = list(packet?.records).find((r) => r?.starId === starId);
+    const record = list(packet?.records).find((r) => keyOf(r) === recordKey);
     if (!record) throw new Error('Record missing from the packet');
     const evaluation = library.evaluator.evaluate({ ...inputs, now: Date.now() });
-    const result = evaluation.records.find((r) => r.starId === starId);
+    const result = evaluation.records.find((r) => (r.recordKey ?? r.starId) === recordKey);
     if (evaluation.fileReasons.length || !result.checks.integrity) throw new Error(`Record is not intact (${result.reasons.join(', ')}); nothing to review`);
     const claims = Object.fromEntries(['nameVi', 'nameHan', 'aliases', 'classification', 'attributes', 'themes', 'conditions', 'limitationsVi', 'excludedScopes', 'gaps', 'sourceCorrections']
         .filter((key) => Object.hasOwn(record, key)).map((key) => [key, record[key]]));
@@ -369,9 +373,12 @@ export function withCompleteSourceContext(bundle, {root = REPO_ROOT} = {}) {
     return {...bundle, citations, sourceContexts: [...contexts.values()], reviewInputReadiness: 'COMPLETE_PARSED_SOURCE_CONTEXT'};
 }
 
+/** The selectable keys of a review library: its starIds, plus any declared secondary record key `<starId>.<scope>`. */
+const reviewKeys = (library) => library.evaluator?.recordKeys ?? library.starIds;
+
 /** Writes the bundle to <root>/.b3/ai-review/<library>/<starId>.json only; returns the repository-relative path. */
 export function writeBundle(root, libraryName, starId, bundle) {
-    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName) || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) throw new Error('Invalid review output entry');
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName) || !reviewKeys(REVIEW_LIBRARIES[libraryName]).includes(starId)) throw new Error('Invalid review output entry');
     if (bundle.reviewInputReadiness === 'BLOCKED_FULL_ORIGINAL_CONTEXT') throw new Error('Full original source context is required before writing a review bundle');
     const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY, libraryName);
     checkAncestors(directory);
@@ -399,7 +406,7 @@ function selection(args) {
         seen.add(flag);
         if (flag === '--library') libraryName = args[++i]; else starId = args[++i];
     }
-    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || typeof starId !== 'string' || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) {
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || typeof starId !== 'string' || !reviewKeys(REVIEW_LIBRARIES[libraryName]).includes(starId)) {
         throw new Error(`Invalid selection: --library ${LIBRARY_USAGE} and a star (or contextual candidate) of that library`);
     }
     return { libraryName, starId, dryRun, completeSourceContext };

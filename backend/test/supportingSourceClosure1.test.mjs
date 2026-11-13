@@ -17,6 +17,11 @@ const dir='docs/engineering/release-preparation/supporting-source-closure-1/';
 const t=readSupportingInputs(root),p=JSON.parse(t.packet),baseline=JSON.parse(read(dir+'baseline.json'));
 const canonicalText=composeSupportingPacket(t.rawPacket,read),canonical=JSON.parse(canonicalText);
 const preReviewInputs={...t,packet:canonicalText,aiLedger:JSON.stringify(syncAiLedger(LIBRARIES.supportingStarsV1,canonicalText,null)),reports:{}};
+// OD-SUP-TQ-01: one declared secondary record (Tướng Quân, Toàn Thư) is appended last; every other record is a star's primary record.
+const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu';
+const isPrimary=r=>r.recordId===`supporting-stars-v1.${r.starId}`;
+const primaryOf=x=>x.records.filter(isPrimary);
+function assertOnlySecondaryLast(x){assert.deepEqual(x.records.filter(r=>!isPrimary(r)).map(r=>[r.recordId,r.starId]),[[SECONDARY_ID,'tuong_quan']]);assert.equal(x.records.at(-1).recordId,SECONDARY_ID);}
 // ---- lifecycle helpers (derived from committed files; no literal release counts or post-review digests)
 // The handoff was pinned on the pre-revision canonical records before any genuine review. It is reproduced byte-exactly
 // from those records and a freshly synced, decision-free ledger; the current lifecycle (committed revisions,
@@ -78,7 +83,7 @@ async function assertServed(base,id,query){
 }
 const before=()=>{const b=structuredClone(canonical);b.records=b.records.slice(0,45);for(const k of Object.keys(b.sourceFiles))if(Object.hasOwn(d.sources,k)||k.startsWith('SC2-'))delete b.sourceFiles[k];return b;};
 test('four scoped source successors preserve all45 earlier full records, sources, decisions and releases',()=>{
- assert.equal(t.revisionProblem,null);assert.deepEqual(p.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(canonical.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
+ assert.equal(t.revisionProblem,null);assert.deepEqual(primaryOf(p).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(p);assert.deepEqual(primaryOf(canonical).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(canonical);
  // Registration baseline: pre-revision records, sources and a decision-free ledger/artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,45))),baseline.recordsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,canonical.sourceFiles[k]])))),baseline.sourceFilesSha256);

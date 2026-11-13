@@ -21,7 +21,7 @@ test('two genuine rejection-driven wording revisions change only their current c
  const result=apply(proposal);assert.equal(result.reason,undefined,result.detail);const after=JSON.parse(result.text);
  assert.deepEqual(proposal.revisions.map(r=>r.starId),['thien_tai','giai_than']);
  for(const original of before.records){
-  const next=after.records.find(r=>r.starId===original.starId);
+  const next=after.records.find(r=>r.recordId===original.recordId); // by record: a star may also have a secondary record (OD-SUP-TQ-01)
   if(!['thien_tai','giai_than'].includes(original.starId)){assert.deepEqual(next,original,original.starId);continue;}
   assert.notEqual(next.contentDigest,original.contentDigest);assert.equal(next.contentDigest,contentDigestOf(next.publicContent));
   assert.deepEqual(next.publicContent,buildSupportingPublicContent(next));
@@ -29,7 +29,7 @@ test('two genuine rejection-driven wording revisions change only their current c
   const revision=proposal.revisions.find(r=>r.starId===original.starId),report=JSON.parse(inputs.reports[revision.motivatedBy.reportPath]);
   assert.equal(report.decision,'rejected');assert.equal(report.reviewedDigest,original.contentDigest);assert.equal(report.starId,original.starId);
   assert.ok(revision.citationsUsed.every(c=>recordLocatorIds(original).has(c)));
-  const ledger=JSON.parse(inputs.aiLedger).entries.find(r=>r.starId===original.starId);
+  const ledger=JSON.parse(inputs.aiLedger).entries.find(r=>r.recordId===original.recordId);
   assert.ok(ledger.aiVerification.some(d=>d.decision==='rejected'&&d.reviewedDigest===original.contentDigest&&d.reportPath===revision.motivatedBy.reportPath));
   assert.ok(ledger.aiVerification.every(d=>d.reviewedDigest!==next.contentDigest),'new digest has no invented approval');
   const texts=JSON.stringify(next.publicContent);

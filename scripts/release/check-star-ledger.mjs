@@ -165,8 +165,12 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
     if (baseText !== null && headText === null) return [`${ledgerPath}: removed (the AI ledger is append-only)`];
     const base = baseText === null ? null : parse(baseText, `${ledgerPath} at base`, problems);
     if (!head || base === undefined) return problems;
-    const baseEntries = new Map(list(base?.entries).map((e) => [e?.starId, e]));
-    const headEntries = new Map(list(head.entries).map((e) => [e?.starId, e]));
+    // Entries are keyed by record key (recordId without the `<libraryId>.` prefix; equal to starId for a star's primary
+    // record), so a declared secondary record of the same star (OD-SUP-TQ-01) is compared with itself only.
+    const prefix = `${context.libraryId ?? head.libraryId}.`;
+    const keyOf = (e) => (typeof e?.recordId === 'string' && e.recordId.startsWith(prefix) ? e.recordId.slice(prefix.length) : e?.starId);
+    const baseEntries = new Map(list(base?.entries).map((e) => [keyOf(e), e]));
+    const headEntries = new Map(list(head.entries).map((e) => [keyOf(e), e]));
     for (const starId of baseEntries.keys()) if (!headEntries.has(starId)) problems.push(`${ledgerPath}: entry ${starId} removed`);
     const empty = { humans: new Map(), profiles: new Map() };
     // baseRegistries defaults to empty: without a trusted base no appended decision or status change is accepted.
@@ -198,7 +202,7 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
             const chained = d?.decision === 'approved'
                 ? postReleaseApproved.get(starId)?.has(d?.reviewedDigest) === true
                 : superseded.get(starId)?.has(d?.reviewedDigest) === true;
-            const ctx = { libraryId, starId, contentDigest: chained ? d.reviewedDigest : records.get(starId) ?? null, profiles: registries.profiles, reports, now };
+            const ctx = { libraryId, starId: entry?.starId, contentDigest: chained ? d.reviewedDigest : records.get(starId) ?? null, profiles: registries.profiles, reports, now };
             const problem = decisionProblem(d, { ...ctx, requireApproval: false }) ?? (d?.decision === 'approved' ? decisionProblem(d, ctx) : null)
                 ?? (i > 0 && !(Date.parse(d.reviewedAt) > Date.parse(after[i - 1]?.reviewedAt)) ? AI_REASONS.AI_DECISION_ORDER_INVALID : null);
             if (problem) problems.push(`${ledgerPath}: ${starId}.aiVerification[${i}]: appended decision refused (${problem})`);
@@ -258,7 +262,7 @@ export function headFileProblems({
             const label = reason.startsWith('AI_REVIEWERS_') ? AI_REVIEWERS_PATH : reason.startsWith('REVIEWERS_') ? REVIEWERS_PATH : reason.startsWith('PACKET_') ? `${lib.evaluator.libraryId} packet` : lib.ledgerPath;
             problems.push(`${label}: ${reason}`);
         }
-        for (const r of evaluation.records) if (r.reasons.includes(AI_REASONS.STATUS_UNAUTHORIZED) && !evaluation.fileReasons.length) problems.push(`${lib.ledgerPath}: ${r.starId}: ${AI_REASONS.STATUS_UNAUTHORIZED}`);
+        for (const r of evaluation.records) if (r.reasons.includes(AI_REASONS.STATUS_UNAUTHORIZED) && !evaluation.fileReasons.length) problems.push(`${lib.ledgerPath}: ${r.recordKey ?? r.starId}: ${AI_REASONS.STATUS_UNAUTHORIZED}`);
     }
     return [...new Set(problems)];
 }
@@ -325,7 +329,7 @@ export function orphanRevisionProblems(revisionTexts, aiLedgerText, label) {
         try { revisions = list(parseStrictJson(text)?.revisions); } catch { continue; }
         for (const rev of revisions) {
             const m = rev?.motivatedBy ?? {};
-            const recorded = list(entries.find((e) => e?.starId === rev?.starId)?.aiVerification)
+            const recorded = list(entries.find((e) => e?.starId === rev?.starId && String(e?.recordId).endsWith(`.${e.starId}`))?.aiVerification) // a star's primary record
                 .some((d) => d?.reportPath === m.reportPath && d?.reviewedDigest === m.reviewedDigest && d?.decision === m.decision);
             if (!recorded) problems.push(`${p}: revision ${rev?.revisionId} is not motivated by an AI decision recorded in ${label} (orphan revision)`);
         }
@@ -404,7 +408,7 @@ export function checkStarLedger({
     const stats = { appended: 0, statusChanges: 0 };
     const aiProblems = AI_LIBRARIES.flatMap((lib) => {
         const evaluation = lib.evaluator.evaluate({ packet: head[lib.packetKey], aiLedger: head[lib.ledgerKey], aiReviewers: head.aiReviewers, reviewers: head.reviewers, reports, now });
-        const records = new Map(evaluation.records.map((r) => [r.starId, r.contentDigest]));
+        const records = new Map(evaluation.records.map((r) => [r.recordKey ?? r.starId, r.contentDigest]));
         return compareAiLedgers(atBase(lib.ledgerPath), head[lib.ledgerKey], lib.ledgerPath, { libraryId: lib.evaluator.libraryId, records, registries, baseRegistries, reports, now, stats, superseded: supersededByLedger.get(lib.ledgerKey), postReleaseApproved: postReleaseByLedger.get(lib.ledgerKey) });
     });
     const added = addedProfileIds(atBase(AI_REVIEWERS_PATH), head.aiReviewers);

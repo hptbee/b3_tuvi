@@ -193,7 +193,10 @@ export function effectiveLibraryText(packetText, revisionsTexts, { reports = {},
     const revisions = texts.flatMap((t) => revisionsOf(t, packet.libraryId));
     if (revisions.length === 0) return packetText;
     const ids = new Set();
-    const byStar = new Map(packet.records.map((r, i) => [r.starId, i]));
+    // A revision names a star, so it targets that star's primary record only: a secondary record
+    // (`<libraryId>.<starId>.<scope>`, OD-SUP-TQ-01) is never revised through this path.
+    const isSecondary = (r) => typeof r?.recordId === 'string' && r.recordId.startsWith(`${packet.libraryId}.${r.starId}.`);
+    const byStar = new Map(packet.records.map((r, i) => [r, i]).filter(([r]) => !isSecondary(r)).map(([r, i]) => [r.starId, i]));
     for (const rev of revisions) {
         const shape = revisionShape(rev);
         if (shape) fail(shape, `${rev?.revisionId ?? '?'}: keys or field shapes invalid`);

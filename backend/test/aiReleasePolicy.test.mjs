@@ -29,6 +29,9 @@ const SUP = LIBRARIES.supportingStarsV1;
 const MAIN = LIBRARIES.starLibraryV2;
 const PACKET = supportingPacketText();
 const STAR = 'da_la';
+// Record keys (OD-SUP-TQ-01): `<starId>` for a star's primary record, `<starId>.<scope>` for a declared secondary record.
+const keyOfEntry = (library, e) => e.recordId.slice(library.libraryId.length + 1);
+const keyOfResult = (r) => r.recordKey ?? r.starId;
 const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starId === starId);
 const evalSup = (options = {}, texts = {}) => supportingAiReleaseEvaluator.evaluate({ ...aiFixtureTexts(SUP, PACKET, options), ...texts });
 const reasonsOf = (options, texts) => resultFor(evalSup(options, texts), STAR).reasons;
@@ -43,8 +46,8 @@ const committedRegression = () => [];
  */
 const hanBearingIds = (packetText) => {
     const records = JSON.parse(packetText).records;
-    const ids = new Set(records.filter((r) => supportingReleaseContentProblems(r.publicContent).length > 0).map((r) => r.starId));
-    for (const r of records) if (ids.has(r.starId)) assert.equal(r.sourceEvidence?.fullOriginalReviewRequired, true, `${r.starId}: Han-bearing record must be source-blocked`);
+    const ids = new Set(records.filter((r) => supportingReleaseContentProblems(r.publicContent).length > 0).map((r) => SUP.evaluator.recordKeyOf(r)));
+    for (const r of records) if (ids.has(SUP.evaluator.recordKeyOf(r))) assert.equal(r.sourceEvidence?.fullOriginalReviewRequired, true, `${r.starId}: Han-bearing record must be source-blocked`);
     return ids;
 };
 const assertHanBlocked = (r) => {
@@ -79,7 +82,7 @@ function assertCommittedServedStrings() {
         ['supporting (unrevised)', SUP, unrevisedSupportingPacket(), supportingServedTexts, 1]
     ]) {
         const records = JSON.parse(packet).records;
-        assert.deepEqual(records.map((r) => r.starId), library.starIds, label);
+        assert.deepEqual(records.map((r) => library.evaluator.recordKeyOf(r)), library.evaluator.recordKeys, label);
         let blocked = 0;
         for (const r of records) {
             const served = texts(r.publicContent);
@@ -126,10 +129,10 @@ test('committed state: the registered AI profiles, report-backed decisions only 
         }
         assert.equal(new Set(decisions.map((d) => d.reportPath)).size, decisions.length, 'one decision per report');
         if (library === MAIN) assert.deepEqual(approvals.map((d) => [d.starId, d.decision, d.reviewedDigest, d.profileId, d.reportPath]), [['tu_vi', 'approved', RELEASED_DIGEST, RELEASED_PROFILE_ID, RELEASED_REPORT]], 'exactly one committed main approval');
-        const released = ledger.entries.filter((e) => expectedAiReason(e) === null).map((e) => e.starId);
+        const released = ledger.entries.filter((e) => expectedAiReason(e) === null).map((e) => keyOfEntry(library, e));
         if (library === MAIN) assert.deepEqual(released, RELEASED_STAR_IDS);
         assert.deepEqual(Object.keys(inputs.reports).sort(), decisions.map((d) => d.reportPath).sort(), 'every committed report is referenced by a committed decision');
-        assert.deepEqual(ledger.entries.map((e) => e.starId), library.starIds);
+        assert.deepEqual(ledger.entries.map((e) => keyOfEntry(library, e)), library.evaluator.recordKeys);
         for (const e of ledger.entries) {
             assert.deepEqual(e.sourceAuthentication, { status: 'UNRESOLVED' }, e.starId);
             assert.deepEqual(e.rights, { status: 'UNRESOLVED' }, e.starId);
@@ -138,21 +141,21 @@ test('committed state: the registered AI profiles, report-backed decisions only 
         assert.deepEqual(aiLedgerDrift(library, inputs.packet, inputs.aiLedger), []);
         const evaluation = library.evaluator.evaluate(inputs);
         assert.deepEqual(evaluation.fileReasons, []);
-        assert.deepEqual(evaluation.eligibleStarIds, released);
-        const entryOf = new Map(ledger.entries.map((e) => [e.starId, e]));
+        assert.deepEqual(evaluation.eligibleRecordKeys, released);
+        const entryOf = new Map(ledger.entries.map((e) => [keyOfEntry(library, e), e]));
         const han = library === SUP ? hanBearingIds(inputs.packet) : new Set();
         for (const id of released) assert.ok(!han.has(id), `${id}: no released record is Han-bearing`);
         for (const r of evaluation.records) {
-            if (han.has(r.starId)) {
+            if (han.has(keyOfResult(r))) {
                 assertHanBlocked(r);
-            } else if (released.includes(r.starId)) {
-                assert.equal(r.contentDigest, entryOf.get(r.starId).contentDigest, r.starId);
-                assert.equal(r.contentDigest, entryOf.get(r.starId).aiVerification.at(-1).reviewedDigest, r.starId);
+            } else if (released.includes(keyOfResult(r))) {
+                assert.equal(r.contentDigest, entryOf.get(keyOfResult(r)).contentDigest, r.starId);
+                assert.equal(r.contentDigest, entryOf.get(keyOfResult(r)).aiVerification.at(-1).reviewedDigest, r.starId);
                 if (library === MAIN) assert.equal(r.contentDigest, RELEASED_DIGEST);
                 assert.deepEqual(r.reasons, [], r.starId);
                 assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: true }, r.starId);
             } else {
-                assert.deepEqual(r.reasons, [...committedRegression(r), expectedAiReason(entryOf.get(r.starId))], r.starId);
+                assert.deepEqual(r.reasons, [...committedRegression(r), expectedAiReason(entryOf.get(keyOfResult(r)))], r.starId);
                 assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: false }, r.starId);
             }
             assert.deepEqual(r.provenance, { sourceAuthentication: 'unverified' });
@@ -161,13 +164,13 @@ test('committed state: the registered AI profiles, report-backed decisions only 
         // Premise "nothing released", built from the committed files with every approval removed (in memory): every
         // record withheld, by its remaining latest decision.
         const stripped = withoutApprovals(inputs);
-        const strippedEntries = new Map(JSON.parse(stripped.aiLedger).entries.map((e) => [e.starId, e]));
+        const strippedEntries = new Map(JSON.parse(stripped.aiLedger).entries.map((e) => [keyOfEntry(library, e), e]));
         const unapproved = library.evaluator.evaluate(stripped);
         assert.deepEqual(unapproved.fileReasons, []);
         assert.deepEqual(unapproved.eligibleStarIds, []);
         for (const r of unapproved.records) {
-            if (han.has(r.starId)) assertHanBlocked(r);
-            else assert.deepEqual(r.reasons, [...committedRegression(r), expectedAiReason(strippedEntries.get(r.starId))], r.starId);
+            if (han.has(keyOfResult(r))) assertHanBlocked(r);
+            else assert.deepEqual(r.reasons, [...committedRegression(r), expectedAiReason(strippedEntries.get(keyOfResult(r)))], r.starId);
         }
     }
 });
@@ -396,14 +399,14 @@ test('revision 3: one profile serves all three libraries; registration alone rel
     const contextual = readContextualInputs();
     // Registration alone, over a clean ledger (the committed main and supporting ledgers with their approvals removed,
     // in memory): every record of every library withheld.
-    for (const [label, evaluator, texts, count] of [['main', MAIN.evaluator, withoutApprovals(readInputs()), 14], ['supporting', SUP.evaluator, withoutApprovals(readSupportingInputs()), SUPPORTING_STAR_IDS.length], ['contextual', contextualAiReleaseEvaluator, contextual, 161]]) {
+    for (const [label, evaluator, texts, count] of [['main', MAIN.evaluator, withoutApprovals(readInputs()), 14], ['supporting', SUP.evaluator, withoutApprovals(readSupportingInputs()), SUP.evaluator.recordKeys.length], ['contextual', contextualAiReleaseEvaluator, contextual, 161]]) {
         const evaluation = evaluator.evaluate({ ...texts, aiReviewers: registered, now });
         assert.deepEqual(evaluation.fileReasons, [], label);
         assert.deepEqual(evaluation.eligibleStarIds, [], label);
         assert.equal(evaluation.records.length, count, label);
         const han = label === 'supporting' ? hanBearingIds(texts.packet) : new Set();
         for (const r of evaluation.records) {
-            if (han.has(r.starId)) { assertHanBlocked(r); continue; }
+            if (han.has(keyOfResult(r))) { assertHanBlocked(r); continue; }
             assert.deepEqual(r.reasons.slice(0,-1),committedRegression(r),r.starId);
             assert.ok([REASONS.AI_NO_DECISION,REASONS.AI_REJECTED].includes(r.reasons.at(-1)),r.starId);
         }
@@ -760,19 +763,22 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    const supportingReleased = JSON.parse(readSupportingInputs().aiLedger).entries.filter((e) => expectedAiReason(e) === null).map((e) => e.starId);
-    assert.match(result.stdout, new RegExp(`supporting-star-release\\.v1\\.json is up to date \\(${supportingReleased.length} released, ${SUP.starIds.length - supportingReleased.length} withheld; b3-release-policy/3\\)`));
+    // Released record keys; a star is served from its only eligible record, so released stars are counted per star.
+    const supportingReleased = JSON.parse(readSupportingInputs().aiLedger).entries.filter((e) => expectedAiReason(e) === null).map((e) => keyOfEntry(SUP, e));
+    const supportingReleasedStars = SUP.starIds.filter((starId) => supportingReleased.filter((key) => SUP.evaluator.starIdOf(key) === starId).length === 1);
+    assert.match(result.stdout, new RegExp(`supporting-star-release\\.v1\\.json is up to date \\(${supportingReleasedStars.length} released, ${SUP.starIds.length - supportingReleasedStars.length} withheld; b3-release-policy/3\\)`));
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');
         assert.equal(artifact.policy, 'b3-release-policy/3');
-        const records = new Map(JSON.parse(inputs.packet).records.map((r) => [r.starId, r]));
+        const records = new Map(JSON.parse(inputs.packet).records.map((r) => [library.evaluator.recordKeyOf(r), r]));
         const released = library === MAIN ? RELEASED_STAR_IDS : supportingReleased;
-        assert.deepEqual(evaluation.eligibleStarIds, released);
+        assert.deepEqual(evaluation.eligibleRecordKeys, released);
+        const servedKey = (starId) => { const keys = released.filter((key) => library.evaluator.starIdOf(key) === starId); return keys.length === 1 ? keys[0] : null; };
         // The committed artifact on disk is exactly this derivation (released content = the effective, reviewed record).
         assert.deepEqual(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, library.paths.artifact), 'utf8')).stars, artifact.stars, `${library.libraryId}: committed artifact`);
-        assert.deepEqual(artifact.stars, library.starIds.map((starId) => (released.includes(starId)
-            ? { starId, publication: 'released', contentDigest: library === MAIN ? RELEASED_DIGEST : records.get(starId).contentDigest, publicContent: records.get(starId).publicContent, provenance: { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI } }
+        assert.deepEqual(artifact.stars, library.starIds.map((starId) => (servedKey(starId)
+            ? { starId, publication: 'released', contentDigest: library === MAIN ? RELEASED_DIGEST : records.get(servedKey(starId)).contentDigest, publicContent: records.get(servedKey(starId)).publicContent, provenance: { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI } }
             : { starId, publication: 'withheld' })));
         // With the approval removed (in memory), the same build releases nothing.
         assert.deepEqual(deriveRelease(library, withoutApprovals(inputs)).artifact.stars, library.starIds.map((starId) => ({ starId, publication: 'withheld' })));

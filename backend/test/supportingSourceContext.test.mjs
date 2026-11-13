@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {withCompleteSourceContext,runPrepare,buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
-import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease,servedResultOf} from '../scripts/buildStarRelease.mjs';
 import {createApp} from '../src/app.js';
 function fixture(t) {
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'b3-source-context-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
@@ -53,13 +53,17 @@ test('six real handoff identities/digests/source pins match current canonical re
  const {artifact,evaluation}=deriveSupportingStarRelease(inputs);
  assert.deepEqual(h.records.map(r=>r.starId),['thai_tue','quan_phu_f9','thieu_am','tuong_quan','dau_quan','pha_toai']);
  for(const row of h.records){
-  const r=packet.records.find(r=>r.starId===row.starId),e=ledger.entries.find(r=>r.starId===row.starId);
+  // The handoff names each star's primary record (a declared secondary record, OD-SUP-TQ-01, is a separate record).
+  const r=packet.records.find(r=>r.recordId===`supporting-stars-v1.${row.starId}`),e=ledger.entries.find(x=>x.recordId===r.recordId);
   for(const key of ['recordId','contentDigest','sourceRevision','editorialVersion'])assert.equal(row[key],r[key]);
   assert.deepEqual(row.sourceContextSha256,[r.sourceEvidence.completeParsedSectionLfSha256]);
   assert.equal(row.privateBundle,`.b3/ai-review/supporting/${row.starId}.json`);assert.match(row.canonicalBundleSha256,/^[a-f0-9]{64}$/);
   assert.equal(row.registeredReview,'REVIEW_NOT_PERFORMED');assert.equal(row.publication,'WITHHELD');assert.equal(row.sourceAuthentication,'UNRESOLVED');assert.equal(row.rights,'UNRESOLVED');assert.deepEqual(e.aiVerification,[]);
-  const ev=evaluation.records.find(x=>x.starId===row.starId);assert.equal(ev.eligible,false);
-  assert.deepEqual(artifact.stars.find(s=>s.starId===row.starId),{starId:row.starId,publication:'withheld'});
+  const ev=evaluation.records.find(x=>x.recordKey===row.starId);assert.equal(ev.eligible,false);
+  // This record is never served: the star's item is withheld, or served from another (declared secondary) eligible record.
+  const item=artifact.stars.find(s=>s.starId===row.starId),other=servedResultOf(evaluation.records,row.starId);
+  if(other){assert.notEqual(other.recordKey,row.starId);assert.equal(item.contentDigest,other.contentDigest);assert.notEqual(item.contentDigest,r.contentDigest);}
+  else assert.deepEqual(item,{starId:row.starId,publication:'withheld'});
   if(/\p{Script=Han}/u.test(JSON.stringify(r.publicContent))){
    // Release boundary: Han-bearing public content is not intact, so no review bundle is ever built or written.
    assert.deepEqual(ev.reasons,['RECORD_MALFORMED']);assert.equal(ev.checks.integrity,false);
@@ -71,12 +75,22 @@ test('six real handoff identities/digests/source pins match current canonical re
   assert.throws(()=>runPrepare(['--library','supporting','--star',row.starId],{root}),/Full original source context/);
  }
  // Publication follows the evaluator for every record; withheld records stay metadata-only.
- for(const s of artifact.stars){const ev=evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
-  if(ev.eligible){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
+ // A star is served from its only eligible record (primary or declared secondary).
+ for(const s of artifact.stars){const ev=servedResultOf(evaluation.records,s.starId),r=ev&&packet.records.find(x=>x.recordId===`supporting-stars-v1.${ev.recordKey}`);
+  if(ev){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
   else assert.deepEqual(s,{starId:s.starId,publication:'withheld'});}
 });
 test('real HTTP cannot expose private completed inputs or enable source completion via query flags',async t=>{
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const base=`http://127.0.0.1:${server.address().port}`;
- const response=await fetch(base+'/api/supporting-stars/tuong_quan?completeSourceContext=1&includeDraft=1');const body=await response.json();assert.equal(response.status,200);assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
+ const response=await fetch(base+'/api/supporting-stars/tuong_quan?completeSourceContext=1&includeDraft=1');const body=await response.json();assert.equal(response.status,200);
+ // Query flags change nothing: the response is exactly the committed artifact item. Tướng Quân is served from its released
+ // Toàn Thư secondary record (OD-SUP-TQ-01); the Han-bearing Tân Biên primary record with the completed source stays withheld.
+ assert.deepEqual(body,await (await fetch(base+'/api/supporting-stars/tuong_quan')).json());
+ const root=fileURLToPath(new URL('../../',import.meta.url)),inputs=readSupportingInputs(root),item=deriveSupportingStarRelease(inputs).artifact.stars.find(s=>s.starId==='tuong_quan');
+ const primary=JSON.parse(inputs.packet).records.find(r=>r.recordId==='supporting-stars-v1.tuong_quan');
+ assert.equal(body.publication.state,item.publication);
+ if(item.publication==='released'){assert.notEqual(item.contentDigest,primary.contentDigest);assert.deepEqual(Object.keys(body).sort(),['content','contentVersion','displayName','provenance','publication','schema','scope','starId']);assert.deepEqual(body.content,{sections:item.publicContent.sections,facts:item.publicContent.facts});}
+ else assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
+ assert.doesNotMatch(JSON.stringify(body),/\p{Script=Han}|sourceContext|completeParsed|contentDigest|sourceRevision|\.b3\//u);
  for(const url of ['/.b3/ai-review/supporting/tuong_quan.json','/.b3/ai-review/source-context/'+ '0'.repeat(64)+'.txt','/scripts/release/prepare-ai-review.mjs','/docs/engineering/release-preparation/supporting-complete-source-handoffs/handoff.json'])assert.equal((await fetch(base+url)).status,404);
 });
