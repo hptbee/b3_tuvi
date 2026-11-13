@@ -9,6 +9,7 @@ import {compileP2Placement} from './p2Encoding.js';
 import {prepareV3P2Unit} from './p2Preparation.js';
 import {loadP2ExecutionCorpus} from './p2Corpus.js';
 import {createP2IntegrationFromCorpus} from './p2Integration.js';
+import {applyPalaceUnitSuccessors,loadPalaceSuccessorPackets} from './palaceSuccessors.js';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 const fail=code=>{throw Error(code);};
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
@@ -29,8 +30,15 @@ export function loadPalaceSources(root){
 }
 /** Compiles and prepares every pinned palace-family unit beside the complete Ref001/legacy corpus (one registry, all peers intact). */
 /** `corpus`: an already-loaded execution corpus of the same root may be shared (read-only, frozen); otherwise it is loaded here. */
-export function loadP2Palaces(root,{corpus:shared}={}){
-    const sources=loadPalaceSources(root),corpus=shared??loadP2ExecutionCorpus(root);
+/**
+ * options.unitSuccessors (default false): replace each superseded unit, in place and under the same id, by its pinned same-ID source
+ * successor (palace-successor-pins.v1.json, palaceSuccessors.js). The default keeps the frozen encodings exactly as the frozen research
+ * witness verifications observed them; the published executor requests the successors, so the executed definition is the one the
+ * release record carries (v3Inputs.js V3_PALACE_SOURCE_SUCCESSORS substitutes the same successor).
+ */
+export function loadP2Palaces(root,{corpus:shared,unitSuccessors=false}={}){
+    const base=loadPalaceSources(root),corpus=shared??loadP2ExecutionCorpus(root);
+    const sources=unitSuccessors?freeze({...base,packets:applyPalaceUnitSuccessors(base.packets,loadPalaceSuccessorPackets(root,pins),pins)}):base;
     const relations=corpus.legacy.inputs.documents.relations,known=new Set(corpus.entries.map(e=>e.id)),handles=[],inventory=[];
     for(const packet of sources.packets)for(const raw of packet.units){
         if(known.has(raw.unitId))fail(`PALACE_DUPLICATE_CANONICAL_ID:${raw.unitId}`);known.add(raw.unitId);
@@ -39,7 +47,7 @@ export function loadP2Palaces(root,{corpus:shared}={}){
         const prepared=prepareV3P2Unit(compiled.unit,input,relations);
         if(!prepared.valid)fail(`PALACE_PREPARATION_FAILED:${raw.unitId}:${prepared.errors.map(e=>e.code).join(',')}`);
         handles.push(prepared.handle);
-        inventory.push({unitId:raw.unitId,starId:raw.starId,palaceId:raw.palace,encodeStatus:raw.encodeStatus,source:raw.locator,compiled:true,
+        inventory.push({unitId:raw.unitId,starId:raw.starId,palaceId:raw.palace,encodeStatus:raw.encodeStatus,source:raw.locator,compiled:true,...(raw.supersedes?{supersedes:raw.supersedes.unitDigest}:{}),
             interpretationAllowed:false,blockers:raw.blockers,dependencies:compiled.dependencies.length,witnessCount:raw.witnesses.length,publication:'WITHHELD'});
     }
     return freeze({sources,corpus,handles,inventory,relations,registry:createP2IntegrationFromCorpus(corpus,handles)});

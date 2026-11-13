@@ -1,0 +1,43 @@
+{
+  "schema": "b3.palace-successor-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "specsRef": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+  "base": {
+    "path": "backend/src/knowledge/semantics/interpretationV3/palace-registry-pins.v1.json"
+  },
+  "files": {
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/contextual-stars-v2/SPECS.json": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-d2.json": "2a06cc2631e10e6cd5c34332e10a0dedaf61bf0b12347a24b71368b8f50b06bf",
+    "docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json": "2ce8e86d7cec47ecb98d58b4c74112f89a80a1d95988751db151abeafe3e29d4"
+  },
+  "families": [
+    {
+      "id": "phuthed2r2",
+      "palace": "phu_the",
+      "packetRef": "docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json",
+      "stars": [
+        "thien_dong"
+      ],
+      "packet": "9f74fa84791877f5d23058fe446997e5e2165121de01ee955add479af2e806fd",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_dong:phu_the:1": "66eb3b99b1034395748e6d80d5df8765d09238e4063c3780aaa25c1ef23c0867"
+      },
+      "supersedes": {
+        "P2:thien_dong:phu_the:1": {
+          "familyId": "phuthed2",
+          "packetRef": "docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-d2.json",
+          "packetFileSha256": "2a06cc2631e10e6cd5c34332e10a0dedaf61bf0b12347a24b71368b8f50b06bf",
+          "unitDigest": "a9ffd5914545b194080b3db308318beb94292d7c8733a7accf1adc2c8ce93ad9"
+        }
+      },
+      "notRegistered": []
+    }
+  ]
+}
