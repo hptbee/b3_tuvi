@@ -1,6 +1,30 @@
 # Tử Vi master roadmap
 
-> **LIVE STATUS — 2026-11-09 / `feature/chinhtinh` evidence checkpoint `ec154f33` (merged #489 main sync, #490 QA, #493 D-1 packet, #494 domain research; #438 still Draft).** Canonical V3 release remains **104/116 RELEASED**, **77/168 major-star×functional-palace cells**. The generated [coverage matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) is a snapshot pending review of its classification; this document does not approve or publish any reading.
+## 0. Current execution rebaseline — `main` 2026-11-13
+
+> **Current baseline:** `main` `8bb26890320da7fd7cf233428b1127339a704995`, after merged [#438](https://github.com/hptbee/b3_tuvi/pull/438), [#530](https://github.com/hptbee/b3_tuvi/pull/530), and [#562](https://github.com/hptbee/b3_tuvi/pull/562). [CURRENT_STATUS.md](CURRENT_STATUS.md) owns detailed live evidence; [TRACKER](chinhtinh-campaign/TRACKER.md) owns the concise Chính Tinh worklist. Milestone/phase contracts and the historical roadmap below are not rewritten by this checkpoint.
+
+| Release axis | Verified current value | Safety boundary |
+| --- | --- | --- |
+| V3 artifact | **115 RELEASED / 127 candidates; 12 WITHHELD** | `RELEASED` is a committed publication state, not proof of deployment |
+| Artifact major-star coverage | **87/168 distinct cells (51.8%)**; 12/14 Mệnh | Goal 80% = 135 cells; **48 more** artifact-covered cells needed |
+| Runtime-served (derived) | **106 units, 79/168 cells (47.0%)** | 9 released units in 8 cells are unserved while v2 lane is off; **56 more** to reach 135 runtime-served cells |
+| Research | **167/168** cells have a located source; **27** have recorded source/school disputes | Located source is not editorial/owner/source-authentication approval |
+| Unreleased artifact cells | **81**: D1 29; D3 7; H5 2; other domain 34; source-limited 5; no-source 4 | **0 SOURCE_READY** in the current generated classification |
+| Runtime pins | v1 `57eee207`; `V3_DOMAIN_AUTHORITY_V2_BASE=null` | v2 decisions present in history, but the lane remains fail-closed |
+
+### Next deliverables (current order)
+
+1. **P0 — Re-establish exact-head QA.** Run the canonical full suite, independent release/ledger/coverage validations, chart → public HTTP → React, privacy/WITHHELD tests, and documented environment checks on a stable clean HEAD. The existing [generated release audit](chinhtinh-campaign/RELEASE_AUDIT.md) is **stale** (106/11, older comparison commit). Regenerate via `scripts/qa/audit-released.mjs --write` then `--check` and commit the actual output only. No historical audit verdict is a PASS on the current head.
+2. **P0 — Review authorization, not automatically activate it.** The merged AUTHORITY_V2 infrastructure cited by nine releases is configured OFF. Assess trusted main ancestry, record/pin integrity, acceptance scope and exact positive/excluded witnesses with independent engineering/security review. Keep `V3_DOMAIN_AUTHORITY_V2_BASE=null` unless the required owner/reviewer decisions and regressions are completed in a separate approved change.
+3. **P1 — Resolve source-defined blockers.** Use the [current matrix](chinhtinh-campaign/COVERAGE_MATRIX.md), not old 63-SOURCE_READY claims. The largest buckets are D-1 (29 cells) and other-domain (34 cells). [#560](https://github.com/hptbee/b3_tuvi/pull/560) explicitly prevents extending the existing D-1 Mệnh decision into non-Mệnh palace brightness.
+4. **P1 — Editorial successors.** Independently review revised/rejected/WITHHELD candidates at their current exact digests; preserve source rights, disclosure, vetoes and immutable history. No documentation-only update may mark any such unit released.
+
+**Verification status:** No hosted CI/check-run or complete local test PASS was established for this exact `main` head at the time of this documentation reconciliation. Record PASS/FAIL/BLOCKED/NOT_RUN from executed evidence; do not infer successful QA or deployment from merged PRs, derived counts or documentation.
+
+## Historical roadmap checkpoints (retained for provenance)
+
+> **HISTORICAL CHECKPOINT — 2026-11-09 / `feature/chinhtinh` evidence checkpoint `ec154f33` (merged #489 main sync, #490 QA, #493 D-1 packet, #494 domain research; #438 still Draft).** Canonical V3 release remains **104/116 RELEASED**, **77/168 major-star×functional-palace cells**. The generated [coverage matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) is a snapshot pending review of its classification; this document does not approve or publish any reading.
 > - **V3 artifact:** 116 registered candidates: **104 RELEASED, 12 WITHHELD**. **77/168** distinct chính tinh × functional-palace cells released; **11/14** Mệnh stars (Thái Dương, Thiên Đồng, Thất Sát not released at Mệnh).
 > - **Runtime (derived, not executed against a deployment):** `V3_DOMAIN_AUTHORITY_BASE` = `57eee207` (D-8a + D-8 S1/S2 active). A released unit counts as runtime-authorized when every `servedUnder` decision it declares is active at that pin (`scripts/planning/build-chinhtinh-coverage.mjs`). Result: **104 units / 77 cells / 11 Mệnh stars**. Serving still needs a Git-capable trusted runtime and an evaluable real chart; Git-less images fail closed.
 > - **Per palace (released cells / released units / withheld units):** Mệnh 11/27/7, Phúc Đức 9/11/0, Thiên Di 9/10/0, Phu Thê 8/8/0, Phụ Mẫu 7/7/0, Nô Bộc 5/6/0, Quan Lộc 5/5/5, Tài Bạch 5/11/0, Tử Tức 5/5/0, Điền Trạch 6/7/0, Tật Ách 5/5/0, Huynh Đệ 2/2/0.
@@ -146,7 +170,7 @@ Fix concrete local API/UI privacy and interpretation defects exposed by released
 
 F5 completeness and the missing **Thất Sát × Tài Bạch** passage are separate scoped research threads. Advance them when their evidence matters for the next selected cell; they do not freeze unrelated product work. Source authentication and rights questions remain disclosed, never claimed resolved by test coverage.
 
-## 4. Active critical path and parallelism (2026-11-07; all #430–#433 merged)
+## 4. Historical critical path and parallelism (2026-11-07; all #430–#433 merged)
 
 1. **P0 / trusted runtime activation:** #430 adopted D-8 S1/S2, #431 genuinely released Thiên Cơ × Mệnh 03a, but accepted base `b2fe16ff` predates the decision. Update the pin under independent review, prove real Thiên Cơ+Thiên Lương shared-Mệnh Thìn/Tuất positives and negatives/uncertain charts, HTTP→React, source/digest/authority, no private leakage. Preserve D-8 S3 unadopted and Git-less fail-closed. **Do not re-adopt #430 or forge release state.**
 2. **P0 / merged-main QA:** inspect current Actions outcomes and remediate proven failures without weakening gates. #433's Docker image build and 95/95 smoke/privacy checks were at its own SHA; no current-main full-suite/deployment PASS.
@@ -157,7 +181,7 @@ F5 completeness and the missing **Thất Sát × Tài Bạch** passage are separ
 
 **Principle:** owner-adopted decision ≠ runtime-active accepted base ≠ released artifact ≠ matching chart served publicly.
 
-## 5. Active next deliverables (Data-first, after 2026-11-07 reconciliation)
+## 5. Historical next deliverables (Data-first, after 2026-11-07 reconciliation)
 
 | Workstream | Next outcome | Gate |
 | --- | --- | --- |
