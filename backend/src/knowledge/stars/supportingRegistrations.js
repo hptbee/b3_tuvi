@@ -292,7 +292,7 @@ export const SUPPORTING_LUU_HA = Object.freeze({
 // the two stars only as a pair). Palace lines are not encoded (point 2); no pair identity (point 3).
 export const SUPPORTING_KHOI_VIET_JOINT = Object.freeze({
   "path": "docs/engineering/release-preparation/supporting-khoi-viet-joint/registration.json",
-  "sha256": "b33dc4830283e214df914b034b86b0418766135b4aa11a8ab4e761ec2c74f1c1",
+  "sha256": "8e2f911e8f0df57732af8dfced8019e60c380921cbfbe1668658b43fff45424b",
   "ids": [
     "thien_khoi",
     "thien_viet"

@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_viet",
+  "reviewedDigest": "420916f4bbafd1367cda691705dfd6fb775baef55084cb98cf703d14907e201c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T18:08:36Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked every public statement against J2:85-86, J2:449, WS1:9-10 and J3:492-496/505. Classification (cát tinh, not chính diệu), element Hỏa and Thiên Ất quý nhân come from J2:85-86 and J2:449. The early-success, refined-dignity, hung/Kỵ-limited, women's and Hy Di Q&A predicates, the formations (kẹp Mệnh kỳ cách, Mệnh Thân đỗ đạt, Xương Khúc Lộc Tồn đài phụ / bình thường chỉ hợp tu hành, phụ tinh phúc thọ, Tả Hữu Khôi Việt phúc thọ vượng phu ích tử) and the Kình Dương/Linh Tinh/Địa Không/Địa Kiếp gloss all match their cited lines. Nothing is copied at length.",
+          "locator": "publicContent.sections[0..5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "For 如吉方論 (J3:493 note), the main rendering 'phải có cát tinh mới luận như vậy' is one interpretation of a terse note. The parenthetical alternative discloses this, so it is acceptable. A more neutral wording would be: 'lời chú ghi \"luận như ở phương vị tốt\" (lời chú ngắn, cũng có thể hiểu là phải có cát tinh)'.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:493"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The 若遇大難 clause (WS1:10) starts a new 若 sentence after the Tử Phủ/Nhật Nguyệt/Xương Khúc/Tả Hữu/Quyền Lộc condition. The prose and the noble_helper label tie it to that condition. This is a reasonable contextual reading that narrows rather than widens the scope, but the source does not state the scope.",
+          "locator": "sections[1].paragraphs[1]; facts.themes[noble_helper]; KV-WS1:10"
+        },
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: Mệnh/Thân, the extra cát tinh requirement, tam hợp chiếu, hung/Kỵ, hình sát xung, the women-only clauses, the inferred women's reading for 若加惡殺 (marked as inferred), the after-forty mộ khố caveat (scope left open), the joint-subject caveat, and the 三星 and 二上 ambiguities. No palace-specific lines are encoded (OD-SUP-KV-01 point 2).",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "These adverse readings are given at full strength: 不為文章秀士; 不免私情淫佚 (dâm dật); 見刑殺沖會者平常，只宜僧道. The period (hạn) readings, including the women's and children's lines, are summarised and disclosed as not presented. The palace lines are disclosed as not presented. The chronic-illness topic of the disputed J3:495 clause is named visibly rather than hidden. Favourable lines use 'ắt' only where the source has 必, and never for illness, death or kin harm.",
+          "locator": "sections[2], sections[4], sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "favourable paragraph 4 is one very long sentence with nested parentheses and is hard to read. Consider splitting each formation into its own sentence.",
+          "locator": "sections[1].paragraphs[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "In 'Các câu về Mệnh, Thân cũng có chủ ngữ là cả cặp Khôi Việt', the word 'cũng' has no antecedent. Suggested: 'Các câu về Mệnh, Thân đều có chủ ngữ là cả cặp Khôi Việt'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The J3:495 Qing/Ming variant at the last two characters (尤多 vs 烟霞) is shown neutrally, with no precedence and no reading presented (OD-SUP-KV-01 point 4). The text states visibly that the source speaks of the pair and that no line gives Thiên Việt its own meaning, and that the lines naming Thiên Khôi repeat the joint predicates. These ambiguities are disclosed: 輔星, 二上, 三星, 吉方 and 聚美妻 sex.",
+          "locator": "sections[4], sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Ming witness reading and the lines naming Thiên Khôi alone are not among the bundle citations: the Ming reading appears only in the internal dispute note. Their existence cannot be checked against cited lines here. Consider adding citations in a later revision.",
+          "locator": "disputes[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'thế tọa quý hướng quý theo nghĩa chữ cũng gợi ý một sao ở cung ngồi, một sao ở cung hướng về' is an editorial gloss on the term's literal meaning. It is flagged as such ('câu gốc không giải thích thêm') and is not presented as a reading.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "There is no scientific or diagnostic claim and no certain prediction about the reader. The text frames the content as traditional and as not a conclusion about the chart.",
+          "locator": "sections[0], sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư and to Hy Di tiên sinh (諸星問答論) is correct. The public text contains no Han characters and states no rights, authentication, image-check, review, release or approval status. The content is paraphrase only. Authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of the current text (digest 420916f4…) of the Thiên Việt general record, which carries the joint Khôi Việt text authorised by OD-SUP-KV-01. Every section and theme label was checked against the cited Qing-family lines J2:85-86 and J2:449, WS1:9-10, and J3:492-496 and 505. Translation, conditions and polarity are faithful. Adverse, women-only and period readings are rendered or visibly disclosed. The J3:495 Qing/Ming variant is withheld neutrally, as point 4 requires. The text states visibly that the source treats the pair and that no line gives Thiên Việt its own meaning. The public text has no Han characters and no status statements. Only LOW and INFO findings remain, mostly about readability and about citing the Ming witness and the Khôi-alone lines. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -13,13 +13,13 @@ This folder registers the general records `supporting-stars-v1.thien_khoi` and `
 | `KV-J2` | Qing 全書 卷二, iztro pinned transcription (`derived-juan2.txt`) | 85–86 (吉星, not 正曜; 屬火), 449 (魁鉞 section) |
 | `KV-J3` | Qing 全書 卷三, iztro pinned transcription (`derived-juan3.txt`) | 492–496 (formations; 495 disputed), 505 (左右魁鉞) |
 | `KV-WS1` | Qing 全書 卷一, zh.wikisource oldid 7913704, 諸星問答論 (pinned excerpt) | answer on 天魁天鉞 |
-| `KV-W1-GUSUI` | W1 Ming print (NAJ 子060-0001), 骨髓賦, single-pass AI transcription | 魁星臨命位列三台 with its interlinear note (identity evidence only) |
+| `KV-W1-GUSUI` | W1 Ming print (NAJ 子060-0001), 骨髓賦, single-pass AI transcription | 魁星臨命位列三台 with its interlinear note, which reads it with both 魁 and 鉞 (cited as identity evidence) |
 
 Source authentication and rights stay `UNRESOLVED`.
 
 ## Review history
 
-- **Editorial version `.1`** (digest `6058b4ef…`) was rejected by all four independent reviewers, two per record. None of these rejections was recorded in the ledger, because nothing had been merged; the reports are kept in the operator's evidence archive. Their main findings were:
+- **Editorial version `.1`** (digest `6058b4ef…`) was rejected by all four independent reviewers, two per record. None of these rejections was recorded in the ledger, because nothing had been merged. Every report is committed in full under [`supporting-release-audit/unrecorded-reviews/`](../supporting-release-audit/unrecorded-reviews/INDEX.json), with its full sha256. Their main findings were:
   - one HIGH finding: a women's-chart clause (加惡殺…不免私情淫佚) was applied to everyone;
   - dropped conditions: 坐貴向貴, 更迭相守, the Mệnh condition of J3:496, and the Mệnh/Thân-only condition of the 大抵 sentence;
   - softened strength: 必 rendered as "thường", 不免 as "khó tránh";
@@ -35,7 +35,14 @@ Source authentication and rights stay `UNRESOLVED`.
   - it did not say whether one star in Mệnh is enough;
   - two theme labels dropped their conditions.
   None of these v3 reports was recorded.
-- **Version `.4`** (digest `bce228b6…`) fixes all three defects and the related LOW points. All four new independent reviewers approved it, two per record, with no HIGH or MEDIUM findings. For each record, the `.A` report is recorded in the ledger (`ai-reviews/<starId>-bce228b6d6dc.json`) and the `.B` report is filed as its second review. Both records are RELEASED.
+- **Version `.4`** (digest `bce228b6…`) fixed all three defects. All four new independent reviewers approved it, and the approvals were briefly recorded on the unmerged branch. An independent audit (Fable, advisory) then found two problems:
+  - the disputed clause was still published as an *unfavourable* theme, which took a side the decision leaves open (point 4);
+  - the earlier reports were not in the repository.
+  The version `.4` approvals were therefore removed from the ledger before merge, and all reports moved to `unrecorded-reviews/`.
+- **Version `.5`** (digest `f092382c…`) made the disputed theme neutral and fixed several LOW points. Two reviewers approved (Thiên Khôi) and two rejected (Thiên Việt). The rejections were valid: the note 如吉方論 had been rendered as an analogy instead of a condition. No version `.5` report was recorded.
+- **Version `.6`** (digest `420916f4…`) fixes that and tightens the theme labels. All four new independent reviewers approved it, two per record, with no HIGH or MEDIUM findings. For each record the `.A` report is recorded in the ledger (`ai-reviews/<starId>-420916f4bbaf.json`) and the `.B` report is filed as its second review. Both records are RELEASED.
+
+Every report that is not a ledger decision (versions `.1` to `.5`, 20 reports) is committed in full under [`supporting-release-audit/unrecorded-reviews/`](../supporting-release-audit/unrecorded-reviews/INDEX.json). The short tables below are kept for reference.
 
 | Report (v1, all rejected) | sha256 (first 16) |
 | --- | --- |

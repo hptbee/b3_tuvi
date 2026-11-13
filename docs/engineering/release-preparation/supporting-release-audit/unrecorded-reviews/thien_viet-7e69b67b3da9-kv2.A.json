@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_viet",
+  "reviewedDigest": "7e69b67b3da96df5d8c00634a9da74d865b0ce96688414e502c07a671d21e1ce",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:15:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The note at J3:496 reads '二上在命' (likely a transcription slip for 二星). The rendering 'hai sao ở Mệnh' is the plausible reading, but the anomaly is silently normalised. It does not change the meaning.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:496-496"
+        },
+        {
+          "severity": "LOW",
+          "text": "'thần hòa hợp' drops 上界 ('上界和合之神'); 'thần hòa hợp ở thượng giới' would be more exact. This is minor and changes no polarity.",
+          "locator": "sections[1].paragraphs[1]; KV-WS1:9-10"
+        },
+        {
+          "severity": "INFO",
+          "text": "The statement that a few phú lines name Thiên Khôi alone and repeat the joint predicates cites no line in this bundle. It matches the OD-SUP-KV-01 description and is a scope note, not a reading. It could not be verified from the cited lines.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The theme label 'khi hội cát tinh, gặp nạn có quý nhân giúp' generalises the condition. The source ties the help in great trouble to Khôi in Mệnh and Việt in Thân (or the reverse) meeting the named stars (Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc). The prose in sections[1].paragraphs[1] keeps the full condition. Optional tightening: 'Thiên Ất quý nhân; Khôi Mệnh Việt Thân hội cát tinh thì gặp nạn có quý nhân giúp'.",
+          "locator": "facts.themes[noble_helper]"
+        },
+        {
+          "severity": "INFO",
+          "text": "These conditions are kept: Mệnh/Thân, the added auspicious stars, tam hợp, 坐貴向貴, the absence of hình sát xung, nữ mệnh, and Mệnh/Thân being best with tam phương lesser. The women-only sentence after 'ác sát' is explicitly flagged as an inference from context. The scope of the 40-year mộ khố clause is disclosed as unclear rather than assigned.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The J2:449 period reading '限步逢之必主清高，名成利就' is not named. The generic disclosure 'Lời về vận hạn, như ...' covers it only by implication. It is favourable, so nothing adverse is hidden. Optional: add 'gặp ở vận thì thanh cao, danh thành lợi tựu' to the list in the limitations section.",
+          "locator": "sections[5].paragraphs[1]; KV-J2:449"
+        },
+        {
+          "severity": "INFO",
+          "text": "The adverse readings appear at full strength: no outstanding writer when meeting hung/Kỵ (only a teacher), the women's 私情淫佚 under 惡殺, and 平常, 只宜僧道 under 刑殺沖會. The adverse chronic-illness clause (J3:495) is disclosed by subject and withheld only under OD-SUP-KV-01 point 4.",
+          "locator": "sections[2]; sections[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'thì phúc thọ vẹn toàn ở mọi cung' for '諸宮福壽雙全' reads slightly awkwardly. It is acceptable as a literal rendering.",
+          "locator": "sections[1].paragraphs[3]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing/Ming variant at J3:495 (尤多 vs 烟霞) is presented neutrally. The statement that only one reading speaks of long illness is defensible, because 痼疾烟霞 is the classical idiom for a passion for reclusion. No reading is presented, as OD-SUP-KV-01 point 4 requires. The text does not say that the pair has no individual Thiên Việt meaning; it says no line gives Thiên Việt its own meaning, which is accurate. The palace lines are disclosed as not applied.",
+          "locator": "sections[4].paragraphs[0]; disputes[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The sentence saying the pair never shares a palace under the app's placement is a scope explanation about the app, not a source claim. It is accurate for the standard Khôi/Việt placement. No certain medical, mortality, fertility or kin prediction is made. The 'ắt' statements concern success, marriage and help and are framed with 'theo sách' or 'sách nói'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There are no Han characters in the public text. The text states no status for rights, authentication, image checks, review or release. Attribution goes to the Toàn Thư and to Hy Di tiên sinh's answer. The content is paraphrase, not lengthy reproduction. Authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every paragraph and theme label of the joint Khôi Việt general record (Thiên Việt copy) against KV-J2:85-86 and 449, KV-WS1:9-10 and KV-J3:492-496 and 505, against the brief's strict rules, and against OD-SUP-KV-01 as stated by the operator. The text says visibly that the source speaks of the pair and that no line gives Thiên Việt its own meaning. The predicates and conditions are kept, favourable and adverse readings (including the women's 私情淫佚) are at full strength, and the Qing/Ming variant clause is disclosed and withheld. The period and palace lines are disclosed as not presented. There are no Han characters, no status claims and no certain predictions. Only LOW and INFO findings remain, so the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

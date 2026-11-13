@@ -43,8 +43,10 @@ Answer: **Thông qua cả hai (Recommended)**. The option read: "Ghi nguyên vă
    The records are released only after two independent reviewers approve them and every other gate passes.
 2. **Answer (c).** Palace lines whose subject is 魁鉞 (Tử Tức, Tài Bạch, Phúc Đức; Phu Thê for 夫婦美麗) are not encoded. No contextual unit is created for them. The reading stays UNRESOLVED.
 3. **Not now.** No pair identity for 魁鉞 is added. It may be revisited when formations (cách cục) are reopened.
-4. **Adopted.** Where the Ming and Qing witnesses differ (妻妾 得妻財; 疾厄 魁鉞 / 羊鈴; 父母 魁鈴 / 魁鉞; 痼疾烟霞 / 痼疾尤多), nothing is encoded until the Ming reading is read from the page image. After that, both readings are shown without precedence.
-5. **Adopted.** This decision does not authenticate any edition or clear rights. It registers and releases nothing by itself. No Nghê Hải Hạ statement counts as classical support.
+The owner's answer for points 4 and 5 was to record the draft verbatim. The draft text is:
+
+4. **Adopted.** *Variants.* Where the Ming and Qing witnesses differ (妻妾 得妻財; 疾厄 魁鉞 / 羊鈴; 父母 魁鈴 / 魁鉞; 痼疾烟霞 / 痼疾尤多), nothing is encoded until the Ming reading is read from the page image. After that both readings are shown without precedence unless the owner decides otherwise.
+5. **Adopted.** *Limits.* This does not authenticate any edition or clear rights. It registers, reviews and releases nothing. It does not make any Nghê Hải Hạ statement classical support.
 
 ## What it does not decide
 

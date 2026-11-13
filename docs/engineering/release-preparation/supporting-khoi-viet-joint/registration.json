@@ -57,7 +57,7 @@
       "aliases": [],
       "identity": {
         "namespace": "STAR_CATALOG",
-        "note": "General record carrying the joint 魁鉞 classical text (OD-SUP-KV-01 point 1). The source treats 天魁 only together with 天鉞; this record has the same public text as its partner's.",
+        "note": "General record carrying the joint 魁鉞 classical text (OD-SUP-KV-01 point 1). The source treats 天魁 only together with 天鉞; this record has the same public text as its partner's. The Ming note on 魁星臨命 reads it with both stars (KV-W1-GUSUI).",
         "evidence": [
           {
             "source": "KV-J2",
@@ -70,6 +70,12 @@
             "startLine": 449,
             "endLine": 449,
             "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+          },
+          {
+            "source": "KV-W1-GUSUI",
+            "startLine": 108,
+            "endLine": 109,
+            "lfSha256": "5d5b686683f491edea1ba273a611af263d60907c44e6f906c3a73d5f51d10d71"
           }
         ]
       },
@@ -124,7 +130,7 @@
       "themes": [
         {
           "key": "noble_helper",
-          "labelVi": "Thiên Ất quý nhân; Khôi, Việt thủ Mệnh, Thân hội cát tinh thì gặp nạn có quý nhân giúp",
+          "labelVi": "Thiên Ất quý nhân; Khôi, Việt thủ Mệnh, Thân gặp Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc thì gặp nạn có quý nhân giúp",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -164,7 +170,7 @@
         },
         {
           "key": "refined_dignity",
-          "labelVi": "Ở Mệnh, Thân: thông minh, thanh tú, có uy và phong thái",
+          "labelVi": "Ở Mệnh, Thân: dù không giàu sang vẫn thông minh, thanh tú, có uy và phong thái",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -178,7 +184,7 @@
         },
         {
           "key": "wealth_with_auspicious",
-          "labelVi": "Tọa quý hướng quý hoặc hội Tả Hữu, cát tinh: giàu sang; cách Xương Khúc Lộc Tồn không bị hình sát xung: bậc đài phụ",
+          "labelVi": "Vào Mệnh theo thế tọa quý hướng quý, hoặc hội Tả Hữu, cát tinh: giàu sang; cách Xương Khúc Lộc Tồn không bị hình sát xung: bậc đài phụ",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -212,7 +218,7 @@
         },
         {
           "key": "fortune_longevity_with_assistants",
-          "labelVi": "Phúc thọ khi cùng phụ tinh, hoặc cùng Tả Phù, Hữu Bật",
+          "labelVi": "Phúc thọ khi cùng phụ tinh; cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh)",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -232,7 +238,7 @@
         },
         {
           "key": "female_noble_marriage",
-          "labelVi": "Nữ mệnh gặp cát tinh: vợ bậc tể tướng; có Tả Phù, Hữu Bật, Khôi Việt ở Mệnh: vượng chồng ích con",
+          "labelVi": "Nữ mệnh gặp cát tinh: phần nhiều làm vợ bậc tể tướng; cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh): vượng chồng ích con",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -300,8 +306,8 @@
         },
         {
           "key": "disputed_many_malefics_clause",
-          "labelVi": "Câu gặp nhiều sát tinh: hai bản ghi khác nhau, chưa trình bày",
-          "polarity": "unfavourable",
+          "labelVi": "Câu về Khôi Việt gặp nhiều sát tinh: hai bản chép ghi khác nhau",
+          "polarity": "neutral",
           "conditional": true,
           "evidence": [
             {
@@ -363,9 +369,9 @@
         "overviewVi": "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp, gọi là Khôi Việt, và không tách nghĩa riêng cho từng sao. Sách xếp hai sao vào hàng cát tinh nhưng không thuộc chính diệu, ghi hai sao thuộc Hỏa và gọi là Thiên Ất quý nhân. Phần này trình bày lời luận chung ấy, giống hệt nhau ở mục Thiên Khôi và mục Thiên Việt. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
         "favourableVi": [
           "Theo sách, người có Khôi Việt ở Mệnh hoặc Thân, lại được các cát tinh gia hội và tam hợp có cát tinh chiếu, thì ắt đỗ đạt từ trẻ. Sách cũng nói: đại để người có Khôi Việt ở Mệnh hoặc Thân thì dù không giàu sang cũng thông minh, dáng vẻ thanh tú, trong sạch, có uy đáng nể và có phong thái đáng noi theo.",
-          "Ở phần hỏi đáp về các sao, lời Hy Di tiên sinh gọi Khôi Việt là sao chủ việc khoa cử trong Đẩu số và là thần hòa hợp ở thượng giới. Khôi Việt vào Mệnh theo thế tọa quý hướng quý, hoặc có Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì không ai không giàu sang. Khi Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, lại gặp Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Hóa Quyền, Hóa Lộc, thì sách nói tuổi trẻ ắt cưới được vợ đẹp; gặp nạn lớn ắt có quý nhân giúp đỡ, dù tiểu nhân không ít cũng không thành hung.",
+          "Ở phần hỏi đáp về các sao, lời Hy Di tiên sinh gọi Khôi Việt là sao chủ việc khoa cử trong Đẩu số và là thần hòa hợp ở thượng giới. Khôi Việt vào Mệnh theo thế tọa quý hướng quý, hoặc có Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì không ai không giàu sang. Khi Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, lại gặp Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Hóa Quyền, Hóa Lộc, thì sách nói tuổi trẻ ắt cưới được vợ đẹp; gặp nạn lớn ắt có quý nhân giúp đỡ, dù tiểu nhân không chỉ một cũng không thành hung.",
           "Sau lời về vận hạn, đoạn hỏi đáp viết tiếp: có điều hung cũng không thành tai họa; người làm quan thì hiền mà uy vũ, danh tiếng xa; người tu hành được hưởng phúc; sống hòa thuận với người, không đến nỗi hèn kém; nữ mệnh nhiều cát tinh thì làm vợ bậc tể phụ, được luận là mệnh phụ.",
-          "Sách nêu thêm một số cách: Khôi Việt kẹp Mệnh là cách lạ; Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt, theo lời chú ở Mệnh, Thân là đẹp nhất, ở tam phương thì kém hơn; Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn giúp mà không bị hình sát xung thì quý hiển ở bậc đài phụ, theo lời chú ở Mệnh, Thân là đẹp, ở tam phương thì kém hơn; Khôi Việt cùng phụ tinh thì phúc thọ (chữ phụ tinh có thể chỉ riêng Tả Phù hoặc chỉ chung các phụ tinh, sách không nói rõ; lời chú của câu này có chữ khó đọc nên điều kiện cung trong lời chú không được trình bày); Tả Phù, Hữu Bật, Khôi Việt thì phúc thọ, lời chú ghi ba sao ở Mệnh thì phúc thọ đều tốt đẹp nhưng không nói rõ là ba sao nào, nữ mệnh gặp thì vượng chồng, ích con.",
+          "Sách nêu thêm một số cách: Khôi Việt kẹp Mệnh là kỳ cách; Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt, theo lời chú, phải có cát tinh mới luận như vậy (lời chú ngắn, cũng có thể hiểu là luận như ở phương vị tốt), ở Mệnh, Thân là đẹp nhất, ở tam phương thì kém hơn; Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn giúp mà không bị hình sát xung thì quý hiển ở bậc đài phụ, theo lời chú ở Mệnh, Thân là đẹp, ở tam phương thì kém hơn; Khôi Việt cùng phụ tinh thì phúc thọ (chữ phụ tinh có thể chỉ riêng Tả Phù hoặc chỉ chung các phụ tinh, sách không nói rõ; lời chú của câu này có chữ khó đọc nên điều kiện cung trong lời chú không được trình bày); Tả Phù, Hữu Bật, Khôi Việt thì phúc thọ, lời chú ghi ba sao ở Mệnh thì phúc thọ đều tốt đẹp nhưng không nói rõ là ba sao nào, nữ mệnh gặp thì vượng chồng, ích con.",
           "Ở mục Khôi Việt, sách cũng ghi nữ mệnh gặp cát tinh thì phần nhiều làm vợ bậc tể tướng, gặp hung sát cũng chủ phú quý."
         ],
         "unfavourableVi": [
@@ -373,16 +379,16 @@
           "Ở phần hỏi đáp, ngay sau câu về nữ mệnh, sách nói nếu thêm ác sát thì vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật; theo mạch văn và câu tương ứng ở mục Khôi Việt, câu này nói về nữ mệnh.",
           "Với cách Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn, lời chú nói nếu gặp hình sát xung hội thì chỉ bình thường, chỉ hợp với người tu hành."
         ],
-        "conditionsVi": "Phần lớn lời luận tốt đi kèm điều kiện Khôi Việt ở Mệnh hoặc Thân; nhiều câu còn đòi có thêm cát tinh. Riêng cách có Văn Xương, Văn Khúc, Lộc Tồn đòi thêm không bị hình sát xung; với nữ mệnh, sách nói gặp hung sát vẫn chủ phú quý. Các câu về Mệnh, Thân cũng có chủ ngữ là cả cặp Khôi Việt; sách không nói rõ chỉ một sao ở Mệnh hoặc Thân đã đủ điều kiện hay chưa. Riêng câu Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, và thế tọa quý hướng quý nói đến hai sao ở hai cung khác nhau. Lời về vợ đẹp là lời nói về việc lấy vợ; sách không ghi rõ thêm điều kiện nam hay nữ mệnh. Các câu riêng cho nữ mệnh được ghi rõ là nữ mệnh. Trong phần hỏi đáp còn có câu: sau bốn mươi tuổi gặp mộ khố thì không đoán như trên; câu này đứng cuối lời về vận hạn nên chưa rõ áp dụng cho những câu nào. Các câu theo từng cung chức năng khác cũng có chủ ngữ là cả cặp, mà trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung, nên các câu ấy chưa được áp dụng theo cung. Phần này không áp dụng quy tắc tương tác nào.",
-        "disputesVi": "Sách còn một câu về trường hợp Khôi Việt gặp nhiều sát tinh, gồm Kình Dương, Linh Tinh, Địa Không, Địa Kiếp. Ở câu này, bản chép thuộc dòng in thời Thanh và một bản chép lại của bản in thời Minh ghi khác nhau ở hai chữ cuối, và một trong hai cách đọc nói về bệnh lâu ngày. Vì hai bản ghi khác nhau chưa được giải quyết, câu này chưa được trình bày như một lời luận.",
+        "conditionsVi": "Phần lớn lời luận tốt đi kèm điều kiện Khôi Việt ở Mệnh hoặc Thân; nhiều câu còn đòi có thêm cát tinh. Riêng cách có Văn Xương, Văn Khúc, Lộc Tồn đòi thêm không bị hình sát xung; với nữ mệnh, sách nói gặp hung sát vẫn chủ phú quý. Các câu về Mệnh, Thân cũng có chủ ngữ là cả cặp Khôi Việt; sách không nói rõ chỉ một sao ở Mệnh hoặc Thân đã đủ điều kiện hay chưa. Riêng câu Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, nói đến hai sao ở hai cung khác nhau; thế tọa quý hướng quý theo nghĩa chữ cũng gợi ý một sao ở cung ngồi, một sao ở cung hướng về, nhưng câu gốc không giải thích thêm. Lời về vợ đẹp là lời nói về việc lấy vợ; sách không ghi rõ thêm điều kiện nam hay nữ mệnh. Các câu riêng cho nữ mệnh được ghi rõ là nữ mệnh. Trong phần hỏi đáp còn có câu: sau bốn mươi tuổi gặp mộ khố thì không đoán như trên; câu này đứng cuối lời về vận hạn nên chưa rõ áp dụng cho những câu nào. Các câu theo từng cung chức năng khác cũng có chủ ngữ là cả cặp, mà trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung, nên các câu ấy chưa được áp dụng theo cung. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Sách còn một câu về trường hợp Khôi Việt trùng phùng mà sát tinh hội tụ, lời chú kể Kình Dương, Linh Tinh, Địa Không, Địa Kiếp. Ở câu này, bản chép thuộc dòng in thời Thanh và một bản chép lại của bản in thời Minh ghi khác nhau ở hai chữ cuối, và một trong hai cách đọc nói về bệnh lâu ngày. Vì hai bản ghi khác nhau chưa được giải quyết, câu này chưa được trình bày như một lời luận.",
         "limitationsVi": [
-          "Phần này chỉ trình bày lời luận chung về cặp Khôi Việt trong Toàn Thư. Sách không có câu nào cho Thiên Việt một nghĩa riêng. Vài câu phú chỉ nhắc Thiên Khôi, nhưng ý của các câu ấy trùng với lời luận chung của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.",
+          "Phần này chỉ trình bày lời luận chung về cặp Khôi Việt trong Toàn Thư. Sách không có câu nào cho Thiên Việt một nghĩa riêng. Một câu phú chỉ nhắc Thiên Khôi, vài câu khác nhắc Thiên Khôi cùng các sao khác; ý của các câu ấy trùng với lời luận chung của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.",
           "Lời về vận hạn, như gặp ở vận thì thanh cao, danh thành lợi tựu, phụ nữ có thêm tin vui, sinh con trai tuấn tú, đi học có công danh, sinh con gái đoan trang hơn người, và các câu theo từng cung chức năng không được trình bày như lời luận ở đây. Đây là nghĩa chung của sao, không phải kết luận cho lá số đang xem."
         ],
         "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
         "sourceTextVisibleToAuthor": true,
         "author": "claude-opus-5-5-supporting-campaign",
-        "version": "supporting-khoi-viet-joint.4"
+        "version": "supporting-khoi-viet-joint.6"
       }
     },
     {
@@ -393,7 +399,7 @@
       "aliases": [],
       "identity": {
         "namespace": "STAR_CATALOG",
-        "note": "General record carrying the joint 魁鉞 classical text (OD-SUP-KV-01 point 1). The source treats 天鉞 only together with 天魁; this record has the same public text as its partner's.",
+        "note": "General record carrying the joint 魁鉞 classical text (OD-SUP-KV-01 point 1). The source treats 天鉞 only together with 天魁; this record has the same public text as its partner's. The Ming note on 魁星臨命 reads it with both stars (KV-W1-GUSUI).",
         "evidence": [
           {
             "source": "KV-J2",
@@ -406,6 +412,12 @@
             "startLine": 449,
             "endLine": 449,
             "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+          },
+          {
+            "source": "KV-W1-GUSUI",
+            "startLine": 108,
+            "endLine": 109,
+            "lfSha256": "5d5b686683f491edea1ba273a611af263d60907c44e6f906c3a73d5f51d10d71"
           }
         ]
       },
@@ -460,7 +472,7 @@
       "themes": [
         {
           "key": "noble_helper",
-          "labelVi": "Thiên Ất quý nhân; Khôi, Việt thủ Mệnh, Thân hội cát tinh thì gặp nạn có quý nhân giúp",
+          "labelVi": "Thiên Ất quý nhân; Khôi, Việt thủ Mệnh, Thân gặp Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc thì gặp nạn có quý nhân giúp",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -500,7 +512,7 @@
         },
         {
           "key": "refined_dignity",
-          "labelVi": "Ở Mệnh, Thân: thông minh, thanh tú, có uy và phong thái",
+          "labelVi": "Ở Mệnh, Thân: dù không giàu sang vẫn thông minh, thanh tú, có uy và phong thái",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -514,7 +526,7 @@
         },
         {
           "key": "wealth_with_auspicious",
-          "labelVi": "Tọa quý hướng quý hoặc hội Tả Hữu, cát tinh: giàu sang; cách Xương Khúc Lộc Tồn không bị hình sát xung: bậc đài phụ",
+          "labelVi": "Vào Mệnh theo thế tọa quý hướng quý, hoặc hội Tả Hữu, cát tinh: giàu sang; cách Xương Khúc Lộc Tồn không bị hình sát xung: bậc đài phụ",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -548,7 +560,7 @@
         },
         {
           "key": "fortune_longevity_with_assistants",
-          "labelVi": "Phúc thọ khi cùng phụ tinh, hoặc cùng Tả Phù, Hữu Bật",
+          "labelVi": "Phúc thọ khi cùng phụ tinh; cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh)",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -568,7 +580,7 @@
         },
         {
           "key": "female_noble_marriage",
-          "labelVi": "Nữ mệnh gặp cát tinh: vợ bậc tể tướng; có Tả Phù, Hữu Bật, Khôi Việt ở Mệnh: vượng chồng ích con",
+          "labelVi": "Nữ mệnh gặp cát tinh: phần nhiều làm vợ bậc tể tướng; cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh): vượng chồng ích con",
           "polarity": "favourable",
           "conditional": true,
           "evidence": [
@@ -636,8 +648,8 @@
         },
         {
           "key": "disputed_many_malefics_clause",
-          "labelVi": "Câu gặp nhiều sát tinh: hai bản ghi khác nhau, chưa trình bày",
-          "polarity": "unfavourable",
+          "labelVi": "Câu về Khôi Việt gặp nhiều sát tinh: hai bản chép ghi khác nhau",
+          "polarity": "neutral",
           "conditional": true,
           "evidence": [
             {
@@ -699,9 +711,9 @@
         "overviewVi": "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp, gọi là Khôi Việt, và không tách nghĩa riêng cho từng sao. Sách xếp hai sao vào hàng cát tinh nhưng không thuộc chính diệu, ghi hai sao thuộc Hỏa và gọi là Thiên Ất quý nhân. Phần này trình bày lời luận chung ấy, giống hệt nhau ở mục Thiên Khôi và mục Thiên Việt. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
         "favourableVi": [
           "Theo sách, người có Khôi Việt ở Mệnh hoặc Thân, lại được các cát tinh gia hội và tam hợp có cát tinh chiếu, thì ắt đỗ đạt từ trẻ. Sách cũng nói: đại để người có Khôi Việt ở Mệnh hoặc Thân thì dù không giàu sang cũng thông minh, dáng vẻ thanh tú, trong sạch, có uy đáng nể và có phong thái đáng noi theo.",
-          "Ở phần hỏi đáp về các sao, lời Hy Di tiên sinh gọi Khôi Việt là sao chủ việc khoa cử trong Đẩu số và là thần hòa hợp ở thượng giới. Khôi Việt vào Mệnh theo thế tọa quý hướng quý, hoặc có Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì không ai không giàu sang. Khi Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, lại gặp Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Hóa Quyền, Hóa Lộc, thì sách nói tuổi trẻ ắt cưới được vợ đẹp; gặp nạn lớn ắt có quý nhân giúp đỡ, dù tiểu nhân không ít cũng không thành hung.",
+          "Ở phần hỏi đáp về các sao, lời Hy Di tiên sinh gọi Khôi Việt là sao chủ việc khoa cử trong Đẩu số và là thần hòa hợp ở thượng giới. Khôi Việt vào Mệnh theo thế tọa quý hướng quý, hoặc có Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì không ai không giàu sang. Khi Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, lại gặp Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Hóa Quyền, Hóa Lộc, thì sách nói tuổi trẻ ắt cưới được vợ đẹp; gặp nạn lớn ắt có quý nhân giúp đỡ, dù tiểu nhân không chỉ một cũng không thành hung.",
           "Sau lời về vận hạn, đoạn hỏi đáp viết tiếp: có điều hung cũng không thành tai họa; người làm quan thì hiền mà uy vũ, danh tiếng xa; người tu hành được hưởng phúc; sống hòa thuận với người, không đến nỗi hèn kém; nữ mệnh nhiều cát tinh thì làm vợ bậc tể phụ, được luận là mệnh phụ.",
-          "Sách nêu thêm một số cách: Khôi Việt kẹp Mệnh là cách lạ; Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt, theo lời chú ở Mệnh, Thân là đẹp nhất, ở tam phương thì kém hơn; Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn giúp mà không bị hình sát xung thì quý hiển ở bậc đài phụ, theo lời chú ở Mệnh, Thân là đẹp, ở tam phương thì kém hơn; Khôi Việt cùng phụ tinh thì phúc thọ (chữ phụ tinh có thể chỉ riêng Tả Phù hoặc chỉ chung các phụ tinh, sách không nói rõ; lời chú của câu này có chữ khó đọc nên điều kiện cung trong lời chú không được trình bày); Tả Phù, Hữu Bật, Khôi Việt thì phúc thọ, lời chú ghi ba sao ở Mệnh thì phúc thọ đều tốt đẹp nhưng không nói rõ là ba sao nào, nữ mệnh gặp thì vượng chồng, ích con.",
+          "Sách nêu thêm một số cách: Khôi Việt kẹp Mệnh là kỳ cách; Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt, theo lời chú, phải có cát tinh mới luận như vậy (lời chú ngắn, cũng có thể hiểu là luận như ở phương vị tốt), ở Mệnh, Thân là đẹp nhất, ở tam phương thì kém hơn; Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn giúp mà không bị hình sát xung thì quý hiển ở bậc đài phụ, theo lời chú ở Mệnh, Thân là đẹp, ở tam phương thì kém hơn; Khôi Việt cùng phụ tinh thì phúc thọ (chữ phụ tinh có thể chỉ riêng Tả Phù hoặc chỉ chung các phụ tinh, sách không nói rõ; lời chú của câu này có chữ khó đọc nên điều kiện cung trong lời chú không được trình bày); Tả Phù, Hữu Bật, Khôi Việt thì phúc thọ, lời chú ghi ba sao ở Mệnh thì phúc thọ đều tốt đẹp nhưng không nói rõ là ba sao nào, nữ mệnh gặp thì vượng chồng, ích con.",
           "Ở mục Khôi Việt, sách cũng ghi nữ mệnh gặp cát tinh thì phần nhiều làm vợ bậc tể tướng, gặp hung sát cũng chủ phú quý."
         ],
         "unfavourableVi": [
@@ -709,16 +721,16 @@
           "Ở phần hỏi đáp, ngay sau câu về nữ mệnh, sách nói nếu thêm ác sát thì vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật; theo mạch văn và câu tương ứng ở mục Khôi Việt, câu này nói về nữ mệnh.",
           "Với cách Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn, lời chú nói nếu gặp hình sát xung hội thì chỉ bình thường, chỉ hợp với người tu hành."
         ],
-        "conditionsVi": "Phần lớn lời luận tốt đi kèm điều kiện Khôi Việt ở Mệnh hoặc Thân; nhiều câu còn đòi có thêm cát tinh. Riêng cách có Văn Xương, Văn Khúc, Lộc Tồn đòi thêm không bị hình sát xung; với nữ mệnh, sách nói gặp hung sát vẫn chủ phú quý. Các câu về Mệnh, Thân cũng có chủ ngữ là cả cặp Khôi Việt; sách không nói rõ chỉ một sao ở Mệnh hoặc Thân đã đủ điều kiện hay chưa. Riêng câu Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, và thế tọa quý hướng quý nói đến hai sao ở hai cung khác nhau. Lời về vợ đẹp là lời nói về việc lấy vợ; sách không ghi rõ thêm điều kiện nam hay nữ mệnh. Các câu riêng cho nữ mệnh được ghi rõ là nữ mệnh. Trong phần hỏi đáp còn có câu: sau bốn mươi tuổi gặp mộ khố thì không đoán như trên; câu này đứng cuối lời về vận hạn nên chưa rõ áp dụng cho những câu nào. Các câu theo từng cung chức năng khác cũng có chủ ngữ là cả cặp, mà trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung, nên các câu ấy chưa được áp dụng theo cung. Phần này không áp dụng quy tắc tương tác nào.",
-        "disputesVi": "Sách còn một câu về trường hợp Khôi Việt gặp nhiều sát tinh, gồm Kình Dương, Linh Tinh, Địa Không, Địa Kiếp. Ở câu này, bản chép thuộc dòng in thời Thanh và một bản chép lại của bản in thời Minh ghi khác nhau ở hai chữ cuối, và một trong hai cách đọc nói về bệnh lâu ngày. Vì hai bản ghi khác nhau chưa được giải quyết, câu này chưa được trình bày như một lời luận.",
+        "conditionsVi": "Phần lớn lời luận tốt đi kèm điều kiện Khôi Việt ở Mệnh hoặc Thân; nhiều câu còn đòi có thêm cát tinh. Riêng cách có Văn Xương, Văn Khúc, Lộc Tồn đòi thêm không bị hình sát xung; với nữ mệnh, sách nói gặp hung sát vẫn chủ phú quý. Các câu về Mệnh, Thân cũng có chủ ngữ là cả cặp Khôi Việt; sách không nói rõ chỉ một sao ở Mệnh hoặc Thân đã đủ điều kiện hay chưa. Riêng câu Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, nói đến hai sao ở hai cung khác nhau; thế tọa quý hướng quý theo nghĩa chữ cũng gợi ý một sao ở cung ngồi, một sao ở cung hướng về, nhưng câu gốc không giải thích thêm. Lời về vợ đẹp là lời nói về việc lấy vợ; sách không ghi rõ thêm điều kiện nam hay nữ mệnh. Các câu riêng cho nữ mệnh được ghi rõ là nữ mệnh. Trong phần hỏi đáp còn có câu: sau bốn mươi tuổi gặp mộ khố thì không đoán như trên; câu này đứng cuối lời về vận hạn nên chưa rõ áp dụng cho những câu nào. Các câu theo từng cung chức năng khác cũng có chủ ngữ là cả cặp, mà trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung, nên các câu ấy chưa được áp dụng theo cung. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Sách còn một câu về trường hợp Khôi Việt trùng phùng mà sát tinh hội tụ, lời chú kể Kình Dương, Linh Tinh, Địa Không, Địa Kiếp. Ở câu này, bản chép thuộc dòng in thời Thanh và một bản chép lại của bản in thời Minh ghi khác nhau ở hai chữ cuối, và một trong hai cách đọc nói về bệnh lâu ngày. Vì hai bản ghi khác nhau chưa được giải quyết, câu này chưa được trình bày như một lời luận.",
         "limitationsVi": [
-          "Phần này chỉ trình bày lời luận chung về cặp Khôi Việt trong Toàn Thư. Sách không có câu nào cho Thiên Việt một nghĩa riêng. Vài câu phú chỉ nhắc Thiên Khôi, nhưng ý của các câu ấy trùng với lời luận chung của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.",
+          "Phần này chỉ trình bày lời luận chung về cặp Khôi Việt trong Toàn Thư. Sách không có câu nào cho Thiên Việt một nghĩa riêng. Một câu phú chỉ nhắc Thiên Khôi, vài câu khác nhắc Thiên Khôi cùng các sao khác; ý của các câu ấy trùng với lời luận chung của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.",
           "Lời về vận hạn, như gặp ở vận thì thanh cao, danh thành lợi tựu, phụ nữ có thêm tin vui, sinh con trai tuấn tú, đi học có công danh, sinh con gái đoan trang hơn người, và các câu theo từng cung chức năng không được trình bày như lời luận ở đây. Đây là nghĩa chung của sao, không phải kết luận cho lá số đang xem."
         ],
         "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
         "sourceTextVisibleToAuthor": true,
         "author": "claude-opus-5-5-supporting-campaign",
-        "version": "supporting-khoi-viet-joint.4"
+        "version": "supporting-khoi-viet-joint.6"
       }
     }
   ]

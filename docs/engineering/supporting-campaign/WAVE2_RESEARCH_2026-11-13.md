@@ -57,6 +57,8 @@ Four lines differ between the Qing 全書 and the SDZJ0170 platform text. Three 
 
 ## Owner decision draft (only the owner may adopt; agents must not record it as adopted)
 
+**Update 2026-11-13:** the owner answered this draft in chat. An AI agent recorded the answer; it did not adopt the decision. Record: [`OD-SUP-KV-01.decision.md`](../../planning/adoption/OD-SUP-KV-01.decision.md) (points 1, 4 and 5 adopted; point 2 answered (c); point 3 not now).
+
 > **OD-SUP-KV-01 (Thiên Khôi / Thiên Việt, joint classical treatment).**
 > 1. *Joint general text.* Whether the general records of `thien_khoi` and `thien_viet` may each carry the same text reporting what the 全書 says of the two stars together (魁鉞). The text would state visibly that the source speaks of the pair, that no line read gives Thiên Việt a meaning of its own, and that the lines naming Thiên Khôi without Thiên Việt (骨髓賦, 女命骨髓賦, 增補太微賦) are combination or ambiguous lines repeating the joint predicates. Favourable and unfavourable joint clauses are both included.
 > 2. *Reading of the palace lines.* B3's placement never puts the two stars in one palace. A palace line whose subject is 魁鉞 (子女, 財帛, 福德; 妻妾 for 夫婦美麗 only) could be read in one of three ways:

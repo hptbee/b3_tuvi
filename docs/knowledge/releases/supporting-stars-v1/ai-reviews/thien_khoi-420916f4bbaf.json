@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "420916f4bbafd1367cda691705dfd6fb775baef55084cb98cf703d14907e201c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T18:08:24Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every favourable and unfavourable predicate checked against J2:449, WS1:10, J3:492-496 and J3:505: early exam success (必少年登科及第), intelligence/refinement/awe/deportment (雖不富貴亦主聰明...有儀可象), 司科之星 / 上界和合之神, 坐貴向貴 or 左右吉聚 -> 無不富貴, 少年必聚美妻, 大難得貴人扶助, 有凶不以為災, 居官賢而威武, 僧道享福, 不為下賤, 宰輔之妻 / 宰相婦, 逢兇殺也主富貴, 夾命奇格, 命身多折桂, 臺輔貴, 輔星福壽, 左右魁鉞福壽 / 旺夫益子. All are rendered faithfully as paraphrase; Hy Di attribution correct.",
+          "locator": "sections[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Limitations paragraph says one fu line names Thiên Khôi alone and others name Thiên Khôi with other stars, repeating the joint predicates; those lines are not cited in this bundle, so the statement is verifiable only through the OD-SUP-KV-01 operator context, not the bundle's citations.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Note 如吉方論 (J3:493) is rendered first as 'phải có cát tinh mới luận như vậy' with the alternative 'luận như ở phương vị tốt' in parentheses. The literal note is closer to the second reading; the ambiguity is disclosed, so this is not an invented condition, but the order could be reversed ('lời chú ngắn: luận như ở phương vị tốt, cũng có thể hiểu là phải có cát tinh').",
+          "locator": "sections[1].paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Conditions kept: Mệnh/Thân, added cát tinh, tam hợp cát chiếu, 兇忌, 惡殺, 刑殺沖會, nữ mệnh. Pair-subject ambiguity (whether one star in Mệnh/Thân suffices), the 魁臨命鉞守身 split, the unclear scope of 四十以後逢墓庫, and the non-application of function-palace lines (stars never share a palace in B3 placement) are all stated. The female reading of 若加惡殺 is flagged as inferred from context.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings kept at full strength: 不為文章秀士; 不免私情淫佚 (rendered 'không tránh khỏi chuyện tư tình, dâm dật'); 刑殺沖會者平常，只宜僧道. The chronic-illness clause (J3:495) is disclosed in the disputes section rather than silently omitted. Temporal (限步) readings, including the fertility/children lines, are disclosed in Limitations and not presented as readings.",
+          "locator": "sections[2], sections[4], sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The fourth favourable paragraph chains five formations with embedded parenthetical notes in one paragraph; accurate but dense. Optional readability split, no meaning change required.",
+          "locator": "sections[1].paragraphs[3]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "J3:495 Qing 痼疾尤多 vs Ming-copy 痼疾烟霞 is described neutrally as a two-character difference, attributed to a Qing-line copy and a copy of the Ming print, and withheld as a reading pending resolution, consistent with OD-SUP-KV-01 point 4. 'Một trong hai cách đọc nói về bệnh lâu ngày' is a fair rendering: 煙霞痼疾 is idiomatically a fondness for reclusion, not illness. Glyph-uncertain note at J3:496 (二上 / 諸宮) is disclosed and its palace condition withheld.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about illness, death, fertility or kin harm. 'ắt' appears only with exam success, marriage and noble help, as the source's 必 does. Illness and fertility mentions carry no certainty. The text says it reports traditional statements, not conclusions about the chart holder. No meaning is inferred from the star name or placement.",
+          "locator": "sections[0], sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'thế tọa quý hướng quý theo nghĩa chữ cũng gợi ý một sao ở cung ngồi, một sao ở cung hướng về' is an editorial gloss; it is hedged ('câu gốc không giải thích thêm') and is not used as a condition.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han characters in public text. No rights, authentication, image-check, review, release or approval status is stated in public text. Attribution to Toàn Thư and to Hy Di tiên sinh is correct, content is paraphrase not lengthy reproduction, and citations carry sourceAuthentication and rights UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the current joint Khôi Việt text (supporting-khoi-viet-joint.6) line by line against J2:85-86, J2:449, WS1:9-10, J3:492-496 and J3:505. All favourable and unfavourable predicates are faithful paraphrases with their source conditions. Adverse readings (no outstanding literary talent, illicit affairs for women with malefics, ordinariness under sha) are kept at full strength. The J3:495 Qing/Ming variant is withheld as a reading and disclosed neutrally, as OD-SUP-KV-01 point 4 requires. Temporal and function-palace lines are disclosed as not encoded. The text states visibly that the source speaks of the pair and gives Thiên Việt no separate meaning. There are no Han characters, no status claims and no certain health, fertility or kin predictions. Only LOW/INFO findings remain, so every dimension passes.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tuong_quan",
+  "reviewedDigest": "8b3434e0186b6e25cd4d82fd3b5f7f48869cac8b6220eb7e79a9843c674b917d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T08:35:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Mộc (屬木), 'chủ uy mãnh' (主威猛) and the final 欠合/欠和 are each supported by the cited lines TT-TQ-QING:104, TT-TQ-MING-1:156 and TT-TQ-MING-2:1. 'Quyển ba' matches both locators (卷三; juan3 crop K). No source text is copied at length.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Qing witness is a modern pinned transcription (iztro) of the Qing family, not a Qing print image. The disputes section words this correctly ('bản chép thuộc dòng in thời Thanh'), but the unfavourable section says 'Bản in thời Thanh ghi là thiếu hợp' and the overview says 'hai bản in'. Suggested wording: 'Bản chép thuộc dòng in thời Thanh ghi là thiếu hợp' and 'hai dòng bản ghi hai chữ cuối này khác nhau'.",
+          "locator": "sections[2].paragraphs[0]; sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "In the overview, 'hai bản in ghi hai chữ cuối này khác nhau' can be read as saying both final characters differ. Only the last character differs (合 vs 和; 欠 is shared), as the disputes section says correctly. Suggested wording: 'hai bản ghi chữ cuối cùng khác nhau'.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source line states no palace, sex, brightness, co-star or Tứ Hóa condition. The text says so, invents none, and the facts mark both themes conditional:false.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Treating 主威猛 as neutral is defensible because the line gives it no cát/hung label, and the text says why. The lacking reading (欠合/欠和) is kept as unfavourable at its source strength in both variants. The omitted Tân Biên readings (arrogance, Tuần/Triệt case, the women-only line for the star in Mệnh) are disclosed rather than silently dropped, which satisfies OD-INTERP-02.",
+          "locator": "sections[1]; sections[2]; sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Đây là lời truyền thống của sách, không phải kết luận về tính cách của người xem lá số' slightly distances the reader from the reading. It is acceptable as traditional framing for general knowledge, but it should not be extended into a disclaimer that weakens the unfavourable reading.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The glosses 'thiếu hợp → kém hòa hợp' and 'thiếu hòa → kém ôn hòa' are hedged ('có thể hiểu là') and acceptable. 和 can equally mean concord with others (hòa thuận), so the contrast between the two glosses is partly editorial. Optional: 'thiếu hòa, có thể hiểu là kém ôn hòa hoặc kém hòa thuận'.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The public text contains no Han characters. The Vietnamese is natural and correctly toned.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 欠合/欠和 variant is shown with both readings and an explicit statement that neither is preferred ('không chọn bên nào'), as OD-SUP-TQ-01 requires. The fact theme lacking_harmony is marked disputed:true. The limitations section states that this is one classical Toàn Thư entry only and that the Tân Biên readings are not presented. The Ming reading resting on AI image reads only is disclosed.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The description of the withheld Tân Biên content ('nét can đảm và kiêu căng, trường hợp gặp Tuần, Triệt và câu riêng cho đàn bà có sao tại Mệnh') has no citation in this bundle and could not be checked here. It only discloses what is omitted and asserts no meaning, so it is acceptable, but its accuracy against the Tân Biên §3.67 source should be confirmed outside this review.",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text makes no medical, mortality, fertility or kin prediction, no certainty language, and no inference from the star's name or placement.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Tử Vi Đẩu Số Toàn Thư, quyển ba, with the two witness families identified. The statement that the Ming reading comes from two independent AI image reads is supported by the TT-TQ-MING-1 and TT-TQ-MING-2 source definitions. The public text makes no rights, authentication, review or release claim. Both statuses remain UNRESOLVED in every citation.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Ming frame 0084 is noted as not yet listed in witness-image-manifest.json. This is not a public-text defect, but the image provenance trail is incomplete.",
+          "locator": "citations[TT-TQ-MING-2:1-1].sourceDefinition.locator"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all six public sections and the facts against TT-TQ-QING:104 (將軍屬木主威猛欠合), TT-TQ-MING-1:156 and TT-TQ-MING-2:1 (欠和). The element, 'chủ uy mãnh' and the lacking reading are faithful. No conditions are invented. Polarity is preserved, with the variant shown without precedence as OD-SUP-TQ-01 requires. The public text says it reports one classical Toàn Thư entry and that the Tân Biên readings, including the women-only one, are not presented. There are no Han characters, no status claims and no certainty language. Only LOW or INFO findings remain, mainly wording precision ('bản in thời Thanh' for a transcription, and 'hai chữ cuối' where only the last character differs). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

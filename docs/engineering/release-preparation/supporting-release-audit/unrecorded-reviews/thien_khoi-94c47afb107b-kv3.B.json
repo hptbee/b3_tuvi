@@ -1,0 +1,118 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "94c47afb107b85864b5ccace23685a6d2c2754cc7a83a953433809d3284bbebe",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:19:39Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The caveat on 輔星 frames the ambiguity incorrectly. 輔 corresponds to 左輔 (Tả Phù), never to 右弼 (Hữu Bật), so the open question is whether the word means Tả Phù specifically or auxiliary stars in general. Suggested wording: '(chữ \"phụ tinh\" có thể chỉ riêng Tả Phù hoặc chỉ chung các phụ tinh; sách không nói rõ; ...)'.",
+          "locator": "publicContent.sections[1].paragraphs[3]; KV-J3:496-496"
+        },
+        {
+          "severity": "LOW",
+          "text": "The commentary to 魁鉞昌曲祿存扶 says 命身妙三方次 (Mệnh, Thân best, tam phương next). That ranking is dropped for this formation, though it is given for 魁鉞命身多折桂. This is a minor omission and changes no polarity.",
+          "locator": "publicContent.sections[1].paragraphs[3]; KV-J3:494"
+        },
+        {
+          "severity": "LOW",
+          "text": "'có tin vui về con cái' interprets 女子添喜, which can also be read as 'women gain joyful news'. It is used only in the limitations disclosure and is not presented as a reading. Consider 'có việc vui (sách ghi \"nữ tử thêm hỷ\")'.",
+          "locator": "publicContent.sections[5].paragraphs[1]; KV-WS1:10"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Theme label 'ordinary_with_sha' ('Gặp hình sát xung hội: chỉ bình thường') drops its source condition. In J3:494, 刑殺沖會者平常，只宜僧道 is the commentary on the 魁鉞昌曲祿存 formation only, and the label turns it into a general unfavourable reading for any hình sát xung hội. Fix to: 'Cách Khôi Việt, Văn Xương, Văn Khúc, Lộc Tồn gặp hình sát xung hội: chỉ bình thường, chỉ hợp người tu hành'.",
+          "locator": "publicContent.facts.themes[9].labelVi; KV-J3:494"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Theme label 'female_noble_marriage' ('Nữ mệnh: vợ bậc tể tướng, vượng chồng ích con') drops both source conditions. Vợ bậc tể tướng requires 逢吉 / 吉多 (J2:449, WS1:10). Vượng chồng ích con requires 左右魁鉞 with the stars in Mệnh (J3:505). As written, the label applies to every female chart. Fix to: 'Nữ mệnh gặp cát tinh: vợ bậc tể tướng; có Tả Phù, Hữu Bật, Khôi Việt ở Mệnh: vượng chồng ích con'.",
+          "locator": "publicContent.facts.themes[6].labelVi; KV-J2:449, KV-WS1:10, KV-J3:505"
+        },
+        {
+          "severity": "LOW",
+          "text": "Theme label 'wealth_with_auspicious' ('Giàu sang, quý hiển ở bậc đài phụ khi hội cát tinh') reduces two distinct conditions to 'hội cát tinh'. Giàu sang needs 入命坐貴向貴 or 左右吉聚. Đài phụ needs Xương, Khúc, Lộc Tồn and no hình sát xung. Consider 'Giàu sang khi vào Mệnh tọa quý hướng quý hoặc có Tả Hữu, cát tinh tụ; quý ở bậc đài phụ khi có Xương Khúc Lộc Tồn, không bị hình sát xung'.",
+          "locator": "publicContent.facts.themes[3].labelVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The text says palace lines are not applied because 'hai sao không bao giờ cùng một cung'. Yet the Mệnh/Thân lines whose subject is also the pair ('Khôi Việt ở Mệnh hoặc Thân') are presented without the same note. They are presented as general knowledge, which is acceptable. A short note would stop a reader assuming that Thiên Khôi alone in Mệnh satisfies the condition, e.g. 'Sách nói về cả cặp; sách không nói rõ một sao đơn lẻ ở Mệnh có đủ điều kiện hay không.'",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Theme label 'unharmed_by_adversity' reads as unconditional. Its source context (WS1:10) follows the Khôi-Mệnh/Việt-Thân configuration with the listed stars. The body text keeps that context only implicitly.",
+          "locator": "publicContent.facts.themes[4].labelVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All adverse readings in the cited lines are rendered at full strength or disclosed: 不為文章秀士; 但不免私情淫佚 (female scope stated); 刑殺沖會者平常，只宜僧道. The chronic-illness variant (J3:495) is withheld under OD-SUP-KV-01 point 4, but its existence and its illness subject are visibly disclosed. Period readings and the after-40 墓庫 exception are disclosed. Palace lines are disclosed as not presented."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, correctly toned Vietnamese. Classical terms are kept (Thiên Ất quý nhân, tọa quý hướng quý, đài phụ, tể phụ, mệnh phụ, mộ khố). 小人不一 rendered as 'tiểu nhân không ít' is acceptable."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing/Ming variant at J3:495 (尤多 vs 烟霞, the last two characters) is described neutrally and correctly. Under the 烟霞痼疾 idiom the Ming reading is not about illness, so 'một trong hai cách đọc nói về bệnh lâu ngày' is accurate. The uncertain scope of the after-40 clause and the illegible J3:496 commentary are acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "No cited line in the bundle supports two statements: 'Sách không có câu nào cho Thiên Việt một nghĩa riêng' and 'Vài câu phú chỉ nhắc Thiên Khôi, nhưng ý của các câu ấy trùng với lời luận chung'. They are scope disclosures authorized by OD-SUP-KV-01 (operator statement) and do not change any reading. Citing the Khôi-only lines would make the claim verifiable.",
+          "locator": "publicContent.sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "'ắt' appears only with examination success, marriage and noble help, always under a 'Theo sách' / 'sách nói' frame. It never appears next to illness, death or kin harm. The text makes no certain medical, mortality or fertility prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Public text contains no Han characters and no rights, authentication, image-check, review or approval status. Attribution to Toàn Thư and to Hy Di tiên sinh (諸星問答論) is correct. The text is a paraphrase, not lengthy reproduction."
+        }
+      ]
+    }
+  },
+  "summary": "Checked all publicContent paragraphs and fact labels against KV-J2:85-86, KV-J2:449, KV-WS1:9-10, KV-J3:492-496 and KV-J3:505. The body text is faithful. It keeps both polarities at full strength, discloses the withheld Qing/Ming variant, the period readings and the palace lines, and has no Han characters or status text. Two public theme labels drop source conditions and generalise them: 'ordinary_with_sha' turns a formation-specific commentary into a general reading, and 'female_noble_marriage' omits the cát tinh condition and the Tả Hữu-in-Mệnh condition. conditional_applicability therefore fails and the record is rejected. The fixes are confined to two labelVi strings.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

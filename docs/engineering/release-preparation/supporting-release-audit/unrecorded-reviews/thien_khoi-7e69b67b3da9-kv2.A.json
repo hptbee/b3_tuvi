@@ -1,0 +1,113 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "7e69b67b3da96df5d8c00634a9da74d865b0ce96688414e502c07a671d21e1ce",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:15:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'thần hòa hợp' drops 上界 (upper realm) from 上界和合之神. Suggested: 'là thần hòa hợp ở thượng giới'.",
+          "locator": "sections[1].paragraphs[1]; KV-WS1:10"
+        },
+        {
+          "severity": "LOW",
+          "text": "'nữ mệnh gặp nhiều cát tinh thì phần nhiều làm vợ bậc tể tướng' renders 多 twice. 女命逢吉多為宰相婦 reads as either 'gặp cát tinh thì phần nhiều...' or 'gặp nhiều cát tinh thì...', not both. Suggested: 'nữ mệnh gặp cát tinh thì phần nhiều làm vợ bậc tể tướng'.",
+          "locator": "sections[1].paragraphs[4]; KV-J2:449"
+        },
+        {
+          "severity": "LOW",
+          "text": "The note on the 台輔 formation also says 命身妙三方次 (best in Mệnh, Thân; tam phương second). The text keeps only the hình sát clause of that note. This is a minor omission and does not change polarity.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:494"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Dropped condition. In KV-J2:449, 逢兇忌不為文章秀士，可為弟子之師 is the contrasting branch of the same sentence that opens 若人身命逢之 (Khôi Việt at Mệnh or Thân). The public text states it without the Mệnh/Thân condition, and so does the theme label. That generalises it beyond the source. Fix sections[2].paragraphs[0] to: 'Theo sách, người có Khôi Việt ở Mệnh hoặc Thân mà gặp hung tinh hoặc Hóa Kỵ thì không thành người văn chương xuất chúng, có thể làm thầy dạy học.' Fix facts.themes[limited_with_malefics].labelVi (and claims.themes[7].labelVi) to: 'Ở Mệnh, Thân gặp hung tinh, Hóa Kỵ: không thành văn chương xuất chúng'.",
+          "locator": "sections[2].paragraphs[0]; facts.themes[7]; KV-J2:449"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Lời về vợ đẹp nói theo việc lấy vợ' is vague. Suggested: 'Lời về vợ đẹp là lời nói về việc lấy vợ; sách không ghi rõ thêm điều kiện nam hay nữ mệnh.'",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The 40-year mộ khố caveat (若四十以后逢墓库，不依此断) is kept, and its scope is honestly disclosed as unclear. This is correct.",
+          "locator": "sections[3].paragraphs[0]; KV-WS1:10"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Several adverse readings are kept at full strength: the female 私情淫佚 reading (with its women-only scope justified), 平常/只宜僧道, and 不為文章秀士. The period readings (vận hạn, including the childbirth lines) and the palace lines are withheld, but disclosed rather than silently omitted. The disputed 痼疾 clause is withheld and disclosed as mentioning chronic illness. 限步逢之必主清高，名成利就 (KV-J2:449) is covered only by the generic 'Lời về vận hạn' disclosure, which is acceptable.",
+          "locator": "sections[2], sections[4], sections[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Wording in sections[3] ('nói theo việc lấy vợ') is unnatural; see the conditional_applicability suggestion. 贤而威武 as 'hiền mà có uy' is acceptable; 'hiền mà uy vũ' would be closer.",
+          "locator": "sections[3].paragraphs[0]; sections[1].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'một bản in thời Minh ghi khác' states the Ming witness reading as fact. The bundle's only evidence for that reading is a platform transcription (dispute note), so a more accurate description is: 'một bản chép lại của bản in thời Minh ghi khác'. This changes no image-check status wording.",
+          "locator": "sections[4].paragraphs[0]; disputes[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Two statements cannot be verified from the cited lines because those lines are not in the bundle: 'Sách không có câu nào cho Thiên Việt một nghĩa riêng' and the remark about phú lines naming only Thiên Khôi. Both match the OD-SUP-KV-01 operator statement.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'ắt' renderings (đỗ đạt, cưới vợ đẹp, quý nhân giúp) are favourable and framed as 'Theo sách' / 'sách nói'. There is no certain prediction about illness, death, fertility or kin harm. The statement that the two stars never share a palace concerns the app's star placement and is used only to explain an exclusion, not to assign meaning.",
+          "locator": "sections[1], sections[3]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Public text contains no Han characters, no rights, authentication, review, release or approval status, and no long verbatim reproduction. Attribution to Toàn Thư and to Hy Di tiên sinh (問答) is correct. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and theme label against KV-J2:85-86 and 449, KV-WS1:9-10 and KV-J3:492-496 and 505, together with the dispute note and the OD-SUP-KV-01 scope. The joint Khôi Việt framing, element, classification and favourable readings are faithful. The adverse readings (tư tình/dâm dật for nữ mệnh, chỉ bình thường, không thành văn chương) are at full strength, and the withheld vận hạn, palace and Ming/Qing-variant material is disclosed. There is no Han text and no status claim. One MEDIUM defect blocks approval: the hung tinh/Hóa Kỵ reading is stated without the Mệnh/Thân condition under which KV-J2:449 gives it, in both the paragraph and the theme label. Several LOW wording refinements are noted. Decision: rejected.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
