@@ -67,4 +67,7 @@ Every report that is not a ledger decision (versions `.1` to `.5`, 20 reports) i
 
 | Report (v4) | Decision | sha256 (first 16) |
 | --- | --- | --- |
-| `thien_khoi.kv4.A` | approved | `8c3388b45744b97f` |\n| `thien_khoi.kv4.B` | approved | `9d0efb2f6cadaee5` |\n| `thien_viet.kv4.A` | approved | `1b412254da4f3c72` |\n| `thien_viet.kv4.B` | approved | `524d6d618b4c0be1` |\n
+| `thien_khoi.kv4.A` | approved | `8c3388b45744b97f` |
+| `thien_khoi.kv4.B` | approved | `9d0efb2f6cadaee5` |
+| `thien_viet.kv4.A` | approved | `1b412254da4f3c72` |
+| `thien_viet.kv4.B` | approved | `524d6d618b4c0be1` |
