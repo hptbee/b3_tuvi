@@ -79,12 +79,12 @@ test('batch E: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 4);
 });
 
-test('batch E: the committed artifact releases exactly the approved batch-E digests; the three rejected r2 successors are withheld', () => {
+test('batch E: the committed artifact releases exactly the approved batch-E digests; the one remaining rejected digest is withheld', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     for (const id of BATCH_E_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
         if (V3_COMMITTED_RELEASED.includes(tokenOf(id))) { assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); }
         else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); }
     }
-    assert.equal(BATCH_E_UNIT_IDS.filter(id => V3_COMMITTED_RELEASED.includes(tokenOf(id))).length, 13);
+    assert.equal(BATCH_E_UNIT_IDS.filter(id => V3_COMMITTED_RELEASED.includes(tokenOf(id))).length, 15);
 });
