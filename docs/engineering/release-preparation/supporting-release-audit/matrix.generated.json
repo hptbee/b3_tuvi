@@ -3,10 +3,10 @@
   "acceptedMain": "8bb26890320da7fd7cf233428b1127339a704995",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
-  "canonical": 53,
-  "released": 45,
+  "canonical": 55,
+  "released": 47,
   "classifications": {
-    "RELEASED": 45,
+    "RELEASED": 47,
     "SOURCE_BLOCKED": 8
   },
   "registeredReviewers": [
@@ -5925,6 +5925,186 @@
         "path": ".b3/ai-review/supporting/luu_ha.json",
         "canonicalJsonSha256": "7afb5862ed26ee7128f4faab41b8a69ce15aa6e88d95a6a8f32a6b3a174f2c1d",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star luu_ha"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_khoi",
+      "recordId": "supporting-stars-v1.thien_khoi",
+      "sourceRevision": "b8c479a9cd180fdae7ae773331243089e80685023d9d0cc1ddeb2839696dd48f",
+      "editorialVersion": "supporting-khoi-viet-joint.4",
+      "contentDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 7,
+        "spans": [
+          {
+            "key": "KV-J2:85-86",
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6",
+            "checked": true
+          },
+          {
+            "key": "KV-J2:449-449",
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39",
+            "checked": true
+          },
+          {
+            "key": "KV-WS1:9-10",
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+            "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2",
+            "checked": true
+          },
+          {
+            "key": "KV-J3:492-494",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "ba87de604e4f72488323c853ca1375cfe3b50d014fd331028a36740c6fe69ddc",
+            "checked": true
+          },
+          {
+            "key": "KV-J3:496-496",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "bc23a5ca7021e960c026e623ea7ff85df3efa45c3d1cab1037deb7ccd52fa663",
+            "checked": true
+          },
+          {
+            "key": "KV-J3:505-505",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "4ffd3799677febff8482c9dc20c07fcd4dcc7dd40a791b3b7f214ca0e06bc9c3",
+            "checked": true
+          },
+          {
+            "key": "KV-J3:495-495",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "0961c3091447bd8c38e0295f797b048d9084ec7bc64eec790b52ac2f2b65e3a2",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T16:25:41Z",
+          "reviewedDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_khoi-bce228b6d6dc.json",
+          "reportSha256": "8c3388b45744b97f1750ac15a001dd760197ad72d29758f9a2e718615ab1660c",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_khoi.json",
+        "canonicalJsonSha256": "c5d2157087f9b5055238189ff46a302145e34535d22e0f461b6c1dc6251ea7f6",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_khoi"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_viet",
+      "recordId": "supporting-stars-v1.thien_viet",
+      "sourceRevision": "40c0f0b5c221017a5ca9b80d358fda9c87c4cdb08c5b78ffa7b3ec6064c789be",
+      "editorialVersion": "supporting-khoi-viet-joint.4",
+      "contentDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 7,
+        "spans": [
+          {
+            "key": "KV-J2:85-86",
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6",
+            "checked": true
+          },
+          {
+            "key": "KV-J2:449-449",
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39",
+            "checked": true
+          },
+          {
+            "key": "KV-WS1:9-10",
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+            "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2",
+            "checked": true
+          },
+          {
+            "key": "KV-J3:492-494",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "ba87de604e4f72488323c853ca1375cfe3b50d014fd331028a36740c6fe69ddc",
+            "checked": true
+          },
+          {
+            "key": "KV-J3:496-496",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "bc23a5ca7021e960c026e623ea7ff85df3efa45c3d1cab1037deb7ccd52fa663",
+            "checked": true
+          },
+          {
+            "key": "KV-J3:505-505",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "4ffd3799677febff8482c9dc20c07fcd4dcc7dd40a791b3b7f214ca0e06bc9c3",
+            "checked": true
+          },
+          {
+            "key": "KV-J3:495-495",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "0961c3091447bd8c38e0295f797b048d9084ec7bc64eec790b52ac2f2b65e3a2",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T16:25:43Z",
+          "reviewedDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_viet-bce228b6d6dc.json",
+          "reportSha256": "1b412254da4f3c72c13afdcbe0ab4bdf4da68a84df4f6ed36981a8dc91b894bd",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_viet.json",
+        "canonicalJsonSha256": "e68827fd845c3a6614e9798dcda49666cab6c71468750423a770445bfe03f82a",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_viet"
       },
       "pr": null
     },

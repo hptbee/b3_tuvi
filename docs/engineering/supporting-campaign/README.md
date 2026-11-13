@@ -199,3 +199,17 @@ Real engine-cast charts serve each unit only when its exact predicate holds (mat
 The release pipeline now supports one code-declared secondary general record per star (`supporting-stars-v1.<starId>.<scope>`). The only one is `tuong_quan.toan_thu`, bound solely to the 全書 element-list entry: Qing 欠合 and Ming 欠和, shown without precedence. Two independent registered `claude-opus-editorial` reviewers approved digest `cc66ec53bd76` (model identity self-reported; no API request id). The Tân Biên §3.67 primary record is unchanged and stays WITHHELD.
 
 General supporting records: 52 canonical stars, **45 RELEASED**, 7 WITHHELD, 27 unregistered. The campaign inventory clock (`EVALUATION_AS_OF`) moved to `2026-11-13T15:15:00Z`. Source authentication and rights stay UNRESOLVED.
+
+---
+
+## Checkpoint 2026-11-13 (later) — Thiên Khôi and Thiên Việt released with the joint 魁鉞 text (OD-SUP-KV-01)
+
+The owner decided OD-SUP-KV-01 in chat:
+- point 1 adopted: same joint text on both records;
+- point 2 = (c): palace lines not encoded;
+- point 3: no pair identity for now;
+- points 4 and 5 adopted.
+
+`thien_khoi` and `thien_viet` are registered with the same public text. The text reports what the 全書 says of the pair, discloses that the source gives neither star a meaning of its own, and withholds the Ming/Qing-disputed 痼疾 clause. Version `.4` (digest `bce228b6d6dc`) was approved by four independent reviewers, two per record, after three earlier versions were rejected or partly rejected for condition defects. None of the earlier reports was recorded; they are listed in the [registration README](../release-preparation/supporting-khoi-viet-joint/README.md).
+
+General supporting records: **54 canonical, 47 RELEASED**, 7 WITHHELD, 25 unregistered. The campaign inventory clock (`EVALUATION_AS_OF`) moved to `2026-11-13T16:30:00Z`. Source authentication and rights stay UNRESOLVED.

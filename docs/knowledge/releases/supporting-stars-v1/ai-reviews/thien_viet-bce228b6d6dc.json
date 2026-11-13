@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_viet",
+  "reviewedDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:25:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked every sentence against J2:85-86, J2:449, WS1:10, J3:492-496 and J3:505. Classification (吉星, 不入正曜), element (屬火), 天乙貴人, the 必少年登科及第 and 雖不富貴亦主聰明 lines, the full 希夷先生 answer and the 魁鉞 formation lines with their notes are all rendered faithfully. Nothing is invented and nothing is copied at length.",
+          "locator": "sections[0..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The 如吉方論 opening of the J3:493 note is dropped. The meaning is unaffected.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:493"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph says 'Riêng câu Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, và thế tọa quý hướng quý nói đến hai sao ở hai cung khác nhau.' This list is not complete: 魁鉞夾命 (J3:492, note 魁在卯，鉞在巳) also puts the two stars in two different palaces, neither of them Mệnh. 坐貴向貴 being two palaces is a literal reading of 坐/向; the source does not spell it out. Suggested wording: 'Riêng câu Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, cách Khôi Việt kẹp Mệnh, và thế tọa quý hướng quý (theo nghĩa chữ là ngồi một sao, hướng về một sao) nói đến hai sao ở hai cung khác nhau.'",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The theme label 'Nữ mệnh gặp cát tinh: vợ bậc tể tướng' drops 多 (phần nhiều) from 逢吉多為宰相婦. The body text keeps 'phần nhiều'. Optionally: 'Nữ mệnh gặp cát tinh: phần nhiều làm vợ bậc tể tướng'.",
+          "locator": "facts.themes[female_noble_marriage].labelVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text keeps the Mệnh/Thân, 諸吉加臨, 三合吉星守照, 兇忌, 刑殺無沖 and 女命 conditions. It discloses that it is unclear whether one star in Mệnh or Thân is enough, that the 四十以後逢墓庫 clause has uncertain scope, and that 聚美妻 carries no stated sex condition. The female subject of 若加惡殺 is labelled as an inference from context.",
+          "locator": "sections[2..3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every adverse reading appears at full strength: 不為文章秀士, 不免私情淫佚, 平常只宜僧道, and 逢兇殺也主富貴, which is kept as written. The period (限步) readings, the women-specific 添喜/生男/生女 lines and the palace lines are disclosed as not presented. The 痼疾 clause is disclosed as an unresolved variant, including that one reading speaks of chronic illness. Nothing is silently omitted or softened.",
+          "locator": "sections[2], sections[4], sections[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and accurate. Classical terms are kept (tọa quý hướng quý, tể phụ, mệnh phụ, đài phụ, tam phương, hình sát xung). 小人不一 → 'tiểu nhân không ít' and 有儀可象 → 'phong thái đáng noi theo' are acceptable. No Han characters appear in the public text.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The variant 痼疾尤多 (Qing J3:495) vs 痼疾烟霞 (Ming transcription) is described neutrally: the last two characters differ and the clause is not presented as a reading, as OD-SUP-KV-01 point 4 requires. The text visibly states that the source speaks of the pair, that no line gives Thiên Việt its own meaning, that Khôi-only lines repeat the joint predicates, and that palace lines are not encoded (point 2).",
+          "locator": "sections[4], sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Khôi-only lines are not cited in this bundle, so the statement 'ý của các câu ấy trùng với lời luận chung' cannot be checked from the bundle itself. It is accepted on the strength of OD-SUP-KV-01.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Readings are framed as the book's traditional statements ('Theo sách', 'Đây là lời truyền thống của sách', 'không phải kết luận cho lá số đang xem'). 'ắt' appears only with 登科, 美妻 and 貴人扶助, never with illness, death or kin harm. There is no medical or fertility prediction. The claim that in the app's placement the two stars never share a palace is a placement fact, not a meaning inferred from position.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư and to 希夷先生 in 諸星問答論 is correct. The Qing and Ming witnesses are described as copies, with no image-check claim. The public text makes no claim about rights, authentication, review, release or approval. Authentication and rights stay UNRESOLVED in the citations and gaps. All citation lfSha256Matches are true.",
+          "locator": "citations; claims.gaps"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the current text of digest bce228b6... (editorial version supporting-khoi-viet-joint.4) for Thiên Việt against every cited line: J2:85-86, J2:449, WS1:9-10, J3:492-496 and J3:505. The joint Khôi Việt text is faithful, keeps the source's conditions and polarity (including 私情淫佚, 平常只宜僧道 and 逢兇殺也主富貴), and discloses what is left out: period readings, palace lines, the unclear scope of the 四十以後 clause, and the unresolved 痼疾尤多/痼疾烟霞 variant. It states the OD-SUP-KV-01 pair framing visibly. It has no Han characters, no status text and no certain health, death or kin prediction. Only LOW findings remain: the conditions paragraph's list of two-palace sentences leaves out 夾命, the 坐貴向貴 gloss is interpretive, one theme label drops 多, and one note phrase is dropped. Every dimension passes; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

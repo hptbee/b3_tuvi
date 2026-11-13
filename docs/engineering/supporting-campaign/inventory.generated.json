@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-campaign-inventory/1",
-  "evaluationAsOf": "2026-11-13T15:15:00.000Z",
+  "evaluationAsOf": "2026-11-13T16:30:00.000Z",
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
@@ -9,11 +9,11 @@
   },
   "totals": {
     "identities": 79,
-    "canonical": 52,
-    "generalReleased": 45,
+    "canonical": 54,
+    "generalReleased": 47,
     "generalWithheld": 7,
-    "unregistered": 27,
-    "generalRuntimeProjectedReleased": 45,
+    "unregistered": 25,
+    "generalRuntimeProjectedReleased": 47,
     "contextualPotentialCells": 948,
     "contextualSourceLocatedCells": 11,
     "contextualHeadingDiscovery": {
@@ -1823,18 +1823,21 @@
       "starId": "thien_khoi",
       "displayName": "Thiên Khôi",
       "identity": {
-        "nameHan": null,
+        "nameHan": "天魁",
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thien_khoi",
+        "sourceRevision": "b8c479a9cd180fdae7ae773331243089e80685023d9d0cc1ddeb2839696dd48f",
+        "contentDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+        "editorialVersion": "supporting-khoi-viet-joint.4",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -1860,18 +1863,21 @@
       "starId": "thien_viet",
       "displayName": "Thiên Việt",
       "identity": {
-        "nameHan": null,
+        "nameHan": "天鉞",
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thien_viet",
+        "sourceRevision": "40c0f0b5c221017a5ca9b80d358fda9c87c4cdb08c5b78ffa7b3ec6064c789be",
+        "contentDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+        "editorialVersion": "supporting-khoi-viet-joint.4",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -20250,7 +20256,7 @@
     }
   ],
   "pins": {
-    "effectiveSupportingPacketSha256": "1b2b4a6af7d21cb84e4b9c4897265c98e6e4585dc5ebcd22c1cdbc7fef137a97",
+    "effectiveSupportingPacketSha256": "8367658c45fe60d2ca56b6c710ba11d70ff77fea442e0d5ab884fe5ac35abead",
     "effectiveV3PacketSha256": "46810049792a4d6b2544d4c31928922530c381f9ba978665ceec681256125777",
     "files": [
       {
@@ -20307,11 +20313,11 @@
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
-        "sha256": "be2683548cffa2eb2cc4c8a0b17870955da494f56e64b3960e808b0e5b6bebf7"
+        "sha256": "4dc8b2ff68c59c104e4ddac84d95b3257c8961aa68583ac4a15a2cd2b535abd5"
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",
-        "sha256": "a47db9a19d7edde473b2ee7038791263d186932ef77252f059cc12c6518445bd"
+        "sha256": "31a9f9f8d3bc62539e90ffcc196cf21ca5fb5135b33c76198be1ba1472c943aa"
       },
       {
         "file": "backend/src/knowledge/stars/supportingStarContent.js",
