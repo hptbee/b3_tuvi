@@ -238,6 +238,53 @@ export const authorityMode = (capability) => (capability !== null && typeof capa
 /** Simulated-tier extras (profile approval simulation); null for owner authority and forged objects. */
 export const simulationExtras = (capability) => (capability !== null && typeof capability === 'object' ? registry.get(capability)?.extra ?? null : null);
 
+// ---- combined v1 + AUTHORITY_V2 capability -----------------------------------------------------------------------------
+/** Mode of a capability that unions a genuine v1 owner capability with a genuine AUTHORITY_V2 one (authorityCombined.js). */
+export const COMBINED_AUTHORITY_MODE = 'OWNER_ADOPTION_V1_V2';
+export const DECISION_LANES = Object.freeze({ V1: 'AUTHORITY_V1', V2: 'AUTHORITY_V2' });
+/** Per-decision lane provenance of an owner or combined capability ({key: lane}); null for simulated or forged objects. */
+export function decisionLanes(capability) {
+    const entry = capability !== null && typeof capability === 'object' ? registry.get(capability) : null;
+    if (!entry || (entry.mode !== AUTHORITY_MODES.OWNER && entry.mode !== COMBINED_AUTHORITY_MODE)) return null;
+    return entry.lanes ?? Object.freeze(Object.fromEntries(entry.decisions.map((k) => [k, DECISION_LANES.V1])));
+}
+let combinedMinterClaimed = false;
+/**
+ * One-shot hand-off of the combined minter to domainContracts/authorityCombined.js (claimed at its import; same precedent as
+ * __claimSimulationMinter). The caller verifies the v2 capability with authorityV2.js; this module verifies the v1 one.
+ */
+export function __claimCombinedAuthorityMinter() {
+    if (combinedMinterClaimed) throw new Error('COMBINED_MINTER_ALREADY_CLAIMED');
+    combinedMinterClaimed = true;
+    return mintCombinedAuthority;
+}
+const contractOf = (k) => DECISION_INFO[k]?.contractId ?? null;
+function mintCombinedAuthority({ v1Capability, v2Decisions, v2Report, v2ProfileApproval }) {
+    const v1 = v1Capability !== null && typeof v1Capability === 'object' ? registry.get(v1Capability) : null;
+    if (!v1 || v1.mode !== AUTHORITY_MODES.OWNER || v1.report.simulated !== false) throw new Error('COMBINED_V1_INVALID');
+    if (!Array.isArray(v2Decisions) || !v2Decisions.length || v2Decisions.some((k) => !contractOf(k)) || !isObj(v2Report)) throw new Error('COMBINED_V2_INVALID');
+    // Ambiguity rule: a contract active in both lanes closes (no precedence, no merge).
+    const v1Contracts = new Set(v1.decisions.map(contractOf));
+    if (v2Decisions.some((k) => v1Contracts.has(contractOf(k)))) throw new Error('COMBINED_AMBIGUOUS');
+    const lane = new Map([...v1.decisions.map((k) => [k, DECISION_LANES.V1]), ...v2Decisions.map((k) => [k, DECISION_LANES.V2])]);
+    const effective = [...closeDecisions([...lane.keys()])].sort();
+    if (effective.length !== lane.size) throw new Error('COMBINED_CLOSURE_CHANGED');
+    // D-1 profile approval: carried by exactly one lane, from that lane's active delegated D-1 record (same validation in both).
+    const v1Profiles = v1.extra?.d1Profiles ?? null;
+    if (v1Profiles && v2ProfileApproval) throw new Error('COMBINED_PROFILE_APPROVAL_AMBIGUOUS');
+    if (v2ProfileApproval && !(isObj(v2ProfileApproval) && lane.get(DK.D1) === DECISION_LANES.V2)) throw new Error('COMBINED_PROFILE_APPROVAL_INVALID');
+    const d1Profiles = v1Profiles ?? (v2ProfileApproval ? delegatedD1Profiles(v2ProfileApproval) : null);
+    const lanes = Object.freeze(Object.fromEntries(effective.map((k) => [k, lane.get(k)])));
+    const contracts = { ...structuredClone(v1.report.contracts) };
+    for (const [id, c] of Object.entries(v2Report.contracts ?? {})) if (c?.adopted === true) contracts[id] = structuredClone(c);
+    const report = { mode: COMBINED_AUTHORITY_MODE, adopted: true, simulated: false, status: CONTRACT_STATUS, decisionSpec: DECISION_SPEC.id,
+        decisionSpecSha256: DECISION_SPEC.sha256, trustedBaseRevision: v1.report.trustedBaseRevision, trustedBaseRevisionV2: v2Report.trustedBaseRevision ?? null,
+        genesisSha256V2: v2Report.genesisSha256 ?? null, contracts, decisions: effective, decisionLanes: { ...lanes },
+        delegatedDecisions: [...new Set([...(v1.report.delegatedDecisions ?? []), ...(v2Report.delegatedDecisions ?? [])])].filter((k) => effective.includes(k)).sort() };
+    const extra = d1Profiles ? { extra: Object.freeze({ profileApproval: false, d1Profiles }) } : {};
+    return mint(COMBINED_AUTHORITY_MODE, effective, report, { ...extra, lanes });
+}
+
 /**
  * TEST / REPORT ONLY. Mints a capability labelled SIMULATED_ADOPTION_TEST_ONLY. It reads and writes no file and creates no record.
  * Only domainContracts/simulation.js may call it (a static test pins that no other module under backend/src does).

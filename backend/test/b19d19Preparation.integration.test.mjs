@@ -57,7 +57,7 @@ test('published matching stage uses the same successor and fails closed on uncer
   assert.equal(execute(normalizedChart,id('04a'),'UNCERTAIN'),null,f.id);
  }
 });
-test('real mounted HTTP serves exact canonical 04a only on matching source witnesses, without private peer/source details',async t=>{
+test('real mounted HTTP serves the corrected 04a reading on exactly its Hợi/Canh prose charts, and never copies private peer/source details',async t=>{
  const server=createApp({publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');
  await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
  t.after(()=>new Promise(resolve=>server.close(resolve)));
@@ -65,13 +65,16 @@ test('real mounted HTTP serves exact canonical 04a only on matching source witne
   const response=await fetch(`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:f.input})});
   assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
   const body=await response.json();assert.equal(body.schema,'b3.v3-public-chart-readings/2');
-   const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong'&&r.selection.palaceId==='menh'&&r.availability==='released');
+   const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong');
+  // M3:menh:thien_dong:04a was held by the V3_PUBLIC_RIGHTS_WORDING gate (#387) until its post-release correction (86241e6e) was
+  // re-reviewed and released. It is now served, as its exact released public content, only on the Hợi/Canh prose charts.
   assert.equal(released04a.publication,'released',f.id);
+  const served=td.filter(r=>r.availability==='released');
   if(f.proseNecessaryMatch){
-   assert.equal(td.length,1,f.id);
-   assert.deepEqual(td[0].interpretations,[{...released04a.publicContent,applicability:'APPLIES',provenance:released04a.provenance}],f.id);
+   assert.equal(served.length,1,f.id);
+   assert.deepEqual(served[0].interpretations,[{...released04a.publicContent,applicability:'APPLIES',provenance:released04a.provenance}],f.id);
   }else{
-   assert.equal(td.length,0,f.id);
+   assert.equal(served.length,0,f.id);
    assert.ok(!JSON.stringify(body).includes(released04a.publicContent.paragraphs[0]),f.id);
   }
   assert.deepEqual(body.formations,{availability:'withheld',interpretation:null,method:'NONE'});

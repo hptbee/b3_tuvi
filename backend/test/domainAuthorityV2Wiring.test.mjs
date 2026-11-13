@@ -1,0 +1,150 @@
+// AUTHORITY_V2 wiring into the public V3 runtime (switched OFF: V3_DOMAIN_AUTHORITY_V2_BASE is null).
+// Positive cases use a candidate base injected ONLY through the existing test seam (loadPublishedDomainAuthority's revision
+// parameters / createV3ReleaseRuntime's domainAuthority option), inside a private shared clone whose refs/remotes/origin/main is
+// set to this checkout's HEAD. That proves the wiring once the records are on accepted main; it activates nothing in production.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { readV3Inputs, deriveV3Release, V3_LIBRARY } from '../scripts/buildV3Release.mjs';
+import { createV3ReleaseRuntime, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE } from '../src/knowledge/v3Release/v3Runtime.js';
+import { DECISIONS2_UNIT_IDS, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { inspectAuthority, activeDecisions, authorityMode, decisionLanes, simulationExtras, COMBINED_AUTHORITY_MODE, DECISION_LANES, __claimCombinedAuthorityMinter } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { inspectAuthorityV2, activeDecisionsV2, profileApprovalV2 } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
+import { combineDomainAuthority } from '../src/knowledge/semantics/domainContracts/authorityCombined.js';
+import { loadDomainContractAuthority } from '../src/knowledge/semantics/domainContracts/loadAuthority.js';
+import { loadDomainContractAuthorityV2 } from '../src/knowledge/semantics/domainContracts/loadAuthorityV2.js';
+import { makeTrustedBase } from '../../scripts/trust/oa1-adapter.mjs';
+import { makeTrustedBaseV2 } from '../../scripts/trust/authority-v2-adapter.mjs';
+import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
+import { aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const V2_EXPECTED = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
+    ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`)].sort();
+const V1_ONLY = k => k.startsWith('MDC-D8/1#') || k.startsWith('MDC-D8A/1#');
+
+let shared = null;
+function candidate() {
+    if (shared) return shared;
+    const head = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-v2-wiring-'));
+    process.once('exit', () => fs.rmSync(dir, { recursive: true, force: true }));
+    execFileSync('git', ['clone', '-q', '--shared', root, dir], { stdio: 'pipe' });
+    execFileSync('git', ['-C', dir, 'update-ref', 'refs/remotes/origin/main', head], { stdio: 'pipe' });
+    execFileSync('git', ['-C', dir, 'checkout', '-q', '--detach', head], { stdio: 'pipe' });
+    shared = { dir, head };
+    return shared;
+}
+
+test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is null and the published loader returns a pure v1 capability', () => {
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, null);
+    const src = fs.readFileSync(path.join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
+    assert.match(src, /^export const V3_DOMAIN_AUTHORITY_V2_BASE=null;$/m);
+    assert.doesNotMatch(src, /process\.env|argv/);
+    const cap = loadPublishedDomainAuthority(root, Date.now());
+    // Whatever the real checkout yields (v1 capability or null), it is never the combined one.
+    if (cap !== null) { assert.equal(authorityMode(cap), 'OWNER_ADOPTION'); assert.equal(inspectAuthority(cap).mode, 'OWNER_ADOPTION'); assert.equal(inspectAuthority(cap).decisionLanes, undefined); }
+    // v2 lane never consulted with a null base: same result as an explicit null, and the candidate v2 base is never used.
+    const { dir, head } = candidate();
+    const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE);
+    const v1Explicit = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
+    assert.equal(authorityMode(v1), 'OWNER_ADOPTION');
+    assert.deepEqual([...activeDecisions(v1)].sort(), [...activeDecisions(v1Explicit)].sort());
+    assert.ok([...activeDecisions(v1)].every(V1_ONLY));
+    assert.equal(inspectAuthority(v1).decisionLanes, undefined);
+});
+
+test('candidate base: the combined capability activates exactly the 12 v2 decisions plus v1 D-8/D-8A, with lane provenance', () => {
+    const { dir, head } = candidate();
+    const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE);
+    const cap = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head);
+    const report = inspectAuthority(cap);
+    assert.equal(report.mode, COMBINED_AUTHORITY_MODE);
+    assert.equal(authorityMode(cap), COMBINED_AUTHORITY_MODE);
+    assert.equal(report.trustedBaseRevision, V3_DOMAIN_AUTHORITY_BASE); assert.equal(report.trustedBaseRevisionV2, head); assert.equal(report.simulated, false);
+    const v1Keys = [...activeDecisions(v1)].sort();
+    assert.ok(v1Keys.length > 0 && v1Keys.every(V1_ONLY));
+    assert.deepEqual([...activeDecisions(cap)].sort(), [...v1Keys, ...V2_EXPECTED].sort());
+    const lanes = decisionLanes(cap);
+    for (const k of V2_EXPECTED) assert.equal(lanes[k], DECISION_LANES.V2, k);
+    for (const k of v1Keys) assert.equal(lanes[k], DECISION_LANES.V1, k);
+    // D-1 profile approval: carried from the v2 delegated D-1 record with the same validation and the same in-memory profile set.
+    const profiles = simulationExtras(cap)?.d1Profiles;
+    assert.equal(profiles?.['w2-iztro-juan2']?.approval?.status, 'approved');
+    assert.equal(profiles['w2-iztro-juan2'].approval.ref, 'M3-D1-D6.ai-delegated'); // the v2 record keeps the v1 record id (same schema)
+});
+
+test('candidate base: a D-3 / P2-SETS-dependent palace record is served only under the combined capability', () => {
+    const { dir, head } = candidate();
+    const combined = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head);
+    const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE);
+    const inputs = readV3Inputs(), packet = JSON.parse(inputs.packet);
+    const texts = aiFixtureTexts(V3_LIBRARY, inputs.packet, { approve: DECISIONS2_UNIT_IDS.map(tokenOf) });
+    const artifactText = JSON.stringify(deriveV3Release(texts).artifact);
+    const on = createV3ReleaseRuntime(texts, artifactText, { root, domainAuthority: () => combined });
+    const v1Only = createV3ReleaseRuntime(texts, artifactText, { root, domainAuthority: () => v1 });
+    const w = JSON.parse(fs.readFileSync(`${root}docs/knowledge/research/v3-p2-tai-bach-units-d2/witness-inputs.json`, 'utf8'));
+    const served = [];
+    for (const c of w.cases) {
+        if (!DECISIONS2_UNIT_IDS.includes(c.unitId) || !c.input || c.expected !== 'APPLIES' || c.id.includes('#opposite_only')) continue;
+        const record = packet.records.find(r => r.starId === tokenOf(c.unitId));
+        const [, starId, palaceId] = c.unitId.split(':');
+        const mine = dto => dto.interpretations.filter(i => i.paragraphs[0] === record.publicContent.paragraphs[0]);
+        const input = { ...c.input, name: '' };
+        const got = mine(on.interpret(input, { starId, palaceId }));
+        assert.equal(mine(v1Only.interpret(input, { starId, palaceId })).length, 0, `${c.id} not served under v1 alone`);
+        if (got.length) { assert.equal(got[0].applicability, 'APPLIES'); served.push(c.id); }
+    }
+    assert.ok(served.length >= 1, 'at least one D-3/P2-SETS-dependent witness lifted and served');
+    console.log(`v2 wiring lift: ${served.join(', ')}`);
+});
+
+test('negative: forged combined capability, raw v2 to v1 helpers, combined as v1 evidence, ambiguity, v2 error closes v2 only', () => {
+    const { dir, head } = candidate();
+    const combined = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head);
+    const forged = Object.freeze({ kind: 'b3-domain-contract-authority' });
+    assert.equal(inspectAuthority(forged), null); assert.equal(activeDecisions(forged).size, 0); assert.equal(decisionLanes(forged), null);
+    assert.equal(inspectAuthority({ ...combined }), null);
+    // the combined minter is claimed once by authorityCombined.js
+    assert.throws(() => __claimCombinedAuthorityMinter(), /COMBINED_MINTER_ALREADY_CLAIMED/);
+    const v1 = loadDomainContractAuthority(root, Date.now(), { trustedBase: makeTrustedBase({ repoRoot: dir, revision: V3_DOMAIN_AUTHORITY_BASE }) }).capability;
+    const v2 = loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: head }), v1Capability: v1 });
+    // raw v2 capability is still refused by v1 helpers and vice versa
+    assert.equal(inspectAuthority(v2.capability), null); assert.equal(activeDecisions(v2.capability).size, 0);
+    assert.equal(inspectAuthorityV2(v1), null); assert.equal(inspectAuthorityV2(combined), null);
+    assert.deepEqual([...activeDecisionsV2(v2.capability)].sort(), V2_EXPECTED);
+    assert.ok(profileApprovalV2(v2.capability));
+    // a combined capability is not v1 evidence for the v2 ambiguity rule
+    const again = loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: head }), v1Capability: combined });
+    assert.equal(activeDecisionsV2(again.capability).size, 0);
+    // combiner refuses forged / simulated / wrong-base inputs
+    assert.throws(() => combineDomainAuthority(v1, forged, { expectedRevisionV2: head }), /COMBINED_V2_INVALID/);
+    assert.throws(() => combineDomainAuthority(v1, v2.capability, { expectedRevisionV2: '0'.repeat(40) }), /BASE_MISMATCH/);
+    assert.throws(() => combineDomainAuthority(forged, v2.capability, { expectedRevisionV2: head }), /COMBINED_V1_INVALID/);
+    assert.throws(() => combineDomainAuthority(createSimulatedAdoption(), v2.capability, { expectedRevisionV2: head }), /COMBINED_V1_INVALID/);
+    assert.throws(() => combineDomainAuthority(combined, v2.capability, { expectedRevisionV2: head }), /COMBINED_V1_INVALID/);
+    // ambiguity: a v1 capability already active for a v2 contract closes the v2 lane for it (resolver) and the combiner refuses it too
+    const simV1 = createSimulatedAdoption({ decisions: ['MDC-D3/1#L-10'] });
+    assert.equal(activeDecisionsV2(loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: head }), v1Capability: simV1 }).capability).size, 0);
+    const v1Base = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE);
+    // v2 errors (refused base, bad SHA) close the whole v2 contribution and leave v1 unchanged
+    for (const bad of ['0'.repeat(40), 'HEAD', 'not-a-sha']) {
+        const cap = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, bad);
+        assert.equal(authorityMode(cap), 'OWNER_ADOPTION', bad);
+        assert.deepEqual([...activeDecisions(cap)].sort(), [...activeDecisions(v1Base)].sort(), bad);
+    }
+    // v1 closed => v2 never opens anything
+    assert.equal(loadPublishedDomainAuthority(dir, Date.now(), '0'.repeat(40), head), null);
+});
+
+test('static: only authorityCombined.js claims the combined minter', () => {
+    const walk = (d, out = []) => { for (const n of fs.readdirSync(d)) { const f = path.join(d, n); if (fs.statSync(f).isDirectory()) { if (n !== 'node_modules') walk(f, out); } else if (/\.(m?js)$/.test(n)) out.push(f); } return out; };
+    const users = [...walk(path.join(root, 'backend/src')), ...walk(path.join(root, 'scripts'))]
+        .filter(f => fs.readFileSync(f, 'utf8').includes('__claimCombinedAuthorityMinter('))
+        .map(f => path.relative(root, f).replaceAll('\\', '/')).sort();
+    assert.deepEqual(users, ['backend/src/knowledge/semantics/domainContracts/authority.js', 'backend/src/knowledge/semantics/domainContracts/authorityCombined.js']);
+});

@@ -630,3 +630,15 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - v3PublishedPalacesClosure.test.mjs: All55 prepared palace units and26 full disputes match the full private registry; eight real casts/440 applicability rows plus strict source/closure mutations. No new decision or approval.
 
 - quanLocPublishedBounded.test.mjs: All seven current/r2 source definitions and full disputes/SHOWN peer match the private registry on24 real casts, with missing/hash/stale/foreign-peer controls; no publication authority.
+
+## Main AUTHORITY_V2, D-2 and D-1 gate tests (classified at the feature/phutinh catch-up merge of main 8bb26890)
+
+- domainAuthorityHistoryRegression.test.mjs: Regression fixture over the real accepted Git history, read only: acceptance ancestry does not authorize rewritten decisions; no record or decision created.
+- domainAuthorityV2.test.mjs: Synthetic test case: AUTHORITY_V2 lane mechanism over isolated synthetic Git histories; no real v2 record, pin or owner decision is created.
+- domainAuthorityV2Records.test.mjs: Regression fixture: the real AUTHORITY_V2 records validated against this checkout's history inside a private clone; activates nothing (v3Runtime.js keeps the v2 lane off).
+- domainAuthorityV2Wiring.test.mjs: Synthetic test case: AUTHORITY_V2 wiring into the public V3 runtime through the existing test seam only, inside a private clone; V3_DOMAIN_AUTHORITY_V2_BASE stays null in production.
+- fiveMajorQuanTaiControls.test.mjs: Real chart-engine structural controls (ENGINE_CAST); not source authentication or interpretation applicability.
+- p2UnitValidator.test.mjs: Regression fixture: the generated dependency-free interpretation-unit:3 validator is fresh and decides exactly as the reference Ajv compilation; mutations are synthetic.
+- thaiDuongMenhCalendar.integration.test.mjs: Real ENGINE_CAST uncertainty controls for the private Sun/Menh 20a unit; genuine uncertain natal inputs, not invented positive witnesses.
+- v3ServedUnderV2Citation.test.mjs: Property/invariant test of servedUnder citations of AUTHORITY_V2 records (exact path, pinned LF sha, genesis and record scope; v1 citations unchanged, lanes never mixed).
+- v3TrineDisclosure.test.mjs: Property/invariant lint over every V3 P2 palace candidate: adverse trine/opposite stars are disclosed or UNRESOLVED, never dropped.

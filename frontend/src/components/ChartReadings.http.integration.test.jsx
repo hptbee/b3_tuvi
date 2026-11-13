@@ -296,8 +296,9 @@ it('covers every actually released record with a literal real-chart rendering wi
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id))),...supportingCases.map(row=>row[2])];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
  // Preserve main's held cohort plus the one source-bound supporting record (Phá Toái) without an editorial approval; the released
- // count is whatever remains of the committed candidates.
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:pha_quan:dien_trach:1','P2:thien_dong:dien_trach:1','P2:thien_tuong:huynh_de:1','P2:thien_dong:phu_the:1','P2:thai_duong:phuc_duc:1','P2:thien_phu:phuc_duc:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:cu_mon:tat_ach:1','P2:thien_tuong:tu_tuc:1','P2:pha_toai:menh:1'];
+ // count is whatever remains of the committed candidates. Main's nine decisions-2 releases (REVISIONS-16/-17/-18 successors and the
+ // AUTHORITY_V2-cited D-2 units) are released in the artifact but unserved (committedUnservedIds); only Thiên Đồng / Phu Thê :1 stays withheld.
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:thien_dong:phu_the:1','P2:pha_toai:menh:1'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });

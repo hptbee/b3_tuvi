@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox",
+  "reviewedDigest": "07ba429df01917de02b058bb12a36254c08fffb1bf3115cbb60633b4f67451e1",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T15:40:48Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph quotes J2:779 opening clause 破軍在子午宮守祖業榮昌，但見有進退 verbatim in Hán-Việt; cited lines 771,779-787 match refs/derived-juan2.txt. Short quotation only."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition host_stars exact [pha_quan] plus branch exclusion of all branches except Tý(1)/Ngọ(7) matches 在子午宮; Phá Quân is solo at Tý/Ngọ so cohost list empty is correct."
+        },
+        {
+          "severity": "LOW",
+          "text": "Kình Dương hãm and Đà La/Linh Tinh standalone exclusions under CO-1 are redundant with the 加羊陀火鈴 exclusion; harmless."
+        },
+        {
+          "severity": "LOW",
+          "text": "耗忌 at the end of J2:779 is applied to the opening clause; scope is plausible and the alternative (PAIR_LEVEL) is carried and disclosed; exclusion direction can only withhold."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both halves kept: favourable 守祖業榮昌 and adverse 但見有進退; adverse 退祖田少 and 耗忌全無 disclosed unsoftened; caution states adverse readings are not erased; polarity mixed."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "左輔 rendered \"Tả Phù\"; standard Hán-Việt is \"Tả Phụ\" though \"Tả Phù\" is a common folk variant."
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi says the reading is not displayed until pending decisions take effect, which reads oddly in served text; it is served under recorded AI-delegated decisions (MDC-D3/1#L-10, MDC-P2SETS/1#P2-HAO), so the sentence is accurate but could confuse readers."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses 耗 identity (Đại/Tiểu Hao vs Đại Hao only), 忌 as Hóa Kỵ vs Đà La, Tứ Hóa table external to Juan 2 with disputed stems (Canh Kỵ) left UNRESOLVED, opposite-palace convention withheld, unresolved formation for Hỏa Tinh."
+        },
+        {
+          "severity": "LOW",
+          "text": "M3-D3 record lists 耗忌 compounds as leftUnresolved pending 耗 identity; P2-HAO supplies that identity and both are cited, and recommendation status is disclosed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; caution explicitly says not a certain prediction about actual property. No age/sex conditions invented (stated absent)."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Điền Trạch, Phá Quân entry. Citations record sourceAuthentication and rights UNRESOLVED; no authentication or rights claim; AI recommendations labelled not owner-approved."
+        }
+      ]
+    }
+  },
+  "summary": "Phá Quân in Điền Trạch at Tý/Ngọ (J2:779 opening clause) is faithfully quoted and translated with both favourable and adverse halves preserved; exclusions for 羊陀火鈴, 耗忌 and minor-star 空劫 entries match J2:779-787; disputed identities and conventions are disclosed and withheld. Only LOW findings (Tả Phù spelling, confusing pending-decision sentence, redundant exclusions). Approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files in the review directory were read. sha256 verified against MANIFEST.txt (all OK): 6378ff08454a9eccfba4629263b6a6ed34ac10bf3db49d6f9edf770ee86e0ff7  bundle.json;cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624  refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md;37506bc65978ea044e69f16116f2bbe5282b1ccfefb7e45768c555655ea282b3  refs/docs__tuvi__RELEASE_GOVERNANCE_V2.md;b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7  refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt;d620e64f797cdb6741b00746a7e532ad50f67c844e1343b4de29ebf908f60c6f  refs/docs__knowledge__research__v3-p2-dien-trach-units-d2__dien-trach-units.json;e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362  refs/docs__knowledge__research__v3-domain-rulings-p1__relations.json;87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe  refs/docs__knowledge__research__v3-domain-rulings-p1__conventions.json;57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e  refs/docs__knowledge__research__v3-p2-ref001-star-specs__p2-conventions.json;ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7  refs/docs__knowledge__research__v3-p6-editorial-presentation__contract.authored.json;8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc  refs/docs__planning__adoption__v2__M3-D3.ai-delegated.v2.json;557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67  refs/docs__planning__adoption__v2__P2-SETS.ai-delegated.v2.json; Read: bundle.json (publicContent, definition, editorialDefinition, citations, rubric, servingRules, reportTemplate); derived-juan2.txt lines 779 and 786 checked; M3-D3 and P2-SETS decision record headers; grep of conventions/units for CO-1. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

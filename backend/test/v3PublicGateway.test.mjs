@@ -62,6 +62,7 @@ test('declared production image data supports canonical checks and real released
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-image-inputs-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const records=JSON.parse(real.packet).records,files=[
   'backend/src/knowledge/semantics/domainContracts/adoptionPins.json',
+  'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
   'docs/planning/adoption/M3-D8A.adoption.json',
   'docs/planning/M3_DECISION_CONTRACT_D8A.md',
   'docs/planning/M3_DECISION_CONTRACT_D8.md',
@@ -130,6 +131,10 @@ test('declared production image data supports canonical checks and real released
         'docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json',
         'docs/planning/adoption/M3-D3.ai-delegated.json',
         'docs/planning/adoption/P2-SETS.ai-delegated.json',
+        // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (the v2 lane stays off; V3_DOMAIN_AUTHORITY_V2_BASE=null).
+        'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json',
+        'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',
+        'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',
         'docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-phu-mau-units-2/phu-mau-units-2.json',
         'docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json',
@@ -206,7 +211,7 @@ test('declared production image data supports canonical checks and real released
  // The post-release QA finding reports (RECORDED_V3_QA_FINDINGS) are read by the same derivation and ship exactly.
  const qaFindings=['docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox-31e58f5bd0e4-qa1.json',
   'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json',
-  // V3-QA-03 / V3-QA-04: the governed post-release correction of the released Lưu Hà × Mệnh :1/:2 (REVISIONS-16).
+  // V3-QA-03 / V3-QA-04: the governed post-release correction of the released Lưu Hà × Mệnh :1/:2 (REVISIONS-19).
   'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6MQ-7347ad93e6bd-qa1.json',
   'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6Mg-a17f4f219f6d-qa1.json'];
  assert.deepEqual(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>e.reportPath).sort(),[...qaFindings].sort());
@@ -220,7 +225,10 @@ test('declared production image data supports canonical checks and real released
   'M3:menh:cu_mon:08d','M3:menh:thai_am:02','M3:menh:tham_lang:05a',
   'M3:menh:thien_co:03a',
   'M3:menh:thien_luong:02','M3:menh:thien_luong:07a','M3:menh:thien_tuong:02',
-  'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02'
+  'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02',
+  // Decisions-2 palace units released on main under AUTHORITY_V2 citations (unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null).
+  'P2:cu_mon:tat_ach:1','P2:pha_quan:dien_trach:1','P2:thai_duong:phuc_duc:1','P2:thien_dong:dien_trach:1','P2:thien_phu:phuc_duc:1',
+  'P2:thien_tuong:huynh_de:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:thien_tuong:tu_tuc:1'
  ].sort());
  assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority
  assert.equal(fs.existsSync(path.join(dir,'.git')),false);
@@ -228,8 +236,8 @@ test('declared production image data supports canonical checks and real released
  // A released supporting contextual unit executes from the image-admitted pinned sources alone.
  const giaiPositive=JSON.parse(fs.readFileSync(path.join(root,'docs/knowledge/research/v3-p2-supporting-giai-than/engine-controls.json'),'utf8')).cases.find(c=>c.id==='positive_dien').input;
  assert.equal(image.interpret(giaiPositive,{starId:'giai_than',palaceId:'dien_trach'}).availability,'released');
- // A post-release-corrected unit (V3-QA-03, REVISIONS-16) serves its corrected effective content from the image, never the base.
- assert.ok(Object.hasOwn(real.revisions,'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-16.json'));
+ // A post-release-corrected unit (V3-QA-03, REVISIONS-19) serves its corrected effective content from the image, never the base.
+ assert.ok(Object.hasOwn(real.revisions,'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-19.json'));
  const luuMale=records.find(r=>r.starId==='v3u-UDI6bHV1X2hhOm1lbmg6MQ'),luuServed=JSON.parse(fs.readFileSync(path.join(root,'docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json'),'utf8'))
   .observations.map(o=>image.interpret(o.input,{starId:'luu_ha',palaceId:'menh'})).filter(v=>v.availability==='released').flatMap(v=>v.interpretations);
  assert.ok(luuServed.some(i=>i.relationNoticeVi===luuMale.publicContent.relationNoticeVi&&i.sourceDisclosureVi===luuMale.publicContent.sourceDisclosureVi),'corrected Lưu Hà :1 served from the image');

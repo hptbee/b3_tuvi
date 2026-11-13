@@ -1,0 +1,90 @@
+{
+ "schema": "b3.ai-review-report/1",
+ "libraryId": "v3-interpretation-units",
+ "starId": "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE",
+ "reviewedDigest": "ec3b8118d6635fb8e42ab5018c9fe9ae1ba39c3d5fb054c60a74a348463d1d65",
+ "profileId": "claude-opus-editorial",
+ "model": "claude-opus-5-5",
+ "rubricVersion": "b3-ai-editorial-rubric/1",
+ "reviewedAt": "2026-11-12T15:40:18Z",
+ "decision": "rejected",
+ "dimensions": {
+  "source_fidelity": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "Paragraph 'an tĩnh hưởng phúc' matches J2-798 天府安靜享福; exclusion tail matches 加羊陀火鈴空劫耗忌勞苦過日 (public text writes 'Hao Kỵ' order vs source 耗忌; harmless). Quotation is short."
+    }
+   ]
+  },
+  "conditional_applicability": {
+   "verdict": "FAIL",
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "text": "conditionVi states as settled: 'Khi Thiên Phủ đồng cung Tử Vi, Liêm Trinh hay Vũ Khúc thì ... câu mở đầu không áp dụng'. This is the REPLACE form of SCOPE-1, which conventions.json records as 'NO SINGLE CHOSEN FORM (escalated, owner D-8a)'; the definition itself carries the ADD (SOLO_GATE_REMOVE) alternative. Public text presents an unresolved project convention as a definite condition."
+    },
+    {
+     "severity": "INFO",
+     "text": "Solo branches Sửu/Mão/Tỵ/Mùi/Dậu/Hợi are correct; auxiliary-star adverse clauses J2-806..814 encoded with source conditions (Văn Xương hãm + sát, Kình Dương/Đà La hãm, Hỏa/Linh unconditional, Tả/Hữu/Lộc Tồn + sát)."
+    }
+   ]
+  },
+  "polarity_preservation": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "Favourable opening kept; adverse tail 'lao khổ quá nhật' quoted and stated to be preserved, not dropped; caution does not soften it."
+    }
+   ]
+  },
+  "vietnamese_accuracy": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "LOW",
+     "text": "'gặp sáu sát tinh, sao Hao hay Hóa Kỵ thì sống ngày tháng vất vả' is a fair rendering of 勞苦過日; 'Hao' gloss is a convention, disclosed."
+    }
+   ]
+  },
+  "disputes_and_gaps": {
+   "verdict": "FAIL",
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "text": "SCOPE-1 (whether the opening clause still applies when Thiên Phủ has a co-host with its own variant) is open per owner decision D-8a, but neither conditionVi nor relationNoticeVi discloses this disagreement; servingRules require the relation disclosure to 'preserve open SCOPE-1'. relationNoticeVi only says pair sentences are shown separately."
+    },
+    {
+     "severity": "INFO",
+     "text": "Hao (Đại/Tiểu vs Đại only), Kỵ (Hóa Kỵ vs Đà La), Tứ Hóa stem disputes and opposite-palace convention are disclosed neutrally."
+    }
+   ]
+  },
+  "unsupported_assertions": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "No medical/mortality/fertility claim; cautionVi disclaims certainty."
+    }
+   ]
+  },
+  "provenance_and_rights_constraints": {
+   "verdict": "PASS",
+   "findings": [
+    {
+     "severity": "INFO",
+     "text": "Attributed to Toàn Thư quyển 2 iztro transcription; no authentication or rights claim; citations carry UNRESOLVED."
+    }
+   ]
+  }
+ },
+ "summary": "Rejected. The reading faithfully renders J2-798 天府安靜享福 with its adverse tail and the Phúc Đức auxiliary-star adverse clauses, and discloses the Hao, Kỵ, Tứ Hóa and opposite-palace disputes. However, the public condition states as settled that the opening clause does not apply when Thiên Phủ shares the palace with Tử Vi, Liêm Trinh or Vũ Khúc; that is the REPLACE form of SCOPE-1, which is recorded as unresolved (owner decision D-8a) with an ADD alternative in the definition, and the dispute is not disclosed publicly (MEDIUM, conditional_applicability and disputes_and_gaps).",
+ "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files in the review directory were read. sha256 verified against MANIFEST.txt (all OK): bundle.json=1042ef1d60f392af56114906669e3661b80640114f78a052765e0f9ae1e5641e; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md=cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__tuvi__RELEASE_GOVERNANCE_V2.md=37506bc65978ea044e69f16116f2bbe5282b1ccfefb7e45768c555655ea282b3; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt=b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-p2-phuc-duc-units-d2__phuc-duc-units-d2.json=0f1fdae103c8f07d8273db8020593f5eacc8306c3c121ab63f220500e66a074e; refs/docs__knowledge__research__v3-domain-rulings-p1__relations.json=e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362; refs/docs__knowledge__research__v3-domain-rulings-p1__conventions.json=87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe; refs/docs__knowledge__research__v3-p2-ref001-star-specs__p2-conventions.json=57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e; refs/docs__knowledge__research__v3-p6-editorial-presentation__contract.authored.json=ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7; refs/docs__planning__adoption__v2__M3-D3.ai-delegated.v2.json=8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc; refs/docs__planning__adoption__v2__P2-SETS.ai-delegated.v2.json=557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67. Read: bundle.json (publicContent, definition incl. alternatives, editorialDefinition, citations, rubric, servingRules, reportTemplate); derived-juan2.txt lines 790-815; grep/targeted reads of phuc-duc-units-d2.json and conventions.json for SCOPE-1/EX-1; other refs only hashed. API request ids are not visible in this session.",
+ "unresolved": {
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+ }
+}

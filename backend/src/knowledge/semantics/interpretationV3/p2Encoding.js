@@ -1,5 +1,5 @@
 // Offline staged P2 encoding only. /3 is deliberately rejected by the existing /2 executor.
-import Ajv from 'ajv';
+import validateInterpretationUnitV3 from './p2UnitValidator.generated.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -53,9 +53,10 @@ freeze(supportingLuuPhaPins);
 export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
-const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
-for (const file of ['common.v2', 'interpretation-unit.v3']) ajv.addSchema(JSON.parse(readFileSync(new URL(`./schemas/${file}.schema.json`, import.meta.url), 'utf8')));
-const schema = ajv.getSchema('urn:b3:interpretation-v3:interpretation-unit:3');
+// interpretation-unit:3 validator: Ajv standalone code generated from schemas/common.v2 + interpretation-unit.v3 with the same
+// options (backend/scripts/buildP2UnitValidator.mjs, --check gate). Dependency-free, so this module and the release ledger check that
+// reaches it (scripts/release/check-star-ledger.mjs) also run from scripts/trust/run-at-base.mjs, where node_modules is absent.
+const schema = validateInterpretationUnitV3;
 const packetRef = 'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json';
 function freeze(x) { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; }
 export const snapshotP2Data = x => {

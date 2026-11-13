@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox",
+  "reviewedDigest": "5c0a6e5416dda7fe75edac106cbd9705fdd965583bce19a9d5c36e4113624a84",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T15:41:21Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph 'mang trung phát phúc' matches J2:792 '太陽忙中發福'. The tail quote matches J2:793. Supporting-star lines J2:806-814 are summarised correctly. Nothing is copied at length."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The solo gate (host_stars exact) and the solo branches Tý/Thìn/Tỵ/Ngọ/Tuất/Hợi are correct for a solo Thái Dương. But the gate comes from project convention SCOPE-1 (REPLACE). The source does not state it. The encoding is conservative: it withholds rather than over-applies."
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says that when the stars sit only in the opposite palace, the result is unresolved and hidden. The definition only targets phuc_duc. This bundle cannot verify that runtime behaviour."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable polarity is kept. The adverse tail '終身不美' is rendered at full strength as 'trọn đời không tốt đẹp' and is not softened. cautionVi says other adverse readings are not erased."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural, and the classical terms are kept."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "SCOPE-1 is recorded in P1 conventions as 'NO SINGLE CHOSEN FORM (escalated, owner D-8a)', with ADD and DIRECTIONAL alternatives. servingRules require the relation disclosure to 'preserve open SCOPE-1'. Neither conditionVi nor relationNoticeVi says that this scope is undecided. conditionVi states as plain fact that with Thái Âm, Cự Môn or Thiên Lương the opening clause does not apply. The text never says this is one convention among unresolved alternatives."
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "EX-1 makes the end-of-entry tail (J2:793, which directly follows the women's clause '女人會吉星…享福') reach the solo opening. The definition lists the PAIR_LEVEL alternative ('the end tail, with its 忌 and 耗, does not reach this clause'), and P1 conventions also list NO_TAIL. exclusionVi presents entry-level attachment as what the book says. It does not disclose that the tail may belong only to the women's clause."
+        },
+        {
+          "severity": "LOW",
+          "text": "M3-D3 leaves the '耗忌' compounds unresolved. Here '忌耗' appears in a list and is reasonably read as two items, but this reading is not noted. The disclosures for 耗 (Đại/Tiểu Hao vs Đại Hao only), 忌 (Hóa Kỵ vs Đà La) and the Canh-stem Hóa Kỵ split are adequate."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no medical, mortality or fertility claim. cautionVi says this is not a guarantee or a certain prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution to Toàn Thư quyển 2 (iztro transcription), Phúc Đức section, is correct. Source authentication and rights are left UNRESOLVED, and neither is claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The text is faithful to J2:792-793, keeps both polarities, and the Vietnamese is sound. disputes_and_gaps fails on two MEDIUM findings. First, the open SCOPE-1 convention (solo-only scope of the opening; owner-escalated, no chosen form) is presented as fact, which goes against the servingRules requirement to preserve open SCOPE-1. Second, the EX-1 entry-level attachment of the J2:793 tail to the solo opening is presented as the book's statement, without disclosing the documented PAIR_LEVEL / NO_TAIL alternatives. The fix is to add neutral disclosure of both conventions; the encoding itself is conservative.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files in the review directory were read. sha256 verified against MANIFEST.txt (all OK): 0cbc957786abafd6  bundle.json; cf165d06b829a9a2  refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md; 37506bc65978ea04  refs/docs__tuvi__RELEASE_GOVERNANCE_V2.md; b824c61e1bdec55e  refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt; 0f1fdae103c8f07d  refs/docs__knowledge__research__v3-p2-phuc-duc-units-d2__phuc-duc-units-d2.json; e269428566242f34  refs/docs__knowledge__research__v3-domain-rulings-p1__relations.json; 87c7cae61c1ce108  refs/docs__knowledge__research__v3-domain-rulings-p1__conventions.json; 57157f09ce3b0bac  refs/docs__knowledge__research__v3-p2-ref001-star-specs__p2-conventions.json; ec54d07a5c660ee1  refs/docs__knowledge__research__v3-p6-editorial-presentation__contract.authored.json; 8463dc50f55ab351  refs/docs__planning__adoption__v2__M3-D3.ai-delegated.v2.json; 557dbe290c9ce055  refs/docs__planning__adoption__v2__P2-SETS.ai-delegated.v2.json. Read: bundle.json (publicContent, definition, editorialDefinition, citations, rubric, servingRules, reportTemplate); derived-juan2.txt lines 788-815; the P2 d2 units packet entry for P2:thai_duong:phuc_duc:1; the P1 conventions entries EX-1, SCOPE-1 and CO-1; scope sections of the M3-D3 and P2-SETS decision records. The policy and governance refs were hash-verified but only lightly consulted. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

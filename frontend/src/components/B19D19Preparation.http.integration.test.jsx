@@ -26,7 +26,7 @@ beforeAll(async()=>{
 },35000);
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
-it.each(fixture.cases)('B19D19: canonical 04a follows the pinned Hợi/Canh source witnesses without publishing the Dậu/Canh context: $id',async f=>{
+it.each(fixture.cases)('B19D19: the corrected, re-reviewed 04a Hợi/Canh prose reading is served on exactly its prose charts: $id',async f=>{
  const response=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});
  expect(response.status).toBe(200);const chart=await response.json();expect(chart.calendar.certainty).toBe('COMPUTED');const menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
  expect(menh.branchId).toBe(f.branchId);expect(menh.stars.some(s=>s.starId==='thien_dong')).toBe(true);
@@ -43,6 +43,8 @@ it.each(fixture.cases)('B19D19: canonical 04a follows the pinned Hợi/Canh sour
  render(<ChartReadings resource={resource}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
  // The pinned source witnesses distinguish the released Hợi/Canh prose from the separate Dậu/Canh Q&A context.
+ // M3:menh:thien_dong:04a was held by the V3_PUBLIC_RIGHTS_WORDING gate (#387) until its post-release correction (86241e6e) was
+ // re-reviewed and released. It is now served, as its exact released public content, only on the Hợi/Canh prose charts.
  expect(released04a.publication).toBe('released');
  if(f.proseNecessaryMatch){
   expect(td).toHaveLength(1);
@@ -58,14 +60,20 @@ it.each(fixture.cases)('B19D19: canonical 04a follows the pinned Hợi/Canh sour
   expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung Mệnh/})).not.toBeInTheDocument();
  }
  // Other palaces retain their canonical released/unknown state independently of the 04a source witness.
+ // The preserved Dậu/Canh context is not a claim that every other registered reading is a settled negative.
+ // The whole-chart endpoint is not_evaluable on this fixture; the panel preserves that global warning even at a palace without readings.
+ // Whole-chart availability is the committed release state of feature/chinhtinh: other palaces' released readings
+ // (e.g. Thiên Lương at Thiên Di, Thất Sát at Tật Ách, Thiên Phủ at Nô Bộc) or not_evaluable cells set it, never 04a.
  const expectedAvailability={hoi_canh_female:'released',hoi_canh_male_peer:'released',hoi_non_canh:'not_evaluable',dau_canh_not_prose:'released'};
  expect(body.availability).toBe(expectedAvailability[f.id]);
  const unknown=body.availability==='not_evaluable';
  const menhReadings=body.palaces.find(p=>p.palaceId==='menh').readings;
  if(unknown)expect(menhReadings).toEqual([]);
- if(!f.proseNecessaryMatch){
-  expect(menhReadings.filter(r=>r.availability==='released')).toEqual([]);
+ expect(menhReadings.filter(r=>r.availability==='released')).toHaveLength(f.proseNecessaryMatch?1:0);
+ if(f.proseNecessaryMatch)expect(within(panel).getByRole('region',{name:/Thiên Đồng tại cung/})).toBeVisible();
+ else{
   expect(within(panel).getByText(unknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
+  expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
  }
  expect(JSON.stringify(body)).not.toMatch(/sourceRevision|reviewerId|contentDigest|"input"|"name"/u);
  expect(panel.textContent).not.toMatch(/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|ENCODABLE_PENDING_RESEARCH/);

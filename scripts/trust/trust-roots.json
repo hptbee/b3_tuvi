@@ -412,6 +412,30 @@
       "why": "imports domainContracts index and simulation (simulated adoption); reports authority state"
     },
     {
+      "path": "backend/scripts/menhCoverageAudit.mjs",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts index, blockerGroups and simulation (simulated adoption); reports Menh coverage under the authority state"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js (P2 reachable decision keys) and compiles the P2 units that the V3 release binds"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p2UnitValidator.generated.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "generated interpretation-unit:3 schema validator that p2Encoding.js applies to every compiled P2 unit (backend/scripts/buildP2UnitValidator.mjs)"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/ajvRuntime.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "runtime helpers of the generated P2 unit validator"
+    },
+    {
       "path": "backend/src/routes/starRoutes.js",
       "kind": "file",
       "category": "release",
@@ -455,6 +479,11 @@
   "authorityLoaders": [
     "backend/src/knowledge/semantics/domainContracts/authority.js",
     "backend/src/knowledge/semantics/domainContracts/loadAuthority.js",
+    "backend/src/knowledge/semantics/domainContracts/authorityV2.js",
+    "backend/src/knowledge/semantics/domainContracts/loadAuthorityV2.js",
+    "backend/src/knowledge/semantics/domainContracts/trustedBaseV2Registry.js",
+    "backend/src/knowledge/semantics/domainContracts/authorityCombined.js",
+    "scripts/trust/authority-v2-adapter.mjs",
     "backend/src/knowledge/semantics/domainContracts/index.js",
     "backend/src/knowledge/attestation/policyAdoption.js",
     "backend/src/knowledge/attestation/reviewAttestation.js",
