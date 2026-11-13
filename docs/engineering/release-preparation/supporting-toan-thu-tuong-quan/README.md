@@ -3,7 +3,8 @@
 This folder registers `supporting-stars-v1.tuong_quan.toan_thu`, a secondary general record of Tướng Quân. Its only source is the 全書 element-list entry. The owner authorized it in [OD-SUP-TQ-01](../../../planning/adoption/OD-SUP-TQ-01.decision.md).
 
 - [`registration.json`](registration.json) is the authored proposal, pinned by sha256 in `SUPPORTING_TOAN_THU_TUONG_QUAN` (`backend/src/knowledge/stars/supportingRegistrations.js`).
-- [`evidence/w1-f0084-second-read.txt`](evidence/w1-f0084-second-read.txt) is the reading of the second independent AI image read of the W1 Ming print. Its source entry records the volume, frame, IIIF region and image sha256. The frame is not yet an entry of the witness image manifest.
+- [`evidence/w1-f0084-second-read.txt`](evidence/w1-f0084-second-read.txt) is the reading of the second independent AI image read of the W1 Ming print. Its source entry records the volume, frame, IIIF region and image sha256.
+- [`evidence/witness-images.json`](evidence/witness-images.json) gives the exact IIIF manifest, canvas and image URL of that crop. A re-fetch on 2026-11-13 produced the same sha256, so the read can be reproduced from the URL. The shared witness image manifest is not edited, because its file hash is pinned elsewhere.
 
 ## Sources
 
