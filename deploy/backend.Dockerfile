@@ -164,6 +164,16 @@ COPY docs/engineering/release-preparation/dien-trach-e-cohort/candidates.authore
 COPY docs/knowledge/research/v3-p2-batch-e-units/dien-trach-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
 COPY docs/engineering/release-preparation/huynh-de-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/huynh-de-e-cohort/
 COPY docs/knowledge/research/v3-p2-batch-e-units/huynh-de-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
+COPY docs/engineering/release-preparation/phu-mau-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-mau-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/phu-mau-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/phuc-duc-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phuc-duc-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/phuc-duc-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/tai-bach-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tai-bach-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/tai-bach-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/phu-the-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-the-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/phu-the-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/tu-tuc-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/tu-tuc-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
 COPY docs/planning/adoption/M3-D3.ai-delegated.json /app/docs/planning/adoption/
 COPY docs/planning/adoption/P2-SETS.ai-delegated.json /app/docs/planning/adoption/
 COPY docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-mau-batch2-cohort/

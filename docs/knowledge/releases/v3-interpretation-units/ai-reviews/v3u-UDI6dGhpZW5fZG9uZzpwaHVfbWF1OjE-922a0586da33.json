@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjE",
+  "reviewedDigest": "922a0586da33e07dff2a15459bec552149e359798ce3cd97b471240a9d154905",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:54:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All 15 cited J2 spans (818, 825, 828, 832, 833, 836-845) match refs/derived-juan2.txt verbatim. The reading paraphrases 太陰同父母雙全 (J2:825) as 'phụ mẫu song toàn, tức cha mẹ đều còn đủ cả hai', consistent with the packet gloss. The tails 加四殺重拜父母, 加羊陀火鈴空劫父母不全 and the co-host tail 加羊陀火鈴克母，不然過房棄祖 (J2:828) are rendered accurately; the J2:818 section notice is paraphrased faithfully, including the day/night-birth limbs. No long reproduction; the single Hán-Việt quote from J2:818 is short.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi groups both Thiên Đồng tails under the label 'Câu cuối mục', but 加四殺重拜父母 is the second clause of J2:825 (it follows the opening 天同獨守廟旺無刑), not the last sentence of the entry; only 加羊陀火鈴空劫父母不全 is end-of-entry. The text later concedes the first attaches to the opening under the alternative, so meaning is recoverable, and the exclusion set is unaffected because the four 四殺 members are a subset of the six named in the true end-of-entry tail. Suggest 'câu đuôi' or 'các câu gia sát' in a future revision.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition matches the encoded definition (star_present thien_dong + same_palace thien_dong/thai_am in phu_mau); the Tý/Ngọ seat note matches engineObservedBranchIds [1,7]. The exclusion text matches every encoded arm: $.items[0] six malefics in-palace exclude (EX-1); $.items[1] opposite-only six malefics give UNRESOLVED, described as 'lời luận không được đưa ra … cách làm thận trọng của dự án' (B3-ADJ-v1-016); $.items[2] the seven supporting stars and four malefic own-entry arms give UNRESOLVED (CO-1). Each encoded alternative is described: PAIR_LEVEL (in-palace Không/Kiếp no longer change the reading, the four sát act only through their own entries), HOST_ONLY (opposite-palace stars not counted, reading given), REPORT_BOTH (both readings shown together, never netted). No age, sex, stem or Tứ Hóa condition is invented; the grade-keyed host opening and Thái Âm 入廟 limb are disclosed as not evaluated.",
+          "locator": "conditionVi; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Tam hợp: MDC-P2SETS S2 (P2-SISHA, the listed blocker) says a 四殺 member reaching the palace only from the 三方 is UNRESOLVED, while the encoding does not evaluate the two tam hợp palaces and the reading may be served. This relies on S7 (P2-KIAN) 'disclosed or UNRESOLVED, never dropped', and the disclosure is present with the adverse alternative stated in full, so nothing is hidden; noted for consistency with the strict S2 wording. Separately, the encoded PAIR_LEVEL alternative keeps the opposite-palace arm although under that reading the tails do not reach this clause; this is only more cautious (UNRESOLVED) and the public text does not contradict it.",
+          "locator": "exclusionVi (tam hợp sentence); definition.alternatives[EX-1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 父母雙全 is kept without amplification. Adverse kin readings are stated at full strength and attributed: 'phải bái thêm cha mẹ khác (nhận cha mẹ nuôi)', 'cha mẹ không được vẹn toàn', 'khắc mẹ, nếu không thì phải làm con nuôi nhà khác, rời bỏ tổ tông', and the J2:818 'khắc cha/khắc mẹ trước' notice. Nothing is euphemised; the caution states the reading does not erase adverse readings elsewhere.",
+          "locator": "exclusionVi; relationNoticeVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; classical terms (song toàn, tứ sát, trùng bái, khắc mẹ, phản bối, ác sát, miếu hãm, đối cung, tam hợp, tam phương tứ chính) are kept. The 'câu cuối mục' label issue is recorded under source_fidelity.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Disclosed: missing punctuation between 巨門同欠和 and 太陰同父母雙全 (read as two clauses); tail attachment (entry vs immediately preceding clause) with its alternative; opposite palace and tam hợp scope with both alternative readings; precedence between two same-section entries with the report-both alternative; undefined 'ác sát'; brightness/day-night not computed for the J2:818 notice; grade-keyed limbs not evaluated; the co-host Thái Âm entry's same-direction clause shown as separate, not netted (preserves open SCOPE-1 without quoting the peer clause). Project conventions are labelled as AI-proposed and not owner-adopted.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The closing sentence says the alternative for each listed convention was given above, but for point (1), the reading of 'tứ sát', no alternative membership is stated. Immaterial to the result, because the end-of-entry tail names all six stars explicitly, but the sentence slightly overstates.",
+          "locator": "exclusionVi (final sentence)"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about the reader's parents: cautionVi frames it as a classical favourable reading, not a guarantee, and the J2:818 notice is explicitly 'không phải là dự đoán chắc chắn'. No scientific or medical claim. No internal codes, Han characters, rights status or quotes of unreleased peer units in the public text.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thiên Đồng entry in the Phụ Mẫu section, is correct. sourceAuthentication and rights remain UNRESOLVED in the definition and citations; the public text claims neither.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public reading of P2:thien_dong:phu_mau:1 (太陰同父母雙全, J2:825) faithfully renders the favourable clause, keeps its Thiên Đồng + Thái Âm co-host condition (Tý/Ngọ), and matches the encoded definition: six-malefic in-palace exclusion (EX-1), opposite-palace UNRESOLVED arm (B3-ADJ-v1-016) and CO-1 supporting-star/own-entry arm, each with its encoded alternative (PAIR_LEVEL, HOST_ONLY, REPORT_BOTH) described. Adverse kin tails and the J2:818 section notice are shown at full strength and attributed; no certain prediction; disputes, tam hợp scope and not-evaluated grade-keyed limbs are disclosed. Only LOW findings: the 'câu cuối mục' label for the mid-entry 加四殺 tail, reliance on the S7 disclosure branch for tam hợp versus the strict S2 wording, and an overstated 'alternatives given above' for the tứ sát reading.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 05248328c1266509 (read in full); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read); derived-juan2.txt b824c61e1bdec55e (lines 815-846 read); phu-mau-units-f.json 8700d9e68b1e8a7d (unit records read); conventions.json 87c7cae61c1ce108 (relevant entries read); relations.json e269428566242f34 (searched, no entry for this cell); p2-conventions.json 57157f09ce3b0bac (read); contract.authored.json ec54d07a5c660ee1 (read); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (read); RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a (verified, not read). The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

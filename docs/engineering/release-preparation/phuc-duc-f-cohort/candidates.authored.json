@@ -1,0 +1,710 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "phuc-duc-f-cohort",
+ "about": "Private draft editorial preparation for the batch-F phuc_duc units (research packet docs/knowledge/research/v3-p2-batch-f-units/phuc-duc-units-f.json); units naming MDC-P2SETS/1 keys are READY_PENDING_DECISION and cite the AUTHORITY_V2 P2-SETS record; no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-batch-f-units/phuc-duc-units-f.json",
+  "sha256": "da8f5259dfb213b06a5c8c8de0010bccb2006f1123be508292b19b3e42f1db30"
+ },
+ "sources": [
+  {
+   "id": "J2-794",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 794,
+   "endLine": 794,
+   "sha256": "ed8593eb9230653ff66c9f469fc8887366b1e795a9f30637dec8c841019fac65",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "武曲勞心費力，入廟安然享福，破軍同東走西行，不寧靜，天相同老境安康，",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-795",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 795,
+   "endLine": 795,
+   "sha256": "d905268386e662750c73e7f10e9df79b17943f2c25a907eee6213967a9951398",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "七殺同欠安康，貪狼同晚年享福，見火鈴星安逸，加羊陀操心得力。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-802",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 802,
+   "endLine": 802,
+   "sha256": "cd522db7425a61433e367dcb7156df0cf77f12729f2047edbdff7351b8ac1211",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天相安逸享福有壽，紫微同快樂，天機同忙中吉，太陽同福壽雙全加羊陀火鈴空劫不得心靜。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-805",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 805,
+   "endLine": 805,
+   "sha256": "2130af8b897c398e3e73e302fc46ae46e80082f57b27c1aa1e5720f21a513d2f",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "破軍勞心費力，武曲同欠安，廉貞同辛勤，紫微同安樂，加羊陀火鈴空劫操心，不得寧靜。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-806",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 806,
+   "endLine": 806,
+   "sha256": "577e8bcb6ccf0c93d7ad007c8eeac8128bcab2f088559fa08957f200a2c72119",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫，心身俱不得安靜。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-807",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 807,
+   "endLine": 807,
+   "sha256": "89a5e37c54e26002da67427c5f4bfca510e8a1c127e81488cd29a1dbc1365246",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-808",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 808,
+   "endLine": 808,
+   "sha256": "4498813a4e9f833cf42bb382c7ebb89426634c2a13b835df062ee919f6596daf",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-809",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 809,
+   "endLine": 809,
+   "sha256": "15a7f7e5d20bae5b63ddcc4d1f3a3dfba9d8fd4a940645275a178a3edf3b5b57",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-810",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 810,
+   "endLine": 810,
+   "sha256": "2cf1bdc3e39794816a4a597a53d5b6d17fba10f56ca43a684a4d745435eb6a0f",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "魁鉞有貴人，為伴享福快樂。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-811",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 811,
+   "endLine": 811,
+   "sha256": "923c37c4349c60c146781893d3a2591e173566a34ef744798904cc160a9c2277",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊入廟動中有福，陷宮勞心欠力，得吉星，同減憂獨守身心不安。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-812",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 812,
+   "endLine": 812,
+   "sha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-813",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 813,
+   "endLine": 813,
+   "sha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星欠安勞力辛勤，加吉星晚年遂誌。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-814",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 814,
+   "endLine": 814,
+   "sha256": "ba400f7a982e6552ccde6359a2a157faf6ce13b0c7b899eb4dc016bf16e72486",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星勞苦，加吉星平和，獨守辛勤。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-batch-f-units/phuc-duc-units-f.json",
+   "sha256": "da8f5259dfb213b06a5c8c8de0010bccb2006f1123be508292b19b3e42f1db30",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "DECISION-RECORD:P2-SETS",
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+   "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "AI_DELEGATED_DOMAIN_DECISION record (pinned; inactive until on origin/main)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:vu_khuc:phuc_duc:1",
+   "editorialVersion": "phuc-duc-f-cohort-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2SETS/1#P2-KIAN"
+    ],
+    "adoptionRecordSha256s": [
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Vũ Khúc ở cung Phúc Đức: đồng cung Phá Quân thì “đông tẩu tây hành, bất ninh tĩnh”, tức bôn ba đông tây, không được yên ổn."
+    ],
+    "conditionVi": "Vũ Khúc và Phá Quân phải cùng ở cung Phúc Đức (hai sao này chỉ đồng cung ở Tỵ hoặc Hợi). Lời luận nói về phúc phần và sự an vui trong đời theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Phúc Đức, trừ khi có nói khác. Câu cuối mục: cuối mục Vũ Khúc, sau vế Tham Lang, sách ghi “kiến Hỏa Linh tinh an dật, gia Dương Đà thao tâm đắc lực”: gặp Hỏa Tinh, Linh Tinh thì an nhàn; gặp Kình Dương, Đà La thì nhọc lòng nhưng được việc. Mục Phá Quân, sao đồng cung, ghi ở cuối mục (sau vế Tử Vi): gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì nhọc lòng, không được yên. Khi một trong sáu sao này ở ngay cung Phúc Đức, lời luận của các câu cuối mục ấy chi phối và lời luận trên không áp dụng. Sách không nói rõ câu cuối mục áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây câu được hiểu là áp dụng cho cả mục. Theo cách hiểu khác, các câu cuối mục Vũ Khúc gắn với vế Tham Lang và câu cuối mục Phá Quân gắn với vế đứng ngay trước nó, nên các câu ấy chỉ gắn với vế đứng ngay trước và không với lời luận này; khi đó các sao ấy chỉ làm lời luận không được đưa ra qua mục riêng của chúng (nói dưới đây), còn Địa Không, Địa Kiếp không làm lời luận thay đổi. Sao chỉ ở cung đối diện (đối cung): sách không nói rõ các sao gặp phải có gồm sao ở đối cung hay không. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Phúc Đức, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời luận của các câu cuối mục nói trên (an nhàn với Hỏa Tinh, Linh Tinh; nhọc lòng nhưng được việc với Kình Dương, Đà La; nhọc lòng, không được yên theo mục Phá Quân) sẽ áp dụng. Theo cách hiểu chỉ xét ngay cung Phúc Đức, sao ở đối cung không được tính và lời luận vẫn được đưa ra. Sao chỉ ở hai cung tam hợp: khi các sao này chỉ ở hai cung tam hợp với cung Phúc Đức, ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, lời luận của các câu cuối mục nói trên (trong đó có lời bất lợi của mục Phá Quân: nhọc lòng, không được yên) sẽ áp dụng; các lời luận bất lợi ấy được nêu ra ở đây, không bị bỏ qua. Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt: khi một trong các sao này ở cung Phúc Đức, mục của sao ấy trong cùng phần có lời luận riêng về phúc phần (có câu tùy độ sáng, có câu nói “gia cát tinh” mà chưa xác định rõ), nên lời luận không được đưa ra. Kình Dương, Đà La (có vế tùy độ sáng), Hỏa Tinh và Linh Tinh (lời luận bất lợi) cũng có mục riêng trong cùng phần Phúc Đức; theo cách đọc câu cuối mục ở trên, chúng đã làm lời luận này không áp dụng. Phần Phúc Đức không có mục Văn Khúc. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; việc không đưa ra lời luận trong trường hợp này là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc chữ “kiến”; (2) cách đọc câu cuối mục (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (3) việc chỉ xét các sao ở ngay cung Phúc Đức và ở đối cung, không xét hai cung tam hợp; (4) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; (5) việc coi câu mở đầu của mục là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao.",
+    "cautionVi": "Đây là lời luận bất lợi của sách cổ, được nêu đúng mức của sách, không phải lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu “Phá Quân đồng đông tẩu tây hành, bất ninh tĩnh” là một vế của mục Vũ Khúc trong cung Phúc Đức. “Đông tẩu tây hành” là chạy đông chạy tây; “bất ninh tĩnh” là không được yên ổn. Câu mở đầu mục Vũ Khúc nói Vũ Khúc nhọc lòng tốn sức, nhưng khi nhập miếu thì yên ổn hưởng phúc; câu ấy đổi chiều theo độ sáng, mà độ sáng chưa có bảng được chấp nhận cho cung này. Ở đây câu mở đầu được hiểu là lời luận riêng, không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu mở đầu cũng áp dụng khi Vũ Khúc đồng cung chính tinh khác, và vì vế độ sáng của nó chưa được xét, lời luận sẽ không được đưa ra. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Vũ Khúc. Mục Phá Quân trong cung Phúc Đức cũng có câu riêng về cặp sao này, cùng chiều bất lợi; mỗi câu là lời luận riêng của mục ấy và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Vũ Khúc trong phần cung Phúc Đức.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "vu_khuc",
+    "functionPalaceId": "phuc_duc",
+    "cohostStarIds": [
+     "pha_quan"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "682ea29c8b0d372e44d44d74f8f38ac9c8a53a38261c76334d9091cad9e49b6c",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "a36572bfccc505dc4c3a328a3d276ef55f8b42b70918f442cd609e8701bdc6f1",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "22901c51d7a4ed6abbd86f172899fd29fdc13afe3caa98a976086cbc9b184409",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "009ec129cb2b892481ec66e5434f763c9437ba82540ae20430764fc5f9ca0120",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "b695b3d6a5d44a852ca8ef59592ca6431cc3d6f453f2018309f43fc45fbb230f",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "98215babdc17e93fee137c2e5ff58fb5e663f95cb2fc4167cf7141de36b4d2ef",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "a5b2e5418311eb7413ec5906864c4d634b75d3d68796d927e21bda126b6a35d5",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "e55cadfece8c1a64c85dffd1decaeb841f28810163d4ef6bf1374cada9fc07dc",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:vu_khuc:phuc_duc:2",
+   "editorialVersion": "phuc-duc-f-cohort-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2SETS/1#P2-KIAN"
+    ],
+    "adoptionRecordSha256s": [
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Vũ Khúc ở cung Phúc Đức: đồng cung Thiên Tướng thì “lão cảnh an khang”, tức tuổi già yên ổn, khỏe mạnh."
+    ],
+    "conditionVi": "Vũ Khúc và Thiên Tướng phải cùng ở cung Phúc Đức (hai sao này chỉ đồng cung ở Dần hoặc Thân). Lời luận nói về phúc phần và sự an vui trong đời theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Phúc Đức, trừ khi có nói khác. Câu cuối mục: cuối mục Vũ Khúc, sau vế Tham Lang, sách ghi “kiến Hỏa Linh tinh an dật, gia Dương Đà thao tâm đắc lực”: gặp Hỏa Tinh, Linh Tinh thì an nhàn; gặp Kình Dương, Đà La thì nhọc lòng nhưng được việc. Mục Thiên Tướng, sao đồng cung, ghi ở cuối mục (sau vế Thái Dương): gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì lòng không được yên. Khi một trong sáu sao này ở ngay cung Phúc Đức, lời luận của các câu cuối mục ấy chi phối và lời luận trên không áp dụng. Sách không nói rõ câu cuối mục áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây câu được hiểu là áp dụng cho cả mục. Theo cách hiểu khác, các câu cuối mục Vũ Khúc gắn với vế Tham Lang và câu cuối mục Thiên Tướng gắn với vế đứng ngay trước nó, nên các câu ấy chỉ gắn với vế đứng ngay trước và không với lời luận này; khi đó các sao ấy chỉ làm lời luận không được đưa ra qua mục riêng của chúng (nói dưới đây), còn Địa Không, Địa Kiếp không làm lời luận thay đổi. Sao chỉ ở cung đối diện (đối cung): sách không nói rõ các sao gặp phải có gồm sao ở đối cung hay không. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Phúc Đức, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời luận của các câu cuối mục nói trên (an nhàn với Hỏa Tinh, Linh Tinh; nhọc lòng nhưng được việc với Kình Dương, Đà La; lòng không được yên theo mục Thiên Tướng) sẽ áp dụng. Theo cách hiểu chỉ xét ngay cung Phúc Đức, sao ở đối cung không được tính và lời luận vẫn được đưa ra. Sao chỉ ở hai cung tam hợp: khi các sao này chỉ ở hai cung tam hợp với cung Phúc Đức, ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, lời luận của các câu cuối mục nói trên (trong đó có lời bất lợi của mục Thiên Tướng: lòng không được yên) sẽ áp dụng; các lời luận bất lợi ấy được nêu ra ở đây, không bị bỏ qua. Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt: khi một trong các sao này ở cung Phúc Đức, mục của sao ấy trong cùng phần có lời luận riêng về phúc phần (có câu tùy độ sáng, có câu nói “gia cát tinh” mà chưa xác định rõ), nên lời luận không được đưa ra. Kình Dương, Đà La (có vế tùy độ sáng), Hỏa Tinh và Linh Tinh (lời luận bất lợi) cũng có mục riêng trong cùng phần Phúc Đức; theo cách đọc câu cuối mục ở trên, chúng đã làm lời luận này không áp dụng. Phần Phúc Đức không có mục Văn Khúc. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; việc không đưa ra lời luận trong trường hợp này là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc chữ “kiến”; (2) cách đọc câu cuối mục (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (3) việc chỉ xét các sao ở ngay cung Phúc Đức và ở đối cung, không xét hai cung tam hợp; (4) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; (5) việc coi câu mở đầu của mục là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Tướng đồng lão cảnh an khang” là một vế của mục Vũ Khúc trong cung Phúc Đức. “Lão cảnh” là cảnh già, “an khang” là yên ổn, khỏe mạnh. Câu mở đầu mục Vũ Khúc nói Vũ Khúc nhọc lòng tốn sức, nhưng khi nhập miếu thì yên ổn hưởng phúc; câu ấy đổi chiều theo độ sáng, mà độ sáng chưa có bảng được chấp nhận cho cung này. Ở đây câu mở đầu được hiểu là lời luận riêng, không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu mở đầu cũng áp dụng khi Vũ Khúc đồng cung chính tinh khác, và vì vế độ sáng của nó chưa được xét, lời luận sẽ không được đưa ra. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Vũ Khúc. Mục Thiên Tướng trong cung Phúc Đức không có câu riêng cho Vũ Khúc đồng cung; câu mở đầu của mục Thiên Tướng không gắn với độ sáng và cùng chiều cát lợi; mỗi câu là lời luận riêng của mục ấy và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Vũ Khúc trong phần cung Phúc Đức.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "vu_khuc",
+    "functionPalaceId": "phuc_duc",
+    "cohostStarIds": [
+     "thien_tuong"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "db6591042a5d6e4d08f41316229c7fbb09cd7af09f099658a55abf963e8d7153",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "91069b203af59e0049ef1236fa54d607fb3ad5cde4d242b08e26da48ddff4ed5",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "4ce136e3f41c1658d0bef937b7bdc4c8c003c848eee626a0c6f1338a618eeed5",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "60f149ee6676d1ebf2f89459eb58672e0a6c7cffb085f02b410a783b0d2d435d",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "0b05dfb6c63ce897d2f6bcb2c5258cbb47d892359a54865476e13feacf26ca07",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "e780a30c9ccac271ff4491d4857a5a251e3acb7dadc28f21bcc36f540cbcd86a",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "a5b2e5418311eb7413ec5906864c4d634b75d3d68796d927e21bda126b6a35d5",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "e55cadfece8c1a64c85dffd1decaeb841f28810163d4ef6bf1374cada9fc07dc",
+     "sourceIds": [
+      "J2-794",
+      "J2-795",
+      "J2-802",
+      "J2-805",
+      "J2-806",
+      "J2-807",
+      "J2-808",
+      "J2-809",
+      "J2-810",
+      "J2-811",
+      "J2-812",
+      "J2-813",
+      "J2-814",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    }
+   ]
+  }
+ ]
+}
