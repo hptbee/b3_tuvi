@@ -1,6 +1,54 @@
 # Tử Vi current status
 
-> **LIVE STATUS — 2026-11-09 / `feature/chinhtinh` checkpoint `ec154f33` (after #489, #490, #493, #494; final PR #438 OPEN/DRAFT, not merged).** V3 counts are from the canonical `v3-release.v1.json` at this pre-documentation checkpoint, not from proposed coverage classifications.
+## Current `main` checkpoint — 2026-11-13
+
+> **Canonical release view: `main` at `8bb26890320da7fd7cf233428b1127339a704995`.** Verified from the committed [V3 artifact](../../backend/src/knowledge/v3Release/v3-release.v1.json), [generated Chính Tinh matrix](chinhtinh-campaign/COVERAGE_MATRIX.md), runtime pin definitions and merged PR status. **This is a source-code / documentation check, not a current-head executed full-suite, HTTP, security, Docker or deployment attestation.** The historical checkpoints below remain dated, not live.
+
+| Separate metric | Value on cited main head | Interpretation |
+| --- | --- | --- |
+| Major stars × functional palaces | 14 × 12 = **168 cells** | Coverage denominator; not a percent of accuracy or features |
+| V3 registered candidates | **127** | 115 `RELEASED`, 12 `WITHHELD` in canonical JSON |
+| Artifact-released distinct cells | **87/168 (51.8%)** | 12/14 Mệnh stars; **81** cells have no released unit |
+| Runtime-served (derived) | **106 units / 79 cells (47.0%)** | Derived only; not real-chart/HTTP/deployment PASS |
+| Released but not served | **9 units in 8 cells** | `AUTHORITY_V2` cited; `V3_DOMAIN_AUTHORITY_V2_BASE=null` |
+| Accepted runtime pins | v1 `57eee2073cd44fc8c19cfb8aad15f92f2804af3f`; v2 **null** | Do not treat v2 decision records as active runtime grants |
+| Source-located research cells | **167/168** | Separate research denominator; no approval inferred |
+| Recorded school/source disputes | **27 cells** | Research ledger snapshot; do not silently collapse schools |
+| 80% artifact target | **135/168 cells**, 48 more than 87 | Runtime-served basis would need **56** additional cells beyond 79 |
+
+### Current Chính Tinh coverage by palace
+
+These are **distinct released star × palace cells** from the generated matrix; the runtime column is a derived view, not a production test.
+
+| Cung | Artifact released /14 | Runtime-served /14 (derived) |
+| --- | ---: | ---: |
+| Mệnh | 12 | 12 |
+| Phụ Mẫu | 7 | 7 |
+| Phúc Đức | 11 | 9 |
+| Điền Trạch | 8 | 6 |
+| Quan Lộc | 5 | 5 |
+| Nô Bộc | 5 | 5 |
+| Thiên Di | 9 | 9 |
+| Tật Ách | 6 | 5 |
+| Tài Bạch | 6 | 5 |
+| Tử Tức | 6 | 5 |
+| Phu Thê | 8 | 8 |
+| Huynh Đệ | 4 | 3 |
+| **Total** | **87** | **79** |
+
+### Blockers and integration state
+
+- The remaining **81** uncovered artifact cells are classified: `BLOCKED_D1` **29**, `BLOCKED_D3` **7**, `BLOCKED_H5` **2**, `BLOCKED_OTHER_DOMAIN` **34**, `SOURCE_LIMITED` **5**, `NO_SOURCE` **4**. `SOURCE_READY_NEEDS_IMPLEMENTATION`, `READY_TO_RELEASE` and `NEEDS_EDITORIAL_REVIEW` are each **0** in the latest generated matrix. Earlier counts of **63 SOURCE_READY** were superseded by merged [#492](https://github.com/hptbee/b3_tuvi/pull/492).
+- Integration [#438](https://github.com/hptbee/b3_tuvi/pull/438) and [#530](https://github.com/hptbee/b3_tuvi/pull/530) are **MERGED**. [#506](https://github.com/hptbee/b3_tuvi/pull/506) is **CLOSED, NOT MERGED** and was superseded by #530. Follow-up [#562](https://github.com/hptbee/b3_tuvi/pull/562) is **MERGED**; its text successors do not imply automatic publication.
+- The `AUTHORITY_V2` mechanism and decision records exist, but current `V3_DOMAIN_AUTHORITY_V2_BASE=null` keeps the runtime lane **off**. [#560](https://github.com/hptbee/b3_tuvi/pull/560) also preserves the D-1 **Mệnh-only** gate; a D-1 decision record cannot be used to clear palace brightness by assumption.
+- The committed [RELEASE_AUDIT.md](chinhtinh-campaign/RELEASE_AUDIT.md) is **stale**: it still reports **106 RELEASED / 11 WITHHELD** and an older comparison commit, whereas current JSON is **115/12**. Its historical PASS/finding counts **must not** be quoted as QA for this head. Generate a fresh audit with the canonical `scripts/qa/audit-released.mjs --write` then `--check` on an intact Git-capable checkout, and commit only the faithfully regenerated report; do not manually alter generated metrics.
+- No current-head hosted CI/check-run PASS was observed at this inspection. Run exact-HEAD backend/frontend/security/chart→public HTTP→React/withheld-leak checks and record actual PASS/FAIL/NOT_RUN. Test code success alone does not authenticate sources, rights, or domain decisions.
+
+See [campaign TRACKER](chinhtinh-campaign/TRACKER.md) for the concise worklist and [MASTER_ROADMAP](MASTER_ROADMAP.md) for active execution priorities.
+
+## Historical checkpoints (not live metrics)
+
+> **HISTORICAL CHECKPOINT — 2026-11-09 / `feature/chinhtinh` checkpoint `ec154f33` (after #489, #490, #493, #494; final PR #438 OPEN/DRAFT, not merged).** V3 counts are from the canonical `v3-release.v1.json` at this pre-documentation checkpoint, not from proposed coverage classifications.
 > - **V3 artifact:** 116 registered candidates: **104 RELEASED, 12 WITHHELD**. **77/168** distinct chính tinh × functional-palace cells released; **11/14** Mệnh stars (Thái Dương, Thiên Đồng, Thất Sát not released at Mệnh).
 > - **Runtime (derived, not executed against a deployment):** `V3_DOMAIN_AUTHORITY_BASE` = `57eee207` (D-8a + D-8 S1/S2 active). A released unit counts as runtime-authorized when every `servedUnder` decision it declares is active at that pin (`scripts/planning/build-chinhtinh-coverage.mjs`). Result: **104 units / 77 cells / 11 Mệnh stars**. Serving still needs a Git-capable trusted runtime and an evaluable real chart; Git-less images fail closed.
 > - **Per palace (released cells / released units / withheld units):** Mệnh 11/27/7, Phúc Đức 9/11/0, Thiên Di 9/10/0, Phu Thê 8/8/0, Phụ Mẫu 7/7/0, Nô Bộc 5/6/0, Quan Lộc 5/5/5, Tài Bạch 5/11/0, Tử Tức 5/5/0, Điền Trạch 6/7/0, Tật Ách 5/5/0, Huynh Đệ 2/2/0.
