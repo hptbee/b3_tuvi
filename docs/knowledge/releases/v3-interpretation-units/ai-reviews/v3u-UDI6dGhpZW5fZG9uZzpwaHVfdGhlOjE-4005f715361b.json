@@ -1,0 +1,111 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE",
+  "reviewedDigest": "4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:39:38Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "citations J2-582, J2-592..J2-597",
+          "text": "All seven cited lines match refs derived-juan2.txt lines 582 and 592-597 verbatim, and each LF-span sha256 matches. The opening 天同遲娶諧老，夫宜長妻宜少 is rendered correctly (trì thú = late marriage, giai lão = grow old together; husband older, wife younger), now as juxtaposition rather than if-then advice. Only short clause fragments are quoted. publicContent matches editorialDefinition field by field (detailVi = sourceExplanationVi)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "definition.condition / definition.exclusion",
+          "text": "The encoded definition matches the public conditions: host_stars exact [thien_dong] in phu_the (solo gate, SCOPE-1); presence of Kình Dương, Đà La, Hỏa Tinh or Linh Tinh in the palace excludes; a member only in tam phương tứ chính is UNRESOLVED (withheld); Văn Xương hãm (brightness leaf UNRESOLVED while no table is approved, so withheld whenever Văn Xương is present), Văn Khúc and Lộc Tồn with undefined sets, the Kình/Đà/Hỏa/Linh grade arms, Tả Phù/Hữu Bật with Địa Không/Địa Kiếp, and Văn Xương with any of the six malefics are all encoded as exclusion or UNRESOLVED arms consistent with J2:592-597. No sex, brightness or Tứ Hóa condition is invented for the host clause."
+        },
+        {
+          "severity": "LOW",
+          "locator": "exclusionVi, Tả Phù/Hữu Bật arm",
+          "text": "The Tả Phù/Hữu Bật + Địa Không/Địa Kiếp arm checks the palace only; Không/Kiếp sitting only in the opposite palace or tam hợp with Tả/Hữu in Phu Thê is not evaluated. This is covered generically by the opening sentence (stars are considered when in Phu Thê itself) and by the attribution of the palace-only scope as an AI-proposed convention, but it is not named explicitly as a not-evaluated case the way the tứ sát zone case is."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unit is favourable and stated at source strength. The adverse tail 加四殺欠和生離 is quoted and glossed without hedging (thiếu hòa thuận, sinh ly = chia lìa khi còn sống), is not netted with the favourable reading, and the certainty caveat sits in cautionVi and the source explanation. The Văn Xương 深忌 limb is described as a separate adverse reading. No count gradation is collapsed into a score."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "exclusionVi, tứ sát part",
+          "text": "\"số sao gặp phải không làm lời luận nặng hay nhẹ hơn\" is correct for this exclusion (it fires at one member, no count), but a lay reader could take it as a statement about the adverse tail itself. Wording such as \"lời luận cát lợi này không áp dụng dù gặp một hay nhiều sao\" would be clearer. The exclusion text is long but now split into labelled parts and reads naturally."
+        },
+        {
+          "severity": "INFO",
+          "text": "Classical terms (trì thú, giai lão, khiếm hòa, sinh ly, tứ sát, thâm kỵ, diệc) are kept and glossed accurately. The sentence on Địa Không/Địa Kiếp now states they are outside tứ sát and considered only through the Văn Xương and Tả Phù/Hữu Bật clauses, which removes the earlier apparent contradiction."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "conditionVi; relationNoticeVi",
+          "text": "SCOPE-1 is now disclosed as open: the book does not say whether the opening still applies with Cự Môn, Thái Âm or Thiên Lương; both readings (pair clause replaces the opening; 亦 suggests co-application) are stated neutrally, and the solo scope is labelled the app's conservative convention. This meets the serving rule and conventions.json (SCOPE-1 escalated, no chosen form)."
+        },
+        {
+          "severity": "INFO",
+          "locator": "exclusionVi",
+          "text": "The opposite-palace / tam hợp duty (P2-SISHA presence scope, P2-KIAN) is met: a tứ sát member only there leaves the reading withheld and the gap is stated. Excluded supporting-star arms (Văn Xương, Văn Khúc, Lộc Tồn, Tả/Hữu with Không/Kiếp) are disclosed as not evaluated with their reasons. EX-1 (tail attachment) is not labelled a convention, but every admissible alternative except the never-adopted NO_TAIL gives the same result because the tail follows the opening directly."
+        },
+        {
+          "severity": "LOW",
+          "locator": "sourceExplanationVi, last sentences",
+          "text": "\"chưa được chủ dự án chấp thuận\" is accurate against the adoption record (AI-delegated decision, no owner adjudication, profileApproval null) and is not a self-contradicting gate, but it is governance-status wording that could become stale if the owner later rules on D-8a or the delegated decisions. Consider \"là quy ước của dự án do AI đề xuất, không phải lời của sách\" without the status clause."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "cautionVi",
+          "text": "No medical, mortality or fertility prediction and no certain prediction about the spouse, age gap or marital happiness; the reading is framed as a classical statement that does not erase other readings. The earlier self-contradicting activation sentences are removed. The statement that the four-star reading of tứ sát is a project convention is conservative (J2:580 supports it elsewhere) and does not overclaim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thiên Đồng entry of the Phu Thê section is correct. No internal decision code or activation status remains in public text. sourceAuthentication and rights stay UNRESOLVED in citations and definition; nothing claims authentication or rights clearance."
+        },
+        {
+          "severity": "LOW",
+          "locator": "conditionVi",
+          "text": "The peer pair clauses are no longer quoted or glossed; only the single character 亦 (diệc, cũng) of the Cự Môn pair clause is cited as the textual basis of the SCOPE-1 dispute. It reveals no peer reading or polarity and is the minimum needed to show the dispute neutrally, so it is acceptable, but it is the only fragment of an unreleased peer clause in public text."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The reading of J2:582 (Thiên Đồng alone in Phu Thê: late marriage, the couple grows old together, husband older and wife younger) is faithful, favourable at source strength and attributed to Toàn Thư quyển 2 (iztro transcription). The adverse tail 加四殺欠和生離 and the J2:592-597 supporting-star limbs are disclosed without softening or netting, and every exclusion and UNRESOLVED arm in the encoded definition matches the public text, which matches editorialDefinition field by field. Revision 1 fixes all three MEDIUM findings from the a30ebd31 rejection: the internal code P2-SISHA and its activation status are gone; the peer pair clauses are no longer quoted or glossed; SCOPE-1 is disclosed as open, with both readings stated and the solo scope labelled the app's conservative convention. The opposite-palace / tam hợp gap for tứ sát is disclosed as withheld, and Địa Không, Địa Kiếp and Hóa Kỵ are correctly placed outside tứ sát. Remaining LOW items: the Tả/Hữu + Không/Kiếp zone case is covered only by the generic palace-only scope statement; the phrase about star count could be clearer; \"chưa được chủ dự án chấp thuận\" is governance-status wording that may go stale; a single character 亦 of the Cự Môn pair clause is cited to show the dispute. None blocks release.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json c018bb90f7e58866 (full); derived-juan2.txt b824c61e1bdec55e (lines 500-510, 575-600, 640, 823, 833; cited spans hash-checked); phu-the-units-d2-r2.json 2ce8e86d7cec47ec (thien_dong unit metadata); conventions.json 87c7cae61c1ce108 (SCOPE-1, EX-1, EX-2, CO-1, R-GRADE, SCH.BRIGHTNESS, RU.UNDEFINED_SET); p2-conventions.json 57157f09ce3b0bac (full); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (full); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (full); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (full); contract.authored.json ec54d07a5c660ee1 (full); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (grep excerpts); prior review a30ebd31769d c68025b39b8e7ae9 (full); RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a and relations.json e269428566242f34 (hash verified, grep only / not read). API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
