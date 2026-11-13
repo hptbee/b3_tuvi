@@ -6,8 +6,8 @@
 //    capability, and never with no capability or with the v2 lane off.
 //  - The four presence-only READY units serve exactly on their APPLIES witnesses whatever the capability.
 // This proves nothing about the committed artifact: there eleven batch-E digests are RELEASED on recorded AI reviews (the eight
-// decision-gated ones unserved while the v2 lane is off); the five rejected digests are replaced by their r2 same-ID source successors,
-// WITHHELD (AI_NO_DECISION).
+// decision-gated ones unserved while the v2 lane is off); the five rejected digests are replaced by their r2 same-ID source successors:
+// two approved and released (Vu Khuc No Boc:1 served, Thien Dong No Boc:3 unserved while the v2 lane is off), three rejected (AI_REJECTED).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -79,12 +79,12 @@ test('batch E: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 4);
 });
 
-test('batch E: the committed artifact releases exactly the approved batch-E digests; the five r2 successors are withheld with no decision', () => {
+test('batch E: the committed artifact releases exactly the approved batch-E digests; the three rejected r2 successors are withheld', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     for (const id of BATCH_E_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
         if (V3_COMMITTED_RELEASED.includes(tokenOf(id))) { assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); }
-        else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_NO_DECISION'], id); }
+        else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); }
     }
-    assert.equal(BATCH_E_UNIT_IDS.filter(id => V3_COMMITTED_RELEASED.includes(tokenOf(id))).length, 11);
+    assert.equal(BATCH_E_UNIT_IDS.filter(id => V3_COMMITTED_RELEASED.includes(tokenOf(id))).length, 13);
 });
