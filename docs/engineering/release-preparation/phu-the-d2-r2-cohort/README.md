@@ -6,7 +6,7 @@ This cohort is the release record of the same-ID source successor in [`v3-p2-phu
 
 | | Base (frozen) | Successor |
 | --- | --- | --- |
-| Content digest | `145e7882…` (AI rejected) | `a30ebd31…` (no decision: WITHHELD, `AI_NO_DECISION`) |
+| Content digest | `145e7882…` (AI rejected) | `a30ebd31…` (AI rejected; text revision REVISIONS-19 → `4005f715…`, WITHHELD, `AI_NO_DECISION`) |
 | Unit digest | `a9ffd591…` | `66eb3b99…` |
 | Decision record cited | `docs/planning/adoption/P2-SETS.ai-delegated.json` (v1) | `docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json` (AUTHORITY_V2, sha `557dbe29…`) |
 | servedUnder | `MDC-P2SETS/1#P2-SISHA` | `MDC-P2SETS/1#P2-SISHA` (no D1 key) |
@@ -19,6 +19,8 @@ The recorded rejection of `145e7882…` found two problems:
 - **LOW.** `exclusionVi` did not mention that vế. The successor text now discloses it, and `detailVi` keeps that unfavourable Văn Xương clause separate.
 
 Every other field of the draft is the base draft's wording. The rejection stays history for `145e7882…` and transfers nothing. The new digest needs its own independent registered AI editorial review.
+
+That review rejected `a30ebd31…` on presentation: an internal decision code and activation status in public text, quoted peer pair clauses, and SCOPE-1 shown as settled. The reader text was corrected by the text revision [`REVISIONS-19`](../d2-rejection-revisions/build-revisions-19.mjs), which leaves the definition and `servedUnder` unchanged. This cohort file stays as registered.
 
 ```sh
 node docs/engineering/release-preparation/phu-the-d2-r2-cohort/build-candidates.mjs --check

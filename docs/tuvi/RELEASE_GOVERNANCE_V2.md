@@ -106,7 +106,8 @@ A V3 text revision never changes a unit's encoded definition or `servedUnder`. A
 
 - **Encoding registry.** `palace-successor-pins.v1.json` (`palaceSuccessors.js`) is written only by `backend/scripts/registerPalaceSuccessors.mjs`.
   - It is append-only: an existing entry is never rewritten or removed.
-  - Each entry pins the successor packet, the frozen base family, the base packet's bytes and the base unit digest. The frozen packet, its generator and `palace-registry-pins.v1.json` stay byte-identical; editing them refuses the successor.
+  - Each entry pins the successor packet file, the frozen base packet file (sha256), and names the base family and base unit digest. Editing the frozen base packet bytes refuses the successor, and so does a base registration (`palace-registry-pins.v1.json`) that no longer names that family and digest. The registration file itself and the frozen generators are not hashed by this registry; they stay protected by their own pins and the research freeze manifest.
+  - Append-only is enforced by the registrar's `--write`; `palaceSourceSuccessors.test.mjs` checks the committed registry against the merge base with the parent branch.
   - One successor per unit id.
   - The encode status is `READY`, or `READY_PENDING_DECISION` on `P2_REACHABLE_DECISION_KEYS` only (`MDC-D1-D6/1#D1` is refused).
   - The compiler matches id **and** digest, so the frozen bytes still resolve to the frozen registration.
@@ -117,9 +118,9 @@ A V3 text revision never changes a unit's encoded definition or `servedUnder`. A
   - The published executor loads the same successor.
 - **Released units.** No source-successor path exists for a released or once-approved record.
   - The registrar refuses a new successor of a record released in the committed artifact.
-  - The build refuses every registered successor (`V3_SOURCE_SUCCESSOR_BASE_APPROVED`, which withholds the library) when the record's ledger holds an approval of the base or of any digest in its declared `baseDecisions` history. That history may contain only rejections.
+  - Each entry declares `baseDecisions`, the record's exact ledger history at registration (rejections only). The build withholds the library (`V3_SOURCE_SUCCESSOR_BASE_APPROVED` / `_BASE_HISTORY`) unless the ledger starts with exactly that history, holds no approval of any digest other than the successor's own, and binds every later decision to a successor digest (the registered one or its verified text-revision chain).
   - The only governed change of a released digest remains the post-release QA-finding text revision, which cannot change the definition.
-- **Unchanged.** A successor carries no review. Its new digest is WITHHELD (`AI_NO_DECISION`) until its own independent review is recorded, and no decision on the base transfers. The first entry is `P2:thien_dong:phu_the:1`: rejected `145e7882…` becomes `a30ebd31…`.
+- **Unchanged.** A successor carries no review. Its new digest is WITHHELD (`AI_NO_DECISION`) until its own independent review is recorded, and no decision on the base transfers. The first entry is `P2:thien_dong:phu_the:1`: rejected `145e7882…` becomes `a30ebd31…`. A successor digest then follows the ordinary text-revision path (that digest was rejected and revised by REVISIONS-19).
 
 #### V3 post-publication rejection (OD-PP-1)
 

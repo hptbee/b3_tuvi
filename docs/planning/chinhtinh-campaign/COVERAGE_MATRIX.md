@@ -435,7 +435,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | phu_the | thien_phu | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | phu_the | thai_duong | - | NONE | n/a (nothing released) | - | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
 | phu_the | vu_khuc | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
-| phu_the | thien_dong | `P2:thien_dong:phu_the:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_dong:phu_the:1: withheld, last AI decision rejected@145e7882 (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| phu_the | thien_dong | `P2:thien_dong:phu_the:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_dong:phu_the:1: withheld, last AI decision rejected@a30ebd31 (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | phu_the | liem_trinh | `P2:liem_trinh:phu_the:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | phu_the | thai_am | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | phu_the | tham_lang | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |

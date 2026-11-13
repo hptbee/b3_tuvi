@@ -20,24 +20,29 @@ export const V3_LIBRARY=Object.freeze({libraryId:V3_LIBRARY_ID,contentVersion:'v
  reviewsDir:aiReviewsDir(V3_LIBRARY_ID),revisionsDir:`docs/knowledge/releases/${V3_LIBRARY_ID}/revisions`,aiPolicy:V3_AI_LEDGER_POLICY,
  evaluator:v3AiReleaseEvaluator,buildCommand:'backend/scripts/buildV3Release.mjs',readInputs:(library,root)=>readV3Inputs(library,root)});
 /**
- * Governance gate of the same-ID source successors (V3_PALACE_SOURCE_SUCCESSORS). Each entry declares `baseDecisions`, the exact AI ledger
- * history of the record when the successor was registered; it may hold no approval. The gate refuses any approval of the base digest or
- * of any digest in that history, and any recorded base decision the declaration does not name, so a released or once-approved digest is
- * never silently replaced. Decisions appended later belong to the successor's own digests.
+ * Governance gate of the same-ID source successors (V3_PALACE_SOURCE_SUCCESSORS). Rule: no source successor for a released or
+ * once-approved record. Each entry declares `baseDecisions`, the record's exact AI ledger history when the successor was registered
+ * ({decision, reviewedDigest, reportSha256} each, rejections only). The gate requires:
+ *  - the ledger's first decisions to equal that declaration exactly (same count, order, decision, digest and report sha256);
+ *  - every later decision to be bound to one of the successor's own digests (`chain`: the registered successor digest and the
+ *    digests of its text-revision chain), so nothing is recorded against the base after registration;
+ *  - no approval anywhere in the record's history except of a successor digest (an approval of any other digest refuses it).
  * Returns null, V3_SOURCE_SUCCESSOR_BASE_APPROVED, V3_SOURCE_SUCCESSOR_BASE_HISTORY or V3_SOURCE_SUCCESSOR_LEDGER_UNREADABLE.
- * There is no source-successor path for a released or once-approved record: its only governed change is a post-release QA text revision
- * (v3Revisions.js RECORDED_V3_QA_FINDINGS), which cannot change the definition.
+ * A released or once-approved record's only governed change is the post-release QA text revision (v3Revisions.js
+ * RECORDED_V3_QA_FINDINGS), which cannot change the definition.
+ * `chain`: Map token -> Set of successor digests; defaults to the registered successor content digest only.
  */
-export function palaceSourceSuccessorProblem(ledger,registrations=V3_PALACE_SOURCE_SUCCESSORS){
+export function palaceSourceSuccessorProblem(ledger,registrations=V3_PALACE_SOURCE_SUCCESSORS,chain=new Map()){
  if(!registrations.length)return null;
  if(ledger.reason||!ledger.value)return 'V3_SOURCE_SUCCESSOR_LEDGER_UNREADABLE';
+ const keys=['decision','reviewedDigest','reportSha256'];
  for(const pin of registrations){
-  const history=Array.isArray(pin.baseDecisions)?pin.baseDecisions:null,decisions=ledger.value.get(tokenOf(pin.unitId))?.aiVerification??[];
-  if(!history||history.some(d=>d?.decision!=='rejected'))return 'V3_SOURCE_SUCCESSOR_BASE_APPROVED';
-  const old=new Set([pin.baseDigest,...history.map(d=>d.reviewedDigest)]);
-  if(decisions.some(d=>d?.decision==='approved'&&old.has(d.reviewedDigest)))return 'V3_SOURCE_SUCCESSOR_BASE_APPROVED';
-  // A recorded decision of the base digest must be one the declaration names (a rejection): an undeclared one is refused.
-  if(decisions.some(d=>d?.reviewedDigest===pin.baseDigest&&!history.some(h=>h.decision===d.decision&&h.reviewedDigest===d.reviewedDigest)))return 'V3_SOURCE_SUCCESSOR_BASE_HISTORY';
+  const token=tokenOf(pin.unitId),history=pin.baseDecisions,decisions=ledger.value.get(token)?.aiVerification??[];
+  if(!Array.isArray(history)||history.some(h=>!h||typeof h!=='object'||Object.keys(h).sort().join()!==[...keys].sort().join()||h.decision!=='rejected'))return 'V3_SOURCE_SUCCESSOR_BASE_APPROVED';
+  const own=new Set([pin.contentDigest,...(chain.get(token)??[])]);
+  if(decisions.some(d=>d?.decision==='approved'&&!own.has(d.reviewedDigest)))return 'V3_SOURCE_SUCCESSOR_BASE_APPROVED';
+  if(decisions.length<history.length||history.some((h,i)=>keys.some(k=>decisions[i]?.[k]!==h[k])))return 'V3_SOURCE_SUCCESSOR_BASE_HISTORY';
+  if(decisions.slice(history.length).some(d=>!own.has(d?.reviewedDigest)))return 'V3_SOURCE_SUCCESSOR_BASE_HISTORY';
  }
  return null;
 }
@@ -48,9 +53,6 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
  try{if(symlinkedUnder(root,library.revisionsDir)||symlinkedUnder(root,library.reviewsDir))throw Error('V3_SYMLINKED_INPUT');
   const names=revisionFilesProblem(Object.keys(revisions));if(names)throw Error(names);if(!packet)throw Error(derivation.problem);const registries=v3AiReleaseEvaluator.readRegistries({aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers),now:Date.now()});
   const ledger=v3AiReleaseEvaluator.readLedger(read(library.paths.aiLedger));
-  // Same-ID source successors never replace a released or once-approved digest: refused while the record's ledger entry holds any
-  // approval (a readable ledger is required). A recorded rejection of the base stays history only and is not carried to the successor.
-  const sourceSuccessorProblem=palaceSourceSuccessorProblem(ledger,registrations);if(sourceSuccessorProblem)throw Error(sourceSuccessorProblem);
   // A motivating report is a recorded, fully valid decision; one at a path other than the ordinary one must be a recorded
   // commissioned post-publication rejection in its ledger context (OD-PP-1).
   const verify=(reportPath,digest,starId)=>{const entry=ledger.value?.get(starId),i=entry?entry.aiVerification.findIndex(d=>d?.reportPath===reportPath):-1,d=i>=0?entry.aiVerification[i]:null;
@@ -65,7 +67,12 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
   // Committed QA finding reports (post-release corrections) are read only at their listed paths.
   const qaReports=Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.reportPath,read(e.reportPath)]).filter(([,t])=>typeof t==='string'));
   const applied=applyV3Revisions(packet,Object.keys(revisions).sort((a,b)=>revisionFileNumber(a)-revisionFileNumber(b)).map(k=>revisions[k]),{...reports,...qaReports},verify,verifyCorrection,
-   (digest,starId)=>!ledger.reason&&Boolean(ledger.value?.get(starId)?.aiVerification.some(d=>d?.reviewedDigest===digest)));packet=applied.packet;superseded=applied.superseded;supersededByRecord=applied.supersededByRecord;postReleaseBases=applied.postReleaseBases;}catch(e){revisionProblem=e.message;packet=null;}
+   (digest,starId)=>!ledger.reason&&Boolean(ledger.value?.get(starId)?.aiVerification.some(d=>d?.reviewedDigest===digest)));packet=applied.packet;superseded=applied.superseded;supersededByRecord=applied.supersededByRecord;postReleaseBases=applied.postReleaseBases;
+  // Same-ID source successors (no source successor for a released or once-approved record): the record's ledger history must equal the
+  // declared baseDecisions, hold no approval except of a successor digest, and bind every later decision to a successor digest (the
+  // registered successor and its verified text-revision chain). A readable ledger is required.
+  const chain=new Map(registrations.map(pin=>{const t=tokenOf(pin.unitId);return [t,new Set([...(supersededByRecord.get(t)??[]),...packet.records.filter(r=>r.starId===t).map(r=>r.contentDigest)])];}));
+  const sourceSuccessorProblem=palaceSourceSuccessorProblem(ledger,registrations,chain);if(sourceSuccessorProblem)throw Error(sourceSuccessorProblem);}catch(e){revisionProblem=e.message;packet=null;}
  return {packet:packet?JSON.stringify(packet):'{}',derivation,revisionProblem,superseded,supersededByRecord,postReleaseBases,revisions,reports,
   aiLedger:read(library.paths.aiLedger),aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers)};
 }

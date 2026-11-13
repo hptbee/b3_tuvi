@@ -160,7 +160,12 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  const taiBach2Cohort='docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json';put(taiBach2Cohort,read(taiBach2Cohort));
  for(const ref of JSON.parse(read(taiBach2Cohort)).sources)put(ref.path,read(ref.path));
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
- const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ // A source successor requires the record's ledger to start with exactly its declared baseDecisions: carry those committed decisions
+ // (and their committed reports) into the fixture ledger unchanged.
+ const realLedger=JSON.parse(read(V3_PATHS.aiLedger));
+ const successorHistory=({entry})=>{for(const pin of V3_PALACE_SOURCE_SUCCESSORS){const tok=realLedger.entries.find(e=>e.recordId.endsWith('.'+tokenOf(pin.unitId))).starId,
+  history=realLedger.entries.find(e=>e.starId===tok).aiVerification.slice(0,pin.baseDecisions.length);entry(tok).aiVerification.push(...history);for(const d of history)put(d.reportPath,read(d.reportPath));}};
+ const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet,{edit:successorHistory});put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');

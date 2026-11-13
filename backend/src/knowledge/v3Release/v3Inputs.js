@@ -589,10 +589,11 @@ export const derivePhuTheD2Records=read=>derivePinnedPalaceCohort(read,V3_PHU_TH
  *  - each entry pins the successor cohort file, the base record digest it replaces, the base and successor unit digests and the new
  *    content digest; the record replaces the base record in place, under the same id/token, and its lineage records `supersedes`;
  *  - at most one successor per unit id (append a new entry for a new unit; never edit or remove one);
- *  - governance: `baseDecisions` is the record's exact ledger history at registration and may hold no approval; the build refuses the
- *    successor (buildV3Release.mjs palaceSourceSuccessorProblem) when the ledger holds an approval of the base or of any earlier digest,
- *    so a released or once-approved digest is never silently replaced. No source-successor path exists for such a record; its only
- *    governed change is the post-release QA-finding text revision (v3Revisions.js), which cannot change the definition.
+ *  - governance: no source successor for a released or once-approved record. `baseDecisions` is the record's exact ledger history at
+ *    registration (rejections only); the build (buildV3Release.mjs palaceSourceSuccessorProblem) requires the ledger to start with
+ *    exactly that history, refuses any approval of a digest other than the successor's own, and binds every later decision to a
+ *    successor digest. Such a record's only governed change is the post-release QA-finding text revision (v3Revisions.js), which
+ *    cannot change the definition.
  * The successor is registered WITHHELD: no review, approval or release exists for its digest, and no decision on the base transfers.
  */
 // A data path read through `read` (palaceSuccessors.js is not imported here; backendHardening pins this module's semantic imports).
@@ -607,8 +608,9 @@ export const V3_PALACE_SOURCE_SUCCESSORS=Object.freeze([Object.freeze({
  baseDigest:'145e7882e1c27c756d53176b8ddf2dd64db99f67fadc1871de56b505711b2f82',
  baseUnitDigest:'a9ffd5914545b194080b3db308318beb94292d7c8733a7accf1adc2c8ce93ad9',
  successorUnitDigest:'66eb3b99b1034395748e6d80d5df8765d09238e4063c3780aaa25c1ef23c0867',
- // The record's AI ledger history at registration (no approval): the recorded rejection of 145e7882 (Văn Xương 空劫 arm missing).
- baseDecisions:Object.freeze([Object.freeze({decision:'rejected',reviewedDigest:'145e7882e1c27c756d53176b8ddf2dd64db99f67fadc1871de56b505711b2f82'})]),
+ // The record's exact AI ledger history at registration, rejections only: the recorded rejection of 145e7882 (Văn Xương 空劫 arm
+ // missing). The build requires the ledger to start with exactly these decisions and binds every later one to a successor digest.
+ baseDecisions:Object.freeze([Object.freeze({decision:'rejected',reviewedDigest:'145e7882e1c27c756d53176b8ddf2dd64db99f67fadc1871de56b505711b2f82',reportSha256:'c82ea601d9c482f129a9046601aacb755d76fda109a752924c219194bb6f24f9'})]),
  contentDigest:'a30ebd31769d32e4144344f38a747a5e68fbb467f17c30017f9c7aa3e0a05548'
 })]);
 /** records: the derived packet records; returns them with each registered source successor substituted in place. Fails closed. */
@@ -619,7 +621,8 @@ export function applyPalaceSourceSuccessors(read,records,registrations=V3_PALACE
   const found=parseStrictJson(t).units.filter(u=>u.unitId===unitId);if(found.length!==1)fail('IDENTITY');return {unit:found[0],path:pin.path};};
  for(const pin of registrations){
   if(seen.has(pin.unitId)||V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.some(q=>q.unitId===pin.unitId))fail('DUPLICATE');seen.add(pin.unitId);
-  if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)fail('COHORT_PIN');
+  // The pinned file must be the very file derivePreparedPalaceCohort reads for this cohort id.
+  if(pin.cohort!==`docs/engineering/release-preparation/${pin.cohortId}/candidates.authored.json`||sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)fail('COHORT_PIN');
   const base=unitOf(pin.baseCohortId,pin.unitId),next=unitOf(pin.cohortId,pin.unitId);
   // The encoding registry names exactly this base and this successor (id AND digest), so the record is the executed definition.
   const family=(pins?.families??[]).filter(f=>Object.hasOwn(f.units??{},pin.unitId));

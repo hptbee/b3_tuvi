@@ -1,9 +1,12 @@
 // Builds candidates.authored.json for the same-ID source successor of P2:thien_dong:phu_the:1 (packet v3-p2-phu-the-units-d2-r2, registered
 // in palace-successor-pins.v1.json). Vietnamese editorial draft only: no review, approval, decision activation or release is written here.
 // The frozen phu-the-d2-cohort (base record 145e7882…, rejected) is never edited; this cohort replaces that record in place through
-// v3Inputs.js V3_PALACE_SOURCE_SUCCESSORS. Changes from the base draft, both answering the recorded rejection of 145e7882:
-//  - the exclusion describes the added J2:592 limb (Văn Xương with any of the six malefics, any grade, UNRESOLVED);
-//  - the decision record is cited on the AUTHORITY_V2 lane (docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json), not the retired v1 file.
+// v3Inputs.js V3_PALACE_SOURCE_SUCCESSORS. Changes from the base draft:
+//  - answering the recorded rejection of 145e7882: exclusionVi describes the added J2:592 limb (Văn Xương with any of the six malefics,
+//    any grade, UNRESOLVED) and detailVi keeps that unfavourable Văn Xương clause separate;
+//  - independently of that review: the decision record is cited on the AUTHORITY_V2 lane
+//    (docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json) instead of the retired v1 file.
+// Later reader-text corrections are text revisions (docs/knowledge/releases/v3-interpretation-units/revisions), never edits here.
 //   node docs/engineering/release-preparation/phu-the-d2-r2-cohort/build-candidates.mjs --write | --check
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';

@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {reviewedDigest} from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
 import {compileP2Placement} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
@@ -126,26 +127,53 @@ test('the registry is append-only and a new successor of a released unit is refu
 });
 
 test('governance: a successor of a released or once-approved record is refused by the build (ledger gate)',()=>{
- const pin=V3_PALACE_SOURCE_SUCCESSORS[0];
+ const pin=V3_PALACE_SOURCE_SUCCESSORS[0],X='e'.repeat(64);
  const ledgerOf=decisions=>({value:new Map([[TOKEN,{aiVerification:decisions}]])});
- const rejected={decision:'rejected',reviewedDigest:BASE_RECORD};
- assert.equal(palaceSourceSuccessorProblem(ledgerOf([rejected])),null);
- assert.equal(palaceSourceSuccessorProblem(ledgerOf([rejected,{decision:'approved',reviewedDigest:NEXT_RECORD}])),null,'a later approval of the successor itself is fine');
- assert.equal(palaceSourceSuccessorProblem(ledgerOf([rejected,{decision:'approved',reviewedDigest:BASE_RECORD}])),'V3_SOURCE_SUCCESSOR_BASE_APPROVED');
- assert.equal(palaceSourceSuccessorProblem(ledgerOf([{decision:'approved',reviewedDigest:BASE_RECORD}])),'V3_SOURCE_SUCCESSOR_BASE_APPROVED');
- assert.equal(palaceSourceSuccessorProblem(ledgerOf([]),[pin]),null,'a fresh (fixture) ledger without decisions');
- assert.equal(palaceSourceSuccessorProblem(ledgerOf([rejected]),[{...pin,baseDecisions:[]}]),'V3_SOURCE_SUCCESSOR_BASE_HISTORY','an undeclared base decision is refused');
- assert.equal(palaceSourceSuccessorProblem(ledgerOf([{decision:'approved',reviewedDigest:BASE_RECORD}]),[{...pin,baseDecisions:[{decision:'approved',reviewedDigest:BASE_RECORD}]}]),'V3_SOURCE_SUCCESSOR_BASE_APPROVED','an approved base can never be declared');
+ const rejected={...pin.baseDecisions[0],profileId:'claude-opus-editorial'};
+ const ok=(decisions,msg,regs=[pin],chain)=>assert.equal(palaceSourceSuccessorProblem(ledgerOf(decisions),regs,chain),null,msg);
+ const no=(decisions,code,msg,regs=[pin],chain)=>assert.equal(palaceSourceSuccessorProblem(ledgerOf(decisions),regs,chain),code,msg);
+ ok([rejected],'exactly the declared history');
+ ok([rejected,{decision:'approved',reviewedDigest:NEXT_RECORD}],'a later approval of the successor itself');
+ ok([rejected,{decision:'rejected',reviewedDigest:NEXT_RECORD},{decision:'approved',reviewedDigest:X}],'an approval of a text revision of the successor',[pin],new Map([[TOKEN,new Set([NEXT_RECORD,X])]]));
+ no([rejected,{decision:'approved',reviewedDigest:BASE_RECORD}],'V3_SOURCE_SUCCESSOR_BASE_APPROVED','approval of the base');
+ no([{decision:'approved',reviewedDigest:BASE_RECORD}],'V3_SOURCE_SUCCESSOR_BASE_APPROVED','approved base only');
+ // Review bypass 1: an approval of another (earlier) digest before the declared rejection.
+ no([{decision:'approved',reviewedDigest:X},rejected],'V3_SOURCE_SUCCESSOR_BASE_APPROVED','[approved@X, rejected@base] with declaration [rejected@base]');
+ // Review bypass 2: an approval of another digest with an empty declaration.
+ no([{decision:'approved',reviewedDigest:X}],'V3_SOURCE_SUCCESSOR_BASE_APPROVED','[approved@X] with baseDecisions []',[{...pin,baseDecisions:[]}]);
+ no([{decision:'rejected',reviewedDigest:X}],'V3_SOURCE_SUCCESSOR_BASE_HISTORY','a non-declared rejection of another digest',[{...pin,baseDecisions:[]}]);
+ no([],'V3_SOURCE_SUCCESSOR_BASE_HISTORY','the declared history must be in the ledger');
+ no([rejected],'V3_SOURCE_SUCCESSOR_BASE_HISTORY','an undeclared base decision',[{...pin,baseDecisions:[]}]);
+ no([{...rejected,reportSha256:'0'.repeat(64)}],'V3_SOURCE_SUCCESSOR_BASE_HISTORY','the declared report sha256 must match');
+ no([rejected,{decision:'rejected',reviewedDigest:BASE_RECORD}],'V3_SOURCE_SUCCESSOR_BASE_HISTORY','a later decision bound to the base');
+ no([rejected,{decision:'rejected',reviewedDigest:X}],'V3_SOURCE_SUCCESSOR_BASE_HISTORY','a later decision bound to a non-successor digest');
+ no([{...rejected,decision:'approved'}],'V3_SOURCE_SUCCESSOR_BASE_APPROVED','an approved base can never be declared',[{...pin,baseDecisions:[{...pin.baseDecisions[0],decision:'approved'}]}]);
+ no([rejected],'V3_SOURCE_SUCCESSOR_BASE_APPROVED','a malformed declaration',[{...pin,baseDecisions:[{decision:'rejected',reviewedDigest:BASE_RECORD}]}]);
  assert.equal(palaceSourceSuccessorProblem({reason:'X'}),'V3_SOURCE_SUCCESSOR_LEDGER_UNREADABLE');
- // End to end: a registration declaring an approved base withholds the whole V3 library (fail closed).
- const refused=readV3Inputs(V3_LIBRARY,root,{sourceSuccessors:[{...pin,baseDecisions:[{decision:'approved',reviewedDigest:BASE_RECORD}]}]});
- assert.equal(refused.revisionProblem,'V3_SOURCE_SUCCESSOR_BASE_APPROVED');assert.equal(refused.packet,'{}');
+ // End to end: a declaration that does not match the committed ledger withholds the whole V3 library (fail closed).
+ const refused=readV3Inputs(V3_LIBRARY,root,{sourceSuccessors:[{...pin,baseDecisions:[]}]});
+ assert.equal(refused.revisionProblem,'V3_SOURCE_SUCCESSOR_BASE_HISTORY');assert.equal(refused.packet,'{}');
+});
+
+test('append-only: the committed successor registry extends the registry at the merge base with the parent branch',t=>{
+ const git=(...a)=>{const r=spawnSync('git',['-c','core.longpaths=true',...a],{cwd:root,encoding:'utf8'});return r.status===0?r.stdout:null;};
+ const parent=['origin/feature/chinhtinh-remaining','origin/main'].find(b=>git('rev-parse','--verify','-q',b)!==null);
+ const base=parent&&git('merge-base','HEAD',parent)?.trim();
+ if(!base){t.skip('no git history or parent branch available (tarball or shallow checkout)');return;}
+ const at=git('show',`${base}:backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json`);
+ assert.equal(appendOnlyProblem(at===null?null:JSON.parse(at),pins),null,`registry at ${base} must be a prefix of the committed one`);
 });
 
 test('release: the successor record replaces the frozen base record in place, WITHHELD, citing AUTHORITY_V2',()=>{
  const inputs=readV3Inputs(V3_LIBRARY,root);assert.equal(inputs.revisionProblem,null);
  const r=JSON.parse(inputs.packet).records.find(x=>x.starId===TOKEN);
- assert.equal(r.contentDigest,NEXT_RECORD);assert.equal(r.definition.unitId,UNIT);
+ // The registered successor digest was rejected and then revised in text only (REVISIONS-19): the effective record chains to it.
+ assert.equal(r.contentDigest,'4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece');assert.equal(r.definition.unitId,UNIT);
+ assert.equal(r.editorialDefinition.revision.baseDigest,NEXT_RECORD);
+ assert.deepEqual([...inputs.supersededByRecord.get(TOKEN)],[NEXT_RECORD],'only the successor digest is superseded, never the base');
+ const ledger=JSON.parse(lf('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json')).entries.find(e=>e.starId===TOKEN);
+ assert.deepEqual(ledger.aiVerification.map(d=>[d.decision,d.reviewedDigest]),[['rejected',BASE_RECORD],['rejected',NEXT_RECORD]]);
+ assert.equal(palaceSourceSuccessorProblem({value:new Map([[TOKEN,ledger]])},V3_PALACE_SOURCE_SUCCESSORS,new Map([[TOKEN,new Set([NEXT_RECORD,r.contentDigest])]])),null);
  assert.deepEqual(r.definition.lineage.unit.supersedes,{unitDigest:BASE_UNIT},'the record names the superseded original');
  assert.deepEqual(r.editorialDefinition.servedUnder,{decisions:['MDC-P2SETS/1#P2-SISHA'],adoptionRecordSha256s:['557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67']});
  const cited=r.definition.lineage.sourceRefs.find(s=>s.id==='DECISION-RECORD:P2-SETS');

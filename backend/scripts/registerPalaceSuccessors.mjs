@@ -3,8 +3,10 @@
 // authority and no publication: it only pins the exact successor packet, the frozen base packet it supersedes, and the source and
 // convention bytes. The frozen palace registration (palace-registry-pins.v1.json) is read, never written.
 //  - Append-only: --write keeps every existing family byte-for-byte (same order) and may only append new ones.
-//  - A NEW successor of a unit RELEASED in the committed V3 artifact is refused (no silent replacement of a released digest; the
-//    build also refuses any registered successor while the record's AI ledger entry holds an approval).
+//  - A NEW successor of a unit RELEASED in the committed V3 artifact is refused (no source successor for a released or once-approved
+//    record). The build enforces the same rule from the AI ledger: the record's history must equal the declared baseDecisions
+//    (rejections only), no approval of any non-successor digest, later decisions bound to the successor's digests.
+//  - --check verifies the bytes only; append-only against the merge base is verified by backend/test/palaceSourceSuccessors.test.mjs.
 //  - Encode status READY (no blockers) or READY_PENDING_DECISION on P2_REACHABLE_DECISION_KEYS only (palaceSuccessors.js).
 //   node backend/scripts/registerPalaceSuccessors.mjs --write | --check
 import fs from 'node:fs';

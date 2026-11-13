@@ -10,7 +10,10 @@
 //    research witness verifications observed them. The compiler resolves a successor by id AND digest, so the base bytes still resolve
 //    to the base registration.
 //  - Release: a registered successor grants nothing. Its V3 record is a new digest with no review (V3_PALACE_SOURCE_SUCCESSORS in
-//    v3Inputs.js); the build refuses it while the record's AI ledger entry holds any approval (buildV3Release.mjs).
+//    v3Inputs.js). No source successor for a released or once-approved record: the build (buildV3Release.mjs
+//    palaceSourceSuccessorProblem) requires the record's ledger to start with exactly the declared baseDecisions (rejections only),
+//    refuses any approval of a digest other than the successor's own, and binds every later decision to a successor digest.
+//  - Append-only is enforced by the registrar's --write and verified against the merge base by palaceSourceSuccessors.test.mjs.
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
