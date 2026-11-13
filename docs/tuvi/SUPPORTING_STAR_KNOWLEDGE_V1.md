@@ -44,7 +44,7 @@ Ids are the engine catalog ids (`backend/src/engine/starCatalog.js`). A name mat
 
 Evidence locators are `{ source, startLine, endLine, lfSha256 }` into `sourceFiles`, exactly as in Star Library V1/V2. Confidence is `MEDIUM` or `LOW` only.
 
-**Secondary records (OD-SUP-TQ-01).** A star may also have one code-declared secondary record, `recordId: "supporting-stars-v1.<starId>.<scope>"`. Declarations live in `SUPPORTING_SECONDARY_RECORDS` (`supportingStarContent.js`); the only one is `tuong_quan.toan_thu`. It is the record of Tướng Quân bound solely to the 全書 element-list entry, authorized by [OD-SUP-TQ-01](../planning/adoption/OD-SUP-TQ-01.decision.md).
+**Secondary records (OD-SUP-TQ-01).** A star may also have at most one code-declared secondary record (enforced by the evaluator profile check), `recordId: "supporting-stars-v1.<starId>.<scope>"`. Declarations live in `SUPPORTING_SECONDARY_RECORDS` (`supportingStarContent.js`); the only one is `tuong_quan.toan_thu`. It is the record of Tướng Quân bound solely to the 全書 element-list entry, authorized by [OD-SUP-TQ-01](../planning/adoption/OD-SUP-TQ-01.decision.md).
 
 - A secondary record is registered beside the star's primary record and never revises, supersedes or replaces it.
 - It has its own AI ledger entry, its own digest-bound reviews and its own release evaluation. The evaluator keys records by record key (`<starId>` for the primary record, `<starId>.<scope>` for the secondary record).

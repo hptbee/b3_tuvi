@@ -89,6 +89,9 @@ test('real HTTP cannot expose private completed inputs or enable source completi
  const root=fileURLToPath(new URL('../../',import.meta.url)),inputs=readSupportingInputs(root),item=deriveSupportingStarRelease(inputs).artifact.stars.find(s=>s.starId==='tuong_quan');
  const primary=JSON.parse(inputs.packet).records.find(r=>r.recordId==='supporting-stars-v1.tuong_quan');
  assert.equal(body.publication.state,item.publication);
+ // Pinned: released from the secondary record, never from the primary.
+ const secondary=JSON.parse(inputs.packet).records.find(r=>r.recordId==='supporting-stars-v1.tuong_quan.toan_thu');
+ assert.equal(item.publication,'released');assert.equal(item.contentDigest,secondary.contentDigest);
  if(item.publication==='released'){assert.notEqual(item.contentDigest,primary.contentDigest);assert.deepEqual(Object.keys(body).sort(),['content','contentVersion','displayName','provenance','publication','schema','scope','starId']);assert.deepEqual(body.content,{sections:item.publicContent.sections,facts:item.publicContent.facts});}
  else assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
  assert.doesNotMatch(JSON.stringify(body),/\p{Script=Han}|sourceContext|completeParsed|contentDigest|sourceRevision|\.b3\//u);

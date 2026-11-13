@@ -20,5 +20,6 @@ Both readings are shown, and no precedence between the Qing and Ming readings is
 
 - The Tân Biên §3.67 primary record (`supporting-stars-v1.tuong_quan`) is not revised, superseded or deleted, and it stays WITHHELD.
 - The public text says it reports one classical entry only. It also discloses that the Tân Biên readings are not covered.
+- Review history: the first draft (editorial version `.1`, digest `8b3434e0…`) received two independent approvals. Before they were recorded, the operator found that its text said "quyển ba" and its Qing locator said 卷三, but the Qing copy has the entry in 卷二. Those reports were discarded unrecorded. Version `.2` (digest `efd80952…`) removes the volume number and was approved by two fresh, independent reviewers.
 - The record starts WITHHELD. It is released only after independent, digest-bound AI editorial approvals and regression validation (RELEASE_GOVERNANCE_V2).
 - A star is served from at most one record. If both Tướng Quân records ever become eligible, the star is withheld until the owner decides.

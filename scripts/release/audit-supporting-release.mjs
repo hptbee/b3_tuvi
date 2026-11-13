@@ -72,7 +72,7 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
             regression: result.checks.regression ? 'PASS' : 'FAIL', review: decisions.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED',
             currentDecisions: decisions, release: publication, blockers: [...result.reasons, ...(bundle.reviewInputReadiness ? [bundle.reviewInputReadiness] : [])],
             handoff: {path: `.b3/ai-review/supporting/${key}.json`, canonicalJsonSha256: sha256Hex(canonicalJson(bundle)),
-                command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${record.starId}`}, pr: null
+                command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${key}`}, pr: null
         };
     });
     const ready = records.filter(r => r.classification === 'REVIEW_READY');

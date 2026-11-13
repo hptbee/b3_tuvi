@@ -9,7 +9,7 @@ export const HELD_IDS = Object.freeze(['thien_tai','giai_than','thai_tue','quan_
 export const HANDOFF_PATH = 'docs/engineering/supporting-campaign/held-review/handoff.generated.json';
 export function heldHandoff(audit) {
     const records = HELD_IDS.map(starId => {
-        const matches = audit.records.filter(r => r.starId === starId);
+        const matches = audit.records.filter(r => r.starId === starId && r.recordId === `supporting-stars-v1.${starId}`); // the star's primary record (OD-SUP-TQ-01)
         if (matches.length !== 1 || matches[0].release !== 'withheld') throw Error(`HELD_COHORT_STATE:${starId}`);
         const r = matches[0];
         return {starId, recordId:r.recordId, contentDigest:r.contentDigest, sourceRevision:r.sourceRevision,

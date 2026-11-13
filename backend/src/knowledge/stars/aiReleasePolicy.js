@@ -722,7 +722,10 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
             };
         });
         const eligible = records.filter((r) => r.eligible);
-        return { fileReasons, records, eligibleStarIds: [...new Set(eligible.map((r) => r.starId))], eligibleRecordKeys: eligible.map((r) => r.recordKey) };
+        // eligibleStarIds: stars with exactly one eligible record, i.e. the stars that are served (two eligible records of
+        // one star withhold it, buildStarRelease.mjs servedResultOf). Without secondary records this is every eligible record.
+        const servedStars = [...new Set(eligible.map((r) => r.starId))].filter((starId) => eligible.filter((r) => r.starId === starId).length === 1);
+        return { fileReasons, records, eligibleStarIds: servedStars, eligibleRecordKeys: eligible.map((r) => r.recordKey) };
     }
 
     const recordKeyOf = typeof base.recordKeyOf === 'function' ? base.recordKeyOf : (record) => record?.starId;

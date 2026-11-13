@@ -191,3 +191,11 @@ General supporting records: 52 canonical, **44 RELEASED**, 8 WITHHELD, 27 unregi
 After the 44-record general audit, seven exact-current V3 review bundles were prepared and each received two independent registered `claude-opus-editorial` approvals at the same digest (model identity self-reported; no API request id): `P2:giai_than:dien_trach:1`, `P2:giai_than:tai_bach:1`, `P2:thien_khong:menh:1`, `P2:thai_tue:menh:1`, `P2:tuong_quan:menh:1`, `P2:luu_ha:menh:1`, `P2:luu_ha:menh:2`. The first approval of each is recorded in the V3 ledger; the second is filed under `docs/engineering/release-preparation/supporting-contextual-second-reviews/` with an index. V3 artifact: 135 candidates, 113 RELEASED. `P2:pha_toai:menh:1` stays WITHHELD (the label "toán quân lưỡng phá" is unresolved and D-2 is not adopted).
 
 Real engine-cast charts serve each unit only when its exact predicate holds (matching star, function palace, co-star, sex) and never on wrong-palace, absent-co-star, wrong-sex or uncertain-calendar charts. Source authentication and rights stay UNRESOLVED. Deployment: the Dockerfile and `.dockerignore` do not yet include the V3 supporting inputs (deferred).
+
+---
+
+## Checkpoint 2026-11-13 — Tướng Quân released from its Toàn Thư record (OD-SUP-TQ-01)
+
+The release pipeline now supports one code-declared secondary general record per star (`supporting-stars-v1.<starId>.<scope>`). The only one is `tuong_quan.toan_thu`, bound solely to the 全書 element-list entry: Qing 欠合 and Ming 欠和, shown without precedence. Two independent registered `claude-opus-editorial` reviewers approved digest `efd80952fd53` (model identity self-reported; no API request id). The Tân Biên §3.67 primary record is unchanged and stays WITHHELD.
+
+General supporting records: 52 canonical stars, **45 RELEASED**, 7 WITHHELD, 27 unregistered. The campaign inventory clock (`EVALUATION_AS_OF`) moved to `2026-11-13T08:45:00Z`. Source authentication and rights stay UNRESOLVED.

@@ -213,7 +213,8 @@ const RECORD_KEY = /^([a-z_][a-z0-9_]{0,31})\.([a-z_][a-z0-9_]{0,31})$/;
 /** A secondary-record declaration is absent, or maps distinct `<starId>.<scope>` keys to that starId of the library. */
 function secondaryRecordsOk(value, starIds) {
     if (value === undefined) return true;
-    return isObject(value) && Object.entries(value).every(([key, starId]) => {
+    // At most one secondary record per star (the served-record rule assumes a primary and one secondary).
+    return isObject(value) && new Set(Object.values(value)).size === Object.keys(value).length && Object.entries(value).every(([key, starId]) => {
         const m = RECORD_KEY.exec(key);
         return m !== null && m[1] === starId && Array.isArray(starIds) && starIds.includes(starId);
     });

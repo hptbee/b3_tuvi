@@ -76,7 +76,9 @@ export function recordReview(library, reportFile, { root = REPO_ROOT, now = Date
     if (evaluation.fileReasons.length) throw new Error(`Release files refused: ${evaluation.fileReasons.join(', ')}`);
     // A star may have a declared secondary record (OD-SUP-TQ-01): the report binds its record by the reviewed digest.
     const ofStar = evaluation.records.filter((r) => r.starId === report.starId);
-    const result = ofStar.length === 1 ? ofStar[0] : ofStar.find((r) => r.contentDigest === report.reviewedDigest);
+    const byDigest = ofStar.filter((r) => r.contentDigest === report.reviewedDigest);
+    if (ofStar.length > 1 && byDigest.length > 1) throw new Error('Report refused: reviewedDigest matches more than one record of this star');
+    const result = ofStar.length === 1 ? ofStar[0] : byDigest[0];
     if (!result) throw new Error('Report refused: reviewedDigest is the current digest of no record of this star');
     if (!result.checks.integrity || !result.contentDigest) throw new Error(`Record refused: ${result.reasons.join(', ')}`);
     const registries = library.evaluator.readRegistries({ ...inputs, now });

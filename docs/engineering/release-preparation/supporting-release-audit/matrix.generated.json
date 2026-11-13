@@ -5990,7 +5990,7 @@
       "handoff": {
         "path": ".b3/ai-review/supporting/tuong_quan.toan_thu.json",
         "canonicalJsonSha256": "1e8d3a1c3cdf856a43e47c2e21e5fbdc39dbe29bd289a81950bfce36d9804814",
-        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tuong_quan"
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tuong_quan.toan_thu"
       },
       "pr": null
     }

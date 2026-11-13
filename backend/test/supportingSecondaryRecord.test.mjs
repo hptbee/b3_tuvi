@@ -29,7 +29,7 @@ test('the declaration is exactly the owner-authorized Tướng Quân Toàn Thư 
 });
 
 test('a malformed secondary declaration is refused', () => {
-    for (const secondaryRecords of [{ 'tuong_quan': 'tuong_quan' }, { 'dao_hoa.x': 'tuong_quan' }, { 'nope.x': 'nope' }, { 'tuong_quan.X': 'tuong_quan' }, []]) {
+    for (const secondaryRecords of [{ 'tuong_quan': 'tuong_quan' }, { 'dao_hoa.x': 'tuong_quan' }, { 'nope.x': 'nope' }, { 'tuong_quan.X': 'tuong_quan' }, { 'tuong_quan.a': 'tuong_quan', 'tuong_quan.b': 'tuong_quan' }, []]) {
         assert.throws(() => createReleaseEvaluator({ ...SUPPORTING_STAR_PROFILE, secondaryRecords }), /invalid library profile/);
     }
 });
