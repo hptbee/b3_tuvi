@@ -1,9 +1,14 @@
 // Decisions-2 palace cohorts (*-d2-cohort): end to end on a SIMULATED main base. A full local clone of this checkout has
-// refs/remotes/origin/main moved to HEAD (as if the pinned MDC-D3/1 L-10 and MDC-P2SETS/1 AI-delegated records were merged), and
-// the real trusted-base adapter builds the capability from it. SYNTHETIC in-memory approvals of the d2 records stand in for reviews.
+// refs/remotes/origin/main moved to HEAD (as if this branch, with its AUTHORITY_V2 records, were merged), and the real trusted-base
+// adapters build the capability from it: v1 at the production pin V3_DOMAIN_AUTHORITY_BASE and the AUTHORITY_V2 lane at HEAD (the
+// candidate value of V3_DOMAIN_AUTHORITY_V2_BASE, null in production). The d2 records' servedUnder cites the v2 re-records of
+// MDC-D3/1 L-10 and MDC-P2SETS/1 (docs/planning/adoption/v2/); the v1 lane cannot carry them: on any base that contains the
+// rewritten D-1 pin edge (scripts/trust/audit-domain-history.mjs) v1 pin history is invalid and every v1 contract closes, so a v1-only
+// load at HEAD yields no capability. SYNTHETIC in-memory approvals of the d2 records stand in for reviews.
 // Every engine-cast witness of the d2 packets is served exactly when its intrinsic result is APPLIES (Hóa Kỵ / Hao / malefic EXCLUDED
-// cases are not served); without the capability nothing is served. This proves nothing about the committed artifact, where these
-// records stay WITHHELD on this branch.
+// cases are not served); without the capability nothing is served. This proves nothing about the committed artifact: there some d2
+// records are RELEASED but not runtime-served while the AUTHORITY_V2 lane is off (V3_DOMAIN_AUTHORITY_V2_BASE = null; they are listed
+// in fixtures/v3CommittedRelease.mjs V3_COMMITTED_UNSERVED) and the others stay WITHHELD.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,9 +17,9 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {readV3Inputs, deriveV3Release, V3_LIBRARY} from '../scripts/buildV3Release.mjs';
-import {createV3ReleaseRuntime, loadPublishedDomainAuthority} from '../src/knowledge/v3Release/v3Runtime.js';
+import {createV3ReleaseRuntime, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
 import {DECISIONS2_UNIT_IDS, tokenOf} from '../src/knowledge/v3Release/v3Content.js';
-import {activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
+import {activeDecisions, decisionLanes, inspectAuthority, COMBINED_AUTHORITY_MODE, DECISION_LANES} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -30,19 +35,37 @@ function simulatedMainCapability(t) {
     execFileSync('git', ['clone', '-q', '--shared', root, dir], {stdio: 'pipe'});
     const head = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: dir, encoding: 'utf8'}).trim();
     execFileSync('git', ['update-ref', 'refs/remotes/origin/main', head], {cwd: dir});
-    return loadPublishedDomainAuthority(dir, Date.now(), head);
+    return {
+        // the production lane state (v2 off) on the simulated base
+        v1Only: loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE),
+        // v1 history read at HEAD: refused as a whole (rewritten pin history), so no capability at all
+        v1AtHead: loadPublishedDomainAuthority(dir, Date.now(), head),
+        // the candidate v2 lane: v1 at its production pin, v2 at HEAD
+        combined: loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head),
+        head,
+    };
 }
+const D2_KEYS = ['MDC-D3/1#L-10', 'MDC-P2SETS/1#P2-HAO', 'MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA'];
 
 test('simulated main: the d2 records serve exactly on their APPLIES witnesses, never without the capability', (t) => {
-    const capability = simulatedMainCapability(t);
-    assert.ok(capability, 'capability on the simulated main base');
-    const active = activeDecisions(capability);
-    for (const k of ['MDC-D3/1#L-10', 'MDC-P2SETS/1#P2-HAO', 'MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA']) assert.ok(active.has(k), k);
+    const sim = simulatedMainCapability(t);
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, null, 'production keeps the v2 lane off');
+    assert.equal(sim.v1AtHead, null, 'v1 alone at HEAD yields no capability (rewritten v1 pin history)');
+    assert.ok(sim.v1Only, 'v1 capability at the production pin on the simulated main base');
+    for (const k of D2_KEYS) assert.ok(!activeDecisions(sim.v1Only).has(k), `${k} not active with the v2 lane off`);
+    const capability = sim.combined;
+    assert.ok(capability, 'capability on the simulated main base (v1 production pin + v2 lane at HEAD)');
+    const report = inspectAuthority(capability);
+    assert.equal(report.mode, COMBINED_AUTHORITY_MODE); assert.equal(report.simulated, false);
+    assert.equal(report.trustedBaseRevision, V3_DOMAIN_AUTHORITY_BASE); assert.equal(report.trustedBaseRevisionV2, sim.head);
+    const active = activeDecisions(capability), lanes = decisionLanes(capability);
+    for (const k of D2_KEYS) { assert.ok(active.has(k), k); assert.equal(lanes[k], DECISION_LANES.V2, `${k} carried by AUTHORITY_V2`); }
     const inputs = readV3Inputs(), packet = JSON.parse(inputs.packet);
     const texts = aiFixtureTexts(V3_LIBRARY, inputs.packet, {approve: DECISIONS2_UNIT_IDS.map(tokenOf)});
     const artifactText = JSON.stringify(deriveV3Release(texts).artifact);
     const on = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => capability});
     const off = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => null});
+    const v1Lane = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => sim.v1Only});
     let positives = 0, negatives = 0;
     const servedUnits = new Set();
     for (const p of PACKETS) {
@@ -61,6 +84,7 @@ test('simulated main: the d2 records serve exactly on their APPLIES witnesses, n
                 positives++; servedUnits.add(c.unitId);
             } else { assert.equal(served.length, 0, `${c.id} (${c.expected}) not served`); negatives++; }
             assert.equal(mine(off.interpret(input, selection)).length, 0, `${c.id} off`);
+            assert.equal(mine(v1Lane.interpret(input, selection)).length, 0, `${c.id} not served with the v2 lane off`);
         }
     }
     assert.deepEqual([...servedUnits].sort(), DECISIONS2_UNIT_IDS.filter(id => !REGRESSION_WITHHELD.includes(id)).sort());

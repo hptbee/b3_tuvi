@@ -98,7 +98,9 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const c of [...V3_WAVE_COHORTS,...V3_REF001_COHORTS]){put(c.cohort,read(c.cohort));put(c.units,read(c.units));for(const ref of JSON.parse(read(c.cohort)).sources)put(ref.path,read(ref.path));}
   // The digest-bound lineage of a wave record also binds the reviewed relation successors that touch it.
  // A /2 cohort declaration is checked against the owner adoption pins.
- for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json','backend/src/knowledge/semantics/domainContracts/adoptionPins.json'])put(p,read(p));
+ for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json','backend/src/knowledge/semantics/domainContracts/adoptionPins.json',
+  // A v2 citation is checked against the v2 pins and the hash-pinned AUTHORITY_V2 genesis.
+  'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json','docs/planning/adoption/v2/AUTHORITY_V2.genesis.json'])put(p,read(p));
  const preparedCohort=V3_PREPARED_PALACE_REGISTRATION.cohort;put(preparedCohort,read(preparedCohort));
  for(const ref of JSON.parse(read(preparedCohort)).sources)put(ref.path,read(ref.path));
  // Tài Bạch batch 1: its own pinned cohort file and units packet.

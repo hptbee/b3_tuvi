@@ -1,0 +1,86 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "d886f6c4876c1d6f2ffcf6eb50e9de15608ff61c64263f369f551704f37c91d7",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T15:40:24Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph quotes only the opening clause 天同先少後多，自置甚旺 of J2-771 (verified at line 771) and glosses it correctly; pair clauses and the tail 加羊陀火鈴空忌全無 are reported faithfully; J2-780..787 supporting-star clauses are summarised accurately."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says that when the listed stars sit only in the opposite palace the reading is not displayed, but the bundled definition has only target dien_trach terms (no opposite-palace/UNRESOLVED term). P2-SETS KIAN says opposite-palace adverse stars are disclosed or UNRESOLVED, so this may be applied at runtime, but the bundle does not show it."
+        },
+        {
+          "severity": "LOW",
+          "text": "The exclusion term hoa_tinh AND unresolved(formation) (J2-786 火星獨守) is not mentioned in exclusionVi; it is subsumed by the bare Hỏa Tinh exclusion, so there is no effect on applicability."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and strength (甚旺 = rất hưng vượng) preserved; the adverse 全無 tail and the Cự Môn 田少 pair reading are kept and not softened; cautionVi does not erase adverse readings."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public conditionVi ends: 'Lời luận này còn chờ các quyết định ... trước khi các quyết định ấy có hiệu lực, lời luận không được hiển thị.' This text is in publicContent, so any reader who sees it is told the reading is not displayed. That is self-contradictory and misleading. It is internal gate wording (servedUnder MDC-D3/1#L-10, MDC-P2SETS/1#P2-KONG) leaking into reader-facing text. The 'not owner-approved' disclosure can stay, but the display claim must be reworded or removed."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "空 as Địa Không vs Tuần/Triệt, 忌 as Hóa Kỵ vs Đà La, Tứ Hóa table from outside quyển 2 with school variation (e.g. Canh stem), and the open SCOPE-1 solo gate are all disclosed neutrally."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; cautionVi says this is not a guarantee about actual property. No medical, mortality or fertility content."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư quyển 2 (iztro transcription), Điền Trạch, Thiên Đồng entry is correct; only a short clause is quoted; citations keep sourceAuthentication and rights as UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. Source fidelity, polarity, conditions, dispute disclosure and attribution are sound. The J2-771 opening clause is translated faithfully, the 全無 tail and the pair readings are preserved, and the 空 and 忌 interpretive disputes are disclosed neutrally. However, the public conditionVi contains internal gate wording telling readers that the reading 'không được hiển thị' until pending decisions take effect. Published text that denies its own display is a MEDIUM accuracy and presentation defect. Two LOW notes: the opposite-palace suppression claim is not visible in the bundled definition, and the Hỏa Tinh formation term is not described.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files in the review directory were read. sha256 verified against MANIFEST.txt (sha256sum -c, all OK): bundle.json sha256 2a1aec781ec8a6edccbb6700f6b629aec71dea2a30e1538e9c7193257e249b3d; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__tuvi__RELEASE_GOVERNANCE_V2.md sha256 37506bc65978ea044e69f16116f2bbe5282b1ccfefb7e45768c555655ea282b3; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt sha256 b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-p2-dien-trach-units-d2__dien-trach-units.json sha256 d620e64f797cdb6741b00746a7e532ad50f67c844e1343b4de29ebf908f60c6f; refs/docs__knowledge__research__v3-domain-rulings-p1__relations.json sha256 e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362; refs/docs__knowledge__research__v3-domain-rulings-p1__conventions.json sha256 87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe; refs/docs__knowledge__research__v3-p2-ref001-star-specs__p2-conventions.json sha256 57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e; refs/docs__knowledge__research__v3-p6-editorial-presentation__contract.authored.json sha256 ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7; refs/docs__planning__adoption__v2__M3-D3.ai-delegated.v2.json sha256 8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc; refs/docs__planning__adoption__v2__P2-SETS.ai-delegated.v2.json sha256 557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67. Read: bundle.json (all sections) and refs derived-juan2.txt lines 771 and 779-787. P2-SETS and M3-D3 decision records were checked by grep for opposite-palace rules. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

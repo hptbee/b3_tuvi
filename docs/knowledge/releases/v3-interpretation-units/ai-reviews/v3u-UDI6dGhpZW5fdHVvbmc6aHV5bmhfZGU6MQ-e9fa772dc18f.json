@@ -1,0 +1,90 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ",
+  "reviewedDigest": "e9fa772dc18f942b2b871504df381b32c6961cf002c4c9ca3d49cc3681cb640f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T15:40:16Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cited J2-564..J2-572 originals match refs derived-juan2.txt lines 564-572 verbatim; core reading 天相和平有二三人，見殺全無 rendered faithfully as 'anh chị em hòa bình, có hai ba người ... kiến sát toàn vô'."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition host_stars exact [thien_tuong] in huynh_de; solo branches Sửu/Mão/Tỵ/Mùi/Dậu/Hợi correct; Tử/Vũ/Liêm co-host clauses excluded; no age/sex/brightness/Tứ Hóa condition invented. Opposite-palace and Thất Sát/Không/Kiếp/Kiếp Sát cases encoded UNRESOLVED."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse 'kiến sát toàn vô' and tail 孤單 kept, not softened."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi renders the tail 見羊陀火鈴空劫孤單 as 'anh chị em cô đơn' (siblings are lonely). 孤單 here means the native is solitary / left without (or with very few) siblings; the rendering shifts the subject and meaning of the adverse reading."
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs ends with meta-commentary 'Đây là lời luận bất lợi của chính câu này và được trình bày đầy đủ', which is editorial process text rather than interpretation."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi quotes the tail 'kiến Dương Đà Hỏa Linh Không Kiếp cô đơn' but applies it only to Địa Không/Địa Kiếp. The tail also names the tứ sát, so for Kình Dương/Đà La/Hỏa Tinh/Linh Tinh in the palace the source gives two adverse readings (toàn vô vs 孤單) of different strength; the text silently chooses toàn vô without disclosing the overlap."
+        },
+        {
+          "severity": "LOW",
+          "text": "Public text says MDC-P2SETS/1 'hiện chưa được kích hoạt'; the cited decision record status is DELEGATED_DECISION_RECORDED. The activation state should be stated consistently or kept out of public prose."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi states this is a classical reading, not a certain prediction about actual family; no medical/mortality/fertility claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Toàn Thư quyển 2 via iztro transcription; authentication and rights remain UNRESOLVED and are not claimed; only short clause quoted."
+        }
+      ]
+    }
+  },
+  "summary": "Faithful core reading with correct solo-placement conditions, retained adverse polarity and proper attribution, but rejected: the tail 孤單 is mistranslated as 'anh chị em cô đơn', and the overlap between 'kiến sát toàn vô' and the tail 孤單 for the tứ sát is resolved silently instead of disclosed (two MEDIUM findings).",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files in the review directory were read. sha256 verified against MANIFEST.txt (all OK): bundle.json 71c58d4c70bf8482905b00c82daf1fd73b626f260ba44da9810843c2361a081d; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__tuvi__RELEASE_GOVERNANCE_V2.md 37506bc65978ea044e69f16116f2bbe5282b1ccfefb7e45768c555655ea282b3; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-p2-huynh-de-units-d2__huynh-de-units-d2.json c2d85965269931113b0532487f4e29945986cdbeedaa164a0ad059bd803ba26f; refs/docs__knowledge__research__v3-domain-rulings-p1__relations.json e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362; refs/docs__knowledge__research__v3-domain-rulings-p1__conventions.json 87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe; refs/docs__knowledge__research__v3-p2-ref001-star-specs__p2-conventions.json 57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e; refs/docs__knowledge__research__v3-p6-editorial-presentation__contract.authored.json ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7; refs/docs__planning__adoption__v2__P2-SETS.ai-delegated.v2.json 557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67. Read: bundle.json (publicContent, definition, editorialDefinition, citations, rubric, servingRules, reportTemplate); derived-juan2.txt lines 562-572; P2-SETS decision record status field. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

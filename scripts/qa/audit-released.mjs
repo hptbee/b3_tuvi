@@ -85,6 +85,7 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
  const capability=rt.loadPublishedDomainAuthority();
  const activeSet=capability?auth.activeDecisions(capability):new Set();
  const pins=JSON.parse(fs.readFileSync(path.join(ROOT,'backend/src/knowledge/semantics/domainContracts/adoptionPins.json'),'utf8'));
+ const pinsV2=JSON.parse(fs.readFileSync(path.join(ROOT,'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'),'utf8'));
  const declared=released.filter(id=>pkt.get(id)?.editorialDefinition?.servedUnder);
  if(declared.length&&!capability)add('HIGH','decisions','*',`runtime accepted base ${rt.V3_DOMAIN_AUTHORITY_BASE} yields no domain capability; ${declared.length} declared records are not served`);
 
@@ -190,7 +191,11 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
     row.decisions=su.decisions.join(' ');
     const inactive=su.decisions.filter(d=>!activeSet.has(d));
     if(inactive.length)fail('HIGH','decisions',`declared decision(s) not active at accepted base ${rt.V3_DOMAIN_AUTHORITY_BASE.slice(0,8)}: ${inactive.join(', ')}`);
-    if(!pins.includes(su.adoptionRecordSha256))fail('HIGH','decisions',`adoptionRecordSha256 ${su.adoptionRecordSha256.slice(0,12)} is not in adoptionPins.json`);
+    // M3 shape cites one v1 record (adoptionRecordSha256, adoptionPins.json); the P2 shape cites records by adoptionRecordSha256s, each of
+    // which must be pinned in adoptionPins.json or, for AUTHORITY_V2 records, adoptionPins.v2.json.
+    const shas=[...(su.adoptionRecordSha256s??[]),...(su.adoptionRecordSha256?[su.adoptionRecordSha256]:[])];
+    if(!shas.length)fail('HIGH','decisions','servedUnder cites no adoption record sha256');
+    for(const sha of shas)if(!pins.includes(sha)&&!pinsV2.includes(sha))fail('HIGH','decisions',`adoption record ${String(sha).slice(0,12)} is not in adoptionPins.json or adoptionPins.v2.json`);
     pass('decisions');
    }else{row.decisions='none';row.checks.decisions='n/a';}
   }

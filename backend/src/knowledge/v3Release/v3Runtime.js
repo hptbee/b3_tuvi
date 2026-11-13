@@ -6,37 +6,63 @@ import {canonicalJson} from '../stars/starContent.js';
 import {V3_RECORD_IDS,unitIdOf,equal,requiredPairPeerOf,tokenOf} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
-import {inspectAuthority,activeDecisions} from '../semantics/domainContracts/authority.js';
+import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
+import {loadDomainContractAuthorityV2} from '../semantics/domainContracts/loadAuthorityV2.js';
+import {combineDomainAuthority} from '../semantics/domainContracts/authorityCombined.js';
 // The trust adapter lives under the repository's scripts/, which a packaged image may omit (DEPLOYMENT.md). Loaded
 // once and optionally: when it is absent, no domain capability exists and declared records are not authorized.
 let makeTrustedBase=null;
 try{({makeTrustedBase}=await import('../../../../scripts/trust/oa1-adapter.mjs'));}catch{makeTrustedBase=null;}
+// The AUTHORITY_V2 trust adapter, loaded the same optional way; its absence keeps the v2 lane closed (v1 alone).
+let makeTrustedBaseV2=null;
+try{({makeTrustedBaseV2}=await import('../../../../scripts/trust/authority-v2-adapter.mjs'));}catch{makeTrustedBaseV2=null;}
 import {normalizedChartCastOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
 // Accepted main commit that carries the owner adoption records the runtime may act on: M3-D8A (#391) and M3-DFR-D8/1 S1/S2 (D8-REG, #430; merge 57eee207). A later adoption
 // is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
 export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
+// AUTHORITY_V2 lane (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md, v2 section). It can only be set by a later reviewed change, to the
+// full SHA of an accepted origin/main commit that contains the v2 records. null means the v2 lane is never loaded: the public runtime
+// is v1 only. No environment variable, flag, option or request input sets or overrides it.
+export const V3_DOMAIN_AUTHORITY_V2_BASE=null;
+const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
  * origin/main missing, base not an ancestor of origin/main or of HEAD, record or pin problems) yields null: declared records are
  * then never served, and every undeclared record is unaffected.
+ * With a v2 base (null in production), the v2 lane is resolved against the genuine v1 capability and the two are combined into ONE
+ * capability (authorityCombined.js). Any v2 failure (adapter absent, base refused, lane problem, ambiguity) closes the whole v2
+ * contribution and returns the v1 capability unchanged; v2 never opens anything when v1 is closed.
  */
-export function loadPublishedDomainAuthority(root=REPO_ROOT,now=Date.now(),revision=V3_DOMAIN_AUTHORITY_BASE){
+export function loadPublishedDomainAuthority(root=REPO_ROOT,now=Date.now(),revision=V3_DOMAIN_AUTHORITY_BASE,revisionV2=V3_DOMAIN_AUTHORITY_V2_BASE){
+ let v1;
  try{
   if(typeof makeTrustedBase!=='function')return null;
   const loaded=loadDomainContractAuthority(root,now,{trustedBase:makeTrustedBase({repoRoot:root,revision})});
   const report=inspectAuthority(loaded.capability);
-  return report&&report.mode==='OWNER_ADOPTION'&&report.adopted===true&&report.simulated===false&&report.trustedBaseRevision===revision?loaded.capability:null;
+  v1=report&&report.mode==='OWNER_ADOPTION'&&report.adopted===true&&report.simulated===false&&report.trustedBaseRevision===revision?loaded.capability:null;
  }catch{return null;}
+ if(v1===null||revisionV2===null)return v1;
+ try{
+  if(typeof makeTrustedBaseV2!=='function'||typeof revisionV2!=='string'||!/^[a-f0-9]{40}$/.test(revisionV2))return v1;
+  const v2=loadDomainContractAuthorityV2(root,now,{trustedBase:makeTrustedBaseV2({repoRoot:root,revision:revisionV2}),v1Capability:v1});
+  const combined=combineDomainAuthority(v1,v2.capability,{expectedRevisionV2:revisionV2});
+  const report=combined&&inspectAuthority(combined);
+  return report&&report.mode===COMBINED_AUTHORITY_MODE&&report.adopted===true&&report.simulated===false&&report.trustedBaseRevision===revision
+   &&report.trustedBaseRevisionV2===revisionV2?combined:v1;
+ }catch{return v1;}
 }
 const sortedEqual=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&[...a].sort().every((x,i)=>x===[...b].sort()[i]);
-/** A declared record is served only on a result lifted by exactly its reviewed declaration's owner decisions, with no decisive convention left. */
+/**
+ * A declared record is served only on a result lifted by exactly its reviewed declaration's owner decisions, with no decisive convention left.
+ * The result's authorityMode must equal the capability's: a combined (v1+v2) lift is accepted only under a combined capability.
+ */
 function servedUnderDecision(actual,unitId,declared,capability){
  const report=inspectAuthority(capability),meta=actual?.domainContracts,active=capability?activeDecisions(capability):new Set();
- return !!(report&&report.mode==='OWNER_ADOPTION'&&report.adopted===true&&report.simulated===false
+ return !!(report&&OWNER_MODES.has(report.mode)&&report.adopted===true&&report.simulated===false
   &&declared.decisions.every(d=>active.has(d))&&actual&&actual.unitId===unitId&&actual.result==='APPLIES_UNDER_CONVENTION'
-  &&meta&&meta.authorityMode==='OWNER_ADOPTION'&&meta.adopted===true&&meta.simulated===false&&meta.lifted===true
+  &&meta&&meta.authorityMode===report.mode&&meta.adopted===true&&meta.simulated===false&&meta.lifted===true
   &&Array.isArray(meta.flags)&&!meta.flags.length&&Array.isArray(meta.reasons)&&!meta.reasons.length
   &&sortedEqual(meta.decisions,declared.decisions)&&Array.isArray(actual.conventions)&&!actual.conventions.length);
 }

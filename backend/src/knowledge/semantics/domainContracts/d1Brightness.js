@@ -120,12 +120,16 @@ export function dnAgree({ hourBranch, inputMissing = false }) {
  * The leaf hook for brightness leaves of J2 clauses. Returns undefined for every other op (the default evaluation path continues).
  * A hooked leaf is MATCH, NO_MATCH or UNRESOLVED; a contested leaf is UNRESOLVED with detail.state 'CONTESTED' (never MATCH/NO_MATCH).
  * dnCombined: DN-COMBINED is active (Thai Duong grade leaves are evaluated by DN-AGREE/1 + COMBINED; otherwise DN_GRADE_OPEN).
+ * Scope (MDC-D1-D6/1, record scope.leftUnresolved "DK.D1 extension to P2 palace units"): only a leaf whose target is the Menh palace is
+ * decided. Any other target is UNRESOLVED: a Thai Duong leaf with DN_GRADE_OPEN (DN-COMBINED is Menh-scoped too), any other star with
+ * PALACE_BRIGHTNESS_NOT_DECIDED.
  */
 export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dnCombined = false } = {}) {
     return (node, side, path, env) => {
         if (node.op !== 'brightness') return undefined;
         const detailBase = { contract: D1_CONTRACT, decision: 'D1', op: 'brightness', star: node.star, target: node.target, grades: node.grades };
         const unresolved = (state, reasons, extra = {}) => ({ status: 'UNRESOLVED', detail: { ...detailBase, state, reasons, ...extra } });
+        if (node.target !== 'menh') return unresolved('UNRESOLVED', [node.star === 'thai_duong' ? 'DN_GRADE_OPEN' : 'PALACE_BRIGHTNESS_NOT_DECIDED']);
         const pin = profilePinProblem(profiles);
         if (pin) return unresolved('UNRESOLVED', [pin]);
         const profile = profilesOf(profiles)[D1_PROFILE_PIN.profileId];

@@ -1,0 +1,92 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "4eb4ea9231f8e34f4e40439f736b20fd6c61aab37afeccf11fa0f34bcf4db4e5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T17:57:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph quotes only the opening clause 天同先少後多，自置甚旺 (J2:771, verified in refs) and glosses it correctly (trước ít sau nhiều, tự mình tạo lập ... rất hưng vượng). The tail 加羊陀火鈴空忌全無 is transliterated correctly and is placed correctly after the 天梁同 sub-clause. The J2:780-783 supporting-star clauses (敗祖, 有進有退, 退祖 田地少, 田宅少) are summarised faithfully. The pair clauses are named, not quoted."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition host_stars exact [thien_dong] matches the public solo gate. The listed branches (Mão, Thìn, Tỵ, Dậu, Tuất, Hợi) are the standard solo positions of Thiên Đồng. The exclusion arms match the public text: the J2:771 tail, plus Văn Xương, Văn Khúc, Tả Phù or Lộc Tồn with Địa Kiếp, which is the only new trigger beyond the tail. The Đà La, Linh Tinh, Hỏa Tinh and Kình Dương own-entry arms are subsumed. The opposite-palace statement is backed by the B3-ADJ-v1-016 HOST_PLUS_OPPOSITE alternative, which closes the prior LOW note."
+        },
+        {
+          "severity": "LOW",
+          "locator": "definition.exclusion $.items[1].items[5]",
+          "text": "The Kình Dương arm requires brightness H only. Source J2:784 says 陷地加空劫, i.e. it needs Địa Không or Địa Kiếp as well. Under the adopted reading and every alternative, Kình Dương already excludes or causes withholding, so the served result does not change. This is an encoding note, not a public-text defect."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable strength 甚旺 is kept as 'rất hưng vượng'. The adverse 全無 is kept at full strength as 'không còn gì (toàn vô)', and the text says the adverse reading governs and is not hidden. The adverse supporting-star readings are stated plainly. cautionVi does not erase other adverse readings."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The prior MEDIUM defect is fixed. The self-contradicting gate sentence ('không được hiển thị' until decisions take effect) has been removed from conditionVi. No internal codes appear in the public text. The Hán-Việt readings are correct: tiên thiểu hậu đa, tự trí thậm vượng, gia Dương Đà Hỏa Linh Không Kỵ toàn vô."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi (last sentence)",
+          "text": "'Khi các sao này chỉ nằm ở cung đối diện' directly follows the Văn Xương/Văn Khúc/Tả Phù/Lộc Tồn sentence, so a reader may take 'các sao này' to mean those supporting stars. The opposite-palace alternative actually concerns the adverse stars (Kình, Đà, Hỏa, Linh, Không, Kỵ, Kiếp). The result is conservative (withheld), so the impact is low. Naming the stars would be clearer."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text discloses each open question neutrally:\n- SCOPE-1, with the REPLACE, ADD and DIRECTIONAL readings described in plain language, and the solo case correctly identified as the case where all readings agree.\n- EX-1 entry-level attachment versus the PAIR_LEVEL and NO_TAIL alternatives.\n- 空 as Địa Không versus Tuần/Triệt, not owner-approved and consistent with the M3-D3 and P2-SETS records being AI-delegated.\n- 忌 as Hóa Kỵ versus Đà La.\n- The Tứ Hóa table coming from outside quyển 2, with Canh-stem school variation left undetermined.\n- The opposite-palace convention."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction is made. cautionVi says the reading is a classical favourable reading, not a guarantee about actual property. It has no medical, mortality or fertility content, and it is restricted to the property domain (điền trạch)."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thiên Đồng entry of the Điền Trạch section, is correct. Only short clauses are quoted. The citations keep sourceAuthentication and rights UNRESOLVED, and nothing claims authentication or rights clearance."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. This revision (r1 over d886f6c4876c) fixes the recorded MEDIUM defect: the public conditionVi no longer contains the gate sentence claiming the reading is not displayed. The opening clause of J2:771 is quoted and translated faithfully with favourable strength preserved. The 全無 tail and the supporting-star adverse readings keep full strength. The public conditions and exclusions match the encoded definition (solo host gate; tail stars in Điền Trạch; supporting star plus Địa Kiếp; opposite-palace alternative withheld). SCOPE-1, EX-1, 空, 忌 and Tứ Hóa disputes are disclosed neutrally. The relation notice no longer quotes unreleased pair clauses. Two LOW notes remain: the Kình Dương hãm arm omits 加空劫 (no served effect), and 'các sao này' in the opposite-palace sentence is ambiguous (conservative effect). No MEDIUM or HIGH findings.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 14217bf1dcc2e1dd (all sections); derived-juan2.txt b824c61e1bdec55e (lines 768-790); conventions.json 87c7cae61c1ce108 (SCOPE-1, EX-1, CO-1, B3-ADJ-v1-016); p2-conventions.json 57157f09ce3b0bac; M3-D3 8463dc50f55ab351 and P2-SETS 557dbe290c9ce055 decision records; P6 contract ec54d07a5c660ee1; editorial policy cf165d06b829a9a2 (grep); prior review d886f6c4876c record 8addbb06ce2c0181; release governance 37506bc65978ea04, dien-trach-units d620e64f797cdb67 and relations e269428566242f34 hash-verified only (relations grep). API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

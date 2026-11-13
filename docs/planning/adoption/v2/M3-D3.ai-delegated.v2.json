@@ -1,0 +1,64 @@
+{
+  "id": "M3-D3.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/m3-domain-decisions.v1.json",
+    "specSha256": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a",
+    "decisionId": "M3-DFR-D3/1",
+    "reviewedContract": "docs/planning/M3_DECISION_CONTRACT_D3.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2",
+    "S4"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D3/1#L-10"
+    ],
+    "leftUnresolved": [
+      "S3 / D3-HUA-AGREE (not selected)",
+      "disputed cells 庚 Khoa, 庚 Kỵ, 辛 Quyền, 壬 Khoa where they decide the result",
+      "化吉 (not a Hóa operand; J2:147, 183, 308, 638)",
+      "限 (decadal / annual) Hóa; natal only",
+      "zone of a Hóa operand where the clause names no verb",
+      "耗忌 and 家忌 compounds (also need the 耗 identity)",
+      "unknown stem, non-COMPUTED calendar, profile hash mismatch, unassigned cells"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-11-09",
+    "date": "2026-11-09",
+    "channel": "chat with Claude Code session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "a4d06ea35fc334353",
+      "model": "claude-opus",
+      "path": "docs/knowledge/research/chinhtinh-decisions-2-records/M3-D3.primary-analysis.md",
+      "sha256": "1c308f29d5fb03b19d010598a8c44432a561d3fbfb41fda9be7e4c6c42a3b8ae"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a5fe9c63e4f3dc5b9",
+      "model": "claude-opus",
+      "path": "docs/knowledge/research/chinhtinh-decisions-2-records/M3-D3.adversarial-review.md",
+      "sha256": "7b6c7ef76773105b3790601a6e3746c2204fc24f1925c83dc355f053253fde30"
+    }
+  },
+  "leadSelection": {
+    "by": "Lead (campaign coordinator; a Claude agent, not a human reviewer), selected D3-B on 2026-11-09",
+    "option": "L-10 with S1, S2, S4: a Hóa leaf is determinate only where every pinned profile agrees; bare 忌 = 化忌 as an attributed identification",
+    "rationale": "Primary analysis a4d06ea35fc334353: ADOPT_WITH_NOTES (agreement-only can only withhold, never assert a disputed carrier; the table is external to Juan 2 and attributed). Adversarial review a5fe9c63e4f3dc5b9: AGREE_WITH_CHANGES; its changes (化吉 excluded, disputed stems UNRESOLVED with the school disagreement shown, natal only) are in leftUnresolved. [AUTHORITY_V2 re-record: owner instruction OD-AUTH-HIST-1 (\"COment B\", https://github.com/hptbee/b3_tuvi/pull/506#issuecomment-6800649518) selected the forward-only v2 lane, genesis sha256 a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e. Decision content, statements, scope, delegation and analyses are unchanged from the retired v1 record sha256 f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2 (HISTORICAL_RETIRED). The delegation authority remains OWNER-DELEGATION-2026-11-09; the owner instruction authorises the lane, not new domain content.]"
+  },
+  "profileApproval": null,
+  "reviewedCommit": "b0ea5ea40aa960af77582274640663f75e002fd4",
+  "recordedAt": "2026-11-11T17:00:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

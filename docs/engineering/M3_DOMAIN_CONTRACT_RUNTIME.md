@@ -245,15 +245,21 @@ An Owner record for the same contract always wins: if both exist the contract is
 
 A record is `docs/planning/adoption/P2-SETS.adoption.json` (owner) or `P2-SETS.ai-delegated.json` (delegated). The rules are the same as for M3: the record must be pinned and must be on the trusted base. The public runtime reads authority at `V3_DOMAIN_AUTHORITY_BASE`, so a new record takes effect only after a reviewed change moves that pin to a main commit that carries it.
 
-**Unit side.** A palace-family (wave 5) source unit opts in with `encodeStatus: "READY_PENDING_DECISION"` and `blockers` set to a non-empty list of `P2_REACHABLE_DECISION_KEYS`. The allowed keys are `MDC-D1-D6/1#D1`, `MDC-D3/1#L-10` and the nine P2 keys (`p2Encoding.palacePendingDecisions`). Any other wave-5 unit with blockers fails to compile.
+**Unit side.** A palace-family (wave 5) source unit opts in with `encodeStatus: "READY_PENDING_DECISION"` and `blockers` set to a non-empty list of `P2_REACHABLE_DECISION_KEYS`. The allowed keys are `MDC-D3/1#L-10` and the nine P2 keys (`p2Encoding.palacePendingDecisions`). Any other wave-5 unit with blockers fails to compile.
+
+**D-1 palace gate.** `MDC-D1-D6/1#D1` is not P2-reachable. The D-1 record (`docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json`) is Mệnh-scoped, and its `scope.leftUnresolved` lists "DK.D1 extension to P2 palace units". The code enforces this in three places:
+- A palace unit that lists D-1 fails to compile (`PALACE_DECISION_BLOCKER_INVALID`).
+- `p2PendingOutcome` is a second guard. A unit that lists D-1 keeps its default `UNRESOLVED` evaluation with `PALACE_BRIGHTNESS_NOT_DECIDED`, even when D-1 is active. No palace overlay ever receives the D-1 hook.
+- The D-1 hook decides only brightness leaves that target `menh`. Any other target is `UNRESOLVED`. A Thái Dương leaf gets `DN_GRADE_OPEN`, because DN-COMBINED is Mệnh-scoped too, even with DN-COMBINED active. Any other star gets `PALACE_BRIGHTNESS_NOT_DECIDED`.
+
+Mệnh units are unchanged: every M3 brightness leaf targets `menh`. Deciding palace brightness needs a separate recorded decision with its own key.
 
 **Default path.** Every determinate result of such a unit is `UNRESOLVED`, with `P2_DECISION_PENDING:<keys>`.
 
 **Domain-contract path.** `domainContractBatch.p2Intrinsic` lifts the unit only when every listed key is active:
-- D-1 uses the bound J2 brightness hook.
 - L-10 runs the all-profile Tứ Hóa agreement, natal only, with the D3 guards.
 - A P2 key authorises the unit's explicit member encoding and adds no hook.
-- A listed D-1 or L-10 key with no matching leaf is refused (`P2_DECISION_NOT_USED`).
+- A listed L-10 key with no matching leaf is refused (`P2_DECISION_NOT_USED`).
 - The open-gate chart guards apply.
 
 A lifted positive is `APPLIES_UNDER_CONVENTION`, with `meta.decisions` equal to the listed keys. A negative is restored as it was. `UNRESOLVED` and `CONTESTED` are never changed.
@@ -261,3 +267,18 @@ A lifted positive is `APPLIES_UNDER_CONVENTION`, with `meta.decisions` equal to 
 **Publication.** The executor evaluates palace units under the capability only for records that declare `servedUnder`. A palace cohort declares it with schema `b3.v3-wave-editorial-candidates/2`: `servedUnder: { decisions, adoptionRecordSha256s }`, with one cited `DECISION-RECORD:<adoptionName>` source per contract, each pinned in `adoptionPins.json`.
 
 No palace unit waits on a decision today, so nothing evaluated or released changes (`backend/test/p2DecisionHook.integration.test.mjs`).
+
+## AUTHORITY_V2 lane (mechanism only; not wired, adopts nothing)
+
+Owner decision OD-AUTH-HIST-1 selected option B of [FORWARD_OPTIONS](major-remaining/authority-history/FORWARD_OPTIONS.md) (instruction relayed at https://github.com/hptbee/b3_tuvi/pull/506#issuecomment-6800649518). This section describes the forward-only lane mechanism only:
+
+- Genesis `docs/planning/adoption/v2/AUTHORITY_V2.genesis.json`, LF sha256 pinned as `V2_GENESIS_SHA256` in `domainContracts/authorityV2.js`. It names the owner instruction, keeps edge `4bff42f0` as `INVALID_RETAINED`, declares the in-scope contracts (MDC-D1-D6/1, MDC-D3/1 L-10 only, MDC-P2SETS/1) and marks every prior v1 record digest `HISTORICAL_RETIRED`. Missing, edited or forged genesis closes the lane.
+- Records use separate identities `docs/planning/adoption/v2/<name>.adoption.v2.json` / `.ai-delegated.v2.json`, validated by the unchanged v1 validators, pinned only in `adoptionPins.v2.json` (empty).
+- `scripts/trust/authority-v2-adapter.mjs` `makeTrustedBaseV2` reuses the v1 acceptance checks (origin/main ancestry, base precedes HEAD, full SHAs, no shallow/replaced/Git-less history) and applies immutable-record / append-only-pin history to v2 paths only, starting at the single genesis introduction. v1 paths and `adoptionPins.json` are never consulted, so the v1 edge neither validates nor poisons v2.
+- `resolveDomainContractAuthorityV2` / `loadDomainContractAuthorityV2` mint a capability in mode `OWNER_ADOPTION_V2`, inspected with `inspectAuthorityV2` / `activeDecisionsV2` (the v1 helpers return nothing for it). Unknown operands, a v1 base, retired digests or missing v1 evidence close it. A contract active in both lanes is closed; there is no precedence or fallback.
+
+### Runtime wiring (switched off)
+
+`v3Runtime.js` exports `V3_DOMAIN_AUTHORITY_V2_BASE = null`. Only a later reviewed change may set it, to the full SHA of an accepted origin/main commit carrying the v2 records; no env var, flag, option or request input sets it. While it is null, `loadPublishedDomainAuthority` returns the v1 capability exactly as before and never resolves the v2 lane.
+
+When set, the loader resolves v1 as today, then v2 (`makeTrustedBaseV2` + `loadDomainContractAuthorityV2`, with the genuine v1 capability as ambiguity evidence), and `domainContracts/authorityCombined.js` `combineDomainAuthority` mints ONE capability in mode `OWNER_ADOPTION_V1_V2` in the v1 registry (one-shot `__claimCombinedAuthorityMinter`, claimed only by that module). Existing consumers read it through the unchanged v1 helpers; `decisionLanes(capability)` gives per-decision lane provenance. A raw v2 capability is still refused by every v1 helper, and a combined capability is refused as v1 evidence by the v2 resolver. Any v2 failure (adapter absent, base refused, lane problem, contract active in both lanes) drops the whole v2 contribution and keeps v1 unchanged; a closed v1 yields no capability at all. `servedUnderDecision` accepts `OWNER_ADOPTION` or `OWNER_ADOPTION_V1_V2` only when the result's `authorityMode` equals the capability's mode. The v2 D-1 record's `profileApproval` (w2-iztro-juan2) is validated by the same `delegatedRecordProblems` and carried as the same in-memory profile set (`delegatedD1Profiles`); `backend/test/domainAuthorityV2Wiring.test.mjs`.

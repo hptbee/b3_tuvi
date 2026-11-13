@@ -19,9 +19,18 @@ export const unitTests = [
     'test/luuHaPublishedIdentity.test.mjs',
     'test/luuHaCalculationIdentity.test.mjs',
     'test/luuHaPublicIdentity.test.mjs',
-
+    'test/fiveMajorQuanTaiControls.test.mjs',
+    '../docs/engineering/major-remaining/five-cell-phu-no/verify.test.mjs',
+    '../docs/engineering/release-preparation/phu-the-d2-source-successor/vx-khong-kiep-reachability.test.mjs',
+    // D-1 palace gate: the research successor packet re-runs its generators against the production D-1 hook (deterministic, frozen grid).
+    '../docs/knowledge/research/chinhtinh-d1-palace-gate/validate-d1-ready.test.mjs',
     'test/runTestsScheduling.test.mjs',
+    'test/domainAuthorityHistoryRegression.test.mjs',
+    'test/domainAuthorityV2.test.mjs',
+    'test/domainAuthorityV2Records.test.mjs',
+    'test/domainAuthorityV2Wiring.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
+    'test/p2UnitValidator.test.mjs',
     'test/taiBachRegistration.test.mjs',
     'test/v3SectionScopeNotices.test.mjs',
     'test/quanLocCohortPreparation.test.mjs',
@@ -49,7 +58,9 @@ export const unitTests = [
     'test/interpretationV3NatalDossier.test.mjs',
     'test/interpretationV3NatalRelations.test.mjs',
     'test/v3Publication.test.mjs',
+    'test/v3ServedUnderV2Citation.test.mjs',
     'test/v3PublicRightsWording.test.mjs',
+    'test/v3TrineDisclosure.test.mjs',
     'test/v3RevisionsSuperseded.test.mjs',
     'test/v3PostPublicationRejection.test.mjs',
     'test/v3PostReleaseCorrection.test.mjs',
@@ -323,6 +334,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/thaiDuongMenhCalendar.integration.test.mjs',
     'test/releaseAudit.test.mjs',
     'test/p2CanonicalRegistration.integration.test.mjs',
     'test/b19d19Preparation.integration.test.mjs',

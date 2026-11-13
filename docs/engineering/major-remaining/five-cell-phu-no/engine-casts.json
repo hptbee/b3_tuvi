@@ -1,0 +1,164 @@
+{
+  "kind": "ENGINE_CAST",
+  "independentNatalOracle": false,
+  "witnesses": {
+    "tham_lang:phu_the:host_absent": {
+      "cast": {
+        "day": 15,
+        "month": 3,
+        "year": 1960,
+        "hour": 0,
+        "gender": 1
+      },
+      "branchId": 2,
+      "starIds": [
+        "thien_tuong",
+        "tau_thu",
+        "thieu_duong",
+        "thien_khoi",
+        "duong_phu",
+        "thien_khong"
+      ]
+    },
+    "tham_lang:phu_the:host_present": {
+      "cast": {
+        "day": 15,
+        "month": 3,
+        "year": 1961,
+        "hour": 8,
+        "gender": 1
+      },
+      "branchId": 9,
+      "starIds": [
+        "tham_lang",
+        "luc_si",
+        "long_duc",
+        "van_khuc",
+        "thien_hy",
+        "thien_giai",
+        "tam_thai",
+        "hoa_khoa",
+        "da_la"
+      ]
+    },
+    "tham_lang:phu_the:cohost_tu_vi": {
+      "cast": {
+        "day": 15,
+        "month": 3,
+        "year": 1961,
+        "hour": 18,
+        "gender": 1
+      },
+      "branchId": 4,
+      "starIds": [
+        "tu_vi",
+        "tham_lang",
+        "thai_phu",
+        "phi_liem",
+        "tang_mon",
+        "luu_ha"
+      ]
+    },
+    "tham_lang:phu_the:cohost_liem_trinh": {
+      "cast": {
+        "day": 15,
+        "month": 3,
+        "year": 1962,
+        "hour": 4,
+        "gender": 1
+      },
+      "branchId": 12,
+      "starIds": [
+        "tham_lang",
+        "liem_trinh",
+        "loc_ton",
+        "bac_si",
+        "phuc_duc",
+        "thien_duc",
+        "luu_ha",
+        "kiep_sat"
+      ]
+    },
+    "thien_co:no_boc:host_absent": {
+      "cast": {
+        "day": 15,
+        "month": 3,
+        "year": 1960,
+        "hour": 0,
+        "gender": 1
+      },
+      "branchId": 9,
+      "starIds": [
+        "loc_ton",
+        "bac_si",
+        "dia_giai",
+        "bach_ho",
+        "thien_thuong",
+        "luu_ha"
+      ]
+    },
+    "thien_co:no_boc:host_present": {
+      "cast": {
+        "day": 15,
+        "month": 3,
+        "year": 1961,
+        "hour": 4,
+        "gender": 1
+      },
+      "branchId": 6,
+      "starIds": [
+        "thien_co",
+        "tuong_quan",
+        "quoc_an",
+        "quan_phu_f9",
+        "long_tri",
+        "thien_tho",
+        "thien_phuc",
+        "thien_khoc",
+        "thien_thuong"
+      ]
+    },
+    "thien_co:no_boc:cohost_thai_am": {
+      "cast": {
+        "day": 15,
+        "month": 3,
+        "year": 1962,
+        "hour": 12,
+        "gender": 1
+      },
+      "branchId": 3,
+      "starIds": [
+        "thien_co",
+        "thai_am",
+        "thien_y",
+        "thien_quy",
+        "tam_thai",
+        "van_tinh",
+        "tieu_hao",
+        "thai_tue",
+        "thien_dieu",
+        "thien_thuong"
+      ]
+    },
+    "thien_co:no_boc:cohost_thien_luong": {
+      "cast": {
+        "day": 15,
+        "month": 3,
+        "year": 1970,
+        "hour": 8,
+        "gender": 1
+      },
+      "branchId": 5,
+      "starIds": [
+        "thien_co",
+        "thien_luong",
+        "quoc_an",
+        "benh_phu",
+        "tue_pha",
+        "thien_hu",
+        "thien_thuong",
+        "thien_la"
+      ]
+    }
+  }
+}

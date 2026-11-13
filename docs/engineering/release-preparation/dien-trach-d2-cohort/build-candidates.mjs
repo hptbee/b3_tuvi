@@ -21,8 +21,8 @@ const lines=lf(J2).split('\n');
 const span=n=>({id:'J2-'+n,path:J2,startLine:n,endLine:n,sha256:sha(lines[n-1]),fullFileSha256:sha(lf(J2)),hashMethod:'LF_SPAN_NO_TERMINAL_LF',original:lines[n-1],sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'});
 const file=(id,path,role)=>({id,path,sha256:sha(raw(path)),hashMethod:'FULL_FILE_BYTES',role});
 // Decision records (cited only by id and pin; RECOMMENDED_DECISIONS.md and the MDC-P2SETS/1 contract text are cited in prose only).
-const D3=['DECISION-RECORD:M3-D3','docs/planning/adoption/M3-D3.ai-delegated.json','f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2'];
-const P2S=['DECISION-RECORD:P2-SETS','docs/planning/adoption/P2-SETS.ai-delegated.json','9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb'];
+const D3=['DECISION-RECORD:M3-D3','docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json','8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc'];
+const P2S=['DECISION-RECORD:P2-SETS','docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json','557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67'];
 const REC=[D3,P2S];
 const units=JSON.parse(lf(UNITS)).units;
 // servedUnder: exactly the unit's sorted pending keys; one adoption record per contract, in CONTRACTS order (MDC-D3/1, then MDC-P2SETS/1).

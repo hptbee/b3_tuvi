@@ -21,7 +21,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileS
 const folder='docs/engineering/release-preparation/supporting-luu-pha-context-1/';
 const raw=readV3Inputs();assert.equal(raw.revisionProblem,null);
 // records: the registration-time base derivation (no revision). effective: the committed packet record, i.e. base plus the
-// committed revision chain (Lưu Hà :1/:2 carry the governed post-release correction V3-QA-03/V3-QA-04, REVISIONS-16).
+// committed revision chain (Lưu Hà :1/:2 carry the governed post-release correction V3-QA-03/V3-QA-04, REVISIONS-19).
 const {artifact,evaluation}=deriveV3Release(raw),records=deriveSupportingLuuPhaRecords(read);
 const effectiveOf=r=>JSON.parse(raw.packet).records.find(x=>x.starId===r.starId);
 const controls=JSON.parse(read('docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json')).observations;

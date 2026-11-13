@@ -158,6 +158,8 @@ COPY docs/engineering/release-preparation/tu-tuc-d2-cohort/candidates.authored.j
 COPY docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json /app/docs/knowledge/research/v3-p2-tu-tuc-units-d2/
 COPY docs/planning/adoption/M3-D3.ai-delegated.json /app/docs/planning/adoption/
 COPY docs/planning/adoption/P2-SETS.ai-delegated.json /app/docs/planning/adoption/
+# AUTHORITY_V2 records cited by the D-2 servedUnder declarations (source refs of the registered records; the v2 lane stays off).
+COPY docs/planning/adoption/v2/AUTHORITY_V2.genesis.json docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json /app/docs/planning/adoption/v2/
 COPY docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-mau-batch2-cohort/
 COPY docs/knowledge/research/v3-p2-phu-mau-units-2/phu-mau-units-2.json /app/docs/knowledge/research/v3-p2-phu-mau-units-2/
 COPY docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-the-batch2-cohort/
