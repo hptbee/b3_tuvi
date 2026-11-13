@@ -31,7 +31,10 @@ const UNIT='P2:thien_dong:phu_the:1',TOKEN=tokenOf(UNIT);
 const BASE_UNIT='a9ffd5914545b194080b3db308318beb94292d7c8733a7accf1adc2c8ce93ad9',NEXT_UNIT='66eb3b99b1034395748e6d80d5df8765d09238e4063c3780aaa25c1ef23c0867';
 const BASE_RECORD='145e7882e1c27c756d53176b8ddf2dd64db99f67fadc1871de56b505711b2f82',NEXT_RECORD='a30ebd31769d32e4144344f38a747a5e68fbb467f17c30017f9c7aa3e0a05548';
 const BASE_PACKET='docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-d2.json';
-const basePins=JSON.parse(lf(PALACE_BASE_PINS_PATH)),pins=palaceSuccessorPins();
+// `allPins` is the committed registry; `pins` is its first family (the Phu Thê d2 successor), the family these tests exercise. Later
+// families (the batch-E r2 successors) are checked by the first test and by the append-only and governance tests.
+const basePins=JSON.parse(lf(PALACE_BASE_PINS_PATH)),allPins=palaceSuccessorPins(),pins={...allPins,families:[allPins.families[0]]};
+const BATCH_E_R2={noboce2:['P2:vu_khuc:no_boc:1','P2:thien_dong:no_boc:2','P2:thien_dong:no_boc:3'],dientrache2:['P2:vu_khuc:dien_trach:3'],huynhdee2:['P2:liem_trinh:huynh_de:3']};
 const base=loadPalaceSources(root),successors=loadPalaceSuccessorPackets(root,basePins);
 /** A synthetic successor registration whose packet/unit digests are recomputed after `edit(unit)` (so only the rule under test fails). */
 function variant(edit){
@@ -41,7 +44,7 @@ function variant(edit){
 }
 
 test('the committed registration supersedes exactly the frozen base unit, by digest, under the same id',()=>{
- assert.deepEqual(pins.families.map(f=>Object.keys(f.units)),[[UNIT]]);
+ assert.deepEqual(allPins.families.map(f=>[f.id,Object.keys(f.units)]),[['phuthed2r2',[UNIT]],...Object.entries(BATCH_E_R2)]);
  assert.equal(pins.families[0].units[UNIT],NEXT_UNIT);
  assert.deepEqual(pins.families[0].supersedes[UNIT],{familyId:'phuthed2',packetRef:BASE_PACKET,packetFileSha256:'2a06cc2631e10e6cd5c34332e10a0dedaf61bf0b12347a24b71368b8f50b06bf',unitDigest:BASE_UNIT});
  assert.equal(basePins.families.find(f=>f.id==='phuthed2').units[UNIT],BASE_UNIT,'the frozen base registration is unchanged');
@@ -66,7 +69,7 @@ test('the compiler resolves base and successor bytes to their own registrations 
  assert.deepEqual(compileP2Placement({...base.context,raw:unpinned}).errors.map(e=>e.code),['P2_REGISTRY_MISMATCH']);
  // An unpinned successor packet (digest not in the registration) is refused by the substitution too.
  const packet=clone(successors[0]);packet.units[0]=unpinned;
- assert.throws(()=>applyPalaceUnitSuccessors(base.packets,[packet],basePins),/PALACE_SUCCESSOR_PACKET_MISMATCH/);
+ assert.throws(()=>applyPalaceUnitSuccessors(base.packets,[packet],basePins,pins),/PALACE_SUCCESSOR_PACKET_MISMATCH/);
  const reg=clone(pins);reg.families[0].packet=reviewedDigest(packet);
  assert.throws(()=>applyPalaceUnitSuccessors(base.packets,[packet],basePins,reg),/PALACE_SUCCESSOR_SUPERSEDES_BASE/);
 });
@@ -75,7 +78,7 @@ test('a frozen-file edit is refused: base packet bytes, base digest or an unpinn
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'b3-palace-successor-'));
  try{
   for(const p of Object.keys(pins.files)){fs.mkdirSync(path.dirname(path.join(tmp,p)),{recursive:true});fs.writeFileSync(path.join(tmp,p),lf(p));}
-  assert.equal(loadPalaceSuccessorPackets(tmp,basePins).length,1);
+  assert.equal(loadPalaceSuccessorPackets(tmp,basePins).length,allPins.families.length);
   fs.writeFileSync(path.join(tmp,BASE_PACKET),lf(BASE_PACKET).replace('"READY_PENDING_DECISION"','"READY_PENDING_DECISION" '));
   assert.throws(()=>loadPalaceSuccessorPackets(tmp,basePins),/PALACE_SUCCESSOR_FILE_HASH_MISMATCH/);
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
@@ -110,7 +113,7 @@ test('a duplicate successor is refused (registration, substitution core and rele
  reg.families[0].units={[UNIT]:NEXT_UNIT,'P2:synthetic:x:1':'0'.repeat(64)};
  assert.throws(()=>applySameIdSuccessors(base.packets,[two],basePins,reg,{code:'X',anchorOk:()=>true,blocked:()=>[]}),/X_DUPLICATE_SUCCESSOR/);
  const baseRecords=derivePhuTheD2Records(read);
- assert.throws(()=>applyPalaceSourceSuccessors(read,baseRecords,[...V3_PALACE_SOURCE_SUCCESSORS,...V3_PALACE_SOURCE_SUCCESSORS]),/V3_SOURCE_SUCCESSOR_DUPLICATE/);
+ assert.throws(()=>applyPalaceSourceSuccessors(read,baseRecords,[V3_PALACE_SOURCE_SUCCESSORS[0],V3_PALACE_SOURCE_SUCCESSORS[0]]),/V3_SOURCE_SUCCESSOR_DUPLICATE/);
  assert.throws(()=>applyPalaceSourceSuccessors(read,baseRecords,[{...V3_PALACE_SOURCE_SUCCESSORS[0],unitId:V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].unitId}]),/V3_SOURCE_SUCCESSOR_DUPLICATE/,'the Quan Lộc successor id keeps its own path');
 });
 
@@ -164,7 +167,7 @@ test('append-only: the committed successor registry extends the registry at the 
  const base=parent&&git('merge-base','HEAD',parent)?.trim();
  if(!base){t.skip('no git history or parent branch available (tarball or shallow checkout)');return;}
  const at=git('show',`${base}:backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json`);
- assert.equal(appendOnlyProblem(at===null?null:JSON.parse(at),pins),null,`registry at ${base} must be a prefix of the committed one`);
+ assert.equal(appendOnlyProblem(at===null?null:JSON.parse(at),allPins),null,`registry at ${base} must be a prefix of the committed one`);
 });
 
 test('release: the successor record replaces the frozen base record in place and, once its own digest is approved, is released citing AUTHORITY_V2',()=>{
@@ -178,7 +181,7 @@ test('release: the successor record replaces the frozen base record in place and
  // Base rejected, successor rejected, then the REVISIONS-19 text of the successor approved: no decision ever approves the base.
  assert.deepEqual(ledger.aiVerification.map(d=>[d.decision,d.reviewedDigest]),[['rejected',BASE_RECORD],['rejected',NEXT_RECORD],['approved',r.contentDigest]]);
  assert.ok(!ledger.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===BASE_RECORD));
- assert.equal(palaceSourceSuccessorProblem({value:new Map([[TOKEN,ledger]])},V3_PALACE_SOURCE_SUCCESSORS,new Map([[TOKEN,new Set([NEXT_RECORD,r.contentDigest])]])),null);
+ assert.equal(palaceSourceSuccessorProblem({value:new Map([[TOKEN,ledger]])},[V3_PALACE_SOURCE_SUCCESSORS[0]],new Map([[TOKEN,new Set([NEXT_RECORD,r.contentDigest])]])),null);
  assert.deepEqual(r.definition.lineage.unit.supersedes,{unitDigest:BASE_UNIT},'the record names the superseded original');
  assert.deepEqual(r.editorialDefinition.servedUnder,{decisions:['MDC-P2SETS/1#P2-SISHA'],adoptionRecordSha256s:['557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67']});
  const cited=r.definition.lineage.sourceRefs.find(s=>s.id==='DECISION-RECORD:P2-SETS');
@@ -195,7 +198,7 @@ test('release: the successor record replaces the frozen base record in place and
 
 test('release: a wrong base digest, a changed cohort file or a successor not in the encoding registry is refused',()=>{
  const pin=V3_PALACE_SOURCE_SUCCESSORS[0],baseRecords=derivePhuTheD2Records(read);
- assert.equal(applyPalaceSourceSuccessors(read,baseRecords)[0].contentDigest,NEXT_RECORD);
+ assert.equal(applyPalaceSourceSuccessors(read,baseRecords,[pin])[0].contentDigest,NEXT_RECORD);
  assert.throws(()=>applyPalaceSourceSuccessors(read,baseRecords,[{...pin,baseDigest:'0'.repeat(64)}]),/V3_SOURCE_SUCCESSOR_IDENTITY/);
  assert.throws(()=>applyPalaceSourceSuccessors(read,baseRecords,[{...pin,contentDigest:'0'.repeat(64)}]),/V3_SOURCE_SUCCESSOR_IDENTITY/);
  assert.throws(()=>applyPalaceSourceSuccessors(p=>p===pin.cohort?read(p)+' ':read(p),baseRecords),/V3_SOURCE_SUCCESSOR_COHORT_PIN/);
