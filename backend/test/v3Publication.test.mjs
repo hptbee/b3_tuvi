@@ -91,7 +91,9 @@ test('one canonical policy evaluator rejects missing/rejected/stale/malformed/re
  assert.equal(deriveV3Release(real).artifact.candidates[0].publication,'released');
 });
 test('existing report recorder and revision lifecycle work only in a scratch repository; stale report and unregistered motivation denied',t=>{
- const rec0=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet).records[0];
+ // The pre-revision base packet. Same-ID source successors are skipped for this read only: their ledger gate binds approvals to the
+ // successor's text-revision chain, which does not exist without revisions (the gate is covered by palaceSourceSuccessors.test.mjs).
+ const rec0=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]}).packet).records[0];
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
@@ -168,7 +170,7 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  const realLedger=JSON.parse(read(V3_PATHS.aiLedger));
  const successorHistory=({entry})=>{for(const pin of V3_PALACE_SOURCE_SUCCESSORS){const tok=realLedger.entries.find(e=>e.recordId.endsWith('.'+tokenOf(pin.unitId))).starId,
   history=realLedger.entries.find(e=>e.starId===tok).aiVerification.slice(0,pin.baseDecisions.length);entry(tok).aiVerification.push(...history);for(const d of history)put(d.reportPath,read(d.reportPath));}};
- const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet,{edit:successorHistory});put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]}).packet,{edit:successorHistory});put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
