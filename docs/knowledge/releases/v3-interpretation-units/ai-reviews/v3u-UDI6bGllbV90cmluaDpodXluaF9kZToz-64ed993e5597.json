@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz",
+  "reviewedDigest": "64ed993e5597331b23d5a6b7e9f43eebdf6215245cb0acee22ea34b0b8070167",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T09:44:46Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 天府同加左右昌曲有三人 matches J2:559 verbatim, and the paragraph renders it faithfully as three siblings when Liêm Trinh shares the palace with Thiên Phủ and has Tả Phù, Hữu Bật, Văn Xương or Văn Khúc. The tail 見羊陀火鈴空劫有克且不和 is quoted accurately as 'kiến Dương Đà Hỏa Linh Không Kiếp hữu khắc thả bất hòa' and glossed correctly. Not using the closing plain-language sentence of J2:559 matches CSI-D-025. The cited J2:560 and J2:568-574 contents are described accurately.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi presents the disjunctive reading of 加左右昌曲 ('chỉ cần một trong bốn sao') as what the word means. It is really a reading of the list, a usual one for such lists, and the text does not mark it as a project reading. The encoding is consistent with it.",
+          "locator": "sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the encoded condition: liem_trinh present, same_palace with thien_phu, and an OR of ta_phu, huu_bat, van_xuong and van_khuc, all in huynh_de. The statement that the pair only co-occupies Thìn or Tuất is correct (witness branches 5 and 11). The exclusion arms are described consistently with the encoding: (1) any of the six malefics in the palace excludes; (2) opposite-palace-only malefics give UNRESOLVED; (3) Hữu Bật or Lộc Tồn present gives UNRESOLVED. Lộc Tồn never sits in Thìn or Tuất, which is correctly stated. The tam hợp zone is not encoded, and the text says so. No age, sex, brightness or Tứ Hóa condition is invented.",
+          "locator": "conditionVi; exclusionVi; definition.condition/exclusion"
+        },
+        {
+          "severity": "LOW",
+          "text": "The text says the book does not settle the opposite-palace and Hữu Bật/Lộc Tồn questions. It does not explicitly name the encoded HOST_ONLY (B3-ADJ-v1-016) and REPORT_BOTH (CO-1) alternatives, under which the reading would still apply. The served results (UNRESOLVED, reading withheld) are correct and not misleading.",
+          "locator": "exclusionVi; definition.alternatives"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The neutral count reading (三人) is not amplified. The adverse tail 有克且不和 keeps its strength as 'có hình khắc và không hòa thuận'. The text states that it governs when a malefic is in the palace, and it names the adverse reading again for the opposite-palace and tam hợp interpretations. The favourable modern-gloss sentence is withheld, not used to soften the reading. cautionVi says other readings, adverse ones included, are not cancelled.",
+          "locator": "exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Vietnamese is accurate and keeps the classical terms (hữu tam nhân, đồng gia, kiến, tương sinh, kiến sát, đối cung, tam hợp, tam phương tứ chính). exclusionVi is very long and dense for a public reader, but it is correct. Describing J2:570 as 'Hữu Bật đồng cung Thiên Phủ và Văn Xương, Văn Khúc' narrows the list 同府相紫微昌曲 (which also names Thiên Tướng and Tử Vi) to the part relevant here. The 'và' slightly over-specifies a list whose conjunction is not stated. This does not change the gating, because any Hữu Bật gives UNRESOLVED.",
+          "locator": "exclusionVi (Hữu Bật, Lộc Tồn sentence)"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:569 (左輔有三人，同天同昌曲有四五人) gives a different count (four or five) when Tả Phù is with '天同' plus Xương/Khúc. The public text itself says the character may abbreviate another star's name. Under a reading where it abbreviates Thiên Phủ (parallel to J2:570 同府…昌曲有四五人), a Liêm–Phủ chart with Tả Phù and Văn Xương or Văn Khúc in Huynh Đệ meets an unnetted count conflict, 3 against 4–5. That is the same situation that made Hữu Bật UNRESOLVED. The definition has no arm or alternative for this, so the reading is served on such charts. The public text says only that the arm 'does not arise under the Thiên Đồng reading'. It does not say what the other reading would mean, and the closing sentence that lists the project's own conventions (kiến, the end-of-entry tail, the zone) leaves out this decisive choice of reading. The textual ambiguity is either encoded (UNRESOLVED when Tả Phù is present together with Xương/Khúc, or an alternative recorded) or disclosed with its consequence and attributed as a project reading.",
+          "locator": "exclusionVi (Tả Phù sentence and final convention sentence); definition.exclusion $.items[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The host entry's opening (廉貞入廟…) is disclosed as not evaluated and not dropped, gated on brightness. The open question whether a generic opening co-applies when a main co-host with its own listed variant is present (SCOPE-1, owner-escalated) is not named as such. The co-host Thiên Phủ's own opening count is not mentioned either. The relation notice does say each entry's statement stays separate and is not netted. That partly covers the gap without quoting an unreleased peer.",
+          "locator": "sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Disclosed adequately: the EX-1 attachment ambiguity (entry against pair level), with the correct note that the tail attaches here under both readings; the opposite-palace reading, which stays UNRESOLVED with the adverse alternative named (P2-KIAN); tam hợp not evaluated, with the adverse alternative named; the Hữu Bật/Lộc Tồn conflicts, with no netting of counts; brightness gaps; the suspected modern gloss; the AI-proposed, owner-unapproved status of the zone and tail conventions.",
+          "locator": "exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no certain prediction about the reader's family. cautionVi frames the sibling count as a classical statement, in line with Rule G. No scientific claim is made. The text contains no internal codes, no rights status, and no gating sentence that contradicts itself. References to peer entries describe agreement or difference without quoting their counts, apart from the short terms 'tương sinh' and 'kiến sát' and the statement that Xương/Khúc and Tả Phù agree on the same number.",
+          "locator": "cautionVi; exclusionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Liêm Trinh entry in the Huynh Đệ section, is correct for J2:559. The citations record sourceAuthentication and rights as UNRESOLVED, and the public text claims neither. The serving rules leave the canonical unverified-source disclosure to the server. The clause is short and quoted only in brief.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected on one MEDIUM finding in disputes_and_gaps; every other dimension passes. The served clause (J2:559) is the clause encoded, and the paragraph, condition and main exclusions match the encoding. The six-malefic tail excludes on host presence and attaches under both EX-1 readings. Opposite-palace malefics give UNRESOLVED with the adverse alternative named. Tam hợp is disclosed as not evaluated, with the adverse alternative named. Hữu Bật and Lộc Tồn give UNRESOLVED without netting the counts. Polarity, attribution, the Rule G caution and the unresolved provenance are handled correctly. Blocking issue: the text concedes that the '天同' in the Tả Phù entry (J2:569) may abbreviate another star. Under a Thiên Phủ reading, parallel to J2:570, a Liêm–Phủ chart with Tả Phù and Xương/Khúc would carry a conflicting count of four or five. That is the same conflict that made Hữu Bật UNRESOLVED. It is not encoded, its consequence is not disclosed, and the choice is missing from the list of project conventions. Fix: encode an UNRESOLVED arm or a recorded alternative for Tả Phù with Xương/Khúc, or disclose the consequence and attribute the Thiên Đồng reading as a project reading. Minor: the SCOPE-1 opening-scope question is not named; the HOST_ONLY and REPORT_BOTH alternatives are not named explicitly; the description of J2:570 is slightly narrowed.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json d40032e6e37c6f8d (all sections read; the tail of the duplicated lineage copy inside definition was truncated in display), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (full), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (full), P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (full), derived-juan2.txt b824c61e1bdec55e (lines 550-576), huynh-de-units-e-r2.json da9ef130192073e2 (unit and metadata), relations.json e269428566242f34 (searched for liem_trinh/thien_phu huynh_de entries), conventions.json 87c7cae61c1ce109 (EX-1, CO-1, B3-ADJ-v1-016, SCOPE-1, RU.UNDEFINED_SET), p2-conventions.json 57157f09ce3b0bac (full), contract.authored.json ec54d07a5c660ee1 (full), P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (full), RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a (keyword search only). API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
