@@ -144,11 +144,22 @@ The data-first Owner scheduling policy supersedes earlier immediate P3/P4 agent 
 
 **Use [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) for live released/withheld counts and [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md) for current execution order.** The hash-pinned [interpretation phase contract V3](docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md) remains an acceptance/specification source, not the live release dashboard.
 
-## Current feature branch handoff (2026-11-09, `feature/chinhtinh`)
+## Current merged-main handoff (2026-11-13, `8bb268903`)
+
+Treat [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) as the live release owner, [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md) as the active execution owner, [campaign TRACKER](docs/planning/chinhtinh-campaign/TRACKER.md) as the working handoff and generated [COVERAGE_MATRIX](docs/planning/chinhtinh-campaign/COVERAGE_MATRIX.md) as documentation derived from the artifact (not a release decision).
+
+- **Main V3 artifact:** **127 candidates / 115 RELEASED / 12 WITHHELD**, covering **87/168** distinct major-star×functional-palace cells and **12/14** Mệnh stars. The matrix has **0** SOURCE_READY cells and **81** not released (D1 29, D3 7, H5 2, other domain 34, source-limited 5, no-source 4).
+- **Runtime (derived only):** **106 units / 79 cells**. Nine released units in eight cells cite the inactive `AUTHORITY_V2` lane; `V3_DOMAIN_AUTHORITY_BASE=57eee207`, `V3_DOMAIN_AUTHORITY_V2_BASE=null`. Do not call those nine HTTP-served, change the pin to fabricate coverage or apply the Mệnh-only D-1 brightness contract to P2 palace targets ([#560](https://github.com/hptbee/b3_tuvi/pull/560)).
+- **Integration:** [#438](https://github.com/hptbee/b3_tuvi/pull/438) and [#530](https://github.com/hptbee/b3_tuvi/pull/530) merged; [#506](https://github.com/hptbee/b3_tuvi/pull/506) closed without merge, superseded by #530. [#562](https://github.com/hptbee/b3_tuvi/pull/562) merged successor content, not automatic public activation. The old 63-SOURCE_READY claim was superseded by merged #492.
+- **QA:** The committed generated `docs/planning/chinhtinh-campaign/RELEASE_AUDIT.md` still reports the older 106/11 artifact checkpoint and must be regenerated with the canonical script in a full Git-capable checkout before current-head audit claims. No latest-head hosted CI/full-suite/HTTP/deployment PASS is established here. Preserve immutable provenance, revision, exact-digest review, rights and fail-closed gates; never edit generated audit metrics by hand.
+
+### Archived handoffs below (historical; not current)
+
+## Historical feature branch handoff (2026-11-09, `feature/chinhtinh`)
 
 For the active major-star campaign, read [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md), [campaign tracker](docs/planning/chinhtinh-campaign/TRACKER.md) and generated [COVERAGE_MATRIX](docs/planning/chinhtinh-campaign/COVERAGE_MATRIX.md) before using the historical merged-main snapshot below. Evidence checkpoint `ec154f33`: 104/116 released V3 readings, 77/168 cells; PR #438 Draft. #489/#490 reconciled main and test drift. #493 D1-B and #494 domain packets are **research-only, not adopted**; **open #492 challenges the generated 63 SOURCE_READY classification**. Never treat projected 85–90% goals as permission to invent or release unverified clauses. No latest-head full-suite/deployment PASS is claimed. The concurrent supporting-star campaign uses `feature/phutinh` and PR #464.
 
-## Current merged-main handoff (2026-11-07, `0c562209`, after merged #430–#433)
+## Historical merged-main handoff (2026-11-07, `0c562209`, after merged #430–#433)
 
 Use [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) for real artifact/runtime counts and [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md) for current execution order. This supersedes the preceding dated handoff; preserve hash-pinned research and review bytes.
 
