@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6NQ",
+  "reviewedDigest": "6f68423eadf21a1c97c5d344910ab03967fe78f4494c4c1d1ce09d8f16b4bec3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:34:18Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:716 貪狼同欠力 correctly (khiếm lực, kẻ dưới kém sức, không giúp được việc). The co-host Tham Lang tail J2:721 加羊陀火鈴空劫雖有難育 is paraphrased accurately (dù có kẻ dưới cũng khó nuôi giữ được), and its position after the Tử Vi sub-clause is stated correctly. The Vũ Khúc entry indeed has no malefic tail. All J2 citation span hashes and unit/arm line hashes match refs.",
+          "locator": "paragraphs; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi paraphrases the content of the grade-keyed opening 武曲旺宮不少，一呼百諾 while disclosing it as not evaluated; acceptable as disclosure, could be briefer.",
+          "locator": "sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition matches source and encoding: Vũ Khúc with Tham Lang in Nô Bộc, Sửu/Mùi only (engineObservedBranchIds 2, 8). No invented brightness, sex, stem or Tứ Hóa condition. The public EX-1 statement (tail read as entry-level, with the pair-level reading tying it only to the Tử Vi clause) matches definition.alternatives[0] (PAIR_LEVEL: tail does not reach this clause).",
+          "locator": "conditionVi; exclusionVi; definition.alternatives[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity of 欠力 kept at source strength, not softened; the stronger adverse co-host tail governs when malefics are in the palace and is stated in full; caution does not weaken the reading.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; khiếm lực kept and glossed; 雖有難育 rendered faithfully.",
+          "locator": "all fields"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "EX-1 attachment dispute disclosed with both readings. Opposite palace UNRESOLVED with adverse consequence stated; tam hợp disclosed as not evaluated with adverse alternative stated; grade-keyed Vũ Khúc opening disclosed as not evaluated; supporting-star arms withheld with 耗/忌 disclosed. The Tham Lang peer entry's lack of a Vũ Khúc clause, and its opening and grade-keyed arm, are disclosed as not evaluated and not dropped, without quoting them, so the co-host scope question stays open. Conventions labelled AI-proposed and not owner-approved.",
+          "locator": "exclusionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi flags only the grade-keyed arm of the Tham Lang entry as unfavourable; the Tham Lang opening (J2:721) is also adverse in polarity. It is disclosed as not evaluated, so nothing is hidden, but its polarity is not stated.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about real people; scope limited to subordinates; reading attributed as classical.",
+          "locator": "conditionVi; cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Nô Bộc section, Vũ Khúc entry is correct. sourceAuthentication and rights remain UNRESOLVED and are not claimed; no internal codes or rights status in public text.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully renders J2:716 貪狼同欠力 (Vũ Khúc with Tham Lang in Nô Bộc, Sửu/Mùi) as an unfavourable, attributed classical reading at source strength. The co-host Tham Lang tail J2:721 加羊陀火鈴空劫雖有難育 is the governing exclusion when a malefic is in the palace. Its entry-level vs pair-level attachment is disclosed, and that disclosure matches the encoded PAIR_LEVEL alternative. Opposite palace gives UNRESOLVED; tam hợp, grade-keyed arms and supporting-star arms are disclosed; the Tham Lang peer is not quoted. There are no certain predictions, no internal codes and no rights claims. Only LOW/INFO findings.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json d269edf628a8f7f6 (read in full), derived-juan2.txt b824c61e1bdec55e (J2:716-736 span hashes checked), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f, P2_DECISION_CONTRACT_SETS.md d417c5a13670de28, INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2, conventions.json 87c7cae61c1ce108, p2-conventions.json 57157f09ce3b0bac, P6 contract ec54d07a5c660ee1, P2-SETS adoption 557dbe290c9ce055, no-boc-units-e.json 4614927be4649338, relations.json e269428566242f34, RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (all manifest-verified). An initial glob in this session printed partial output from one other unit's review directory (v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox); that output was not used in this review. The same session reviewed three other units separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

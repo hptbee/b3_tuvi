@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw",
+  "reviewedDigest": "8c9ac9915848ed0a9fa8f9ad41c04a71824a79548e4cb20e7d39a0a2628734b5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:32:47Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:717 天梁同助主 correctly (trợ chủ, kẻ dưới giúp đỡ chủ). The end tails 加羊陀火鈴有背主之奴，若見空劫怨主會走 are quoted and translated accurately (kẻ dưới phản chủ; oán chủ, hay bỏ đi). The grade-keyed opening 天同得力旺相 is correctly described. All J2 citation span hashes and the unit/arm line hashes match refs.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text and encoded definition disagree on the EX-1 dispute. exclusionVi states that the end tails stand immediately after the Thiên Lương sub-clause, so under both readings (entry-level and pair-level) they attach to this reading. That is correct for J2:717, where 加羊陀火鈴有背主之奴，若見空劫怨主會走 directly follows 天梁同助主. But definition.alternatives[0] (EX-1 PAIR_LEVEL, path $.items[0]) is labelled 'the tail ... does not reach this clause' and its tree drops the host-presence malefic arm entirely. If that alternative is evaluated, the favourable reading would be served with Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không or Địa Kiếp in Nô Bộc, hiding the source's adverse tail (Rule E), and EX-1 would be reported as decisive, contradicting the public disclosure. The PAIR_LEVEL alternative for this clause should keep the host-malefic exclusion (or EX-1 should be marked non-decisive here).",
+          "locator": "definition.alternatives[0]; exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Primary condition matches the source and the text: Thiên Đồng and Thiên Lương together in Nô Bộc (Dần/Thân only; engineObservedBranchIds 3, 9). No brightness, sex, stem or Tứ Hóa condition is invented.",
+          "locator": "conditionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 助主 kept without amplification; adverse tails shown at full strength as the governing exclusion; caution states that other readings, including unfavourable ones, are not erased.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; terms trợ chủ, bối chủ chi nô, oán chủ hội tẩu, vượng tướng are kept with glosses.",
+          "locator": "all fields"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Opposite-palace malefics give UNRESOLVED with the adverse consequence stated; tam hợp is disclosed as not evaluated with the adverse alternative stated (P2-KIAN). The grade-keyed opening is disclosed as not evaluated, not dropped. Supporting-star arms (J2:727-731) are disclosed, including that 耗/忌 are not evaluated. The agreeing Thiên Lương peer (J2:724) is mentioned without quoting it. Conventions are labelled AI-proposed and not owner-approved. The public EX-1 statement itself is correct; the defect is in the encoded alternative (see conditional_applicability).",
+          "locator": "exclusionVi; relationNoticeVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No guarantee or certain prediction about real people; the reading is attributed and limited to subordinates, not generalised to the whole chart.",
+          "locator": "conditionVi; cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Nô Bộc section, Thiên Đồng entry is correct. sourceAuthentication and rights remain UNRESOLVED and are not claimed; no internal codes or rights status in public text.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The public reading of J2:717 天梁同助主 (Thiên Đồng with Thiên Lương in Nô Bộc, favourable) is faithful, correctly conditioned to the Dần/Thân pair, and carries the adverse end tails at full strength, with KIAN opposite-palace, tam hợp, grade-keyed and supporting-star disclosures. However, the encoded EX-1 PAIR_LEVEL alternative states the tail does not reach this clause and drops the host-malefic exclusion, while the public text (correctly, since the tail directly follows 天梁同助主) says the tails attach under both readings. The definition therefore contradicts the public text and, if the alternative is evaluated, would serve the favourable reading with malefics present. One MEDIUM finding.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json aa4e71e7b36bdd8a (read in full), derived-juan2.txt b824c61e1bdec55e (J2:706-736 read, span hashes checked), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f and P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read), conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, RU.UNDEFINED_SET, SCOPE-1 read), p2-conventions.json 57157f09ce3b0bac, P6 contract ec54d07a5c660ee1, P2-SETS adoption 557dbe290c9ce055 (read), no-boc-units-e.json 4614927be4649338 (unit list read), relations.json e269428566242f34 (searched), RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (hash-checked). An initial glob in this session printed partial output from one other unit's review directory (v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox); that output was not used in this review. The same session reviewed three other units separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

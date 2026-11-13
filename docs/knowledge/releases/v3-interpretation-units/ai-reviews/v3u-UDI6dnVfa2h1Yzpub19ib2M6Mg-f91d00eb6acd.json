@@ -1,0 +1,84 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mg",
+  "reviewedDigest": "f91d00eb6acd058a8bb0f07beffada55d650ffd6452d27c8508f3972c18bcde6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:33:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2:716 破軍同招怨，會走，末年有招 faithfully: subordinates bear resentment and tend to leave, and only late in life can one recruit people. The Phá Quân entry tail J2:726 加羊陀火鈴空劫難招 (khó chiêu mộ được người), its 武曲同違背 clause (adverse) and the Vũ Khúc opening 武曲旺宮不少，一呼百諾 are described correctly. 'Mục Vũ Khúc không có câu riêng về sát tinh' is verified.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the condition (vu_khuc + same_palace pha_quan; Tỵ/Hợi is standard structure). Exclusion text matches the tree: six malefics in palace exclude via the co-host Phá Quân end tail read entry-level (pair-level alternative disclosed); opposite-palace malefics UNRESOLVED; tam hợp not evaluated; Xương/Khúc/Phù/Bật/Lộc Tồn UNRESOLVED.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity is right: the adverse 招怨 and 會走 and the late favourable 末年有招 are both kept, at their own strength."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The relation notice describes the grade-keyed Phá Quân opening (J2:726 破軍入廟得力，陷宮招怨背主) only as having an adverse arm at a weak palace. It omits that the same opening has a favourable arm (入廟得力). Both arms are not evaluated, so nothing is served wrongly, but naming both would be more balanced (Rule E).",
+          "locator": "relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The closing convention sentence names the end-tail reading and the zone choice as unapproved AI conventions, but not the CO-1 withholding when a supporting star is present. The withholding and its reason are disclosed.",
+          "locator": "exclusionVi (last sentence)"
+        },
+        {
+          "severity": "INFO",
+          "text": "EX-1 attachment (whole Phá Quân entry vs the Liêm Trinh sub-clause) is shown neutrally; opposite and tam hợp gaps disclosed per P2-KIAN; the Phá Quân reciprocal clause is kept separate and same-direction, not netted, not quoted; this pair is not one of the five RC-B pairs, and no contradiction is claimed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư quyển 2 (iztro), Vũ Khúc entry of Nô Bộc, is correct. No internal codes, rights status or authentication claim in public text."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit (P2:vu_khuc:no_boc:2, J2:716 破軍同招怨，會走，末年有招) keeps both adverse arms (resentment, servants leaving) and the late favourable arm (recruiting late in life), so the mixed polarity is correct. Public text matches the encoded tree: the co-host Phá Quân end tail 難招 excludes on in-palace malefics (entry-level EX-1, pair-level alternative disclosed); opposite-palace malefics withhold; tam hợp disclosed as not evaluated; supporting-star presence withholds. The Vũ Khúc grade-keyed opening is disclosed as not evaluated, and the Phá Quân same-direction clause is kept separate without quoting or netting. LOW findings only: the Phá Quân opening is described by its adverse arm alone, and CO-1 is not named among the AI conventions.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 79d8b3b2a0dcde51; INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2; RELEASE_GOVERNANCE_V2.md 37506bc65978ea04; RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f; P2_DECISION_CONTRACT_SETS.md d417c5a13670de28; derived-juan2.txt b824c61e1bdec55e; no-boc-units-e.json 4614927be4649338; relations.json e269428566242f34; conventions.json 87c7cae61c1ce108; p2-conventions.json 57157f09ce3b0bac; contract.authored.json ec54d07a5c660ee1; P2-SETS.ai-delegated.v2.json 557dbe290c9ce055. Read: bundle.json in full; J2 source lines cited; policy, decisions, contract, conventions, relations, packet and adoption record. The same session reviewed three other units separately. API request ids are not visible in this session. An initial wildcard listing printed MANIFEST hash prefixes of other units' review directories; those were not opened or used in this review.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "f3d3bdd03aacfbcbc2a40653c8709dd3086e764493c14648225653bc8d0da42b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:33:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2:770 七殺同心不欲 literally (tâm bất dục, lòng không muốn), and sourceExplanationVi marks the property-specific gloss as the paraphrase's reading, not the book's. Tail 見火鈴星同極美，田產茂盛 / 同空劫有進有退, Đà La J2:785 退祖辛勤度日 and the grade-keyed Kình Dương J2:784 are rendered correctly. 'Trong phần Điền Trạch không có mục Thất Sát riêng' is verified against J2:765-788.",
+          "locator": "paragraphs; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the encoded condition (vu_khuc + same_palace that_sat; Mão/Dậu is standard structure). Exclusion text matches the tree: Hỏa/Linh/Không/Kiếp in palace exclude (EX-1 entry level); Đà La in palace excludes (CO-1 own entry, adverse); Kình Dương in palace UNRESOLVED (R-GRADE); opposite-palace malefics UNRESOLVED; Xương/Khúc/Phù/Lộc Tồn UNRESOLVED. No Hữu Bật entry exists in this section, so its absence is correct.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "心不欲 names no object, so the unfavourable label rests on the property-section context. The text discloses that the gloss is an interpretation, but cautionVi then calls it 'lời luận bất lợi của sách cổ, được nêu đúng mức của sách'. Unfavourable is the natural reading here, so this is not an unresolved polarity; a softer attribution of the polarity would be more precise.",
+          "locator": "cautionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "When Hỏa Tinh or Linh Tinh is in the palace the text says the favourable end tail (極美) governs. It does not mention that the Linh Tinh entry J2:787 鈴星退祖 gives an adverse property reading of its own in the same section. The unit is withheld either way, so no reading of this unit is misrepresented, but a one-line note that the malefics' own entries are separate readings (as other cohorts give) would make the gap explicit.",
+          "locator": "exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "EX-1 attachment (whole entry vs Tham Lang pair only) is shown neutrally; opposite and tam hợp gaps disclosed per P2-KIAN, with the wider readings named (favourable and mixed included); grade-keyed opening arms disclosed as not evaluated; AI conventions named as unapproved."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư quyển 2 (iztro), Vũ Khúc entry of Điền Trạch, is correct. No internal codes, rights status or authentication claim in public text."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit (P2:vu_khuc:dien_trach:1, J2:770 七殺同心不欲) gives the literal reading 'tâm bất dục' and clearly marks its property-specific gloss as an interpretation. Public text matches the encoded tree: the end tail's Hỏa/Linh (very favourable) and Không/Kiếp (gains and losses) arms exclude under entry-level EX-1, with the pair-level alternative disclosed; Đà La's adverse own entry excludes; Kình Dương's grade-keyed entry withholds; opposite-palace malefics withhold; tam hợp disclosed as not evaluated; supporting stars withhold. The brightness-keyed opening is disclosed, and the absence of a Thất Sát entry in this section is verified. LOW findings only: the cautionVi states the unfavourable polarity more firmly than the ambiguous wording strictly supports, and the Linh Tinh entry's own adverse reading is not mentioned where the favourable tail is said to govern.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 3059b96f9cc74338; INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2; RELEASE_GOVERNANCE_V2.md 37506bc65978ea04; RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f; P2_DECISION_CONTRACT_SETS.md d417c5a13670de28; derived-juan2.txt b824c61e1bdec55e; dien-trach-units-e.json 13604c7afe8ef140; relations.json e269428566242f34; conventions.json 87c7cae61c1ce108; p2-conventions.json 57157f09ce3b0bac; contract.authored.json ec54d07a5c660ee1; P2-SETS.ai-delegated.v2.json 557dbe290c9ce055. Read: bundle.json in full; J2 source lines cited; policy, decisions, contract, conventions, relations, packet and adoption record. The same session reviewed three other units separately. API request ids are not visible in this session. An initial wildcard listing printed MANIFEST hash prefixes of other units' review directories; those were not opened or used in this review.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

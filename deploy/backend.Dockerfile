@@ -156,6 +156,14 @@ COPY docs/engineering/release-preparation/tat-ach-d2-cohort/candidates.authored.
 COPY docs/knowledge/research/v3-p2-tat-ach-units-d2/tat-ach-units.json /app/docs/knowledge/research/v3-p2-tat-ach-units-d2/
 COPY docs/engineering/release-preparation/tu-tuc-d2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-d2-cohort/
 COPY docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json /app/docs/knowledge/research/v3-p2-tu-tuc-units-d2/
+COPY docs/engineering/release-preparation/tu-tuc-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-e-cohort/
+COPY docs/knowledge/research/v3-p2-batch-e-units/tu-tuc-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
+COPY docs/engineering/release-preparation/no-boc-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-e-cohort/
+COPY docs/knowledge/research/v3-p2-batch-e-units/no-boc-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
+COPY docs/engineering/release-preparation/dien-trach-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/dien-trach-e-cohort/
+COPY docs/knowledge/research/v3-p2-batch-e-units/dien-trach-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
+COPY docs/engineering/release-preparation/huynh-de-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/huynh-de-e-cohort/
+COPY docs/knowledge/research/v3-p2-batch-e-units/huynh-de-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
 COPY docs/planning/adoption/M3-D3.ai-delegated.json /app/docs/planning/adoption/
 COPY docs/planning/adoption/P2-SETS.ai-delegated.json /app/docs/planning/adoption/
 COPY docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-mau-batch2-cohort/

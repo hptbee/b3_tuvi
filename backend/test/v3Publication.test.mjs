@@ -42,8 +42,10 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  const RIGHTS_HELD='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ';
  // The six OD-PP-1 commissioned post-publication rejections withhold their approved digests with AI_REJECTED.
  const PP1_REJECTED=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19'].map(tokenOf);
+// The five batch-E digests rejected by independent AI review (2026-11-13) are withheld with AI_REJECTED.
+ const BATCH_E_REJECTED=['P2:vu_khuc:no_boc:1','P2:thien_dong:no_boc:2','P2:thien_dong:no_boc:3','P2:vu_khuc:dien_trach:3','P2:liem_trinh:huynh_de:3'].map(tokenOf);
 const DECISIONS2_TOKENS=DECISIONS2_UNIT_IDS.map(tokenOf); // decisions-2 palace units: WITHHELD (rejected, no decision, or regression gate)
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:PP1_REJECTED.includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)||DECISIONS2_TOKENS.includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:[...PP1_REJECTED,...BATCH_E_REJECTED].includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)||DECISIONS2_TOKENS.includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  // The Quan Lộc Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh reviews of its current digests.
  // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
@@ -144,6 +146,7 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  put('backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json',read('backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json'));
  for(const pin of V3_PALACE_SOURCE_SUCCESSORS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
  for(const c of ["dien-trach","huynh-de","phu-the","phuc-duc","tai-bach","tat-ach","tu-tuc"]){const p=`docs/engineering/release-preparation/${c}-d2-cohort/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
+ for(const c of ["tu-tuc","no-boc","dien-trach","huynh-de"]){const p=`docs/engineering/release-preparation/${c}-e-cohort/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
 const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json';put(hd1Cohort,read(hd1Cohort));
  for(const ref of JSON.parse(read(hd1Cohort)).sources)put(ref.path,read(ref.path));
  {const f='docs/engineering/release-preparation/huynh-de-batch2-cohort/candidates.authored.json';put(f,read(f));for(const ref of JSON.parse(read(f)).sources)put(ref.path,read(ref.path));}
