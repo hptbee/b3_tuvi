@@ -27,7 +27,7 @@ Machine-readable checkpoint: [`wave1-checkpoint.json`](wave1-checkpoint.json).
 | 地劫入限 verse (冊1 f.0122) | 官符星遇有**官府** | 有官符 | |
 | 吊客 placement (冊1 f.0079) | 吊客對照安**官府** in the rule text and in the verse; section heading also 官府; 目錄 (f.0003) 官符 | 官府 (same) | W1 is internally inconsistent in the table of contents |
 | 歲君 (冊1 f.0127) | 財破**身亡**…可免死亡 | 財破人亡…惡多死亡 | polarity-relevant variant |
-| 兄弟 斗君 (冊2 f.0004) | year-scoped reading | | W1 adds a clause after 有刑 that the Qing lineage lacks; edition variant |
+| 兄弟 斗君 (冊2 f.0004) | year-scoped reading | | wording variant after 有刑: W1 若不見刑…, Qing (Wikisource oldid 1963110) 者不見刑…; both carry the clause |
 
 W1 冊1 f.0084 (the element-list page) carries both 「官府主官符」 and a separate entry 「官符火」. The two names are listed separately there, but this does not settle ring identity: W1's own 目錄 and body alternate 官符 / 官府 for the four-flying-stars section, and 官符 is also a common noun. Identity stays UNRESOLVED.
 
