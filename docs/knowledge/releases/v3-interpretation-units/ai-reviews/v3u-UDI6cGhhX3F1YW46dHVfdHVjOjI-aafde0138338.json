@@ -1,0 +1,118 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI",
+  "reviewedDigest": "aafde013833828f5fc64f44220b9dfb8ea927587bafba16e259a068ceccbec60",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:56:08Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi (opposite-palace and tam hop alternative sentences)",
+          "text": "Twice the text says that under the wider-zone readings 'lời bất lợi của các câu cuối mục nói trên (ít con; chỉ được một đôi; không có con) sẽ áp dụng'. The tails described above for this pair are the Phá Quân tail J2:622 無製見空劫火陀少子 (ít con) and the Liêm Trinh tail J2:612 再加羊陀火鈴空劫全無 (không có con). 'Chỉ được một đôi' (只一雙) is the Tử Vi tail of J2:605, which does not govern the Phá Quân + Liêm Trinh pair and is never mentioned in this unit's text. The public text therefore attributes to 'the tails above' a reading that none of them gives for this pair. Remove 'chỉ được một đôi' from both parentheticals."
+        },
+        {
+          "severity": "INFO",
+          "text": "Cited J2 lines 601, 604, 605, 612 and 622 were checked against refs/derived-juan2.txt and match the citation originals. 廉貞同一人 is rendered correctly ('đồng cung Liêm Trinh thì nhất nhân, tức có một người con'); the tail 見羊陀相生有製，無製見空劫火陀少子 directly follows the clause, as stated; the J2:612 clause and tail are paraphrased faithfully; the J2:601 and J2:604 notices are faithful, keeping the 必然 / 恐 contrast."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Phá Quân and Liêm Trinh same palace in Tử Tức, Mão/Dậu, engine branches 4 and 10) matches the encoded condition. The exclusion text matches the three encoded arms (host-palace six exclude; opposite-palace six UNRESOLVED, shown as 'không được đưa ra'; CO-1 supporting-star and own-entry malefic arms UNRESOLVED) and the encoded alternatives: PAIR_LEVEL leaves the exclusion unchanged (stated: the tail follows this clause under both readings), HOST_ONLY and REPORT_BOTH are each described."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "The text asserts that no brightness table the project stores grades Phá Quân miếu at Mão or Dậu, so the grade-keyed opening cannot change this reading. This agrees with the lineage notes and with common tables, but the tables are not in this bundle, so the claim could not be checked here."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "The host opening 破軍入廟三人，剛強之子 is disclosed only as 'với con số khác'; its character reading 剛強之子 is omitted rather than disclosed as not reached."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "The relation notice calls the Liêm Trinh entry's pair reading 'cùng chiều' with this one. That reading is 主孤 (adverse), while this unit's valence is NEUTRAL. The adverse 主孤 is stated in exclusionVi, so nothing is hidden, but 'cùng chiều' slightly understates the difference in tone."
+        },
+        {
+          "severity": "INFO",
+          "text": "The adverse readings 少子, 主孤 and 全無 are rendered at full strength (ít con; chủ cô; không có con), attributed to their entries."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi",
+          "text": "Accurate and correctly toned, with Sino-Vietnamese terms kept. 'Chủ cô' is not glossed for a lay reader (cô độc / hiếm con), and the exclusion paragraph is very long and dense."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi convention list item (6)",
+          "text": "The closing list says the alternative of every convention was given above, but for item (6) (the entry opening read as the solo-star reading, not governing the pair clause) no alternative (for example both opening and pair clause applying) is stated anywhere in this unit. It is not decisive here, since the Liêm Trinh opening has the same count and the Phá Quân opening is grade-keyed, but the sentence claiming all alternatives were given is not accurate for (6)."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi convention list item (1)",
+          "text": "No alternative reading of the abbreviation 火陀 is stated, although item (1) says one was given."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi (Liêm Trinh clause)",
+          "text": "exclusionVi quotes the co-host Liêm Trinh pair clause with its verdict (若貪狼破軍七殺同主孤) while the relation notice deliberately does not quote it. Quoting it is needed to explain why the 再加… tail binds this pair, and the bundle does not show whether a Liêm Trinh unit for this clause exists or is released; confirm this does not quote an unreleased peer unit."
+        },
+        {
+          "severity": "INFO",
+          "text": "Opposite palace and tam hợp are disclosed with both alternatives; the list versus compound reading of 貪狼破軍七殺 is disclosed; CO-1 / REPORT_BOTH, grade-keyed arms not evaluated, and the J2:601 and J2:604 notices with UNRESOLVED conditions are present."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction: the count is called the book's traditional way of speaking, cautionVi says it is not a certain prediction about real children, and the notices are framed as classical statements. No scientific or medical claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, juan 2, Phá Quân entry of Tử Tức is correct. No internal codes, rights status or authentication claim appear in public text; sourceAuthentication and rights stay UNRESOLVED. Paraphrase with short quotations only."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The unit encodes the J2:622 pair clause 廉貞同一人 for Phá Quân with Liêm Trinh in Tử Tức. The condition, the three exclusion arms, the three encoded alternatives, the list/compound dispute over J2:612, the opposite-palace and tam hợp disclosures, the J2:601 / J2:604 notices and the attribution meet policy, and the adverse readings 少子, 主孤 and 全無 are kept at full strength. One MEDIUM defect blocks approval: exclusionVi twice lists 'chỉ được một đôi' among the end-of-entry readings 'nói trên' that would apply under the wider-zone readings, but that is the Tử Vi tail of J2:605, which does not govern this pair and is not described in this unit. This attributes a reading the cited tails do not give. Lower-severity notes: convention (6) and the 火陀 reading have no stated alternative despite the closing claim; 剛強之子 is omitted; 'cùng chiều' understates the 主孤 contrast; quoting the Liêm Trinh pair clause should be confirmed not to expose an unreleased peer; the brightness claim for Mão/Dậu could not be verified from the bundle.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 5c993ef36a9ae6b9 (publicContent, definition, lineage, servedUnder, servingRules, reportTemplate read), derived-juan2 b824c61e1bdec55e (lines 601, 604, 605, 612, 622 read), P2_DECISION_CONTRACT_SETS d417c5a13670de28 (grep), tu-tuc-units-f e59688e5ebac79b8 (header, notAuthored, grep), relations e269428566242f34 (grep). The policy, RECOMMENDED_DECISIONS, p1/p2 conventions and p6 contract refs (cf165d06b829a9a2, 6a4e68c6e1ff804f, 87c7cae61c1ce108, 57157f09ce3b0bac, ec54d07a5c660ee1) were applied from the byte-identical copies, same sha256, read in the other unit's directory; one no-output load of that unit's bundle.json also occurred. The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

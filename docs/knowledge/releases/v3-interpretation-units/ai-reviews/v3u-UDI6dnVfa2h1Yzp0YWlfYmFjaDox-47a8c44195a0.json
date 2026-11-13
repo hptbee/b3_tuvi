@@ -1,0 +1,106 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDox",
+  "reviewedDigest": "47a8c44195a0f072ff6f5c6b3ed4c21460e456b85e58773eeaeaae342989130b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:56:13Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cited lines J2:638-661 match refs/derived-juan2.txt byte for byte as quoted in citations. The clause 七殺同白手生財成家 (J2:639) is rendered as 'tay trắng làm ra tiền của, dựng nên gia nghiệp', which is faithful; the tail 加羊陀火鈴不聚極怕空亡 is quoted in Sino-Vietnamese and paraphrased correctly. Claims that the Tài Bạch section has no Thất Sát entry and no Địa Kiếp entry are verified against J2:628-662. Only the short clause and the tail are quoted; nothing is copied at length.",
+          "locator": "paragraphs; exclusionVi; J2:638-661"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the encoded condition (star_present vu_khuc + same_palace vu_khuc/that_sat in tai_bach). The seat note (Mão or Dậu) is correct and matches engineObservedBranchIds [4,10]. The exclusion text matches each encoded arm: EX-1 host arm (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không), the opposite-palace UNRESOLVED arm (those five plus Địa Kiếp), and the CO-1 own-entry arm (seven supporting stars plus four malefics). The text also discloses all three encoded alternatives: PAIR_LEVEL, HOST_ONLY and REPORT_BOTH.",
+          "locator": "definition.condition; definition.exclusion; definition.alternatives"
+        },
+        {
+          "severity": "LOW",
+          "text": "The opposite-palace arm includes Địa Kiếp, so the reading is withheld when Địa Kiếp is only in the opposite palace. The same text says Địa Kiếp in Tài Bạch itself does not change the reading, because the tail does not name it. No source line supports Địa Kiếp as a trigger here. The public rationale ('riêng Địa Kiếp không có trong câu ấy, nên khi chỉ ở đối cung sao ấy chỉ làm lời luận không được đưa ra') reads as a non sequitur: a star that has no effect in the palace withholds the reading from the weaker opposite position. The effect is fail-closed: the reading is withheld, with no polarity claim, and it is disclosed as a project caution, so this is not blocking. Consider dropping dia_kiep from the opposite arm or explaining it as a general adverse-star caution.",
+          "locator": "exclusionVi (đối cung); definition.exclusion $.items[1].items[0].items[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The PAIR_LEVEL alternative sentence says that under that reading 'Địa Không không làm lời luận thay đổi'. The encoded PAIR_LEVEL alternative still keeps the opposite-palace UNRESOLVED arm, which includes Địa Không. The statement is correct for presence in the palace itself only, and the opposite-palace paragraph covers the rest, so this is a minor imprecision.",
+          "locator": "exclusionVi (Theo cách hiểu khác, câu ấy chỉ gắn với vế đứng ngay trước)"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable pair reading is kept at source strength, with no amplification: self-made wealth from empty hands, not inherited abundance. The adverse tail 'bất tụ, cực phạ Không Vong' is stated in full. Under the opposite-palace and tam phương alternatives it is said to apply, and it is never dropped. The cautionVi keeps adverse readings in force.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi is redundant: 'các vế khác của mục Vũ Khúc là lời luận riêng, mỗi câu là lời luận riêng của mục ấy'. The meaning is clear. A stylistic tightening is suggested.",
+          "locator": "relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Sino-Vietnamese readings are correct: 'Thất Sát đồng bạch thủ sinh tài thành gia' and 'gia Dương Đà Hỏa Linh bất tụ, cực phạ Không Vong'. The glosses of bạch thủ, sinh tài and thành gia are accurate. Classical terms are kept."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every project convention is labelled as an AI-proposed convention not approved by the owner, and each has its alternative: (1) 空亡 = Địa Không (P2-KONG), with KONG-B Tuần/Triệt disclosed and stated as not evaluated; (2) EX-1 entry-level versus pair-level attachment; (3) host and opposite palace only, with the opposite-inclusive and host-only readings disclosed and tam hợp disclosed as not evaluated, including the adverse reading that would apply (P2-KIAN); (4) CO-1 withholding versus REPORT_BOTH; (5) SCOPE-1, the solo opening as solo-scoped, with the co-applying alternative disclosed. The ungraded 化吉 / 無吉 limbs and the grade-keyed own-entry arms are disclosed as not evaluated. relations.json has no cell dispute for the Vũ Khúc + Thất Sát pair: CSI-D-036 concerns Vũ Tham and CSI-D-037 concerns Phủ Vũ.",
+          "locator": "exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Theo khuyến nghị về chữ “Không Vong”' refers to an unnamed recommendation. It is later labelled as an AI-proposed project convention, which is adequate. Saying 'theo quy ước của dự án' directly would be clearer.",
+          "locator": "exclusionVi (Theo khuyến nghị)"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction: cautionVi says it is not a guarantee or a certain prediction about real money or assets. There are no scientific claims, no internal codes or rights status, and no quote of an unreleased peer clause. The Tham Lang clause is only named, and the solo opening is paraphrased with only the limb words 'hóa cát' and 'vô cát' cited."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, juan 2, the Vũ Khúc entry in Tài Bạch, is correct. sourceAuthentication and rights remain UNRESOLVED in every citation, and the public text claims neither. The served-under decision MDC-P2SETS/1#P2-KONG is an AI_DELEGATED record that becomes effective only after owner merge, and the public text does not claim owner approval."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of P2:vu_khuc:tai_bach:1 (七殺同白手生財成家, J2:639). The favourable reading is faithful and keeps source strength. The condition and seats are correct, and the exclusion text matches every encoded arm and all three encoded alternatives. The adverse tail 加羊陀火鈴不聚極怕空亡 is stated and never dropped, with the P2-KONG reading of 空亡 disclosed together with its Tuần/Triệt alternative. The opposite palace, tam hợp, CO-1 and SCOPE-1 are each disclosed with an alternative and labelled as AI-proposed project conventions. No certain prediction, no internal codes and no unreleased peer quote. Minor LOW findings: Địa Kiếp in the opposite-palace arm has no source basis and its rationale reads as a non sequitur (fail-closed, disclosed), the PAIR_LEVEL sentence is imprecise about Địa Không, and the relation notice is redundant. No MEDIUM or HIGH finding, so the unit is approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 86eb8e08f41c065f (read in full); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (full); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (full); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (full); derived-juan2.txt b824c61e1bdec55e (lines 630-665); tai-bach-units-f.json 2492c3e0f603c279 (header, notAuthored); relations.json e269428566242f34 (grep for the cell); conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, SCOPE-1); p2-conventions.json 57157f09ce3b0bac (full); contract.authored.json ec54d07a5c660ee1 (full); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (full); RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a (not read). The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

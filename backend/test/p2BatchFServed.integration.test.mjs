@@ -5,7 +5,8 @@
 //  - READY_PENDING_DECISION units (servedUnder the v2 P2-SETS record) serve exactly on their intrinsic APPLIES witnesses under the combined
 //    capability, and never with no capability or with the v2 lane off.
 //  - The two presence-only READY units (Tham Lang / Phu The) serve exactly on their APPLIES witnesses whatever the capability.
-// This proves nothing about the committed artifact: there every batch-F digest is WITHHELD (AI_NO_DECISION) until its own review.
+// This proves nothing about the committed artifact: there the six approved batch-F digests are RELEASED on recorded AI reviews (all
+// decision-gated, so unserved while the v2 lane is off) and the four rejected ones are withheld (AI_REJECTED).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -73,12 +74,13 @@ test('batch F: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 3);
 });
 
-test('batch F: the committed artifact withholds every batch-F digest (AI_NO_DECISION); no released record changes', () => {
+test('batch F: the committed artifact releases exactly the six approved batch-F digests; the four rejected ones are withheld (AI_REJECTED)', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
+    const REJECTED = ['P2:tham_lang:phu_the:1', 'P2:tham_lang:phu_the:2', 'P2:pha_quan:tu_tuc:1', 'P2:pha_quan:tu_tuc:2'];
     for (const id of BATCH_F_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
-        assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_NO_DECISION'], id);
-        assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
+        if (REJECTED.includes(id)) { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); }
+        else { assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); }
     }
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
 });

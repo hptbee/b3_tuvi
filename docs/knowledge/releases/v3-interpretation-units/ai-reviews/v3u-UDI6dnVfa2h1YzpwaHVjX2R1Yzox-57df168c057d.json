@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox",
+  "reviewedDigest": "57df168c057d9a22f8f09f0f19c7b40526a8f1cc66d13e82c7fc13828c54ea21",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:54:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The reading paraphrases the pair clause 破軍同東走西行，不寧靜 of J2:794 (refs derived-juan2.txt line 794, LF hash ed8593eb9230653f matches the citation). The Hán-Việt rendering “đông tẩu tây hành, bất ninh tĩnh” and the gloss “bôn ba đông tây, không được yên ổn” are faithful. The tail and own-entry lines J2:795, 805 and 806-814 cited in the exclusion were checked against refs; every cited LF line hash matches. Only short clause-level quotations are used.",
+          "locator": "paragraphs[0]; exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Vũ Khúc in Phúc Đức, same palace as Phá Quân) matches the encoded condition and the source; the Tỵ/Hợi remark is a structural fact of the pair, not an added gate. The source states no age, sex, brightness or Tứ Hóa condition, and the text says so. Exclusion text matches the encoded tree: items[0] six malefics in the palace exclude (EX-1 entry-level tails); items[1] opposite-only presence is withheld as UNRESOLVED; items[2] Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Khôi, Việt and the Kình/Đà/Hỏa/Linh own entries are UNRESOLVED (CO-1). Each of the three encoded alternatives (PAIR_LEVEL, HOST_ONLY, REPORT_BOTH) is described in public text with its effect.",
+          "locator": "conditionVi; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Under the encoded PAIR_LEVEL alternative the opposite-palace arm (all six malefics, including Địa Không and Địa Kiếp) is kept, so opposite-only Không/Kiếp still withholds. The sentence “còn Địa Không, Địa Kiếp không làm lời luận thay đổi” is correct only for in-palace presence; that scope is set by the opening sentence of exclusionVi (“được xét khi chúng ở ngay cung Phúc Đức, trừ khi có nói khác”), so it is not wrong, but a reader may miss the scoping.",
+          "locator": "exclusionVi, PAIR_LEVEL alternative sentence"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (不寧靜) is kept at source strength with no softening. The favourable host tail (見火鈴星安逸), the mixed 操心得力 tail and the adverse Phá Quân tail are each reported with their own polarity, and the unfavourable tam hợp alternatives are explicitly stated rather than dropped. The co-host Phá Quân pair clause is described as the same adverse direction, not netted.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Hỏa Tinh and Linh Tinh own entries (J2:813-814) are summarised as “lời luận bất lợi”; each also carries a favourable 加吉星 arm (晚年遂誌 / 平和). The summary is parenthetical and does not affect gating, but it is slightly one-sided.",
+          "locator": "exclusionVi, own-entry sentence"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Hán-Việt readings (đông tẩu tây hành, bất ninh tĩnh, kiến Hỏa Linh tinh an dật, gia Dương Đà thao tâm đắc lực) and the glosses are accurate and natural. 操心得力 rendered “nhọc lòng nhưng được việc” is an acceptable reading of the compound.",
+          "locator": "paragraphs; exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Opposite palace and tam hợp are both disclosed with their alternatives (KIAN presence scope: never dropped, disclosed). Tail attachment (EX-1 vs pair level), CO-1 vs report-both, and SCOPE-1 for the grade-keyed opening 武曲勞心費力，入廟安然享福 are each labelled as AI-proposed project conventions not approved by the owner, with their alternatives. The grade-keyed arms (opening 入廟, Văn Xương, Kình Dương, Đà La) are disclosed as not evaluated. No relations or cell disputes are registered for this cell (bundle relations [] / cellDisputes []).",
+          "locator": "exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The closing list says the alternative for each of points (1)-(5) is “đã nêu ở trên”, but the alternative for point (5) (SCOPE-1) appears in sourceExplanationVi, which may be rendered after exclusionVi. Consider “đã nêu trong phần này hoặc phần giải thích nguồn”.",
+          "locator": "exclusionVi, final sentence"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about the reader; the caution states the reading is a classical statement, not a certain forecast, and does not cancel other readings. No scientific or diagnostic claim.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, Juan 2, Vũ Khúc entry in Phúc Đức is correct. No authentication or rights-clearance claim; no internal codes or rights status in public prose. The unreleased peer pair clause of the Phá Quân entry is characterised by direction only, not quoted; the unreleased opening is paraphrased only as needed to disclose SCOPE-1. Source authentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public text faithfully renders J2:794 破軍同東走西行，不寧靜 with unfavourable polarity intact, keeps the source condition (Vũ Khúc with Phá Quân in Phúc Đức) without additions, and matches the encoded condition, exclusion tree and all three encoded alternatives (EX-1 PAIR_LEVEL, B3-ADJ-v1-016 HOST_ONLY, CO-1 REPORT_BOTH). Opposite-palace and tam hợp scope, tail attachment, CO-1, SCOPE-1 and the not-evaluated grade-keyed arms are disclosed as AI-proposed project conventions with alternatives. Cited lines verified against refs. Only LOW findings: PAIR_LEVEL sentence scoping of Địa Không/Địa Kiếp, a one-sided parenthetical on Hỏa/Linh own entries, and a cross-reference to point (5) whose alternative sits in the source explanation.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json b7d0b392053af295 (read in full), refs policy cf165d06b829a9a2 (read), RECOMMENDED_DECISIONS 6a4e68c6e1ff804f (read), P2_DECISION_CONTRACT_SETS d417c5a13670de28 (read), derived-juan2 b824c61e1bdec55e (lines 788-816 read, line hashes checked), phuc-duc-units-f da8f5259dfb213b0 (unit, witnesses, notAuthored read), conventions 87c7cae61c1ce108 (EX-1, CO-1, SCOPE-1, B3-ADJ-v1-016, RU.UNDEFINED_SET read), relations e269428566242f34 (searched), p2-conventions 57157f09ce3b0bac, P6 contract ec54d07a5c660ee1, P2-SETS record 557dbe290c9ce055 (read); RELEASE_GOVERNANCE_V2 b506a33b50ee5a6a (hash-checked only). The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
