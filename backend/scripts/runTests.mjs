@@ -48,6 +48,7 @@ export const unitTests = [
     'test/v3Publication.test.mjs',
     'test/v3ServedUnderV2Citation.test.mjs',
     'test/v3PublicRightsWording.test.mjs',
+    'test/v3TrineDisclosure.test.mjs',
     'test/v3RevisionsSuperseded.test.mjs',
     'test/v3PostPublicationRejection.test.mjs',
     'test/v3PrePublicationCorrection.test.mjs',
