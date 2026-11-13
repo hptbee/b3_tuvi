@@ -5,10 +5,10 @@
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
     "packetSha256": "705cd0fcea4851c7cb8d15e0565f5a9207283dd51065700e362d2ce2173e088e",
-    "aiLedgerSha256": "a21d9ab8f0de7f6823ccb3638f7afbc687fc8d6b9ba4624b0c8512544a5b083b",
+    "aiLedgerSha256": "76e037e09441e1c1e9c740bd641ad1b7c599b0ae55c2a2690cc79dae687f0501",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "cb791d988ca622eedf3cc55a492561ec599193eb4ac2bc6366583ebee2060956"
+    "reportsSha256": "a3b4fee52707ad7d706af75d35b702b5830f55ffb64e5ef24d634f31740bfd3d"
   },
   "candidates": [
     {
@@ -3367,7 +3367,30 @@
     },
     {
       "candidateId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "ee5d642997638d67be7f4b2fc8168c979a51f670d5a119f63c75178d4b7668a5",
+      "publicContent": {
+        "starId": "vu_khuc",
+        "palace": "dien_trach",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Vũ Khúc ở cung Điền Trạch: đồng cung Tham Lang thì “vãn trí”, tức muộn mới tạo dựng được điền sản."
+        ],
+        "conditionVi": "Vũ Khúc và Tham Lang phải cùng ở cung Điền Trạch (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về nhà cửa, ruộng vườn, điền sản theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Điền Trạch, trừ khi có nói khác. Câu cuối mục: cuối mục Vũ Khúc, sách ghi “kiến Hỏa Linh tinh đồng cực mỹ, điền sản mậu thịnh, đồng Không Kiếp hữu tiến hữu thoái”: gặp Hỏa Tinh hoặc Linh Tinh thì rất tốt, ruộng vườn tốt tươi; gặp Địa Không hoặc Địa Kiếp thì điền sản có lúc tiến có lúc thoái. Khi một trong bốn sao này ở ngay cung Điền Trạch, lời luận ấy của câu cuối mục chi phối và lời luận trên không áp dụng. Sách không nói rõ câu cuối mục áp dụng cho cả mục Vũ Khúc hay chỉ cho vế Tham Lang đứng ngay trước; vì câu ấy đứng ngay sau vế Tham Lang, theo cả hai cách hiểu nó đều gắn với lời luận này. Đà La: mục Đà La trong cùng phần Điền Trạch luận là rời bỏ tổ nghiệp, vất vả qua ngày. Sách không nói câu của mục Đà La hay câu trên của mục Vũ Khúc chi phối. Theo quy ước của dự án, khi Đà La ở cung Điền Trạch, lời bất lợi của mục Đà La được coi là chi phối và lời luận trên không được đưa ra. Có cách hiểu khác cho rằng cả hai lời luận cùng được nêu ra, mỗi lời theo mục của nó; theo cách hiểu ấy, lời luận trên vẫn được đưa ra cùng lời bất lợi của mục Đà La, và điều này cũng áp dụng cho Kình Dương và các sao phụ nêu dưới đây. Kình Dương: mục Kình Dương trong cùng phần có lời luận tùy độ sáng: ở đất miếu thì trước phá sau thành, ở đất hãm mà gặp Địa Không, Địa Kiếp thì rời bỏ tổ nghiệp; độ sáng chưa có bảng được chấp nhận, nên khi Kình Dương ở cung Điền Trạch, lời luận không được đưa ra. Mục Tham Lang, sao đồng cung, cũng có câu riêng khi gặp Hỏa Tinh, Linh Tinh (giữ được tổ nghiệp, có tự gây dựng, nhưng e nhà cửa gặp hỏa hoạn); trường hợp này đã nằm trong điều kiện loại trừ trên. Vế Phá Quân, Đại Hao: cũng trong mục Vũ Khúc, sách ghi “Phá Quân Đại Hao đồng phá đãng gia sản, hữu dã bất nại cửu”: phá tán gia sản, có cũng không bền. Câu có thể đọc là cần cả Phá Quân lẫn Đại Hao, hoặc đọc như một danh sách, tức chỉ cần một trong hai sao. Phá Quân không thể đồng cung với cặp Vũ Khúc, Tham Lang, nhưng theo cách đọc danh sách thì Đại Hao ở cung Điền Trạch cùng Vũ Khúc đã đủ cho lời bất lợi ấy; vì vậy khi Đại Hao ở cung Điền Trạch, lời luận không được đưa ra. Theo cách an sao của ứng dụng, Đại Hao không gặp cặp sao này ở cung Điền Trạch, nên trường hợp ấy không xảy ra trên lá số, nhưng lời bất lợi vẫn được nêu ra ở đây. Sao chỉ ở cung đối diện (đối cung): sách không nói rõ các sao gặp phải có gồm sao ở đối cung hay không, nên khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Điền Trạch, các sao ấy không bị bỏ qua: lời luận không được đưa ra. Theo cách hiểu tính cả đối cung, các lời luận tương ứng nói trên sẽ áp dụng; riêng với Kình Dương và Đà La, lời luận riêng của hai sao này chỉ nói về khi chúng ở ngay cung Điền Trạch, nên khi chúng chỉ ở đối cung, lời luận vẫn không được đưa ra, chỉ để thận trọng. Sao chỉ ở hai cung tam hợp: khi các sao này chỉ ở hai cung tam hợp với cung Điền Trạch, ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, các lời luận tương ứng nói trên (rất tốt với Hỏa Tinh, Linh Tinh; có tiến có thoái với Địa Không, Địa Kiếp) sẽ áp dụng; các lời luận ấy được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Tả Phù, Lộc Tồn: khi một trong các sao này ở cung Điền Trạch, mục của sao ấy trong cùng phần có lời luận riêng về điền sản (có câu tùy độ sáng, có câu nói “hội chư cát” hay “gia cát tinh” mà chưa xác định rõ sao nào), nên lời luận không được đưa ra. Cách đọc chữ “kiến”, cách đọc câu cuối mục, việc coi lời luận của mục Đà La (và của Kình Dương, các sao phụ nêu trên) là chi phối thay vì nêu cả hai, và việc chỉ xét các sao ở ngay cung Điền Trạch và ở đối cung, không xét hai cung tam hợp, là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận.",
+        "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về tài sản thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Tham Lang đồng vãn trí” là một vế của mục Vũ Khúc; “vãn” là muộn, “trí” là mua sắm, tạo dựng. Câu mở đầu mục Vũ Khúc có hai vế gắn với độ sáng của sao: vế cát lợi chỉ dành cho Vũ Khúc đứng một mình ở đất vượng, nên không đặt ra khi Vũ Khúc đồng cung Tham Lang; vế khi ở đất hãm thì lui trước rồi mới thành gắn với độ sáng, mà độ sáng chưa có bảng được chấp nhận cho cung này, nên vế ấy không được xét ở đây, nhưng được nêu ra để người đọc biết. Các vế khác của mục Vũ Khúc trong phần Điền Trạch là lời luận riêng, không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Vũ Khúc. Mục Tham Lang trong cung Điền Trạch cũng có câu riêng về cặp sao này, cùng chiều; các vế tùy độ sáng của mục Tham Lang (trong đó có vế bất lợi khi ở cung hãm) không được xét ở đây, nhưng được nêu ra để người đọc biết; mỗi câu là lời luận riêng của mục ấy và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Vũ Khúc trong phần cung Điền Trạch.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox",
@@ -3425,7 +3448,30 @@
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "5a6cfa2140ba38bd68ec91b9801be6a0d34db26af647f63f44f5456be3ac9a39",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "huynh_de",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Toàn Thư luận Liêm Trinh ở cung Huynh Đệ: đồng cung Thiên Phủ mà có thêm Tả Phù, Hữu Bật, Văn Xương hoặc Văn Khúc thì “hữu tam nhân”, tức có ba anh chị em."
+        ],
+        "conditionVi": "Liêm Trinh và Thiên Phủ phải cùng ở cung Huynh Đệ (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Trong cung Huynh Đệ phải có ít nhất một trong bốn sao Tả Phù, Hữu Bật, Văn Xương, Văn Khúc; khi không có sao nào trong bốn sao ấy, câu này không áp dụng. Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Huynh Đệ, trừ khi có nói khác. Câu cuối mục: cuối mục Liêm Trinh, sách ghi “kiến Dương Đà Hỏa Linh Không Kiếp hữu khắc thả bất hòa”: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì anh chị em có hình khắc và không hòa thuận; khi một trong sáu sao này ở ngay cung Huynh Đệ, lời bất lợi ấy chi phối và lời luận trên không áp dụng. Sách không nói rõ câu cuối mục này áp dụng cho cả mục Liêm Trinh hay chỉ cho vế Thiên Phủ đứng ngay trước; vì câu ấy đứng ngay sau vế Thiên Phủ, theo cả hai cách hiểu nó đều gắn với lời luận này. Mục Thiên Phủ, sao đồng cung, cũng có câu riêng khi gặp các sát tinh này; trường hợp này đã nằm trong điều kiện loại trừ trên. Sao chỉ ở cung đối diện (đối cung): sách không nói rõ các sao gặp phải có gồm sao ở đối cung hay không, nên khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Huynh Đệ, các sao ấy không bị bỏ qua: lời luận không được đưa ra. Theo cách hiểu tính cả đối cung, lời bất lợi “hữu khắc thả bất hòa” (có hình khắc và không hòa thuận) của câu cuối mục sẽ áp dụng; theo cách hiểu chỉ xét các sao ở ngay cung Huynh Đệ, lời luận trên vẫn có thể được đưa ra. Sao chỉ ở hai cung tam hợp: khi các sao này chỉ ở hai cung tam hợp với cung Huynh Đệ, ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, lời bất lợi “hữu khắc thả bất hòa” (có hình khắc và không hòa thuận) của câu cuối mục sẽ áp dụng; lời bất lợi ấy được nêu ra ở đây, không bị bỏ qua. Hữu Bật, Lộc Tồn: mục Hữu Bật trong cùng phần có câu riêng về số anh chị em khi Hữu Bật đồng cung các sao được kể là Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc, khác với câu trên, còn mục Lộc Tồn nói “tương sinh” và “kiến sát” mà không xác định rõ sao nào; sách không nói câu nào chi phối, nên theo quy ước của dự án, khi Hữu Bật ở cung Huynh Đệ, lời luận không được đưa ra, và các con số không được gộp hay cộng trừ với nhau; có cách hiểu khác nêu cả hai câu cùng nhau, mỗi câu theo mục của nó, và theo cách hiểu ấy lời luận trên vẫn được đưa ra cùng câu của mục Hữu Bật. Lộc Tồn không bao giờ ở Thìn hoặc Tuất, nên trường hợp Lộc Tồn không xảy ra với cặp sao này; nếu có, lời luận cũng không được đưa ra. Mục Văn Xương, Văn Khúc và mục Tả Phù trong cùng phần cũng có câu riêng về số anh chị em, cùng con số với câu trên; mục Tả Phù còn có một vế cho con số khác, nhiều hơn, khi Tả Phù đồng cung một sao được chép là “Thiên Đồng” cùng Văn Xương, Văn Khúc. Ở đây chữ ấy được đọc là Thiên Đồng; đó là cách đọc của dự án, và theo cách đọc ấy vế này không đặt ra khi Liêm Trinh và Thiên Phủ thủ cung. Chữ ấy cũng có thể là chép tắt tên một sao khác: nếu đó là Thiên Phủ, thì khi Tả Phù cùng Văn Xương hoặc Văn Khúc ở cung Huynh Đệ có Liêm Trinh và Thiên Phủ, vế ấy cho con số khác với câu trên và hai câu mâu thuẫn nhau; ứng dụng không xét trường hợp ấy. Theo cách an sao của ứng dụng, Tả Phù không gặp Văn Xương hay Văn Khúc ở cung Huynh Đệ khi Liêm Trinh và Thiên Phủ thủ cung, nên trường hợp ấy không xảy ra trên lá số; các vế bất lợi của chúng khi gặp sát tinh nằm trong trường hợp sáu sát tinh nêu trên. Ngoài ra, trong cùng phần Huynh Đệ, các sát tinh còn có mục riêng với lời luận tùy độ sáng; đó là lời luận riêng của từng sao ấy, không gộp hay cộng trừ với lời luận này. Cách đọc chữ “kiến”, cách đọc câu cuối mục, cách hiểu chữ “gia” là chỉ cần một trong bốn sao, cách đọc chữ “Thiên Đồng” trong mục Tả Phù, việc không đưa ra lời luận khi có Hữu Bật thay vì nêu cả hai câu, và việc chỉ xét các sao ở ngay cung Huynh Đệ và ở đối cung, không xét hai cung tam hợp, là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận.",
+        "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về gia đình thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Phủ đồng gia Tả Hữu Xương Khúc hữu tam nhân” là một vế của mục Liêm Trinh trong cung Huynh Đệ; “gia” là có thêm; ở đây câu được hiểu là chỉ cần một trong bốn sao Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, đó là cách đọc của dự án vì sách không nói rõ; “hữu tam nhân” là có ba người. Câu mở đầu mục Liêm Trinh nói về số anh chị em khi Liêm Trinh nhập miếu; câu ấy gắn với độ sáng của sao, mà độ sáng chưa có bảng được chấp nhận cho cung này, nên không được xét ở đây, nhưng được nêu ra để người đọc biết. Dòng chép mục Liêm Trinh còn có một câu văn kiểu hiện đại ở cuối, có thể là lời chú của người chép, nên không được dùng. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Liêm Trinh. Sách không nói rõ khi Liêm Trinh đồng cung Thiên Phủ thì câu mở đầu của mục Liêm Trinh có còn áp dụng cùng câu riêng của cặp sao hay không; câu mở đầu ấy gắn với độ sáng nên không được xét ở đây. Câu mở đầu của mục Thiên Phủ cũng là lời luận riêng của mục ấy. Mục Thiên Phủ trong cung Huynh Đệ cũng có câu riêng về cặp sao này, cùng con số; mỗi câu là lời luận riêng của mục ấy và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Liêm Trinh trong phần cung Huynh Đệ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     }
   ]
 }
