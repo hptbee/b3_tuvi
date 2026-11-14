@@ -4,12 +4,12 @@
   "libraryId": "supporting-stars-v1",
   "contentVersion": "supporting-stars-v1",
   "derivedFrom": {
-    "packetSha256": "3409c4029f40443c28d93962c458b15660332cf20e1254bff7ab8cc75ef9d9cb",
-    "aiLedgerSha256": "09d11ae43c4c2a918548900317af4d3741952c2bc00512c17a55d0c140b087be",
+    "packetSha256": "7835891d6b98e4b317eda7f5c6c5d3539623b6d388cfef942e08bc9dbe212ddd",
+    "aiLedgerSha256": "6bf33feabe55cfa4f740d3d80e50ef275eea9a16dd265ece9deab0dee54149ea",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "6cdf0ddc724ca8d3c060e0abb70d3f11522821ef1b311cc18c3a51b40eb24b8b",
-    "revisionsSha256": "6ca05b1ea4d88a82b3d5380c25b2ecddd9d973279a6748bfd527ec948578fa5c"
+    "reportsSha256": "0bdfb0f19b0ee27961eae375c226952ca2a1f288530801c485fdb82c5c0c552f",
+    "revisionsSha256": "155b78b3c9743bb7fe96b7d114fe7e802ed748d9d634659c2cc632a32d89f4af"
   },
   "stars": [
     {
@@ -3559,23 +3559,428 @@
     },
     {
       "starId": "thien_tai",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "60812176966f56b1101b5a804fc31129dd12ebd3bc8df0024367c99bea06ac67",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên xếp Thiên Tài vào hành Thổ và mô tả tác động thay đổi theo sao gặp cùng trạng thái sáng, tối của chúng. Vì nguồn nêu cả chiều thuận và nghịch, không gộp thành một nhận định tốt hoặc xấu chung."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo mục này, khi gặp các sao bị mô tả là mờ và xấu, Thiên Tài làm nhẹ mặt bất lợi của chúng.",
+              "Nếu tọa cùng Nhật hoặc Nguyệt đang mờ, nguồn cho rằng Thiên Tài giúp ánh sáng của sao ấy rõ hơn.",
+              "Nguồn nêu riêng trường hợp Thiên Tài, Nhật và Nguyệt đều ở một cung Sửu hoặc Mùi: hai sao Nhật, Nguyệt được tăng thêm vẻ sáng đẹp."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Đối với các sao được mô tả sáng và tốt, nguồn lại luận Thiên Tài làm suy giảm mặt thuận lợi của chúng.",
+              "Khi ở cùng cung với Nhật hoặc Nguyệt đang sáng, Thiên Tài được luận là che khuất ánh sáng của sao đó."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Tân Biên phân biệt năm trường hợp: gặp sao mờ và xấu; gặp sao sáng và tốt; đồng cung với Nhật hoặc Nguyệt đang sáng; đồng cung với Nhật hoặc Nguyệt đang mờ; và Tài, Nhật, Nguyệt cùng ở một cung Sửu hoặc Mùi.",
+              "Cách xác định sáng, mờ theo từng nguồn chưa được phân xử ở đây. Câu riêng về bộ ba tại Sửu hoặc Mùi được giữ bên cạnh các câu còn lại; nguồn không nêu thứ tự ưu tiên giữa chúng."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống theo mục Thiên Tài của Tân Biên, không phải kết luận về lá số cá nhân. Phần này không mở rộng sang những sao, phối hợp hay vận hạn ngoài các trường hợp đã dẫn và không đánh giá tổng cát hung."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "mitigate_bad",
+              "labelVi": "Giảm tác động bất lợi của sao xấu",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "reduce_good",
+              "labelVi": "Giảm tác động thuận lợi của sao tốt",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "bright_sun_or_moon",
+              "labelVi": "Che khuất ánh sáng của Nhật hoặc Nguyệt đang sáng khi đồng cung",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "dim_sun_or_moon",
+              "labelVi": "Làm rõ ánh sáng của Nhật hoặc Nguyệt mờ khi đồng cung",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "triple_suu_mui",
+              "labelVi": "Tài, Nhật, Nguyệt cùng cung Sửu hoặc Mùi: tăng vẻ tốt đẹp",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "giai_than",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên ghi Giải Thần thuộc hành Mộc trong một mục chung với Thiên Giải và Địa Giải. Cùng mục ấy có một câu riêng về Giải Thần tại Điền Trạch hoặc Tài Bạch."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Lời chung của mục Thiên Giải, Địa Giải và Giải Thần mô tả đức độ, khoan hòa, nhân hậu, từ thiện, cứu giúp khi khốn khó và nguy nan.",
+              "Lời chung ấy còn luận giải trừ bệnh tật, tai họa và gia tăng phúc thọ. Chưa rõ từng lời chung có thể áp dụng riêng cho mỗi sao đến đâu; đây là quan niệm truyền thống, không phải chẩn đoán hoặc bảo đảm kết quả cá nhân."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu riêng của Tân Biên nói rằng Giải Thần tọa thủ Điền Trạch hoặc Tài Bạch thì không thể giàu có lớn, của cải hay bị hao hụt. Đây là lời luận có điều kiện của sách, không phải khẳng định tài sản của người đang xem."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu riêng nêu Giải Thần tọa thủ một trong hai cung Điền Trạch hoặc Tài Bạch. Phần này giữ đúng điều kiện tọa thủ và hai cung được gọi tên, không mở rộng sang chiếu, giáp hay các cung khác."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Các lời cát ở trên thuộc mục chung về ba sao, chưa được phân định thành lời riêng cho từng sao. Câu hung gọi đích danh Giải Thần chỉ được dẫn trong phạm vi Điền Trạch hoặc Tài Bạch; không gộp thành đánh giá tổng cát hung. Giải Thần ở đây không được đồng nhất với mọi sao mang tên Giải theo tháng hoặc vận hạn."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Mộc"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "wealth_limit_and_diminution",
+              "labelVi": "Không đạt mức giàu lớn, tài sản thường suy giảm khi tọa thủ Điền Trạch hoặc Tài Bạch",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thai_tue",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "016389f89bf31e29fad92b16b1589801cb836aa177cb6219de15740609a38588",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo mục 3.58 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Thái Tuế chủ người biết xét đoán, hay lý luận; sách cũng ghi nét khinh người, lạnh lùng, không thích giao thiệp, ít cảm tình. Ngoài ra sách nêu các lời luận thuận hoặc nghịch tùy theo sao gặp."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, Thái Tuế gặp nhiều sao sáng sủa tốt đẹp thì nói năng đanh thép, hùng hồn, chủ phú quý và uy quyền. Gặp Xương, Khúc, Khôi, Việt thì kết hợp thành bộ Văn tinh, có lợi cho việc làm ăn, học hành, thi cử và cầu công danh."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, Thái Tuế chủ tính khinh người, lạnh lùng, không thích giao thiệp, ít cảm tình. Gặp Đà, Kỵ thì ngăn trở mọi công việc, gây rắc rối, tổn hại đến công danh, quyền thế, tài lộc; sách còn ghi chủ thị phi, kiện cáo, tranh chấp, giam cầm, bệnh tật, tang thương. Gặp Sát tinh thì chiết giảm phúc thọ, tổn hại đến công danh, quyền thế, tài lộc, gây ra nhiều sự chẳng lành; sách ghi chủ thị phi, kiện cáo, tù tội, bệnh tật, tai nạn, tang thương. Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mỗi lời luận chỉ áp dụng đúng trong điều kiện sách nêu: gặp nhiều sao sáng sủa tốt đẹp; gặp Xương, Khúc, Khôi, Việt; gặp Đà, Kỵ; hoặc gặp Sát tinh. Sách không kể tên các sao thuộc nhóm “sao sáng sủa tốt đẹp” hay “Sát tinh”, cũng không nói rõ phải gặp đủ hay chỉ cần gặp một trong các sao được liệt kê. Riêng câu cung Mệnh có Tuế, Cái tọa thủ đồng cung thì ăn nói kiêu kỳ chỉ nói về trường hợp ở cung Mệnh, không phải nghĩa chung của Thái Tuế."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nội dung này nói về sao Thái Tuế trong lá số gốc, không dùng để luận Thái Tuế của năm đang xem.",
+              "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+              "Nội dung tóm lược theo mục 3.58, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "adverse_character",
+              "labelVi": "Mặt tính cách bất lợi trong nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "reasoning_description",
+              "labelVi": "Xét đoán, lý luận theo nguồn",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "favourable_under_good_stars",
+              "labelVi": "Lời nói và phú quý trong điều kiện sao tốt",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "adverse_under_source_dependencies",
+              "labelVi": "Tổn hại và giảm phúc thọ trong điều kiện nguồn nêu",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "quan_phu_f9",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "26162296f8d6b790145c0ce3c8d8a38260388b5a6353f4687f1baf3ffd2da062",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Mục này được xếp cho Quan Phù vòng Thái Tuế (xem phần Khác biệt nguồn). Theo mục 3.60 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Quan Phù chủ người biết xét đoán, lý luận, hay giúp đỡ; đồng thời chủ thị phi, kiện cáo và những việc có liên quan đến pháp luật."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, Quan Phù biết xét đoán, lý luận và hay giúp đỡ. Gặp sao tốt đẹp thì làm cho tốt đẹp thêm. Gặp Xương, Khúc, Tuế thì có lợi cho những việc liên quan đến pháp luật."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, Quan Phù chủ thị phi, kiện cáo. Gặp sao xấu xa thì làm cho xấu xa thêm. Gặp Liêm, Tang, Hổ thì tổn hại đến công danh, quyền thế, gây họa một cách khủng khiếp; sách ghi chủ bệnh tật, tai nạn, tang thương, thị phi, kiện cáo, tù tội. Gặp Tuế, Đà, Kỵ thì tổn hại đến công danh, quyền thế, gây rắc rối, ngăn trở mọi việc; sách ghi chủ thị phi, kiện cáo, giam cầm. Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mỗi lời luận gắn với đúng nhóm sao sách nêu (sao tốt đẹp; sao xấu xa; Xương, Khúc, Tuế; Liêm, Tang, Hổ; Tuế, Đà, Kỵ) và không chuyển sang nhóm khác. Sách không kể tên các sao thuộc nhóm “sao tốt đẹp” hay “sao xấu xa”, cũng không nói rõ phải gặp đủ hay chỉ cần gặp một trong các sao được liệt kê."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Mục 3.60 chỉ ghi tên “Quan Phù”, không nói sao thuộc vòng nào. Việc xếp mục này cho Quan Phù vòng Thái Tuế dựa vào vị trí của mục trong sách, ngay sau các mục Thái Tuế và Thiếu Dương, Thiếu Âm; đây là cách xếp của người biên soạn, không phải lời sách ghi rõ. Vì vậy lời luận ở đây được giữ riêng, không gộp sang Quan Phủ vòng Bác Sĩ."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nội dung này được xếp cho Quan Phù vòng Thái Tuế trong lá số gốc; không áp sang Quan Phủ vòng Bác Sĩ hay Quan Phù của năm đang xem.",
+              "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+              "Nội dung tóm lược theo mục 3.60, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "reasoning_support",
+              "labelVi": "Xét đoán, lý luận và giúp đỡ",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "legal_dispute_scope",
+              "labelVi": "Thị phi, kiện cáo và pháp luật",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "conditional_amplification",
+              "labelVi": "Tăng mặt tốt hoặc xấu theo điều kiện nguồn",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thieu_am",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "805a502ea216bc7b226e716246712e11f9bcd46deb9662e14f8e307054867982",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Mục 3.59 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang) viết chung cho Thiếu Dương và Thiếu Âm. Phần này chỉ dùng câu sách nói rõ áp dụng cho cả Thiếu Âm: Thiếu Dương hay Thiếu Âm gặp Khoa."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, Thiếu Dương hay Thiếu Âm gặp Khoa, hoặc đồng cung, hoặc xung chiếu, thì kết hợp thành bộ sao gia tăng phúc thọ, cứu khốn phò nguy (sách in là “Cứu khổn”), giải trừ bệnh tật, tai họa. Chỉ cần một trong hai cách gặp: đồng cung hoặc xung chiếu."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu sách dùng ở đây không nêu ý nghĩa bất lợi; không suy ra rằng không gặp Khoa thì sinh tai họa."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Lời luận áp dụng khi Thiếu Dương hoặc Thiếu Âm gặp Khoa, đồng cung hoặc xung chiếu. Câu về Thiếu Dương gặp Nhật sáng sủa chỉ nói riêng Thiếu Dương nên không áp cho Thiếu Âm. Ứng dụng không tự áp dụng điều kiện gặp Khoa này vào lá số."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Phần mô tả chung ở đầu mục 3.59 viết cho cả cặp Thiếu Dương, Thiếu Âm và chưa được quy riêng cho Thiếu Âm, nên không trình bày ở đây như nghĩa riêng của Thiếu Âm.",
+              "Lời luận giải trừ bệnh tật không phải chẩn đoán hay bảo đảm khỏi bệnh.",
+              "Nội dung tóm lược theo mục 3.59, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "favourable_khoa_condition",
+              "labelVi": "Cứu giải, phúc thọ trong điều kiện Khoa của nguồn",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "tuong_quan",
@@ -3667,11 +4072,183 @@
     },
     {
       "starId": "dau_quan",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "416acc04146428cfe35f95dd783435e8f4a074b09ca2176030643176666e903e",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo mục 3.51 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Đẩu Quân thuộc Hỏa, chủ tính nghiêm nghị, khắc nghiệt, giữ gìn của cải bền vững và không lợi ích cho sự sinh nở. Sách nêu thêm một lời luận nghịch khi gặp nhiều Sát tinh và một lời luận thuận khi Đẩu Quân ở cung Quan Lộc."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, Đẩu Quân giữ gìn của cải bền vững. Khi cung Quan Lộc có Đẩu tọa thủ (sách ghi tắt là “Đẩu”, trong mục này thường hiểu là Đẩu Quân), gặp nhiều sao sáng sủa, tốt đẹp hội hợp, nhất là Tử, Phủ, thì được hưởng phú quý song toàn, lại có uy quyền hiển hách, danh tiếng lừng lẫy."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, Đẩu Quân chủ tính khắc nghiệt và không lợi ích cho sự sinh nở. Gặp nhiều Sát tinh hội hợp thì gian giả, quỷ quyệt. Đây là lời luận truyền thống của sách, không phải kết luận vô sinh, chẩn đoán hay lời đoán cho một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Lời luận gian giả, quỷ quyệt chỉ áp dụng khi gặp nhiều Sát tinh hội hợp. Lời luận phú quý, uy quyền, danh tiếng chỉ áp dụng khi Đẩu Quân tọa thủ cung Quan Lộc và gặp nhiều sao sáng sủa, tốt đẹp hội hợp, nhất là Tử, Phủ. Sách không kể tên các sao thuộc nhóm “Sát tinh” hay “sao sáng sủa, tốt đẹp”, và không nói rõ có bắt buộc phải gặp Tử, Phủ hay không."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nội dung chỉ theo một mục của Tân Biên, không phải kết luận về lá số cá nhân và không đánh giá tổng cát hung.",
+              "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+              "Nội dung tóm lược theo mục 3.51, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "wealth_preservation",
+              "labelVi": "Giữ gìn của cải theo nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "harshness_birth_adverse",
+              "labelVi": "Khắc nghiệt và bất lợi sinh nở trong truyền thống",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "malefic_association",
+              "labelVi": "Gian giả trong điều kiện nhiều Sát tinh",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "quan_loc_favourable",
+              "labelVi": "Công danh tại Quan Lộc với điều kiện sao tốt",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "pha_toai",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Phá Toái thuộc Hỏa đới Kim, chủ tính táo bạo, chóng chán, phá ngang, hao tán. Sách nêu thêm một lời luận thuận cho trường hợp đồng cung ở cung Mệnh."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, cung Mệnh có Lưu tọa thủ gặp Phá đồng cung, sách gọi là “toán quân lưỡng phá”, thì dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. Sách chỉ ghi tắt “Lưu” và “Phá”; cách hiểu thường gặp là Lưu Hà và Phá Toái, đây là cách hiểu chứ không phải chữ của sách. Lời luận này dành cho cặp sao đồng cung ở Mệnh, không phải nghĩa cát riêng của Phá Toái."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, Phá Toái chủ tính táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong mọi công việc. Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Lời luận thuận chỉ áp dụng khi cung Mệnh có sao Lưu tọa thủ và gặp Phá đồng cung; không áp dụng cho Phá Toái đứng một mình hay ở cung khác. Ứng dụng không tự áp dụng điều kiện đồng cung này vào lá số."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nội dung chỉ theo một mục của Tân Biên, không phải kết luận về lá số cá nhân và không đánh giá tổng cát hung.",
+              "Vì sách chỉ ghi tắt “Lưu” và “Phá” và không giải thích thêm tên “toán quân lưỡng phá”, việc hiểu hai chữ này là Lưu Hà và Phá Toái là cách hiểu thông thường, không phải lời sách ghi rõ.",
+              "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+              "Nội dung tóm lược theo mục 3.55, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa",
+                "Kim"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "disruptive_dissipation",
+              "labelVi": "Phá ngang, hao tán và trở ngại theo nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "luu_pha_menh_pair",
+              "labelVi": "Võ nghiệp trong câu Lưu Hà, Phá Toái cùng Mệnh",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_quan",
@@ -4542,6 +5119,2291 @@
               "polarity": "neutral",
               "conditional": true,
               "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "tieu_hao",
+      "publication": "released",
+      "contentDigest": "7d31b6dab6f555a9c75b3dcaf5fd7cd4268d526d8083abc9a8388d331af25df1",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Đại Hao và Tiểu Hao trong một mục, xếp cả hai vào nhóm bại tinh và ghi cả hai thuộc Hỏa. Sách luận chung hai sao và không cho sao nào trong hai sao một nghĩa riêng; phần này trình bày lời luận chung ấy cho Tiểu Hao. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Mục này không nêu nghĩa tốt nào cho hai sao. Sách chỉ ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu mà không nói khi đắc địa thì nghĩa thay đổi ra sao."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự hoang hủy, làm hao hụt tài lộc, và gây ra sự ly tán, xa cách."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu, nhưng không nêu điều kiện cung, giới tính hay sao đi cùng cho lời luận. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Đại Hao – Tiểu Hao trong Tân Biên; sách không cho Đại Hao hay Tiểu Hao một nghĩa riêng. Sao Đại Hao được trình bày ở mục riêng của sao ấy, theo một nguồn khác; hai nguồn không được đối chiếu ở đây.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời hao hụt tài lộc không định lượng mức tổn thất."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": "Bại tinh",
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "wasteful_loss",
+              "labelVi": "Hoang hủy, hao hụt tài lộc",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "separation",
+              "labelVi": "Gây ly tán, xa cách",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "tang_mon",
+      "publication": "released",
+      "contentDigest": "66b84bdbb6491940dd8b5606685b453280c7dfe3fe5ce727b78d3cddb220294a",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Tang Môn và Bạch Hổ trong một mục, xếp cả hai vào nhóm bại tinh; sách ghi Tang Môn thuộc Mộc, Bạch Hổ thuộc Kim. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy, giống nhau ở mục Tang Môn và mục Bạch Hổ. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, gặp Tấu Thư đồng cung thì ví như hổ đội hòm sắt: lợi cho việc học hành, thi cử, cầu công danh. Câu này cũng ghi: chủ chức vị, quyền thế. Gặp Phi Liêm đồng cung thì ví như hổ mọc cánh: vui vẻ, nhanh nhẹn, lợi cho việc thi cử, cầu công danh, đem những sự may mắn đáng mừng đến một cách mau chóng.",
+              "Cuối mục, sách ghi thêm một dòng: chủ chức vị, quyền thế."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự dũng mãnh, bạo tợn, bi thảm; gây tang thương, bệnh tật, tai họa, và làm hao hụt tài lộc. Nếu hãm địa thì lại phương hại đến công danh."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu và nói nếu hãm địa thì phương hại công danh. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Hai câu tốt về Tấu Thư và Phi Liêm chỉ ứng khi sao ấy đồng cung; sách chỉ ghi tắt là Tấu và Phi. Hai câu ấy dùng hình ảnh con hổ, nhưng sách đặt chúng trong mục chung và không nói rõ chúng áp cho Tang Môn, cho Bạch Hổ hay cho cả hai. Dòng chủ chức vị, quyền thế đứng riêng sau câu Phi Liêm, nên không rõ đó là lời chung hay tiếp câu trên. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Tang Môn – Bạch Hổ trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời về tang thương, bệnh tật, tai họa là lời luận cổ, không phải lời đoán về sức khỏe hay sự việc của một người cụ thể."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": "Bại tinh",
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Mộc"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "fierce_tragic",
+              "labelVi": "Dũng mãnh, bạo tợn, bi thảm",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "mourning_illness_calamity",
+              "labelVi": "Gây tang thương, bệnh tật, tai họa",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "wealth_loss",
+              "labelVi": "Làm hao hụt tài lộc",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "career_harm_if_weak",
+              "labelVi": "Hãm địa: phương hại công danh",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "tau_thu_same_palace",
+              "labelVi": "Gặp Tấu Thư đồng cung: lợi học hành, công danh",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "phi_liem_same_palace",
+              "labelVi": "Gặp Phi Liêm đồng cung: may mắn đến mau",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "rank_power_line",
+              "labelVi": "Dòng riêng cuối mục: chủ chức vị, quyền thế",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "bach_ho",
+      "publication": "released",
+      "contentDigest": "dd4d6b444944d254ee8b961cac050cb67babd8cea9361a84d9c42ad9d11314f0",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Tang Môn và Bạch Hổ trong một mục, xếp cả hai vào nhóm bại tinh; sách ghi Tang Môn thuộc Mộc, Bạch Hổ thuộc Kim. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy, giống nhau ở mục Tang Môn và mục Bạch Hổ. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, gặp Tấu Thư đồng cung thì ví như hổ đội hòm sắt: lợi cho việc học hành, thi cử, cầu công danh. Câu này cũng ghi: chủ chức vị, quyền thế. Gặp Phi Liêm đồng cung thì ví như hổ mọc cánh: vui vẻ, nhanh nhẹn, lợi cho việc thi cử, cầu công danh, đem những sự may mắn đáng mừng đến một cách mau chóng.",
+              "Cuối mục, sách ghi thêm một dòng: chủ chức vị, quyền thế."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự dũng mãnh, bạo tợn, bi thảm; gây tang thương, bệnh tật, tai họa, và làm hao hụt tài lộc. Nếu hãm địa thì lại phương hại đến công danh."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu và nói nếu hãm địa thì phương hại công danh. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Hai câu tốt về Tấu Thư và Phi Liêm chỉ ứng khi sao ấy đồng cung; sách chỉ ghi tắt là Tấu và Phi. Hai câu ấy dùng hình ảnh con hổ, nhưng sách đặt chúng trong mục chung và không nói rõ chúng áp cho Tang Môn, cho Bạch Hổ hay cho cả hai. Dòng chủ chức vị, quyền thế đứng riêng sau câu Phi Liêm, nên không rõ đó là lời chung hay tiếp câu trên. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Tang Môn – Bạch Hổ trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời về tang thương, bệnh tật, tai họa là lời luận cổ, không phải lời đoán về sức khỏe hay sự việc của một người cụ thể."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": "Bại tinh",
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Kim"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "fierce_tragic",
+              "labelVi": "Dũng mãnh, bạo tợn, bi thảm",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "mourning_illness_calamity",
+              "labelVi": "Gây tang thương, bệnh tật, tai họa",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "wealth_loss",
+              "labelVi": "Làm hao hụt tài lộc",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "career_harm_if_weak",
+              "labelVi": "Hãm địa: phương hại công danh",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "tau_thu_same_palace",
+              "labelVi": "Gặp Tấu Thư đồng cung: lợi học hành, công danh",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "phi_liem_same_palace",
+              "labelVi": "Gặp Phi Liêm đồng cung: may mắn đến mau",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "rank_power_line",
+              "labelVi": "Dòng riêng cuối mục: chủ chức vị, quyền thế",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "thien_khoc",
+      "publication": "released",
+      "contentDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thiên Khốc và Thiên Hư trong một mục, xếp cả hai vào nhóm bại tinh và ghi cả hai thuộc Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, nếu đắc địa thì hai sao lại khiến lời nói thêm đanh thép. Sách cũng ghi sự ngăn trở ở buổi đầu, về sau thì thành (tiên trở, hậu thành)."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự đa sầu, đa cảm, buồn rầu, hoảng hốt, hay suy nghĩ xa xôi; gây ra bệnh tật, tang thương, và làm ngăn trở mọi công việc lúc ban đầu."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Sách ghi hai sao đắc địa ở Tý, Ngọ, Mão, Dậu, Sửu, Mùi; câu về lời nói đanh thép chỉ áp dụng khi đắc địa. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thiên Khốc – Thiên Hư trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời về bệnh tật, tang thương là lời luận cổ, không phải lời đoán về một người cụ thể."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": "Bại tinh",
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "melancholy_anxiety",
+              "labelVi": "Đa sầu, đa cảm, buồn rầu, hoảng hốt",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "illness_mourning",
+              "labelVi": "Gây bệnh tật, tang thương",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "early_obstruction_later_success",
+              "labelVi": "Ngăn trở buổi đầu, về sau thì thành",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "sharp_speech_if_strong",
+              "labelVi": "Đắc địa: lời nói thêm đanh thép",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "thien_hu",
+      "publication": "released",
+      "contentDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thiên Khốc và Thiên Hư trong một mục, xếp cả hai vào nhóm bại tinh và ghi cả hai thuộc Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, nếu đắc địa thì hai sao lại khiến lời nói thêm đanh thép. Sách cũng ghi sự ngăn trở ở buổi đầu, về sau thì thành (tiên trở, hậu thành)."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự đa sầu, đa cảm, buồn rầu, hoảng hốt, hay suy nghĩ xa xôi; gây ra bệnh tật, tang thương, và làm ngăn trở mọi công việc lúc ban đầu."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Sách ghi hai sao đắc địa ở Tý, Ngọ, Mão, Dậu, Sửu, Mùi; câu về lời nói đanh thép chỉ áp dụng khi đắc địa. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thiên Khốc – Thiên Hư trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời về bệnh tật, tang thương là lời luận cổ, không phải lời đoán về một người cụ thể."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": "Bại tinh",
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "melancholy_anxiety",
+              "labelVi": "Đa sầu, đa cảm, buồn rầu, hoảng hốt",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "illness_mourning",
+              "labelVi": "Gây bệnh tật, tang thương",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "early_obstruction_later_success",
+              "labelVi": "Ngăn trở buổi đầu, về sau thì thành",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "sharp_speech_if_strong",
+              "labelVi": "Đắc địa: lời nói thêm đanh thép",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "tam_thai",
+      "publication": "released",
+      "contentDigest": "fdbc9f875c37d76f0ff45c2d388021735044786594f1913b3d9524fbd7d0b8a8",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Tam Thai và Bát Tọa trong một mục; sách ghi Tam Thai thuộc Thủy, Bát Tọa thuộc Mộc. Sách luận chung hai sao trong một mục và không tách nghĩa riêng cho từng sao. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự khôn ngoan, bệ vệ, phúc hậu, thích an nhàn, và làm cho nhà đất thêm cao đẹp."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Tam Thai – Bát Tọa trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Bản sách có một câu bị cụt, chỉ còn \"đem lại sự\", không rõ đem lại điều gì; câu này không được trình bày như một lời luận.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "wise_dignified",
+              "labelVi": "Khôn ngoan, bệ vệ, phúc hậu",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "likes_leisure",
+              "labelVi": "Thích an nhàn",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "property_enhanced",
+              "labelVi": "Làm nhà đất thêm cao đẹp",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "bat_toa",
+      "publication": "released",
+      "contentDigest": "fff4af20b75b17b6501395c8c9b1d8c67853bd5bb8b37e23205433494ffccd52",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Tam Thai và Bát Tọa trong một mục; sách ghi Tam Thai thuộc Thủy, Bát Tọa thuộc Mộc. Sách luận chung hai sao trong một mục và không tách nghĩa riêng cho từng sao. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự khôn ngoan, bệ vệ, phúc hậu, thích an nhàn, và làm cho nhà đất thêm cao đẹp."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Tam Thai – Bát Tọa trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Bản sách có một câu bị cụt, chỉ còn \"đem lại sự\", không rõ đem lại điều gì; câu này không được trình bày như một lời luận.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Mộc"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "wise_dignified",
+              "labelVi": "Khôn ngoan, bệ vệ, phúc hậu",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "likes_leisure",
+              "labelVi": "Thích an nhàn",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "property_enhanced",
+              "labelVi": "Làm nhà đất thêm cao đẹp",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "an_quang",
+      "publication": "released",
+      "contentDigest": "6b4d4417784c77a3bb6f044eaa803c09a5ada25150daf38b84216bdd6b7530f2",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Ân Quang và Thiên Quý trong một mục; sách ghi Ân Quang thuộc Mộc, Thiên Quý thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự thông minh, vui vẻ, ôn hòa, trọng ân nghĩa, nhân hậu, từ thiện; cứu người khốn khó, giúp người nguy nan, đem lại nhiều sự may mắn, và giải trừ bệnh tật, tai họa.",
+              "Sách cũng nói hai sao chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan, và gặp sát tinh thì vô hại."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu chế tính hoa nguyệt chỉ áp dụng khi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Câu gặp sát tinh vô hại không nói rõ những sát tinh nào. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bản sách ghi \"tinh hoa nguyệt\"; ở đây đọc là \"tính hoa nguyệt\", như cách ghi ở mục Long Đức – Phúc Đức của cùng sách."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Ân Quang – Thiên Quý trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Mộc"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "kind_grateful",
+              "labelVi": "Thông minh, ôn hòa, trọng ân nghĩa, nhân hậu",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "rescuer_lucky",
+              "labelVi": "Cứu khốn phò nguy, đem lại nhiều may mắn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "dispels_illness_calamity",
+              "labelVi": "Giải trừ bệnh tật, tai họa",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "restrains_dao_hong",
+              "labelVi": "Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "unharmed_by_sat",
+              "labelVi": "Gặp sát tinh vô hại",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "thien_quy",
+      "publication": "released",
+      "contentDigest": "d9ccfe7e8dce6a1116c337b03c7789d2147e9ba8d7fb942e22d0b50a0599a1f7",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Ân Quang và Thiên Quý trong một mục; sách ghi Ân Quang thuộc Mộc, Thiên Quý thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự thông minh, vui vẻ, ôn hòa, trọng ân nghĩa, nhân hậu, từ thiện; cứu người khốn khó, giúp người nguy nan, đem lại nhiều sự may mắn, và giải trừ bệnh tật, tai họa.",
+              "Sách cũng nói hai sao chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan, và gặp sát tinh thì vô hại."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu chế tính hoa nguyệt chỉ áp dụng khi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Câu gặp sát tinh vô hại không nói rõ những sát tinh nào. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bản sách ghi \"tinh hoa nguyệt\"; ở đây đọc là \"tính hoa nguyệt\", như cách ghi ở mục Long Đức – Phúc Đức của cùng sách."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Ân Quang – Thiên Quý trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "kind_grateful",
+              "labelVi": "Thông minh, ôn hòa, trọng ân nghĩa, nhân hậu",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "rescuer_lucky",
+              "labelVi": "Cứu khốn phò nguy, đem lại nhiều may mắn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "dispels_illness_calamity",
+              "labelVi": "Giải trừ bệnh tật, tai họa",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "restrains_dao_hong",
+              "labelVi": "Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "unharmed_by_sat",
+              "labelVi": "Gặp sát tinh vô hại",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "hong_loan",
+      "publication": "released",
+      "contentDigest": "09129f533d376a6a386853b8ae4814c54108bf198c59bf8d5587f9a9eb94acfd",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Đào Hoa và Hồng Loan trong một mục; sách ghi Hồng Loan thuộc Thủy đới Kim. Sách luận chung hai sao và không cho sao nào trong hai sao một nghĩa riêng; nhiều câu nêu \"Đào hay Hồng\", tức có một trong hai sao là đủ. Sách nói hai sao chủ mọi sự thuộc về đàn bà, con gái, và có ảnh hưởng đến vợ hay chồng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự vui vẻ, mau mắn, có liên quan đến việc cưới hỏi, lợi cho việc thi cử, cầu công danh, và đem lại nhiều sự vui mừng.",
+              "Sách nói hai sao làm cho Tử Vi, Thiên Phủ, Thái Dương, Thái Âm thêm rực rỡ, tốt đẹp. Đào Hoa, Hồng Loan cùng Thiên Hỷ hợp thành bộ Tam Minh, làm tăng sức sáng cho Thái Dương, Thái Âm."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao cũng chủ sự đa tình, lẳng lơ, hoa nguyệt.",
+              "Theo sách, cung Mệnh hoặc Thân có Đào Hoa hay Hồng Loan tọa thủ thì đàn ông hai đời vợ hoặc có vợ lẽ, đàn bà hai đời chồng.",
+              "Theo sách, cung Mệnh có Đào Hoa hay Hồng Loan tọa thủ mà gặp nhiều sát tinh hội hợp thì tất không thể sống lâu được. Đây là lời luận cổ, không phải lời đoán về tuổi thọ của một người cụ thể.",
+              "Riêng với đàn bà, sách nói cung Mệnh hoặc Thân có Đào Hoa hay Hồng Loan tọa thủ, hội hợp Thiên Riêu, Đà La, Hóa Kỵ thì là người bất chính, không giữ được toàn danh tiết; nếu hội hợp thêm Binh, Tướng, Thai thì tất bị hãm hiếp, chửa hoang. Đây là lời luận cổ về một tổ hợp sao, không phải lời đoán về một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các câu về hai đời vợ chồng, tuổi thọ và danh tiết đòi Đào Hoa hay Hồng Loan tọa thủ cung Mệnh hoặc Thân, đúng như từng câu ghi; câu về tuổi thọ chỉ nói cung Mệnh và đòi gặp nhiều sát tinh, nhưng không nói những sát tinh nào. Hai câu về danh tiết chỉ nói về đàn bà. Sách ghi tắt các sao đi cùng: Riêu, Đà, Kỵ được hiểu là Thiên Riêu, Đà La, Hóa Kỵ; Binh, Tướng, Thai thường được hiểu là Phục Binh, Tướng Quân và Thai, nhưng sách không ghi đủ tên. Các câu gắn với cung Mệnh, Thân được trình bày ở trên nhưng chưa được ứng dụng áp thành lời luận theo cung. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bản sách có hai chữ khó đọc: \"rực vỡ\" ở đây đọc là \"rực rỡ\"; câu \"có lý do đến việc cưới hỏi\" chưa rõ nghĩa, ở đây chỉ hiểu là có liên quan đến việc cưới hỏi."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Đào Hoa – Hồng Loan trong Tân Biên; sách không cho Đào Hoa hay Hồng Loan một nghĩa riêng. Sao Đào Hoa được trình bày ở mục riêng của sao ấy, theo một nguồn khác; hai nguồn không được đối chiếu ở đây.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy đới Kim"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "joyful_quick",
+              "labelVi": "Vui vẻ, mau mắn, đem lại nhiều sự vui mừng",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "feminine_matters_spouse",
+              "labelVi": "Chủ việc đàn bà, con gái; ảnh hưởng đến vợ hay chồng",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "marriage_exam_career",
+              "labelVi": "Liên quan cưới hỏi; lợi thi cử, công danh",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "brightens_major_stars",
+              "labelVi": "Làm Tử Vi, Thiên Phủ, Thái Dương, Thái Âm thêm tốt",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "tam_minh",
+              "labelVi": "Cùng Đào Hoa, Thiên Hỷ thành bộ Tam Minh",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "amorous",
+              "labelVi": "Đa tình, lẳng lơ, hoa nguyệt",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "two_marriages_menh_than",
+              "labelVi": "Mệnh, Thân có Đào hay Hồng: hai đời vợ hoặc chồng",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "short_life_with_sat",
+              "labelVi": "Mệnh có Đào hay Hồng gặp nhiều sát tinh: không sống lâu",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "female_misconduct_combo",
+              "labelVi": "Nữ mệnh hội Riêu, Đà, Kỵ: không giữ toàn danh tiết",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "female_violation_combo",
+              "labelVi": "Nữ mệnh hội thêm Binh, Tướng, Thai: bị hãm hiếp, chửa hoang",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "thai_phu",
+      "publication": "released",
+      "contentDigest": "c6b426e0e304fb9753fba8c0e2b34f4a530311620ddf26afd509301cf77536f9",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thai Phụ và Phong Cáo trong một mục; sách ghi Thai Phụ thuộc Kim đới Thổ, Phong Cáo thuộc Thổ đới Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao lợi cho việc thi cử, cầu công danh, và chủ về bằng sắc (văn bằng, sắc phong)."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao cũng chủ tính tự đắc, khoe khoang, hiếu danh, ưa hình thức bề ngoài."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thai Phụ – Phong Cáo trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Kim đới Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "exam_career_credentials",
+              "labelVi": "Lợi thi cử, công danh; chủ bằng sắc",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "vain_showy",
+              "labelVi": "Tự đắc, khoe khoang, hiếu danh, ưa bề ngoài",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "phong_cao",
+      "publication": "released",
+      "contentDigest": "727083c972348e8413925af56d7f669b7720455bd9428f8b7d47eeaf52307824",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thai Phụ và Phong Cáo trong một mục; sách ghi Thai Phụ thuộc Kim đới Thổ, Phong Cáo thuộc Thổ đới Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao lợi cho việc thi cử, cầu công danh, và chủ về bằng sắc (văn bằng, sắc phong)."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao cũng chủ tính tự đắc, khoe khoang, hiếu danh, ưa hình thức bề ngoài."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thai Phụ – Phong Cáo trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ đới Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "exam_career_credentials",
+              "labelVi": "Lợi thi cử, công danh; chủ bằng sắc",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "vain_showy",
+              "labelVi": "Tự đắc, khoe khoang, hiếu danh, ưa bề ngoài",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "thien_giai",
+      "publication": "released",
+      "contentDigest": "8390ed5b806d13d2c0fe2174aeb5f9e9ea47bbbcded10723634bf7e0923fdbf1",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thiên Giải, Địa Giải và Giải Thần trong một mục; sách ghi Thiên Giải thuộc Hỏa, Địa Giải thuộc Thổ. Sách không cho Thiên Giải hay Địa Giải một nghĩa riêng. Phần này trình bày lời luận chung ấy, giống nhau ở mục Thiên Giải và mục Địa Giải. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, các sao này chủ về đức độ, khoan hòa, nhân hậu, từ thiện; cứu người khốn khó, giúp người nguy nan; giải trừ bệnh tật, tai họa, và gia tăng phúc thọ."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Lời chung của mục không nêu nghĩa xấu nào cho Thiên Giải, Địa Giải. Câu bất lợi duy nhất của mục nói riêng về Giải Thần tọa thủ cung Điền Trạch hoặc Tài Bạch (không thể giàu có lớn, của cải hay bị hao hụt); câu ấy không được áp cho hai sao này."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Lời chung của mục không nêu điều kiện về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thiên Giải – Địa Giải – Giải Thần trong Tân Biên; sách không có câu nào cho Thiên Giải hay Địa Giải một nghĩa riêng.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa và gia tăng phúc thọ là lời luận cổ, không phải lời bảo đảm về sức khỏe hay tuổi thọ."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "virtuous_tolerant",
+              "labelVi": "Đức độ, khoan hòa, nhân hậu, từ thiện",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "rescuer",
+              "labelVi": "Cứu khốn, phò nguy",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "dispels_illness_adds_fortune",
+              "labelVi": "Giải trừ bệnh tật, tai họa; gia tăng phúc thọ",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "dia_giai",
+      "publication": "released",
+      "contentDigest": "50bbb403745b75324ebd8711fc9071e6b8333c464050113e852a122aad42d317",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thiên Giải, Địa Giải và Giải Thần trong một mục; sách ghi Thiên Giải thuộc Hỏa, Địa Giải thuộc Thổ. Sách không cho Thiên Giải hay Địa Giải một nghĩa riêng. Phần này trình bày lời luận chung ấy, giống nhau ở mục Thiên Giải và mục Địa Giải. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, các sao này chủ về đức độ, khoan hòa, nhân hậu, từ thiện; cứu người khốn khó, giúp người nguy nan; giải trừ bệnh tật, tai họa, và gia tăng phúc thọ."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Lời chung của mục không nêu nghĩa xấu nào cho Thiên Giải, Địa Giải. Câu bất lợi duy nhất của mục nói riêng về Giải Thần tọa thủ cung Điền Trạch hoặc Tài Bạch (không thể giàu có lớn, của cải hay bị hao hụt); câu ấy không được áp cho hai sao này."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Lời chung của mục không nêu điều kiện về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thiên Giải – Địa Giải – Giải Thần trong Tân Biên; sách không có câu nào cho Thiên Giải hay Địa Giải một nghĩa riêng.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa và gia tăng phúc thọ là lời luận cổ, không phải lời bảo đảm về sức khỏe hay tuổi thọ."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "virtuous_tolerant",
+              "labelVi": "Đức độ, khoan hòa, nhân hậu, từ thiện",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "rescuer",
+              "labelVi": "Cứu khốn, phò nguy",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "dispels_illness_adds_fortune",
+              "labelVi": "Giải trừ bệnh tật, tai họa; gia tăng phúc thọ",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "thien_duc",
+      "publication": "released",
+      "contentDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thiên Đức và Nguyệt Đức trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự có đức độ, đoan chính, nhân hậu; chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan, và giải trừ được những bệnh tật nhỏ."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu chế tính hoa nguyệt chỉ áp dụng khi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bản sách ghi \"tinh hoa nguyệt\"; ở đây đọc là \"tính hoa nguyệt\", như cách ghi ở mục Long Đức – Phúc Đức của cùng sách."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thiên Đức – Nguyệt Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật nhỏ là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "virtuous_upright",
+              "labelVi": "Đức độ, đoan chính, nhân hậu",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "restrains_dao_hong",
+              "labelVi": "Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "dispels_minor_illness",
+              "labelVi": "Giải trừ bệnh tật nhỏ",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "nguyet_duc",
+      "publication": "released",
+      "contentDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thiên Đức và Nguyệt Đức trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự có đức độ, đoan chính, nhân hậu; chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan, và giải trừ được những bệnh tật nhỏ."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu chế tính hoa nguyệt chỉ áp dụng khi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bản sách ghi \"tinh hoa nguyệt\"; ở đây đọc là \"tính hoa nguyệt\", như cách ghi ở mục Long Đức – Phúc Đức của cùng sách."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thiên Đức – Nguyệt Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật nhỏ là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "virtuous_upright",
+              "labelVi": "Đức độ, đoan chính, nhân hậu",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "restrains_dao_hong",
+              "labelVi": "Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "dispels_minor_illness",
+              "labelVi": "Giải trừ bệnh tật nhỏ",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "co_than",
+      "publication": "released",
+      "contentDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Cô Thần và Quả Tú trong một mục và ghi cả hai thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao giữ gìn của cải bền vững."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ tính cô độc, lạnh lùng, khó tính, khắc nghiệt, không thích giao thiệp; và có hại cho việc cưới hỏi, cho sự đoàn tụ, chung sống của vợ chồng, và cho sự tiếp nối dòng dõi. Đây là lời luận cổ, không phải lời đoán về hôn nhân hay con cái của một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bản sách ghi \"đoàn tự\"; ở đây đọc là \"đoàn tụ\"."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Cô Thần – Quả Tú trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "lonely_cold",
+              "labelVi": "Cô độc, lạnh lùng, khó tính, khắc nghiệt",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "keeps_wealth",
+              "labelVi": "Giữ gìn của cải bền vững",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "harms_marriage_lineage",
+              "labelVi": "Có hại cho cưới hỏi, vợ chồng, sự nối dõi",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "qua_tu",
+      "publication": "released",
+      "contentDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Cô Thần và Quả Tú trong một mục và ghi cả hai thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao giữ gìn của cải bền vững."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ tính cô độc, lạnh lùng, khó tính, khắc nghiệt, không thích giao thiệp; và có hại cho việc cưới hỏi, cho sự đoàn tụ, chung sống của vợ chồng, và cho sự tiếp nối dòng dõi. Đây là lời luận cổ, không phải lời đoán về hôn nhân hay con cái của một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bản sách ghi \"đoàn tự\"; ở đây đọc là \"đoàn tụ\"."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Cô Thần – Quả Tú trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "lonely_cold",
+              "labelVi": "Cô độc, lạnh lùng, khó tính, khắc nghiệt",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "keeps_wealth",
+              "labelVi": "Giữ gìn của cải bền vững",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "harms_marriage_lineage",
+              "labelVi": "Có hại cho cưới hỏi, vợ chồng, sự nối dõi",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "thien_la",
+      "publication": "released",
+      "contentDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thiên La và Địa Võng trong một mục và ghi cả hai thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Mục này không nêu nghĩa tốt nào cho hai sao."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự hiểm ác, kìm hãm; gây rắc rối, ngăn trở mọi công việc, và chủ sự bắt bớ, giam cầm. Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thiên La – Địa Võng trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "sinister_restraining",
+              "labelVi": "Hiểm ác, kìm hãm",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "obstruction",
+              "labelVi": "Gây rắc rối, ngăn trở mọi việc",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "arrest_detention",
+              "labelVi": "Chủ sự bắt bớ, giam cầm",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "dia_vong",
+      "publication": "released",
+      "contentDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Thiên La và Địa Võng trong một mục và ghi cả hai thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Mục này không nêu nghĩa tốt nào cho hai sao."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự hiểm ác, kìm hãm; gây rắc rối, ngăn trở mọi công việc, và chủ sự bắt bớ, giam cầm. Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Thiên La – Địa Võng trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "sinister_restraining",
+              "labelVi": "Hiểm ác, kìm hãm",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "obstruction",
+              "labelVi": "Gây rắc rối, ngăn trở mọi việc",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "arrest_detention",
+              "labelVi": "Chủ sự bắt bớ, giam cầm",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "tu_phu",
+      "publication": "released",
+      "contentDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Tử Phù và Trực Phù trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Mục này không nêu nghĩa tốt nào cho hai sao."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự buồn thảm, chủ tang thương, gây rắc rối và ngăn trở mọi việc. Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Tử Phù – Trực Phù trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "sorrow_mourning",
+              "labelVi": "Buồn thảm, chủ tang thương",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "obstruction",
+              "labelVi": "Gây rắc rối, ngăn trở mọi việc",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "truc_phu",
+      "publication": "released",
+      "contentDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Tử Phù và Trực Phù trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Mục này không nêu nghĩa tốt nào cho hai sao."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự buồn thảm, chủ tang thương, gây rắc rối và ngăn trở mọi việc. Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Tử Phù – Trực Phù trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "sorrow_mourning",
+              "labelVi": "Buồn thảm, chủ tang thương",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "obstruction",
+              "labelVi": "Gây rắc rối, ngăn trở mọi việc",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "long_duc",
+      "publication": "released",
+      "contentDigest": "56535c2d6ce6a58c6390f0dac8a48371fc8a7e4d23f057bc7340d7917512aeb1",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Long Đức và Phúc Đức trong một mục; sách ghi Long Đức thuộc Thủy, Phúc Đức thuộc Thổ. Sao Phúc Đức ở đây là một sao, khác với cung Phúc Đức. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự có đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện, và giải trừ những bệnh tật, tai họa.",
+              "Sách nói hai sao gặp Thiên Đức, Nguyệt Đức thì kết hợp thành bộ Tứ Đức, chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu về bộ Tứ Đức đòi gặp Thiên Đức, Nguyệt Đức, và câu chế tính hoa nguyệt đòi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Long Đức – Phúc Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "virtuous_gentle",
+              "labelVi": "Đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "dispels_illness_calamity",
+              "labelVi": "Giải trừ bệnh tật, tai họa",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "tu_duc_restrains_dao_hong",
+              "labelVi": "Gặp Thiên Đức, Nguyệt Đức thành Tứ Đức; chế tính hoa nguyệt của Đào, Hồng",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "phuc_duc",
+      "publication": "released",
+      "contentDigest": "9d3cd21c7e4297af1436884e17afd01869e9dc6afe37fc4a007883fb0d53f273",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên của Thái Thứ Lang luận chung Long Đức và Phúc Đức trong một mục; sách ghi Long Đức thuộc Thủy, Phúc Đức thuộc Thổ. Sao Phúc Đức ở đây là một sao, khác với cung Phúc Đức. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, hai sao chủ sự có đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện, và giải trừ những bệnh tật, tai họa.",
+              "Sách nói hai sao gặp Thiên Đức, Nguyệt Đức thì kết hợp thành bộ Tứ Đức, chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu về bộ Tứ Đức đòi gặp Thiên Đức, Nguyệt Đức, và câu chế tính hoa nguyệt đòi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là lời luận chung của mục Long Đức – Phúc Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+              "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "virtuous_gentle",
+              "labelVi": "Đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "dispels_illness_calamity",
+              "labelVi": "Giải trừ bệnh tật, tai họa",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "tu_duc_restrains_dao_hong",
+              "labelVi": "Gặp Thiên Đức, Nguyệt Đức thành Tứ Đức; chế tính hoa nguyệt của Đào, Hồng",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
             }
           ]
         }

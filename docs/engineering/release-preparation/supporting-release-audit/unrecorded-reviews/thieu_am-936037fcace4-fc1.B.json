@@ -1,0 +1,91 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thieu_am",
+  "reviewedDigest": "936037fcace44031b0803e53955f2858b90bc5f8a0e60c05c0e5201a10b3a9b5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:38:27Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Source 'Cứu khổn phò nguy' (1450; 'khổn' is a typo for 'khốn') is rendered 'cứu khổ phò nguy'; the set phrase is 'cứu khốn phò nguy'. 'kết hợp thành bộ sao' is also dropped. Write 'kết hợp thành bộ sao gia tăng phúc thọ, cứu khốn phò nguy, giải trừ bệnh tật, tai họa'.",
+          "locator": "sections[1].paragraphs[0] vs 1450"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Subject alternative 'Thiếu Dương hay Thiếu Âm' and relation 'hoặc đồng cung, hoặc xung chiếu' with Khoa are kept as the source's OR; the Nhật clause (1447-1448) is correctly excluded as Thiếu Dương-only."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The shared heading text 1445-1446 ('Thông minh, vui vẻ, hòa nhã, nhân hậu, từ thiện. Giải trừ những bệnh tật, tai họa nhỏ.') is excluded; it is favourable and not adverse, sex- or period-specific, and the exclusion is disclosed in the overview, so this is not an omission defect. The section has no adverse reading; the 'unfavourable' paragraph is accurate.",
+          "locator": "sections[0] vs 1445-1446"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public copy contains English/internal jargon: 'school binding', 'quyền thực thi chuyển hóa Khoa', 'hash', 'review', 'InterpretationUnit', 'byte PDF', 'source authentication', 'rights clearance', 'editorial approval', and 'Không đổi hai lựa chọn thành yêu cầu đồng thời'. Rewrite in plain Vietnamese, e.g. conditions: 'Áp dụng khi Thiếu Dương hoặc Thiếu Âm gặp Khoa, đồng cung hoặc xung chiếu. Câu về Nhật sáng sủa chỉ nói riêng Thiếu Dương nên không áp ở đây.'",
+          "locator": "sections[1], sections[3], sections[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Overview 'câu có chủ thể lựa chọn ... không nhận toàn bộ lời chung của tiêu đề đôi' is awkward; e.g. 'Mục 3.59 ghi chung Thiếu Dương và Thiếu Âm; hồ sơ này chỉ dùng câu nói rõ Thiếu Âm (cùng Thiếu Dương) gặp Khoa.'",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school disagreement in the section; the attribution gap of the shared pair text is acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'giải trừ bệnh tật' is framed 'theo quan niệm truyền thống' and the limitations deny diagnosis or cure guarantee; no certain health prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states authentication, rights, image-check and approval status: 'Chưa tải lại được byte PDF hoặc kiểm tra ảnh, không phải một InterpretationUnit được thực thi.' and 'Không có ... source authentication, rights clearance hoặc editorial approval.' Delete these (and the anchor/hash/reviewer sentence); keep 'Không có chẩn đoán hay bảo đảm khỏi bệnh.' and a plain attribution to mục 3.59, Tân Biên (Thái Thứ Lang).",
+          "locator": "sections[4].paragraphs[1-2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked against the full section 3.59 (1444-1451). The single Khoa clause is rendered faithfully with correct OR conditions and a disclosed exclusion of shared and Thiếu Dương-only text. Rejected: limitations state authentication, rights, image-check and approval status (HIGH), and public copy uses English engineering jargon (MEDIUM).",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

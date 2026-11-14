@@ -1,0 +1,108 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tieu_hao",
+  "reviewedDigest": "7bb17ace4744169814d65e7eea8126adda297e1ee8779f25c4bc2dfb80feda3e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:17:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The brightness statement 'Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu' (repeated in favourable and conditions) is not supported by any cited line. Only TB-3-27 lines 1 and 3 are cited; line 1 is the heading (names, Hỏa, Bại tinh) and line 3 is the hoang hủy / hao hụt tài lộc / ly tán, xa cách line. Fix: add a citation to the exact TB-3-27 line that states the đắc địa branches (and a matching claims.conditions or claims entry), or delete both sentences ('Sách chỉ ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu mà không nói khi đắc địa thì nghĩa thay đổi ra sao.' and 'Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu, nhưng').",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Whole-section negative claims ('Mục này không nêu nghĩa tốt nào cho hai sao', 'sách không có câu nào cho Tiểu Hao một nghĩa riêng') cannot be checked against the two cited lines alone; they are plausible from the heading's joint treatment but would be verifiable only if the full bounded section were cited.",
+          "locator": "sections[1].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The conditions paragraph says the book 'không nêu điều kiện cung, giới tính hay sao đi cùng cho lời luận', yet claims.excludedScopes records FUNCTION_PALACE_LINES_NOT_ENCODED_OD_SUP_PAIR_01, i.e. the section has palace-tied lines that were left out. The public sentence therefore states a negative the record itself contradicts. Fix: replace with 'Sách ghi một số lời luận gắn với cung chức năng; các lời ấy chưa được mã hóa thành lời luận theo cung và không trình bày ở đây. Các lời luận chung ở trên không kèm điều kiện giới tính hay sao đi cùng.' (or, if the section truly has no palace lines, remove the excludedScopes entry so the record is consistent).",
+          "locator": "sections[3].paragraphs[0]; claims.excludedScopes[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Palace-tied lines of the section are omitted (excludedScopes FUNCTION_PALACE_LINES_NOT_ENCODED_OD_SUP_PAIR_01) but the public text never discloses that readings were left out; 'chưa áp thành diễn giải theo cung chức năng' describes app application, not an omission of source text. Under OD-INTERP-02 any adverse palace reading must be rendered or disclosed. Fix: add to Giới hạn: 'Mục này của sách còn có lời luận gắn với từng cung chức năng; các lời ấy chưa được đưa vào đây.'",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The two adverse readings of line 3 (hoang hủy, hao hụt tài lộc; ly tán, xa cách) are kept at full strength without softening.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is natural and accurate; 'chủ sự hoang hủy, làm hao hụt tài lộc, và gây ra sự ly tán, xa cách' faithfully paraphrases line 3; Bại tinh, đắc địa, hãm địa kept.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The gap created by the omitted palace-tied lines is not acknowledged in public text (same defect as polarity_preservation; the gap must be visible). Fix with the Giới hạn sentence given there.",
+          "locator": "sections[4]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Joint treatment with Đại Hao is stated visibly as required by OD-SUP-PAIR-01; no disputes recorded and none apparent in the cited lines.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Mục Đại Hao của ứng dụng dựa trên một nguồn khác và được trình bày riêng.' is an app fact outside the permitted list (brightness not used; interaction rules not applied) and is not supported by the bundle; it also sits uneasily with the pair rule that a pair record may differ from its partner only in element. Fix: delete the sentence, or replace with 'Sao Đại Hao được trình bày ở mục riêng của sao ấy.' only if that is confirmed.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No certain prediction, no medical/mortality/kin claim; 'không phải kết luận về người xem lá số' and 'không định lượng mức tổn thất' frame the reading appropriately.",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Thái Thứ Lang, Tân Biên; no Han characters; no rights, authentication, image-check, review or release status in public text; text is paraphrase, not lengthy copying; authentication and rights remain UNRESOLVED in the record.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all public text and facts against TB-3-27 lines 1 (heading: Đại Hao (Hỏa) - Tiểu Hao (Hỏa) - Bại tinh) and 3 (hoang hủy, hao hụt tài lộc; ly tán, xa cách) under OD-SUP-PAIR-01. Element, group and both adverse themes are faithful and at full strength, the joint treatment is stated visibly, Vietnamese is sound and no prohibited status text or Han appears. Rejected because the đắc địa Dần/Thân/Mão/Dậu statement has no citation, the conditions paragraph denies palace conditions while the record excludes palace-tied lines, that omission is not disclosed publicly, and an unsupported app fact about the Đại Hao record is asserted.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

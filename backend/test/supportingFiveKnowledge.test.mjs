@@ -7,6 +7,7 @@ import os from 'node:os';
 import {ROOT,DIR,IDS,prepareSupportingFive} from '../../scripts/release/prepare-supporting-five.mjs';
 import {supportingPublicContentProblems,contentDigestOf,SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import {defaultSupportingStarRelease} from '../src/knowledge/stars/supportingStarRelease.js';
+import {SUPPORTING_TANBIEN_PAIRS_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
 const p=prepareSupportingFive(),candidate=DIR+'/candidates.authored.json';
 function copied(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'supporting-five-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));for(const f of new Set([candidate,'backend/test/fixtures/supportingFiveSourcePins.json',...Object.values(p.proposal.sources).map(s=>s.path)])){const to=path.join(root,f);fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(ROOT,f),to);}return root;}
@@ -42,9 +43,11 @@ test('unadopted conditions cannot become executable, reviewed, registered or pub
   assert.equal(star.publication,result.eligible?'released':'withheld',id);
   if(star.publication==='released'){assert.equal(e.publication.state,'released');assert.deepEqual(e.content,star.publicContent);assert.equal(contentDigestOf(e.content),star.contentDigest);assert.doesNotMatch(JSON.stringify(e),/proposalDigest|sourceRevision|releasePermission|reviewer|lfSha256|candidates\.authored/);}
   else{assert.equal(e.publication.state,'withheld');assert.equal(Object.hasOwn(e,'content'),false);}};
- assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of IDS){if(['thien_hinh','thien_dieu','thien_hy','dao_hoa'].includes(id))servedOnlyFromRelease(id);else assert.equal(defaultSupportingStarRelease.entry(id),null);}for(const id of SUPPORTING_STAR_IDS)servedOnlyFromRelease(id);assert.equal(p.handoff.newCanonicalVerified,0);assert.equal(p.handoff.newReleased,0);
+ assert.equal(SUPPORTING_STAR_IDS.length,12);// Hồng Loan's limited proposal was never registered; its canonical record comes only from the later Tân Biên pairs cohort.
+ assert.deepEqual(IDS.filter(id=>!['thien_hinh','thien_dieu','thien_hy','dao_hoa'].includes(id)),['hong_loan']);assert.ok(SUPPORTING_TANBIEN_PAIRS_1.ids.includes('hong_loan'));
+ for(const id of IDS)servedOnlyFromRelease(id);for(const id of SUPPORTING_STAR_IDS)servedOnlyFromRelease(id);assert.equal(p.handoff.newCanonicalVerified,0);assert.equal(p.handoff.newReleased,0);
  // A released Hình/Diêu/Hỷ serves the reviewed canonical digest, not the private proposal's own digest.
- for(const x of p.prepared.filter(x=>['thien_hinh','thien_dieu','thien_hy'].includes(x.record.starId))){const star=stars.find(s=>s.starId===x.record.starId);if(star.publication==='released')assert.notEqual(star.contentDigest,x.handoff.contentDigest);}
+ for(const x of p.prepared.filter(x=>['thien_hinh','thien_dieu','thien_hy','hong_loan'].includes(x.record.starId))){const star=stars.find(s=>s.starId===x.record.starId);if(star.publication==='released')assert.notEqual(star.contentDigest,x.handoff.contentDigest);}
 });
 
 

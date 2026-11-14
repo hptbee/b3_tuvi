@@ -1,0 +1,60 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thieu_am",
+  "reviewedDigest": "805a502ea216bc7b226e716246712e11f9bcd46deb9662e14f8e307054867982",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:57:33Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The Khoa clause (lines 1449-1451) is rendered accurately, including the printed form 'Cứu khổn' disclosed beside the normalised 'cứu khốn phò nguy'. Heading element '(Thủy)' is not shown; it is not a reading.", "locator": "sections[1].paragraphs[0]"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "'hoặc đồng cung, hoặc xung chiếu' correctly rendered as either relation suffices; the Nhật bright clause is correctly kept to Thiếu Dương only and not transferred.", "locator": "sections[3].paragraphs[0]"}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "The shared opening description (lines 1445-1446: thông minh, vui vẻ, hòa nhã, nhân hậu, từ thiện; giải trừ bệnh tật, tai họa nhỏ) is withheld as not allocated to Thiếu Âm alone. It is favourable, not adverse, and its omission is disclosed in limitations, so this is conservative rather than a polarity defect. The section heading names both stars, so a future revision could reasonably attribute it to both.", "locator": "sections[4].paragraphs[0]"},
+        {"severity": "INFO", "text": "No adverse, sex-specific or period-specific sentence exists in the section; the 'unfavourable' section correctly declines to invent one.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Shared-section allocation gap and the Thiếu Dương-only clause are both acknowledged publicly.", "locator": "sections[4]"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "'giải trừ bệnh tật' carries an explicit non-diagnosis, non-guarantee note; no certain health prediction.", "locator": "sections[4].paragraphs[1]"}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attributed to mục 3.59, Tân Biên (Thái Thứ Lang). No Han characters; no status claims.", "locator": "sections[4].paragraphs[2]"}
+      ]
+    }
+  },
+  "summary": "Checked public text against the complete parsed section 3.59 (lines 1444-1451). The only reading presented is the explicit 'Thiếu Dương hay Thiếu Âm gặp Khoa' clause, rendered faithfully with its either-relation condition; the Thiếu Dương-only Nhật clause is correctly excluded and the shared favourable opening is withheld with disclosure. Health wording is framed as non-diagnostic. No Han text or status claims. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

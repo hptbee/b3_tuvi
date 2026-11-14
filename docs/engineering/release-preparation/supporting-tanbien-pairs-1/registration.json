@@ -1,0 +1,4368 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "tieu_hao",
+    "tang_mon",
+    "bach_ho",
+    "thien_khoc",
+    "thien_hu",
+    "tam_thai",
+    "bat_toa",
+    "an_quang",
+    "thien_quy",
+    "hong_loan",
+    "thai_phu",
+    "phong_cao",
+    "thien_giai",
+    "dia_giai",
+    "thien_duc",
+    "nguyet_duc",
+    "co_than",
+    "qua_tu",
+    "thien_la",
+    "dia_vong",
+    "tu_phu",
+    "truc_phu",
+    "long_duc",
+    "phuc_duc"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "TB-3-27": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-27.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "0bba1c8d3d73dba44b8f5b983b7eb643a9149595153a3aa876fd6c820c9a47e6",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 41,
+      "section": "3.27",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-28": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "ad095f0543c1c2e52b12e45586da107baf20e0c9d70c4a1217e14500b57d6b63",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 41,
+      "section": "3.28",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-29": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "285382aaaae32e7c64e1c0ec0c902ae0dc11be763a0826d06eb26f01a3e02202",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 42,
+      "section": "3.29",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-34": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "94605a6e366786caaa27789529740e0efe4a9a76d3366ad01970c384b2cbb848",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 43,
+      "section": "3.34",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-35": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "fb20575298c27f3c277d08474c55c6ab27722fb4308e844bc68ad72bc22f9eea",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 43,
+      "section": "3.35",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-63": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "7723a9b330155f9b50f09a510e9eb7aa981d35ada0018b7f5a6527152e746409",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 48,
+      "section": "3.63",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-36": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "de12dbc85d3ef0b3f39f31a3007cf4d07a079539293425f389d02166e688bbdc",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 44,
+      "section": "3.36",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-38": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "6ee7030d711526fb41acd0afb105409ad26f0e5d5b62c9252002b5c1fb14fdc9",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 44,
+      "section": "3.38",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-47": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "aa35738978e8f2c0d16300ba1405927abb4abe298a34c9667b0965f8afd2866c",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 45,
+      "section": "3.47",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-48": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "e13ac1ea97b70c25bca4ab8336dacb5a19a2f034501455f4ed4b29fe70133eb0",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 45,
+      "section": "3.48",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-50": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "3908e5209d86928656773d7533bcfb83b817b1d9cf1cd1fa468f637617074be8",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 45,
+      "section": "3.50",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-57": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "72434b1ba14729db1cdcd964fe6a4c8203244c0a170a3ef297da5501fcda4dfd",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 47,
+      "section": "3.57",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "TB-3-61": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-61.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "4977af68736baf99983d12de86fa68188260d79bb579907e84ca7e4fd92d3099",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 47,
+      "section": "3.61",
+      "extractor": "pypdf6.20.0; page.extract_text; LF; heading-inclusive to next-heading-exclusive; outer strip + LF (byte-identical to the committed §3.54 evidence of supporting-luu-ha-1)",
+      "imageVerification": "NOT_PERFORMED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.tieu_hao",
+      "starId": "tieu_hao",
+      "nameVi": "Tiểu Hao",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.27 heading names Tiểu Hao; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-27",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "659db090b4b772f734949297447f4bfb88ae4f31c53c8116285ae11c9c778ce0"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": "Bại tinh",
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-27",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "fe48074c2313876f81b682dc9a18b0766a10fc00b75421a45c8f7f3a9ccca63b"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-27",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "fe48074c2313876f81b682dc9a18b0766a10fc00b75421a45c8f7f3a9ccca63b"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.27",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "wasteful_loss",
+          "labelVi": "Hoang hủy, hao hụt tài lộc",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-27",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "3c4e175f39ffdd91d8323b1f3a1c502005b32b72fe2bc9810c1fe39d3877062b"
+            }
+          ]
+        },
+        {
+          "key": "separation",
+          "labelVi": "Gây ly tán, xa cách",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-27",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "3c4e175f39ffdd91d8323b1f3a1c502005b32b72fe2bc9810c1fe39d3877062b"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "brightness_listed",
+          "relation": "đắc địa",
+          "branches": [
+            "Dần",
+            "Thân",
+            "Mão",
+            "Dậu"
+          ],
+          "binding": "NOT_APPLIED_BRIGHTNESS_NOT_USED",
+          "evidence": [
+            {
+              "source": "TB-3-27",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Đại Hao và Tiểu Hao trong một mục, xếp cả hai vào nhóm bại tinh và ghi cả hai thuộc Hỏa. Sách luận chung hai sao và không cho sao nào trong hai sao một nghĩa riêng; phần này trình bày lời luận chung ấy cho Tiểu Hao. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Mục này không nêu nghĩa tốt nào cho hai sao. Sách chỉ ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu mà không nói khi đắc địa thì nghĩa thay đổi ra sao.",
+        "unfavourableVi": "Theo sách, hai sao chủ sự hoang hủy, làm hao hụt tài lộc, và gây ra sự ly tán, xa cách.",
+        "conditionsVi": "Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu, nhưng không nêu điều kiện cung, giới tính hay sao đi cùng cho lời luận. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Đại Hao – Tiểu Hao trong Tân Biên; sách không cho Đại Hao hay Tiểu Hao một nghĩa riêng. Sao Đại Hao được trình bày ở mục riêng của sao ấy, theo một nguồn khác; hai nguồn không được đối chiếu ở đây.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời hao hụt tài lộc không định lượng mức tổn thất."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.tang_mon",
+      "starId": "tang_mon",
+      "nameVi": "Tang Môn",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.28 heading names Tang Môn; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-28",
+            "startLine": 1,
+            "endLine": 10,
+            "lfSha256": "c8bd56d4ab2a04516ddada06ffceb19f0a4555dffb3e30c71e16248670301ef6"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": "Bại tinh",
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-28",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "77d7a56cee2a54447c1826dc869a0b64825cd6bf5c26b57acbf1eb543b75d4fb"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Mộc"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "77d7a56cee2a54447c1826dc869a0b64825cd6bf5c26b57acbf1eb543b75d4fb"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.28",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "fierce_tragic",
+          "labelVi": "Dũng mãnh, bạo tợn, bi thảm",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "7200aaad2f940a13f36aeddc94bf46854e61e094d242cbe9cda230ddc4a6c7a9"
+            }
+          ]
+        },
+        {
+          "key": "mourning_illness_calamity",
+          "labelVi": "Gây tang thương, bệnh tật, tai họa",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "7200aaad2f940a13f36aeddc94bf46854e61e094d242cbe9cda230ddc4a6c7a9"
+            }
+          ]
+        },
+        {
+          "key": "wealth_loss",
+          "labelVi": "Làm hao hụt tài lộc",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 3,
+              "endLine": 4,
+              "lfSha256": "aabdf48d2aa71fbdbba3819a96c3c5836ad50ed3efe82fcdb4b3ea3f890a41ea"
+            }
+          ]
+        },
+        {
+          "key": "career_harm_if_weak",
+          "labelVi": "Hãm địa: phương hại công danh",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "da8ce8998dea18c866b89cbed609003b9639ce69c8eeea943f7eda199fe5055c"
+            }
+          ]
+        },
+        {
+          "key": "tau_thu_same_palace",
+          "labelVi": "Gặp Tấu Thư đồng cung: lợi học hành, công danh",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 5,
+              "endLine": 6,
+              "lfSha256": "309272d77385b51dc5e9d98085670fad2829df39b95014b3efcafa02e5c09119"
+            }
+          ]
+        },
+        {
+          "key": "phi_liem_same_palace",
+          "labelVi": "Gặp Phi Liêm đồng cung: may mắn đến mau",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 7,
+              "endLine": 9,
+              "lfSha256": "be01df8f41bce69a4712af4d3788c502a5f3bedcd796b185d36bbab1039df505"
+            }
+          ]
+        },
+        {
+          "key": "rank_power_line",
+          "labelVi": "Dòng riêng cuối mục: chủ chức vị, quyền thế",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 10,
+              "endLine": 10,
+              "lfSha256": "1ee85ea60310e73d25c7ec9e1be3005390ab1bdfacfbb48c40db023b349c7e8c"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "brightness_listed",
+          "relation": "đắc địa / hãm địa",
+          "branches": [
+            "Dần",
+            "Thân",
+            "Mão",
+            "Dậu"
+          ],
+          "binding": "NOT_APPLIED_BRIGHTNESS_NOT_USED",
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2"
+            },
+            {
+              "source": "TB-3-28",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "da8ce8998dea18c866b89cbed609003b9639ce69c8eeea943f7eda199fe5055c"
+            }
+          ]
+        },
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "tau_thu_same_palace",
+          "relation": "đồng cung",
+          "sourceTokens": [
+            "Tấu"
+          ],
+          "binding": "NOT_EXECUTED",
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 5,
+              "endLine": 6,
+              "lfSha256": "309272d77385b51dc5e9d98085670fad2829df39b95014b3efcafa02e5c09119"
+            }
+          ]
+        },
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "phi_liem_same_palace",
+          "relation": "đồng cung",
+          "sourceTokens": [
+            "Phi"
+          ],
+          "binding": "NOT_EXECUTED",
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 7,
+              "endLine": 9,
+              "lfSha256": "be01df8f41bce69a4712af4d3788c502a5f3bedcd796b185d36bbab1039df505"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Tang Môn và Bạch Hổ trong một mục, xếp cả hai vào nhóm bại tinh; sách ghi Tang Môn thuộc Mộc, Bạch Hổ thuộc Kim. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy, giống nhau ở mục Tang Môn và mục Bạch Hổ. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, gặp Tấu Thư đồng cung thì ví như hổ đội hòm sắt: lợi cho việc học hành, thi cử, cầu công danh. Câu này cũng ghi: chủ chức vị, quyền thế. Gặp Phi Liêm đồng cung thì ví như hổ mọc cánh: vui vẻ, nhanh nhẹn, lợi cho việc thi cử, cầu công danh, đem những sự may mắn đáng mừng đến một cách mau chóng.",
+          "Cuối mục, sách ghi thêm một dòng: chủ chức vị, quyền thế."
+        ],
+        "unfavourableVi": "Theo sách, hai sao chủ sự dũng mãnh, bạo tợn, bi thảm; gây tang thương, bệnh tật, tai họa, và làm hao hụt tài lộc. Nếu hãm địa thì lại phương hại đến công danh.",
+        "conditionsVi": "Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu và nói nếu hãm địa thì phương hại công danh. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Hai câu tốt về Tấu Thư và Phi Liêm chỉ ứng khi sao ấy đồng cung; sách chỉ ghi tắt là Tấu và Phi. Hai câu ấy dùng hình ảnh con hổ, nhưng sách đặt chúng trong mục chung và không nói rõ chúng áp cho Tang Môn, cho Bạch Hổ hay cho cả hai. Dòng chủ chức vị, quyền thế đứng riêng sau câu Phi Liêm, nên không rõ đó là lời chung hay tiếp câu trên. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Tang Môn – Bạch Hổ trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời về tang thương, bệnh tật, tai họa là lời luận cổ, không phải lời đoán về sức khỏe hay sự việc của một người cụ thể."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.bach_ho",
+      "starId": "bach_ho",
+      "nameVi": "Bạch Hổ",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.28 heading names Bạch Hổ; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-28",
+            "startLine": 1,
+            "endLine": 10,
+            "lfSha256": "c8bd56d4ab2a04516ddada06ffceb19f0a4555dffb3e30c71e16248670301ef6"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": "Bại tinh",
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-28",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "77d7a56cee2a54447c1826dc869a0b64825cd6bf5c26b57acbf1eb543b75d4fb"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Kim"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "77d7a56cee2a54447c1826dc869a0b64825cd6bf5c26b57acbf1eb543b75d4fb"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.28",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "fierce_tragic",
+          "labelVi": "Dũng mãnh, bạo tợn, bi thảm",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "7200aaad2f940a13f36aeddc94bf46854e61e094d242cbe9cda230ddc4a6c7a9"
+            }
+          ]
+        },
+        {
+          "key": "mourning_illness_calamity",
+          "labelVi": "Gây tang thương, bệnh tật, tai họa",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "7200aaad2f940a13f36aeddc94bf46854e61e094d242cbe9cda230ddc4a6c7a9"
+            }
+          ]
+        },
+        {
+          "key": "wealth_loss",
+          "labelVi": "Làm hao hụt tài lộc",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 3,
+              "endLine": 4,
+              "lfSha256": "aabdf48d2aa71fbdbba3819a96c3c5836ad50ed3efe82fcdb4b3ea3f890a41ea"
+            }
+          ]
+        },
+        {
+          "key": "career_harm_if_weak",
+          "labelVi": "Hãm địa: phương hại công danh",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "da8ce8998dea18c866b89cbed609003b9639ce69c8eeea943f7eda199fe5055c"
+            }
+          ]
+        },
+        {
+          "key": "tau_thu_same_palace",
+          "labelVi": "Gặp Tấu Thư đồng cung: lợi học hành, công danh",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 5,
+              "endLine": 6,
+              "lfSha256": "309272d77385b51dc5e9d98085670fad2829df39b95014b3efcafa02e5c09119"
+            }
+          ]
+        },
+        {
+          "key": "phi_liem_same_palace",
+          "labelVi": "Gặp Phi Liêm đồng cung: may mắn đến mau",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 7,
+              "endLine": 9,
+              "lfSha256": "be01df8f41bce69a4712af4d3788c502a5f3bedcd796b185d36bbab1039df505"
+            }
+          ]
+        },
+        {
+          "key": "rank_power_line",
+          "labelVi": "Dòng riêng cuối mục: chủ chức vị, quyền thế",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 10,
+              "endLine": 10,
+              "lfSha256": "1ee85ea60310e73d25c7ec9e1be3005390ab1bdfacfbb48c40db023b349c7e8c"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "brightness_listed",
+          "relation": "đắc địa / hãm địa",
+          "branches": [
+            "Dần",
+            "Thân",
+            "Mão",
+            "Dậu"
+          ],
+          "binding": "NOT_APPLIED_BRIGHTNESS_NOT_USED",
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2"
+            },
+            {
+              "source": "TB-3-28",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "da8ce8998dea18c866b89cbed609003b9639ce69c8eeea943f7eda199fe5055c"
+            }
+          ]
+        },
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "tau_thu_same_palace",
+          "relation": "đồng cung",
+          "sourceTokens": [
+            "Tấu"
+          ],
+          "binding": "NOT_EXECUTED",
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 5,
+              "endLine": 6,
+              "lfSha256": "309272d77385b51dc5e9d98085670fad2829df39b95014b3efcafa02e5c09119"
+            }
+          ]
+        },
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "phi_liem_same_palace",
+          "relation": "đồng cung",
+          "sourceTokens": [
+            "Phi"
+          ],
+          "binding": "NOT_EXECUTED",
+          "evidence": [
+            {
+              "source": "TB-3-28",
+              "startLine": 7,
+              "endLine": 9,
+              "lfSha256": "be01df8f41bce69a4712af4d3788c502a5f3bedcd796b185d36bbab1039df505"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Tang Môn và Bạch Hổ trong một mục, xếp cả hai vào nhóm bại tinh; sách ghi Tang Môn thuộc Mộc, Bạch Hổ thuộc Kim. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy, giống nhau ở mục Tang Môn và mục Bạch Hổ. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, gặp Tấu Thư đồng cung thì ví như hổ đội hòm sắt: lợi cho việc học hành, thi cử, cầu công danh. Câu này cũng ghi: chủ chức vị, quyền thế. Gặp Phi Liêm đồng cung thì ví như hổ mọc cánh: vui vẻ, nhanh nhẹn, lợi cho việc thi cử, cầu công danh, đem những sự may mắn đáng mừng đến một cách mau chóng.",
+          "Cuối mục, sách ghi thêm một dòng: chủ chức vị, quyền thế."
+        ],
+        "unfavourableVi": "Theo sách, hai sao chủ sự dũng mãnh, bạo tợn, bi thảm; gây tang thương, bệnh tật, tai họa, và làm hao hụt tài lộc. Nếu hãm địa thì lại phương hại đến công danh.",
+        "conditionsVi": "Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu và nói nếu hãm địa thì phương hại công danh. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Hai câu tốt về Tấu Thư và Phi Liêm chỉ ứng khi sao ấy đồng cung; sách chỉ ghi tắt là Tấu và Phi. Hai câu ấy dùng hình ảnh con hổ, nhưng sách đặt chúng trong mục chung và không nói rõ chúng áp cho Tang Môn, cho Bạch Hổ hay cho cả hai. Dòng chủ chức vị, quyền thế đứng riêng sau câu Phi Liêm, nên không rõ đó là lời chung hay tiếp câu trên. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Tang Môn – Bạch Hổ trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời về tang thương, bệnh tật, tai họa là lời luận cổ, không phải lời đoán về sức khỏe hay sự việc của một người cụ thể."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.thien_khoc",
+      "starId": "thien_khoc",
+      "nameVi": "Thiên Khốc",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.29 heading names Thiên Khốc; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-29",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "700e9dbdcc14662151c92f274f76004feef53465abc53a68bf61c181aad9b4b9"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": "Bại tinh",
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-29",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "2764df222fdcbfe77b74f976af9db6f0b751cd3db1e6e3b866a96da23123eda3"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "2764df222fdcbfe77b74f976af9db6f0b751cd3db1e6e3b866a96da23123eda3"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.29",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "melancholy_anxiety",
+          "labelVi": "Đa sầu, đa cảm, buồn rầu, hoảng hốt",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "7bef175488acdf3d6848823f3062790077a62773f60db7008b85b23dbd8174be"
+            }
+          ]
+        },
+        {
+          "key": "illness_mourning",
+          "labelVi": "Gây bệnh tật, tang thương",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 3,
+              "endLine": 4,
+              "lfSha256": "650957d3a4b315fe86632771007064a66136624f29084a139a8b094a263777f4"
+            }
+          ]
+        },
+        {
+          "key": "early_obstruction_later_success",
+          "labelVi": "Ngăn trở buổi đầu, về sau thì thành",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "9c3107d13678d3bd38f7d6e3afd3e5f44e8eb21b8be9f086a7747767d4e5900a"
+            }
+          ]
+        },
+        {
+          "key": "sharp_speech_if_strong",
+          "labelVi": "Đắc địa: lời nói thêm đanh thép",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 5,
+              "endLine": 5,
+              "lfSha256": "23565a6275465d059ac2ac31ac00460c6760e394444b66445f325fc68377b90f"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "brightness_listed",
+          "relation": "đắc địa",
+          "branches": [
+            "Tý",
+            "Ngọ",
+            "Mão",
+            "Dậu",
+            "Sửu",
+            "Mùi"
+          ],
+          "binding": "NOT_APPLIED_BRIGHTNESS_NOT_USED",
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "6bdd4c451ed20006d11862cc1009e9406b17530911a348a581fd2201b0b1c838"
+            },
+            {
+              "source": "TB-3-29",
+              "startLine": 5,
+              "endLine": 5,
+              "lfSha256": "23565a6275465d059ac2ac31ac00460c6760e394444b66445f325fc68377b90f"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thiên Khốc và Thiên Hư trong một mục, xếp cả hai vào nhóm bại tinh và ghi cả hai thuộc Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, nếu đắc địa thì hai sao lại khiến lời nói thêm đanh thép. Sách cũng ghi sự ngăn trở ở buổi đầu, về sau thì thành (tiên trở, hậu thành).",
+        "unfavourableVi": "Theo sách, hai sao chủ sự đa sầu, đa cảm, buồn rầu, hoảng hốt, hay suy nghĩ xa xôi; gây ra bệnh tật, tang thương, và làm ngăn trở mọi công việc lúc ban đầu.",
+        "conditionsVi": "Sách ghi hai sao đắc địa ở Tý, Ngọ, Mão, Dậu, Sửu, Mùi; câu về lời nói đanh thép chỉ áp dụng khi đắc địa. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thiên Khốc – Thiên Hư trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời về bệnh tật, tang thương là lời luận cổ, không phải lời đoán về một người cụ thể."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.thien_hu",
+      "starId": "thien_hu",
+      "nameVi": "Thiên Hư",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.29 heading names Thiên Hư; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-29",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "700e9dbdcc14662151c92f274f76004feef53465abc53a68bf61c181aad9b4b9"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": "Bại tinh",
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-29",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "2764df222fdcbfe77b74f976af9db6f0b751cd3db1e6e3b866a96da23123eda3"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "2764df222fdcbfe77b74f976af9db6f0b751cd3db1e6e3b866a96da23123eda3"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.29",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "melancholy_anxiety",
+          "labelVi": "Đa sầu, đa cảm, buồn rầu, hoảng hốt",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "7bef175488acdf3d6848823f3062790077a62773f60db7008b85b23dbd8174be"
+            }
+          ]
+        },
+        {
+          "key": "illness_mourning",
+          "labelVi": "Gây bệnh tật, tang thương",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 3,
+              "endLine": 4,
+              "lfSha256": "650957d3a4b315fe86632771007064a66136624f29084a139a8b094a263777f4"
+            }
+          ]
+        },
+        {
+          "key": "early_obstruction_later_success",
+          "labelVi": "Ngăn trở buổi đầu, về sau thì thành",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "9c3107d13678d3bd38f7d6e3afd3e5f44e8eb21b8be9f086a7747767d4e5900a"
+            }
+          ]
+        },
+        {
+          "key": "sharp_speech_if_strong",
+          "labelVi": "Đắc địa: lời nói thêm đanh thép",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 5,
+              "endLine": 5,
+              "lfSha256": "23565a6275465d059ac2ac31ac00460c6760e394444b66445f325fc68377b90f"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "brightness_listed",
+          "relation": "đắc địa",
+          "branches": [
+            "Tý",
+            "Ngọ",
+            "Mão",
+            "Dậu",
+            "Sửu",
+            "Mùi"
+          ],
+          "binding": "NOT_APPLIED_BRIGHTNESS_NOT_USED",
+          "evidence": [
+            {
+              "source": "TB-3-29",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "6bdd4c451ed20006d11862cc1009e9406b17530911a348a581fd2201b0b1c838"
+            },
+            {
+              "source": "TB-3-29",
+              "startLine": 5,
+              "endLine": 5,
+              "lfSha256": "23565a6275465d059ac2ac31ac00460c6760e394444b66445f325fc68377b90f"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thiên Khốc và Thiên Hư trong một mục, xếp cả hai vào nhóm bại tinh và ghi cả hai thuộc Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, nếu đắc địa thì hai sao lại khiến lời nói thêm đanh thép. Sách cũng ghi sự ngăn trở ở buổi đầu, về sau thì thành (tiên trở, hậu thành).",
+        "unfavourableVi": "Theo sách, hai sao chủ sự đa sầu, đa cảm, buồn rầu, hoảng hốt, hay suy nghĩ xa xôi; gây ra bệnh tật, tang thương, và làm ngăn trở mọi công việc lúc ban đầu.",
+        "conditionsVi": "Sách ghi hai sao đắc địa ở Tý, Ngọ, Mão, Dậu, Sửu, Mùi; câu về lời nói đanh thép chỉ áp dụng khi đắc địa. Ứng dụng chưa dùng độ sáng của sao để chọn lời luận, nên điều kiện đắc địa hay hãm địa chỉ được nêu ở đây, không dùng để lọc. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thiên Khốc – Thiên Hư trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời về bệnh tật, tang thương là lời luận cổ, không phải lời đoán về một người cụ thể."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.tam_thai",
+      "starId": "tam_thai",
+      "nameVi": "Tam Thai",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.34 heading names Tam Thai; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-34",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "4e1ad84d03fa9fdb92ed0bc90e06219e24aeb5eadd312dfe67b7390b94a68302"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-34",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "7f28e9b04e7ce6db8e8bc51352943c1535376b236728c67cbb343e69212d4f7f"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-34",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "7f28e9b04e7ce6db8e8bc51352943c1535376b236728c67cbb343e69212d4f7f"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.34",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "wise_dignified",
+          "labelVi": "Khôn ngoan, bệ vệ, phúc hậu",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-34",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "85039149314e1df1befca9ecd720e4406e0cb69d22d76e5ce261f458d15d15bf"
+            }
+          ]
+        },
+        {
+          "key": "likes_leisure",
+          "labelVi": "Thích an nhàn",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-34",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "85039149314e1df1befca9ecd720e4406e0cb69d22d76e5ce261f458d15d15bf"
+            }
+          ]
+        },
+        {
+          "key": "property_enhanced",
+          "labelVi": "Làm nhà đất thêm cao đẹp",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-34",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "ccd37d23a6389d1b3493333a319b0c268bd30697167faecfcaec8d04097941d0"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Tam Thai và Bát Tọa trong một mục; sách ghi Tam Thai thuộc Thủy, Bát Tọa thuộc Mộc. Sách luận chung hai sao trong một mục và không tách nghĩa riêng cho từng sao. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, hai sao chủ sự khôn ngoan, bệ vệ, phúc hậu, thích an nhàn, và làm cho nhà đất thêm cao đẹp.",
+        "unfavourableVi": "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Tam Thai – Bát Tọa trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Bản sách có một câu bị cụt, chỉ còn \"đem lại sự\", không rõ đem lại điều gì; câu này không được trình bày như một lời luận.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.bat_toa",
+      "starId": "bat_toa",
+      "nameVi": "Bát Tọa",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.34 heading names Bát Tọa; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-34",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "4e1ad84d03fa9fdb92ed0bc90e06219e24aeb5eadd312dfe67b7390b94a68302"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-34",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "7f28e9b04e7ce6db8e8bc51352943c1535376b236728c67cbb343e69212d4f7f"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Mộc"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-34",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "7f28e9b04e7ce6db8e8bc51352943c1535376b236728c67cbb343e69212d4f7f"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.34",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "wise_dignified",
+          "labelVi": "Khôn ngoan, bệ vệ, phúc hậu",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-34",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "85039149314e1df1befca9ecd720e4406e0cb69d22d76e5ce261f458d15d15bf"
+            }
+          ]
+        },
+        {
+          "key": "likes_leisure",
+          "labelVi": "Thích an nhàn",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-34",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "85039149314e1df1befca9ecd720e4406e0cb69d22d76e5ce261f458d15d15bf"
+            }
+          ]
+        },
+        {
+          "key": "property_enhanced",
+          "labelVi": "Làm nhà đất thêm cao đẹp",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-34",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "ccd37d23a6389d1b3493333a319b0c268bd30697167faecfcaec8d04097941d0"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Tam Thai và Bát Tọa trong một mục; sách ghi Tam Thai thuộc Thủy, Bát Tọa thuộc Mộc. Sách luận chung hai sao trong một mục và không tách nghĩa riêng cho từng sao. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, hai sao chủ sự khôn ngoan, bệ vệ, phúc hậu, thích an nhàn, và làm cho nhà đất thêm cao đẹp.",
+        "unfavourableVi": "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Tam Thai – Bát Tọa trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Bản sách có một câu bị cụt, chỉ còn \"đem lại sự\", không rõ đem lại điều gì; câu này không được trình bày như một lời luận.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.an_quang",
+      "starId": "an_quang",
+      "nameVi": "Ân Quang",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.35 heading names Ân Quang; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-35",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "1fcf618290374d1736be37f4f044f831a53c9e7580612a4c175bc2d11b31872a"
+          },
+          {
+            "source": "TB-3-35",
+            "startLine": 7,
+            "endLine": 8,
+            "lfSha256": "4596e4f45912730ae79ade7e5965938ac68dbf284738e3bcce12903d1b33fac8"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-35",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "bcac4f122d2380d27315aa250b706758506bb8ca96bb951dc5fcc01f9d055d64"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Mộc"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "bcac4f122d2380d27315aa250b706758506bb8ca96bb951dc5fcc01f9d055d64"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.35",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "kind_grateful",
+          "labelVi": "Thông minh, ôn hòa, trọng ân nghĩa, nhân hậu",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "bbfc818166d0332599f1d40b3e2185ce02308f02ea8830ad5fed59ed46d779b2"
+            }
+          ]
+        },
+        {
+          "key": "rescuer_lucky",
+          "labelVi": "Cứu khốn phò nguy, đem lại nhiều may mắn",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "2ebec4d6ca57c9387def96da605f8c2de91db014550d67c2a2dc85f1c7c2eed3"
+            }
+          ]
+        },
+        {
+          "key": "dispels_illness_calamity",
+          "labelVi": "Giải trừ bệnh tật, tai họa",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "9b2e5dfa0326aee028c6aa4e7d55f57a23c8341b5c4687e3d97a56db9ef7ceae"
+            }
+          ]
+        },
+        {
+          "key": "restrains_dao_hong",
+          "labelVi": "Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 7,
+              "endLine": 7,
+              "lfSha256": "130ab7a9d775948440b6bac23cd52cbbc52a4a42346c16591711c4c8eed8ff36"
+            }
+          ]
+        },
+        {
+          "key": "unharmed_by_sat",
+          "labelVi": "Gặp sát tinh vô hại",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 8,
+              "endLine": 8,
+              "lfSha256": "d9015088fb8325eba1f6ce33ef32c0aefe1a2cbbd99ed5fc0b7922c6efc93d40"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "tinh_hoa_nguyet_reading",
+          "affects": [],
+          "editorialKind": "textual_variant",
+          "note": "The PDF text reads \"tinh hoa nguyệt\"; read as \"tính hoa nguyệt\" as in §3.63 of the same book.",
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 7,
+              "endLine": 7,
+              "lfSha256": "130ab7a9d775948440b6bac23cd52cbbc52a4a42346c16591711c4c8eed8ff36"
+            },
+            {
+              "source": "TB-3-63",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Ân Quang và Thiên Quý trong một mục; sách ghi Ân Quang thuộc Mộc, Thiên Quý thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, hai sao chủ sự thông minh, vui vẻ, ôn hòa, trọng ân nghĩa, nhân hậu, từ thiện; cứu người khốn khó, giúp người nguy nan, đem lại nhiều sự may mắn, và giải trừ bệnh tật, tai họa.",
+          "Sách cũng nói hai sao chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan, và gặp sát tinh thì vô hại."
+        ],
+        "unfavourableVi": "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số.",
+        "conditionsVi": "Câu chế tính hoa nguyệt chỉ áp dụng khi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Câu gặp sát tinh vô hại không nói rõ những sát tinh nào. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Bản sách ghi \"tinh hoa nguyệt\"; ở đây đọc là \"tính hoa nguyệt\", như cách ghi ở mục Long Đức – Phúc Đức của cùng sách.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Ân Quang – Thiên Quý trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.thien_quy",
+      "starId": "thien_quy",
+      "nameVi": "Thiên Quý",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.35 heading names Thiên Quý; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-35",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "1fcf618290374d1736be37f4f044f831a53c9e7580612a4c175bc2d11b31872a"
+          },
+          {
+            "source": "TB-3-35",
+            "startLine": 7,
+            "endLine": 8,
+            "lfSha256": "4596e4f45912730ae79ade7e5965938ac68dbf284738e3bcce12903d1b33fac8"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-35",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "bcac4f122d2380d27315aa250b706758506bb8ca96bb951dc5fcc01f9d055d64"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "bcac4f122d2380d27315aa250b706758506bb8ca96bb951dc5fcc01f9d055d64"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.35",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "kind_grateful",
+          "labelVi": "Thông minh, ôn hòa, trọng ân nghĩa, nhân hậu",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "bbfc818166d0332599f1d40b3e2185ce02308f02ea8830ad5fed59ed46d779b2"
+            }
+          ]
+        },
+        {
+          "key": "rescuer_lucky",
+          "labelVi": "Cứu khốn phò nguy, đem lại nhiều may mắn",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "2ebec4d6ca57c9387def96da605f8c2de91db014550d67c2a2dc85f1c7c2eed3"
+            }
+          ]
+        },
+        {
+          "key": "dispels_illness_calamity",
+          "labelVi": "Giải trừ bệnh tật, tai họa",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "9b2e5dfa0326aee028c6aa4e7d55f57a23c8341b5c4687e3d97a56db9ef7ceae"
+            }
+          ]
+        },
+        {
+          "key": "restrains_dao_hong",
+          "labelVi": "Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 7,
+              "endLine": 7,
+              "lfSha256": "130ab7a9d775948440b6bac23cd52cbbc52a4a42346c16591711c4c8eed8ff36"
+            }
+          ]
+        },
+        {
+          "key": "unharmed_by_sat",
+          "labelVi": "Gặp sát tinh vô hại",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 8,
+              "endLine": 8,
+              "lfSha256": "d9015088fb8325eba1f6ce33ef32c0aefe1a2cbbd99ed5fc0b7922c6efc93d40"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "tinh_hoa_nguyet_reading",
+          "affects": [],
+          "editorialKind": "textual_variant",
+          "note": "The PDF text reads \"tinh hoa nguyệt\"; read as \"tính hoa nguyệt\" as in §3.63 of the same book.",
+          "evidence": [
+            {
+              "source": "TB-3-35",
+              "startLine": 7,
+              "endLine": 7,
+              "lfSha256": "130ab7a9d775948440b6bac23cd52cbbc52a4a42346c16591711c4c8eed8ff36"
+            },
+            {
+              "source": "TB-3-63",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Ân Quang và Thiên Quý trong một mục; sách ghi Ân Quang thuộc Mộc, Thiên Quý thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, hai sao chủ sự thông minh, vui vẻ, ôn hòa, trọng ân nghĩa, nhân hậu, từ thiện; cứu người khốn khó, giúp người nguy nan, đem lại nhiều sự may mắn, và giải trừ bệnh tật, tai họa.",
+          "Sách cũng nói hai sao chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan, và gặp sát tinh thì vô hại."
+        ],
+        "unfavourableVi": "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số.",
+        "conditionsVi": "Câu chế tính hoa nguyệt chỉ áp dụng khi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Câu gặp sát tinh vô hại không nói rõ những sát tinh nào. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Bản sách ghi \"tinh hoa nguyệt\"; ở đây đọc là \"tính hoa nguyệt\", như cách ghi ở mục Long Đức – Phúc Đức của cùng sách.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Ân Quang – Thiên Quý trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.hong_loan",
+      "starId": "hong_loan",
+      "nameVi": "Hồng Loan",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.36 heading names Hồng Loan; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-36",
+            "startLine": 1,
+            "endLine": 15,
+            "lfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-36",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "736b280f03a60ad6c705b527e828468f4885013f6ca20c339e80a0930a3f44aa"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy đới Kim"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "736b280f03a60ad6c705b527e828468f4885013f6ca20c339e80a0930a3f44aa"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.36",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "joyful_quick",
+          "labelVi": "Vui vẻ, mau mắn, đem lại nhiều sự vui mừng",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "5330b4a4b63d7a39bf8ceeb7ca3f652d7349378e6157bcdd148b5012e90b7f85"
+            },
+            {
+              "source": "TB-3-36",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "1c49627f7bda28834b5aa216730dadb9fd3eb8fedee1a1915efc854737b4fa45"
+            }
+          ]
+        },
+        {
+          "key": "feminine_matters_spouse",
+          "labelVi": "Chủ việc đàn bà, con gái; ảnh hưởng đến vợ hay chồng",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 2,
+              "endLine": 4,
+              "lfSha256": "7e10c2923b789c8977b9c53a919103b19c66761db5ba01621bb19b56c07d3a20"
+            }
+          ]
+        },
+        {
+          "key": "marriage_exam_career",
+          "labelVi": "Liên quan cưới hỏi; lợi thi cử, công danh",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "1c49627f7bda28834b5aa216730dadb9fd3eb8fedee1a1915efc854737b4fa45"
+            }
+          ]
+        },
+        {
+          "key": "brightens_major_stars",
+          "labelVi": "Làm Tử Vi, Thiên Phủ, Thái Dương, Thái Âm thêm tốt",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 6,
+              "endLine": 6,
+              "lfSha256": "b87b6391d963565fc7f8faa485988ec84843a015f9f2d5086b0829676524803d"
+            }
+          ]
+        },
+        {
+          "key": "tam_minh",
+          "labelVi": "Cùng Đào Hoa, Thiên Hỷ thành bộ Tam Minh",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 7,
+              "endLine": 8,
+              "lfSha256": "8625856aa3d59527e17b9c9954d9438353312a35dde76e3a091898bcb0d27d21"
+            }
+          ]
+        },
+        {
+          "key": "amorous",
+          "labelVi": "Đa tình, lẳng lơ, hoa nguyệt",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "5330b4a4b63d7a39bf8ceeb7ca3f652d7349378e6157bcdd148b5012e90b7f85"
+            }
+          ]
+        },
+        {
+          "key": "two_marriages_menh_than",
+          "labelVi": "Mệnh, Thân có Đào hay Hồng: hai đời vợ hoặc chồng",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+            }
+          ]
+        },
+        {
+          "key": "short_life_with_sat",
+          "labelVi": "Mệnh có Đào hay Hồng gặp nhiều sát tinh: không sống lâu",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 11,
+              "endLine": 12,
+              "lfSha256": "fdf70d2d0448fd5564ea6c2271d0f49ba79cc932c900c6ed00ce6910b3adcdab"
+            }
+          ]
+        },
+        {
+          "key": "female_misconduct_combo",
+          "labelVi": "Nữ mệnh hội Riêu, Đà, Kỵ: không giữ toàn danh tiết",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 13,
+              "endLine": 14,
+              "lfSha256": "baaada0efc576a4b9c29d6cb19c0f9177284743111b768fcd3c10ce46fb77fe6"
+            }
+          ]
+        },
+        {
+          "key": "female_violation_combo",
+          "labelVi": "Nữ mệnh hội thêm Binh, Tướng, Thai: bị hãm hiếp, chửa hoang",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 14,
+              "endLine": 15,
+              "lfSha256": "6dc36af8adb91131e2bf8d5aa327cc7c8e51ed96e464bd7799a351a190ca245a"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "menh_than_seated",
+          "palaceTokens": [
+            "Mệnh",
+            "Thân"
+          ],
+          "relation": "tọa thủ",
+          "binding": "NOT_EXECUTED",
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 9,
+              "endLine": 15,
+              "lfSha256": "6a63c10b71bec980bf88592b694fdf86e77ab387f7697aac2bface6fe440f7fa"
+            }
+          ]
+        },
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "female_only",
+          "sex": "FEMALE",
+          "binding": "NOT_EXECUTED",
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 13,
+              "endLine": 15,
+              "lfSha256": "a3f37a47308a5d1cebc0c697b6bdfe5ae19b7e433ea38b508f37516794e383d8"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "key": "ruc_vo_and_ly_do_readings",
+          "affects": [],
+          "editorialKind": "textual_variant",
+          "note": "PDF text \"rực vỡ\" read as \"rực rỡ\"; \"Có lý do đến việc cưới hỏi\" unclear, rendered only as \"có liên quan đến việc cưới hỏi\".",
+          "evidence": [
+            {
+              "source": "TB-3-36",
+              "startLine": 4,
+              "endLine": 6,
+              "lfSha256": "cc11257f671376d495d521943096a4e05c74961d192b0c18422b141f2e1ad432"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "MENH_THAN_LINES_PRESENTED_NOT_ENCODED_AS_PALACE_UNITS_OD_SUP_PAIR_01"
+        },
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Đào Hoa và Hồng Loan trong một mục; sách ghi Hồng Loan thuộc Thủy đới Kim. Sách luận chung hai sao và không cho sao nào trong hai sao một nghĩa riêng; nhiều câu nêu \"Đào hay Hồng\", tức có một trong hai sao là đủ. Sách nói hai sao chủ mọi sự thuộc về đàn bà, con gái, và có ảnh hưởng đến vợ hay chồng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, hai sao chủ sự vui vẻ, mau mắn, có liên quan đến việc cưới hỏi, lợi cho việc thi cử, cầu công danh, và đem lại nhiều sự vui mừng.",
+          "Sách nói hai sao làm cho Tử Vi, Thiên Phủ, Thái Dương, Thái Âm thêm rực rỡ, tốt đẹp. Đào Hoa, Hồng Loan cùng Thiên Hỷ hợp thành bộ Tam Minh, làm tăng sức sáng cho Thái Dương, Thái Âm."
+        ],
+        "unfavourableVi": [
+          "Theo sách, hai sao cũng chủ sự đa tình, lẳng lơ, hoa nguyệt.",
+          "Theo sách, cung Mệnh hoặc Thân có Đào Hoa hay Hồng Loan tọa thủ thì đàn ông hai đời vợ hoặc có vợ lẽ, đàn bà hai đời chồng.",
+          "Theo sách, cung Mệnh có Đào Hoa hay Hồng Loan tọa thủ mà gặp nhiều sát tinh hội hợp thì tất không thể sống lâu được. Đây là lời luận cổ, không phải lời đoán về tuổi thọ của một người cụ thể.",
+          "Riêng với đàn bà, sách nói cung Mệnh hoặc Thân có Đào Hoa hay Hồng Loan tọa thủ, hội hợp Thiên Riêu, Đà La, Hóa Kỵ thì là người bất chính, không giữ được toàn danh tiết; nếu hội hợp thêm Binh, Tướng, Thai thì tất bị hãm hiếp, chửa hoang. Đây là lời luận cổ về một tổ hợp sao, không phải lời đoán về một người cụ thể."
+        ],
+        "conditionsVi": "Các câu về hai đời vợ chồng, tuổi thọ và danh tiết đòi Đào Hoa hay Hồng Loan tọa thủ cung Mệnh hoặc Thân, đúng như từng câu ghi; câu về tuổi thọ chỉ nói cung Mệnh và đòi gặp nhiều sát tinh, nhưng không nói những sát tinh nào. Hai câu về danh tiết chỉ nói về đàn bà. Sách ghi tắt các sao đi cùng: Riêu, Đà, Kỵ được hiểu là Thiên Riêu, Đà La, Hóa Kỵ; Binh, Tướng, Thai thường được hiểu là Phục Binh, Tướng Quân và Thai, nhưng sách không ghi đủ tên. Các câu gắn với cung Mệnh, Thân được trình bày ở trên nhưng chưa được ứng dụng áp thành lời luận theo cung. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Bản sách có hai chữ khó đọc: \"rực vỡ\" ở đây đọc là \"rực rỡ\"; câu \"có lý do đến việc cưới hỏi\" chưa rõ nghĩa, ở đây chỉ hiểu là có liên quan đến việc cưới hỏi.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Đào Hoa – Hồng Loan trong Tân Biên; sách không cho Đào Hoa hay Hồng Loan một nghĩa riêng. Sao Đào Hoa được trình bày ở mục riêng của sao ấy, theo một nguồn khác; hai nguồn không được đối chiếu ở đây.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.thai_phu",
+      "starId": "thai_phu",
+      "nameVi": "Thai Phụ",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.38 heading names Thai Phụ; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-38",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "c4baa9d310f0349ffefc8d0600004daa859b57680cdb60a08813c989ad868e13"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-38",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "c0aca14ee1a84600215ba251b3dffeb122f40d6020322663165f8743fc5f0bc9"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Kim đới Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-38",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "c0aca14ee1a84600215ba251b3dffeb122f40d6020322663165f8743fc5f0bc9"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.38",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "exam_career_credentials",
+          "labelVi": "Lợi thi cử, công danh; chủ bằng sắc",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-38",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "2eed70df033e66dbb5e650d01fafd3c6377c98d9e617d86269ffda59a4d4f963"
+            }
+          ]
+        },
+        {
+          "key": "vain_showy",
+          "labelVi": "Tự đắc, khoe khoang, hiếu danh, ưa bề ngoài",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-38",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "f9701b9281adfcf94d9eac5b12ca498eb7a3244399a43b74551fe940af598e85"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thai Phụ và Phong Cáo trong một mục; sách ghi Thai Phụ thuộc Kim đới Thổ, Phong Cáo thuộc Thổ đới Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, hai sao lợi cho việc thi cử, cầu công danh, và chủ về bằng sắc (văn bằng, sắc phong).",
+        "unfavourableVi": "Theo sách, hai sao cũng chủ tính tự đắc, khoe khoang, hiếu danh, ưa hình thức bề ngoài.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thai Phụ – Phong Cáo trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.phong_cao",
+      "starId": "phong_cao",
+      "nameVi": "Phong Cáo",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.38 heading names Phong Cáo; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-38",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "c4baa9d310f0349ffefc8d0600004daa859b57680cdb60a08813c989ad868e13"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-38",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "c0aca14ee1a84600215ba251b3dffeb122f40d6020322663165f8743fc5f0bc9"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ đới Thủy"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-38",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "c0aca14ee1a84600215ba251b3dffeb122f40d6020322663165f8743fc5f0bc9"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.38",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "exam_career_credentials",
+          "labelVi": "Lợi thi cử, công danh; chủ bằng sắc",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-38",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "2eed70df033e66dbb5e650d01fafd3c6377c98d9e617d86269ffda59a4d4f963"
+            }
+          ]
+        },
+        {
+          "key": "vain_showy",
+          "labelVi": "Tự đắc, khoe khoang, hiếu danh, ưa bề ngoài",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-38",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "f9701b9281adfcf94d9eac5b12ca498eb7a3244399a43b74551fe940af598e85"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thai Phụ và Phong Cáo trong một mục; sách ghi Thai Phụ thuộc Kim đới Thổ, Phong Cáo thuộc Thổ đới Thủy. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, hai sao lợi cho việc thi cử, cầu công danh, và chủ về bằng sắc (văn bằng, sắc phong).",
+        "unfavourableVi": "Theo sách, hai sao cũng chủ tính tự đắc, khoe khoang, hiếu danh, ưa hình thức bề ngoài.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thai Phụ – Phong Cáo trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.thien_giai",
+      "starId": "thien_giai",
+      "nameVi": "Thiên Giải",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.47 heading names Thiên Giải; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-47",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-47",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "9f744d5784bbcf5eddbc23262a3258a32fd7ced399ddfe5a8cde744dea304c2f"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "9f744d5784bbcf5eddbc23262a3258a32fd7ced399ddfe5a8cde744dea304c2f"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.47",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "virtuous_tolerant",
+          "labelVi": "Đức độ, khoan hòa, nhân hậu, từ thiện",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "d7b190780b984b9abe2a8bd92ad4e7ddfac373015dcf817b462c66a401c2b427"
+            }
+          ]
+        },
+        {
+          "key": "rescuer",
+          "labelVi": "Cứu khốn, phò nguy",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "d7b190780b984b9abe2a8bd92ad4e7ddfac373015dcf817b462c66a401c2b427"
+            }
+          ]
+        },
+        {
+          "key": "dispels_illness_adds_fortune",
+          "labelVi": "Giải trừ bệnh tật, tai họa; gia tăng phúc thọ",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "00ad2bb60dae3104edf11889050e706d0a570ebaee70a217972e9cfd5e389329"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "giai_than_palace_line_not_applied",
+          "starTokens": [
+            "Giải Thần"
+          ],
+          "palaceTokens": [
+            "Điền Trạch",
+            "Tài Bạch"
+          ],
+          "relation": "tọa thủ",
+          "binding": "NOT_APPLIED_OTHER_STAR",
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "8626cfa77a6352bde7820ae74a1d1d54f1a8f2ce79d58806f1a570c10f302819"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "GIAI_THAN_ONLY_PALACE_LINE_NOT_APPLIED_TO_THIEN_GIAI_DIA_GIAI"
+        },
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thiên Giải, Địa Giải và Giải Thần trong một mục; sách ghi Thiên Giải thuộc Hỏa, Địa Giải thuộc Thổ. Sách không cho Thiên Giải hay Địa Giải một nghĩa riêng. Phần này trình bày lời luận chung ấy, giống nhau ở mục Thiên Giải và mục Địa Giải. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, các sao này chủ về đức độ, khoan hòa, nhân hậu, từ thiện; cứu người khốn khó, giúp người nguy nan; giải trừ bệnh tật, tai họa, và gia tăng phúc thọ.",
+        "unfavourableVi": "Lời chung của mục không nêu nghĩa xấu nào cho Thiên Giải, Địa Giải. Câu bất lợi duy nhất của mục nói riêng về Giải Thần tọa thủ cung Điền Trạch hoặc Tài Bạch (không thể giàu có lớn, của cải hay bị hao hụt); câu ấy không được áp cho hai sao này.",
+        "conditionsVi": "Lời chung của mục không nêu điều kiện về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thiên Giải – Địa Giải – Giải Thần trong Tân Biên; sách không có câu nào cho Thiên Giải hay Địa Giải một nghĩa riêng.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa và gia tăng phúc thọ là lời luận cổ, không phải lời bảo đảm về sức khỏe hay tuổi thọ."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.dia_giai",
+      "starId": "dia_giai",
+      "nameVi": "Địa Giải",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.47 heading names Địa Giải; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-47",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-47",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "9f744d5784bbcf5eddbc23262a3258a32fd7ced399ddfe5a8cde744dea304c2f"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "9f744d5784bbcf5eddbc23262a3258a32fd7ced399ddfe5a8cde744dea304c2f"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.47",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "virtuous_tolerant",
+          "labelVi": "Đức độ, khoan hòa, nhân hậu, từ thiện",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "d7b190780b984b9abe2a8bd92ad4e7ddfac373015dcf817b462c66a401c2b427"
+            }
+          ]
+        },
+        {
+          "key": "rescuer",
+          "labelVi": "Cứu khốn, phò nguy",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "d7b190780b984b9abe2a8bd92ad4e7ddfac373015dcf817b462c66a401c2b427"
+            }
+          ]
+        },
+        {
+          "key": "dispels_illness_adds_fortune",
+          "labelVi": "Giải trừ bệnh tật, tai họa; gia tăng phúc thọ",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "00ad2bb60dae3104edf11889050e706d0a570ebaee70a217972e9cfd5e389329"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "key": "giai_than_palace_line_not_applied",
+          "starTokens": [
+            "Giải Thần"
+          ],
+          "palaceTokens": [
+            "Điền Trạch",
+            "Tài Bạch"
+          ],
+          "relation": "tọa thủ",
+          "binding": "NOT_APPLIED_OTHER_STAR",
+          "evidence": [
+            {
+              "source": "TB-3-47",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "8626cfa77a6352bde7820ae74a1d1d54f1a8f2ce79d58806f1a570c10f302819"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "GIAI_THAN_ONLY_PALACE_LINE_NOT_APPLIED_TO_THIEN_GIAI_DIA_GIAI"
+        },
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thiên Giải, Địa Giải và Giải Thần trong một mục; sách ghi Thiên Giải thuộc Hỏa, Địa Giải thuộc Thổ. Sách không cho Thiên Giải hay Địa Giải một nghĩa riêng. Phần này trình bày lời luận chung ấy, giống nhau ở mục Thiên Giải và mục Địa Giải. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, các sao này chủ về đức độ, khoan hòa, nhân hậu, từ thiện; cứu người khốn khó, giúp người nguy nan; giải trừ bệnh tật, tai họa, và gia tăng phúc thọ.",
+        "unfavourableVi": "Lời chung của mục không nêu nghĩa xấu nào cho Thiên Giải, Địa Giải. Câu bất lợi duy nhất của mục nói riêng về Giải Thần tọa thủ cung Điền Trạch hoặc Tài Bạch (không thể giàu có lớn, của cải hay bị hao hụt); câu ấy không được áp cho hai sao này.",
+        "conditionsVi": "Lời chung của mục không nêu điều kiện về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thiên Giải – Địa Giải – Giải Thần trong Tân Biên; sách không có câu nào cho Thiên Giải hay Địa Giải một nghĩa riêng.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa và gia tăng phúc thọ là lời luận cổ, không phải lời bảo đảm về sức khỏe hay tuổi thọ."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.thien_duc",
+      "starId": "thien_duc",
+      "nameVi": "Thiên Đức",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.48 heading names Thiên Đức; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-48",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "199dfc3ae281d6308e09a3a7323b260334c4876600546631c4f429df8f5d546a"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-48",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "8b62958d26ae7d8f08583ee2e292dc66460041ff07de7ace2c172939c8c28c96"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "8b62958d26ae7d8f08583ee2e292dc66460041ff07de7ace2c172939c8c28c96"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.48",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "virtuous_upright",
+          "labelVi": "Đức độ, đoan chính, nhân hậu",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "210dd499c5ac1e82f9813d8325fe373dd4209a39be9cd3005263ca832227942d"
+            }
+          ]
+        },
+        {
+          "key": "restrains_dao_hong",
+          "labelVi": "Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "f95a581a0e9bf7609467ae2e18deea6672da431024856310e9782d8a32c48170"
+            }
+          ]
+        },
+        {
+          "key": "dispels_minor_illness",
+          "labelVi": "Giải trừ bệnh tật nhỏ",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "c90ab898abffa312cb021f75e02be0de1100d5492065145df3628f4af0579ff3"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "tinh_hoa_nguyet_reading",
+          "affects": [],
+          "editorialKind": "textual_variant",
+          "note": "The PDF text reads \"tinh hoa nguyệt\"; read as \"tính hoa nguyệt\" as in §3.63 of the same book.",
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "f95a581a0e9bf7609467ae2e18deea6672da431024856310e9782d8a32c48170"
+            },
+            {
+              "source": "TB-3-63",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thiên Đức và Nguyệt Đức trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, hai sao chủ sự có đức độ, đoan chính, nhân hậu; chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan, và giải trừ được những bệnh tật nhỏ.",
+        "unfavourableVi": "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số.",
+        "conditionsVi": "Câu chế tính hoa nguyệt chỉ áp dụng khi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Bản sách ghi \"tinh hoa nguyệt\"; ở đây đọc là \"tính hoa nguyệt\", như cách ghi ở mục Long Đức – Phúc Đức của cùng sách.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thiên Đức – Nguyệt Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật nhỏ là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.nguyet_duc",
+      "starId": "nguyet_duc",
+      "nameVi": "Nguyệt Đức",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.48 heading names Nguyệt Đức; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-48",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "199dfc3ae281d6308e09a3a7323b260334c4876600546631c4f429df8f5d546a"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-48",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "8b62958d26ae7d8f08583ee2e292dc66460041ff07de7ace2c172939c8c28c96"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "8b62958d26ae7d8f08583ee2e292dc66460041ff07de7ace2c172939c8c28c96"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.48",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "virtuous_upright",
+          "labelVi": "Đức độ, đoan chính, nhân hậu",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "210dd499c5ac1e82f9813d8325fe373dd4209a39be9cd3005263ca832227942d"
+            }
+          ]
+        },
+        {
+          "key": "restrains_dao_hong",
+          "labelVi": "Có Đào Hoa, Hồng Loan: chế tính hoa nguyệt",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "f95a581a0e9bf7609467ae2e18deea6672da431024856310e9782d8a32c48170"
+            }
+          ]
+        },
+        {
+          "key": "dispels_minor_illness",
+          "labelVi": "Giải trừ bệnh tật nhỏ",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "c90ab898abffa312cb021f75e02be0de1100d5492065145df3628f4af0579ff3"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "tinh_hoa_nguyet_reading",
+          "affects": [],
+          "editorialKind": "textual_variant",
+          "note": "The PDF text reads \"tinh hoa nguyệt\"; read as \"tính hoa nguyệt\" as in §3.63 of the same book.",
+          "evidence": [
+            {
+              "source": "TB-3-48",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "f95a581a0e9bf7609467ae2e18deea6672da431024856310e9782d8a32c48170"
+            },
+            {
+              "source": "TB-3-63",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thiên Đức và Nguyệt Đức trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, hai sao chủ sự có đức độ, đoan chính, nhân hậu; chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan, và giải trừ được những bệnh tật nhỏ.",
+        "unfavourableVi": "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số.",
+        "conditionsVi": "Câu chế tính hoa nguyệt chỉ áp dụng khi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Bản sách ghi \"tinh hoa nguyệt\"; ở đây đọc là \"tính hoa nguyệt\", như cách ghi ở mục Long Đức – Phúc Đức của cùng sách.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thiên Đức – Nguyệt Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật nhỏ là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.co_than",
+      "starId": "co_than",
+      "nameVi": "Cô Thần",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.50 heading names Cô Thần; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-50",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "e9b8c5c41518e52a01d338fed6990c8466ab77f0f32c84ace9d841ea04284c1e"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-50",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "475544b97c59f166370d470905d41ca50b4294ba79d6e5e57397bb0b8736c075"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "475544b97c59f166370d470905d41ca50b4294ba79d6e5e57397bb0b8736c075"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.50",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "lonely_cold",
+          "labelVi": "Cô độc, lạnh lùng, khó tính, khắc nghiệt",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "f2f3717bbe2f882a012807910ad8dbbf85201e6b16ae6dc394ca0e56af1f047f"
+            }
+          ]
+        },
+        {
+          "key": "keeps_wealth",
+          "labelVi": "Giữ gìn của cải bền vững",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "5b3a136c3c465e373441de157f5220acb8edea5129b69adfc4b119c32558d6d1"
+            }
+          ]
+        },
+        {
+          "key": "harms_marriage_lineage",
+          "labelVi": "Có hại cho cưới hỏi, vợ chồng, sự nối dõi",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "4fe5fb3ae2507f4c2ed0c2c7e29de38057c0d6f75a5243495a06c4167d11ee36"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "doan_tu_reading",
+          "affects": [],
+          "editorialKind": "textual_variant",
+          "note": "PDF text \"đoàn tự\" read as \"đoàn tụ\".",
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "4fe5fb3ae2507f4c2ed0c2c7e29de38057c0d6f75a5243495a06c4167d11ee36"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Cô Thần và Quả Tú trong một mục và ghi cả hai thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, hai sao giữ gìn của cải bền vững.",
+        "unfavourableVi": "Theo sách, hai sao chủ tính cô độc, lạnh lùng, khó tính, khắc nghiệt, không thích giao thiệp; và có hại cho việc cưới hỏi, cho sự đoàn tụ, chung sống của vợ chồng, và cho sự tiếp nối dòng dõi. Đây là lời luận cổ, không phải lời đoán về hôn nhân hay con cái của một người cụ thể.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Bản sách ghi \"đoàn tự\"; ở đây đọc là \"đoàn tụ\".",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Cô Thần – Quả Tú trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.qua_tu",
+      "starId": "qua_tu",
+      "nameVi": "Quả Tú",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.50 heading names Quả Tú; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-50",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "e9b8c5c41518e52a01d338fed6990c8466ab77f0f32c84ace9d841ea04284c1e"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-50",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "475544b97c59f166370d470905d41ca50b4294ba79d6e5e57397bb0b8736c075"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "475544b97c59f166370d470905d41ca50b4294ba79d6e5e57397bb0b8736c075"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.50",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "lonely_cold",
+          "labelVi": "Cô độc, lạnh lùng, khó tính, khắc nghiệt",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "f2f3717bbe2f882a012807910ad8dbbf85201e6b16ae6dc394ca0e56af1f047f"
+            }
+          ]
+        },
+        {
+          "key": "keeps_wealth",
+          "labelVi": "Giữ gìn của cải bền vững",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "5b3a136c3c465e373441de157f5220acb8edea5129b69adfc4b119c32558d6d1"
+            }
+          ]
+        },
+        {
+          "key": "harms_marriage_lineage",
+          "labelVi": "Có hại cho cưới hỏi, vợ chồng, sự nối dõi",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "4fe5fb3ae2507f4c2ed0c2c7e29de38057c0d6f75a5243495a06c4167d11ee36"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "doan_tu_reading",
+          "affects": [],
+          "editorialKind": "textual_variant",
+          "note": "PDF text \"đoàn tự\" read as \"đoàn tụ\".",
+          "evidence": [
+            {
+              "source": "TB-3-50",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "4fe5fb3ae2507f4c2ed0c2c7e29de38057c0d6f75a5243495a06c4167d11ee36"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Cô Thần và Quả Tú trong một mục và ghi cả hai thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Theo sách, hai sao giữ gìn của cải bền vững.",
+        "unfavourableVi": "Theo sách, hai sao chủ tính cô độc, lạnh lùng, khó tính, khắc nghiệt, không thích giao thiệp; và có hại cho việc cưới hỏi, cho sự đoàn tụ, chung sống của vợ chồng, và cho sự tiếp nối dòng dõi. Đây là lời luận cổ, không phải lời đoán về hôn nhân hay con cái của một người cụ thể.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Bản sách ghi \"đoàn tự\"; ở đây đọc là \"đoàn tụ\".",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Cô Thần – Quả Tú trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.thien_la",
+      "starId": "thien_la",
+      "nameVi": "Thiên La",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.57 heading names Thiên La; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-57",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "6a0c62c1b5dcc75c422ff2d29528f70ce4952772eb26d50ba62d3c1b6a14c149"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-57",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "59be71aee6ba3cc76b5ff981a99cadfb40ec943682031df1a0f630aefe460502"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-57",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "59be71aee6ba3cc76b5ff981a99cadfb40ec943682031df1a0f630aefe460502"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.57",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "sinister_restraining",
+          "labelVi": "Hiểm ác, kìm hãm",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-57",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "d97bfb09037f1d3b833266d7a7094e26316dba418223fc69eadd70ba3bfd967b"
+            }
+          ]
+        },
+        {
+          "key": "obstruction",
+          "labelVi": "Gây rắc rối, ngăn trở mọi việc",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-57",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "d97bfb09037f1d3b833266d7a7094e26316dba418223fc69eadd70ba3bfd967b"
+            }
+          ]
+        },
+        {
+          "key": "arrest_detention",
+          "labelVi": "Chủ sự bắt bớ, giam cầm",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-57",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "4e68a1f47401649895d3a245500cdcaba4e6da88f2a6a575f3571d3d255c749b"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thiên La và Địa Võng trong một mục và ghi cả hai thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Mục này không nêu nghĩa tốt nào cho hai sao.",
+        "unfavourableVi": "Theo sách, hai sao chủ sự hiểm ác, kìm hãm; gây rắc rối, ngăn trở mọi công việc, và chủ sự bắt bớ, giam cầm. Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thiên La – Địa Võng trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.dia_vong",
+      "starId": "dia_vong",
+      "nameVi": "Địa Võng",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.57 heading names Địa Võng; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-57",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "6a0c62c1b5dcc75c422ff2d29528f70ce4952772eb26d50ba62d3c1b6a14c149"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-57",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "59be71aee6ba3cc76b5ff981a99cadfb40ec943682031df1a0f630aefe460502"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-57",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "59be71aee6ba3cc76b5ff981a99cadfb40ec943682031df1a0f630aefe460502"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.57",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "sinister_restraining",
+          "labelVi": "Hiểm ác, kìm hãm",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-57",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "d97bfb09037f1d3b833266d7a7094e26316dba418223fc69eadd70ba3bfd967b"
+            }
+          ]
+        },
+        {
+          "key": "obstruction",
+          "labelVi": "Gây rắc rối, ngăn trở mọi việc",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-57",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "d97bfb09037f1d3b833266d7a7094e26316dba418223fc69eadd70ba3bfd967b"
+            }
+          ]
+        },
+        {
+          "key": "arrest_detention",
+          "labelVi": "Chủ sự bắt bớ, giam cầm",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-57",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "4e68a1f47401649895d3a245500cdcaba4e6da88f2a6a575f3571d3d255c749b"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Thiên La và Địa Võng trong một mục và ghi cả hai thuộc Thổ. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Mục này không nêu nghĩa tốt nào cho hai sao.",
+        "unfavourableVi": "Theo sách, hai sao chủ sự hiểm ác, kìm hãm; gây rắc rối, ngăn trở mọi công việc, và chủ sự bắt bớ, giam cầm. Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Thiên La – Địa Võng trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.tu_phu",
+      "starId": "tu_phu",
+      "nameVi": "Tử Phù",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.61 heading names Tử Phù; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-61",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "b59e14222010e3757ab670627f21634d8829b8f3a9f6699d60e90ef637ddd22a"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-61",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "21c1a3a0c3182bd2612b19c101e2974d7946ce4642844122e740f30812f71bd1"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-61",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "21c1a3a0c3182bd2612b19c101e2974d7946ce4642844122e740f30812f71bd1"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.61",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "sorrow_mourning",
+          "labelVi": "Buồn thảm, chủ tang thương",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-61",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "ddcec6ee9620504d1acd570f57105aae73e8f45d7cde35cbbca67ffdb7d1f7f1"
+            }
+          ]
+        },
+        {
+          "key": "obstruction",
+          "labelVi": "Gây rắc rối, ngăn trở mọi việc",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-61",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "ddcec6ee9620504d1acd570f57105aae73e8f45d7cde35cbbca67ffdb7d1f7f1"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Tử Phù và Trực Phù trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Mục này không nêu nghĩa tốt nào cho hai sao.",
+        "unfavourableVi": "Theo sách, hai sao chủ sự buồn thảm, chủ tang thương, gây rắc rối và ngăn trở mọi việc. Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Tử Phù – Trực Phù trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.truc_phu",
+      "starId": "truc_phu",
+      "nameVi": "Trực Phù",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.61 heading names Trực Phù; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-61",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "b59e14222010e3757ab670627f21634d8829b8f3a9f6699d60e90ef637ddd22a"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-61",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "21c1a3a0c3182bd2612b19c101e2974d7946ce4642844122e740f30812f71bd1"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-61",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "21c1a3a0c3182bd2612b19c101e2974d7946ce4642844122e740f30812f71bd1"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.61",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "sorrow_mourning",
+          "labelVi": "Buồn thảm, chủ tang thương",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-61",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "ddcec6ee9620504d1acd570f57105aae73e8f45d7cde35cbbca67ffdb7d1f7f1"
+            }
+          ]
+        },
+        {
+          "key": "obstruction",
+          "labelVi": "Gây rắc rối, ngăn trở mọi việc",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-61",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "ddcec6ee9620504d1acd570f57105aae73e8f45d7cde35cbbca67ffdb7d1f7f1"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Tử Phù và Trực Phù trong một mục và ghi cả hai thuộc Hỏa. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Mục này không nêu nghĩa tốt nào cho hai sao.",
+        "unfavourableVi": "Theo sách, hai sao chủ sự buồn thảm, chủ tang thương, gây rắc rối và ngăn trở mọi việc. Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể.",
+        "conditionsVi": "Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Tử Phù – Trực Phù trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.long_duc",
+      "starId": "long_duc",
+      "nameVi": "Long Đức",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.63 heading names Long Đức; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-63",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "d3b3f53daec65798bc4e91650ee85b8e1a8e3f7749bc634e812559f6a4f7d01b"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-63",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "5a985e82fc6c33a4023857a04977107515905e2de3d659d4aac76c73fd664430"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-63",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "5a985e82fc6c33a4023857a04977107515905e2de3d659d4aac76c73fd664430"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.63",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "virtuous_gentle",
+          "labelVi": "Đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-63",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "4ab3a473ec7183bf2cb9225ef6627ddc2ecb34bb9e608ee4411495b824e11cc9"
+            }
+          ]
+        },
+        {
+          "key": "dispels_illness_calamity",
+          "labelVi": "Giải trừ bệnh tật, tai họa",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-63",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "2846150cfdd59b438e90dd3028eea53936a097f54ca3656aad506077f515ef2f"
+            }
+          ]
+        },
+        {
+          "key": "tu_duc_restrains_dao_hong",
+          "labelVi": "Gặp Thiên Đức, Nguyệt Đức thành Tứ Đức; chế tính hoa nguyệt của Đào, Hồng",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-63",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Long Đức và Phúc Đức trong một mục; sách ghi Long Đức thuộc Thủy, Phúc Đức thuộc Thổ. Sao Phúc Đức ở đây là một sao, khác với cung Phúc Đức. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, hai sao chủ sự có đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện, và giải trừ những bệnh tật, tai họa.",
+          "Sách nói hai sao gặp Thiên Đức, Nguyệt Đức thì kết hợp thành bộ Tứ Đức, chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan."
+        ],
+        "unfavourableVi": "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số.",
+        "conditionsVi": "Câu về bộ Tứ Đức đòi gặp Thiên Đức, Nguyệt Đức, và câu chế tính hoa nguyệt đòi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Long Đức – Phúc Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tanbien-pairs-1.phuc_duc",
+      "starId": "phuc_duc",
+      "nameVi": "Phúc Đức",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Tân Biên §3.63 heading names Phúc Đức; joint section text under OD-SUP-PAIR-01. The evidence is the whole section (page footers excluded), so every statement, including any statement that the section lacks something, can be checked.",
+        "evidence": [
+          {
+            "source": "TB-3-63",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "d3b3f53daec65798bc4e91650ee85b8e1a8e3f7749bc634e812559f6a4f7d01b"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "TB-3-63",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "5a985e82fc6c33a4023857a04977107515905e2de3d659d4aac76c73fd664430"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "TB-3-63",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "5a985e82fc6c33a4023857a04977107515905e2de3d659d4aac76c73fd664430"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "ENGINE_CATALOG",
+        "note": "B3 engine placement; placement is not meaning and is not adjudicated here.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-PAIR-01.decision.md",
+        "scope": "JOINT_SECTION_TEXT",
+        "section": "3.63",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "virtuous_gentle",
+          "labelVi": "Đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-63",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "4ab3a473ec7183bf2cb9225ef6627ddc2ecb34bb9e608ee4411495b824e11cc9"
+            }
+          ]
+        },
+        {
+          "key": "dispels_illness_calamity",
+          "labelVi": "Giải trừ bệnh tật, tai họa",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "TB-3-63",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "2846150cfdd59b438e90dd3028eea53936a097f54ca3656aad506077f515ef2f"
+            }
+          ]
+        },
+        {
+          "key": "tu_duc_restrains_dao_hong",
+          "labelVi": "Gặp Thiên Đức, Nguyệt Đức thành Tứ Đức; chế tính hoa nguyệt của Đào, Hồng",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "TB-3-63",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_SECTION",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tân Biên của Thái Thứ Lang luận chung Long Đức và Phúc Đức trong một mục; sách ghi Long Đức thuộc Thủy, Phúc Đức thuộc Thổ. Sao Phúc Đức ở đây là một sao, khác với cung Phúc Đức. Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng. Phần này trình bày lời luận chung ấy. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, hai sao chủ sự có đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện, và giải trừ những bệnh tật, tai họa.",
+          "Sách nói hai sao gặp Thiên Đức, Nguyệt Đức thì kết hợp thành bộ Tứ Đức, chế được tính hoa nguyệt, dâm đãng của Đào Hoa, Hồng Loan."
+        ],
+        "unfavourableVi": "Mục này không nêu nghĩa xấu nào cho hai sao. Không suy ra từ đó rằng hai sao luôn đem lại điều tốt trong mọi lá số.",
+        "conditionsVi": "Câu về bộ Tứ Đức đòi gặp Thiên Đức, Nguyệt Đức, và câu chế tính hoa nguyệt đòi có Đào Hoa hoặc Hồng Loan; sách ghi tắt là Đào, Hồng và không nói phải cùng cung hay chỉ cần hội chiếu. Phần này không áp dụng quy tắc tương tác nào.",
+        "limitationsVi": [
+          "Đây là lời luận chung của mục Long Đức – Phúc Đức trong Tân Biên; sách không có câu nào tách nghĩa riêng cho từng sao.",
+          "Đây là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem. Lời giải trừ bệnh tật, tai họa là lời luận cổ, không phải lời bảo đảm về sức khỏe."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-tanbien-pairs-1.2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thieu_am",
+  "reviewedDigest": "805a502ea216bc7b226e716246712e11f9bcd46deb9662e14f8e307054867982",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:59:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Khoa clause (lines 1449-1451) is paraphrased faithfully: gia tăng phúc thọ, cứu khốn phò nguy, giải trừ bệnh tật, tai họa, with the 'Cứu khổn' print form disclosed. 'Chỉ cần một trong hai cách gặp' is supported by the explicit 'hoặc ... hoặc'.",
+          "locator": "D4-AM-1:2-4"
+        },
+        {
+          "severity": "LOW",
+          "text": "The heading element '(Thủy)' for Thiếu Âm is not carried into attributes. Neutral omission only.",
+          "locator": "3.59:1444"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Nhật-sáng-sủa clause is correctly kept to Thiếu Dương only and not transferred to Thiếu Âm; the Khoa condition is kept with both relations (đồng cung / xung chiếu).",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The shared general core (lines 1445-1446: thông minh, vui vẻ, hòa nhã, nhân hậu, từ thiện; giải trừ bệnh tật, tai họa nhỏ) is withheld, but the withholding is disclosed in limitations. It is favourable, not adverse, sex- or period-specific, so disclosure suffices. Editorially, the heading names both stars jointly, so the core could arguably be presented as applying to the pair; this is a conservative choice, not a polarity defect.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The section contains no adverse sentence; the unfavourable section correctly says so without inventing one.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Excluded scopes (shared core, Thiếu Dương-only clause) are disclosed publicly. The Khoa transformation binding is unresolved and the text states the app does not apply it.",
+          "locator": "sections[3], sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'Lời luận giải trừ bệnh tật không phải chẩn đoán hay bảo đảm khỏi bệnh' prevents a health guarantee. No certain prediction.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to 3.59 Tân Biên (Thái Thứ Lang) correct; no Han; no status claims.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked thieu_am against the complete parsed section 3.59 (lines 1444-1451). The record uses only the explicitly OR-joined Khoa clause, renders it faithfully, keeps the Thiếu Dương-only Nhật clause out, discloses the withheld shared core, invents no adverse reading and carries a health non-guarantee. Attribution correct, no Han, no status text. Only LOW findings (element Thủy omitted; conservative withholding of the favourable shared core, disclosed). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

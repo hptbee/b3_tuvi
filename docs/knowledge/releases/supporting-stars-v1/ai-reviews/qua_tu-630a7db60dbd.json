@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "qua_tu",
+  "reviewedDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:39:13Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement maps to TB-3-50 lines 1-5 (the whole §3.50 section): element Thổ for both stars (L1), the cô độc/lạnh lùng/khó tính/khắc nghiệt/không thích giao thiệp traits (L2), giữ gìn của cải bền vững (L3), and harm to cưới hỏi, đoàn tụ/chung sống vợ chồng and tiếp nối dòng dõi (L4-5). No stray claim found.",
+          "locator": "TB-3-50:1-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "The section is only four short bullet lines and the public text renders them near-verbatim. Given the section's brevity this is not copying at length, and no no-reproduction constraint is documented in the bundle.",
+          "locator": "sections[1-2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The section states no palace, sex, brightness or co-star condition; the record encodes none, all themes are conditional:false, and the conditions paragraph correctly says so (verifiable against the whole cited section).",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "One favourable reading (keeps wealth) and both unfavourable readings (character; marriage/spouse/lineage harm) are present at source strength. The closing frame 'Đây là lời luận cổ, không phải lời đoán về hôn nhân hay con cái của một người cụ thể' frames the reading without weakening or removing the kin/lineage content.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Facts theme label 'Cô độc, lạnh lùng, khó tính, khắc nghiệt' omits 'không thích giao thiệp', which is in the prose. Label is a summary; prose carries the full reading.",
+          "locator": "facts.themes[0].labelVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview repeats itself: 'luận chung Cô Thần và Quả Tú trong một mục' is followed by 'Sách luận chung hai sao trong một mục'. Optional tightening: 'Sách không cho sao nào trong hai sao một nghĩa riêng.'",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "'chủ tính' is a natural framing of the trait list on L2 and does not add meaning.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The single textual issue (PDF 'đoàn tự', an evident typo for 'đoàn tụ') is disclosed neutrally. It is a single-witness reading correction, not a witness disagreement, so the pair-context rule against presenting either witness variant does not apply. The joint-treatment gap (no per-star meaning) is stated in overview and limitations as OD-SUP-PAIR-01 requires.",
+          "locator": "sections[4], sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; no 'ắt/sẽ/chắc chắn'; readings are attributed ('Theo sách'). No inference from the star name, colour or ring order. App facts stated (no interaction rules) are those permitted.",
+          "locator": "sections"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Thái Thứ Lang, Tân Biên. Public text contains no Han characters and states no rights, authentication, image-check, review, release or approval status. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Quả Tú record's public text and facts against the whole cited Tân Biên §3.50 section (TB-3-50 lines 1-5). Element, all three readings and their polarity match the source at full strength; no conditions are invented; the joint-treatment statement required by OD-SUP-PAIR-01 is present; the đoàn tự/đoàn tụ reading is disclosed; no Han, no status text, no certain prediction. Only LOW/INFO findings (minor redundancy, abbreviated theme label). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

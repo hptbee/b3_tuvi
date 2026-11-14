@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_duc",
+  "reviewedDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:39:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Section TB-3-48 is cited in full (lines 1-4, no footers). Every public statement maps to it: Hỏa for both stars (line 1); đức độ, đoan chính, nhân hậu (line 2); chế tính hoa nguyệt, dâm đãng của Đào, Hồng (lines 2-3); giải trừ được những bệnh tật nhỏ (line 4). Nothing is invented or dropped. The copy is a near-verbatim paraphrase of a three-sentence section, not a long reproduction.",
+          "locator": "TB-3-48:1-4"
+        },
+        {
+          "severity": "LOW",
+          "text": "The disputes paragraph names §3.63 as the 'mục Long Đức – Phúc Đức'. The §3.63 heading line is not cited. Lines 4-5 ('Gặp Thiên Đức, Nguyệt Đức, kết hợp thành bộ Tứ Đức') make that identification very likely but do not prove it. Optionally cite the §3.63 heading line.",
+          "locator": "sections[4].paragraphs[0]; TB-3-63:4-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The only source condition (the presence of Đào, Hồng for the restraint reading) is kept and marked conditional. The text says plainly that the source does not specify same palace versus hội chiếu, and it invents no palace, brightness, sex or period condition. Expanding 'Đào, Hồng' to Đào Hoa, Hồng Loan is disclosed as the source's abbreviation.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All source readings are favourable and are rendered at source strength. 'dâm đãng' is kept, not euphemised. The unfavourable section correctly says that the section gives no adverse reading, and it warns against inferring that the stars are always good. The section has no women-only, men-only, period or adverse reading that could have been omitted.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview says almost the same thing twice ('luận chung Thiên Đức và Nguyệt Đức trong một mục' and then 'Sách luận chung hai sao trong một mục'). Optional: merge them into one sentence, e.g. 'Tân Biên của Thái Thứ Lang luận chung Thiên Đức và Nguyệt Đức trong một mục, ghi cả hai thuộc Hỏa, và không cho sao nào một nghĩa riêng.'",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'hai sao chủ sự có đức độ' reads slightly stiffly; 'hai sao chủ về đức độ, đoan chính, nhân hậu' is more natural. The meaning is unaffected.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'tinh' versus 'tính' reading is shown neutrally: the printed form is quoted, and the emendation is justified by a parallel passage in the same book. This is a single-witness emendation, not a choice between differing witnesses, so the PAIR_CONTEXT rule against presenting either witness reading does not apply. The joint treatment and the missing co-location detail are both acknowledged.",
+          "locator": "sections[4], sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The health line ('giải trừ được những bệnh tật nhỏ') is framed with 'Theo sách' and explicitly disclaimed ('lời luận cổ, không phải lời bảo đảm về sức khỏe'). The text makes no certain prediction, no diagnosis, no name-based inference and no claim beyond the source.",
+          "locator": "sections[1].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Thái Thứ Lang, Tân Biên. The public text contains no Han characters and no statement about rights, authentication, image checks, review, release or approval. Source authentication and rights remain UNRESOLVED in the claims gaps.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked the whole of the current public text and facts for thien_duc against the complete cited section TB-3-48 (lines 1-4) and the parallel passage TB-3-63:4-5. All three joint readings (virtue, restraint of the Đào/Hồng lewdness, dispelling minor illness) and the Hỏa element are supported, and nothing was invented, softened or omitted. The single condition (presence of Đào, Hồng) is kept, and the unstated co-location is disclosed. The text states visibly that the source treats the two stars jointly, as OD-SUP-PAIR-01 requires. The health line is framed traditionally and disclaimed. The text has no Han characters and no status text. Only LOW findings remain: duplicated overview wording, the slightly stiff 'chủ sự', and the uncited §3.63 heading. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

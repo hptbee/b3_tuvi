@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_la",
+  "reviewedDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:40:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Unfavourable paragraph prefixes the first reading with 'chủ sự' ('hai sao chủ sự hiểm ác, kìm hãm'); TB-3-57:2 reads only 'Hiểm ác, kìm hãm.' The added verb does not change meaning or strength; optional fix: 'Theo sách, hai sao hiểm ác, kìm hãm; ...'.",
+          "locator": "publicContent.sections[2].paragraphs[0]; TB-3-57:2-2"
+        },
+        {
+          "severity": "INFO",
+          "text": "Element Thổ for both stars matches TB-3-57:1 '3.57. Thiên La (Thổ) - Địa Võng (Thổ)'. All three themes match TB-3-57:2-3 verbatim in substance; the short section (lines 1-3) is fully covered, nothing dropped or added.",
+          "locator": "TB-3-57:1-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Section states no palace, sex, brightness or co-star condition; the record encodes none (conditions: []) and says so. Brightness and interaction-rule statements are within the permitted app facts.",
+          "locator": "publicContent.sections[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three adverse readings (hiểm ác/kìm hãm; gây rắc rối, ngăn trở mọi công việc; bắt bớ, giam cầm) are rendered at full strength, including 'mọi'. The framing sentence 'Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể' is a traditional frame, not a softening. No favourable reading invented; no women-only, men-only or period reading exists in the section.",
+          "locator": "publicContent.sections[1..2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview repeats the same idea twice ('luận chung Thiên La và Địa Võng trong một mục' then 'Sách luận chung hai sao trong một mục'). Optional tightening: 'Tân Biên của Thái Thứ Lang luận chung Thiên La và Địa Võng trong một mục, ghi cả hai thuộc Thổ, và không cho sao nào một nghĩa riêng.'",
+          "locator": "publicContent.sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No dispute in a single-source section; the joint-treatment gap (no separate meaning for Thiên La) is visibly stated in overview and limitations as OD-SUP-PAIR-01 requires; absence of favourable readings is acknowledged.",
+          "locator": "publicContent.sections[0], sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction, no medical/mortality/kin claim, no meaning inferred from the star name or ring order.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Thái Thứ Lang, Tân Biên; no Han characters; no rights, authentication, image-check, review or release status stated in public text; source authentication and rights stay UNRESOLVED. Quoted material is three short phrases, not lengthy reproduction.",
+          "locator": "publicContent; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Thiên La general record (digest 167e627b...) against the whole Tân Biên §3.57 section (TB-3-57 lines 1-3). Element Thổ and the three adverse themes are faithful and at full strength; the joint pair treatment is visibly disclosed; no conditions invented; no Han, no status text, no certain prediction. Only LOW stylistic findings (a redundant overview sentence and an added 'chủ sự' before 'hiểm ác'). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

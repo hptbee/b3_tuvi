@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_giai",
+  "reviewedDigest": "50fed7ba4ca952e160c18743cdec21be449e8cdfbb9688c5e325d5008be36085",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:40:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The bundle cites only TB-3-47 lines 1-3 (heading, line 2 virtues/rescue, line 3 dispels illness/adds fortune). The unfavourable paragraph reports a Giải Thần-only line ('Giải Thần tọa thủ cung Điền Trạch hoặc Tài Bạch (không thể giàu có lớn, của cải hay bị hao hụt)') that no cited line contains. Its existence, wording, palace condition and content cannot be checked against the citations. Fix: cite the actual TB-3-47 line(s) carrying the Giải Thần Điền Trạch/Tài Bạch statement (and attach them to the unfavourable paragraph / the GIAI_THAN_ONLY_PALACE_LINE excludedScope), or delete the second sentence of sections[2].paragraphs[0].",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "HIGH",
+          "text": "Absence/completeness claims are not verifiable: 'Câu bất lợi duy nhất của mục', 'Lời chung của mục không nêu nghĩa xấu nào', 'Sách không cho Thiên Giải hay Địa Giải một nghĩa riêng' and 'sách không có câu nào cho Thiên Giải hay Địa Giải một nghĩa riêng'. The operator context says each record cites its whole section so that such claims can be checked, but the citation set stops at line 3 while the text itself proves the section continues (the Giải Thần line). Fix: cite every non-footer line of section 3.47 (lines 1 to the end of the section) so the 'duy nhất' / 'không có câu nào' statements are checkable; otherwise remove 'duy nhất' and the 'không có câu nào ... nghĩa riêng' sentences.",
+          "locator": "sections[0].paragraphs[0]; sections[2].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Lines 1-3 support element Hỏa, the joint heading with Giải Thần (Mộc), and the three favourable themes; paraphrase is close and not copied at length.",
+          "locator": "citations TB-3-47:1-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The condition 'Giải Thần tọa thủ cung Điền Trạch hoặc Tài Bạch' is stated in public text without a cited line, so it cannot be confirmed that the condition (star, 'tọa thủ' vs other placement, the two palaces) is kept exactly. Fix as for source_fidelity: cite the line or remove the sentence.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The joint lines 2-3 carry no palace, sex, brightness or co-star condition; the conditions paragraph correctly adds none and states no interaction rules are applied.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Lines 2-3 are favourable and rendered at full strength. However, because the section beyond line 3 is not cited, it cannot be verified that no other adverse or conditional joint reading (kin, health, wealth, women-only, period) has been silently omitted (OD-INTERP-02). Fix: cite the whole section so completeness of the hung disclosure is checkable.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'các sao này chủ sự có đức độ' reads awkwardly ('chủ sự' can be read as an official title). Consider 'các sao này chủ về đức độ, khoan hòa...' or 'người có các sao này có đức độ...'.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Source 'Cứu khổn' is an evident misprint/extraction of 'cứu khốn'; normalising to 'Cứu khốn' / 'cứu người khốn khó' is acceptable. 'phò nguy' rendered 'giúp người nguy nan' is faithful.",
+          "locator": "themes[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Only one source; no school dispute. Gaps record authentication, rights, image verification as unresolved. Joint treatment is disclosed visibly per OD-SUP-PAIR-01.",
+          "locator": "claims.gaps"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The Giải Thần wealth sentence ('không thể giàu có lớn, của cải hay bị hao hụt') is an assertion with no supporting cited line in this bundle. Fix: cite it or delete it.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Health/longevity wording is framed traditionally ('Theo sách'; 'là lời luận cổ, không phải lời bảo đảm về sức khỏe hay tuổi thọ'); no certain prediction. No inference from name, colour or ring order.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Thái Thứ Lang, Tân Biên. Public text states no rights, authentication, image-check, review or release status. No Han characters; nameHan null.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the Thiên Giải record (Tân Biên §3.47 joint text, element Hỏa) against its three cited lines. The element, joint heading and three favourable themes are faithfully supported, Vietnamese is acceptable, attribution is correct and no status or Han text appears. Rejected because the unfavourable paragraph reports a Giải Thần-only Điền Trạch/Tài Bạch wealth line and several completeness claims ('duy nhất', 'không có câu nào ... nghĩa riêng') that no cited line supports: the citation set ends at line 3 although the section evidently continues. Citing every non-footer line of the section, or removing those sentences, would address all HIGH/MEDIUM findings.",
+  "provenanceEvidence": "",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

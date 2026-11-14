@@ -1,0 +1,87 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "quan_phu_f9",
+  "reviewedDigest": "fea7fd49b7bdd57ce337a96f8a4777b451ad4305012348f87d0e2c1e2500a700",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:38:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All clauses of section 3.60 (lines 1453-1461) are represented, including 'tác họa một cách khủng khiếp', tù tội and giam cầm.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Groups Xương/Khúc/Tuế, Liêm/Tang/Hổ, Tuế/Đà/Kỵ and sao tốt/xấu are kept separate as source prose; 'Liêm' is left unresolved (Liêm Trinh vs Phi Liêm), which is correct.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Reader-facing copy contains internal engineering/workflow language and English terms ('mệnh đề Boolean', 'catalog identity', 'alias', 'bản làm việc', 'InterpretationUnit', 'hash'). Rewrite in plain Vietnamese for readers or delete; e.g. remove the anchor/hash/reviewer sentence and any 'InterpretationUnit', 'Boolean', 'AND/OR', 'school binding', 'catalog identity', 'alias', 'P2/P3' wording.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The identity dispute is shown but in internal terms. Suggested: 'Một danh sách khác ghi tên Quan Phù trong vòng Bác Sĩ; mục này được giữ riêng cho Quan Phù vòng Thái Tuế, không gộp với Quan Phủ vòng Bác Sĩ.'",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Mục Quan Phù thuộc vòng natal Thái Tuế trong Tân Biên' reads as if section 3.60 itself states the ring; it does not. Suggested: 'Mục 3.60 Quan Phù của Tân Biên (hồ sơ này quy cho Quan Phù vòng Thái Tuế) mô tả ...'.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states source-authentication, rights, image-check and/or editorial-review status, which the platform discloses canonically and public copy must not state. Delete the sentence(s) entirely: 'Đã lưu các đoạn neo tối thiểu ... không phải một InterpretationUnit được thực thi.'",
+          "locator": "sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "HIGH",
+          "text": "Public text states source-authentication, rights, image-check and/or editorial-review status, which the platform discloses canonically and public copy must not state. Delete the sentence(s) entirely: 'Không có xác thực nguồn, quyền hay editorial approval được ghi nhận.'",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Quan Phù (Thái Tuế ring) record against the whole Tân Biên section 3.60 (parser lines 1452-1461). Every clause is present with conditions and adverse strength kept; the roster identity dispute is disclosed. Rejected because the Giới hạn section states authentication, rights and editorial-approval status (HIGH) and public copy uses internal English jargon (MEDIUM).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

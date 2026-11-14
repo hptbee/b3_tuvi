@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tu_phu",
+  "reviewedDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:38:59Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Heading TB-3-61:1 supports the joint treatment and element Hỏa for both stars; body TB-3-61:2 ('Buồn thảm. Chủ tang thương. Gây rắc rối, ngăn trở mọi việc.') is rendered completely in sections[2].paragraphs[0] and both themes. The cited section consists only of these two lines, so nothing is dropped and nothing is added. Copying is limited to a short line.", "locator": "TB-3-61:1-2"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The source states no palace, sex, brightness or co-star condition; the record says so and invents none. Themes are correctly conditional:false. The interaction-rule statement is a permitted app fact.", "locator": "sections[3].paragraphs[0]"}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "All three adverse readings (buồn thảm, chủ tang thương, gây rắc rối / ngăn trở mọi việc) are kept, and 'mọi việc' keeps its full scope. The favourable section correctly states that none is given rather than inventing one.", "locator": "sections[1..2]"},
+        {"severity": "LOW", "text": "The disclaimer 'Đây là lời luận cổ, không phải lời đoán về một sự việc cụ thể' frames the mourning reading appropriately (no certain prediction) without weakening the stated readings; it is acceptable, but it should not be extended further.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "In the overview, the second sentence repeats 'luận chung hai sao trong một mục' from the first, and 'không cho sao nào trong hai sao một nghĩa riêng' is slightly heavy. Optional smoother wording: 'Tân Biên của Thái Thứ Lang luận chung Tử Phù và Trực Phù trong một mục, ghi cả hai thuộc Hỏa, và không cho sao nào nghĩa riêng.' This is not required for approval.", "locator": "sections[0].paragraphs[0]"}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "There are no disputes in this single-source section. The joint treatment is disclosed visibly in both the overview and the limitations section, as OD-SUP-PAIR-01 requires. The general-meaning-only scope (no palace, period or chart synthesis) is stated.", "locator": "sections[0], sections[4]"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "There is no 'ắt/sẽ/chắc chắn', no medical or mortality certainty, and no meaning inferred from the star name. 'Chủ tang thương' is attributed ('Theo sách') and framed as a classical statement. Classification is unclassified, which matches the source.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The text is attributed to Thái Thứ Lang, Tân Biên. There is no Han text and no status text about rights, authentication, image checks, review or release. Rights and authentication remain UNRESOLVED and image verification NOT_PERFORMED in the source definition, and no such claim is made.", "locator": "citations"}
+      ]
+    }
+  },
+  "summary": "Reviewed the current Tử Phù general record (digest 14dc3d55…) against Tân Biên §3.61 lines 1-2, the whole bounded section. The joint Tử Phù – Trực Phù text is disclosed as shared, with no individual meaning, per OD-SUP-PAIR-01. Element Hỏa and all three adverse readings are rendered faithfully at full strength, under a traditional frame, with no invented conditions, favourable readings, certain predictions, Han characters or status text. Only LOW stylistic redundancy was noted. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

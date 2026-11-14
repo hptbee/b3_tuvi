@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hong_loan",
+  "reviewedDigest": "09129f533d376a6a386853b8ae4814c54108bf198c59bf8d5587f9a9eb94acfd",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:27:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement traces to TB-3-36 lines 1-15; all fifteen lines are covered and nothing outside them is asserted about the star. Element 'Thủy đới Kim' matches line 1. Expansions Tử/Phủ/Nhật/Nguyệt -> Tử Vi/Thiên Phủ/Thái Dương/Thái Âm and Riêu/Đà/Kỵ -> Thiên Riêu/Đà La/Hóa Kỵ are the standard readings of these abbreviations.",
+          "locator": "TB-3-36:1-15"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Hỷ' (line 7) is expanded to 'Thiên Hỷ' in the body without the disclosure given for Riêu/Đà/Kỵ and Binh/Tướng/Thai. The expansion is the conventional Tam Minh reading, but for consistency the conditions paragraph could add 'Hỷ được hiểu là Thiên Hỷ'.",
+          "locator": "sections[1].paragraphs[1]; TB-3-36:7-8"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: Mệnh/Thân tọa thủ for the two-marriage and female readings (lines 9, 13), Mệnh only plus 'nhiều sát tinh' (unspecified) for the longevity line (line 11), women-only for lines 13-15, and the Binh/Tướng/Thai reading correctly rendered as additional to Riêu/Đà/Kỵ ('nếu hội hợp thêm'). The 'Đào hay Hồng' (either star suffices) reading is stated. Palace lines are presented but not encoded as palace units, as OD-SUP-PAIR-01 allows.",
+          "locator": "sections[3].paragraphs[0]; TB-3-36:9-15"
+        },
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph first says the marriage, longevity and danh tiết sentences all require 'cung Mệnh hoặc Thân', then corrects that the longevity sentence names only Mệnh. Clearer: 'Các câu về hai đời vợ chồng và danh tiết đòi Đào Hoa hay Hồng Loan tọa thủ cung Mệnh hoặc Thân; câu về tuổi thọ chỉ nói cung Mệnh và đòi gặp nhiều sát tinh, nhưng không nói những sát tinh nào.' Also, rendering 'Cung Mệnh, Thân' as 'Mệnh hoặc Thân' is an interpretive choice, although a common one.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings are at full strength and attributed: đa tình/lẳng lơ/hoa nguyệt; men 'hai đời vợ hoặc có vợ lẽ', women 'hai đời chồng'; 'tất không thể sống lâu được'; women 'người bất chính, không giữ được toàn danh tiết' and 'tất bị hãm hiếp, chửa hoang'. Nothing is softened, euphemised or omitted (OD-INTERP-02). Favourable readings (vui vẻ, cưới hỏi, thi cử, công danh, rực rỡ for the four major stars, Tam Minh) are kept without amplification.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the disputes section, 'hai chữ khó đọc' is imprecise: the second item is a phrase ('có lý do đến việc cưới hỏi'), and the problem is an apparent typesetting error in a retypeset text rather than legibility. Suggest 'Bản sách có hai chỗ có vẻ in sai: ...'.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The two textual emendations ('rực vỡ' -> 'rực rỡ'; the unclear 'có lý do đến' rendered only as 'có liên quan đến') are disclosed. Unspecified sát tinh and the abbreviated Binh/Tướng/Thai are acknowledged. The unreconciled separate Đào Hoa record from another source is disclosed, and no general functional-palace or period interpretation is claimed.",
+          "locator": "sections[3], sections[4], sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The longevity and hãm hiếp/chửa hoang readings keep the source's 'tất' only inside reported speech ('Theo sách', 'sách nói'), each followed by an explicit disclaimer that this is a classical reading, not a prediction about a specific person. This meets the traditional-frame requirement without weakening polarity. The overview also disclaims any conclusion about the reader. No scientific or medical claim is made.",
+          "locator": "sections[2].paragraphs[2], sections[2].paragraphs[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The theme labels 'Mệnh có Đào hay Hồng gặp nhiều sát tinh: không sống lâu' and 'Nữ mệnh hội thêm Binh, Tướng, Thai: bị hãm hiếp, chửa hoang' carry no attribution of their own. If a theme label can be shown apart from the attributed body, consider a framing such as a 'Theo sách:' prefix. Not blocking, because the labels are shorthand keys of attributed claims.",
+          "locator": "facts.themes[7], facts.themes[9]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Binh, Tướng, Thai thường được hiểu là Phục Binh, Tướng Quân và Thai' is an unsourced statement about convention. It is hedged and the gap is disclosed ('sách không ghi đủ tên'), so it is acceptable.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Thái Thứ Lang's Tân Biên, and the joint treatment of the pair is stated visibly, as OD-SUP-PAIR-01 requires. There are no Han characters, and the public text states no rights, authentication, image-check, review, release or approval status. The record stays paraphrase rather than lengthy reproduction. Source authentication and rights remain UNRESOLVED.",
+          "locator": "sections[0], sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of the Hồng Loan general record (Tân Biên §3.36, joint Đào Hoa - Hồng Loan text) against cited lines TB-3-36:1-15. All statements are supported. The source's conditions (Mệnh/Thân tọa thủ, Mệnh-only plus nhiều sát tinh for longevity, women-only for the danh tiết and hãm hiếp readings, Binh/Tướng/Thai as additional) are preserved. The adverse, sex-specific and longevity readings are rendered at full strength, attributed to the book, and disclaimed as not a prediction about any person. Emendations and the unreconciled Đào Hoa record are disclosed. Only LOW/INFO findings remain: the undisclosed Hỷ expansion, the conditions-paragraph wording, 'chữ khó đọc', and unattributed theme labels. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,5 +1,5 @@
 import {appendPreparedSupportingCohort} from './supportingPreparedCohort.js';
-import {SUPPORTING_FIVE_CORE,SUPPORTING_LOC_RING_1,SUPPORTING_LOC_RING_2,SUPPORTING_LOC_RING_3,SUPPORTING_Y_KIEP,SUPPORTING_VAN_TINH,SUPPORTING_COHORT_A,SUPPORTING_D_COMPLETION,SUPPORTING_INDIVIDUAL_SUCCESSORS,SUPPORTING_SOURCE_CLOSURE_1,SUPPORTING_SOURCE_CLOSURE_2,SUPPORTING_LUU_HA,SUPPORTING_KHOI_VIET_JOINT,SUPPORTING_TOAN_THU_TUONG_QUAN} from './supportingRegistrations.js';
+import {SUPPORTING_FIVE_CORE,SUPPORTING_LOC_RING_1,SUPPORTING_LOC_RING_2,SUPPORTING_LOC_RING_3,SUPPORTING_Y_KIEP,SUPPORTING_VAN_TINH,SUPPORTING_COHORT_A,SUPPORTING_D_COMPLETION,SUPPORTING_INDIVIDUAL_SUCCESSORS,SUPPORTING_SOURCE_CLOSURE_1,SUPPORTING_SOURCE_CLOSURE_2,SUPPORTING_LUU_HA,SUPPORTING_KHOI_VIET_JOINT,SUPPORTING_TANBIEN_PAIRS_1,SUPPORTING_TOAN_THU_TUONG_QUAN} from './supportingRegistrations.js';
 import {appendPreparedCohortD} from './supportingCohortDAddition.js';
 import {appendPreparedDaiHao} from './supportingDaiHaoAddition.js';
 import {appendPreparedTruTho,appendPreparedCohortC} from './supportingPreparedAdditions.js';
@@ -73,5 +73,6 @@ export function composeSupportingPacket(rawPacket, read) {
     const withClosure2 = appendPreparedSupportingCohort(JSON.parse(withClosure1),read,SUPPORTING_SOURCE_CLOSURE_2);
     const withLuuHa = appendPreparedSupportingCohort(JSON.parse(withClosure2),read,SUPPORTING_LUU_HA);
     const withKhoiViet = appendPreparedSupportingCohort(JSON.parse(withLuuHa),read,SUPPORTING_KHOI_VIET_JOINT);
-    return appendPreparedSupportingCohort(JSON.parse(withKhoiViet),read,SUPPORTING_TOAN_THU_TUONG_QUAN);
+    const withPairs = appendPreparedSupportingCohort(JSON.parse(withKhoiViet),read,SUPPORTING_TANBIEN_PAIRS_1);
+    return appendPreparedSupportingCohort(JSON.parse(withPairs),read,SUPPORTING_TOAN_THU_TUONG_QUAN);
 }

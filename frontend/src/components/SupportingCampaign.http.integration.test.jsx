@@ -74,8 +74,10 @@ it('preserves the complete committed supporting publication index through canoni
 });
 
 it.each([
- ['loc_ton','released'],['thien_quan','released'],['luu_ha','released'],['tam_thai','unregistered'],
- ['giai_than','withheld']
+ // Every canonical record is now released through its recorded approvals; Quan Phủ (quan_phu_1ee7) is the only canonical
+ // supporting identity never registered. The withheld general-knowledge UI is covered with withheld fixtures elsewhere.
+ ['loc_ton','released'],['thien_quan','released'],['luu_ha','released'],['quan_phu_1ee7','unregistered'],
+ ['giai_than','released']
 ])('keeps real-chart %s general knowledge separate from its unsupported contextual reading',async(starId,state)=>{
  vi.stubGlobal('fetch',fetchHttp);
  const activeBirth=starId==='giai_than'?giaiBirth:birth;

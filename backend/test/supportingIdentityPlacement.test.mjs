@@ -10,6 +10,7 @@ import {getStarById,resolveStar} from '../src/engine/starCatalog.js';
 import {normalizeChart} from '../src/engine/normalizeChart.js';
 import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import {defaultSupportingStarRelease} from '../src/knowledge/stars/supportingStarRelease.js';
+import {SUPPORTING_TANBIEN_PAIRS_1} from '../src/knowledge/stars/supportingRegistrations.js';
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const wrap=n=>((n-1)%12+12)%12+1;
 const at=(c,n)=>findStarOnChart(c.boxes,n).map(s=>s.index);
@@ -53,5 +54,9 @@ test('uncertain or invalid solar input never certifies a source/meaning; leap co
  assert.equal(castLocalChart({year:1967,month:7,day:20,hour:0,gender:1}).calendar.certainty,'BOUNDARY_UNCERTAIN');
  assert.throws(()=>castLocalChart({year:2023,month:2,day:30,hour:0,gender:1}),/INVALID_BIRTH_INPUT/);
  for(const day of [14,15,16]){const a=chart(0,1,day,12,12,1,true),b=chart(0,1,day,12,12);for(const n of ['Thiên Không','Địa Không','Thiên Khôi','Thiên Việt','Thiên Quý'])assert.deepEqual(at(a,n),at(b,n));}
- for(const id of ['thien_quy','thien_vu','thien_nguyet','am_sat','hong_loan','thien_khoc'])assert.equal(defaultSupportingStarRelease.entry(id),null,'placement/legacy catalog never expands the published knowledge library');
+ for(const id of ['thien_vu','thien_nguyet','am_sat'])assert.equal(defaultSupportingStarRelease.entry(id),null,'placement/legacy catalog never expands the published knowledge library');
+ // Thiên Quý, Hồng Loan and Thiên Khốc are in the library only through their explicit Tân Biên pairs registration, and serve
+ // exactly the committed release artifact's publication state, never something derived from placement.
+ const served=JSON.parse(fs.readFileSync(new URL('../src/knowledge/stars/supporting-star-release.v1.json',import.meta.url),'utf8')).stars;
+ for(const id of ['thien_quy','hong_loan','thien_khoc']){assert.ok(SUPPORTING_TANBIEN_PAIRS_1.ids.includes(id),id);const star=served.find(s=>s.starId===id),e=defaultSupportingStarRelease.entry(id);assert.equal(e.publication.state,star.publication,id);if(star.publication==='released')assert.deepEqual(e.content,star.publicContent,id);else assert.equal(Object.hasOwn(e,'content'),false,id);}
 });

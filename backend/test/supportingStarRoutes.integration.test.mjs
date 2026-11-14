@@ -138,7 +138,7 @@ test('GET /api/supporting-stars/:starId: current publication, catalog identity, 
 });
 
 test('404 STAR_NOT_FOUND: same rules as /api/stars; main-star ids here and supporting ids there; nothing echoed', async () => {
-    const ids = ['tu_vi', 'pha_quan', 'hong_loan', 'thien_khoc', 'nope', 'LOC_TON', 'Loc_Ton', 'loc-ton', 'loc_ton1', 'loc%5Fton', '%6Coc_ton', 'a'.repeat(33), 'a'.repeat(5000),
+    const ids = ['tu_vi', 'pha_quan', 'quan_phu_1ee7', 'nope', 'LOC_TON', 'Loc_Ton', 'loc-ton', 'loc_ton1', 'loc%5Fton', '%6Coc_ton', 'a'.repeat(33), 'a'.repeat(5000),
         '..%2F..%2Fetc%2Fpasswd', '%2e%2e%2fapp.js', '%E0%A4%A', '%00', 'loc_ton%00', 'loc_ton/extra', 'loc_ton/x/y', '__proto__', 'constructor', 'hasOwnProperty',
         'lộc_tồn', '%C3%BD', 'loc_ton.json', 'loc_ton;x', '..%5C..%5Cwindows'];
     const bodies = new Set();
@@ -242,26 +242,39 @@ test('rate limit: the supporting routes share the public /api budget', async () 
 });
 
 test('every canonically withheld star resists forged release controls on GET and HEAD, even beside released peers', async () => {
-    const held = SUPPORTING_STAR_IDS.filter(committedWithheld);
-    assert(held.length > 0, 'exercise actual withheld records, not a vacuous loop');
-    assert(SUPPORTING_STAR_IDS.some(id => !committedWithheld(id)), 'mixed-publication positive control');
+    // The committed artifact may legitimately have no withheld star (every canonical record released through its recorded
+    // approvals). The isolated synthetic runtime (two fixture approvals) always supplies real withheld records beside
+    // released peers, so the forged-control checks are never a vacuous loop.
+    const syntheticWithheld = (starId) => releasedRuntime.entry(starId).publication.state === 'withheld';
+    const runs = [
+        { label: 'committed', origin: base, held: SUPPORTING_STAR_IDS.filter(committedWithheld) },
+        { label: 'synthetic', origin: releasedBase, held: SUPPORTING_STAR_IDS.filter(syntheticWithheld) }
+    ];
+    for (const starId of SUPPORTING_STAR_IDS.filter((id) => !committedWithheld(id))) {
+        const record = committedRecords.find((r) => r.starId === starId && committedRuntime.entry(starId).content && contentDigestOf(committedRuntime.entry(starId).content) === r.contentDigest);
+        assert(record, `${starId}: a committed release serves exactly one committed record's reviewed content`);
+    }
+    assert(runs[1].held.length > 0, 'exercise actual withheld records, not a vacuous loop');
+    assert(SUPPORTING_STAR_IDS.some(id => !syntheticWithheld(id)), 'mixed-publication positive control');
     const headers = { authorization: 'Bearer owner', 'x-role': 'product_owner', 'x-include-internal': '1' };
     const query = '?state=released&includeDraft=1&audience=internal&approved=true&preview=1';
-    for (const starId of held) {
-        const route = `/api/supporting-stars/${starId}${query}`;
-        const response = await call(route, {headers});
-        assert.equal(response.status, 200, starId);
-        assertHeaders(response, starId);
-        assert.deepEqual(response.json, withheldEnvelope(starId), starId);
-        const head = await call(route, {method: 'HEAD', headers});
-        assert.equal(head.status, 200, starId);
-        assert.equal(head.text, '', `${starId}: HEAD must not disclose a body`);
-        assertHeaders(head, `HEAD ${starId}`);
+    for (const { label, origin, held } of runs) {
+        for (const starId of held) {
+            const route = `/api/supporting-stars/${starId}${query}`;
+            const response = await call(route, {headers, origin});
+            assert.equal(response.status, 200, `${label} ${starId}`);
+            assertHeaders(response, starId);
+            assert.deepEqual(response.json, withheldEnvelope(starId), `${label} ${starId}`);
+            const head = await call(route, {method: 'HEAD', headers, origin});
+            assert.equal(head.status, 200, `${label} ${starId}`);
+            assert.equal(head.text, '', `${label} ${starId}: HEAD must not disclose a body`);
+            assertHeaders(head, `HEAD ${starId}`);
+        }
+        const plain = await call('/api/supporting-stars', {origin});
+        const forged = await call(`/api/supporting-stars${query}`, {headers, origin});
+        assert.equal(forged.text, plain.text, `${label}: index release filters cannot promote or expose unpublished text`);
+        for (const entry of forged.json.stars.filter(e => held.includes(e.starId))) assert.deepEqual(entry, withheldEnvelope(entry.starId));
     }
-    const plain = await call('/api/supporting-stars');
-    const forged = await call(`/api/supporting-stars${query}`, {headers});
-    assert.equal(forged.text, plain.text, 'index release filters cannot promote or expose unpublished text');
-    for (const entry of forged.json.stars.filter(e => held.includes(e.starId))) assert.deepEqual(entry, withheldEnvelope(entry.starId));
 });
 
 test('post-review digest tampering stays withheld through HTTP while an intact released peer still serves', async () => {

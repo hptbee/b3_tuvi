@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-campaign-inventory/1",
-  "evaluationAsOf": "2026-11-13T18:15:00.000Z",
+  "evaluationAsOf": "2026-11-14T04:07:00.000Z",
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
@@ -9,11 +9,11 @@
   },
   "totals": {
     "identities": 79,
-    "canonical": 54,
-    "generalReleased": 47,
-    "generalWithheld": 7,
-    "unregistered": 25,
-    "generalRuntimeProjectedReleased": 47,
+    "canonical": 78,
+    "generalReleased": 78,
+    "generalWithheld": 0,
+    "unregistered": 1,
+    "generalRuntimeProjectedReleased": 78,
     "contextualPotentialCells": 948,
     "contextualSourceLocatedCells": 11,
     "contextualHeadingDiscovery": {
@@ -448,16 +448,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.tieu_hao",
+        "sourceRevision": "7ceb144cbe0f3ce0f1090bb60455db8bfeaa61962ab13e061127ec757a8d409d",
+        "contentDigest": "7d31b6dab6f555a9c75b3dcaf5fd7cd4268d526d8083abc9a8388d331af25df1",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -515,14 +518,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.thai_tue",
-        "sourceRevision": "1ac59e397645922ab423598b5e85337c021e0afba6b5a2a1a59d5af6aa014fcd",
-        "contentDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
-        "editorialVersion": "supporting-d-completion.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "8ee769fb7cdfe8f14a91cb53efc48962bcd27324c173dd02d01a3bc6f193f230",
+        "contentDigest": "016389f89bf31e29fad92b16b1589801cb836aa177cb6219de15740609a38588",
+        "editorialVersion": "supporting-d-completion.1+thai_tue.r1",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -616,16 +617,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.tang_mon",
+        "sourceRevision": "04b54019ed884a3a6f2a20c2424cb5d4f41fa5a309fcb1f17e320f76b9b6f2ed",
+        "contentDigest": "66b84bdbb6491940dd8b5606685b453280c7dfe3fe5ce727b78d3cddb220294a",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -670,14 +674,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.thieu_am",
-        "sourceRevision": "3f386c0aee08e282a3b02dbffe9f285d94586b4ad9cace327af4fcc1d245e83f",
-        "contentDigest": "936037fcace44031b0803e53955f2858b90bc5f8a0e60c05c0e5201a10b3a9b5",
-        "editorialVersion": "supporting-d-completion.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "a791b85ab0b236b8afbf0b46614032e5188aec63164afbcf6cf7a47b12ac277c",
+        "contentDigest": "805a502ea216bc7b226e716246712e11f9bcd46deb9662e14f8e307054867982",
+        "editorialVersion": "supporting-d-completion.1+thieu_am.r1",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -724,14 +726,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.quan_phu_f9",
-        "sourceRevision": "8d2b6e23ab8090edb151bfda6ec4498057f5d95678b7488e4cd4faea60257cb6",
-        "contentDigest": "fea7fd49b7bdd57ce337a96f8a4777b451ad4305012348f87d0e2c1e2500a700",
-        "editorialVersion": "supporting-d-completion.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "6cafa12148b719a655d7ed5c34f111814868df17713fb145cb4213880f2d47f4",
+        "contentDigest": "26162296f8d6b790145c0ce3c8d8a38260388b5a6353f4687f1baf3ffd2da062",
+        "editorialVersion": "supporting-d-completion.1+quan_phu_f9.r1+quan_phu_f9.r2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -773,16 +773,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.tu_phu",
+        "sourceRevision": "a84fec79204661dbd25ffbc300fc5ebd304b14c711294832749d0d060e16caff",
+        "contentDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -874,16 +877,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.long_duc",
+        "sourceRevision": "32a2fa1e4a91816fb8ebd1240719639849569059a40993a04813aba8c499cd21",
+        "contentDigest": "56535c2d6ce6a58c6390f0dac8a48371fc8a7e4d23f057bc7340d7917512aeb1",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -923,16 +929,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.bach_ho",
+        "sourceRevision": "bfeaa41d700bd69cdea3c4f08c250e6e5ee4e0a55f2615232862d06f531f62e7",
+        "contentDigest": "dd4d6b444944d254ee8b961cac050cb67babd8cea9361a84d9c42ad9d11314f0",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -972,16 +981,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.phuc_duc",
+        "sourceRevision": "d31e0083d1b7c8c249b2730146d645910224f4a3e549b1d308271430b92d9845",
+        "contentDigest": "9d3cd21c7e4297af1436884e17afd01869e9dc6afe37fc4a007883fb0d53f273",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -1073,16 +1085,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.truc_phu",
+        "sourceRevision": "7ad20a9bb90a10725a21cadd7302f87b04ea9d79735efb51b6573b4c717e7968",
+        "contentDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -2132,16 +2147,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.hong_loan",
+        "sourceRevision": "0a2530fea32c08eba07db5fd4ff196efaca4d1a78f66cf606d7617f57bc28f1e",
+        "contentDigest": "09129f533d376a6a386853b8ae4814c54108bf198c59bf8d5587f9a9eb94acfd",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -2439,16 +2457,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thien_khoc",
+        "sourceRevision": "9d58c48fb2eec320124a36641b8e01e355af5472b73ab21ba825523f4b01e9c4",
+        "contentDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -2488,16 +2509,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thien_hu",
+        "sourceRevision": "c4d6bdfd367c51982dddf4090f40216141f2134e4f2b1aa1e7b6ab6176b6a7ea",
+        "contentDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -2629,16 +2653,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.co_than",
+        "sourceRevision": "73f0f4bb7ff8cf2779e2c5291a65c4cf8eabe52f4ef393dde89e9cc0b646e25d",
+        "contentDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -2676,16 +2703,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.qua_tu",
+        "sourceRevision": "17379f518052cdee0fed77252bcbc5d2205e1ddceee27354a48e7c603933b789",
+        "contentDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -2835,11 +2865,9 @@
         "sourceRevision": "24f022d47a935b74a50824e74a716867e48002acc2e4dbf7140143930ac29e71",
         "contentDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
         "editorialVersion": "supporting-giai-than.editorial.1+giai_than.r7",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -2879,16 +2907,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.tam_thai",
+        "sourceRevision": "a64b74dfa23e72dad66f96af45da30861d5f775ef9ad59b628ecd12edcbe3f27",
+        "contentDigest": "fdbc9f875c37d76f0ff45c2d388021735044786594f1913b3d9524fbd7d0b8a8",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -2926,16 +2957,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.bat_toa",
+        "sourceRevision": "3cc86feda514d77d1da359db7d07a94e7b7ef64e3a1832c5f2f850f32ffb0096",
+        "contentDigest": "fff4af20b75b17b6501395c8c9b1d8c67853bd5bb8b37e23205433494ffccd52",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -2973,16 +3007,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.an_quang",
+        "sourceRevision": "6345b75c07ed7da9c4da2cf420a380996a1c9fef1b5e9730e50de5fbda37b225",
+        "contentDigest": "6b4d4417784c77a3bb6f044eaa803c09a5ada25150daf38b84216bdd6b7530f2",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3027,16 +3064,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thien_quy",
+        "sourceRevision": "407e3c3a4d17c3b260c5ec99aec671a57c522bc19727d221e89fd99666839429",
+        "contentDigest": "d9ccfe7e8dce6a1116c337b03c7789d2147e9ba8d7fb942e22d0b50a0599a1f7",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3090,11 +3130,9 @@
         "sourceRevision": "fbef5d65c43a5877126a9bb0994fcd45f26405f943917b7609c4ef9ed7b1aa35",
         "contentDigest": "60812176966f56b1101b5a804fc31129dd12ebd3bc8df0024367c99bea06ac67",
         "editorialVersion": "supporting-thien-tai-proposal.1+thien_tai.r7",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -3292,16 +3330,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thien_la",
+        "sourceRevision": "5ac87da511462657cf431b89f60cc60b2538e379265bb0e00c766f6d15417bff",
+        "contentDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3339,16 +3380,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.dia_vong",
+        "sourceRevision": "fffbb07c07b31e3011b7139663461f2e42b1653fa7dcba257129e714771683f7",
+        "contentDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3491,14 +3535,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.pha_toai",
-        "sourceRevision": "de3284c1ffe8915835d474d45bbae9634e6c6a291d302cddd00d85fd5a1dbd9f",
-        "contentDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d",
-        "editorialVersion": "supporting-individual-successors.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "a7d9f5c7ec28b3f1c57a4c235a3d1ae841de0d88fdf1cf5e5237096244e85bb9",
+        "contentDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+        "editorialVersion": "supporting-individual-successors.1+pha_toai.r1",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -3643,14 +3685,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.dau_quan",
-        "sourceRevision": "ff12edc701d61adce364ceb1586f9c1b2ac5b4d08f33ad291a32805e95b03bfe",
-        "contentDigest": "c661ab6a10e6d56f9ff0e5c7403d698c8b067c4ace19952f8727d186c8a96024",
-        "editorialVersion": "supporting-individual-successors.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "0ad284221ad9a90f264f212b041cfd3b22e767dd9036defcac2466b534a7aa35",
+        "contentDigest": "416acc04146428cfe35f95dd783435e8f4a074b09ca2176030643176666e903e",
+        "editorialVersion": "supporting-individual-successors.1+dau_quan.r1",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -3690,16 +3730,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.dia_giai",
+        "sourceRevision": "783d295c8d18e2bfbc2ed739f1eaf243bb825e785ba6b461ac0f511e9d580a64",
+        "contentDigest": "50bbb403745b75324ebd8711fc9071e6b8333c464050113e852a122aad42d317",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3737,16 +3780,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thien_giai",
+        "sourceRevision": "960d4b8497a9581c02728a2b492b281fbd8b1ec63f3e73fd268ff11cc81e59fe",
+        "contentDigest": "8390ed5b806d13d2c0fe2174aeb5f9e9ea47bbbcded10723634bf7e0923fdbf1",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3784,16 +3830,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thai_phu",
+        "sourceRevision": "06eb1633a14d9cbc81a58efefe55acd92246c466686cefd833e63c369f600dae",
+        "contentDigest": "c6b426e0e304fb9753fba8c0e2b34f4a530311620ddf26afd509301cf77536f9",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3833,16 +3882,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.phong_cao",
+        "sourceRevision": "c571f71e6901f28fbc25a455d117d4db1c18465d7e92d4f97997f50d0930476d",
+        "contentDigest": "727083c972348e8413925af56d7f669b7720455bd9428f8b7d47eeaf52307824",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3982,16 +4034,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.nguyet_duc",
+        "sourceRevision": "bc9b35509c428eafa318739f55890bb2201e000215dcdb1e7ac5976c21fce2e1",
+        "contentDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -4029,16 +4084,19 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": null
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
-        ],
+        "canonical": true,
+        "recordId": "supporting-stars-v1.thien_duc",
+        "sourceRevision": "7b4b29512669ea989e653974084751cb0d4e7ce5ec32e75ab54cc63185fbd5e3",
+        "contentDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+        "editorialVersion": "supporting-tanbien-pairs-1.2",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -20256,7 +20314,7 @@
     }
   ],
   "pins": {
-    "effectiveSupportingPacketSha256": "3409c4029f40443c28d93962c458b15660332cf20e1254bff7ab8cc75ef9d9cb",
+    "effectiveSupportingPacketSha256": "7835891d6b98e4b317eda7f5c6c5d3539623b6d388cfef942e08bc9dbe212ddd",
     "effectiveV3PacketSha256": "46810049792a4d6b2544d4c31928922530c381f9ba978665ceec681256125777",
     "files": [
       {
@@ -20313,11 +20371,11 @@
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
-        "sha256": "e4e01303e0cdcff5f846b4167cdefb47bee9e890fe9792653b4501d6bdc49788"
+        "sha256": "0d941826c631ac53fac023a75489eeb7d1ee066791c52aa54b9e42f259615703"
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",
-        "sha256": "abc1af60bbafba206d8b1ee01d23577899fb337d93c0012237b7b00ac1de307f"
+        "sha256": "32702c6be87952628cd97385e95dead04c6d69a3078d17a5f2756c790d192606"
       },
       {
         "file": "backend/src/knowledge/stars/supportingStarContent.js",
@@ -20450,6 +20508,58 @@
       {
         "file": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
         "sha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-27.txt",
+        "sha256": "0bba1c8d3d73dba44b8f5b983b7eb643a9149595153a3aa876fd6c820c9a47e6"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+        "sha256": "ad095f0543c1c2e52b12e45586da107baf20e0c9d70c4a1217e14500b57d6b63"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+        "sha256": "285382aaaae32e7c64e1c0ec0c902ae0dc11be763a0826d06eb26f01a3e02202"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+        "sha256": "94605a6e366786caaa27789529740e0efe4a9a76d3366ad01970c384b2cbb848"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+        "sha256": "fb20575298c27f3c277d08474c55c6ab27722fb4308e844bc68ad72bc22f9eea"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+        "sha256": "de12dbc85d3ef0b3f39f31a3007cf4d07a079539293425f389d02166e688bbdc"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+        "sha256": "6ee7030d711526fb41acd0afb105409ad26f0e5d5b62c9252002b5c1fb14fdc9"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+        "sha256": "aa35738978e8f2c0d16300ba1405927abb4abe298a34c9667b0965f8afd2866c"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+        "sha256": "e13ac1ea97b70c25bca4ab8336dacb5a19a2f034501455f4ed4b29fe70133eb0"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+        "sha256": "3908e5209d86928656773d7533bcfb83b817b1d9cf1cd1fa468f637617074be8"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+        "sha256": "72434b1ba14729db1cdcd964fe6a4c8203244c0a170a3ef297da5501fcda4dfd"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-61.txt",
+        "sha256": "4977af68736baf99983d12de86fa68188260d79bb579907e84ca7e4fd92d3099"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+        "sha256": "7723a9b330155f9b50f09a510e9eb7aa981d35ada0018b7f5a6527152e746409"
       },
       {
         "file": "docs/engineering/release-preparation/supporting-toan-thu-tuong-quan/evidence/w1-f0084-second-read.txt",

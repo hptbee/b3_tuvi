@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_giai",
+  "reviewedDigest": "8390ed5b806d13d2c0fe2174aeb5f9e9ea47bbbcded10723634bf7e0923fdbf1",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:49:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Hỏa for Thiên Giải and Địa Giải Thổ match TB-3-47:1. Favourable paragraph paraphrases TB-3-47:2-3 faithfully ('cứu khốn, phò nguy' rendered as 'cứu người khốn khó, giúp người nguy nan'; source typo 'khổn' correctly read as 'khốn'). The Giải Thần-only line TB-3-47:4-5 is reported, not applied. No stray claims; no lengthy verbatim copying.",
+          "locator": "TB-3-47:1-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Lines 2-3 carry no palace, sex, brightness or co-star condition; the conditions section states this and adds none. The only conditioned line (Giải Thần tọa thủ Điền Trạch/Tài Bạch) keeps its star and palace condition and is explicitly not applied to Thiên Giải, consistent with OD-SUP-PAIR-01 (palace lines not encoded).",
+          "locator": "sections[2].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The disclosed Giải Thần line drops the source's intensifier 'tất' (tất không thể giàu có lớn được). Since the line is disclosed for another star and not applied, this does not soften a reading of Thiên Giải; optionally render 'tất không thể giàu có lớn'.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The section contains no unfavourable reading for Thiên Giải/Địa Giải; the unfavourable section states this accurately and discloses the only adverse line of the section rather than omitting it.",
+          "locator": "sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Comma before 'và' in 'giải trừ bệnh tật, tai họa, và gia tăng phúc thọ' is slightly unidiomatic; 'giải trừ bệnh tật, tai họa và gia tăng phúc thọ' reads more naturally.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The statement that the book gives Thiên Giải/Địa Giải no meaning of its own appears in both overview and limitations; redundant but harmless.",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school disputes exist for this single-source record. The joint treatment and absence of a star-specific meaning are stated visibly, as OD-SUP-PAIR-01 requires; the limitation that the reading is not applied to function palaces, periods or chart synthesis is disclosed.",
+          "locator": "sections[0]; sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The health/longevity reading ('giải trừ bệnh tật ... gia tăng phúc thọ') is framed as the book's traditional statement ('Theo sách') with an explicit non-guarantee note; no certain prediction about the reader. App facts (no interaction rules) are permitted statements.",
+          "locator": "sections[1].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Thái Thứ Lang, Tân Biên is correct. No Han characters. Public text makes no rights, authentication, image-check, review, release or approval claim. Source authentication, rights and image verification remain UNRESOLVED/NOT_PERFORMED in the claims and citations.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and fact of the Thiên Giải record against TB-3-47 lines 1-5 (whole §3.47 of Tân Biên). Element Hỏa, the three favourable themes and the joint-treatment disclosure are supported; the Giải Thần-only palace line is disclosed and not applied; no conditions are invented; the health/longevity reading is attributed and non-predictive; no Han text or status claims. Only LOW/INFO findings remain (dropped 'tất' in a disclosed other-star line; minor punctuation). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

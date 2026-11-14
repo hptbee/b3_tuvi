@@ -7,6 +7,7 @@ import {REPO_ROOT,readSupportingInputs} from '../../backend/scripts/buildStarRel
 import {composeSupportingPacket} from '../../backend/src/knowledge/stars/supportingAdditions.js';
 import {effectiveLibraryText,applyRecordRevisions,recordLocatorIds} from '../../backend/src/knowledge/stars/recordRevisions.js';
 import {buildSupportingPublicContent,contentDigestOf} from '../../backend/src/knowledge/stars/supportingStarContent.js';
+import {sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
 const file='docs/knowledge/releases/supporting-stars-v1/revisions/REVISIONS-7.json';
 const read=p=>fs.readFileSync(path.join(REPO_ROOT,p),'utf8');
 const inputs=readSupportingInputs();
@@ -31,7 +32,13 @@ test('two genuine rejection-driven wording revisions change only their current c
   assert.ok(revision.citationsUsed.every(c=>recordLocatorIds(original).has(c)));
   const ledger=JSON.parse(inputs.aiLedger).entries.find(r=>r.recordId===original.recordId);
   assert.ok(ledger.aiVerification.some(d=>d.decision==='rejected'&&d.reviewedDigest===original.contentDigest&&d.reportPath===revision.motivatedBy.reportPath));
-  assert.ok(ledger.aiVerification.every(d=>d.reviewedDigest!==next.contentDigest),'new digest has no invented approval');
+  // The revision itself grants nothing: any decision on the new digest is a separately committed genuine report of exactly
+  // that digest (sha256, star, digest and decision bound), never inherited from the rejected base.
+  for(const d of ledger.aiVerification.filter(d=>d.reviewedDigest===next.contentDigest)){
+   const text=inputs.reports[d.reportPath];assert.equal(typeof text,'string','new digest has no invented approval');assert.equal(sha256Hex(text),d.reportSha256);
+   const review=JSON.parse(text);assert.deepEqual([review.starId,review.reviewedDigest,review.decision],[original.starId,next.contentDigest,d.decision]);
+   assert.notEqual(d.reportPath,revision.motivatedBy.reportPath);
+  }
   const texts=JSON.stringify(next.publicContent);
   assert.doesNotMatch(texts,/tình trạng quyền|xác thực bản in|xác thực nguyên bản|không đòi hỏi cả Nhật|không phải kết luận nghèo/iu);
  }

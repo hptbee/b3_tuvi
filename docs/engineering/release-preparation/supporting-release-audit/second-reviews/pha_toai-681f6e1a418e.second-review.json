@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "pha_toai",
+  "reviewedDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:57:33Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "All clauses of section 3.55 (lines 1413-1417) are rendered: Hỏa đới Kim, táo bạo, chóng chán, phá ngang, hao tán, gây trở ngại trong mọi công việc, and the Mệnh Lưu-Phá clause with its printed label 'toán quân lưỡng phá'.", "locator": "3.55:1413-1417"},
+        {"severity": "LOW", "text": "facts.attributes.element lists Hỏa and Kim as equal values; the source says 'Hỏa đới Kim' (Hỏa carrying Kim). The overview text preserves the exact phrase, so this is a structured-data simplification only.", "locator": "facts.attributes.element"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The favourable reading is kept to the Mệnh, Lưu tọa thủ + Phá đồng cung pair and explicitly not extended to Phá Toái alone or other palaces.", "locator": "sections[3].paragraphs[0]"}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Adverse readings stated at full strength; no sex-, period-, health- or kin-specific sentence in the section.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "Theme label 'Võ nghiệp trong câu Lưu Hà, Phá Toái cùng Mệnh' states the Lưu Hà / Phá Toái reading without the hedge used in the paragraphs and limitations. If labels can render apart from the paragraphs, prefer 'Võ nghiệp trong câu Lưu, Phá đồng cung ở Mệnh'.", "locator": "facts.themes[1].labelVi"},
+        {"severity": "INFO", "text": "The abbreviation 'Lưu'/'Phá' and the unexplained name 'toán quân lưỡng phá' are disclosed as interpretation, not source wording.", "locator": "sections[4].paragraphs[1]"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attributed to mục 3.55, Tân Biên (Thái Thứ Lang). No Han characters; no status claims.", "locator": "sections[4].paragraphs[3]"}
+      ]
+    }
+  },
+  "summary": "Checked public text and facts against the complete parsed section 3.55 (lines 1413-1417). All clauses are present; the favourable reading is kept to the Mệnh Lưu-Phá đồng cung pair with the abbreviation disclosed as interpretation; adverse readings are at full strength. LOW notes only, on the element structure ('đới Kim') and an unhedged theme label. No Han text or status claims. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
