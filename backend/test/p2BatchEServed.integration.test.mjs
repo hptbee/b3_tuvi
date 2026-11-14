@@ -1,6 +1,6 @@
 // Batch E palace cohorts (*-e-cohort, research packets docs/knowledge/research/v3-p2-batch-e-units): end to end on real engine casts.
 // Same SIMULATED main base as p2Decisions2Served.integration.test.mjs: a local clone with refs/remotes/origin/main moved to HEAD, the real
-// trusted-base adapters, v1 at the production pin and the AUTHORITY_V2 lane at HEAD (V3_DOMAIN_AUTHORITY_V2_BASE stays null in production).
+// trusted-base adapters, v1 and the AUTHORITY_V2 lane at their production pins (V3_DOMAIN_AUTHORITY_V2_BASE, merge 8bb26890 of #530).
 // SYNTHETIC in-memory approvals of the batch-E records stand in for reviews (never written).
 //  - READY_PENDING_DECISION units (servedUnder the v2 P2-SETS record) serve exactly on their intrinsic APPLIES witnesses under the combined
 //    capability, and never with no capability or with the v2 lane off.
@@ -31,11 +31,12 @@ function simulatedMain(t) {
     execFileSync('git', ['clone', '-q', '--shared', root, dir], {stdio: 'pipe'});
     const head = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: dir, encoding: 'utf8'}).trim();
     execFileSync('git', ['update-ref', 'refs/remotes/origin/main', head], {cwd: dir});
-    return {v1Only: loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE), combined: loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head)};
+    // v1Only: the lane-off control (explicit null v2 base); combined: the production pins, v2 at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE.
+    return {v1Only: loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null), combined: loadPublishedDomainAuthority(dir, Date.now())};
 }
 
 test('batch E: every unit serves exactly on its APPLIES engine-cast witnesses; decision-gated units only under the v2 lane', (t) => {
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, null, 'production keeps the v2 lane off');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '8bb26890320da7fd7cf233428b1127339a704995', 'production v2 lane at the reviewed base');
     const sim = simulatedMain(t);
     assert.ok(sim.combined && sim.v1Only);
     for (const k of KEYS) { assert.ok(activeDecisions(sim.combined).has(k), k); assert.ok(!activeDecisions(sim.v1Only).has(k), `${k} off with the v2 lane off`); }

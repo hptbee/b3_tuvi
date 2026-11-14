@@ -298,7 +298,7 @@ try {
         assert.deepEqual(semanticsLines(V3_RUNTIME), [
             "import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';",
             "import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';",
-            // AUTHORITY_V2 wiring (switched off: V3_DOMAIN_AUTHORITY_V2_BASE is null): the pure v2 file loader and the pure combiner that
+            // AUTHORITY_V2 wiring (on at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE): the pure v2 file loader and the pure combiner that
             // unions a genuine v1 and a genuine v2 capability into one minted capability; both are read-only and adopt nothing.
             "import {loadDomainContractAuthorityV2} from '../semantics/domainContracts/loadAuthorityV2.js';",
             "import {combineDomainAuthority} from '../semantics/domainContracts/authorityCombined.js';"
