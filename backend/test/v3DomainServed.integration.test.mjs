@@ -9,7 +9,7 @@ import {readV3Inputs, readV3Text, deriveV3Release, V3_LIBRARY} from '../scripts/
 import {servedUnderOf} from '../src/knowledge/v3Release/v3Inputs.js';
 import {createV3ReleaseRuntime, createV3Interpreter, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
-import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {inspectAuthority, activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {createSimulatedAdoption} from '../src/knowledge/semantics/domainContracts/simulation.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
@@ -74,7 +74,7 @@ test('declaration: each declared record carries exactly its own cohort decision 
     assert.equal(cohortOf('M3:menh:thien_co:03a').decision, D8REG, 'Thien Co 03a is declared under D-8 (D8-REG), not D8A-SOLO');
     assert.equal(pins[1], '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3');
     // No other record declares anything.
-    assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder && !DECISIONS2_UNIT_IDS.includes(r.definition.unitId) && !BATCH_E_DECISION_UNIT_IDS.includes(r.definition.unitId) && !BATCH_F_DECISION_UNIT_IDS.includes(r.definition.unitId) && !BATCH_G_DECISION_UNIT_IDS.includes(r.definition.unitId)).map(r => r.definition.unitId).sort(), [...DECLARED].sort()); // decisions-2 palace units: p2Decisions2Served.integration.test.mjs; batch E: p2BatchEServed.integration.test.mjs; batch F: p2BatchFServed.integration.test.mjs
+    assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder && !DECISIONS2_UNIT_IDS.includes(r.definition.unitId) && !BATCH_E_DECISION_UNIT_IDS.includes(r.definition.unitId) && !BATCH_F_DECISION_UNIT_IDS.includes(r.definition.unitId) && !BATCH_G_DECISION_UNIT_IDS.includes(r.definition.unitId) && !BATCH_H_DECISION_UNIT_IDS.includes(r.definition.unitId)).map(r => r.definition.unitId).sort(), [...DECLARED].sort()); // decisions-2 palace units: p2Decisions2Served.integration.test.mjs; batch E: p2BatchEServed.integration.test.mjs; batch F: p2BatchFServed.integration.test.mjs
 });
 
 test('declaration: the cohort pin and the declaration rules refuse every missing, extra, wrong or uncited declaration', () => {

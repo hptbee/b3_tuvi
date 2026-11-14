@@ -212,6 +212,8 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-p2-batch-g-units/quan-loc-units-g.json',
         'docs/engineering/release-preparation/tu-tuc-g-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json',
+        'docs/engineering/release-preparation/phu-mau-h-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json',
         'docs/planning/adoption/M3-D3.ai-delegated.json',
         'docs/planning/adoption/P2-SETS.ai-delegated.json',
         // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (the v2 lane stays off; V3_DOMAIN_AUTHORITY_V2_BASE=null).

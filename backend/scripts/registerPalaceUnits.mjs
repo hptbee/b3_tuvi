@@ -20,7 +20,10 @@ export const PALACE_REFS={
         // Batch F (v3-p2-batch-f-units): one packet per function palace.
         {id:'phumauf',palace:'phu_mau',packetRef:`${R}v3-p2-batch-f-units/phu-mau-units-f.json`},{id:'phucducf',palace:'phuc_duc',packetRef:`${R}v3-p2-batch-f-units/phuc-duc-units-f.json`},{id:'taibachf',palace:'tai_bach',packetRef:`${R}v3-p2-batch-f-units/tai-bach-units-f.json`},{id:'phuthef',palace:'phu_the',packetRef:`${R}v3-p2-batch-f-units/phu-the-units-f.json`},{id:'tutucf',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-f-units/tu-tuc-units-f.json`},
         // Batch G (v3-p2-batch-g-units): one packet per function palace.
-        {id:'quanlocg',palace:'quan_loc',packetRef:`${R}v3-p2-batch-g-units/quan-loc-units-g.json`},{id:'tutucg',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-g-units/tu-tuc-units-g.json`}],
+        {id:'quanlocg',palace:'quan_loc',packetRef:`${R}v3-p2-batch-g-units/quan-loc-units-g.json`},{id:'tutucg',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-g-units/tu-tuc-units-g.json`},
+        // Batch H (v3-p2-batch-h-units): Phụ Mẫu only. The Tử Tức packet is not registered: its cell thien_co:tu_tuc carries the
+        // structural cell dispute CSI-D-032 (kind structural_impossible_branch), outside the fixed published dispute closure (p2Palaces.js).
+        {id:'phumauh',palace:'phu_mau',packetRef:`${R}v3-p2-batch-h-units/phu-mau-units-h.json`}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{

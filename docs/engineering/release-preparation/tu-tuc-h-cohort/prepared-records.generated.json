@@ -1,0 +1,9 @@
+{
+  "schema": "b3.batch-h-registration-blocker/1",
+  "cohortId": "tu-tuc-h-cohort",
+  "unitId": "P2:thien_co:tu_tuc:7",
+  "status": "NOT_REGISTERED",
+  "publication": "NONE",
+  "blocker": "The published palace-family closure (backend/src/knowledge/semantics/interpretationV3/p2Palaces.js verifyPalacesPublishedClosure) admits only the fixed cell-dispute list publishedDisputeIds and a fixed set of dispute kinds. Registering this unit adds cell thien_co:tu_tuc, whose registered dispute CSI-D-032 (kind structural_impossible_branch, J2:607 天梁同在寅宮, an EVIDENCE_NOTE about a different clause) is in neither, so the whole palace registry fails closed (PALACE_PUBLISHED_DISPUTE_CLOSURE_REQUIRED). Admitting it changes that gate and needs its own review; not done here.",
+  "candidates": "candidates.authored.json in this directory is an unregistered editorial draft only; no prepared record is derivable (wave-5 compilation needs a registered palace packet)."
+}
