@@ -14,6 +14,7 @@
 | OD-P2-02 | Claude owns the technical decisions (registry design, model selection) under the owner's delegation. Delegation never authorizes a fabricated identity: where a schema cannot truthfully record a delegated registration, the schema is revised. |
 | OD-P2-03 | Claude Fable is optional. The default reviewer is a capable available Claude model; Fable is used only on documented escalation. |
 | OD-P2-04 | Classical fidelity is unchanged: the interpretation policy, the rubric and every release criterion of section 2 apply as before. |
+| OD-REV-FABLE52-01 | Claude Fable 5.2 (thinking effort low) is the preferred escalation reviewer for new escalations, added add-only beside Fable 5.1, whose history stays verifiable ([record](../planning/adoption/OD-REV-FABLE52-01.decision.md), 2026-11-14). |
 
 **What changed in code.**
 
@@ -21,17 +22,20 @@
 - **Registry.** The registry is now `b3.ai-reviewers/2` (section 9.2).
   - **One model policy for every profile.** `REVIEWER_MODEL_POLICY` in `aiReleasePolicy.js` applies whatever the registration basis. The provider must be `anthropic`, and each tier is bound to its models:
     - tier `default`: `claude-opus-5-5` or `claude-sonnet-5-5`;
-    - tier `escalation`: `claude-fable-5-1`.
+    - tier `escalation`: `claude-fable-5-2` (preferred for new escalations, OD-REV-FABLE52-01) or `claude-fable-5-1` (kept so its recorded history verifies).
   - **Anything else is not authorized.** That covers any other provider, model or tier pairing, including Fable as `default`, which would otherwise skip `escalationReason`. It also covers a `kind` other than `ai`.
   - **Truthful registration.** A profile records its `tier` and a truthful `registration`, in one of two forms:
     - An **owner record**, `{ basis: OWNER_RECORD, addedBy, registeredAt }`. It is authorized only when `addedBy` is the bootstrap owner or an authorized human product owner at `registeredAt`.
     - A **delegated registration**, `{ basis: OWNER_DELEGATION, decisionId, registeredBy: { kind: "ai-agent", agent, model }, registeredAt }`. It is authorized only when all of the following hold:
-      - `decisionId` is a delegation recorded in code (`RECORDED_DELEGATIONS` in `aiReleasePolicy.js`; today only `OD-P2-02`, effective from 2026-10-24T00:00:00Z);
+      - `decisionId` is a delegation recorded in code (`RECORDED_DELEGATIONS` in `aiReleasePolicy.js`): `OD-P2-02`, effective from 2026-10-24T00:00:00Z, or `OD-REV-FABLE52-01`, effective from 2026-11-14T02:50:00Z;
       - `registeredAt` is on or after that date and not in the future;
-      - the profile's provider and model, and the registering agent's model, are within `REVIEWER_MODEL_POLICY`, which the delegation references (`anthropic`; `claude-opus-5-5`, `claude-fable-5-1`, `claude-sonnet-5-5`, each on its own tier);
+      - the profile's provider and model are within the model policy the delegation records, and the registering agent's model is on the delegation's list:
+        - OD-P2-02 records the policy of its date, frozen as `OD_P2_02_MODEL_POLICY` (`anthropic`; `claude-opus-5-5`, `claude-sonnet-5-5` default; `claude-fable-5-1` escalation). Widening `REVIEWER_MODEL_POLICY` later never widens it.
+        - OD-REV-FABLE52-01 covers only `claude-fable-5-2` on tier `escalation`, registered by a `claude-opus-5-5` agent.
+      - every profile, on every basis, is also within the live `REVIEWER_MODEL_POLICY`;
       - `registeredBy.kind` is `ai-agent`.
   - A delegated registration never names a human: it has no `addedBy`. Its agent is a lower-case slug (`^[a-z0-9][a-z0-9-]{2,63}$`, e.g. `claude-code`), and no hyphen-delimited part of it may be a human login, a reviewer id or the bootstrap owner.
-  - The delegation references the same `REVIEWER_MODEL_POLICY`. That policy is the compensating control for a registration made without an owner act. Changing it is a code change under CODEOWNERS.
+  - Each delegation records its own model policy. Together with the live `REVIEWER_MODEL_POLICY`, these policies are the compensating control for a registration made without an owner act. Changing any of them is a code change under CODEOWNERS.
 - **Escalation.** A review by an `escalation`-tier profile must state `escalationReason` in its report (`AI_ESCALATION_REASON_MISSING` otherwise). A placeholder is refused.
 - **Check.** `check-star-ledger.mjs` keeps every base-anchored rule (section 7). It also:
   - allows the registry schema change `/1 -> /2` only from an empty base registry;
@@ -41,7 +45,7 @@
 **Model strategy (OD-P2-02, OD-P2-03).**
 
 - **Default reviewer.** `claude-opus-5-5`, tier `default`. It reviews every record.
-- **Escalation reviewer.** `claude-fable-5-1`, tier `escalation`. It is used only when a review meets one of these criteria:
+- **Escalation reviewer.** `claude-fable-5-2` with thinking effort `low`, tier `escalation`, for new escalations (OD-REV-FABLE52-01). `claude-fable-5-1` keeps its recorded history and stays allowed. The effort is not a registry field and cannot be proved by a report; each escalation report states it in `provenanceEvidence` as a self-reported claim. An escalation is used only when a review meets one of these criteria:
   - ambiguous classical Chinese;
   - conflicting traditions or schools;
   - an important missing condition;
@@ -261,7 +265,7 @@ Unknown keys, duplicate JSON keys and wrong types are malformed everywhere. Time
   - **Profile keys.** Each profile has exactly `profileId` (`[a-z0-9][a-z0-9._-]{2,63}`, never the bootstrap owner or a human reviewer id or login), `kind`, `provider`, `model`, `rubricVersion`, `roles` (non-empty, unique), `tier` (`default` or `escalation`) and `registration`.
   - **Owner record.** `{ basis: "OWNER_RECORD", addedBy, registeredAt }`. It counts when `addedBy` is the bootstrap owner `hptbee` or the login of an authorized human `product_owner` of `authorized-reviewers.json` at `registeredAt`.
   - **Delegated registration.** `{ basis: "OWNER_DELEGATION", decisionId, registeredBy: { kind, agent, model }, registeredAt }`, with no `addedBy`. It counts under the rules of "Revision 3".
-  - **Model policy.** On every basis the profile's `kind` is `ai` and its provider, model and tier pairing are within `REVIEWER_MODEL_POLICY` (default: `claude-opus-5-5`, `claude-sonnet-5-5`; escalation: `claude-fable-5-1`; provider `anthropic`). A delegated registration's `registeredBy.agent` is a lower-case slug with no human login, id or owner as a hyphen-delimited part.
+  - **Model policy.** On every basis the profile's `kind` is `ai` and its provider, model and tier pairing are within `REVIEWER_MODEL_POLICY` (default: `claude-opus-5-5`, `claude-sonnet-5-5`; escalation: `claude-fable-5-1`, `claude-fable-5-2`; provider `anthropic`), and a delegated registration is also within the model policy its delegation records. A delegated registration's `registeredBy.agent` is a lower-case slug with no human login, id or owner as a hyphen-delimited part.
   - **Not authorized.** A well-formed profile that is not authorized is read, but every decision by it is withheld (`AI_PROFILE_NOT_AUTHORIZED`). A profile added in a change while not authorized fails the check.
 - **`<libraryId>/ai-release-ledger.json`** `{ schema: "b3.ai-release-ledger/1", libraryId, policy?, entries: [...] }`, one entry per record with exactly `recordId`, `starId`, `contentDigest`, `sourceRevision`, `editorialVersion`, `aiVerification`, `sourceAuthentication` and `rights`.
   - A decision has exactly `decision` (`approved` or `rejected`), `profileId`, `model`, `rubricVersion`, `reviewedAt`, `reviewedDigest`, `reportPath`, `reportSha256` and `dimensions` (the seven rubric keys, each `PASS`, `FAIL` or `NOT_APPLICABLE`), plus an optional `note` of up to 2000 characters. Decisions are in strictly increasing `reviewedAt` order.
