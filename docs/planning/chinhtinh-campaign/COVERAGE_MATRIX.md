@@ -12,20 +12,20 @@ Method: a cell takes the BEST class of any non-released clause in it (best-first
 
 | Code | Class | Cells | Definition |
 |---|---|--:|---|
-| REL | RELEASED | 99 | The artifact has at least one released unit in the cell (canonical). |
+| REL | RELEASED | 101 | The artifact has at least one released unit in the cell (canonical). |
 | RTR | READY_TO_RELEASE | 0 | A withheld unit has an AI approval on its current digest and no recorded blocker; only artifact regeneration remains. |
 | SRI | SOURCE_READY_NEEDS_IMPLEMENTATION | 0 | A clause is computable under adopted decisions (no blocker) but no unit is authored yet. |
 | NER | NEEDS_EDITORIAL_REVIEW | 0 | A unit exists (artifact withheld, or a registered unit with only adopted blockers) and needs a fresh AI editorial review or revision. |
 | BD1 | BLOCKED_D1 | 27 | Best clause is blocked only by D-1/D-6 (brightness), not adopted. |
 | BD3 | BLOCKED_D3 | 7 | Best clause is blocked only by D-3 (Tu Hoa), not adopted. |
 | BH5 | BLOCKED_H5 | 2 | Best clause is blocked only by H5 (SECTION_SCOPE: whether a section-level adverse clause acts as an exclusion), no ruling. |
-| BOD | BLOCKED_OTHER_DOMAIN | 25 | Every clause needs something beyond one of D-1/D-3/H5 alone: CO-1, EX-1, SOLO-DEF, an identity or undefined set, a predicate, an owner gate, or two or more decisions. |
+| BOD | BLOCKED_OTHER_DOMAIN | 23 | Every clause needs something beyond one of D-1/D-3/H5 alone: CO-1, EX-1, SOLO-DEF, an identity or undefined set, a predicate, an owner gate, or two or more decisions. |
 | SL | SOURCE_LIMITED | 4 | Source located but gives no computable condition for the cell (ledger SOURCE_LIMITED, or a SOURCE-LIMITED configuration). |
 | NS | NO_SOURCE | 4 | No J2 entry or clause for the star in this palace. |
 | NR | NOT_RESEARCHED | 0 | No research input covers the cell. |
 | | **Total** | **168** | |
 
-Validation against the artifact: RELEASED class cells 99 = artifact released cells 99; class counts sum to 168; all 165 candidate ids decoded (157 to a major-star cell, 8 to a supporting star and function palace). Research-input drift (information only, the artifact wins): 237 input SHIPPABLE_CANDIDATE clauses sit in cells the artifact now shows released; 0 input ALREADY_RELEASED clauses are not in a released artifact cell.
+Validation against the artifact: RELEASED class cells 101 = artifact released cells 101; class counts sum to 168; all 165 candidate ids decoded (157 to a major-star cell, 8 to a supporting star and function palace). Research-input drift (information only, the artifact wins): 238 input SHIPPABLE_CANDIDATE clauses sit in cells the artifact now shows released; 0 input ALREADY_RELEASED clauses are not in a released artifact cell.
 
 ### Class grid (14 stars x 12 palaces)
 
@@ -37,12 +37,12 @@ Codes: REL RELEASED; RTR READY_TO_RELEASE; SRI SOURCE_READY_NEEDS_IMPLEMENTATION
 | phu_mau | REL | REL | BOD | REL | REL | REL | BOD | BOD | BD1 | REL | BOD | BOD | REL | REL |
 | phuc_duc | REL | REL | REL | REL | REL | REL | REL | REL | REL | REL | REL | NS | BOD | REL |
 | dien_trach | REL | REL | BOD | REL | REL | REL | BD1 | BD1 | BD1 | REL | REL | REL | NS | REL |
-| quan_loc | REL | BOD | BD3 | BD3 | SL | REL | BD1 | BD1 | BD1 | REL | BD1 | REL | REL | REL |
+| quan_loc | REL | REL | BD3 | BD3 | SL | REL | BD1 | BD1 | BD1 | REL | BD1 | REL | REL | REL |
 | no_boc | REL | REL | BD1 | REL | REL | BOD | BD1 | BD1 | BD1 | REL | BD1 | REL | REL | BD1 |
 | thien_di | REL | SL | REL | REL | REL | BOD | BD1 | BOD | REL | REL | REL | REL | REL | BD1 |
 | tat_ach | REL | REL | BD3 | BOD | BOD | BOD | BD1 | NS | REL | REL | BD1 | NS | REL | REL |
 | tai_bach | REL | REL | BD1 | REL | REL | BOD | BD1 | BD1 | REL | REL | REL | BD1 | SL | BOD |
-| tu_tuc | BOD | REL | BH5 | REL | BOD | REL | BH5 | BD1 | REL | REL | BOD | REL | REL | REL |
+| tu_tuc | REL | REL | BH5 | REL | BOD | REL | BH5 | BD1 | REL | REL | BOD | REL | REL | REL |
 | phu_the | REL | BOD | BOD | BOD | REL | REL | BD3 | REL | REL | REL | REL | REL | REL | REL |
 | huynh_de | REL | REL | BOD | BOD | BD3 | REL | BD3 | BD1 | BD1 | REL | BD1 | BD1 | REL | SL |
 
@@ -59,39 +59,39 @@ Order: class (READY_TO_RELEASE, SOURCE_READY_NEEDS_IMPLEMENTATION, NEEDS_EDITORI
 
 | Ruling | Blocked units (by kind) | Uncovered cells affected | Sufficient units | New source-ready cells | Sufficient cells already source-ready | New cells |
 |---|---|--:|--:|--:|--:|---|
-| D-1/D-6 (brightness) | 137 (99 clauses, 12 configs, 26 Menh/other units) | 59 | 76 | 44 | 0 | menh:thai_duong, phu_mau:thai_duong, phu_mau:tham_lang, phu_mau:cu_mon, phuc_duc:that_sat, dien_trach:thai_duong, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thien_phu, quan_loc:thai_duong, quan_loc:thien_dong, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:liem_trinh, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:liem_trinh, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, huynh_de:thai_duong, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
-| H5 (SECTION_SCOPE) | 42 (42 clauses, 0 configs, 0 Menh/other units) | 12 | 15 | 7 | 0 | phu_mau:thai_am, phu_mau:cu_mon, tu_tuc:tu_vi, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:tham_lang, tu_tuc:thien_co |
+| D-1/D-6 (brightness) | 135 (97 clauses, 12 configs, 26 Menh/other units) | 57 | 75 | 43 | 0 | menh:thai_duong, phu_mau:thai_duong, phu_mau:tham_lang, phu_mau:cu_mon, phuc_duc:that_sat, dien_trach:thai_duong, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:thien_dong, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:liem_trinh, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:liem_trinh, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, huynh_de:thai_duong, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
+| H5 (SECTION_SCOPE) | 37 (37 clauses, 0 configs, 0 Menh/other units) | 11 | 13 | 6 | 0 | phu_mau:thai_am, phu_mau:cu_mon, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:tham_lang, tu_tuc:thien_co |
 | D-3 (Tu Hoa), for context | 43 (23 clauses, 4 configs, 16 Menh/other units) | 12 | 4 | 4 | 0 | menh:thai_duong, quan_loc:thai_duong, tat_ach:thai_duong, huynh_de:thai_am |
-| D-1 + H5 together | 165 (127 clauses, 12 configs, 26 Menh/other units) | 59 | 104 | 48 | 0 | menh:thai_duong, phu_mau:thai_duong, phu_mau:thai_am, phu_mau:tham_lang, phu_mau:cu_mon, phuc_duc:that_sat, dien_trach:thai_duong, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thien_phu, quan_loc:thai_duong, quan_loc:thien_dong, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:liem_trinh, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:liem_trinh, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:tu_vi, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, tu_tuc:thien_co, huynh_de:thai_duong, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
+| D-1 + H5 together | 159 (121 clauses, 12 configs, 26 Menh/other units) | 57 | 100 | 46 | 0 | menh:thai_duong, phu_mau:thai_duong, phu_mau:thai_am, phu_mau:tham_lang, phu_mau:cu_mon, phuc_duc:that_sat, dien_trach:thai_duong, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:thien_dong, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:liem_trinh, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:liem_trinh, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, tu_tuc:thien_co, huynh_de:thai_duong, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
 
 ### Gain if adopted (remaining-cells.json; nothing here is decided or released)
 
-Counts unreleased cells (of 69 classified from remaining-cells.json) whose blockers would ALL be cleared. Blocker type -> decision: D-1 -> D-1/D-6 brightness; D-3 -> D-3 Tu Hoa; UNDEFINED_SET -> undefined-set and Kien-zone definitions; KIEN_ZONE -> undefined-set and Kien-zone definitions; HAO_KHONGVONG_IDENTITY -> 耗/空亡 identity; H5_J2_604 -> H5 J2:604 section scope; TAT_ACH_J2_664 -> Tat Ach J2:664 ruling. NO_ENTRY, OTHER:*, MID_ENTRY_TAIL and RECIPROCAL_CONTRADICTION are never cleared by a decision. A cleared cell still needs authoring and editorial review.
+Counts unreleased cells (of 67 classified from remaining-cells.json) whose blockers would ALL be cleared. Blocker type -> decision: D-1 -> D-1/D-6 brightness; D-3 -> D-3 Tu Hoa; UNDEFINED_SET -> undefined-set and Kien-zone definitions; KIEN_ZONE -> undefined-set and Kien-zone definitions; HAO_KHONGVONG_IDENTITY -> 耗/空亡 identity; H5_J2_604 -> H5 J2:604 section scope; TAT_ACH_J2_664 -> Tat Ach J2:664 ruling. NO_ENTRY, OTHER:*, MID_ENTRY_TAIL and RECIPROCAL_CONTRADICTION are never cleared by a decision. A cleared cell still needs authoring and editorial review.
 
 | Decision set | Cells fully cleared | Cells |
 |---|--:|---|
 | D-1 alone | 27 | phu_mau:cu_mon, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tu_tuc:tham_lang, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
-| D-1 + undefined-set definitions | 40 | phu_mau:thai_am, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, phu_mau:thien_luong, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:liem_trinh, thien_di:thai_am, thien_di:pha_quan, tat_ach:vu_khuc, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tu_tuc:tu_vi, tu_tuc:thien_dong, tu_tuc:tham_lang, phu_the:thien_phu, phu_the:vu_khuc, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
+| D-1 + undefined-set definitions | 39 | phu_mau:thai_am, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, phu_mau:thien_luong, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:liem_trinh, thien_di:thai_am, thien_di:pha_quan, tat_ach:vu_khuc, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tu_tuc:thien_dong, tu_tuc:tham_lang, phu_the:thien_phu, phu_the:vu_khuc, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
 | D-1 + D-3 | 34 | menh:thai_duong, phu_mau:cu_mon, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:vu_khuc, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tu_tuc:tham_lang, phu_the:thai_am, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
 | D-1 + 耗/空亡 identity | 30 | phu_mau:cu_mon, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:tham_lang, phu_the:thai_duong, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
-| All decisions (D-1, D-3, UNDEF, HAO, H5, TATACH) | 54 | menh:thai_duong, phu_mau:thai_am, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, phu_mau:thien_luong, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thien_phu, quan_loc:thai_duong, quan_loc:vu_khuc, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:liem_trinh, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:tu_vi, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, phu_the:thien_phu, phu_the:thai_duong, phu_the:vu_khuc, phu_the:thai_am, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
+| All decisions (D-1, D-3, UNDEF, HAO, H5, TATACH) | 52 | menh:thai_duong, phu_mau:thai_am, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, phu_mau:thien_luong, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:vu_khuc, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:liem_trinh, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, phu_the:thien_phu, phu_the:thai_duong, phu_the:vu_khuc, phu_the:thai_am, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
 
 ## Metrics (separate; none is a completion percentage)
 
 | Metric | Value | Source and caveat |
 |---|---|---|
 | Cells with located source | 167 / 168 | v3-p2-cell-coverage-ledger-v15; research stage only, not approval or release. SOURCE_LIMITED: `tai_bach:that_sat` |
-| Artifact RELEASED units | 143 / 157 candidates | `v3-release.v1.json` |
-| Artifact RELEASED cells | 99 / 168 | distinct star x palace with at least one released unit |
-| Artifact WITHHELD units | 14 | in 10 cells (5 with nothing released) |
-| Runtime-served units | 114 / 143 released | DERIVED (released, and every servedUnder decision is active at the pins: v1 decisions at `V3_DOMAIN_AUTHORITY_BASE`, AUTHORITY_V2-cited decisions only while `V3_DOMAIN_AUTHORITY_V2_BASE` is set); not executed |
-| Runtime-served cells | 82 / 99 artifact-released cells | cells with at least one runtime-served unit (1 partial: `no_boc:vu_khuc`) |
-| Artifact-released, not runtime-served | 29 units; 17 cells with nothing served | `P2:pha_quan:dien_trach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:dien_trach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_tuong:huynh_de:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:phu_the:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thai_duong:phuc_duc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_phu:phuc_duc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_tuong:tai_bach:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_tuong:tai_bach:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:cu_mon:tat_ach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_tuong:tu_tuc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:that_sat:tu_tuc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:that_sat:tu_tuc:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:no_boc:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:no_boc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:no_boc:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:dien_trach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:dien_trach:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:dien_trach:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:liem_trinh:huynh_de:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:liem_trinh:huynh_de:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:liem_trinh:huynh_de:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:phu_mau:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:phu_mau:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:phuc_duc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:phuc_duc:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:tai_bach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:tai_bach:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:pha_quan:tu_tuc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:pha_quan:tu_tuc:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null). Cells: `phu_mau:thien_dong`, `phuc_duc:thien_phu`, `phuc_duc:thai_duong`, `phuc_duc:vu_khuc`, `dien_trach:vu_khuc`, `dien_trach:thien_dong`, `dien_trach:pha_quan`, `no_boc:thien_dong`, `tat_ach:cu_mon`, `tai_bach:vu_khuc`, `tai_bach:thien_tuong`, `tu_tuc:thien_tuong`, `tu_tuc:that_sat`, `tu_tuc:pha_quan`, `phu_the:thien_dong`, `huynh_de:liem_trinh`, `huynh_de:thien_tuong` |
+| Artifact RELEASED units | 145 / 157 candidates | `v3-release.v1.json` |
+| Artifact RELEASED cells | 101 / 168 | distinct star x palace with at least one released unit |
+| Artifact WITHHELD units | 12 | in 8 cells (3 with nothing released) |
+| Runtime-served units | 114 / 145 released | DERIVED (released, and every servedUnder decision is active at the pins: v1 decisions at `V3_DOMAIN_AUTHORITY_BASE`, AUTHORITY_V2-cited decisions only while `V3_DOMAIN_AUTHORITY_V2_BASE` is set); not executed |
+| Runtime-served cells | 82 / 101 artifact-released cells | cells with at least one runtime-served unit (1 partial: `no_boc:vu_khuc`) |
+| Artifact-released, not runtime-served | 31 units; 19 cells with nothing served | `P2:pha_quan:dien_trach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:dien_trach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_tuong:huynh_de:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:phu_the:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thai_duong:phuc_duc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_phu:phuc_duc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_tuong:tai_bach:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_tuong:tai_bach:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:cu_mon:tat_ach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_tuong:tu_tuc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:that_sat:tu_tuc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:that_sat:tu_tuc:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:no_boc:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:no_boc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:no_boc:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:dien_trach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:dien_trach:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:dien_trach:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:liem_trinh:huynh_de:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:liem_trinh:huynh_de:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:liem_trinh:huynh_de:3` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:phu_mau:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_dong:phu_mau:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:phuc_duc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:phuc_duc:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:tai_bach:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:vu_khuc:tai_bach:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:pha_quan:tu_tuc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:pha_quan:tu_tuc:2` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:thien_phu:quan_loc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null); `P2:tu_vi:tu_tuc:1` no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null). Cells: `phu_mau:thien_dong`, `phuc_duc:thien_phu`, `phuc_duc:thai_duong`, `phuc_duc:vu_khuc`, `dien_trach:vu_khuc`, `dien_trach:thien_dong`, `dien_trach:pha_quan`, `quan_loc:thien_phu`, `no_boc:thien_dong`, `tat_ach:cu_mon`, `tai_bach:vu_khuc`, `tai_bach:thien_tuong`, `tu_tuc:tu_vi`, `tu_tuc:thien_tuong`, `tu_tuc:that_sat`, `tu_tuc:pha_quan`, `phu_the:thien_dong`, `huynh_de:liem_trinh`, `huynh_de:thien_tuong` |
 | Menh stars with a released reading | 12 / 14 | artifact |
 | Menh stars runtime-served | 12 / 14 | derived as above |
 | Cells with a recorded school/source dispute | 27 | ledger snapshot |
 
-> Derived runtime-served figures agree with `backend/test/fixtures/v3CommittedRelease.mjs` `V3_COMMITTED_UNSERVED` (29 released records not served).
+> Derived runtime-served figures agree with `backend/test/fixtures/v3CommittedRelease.mjs` `V3_COMMITTED_UNSERVED` (31 released records not served).
 
 `runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pins; it also needs an evaluable real chart and a Git-capable trusted runtime. It is not a deployment claim. Artifact RELEASED and runtime-served are reported separately: a released unit whose servedUnder cites AUTHORITY_V2 records is not served while the v2 lane is off.
 
@@ -105,12 +105,12 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | phu_mau | R | R | . | R | r | R | c | . | . | R | . | . | R | R |
 | phuc_duc | R | r | r | r | R | R | R | R | R | R | R | . | . | R |
 | dien_trach | R | R | . | r | r | R | . | . | c | R | R | R | . | r |
-| quan_loc | R+W | W | W | . | . | R+W | W | . | . | R | . | R | R+W | R |
+| quan_loc | R+W | r | W | . | . | R+W | W | . | . | R | . | R | R+W | R |
 | no_boc | R | R | . | r | R+W | . | . | . | . | R | . | R | R | . |
 | thien_di | R | . | R | R | R | . | . | . | R | R | R | R | R | . |
 | tat_ach | R | R | c | . | . | . | . | . | r | R | . | . | R | R |
 | tai_bach | R | R | . | r | R | . | . | . | R | r | R | . | SL | . |
-| tu_tuc | W | R | . | R | . | R | . | . | R | r | c | R | r | r |
+| tu_tuc | r | R | . | R | . | R | . | . | R | r | c | R | r | r |
 | phu_the | R | . | . | . | r | R | . | R | R | R | R | R | R | R |
 | huynh_de | R | R | . | . | . | r | . | . | . | r | . | . | R | . |
 
@@ -177,7 +177,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | dien_trach | that_sat | NS | NO_ENTRY ; class from remaining-cells.json (supersedes coverage-research-input.json) | Claude domain owner (source search only) | Source search only; show the neutral unavailable message until a source is located | 0 | 0 | - |
 | dien_trach | pha_quan | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | quan_loc | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| quan_loc | thien_phu | BOD | HAO_KHONGVONG_IDENTITY J2:745 天府入廟文武皆吉，無羊陀火鈴空耗全美; KIEN_ZONE J2:745 見空劫平常; D-1 J2:742 陷宮及陀鈴劫忌功名無分; class from remaining-cells.json (supersedes coverage-research-input.json) | project owner: D-1 alone unlocks a clause; otherwise UNDEFINED_OPERAND, CO-1/FAIL_CLOSED, MITIGATOR_UNCOMPUTABLE | Evidence packet only; D-1 alone would unblock a clause, the rest need other decisions | 0 | 1 | D-1 |
+| quan_loc | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | quan_loc | thai_duong | BD3 | D-1 J2:746 太陰入廟多貴，陷地氣高橫破難顯達; D-3 J2:740 左右昌曲魁鉞同更君科祿權，定居一品之貴; D-1 J2:740 太陽入廟文武為良; class from remaining-cells.json (supersedes coverage-research-input.json) | project owner: D-3 decision | Evidence packet only; owner decision on D-3, then author | 0 | 1 | D-1, D-3 |
 | quan_loc | vu_khuc | BD3 | D-1 J2:742 與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分; D-3 J2:742 陀鈴劫忌; class from remaining-cells.json (supersedes coverage-research-input.json) | project owner: D-3 decision | Evidence packet only; owner decision on D-3, then author | 0 | 1 | - |
 | quan_loc | thien_dong | SL | D-1 J2:743 陷宮胥更論; MID_ENTRY_TAIL J2:743 太陽昌曲科權祿吉美天姿，同權貴太陰同; class from remaining-cells.json (supersedes coverage-research-input.json) | Claude domain owner (source search only) | Source search only; author nothing beyond what a located source supports | 0 | 0 | D-1 |
@@ -246,7 +246,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | tai_bach | thien_luong | BD1 | D-1 J2:649 天梁富足入廟上等富貴，陷宮辛勤求財度日; class from remaining-cells.json (supersedes coverage-research-input.json) | project owner: D-1/D-6 decision | Evidence packet only; owner decision on D-1/D-6, then author | 0 | 1 | D-1 |
 | tai_bach | that_sat | SL | OTHER:SOURCE_LIMITED J2:642 七殺同鬧中取…如耗劫天空常在官府中破財; class from remaining-cells.json (supersedes coverage-research-input.json) | Claude domain owner (source search only) | Source search only; author nothing beyond what a located source supports | 0 | 0 | - |
 | tai_bach | pha_quan | BOD | D-1 J2:651 辰戌旺宮亦財盛，陷宮破不祖聚; HAO_KHONGVONG_IDENTITY J2:652 加空劫極貧; class from remaining-cells.json (supersedes coverage-research-input.json) | project owner: D-1 alone unlocks a clause; otherwise EX-1, ID-HAO, ID-KHONGVONG | Evidence packet only; D-1 alone would unblock a clause, the rest need other decisions | 0 | 1 | D-1 |
-| tu_tuc | tu_vi | BOD | D-1 J2:605 紫微廟旺男三女二; UNDEFINED_SET J2:622 見羊陀相生有製，無製見空劫火陀少子; UNDEFINED_SET J2:606 天府同加吉星四五人; class from remaining-cells.json (supersedes coverage-research-input.json) | project owner: SECTION_SCOPE alone unlocks a clause; otherwise EX-1_ATTACHMENT, CO-1/FAIL_CLOSED, UNDEFINED_OPERAND, SOLO-DEF | Evidence packet only; SECTION_SCOPE alone would unblock a clause, the rest need other decisions | 0 | 1 | SECTION_SCOPE |
+| tu_tuc | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tu_tuc | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tu_tuc | thai_duong | BH5 | H5_J2_604 J2:604 日生最怕太陰臨，夜生最怕太陽照; D-1 J2:608 太陽入廟男三女二晚子貴; class from remaining-cells.json (supersedes coverage-research-input.json) | project owner: H5 SECTION_SCOPE ruling | Evidence packet only; owner ruling on SECTION_SCOPE, then author | 0 | 1 | D-1, SECTION_SCOPE |
 | tu_tuc | vu_khuc | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
@@ -350,7 +350,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | dien_trach | that_sat | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | dien_trach | pha_quan | `P2:pha_quan:dien_trach:1` | RELEASED | no | 0/1 | LOCATED | 0 | P2:pha_quan:dien_trach:1: no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null) (MDC-D3/1#L-10, MDC-P2SETS/1#P2-HAO) | Released; further units only on new source or decision |
 | quan_loc | tu_vi | `P2:tu_vi:quan_loc:2`<br>`P2:tu_vi:quan_loc:1` | RELEASED+WITHHELD | yes | 1/1 | LOCATED | 0 | P2:tu_vi:quan_loc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
-| quan_loc | thien_phu | `P2:thien_phu:quan_loc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_phu:quan_loc:1: withheld, last AI decision rejected@3cfa3ef6 (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| quan_loc | thien_phu | `P2:thien_phu:quan_loc:1` | RELEASED | no | 0/1 | LOCATED | 0 | P2:thien_phu:quan_loc:1: no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null) (MDC-P2SETS/1#P2-HAO, MDC-P2SETS/1#P2-KIAN, MDC-P2SETS/1#P2-KONG) | Released; further units only on new source or decision |
 | quan_loc | thai_duong | `P2:thai_duong:quan_loc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thai_duong:quan_loc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | quan_loc | vu_khuc | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | quan_loc | thien_dong | - | NONE | n/a (nothing released) | - | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
@@ -419,7 +419,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | tai_bach | thien_luong | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Author units (agent chinhtinh/tai-bach) |
 | tai_bach | that_sat | - | NONE | n/a (nothing released) | - | SOURCE_LIMITED | 0 | - | Source search only; author nothing beyond what a located source supports (stays SOURCE_LIMITED until evidence changes) |
 | tai_bach | pha_quan | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Author units (agent chinhtinh/tai-bach) |
-| tu_tuc | tu_vi | `P2:tu_vi:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:tu_vi:tu_tuc:1: withheld, last AI decision rejected@ec395acd (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| tu_tuc | tu_vi | `P2:tu_vi:tu_tuc:1` | RELEASED | no | 0/1 | LOCATED | 0 | P2:tu_vi:tu_tuc:1: no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null) (MDC-P2SETS/1#P2-J2-604, MDC-P2SETS/1#P2-KIAN) | Released; further units only on new source or decision |
 | tu_tuc | thien_phu | `P2:thien_phu:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tu_tuc | thai_duong | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | tu_tuc | vu_khuc | `P2:vu_khuc:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
@@ -462,21 +462,21 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | huynh_de | that_sat | `P2:that_sat:huynh_de:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | huynh_de | pha_quan | - | NONE | n/a (nothing released) | - | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
 
-## Remaining-cell evidence (69 cells not released; from `docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json`)
+## Remaining-cell evidence (67 cells not released; from `docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json`)
 
-Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision). 40 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: none.
+Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision). 42 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: none.
 
 | Blocker type | Cells |
 |---|--:|
-| D-1 | 59 |
-| UNDEFINED_SET | 16 |
+| D-1 | 57 |
+| UNDEFINED_SET | 15 |
 | D-3 | 8 |
-| HAO_KHONGVONG_IDENTITY | 7 |
+| HAO_KHONGVONG_IDENTITY | 6 |
 | NO_ENTRY | 4 |
 | H5_J2_604 | 3 |
 | RECIPROCAL_CONTRADICTION | 3 |
-| KIEN_ZONE | 2 |
 | OTHER:SOLO-DEF | 2 |
+| KIEN_ZONE | 1 |
 | MID_ENTRY_TAIL | 1 |
 | OTHER:BRANCH_CONTRADICTION | 1 |
 | OTHER:CLAUSE_BOUNDARY | 1 |
@@ -528,7 +528,6 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 | quan_loc:tham_lang | BLOCKED | D-1 J2:747 陷宮貪汙之官，加羊陀空劫平常 |
 | quan_loc:thien_co | BLOCKED | D-1 J2:739 陷宮退官失職，吏員立腳 |
 | quan_loc:thien_dong | BLOCKED | D-1 J2:743 陷宮胥更論; MID_ENTRY_TAIL J2:743 太陽昌曲科權祿吉美天姿，同權貴太陰同 |
-| quan_loc:thien_phu | BLOCKED | HAO_KHONGVONG_IDENTITY J2:745 天府入廟文武皆吉，無羊陀火鈴空耗全美; KIEN_ZONE J2:745 見空劫平常; D-1 J2:742 陷宮及陀鈴劫忌功名無分 |
 | quan_loc:vu_khuc | BLOCKED | D-1 J2:742 與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分; D-3 J2:742 陀鈴劫忌 |
 | tai_bach:liem_trinh | BLOCKED | D-1 J2:641 陷宮先難後易; HAO_KHONGVONG_IDENTITY J2:642 如耗劫天空常在官府中破財 |
 | tai_bach:pha_quan | BLOCKED | D-1 J2:651 辰戌旺宮亦財盛，陷宮破不祖聚; HAO_KHONGVONG_IDENTITY J2:652 加空劫極貧 |
@@ -555,7 +554,6 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 | tu_tuc:tham_lang | BLOCKED | D-1 J2:616 貪狼廟旺二人，早有刑克 |
 | tu_tuc:thien_co | BLOCKED | D-1 J2:607 天機廟旺二人; H5_J2_604 J2:604 夜生最怕太陽照; OTHER:BRANCH_CONTRADICTION J2:607 天梁同在寅宮; OTHER:EXISTING_REF001 J2:607 巨門一人 |
 | tu_tuc:thien_dong | BLOCKED | D-1 J2:610 天同廟旺五子有貴; UNDEFINED_SET J2:611 在寅宮加吉星有三子 |
-| tu_tuc:tu_vi | BLOCKED | D-1 J2:605 紫微廟旺男三女二; UNDEFINED_SET J2:622 見羊陀相生有製，無製見空劫火陀少子; UNDEFINED_SET J2:606 天府同加吉星四五人 |
 
 ## Caveats
 

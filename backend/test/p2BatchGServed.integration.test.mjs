@@ -6,7 +6,8 @@
 //    their intrinsic APPLIES witnesses under the combined capability, and never with no capability or with the v2 lane off.
 //  - The two presence-only READY units (Thiên Lương / Quan Lộc) serve exactly on their APPLIES witnesses whatever the capability.
 // This proves nothing about the committed artifact: there the two Thiên Lương digests are RELEASED on recorded AI approvals (presence-only,
-// served) and the rejected Thiên Phủ / Quan Lộc and Tử Vi / Tử Tức digests are revised by REVISIONS-23 (new digests withheld, AI_NO_DECISION).
+// served) and the Thiên Phủ / Quan Lộc and Tử Vi / Tử Tức units, rejected at their first digests, are RELEASED on their approved REVISIONS-23
+// text successors (AUTHORITY_V2-cited, unserved while the v2 lane is off).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -20,7 +21,7 @@ import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS} from './fixtures/supportingCont
 import {BATCH_G_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 import {activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
-import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RELEASED, V3_COMMITTED_UNSERVED} from './fixtures/v3CommittedRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const KEYS = ['MDC-P2SETS/1#P2-HAO', 'MDC-P2SETS/1#P2-J2-604', 'MDC-P2SETS/1#P2-KIAN', 'MDC-P2SETS/1#P2-KONG'];
@@ -75,15 +76,15 @@ test('batch G: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 2);
 });
 
-test('batch G: the committed artifact releases the two approved Thiên Lương units and withholds the two rejected ones, revised (REVISIONS-23) and withheld (AI_NO_DECISION) until their fresh reviews', () => {
+test('batch G: the committed artifact releases all four batch-G units: the two Thiên Lương units and the two REVISIONS-23 text successors', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
-    const APPROVED = ['P2:thien_luong:quan_loc:1', 'P2:thien_luong:quan_loc:2'];
     for (const id of BATCH_G_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
-        if (APPROVED.includes(id)) { assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); }
-        else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_NO_DECISION'], id); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); }
+        assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
+        // Decision-gated units (servedUnder AUTHORITY_V2) stay unserved while the v2 lane is off; presence-only units are served.
+        assert.equal(V3_COMMITTED_UNSERVED.includes(tokenOf(id)), BATCH_G_DECISION_UNIT_IDS.includes(id), `${id} unserved iff decision-gated`);
     }
-    assert.deepEqual(APPROVED.filter(id => BATCH_G_DECISION_UNIT_IDS.includes(id)), [], 'the released pair is presence-only (served with the v2 lane off)');
+    assert.deepEqual([...BATCH_G_DECISION_UNIT_IDS].sort(), ['P2:thien_phu:quan_loc:1', 'P2:tu_vi:tu_tuc:1']);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
-    assert.equal(V3_COMMITTED_RELEASED.length, 143 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus the seven supporting contextual units released on main');
+    assert.equal(V3_COMMITTED_RELEASED.length, 145 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus the seven supporting contextual units released on main');
 });
