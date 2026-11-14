@@ -268,12 +268,11 @@ test('declared production image data supports canonical checks and real released
   'P2:cu_mon:tat_ach:1','P2:pha_quan:dien_trach:1','P2:thai_duong:phuc_duc:1','P2:thien_dong:dien_trach:1','P2:thien_phu:phuc_duc:1',
   'P2:thien_tuong:huynh_de:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:thien_tuong:tu_tuc:1',
   // Later D-2 / batch E-F-G palace units released under the same AUTHORITY_V2 citations (including the same-ID source successor P2:thien_dong:phu_the:1).
-  // Main landing stage 1: the batch-E r2 successors and the REVISIONS-21..24 text successors land in stage 2 (Liêm Trinh / Huynh Đệ :3,
-  // Phá Quân / Tử Tức :1/:2, Thiên Đồng / Nô Bộc :3, Thiên Cơ / Tử Tức :7, Thiên Phủ / Quan Lộc :1, Tử Vi / Tử Tức :1, Vũ Khúc / Điền Trạch :3).
-  'P2:liem_trinh:huynh_de:1','P2:liem_trinh:huynh_de:2','P2:that_sat:tu_tuc:1','P2:that_sat:tu_tuc:2',
-  'P2:thien_dong:no_boc:1','P2:thien_dong:phu_mau:1','P2:thien_dong:phu_mau:2','P2:thien_dong:phu_the:1',
-  'P2:thai_am:phu_mau:6', // batch H
-  'P2:vu_khuc:dien_trach:1','P2:vu_khuc:dien_trach:2','P2:vu_khuc:no_boc:3','P2:vu_khuc:phuc_duc:1','P2:vu_khuc:phuc_duc:2','P2:vu_khuc:tai_bach:1','P2:vu_khuc:tai_bach:2'
+  'P2:liem_trinh:huynh_de:1','P2:liem_trinh:huynh_de:2','P2:liem_trinh:huynh_de:3','P2:pha_quan:tu_tuc:1','P2:pha_quan:tu_tuc:2','P2:that_sat:tu_tuc:1','P2:that_sat:tu_tuc:2',
+  'P2:thien_dong:no_boc:1','P2:thien_dong:no_boc:3','P2:thien_dong:phu_mau:1','P2:thien_dong:phu_mau:2','P2:thien_dong:phu_the:1',
+  'P2:thai_am:phu_mau:6','P2:thien_co:tu_tuc:7', // batch H (Tử Tức :7 on its REVISIONS-24 text successor)
+  'P2:thien_phu:quan_loc:1','P2:tu_vi:tu_tuc:1', // REVISIONS-23 batch-G text successors
+  'P2:vu_khuc:dien_trach:1','P2:vu_khuc:dien_trach:2','P2:vu_khuc:dien_trach:3','P2:vu_khuc:no_boc:3','P2:vu_khuc:phuc_duc:1','P2:vu_khuc:phuc_duc:2','P2:vu_khuc:tai_bach:1','P2:vu_khuc:tai_bach:2'
  ].sort());
  assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority
  assert.equal(fs.existsSync(path.join(dir,'.git')),false);

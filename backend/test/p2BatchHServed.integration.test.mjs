@@ -74,13 +74,11 @@ test('batch H: every unit serves exactly on its APPLIES engine-cast witnesses, o
     assert.ok(negatives > positives * 2);
 });
 
-// Main landing stage 1: the REVISIONS-24 text successor of P2:thien_co:tu_tuc:7 lands in stage 2, so that unit is WITHHELD (AI_REJECTED at e1a4c906) here.
-test('batch H: the committed artifact releases Thái Âm / Phụ Mẫu :6 (unserved while the v2 lane is off); Thiên Cơ / Tử Tức :7 waits for its text successor; the REF001 units are not registered', () => {
+test('batch H: the committed artifact releases both units on their recorded AI approvals (unserved while the v2 lane is off); the REF001 units are not registered', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     assert.deepEqual([...BATCH_H_UNIT_IDS], ['P2:thai_am:phu_mau:6', 'P2:thien_co:tu_tuc:7']);
     for (const id of BATCH_H_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
-        if (id === 'P2:thien_co:tu_tuc:7') { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); continue; }
         assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
         assert.ok(V3_COMMITTED_UNSERVED.includes(tokenOf(id)), `${id} unserved while the v2 lane is off`);
     }

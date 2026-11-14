@@ -75,16 +75,11 @@ test('batch F: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 3);
 });
 
-// Main landing stage 1: the REVISIONS-22 text successors of the four rejected batch-F units land in stage 2, so those four units sit at
-// their rejected first digests (WITHHELD, AI_REJECTED) here.
-const STAGE_2_TEXT_SUCCESSORS = ['P2:tham_lang:phu_the:1', 'P2:tham_lang:phu_the:2', 'P2:pha_quan:tu_tuc:1', 'P2:pha_quan:tu_tuc:2'];
-test('batch F: the committed artifact releases the six approved first digests; the four rejected units are withheld until their text successors land', () => {
+test('batch F: the committed artifact releases all ten batch-F units (six first digests, four REVISIONS-22 text successors)', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     for (const id of BATCH_F_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
-        if (STAGE_2_TEXT_SUCCESSORS.includes(id)) { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); continue; }
         assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
     }
-    assert.ok(STAGE_2_TEXT_SUCCESSORS.every(id => BATCH_F_UNIT_IDS.includes(id)));
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
 });
