@@ -137,6 +137,17 @@ test('declared production image data supports canonical checks and real released
         'docs/knowledge/research/v3-p2-batch-e-units/dien-trach-units-e.json',
         'docs/engineering/release-preparation/huynh-de-e-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-batch-e-units/huynh-de-units-e.json',
+        // Same-ID palace source successors (palace-successor-pins.v1.json): r2 cohorts and units packets.
+        'docs/engineering/release-preparation/phu-the-d2-r2-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/no-boc-e-r2-vk1-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/no-boc-e-r2-td2-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/no-boc-e-r2-td3-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/dien-trach-e-r2-vk3-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/huynh-de-e-r2-lt3-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json',
+        'docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json',
+        'docs/knowledge/research/v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json',
+        'docs/knowledge/research/v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json',
         'docs/engineering/release-preparation/phu-mau-f-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-batch-f-units/phu-mau-units-f.json',
         'docs/engineering/release-preparation/phuc-duc-f-cohort/candidates.authored.json',
@@ -167,6 +178,7 @@ test('declared production image data supports canonical checks and real released
   'backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json',
+  'backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-remaining-menh-relations.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-witness-successors.v1.json',
   'docs/knowledge/research/v3-m3-menh-liem-trinh-09-editorial/candidates.authored.json',
@@ -250,7 +262,11 @@ test('declared production image data supports canonical checks and real released
   'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02',
   // Decisions-2 palace units released on main under AUTHORITY_V2 citations (unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null).
   'P2:cu_mon:tat_ach:1','P2:pha_quan:dien_trach:1','P2:thai_duong:phuc_duc:1','P2:thien_dong:dien_trach:1','P2:thien_phu:phuc_duc:1',
-  'P2:thien_tuong:huynh_de:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:thien_tuong:tu_tuc:1'
+  'P2:thien_tuong:huynh_de:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:thien_tuong:tu_tuc:1',
+  // Later D-2 / batch E-F-G palace units released under the same AUTHORITY_V2 citations (including the same-ID source successor P2:thien_dong:phu_the:1).
+  'P2:liem_trinh:huynh_de:1','P2:liem_trinh:huynh_de:2','P2:liem_trinh:huynh_de:3','P2:pha_quan:tu_tuc:1','P2:pha_quan:tu_tuc:2','P2:that_sat:tu_tuc:1','P2:that_sat:tu_tuc:2',
+  'P2:thien_dong:no_boc:1','P2:thien_dong:no_boc:3','P2:thien_dong:phu_mau:1','P2:thien_dong:phu_mau:2','P2:thien_dong:phu_the:1',
+  'P2:vu_khuc:dien_trach:1','P2:vu_khuc:dien_trach:2','P2:vu_khuc:dien_trach:3','P2:vu_khuc:no_boc:3','P2:vu_khuc:phuc_duc:1','P2:vu_khuc:phuc_duc:2','P2:vu_khuc:tai_bach:1','P2:vu_khuc:tai_bach:2'
  ].sort());
  assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority
  assert.equal(fs.existsSync(path.join(dir,'.git')),false);

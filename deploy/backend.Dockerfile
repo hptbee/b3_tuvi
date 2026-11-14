@@ -188,6 +188,18 @@ COPY docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.autho
 COPY docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json /app/docs/knowledge/research/v3-p2-phu-the-units-2/
 COPY docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-batch2-cohort/
 COPY docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json /app/docs/knowledge/research/v3-p2-no-boc-units-2/
+# Same-ID palace source successors (palace-successor-pins.v1.json, unitSuccessors:true): the r2 cohorts and units packets the palace registry
+# reads and hash-checks. Without them the registry falls back to null and the palace units are not served.
+COPY docs/engineering/release-preparation/phu-the-d2-r2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-the-d2-r2-cohort/
+COPY docs/engineering/release-preparation/no-boc-e-r2-vk1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-e-r2-vk1-cohort/
+COPY docs/engineering/release-preparation/no-boc-e-r2-td2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-e-r2-td2-cohort/
+COPY docs/engineering/release-preparation/no-boc-e-r2-td3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-e-r2-td3-cohort/
+COPY docs/engineering/release-preparation/dien-trach-e-r2-vk3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/dien-trach-e-r2-vk3-cohort/
+COPY docs/engineering/release-preparation/huynh-de-e-r2-lt3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/huynh-de-e-r2-lt3-cohort/
+COPY docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json /app/docs/knowledge/research/v3-p2-phu-the-units-d2-r2/
+COPY docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json /app/docs/knowledge/research/v3-p2-batch-e-units-r2/
+COPY docs/knowledge/research/v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json /app/docs/knowledge/research/v3-p2-batch-e-units-r2/
+COPY docs/knowledge/research/v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json /app/docs/knowledge/research/v3-p2-batch-e-units-r2/
 
 # Supporting-star contextual V3 units (Giải Thần, Thiên Không/Đào Hoa, Thái Tuế/Hoa Cái/Tướng Quân, Lưu Hà/Phá Toái): exactly the
 # registration receipts' sourceInputs plus the files pinned by the four supporting-*-context-registry-pins.v1.json descriptors that
