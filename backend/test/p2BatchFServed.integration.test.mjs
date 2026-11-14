@@ -6,7 +6,7 @@
 //    capability, and never with no capability or with the v2 lane off.
 //  - The two presence-only READY units (Tham Lang / Phu The) serve exactly on their APPLIES witnesses whatever the capability.
 // This proves nothing about the committed artifact: there the six approved batch-F digests are RELEASED on recorded AI reviews (all
-// decision-gated, so unserved while the v2 lane is off) and the four rejected ones are released on their approved REVISIONS-21 text successors (the Tham Lang / Phu The pair served, the
+// decision-gated, so unserved while the v2 lane is off) and the four rejected ones are released on their approved REVISIONS-22 text successors (the Tham Lang / Phu The pair served, the
 // Pha Quan / Tu Tuc pair unserved while the v2 lane is off).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -75,7 +75,7 @@ test('batch F: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 3);
 });
 
-test('batch F: the committed artifact releases all ten batch-F units (six first digests, four REVISIONS-21 text successors)', () => {
+test('batch F: the committed artifact releases all ten batch-F units (six first digests, four REVISIONS-22 text successors)', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     for (const id of BATCH_F_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;

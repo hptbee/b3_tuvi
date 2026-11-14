@@ -40,3 +40,22 @@ After focused parity completed, two separate Node 22.23.4 processes imported the
 | Bounded `loadPublishedP2Palaces` | 651.0 ms | 2,128.6 ms | 2,883.8 ms | 55 |
 
 These measurements support the narrow removal of unrelated legacy preparation. They do not certify a 30-second frontend helper, a fully cold HTTP startup, or a hosted CI result. The parent separately owns the executor-construction lifetime fix and paired HTTP validation.
+
+## Update at the chinhtinh catch-up merge (PR #582)
+
+Engineering regression evidence only; no source authentication, editorial decision or publication authorization.
+
+The palace pins grew after this receipt (batch E, F and G units on `feature/chinhtinh-remaining`). The fixed published closure now covers **85 units in 32 pinned packets**, **37 hash-checked files** (previously 26), **33 READY_PENDING_DECISION units** (previously 11) and **30 touching cell disputes** (previously 26). The allowed dispute kinds are now **eight** (the six above plus `suspected_modern_gloss` and `structural_parse_note`). The whole P1 relation snapshot is still retained and no relation edge touches a family unit.
+
+The closure allowlist (`publishedDisputeIds` in `p2Palaces.js`) gained exactly four disputes, each touching newly pinned units; every other shape, peer-closure and unit-scope check is unchanged, and an unlisted touching dispute, an unknown field or a unit reference inside a dispute still fails closed:
+
+| Dispute | Kind | Severity | Cells | Newly pinned units touched |
+| --- | --- | --- | --- | --- |
+| CSI-D-025 | `suspected_modern_gloss` (new) | textual | liem_trinh:huynh_de | Liêm Trinh / Huynh Đệ :1-:3 (batch E) |
+| CSI-D-036 | `cross_juan_divergence` (existing kind) | soft | vu_khuc:tai_bach, tham_lang:tai_bach | Vũ Khúc / Tài Bạch :1-:2 (batch F) |
+| CSI-D-037 | `structural_parse_note` (new) | soft | tu_vi:tai_bach, thien_phu:tai_bach, vu_khuc:tai_bach | Vũ Khúc / Tài Bạch :1-:2 (batch F) |
+| CSI-D-048 | `reciprocal_contradiction` (existing kind) | hard | vu_khuc:no_boc, thien_tuong:no_boc | Vũ Khúc / Nô Bộc :1-:5 (batch E) |
+
+The two new kinds are disclosure-only annotations: the loader copies the whole dispute object as disclosure and never uses it as an operand or peer lookup, the same as the six earlier kinds. The existing disclosure shape checks (exact keys, string fields, cells pattern, locator keys and integers, no unit-id reference) apply to them unchanged.
+
+`loadPublishedP2Palaces(root,{unitSuccessors})` additionally accepts the opt-in same-ID source successors (`palace-successor-pins.v1.json`); the default keeps the frozen encodings, and the published executor requests the successors. Focused test: `backend/test/v3PublishedPalacesClosure.test.mjs` (3/3).

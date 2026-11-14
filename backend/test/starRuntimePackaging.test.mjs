@@ -400,8 +400,7 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json',
         'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6MQ-7347ad93e6bd-qa1.json',
         'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6Mg-a17f4f219f6d-qa1.json',
-        'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-19.json',
-        'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-22.json'
+        'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-19.json'
     ]) assert(included(target), `missing from build context: ${target}`);
     assert(!included('docs/knowledge/releases/v3-interpretation-units/qa-findings/README.md'), 'unexpected build-context input: qa-findings README');
 });

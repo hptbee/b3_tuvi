@@ -135,7 +135,7 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // REVISIONS-16 successors, fresh reviews 2026-11-12 (Thien Tuong / Huynh De :1 rejected again, withheld); AUTHORITY_V2-cited, not served until V3_DOMAIN_AUTHORITY_V2_BASE is set.
     'v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE': '4eb4ea9231f8e34f4e40439f736b20fd6c61aab37afeccf11fa0f34bcf4db4e5',
     'v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ': 'b84ceef3545250fbb531e892df32ba7c73554085e20aa9d96a35ceac29f51523', // REVISIONS-18 successor (2026-11-13 review), AUTHORITY_V2-cited, unserved while the lane is off
-    'v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE': '4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece', // REVISIONS-19 palace source successor (2026-11-13 review), AUTHORITY_V2-cited, unserved while the lane is off
+    'v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE': '4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece', // REVISIONS-20 palace source successor (2026-11-13 review), AUTHORITY_V2-cited, unserved while the lane is off
     'v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox': 'f9503ab09fde4552bcccf1564c85f3ad46a921b71f7bff304e85e1acbbb8bf26',
     'v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE': '43b5956e19665b1ae574f467b4a1e07eb8986e903e0460f7e79fc2426b75e12a',
     'v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg': 'bcb78003d7e9e176dcf9c1b6ca089f3678d8736e71e2f716f6eebe269223d405',
@@ -155,10 +155,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw': '3b91bcdc589054551f52341f5d3ca6211dedb22108d05cfc27ce061832f26f25', // P2:thien_dong:no_boc:3 (batch-E r2 same-ID source successor, approved 2026-11-13)
     'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE': 'f3d3bdd03aacfbcbc2a40653c8709dd3086e764493c14648225653bc8d0da42b', // P2:vu_khuc:dien_trach:1
     'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI': '33ecf90a6c673826d8b51a28368e42837fdd9e7fa7bcb37261ace8e2b8484350', // P2:vu_khuc:dien_trach:2
-    'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM': 'ee5d642997638d67be7f4b2fc8168c979a51f670d5a119f63c75178d4b7668a5', // P2:vu_khuc:dien_trach:3 (REVISIONS-20 text successor, approved 2026-11-13; cites P2-KIAN, unserved while the v2 lane is off)
+    'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM': 'ee5d642997638d67be7f4b2fc8168c979a51f670d5a119f63c75178d4b7668a5', // P2:vu_khuc:dien_trach:3 (REVISIONS-21 text successor, approved 2026-11-13; cites P2-KIAN, unserved while the v2 lane is off)
     'v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox': '424e09c5f581c56ba86ddccd37f91958c33d02684a99cf92594a68b5a4e7d91d', // P2:liem_trinh:huynh_de:1
     'v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy': '4e2df7ad136affa97a433157002612e936c442a1eb16c4e5145e86e67eeef9a9', // P2:liem_trinh:huynh_de:2
-    'v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz': '5a6cfa2140ba38bd68ec91b9801be6a0d34db26af647f63f44f5456be3ac9a39', // P2:liem_trinh:huynh_de:3 (REVISIONS-20 text successor, approved 2026-11-13; cites P2-KIAN, unserved while the v2 lane is off)
+    'v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz': '5a6cfa2140ba38bd68ec91b9801be6a0d34db26af647f63f44f5456be3ac9a39', // P2:liem_trinh:huynh_de:3 (REVISIONS-21 text successor, approved 2026-11-13; cites P2-KIAN, unserved while the v2 lane is off)
     // Batch F palace cohorts (*-f-cohort, independent AI reviews 2026-11-13): six approved, all AUTHORITY_V2-cited (P2-SISHA / P2-KIAN /
     // P2-KONG), unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null; the four rejected Phu The / Tu Tuc units are withheld (AI_REJECTED).
     'v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjE': '922a0586da33e07dff2a15459bec552149e359798ce3cd97b471240a9d154905', // P2:thien_dong:phu_mau:1
@@ -167,7 +167,7 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy': 'd4ccafb1ec3c915a16dbd40bb0e3870f95948c08d3b7e906ef68cb691786e200', // P2:vu_khuc:phuc_duc:2
     'v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDox': '47a8c44195a0f072ff6f5c6b3ed4c21460e456b85e58773eeaeaae342989130b', // P2:vu_khuc:tai_bach:1
     'v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoy': 'c776e3aaeb17ba2a5e814ae3a78d759c8ee950ae02a084e00d91616e37d779b4', // P2:vu_khuc:tai_bach:2
-    // REVISIONS-21 text successors of the four rejected batch-F units (independent AI reviews 2026-11-13): the Tham Lang / Phu The pair
+    // REVISIONS-22 text successors of the four rejected batch-F units (independent AI reviews 2026-11-13): the Tham Lang / Phu The pair
     // is presence-only (no servedUnder, served); the Pha Quan / Tu Tuc pair cites P2-J2-604 / P2-KIAN (AUTHORITY_V2, unserved while the v2 lane is off).
     'v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6MQ': '9397aa059cf41ab8141cf8b5c2e25917582cb66cec3f20cccab645c9d1ae3123', // P2:tham_lang:phu_the:1
     'v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6Mg': 'cd320f82b0ff78095c927ad3387b086f39f35764394a942e14c64a6a9e213813', // P2:tham_lang:phu_the:2

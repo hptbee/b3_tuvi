@@ -120,7 +120,7 @@ A V3 text revision never changes a unit's encoded definition or `servedUnder`. A
   - The registrar refuses a new successor of a record released in the committed artifact.
   - Each entry declares `baseDecisions`, the record's exact ledger history at registration (rejections only). The build withholds the library (`V3_SOURCE_SUCCESSOR_BASE_APPROVED` / `_BASE_HISTORY`) unless the ledger starts with exactly that history, holds no approval of any digest other than the successor's own, and binds every later decision to a successor digest (the registered one or its verified text-revision chain).
   - The only governed change of a released digest remains the post-release QA-finding text revision, which cannot change the definition.
-- **Unchanged.** A successor carries no review. Its new digest is WITHHELD (`AI_NO_DECISION`) until its own independent review is recorded, and no decision on the base transfers. The first entry is `P2:thien_dong:phu_the:1`: rejected `145e7882…` becomes `a30ebd31…`. A successor digest then follows the ordinary text-revision path (that digest was rejected and revised by REVISIONS-19).
+- **Unchanged.** A successor carries no review. Its new digest is WITHHELD (`AI_NO_DECISION`) until its own independent review is recorded, and no decision on the base transfers. The first entry is `P2:thien_dong:phu_the:1`: rejected `145e7882…` becomes `a30ebd31…`. A successor digest then follows the ordinary text-revision path (that digest was rejected and revised by REVISIONS-20).
 
 #### V3 post-publication rejection (OD-PP-1)
 

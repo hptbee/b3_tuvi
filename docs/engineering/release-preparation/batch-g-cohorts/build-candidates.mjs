@@ -2,7 +2,7 @@
 // 4 units of docs/knowledge/research/v3-p2-batch-g-units, every source pin computed from the committed bytes. Drafting only: no review,
 // approval or release decision is written here. Units that name a MDC-P2SETS/1 key cite the AUTHORITY_V2 record
 // docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json in servedUnder; the presence-only units carry no servedUnder. House style of
-// batch F (../batch-f-cohorts/build-candidates.mjs) and of its approved REVISIONS-21 text successors, with every lesson of the batch-E /
+// batch F (../batch-f-cohorts/build-candidates.mjs) and of its approved REVISIONS-22 text successors, with every lesson of the batch-E /
 // batch-F reviews: each EX-1 reading said exactly as encoded (a tail that directly follows the clause binds it under both readings); every
 // tail described by its exact position in the line (a mid-entry limb is never called the last sentence of its entry); every project
 // convention (EX-1 attachment, opposite-palace HOST_ONLY, CO-1 REPORT_BOTH, SCOPE-1 with the polarity of the opening it leaves out,
@@ -34,7 +34,7 @@ export const COHORTS={
  'quan-loc-g-cohort':{packet:RD+'quan-loc-units-g.json',palace:'quan_loc',lines:[738,739,743,745,752,...range(755,763)],soloIds:[]},
  'tu-tuc-g-cohort':{packet:RD+'tu-tuc-units-g.json',palace:'tu_tuc',lines:[601,604,605,606,622,...range(623,630)],soloIds:[]},
 };
-// ---- shared house-style sentences (batch F / REVISIONS-21 wording)
+// ---- shared house-style sentences (batch F / REVISIONS-22 wording)
 const SIX='Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp';
 const PV={quan_loc:'Quan Lộc',tu_tuc:'Tử Tức'};
 const SV={thien_luong:'Thiên Lương',thien_co:'Thiên Cơ',thien_dong:'Thiên Đồng',thien_phu:'Thiên Phủ',tu_vi:'Tử Vi',pha_quan:'Phá Quân'};
