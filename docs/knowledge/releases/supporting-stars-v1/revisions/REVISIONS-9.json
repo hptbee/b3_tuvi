@@ -1,0 +1,66 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Ninth append-only supporting-star wording revisions. Motivated only by genuine recorded rejections (2026-11-11); structured claims, conditions, polarity, source evidence and status remain unchanged. New digests require a fresh eligible editorial review.",
+  "revisions": [
+    {
+      "revisionId": "dao_hoa.r9",
+      "starId": "dao_hoa",
+      "base": {
+        "recordId": "supporting-stars-v1.dao_hoa",
+        "contentDigest": "8869eba4bf43d5d9e9b875f92e1f9573cecca2a1b9487246d90300f05a61fc3a",
+        "sourceRevision": "21e1c343b2cd9f28e9fb9b38ba9e9121090692a9762e7ad7e228368af5a85375",
+        "editorialVersion": "supporting-source-closure-2.1+dao_hoa.r8"
+      },
+      "editorialVersion": "supporting-source-closure-2.1+dao_hoa.r8+dao_hoa.r9",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dao_hoa-8869eba4bf43.json",
+        "reviewedDigest": "8869eba4bf43d5d9e9b875f92e1f9573cecca2a1b9487246d90300f05a61fc3a",
+        "decision": "rejected"
+      },
+      "patch": {
+        "favourableVi": [
+          "Đoạn sách này không cho lời luận tốt riêng nào. Hai nhóm còn lại chỉ được nêu nơi an sao: sinh năm Dần, Ngọ hoặc Tuất thì Đào Hoa Sát an tại Mão; sinh năm Tỵ, Dậu hoặc Sửu thì an tại Ngọ. Sách không giải thích nghĩa tốt hay xấu cho hai nhóm này, nên không suy ra nghĩa cho chúng từ hai nhóm kia."
+        ],
+        "unfavourableVi": [
+          "Theo sách ghi, người sinh năm Thân, Tý hoặc Thìn có Đào Hoa Sát an tại Dậu thì làm loạn nhân luân, tức làm rối luân thường đạo lý.",
+          "Theo sách ghi, người sinh năm Hợi, Mão hoặc Mùi có Đào Hoa Sát an tại Tý thì gặp điều kỵ \"đương đầu\" (đương đầu kỵ, có thể hiểu là điều kỵ ngay trước mặt); sách không nói rõ kỵ việc gì.",
+          "Đây là lời luận cổ, không phải lời đoán chắc chắn cho một người cụ thể."
+        ],
+        "disputesVi": [
+          "Lời làm loạn nhân luân được giữ theo nghĩa rộng là làm rối luân thường đạo lý; sách không nói đó là một tội danh hay một sự việc tình ái cụ thể. Lời kỵ ngay trước mặt không nêu kỵ việc gì hay kết quả ra sao.",
+          "Câu thơ còn có hình ảnh cho hai nhóm kia (thỏ ra từ bụi cỏ tranh; ngựa chạy về phương nam). Ở đây các hình ảnh ấy được coi là lời chỉ nơi an sao (Mão, Ngọ); sách không giải thích thêm nên không suy ra nghĩa tốt hay xấu. Chữ \"đương đầu\" cũng có thể hiểu theo vị trí, vì Tý đứng đầu mười hai chi."
+        ],
+        "limitationsVi": [
+          "Nội dung chỉ dựa trên một bản chép mạng tự ghi là Toàn Tập quyển ba; phần chuyển ngữ do AI thực hiện.",
+          "Không diễn rộng lời làm loạn nhân luân thành một tội danh hoặc sự việc cụ thể, và không thêm nghĩa cho chữ kỵ. Phần này không gồm tên gọi khác, ngũ hành, nghĩa chung (cả tốt lẫn xấu) của cặp Đào–Hồng, bảng an theo ngày hay sao lưu niên."
+        ]
+      },
+      "citationsUsed": [
+        "SC2-Q-DAO:1-3",
+        "SC2-Q-DAO:2-2",
+        "SC2-Q-DAO:2-3"
+      ],
+      "rationale": [
+        {
+          "finding": "The genuine committed rejection (MEDIUM, source_fidelity and vietnamese_accuracy) identifies the added verb 'phạm' and an unexplained single gloss of 當頭.",
+          "change": "Use the neutral 'gặp điều kỵ' and name the classical term, noting the positional reading in the source-differences section."
+        },
+        {
+          "finding": "The rejection (MEDIUM, disputes_and_gaps) identifies that the animal images given to the two placement-only groups were dropped without saying so.",
+          "change": "State that the images are read as placement markers only and that the source gives no meaning for those two groups."
+        },
+        {
+          "finding": "A LOW finding names only the favourable shared meaning as omitted.",
+          "change": "The limitations now exclude the shared Đào–Hồng meaning of both polarities."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-lead-integrator",
+        "model": "claude-sonnet-5-5",
+        "method": "Source-faithful Vietnamese wording from the retained canonical record and the committed rejection report; wording only; no authentication, rights clearance, approval or publication is supplied."
+      }
+    }
+  ]
+}

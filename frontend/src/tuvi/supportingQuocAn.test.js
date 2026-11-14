@@ -8,6 +8,6 @@ it('recognizes only the registered Quốc Ấn identity and keeps withheld conte
  expect(normalizeSupportingStarKnowledge({...body,content:{privateDraft:'never display'}},'quoc_an')).toEqual({status:'withheld'});
  expect(normalizeSupportingStarKnowledge({...body,starId:'thien_quan'},'quoc_an').status).not.toBe('available');
  expect(normalizeSupportingStarKnowledge(body,'thien_quan')).toEqual({status:'invalid_response'});
- expect(normalizeSupportingStarKnowledge(body,'thien_khoi')).toEqual({status:'unsupported'});
+ expect(normalizeSupportingStarKnowledge(body,'hong_loan')).toEqual({status:'unsupported'});
  expect(mapSupportingStarIdentity({name:'Ấn'})).toBeNull();
 });

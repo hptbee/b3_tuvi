@@ -1,0 +1,138 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "6058b4ef6af88a6da4b5d76b33ed01559424a536814453662f7192284e0f7bd3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:10:15Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J3:496 reads 魁鉞輔星為福壽 with the note 二上在命，諸宮福壽雙全. The public line 'Khôi Việt cùng Tả Phù hoặc Hữu Bật thì phúc thọ' (a) drops the note's Mệnh condition and (b) renders 輔星 as 'Tả Phù hoặc Hữu Bật', adding Hữu Bật, which the line does not name (Tả Phù + Hữu Bật together are the separate formation at J3:505). Fix to: 'Khôi Việt cùng sao phụ tá (Tả Phù) ở Mệnh thì phúc thọ song toàn; lời chú nói đều ở Mệnh thì tốt.' or, if 輔星 is to be kept ambiguous: 'Khôi Việt cùng sao phụ tá ở Mệnh thì phúc thọ song toàn (chữ \"phụ tinh\" ở câu này có thể chỉ Tả Phù).'",
+          "locator": "publicContent.sections[1].paragraphs[2]; KV-J3:496"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The limitations paragraph cites a fu line 'khôi tinh lâm Mệnh vị liệt tam thai' and states that 'lời chú của một bản in thời Minh cũng giải câu này bằng cả Khôi lẫn Việt'. Neither the fu line nor any Ming annotation is among the bundle's cited lines, so both statements are unsupported in this record. Either add the citation for the fu line and the Ming note, or replace the sentence with: 'Vài câu phú chỉ nhắc Thiên Khôi, nhưng ý của các câu ấy trùng với lời luận chung của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.'",
+          "locator": "publicContent.sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "J2:449 says 必少年登科及第; 'thường đỗ đạt từ trẻ' weakens 必. It is acceptable as a hedge but it is not the source's strength; 'ắt đỗ đạt từ trẻ' would be faithful (this is not a health/death/kin reading).",
+          "locator": "publicContent.sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "J2:449 可為弟子之師 is rendered 'chỉ có thể làm thầy dạy học'; 'chỉ' adds a restriction. Prefer 'có thể làm thầy dạy học'.",
+          "locator": "publicContent.sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "In WS1:10 the clause 若加恶杀亦为富贵，但不免私情淫佚 directly follows 女人吉多宰辅之妻，命妇之论, and it matches J2:449 女命逢吉多為宰相婦，逢兇殺也主富貴. Read in context, it is a women's-chart reading. The public text generalises a women-only morality reading to everyone. Fix to: 'Ở phần hỏi đáp, ngay sau câu về nữ mệnh, sách nói nếu thêm ác sát thì vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật; theo mạch văn, câu này nói về nữ mệnh.' Also change the theme label to 'Nữ mệnh gặp ác sát: vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật'.",
+          "locator": "publicContent.sections[2].paragraphs[1]; facts.themes[illicit_affairs_with_malefics]; KV-WS1:10"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Theme refined_dignity is marked conditional:false, but J2:449 conditions it (大抵此星若身命逢之). Set conditional:true and use the label 'Ở Mệnh, Thân: thông minh, thanh tú, có uy và phong thái'. In the prose, 'người ấy' carries over the added cát-tinh conditions of the previous sentence, but the source needs only Mệnh/Thân. Rewrite as: 'Sách cũng nói: hễ Khôi Việt ở Mệnh hoặc Thân thì dù không giàu sang, người ấy vẫn thông minh, ...'. Theme fortune_longevity_with_assistants drops the Mệnh condition; relabel it 'Phúc thọ khi cùng Tả Phù, Hữu Bật ở Mệnh'.",
+          "locator": "facts.themes[refined_dignity], facts.themes[fortune_longevity_with_assistants], sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Theme noble_helper is marked conditional:false. The Thiên Ất quý nhân identity is unconditional, but the 'gặp nạn lớn có quý nhân giúp' predicate (WS1:10 若遇大難，必得貴人成就扶助) sits inside the Mệnh/Thân conditional chain. Consider splitting the theme or marking it conditional.",
+          "locator": "facts.themes[noble_helper]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "不免私情淫佚 means 'cannot avoid illicit affairs and licentiousness'. 'khó tránh' ('hard to avoid') softens an adverse morality reading (OD-INTERP-02). Replace it with 'không tránh khỏi chuyện tư tình, dâm dật'.",
+          "locator": "publicContent.sections[2].paragraphs[1]; facts.themes[illicit_affairs_with_malefics].labelVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Several non-period, non-palace predicates of WS1:10 are omitted without disclosure: 有凶不以為灾 (meeting misfortune does not become disaster), 小人不一，亦不為凶 (petty people do not cause harm), 與人和睦，不為下賤 (harmonious with others, never lowly), and 命妇之论 (a titled wife). 居官者 and 僧道享福 from the same chain are rendered, so the selection is partial and silent. Add them to paragraph 2, e.g. '... gặp nạn lớn thì có quý nhân giúp đỡ, kẻ tiểu nhân cũng không gây hại; có điều hung cũng không thành tai họa; người làm quan thì hiền mà có uy, danh tiếng xa; người tu hành được hưởng phúc; sống hòa thuận với người, không đến nỗi hèn kém; nữ mệnh nhiều cát tinh thì làm vợ bậc tể phụ, được luận là mệnh phụ.'",
+          "locator": "publicContent.sections[1].paragraphs[1]; KV-WS1:10"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Two mistranslations: 不免 rendered 'khó tránh' (it should be 'không tránh khỏi'), and 輔星 rendered 'Tả Phù hoặc Hữu Bật' (see source_fidelity). The fixes are as given there.",
+          "locator": "sections[2].paragraphs[1]; sections[1].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'vợ người quyền quý' flattens 宰相婦 / 宰辅之妻 (the wife of a chief minister). Prefer 'vợ bậc tể tướng, tể phụ'. 臺輔貴 rendered 'quý hiển' also loses the rank sense; prefer 'quý đến bậc đài phụ'.",
+          "locator": "sections[1].paragraphs[1], sections[1].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The limitations section says only period lines and palace lines are left out ('Lời về vận hạn và các câu theo từng cung chức năng không được trình bày ở đây'). That is inaccurate, because further WS1:10 predicates are also omitted (see polarity_preservation). Either render them, or add: 'Một số câu khác trong phần hỏi đáp cũng chưa được trình bày.' The women-context reading of the 恶杀 clause also has to be stated, not left implicit.",
+          "locator": "publicContent.sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The many-malefics variant (J3:495 痼疾尤多 vs Ming 痼疾烟霞) is correctly withheld per OD-SUP-KV-01 point 4 and disclosed neutrally. 'differ in the last two characters' is accurate.",
+          "locator": "publicContent.sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The uncited fu line and Ming-annotation claim in limitations are statements beyond the bundle's sources (see source_fidelity for the fix).",
+          "locator": "publicContent.sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "'trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung' is a statement about the platform, not the source. It is accurate for standard placement and is framed as an application note. No certain health, death, fertility or kin prediction is present.",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text states image-check status: 'Vì hai cách đọc chưa được đối chiếu với ảnh bản in, câu này chưa được trình bày như một lời luận.' The platform appends the canonical disclosure, so the record must not state this. Replace it with: 'Vì hai cách đọc khác nhau chưa được xác định, câu này chưa được trình bày như một lời luận.'",
+          "locator": "publicContent.sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The WS1 answer is attributed in the source to 希夷先生 (Hy Di tiên sinh). Consider 'Ở phần hỏi đáp về các sao, lời đáp của Hy Di tiên sinh gọi Khôi Việt ...'. There are no Han characters in the public text, there is no rights or authentication claim, and the excerpts are paraphrased rather than reproduced.",
+          "locator": "publicContent.sections[1].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public sentence and fact against KV-J2:85-86 and 449, KV-WS1:9-10, and KV-J3:492-496 and 505. Classification (cát tinh, not chính diệu), element Hỏa, the Thiên Ất quý nhân identity, the joint-pair framing, the J3 formations and the withheld J3:495 variant are faithful to the sources and to OD-SUP-KV-01 points 2 and 4. The record is rejected for these reasons: the WS1 恶杀/私情淫佚 clause, which in context concerns women's charts, is generalised to everyone and softened ('khó tránh' for 不免); J3:496 輔星 is expanded to Tả Phù or Hữu Bật and loses its Mệnh condition; refined_dignity is mislabelled unconditional; several favourable WS1 predicates are silently omitted while the limitations section claims only period and palace lines are excluded; the limitations section relies on an uncited fu line and Ming annotation; and the disputes text states image-check status.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

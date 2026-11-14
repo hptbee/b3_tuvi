@@ -6,11 +6,13 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {composeSupportingPacket} from '../../backend/src/knowledge/stars/supportingAdditions.js';
 import {SUPPORTING_TRU_THO_PATH,SUPPORTING_TRU_THO_SOURCES} from '../../backend/src/knowledge/stars/supportingRegistrations.js';
-import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger} from '../../backend/scripts/buildStarRelease.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger,servedResultOf} from '../../backend/scripts/buildStarRelease.mjs';
+// Primary records are `supporting-stars-v1.<starId>`; the only secondary record (OD-SUP-TQ-01) is appended last.
+const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu',isPrimary=r=>r.recordId==='supporting-stars-v1.'+r.starId;
 import {SUPPORTING_PATCH_KEYS,revisionFileNumber} from '../../backend/src/knowledge/stars/recordRevisions.js';
 import {aiReportPath,createAiReleaseEvaluator,supportingServedTexts} from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import {createReleaseEvaluator} from '../../backend/src/knowledge/stars/starReleaseGates.js';
-import {SUPPORTING_STAR_PROFILE,supportingPublicContentProblems} from '../../backend/src/knowledge/stars/supportingStarContent.js';
+import {SUPPORTING_STAR_PROFILE,supportingPublicContentProblems,CANONICAL_SUPPORTING_STAR_IDS} from '../../backend/src/knowledge/stars/supportingStarContent.js';
 import {prepareSupportingTruTho} from './prepare-supporting-tru-tho.mjs';
 import {buildBundle,writeBundle} from './prepare-ai-review.mjs';
 import {canonicalJson,sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
@@ -34,7 +36,7 @@ const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorial
 function assertOnlyCommittedRevisions(){
  const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;
  assert.deepEqual(effectiveRest,canonicalRest);assert.equal(a.length,b.length);
- a.forEach((r,i)=>{const c=b[i],chain=revisionChain(r.starId);assert.equal(r.starId,c.starId);
+ a.forEach((r,i)=>{const c=b[i],chain=isPrimary(r)?revisionChain(r.starId):[];assert.equal(r.recordId,c.recordId);
   if(!chain.length){assert.deepEqual(r,c);return;}
   assert.deepEqual(chain[0].base,{recordId:c.recordId,contentDigest:c.contentDigest,sourceRevision:c.sourceRevision,editorialVersion:c.editorialVersion});
   assert.equal(r.editorialVersion,[c.editorialVersion,...chain.map(x=>x.revisionId)].join('+'));
@@ -77,9 +79,11 @@ function assertDecisionsBackedByReports(id){
 }
 // Released iff the evaluator finds the record eligible; withheld items carry metadata only.
 function assertArtifactFollowsEvaluator(){
- const {artifact:a,evaluation}=deriveSupportingStarRelease(texts);assert.equal(a.stars.length,packet.records.length);
- for(const s of a.stars){const ev=evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
-  if(ev.eligible){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
+ const {artifact:a,evaluation}=deriveSupportingStarRelease(texts);assert.equal(a.stars.length,packet.records.filter(isPrimary).length);
+ assert.deepEqual(packet.records.filter(r=>!isPrimary(r)).map(r=>r.recordId),[SECONDARY_ID]);assert.equal(packet.records.at(-1).recordId,SECONDARY_ID);
+ // A star is served from its only eligible record (primary or secondary).
+ for(const s of a.stars){const ev=servedResultOf(evaluation.records,s.starId),r=ev&&packet.records.find(x=>LIBRARIES.supportingStarsV1.evaluator.recordKeyOf(x)===ev.recordKey);
+  if(ev){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
   else assert.deepEqual(s,{starId:s.starId,publication:'withheld'});}
  return a;
 }
@@ -122,10 +126,12 @@ test('canonical addition preserves all 15 prior identities, digests, decisions a
  assert.equal(sha256Hex(canonicalJson(JSON.parse(preReviewInputs.aiLedger).entries.slice(0,15))),baseline.priorLedgerEntriesSha256);
  const preArtifact=deriveSupportingStarRelease({...texts,...preReviewInputs}).artifact;
  assert.equal(sha256Hex(canonicalJson(preArtifact.stars.slice(0,15))),baseline.priorArtifactEntriesSha256);
- assert.equal(packet.records.length,49);assert.equal(canonical.records.length,49);assert.equal(preArtifact.stars.length,49);
+ // Later canonical additions append after this cohort; the census is the committed canonical id list, not a literal count.
+ for(const x of [packet.records.filter(isPrimary),canonical.records.filter(isPrimary),preArtifact.stars])assert.deepEqual(x.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
+ for(const x of [packet.records,canonical.records])assert.deepEqual(x.filter(r=>!isPrimary(r)).map(r=>r.recordId),[SECONDARY_ID]);
  for(const old of JSON.parse(read(basePath)).records)assert.deepEqual(canonical.records.find(r=>r.starId===old.starId),old);
  for(const p of prepared.records){
-  const registered=canonical.records.find(r=>r.starId===p.starId),actual=packet.records.find(r=>r.starId===p.starId);
+  const registered=canonical.records.find(r=>r.recordId==='supporting-stars-v1.'+p.starId),actual=packet.records.find(r=>r.recordId==='supporting-stars-v1.'+p.starId);
   assert.equal(registered.contentDigest,p.contentDigest);assert.equal(registered.editorialVersion,p.editorialVersion);
   for(const r of [registered,actual]){
    assert.equal(r.recordId,'supporting-stars-v1.'+p.starId);

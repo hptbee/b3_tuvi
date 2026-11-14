@@ -1,8 +1,9 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease,servedResultOf} from '../scripts/buildStarRelease.mjs';
 import {SUPPORTING_LOC_RING_2,SUPPORTING_LOC_RING_3,SUPPORTING_ADDITION_FILES} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
@@ -14,6 +15,11 @@ const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileS
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
 import {contentDigestOf} from '../src/knowledge/stars/supportingStarContent.js';
 import {aiReportPath,reportSha256Of} from '../src/knowledge/stars/aiReleasePolicy.js';
+// OD-SUP-TQ-01: one declared secondary record (Tướng Quân, Toàn Thư) is appended last; every other record is a star's primary record.
+const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu';
+const isPrimary=r=>r.recordId===`supporting-stars-v1.${r.starId}`;
+const primaryOf=p=>p.records.filter(isPrimary);
+function assertOnlySecondaryLast(p){const others=p.records.filter(r=>!isPrimary(r));assert.deepEqual(others.map(r=>[r.recordId,r.starId]),[[SECONDARY_ID,'tuong_quan']]);assert.equal(p.records.at(-1).recordId,SECONDARY_ID);}
 // packet = the EFFECTIVE packet (committed per-record revisions applied); base = the composed packet before any revision.
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),base=JSON.parse(composeSupportingPacket(inputs.rawPacket,read)),ids=['phi_liem','hi_than','phuc_binh','benh_phu'];
 const before=()=>{const p=structuredClone(base);p.records=p.records.slice(0,30);for(const d of [SUPPORTING_LOC_RING_2,SUPPORTING_LOC_RING_3])for(const id of Object.keys(d.sources))delete p.sourceFiles[id];return p;};
@@ -21,8 +27,9 @@ const NO_DECISION={reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:
 const CLAIM_KEYS=['nameVi','nameHan','aliases','classification','attributes','themes','conditions','limitationsVi','excludedScopes','gaps','sourceCorrections'];
 const revisionChain=id=>Object.values(inputs.revisions).flatMap(t=>JSON.parse(t).revisions).filter(r=>r.starId===id);
 // An effective record differs from its base only through its committed, report-motivated revision chain (wording only).
-function assertOnlyCommittedRevisions(id){
- const b=base.records.find(r=>r.starId===id),e=packet.records.find(r=>r.starId===id),chain=revisionChain(id);
+// Keyed by record (the star's primary record by default); revisions target primary records only.
+function assertOnlyCommittedRevisions(id,b=base.records.find(r=>r.starId===id&&isPrimary(r))){
+ const e=packet.records.find(r=>r.recordId===b.recordId),chain=isPrimary(b)?revisionChain(id):[];
  if(!chain.length)return assert.deepEqual(e,b,id);
  let current={recordId:b.recordId,sourceRevision:b.sourceRevision,editorialVersion:b.editorialVersion};
  for(const rev of chain){
@@ -41,11 +48,11 @@ function historicalBundle(id){
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('four exact individual clauses append after unchanged30 records with no source or permission transfer',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(base.records.length,51);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(primaryOf(packet).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(packet);assert.deepEqual(primaryOf(base).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(base);
  assert.equal(sha256Hex(canonicalJson(base.records.slice(0,30))),'9f7164468d4b83a641ccd5e38e3efa2e7bf669c2f8409e7bd0ee2d14c8e54003');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_2)),read,SUPPORTING_LOC_RING_3)).records,base.records.slice(0,34));
- for(const r of base.records)assertOnlyCommittedRevisions(r.starId);
- assert.deepEqual(packet.records.map(r=>r.starId),base.records.map(r=>r.starId));
+ for(const r of base.records)assertOnlyCommittedRevisions(r.starId,r);
+ assert.deepEqual(packet.records.map(r=>r.recordId),base.records.map(r=>r.recordId));
  assert.equal(JSON.parse(read(SUPPORTING_LOC_RING_2.path)).records.find(r=>r.starId==='tuong_quan').status.meaning,'SOURCE_LIMITED');
  for(const p of [base,packet]){
   assert.deepEqual(p.records.slice(30,34).map(r=>[r.starId,r.sourceDefinition.clause]),[['phi_liem','飛廉屬火主孤'],['hi_than','喜神屬火主喜氣'],['phuc_binh','伏兵屬火主口舌'],['benh_phu','病符主病']]);
@@ -91,9 +98,10 @@ test('current-digest intake and release evaluator verify technical integrity but
   assert.deepEqual(entry.rights,{status:'UNRESOLVED'});assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});
   if(result.eligible)assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===r.contentDigest),id);
  }
- for(const s of derived.artifact.stars){const result=derived.evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
-  assert.equal(s.publication,result.eligible?'released':'withheld',s.starId);
-  if(result.eligible){assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}else assert.equal(Object.hasOwn(s,'publicContent'),false,s.starId);}
+ // A star is served from its only eligible record (primary or declared secondary).
+ for(const s of derived.artifact.stars){const result=servedResultOf(derived.evaluation.records,s.starId),r=result&&packet.records.find(x=>x.recordId===`supporting-stars-v1.${result.recordKey}`);
+  assert.equal(s.publication,result?'released':'withheld',s.starId);
+  if(result){assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}else assert.equal(Object.hasOwn(s,'publicContent'),false,s.starId);}
 });
 test('real HTTP never leaks current private meanings, source paths or reviewer provenance via flags',async t=>{
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const host=`http://127.0.0.1:${server.address().port}`;

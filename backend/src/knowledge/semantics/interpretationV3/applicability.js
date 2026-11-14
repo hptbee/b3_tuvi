@@ -8,9 +8,11 @@ import { REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { evaluateSemanticCondition, factsForChart } from '../condition.js';
 import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';
 import { hourBranchIndex } from '../../../engine/hourBranch.js';
+import {isKnownLuuHaTable} from '../../../engine/calculationIdentity.js';
 import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
 import { listCatalogStars } from '../../../engine/starCatalog.js';
 import { conventionAlternatives } from './alternatives.js';
+import {missingCalculationDependencies, absenceCalculationBlocked, calculationBlockedResult} from './calculationDependencies.js';
 import { resolveRuleE } from './peers.js';
 import { preparedP2Data } from './p2Preparation.js';
 import { transformedDependency, hoaCarrierDependency } from './p2ExecutionPlan.js';
@@ -226,7 +228,7 @@ export const V3_ENGINE_REVISIONS = Object.freeze({ 'b3-normalized-natal-v1': Obj
 export function prepareV3Chart(input, ref) {
     const c = snapshot(input), r = snapshot(ref);
     const errors = [], keys = ['engineVersion', 'schoolId', 'calendarConvention', 'brightnessProfile', 'tuHoaTable', 'chuMenhBy', 'hourBranch'];
-    if (!c.ok || !r.ok || !r.value || Array.isArray(r.value) || Object.keys(r.value).sort().join() !== keys.sort().join()) errors.push(fault('/chart', 'INVALID_CHART_CONTEXT'));
+    if (!c.ok || !r.ok || !r.value || Array.isArray(r.value) || Object.keys(r.value).filter(k=>k!=='luuHaTable').sort().join() !== keys.sort().join()) errors.push(fault('/chart', 'INVALID_CHART_CONTEXT'));
     if (errors.length) return freeze({ valid: false, errors, handle: null });
     const chart = c.value, chartRef = r.value;
     if (!chart || chart.ok !== true || typeof chartRef.engineVersion !== 'string' || !Object.hasOwn(V3_ENGINE_REVISIONS, chartRef.engineVersion)
@@ -235,6 +237,7 @@ export function prepareV3Chart(input, ref) {
         || chartRef.calendarConvention !== 'b3-vietnamese-utc7/v1' || chartRef.brightnessProfile !== null
         || chartRef.tuHoaTable !== 'RUNTIME_ENGINE' || chartRef.chuMenhBy !== DEFAULT_SCHOOL.chuMenhBy
         || !Number.isInteger(chartRef.hourBranch) || chartRef.hourBranch < 1 || chartRef.hourBranch > 12) errors.push(fault('/chartRef', 'PROFILE_MISMATCH'));
+    if (Object.hasOwn(chartRef,'luuHaTable') && !isKnownLuuHaTable(chartRef.luuHaTable)) errors.push(fault('/chartRef/luuHaTable','PROFILE_MISMATCH'));
     const hour = chart?.input?.hour;
     if (hour !== null && hour !== undefined && (!Number.isInteger(hour) || hour < 0 || hour > 23 || hourBranchIndex(hour) !== chartRef.hourBranch)) errors.push(fault('/chartRef/hourBranch', 'PROFILE_MISMATCH'));
     if (errors.length) return freeze({ valid: false, errors, handle: null });
@@ -311,6 +314,8 @@ function evaluateApplicability(unitHandle, chartHandle, overlay) {
         chartRef: chart?.chartRef ?? null, alternativeChecks: [], uncomputableAlternatives: [], errors: [] };
     if (!data || !chart) return freeze({ ...base, errors: [fault('/', 'UNPREPARED_INPUT')] });
     const { unit } = data;
+    const missingCalculation = missingCalculationDependencies(data.dependencies, chart.chartRef);
+    if (missingCalculation.length) return freeze({...base, errors: missingCalculation.map(d => fault(`/chartRef/${d.key}`, 'CALCULATION_IDENTITY_UNAVAILABLE'))});
     const blockers = data.executionBlockers ?? unit.provenance.migration.blockers;
     if (blockers.length || unit.provenance.migration?.disposition === 'BLOCKED_SOURCE_OR_DOMAIN') return freeze({ ...base, errors: blockers.map(code => fault('/provenance/migration/blockers', code)) });
     const leafHook = overlay?.leafHook ?? null;
@@ -449,13 +454,14 @@ function evaluateBatch(handles, chartHandle, intrinsicFor) {
             const peerId = relation.left === data.unit.unitId ? relation.right : relation.left;
             const other = byId.get(peerId), palace = data.unit.anchors.palace.functionPalaceId;
             if (relation.anchors.functionPalace !== palace || other && other.data.unit.anchors.palace.functionPalaceId !== palace) return fail('RELATION_ANCHOR_MISMATCH');
-            let result = other?.intrinsic.result ?? 'UNRESOLVED';
+            // A calculation-blocked unit remains NE itself, but is unknown to peers, never absent.
+            let result = calculationBlockedResult(other?.intrinsic) ? 'UNRESOLVED' : other?.intrinsic.result ?? 'UNRESOLVED';
             // A pinned source condition may prove that a missing migration/external
             // peer is absent. MATCH never grants a new interpretation: it stays
             // UNKNOWN until that peer's canonical unit has adoption authority.
             let absenceProof=null;
             const absenceGuard=relation.absenceGuards?.[peerId];
-            if(!other&&absenceGuard){
+            if(!other&&absenceGuard&&!absenceCalculationBlocked(absenceGuard,charts.get(chartHandle).chartRef)){
                 const guard=runTree(absenceGuard.condition,'condition',charts.get(chartHandle),{schoolGuard:true,hoaCarrierGuard:absenceGuard.hoaCarrierGuard===true,unitId:peerId});
                 absenceProof={source:absenceGuard.source,status:guard.status,trace:guard.trace};
                 if(!guard.invalid&&!guard.requiredInputMissing&&guard.status===N)result='DOES_NOT_APPLY';

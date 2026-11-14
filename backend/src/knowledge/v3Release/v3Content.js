@@ -122,10 +122,23 @@ export const TAT_ACH_D2_UNIT_IDS=Object.freeze(['P2:cu_mon:tat_ach:1']);
 export const TU_TUC_D2_UNIT_IDS=Object.freeze(['P2:thien_tuong:tu_tuc:1']);
 export const DECISIONS2_UNIT_IDS=Object.freeze([...DIEN_TRACH_D2_UNIT_IDS,...HUYNH_DE_D2_UNIT_IDS,...PHU_THE_D2_UNIT_IDS,...PHUC_DUC_D2_UNIT_IDS,...TAI_BACH_D2_UNIT_IDS,...TAT_ACH_D2_UNIT_IDS,...TU_TUC_D2_UNIT_IDS]);
 export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS]);
+// Supporting-star contextual units are separate from the 168 major-star cell matrix. Registration is not release.
+export const SUPPORTING_CONTEXT_UNIT_IDS=Object.freeze(['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1']);
+export const SUPPORTING_KHONG_DAO_UNIT_IDS=Object.freeze(['P2:thien_khong:menh:1']);
+export const SUPPORTING_TUE_CAI_TUONG_UNIT_IDS=Object.freeze(['P2:thai_tue:menh:1','P2:tuong_quan:menh:1']);
+export const SUPPORTING_LUU_PHA_UNIT_IDS=Object.freeze(['P2:luu_ha:menh:1','P2:luu_ha:menh:2','P2:pha_toai:menh:1']);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
+ 'P2:luu_ha:menh:1':['luu_ha','menh',[],'unfavourable'],
+ 'P2:luu_ha:menh:2':['luu_ha','menh',[],'unfavourable'],
+ 'P2:pha_toai:menh:1':['pha_toai','menh',['luu_ha'],'favourable'],
+ 'P2:thai_tue:menh:1':['thai_tue','menh',['hoa_cai'],'unfavourable'],
+ 'P2:tuong_quan:menh:1':['tuong_quan','menh',[],'unfavourable'],
+ 'P2:thien_khong:menh:1':['thien_khong','menh',['dao_hoa'],'mixed'],
+ 'P2:giai_than:dien_trach:1':['giai_than','dien_trach',[],'unfavourable'],
+ 'P2:giai_than:tai_bach:1':['giai_than','tai_bach',[],'unfavourable'],
  'P2:that_sat:thien_di:5':['that_sat','thien_di',['tu_vi'],'favourable'],
  'M3:menh:thien_dong:04a':['thien_dong','menh',[],'unfavourable'],
  'M3:menh:tham_lang:05a':['tham_lang','menh',[],'neutral'],'M3:menh:thien_luong:02':['thien_luong','menh',[],'favourable'],

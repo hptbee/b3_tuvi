@@ -1,0 +1,70 @@
+{
+  "schema": "b3.v3-supporting-source-handoff/1",
+  "scope": "EXACT_SOURCE_AND_CONTENT_BINDING_NOT_REVIEW",
+  "canonicalPrerequisite": "Registered WITHHELD; parent must integrate the reviewed published-executor routing before future release; no review or release is granted here.",
+  "sourceFamilies": 1,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "records": [
+    {
+      "unitId": "P2:luu_ha:menh:1",
+      "starId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+      "sourceRevision": "e6ee59ec2c1d713e148d3535d45fb81c8b443e0a102f352a8395955a065710d4",
+      "editorialVersion": "2aed1d9aa6f36fac1f0ced57c449ac9e5568bed2efa9b7b34283b8fc44042562",
+      "contentDigest": "7347ad93e6bde088611d8dcf1ffe16cb80611e4e7ee73cc5553f06c8efef9b00",
+      "anchors": {
+        "hostStarId": "luu_ha",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6bHV1X2hhOm1lbmg6MQ"
+    },
+    {
+      "unitId": "P2:luu_ha:menh:2",
+      "starId": "v3u-UDI6bHV1X2hhOm1lbmg6Mg",
+      "recordId": "v3-interpretation-units.v3u-UDI6bHV1X2hhOm1lbmg6Mg",
+      "sourceRevision": "52f996606d81c563222740f28d8bbbd949ac02cc1ff5bf0eb0bbfb040ff55c9c",
+      "editorialVersion": "c2eef2c1c6fad419422167e454907a3096801b7e1019f9b35a9b6e0777fb2059",
+      "contentDigest": "a17f4f219f6dccfad0826ecb1aaba3b9466a6a3112c9abfd861c303135014322",
+      "anchors": {
+        "hostStarId": "luu_ha",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6bHV1X2hhOm1lbmg6Mg"
+    },
+    {
+      "unitId": "P2:pha_toai:menh:1",
+      "starId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6cGhhX3RvYWk6bWVuaDox",
+      "sourceRevision": "f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d",
+      "editorialVersion": "39394e19d4c21dbc789d930c45bfc6ab91e287dded8d614a34f18d6f4d6648cb",
+      "contentDigest": "1ae38750dc0cd3658cd327defa6c4c5a3fe656e7caff7dd2868ceb86d8c53ae7",
+      "anchors": {
+        "hostStarId": "pha_toai",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "luu_ha"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6cGhhX3RvYWk6bWVuaDox"
+    }
+  ],
+  "sourceInputs": [
+    "docs/engineering/release-preparation/supporting-luu-pha-context-1/luu-ha.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/luu-ha-units.json",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json",
+    "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+    "docs/engineering/release-preparation/supporting-luu-pha-context-1/pha-toai.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json"
+  ]
+}

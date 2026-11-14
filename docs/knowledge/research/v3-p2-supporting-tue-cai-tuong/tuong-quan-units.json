@@ -1,0 +1,140 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PRIVATE_COMPILED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt",
+    "fileLfSha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+    "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPage1Based": 48,
+    "section": "3.67",
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+  },
+  "units": [
+    {
+      "unitId": "P2:tuong_quan:menh:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tuong_quan",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt",
+        "line": 9,
+        "endLine": 9,
+        "lfSpanSha256": "449dda2b82066c78cf47fad70e956043e977a16164754ff84e01a75c3bea40e1"
+      },
+      "clause": "- Đàn bà mà cung Mệnh có tướng tọa thủ: hay ghen tuông, hay lấn át chồng. ",
+      "gloss": "The final Tướng Quân sentence describes jealousy and dominating her husband for a female native whose Mệnh is occupied by Tướng Quân. The explicit female and Mệnh restrictions are retained.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "MARRIAGE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "tuong_quan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Exact independent §3.67 last bullet: Tướng Quân host at Mệnh and female native sex. This local tướng is neither major Thiên Tướng nor a global alias. Earlier military/Thiên,Tướng/Tuần,Triệt bullets are context, not unstated conditions or exclusions. No D-5 sex-contrast/default-reading option or general malformed Han-record repair is adopted. This is source-bound private preparation, not editorial approval, source authentication or publication.",
+      "encodeStatus": "READY",
+      "blockers": [],
+      "sourceScopeEvidence": {
+        "completeContext": [
+          {
+            "source": "T1-TUONG-QUAN",
+            "startLine": 1,
+            "endLine": 9,
+            "spanLfSha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9"
+          }
+        ],
+        "sourceDescriptor": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/sources.json",
+        "scopedOperandBindings": [
+          {
+            "token": "tướng",
+            "starId": "tuong_quan",
+            "basis": "Local §3.67 Tướng Quân heading and final bullet. Not global Tướng, not major Thiên Tướng, and not a new Han alias."
+          }
+        ],
+        "placementEvidence": {
+          "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+          "rows": {
+            "thai_tue": "/rows/9",
+            "tuong_quan": "/rows/25",
+            "hoa_cai": "/rows/47"
+          },
+          "scope": "FINITE_ARCHIVED_SOURCE_COMPARISONS_NOT_GLOBAL_NATAL_VERIFICATION"
+        },
+        "canonicalSourceFiles": {
+          "T1-THAI-TUE": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt",
+          "T1-HOA-CAI": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.44.txt",
+          "T1-TUONG-QUAN": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt"
+        },
+        "nativeSexContract": {
+          "path": "backend/src/knowledge/semantics/contextualLeaves.js",
+          "fileLfSha256": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25",
+          "op": "native_sex",
+          "sex": "female",
+          "inputEncoding": {
+            "1": "male",
+            "-1": "female"
+          },
+          "missingOrInconsistent": "UNRESOLVED",
+          "scope": "Existing native_sex literal only; no sex-contrast/default-reading owner decision is made."
+        },
+        "knownNonClaims": [
+          "The separately malformed general Tướng Quân record is not repaired, approved or reused as publication authority.",
+          "Earlier military, literal 'Gặp Thiên, Tướng' and Tuần/Triệt bullets are retained context, not exceptions to the final female clause. Their unresolved shorthand/combination readings are not adopted.",
+          "The source native-sex literal is not an adoption of unrelated D-5 sex-contrast/default-reading options."
+        ]
+      }
+    }
+  ],
+  "sourceScopePacket": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json"
+}

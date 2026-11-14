@@ -1,0 +1,21 @@
+{
+  "schema": "b3.supporting-canonical-review-handoff/1",
+  "starId": "luu_ha",
+  "recordId": "supporting-stars-v1.luu_ha",
+  "sourceRevision": "21f3f04b330f25588e9a207fc26274a6c8db19a0fb79504847b0bed12695cd86",
+  "editorialVersion": "supporting-luu-ha.1",
+  "contentDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
+  "canonicalBundleSha256": "c17c8b5bc6b239b4e785832db06aac3230a98660a3bb47ee21465403f2942cab",
+  "bundleLfSha256": "be4aa18a858d6741471e85472ecf3fca5eb02b1cdd059732077cca82cdd7bc78",
+  "review": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "prepare": "node scripts/release/prepare-ai-review.mjs --library supporting --star luu_ha",
+  "placementEvidence": "backend/test/luuHaProfile.test.mjs",
+  "limitations": [
+    "One working Tân Biên edition; no independently authenticated Han identity.",
+    "General source prose with conditional clauses is not contextual/runtime authority.",
+    "No eligible Claude/Fable session was invoked; engineering verification grants no editorial approval."
+  ]
+}

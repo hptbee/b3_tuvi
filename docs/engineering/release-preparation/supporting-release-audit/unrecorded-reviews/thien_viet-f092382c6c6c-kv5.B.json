@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_viet",
+  "reviewedDigest": "f092382c6c6c0d68e4bbbdbe7182be633cd075fa34130b197a5cfbcad09a38a0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T18:02:13Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked every statement against J2:85-86, J2:449, WS1:10, J3:492-496 and J3:505. Classification (cát tinh, not chính diệu), element Hỏa, Thiên Ất quý nhân, the J2:449 predicates, the full Hy Di answer, and the J3 formations are all rendered and supported. Nothing is copied at length.",
+          "locator": "publicContent.sections"
+        },
+        {
+          "severity": "INFO",
+          "text": "The limitations claim that one phú line names Thiên Khôi alone and others name Thiên Khôi with other stars, repeating the joint predicates, has no citation in this bundle. It matches the operator-stated OD-SUP-KV-01 framing but cannot be verified here.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J3:493 commentary 如吉方論 most naturally reads 如[有]吉，方[如此]論: the 'many pass the examinations' reading holds only when auspicious stars are present. The current wording 'theo lời chú phải luận như khi có cát tinh' turns this condition into an analogy ('must be judged as if there were auspicious stars'), which a reader can take to mean the formation counts as auspicious by itself. Fix: replace 'theo lời chú phải luận như khi có cát tinh' with 'theo lời chú, phải có cát tinh mới luận như vậy'.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:493"
+        },
+        {
+          "severity": "LOW",
+          "text": "The theme label 'Đỗ đạt từ trẻ khi ở Mệnh, Thân có cát tinh' compresses J2:449's two conditions (諸吉加臨 and 三合吉星守照). This is acceptable as a label because the paragraph keeps both conditions.",
+          "locator": "facts.themes[1].labelVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings appear at full strength: not a distinguished man of letters but able to teach, under hung tinh or Hóa Kỵ; still wealthy but not free of tư tình, dâm dật, for women with ác sát; only ordinary and fit only for monastics under hình sát xung. Women-only readings (wife of a tể tướng, mệnh phụ, vượng chồng ích con) are labelled as women's readings. The period (vận hạn) readings, including the birth and child readings, the after-forty mộ khố caveat and the variant line that may speak of chronic illness are all disclosed, not silently dropped.",
+          "locator": "sections[2], sections[4], sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'cách lạ' for 奇格 weakens the clearly favourable sense of 奇 ('remarkable'). See vietnamese_accuracy.",
+          "locator": "sections[1].paragraphs[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Khôi Việt kẹp Mệnh là cách lạ': the established Vietnamese terms are 'giáp Mệnh' and 'kỳ cách'. Suggested wording: 'Khôi Việt giáp Mệnh là kỳ cách (cách đặc biệt tốt)'.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:492"
+        },
+        {
+          "severity": "INFO",
+          "text": "Otherwise accurate and natural: sao chủ việc khoa cử (司科之星), thần hòa hợp ở thượng giới, có uy đáng nể và có phong thái đáng noi theo, vợ bậc tể phụ, mệnh phụ, người tu hành (僧道).",
+          "locator": "sections[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The J3:495 Qing/Ming variant (尤多 vs 烟霞 after 痼疾) is shown neutrally and is not presented as a reading, consistent with OD-SUP-KV-01 point 4. The adverse content (chronic illness in one reading) is disclosed rather than hidden. The public text does not state any image-check status. Other gaps are disclosed: the ambiguous 輔星, the hard-to-read note at J3:496, the unspecified 'three stars' at J3:505, the scope of the after-forty caveat, whether one star alone in Mệnh or Thân suffices, and palace lines not applied.",
+          "locator": "sections[3], sections[4], sections[1].paragraphs[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Riêng câu ... thế tọa quý hướng quý nói đến hai sao ở hai cung khác nhau' goes beyond WS1:10, which says only 入命坐贵向贵. The two-palace sense is the common traditional gloss, but the cited line does not state it. It also sits uneasily with the favourable paragraph's 'Khôi Việt vào Mệnh theo thế tọa quý hướng quý'. Suggested wording: 'thế tọa quý hướng quý thường được hiểu là một sao ở Mệnh, sao kia ở cung đối diện; câu gốc không nói rõ'.",
+          "locator": "sections[3].paragraphs[0]; KV-WS1:10"
+        },
+        {
+          "severity": "INFO",
+          "text": "No medical, mortality or fertility certainty is stated. 'ắt' appears only with examinations, marriage and noble help, never next to illness, death or harm to kin. The overview frames all content as traditional book statements, not conclusions about the reader.",
+          "locator": "sections[0], sections[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is correct: Toàn Thư; the Q&A answer is attributed to Hy Di tiên sinh; the commentary is distinguished from the main phú text. The public text contains no Han characters and states no rights, authentication, review, release or approval status. Source authentication and rights remain UNRESOLVED in the citations and gaps.",
+          "locator": "publicContent; citations[*].sourceDefinition"
+        }
+      ]
+    }
+  },
+  "summary": "I reviewed the current text of supporting-stars-v1.thien_viet (editorial version supporting-khoi-viet-joint.5) against all cited lines. The cited lines are J2:85-86 and J2:449, WS1:10 and J3:492-496 and J3:505. The joint Khôi Việt text is faithful, preserves polarity (including the women's tư tình/dâm dật reading and the disclosed vận hạn readings), keeps the Qing/Ming variant at J3:495 unpresented and neutral, and contains no Han characters or status text. One MEDIUM defect blocks approval: the J3:493 commentary 如吉方論 is rendered as 'phải luận như khi có cát tinh'. That wording turns a required condition (the reading holds only with auspicious stars) into an analogy. Lower-severity notes: 'cách lạ' and 'kẹp' should be 'kỳ cách' and 'giáp'; the two-palace gloss of tọa quý hướng quý is not stated in the cited line.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

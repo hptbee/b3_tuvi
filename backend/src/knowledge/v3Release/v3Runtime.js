@@ -16,7 +16,7 @@ try{({makeTrustedBase}=await import('../../../../scripts/trust/oa1-adapter.mjs')
 // The AUTHORITY_V2 trust adapter, loaded the same optional way; its absence keeps the v2 lane closed (v1 alone).
 let makeTrustedBaseV2=null;
 try{({makeTrustedBaseV2}=await import('../../../../scripts/trust/authority-v2-adapter.mjs'));}catch{makeTrustedBaseV2=null;}
-import {normalizedChartOf} from '../../routes/contextualRoutes.js';
+import {normalizedChartCastOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
 // Accepted main commit that carries the owner adoption records the runtime may act on: M3-D8A (#391) and M3-DFR-D8/1 S1/S2 (D8-REG, #430; merge 57eee207). A later adoption
@@ -114,12 +114,12 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
   releasedCount:()=>authorized.length,
   interpret(input,selection){
    if(!authorized.length)return response('none_released',selection);
-   const matches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
-   if(!matches.length)return response('no_applicable',selection);
    try{
     const conversion=convertB3(input);
     if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
-    const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
+    const matches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
+    if(!matches.length)return response('no_applicable',selection);
+    const cast=normalizedChartCastOf({...input,name:''}),chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
     // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
@@ -128,7 +128,7 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     const items=[];let undetermined=false;
     for(const released of matches){
      const unitId=unitIdOf(released.candidateId);let actual=null;
-     try{actual=executor(chart,unitId,conversion.calendar.certainty,released.servedUnder?{underDecision:true}:{});}catch{actual=null;}
+     try{actual=executor(chart,unitId,conversion.calendar.certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity});}catch{actual=null;}
      // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
      // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
      if(released.servedUnder){

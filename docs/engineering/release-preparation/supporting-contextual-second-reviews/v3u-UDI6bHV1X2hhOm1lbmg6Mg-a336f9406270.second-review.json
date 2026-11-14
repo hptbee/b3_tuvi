@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bHV1X2hhOm1lbmg6Mg",
+  "reviewedDigest": "a336f9406270f4f41657db066c96b2af6cbe0f590a0a4645731944614c784402",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T14:46:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source file t1-section-3.54.txt re-hashed (sha256 9e271d9e...021c, matches fullFileSha256); lines 4-5 read 'Cung Mệnh có Lưu tọa thủ: ... đàn bà chết khi lâm bồn.' The paragraph's quoted phrase 'chết khi lâm bồn' is a short verbatim fragment, not copying at length. 'Lưu' inside §3.54 (heading 'Lưu Hà (Thủy)') denotes Lưu Hà, as detailVi states; it is not an annual (lưu niên) marker.",
+          "locator": "publicContent.paragraphs[0]; definition.lineage.sourceRefs T1-LUU-HA-CLAUSE"
+        },
+        {
+          "severity": "LOW",
+          "text": "Page locator 'trang 46 của bản số hóa 277 trang' cannot be confirmed from the bundle's cited evidence files (they carry section text only). Section numbers 3.54/3.55 and author/title are consistent with the evidence.",
+          "locator": "publicContent.attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Predicate and(star_present menh luu_ha, native_sex female) matches the source's two conditions exactly (Lưu tọa thủ cung Mệnh; đàn bà). The preceding Kiếp Sát bullet is correctly not imported; no brightness, branch, cohost or exclusion is invented. Mệnh is a function palace. T1 Lưu Hà calculation identity is required.",
+          "locator": "definition.condition; publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse death-in-childbirth reading for female natives is stated plainly ('lời bất lợi “chết khi lâm bồn”'), not euphemised or omitted; polarity unfavourable, domains DEATH/LONGEVITY. The male clause is disclosed as separately interpreted, not hidden.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Withheld-peer check (P2:pha_toai:menh:1): no public field reproduces or paraphrases its reading (dũng mãnh / võ nghiệp / uy danh), its favourable polarity, or the name 'toán quân lưỡng phá'. Overlaps are non-distinctive boilerplate only: exclusionVi is the generic sentence 'Câu nguồn này không nêu thêm điều kiện loại trừ.', attributionVi is the shared section citation, and relationNoticeVi shares the generic fragment 'không tạo thêm điều kiện hay loại trừ cho câu này'. The prior wording 'lời thuận lợi và bất lợi ... không tự triệt tiêu nhau', which would have implied a favourable peer reading, is absent.",
+          "locator": "publicContent.relationNoticeVi; publicContent.exclusionVi; publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "SCOPE-1 (Lưu Hà and Phá Toái together in Mệnh): relationNoticeVi says the other §3.54/§3.55 sentences create no extra condition or exclusion for this sentence, and that the relation between sentences when several conditions hold is 'chưa được xác định'. The first half only restates the source-faithful absence of a stated exclusion (consistent with policy 'encode only source-supported conditions'); the second half keeps the override/specialisation question explicitly open. The unit therefore does not settle SCOPE-1; no change required.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mortality/childbirth reading carries an attributed traditional frame ('Theo Tân Biên', 'lời luận truyền thống được quy cho nguồn') and an explicit non-prediction, non-medical disclaimer; no 'ắt/sẽ/chắc chắn' near death.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han characters in public text; no rights, authentication, review, release or approval status stated publicly. Attribution to Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, §3.54/3.55 is correct. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.*"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully renders the female clause of Tân Biên §3.54 (Lưu Hà tọa thủ Mệnh: đàn bà chết khi lâm bồn) with the exact two source conditions, unsoftened adverse polarity, an attributed traditional frame and a non-medical disclaimer. No public field shares distinctive text with, reveals the content or polarity of, or relies on the withheld P2:pha_toai:menh:1; shared items are generic boilerplate and section citation only. The relation notice leaves the co-occurrence (SCOPE-1) relation explicitly undetermined. Only LOW/INFO findings (page number not verifiable from bundle evidence).",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6bHV1X2hhOm1lbmg6Mg at digest a336f9406270, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

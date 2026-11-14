@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 // Registration identity is checked on the pre-revision canonical packet; later editorial revisions and genuine AI
 // decisions are checked as committed lifecycle data, never by hard-coded release counts or post-review digests.
 import test from 'node:test';
@@ -6,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {readSupportingInputs,deriveSupportingStarRelease,SUPPORTING_PATHS,LIBRARIES,syncAiLedger} from '../scripts/buildStarRelease.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease,SUPPORTING_PATHS,LIBRARIES,syncAiLedger,servedResultOf} from '../scripts/buildStarRelease.mjs';
 import {SUPPORTING_COHORT_D,SUPPORTING_ADDITION_FILES} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedCohortD} from '../src/knowledge/stars/supportingCohortDAddition.js';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
@@ -21,6 +22,11 @@ const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ids=['t
 const source=JSON.parse(read(SUPPORTING_COHORT_D.path));
 
 // ---- lifecycle helpers (derived from committed files; no literal release counts or post-review digests)
+// OD-SUP-TQ-01: one declared secondary record (Tướng Quân, Toàn Thư) is appended last; every other record is a star's primary record.
+const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu';
+const isPrimary=r=>r.recordId===`supporting-stars-v1.${r.starId}`;
+const primaryOf=p=>p.records.filter(isPrimary);
+function assertOnlySecondaryLast(p){const others=p.records.filter(r=>!isPrimary(r));assert.deepEqual(others.map(r=>[r.recordId,r.starId]),[[SECONDARY_ID,'tuong_quan']]);assert.equal(p.records.at(-1).recordId,SECONDARY_ID);}
 const lib=LIBRARIES.supportingStarsV1;
 // The canonical packet before any per-record editorial revision (registrations composed, nothing patched).
 const canonicalText=composeSupportingPacket(inputs.rawPacket,read), canonical=JSON.parse(canonicalText);
@@ -30,7 +36,7 @@ const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorial
 function assertOnlyCommittedRevisions(){
  const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;
  assert.deepEqual(effectiveRest,canonicalRest);assert.equal(a.length,b.length);
- a.forEach((r,i)=>{const c=b[i],chain=revisionChain(r.starId);assert.equal(r.starId,c.starId);
+ a.forEach((r,i)=>{const c=b[i],chain=isPrimary(r)?revisionChain(r.starId):[];assert.equal(r.recordId,c.recordId);assert.equal(r.starId,c.starId);
   if(!chain.length){assert.deepEqual(r,c);return;}
   assert.deepEqual(chain[0].base,{recordId:c.recordId,contentDigest:c.contentDigest,sourceRevision:c.sourceRevision,editorialVersion:c.editorialVersion});
   assert.equal(r.editorialVersion,[c.editorialVersion,...chain.map(x=>x.revisionId)].join('+'));
@@ -49,21 +55,23 @@ function intakeBundle(id){
 const currentEvaluation=lib.evaluator.evaluate({...inputs,now:Date.now()});
 // Every ledger decision is backed by exactly one committed report whose sha256, star, digest and decision match;
 // eligibility requires an approval of the exact current digest. Source authentication and rights stay unresolved.
-function assertDecisionsBackedByReports(id){
- const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===id),r=packet.records.find(x=>x.starId===id);
+// Keyed by record (a star's primary record by default); report paths are per star, so they cover all of the star's records.
+function assertDecisionsBackedByReports(id,r=packet.records.find(x=>x.starId===id&&isPrimary(x))){
+ const entries=JSON.parse(inputs.aiLedger).entries,entry=entries.find(e=>e.recordId===r.recordId);
  for(const d of entry.aiVerification){const text=inputs.reports[d.reportPath];assert.equal(typeof text,'string');assert.equal(sha256Hex(text),d.reportSha256);
   const report=JSON.parse(text);assert.equal(report.starId,id);assert.equal(report.reviewedDigest,d.reviewedDigest);assert.equal(report.decision,d.decision);assert.equal(d.reportPath,aiReportPath(lib.libraryId,id,d.reviewedDigest));}
- assert.deepEqual(Object.keys(inputs.reports).filter(p=>p.startsWith(`${lib.reviewsDir}/${id}-`)).sort(),entry.aiVerification.map(d=>d.reportPath).sort());
+ assert.deepEqual(Object.keys(inputs.reports).filter(p=>p.startsWith(`${lib.reviewsDir}/${id}-`)).sort(),entries.filter(e=>e.starId===id).flatMap(e=>e.aiVerification.map(d=>d.reportPath)).sort());
  assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
- const ev=currentEvaluation.records.find(x=>x.starId===id);
+ const ev=currentEvaluation.records.find(x=>x.recordKey===lib.evaluator.recordKeyOf(r));
  if(ev.eligible)assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===r.contentDigest));
  return ev;
 }
 // Released iff the evaluator finds the record eligible; withheld items carry metadata only.
 function assertArtifactFollowsEvaluator(){
- const {artifact:a,evaluation}=deriveSupportingStarRelease(inputs);assert.equal(a.stars.length,packet.records.length);
- for(const s of a.stars){const ev=evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
-  if(ev.eligible){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
+ const {artifact:a,evaluation}=deriveSupportingStarRelease(inputs);assert.deepEqual(a.stars.map(s=>s.starId),CANONICAL_SUPPORTING_STAR_IDS);
+ // A star is served from its only eligible record (primary or declared secondary).
+ for(const s of a.stars){const ev=servedResultOf(evaluation.records,s.starId),r=ev&&packet.records.find(x=>lib.evaluator.recordKeyOf(x)===ev.recordKey);
+  if(ev){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
   else assert.deepEqual(s,{starId:s.starId,publication:'withheld'});}
 }
 const served=JSON.parse(read('backend/src/knowledge/stars/supporting-star-release.v1.json'));
@@ -90,7 +98,7 @@ async function assertServed(url,id,query,withheldPattern){
 
 const before=()=>{const p=structuredClone(canonical);p.records=p.records.slice(0,20);for(const id of Object.keys(SUPPORTING_COHORT_D.sources))delete p.sourceFiles[id];return p;};
 test('three canonical D records preserve every previous full record, source semantics and current content',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(canonical.records.length,51);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(primaryOf(packet).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(packet);assert.deepEqual(primaryOf(canonical).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(canonical);
  // Engineering checkpoint from unchanged 18-record baseline at main2118c710 (pre-revision canonical records); not an astrological golden.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,18))),'98576f6e8574a68f3678e4bc1d60ccbdf3833fdeaf233d8a66313d0d4abc2fd4');
  for(const id of ids){const r=canonical.records.find(r=>r.starId===id),p=source.records.find(r=>r.starId===id);assert.equal(r.recordId,'supporting-stars-v1.'+id);assert.deepEqual(r.editorial,p.editorial);assert.deepEqual(r.conditions,p.conditions);assert.deepEqual(r.themes,p.themes);assert.equal(r.nameHan,null);assert.deepEqual(r.aliases,[]);assert.equal(r.conditions[0].kind.startsWith('SOURCE_PROSE_ONLY'),true);

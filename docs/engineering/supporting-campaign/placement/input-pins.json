@@ -1,0 +1,46 @@
+{
+  "schema": "b3.supporting-placement-inputs/1",
+  "hashConvention": "RAW pins use exact repository bytes; LF_TEXT policy reference pins normalize CRLF in memory only. Historical files are never rewritten.",
+  "inputs": [
+    {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+      "sha256": "8d17c1a4fffe5738cc1ce23bcb73566cc60082446b5a983794f574061a61f5e7",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+      "sha256": "3b0c2e9b6337a0ad6af41e3c7d111a99d398c568a5b6a6b9c6962bc96f726e41",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+      "sha256": "db1198b4a141b307576a9c636d87021a58f7d59c9269e5acfa54777ba3732641",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-source-closure/q1-sources.json",
+      "sha256": "61672a5f4877e5a0021480668076faf9b515b995fafab5b36716f7d5676d6c5e",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-luu-ha-source-authority/contract.json",
+      "sha256": "0f5fcedfaa1e528900bddb8b5de9cd4b9494569caff40ccf7443cb05fa083716",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-luu-ha-source-authority/fixtures.json",
+      "sha256": "728421647fce08c74503e069e4437c71ce339d380d3c60379fa3d4806d527fe5",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+      "sha256": "02fedfc530b5ef0a8ce33a6408f18c70f7842abe222140dbe5f1fa8945ee62df",
+      "hashMode": "LF_TEXT"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+      "sha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8",
+      "hashMode": "RAW"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+  "reviewedDigest": "d9dc48a3314a9a87cf3d543832b64f98db885721c9401f7cbd62f917246b7ea2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T14:47:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked the cited span byte-for-byte against the evidence file. Lines 4-5 read 'Cung Mệnh có Lưu tọa thủ: đàn ông chết ở giữa nơi đường xá, đàn bà chết khi lâm bồn.' The paragraph covers only the male clause, with one short attributed quote of 6 words. Nothing is invented or copied at length.",
+          "locator": "publicContent.paragraphs[0]; citations T1-LUU-HA-CLAUSE"
+        },
+        {
+          "severity": "INFO",
+          "text": "The bare name 'Lưu' sits under the heading '3.54. Lưu Hà (Thủy)', so it is correctly read as Lưu Hà here. The binding is section-scoped and is not a global alias for annual stars.",
+          "locator": "publicContent.sourceExplanationVi; scopedOperandBindings"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The predicate and(star_present(menh, luu_ha), native_sex(male)) matches the source exactly: Lưu tọa thủ in the Mệnh function palace, male native. No brightness, branch or cohost condition is invented. The Kiếp Sát condition in the bullet before it is correctly not attached. A missing or inconsistent sex input evaluates as UNRESOLVED. The T1 Lưu Hà table identity is required.",
+          "locator": "definition.condition; requiredCalculationIdentity"
+        },
+        {
+          "severity": "LOW",
+          "text": "The predicate has no exclusion for charts where Phá Toái shares Mệnh. This is source-faithful because §3.55 states no exclusion for §3.54. It also means the unit fires in shared-Mệnh charts while the §3.55 relationship stays open. That is consistent with policy (encode only what the source states), and relationNoticeVi says the multi-condition relationship is undetermined. So SCOPE-1 is not settled by this unit.",
+          "locator": "definition.exclusion; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse death reading is kept as UNFAVOURABLE and states the source's own wording ('chết ở giữa nơi đường xá'). The traditional-reading frame is required framing and does not euphemise the reading. sourceDisclosureVi says the female childbirth clause is interpreted separately, so it is disclosed rather than hidden.",
+          "locator": "publicContent.polarity; paragraphs[0]; sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Check against the WITHHELD unit P2:pha_toai:menh:1: no public field states, paraphrases or implies its favourable reading (dũng mãnh / võ nghiệp / uy danh), its formation name 'toán quân lưỡng phá', or its polarity. relationNoticeVi refers only neutrally to 'các câu khác' with their own conditions. It no longer uses the withheld unit's 'lời thuận lợi và bất lợi' / 'không tự triệt tiêu nhau' framing. The question of which reading applies when several conditions are met together is explicitly left undetermined, so SCOPE-1 stays open.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Some text overlaps the withheld unit, but only as generic boilerplate. exclusionVi is the identical sentence 'Câu nguồn này không nêu thêm điều kiện loại trừ.' attributionVi is the identical bibliographic citation. relationNoticeVi shares the clause 'không tạo thêm điều kiện hay loại trừ cho câu này'. None of these is distinctive to the Phá Toái reading or carries its content or polarity. No change is required.",
+          "locator": "publicContent.exclusionVi; attributionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The internal sentenceMap lists T1-PHA-TOAI-CONTEXT (§3.55 source text) for every field. This is a citation of source context, not of the withheld editorial unit. The public identity explanation rests on the §3.54 heading. No public text depends on the withheld unit.",
+          "locator": "editorialDefinition.sentenceMap"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The mortality reading is attributed to Tân Biên as a traditional statement. The text explicitly says it is not a personal prediction or a medical conclusion. No 'ắt/sẽ/chắc chắn' appears.",
+          "locator": "publicContent.paragraphs[0]; cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han characters. No public field states rights, authentication, review, release or approval status. Attribution names the author, work, sections and digitised page. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent (all fields)"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully encodes the male clause of T1 §3.54: Lưu Hà tọa thủ Mệnh, male native, attributed unfavourable road-death reading. The predicate is exact and adds no invented conditions. Adverse polarity is preserved, and the reading is framed as an attributed tradition rather than a prediction. The female clause is disclosed as interpreted separately. The revised relationNoticeVi and sourceDisclosureVi do not reveal, paraphrase or imply the withheld P2:pha_toai:menh:1 reading or its polarity. The only overlaps are generic boilerplate: the exclusion sentence, the citation and the no-added-condition clause. The unit leaves SCOPE-1 open by saying the relationship between clauses when several conditions are met together is undetermined. Only LOW and INFO findings.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6bHV1X2hhOm1lbmg6MQ at digest d9dc48a3314a, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

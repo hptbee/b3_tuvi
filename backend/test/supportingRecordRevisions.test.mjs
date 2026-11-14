@@ -51,7 +51,9 @@ test('supporting revision supports actual sections and hyphenated source IDs, ch
     assert.equal(revised.editorialVersion, f.rev.editorialVersion);
     assert.deepEqual(revised.publicContent, buildSupportingPublicContent(revised));
     assert.equal(revised.contentDigest, contentDigestOf(revised.publicContent));
-    for (const r of packet.records) if (r.starId !== original.starId) assert.deepEqual(next.records.find(n => n.starId === r.starId), r);
+    // Matched by record id: a star may also carry a declared secondary record (OD-SUP-TQ-01), never revised here.
+    assert.deepEqual(next.records.map(n => n.recordId), packet.records.map(r => r.recordId));
+    for (const r of packet.records) if (r.starId !== original.starId) assert.deepEqual(next.records.find(n => n.recordId === r.recordId), r);
     for (const key of ['themes', 'conditions', 'disputedReadings', 'attributes', 'gaps', 'status']) assert.deepEqual(revised[key], original[key]);
     // The exact prepared correction keeps the base's Han gloss in disputesVi: the release boundary refuses it.
     assert.match(revised.editorial.disputesVi, HAN);

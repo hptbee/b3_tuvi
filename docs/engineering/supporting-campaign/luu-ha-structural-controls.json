@@ -1,0 +1,110 @@
+{
+  "schema": "b3.supporting-engine-structural-controls/1",
+  "method": "ENGINE_CAST search/replay uses the same actual engine; not independent natal verification or APPLIES evidence. Constructed nonpersonal inputs, no real birth records.",
+  "placementProfile": "t1-tan-bien-8-31",
+  "source": "docs/engineering/release-preparation/supporting-luu-ha-1/registration.json",
+  "records": [
+    {
+      "id": "non_menh",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1984,
+        "hour": 0,
+        "gender": 1
+      },
+      "calendarCertainty": "COMPUTED",
+      "luuHaFunctionId": "thien_di",
+      "luuHaBranchId": 10,
+      "hasKiepSat": false,
+      "hasPhaToai": false,
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "menh",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1984,
+        "hour": 12,
+        "gender": 1
+      },
+      "calendarCertainty": "COMPUTED",
+      "luuHaFunctionId": "menh",
+      "luuHaBranchId": 10,
+      "hasKiepSat": false,
+      "hasPhaToai": false,
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "same_kiep",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1988,
+        "hour": 0,
+        "gender": 1
+      },
+      "calendarCertainty": "COMPUTED",
+      "luuHaFunctionId": "dien_trach",
+      "luuHaBranchId": 6,
+      "hasKiepSat": true,
+      "hasPhaToai": false,
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "menh_pha",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 2004,
+        "hour": 12,
+        "gender": 1
+      },
+      "calendarCertainty": "COMPUTED",
+      "luuHaFunctionId": "menh",
+      "luuHaBranchId": 10,
+      "hasKiepSat": false,
+      "hasPhaToai": true,
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "menh_female",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1984,
+        "hour": 12,
+        "gender": -1
+      },
+      "calendarCertainty": "COMPUTED",
+      "luuHaFunctionId": "menh",
+      "luuHaBranchId": 10,
+      "hasKiepSat": false,
+      "hasPhaToai": false,
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "uncertain",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 20,
+        "month": 7,
+        "year": 1967,
+        "hour": 12,
+        "gender": 1
+      },
+      "calendarCertainty": "BOUNDARY_UNCERTAIN",
+      "luuHaFunctionId": "dien_trach",
+      "luuHaBranchId": 5,
+      "hasKiepSat": false,
+      "hasPhaToai": false,
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    }
+  ]
+}

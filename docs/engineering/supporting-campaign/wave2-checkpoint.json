@@ -1,0 +1,42 @@
+{
+  "schema": "b3.supporting-campaign-checkpoint/1",
+  "wave": 2,
+  "date": "2026-11-13",
+  "integrationBase": "5e57d0f789802d615b4ac23bdfbaa855f45e671a",
+  "kind": "research-only",
+  "counts": {
+    "identities": 79,
+    "general": {"canonical": 52, "released": 45, "withheld": 7, "unregistered": 27, "secondaryRecords": 1},
+    "supportingContextual": {"canonical": 8, "released": 7, "withheld": 1}
+  },
+  "sources": {
+    "quanshu-wikisource": {"juan1Oldid": 7913704, "juan2Oldid": 1963110, "juan3Oldid": 2268626, "rightsStatus": "UNRESOLVED"},
+    "SDZJ0170": {"read": ["卷四 (11 palaces)", "卷五", "命圖 (about 113 cases; no 卷之六 label)", "卷七"], "readVia": "anonymous browser render, character-exact in the platform's 粗校 transcription (standardized-traditional display)", "imageChecked": false, "unread": ["卷一", "卷二", "卷三"]},
+    "ziwei-doushu-quanji": {"repo": "Renhuai123/ziwei-doushu", "commit": "d4ae2ac231a47146d9e2801fc9a017d712cb3289", "path": "lib/classics/data/quanji.ts", "usable": false, "reason": "modern paraphrase, inconsistent edition claims"},
+    "daozang-ziwei": {"oldid": 11135824, "transfer": false},
+    "nguyen-phat-loc": {"titles": ["Tử-vi hàm-số (OCLC 9449353)", "Tử-vi tổng hợp (OCLC 9449374)"], "access": "catalogue only; treated as in copyright, rights UNRESOLVED"},
+    "thien-luong": {"record": "Open Library OL13885769M", "access": "catalogue only; treated as in copyright, rights UNRESOLVED"}
+  },
+  "adjudication": {
+    "adjudicator": "claude-fable-5-2",
+    "role": "independent advisory sub-agent; not a registered reviewer, editorial review, source authentication, rights clearance or owner decision",
+    "decisions": [
+      {"candidate": "thien_khoi (individual)", "verdict": "MORE_RESEARCH_REQUIRED", "status": "SOURCE_BLOCKED", "next": "Ming witness of 骨髓賦/太微賦 (SDZJ0170 卷之一; W1 images)"},
+      {"candidate": "thien_viet (individual)", "verdict": "SOURCE_BLOCKED", "status": "SOURCE_BLOCKED"},
+      {"candidate": "魁鉞 joint treatment", "verdict": "OWNER_DECISION_REQUIRED", "status": "OWNER_AUTHORIZATION_REQUIRED", "ownerDecision": "OD-SUP-KV-01 (draft)"},
+      {"candidate": "SDZJ0170 命圖 chart cases", "verdict": "NOT_TRANSFERABLE_AS_RULES"},
+      {"candidate": "Daozang 三台/八座 and ring orders", "verdict": "NO_TRANSFER"},
+      {"candidate": "other unregistered and withheld identities", "verdict": "SOURCE_BLOCKED"}
+    ]
+  },
+  "variantsHandedOff": "docs/engineering/supporting-campaign/MING_VARIANTS_FOR_CHINHTINH_2026-11-13.md",
+  "nextLeads": [
+    "Ming witness of the 骨髓賦/太微賦 Thiên Khôi lines (SDZJ0170 卷之一, W1 images)",
+    "Thiên Lương, Tử Vi Nghiệm Lý, by a person with a library copy (Thái Tuế ring)",
+    "Nguyễn Phát Lộc, Tử Vi Tổng Hợp (OCLC 9449374), by a person with a library copy (Vietnamese-only minor stars)",
+    "a printed 紫微斗數全集 read by a person (classical pairs)",
+    "human collation of the 2012 Tân Biên print (Thiếu Âm, Tướng Quân contexts)",
+    "image read of SDZJ0170 / W1 frames for the Ming variants V1-V4"
+  ],
+  "campaignStatus": "CAMPAIGN_INCOMPLETE"
+}

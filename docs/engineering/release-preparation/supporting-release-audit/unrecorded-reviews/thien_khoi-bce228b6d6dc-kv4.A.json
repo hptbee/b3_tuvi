@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:25:41Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The note to the 'Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt' formation drops the opening phrase of the commentary (如吉方論). The palace ranking that is kept is accurate, so meaning is not distorted.",
+          "locator": "KV-J3:493-493; sections[1].paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Every sentence in overview, favourable, unfavourable, conditions and disputes was checked against the cited lines KV-J2:85-86, KV-J2:449, KV-WS1:10, KV-J3:492-496 and KV-J3:505. No invented predicate was found. The worked example for 夾命 (Mệnh at Thìn, Khôi at Mão, Việt at Tỵ) is omitted, which is acceptable because it is only an example.",
+          "locator": "publicContent.sections"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The conditions section says the phrase 'tọa quý hướng quý' refers to the two stars in two different palaces. The cited line does not say this. It is a reasonable literal gloss of 坐貴向貴 (sit on noble, face noble). It is not a false condition, but the wording could be hedged, e.g. 'thế tọa quý hướng quý, theo nghĩa chữ, nói đến hai sao ở hai cung khác nhau'.",
+          "locator": "sections[3].paragraphs[0]; KV-WS1:10"
+        },
+        {
+          "severity": "LOW",
+          "text": "The theme label noble_helper ('Khôi, Việt thủ Mệnh, Thân hội cát tinh thì gặp nạn có quý nhân giúp') shortens the source's named co-star list (Tử Vi, Thiên Phủ, Nhật, Nguyệt, Xương, Khúc, Tả, Hữu, Quyền, Lộc) to 'cát tinh'. The full list is kept in the body text, so this is a label-level shortening only.",
+          "locator": "facts.themes[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text keeps these conditions as stated in the source: Mệnh/Thân, extra auspicious stars, the 'no hình sát xung' condition for the Xương Khúc Lộc Tồn formation, women-only statements, and the unclear scope of the after-forty 墓庫 caveat. It also discloses that the source does not say whether one star in Mệnh or Thân is enough. Palace-specific lines are disclosed as not applied (OD-SUP-KV-01 point 2).",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are rendered at full strength: no outstanding literary career and only fit to be a teacher with hung/Kỵ; for a woman with ác sát, 'không tránh khỏi chuyện tư tình, dâm dật'; the formation becomes ordinary and only fit for clergy when it meets hình sát. The period readings (限步: thanh cao, danh thành lợi tựu, happy events for women, sons, study, daughters) and the palace lines are disclosed in Giới hạn rather than silently omitted. The disputed chronic-illness clause is disclosed with its subject matter.",
+          "locator": "sections[2]; sections[5].paragraphs[1]; sections[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The text renders 女命逢吉多為宰相婦 as 'gặp cát tinh thì phần nhiều làm vợ bậc tể tướng', but renders the parallel 女人吉多 in the Q&A as 'nhiều cát tinh'. Both parses are defensible; the difference is noted only.",
+          "locator": "sections[1].paragraphs[2], sections[1].paragraphs[4]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Classical terms are kept and rendered correctly: Thiên Ất quý nhân, sao chủ khoa cử (司科之星), thần hòa hợp thượng giới, tọa quý hướng quý, đài phụ, tể phụ, mệnh phụ and người tu hành (僧道).",
+          "locator": "publicContent.sections"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing/Ming variant in the last two characters (尤多 vs 烟霞) is described correctly and neutrally, and the clause is not presented as a reading (OD-SUP-KV-01 point 4). The text states that no line gives Thiên Việt its own meaning. The ambiguities of 輔星, 三星 and the illegible character in the J3:496 note are disclosed.",
+          "locator": "sections[4]; sections[1].paragraphs[3]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The statement that a few phú lines name only Thiên Khôi and repeat the joint predicates cites no lines in this bundle, so it cannot be verified here. It is a scope statement required by OD-SUP-KV-01 and is not a reading, so it is not raised above LOW.",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "'ắt' appears only with favourable outcomes inside a 'sách nói' / 'theo sách' frame (đỗ đạt, vợ đẹp, quý nhân giúp). There is no certain prediction about illness, death, fertility or kin harm, and the text states that it is not a conclusion about the chart holder.",
+          "locator": "sections[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is correct: Toàn Thư, the Hy Di tiên sinh Q&A, lời chú, and Qing-line vs Ming transcription. Public text contains no Han characters and no rights, authentication, image-check, review, release or approval status. Source quotations are paraphrased, not reproduced at length.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and theme label of the joint Khôi Việt general record (Thiên Khôi copy) against the cited lines from Quanshu juan 2 (star list, 魁鉞 section), the juan 1 Q&A Wikisource excerpt, and the juan 3 formation lines 492-496 and 505. The translations are faithful. Conditions (Mệnh/Thân, added auspicious stars, no hình sát, women-only, the after-forty caveat) are kept and their ambiguities disclosed. Adverse readings, including the women's tư tình/dâm dật reading, are at full strength. Period and palace-specific readings are disclosed rather than omitted. The Qing/Ming variant clause is withheld and described neutrally. The public text has no Han characters and no status claims. Only LOW/INFO findings remain, so the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

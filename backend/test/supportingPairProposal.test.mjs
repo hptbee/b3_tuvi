@@ -34,7 +34,12 @@ test('adverse qualification, source differences and original sex/scope limitatio
  assert.ok(e.disputesVi.some(s=>s.includes('Canh')&&s.includes('Ngọ/Dần')&&s.includes('Sửu/Mùi')));assert.equal(prepared.proposal.sources['Q2-GENERAL'].family,prepared.proposal.sources['Q3-CONDITIONAL'].family);
 });
 test('proposal cannot expand canonical library, individual meanings or public runtime',()=>{
- assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of [...prepared.handoff.starIds,prepared.handoff.recordId,'khoi_viet']){assert.equal(SUPPORTING_STAR_IDS.includes(id),false);assert.equal(defaultSupportingStarRelease.entry(id),null);}
+ assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of [prepared.handoff.recordId,'khoi_viet']){assert.equal(SUPPORTING_STAR_IDS.includes(id),false);assert.equal(defaultSupportingStarRelease.entry(id),null);}
+ // Thiên Khôi / Thiên Việt are canonical only through their own OD-SUP-KV-01 registration (supporting-khoi-viet-joint),
+ // never through this pair proposal: the served content is that registration's record, not the proposal's draft.
+ const canonicalRecords=JSON.parse(readSupportingInputs().packet).records;
+ for(const id of prepared.handoff.starIds){assert.equal(SUPPORTING_STAR_IDS.includes(id),false);const r=canonicalRecords.find(x=>x.recordId==='supporting-stars-v1.'+id);
+  assert.match(r.editorialVersion,/^supporting-khoi-viet-joint\./,id);assert.notEqual(r.contentDigest,prepared.handoff.contentDigest,id);}
  // Publication of the canonical records comes only from the release evaluator over committed inputs; the pair proposal adds nothing.
  const eligible=new Set(deriveSupportingStarRelease(readSupportingInputs()).evaluation.records.filter(r=>r.eligible).map(r=>r.starId));
  for(const id of SUPPORTING_STAR_IDS){const entry=defaultSupportingStarRelease.entry(id);assert.equal(entry.publication.state,eligible.has(id)?'released':'withheld',id);assert.equal(Object.hasOwn(entry,'content'),eligible.has(id),id);}

@@ -98,6 +98,9 @@ test('collect-all mode executes later files and preserves every failure and nonz
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
+// The nested CLI must not inherit the orchestrator's phase (scripts/qa/run-parallel.mjs sets B3_TEST_PHASE=pooled),
+// which would skip its serial phase and final checks and make this assertion depend on how the suite was launched.
+const parentEnvWithoutPhase=()=>{const env={...process.env};delete env.B3_TEST_PHASE;return env;};
 // Run the actual CLI with a synthetic registry, serial guard and final check.
 test('collect-all CLI preserves failure exits after pooled, serial and final-check execution',()=>{
  for(const jobs of ['1','2']){
@@ -114,7 +117,7 @@ test('collect-all CLI preserves failure exits after pooled, serial and final-che
    writeFileSync(join(dir,'scripts/testExecutionEvidence.mjs'),readFileSync(new URL('../scripts/testExecutionEvidence.mjs',import.meta.url)));
    writeFileSync(join(dir,'test/bad.mjs'),'process.exit(5);');writeFileSync(join(dir,'test/good.mjs'),'process.exit(0);');writeFileSync(join(dir,'test/serial.mjs'),'process.exit(6);');
    const reportPath=join(dir,'evidence.json');
-   const result=spawnSync(process.execPath,[join(dir,'scripts/runTests.mjs'),'all'],{encoding:'utf8',env:{...process.env,TEST_JOBS:jobs,TEST_CONTINUE_ON_FAILURE:'1',B3_TEST_EXECUTION_REPORT:reportPath,B3_TEST_TIMINGS_REPORT:join(dir,'timings.json')},timeout:30000});
+   const result=spawnSync(process.execPath,[join(dir,'scripts/runTests.mjs'),'all'],{encoding:'utf8',env:{...parentEnvWithoutPhase(),TEST_JOBS:jobs,TEST_CONTINUE_ON_FAILURE:'1',B3_TEST_EXECUTION_REPORT:reportPath,B3_TEST_TIMINGS_REPORT:join(dir,'timings.json')},timeout:30000});
    assert.equal(result.error,undefined);assert.equal(result.status,5,result.stderr);assert.ok(existsSync(join(dir,'checked')));
    const report=JSON.parse(readFileSync(reportPath));assert.equal(report.summary.completed,3);assert.equal(report.summary.failed,2);assert.equal(report.summary.pending,0);assert.equal(report.complete,false);assert.equal(report.runnerExitCode,5);
   }finally{rmSync(dir,{recursive:true,force:true});}

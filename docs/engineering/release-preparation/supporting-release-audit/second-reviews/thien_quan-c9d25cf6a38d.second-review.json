@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_quan",
+  "reviewedDigest": "c9d25cf6a38d34f8ea5c39ac59ba3028f6aff6ed2578fb54284d547f5fbc3d55",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:59:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The only meaning claim (quý hiển, có thể biết trước) matches the verse's closing clause in SC1-QUAN line 2 (其人貴顯可先知). The placement examples Giáp→Mùi and Ất→Thìn match line 3 and the verse (甲未, 乙龍). The gloss 'địa vị được coi trọng và hiển đạt' is a fair rendering of 貴顯. Nothing is reproduced at length.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source gives only the birth-year-stem placement rule (line 3: 凡命俱以本命生年十干為主). It does not attach a function-palace, co-star, sex or brightness condition to 貴顯. The text says so explicitly and invents none. The theme flag conditional:false is consistent with this.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Every chart places Thiên Quan by year stem, so the source's referent of 其人 is underdetermined. The text correctly declines to add a Mệnh-palace or other condition. Readers may still assume one, but the existing sentence 'Lời quý hiển không kèm điều kiện về cung chức năng' already discloses this. No change is required.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading keeps its source strength ('thì quý hiển', 'có thể biết trước') under a 'Theo sách ghi' frame. The closing sentence about not guaranteeing a specific person's rank is a no-certain-prediction frame, not a weakening of the classical claim. The source has no adverse, sex-specific or period reading, and the unfavourable section says so without implying the star is always good.",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and accurate. 'bài an sao Thiên Quan quý nhân' renders 安天官貴人星訣, 'có thể biết trước' renders 可先知, and the earthly branches (Mùi, Thìn) and stems (Giáp, Ất) are correct. There are no Han characters in the public text.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school dispute is in evidence, and disputes[] is empty. The limitations section acknowledges the gaps: a single online transcription attributed to Toàn Tập quyển ba, not the full corpus on the star, and placement does not prove meaning.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no claim beyond the cited lines. The text infers nothing from the star's name, ring order, five elements, hóa khí or pairings, and says so explicitly. There is no medical, mortality, fertility or kin prediction, and no certain prediction about the reader.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text attributes the source as an online electronic copy labelled Toàn Tập quyển ba, which is consistent with sourceDefinition (attributedTitle, editionId unidentified, printEditionIdentification UNVERIFIED). The public text states no rights, authentication, image-check, review, release or approval status. Paraphrase only; the verse is not quoted.",
+          "locator": "sections[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Independent second review of the r8 digest of supporting-star Thiên Quan, against the cited SC1-QUAN lines 1-3 (heading, placement verse, natal placement explanation). The single favourable reading (quý hiển, có thể biết trước) is faithful in content and strength and carries a traditional frame. The placement examples are correct. No unsupported condition, meaning or status claim is added. The absence of adverse readings in the source is disclosed without implying the star is always favourable. The public text has no Han characters and no release, rights or authentication status text. Provenance is described consistently with the bundle's source definition. All seven dimensions PASS, with only LOW and INFO findings; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

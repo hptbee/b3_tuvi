@@ -278,14 +278,39 @@ const palaceCases=[
  ['Tử Vi alone at Huynh Đệ',birth(4,3,1960,16,1),['P2:tu_vi:huynh_de:1'],false,'released','tu_vi','huynh_de'],
  ['Thiên Phủ alone at Tật Ách',birth(22,2,1960,8,1),['P2:thien_phu:tat_ach:1'],false,'released','thien_phu','tat_ach'],
 ];
+// Supporting-star contextual units released after two independent approvals each (engine-cast positives of their engine-controls.json:
+// v3-p2-supporting-giai-than, thien-khong-menh, tue-cai-tuong-menh, luu-ha-pha-toai-context). Phá Toái :1 stays withheld. The chart
+// batch carries main-star selections only; a supporting selection is served by the single-selection route (StarQuickView fallback,
+// rendered in SupportingCampaign / SupportingBatchFallback http tests), so these witnesses are checked against that route below.
+const supportingCases=[
+ ['Giải Thần at Điền Trạch',birth(1,1,1993,4,1),'P2:giai_than:dien_trach:1','giai_than','dien_trach'],
+ ['Giải Thần at Tài Bạch',birth(1,1,1993,14,1),'P2:giai_than:tai_bach:1','giai_than','tai_bach'],
+ ['Thiên Không + Đào Hoa at Mệnh',birth(10,3,1986,0,1),'P2:thien_khong:menh:1','thien_khong','menh'],
+ ['Thái Tuế + Hoa Cái at Mệnh',birth(10,3,1985,4,1),'P2:thai_tue:menh:1','thai_tue','menh'],
+ ['female Tướng Quân at Mệnh',birth(10,3,1985,16,-1),'P2:tuong_quan:menh:1','tuong_quan','menh'],
+ ['male Lưu Hà at Mệnh',birth(10,3,1984,12,1),'P2:luu_ha:menh:1','luu_ha','menh'],
+ ['female Lưu Hà at Mệnh',birth(10,3,1984,12,-1),'P2:luu_ha:menh:2','luu_ha','menh'],
+];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
- const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
+ const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id))),...supportingCases.map(row=>row[2])];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(127);expect(committedReleasedCount).toBe(106);
- // Withheld: the six OD-PP-1 commissioned rejections and the Quan Lộc batch (Thiên Đồng 04a is served again after V3-QA-02). Plus the ten decisions-2 palace units (WITHHELD until their decisions are active).
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:pha_quan:dien_trach:1','P2:thien_dong:dien_trach:1','P2:thien_tuong:huynh_de:1','P2:thien_dong:phu_the:1','P2:thai_duong:phuc_duc:1','P2:thien_phu:phuc_duc:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:cu_mon:tat_ach:1','P2:thien_tuong:tu_tuc:1']);
+ // Preserve main's held cohort plus the one source-bound supporting record (Phá Toái) without an editorial approval; the released
+ // count is whatever remains of the committed candidates. Main's nine decisions-2 releases (REVISIONS-16/-17/-18 successors and the
+ // AUTHORITY_V2-cited D-2 units) are released in the artifact but unserved (committedUnservedIds); only Thiên Đồng / Phu Thê :1 stays withheld.
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:thien_dong:phu_the:1','P2:pha_toai:menh:1'];
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
+ expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });
+it.each(supportingCases)('supporting %s: the batch has no supporting selection; the single-selection route serves exactly the released unit',async(label,input,id,starId,palaceId)=>{
+ const post=async(path,body)=>{const response=await remote(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});expect(response.status).toBe(200);return response.json();};
+ const batch=await post('/api/released-interpretations/v3/chart',{input});
+ expect(batch.palaces.flatMap(p=>p.readings).some(r=>r.selection.starId===starId)).toBe(false);
+ const single=await post('/api/released-interpretations/v3',{input,selection:{starId,palaceId}});
+ const candidate=artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(id).toString('base64url'));
+ expect(single.availability).toBe('released');expect(single.interpretations).toEqual([{...candidate.publicContent,applicability:'APPLIES',provenance:candidate.provenance}]);
+ expect(JSON.stringify(single)).not.toMatch(/P2M3:|M3:|P2:|CSI|v3u-|ai-reviews|docs\/|contentDigest|reviewer|\p{Script=Han}/u);
+},20000);
 // Post-release corrections (REVISIONS-15): the corrected text is served on real charts, the defective text is not.
 it.each([
  ['Thiên Đồng 04a Hợi Canh','thien_dong',birth(23,2,2000,5,-1),'Việc đối chiếu với bản in khắc chưa được chuyên gia thẩm định.','quyền sử dụng'],

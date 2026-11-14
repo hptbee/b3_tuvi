@@ -23,7 +23,7 @@ import {
 } from '../src/knowledge/stars/supportingStarRelease.js';
 import {
     LIBRARIES, PATHS, REPO_ROOT, SUPPORTING_PATHS, deriveSupportingStarRelease, futureTimestamps, readInputs, readLibraryInputs, readSupportingInputs, serialize,
-    legacyLedgerProblems, supportingLedgerDrift, syncMainAiLedger, syncSupportingLedger, aiLedgerDrift
+    legacyLedgerProblems, supportingLedgerDrift, syncMainAiLedger, syncSupportingLedger, aiLedgerDrift, servedResultOf
 } from '../scripts/buildStarRelease.mjs';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import { FIXTURE_PROFILE, aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
@@ -73,10 +73,12 @@ test('committed state: synchronized ledgers, canonical artifact and content only
         // The historical V1 ledger remains separate from current AI release decisions.
         assert.deepEqual(legacyLedgerProblems(LIBRARIES.supportingStarsV1, committed.ledger), [], 'historical identity drift does not invalidate current AI publication');
         for (const entry of JSON.parse(committed.ledger).entries) for (const gate of GATES) assert.deepEqual(entry.gates[gate], [], `${entry.starId}.${gate}`);
+        // A star is served from its only eligible record (its primary record or a declared secondary record, OD-SUP-TQ-01).
         for (const item of artifact.stars) {
-            if (!evaluation.eligibleStarIds.includes(item.starId)) assert.deepEqual(item, { starId: item.starId, publication: 'withheld' });
+            const served = servedResultOf(evaluation.records, item.starId);
+            if (!served) assert.deepEqual(item, { starId: item.starId, publication: 'withheld' });
             else {
-                const record = JSON.parse(committed.packet).records.find((r) => r.starId === item.starId);
+                const record = JSON.parse(committed.packet).records.find((r) => r.recordId === `${artifact.libraryId}.${served.recordKey}`);
                 assert.deepEqual(Object.keys(item), ['starId', 'publication', 'contentDigest', 'publicContent', 'provenance']);
                 assert.equal(item.publication, 'released');
                 assert.equal(item.contentDigest, record.contentDigest);
@@ -85,7 +87,8 @@ test('committed state: synchronized ledgers, canonical artifact and content only
         }
     }
     assert.equal(defaultSupportingStarRelease.artifactValid, true);
-    assert.deepEqual(defaultSupportingStarRelease.releasedStarIds(), evaluation.eligibleStarIds);
+    // Released stars in artifact (catalogue) order: each served from its only eligible record.
+    assert.deepEqual(defaultSupportingStarRelease.releasedStarIds(), SUPPORTING_STAR_IDS.filter((starId) => servedResultOf(evaluation.records, starId)));
 });
 
 test('withheld by default: a synthetic packet with an unapproved ledger withholds every star', () => {
@@ -244,8 +247,8 @@ test('ledger sync: creates entries from the packet, never drops an entry or touc
     assert.throws(() => syncSupportingLedger(PACKET, edit((l) => { l.entries[0].extra = 1; })), /fails validation/);
     const missingOne = edit((l) => { l.entries = l.entries.filter((e) => e.starId !== 'da_la'); });
     assert.equal(syncSupportingLedger(PACKET, missingOne).entries.length, SUPPORTING_STAR_IDS.length);
-    const short = syntheticPacket(); short.records.pop();
-    assert.throws(() => syncSupportingLedger(serialize(short), approved), /packet has no record for dao_hoa/);
+    const short = syntheticPacket(); const removed = short.records.pop();
+    assert.throws(() => syncSupportingLedger(serialize(short), approved), error => error.message === `packet has no record for ${removed.starId}`);
     assert.deepEqual(supportingLedgerDrift(PACKET, approved), []);
     assert.match(supportingLedgerDrift(PACKET, edit((l) => { l.entries[1].contentDigest = 'f'.repeat(64); })).join('\n'), /out of sync/);
     assert.match(supportingLedgerDrift(PACKET, null).join('\n'), /supporting-stars-v1: packet or ledger missing/);
@@ -304,7 +307,7 @@ test('runtime envelopes: catalog identity, exact keys, deep freeze, ids outside 
         entry.content.facts, entry.content.facts.classification, entry.content.facts.aliases, entry.content.facts.attributes, entry.content.facts.attributes.element,
         entry.content.facts.themes, entry.content.facts.themes[0], entry.provenance, index.stars]) assert(Object.isFrozen(value));
     assert.throws(() => { entry.content.sections[0].paragraphs[0] = 'x'; }, TypeError);
-    for (const id of ['tu_vi', 'thien_khoi', 'thien_viet', '__proto__', 'constructor', 'LOC_TON', '', null, undefined, 42]) assert.equal(runtime.entry(id), null, String(id));
+    for (const id of ['tu_vi', 'hong_loan', 'thien_khoc', '__proto__', 'constructor', 'LOC_TON', '', null, undefined, 42]) assert.equal(runtime.entry(id), null, String(id));
 });
 
 test('import boundary and packaging: the runtime reads only its artifact; the image carries no supporting packet or ledger', () => {
@@ -367,7 +370,11 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         assert.match(result.stdout, /decisions and statuses untouched/);
         const ledger = JSON.parse(fs.readFileSync(path.join(tmp, SUPPORTING_PATHS.aiLedger), 'utf8'));
         assert.equal(ledger.schema, 'b3.ai-release-ledger/1');
-        assert.deepEqual(ledger.entries.map((e) => e.starId), SUPPORTING_STAR_IDS);
+        // One entry per star's primary record, then the one declared secondary record (OD-SUP-TQ-01), last.
+        const isPrimaryEntry = (e) => e.recordId === `supporting-stars-v1.${e.starId}`;
+        assert.deepEqual(ledger.entries.filter(isPrimaryEntry).map((e) => e.starId), SUPPORTING_STAR_IDS);
+        assert.deepEqual(ledger.entries.filter((e) => !isPrimaryEntry(e)).map((e) => [e.recordId, e.starId]), [['supporting-stars-v1.tuong_quan.toan_thu', 'tuong_quan']]);
+        assert.equal(ledger.entries.at(-1).recordId, 'supporting-stars-v1.tuong_quan.toan_thu');
         for (const e of ledger.entries) assert.deepEqual([e.aiVerification, e.sourceAuthentication, e.rights], [[], { status: 'UNRESOLVED' }, { status: 'UNRESOLVED' }]);
         assert.equal(fs.existsSync(path.join(tmp, SUPPORTING_PATHS.ledger)), false, 'the legacy V1 ledger is not synced or created');
         assert.equal(fs.readFileSync(path.join(tmp, PATHS.aiLedger), 'utf8').replace(/\r\n/g, '\n'), mainAiBefore.replace(/\r\n/g, '\n'), 'the main AI ledger was already in sync');
@@ -377,7 +384,7 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         assert.equal(run('--write').status, 0);
         result = run('--check');
         assert.equal(result.status, 0, result.stderr);
-        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 51 withheld; b3-release-policy\/3\)/);
+        assert.match(result.stdout, new RegExp(`supporting-star-release\\.v1\\.json is up to date \\(0 released, ${SUPPORTING_STAR_IDS.length} withheld; b3-release-policy/3\\)`));
         // A valid fixture AI approval in the copy: --write releases it; the internal rights status appears in the report only.
         const texts = aiFixtureTexts(LIBRARIES.supportingStarsV1, CLI_PACKET, { approve: ['kinh_duong'], profiles: [FIXTURE_PROFILE] });
         put(SUPPORTING_PATHS.aiLedger, texts.aiLedger);

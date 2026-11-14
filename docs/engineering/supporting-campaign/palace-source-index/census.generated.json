@@ -1,0 +1,3250 @@
+{
+  "schema": "b3.supporting-palace-heading-census/1",
+  "authority": "SOURCE_DISCOVERY_ONLY_NOT_INTERPRETATION_IDENTITY_APPROVAL_OR_PUBLICATION",
+  "source": {
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPages": 277,
+    "extractor": "pypdf6.10.0 PdfReader.pages[n-1].extract_text(); CRLF to LF; physical lines retained",
+    "edition": "tan-bien-retypeset-277-cover-1956",
+    "sourceFamily": "ONE_VIETNAMESE_WORKING_EDITION_NOT_INDEPENDENT_TRADITIONS",
+    "imageVerification": "NOT_PERFORMED",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "scope": {
+    "pdfPagesInclusive": [
+      52,
+      224
+    ],
+    "chaptersInclusive": [
+      4,
+      15
+    ],
+    "identityMethod": "Exact NFC/casefold/whitespace-normalized full catalog names and registered spelling aliases only; no abbreviation, diacritic repair, surname or prose inference.",
+    "headingsOnly": true,
+    "bodyMentionsSearched": false,
+    "chapter3GeneralStarClausesIncluded": false,
+    "temporalChaptersIncluded": false,
+    "sourceConditionsExecutable": false
+  },
+  "statusCodes": {
+    "0": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+    "1": "GROUP_ONLY",
+    "2": "INDIVIDUAL_HEADING_LOCATED"
+  },
+  "palaceOrder": [
+    "menh",
+    "phu_mau",
+    "phuc_duc",
+    "dien_trach",
+    "quan_loc",
+    "no_boc",
+    "thien_di",
+    "tat_ach",
+    "tai_bach",
+    "tu_tuc",
+    "phu_the",
+    "huynh_de"
+  ],
+  "totals": {
+    "catalogIdentities": 79,
+    "potentialCells": 948,
+    "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION": 867,
+    "GROUP_ONLY": 27,
+    "INDIVIDUAL_HEADING_LOCATED": 54,
+    "numericHeadingsScanned": 574,
+    "individualHeadingLines": 54,
+    "groupHeadingLines": 19,
+    "unmappedOrNonSupportingHeadingLines": 488,
+    "higherPrecisionCellsRetained": 11,
+    "newCanonicalRecords": 0,
+    "newEditorialReviews": 0,
+    "newReleased": 0
+  },
+  "identityInputsSha256": "65cf7f2f5a29613221ae3213654e359dd3ddce1e04d1ff43afd15651587c692d",
+  "spellingAliases": [
+    {
+      "name": "Tả Phụ",
+      "starId": "ta_phu",
+      "recordId": "supporting-stars-v1.ta_phu",
+      "evidence": [
+        {
+          "source": "W2",
+          "startLine": 416,
+          "endLine": 417,
+          "lfSha256": "c9c52342f98223916efe1d754e20f440bbe0eede92aaf5b2020bc8ba43a35412"
+        }
+      ]
+    }
+  ],
+  "tupleFields": {
+    "catalogIdentities": [
+      "starId",
+      "nameVi"
+    ],
+    "locatedCells": [
+      "starId",
+      "palaceId",
+      "individualHeadingIds",
+      "groupHeadingIds"
+    ],
+    "pagePins": [
+      "pdfPage1Based",
+      "physicalLineCount",
+      "lfPageSha256"
+    ],
+    "otherHeadingOutline": [
+      "headingId",
+      "title",
+      "lfHeadingSha256",
+      "kind"
+    ]
+  },
+  "identityCautions": [
+    "Quan Phù/Quan Phủ remain distinct catalog IDs; a lexical heading does not independently resolve which natal ring a source intended.",
+    "Thiên Không/Địa Không are not aliases; short Không/Kiếp headings are not assigned automatically.",
+    "Hỷ/Hỉ, Riêu/Diêu, Qúy/Quý and other unregistered variants are not silently repaired.",
+    "The Mệnh/Thân source chapter stays joint; this census does not choose an exclusive Mệnh interpretation."
+  ],
+  "pagePins": [
+    [52,39,"f41e101cb7b9b8232fc3db8b574a1e368b29e23fb3167488e625c77e44fd4330"],
+    [53,42,"6b95b2ad6d6f2a578165c456baf40cc2857664cf3355d2e0b370404d6dbccbb7"],
+    [54,44,"84b1ca59449ac092d2441c2d7764cd9eb831e50256f43bff2a37a450f0f7daf2"],
+    [55,39,"766278c6151a5e4456b3d63ddb2ebfa226293be05374dacc8d232e5ea2d8f1d7"],
+    [56,41,"76d28f04721b83d12f162b341749d1957717f8160be24a04bb7ce326f2559683"],
+    [57,41,"810b1c9f3ccbf8aab550d97d248b1e77060d266ef8d6cbeccd6d6dddaa61ed94"],
+    [58,39,"f0a46f31932ceecb3e367b87f6e76aa906e55de7e434a60a2db88782fff1e89e"],
+    [59,33,"9510200b9f8cb417433d377350cd25c334c5d629bd535a2f26c897d561873b84"],
+    [60,42,"948701029765a20317a73028adb9e907e7ab0c10fd42199ac324e7755065262b"],
+    [61,40,"6b69512bdc67418bd5dffb564cfbf2de13dc9dc92288797b26a7f51188c6844b"],
+    [62,39,"9792f03775414407a2cee992fe8435ae8d597545b421df09387a29548c46518d"],
+    [63,41,"535fbd58a95d2e52b38137cbf33a192580ec4a97dd71493e0c73227f038a9052"],
+    [64,40,"dbb7ed133048b709e82e8bf81680249234ddeded0aeca1a861bea3846e91826b"],
+    [65,43,"426e21229399617f9c6bd01e4c6628b0e07100e389a0c9f16f4b776ea526bf66"],
+    [66,41,"0fcf97eb612f605f3a7c844f3e6d0b21f8b7f7b95809b7bb897bd8e20bc7a41f"],
+    [67,41,"97265b6a7356487d0f537539e0693b055717b87699bf9abab848a2e0d4e80bc6"],
+    [68,39,"64cbec50044f62c485bfb68bb3294d89f9c14ae120d48172fd7784174bd3db05"],
+    [69,41,"6ce6d4232ce6b09bea1d0a7af95d7f91a3d716ff5edb6ebc3e1ef407c3117942"],
+    [70,39,"7a9814001dc17db5d61fd8014f7284a14f74e92f0b13a271474bd7bf49a75448"],
+    [71,41,"1e668bcbefd2f5536a8fa72e3eed60ccdf7e0d9db75945f76f63ef0ee13f9511"],
+    [72,43,"21e7ce98fed940118db617ad6c04fa2c65015f4a1c2d02e24f3a3766ed82eaf6"],
+    [73,35,"8580740de27682bb1e7ff2169f56873f93eaf60765b619689d9b4ca7c0dfc783"],
+    [74,41,"b96933bc58f429d54139c8caa85f8906a7be6d9648e0e0c5db9338aa78221f9c"],
+    [75,40,"9c4da08a926c9e4a214cc2762a7ce23ee675bb579f358f2c762c15bef2919ab5"],
+    [76,38,"9a1dbfe96467e43ed0662749b7edb6d258ca442f7777832e21364ba11cd0b28d"],
+    [77,41,"fbc4508873e9bfddaae22e4028ab470a61311b85fd1e5e7b90707f6848683486"],
+    [78,38,"895dc08c670995eb284f2be8465c97da8de343df1736cbc30b0d3bb2e283a220"],
+    [79,43,"62299a9cd06b71b0e8f592a3650867236f0fd5dc83b9a27967ff8d36277d6893"],
+    [80,34,"248dada9255dbce2b5192ceaddb80936bb2f4266a303aa524e43cfc13c559445"],
+    [81,41,"e6db69d0e498daebaafa868e54f05dae70dc648d0e3627ec5115d9a8e99d57f0"],
+    [82,40,"c5f008a257679f89a2e1ac1459a93b986ce118976345927e7b98936a16b7d116"],
+    [83,40,"4a1083b5aca43426ea839f24491670d3b1694cc0f32ad18fee57a726d4e69034"],
+    [84,41,"5648caa19f16a4a61d9411c78bd4607a2d888bca3e4b8a1a49c8c70db2365a1f"],
+    [85,37,"b6511ed3c9ad9f99c39148c0452b1169407d049462f6b3d59c686bc2b93d870c"],
+    [86,44,"e16d380c5f5ac754f30c863e392773dfffb9a34235e934bdc4f367ecd4aa53d8"],
+    [87,42,"048a1d2a8efc42f98b1cc1206cfe4134e4296982e207dfce692ce084965dc6f8"],
+    [88,40,"270869b090d145a614274548e0d9f4ab3f420c8fb2c38e70b4046a6974cf16fb"],
+    [89,41,"b0635317ed57c4c5fb60abd187139741e32ffb8b985085d25b3316db0e034dbb"],
+    [90,38,"86243b0b38ba391d456cf8b9352831241bbbe433ba07d536e2392279dad370f4"],
+    [91,42,"f996060e0255c4de6fb1916b0625138da2682fd61db04ac10ef45fe50a292a70"],
+    [92,36,"db93a5246eac76ab07902cb6c967c8fb37995da4291545512571e9198db12a64"],
+    [93,40,"b999e321e8a1b6d77dcf3ec7bf759b23e86e4c24220a13403938beec39822a23"],
+    [94,40,"f5c2d59ba7244c0c832a1641a31a5110eea8a76269127db9128c2616db7c6b8a"],
+    [95,38,"4b7669198f4940d6950307a4d3f9e516fe77a72217b04f1382a177591fe05b4a"],
+    [96,43,"fc7cd2a2ceb004011b9bd8519c97671f25ea57409a350ad6141705aebe4e9258"],
+    [97,41,"9868400f42a423e6a34de69a1aefaf2bae6707901193ef25330b2f888363ea0c"],
+    [98,38,"62ef03e11abab930b75480d02ef333899370f75cbd90441d69c408fccc9664ee"],
+    [99,44,"8200d682d3095c8dae0240d87efad9e964555386f47c19dcbd715bc749784669"],
+    [100,38,"652084fe60d58e72ceda6fa423921cf73a4fee3f92de212b1f767f488d4a645d"],
+    [101,39,"7629b6ad26525e6921be70ce400051bd162ccd1ae0d4f502673f71ac5ff3a73f"],
+    [102,41,"a22e96372c7be32571b5b3eb3456f67c0cb2132bb80aca5cb8912b10708f1c4c"],
+    [103,39,"0c53d2788bd9394e1246434f9b03756a552dc671ae55deceab79faecd86b33e9"],
+    [104,32,"c060971a581f78b6c991a32094b8d88261f6bab7d8448d79a624148a50925cf9"],
+    [105,40,"4cfbb9f7f0bfa768d00df1567873fc0a823a281e4e2006fa3153bc887daf1868"],
+    [106,38,"b8ea9a0a1936110edd415ff64c30e80282a369eee63ff9e4d68508d259109a47"],
+    [107,39,"7eea5fdd0b1124e937391a89dd38022f333ecdc26908c37a253b20c631db9d5a"],
+    [108,39,"fabfec30325126b62a4d33c2138f115fd698d4e33dd7b6b68ca639a9d7b0bf61"],
+    [109,39,"f2a488eacbe227f2c63650d4287ce4702dc1bcd1e14015a7639d5b6e7af31a5e"],
+    [110,38,"761b2d7f14897d9184a27169a614fc94f99311cac856ec5b3882dfa429f95a89"],
+    [111,40,"418609540a9a3963ce9a736f9c476f6e270c1da8a033c0a95cfb44f4bf84784c"],
+    [112,40,"6e26f828ae50177dfed2bc28e363e0aeec427a68bb3c8f011fdf518f8c5f9fb6"],
+    [113,39,"daa1f76eb525e2683a3eec92ae118d861ee460c6abda1f1e8fea65b63edb34c9"],
+    [114,40,"6515d6b4b53a6d3900903876020657e1400af28d2d2443f7d509349a512510d2"],
+    [115,38,"55fd9b09510a21852330b6c26d30ce9783e58abc5f6344273a9cef190b8dabc0"],
+    [116,39,"f9da342b75ad4118f29de960889a7f11f1f1edeacfdcd085db7cbff50316685e"],
+    [117,38,"35692fef20fe2bc973526a4d08c427045f23865548a489999574ea58ba799ce8"],
+    [118,41,"b7df28195691281d5aa6e31adc508a22be93898b4359c1623c296a2157c51508"],
+    [119,40,"88f345bed4e9e9a1c6128f05e942e43b91de9b711e791b756dcadc05b6193dc6"],
+    [120,39,"fd3e806e85bb041b7a66e720e2bad5aad39e50780661b3714e3014d93a5fc49a"],
+    [121,39,"12a61528d789006cdec9f8e09e9ca2acd23fce3c6cb22c6c3dc2ba3867e8add1"],
+    [122,40,"6f36092c0c2962c66c0c854a672601fb05795af882e1c7aa1d11e1b9e1dea12a"],
+    [123,19,"603ea0a869e36cc41fb5f7e779fdf97e7ba4806815c57faae4be7479b31aea76"],
+    [124,37,"5b2136bbbd53b1950927be3385d661d513b9ca518625d80173a38a91f10a4446"],
+    [125,37,"41b9279bba2475e6b631e42474554abe1eb0d4bc63309bc1d70b1b5a57666d76"],
+    [126,39,"aa365a10cf82d87be5ece197590ec222e17a113fc0b3d5d5342b8211ff7a22ee"],
+    [127,38,"7c47677fd74e365ebdc690ceaa2ebd9a31a689d27a06c5a59f31825579526cd3"],
+    [128,38,"d3dc451cf20e79962af98d41b0a1ac0794346b865eacd874a7206017d7e5510f"],
+    [129,40,"d9f71036dfddae1fd5a2610e23377dcc66d5201613210145fef556da63e77c1e"],
+    [130,37,"c94ad86401473937d5096888f6a64b9383e20b2f49ccb2e4f16abe54b27ca0d9"],
+    [131,33,"66b2b92c7e43d75d36eb6124afcbe5434e27fd7f1191c4631da73c07025619a7"],
+    [132,40,"8bcbe8bc7b979c67e27cedae30b6ea6fa74c8e8667b5aae286e299d2cfd0d07d"],
+    [133,41,"fd52f61319f2a545189b56054a70f025bdc4939ea97e0b745cdd954e9d263181"],
+    [134,39,"e67f0a0c242a96eaee317d61cd190af9302ad46bc798ad179a11600bb8bb7eae"],
+    [135,42,"059e288435b8f3af1e6e0e2c34cff141c44369ece4322262b7381beefc49561d"],
+    [136,41,"0e826f99f6e852777ab32f035c8f3ee26f3d12a880363ebd4c8f010909121a6d"],
+    [137,41,"67e838a7723bb15c702121d17357a5f92fd1ee2d38f1717f928cf1946e29de61"],
+    [138,40,"7dfd65b0b9ab32ff73db9be3a34377ac43dc11065a4de2286c9367e4aab3113a"],
+    [139,35,"01af87521aeff973118f85dbdb3bfe91c4d6f5b3d33c0860f81f75ea2289e6aa"],
+    [140,39,"a359a6ad14daa8ff36b8cfe63cf63aef365c1a39d29ca6b597459bbc1add137e"],
+    [141,39,"892e4eeabaaeedff81d1df5de4c6a5faa7c976ac2d5e7b8faf6210ab3a3b9ad0"],
+    [142,39,"8bd93d1bd86187136b4b4cd5a1237dc5db5948c952cf86b72038fe95f88447c4"],
+    [143,42,"cdbfb49c66cd282f68dc69cdad32806d193a2c87d70cfc9ea3b4f10dd99da36c"],
+    [144,36,"dd7d3d143aa3c4e1bc7155622cebd06e281927ff2aa66c43281062be1186d657"],
+    [145,36,"565ef1a9403ea6390e92e9232a6a34891669c8be640a579925f52fa1c6404481"],
+    [146,40,"695dbe21ab607260439812b2a14910c15b37d89e7a6447af68fca81497358916"],
+    [147,40,"5a44d45cc2cac63296a2eaa7e02e2294182c8ca774e06bf6b7d727d36f6870c0"],
+    [148,16,"02adeac66709decca86734e1d61d106eca63bb9ec84ca21254f30ee3a7da248d"],
+    [149,38,"9c6f72ff6769fdf4b3f40b41d576ef3a43f646071dedfa15a11632d142ee0c18"],
+    [150,39,"19c88eaa17502e726d3e57689eb08e51d61397932d0da4f99dc8a0a5f9e0c378"],
+    [151,38,"48b21ead29817e6673a1ff7d8f242f9132f9ad9e6a81c546081f8747ad772c45"],
+    [152,39,"8ee3e5828acb1dee2f7cf6ffb3c34d8a8360ed443607bde42864537c35cedd89"],
+    [153,38,"206cb840d6f802a3863bc58ca44eb4efb8fecabf75765fa004e66d327690d1f1"],
+    [154,36,"5c029e5226b308e1cbceec16d7cfd46ae071aaa7c4b56a8b6e4d37cb96b38f7d"],
+    [155,36,"992693f93b5a6abb898d0856ee0c5775230685974fa9c0c2b6b56bda497c26c0"],
+    [156,34,"74dda0049b69c253290cff91d641c425cb0247d116d7524351827299d17ffc2a"],
+    [157,26,"a98b942bb3355d54b82d1d5ef78626b47efe268d152bf92c50c068769bf5729a"],
+    [158,39,"17023e51ece51bd0408a0fb4032b914e12d44bde33c3121e8a36d8a747d03ce3"],
+    [159,40,"fd0fe815d0c7aed6c14ad345163dd5c09c2cda4db2cd69ed5a5db2507d3f555f"],
+    [160,40,"e2a862d67a14984984cfeb87423336e8144c6989c0ebed8003e190183c373b74"],
+    [161,40,"bb2f9a130ce3d8f699ba3d672339a2fc6d15b8757390f959e2aed72d0b052e61"],
+    [162,39,"55d7f629ae933f9eb15c5a75a74e8072507485ebd349b264d56523a5b20dda6c"],
+    [163,41,"d92e6166f64975b76e6945c0a1b0e0ab13c468da899d8f07446e772d6994c71f"],
+    [164,39,"c11979bbaf99ea89e9e89bb5e8d332c8dd00f86d579d2a4a6254d98b57f9b615"],
+    [165,37,"ab15d76b5215243ab1cc787d18e4d4fa4ba2237b85ddd7f0a1d6c64ca1718544"],
+    [166,36,"2b7c5160f80b2cabf6b46b9dd5a836c8fb00205b310ba9c8e27fef225ba1557d"],
+    [167,10,"26f9a801b2c168b9e0456558869da76015439da30cf917f708de44b1c645cdcc"],
+    [168,37,"6336ac3862a66943dda1611de0c4f2a9db183df485c70758e524697ac347c24c"],
+    [169,26,"9b735f8beb5d10c0ac181aec9c7c9102a53281df08626c5586875fc15aa14a3d"],
+    [170,45,"4e0712dcd35b6f633ee9b1ff9c09ead2b3056a024d47b254c7e960e94ef5c88a"],
+    [171,40,"15ab9801364e163aab6eebaae21837d7d1aa82210842453ae6f8202788eda4a2"],
+    [172,37,"945db98c6b708ed2e6e518aa850597b9c0131c65d993dd49efa274d93566e52a"],
+    [173,22,"8521b570cd7f2a24d47573c3d126cb6f6c8c0fd98f8489bac7dc600753a5ae91"],
+    [174,40,"78583b5b4758fad60b579a24f8e82fcc0515a17f50c44a371b5debbc21c30e3b"],
+    [175,39,"d62aa1199c3ecb7de1ad5a53eafa2a9b12939a5f6de47a77deddea899c4a632e"],
+    [176,39,"cd92c4a47e1e66c5fbe910bff1837a58aff1a4909be34ffbff54d92d86ab6d0a"],
+    [177,39,"3bf66789058f74446f51fb38f4c05801f075a5cefa37fb295c696f5df1d3d5ba"],
+    [178,38,"ae0f3fddb787341cbe0f4b0123f6b6c5faabe42d811a4c1fad0fcddf59cab1fb"],
+    [179,34,"52017068c2aa06deeb4b7122206a6d6d5f5cf86687f0bdbbba899dc400fd433e"],
+    [180,6,"c7f16de286d2683c7286d14a7bc585d2f15659ba06ab8f8fa05dfc089f1b26a7"],
+    [181,40,"fa82af1a365ce631dd7b76624149b445adba434ac53a1d242a5c4690fa7f5176"],
+    [182,34,"6c667f54d1a05b963ee236eadfcdf6a66056a5cf24edb7eac0461dd2262d35f5"],
+    [183,34,"cc10b0d45e44f90779c0b08b45e3f5f3ff353cc50725e40937f467a7b41fa15b"],
+    [184,35,"5422e31474f1e659c9488a5dfede1f6d890b2e4b97dac72742ee83904bedf250"],
+    [185,35,"e9551f0a6ee335a9b734ec203c57d9c54f7ec3c9b766a56b68a04d7cf4c3dc89"],
+    [186,35,"57a7584edcee0e10fe36bff84e720a27c8dd6d9fca438d1ee757fd816ea34a95"],
+    [187,34,"68dac331ae63923b96fdeb650a7e3c189da9236ee4e0f966638d809310057674"],
+    [188,34,"38dde0d0b91df064fb2263e78e4fc95c23133ea02da7cb5e92ba4cc741c2928e"],
+    [189,14,"69a00d97ab4d85dea1210c72deb572b78033e7173bcb3abee8e27435e2700d16"],
+    [190,39,"04978962652e2e2b56d139b5c79a653bb783524cad6528ea5a56058f4b1e881b"],
+    [191,38,"91936be66b0ad1551f12abbc9c451a43a8d056c61818506210db94084879ff21"],
+    [192,38,"612aab7a9360bfe366bcd04d4b653eb8961e5647ea62ac71e3587510000c8b73"],
+    [193,38,"92c40bbe99ed7fa182cf6eecd594c44667dc14705540c99752e6cf096ce4435f"],
+    [194,35,"7bab47b7b890250d92b7d784a567f26ea037d341f93a4df8b45337ec72e0d73c"],
+    [195,34,"c393a10e3c66c207a42ee0948a686b20a5c9df640290eb48b2fd32fefae71e9f"],
+    [196,35,"f98334948423aaf803c31e42f7615007630971c5d7c15c0ebe5e7b6115c5b860"],
+    [197,26,"1d91c2d8c76d5681af873e9d91afe1334454f683de24951ddff95f5f508ca3f3"],
+    [198,41,"4003b5de42d4ad535c1dc1f3f1bf99eb6b780f5b9d44eb298643e90f5df0906e"],
+    [199,37,"a40da54fa9cf0446e43996141fd467f2da95ea71b51d84b81f6d9f23f142d696"],
+    [200,37,"ce4234f862b73334afc680c984d0f1a7ef82848bad9a406160edb6b06ab36157"],
+    [201,38,"887eda6110b72dc88be324cb2a26b6a7312c6ac2b27904d3b89b7f1b051c1272"],
+    [202,39,"868f3ff6fa987ab014b8e4951b93a7569586cdd77b486c7821b69a588f21a39a"],
+    [203,37,"a11cacb4f613b29dc0fc321a8cbf6fede276c3fb39ac5c50df3b8c6f5b1f97cd"],
+    [204,34,"49ca5654453f4a430ce15083ce543be5a9fa724b9095a0042670eb7aa6ada27a"],
+    [205,33,"dc915e4b035f2e748a7a8bd0beb241501847bf783dae3fe154718216ed6b61df"],
+    [206,34,"1a9d03ff7d7dae1a61f8540b2d8708385ad9bef54e58762f81558c8ce6faee5c"],
+    [207,8,"fb43965f376cabe76fd0605bfedda064a92e86f69f15ef515af5b27dbb32c084"],
+    [208,41,"13d9dbe9c4c03bd7a20a9b47f185c4e63ec4f2a09cf825c3e0e883e302cc5adf"],
+    [209,40,"dce2e34cbf30cd0e063ca5d81f088b7d43fe86252d24bc5c4928cc6ef8b34a44"],
+    [210,40,"0088aa9b860bbf250bba8e2d9102478175ef0462c13f0155ba18c19162c8292b"],
+    [211,40,"192d692c164ab3564c5118fa7289c64b0271d4f97b6e04cd493e6b0b01000574"],
+    [212,40,"bd2b9809fe5220ccbe7a10716bfadb1c47fb296ebb7aaa554b64b2fbea3223ac"],
+    [213,40,"ac2e3d91ce8cc584581a81afc8c769b742352d9e4ecab781ca2ca3dd29613cd1"],
+    [214,36,"cad6c9fcb053b3c8053f61862ebe360fdfd1a6e87dbca7024467daa395bd862c"],
+    [215,36,"a79ec49a994fcf892590686517d7b8e02637e9a194bf4aedf6b623a338d3ebd9"],
+    [216,31,"b6b33d033f7635ff861605a79173731ce15d3eb5b86377467c13fe58eea40dd2"],
+    [217,41,"4ebe175f0beea8dd59cb850c02e4b0eac44612fd36e6f2d2531c0ba78e3072fe"],
+    [218,37,"ed9cf899bd3dc8bc8f142c38d9ca2c8ebe98e211c4d57fd2385400bd5ec4dc80"],
+    [219,36,"a31860d0fd58ccb408e8d74818a1858a4c3d818abfdde6978d48d98a44438055"],
+    [220,39,"0b5eb8c868316eed17b3047646b337ada9d665c2cb1df479fd8c1356d60776d0"],
+    [221,38,"badfa67697205052b86ae4e4f05d6e47594f007994b74514ae31c53414df8528"],
+    [222,35,"85e40c180a605640cf43c20e2b6482bdf66f83cb828c52a0510c18c89226389d"],
+    [223,34,"1a43b278ca138f65458bf4e926337463ec7e09eb499296a1e7f6662e0834f9d4"],
+    [224,20,"66d852de2410ee642e7be24f2054f5d738e1766e08bdd460e6cca532bbf05509"]
+  ],
+  "chapterContexts": [
+    {
+      "palaceId": "menh",
+      "sourceChapter": 4,
+      "sourceHeading": "4. NHẬN ĐỊNH KHÁI QUÁT VỀ CUNG MỆNH V À CUNG THÂN",
+      "scope": "JOINT_MENH_THAN_CHAPTER_NOT_EXCLUSIVE_MENH",
+      "spans": [
+        {
+          "pdfPage1Based": 52,
+          "startLine": 3,
+          "endLine": 39,
+          "lfSpanSha256": "6543d2f499df403e813debe658ede2e9241b33c396c2e7c8b38f8eef64abbb39"
+        },
+        {
+          "pdfPage1Based": 53,
+          "startLine": 1,
+          "endLine": 42,
+          "lfSpanSha256": "6b95b2ad6d6f2a578165c456baf40cc2857664cf3355d2e0b370404d6dbccbb7"
+        },
+        {
+          "pdfPage1Based": 54,
+          "startLine": 1,
+          "endLine": 44,
+          "lfSpanSha256": "84b1ca59449ac092d2441c2d7764cd9eb831e50256f43bff2a37a450f0f7daf2"
+        },
+        {
+          "pdfPage1Based": 55,
+          "startLine": 1,
+          "endLine": 21,
+          "lfSpanSha256": "1263c05d989709bfcdadcf42b4cc72b563c9fb52b75f52fbcc8265eb265ef461"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "phu_mau",
+      "sourceChapter": 5,
+      "sourceHeading": "5. CUNG PHỤ MẪU",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 124,
+          "startLine": 3,
+          "endLine": 37,
+          "lfSpanSha256": "dbc5246b9f90cee4d67f4fd35555ad3ff62796e21258a2ee894e6bb8cbb00993"
+        },
+        {
+          "pdfPage1Based": 125,
+          "startLine": 1,
+          "endLine": 10,
+          "lfSpanSha256": "61dd6b237554247eeb2bcceea4bfb1912bf9329758525e7a4a426962196da972"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "phuc_duc",
+      "sourceChapter": 6,
+      "sourceHeading": "6. CUNG PHÚC ĐỨC",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 132,
+          "startLine": 3,
+          "endLine": 9,
+          "lfSpanSha256": "d61a38ad0a0e63968241b356ef82a25c9e213c0fb1905d26a29db27c1dfe1395"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "dien_trach",
+      "sourceChapter": 7,
+      "sourceHeading": "7. ĐIỀN TRẠCH",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 149,
+          "startLine": 3,
+          "endLine": 4,
+          "lfSpanSha256": "147a270e70d656d468ef7d2ba863547243974b98c63176b7a0ad9e8a55a6315d"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "quan_loc",
+      "sourceChapter": 8,
+      "sourceHeading": "8. QUAN LỘC",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 158,
+          "startLine": 3,
+          "endLine": 5,
+          "lfSpanSha256": "48435ba62d7ec90bdc0029f6a28056ecbfac4ec159396ee1c222a0a639536efd"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "no_boc",
+      "sourceChapter": 9,
+      "sourceHeading": "9. NÔ BỘC",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 168,
+          "startLine": 3,
+          "endLine": 37,
+          "lfSpanSha256": "292a2c3d833523542e8fec2b4026d7f98ebd017ecc8f18ce3711cae88600fc1d"
+        },
+        {
+          "pdfPage1Based": 169,
+          "startLine": 1,
+          "endLine": 26,
+          "lfSpanSha256": "9b735f8beb5d10c0ac181aec9c7c9102a53281df08626c5586875fc15aa14a3d"
+        },
+        {
+          "pdfPage1Based": 170,
+          "startLine": 1,
+          "endLine": 45,
+          "lfSpanSha256": "4e0712dcd35b6f633ee9b1ff9c09ead2b3056a024d47b254c7e960e94ef5c88a"
+        },
+        {
+          "pdfPage1Based": 171,
+          "startLine": 1,
+          "endLine": 40,
+          "lfSpanSha256": "15ab9801364e163aab6eebaae21837d7d1aa82210842453ae6f8202788eda4a2"
+        },
+        {
+          "pdfPage1Based": 172,
+          "startLine": 1,
+          "endLine": 9,
+          "lfSpanSha256": "52c95a91beb052490a8b43e400812de001c168b0dd2b72f1063b1b3c7be07093"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "thien_di",
+      "sourceChapter": 10,
+      "sourceHeading": "10. THIÊN DI",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 174,
+          "startLine": 3,
+          "endLine": 7,
+          "lfSpanSha256": "df601413315418af3867d83385526c36dfdc0059b2412cfc13f693adb712f275"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "tat_ach",
+      "sourceChapter": 11,
+      "sourceHeading": "11. TẬT ÁCH",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 181,
+          "startLine": 3,
+          "endLine": 23,
+          "lfSpanSha256": "def1498471e945e1b31b346da4aa999f88ddc37ccbf802d3492b594a768623a9"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "tai_bach",
+      "sourceChapter": 12,
+      "sourceHeading": "12. TÀI BẠCH",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 190,
+          "startLine": 3,
+          "endLine": 11,
+          "lfSpanSha256": "6ca57f9a481baa984a8483cf3ba94d8bb67b16907e14459d790d0693d8111052"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "tu_tuc",
+      "sourceChapter": 13,
+      "sourceHeading": "13. TỬ TỨC",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 198,
+          "startLine": 3,
+          "endLine": 41,
+          "lfSpanSha256": "7ae7d481dab1427d69a01fd58a7379ad0f6b9db52dddc0d42db797f84b45a342"
+        },
+        {
+          "pdfPage1Based": 199,
+          "startLine": 1,
+          "endLine": 10,
+          "lfSpanSha256": "7e4a4b17ad4fec85d8120f7f2acee6c660fe87b3fc9b78e9c73f2ceefc68862f"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "phu_the",
+      "sourceChapter": 14,
+      "sourceHeading": "14. THÊ THIẾP (PHU QUÂN)",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 208,
+          "startLine": 3,
+          "endLine": 18,
+          "lfSpanSha256": "0c7bfe53a0f3539fae70d17e0effd2edb64b0c94ebb14daa76f9ce708ad96e8e"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    },
+    {
+      "palaceId": "huynh_de",
+      "sourceChapter": 15,
+      "sourceHeading": "15. HUYNH ĐỆ",
+      "scope": "FUNCTIONAL_PALACE_CHAPTER",
+      "spans": [
+        {
+          "pdfPage1Based": 217,
+          "startLine": 3,
+          "endLine": 41,
+          "lfSpanSha256": "8792d84833de3ffc9578b9592594311e2d1f9a6d32708f615a2023ce0a4eb22b"
+        },
+        {
+          "pdfPage1Based": 218,
+          "startLine": 1,
+          "endLine": 4,
+          "lfSpanSha256": "ef648471f7589d54702b686745f74be01e25eba9604cc95bb683eacbb7895223"
+        }
+      ],
+      "meaning": "PRE_FIRST_FULL_NAME_HEADING_CONTEXT_REVIEW_REQUIRED_NOT_AN_EXECUTABLE_GLOBAL_CONDITION"
+    }
+  ],
+  "catalogIdentities": [
+    ["kinh_duong","Kình Dương"],
+    ["da_la","Đà La"],
+    ["hoa_tinh","Hỏa Tinh"],
+    ["linh_tinh","Linh Tinh"],
+    ["dia_khong","Địa Không"],
+    ["dia_kiep","Địa Kiếp"],
+    ["thien_khong","Thiên Không"],
+    ["dai_hao","Đại Hao"],
+    ["tieu_hao","Tiểu Hao"],
+    ["thai_tue","Thái Tuế"],
+    ["thieu_duong","Thiếu Dương"],
+    ["tang_mon","Tang Môn"],
+    ["thieu_am","Thiếu Âm"],
+    ["quan_phu_f9","Quan Phù"],
+    ["tu_phu","Tử Phù"],
+    ["tue_pha","Tuế Phá"],
+    ["long_duc","Long Đức"],
+    ["bach_ho","Bạch Hổ"],
+    ["phuc_duc","Phúc Đức"],
+    ["dieu_khach","Điếu Khách"],
+    ["truc_phu","Trực Phù"],
+    ["loc_ton","Lộc Tồn"],
+    ["bac_si","Bác Sĩ"],
+    ["luc_si","Lực Sĩ"],
+    ["thanh_long","Thanh Long"],
+    ["tuong_quan","Tướng Quân"],
+    ["tau_thu","Tấu Thư"],
+    ["phi_liem","Phi Liêm"],
+    ["hi_than","Hỉ Thần"],
+    ["benh_phu","Bệnh Phù"],
+    ["phuc_binh","Phục Binh"],
+    ["quan_phu_1ee7","Quan Phủ"],
+    ["thien_khoi","Thiên Khôi"],
+    ["thien_viet","Thiên Việt"],
+    ["van_xuong","Văn Xương"],
+    ["van_khuc","Văn Khúc"],
+    ["ta_phu","Tả Phù"],
+    ["huu_bat","Hữu Bật"],
+    ["dao_hoa","Đào Hoa"],
+    ["hong_loan","Hồng Loan"],
+    ["thien_hy","Thiên Hỷ"],
+    ["thien_dieu","Thiên Diêu"],
+    ["thien_y","Thiên Y"],
+    ["thien_hinh","Thiên Hình"],
+    ["thien_khoc","Thiên Khốc"],
+    ["thien_hu","Thiên Hư"],
+    ["thien_ma","Thiên Mã"],
+    ["hoa_cai","Hoa Cái"],
+    ["co_than","Cô Thần"],
+    ["qua_tu","Quả Tú"],
+    ["long_tri","Long Trì"],
+    ["phuong_cac","Phượng Các"],
+    ["giai_than","Giải Thần"],
+    ["tam_thai","Tam Thai"],
+    ["bat_toa","Bát Tọa"],
+    ["an_quang","Ân Quang"],
+    ["thien_quy","Thiên Quý"],
+    ["thien_tai","Thiên Tài"],
+    ["thien_tho","Thiên Thọ"],
+    ["thien_quan","Thiên Quan"],
+    ["thien_phuc","Thiên Phúc"],
+    ["thien_la","Thiên La"],
+    ["dia_vong","Địa Võng"],
+    ["luu_ha","Lưu Hà"],
+    ["kiep_sat","Kiếp Sát"],
+    ["pha_toai","Phá Toái"],
+    ["thien_su","Thiên Sứ"],
+    ["thien_thuong","Thiên Thương"],
+    ["dau_quan","Đẩu Quân"],
+    ["dia_giai","Địa Giải"],
+    ["thien_giai","Thiên Giải"],
+    ["thai_phu","Thai Phụ"],
+    ["phong_cao","Phong Cáo"],
+    ["quoc_an","Quốc Ấn"],
+    ["duong_phu","Đường Phù"],
+    ["nguyet_duc","Nguyệt Đức"],
+    ["thien_duc","Thiên Đức"],
+    ["van_tinh","Văn Tinh"],
+    ["thien_tru","Thiên Trù"]
+  ],
+  "locatedCells": [
+    ["kinh_duong","menh",["T1:110:20:4.2.19"],[]],
+    ["kinh_duong","dien_trach",["T1:153:24:7.14"],[]],
+    ["kinh_duong","tat_ach",["T1:185:16:11.2.13"],[]],
+    ["da_la","menh",["T1:113:3:4.2.20"],[]],
+    ["da_la","dien_trach",["T1:153:30:7.16"],[]],
+    ["da_la","tat_ach",["T1:185:27:11.2.14"],[]],
+    ["thien_khong","tai_bach",[],["T1:197:16:12.55"]],
+    ["thai_tue","phu_mau",["T1:131:15:5.2.27"],[]],
+    ["thai_tue","phuc_duc",["T1:139:25:6.1.30"],[]],
+    ["thai_tue","tat_ach",["T1:186:32:11.2.20"],[]],
+    ["thai_tue","phu_the",["T1:214:28:14.25"],[]],
+    ["thieu_duong","tat_ach",[],["T1:182:3:11.1.7"]],
+    ["tang_mon","tat_ach",["T1:187:4:11.2.22"],[]],
+    ["thieu_am","tat_ach",[],["T1:182:3:11.1.7"]],
+    ["quan_phu_f9","tat_ach",[],["T1:188:5:11.2.30"]],
+    ["bach_ho","tat_ach",["T1:187:10:11.2.23"],[]],
+    ["phuc_duc","tat_ach",[],["T1:182:3:11.1.7"]],
+    ["dieu_khach","tat_ach",["T1:188:3:11.2.29"],[]],
+    ["dieu_khach","tai_bach",["T1:195:30:12.33"],[]],
+    ["loc_ton","menh",["T1:106:23:4.2.17"],[]],
+    ["loc_ton","phu_mau",["T1:130:29:5.2.21"],[]],
+    ["loc_ton","phuc_duc",["T1:138:39:6.1.21"],[]],
+    ["loc_ton","dien_trach",["T1:154:20:7.22"],["T1:156:18:7.49"]],
+    ["loc_ton","quan_loc",["T1:164:33:8.18"],[]],
+    ["loc_ton","no_boc",["T1:172:15:9.2.3"],[]],
+    ["loc_ton","thien_di",[],["T1:178:33:10.20"]],
+    ["loc_ton","tat_ach",[],["T1:181:32:11.1.4","T1:186:15:11.2.17"]],
+    ["loc_ton","tai_bach",[],["T1:194:34:12.21"]],
+    ["loc_ton","tu_tuc",["T1:203:28:13.3.20"],[]],
+    ["loc_ton","phu_the",["T1:214:24:14.23"],[]],
+    ["loc_ton","huynh_de",["T1:222:17:15.2.19"],[]],
+    ["bac_si","tat_ach",[],["T1:181:32:11.1.4"]],
+    ["thanh_long","dien_trach",[],["T1:155:27:7.37","T1:156:33:7.56"]],
+    ["thanh_long","tat_ach",[],["T1:182:3:11.1.7"]],
+    ["thanh_long","phu_the",[],["T1:216:15:14.48"]],
+    ["tuong_quan","no_boc",["T1:172:28:9.2.8"],[]],
+    ["tuong_quan","phu_the",["T1:214:32:14.27"],[]],
+    ["benh_phu","tat_ach",["T1:188:15:11.2.34"],[]],
+    ["phuc_binh","no_boc",["T1:172:30:9.2.9"],[]],
+    ["phuc_binh","tai_bach",["T1:195:23:12.30"],[]],
+    ["phuc_binh","phu_the",["T1:214:30:14.26"],[]],
+    ["thien_khoi","tat_ach",["T1:189:9:11.2.42"],[]],
+    ["ta_phu","no_boc",[],["T1:172:10:9.2.2"]],
+    ["huu_bat","no_boc",[],["T1:172:10:9.2.2"]],
+    ["dao_hoa","no_boc",["T1:172:35:9.2.10"],[]],
+    ["dao_hoa","tu_tuc",["T1:205:15:13.3.43"],[]],
+    ["dao_hoa","phu_the",[],["T1:216:18:14.49"]],
+    ["hong_loan","tu_tuc",["T1:205:17:13.3.44"],[]],
+    ["thien_hinh","thien_di",["T1:179:8:10.25"],[]],
+    ["thien_hinh","tat_ach",["T1:187:19:11.2.26"],[]],
+    ["thien_hinh","tu_tuc",["T1:205:12:13.3.42"],[]],
+    ["thien_khoc","tat_ach",["T1:187:15:11.2.24"],[]],
+    ["thien_hu","tat_ach",["T1:187:17:11.2.25"],[]],
+    ["thien_ma","phu_mau",["T1:131:7:5.2.26"],[]],
+    ["thien_ma","phuc_duc",["T1:139:22:6.1.29"],[]],
+    ["thien_ma","dien_trach",["T1:154:30:7.26"],[]],
+    ["thien_ma","quan_loc",["T1:165:11:8.22"],[]],
+    ["thien_ma","thien_di",["T1:179:6:10.24"],[]],
+    ["thien_ma","tat_ach",["T1:186:26:11.2.19"],[]],
+    ["thien_ma","tai_bach",["T1:195:7:12.24"],[]],
+    ["thien_ma","phu_the",["T1:214:26:14.24"],[]],
+    ["thien_ma","huynh_de",["T1:222:28:15.2.23"],[]],
+    ["hoa_cai","tat_ach",["T1:188:29:11.2.37"],[]],
+    ["long_tri","dien_trach",[],["T1:155:25:7.36","T1:155:27:7.37","T1:156:33:7.56"]],
+    ["long_tri","tat_ach",["T1:187:26:11.2.27"],[]],
+    ["giai_than","tat_ach",[],["T1:181:30:11.1.3"]],
+    ["thien_quan","phuc_duc",[],["T1:142:16:6.1.55"]],
+    ["thien_phuc","phuc_duc",[],["T1:142:16:6.1.55"]],
+    ["luu_ha","thien_di",[],["T1:180:3:10.35"]],
+    ["luu_ha","tat_ach",["T1:188:24:11.3.36"],[]],
+    ["luu_ha","tai_bach",[],["T1:197:14:12.54"]],
+    ["kiep_sat","thien_di",[],["T1:180:3:10.35"]],
+    ["kiep_sat","tai_bach",[],["T1:197:14:12.54"]],
+    ["pha_toai","quan_loc",[],["T1:166:30:8.44"]],
+    ["dau_quan","dien_trach",["T1:155:6:7.31"],[]],
+    ["dau_quan","tai_bach",["T1:195:21:12.29"],[]],
+    ["dau_quan","tu_tuc",["T1:204:8:13.3.26"],[]],
+    ["dau_quan","phu_the",["T1:215:13:14.32"],[]],
+    ["dia_giai","tat_ach",[],["T1:181:30:11.1.3"]],
+    ["thien_giai","tat_ach",[],["T1:181:30:11.1.3"]],
+    ["thien_duc","tat_ach",[],["T1:182:3:11.1.7"]]
+  ],
+  "headings": [
+    {
+      "id": "T1:106:23:4.2.17",
+      "palaceId": "menh",
+      "section": "4.2.17",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 106,
+      "line": 23,
+      "rawHeading": "4.2.17. Lộc Tồn ",
+      "lfHeadingSha256": "bedc6284014ba6d496671fe672bce92afeba159165642472d691219ae2c11f2f",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "JOINT_MENH_THAN_CHAPTER_NOT_EXCLUSIVE_MENH",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 106,
+          "startLine": 23,
+          "endLine": 38,
+          "lfSpanSha256": "03113433741e18c866634dcfa53d34abf8f2adbfd283375ee116faf008237e03"
+        },
+        {
+          "pdfPage1Based": 107,
+          "startLine": 1,
+          "endLine": 39,
+          "lfSpanSha256": "7eea5fdd0b1124e937391a89dd38022f333ecdc26908c37a253b20c631db9d5a"
+        },
+        {
+          "pdfPage1Based": 108,
+          "startLine": 1,
+          "endLine": 20,
+          "lfSpanSha256": "9a1f1504b635ace09ee9b669bc57718501197ae73997c13575fae450270a480e"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:55:21:4.2"
+      ]
+    },
+    {
+      "id": "T1:110:20:4.2.19",
+      "palaceId": "menh",
+      "section": "4.2.19",
+      "title": "Kình Dương",
+      "pdfPage1Based": 110,
+      "line": 20,
+      "rawHeading": "4.2.19. Kình Dương ",
+      "lfHeadingSha256": "777518c85f69fb39352abaf6dd248761169830507c0c8b6581466a53fb497575",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "kinh_duong"
+      ],
+      "chapterScope": "JOINT_MENH_THAN_CHAPTER_NOT_EXCLUSIVE_MENH",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 110,
+          "startLine": 20,
+          "endLine": 38,
+          "lfSpanSha256": "a4dd00d91cfaa7588d6fd374627e4b36817e4e1c74a707e8bf2afa165b505480"
+        },
+        {
+          "pdfPage1Based": 111,
+          "startLine": 1,
+          "endLine": 40,
+          "lfSpanSha256": "418609540a9a3963ce9a736f9c476f6e270c1da8a033c0a95cfb44f4bf84784c"
+        },
+        {
+          "pdfPage1Based": 112,
+          "startLine": 1,
+          "endLine": 40,
+          "lfSpanSha256": "6e26f828ae50177dfed2bc28e363e0aeec427a68bb3c8f011fdf518f8c5f9fb6"
+        },
+        {
+          "pdfPage1Based": 113,
+          "startLine": 1,
+          "endLine": 2,
+          "lfSpanSha256": "8689482c2d6b9b0ec73cedc2a6eafdae5ba3fa2bbc25667191cb8b52735d2e09"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:55:21:4.2"
+      ]
+    },
+    {
+      "id": "T1:113:3:4.2.20",
+      "palaceId": "menh",
+      "section": "4.2.20",
+      "title": "Đà La",
+      "pdfPage1Based": 113,
+      "line": 3,
+      "rawHeading": "4.2.20. Đà La ",
+      "lfHeadingSha256": "4f483634ba129e70b5eb23c03119c45a58aa9c330b9f4c7b727b408d177d0e51",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "da_la"
+      ],
+      "chapterScope": "JOINT_MENH_THAN_CHAPTER_NOT_EXCLUSIVE_MENH",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 113,
+          "startLine": 3,
+          "endLine": 14,
+          "lfSpanSha256": "041edfaf62aae059c24a5c4973a9a0d142e4ee981b29ae502ac87a9a1dc143ce"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:55:21:4.2"
+      ]
+    },
+    {
+      "id": "T1:130:29:5.2.21",
+      "palaceId": "phu_mau",
+      "section": "5.2.21",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 130,
+      "line": 29,
+      "rawHeading": "5.2.21. Lộc Tồn ",
+      "lfHeadingSha256": "36f194a5396b8f37f87f1141fbf56bb56606acd56efdff1f7720fc96c8a9aeb6",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 130,
+          "startLine": 29,
+          "endLine": 31,
+          "lfSpanSha256": "f555295925340b0aba9cba8f679cfb4a9807122a18b5a58835ae61861af68f65"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:125:10:5.2"
+      ]
+    },
+    {
+      "id": "T1:131:7:5.2.26",
+      "palaceId": "phu_mau",
+      "section": "5.2.26",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 131,
+      "line": 7,
+      "rawHeading": "5.2.26. Thiên Mã ",
+      "lfHeadingSha256": "c801bed554f9d5c5d64b58b31ca91b01e958689a73bbbb4a56f4abbe5bb031d4",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 131,
+          "startLine": 7,
+          "endLine": 14,
+          "lfSpanSha256": "ea443a7cb06ad949fe6b30981c813a69459ee440fc685c8903ba176ef644142c"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:125:10:5.2"
+      ]
+    },
+    {
+      "id": "T1:131:15:5.2.27",
+      "palaceId": "phu_mau",
+      "section": "5.2.27",
+      "title": "Thái Tuế",
+      "pdfPage1Based": 131,
+      "line": 15,
+      "rawHeading": "5.2.27. Thái Tuế ",
+      "lfHeadingSha256": "5ef1bf8869d8a92692a328b012b8800b398f92154cbdc0a8f1229064e1c6eda6",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thai_tue"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 131,
+          "startLine": 15,
+          "endLine": 19,
+          "lfSpanSha256": "98d78c3f6e4bd4a92b0adde4268517a2a2a84c5208a77c07f71ad182208a5067"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:125:10:5.2"
+      ]
+    },
+    {
+      "id": "T1:138:39:6.1.21",
+      "palaceId": "phuc_duc",
+      "section": "6.1.21",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 138,
+      "line": 39,
+      "rawHeading": "6.1.21. Lộc Tồn ",
+      "lfHeadingSha256": "a4fdd08f92eda08b003911975f12a5fbb285ea3ddb8b61541dacb7a967f753a2",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 138,
+          "startLine": 39,
+          "endLine": 40,
+          "lfSpanSha256": "19e7e9f600da5c20502c63f5a6853ac50ae77aaccd967accedee6a499b8cb8d8"
+        },
+        {
+          "pdfPage1Based": 139,
+          "startLine": 1,
+          "endLine": 3,
+          "lfSpanSha256": "8c038632186a36cc35d830d097e9ff02e788d8775ab99d3810ffac46df21f528"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:132:8:6.1"
+      ]
+    },
+    {
+      "id": "T1:139:22:6.1.29",
+      "palaceId": "phuc_duc",
+      "section": "6.1.29",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 139,
+      "line": 22,
+      "rawHeading": "6.1.29. Thiên Mã ",
+      "lfHeadingSha256": "09fe57b31b531835b8a1dfb33341e9870f8b48a345152b9f97fdd42eed2e389e",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 139,
+          "startLine": 22,
+          "endLine": 24,
+          "lfSpanSha256": "95aa1a4b44dbe4c46fb1483d2e737790a65a56bb77d0829abb8317761b64fb75"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:132:8:6.1"
+      ]
+    },
+    {
+      "id": "T1:139:25:6.1.30",
+      "palaceId": "phuc_duc",
+      "section": "6.1.30",
+      "title": "Thái Tuế",
+      "pdfPage1Based": 139,
+      "line": 25,
+      "rawHeading": "6.1.30. Thái Tuế ",
+      "lfHeadingSha256": "5e1dbb37520a2e001a02f015f454b34105fe11f5a51748c0da9308b8187e7914",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thai_tue"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 139,
+          "startLine": 25,
+          "endLine": 27,
+          "lfSpanSha256": "69a68dca32d5e3f5de4336235ff87b4e8be68f6ba1790a81e5e3013aa31b211f"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:132:8:6.1"
+      ]
+    },
+    {
+      "id": "T1:142:16:6.1.55",
+      "palaceId": "phuc_duc",
+      "section": "6.1.55",
+      "title": "Cô (hay Qủa), Thiên Quan (hay Thiên Phúc) đồng cung",
+      "pdfPage1Based": 142,
+      "line": 16,
+      "rawHeading": "6.1.55. Cô (hay Qủa), Thiên Quan (hay Thiên Phúc) đồng cung ",
+      "lfHeadingSha256": "8320ae8a1bf470ade483a435c7692406731cc9ef1bd803220588719ff324a84d",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "thien_phuc",
+        "thien_quan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 142,
+          "startLine": 16,
+          "endLine": 18,
+          "lfSpanSha256": "168efdf5e68b0eeb736e873e9f6459bebcb7cf7d2bfd7ca5a6e3b1327962eee5"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:132:8:6.1"
+      ]
+    },
+    {
+      "id": "T1:153:24:7.14",
+      "palaceId": "dien_trach",
+      "section": "7.14",
+      "title": "Kình Dương",
+      "pdfPage1Based": 153,
+      "line": 24,
+      "rawHeading": "7.14. Kình Dương ",
+      "lfHeadingSha256": "10cd1ce462cd32798f72048324719d232c5faf50c5fbeb4f9a01d39c7d247f8d",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "kinh_duong"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 153,
+          "startLine": 24,
+          "endLine": 29,
+          "lfSpanSha256": "f31ef9f6c2d3eba467ccaa89d43575afe07430d6717954342502ff8b22db573a"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:153:30:7.16",
+      "palaceId": "dien_trach",
+      "section": "7.16",
+      "title": "Đà La",
+      "pdfPage1Based": 153,
+      "line": 30,
+      "rawHeading": "7.16. Đà La ",
+      "lfHeadingSha256": "1b03739561e92e2bfc00684d174839d13c42f47f7538a7ddcda41aba133e5b9f",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "da_la"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 153,
+          "startLine": 30,
+          "endLine": 32,
+          "lfSpanSha256": "ec2104fc27fa72d367ad06af91459f32d80b6219f565d0057900023b7fc48426"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:154:20:7.22",
+      "palaceId": "dien_trach",
+      "section": "7.22",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 154,
+      "line": 20,
+      "rawHeading": "7.22. Lộc Tồn ",
+      "lfHeadingSha256": "a077dd6e73473c280dcbcf06adabeab90149dd9793a9f9e58bdb19a2312a72ae",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 154,
+          "startLine": 20,
+          "endLine": 22,
+          "lfSpanSha256": "f1320827d65333abe53d3ea7c02d8bd4ca4d15220e76cbef593ec40e5c6d110b"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:154:30:7.26",
+      "palaceId": "dien_trach",
+      "section": "7.26",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 154,
+      "line": 30,
+      "rawHeading": "7.26. Thiên Mã ",
+      "lfHeadingSha256": "a8018057e9bf9e83b79e9f258649d70e5d18d78753f3b3a6fe9e972345038c76",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 154,
+          "startLine": 30,
+          "endLine": 31,
+          "lfSpanSha256": "c0be5218d9516d484b474b209b34ddcecf221195b042aba32d15684979993743"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:155:6:7.31",
+      "palaceId": "dien_trach",
+      "section": "7.31",
+      "title": "Đẩu Quân",
+      "pdfPage1Based": 155,
+      "line": 6,
+      "rawHeading": "7.31. Đẩu Quân ",
+      "lfHeadingSha256": "fb77794c6c80421330e0a01da0aa4ed4c244faa38d94e99d5c0c48dca696c5b2",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dau_quan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 155,
+          "startLine": 6,
+          "endLine": 9,
+          "lfSpanSha256": "17981520d8391d259f74dd1dc7f95337c93517be38755850e01a84195b15aebb"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:155:25:7.36",
+      "palaceId": "dien_trach",
+      "section": "7.36",
+      "title": "Nhật, Hổ, Long Trì",
+      "pdfPage1Based": 155,
+      "line": 25,
+      "rawHeading": "7.36. Nhật, Hổ, Long Trì ",
+      "lfHeadingSha256": "b5b582ac5090ef0d7c3baf729b53c6dc8404e762f9fc97501280b93a48ef2828",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "long_tri"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 155,
+          "startLine": 25,
+          "endLine": 26,
+          "lfSpanSha256": "6b9e26cb374a1eeb3462d042f131d502226e4d68e1c03802fa70ff7f362210cd"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:155:27:7.37",
+      "palaceId": "dien_trach",
+      "section": "7.37",
+      "title": "Nhật mờ ám, Thanh Long, Long Trì",
+      "pdfPage1Based": 155,
+      "line": 27,
+      "rawHeading": "7.37. Nhật mờ ám, Thanh Long, Long Trì ",
+      "lfHeadingSha256": "7a6fd37eab876c3ae701573ff4d5aa6ac08ffbd1f2d798a58cabef6d7abb2639",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "long_tri",
+        "thanh_long"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 155,
+          "startLine": 27,
+          "endLine": 28,
+          "lfSpanSha256": "f196ca9d6a68ea508d1f61b0d3658c9dd3c2d85535da08a07009aff1b8ae749e"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:156:18:7.49",
+      "palaceId": "dien_trach",
+      "section": "7.49",
+      "title": "Lộc Tồn, Tử",
+      "pdfPage1Based": 156,
+      "line": 18,
+      "rawHeading": "7.49. Lộc Tồn, Tử ",
+      "lfHeadingSha256": "12eaf3bf44e7c453644b93577fa172bcdab2dea9c24043f675452ad9c3b0e984",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 156,
+          "startLine": 18,
+          "endLine": 20,
+          "lfSpanSha256": "09ee0f60d6ab0f5f782422329d9c7c5ca153d3a3ab132f56e4f379a57f9c48c5"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:156:33:7.56",
+      "palaceId": "dien_trach",
+      "section": "7.56",
+      "title": "Thanh Long, Long Trì",
+      "pdfPage1Based": 156,
+      "line": 33,
+      "rawHeading": "7.56. Thanh Long, Long Trì ",
+      "lfHeadingSha256": "f52d9fa3e0c3625fd19bb43c108586ef71d662999fbdfd5b32d9cf9b42448000",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "long_tri",
+        "thanh_long"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 156,
+          "startLine": 33,
+          "endLine": 34,
+          "lfSpanSha256": "1c750e229aa1fb31d7508b61ea170d0a03c2be2bb8d861133e6964056fc29e7b"
+        },
+        {
+          "pdfPage1Based": 157,
+          "startLine": 1,
+          "endLine": 3,
+          "lfSpanSha256": "997907e9f7489e2a89918f660d5ce9f82f34100318b75c25828780556e67d2fa"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:164:33:8.18",
+      "palaceId": "quan_loc",
+      "section": "8.18",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 164,
+      "line": 33,
+      "rawHeading": "8.18. Lộc Tồn ",
+      "lfHeadingSha256": "875a551cb8e1618b00078a7c45c920ec18c91c8894ff829a065a417e9200a2c2",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 164,
+          "startLine": 33,
+          "endLine": 34,
+          "lfSpanSha256": "608d820721627e71dcc5ef5a22941041486ac21e14108288aa254f07c5331363"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:165:11:8.22",
+      "palaceId": "quan_loc",
+      "section": "8.22",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 165,
+      "line": 11,
+      "rawHeading": "8.22. Thiên Mã ",
+      "lfHeadingSha256": "8f935a8448520db61b861e1ff04993f9a3e8dfc63828983c7044a5de02b4c957",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 165,
+          "startLine": 11,
+          "endLine": 13,
+          "lfSpanSha256": "42237d2a6b8bf0bc067c3b8f0a3d58ccc2b0b7deb74ce8c932072b5f0dbc1a26"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:166:30:8.44",
+      "palaceId": "quan_loc",
+      "section": "8.44",
+      "title": "Lương, Phá đồng cung (Phá Toái, Phá Quân)",
+      "pdfPage1Based": 166,
+      "line": 30,
+      "rawHeading": "8.44. Lương, Phá đồng cung (Phá Toái, Phá Quân) ",
+      "lfHeadingSha256": "646d974dfa449b067b9ec272ff379f488e674577c01f32f291339686898f9a55",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "pha_toai"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 166,
+          "startLine": 30,
+          "endLine": 32,
+          "lfSpanSha256": "c54b473dd4e2f6d231edd270e7b7529f5c2a1cf6def034b3f686d01e1c5a5dc9"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:172:10:9.2.2",
+      "palaceId": "no_boc",
+      "section": "9.2.2",
+      "title": "Tả Phụ, Hữu Bật",
+      "pdfPage1Based": 172,
+      "line": 10,
+      "rawHeading": "9.2.2. Tả Phụ, Hữu Bật ",
+      "lfHeadingSha256": "41f4f6368207e942a04152e9f87b31cef762372dac6f08fa22a744909b5121f9",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "huu_bat",
+        "ta_phu"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 172,
+          "startLine": 10,
+          "endLine": 14,
+          "lfSpanSha256": "a211f4103235d865ce08724cbf7115e1b864eab2e77fc01b19c8b65bfb5f787a"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:172:3:9.2"
+      ]
+    },
+    {
+      "id": "T1:172:15:9.2.3",
+      "palaceId": "no_boc",
+      "section": "9.2.3",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 172,
+      "line": 15,
+      "rawHeading": "9.2.3. Lộc Tồn ",
+      "lfHeadingSha256": "b7b49f1dba67c064de8a96d4008121f7addb267102f4c42f5818fa48a0d0bbc7",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 172,
+          "startLine": 15,
+          "endLine": 16,
+          "lfSpanSha256": "10510ea6801a0ac2cd835c7df1a8defeb019661cf241f41e0e92e622022d5200"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:172:3:9.2"
+      ]
+    },
+    {
+      "id": "T1:172:28:9.2.8",
+      "palaceId": "no_boc",
+      "section": "9.2.8",
+      "title": "Tướng Quân",
+      "pdfPage1Based": 172,
+      "line": 28,
+      "rawHeading": "9.2.8. Tướng Quân ",
+      "lfHeadingSha256": "8406ddd56d413f5a5e0a3d80011f25abecda134b471acee1901b168f10130dff",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "tuong_quan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 172,
+          "startLine": 28,
+          "endLine": 29,
+          "lfSpanSha256": "2b28d2083a7a24ad4bd8fa099e85944552c9548a8de7b57467b91e8d8671c752"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:172:3:9.2"
+      ]
+    },
+    {
+      "id": "T1:172:30:9.2.9",
+      "palaceId": "no_boc",
+      "section": "9.2.9",
+      "title": "Phục Binh",
+      "pdfPage1Based": 172,
+      "line": 30,
+      "rawHeading": "9.2.9. Phục Binh ",
+      "lfHeadingSha256": "46411168d85253f3827417f1b5a849c3bdc0b7b9756a1c2eb65dafd236fb20f6",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "phuc_binh"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 172,
+          "startLine": 30,
+          "endLine": 34,
+          "lfSpanSha256": "dd6fa0067b927fbee3af031cf636e3a963302b7f45905b23beac444c2c235d45"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:172:3:9.2"
+      ]
+    },
+    {
+      "id": "T1:172:35:9.2.10",
+      "palaceId": "no_boc",
+      "section": "9.2.10",
+      "title": "Đào Hoa",
+      "pdfPage1Based": 172,
+      "line": 35,
+      "rawHeading": "9.2.10. Đào Hoa ",
+      "lfHeadingSha256": "f567da35de49a05e4edaa29c57ef01bf563317dc72a071793f17140b4a8864ca",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dao_hoa"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 172,
+          "startLine": 35,
+          "endLine": 37,
+          "lfSpanSha256": "58942a617f44340b02ec1456af775a9854654ec2d6c36e71917115e16dd548d4"
+        },
+        {
+          "pdfPage1Based": 173,
+          "startLine": 1,
+          "endLine": 2,
+          "lfSpanSha256": "f50856e7baa7a6cc1dfc646571f04e9f737640dc24d220a2a09fb07f2439b889"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:172:3:9.2"
+      ]
+    },
+    {
+      "id": "T1:178:33:10.20",
+      "palaceId": "thien_di",
+      "section": "10.20",
+      "title": "Lộc Tồn, Hóa Lộc",
+      "pdfPage1Based": 178,
+      "line": 33,
+      "rawHeading": "10.20. Lộc Tồn, Hóa Lộc ",
+      "lfHeadingSha256": "69a9d8dc41351292621f9d22d176e6960c04bb0d4a55fe9a8aaed71ac3c3c610",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 178,
+          "startLine": 33,
+          "endLine": 34,
+          "lfSpanSha256": "60ec58da5cbec26cc39ce52223f38b96553f0935c1b554efeabadc3023f3a4f2"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:179:6:10.24",
+      "palaceId": "thien_di",
+      "section": "10.24",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 179,
+      "line": 6,
+      "rawHeading": "10.24. Thiên Mã ",
+      "lfHeadingSha256": "71c61cc84d49cb4f7a7ea45ea4568e022b345220ee3741bd27869b0acb833576",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 179,
+          "startLine": 6,
+          "endLine": 7,
+          "lfSpanSha256": "e383ea693d9bbb61d1cbbe55906673cc3ebf6390f74483c4d4557d8a12752b0a"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:179:8:10.25",
+      "palaceId": "thien_di",
+      "section": "10.25",
+      "title": "Thiên Hình",
+      "pdfPage1Based": 179,
+      "line": 8,
+      "rawHeading": "10.25. Thiên Hình ",
+      "lfHeadingSha256": "9ba5ba22e02297a7387b11f46a6b215a8e5925586b7a7a78804e56a7d66970ab",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_hinh"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 179,
+          "startLine": 8,
+          "endLine": 9,
+          "lfSpanSha256": "7d8e29270c6a2852ffa49315bc878fb5fb60e4136931200faaf240556923bcd7"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:180:3:10.35",
+      "palaceId": "thien_di",
+      "section": "10.35",
+      "title": "Lưu Hà, Kiếp Sát",
+      "pdfPage1Based": 180,
+      "line": 3,
+      "rawHeading": "10.35. Lưu Hà, Kiếp Sát ",
+      "lfHeadingSha256": "e69d32506f5c61e3bc3651b8a14a65fd51a247ea0bdeba95952aca17d716502d",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "kiep_sat",
+        "luu_ha"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 180,
+          "startLine": 3,
+          "endLine": 4,
+          "lfSpanSha256": "630dcb2502b2ddfd3ef814357e55905e9174c7f1dd889750ef2b2a0511f41ca8"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:181:30:11.1.3",
+      "palaceId": "tat_ach",
+      "section": "11.1.3",
+      "title": "Thiên Giải, Địa Giải, Giải Thần",
+      "pdfPage1Based": 181,
+      "line": 30,
+      "rawHeading": "11.1.3. Thiên Giải, Địa Giải, Giải Thần ",
+      "lfHeadingSha256": "5b26dbcdd3f2561eaaf270e043e40c1660b4aa22fae78a611735df67b8e9934f",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "dia_giai",
+        "giai_than",
+        "thien_giai"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 181,
+          "startLine": 30,
+          "endLine": 31,
+          "lfSpanSha256": "1ee4f41602719fc7cff091cf3521ec860e3ac39dcec4781b831ed922b8fe99b9"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:181:23:11.1"
+      ]
+    },
+    {
+      "id": "T1:181:32:11.1.4",
+      "palaceId": "tat_ach",
+      "section": "11.1.4",
+      "title": "Lộc Tồn, Hóa Lộc, Bác Sĩ",
+      "pdfPage1Based": 181,
+      "line": 32,
+      "rawHeading": "11.1.4. Lộc Tồn, Hóa Lộc, Bác Sĩ ",
+      "lfHeadingSha256": "bcf71f1e68cb58d78acfa3cdd1fb618a15f1e4486422ef382b5dd2db3abf25d0",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "bac_si",
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 181,
+          "startLine": 32,
+          "endLine": 35,
+          "lfSpanSha256": "4624b81165a2b9f6bf208f50986e82f04dc6598ae6957094a5051cfd4573f392"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:181:23:11.1"
+      ]
+    },
+    {
+      "id": "T1:182:3:11.1.7",
+      "palaceId": "tat_ach",
+      "section": "11.1.7",
+      "title": "Thiếu Dương, Thiếu Âm, Thiên Đức, Phúc Đức, Thanh Long",
+      "pdfPage1Based": 182,
+      "line": 3,
+      "rawHeading": "11.1.7. Thiếu Dương, Thiếu Âm, Thiên Đức, Phúc Đức, Thanh Long ",
+      "lfHeadingSha256": "301280681f796d9d02ef5049aa95e53f3b12e7c7eee1acb525e934f22c1a1a16",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "phuc_duc",
+        "thanh_long",
+        "thien_duc",
+        "thieu_am",
+        "thieu_duong"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 182,
+          "startLine": 3,
+          "endLine": 4,
+          "lfSpanSha256": "4297584c743e92a9b2589df6ebc9d8e522caa07924b7f12561bed1c8147102c2"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:181:23:11.1"
+      ]
+    },
+    {
+      "id": "T1:185:16:11.2.13",
+      "palaceId": "tat_ach",
+      "section": "11.2.13",
+      "title": "Kình Dương",
+      "pdfPage1Based": 185,
+      "line": 16,
+      "rawHeading": "11.2.13. Kình Dương ",
+      "lfHeadingSha256": "f538c9a181a17a84042031c3b86fe5e0f3f4f0c42b33e27e88b3b46c35038bb0",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "kinh_duong"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 185,
+          "startLine": 16,
+          "endLine": 26,
+          "lfSpanSha256": "8154b82b2239f2afa062e31199885e2ab9580a9b139141890228635fa2d9c29a"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:185:27:11.2.14",
+      "palaceId": "tat_ach",
+      "section": "11.2.14",
+      "title": "Đà La",
+      "pdfPage1Based": 185,
+      "line": 27,
+      "rawHeading": "11.2.14. Đà La ",
+      "lfHeadingSha256": "56a93939d1a47ffa638e30011e40e453b7d33a71ba5e486bc3bf4f7ca5da1b84",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "da_la"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 185,
+          "startLine": 27,
+          "endLine": 32,
+          "lfSpanSha256": "49901ec322f99308e87655593b6993223fc0bdbbbf22d8d0f10ecf97f30d62c0"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:186:15:11.2.17",
+      "palaceId": "tat_ach",
+      "section": "11.2.17",
+      "title": "Lộc Tồn, Không, Kiếp",
+      "pdfPage1Based": 186,
+      "line": 15,
+      "rawHeading": "11.2.17. Lộc Tồn, Không, Kiếp ",
+      "lfHeadingSha256": "30b5bfc8c552f66423c243d18d9c134d951bf64f8f27646ffdf5e62d320eda8f",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 186,
+          "startLine": 15,
+          "endLine": 16,
+          "lfSpanSha256": "f992bdc3ed72e0d8b7ddeff4da568c3ec908b8fe687e6dbc611eb36d034c4276"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:186:26:11.2.19",
+      "palaceId": "tat_ach",
+      "section": "11.2.19",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 186,
+      "line": 26,
+      "rawHeading": "11.2.19. Thiên Mã ",
+      "lfHeadingSha256": "cfceddb0ae62f40a37683bf5b784583f4922d8bca72ec46d12284455a6f8f356",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 186,
+          "startLine": 26,
+          "endLine": 31,
+          "lfSpanSha256": "ed350a7d052b81e7ede77fc05ab3a7fb40c5e924b2b74b28a75b495fe6bb7058"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:186:32:11.2.20",
+      "palaceId": "tat_ach",
+      "section": "11.2.20",
+      "title": "Thái Tuế",
+      "pdfPage1Based": 186,
+      "line": 32,
+      "rawHeading": "11.2.20. Thái Tuế ",
+      "lfHeadingSha256": "511fbb6f3255b00061d69392b5ec183de2b6f6d4d0678af831adbb1bfad4502a",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thai_tue"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 186,
+          "startLine": 32,
+          "endLine": 34,
+          "lfSpanSha256": "a107cf2db3377502155a84cd9623c162ae4eedd6c2ecfb3690c6944a05a20d20"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:187:4:11.2.22",
+      "palaceId": "tat_ach",
+      "section": "11.2.22",
+      "title": "Tang Môn",
+      "pdfPage1Based": 187,
+      "line": 4,
+      "rawHeading": "11.2.22. Tang Môn ",
+      "lfHeadingSha256": "dbf44f84ae4d5e4cc2526709db274347823643049fd1d56365474ea06eb090ac",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "tang_mon"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 187,
+          "startLine": 4,
+          "endLine": 9,
+          "lfSpanSha256": "090fbca2e326515871443067ac294597f221c2f49c9efb7a5860a880eb15840b"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:187:10:11.2.23",
+      "palaceId": "tat_ach",
+      "section": "11.2.23",
+      "title": "Bạch Hổ",
+      "pdfPage1Based": 187,
+      "line": 10,
+      "rawHeading": "11.2.23. Bạch Hổ ",
+      "lfHeadingSha256": "a44d03f920e521a80220d4ac4a2cebdaf30cf1660b9df1322438fc37f3c5d72e",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "bach_ho"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 187,
+          "startLine": 10,
+          "endLine": 14,
+          "lfSpanSha256": "e451797207f39e444584b4694c8f1b1e8f986c389f93e7a25a1faf51055997ab"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:187:15:11.2.24",
+      "palaceId": "tat_ach",
+      "section": "11.2.24",
+      "title": "Thiên Khốc",
+      "pdfPage1Based": 187,
+      "line": 15,
+      "rawHeading": "11.2.24. Thiên Khốc ",
+      "lfHeadingSha256": "632bbf2ccda775bc7e2f8d167e6c943fc8bd6a62dfe5657df0eedcf8927c774b",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_khoc"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 187,
+          "startLine": 15,
+          "endLine": 16,
+          "lfSpanSha256": "c907843c71e88eae210de250b3b286ad8912244252473350b8d44d25bb7c5f99"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:187:17:11.2.25",
+      "palaceId": "tat_ach",
+      "section": "11.2.25",
+      "title": "Thiên Hư",
+      "pdfPage1Based": 187,
+      "line": 17,
+      "rawHeading": "11.2.25. Thiên Hư ",
+      "lfHeadingSha256": "6ef469db27ec4d7c31b4af5dbf6737b164e3341692480fee7f5a21fc800454b0",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_hu"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 187,
+          "startLine": 17,
+          "endLine": 18,
+          "lfSpanSha256": "422b01b514ca11a193ea9150f2bb5fa110a6d90abd4443714e87cb1acffaf5e0"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:187:19:11.2.26",
+      "palaceId": "tat_ach",
+      "section": "11.2.26",
+      "title": "Thiên Hình",
+      "pdfPage1Based": 187,
+      "line": 19,
+      "rawHeading": "11.2.26. Thiên Hình ",
+      "lfHeadingSha256": "c9ac9736dcf19a280d25a743a9ddb974a303b1bd8decb58ebbf69f06d7493cb6",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_hinh"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 187,
+          "startLine": 19,
+          "endLine": 25,
+          "lfSpanSha256": "9b7c9879942027b23676ed240d8ce8bb79f2ea81a974f5dd04f10a6429a48f30"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:187:26:11.2.27",
+      "palaceId": "tat_ach",
+      "section": "11.2.27",
+      "title": "Long Trì",
+      "pdfPage1Based": 187,
+      "line": 26,
+      "rawHeading": "11.2.27. Long Trì ",
+      "lfHeadingSha256": "25b55bc0f5217428cf9de21257077c5852d41b7fa4a207355ec399e3eaa3bf0e",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "long_tri"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 187,
+          "startLine": 26,
+          "endLine": 30,
+          "lfSpanSha256": "adec0627e22026d9d1242e7e644fbd6129e4f97f687543cac9de8ef19b907a21"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:188:3:11.2.29",
+      "palaceId": "tat_ach",
+      "section": "11.2.29",
+      "title": "Điếu Khách",
+      "pdfPage1Based": 188,
+      "line": 3,
+      "rawHeading": "11.2.29. Điếu Khách ",
+      "lfHeadingSha256": "6d31bbcc531b7eadee61e9631e4a1be8089b759052c4736d73f3fb764fabd232",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dieu_khach"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 188,
+          "startLine": 3,
+          "endLine": 4,
+          "lfSpanSha256": "cf6d8660d0e6e70e16315e01c9a73c190300272e9bd5ea2558b6cd85c56b7386"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:188:5:11.2.30",
+      "palaceId": "tat_ach",
+      "section": "11.2.30",
+      "title": "Quan Phù, Kình đồng cung",
+      "pdfPage1Based": 188,
+      "line": 5,
+      "rawHeading": "11.2.30. Quan Phù, Kình đồng cung ",
+      "lfHeadingSha256": "6255adbdfbe016dcca2529340bdcb4624ec1a0068053df7b4b1f37682cc3b80d",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "quan_phu_f9"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 188,
+          "startLine": 5,
+          "endLine": 6,
+          "lfSpanSha256": "ee036cd3eb91bf3deda2fa4260f5296a87049b8b06f897d9e5752e29c570e716"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:188:15:11.2.34",
+      "palaceId": "tat_ach",
+      "section": "11.2.34",
+      "title": "Bệnh Phù",
+      "pdfPage1Based": 188,
+      "line": 15,
+      "rawHeading": "11.2.34. Bệnh Phù ",
+      "lfHeadingSha256": "aefd7e59c63dc541d537ac81efdda658d989337b51f1840e3fdb84a0b2650993",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "benh_phu"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 188,
+          "startLine": 15,
+          "endLine": 19,
+          "lfSpanSha256": "673adc00fbaae631d8f9dbae348c519267220103b35d559a0ceea36ba91fca70"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:188:24:11.3.36",
+      "palaceId": "tat_ach",
+      "section": "11.3.36",
+      "title": "Lưu Hà",
+      "pdfPage1Based": 188,
+      "line": 24,
+      "rawHeading": "11.3.36. Lưu Hà ",
+      "lfHeadingSha256": "6741f8a62756ebe1d74ea34152d4e5b7fe6694d4e3660a29eedf672c867835d6",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "luu_ha"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 188,
+          "startLine": 24,
+          "endLine": 28,
+          "lfSpanSha256": "09d6e16e0e58ed75de6d3107ae04c641df17d0ef58ca750248e3e5c77d004837"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:188:29:11.2.37",
+      "palaceId": "tat_ach",
+      "section": "11.2.37",
+      "title": "Hoa Cái",
+      "pdfPage1Based": 188,
+      "line": 29,
+      "rawHeading": "11.2.37. Hoa Cái ",
+      "lfHeadingSha256": "6b48b2e59a857573078f4dbb80af29bd14d99ff58d27c0b3eb59f2d63d36e5bb",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "hoa_cai"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 188,
+          "startLine": 29,
+          "endLine": 31,
+          "lfSpanSha256": "1af465130079626c252f99d9e98ad346a8bbd5a1225e06e0068534ad0e3222ad"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:189:9:11.2.42",
+      "palaceId": "tat_ach",
+      "section": "11.2.42",
+      "title": "Thiên Khôi",
+      "pdfPage1Based": 189,
+      "line": 9,
+      "rawHeading": "11.2.42. Thiên Khôi ",
+      "lfHeadingSha256": "6f40f32d8e81a7e5003a1290f19861ad12d41f1b85a5c8c23a86df7b56786917",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_khoi"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 189,
+          "startLine": 9,
+          "endLine": 14,
+          "lfSpanSha256": "be5a67b7d68ef3cae65f3bae956a44c633931aea366d2269c8eace3988b943e5"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:194:34:12.21",
+      "palaceId": "tai_bach",
+      "section": "12.21",
+      "title": "Lộc Tồn, Hóa Lộc",
+      "pdfPage1Based": 194,
+      "line": 34,
+      "rawHeading": "12.21. Lộc Tồn, Hóa Lộc ",
+      "lfHeadingSha256": "706e846b26bf31aada2d815c0732442986e74df73cf53a12551fbd4ff258cfde",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 194,
+          "startLine": 34,
+          "endLine": 35,
+          "lfSpanSha256": "811510c84a54c0f43482161cc1ef38932afe48ecf00956f3dfb94474e638c9a4"
+        },
+        {
+          "pdfPage1Based": 195,
+          "startLine": 1,
+          "endLine": 2,
+          "lfSpanSha256": "d3bf4f00ee30df4af702f7f16378649341190903d8bb2de9f87b52bbcbe49634"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:195:7:12.24",
+      "palaceId": "tai_bach",
+      "section": "12.24",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 195,
+      "line": 7,
+      "rawHeading": "12.24. Thiên Mã ",
+      "lfHeadingSha256": "6c03c99cc1616e8131ade164e1f65fa72f91a8e6f1a003e97c3bfdce18d4d932",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 195,
+          "startLine": 7,
+          "endLine": 8,
+          "lfSpanSha256": "be5f602c95a31d1bbe8f2d72599f42ce3b50c5ed03c18699c2264cee1b026396"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:195:21:12.29",
+      "palaceId": "tai_bach",
+      "section": "12.29",
+      "title": "Đẩu Quân",
+      "pdfPage1Based": 195,
+      "line": 21,
+      "rawHeading": "12.29. Đẩu Quân ",
+      "lfHeadingSha256": "6c86ad74f1c500006b27cffba10423e2e2ce0da61074d0b5cb17d04e164f8eaa",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dau_quan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 195,
+          "startLine": 21,
+          "endLine": 22,
+          "lfSpanSha256": "4d43979f08a448d5da981125f10401748b9e4648a1cff75bad4372a9c48a00ea"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:195:23:12.30",
+      "palaceId": "tai_bach",
+      "section": "12.30",
+      "title": "Phục Binh",
+      "pdfPage1Based": 195,
+      "line": 23,
+      "rawHeading": "12.30. Phục Binh ",
+      "lfHeadingSha256": "b9ee17cf8c2d6af75742545c92fd3ca058fa3904761f183578a1affac7a74e5c",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "phuc_binh"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 195,
+          "startLine": 23,
+          "endLine": 24,
+          "lfSpanSha256": "7736891f5e9cc4d7c4dd6b60adfaeb3b24f5d880ae8d6c470575417454896f5c"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:195:30:12.33",
+      "palaceId": "tai_bach",
+      "section": "12.33",
+      "title": "Điếu Khách",
+      "pdfPage1Based": 195,
+      "line": 30,
+      "rawHeading": "12.33. Điếu Khách ",
+      "lfHeadingSha256": "137598a3ad1bc1fca6e93589a8339f4d07750556451395235a19d9dff06a4310",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dieu_khach"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 195,
+          "startLine": 30,
+          "endLine": 31,
+          "lfSpanSha256": "ca34a917f624dbcf7d2bb74aa01cefe229185ca42c78329e6f254cb1c78ad944"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:197:14:12.54",
+      "palaceId": "tai_bach",
+      "section": "12.54",
+      "title": "Lưu Hà, Kiếp Sát, Hình",
+      "pdfPage1Based": 197,
+      "line": 14,
+      "rawHeading": "12.54. Lưu Hà, Kiếp Sát, Hình ",
+      "lfHeadingSha256": "c197f2ccce95c423b41334170b829bc3394cdae48c6323e562431633be1cc76a",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "kiep_sat",
+        "luu_ha"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 197,
+          "startLine": 14,
+          "endLine": 15,
+          "lfSpanSha256": "ba3ede4bafecf17f4b721fd748b9c960e87e30213b0d7710568d63b88783839c"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:197:16:12.55",
+      "palaceId": "tai_bach",
+      "section": "12.55",
+      "title": "Thiên Không, Kiếp đồng cung",
+      "pdfPage1Based": 197,
+      "line": 16,
+      "rawHeading": "12.55. Thiên Không, Kiếp đồng cung ",
+      "lfHeadingSha256": "ada1df868e31820dcf1b580dfeb678eba193c55c9bb139d1cd157d663d7408af",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "thien_khong"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 197,
+          "startLine": 16,
+          "endLine": 17,
+          "lfSpanSha256": "70730e135334a473de51884a34cf43822d1c368ba7d07a292fa1bbdcd84345e0"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:203:28:13.3.20",
+      "palaceId": "tu_tuc",
+      "section": "13.3.20",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 203,
+      "line": 28,
+      "rawHeading": "13.3.20. Lộc Tồn ",
+      "lfHeadingSha256": "2529065ef32b1436172ecdafdab4494cc26019ed6aea3b76dd9c7da6be9c1773",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 203,
+          "startLine": 28,
+          "endLine": 31,
+          "lfSpanSha256": "8e9f6c434745eaef51bce4f6e7e7cb2d0b34584c6c7f4aa3ecfd6f0bca7650ed"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:204:8:13.3.26",
+      "palaceId": "tu_tuc",
+      "section": "13.3.26",
+      "title": "Đẩu Quân",
+      "pdfPage1Based": 204,
+      "line": 8,
+      "rawHeading": "13.3.26. Đẩu Quân ",
+      "lfHeadingSha256": "f5a646373c1673932f5d64a55adf692354e63409b8d696d986aaf31e5c653b3c",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dau_quan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 204,
+          "startLine": 8,
+          "endLine": 11,
+          "lfSpanSha256": "94204e468284a9054dccc00d20aa52cba5f2a312e97c88d15983af7bf9533fcd"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:205:12:13.3.42",
+      "palaceId": "tu_tuc",
+      "section": "13.3.42",
+      "title": "Thiên Hình",
+      "pdfPage1Based": 205,
+      "line": 12,
+      "rawHeading": "13.3.42. Thiên Hình ",
+      "lfHeadingSha256": "0e404548f21eafe05c556f4e7bc6fa09c883e36b81d1ce10b806e982391a2a62",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_hinh"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 205,
+          "startLine": 12,
+          "endLine": 14,
+          "lfSpanSha256": "fcb79da4a1e2367bca13c83a50ed635ba371c9c51ddb910cc89ec818064b5297"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:205:15:13.3.43",
+      "palaceId": "tu_tuc",
+      "section": "13.3.43",
+      "title": "Đào Hoa",
+      "pdfPage1Based": 205,
+      "line": 15,
+      "rawHeading": "13.3.43. Đào Hoa ",
+      "lfHeadingSha256": "5b1bf34fb8e69a2c0e59ec58730cd34c6907d77837e8d9fc05b501efac871842",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dao_hoa"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 205,
+          "startLine": 15,
+          "endLine": 16,
+          "lfSpanSha256": "4db9f54a1fc4f249393bba9862f8591f39d3a7e5369262a2acc3e9ae395bd55d"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:205:17:13.3.44",
+      "palaceId": "tu_tuc",
+      "section": "13.3.44",
+      "title": "Hồng Loan",
+      "pdfPage1Based": 205,
+      "line": 17,
+      "rawHeading": "13.3.44. Hồng Loan ",
+      "lfHeadingSha256": "636350978aaceb105a50f822c11655f445302eb6afb4947fab6b3209284f2243",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "hong_loan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 205,
+          "startLine": 17,
+          "endLine": 18,
+          "lfSpanSha256": "c43619c54c436e5e09c1299d11166327e04baa8f0cd6cb5dff13b9db07e062fa"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:214:24:14.23",
+      "palaceId": "phu_the",
+      "section": "14.23",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 214,
+      "line": 24,
+      "rawHeading": "14.23. Lộc Tồn ",
+      "lfHeadingSha256": "1452f79a4fed823176a91ee593235af16794ab2fbd42dac3310395b26263a319",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 214,
+          "startLine": 24,
+          "endLine": 25,
+          "lfSpanSha256": "62d77a52c5f6c501005b04f52e3213066577f40401bbf4a708bd2e3470a16fc6"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:214:26:14.24",
+      "palaceId": "phu_the",
+      "section": "14.24",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 214,
+      "line": 26,
+      "rawHeading": "14.24. Thiên Mã ",
+      "lfHeadingSha256": "58ef70d2d5f3636de7a8cec7ec7f15206d2b81b7ead382525e6e695c9ae9b92c",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 214,
+          "startLine": 26,
+          "endLine": 27,
+          "lfSpanSha256": "d2cf21accd3f6c2ef5b33ec9fd6014624148a0c33b4b40bf75f1817a51622bcb"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:214:28:14.25",
+      "palaceId": "phu_the",
+      "section": "14.25",
+      "title": "Thái Tuế",
+      "pdfPage1Based": 214,
+      "line": 28,
+      "rawHeading": "14.25. Thái Tuế ",
+      "lfHeadingSha256": "48a0154ae605514a322529af1b9e2d650c39020e20b1b48b8a8a44bfa50fd807",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thai_tue"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 214,
+          "startLine": 28,
+          "endLine": 29,
+          "lfSpanSha256": "ff659e2ba6c1cdc05e91488b481469d4be8a22cb86b7cbeeb88f7b299f9e6ac7"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:214:30:14.26",
+      "palaceId": "phu_the",
+      "section": "14.26",
+      "title": "Phục Binh",
+      "pdfPage1Based": 214,
+      "line": 30,
+      "rawHeading": "14.26. Phục Binh ",
+      "lfHeadingSha256": "235f98b4b6461ac9a0fc2601d11abfffe6473d7684b45b9a305bfd3f17e62bf8",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "phuc_binh"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 214,
+          "startLine": 30,
+          "endLine": 31,
+          "lfSpanSha256": "eed7662fb02c9e308cc1f7ee9877892f185873a8ce2e8c657ccdf709151730ff"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:214:32:14.27",
+      "palaceId": "phu_the",
+      "section": "14.27",
+      "title": "Tướng Quân",
+      "pdfPage1Based": 214,
+      "line": 32,
+      "rawHeading": "14.27. Tướng Quân ",
+      "lfHeadingSha256": "f4aa2311c699a03695229d7394d955742ddc8888b53796c484fc979d1c1d9f0a",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "tuong_quan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 214,
+          "startLine": 32,
+          "endLine": 34,
+          "lfSpanSha256": "d934643ef5722e29090a0d5fd69db271454674938b4e4402e402c5a8751ee028"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:215:13:14.32",
+      "palaceId": "phu_the",
+      "section": "14.32",
+      "title": "Đẩu Quân",
+      "pdfPage1Based": 215,
+      "line": 13,
+      "rawHeading": "14.32. Đẩu Quân ",
+      "lfHeadingSha256": "9ca3f59c0d186d1f0fb24b7ede39296c8babfca35978b1f29fe3334a3f6c03a1",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dau_quan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 215,
+          "startLine": 13,
+          "endLine": 15,
+          "lfSpanSha256": "26ffb145f26834e1f731335117945db7aea56ca5038e36fc929e516e25860e83"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:216:15:14.48",
+      "palaceId": "phu_the",
+      "section": "14.48",
+      "title": "Lộc, Mã, Thanh Long",
+      "pdfPage1Based": 216,
+      "line": 15,
+      "rawHeading": "14.48. Lộc, Mã, Thanh Long ",
+      "lfHeadingSha256": "fadcbdc0bb8ff6567380111873bc163bf6cd27e12c0b14c0cb367c8499244a84",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "thanh_long"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 216,
+          "startLine": 15,
+          "endLine": 17,
+          "lfSpanSha256": "256e4aaacc695160dd004879d0b76bf610d1fdb16f219b4dd81e199764b6248e"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:216:18:14.49",
+      "palaceId": "phu_the",
+      "section": "14.49",
+      "title": "Đào Hoa, Thai đồng cung hay xung chiếu",
+      "pdfPage1Based": 216,
+      "line": 18,
+      "rawHeading": "14.49. Đào Hoa, Thai đồng cung hay xung chiếu ",
+      "lfHeadingSha256": "32e48067ecd7f0800ea0b1cbe2662b928260157ba24b4f5b0929da4c7e95c5a3",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "dao_hoa"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 216,
+          "startLine": 18,
+          "endLine": 19,
+          "lfSpanSha256": "f3ab75e14a2327713b9d5e9a02443485c3a222e5eeb738c01c26c69a9b22a1a3"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:222:17:15.2.19",
+      "palaceId": "huynh_de",
+      "section": "15.2.19",
+      "title": "Lộc Tồn",
+      "pdfPage1Based": 222,
+      "line": 17,
+      "rawHeading": "15.2.19. Lộc Tồn ",
+      "lfHeadingSha256": "35a8dc822228b17bb518c0f12937e9ad3ed457532dc92e9d0e90c569d987d085",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "loc_ton"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 222,
+          "startLine": 17,
+          "endLine": 20,
+          "lfSpanSha256": "a5b0dbcfd5e696495a38f0267c6e2bb5dec8c9996ed78d296ba7a46f3624523d"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:218:4:15.2"
+      ]
+    },
+    {
+      "id": "T1:222:28:15.2.23",
+      "palaceId": "huynh_de",
+      "section": "15.2.23",
+      "title": "Thiên Mã",
+      "pdfPage1Based": 222,
+      "line": 28,
+      "rawHeading": "15.2.23. Thiên Mã ",
+      "lfHeadingSha256": "e306a01ebe5dfd63f97d495f0c17c9ee066ddcdfcabbba51d29cb4db311eb00c",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thien_ma"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 222,
+          "startLine": 28,
+          "endLine": 29,
+          "lfSpanSha256": "c88f17ab556ff658bac43d7628b705ff9261f260f31f134764e995acec4d2978"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:218:4:15.2"
+      ]
+    }
+  ],
+  "otherHeadingOutline": [
+    ["T1:52:4:4.1","Các nhận định","501393864db8a010855f5608c5bfaea8479260a81706f77bad179e60ee708c60","CONTEXT"],
+    ["T1:52:5:4.1.1","Thứ nhất","e8b7f26d548b475fbf705e9ead2288bac7a1f59f07db04368ccb0647c5029700","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:52:10:4.1.2","Thứ hai","30fd28bc0aa4563440d6a8527dc12f2efc4ff76c3bd1a8b9d4f3e89bdce074b2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:52:16:4.1.3","Thứ ba","a393e9c7ab54489adabe9a0eb4351bc1e943723866063e5940a31b5e471266d4","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:55:21:4.2","Ảnh hưởng của những sao tọa thủ tại cung Mệnh - Thân","05de3833fa9237658e5db265bb6dcdc837ce5a19a086b004eb588e9a982c1ca8","CONTEXT"],
+    ["T1:55:22:4.2.1","Tử Vi","c78aee1ed88107492d664c977f1d5c30c575ea3375f4a78555c9f1f0ff5cc779","NON_SUPPORTING"],
+    ["T1:60:3:4.2.2","Liêm Trinh","aaed751338327b7fa06e07991534460890fe54b5d1988991e6b011f3764af028","NON_SUPPORTING"],
+    ["T1:62:20:4.2.3","Thiên Đồng","9ad7277e16ebdc3ea9cceeaf3c215f7714b478c206c85473d3b0340f5bfb813b","NON_SUPPORTING"],
+    ["T1:65:4:4.2.4","Vũ Khúc","f02a9a2057763f15e46ac144817a0b06f9c54ce14df6045ef2577ab0010a1054","NON_SUPPORTING"],
+    ["T1:68:14:4.2.5","Thái Dương","d5f7e2dcbfff6aaca61c43af3a9626d8e6ac7abe088d52b68289d5b243b1ffc0","NON_SUPPORTING"],
+    ["T1:74:3:4.2.6","Thiên Cơ","0367e52bf5dc3697640ebc6154513ba2bc7800861129eaaf4e68cb4bf0c986c6","NON_SUPPORTING"],
+    ["T1:76:10:4.2.7","Thiên Phủ","7ba643878d77b23c0e9944fcd03bc8ca799d15379556d36246b5eb515e1aa601","NON_SUPPORTING"],
+    ["T1:78:10:4.2.8","Thái Âm","4696f713e3497cd051674582dbb43b23730a5e22f5424f287063470a63670258","NON_SUPPORTING"],
+    ["T1:81:3:4.2.9","Tham Lang","2de406cfed361fa00dc4fe51746825b74c6b1fde1508fe326e0085fa622b9dfc","NON_SUPPORTING"],
+    ["T1:86:3:4.2.10","Cự Môn","65e40047a288618453b8994c44e0f2710d4156f03689cfe315698412d993ecfa","NON_SUPPORTING"],
+    ["T1:90:29:4.2.11","Thiên Tướng","d7d438a44d995c580944575c9dd0aaac2717dd2a8a8fea072b46adfd0ac21a40","NON_SUPPORTING"],
+    ["T1:92:24:4.2.12","Thiên Lương","7b71974aad3970d7acc8e776edd7e13304fd9eb2bb799aefcca1f5d6bec7e7d6","NON_SUPPORTING"],
+    ["T1:95:16:4.2.13","Thất Sát","e40ecf4a66c8934e4bc17db3b8a3053c461523ca7ddf55cc08c590ac97ea745c","NON_SUPPORTING"],
+    ["T1:98:19:4.2.14","Phá Quân","047a7cd0a6cbbaa6676aec72e52b4a2b5a1b5aab7109f21df1e44135e8c2e7da","NON_SUPPORTING"],
+    ["T1:101:16:4.2.15","Xương, Khúc","cd1a92599bf0034486e7294c2647a40fce012180870fb0a1f6737ee90cc343a0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:105:3:4.2.16","Khôi, Việt","346527ecf0ef977c63781ec4cf14dc783b5b1647269173738d834ab1303a8082","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:108:21:4.2.18","Tả, Hữu","5c554770d19da2b199d531854c64d2eb8b27e22a2bde26f4697bbbdfef056c7d","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:113:15:4.2.21","Hỏa, Linh","9e1c468fae268d729f779d37a990e070f73539f05e307109afa8979812e7f2f0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:115:8:4.2.22","Không, Kiếp","e7f735d546fa881fdcdabca98465ccca6cca6f363c312a983ae09a6b48c3c463","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:117:7:4.2.23","Tứ Hóa","bd24edca3c348fc4af910ae294c122e554000ba9f1720ab0e82aa17febdda82a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:121:6:4.2.24","Lục Bại","2f8e5337aa6054007d9feb6e23d877fdb443082a310326e5b34778ef319b71c2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:124:9:5.1","Ảnh hưởng của Nhật, Nhật tại các vị trí trên bản đồ 12 cung","354bbe59aba404a066c09d29f5ef764a34c2a7ad138d64cc7f980ac53f680f3a","CONTEXT"],
+    ["T1:124:14:5.1.1","Nhật tọa thủ Dần, Mão, Thìn, Tỵ, Ngọ. Nguyệt tọa thủ Thân,","d4c4acf4465c86ca82782994e352f407d2f79ac14109dd5b6830d0117c2cc1d0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:124:26:5.1.2","Nhật tọa thủ Thân, Dậu, Tuất, Hợi, Tý. Nguyệt tọa thủ Dần,","a3ddff092f035b7b414e64adb266e2d87ba4883cb8d09f1034e0cd39fdef05bd","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:125:3:5.1.3","Nhật, Nguyệt tọa thủ đồng cung tại Sửu, Mùi","75975d3aba89ccbf173b5cfcc26e688756ac074e1d91aa5d068e678db5700159","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:125:10:5.2","Ảnh hưởng của những sao tọa thủ tại cung Phụ Mẫu","a5a53427b7eea6d1dd57c0269f61524ef72441e04ae78cd742b1382554a35c56","CONTEXT"],
+    ["T1:125:11:5.2.1","Tử Vi","753431a4a64b47acd5ca9bde5a07aa212ebb7b9e4a78f0896602d9851e778375","NON_SUPPORTING"],
+    ["T1:125:23:5.2.2","Liêm Trinh","e06f80453ffd57d5ba8e86597aa9bf4c62d450524c6815da6c0db8273acefb4c","NON_SUPPORTING"],
+    ["T1:125:35:5.2.3","Thiên Đồng","6e748e51b1634a96875161f086a2a8f54fa1960a46b7e90483340f6fe2559903","NON_SUPPORTING"],
+    ["T1:126:15:5.2.4","Vũ Khúc","389ccf238a35864d00740d41b4403654f36c34a568d8568ece0a2d89eb77b5ee","NON_SUPPORTING"],
+    ["T1:126:27:5.2.5","Thái Dương","a9e1d0d4874a7ad38f87ca6a4f74ddb5ea6a8e8ad670f4af4b1a9a33bd480e1c","NON_SUPPORTING"],
+    ["T1:126:34:5.2.6","Thiên Cơ","5bf793340314c82fb47d73854d926d77f53acda84d4b2534f3365fe5985deacf","NON_SUPPORTING"],
+    ["T1:127:8:5.2.7","Thiên Phủ","4d44a12f707f7051e1af4267308d6489822493eacfca239402c0aacf57189c39","NON_SUPPORTING"],
+    ["T1:127:18:5.2.8","Thái Âm","f053adc39ddbc6b934cb51bda1f423dbcf20b1fb62d13ed5310a48cf7e0a5b29","NON_SUPPORTING"],
+    ["T1:127:31:5.2.9","Tham Lang","6b6e544aae0776c19f8c9104f95f2fa2c0d90c9549ea6c0bc1a36a349b5eb948","NON_SUPPORTING"],
+    ["T1:128:10:5.2.10","Cự Môn","1f2d8af613f00ce4ea3a6dd49f16af02aff98ec55336fcc816bfddc3cbe7713e","NON_SUPPORTING"],
+    ["T1:128:27:5.2.11","Thiên Tướng","05a54d6532483febffbba00e0cc23f11aadb9d20b7b1a8d9cc8fafdf5c8311b3","NON_SUPPORTING"],
+    ["T1:128:36:5.2.12","Thiên Lương","0080a40547c6a176fb08b5652c969d844dc19ef76151483237de77c230888971","NON_SUPPORTING"],
+    ["T1:129:12:5.2.13","Thất Sát","ecaea945cddc569fcf19404be0125c0b5dcc88adaa1e6ae93844ceb33e025d3c","NON_SUPPORTING"],
+    ["T1:129:30:5.2.14","Phá Quân","5c5d88bb72c8feae94ddd3866b2f1ff85793148a75185cd23b2e3b9e9a45a944","NON_SUPPORTING"],
+    ["T1:130:4:5.2.15","Kình, Đà","62d23be12c6708396656aedfe16b7295ca7adb5c3eac9c676a6aa1ee8cac7792","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:130:12:5.2.16","Hỏa, Linh","db332e97cf0276208a0d4135c7cdec3a83a820d7381724c09458863f8e9dd1ec","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:130:18:5.2.17","Không, Kiếp","723f5f2f953022c16b238f28641f4c7fd2cea1e1186b204c82ccc6262004ea35","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:130:21:5.2.18","Xương, Khúc","c21eb0f727baf42357b14f95a4c4759a88a90f9914ed04c17c36bd04912bee6f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:130:23:5.2.19","Khôi, Việt","e38f254c0376818d2b7602d6cf93778768f9a8d3fe50570df4cec586e60eb4b8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:130:25:5.2.20","Tả, Hữu","7509420b2228f6223742000ace380908a98021e270d49a5f3aa0a0960486106f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:130:32:5.2.22","Hóa Lộc","33eae39636aca337d6bddca38f55fd7165c3076970252a99e341fec2a88c92ba","NON_SUPPORTING"],
+    ["T1:130:34:5.2.23","Hóa Quyền","802d18bc2e7699e8791fd7d50581a9dc592618fdd82c4d0d93f5ead2e2f707f6","NON_SUPPORTING"],
+    ["T1:130:36:5.2.24","Hóa Khoa","7874cec0a682022d0df1df896105829e0fed1bbd7d514618b4e58254d32f2c34","NON_SUPPORTING"],
+    ["T1:131:3:5.2.25","Hóa Kỵ","daf6d02389956d99a0875fdc1f8c77db13590ceae446143902466132a94d5137","NON_SUPPORTING"],
+    ["T1:131:20:5.2.28","Cô, Quả","1b438f816be1ed429f3c5db4cf6a313e74cfc7cc61735345ad3c40694d50b430","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:131:24:5.2.29","Đào, Hồng","a28d917f104a98ef03ba4075f71495321e9c6cdc428a042d8ad12ee7fa7d5694","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:131:27:5.2.30","Tuần, Triệt án ngữ","c11c5fe615e509019a1670f9e3a2023b42769d27d1b22deed538abdd27e7de08","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:131:32:5.2.31","Vô Chính diệu","705f2714ea9e8e06978bda9183de4e6e26c61f63edb2e56e56d00c87814c7457","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:132:8:6.1","Nhận định ảnh hưởng các sao tọa thủ tại cung Phúc Đức để luận","2d52ae4a45e960daab399f55a34c2e4d968d5a5196385213da34a37f100fb3bd","CONTEXT"],
+    ["T1:132:10:6.1.1","Tử Vi","7c9c4fbb59a66f9d9c007fbc19d04be7e11f0a52204ba8f27a087799d1431a7b","NON_SUPPORTING"],
+    ["T1:132:23:6.1.2","Liêm Trinh","6a3d0c1ca617d241384bff7fb0a6c5e5d1e0fa5688df54e0bea310c74fb6ba55","NON_SUPPORTING"],
+    ["T1:132:35:6.1.3","Thiên Đồng","3bc22be56cd8f9b5e6e5d0cd8202670b9a4ce65c10a10a542e343cbb34bef7e0","NON_SUPPORTING"],
+    ["T1:133:15:6.1.4","Vũ Khúc","96604af2767b43bfd927246a4bbccecc7c712844ead42489b37a5ae865e25a97","NON_SUPPORTING"],
+    ["T1:133:29:6.1.5","Thái Dương","79de9628720256d123712afea99a448440c072415ba3233a6f55f6a3dae64f70","NON_SUPPORTING"],
+    ["T1:134:4:6.1.6","Thiên Cơ","9e32408fcea3993567c464a822c18859f975ae4b1b643bf3dcbdd68d60d2d04c","NON_SUPPORTING"],
+    ["T1:134:17:6.1.7","Thiên Phủ","8f77e75b9f82e6d106d6b4ce3fdf53832e729700a52cb38ff0a5b5edd07cb304","NON_SUPPORTING"],
+    ["T1:134:28:6.1.8","Thái Âm","bb8eefa950b18cc689e445788d6fa30272c990100dcc670b54d93b94f1147083","NON_SUPPORTING"],
+    ["T1:135:14:6.1.9","Tham Lang","7a937620008f1fb6bcb19abd16b7aaa52d3c9a27531e363aa09c1fcc7da5738b","NON_SUPPORTING"],
+    ["T1:135:28:6.1.10","Cự Môn","e1b9a87f489c137439a544263071c918c4ec148022bf569a28bf639a356f62b5","NON_SUPPORTING"],
+    ["T1:136:7:6.1.11","Thiên Tướng","8e189649365a4fbc48fe04d42ced76981f9c25d554d830a612195ebcd089fd64","NON_SUPPORTING"],
+    ["T1:136:18:6.1.12","Thiên Lương","d9bbda5c8331a8380bf2b5e1bcdd96dc7160743b5150798b65df26cc6b232c04","NON_SUPPORTING"],
+    ["T1:136:38:6.1.13","Thất Sát","8894cc5556d9dae41fbb5e45a00a660141b59e249a93242d810e4a6c22a3d714","NON_SUPPORTING"],
+    ["T1:137:18:6.1.14","Phá Quân","95b9b661c2bb0c6faebdbb04e2f9d28c7c00437278da3557e42a73ed84c9bcf7","NON_SUPPORTING"],
+    ["T1:137:35:6.1.14","Kình, Đà","9918dc3a22a5017b4af5c29f8b3386e3388c74866241b10e37edcf943ef92316","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:138:3:6.1.16","Hỏa, Linh","46d90e0b5ecbfd88187d71a3317fc2a5c3bd96900cf9030fd84e29602fd1d6fd","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:138:9:6.1.17","Không, Kiếp","46d0a5e2e6eba15196998edd297f8daf09a493b33d023b8455c919c9be9b42d2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:138:16:6.1.18","Xương, Khúc","b07551870e74800959a8808f4f709fc5615940f6dfe273ac62631abdbb3188b3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:138:23:6.1.19","Khôi, Việt","a3eb68fe193924c95db39fb3140f323370eacf4a48f5d749dbb3dd9499dfeb75","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:138:30:6.1.20","Tả, Hữu","e02ed0abf5ee3e8d2883fc7bef94ead495323346eca7de6d91988257a1d625dd","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:139:4:6.1.22","Hóa Lộc","b8465c59dcb6f809338fbb9e731dbaaa0c96ade4a31d8391ff30637636b536b7","NON_SUPPORTING"],
+    ["T1:139:7:6.1.23","Hóa Quyền","b5d33bf95cbeb5cc112959e85009cc2a571211ba3ba7eb5e48c3ab1dcde27020","NON_SUPPORTING"],
+    ["T1:139:10:6.1.24","Hóa Khoa","aa4a5471200c48f17fb77b8e0fe0673b48374e1b58e4af13ea55393b2b1557ee","NON_SUPPORTING"],
+    ["T1:139:13:6.1.25","Hóa Kỵ","681be2c3a68d6879f6b461ff7796afe2c02081285998f8e328872903bc25d740","NON_SUPPORTING"],
+    ["T1:139:15:6.1.26","Song Hao","8cbb3d7e7bcbc982f3984ad60d9f16cec535739c53e3aa52c015a8fbc5df24a9","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:139:18:6.1.27","Tang, Hổ","b25aad0a1c1301310cb6609ce2ababcb1e474b87d6238b2d46dacf3ca44a7626","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:139:20:6.1.28","Khốc, Hư","70ef55c29564271d5050a0d72d7637fb26b753832e3bc39dd69c843a64f48bdb","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:139:28:6.1.31","Long, Phượng","091a8186433ba7c84d6b2728b82732fefc8db7f8abe328ee6b5d40f6b2d47e23","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:139:30:6.1.32","Cô, Quả","a939e17b10733c2beabde6ada049060e002d9d3c555714e3f148df2539ccd4fc","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:3:6.1.33","Đào, Hồng","58f7976e0517e01dccc46628a969c151e25749c63fd2e3bb1ee5bb84cb7a8647","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:10:6.1.34","Quang, Qúy","9f70b66858384ea52f9bf386f7594895c540a5b471ce5ee7d67e20b9121a9b5a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:12:6.1.35","Quan, Phúc","b1ebdec74e7689ca39f32edaf66ce24024a6c1ecf7cb46367e0816ec5ac6856b","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:15:6.1.36","Tuần, Triệt án ngữ","821eee7506a6554328afe819b2eb245ddf67e5988f72228f973307c9da92702a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:22:6.1.37","Tử Vi, Sát tinh đồng cung","df0de9707ff15fdbe8f6ed67b5d4e9a67d38d696ccb3ad09367a13c0f343f821","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:26:6.1.38","Vũ, Xương, Khúc, Khôi, Việt","34b39b02840792442ae1e1ea948a336bca56893085457224f608e4e530d3bcf2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:29:6.1.39","Nhật sáng sủa, Riêu, Đà, Kỵ","1c31ac014588eaea918a0c2cdde4f33b6200fa01d411a6fd0156fa0bec1bc8ac","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:33:6.1.40","Nhật mờ ám, Riêu, Đà, Kỵ","fbadbbbf7e009f3db7a4f1b5897b0e8f68b072ccfdb4025385167961475a021f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:140:37:6.1.41","Nguyệt sáng sủa, Riêu, Đà, Kỵ","834ce1453b58fcfed8addaf31294d3f8cbb95a95deaf12ab7e3257b92cd73496","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:4:6.1.42","Nguyệt mờ ám, Riêu, Đà, Kỵ","83fb155ccc94a59f86cc0283cfc4e15409c44a2264e9791abffdb0d2153fe4a1","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:9:6.1.43","Nhật, Nguyệt, Kỵ đồng cung Sửu, Mùi","a84d6260a9413c9132ea73b8071cc75927a8382e08a467b55ae9e92c5c1ccd60","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:14:6.1.44","Phủ, Tam Không đồng cung","1c292b498c23649ad776ba56f758ce4f25d02474576f7b01a2bfa63178fb2f20","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:18:6.1.45","Tham, Vũ, Hỏa (hay Linh) đồng cung Sửu, Mùi.","b9df34e5642995f02a76953370de06545f49f8dec66267422aa35256408acdcc","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:21:6.1.46","Cự, Kỵ đồng cung","7dd31ce3203b0b3be6040043de0ae000cc58013e230da1d17ecbeed2fa9dac05","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:25:6.1.47","Cự, Hỏa đồng cung","bedf50d2d3fde706b7d8ca3e85289df58dfe4e30e7fc07236655de71bed05bae","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:28:6.1.48","Sát, Kình đồng cung","95830f119e8cdcd472e3fed6e59fc40e4da382811b639e94c71a476e1c0b4a6f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:31:6.1.49","Kình, Đà, Không, Kiếp","8e5de134d6f41f32032ca25e65669ab65ce0bb91a3bd42537a0aaa0ab0bec711","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:35:6.1.50","Kình, Đà, Hỏa","855d349ad89946e5c7df9873bc5d3bbaf5bc353daf8707198dddff0143dda815","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:141:39:6.1.51","Hỏa (hay Linh), Tang đồng cung","ccc0c5af9402b7d48ace3fa67a9f7352e9cf63204502e6d566a91d6ddcdf503c","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:5:6.1.52","Kỵ Kình (hay Đà) đồng cung","39c558dc050af00fefd628888b759fb3116deca135464bb22745002d3fa97780","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:9:6.1.53","Kỵ, Không, Kiếp đồng cung","0ccae29b1b6c5328a0d9b294e3425a9c237a10791aa8dda52305702063461e44","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:12:6.1.54","Kỵ, Bệnh, Phù, Hình","96b3ca7fb05bbab03ef864df6d8dd77d102af5d9882685d2e26a32ba8135dbe0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:19:6.1.56","Cô (hay Qủa), Quang (hay Qúy) đồng cung","d6107f39746de33450c1b6ec8ea52803a23f6d8aa80696715e1ea77cb3aa53a0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:22:6.1.57","Cô (hay Qủa), Hồng (hay Đào) đồng cung","8383410a4a32b2724c5e3334a30512007b9fc158940a1003419aeb74a9efd55c","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:25:6.1.58","Đào, Hồng, Binh, Tướng","3915529ccfa480da1af056369ec1d54dc05eafa0f192e10acbb0d40192c0afd2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:27:6.1.59","Đào, Hồng, Binh, Tướng, Dưỡng, Thai","c5ca76b2d75e6d212e4927a9b0da1c3256d07221f1f19447e3ae371c9a1b5825","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:29:6.1.60","Riêu (hay Tử), nhiều sao thuộc Thủy","87027b44f98dfbd8ec2391556e20a8bd081114db8f1ae0fe4064237254e8549e","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:142:33:6.1.61","Vô Chính diệu","5f0a8858602ab4b142f96f4f76f100fd60fc3bf8b32351de9fb23b68a2745c27","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:143:14:6.2","Nhận định ảnh hưởng các sao tọa thủ tại cung Phúc Đức để luận","b8132637fab9cf3acc9f021d9ce047f23b7b85aad9979568ba62b0ef04159d53","CONTEXT"],
+    ["T1:143:19:6.2.1","Hình sắc và thế đất của âm phần","8d1b30b040e7b1195d7272cd4e0719881b79eda349e15858758ade58063b447a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:146:31:6.2.2","Quy định ảnh hưởng của âm phần","9f8baf7090db753f606b1a8456383844d1bb51f9b5fa1e1e756cadb742a4a463","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:147:33:6.2.3","Vị trí của âm phần","507cace94e15e70cdb50883c5b53eca52f25d13305173b0c722888593924ede8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:149:5:7.1","Tử Vi","3e3a9c51f9bf44f64552df0546f5a36b1c0171f7c9ce947fd3960f8336095ffb","NON_SUPPORTING"],
+    ["T1:149:16:7.2","Liêm Trinh","4c119ff3abe10a99f319dc1388dcffeb6a9ada443f458ee1caff0a074f588d73","NON_SUPPORTING"],
+    ["T1:149:28:7.3","Thiên Đồng","ed4e77616dd890148e6cd6431fa66475f23d94e4ef56670018ab7d3c9f22fd40","NON_SUPPORTING"],
+    ["T1:150:5:7.4","Vũ Khúc","66c6fd853a7e0975d9866f858c28a0a19d55706fe0d3d2136e80300352fd9bef","NON_SUPPORTING"],
+    ["T1:150:19:7.5","Thái Dương","86b731088d6823bbb791024491c8675910ce20180f1fdef2b0b40a121cd1449e","NON_SUPPORTING"],
+    ["T1:150:30:7.6","Thiên Cơ","6192e023759826b560420e0352d51727169cd8e69b9e91e046631bb079d4eddb","NON_SUPPORTING"],
+    ["T1:151:3:7.7","Thiên Phủ","22e10e696f7038c273bd957901be16b7962c0fbd14ac88de62150df4fa91589e","NON_SUPPORTING"],
+    ["T1:151:12:7.8","Thái Âm","6a280c794ddb42d601c15dbc7a06e798fa71869ae3ef2f682eb070e7a184a028","NON_SUPPORTING"],
+    ["T1:151:23:7.8","Tham Lang","8082e89bcdb30b19481825ee704739203834f76646ea90d9e60ca9f08f677792","NON_SUPPORTING"],
+    ["T1:151:35:7.9","Cự Môn","707e57172a027f0c56f82f1830bed0107296496a1e120b023c890f603e3ed2a4","NON_SUPPORTING"],
+    ["T1:152:14:7.10","Thiên Tướng","18e210e4942c3531c1a330ab5b09cca6620e35b6c173eb71b2cc445d1a0926a6","NON_SUPPORTING"],
+    ["T1:152:21:7.11","Thiên Lương","23de4782c8dfca8b46befb30d5a6dcee8de1000f029e4d1aa0edcb9ed67b0f4c","NON_SUPPORTING"],
+    ["T1:152:34:7.13","Thất Sát","a921aabba755bd72ca90c4b6cf2d9e627869f5d8ff7d14ff6c35d9d0a5a04a3d","NON_SUPPORTING"],
+    ["T1:153:11:7.14","Phá Quân","63d369cc652ec7a89b2ea07f6c636281d42e31710e3abd221e0a1bdfa6f1cdff","NON_SUPPORTING"],
+    ["T1:153:33:7.17","Hỏa, Linh","5d6d78493fff58577523911e9cab31b4bc5070c831a629e039f76b3963322820","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:154:3:7.18","Không, Kiếp","e7f9c4daf163be309380fd92e00ea3027e4cc18748ba8ff14cd04a0b6196f716","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:154:7:7.19","Xương, Khúc","376b3f5e62d1a05a7d7bf3417f177781f5f67eb0ce71cbb12cf577cd44269b90","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:154:12:7.20","Khôi, Việt","95555c083a07cfee74eb01c10b83802891adbba3e89e1617b560d3179064f379","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:154:14:7.21","Tả, Hữu","05137e9d2a5bc5290df2c830e7537a5f86a253da2f21c44784cd5f3d4438612e","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:154:23:7.23","Lộc, Khoa","2901c1a419e95b6f0440cfc9ca6327f9077f7af7d492382d1c014b6075c89753","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:154:25:7.24","Hóa Quyền","f533331d90d176665b0b30fcad7ed9e8550ab0d4602cc77452e44d83bce6f55f","NON_SUPPORTING"],
+    ["T1:154:28:7.25","Hóa Kỵ","af96311dfcb2585ca98f9dcd52c6ae4cdcfa4a5c241d091d52c656dd546b2dc6","NON_SUPPORTING"],
+    ["T1:154:32:7.27","Khốc, Hư","195ec38b03186ecb5a8d3dc0b451501bf8b148362afab95feffd51ec9a7407b7","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:154:34:7.28","Long, Phượng","ea7e9938bc2b40d8d024c487d69ad65a7ef802dd6e2ac2ddd317bba3c436f3e4","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:154:36:7.29","Cô, Quả","ed98d79820ff7659e6ed9fd8dc18de2c8e522cd29b993dd5dd4e36bc4f533d00","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:4:7.30","Quang, Qúy","d327837146d2f48dbe55f6515e6982e890b7570828f65e513fe059a25e3cc505","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:10:7.32","Tuần, Triệt án ngữ","db100eb0238a06522ed7f0048b2653776b5499c01b719c75bf865e03007bae5d","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:13:7.33","Tuần, Triệt án ngữ đồng cung","657c121076a29c0ae2ea2edaedd14977aa62ce3b76ceb7968ec1406b682d84d0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:20:7.34","Nhật, Hổ","4eec6a30db7d2cc2f486d00f75db0ccce946f057e58b3a9ed57dbfabb0ade988","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:23:7.35","Nhật, Hổ","8923ec7400fe482bb073fb0cc372eec595f485752b5b6d59291a7ed000582810","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:29:7.38","Cự, Hỏa","033d3df15ccc0160d54f4607826b6a2ea37ed9fc6962b95919025a2c04cf33a0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:31:7.39","Cự, Tang","61dff296fcd568c4656d8f709ac05dd46cb8d6e473b3f4655af68d87986cb984","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:33:7.40","Cơ, Nguyệt","fa343f16bbf522749f9472c7e194940cce938f4df4d1be668171869dbbf53447","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:155:35:7.41","Cơ, Nguyệt, Đà, Kỵ","8b5d7f7c330a4e0383c65ac01565f8ef1db777183223fd17131051abc05a7fb9","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:4:7.42","Cơ, Nguyệt (đồng cung, cung Điền Trạch an tại Thân)","bba37f4bc686e0b1bc67ec1893b43c3885d1a1e8d049c3d669934130423e5870","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:6:7.43","Cơ, Hỏa","b993a68115225af6bd46c5789c1e0a67c13a9d53cf4b525b943c5d898b49c8da","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:8:7.44","Cơ, Hình","b5ca97fb875bf5eaad4c1e6fca3ffd20ae096a30004e41dc61797717ae1e1b92","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:10:7.45","Cơ, Hỏa, Linh, Hình, Việt","bd8712715169409bcbd84d2dd42fbe8e18df1a23737a2fe452c0c3f6aa28e98c","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:12:7.46","Cơ, Hổ","069a986213ab937d8a6d7265aa185df76e031f990a3c828f26b818bd9320577f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:14:7.47","Cơ, Hổ, Kình, Đà","52211d074030ecf88a541ce50542b0fcdaf7bf1f036cc25249e30b7cf58153ab","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:16:7.48","Cơ, Không, Kiếp, Mộc","d1d1de628fa6b228a1c6cd913a185b9bcc587a8f37feb30ade62d6c8cfd75faf","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:21:7.50","Hỏa, Linh, Riêu, Hỉ","5e00732dcfb4e34656f976de3098197ff6b9bbb82de6632d36fee8ba0461e068","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:23:7.51","Hỏa, Linh, Tướng, Binh","bbcad8959f211ab2bdff8b4f63d197c8f35ebf022072c2cb70f18866e10603ec","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:25:7.52","Hỏa, Tang","6e1e38a52c050f74964e9bd4d965a4dde9839eb04399bdfafc4302d6a706310b","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:27:7.53","Không, Kiếp, giáp cung Điền Trạch","674f0a2d7e47b00f40f0695a4e32a243eaedf1ea25de3ebd75a22964e16eca2f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:29:7.54","Không, Kiếp, Tướng, Binh, Tả, Hữu","4a6818f498a6de697758de52047a58f0a632119877b292b63c3b08694d2db0d9","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:156:31:7.55","Không, Kiếp, Tướng, Binh, Kình, Đà","e670c816ccaf9b47374c713c92dc973ff32a22764841bc1d12a691d0a0319c92","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:157:4:7.57","Long, Không, Kiếp","511000b924786de5804b6723ef160ed9137ba0311664043fc20f302ff28729fb","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:157:6:7.58","Khốc, Hư","9ba9e51bfba845e72aeada61958517b4f84588a20083fa24a49a197a10445fba","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:157:8:7.59","Khốc, Hư, Hỏa, Linh","67db4abe09e412ba68d618bcbf9657e01b1b1e14b676a6f9de3ba98a5250cfe4","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:157:11:7.60","Hồng, Riêu, Cái","faa280492b2d9bdfd26801f80233b4cd49a39a4819153d659732714b3bff3cb5","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:157:13:7.61","Quang, Qúy, Cô, Quả, Hồng, Đào","77c03fe725ae11a88ff74465b87e610b3ec3e67f758fabf90f866dc2bc62cc92","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:157:15:7.62","Những trường hợp 7.40 - 7.48 - 7.50 - 7.60 được Tuần hay Triệt án ngữ","e5dcb2d8b6717c207cd757e22882bd1fd083ad6e2bb652ed26f1663e43c6b093","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:157:17:7.63","Vô Chính diệu","c708bd807a3831b7f81c12c4ce956432cfb03ed38cb7dbdea7800bed06307af3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:158:6:8.1","Tử Vi","5d678437fad529169acaa642962ad966b2b8e212aaa66c00b80c85842323826b","NON_SUPPORTING"],
+    ["T1:158:16:8.2","Liêm Trinh","6af7077a23e2ab7ceef2db3c11a922ade959b20671af7ef5750414c96a9c0197","NON_SUPPORTING"],
+    ["T1:158:32:8.3","Thiên Đồng","b48f43f3c7ff00663decb79155c7b4fa6abf719e2c0651527bed2f41692ac0d3","NON_SUPPORTING"],
+    ["T1:159:9:8.4","Vũ Khúc","748b2d740381021e86fac566be84252d39d0d77d34b20e563abe2911886353d5","NON_SUPPORTING"],
+    ["T1:159:24:8.5","Thái Dương","ad1b3ce634fb255dbeed98fe667d8fc0fe727f2a08ff796f4da6c62fda856177","NON_SUPPORTING"],
+    ["T1:160:7:8.6","Thiên Cơ","82d46edbf899b90914197d550509c619c27bdbed06da182f8aaafb53a735e442","NON_SUPPORTING"],
+    ["T1:160:22:8.7","Thiên Phủ","c12bb527347d4727a469a675f11061ee5ca9b3cd0dee3e0628fdf9fb5df0d47f","NON_SUPPORTING"],
+    ["T1:160:31:8.8","Thái Âm","0e1d4324cff60c238469e220f45715159fcb27b16a12d753e2312823c3aa66a6","NON_SUPPORTING"],
+    ["T1:161:11:8.9","Tham Lang","7a6a250e2964ab9454ca52fa1d9a975f6360800bb91d9197a62f640d97ef9fbc","NON_SUPPORTING"],
+    ["T1:161:26:8.10","Cự Môn","9851a80dbd01c8d6bec35b93c9d33b591844e5cfbd5d8927cb6e7faa8d33952d","NON_SUPPORTING"],
+    ["T1:162:6:8.11","Thiên Tướng","4b973386304c3baa294b27c33bcc1004d67e62781c2e1b244ae293ef77afeed2","NON_SUPPORTING"],
+    ["T1:162:17:8.12","Thiên Lương","5122d3d39c5e4ac0e474bc6e62fa3706f1f5e51337bd7e4e3fd21966ee844fb3","NON_SUPPORTING"],
+    ["T1:162:34:8.13","Thất Sát","0142999188ad22bdb9361eff7a9d909e5b6a7768f6a7fade53aa655e641a284e","NON_SUPPORTING"],
+    ["T1:163:13:8.14","Phá Quân","43d7a3c46e3a21239d0da5034a04ed28c5612cd727bc319edca93d7ee395da47","NON_SUPPORTING"],
+    ["T1:163:29:8.14","Sát tinh","13eb3170e0217365d070ae85232bb0d25d0996db7e57425699efdaab93ef3d50","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:164:24:8.15","Xương, Khúc","b29c9f07f3b9c66eb90745f00c2d8e7b28bc9858c8b4cb867be7d192150300df","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:164:26:8.16","Khôi, Việt","481848504d5a032da7b26bd60dab4d0cd7a0a80af1ca4aa5f379a7dcdbc577b3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:164:31:8.17","Tả, Hữu","5d8a843f13d5591872694e6b41dfef4c4be47a21efe08ef09a8555e38f4e8f23","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:164:35:8.19","Hóa Kỵ","d9995d8a5128f91dc0bb3162bfc2c1c1ce7a4db126864017d59c5f00e39adede","NON_SUPPORTING"],
+    ["T1:164:38:8.20","Khoa, Quyền, Lộc","585da0e68db88084315940d124e28f78ab7e15b2037a1ff6aae1f390d6b01795","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:3:8.21","Khốc, Hư","7b0a64cd052db0aaa3a5402d8f0cad09842b44fb1add40739368d0f6df648023","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:14:8.23","Tham, Xương (hay Khúc) đồng cung tại Hợi, Tý","ee57b57beae4860da97eafc5036279774e830dfb41d9af902ceed733a2d6e22e","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:16:8.24","Cự, Đồng, Hình","c2f096a691e02b71105401dcaff7178470f4ef1826dc337952f41daa5d198611","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:18:8.25","Đồng, Âm, Kình đồng cung tại Ngọ","17a3fb359ce727f3c6fd818c20517887b0afe97e70032ee137aad559c23737e1","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:21:8.26","Cơ, Nguyệt đồng cung gặp Tả, Hữu hội hợp","56d82f0b290fae932f7de675f0a680cd06ec746e088c280ac76a4a1375f4553a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:23:8.27","Cơ, Nguyệt, Đồng, Lương tai Dần, Thân, Thìn, Tuất gặp Xương, Khúc,","6cc7dbc0fba11f35602d7bc77231f09a17181ce9b6974d48e39c706ecfcae786","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:26:8.28","Cơ, Nguyệt, Đồng, Lương, Khoa, Tả, Hữu, Quang, Qúy, Quan, Phúc","1767284431f04ba792b89cb926076a20587dd4637432b8bdb47d77b5a859cebe","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:28:8.29","Sát tọa thủ tại Dần, Thân gặp Quyền đồng cung","d44756b53bbea30fb80364d4b1487b184d74f3cc54098ecaf400ccbc2fba46f2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:30:8.30","Lộc, Mã","0d92e285534460e3b385b7155e634f2f35ff94247636ef19213caad950f57806","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:33:8.31","Kiếp, Hư, Hao, Quyền","b6b9feccc52df0984939fd19cc4dd0720f742f03d9f4969d6f3985f8bd344ce7","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:165:36:8.32","Kình, Lực đồng cung","bcbdc6db6fb987457b8ea3454872431663cda755e85345260ab3761e22c0524a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:5:8.33","Kình tọa thủ tại Tứ Mộ gặp Mã","de7be1f9c2b0aab069617f5000402ad6ac81f9da8c20a56ed05d525d88604285","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:7:8.34","Tuế, Hổ, Phù, Xương, Khúc","6741e61fd716aa26b1a92d3d195b03e282d5f381f30b4528f933d6199fe1bc0f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:10:8.35","Xương, Khúc, Tấu, Long, Phượng","1380b0a677e7f8abe497a4aa71e13780874eb9d348bc4231d65ad8609c591876","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:12:8.36","Hồng, Đào, Riêu, Tấu, Cơ, Vũ","6f12d5044f47e6cd555c8ec89f07ab17f5934eef5d08b2f6ba445e93dca69bd6","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:14:8.37","Tướng, Tấu, Phù, Mệnh có Tả, Hữu tọa thủ","ce0850e2d7e928be1ed9cbf0e29b77f86d162fd58b8283711fb3951dceb1785f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:16:8.38","Binh, Hình, Tướng, Ấn","36c7388806e00bead35846d497c36740f49f7451794eec5f27b9ed87794463d1","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:18:8.39","Hổ, Tấu đồng cung","1e4b992f9a600ccadcc5da59da9b503911af72b48b435e741e17fe71750bc4c8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:21:8.40","Hình, Riêu, Y","1eedc267d3650a581e409cd2bf14403d9810c30dd9fa8d61e14bfb81c8af40c0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:23:8.41","Mã, Hỏa, Linh","3b6c6a1cb1b17633d721b5f13da5f5c55e58b75c96af6055ddb13c77e1fd86b8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:25:8.42","Thai, Tọa, Đào, Hồng","d12f32debb1f3b575df3e68ea99b6cc721c13946d3f06dd225ee8c21af501ab1","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:28:8.43","Đào, Hồng tọa thủ tại Tý","de4d88f25620bd0a20e4496d3dd6f34091d83d3736af23ddf9530092efc9ee32","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:166:33:8.45","Vô Chính diệu","7e7eb96eec4c86abdac10ff8a88a7e1f84b0441156abaabb23398215950cd563","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:168:11:9.1","Kết hợp nhận định","109698ebfbeb460a59534336750e1664ccf332c6f700a0bb10d2163d903aaf12","CONTEXT"],
+    ["T1:172:3:9.2","Phụ đoán","fabca4bc07a564cb86e90da85252a38acabadd013aff5178814142b884656960","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:172:4:9.2.1","Xương, Khúc, Khôi, Việt","ed7af42c9d1e6573143aad1e53d676645bbb97faf488f86f54463be2436c12fd","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:172:17:9.2.4","Khoa, Quyền, Lộc","2d601ad71eb3c3a17187d4c1ffc9dba5c470e28f879d9e157a8647a7d01500f0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:172:20:9.2.5","Hóa Kỵ","a39e3ac71535d6e37790ede15de59389e92a18ec05fbec9cab9931f909cf820e","NON_SUPPORTING"],
+    ["T1:172:23:9.2.6","Song Hao","b43db09381cfbb9151ca2e330e820b11d0aebba668d8ac215fd2a25081910147","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:172:26:9.2.7","Khốc, Hư","6001bd06d14556f9fbb6ebc86e907c6c8e0fa70cf2142dc387a89d9a4b046560","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:173:3:9.2.11","Tuần, Triệt án ngữ","4fa5543666c5ea4da9e064f9a1cf7136718ec327397e028e67993f8f5cb3f549","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:173:8:9.2.12","Tả, Hữu, Không, Kiếp","8528952f1d8608c1896f51855554dbab87cc4e8cf677dfa8c1b6c5afa1b1d001","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:173:11:9.2.13","Tả, Hữu, Tướng, Binh","7340af18d782fbaf4a998d552a85f7ac379aaa99ea83661e6340cde1a84c9655","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:173:13:9.2.14","Đào, Quyền đồng cung","e261bf9feef288bec09a51582d94cc0233d1a65b0bb6f75e7cf9bc4f228abb49","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:173:16:9.2.14","Đào, Hồng, Cái, Tả, Hữu đồng cung","d8b66ab85da320a7328bcbe82f9778508a9cc269079599ab24535381e387f926","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:173:21:9.2.16","Thai, Vượng, Đào, Hồng","cc35a1f7408800f27a39ca46c05655d36ee165ae64f1678761804e8b3d1931af","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:174:8:10.1","Tử Vi","a04fd92ae94a5f7b28082afe51f0ed081a37d1ccc141dc801602e7514149c3ca","NON_SUPPORTING"],
+    ["T1:174:20:10.2","Liêm Trinh","d5214dd4bd8e64254aff880a7e97b15aeb50b03a601550676119bf95a88d6788","NON_SUPPORTING"],
+    ["T1:174:35:10.3","Thiên Đồng","5cb7eebe6d31ee856ee68dbf954bb88030cb9403c16a0aaae4fe85f3453c4164","NON_SUPPORTING"],
+    ["T1:175:11:10.4","Vũ Khúc","00bd758a31817a11d1a4bbce4278bdf8c66de31d155a9d45a9d44a7eb000daa8","NON_SUPPORTING"],
+    ["T1:175:21:10.5","Thái Dương","0a5ac3cfe7d56190fd3786716a49e996ff10b3ef8c3d53f32dedda3826cedb67","NON_SUPPORTING"],
+    ["T1:175:30:10.6","Thiên Cơ","ea8bf0e6dfe111d5ef2147b774ff190a8e5b677b49871a6cd7cd0755a9f06675","NON_SUPPORTING"],
+    ["T1:176:4:10.7","Thiên Phủ","f2f1ba5d57984a359e54936dcaa899775629735e43cee5b1f0a37ffdaf38ca99","NON_SUPPORTING"],
+    ["T1:176:14:10.8","Thái Âm","ec98d02d7a279d2890576b5053a665dd2aefaa9faf3cb5359e5652ff0469ce83","NON_SUPPORTING"],
+    ["T1:176:28:10.9","Tham Lang","8a01a9a75a537f51d66ffcfc89b64d4d658edf89fe00cd4187c74000abdb7a86","NON_SUPPORTING"],
+    ["T1:177:3:10.10","Cự Môn","a1ccd12d347c83212f64693769fc4beae4c735c5bfb90b0d0f4a29eba94ff7d3","NON_SUPPORTING"],
+    ["T1:177:8:10.11","Thiên Tướng","06f679bf4b6956cc86c09d05109dbeeab73b2091704c0dedf043a5b1982c94dc","NON_SUPPORTING"],
+    ["T1:177:20:10.12","Thiên Lương","75fe1d824b5fa524b87734cdadbc7a09210eb6e426bc9b2b87cd5e6e06e92329","NON_SUPPORTING"],
+    ["T1:177:31:10.13","Thất Sát","0b0299e4e2c738793c4ecb6ea2ab7504d471d24a529b8c29dfb99628775166b4","NON_SUPPORTING"],
+    ["T1:178:10:10.14","Phá Quân","75c6421e15bde1c4143294e6ced9c316ca81bb11d4236d0324c28e095ab17b0a","NON_SUPPORTING"],
+    ["T1:178:19:10.14","Kình, Đà","3959ad378d4294a192546fc3b0d9be0d1b88732832ac0cbabe85b187ef6fb182","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:178:25:10.16","Hỏa, Linh","bf323a323880521bb2496fa59220a01a33f4f6eeb8a9f7c15a15eb293e4e596b","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:178:27:10.17","Không, Kiếp","9fa18ad48521b643a485ac8a041339f2230fa21ef595e6b99977bbd898613256","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:178:29:10.18","Xương, Khúc, Khôi, Việt","a605f3c84ebecad13a95460774a13647924dea76734af2d7bcc74dbb8e2b4bbb","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:178:31:10.19","Tả, Hữu","6cab03e91233376f2d4b8ab7a8cf64989971bbfb15bf5fdaf17a6145673efd33","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:178:35:10.21","Khoa, Quyền","06ae6b2b21ce13040cf16249363359ecf32c58b8c46c296ff8a73870707204ac","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:178:38:10.22","Hóa Kỵ","dfcc984c52392a5dd87cd3800a9845f975c8f38ee06b792bf812e99a0c939d08","NON_SUPPORTING"],
+    ["T1:179:4:10.23","Song Hao","6b44936a60cf497aaf9a2b5888e50bf852278564ddb55629d11110f3b3d2a683","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:10:10.26","Đào, Hồng, Hỷ","9fa889744bca3b0b7d5303e898eda68b9eca7845165607b183c4f0dccef112e3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:13:10.27","Tuần, Triệt án ngữ","1ecadd52be3e963831783ae14d38a0cf827a13d333561299aa85d82f908e8d79","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:20:10.28","Tả, Hữu, Không, Kiếp","66a575f0de2236d9d80f92ee97d188e2ce33915ab497fef70a7154badd130d7b","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:22:10.29","Lộc Mã","ab30a2e8f163ecca5838e1d26143e69a24acc3b8cdc646c5845cf3c537bee020","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:24:10.30","Tuế, Đà, Kỵ","5eeec60789425703eefeaf9ddc2db89986aa873739ed07bbada666099a7a26ec","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:26:10.31","Hình, Kiếp, Hỏa, Linh","9d7b265d23220081595fc3708b2bffad6dbc4f658ebdfbfe5fb3c9c655179dfc","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:28:10.32","Phục, Không, Kiếp","98783ee92e12171f4c6249a400a541cc37461e1be01cbd5010262d7270da22b6","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:30:10.33","Tướng, Binh, Hồng, Đào","381e8f2538f96c0b80a52ebfcd2e7b835c7fc2f0497ffcd94d87e899500ec298","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:179:32:10.34","Thai, Vượng, Tướng, Binh, Hồng, Đào","386abe139bbae6fa09a009cdebb8f7cccfd2d2e14a6143e63c165672aa8ec16a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:180:5:10.36","Vô Chính diệu","67593be1ff58600d5c544404beb26611fb4dcf270ebefabe8fbb390d6da1859a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:181:23:11.1","Ảnh hưởng của những sao cứu giải","01c4152aabe8289275c6a6d043537bb0766aa404fd305af2d1fd9ac9c225fdcf","CONTEXT"],
+    ["T1:181:24:11.1.1","Tử Vi đơn thủ tại Tý, Ngọ","8c94f610c6d4a91059830b5e8d1f53a170ad574dbd3957f643a935d7361fa35d","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:181:27:11.1.2","Hóa Khoa","082b926e3c2984ba359bc774ed997a2d7b189c72f136a5d3cc7e0d032ae9326e","NON_SUPPORTING"],
+    ["T1:181:36:11.1.5","Đế Vượng","0da861ffedf15c8e09aa525e4d5b2f111501c1bc079c860fc29d8282d12a775b","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:181:38:11.1.6","Tràng Sinh","2bcedc0fe18ae1e1a4100dec0a5e0e7ed4650f2754ef63946773451f0a049642","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:182:5:11.1.8","Hóa Quyền","c2c87cfe991f696fc53f7770e5dd7b557a0a4fe9f56f46117055fb504323366f","NON_SUPPORTING"],
+    ["T1:182:8:11.1.9","Tả, Hữu","390c03e254f54710865f01df1cf9df5d0dc312957cfae3effd74543bd7ee0341","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:182:11:11.1.10","Tuần, Triệt án ngữ","85526fa3fd1018e812c951b3c7bc3fd023e078934241b8808a61545667b9cf0e","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:182:13:11.2","Ảnh hưởng của những sao tác họa","d4255656665a1d0fd3b2425422ab3f76cc54555096374ae2ae0df92eec5ee0f2","CONTEXT"],
+    ["T1:182:14:11.2.1","Liêm Trinh","199d4a589e56905d784e6b9f4111a477b6d8e9f278b593097778a2709299a65d","NON_SUPPORTING"],
+    ["T1:182:22:11.2.2","Thiên Đồng","6900f229f4dd80af9d3ed28a557105f1244f1fdaca4026e38b85a28d164b2723","NON_SUPPORTING"],
+    ["T1:182:28:11.2.3","Vũ Khúc","e331117090082cb590025a7503bad06deb4dfa821937429c41bc2dd7c994554e","NON_SUPPORTING"],
+    ["T1:183:5:11.2.4","Thái Dương","f338172888920d30892153c1d85ccc1b5c2002e57d884e8d4d9372ec81114bdb","NON_SUPPORTING"],
+    ["T1:183:14:11.2.5","Thiên Cơ","f27a5d0853f0be6bdbc94ead1edd4257d4a2ad2a0a52954e1bbf6a8060a35386","NON_SUPPORTING"],
+    ["T1:183:24:11.2.6","Thái Âm","067a9f48fa86ca0231c9408edff6304d312b21d49d21eccabd411e91e7b95f2e","NON_SUPPORTING"],
+    ["T1:183:29:11.2.7","Tham Lang","4e73577d433d826c806e403493d174f53e448c8bf91ac22639980de125786b62","NON_SUPPORTING"],
+    ["T1:184:8:11.2.8","Cự Môn","0fc41fd9379e765a3f350f9a5a8567f7f6bc3d3e660e6458407604c175c32477","NON_SUPPORTING"],
+    ["T1:184:13:11.2.9","Thiên Tướng","92221362020a6d80420a08d385ddaf1e83bb4947179ed79259457b554f1c8608","NON_SUPPORTING"],
+    ["T1:184:20:11.2.10","Thiên Lương","1d4c6dbd63843b37b0d9ae4f16fdfde870511d9830cdd49625f1813dc120ab5f","NON_SUPPORTING"],
+    ["T1:184:23:11.2.11","Thất Sát","454c13a9f2b3943196e3703be519ea6c7c311dec284a978116ce7429868021aa","NON_SUPPORTING"],
+    ["T1:184:33:11.2.12","Phá Quân","126b0f39eb7c8696b1fad22cada01082a8dc78adb829c505d58000e23bf95e1b","NON_SUPPORTING"],
+    ["T1:185:33:11.2.14","Hỏa, Linh","e778abcf94d0a0b36d7f5b81148f3047c191003e7dee076f044291def3c828b2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:186:9:11.2.16","Không, Kiếp","3a49450df44ad8cae7ca7bc70b31f92554508aef5e913db20754861c1f9a744b","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:186:17:11.2.18","Hóa Kỵ","016ceb09903acff3760ec9e2952f636cca99f67d4f2dedef1f442cffbb2da712","NON_SUPPORTING"],
+    ["T1:186:35:11.2.21","Song Hao","154bceb5298513764502d630b3cea394f7fc7176272bc69b8fd36cbf49841cc3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:187:31:11.2.38","Đào, Hồng","eef9269f84b93c3c9d1fde301caafca5de1e020db53f7c993f1c42db7935e016","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:188:7:11.2.31","Thai","8a92d96647df783cac5f6c3db18bcf95e9a0b1f7734f3cac293c5b6a15a1e8b7","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:188:11:11.2.32","Mộc Dục","3a1495b87311993e11cc52c75fbb3cb8636a2f99a3af777378f3fb252f1b5861","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:188:13:11.2.33","Bệnh","a4534fdb6bf8e44af3610ef3f7323cd70b94eb5ea28bfc3240f5d6b98f8f0c14","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:188:20:11.3.35","Thiên Riêu","ffb779dfd6b8f962ae649e929d437c08ef1e7780c4844c4d1833ef2bb5634fa6","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:188:32:11.2.38","Hỷ Thần","315394c79c2bdaa72ef11432907a54e24741d952e36fd9b9f42a09500d8432a2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:188:34:11.2.39","Phục, Hình, Việt","3148e0bb84fd0bdc38a94aac1e9c655d9db20c68323c4ebed95712ce2b00f31c","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:189:4:11.2.40","Cô, Quả","731526f673bb67b7e261430a1cde89369e1c4bb21770b7957145100304445786","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:189:7:11.2.41","Dưỡng","120e293c66185c27b0e9af5f21c3af04bc465acd689cb8d869268a6b87a835ae","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:190:12:12.1","Tử Vi","f57e2842ff01a46af22c0ae659c11bfd8e10c37e79cd66e32bc219f1675f528d","NON_SUPPORTING"],
+    ["T1:190:23:12.2","Liêm Trinh","a497c067563ae8f4a1fdb3ec3bb0493a99317416b1d29fc6fc81c806ba78d621","NON_SUPPORTING"],
+    ["T1:190:33:12.3","Thiên Đồng","ce2159f439f55f1106ff1e9799dd7be3e32e72669363efac75d4585f04477268","NON_SUPPORTING"],
+    ["T1:191:10:12.4","Vũ Khúc","cb709e21058a83e11b22a98d328798c7f953ad35b7d942fbe04dfa6b1e9184a5","NON_SUPPORTING"],
+    ["T1:191:20:12.5","Thái Dương","cc87d5e6d7fd261fa44780f48d37e9a80cedf2de205f3a112ed7729bb32c788a","NON_SUPPORTING"],
+    ["T1:191:26:12.6","Thiên Cơ","78fecd935b4d2fe9b47864768651cc337d35e4a4e08f3ef9dedb964733408290","NON_SUPPORTING"],
+    ["T1:191:35:12.7","Thiên Phủ","6ed65fe73151afcc93b9ae1bf53139f7364f74fe6b03094eba329bd50182bb91","NON_SUPPORTING"],
+    ["T1:192:8:12.8","Thái Âm","e21f1ec391e8153c3260f294ab7a83883862c3774847e76725053191f7a20abb","NON_SUPPORTING"],
+    ["T1:192:17:12.9","Tham Lang","499202493d937e782f9a2bb371193d7d71cda49a164a79e6b7703003004763f1","NON_SUPPORTING"],
+    ["T1:192:27:12.10","Cự Môn","9bda77b65a43994f5d2b74ac20d75bfa2d8aa940917d79e26d6d8e3440e1a31a","NON_SUPPORTING"],
+    ["T1:193:4:12.11","Thiên Tướng","12c9b262b9ebbbbd821887d4bee5ab4b423b5cd7ae0efabd34124c7c4c2046aa","NON_SUPPORTING"],
+    ["T1:193:11:12.12","Thiên Lương","0b7cbe8fc06928f1ced29eb5d0bc54326d04963aad59264ac6bb025c5ebbf192","NON_SUPPORTING"],
+    ["T1:193:23:12.13","Thất Sát","46e1fb1d676f3f39bf497b561dcf1af4abaeb1b1bf2be5a527de28fedfa4b745","NON_SUPPORTING"],
+    ["T1:193:35:12.14","Phá Quân","7465a7536f93af9b7513722022dd3393f471f96b5d768f5b3eab1d53dcf6c591","NON_SUPPORTING"],
+    ["T1:194:12:12.14","Kình, Đà","9c898e0ba9c80a3517a1f305dc3ab8fe935fe6ce49e676a7b261ee308b209833","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:194:16:12.16","Hỏa, Linh","3e311bc8ff63850ba08618b40fd71e1f994f6c2f45f7a39d89a93f4ee7f3c7dd","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:194:20:12.17","Không, Kiếp","eba438c5bbfe6c29faa33940b84299dcbab628939868f284085b7ad1ba3c707a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:194:25:12.18","Xương, Khúc","0fb86c72023d5270f7c9ced0269838dc79a944c69e6e3c4aad5e6c0e420e922f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:194:30:12.19","Khôi, Việt","bbfd29ddd66e42a92898e176d606ab87d078abb39eae2c3b157c61a8af5e3fc3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:194:32:12.20","Tả, Hữu","d9f80728dd062fca3f7b2b490a8701470a7bfe77a6dbcb5e1edd12cb728217c0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:195:3:12.22","Khoa, Quyền","aa04ad42f0d2cd855f6c481abcb34d9bfba336327a6ac05a0c5ad67bc38cc116","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:195:5:12.23","Hóa Kỵ","9832a93e345d50c8da7e216310e5ae8dc56d9ee1e8969d607e0f5420606d5377","NON_SUPPORTING"],
+    ["T1:195:9:12.25","Cô, Quả","7a67d9733daee79e072fea3ae7873de58863cdf1d1eda57e0f6cbcd93a3db099","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:195:11:12.26","Đào, Hồng","03f359785a57b4ee30a1a86ec7abd1cc528c4796f7169bb681deebb0796d8ead","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:195:14:12.27","Song Hao","37074259c94d65c7c4cb65eac266dcf353cf1417dcb2364d9110306d28944534","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:195:19:12.28","Quang, Qúy","30f400ade31ac93f7958174f15cf557e6019cfc9e3c729933d61e020b8487678","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:195:25:12.31","Tử","3b105c3585afd232a4668092c55c3ece316323cfe02cce22f359d0a4bff831e4","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:195:27:12.32","Riêu, Y","2a2dafb892d10ee34fe8b1ea71e40623ecf1c85ec001b442911e1cdcd7191172","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:195:32:12.34","Tuần, Triệt án ngữ","b26994acab2788b4d9033617acaa6a3998642f59718a69b1c4cf8f25372393d3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:5:12.35","Liêm, Kình, Đà, Hỏa, Linh, Không, Kiếp","7fb0f6c98493a52d79b7fa2e359690ccbb8099ec8b4294151b84a654534f692a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:7:12.36","Không, Kiếp giáp cung Tài Bạch, Không, Kiếp, Phục","0cfb1cfe70ce67ece47814c9a47d0d52b450941c6bf19f4fd13266a2182b6c80","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:9:12.37","Không, Kiếp, Tả, Hữu","0673d056052164a8336c8a359ecc29227deeceafdc61b7e299324fe8c842aa4a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:11:12.38","Không, Kiếp, Tả, Hữu, Sát tinh, Tướng, Phục","e6235522270221d78cb5a523e0a5fadfc2903bd09899d6740dd2d94031654eb0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:13:12.39","Lộc, Mã đồng cung","17f440c9b8045a10008fff7eb2840f5e7b28e740ce1e749b889e373b71267f18","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:15:12.40","Lộc, Hồng đồng cung","9b19ae2ffde4b2c51216fe492a5c56741b5bafb401d7348cbe3373fccca67182","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:17:12.41","Lộc, Hao đồng cung","85184f9e1d6e13c13f6ee27bd0b985a3a63cc654b6ba1409b2f66e8f3b4a3838","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:20:12.42","Lộc, Tang, Đà","8bfa83552fc1de8fcd995a1260b58c529e385c9e087941b7103dd37b99bc9ed3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:22:12.43","Lộc, Không, Kiếp","a6c891eb6fa8bb6024c342c37f08626c9106d16537c222e60a7b34b3fb68cc0a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:24:12.44","Lộc, Mã","ccdad923ca564b47073256e8af25979122a4269967146e221b93d25e65d21392","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:27:12.45","Song Hao, Hỏa, Linh","94171c193004ddf1749c56d8570245c98bc690088ec99e8292dd9d2a86cea257","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:29:12.46","Song Hao, Hồng, Đào","28e26c78b3eec07c27ba716a8da0b9212a9cdd7bd66376340e1cff645003b98a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:32:12.47","Song Hao, Không, Kiếp","87ab3e6239a408ede13ec576c6411ee57f70e9057960c88ae77e8bccafa9f9e7","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:196:34:12.48","Long, Phượng, Mộ","b396ef5cf2715aba9f3fc55ced325038493c00aaee71179ef4bd9d06c1594402","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:197:3:12.49","Tuế, Lộc cung","976e7b47d33fcf61edd751d7011f0606f54df23180e5a18bb9fcac51024e8f54","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:197:5:12.50","Tuế, Đà, Kỵ","f4912e60aefd185ca1d5f5729d108c5dc211a269ea7f396fa2081f41dab56f8a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:197:8:12.51","Hình, Cơ, Tuế","8feaeaa5ea47ee0e25bef19ba8ac316212253218e6d1b07cacf384f0c812e5e9","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:197:10:12.52","Hình, Lực đồng cung","46c94156823f34b09e103b64fed14400271437097075767f5f18ba6b3ede90bc","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:197:12:12.53","Hình, Tang, Đào","0a4cfbd1801de206e5a908b2a571f956200e501596ebc343182c47ed1b7f1e21","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:197:18:12.56","Vô Chính diệu","0e66b57aafa1db5554a961f2bf5bf15e83d88bf29e680452af1b25bcb2cd8525","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:198:17:13.1","Tiên quyết","73ffbdc8fe938f5003f9f0ec9cbe0605102643d55368ae23a3d67de680e86dd1","CONTEXT"],
+    ["T1:199:10:13.2","Nhận định ảnh hưởng các sao","1705701fa727ca551f4d2b747440a9fa0c70476b3f3bfbfc9a63bb8fe44b7bdb","CONTEXT"],
+    ["T1:199:11:13.2.1","Tử Vi","21c3d3dc77e7f8a51c3e141aeb666dfcba00f097d1a9c7b26ec6c72d727488fc","NON_SUPPORTING"],
+    ["T1:199:20:13.2.2","Liêm Trinh","48c8ae87af12df732bc78a4e002699edb20b7a4b750d5d386c56f283ee75b9b7","NON_SUPPORTING"],
+    ["T1:199:30:13.2.3","Thiên Đồng","7b6ff0bde8342eb936175d83849836ff19543375b57eebdbe6d17d5155e59b7c","NON_SUPPORTING"],
+    ["T1:200:10:13.2.4","Vũ Khúc","649bc73f9ab07603237540616cdd3d358cfd4353d196f92d279336f9310515f6","NON_SUPPORTING"],
+    ["T1:200:21:13.2.5","Thái Dương","5fbe7b34b72495639e9839abe9e647f2135b0ac3071a37dbc3ba09a6455bf52c","NON_SUPPORTING"],
+    ["T1:200:33:13.3.6","Thiên Cơ","eb3791b4bcf6d4f5ae2bb31d1b57d9f07c6e0209f1306d99379a3d800c6b3992","NON_SUPPORTING"],
+    ["T1:201:7:13.3.7","Thiên Phủ","89c1b4620e6de62410a0297aa91772d50b1a4a53e9f3534dc8cd4802bd19c801","NON_SUPPORTING"],
+    ["T1:201:13:13.3.8","Thái Âm","ad69307fc02399468fa11cc1db0d070fbd4b2a661bd662f405e5564f683adfad","NON_SUPPORTING"],
+    ["T1:201:21:13.3.9","Tham Lang","ebd36fc3f5d444463fc6ddb58db5964d4e8ddddb3c239d8d2ac4a9b5bcc6c531","NON_SUPPORTING"],
+    ["T1:201:30:13.3.10","Cự Môn","68824f083e2e929e5b79e2672c77f127f933eb7fa556ea929b852b4accc7cb84","NON_SUPPORTING"],
+    ["T1:202:8:13.3.12","Thiên Lương","eb4bb47a0c569f0608c383491b349bdb2643167342c1a01c56dbe115b12beb52","NON_SUPPORTING"],
+    ["T1:202:21:13.3.13","Thất Sát","004451259b24b00e3aa17f3b34792d8e20a7c9baec9267aeab186e95c1df6fb6","NON_SUPPORTING"],
+    ["T1:202:35:13.3.14","Phá Quân","16a1b5a9529efe47bbb10dff86a1e15194862ca5e051210fc400e41c6ef4ff9e","NON_SUPPORTING"],
+    ["T1:203:9:13.3.14","Kình, Đà, Không, Kiếp","72140c6f2066d548f5f9a194854768e2bbadf85aeebed90ecd3238311936ab7d","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:203:14:13.3.16","Hỏa, Linh","c1a58acc2c6820ba819088489e633d1d46a2ec04cd2e81b136e5e7aa75a6bed8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:203:19:13.3.17","Xương, Khúc","d5c9e89bf3f64531ad40381cb4b1cd2ebc0eb01e9ec61fa1fefbc1efc57d752c","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:203:23:13.3.18","Khôi, Việt","f391d3356cbc12b4857272b58b121dd94e23bdc9b010746c2ac6e343fcacc3ca","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:203:25:13.3.19","Tả, Hữu","0387f940b5f48ad1d96295eb7e40fb3acb1eef61ed54fa41fc4e63f2d7f070af","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:203:32:13.3.21","Hóa Lộc","91f66f5e772e55342cb92727d9929f7750404dc386cf3329563cd2d1af8e7421","NON_SUPPORTING"],
+    ["T1:203:34:13.3.22","Hóa Quyền","afb0dd4cea4e2fc0c72bd043b2dc47c08760ac3213caaac07607b419fdc866f4","NON_SUPPORTING"],
+    ["T1:203:36:13.3.23","Hóa Khoa","26255c21a5cc7fae39b1031050007484294bbabb3049857a4d0a69fa700079b7","NON_SUPPORTING"],
+    ["T1:204:3:13.3.24","Hóa Kỵ","f317c3878ab2f6523923980badaa5eab08b7346282704e67e04474191461b013","NON_SUPPORTING"],
+    ["T1:204:5:13.3.25","Cô, Quả","131364f5403370fff435f09cd525920d6a6390887802028aaee3764f31f57ed5","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:12:13.3.27","Tràng Sinh","c807b90204fddabcb5d7ee64cf7ec2692afd64b76db7f23f72b4aa7394d2391b","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:14:13.3.28","Mộc Dục","04dac78ae9592560c3d057414b8e0d9ad9b35eafbc3f23f3f411e9ed9d86d80c","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:16:13.3.29","Quan Đới, Lâm Quan","7c901de55a354587d9fde77c06ef045075df49be450bf7db94fa254a4434c215","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:18:13.3.30","Đế Vượng","701ce92c96c2430d29966d1d8f5e1ae325cf9a4aa6f039fed051607dcfcd24f1","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:20:13.3.31","Bệnh","bfa4989aad802be326a0c1bd14335b8583a3f8be8430e7c1abedaae459e3d57a","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:22:13.3.32","Tử","78d68d8d27a3c0499f4c59e47b1ed98e78f54d73e1ba0bf559aff6a1fa55c412","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:24:13.3.33","Mộ (Thai, Dưỡng)","880028b25100bc7a95d030db1986642860112f9c8a45d69429e388c6cadea1f2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:27:13.3.34","Tuyệt","918813719df3966873b2b4afadd82808e4f1a8fd319427b88a7156e226d5766b","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:29:13.3.35","Thai","0dd53488ec2975299123eb7d73f90ce295cf14fd0ba5d6f01eeeb8d8b1d3e9b5","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:31:13.3.36","Dưỡng","7f5e9866e8f768f30eb28aee137dba697c9c7308851ca4ccfd2aeae9e12fc242","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:204:33:13.3.37","Long, Phượng","3ab9c0c36cb700bc25ecc96129ea9d8decda25810a6258bd7c0fb102c6aa2094","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:3:13.3.38","Quang, Qúy","30630bca5efaaf32a980d8e34a7100263d3c17f5790505cb77dfc72d4e79dd44","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:5:13.3.39","Khốc, Hư","058bb98f9947342622738eb92976da91f75df2f092e22eaef26552ea97af2dfc","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:7:13.3.40","Song Hao","e43c1af56b059a1f289d8d28f5512627da3959361f910b8cfc1136a4a135c390","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:10:13.3.41","Thiên Riêu","4da26b2dfb725dc78f5d395228b91a02d27c3c94fe591b4ad063a0ad629761dd","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:19:13.3.45","Tuần, Triệt án ngữ","3d87aef649bce7367c7d8c210414a95a3cb0a82bf7b0c6a012c6be6ed6951836","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:24:13.3.46","Đồng, Đức đồng cung","6801daa14ef49e52891a729d2d748664b0714e0d7b91bf1da03387d820267178","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:26:13.3.47","Nhật sáng sủa, Quang, Qúy","d9fc33ca07e7ae540b47071e03b1a9584a9facf5610d7d538cc6cd649d5f9945","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:28:13.3.48","Nhật, Nguyệt, Thai đồng cung","d73171e00b3ebae4369bb59e95a0297efdf8d7665bc3b6b01dca40d1b38d5377","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:30:13.3.49","Nguyệt, Đồng, Tuế đồng cung tại Tý","04d6b84b8f0f515db056d421465428b166f3511322eddb4c3052e8b092523d82","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:205:32:13.3.50","Nguyệt, Hỏa, Thai","1506e186dfe67ee82058c792bc4127d12507de809c8c9d4ea187a7b18ac307e8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:3:13.3.51","Tướng (hay Lương), Đới đồng cung","17c7d62daa170b35f6746455abdb5a8333e59b46bb975d63396c8e376c63a1e0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:5:13.3.52","Sát, Hình, Hổ đồng cung","32755ffd8a01ae666047eddaafa852d83041aa8c562a9259e8ac7d4cf1de0cae","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:7:13.3.53","Sát, Thai","915e1d50664c3e9f4bbe8181db29e32644c6701487213221c5357d2abac1a18f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:9:13.3.54","Kình, Đà, Không, Kiếp","17ee192b029e23195b55c34088c23fdbbf659a7e312e8dfa63884f0d957705cc","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:11:13.3.55","Lương, Khốc, Tuế","ae20ed9240577c166e2e8aa782d759f6c654eb7ab946c854156a0c8b93e8dda5","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:13:13.3.56","Tả, Hữu, Thai","71e739858892a02e1379d43d4f86345b4d34c2f0132526467704b67601d1dfa6","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:15:13.3.57","Khốc, Hư, Dưỡng","5b7cbf0b3d68fb885466f7b7c1c5293a9c9e27bdc9b3ffd170bd32744413a717","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:17:13.3.58","Hổ, Tang, Không, Kiếp","dc3acbeccd52f63daf01220dc587b82db3c8316e89e838db6dd307d9a9b4549f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:20:13.3.59","Hổ, Tang, Mộc, Kiếp","12fee1986420a9a240498fbe5c5cc63937f1433e50ae2f946e16a9d007da776e","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:22:13.3.60","Hổ, Thai đồng cung","87ed0eb8b99fa8e9fab62ee1024ed33796c863352cf5bdfb30345160fccfe8a4","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:24:13.3.61","Hổ, Kình, Sát","c9ba9f7a78f5b5afb715d322661df6604089ff89607546fe0e1b169b98a4677f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:26:13.3.62","Tướng, Binh, Thai","346b893cbb3d3d45d70f2d676960d68881b81566c31a9b37326b7a59aba7c14c","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:29:13.3.63","Hỷ Thần, Dưỡng","702be095f5948162fa9c71c3944a198f412f9e58443c70b687d5adfa93f4bcae","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:31:13.3.64","Đào, Tử, Phủ","a99f73d4372e97b0bf82972f4d8969058ac93ac3871b1835f60ea72e958cff52","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:206:33:13.3.65","Đào, Hồng, Xương, Khúc","b73edbc14870d1a3bf4555e297e4d95337c5947ffb72a0cba260b087f4669328","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:207:3:13.3.66","Đào, Thai","07072010b2824e720d6d9aa31208f9e6b6ae3abb983819c9552b89fa4972ff96","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:207:5:13.3.67","Quan, Phúc, Quang, Tấu","2e124f237fa5f329c1cbbb08d2fe7feae980429847b0c8d002001da9f742df7e","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:207:7:13.3.68","Vô Chính diệu","f2769349ffd5698d32736296ffa94706df606c05fcaa869782edb88493a3a3a5","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:208:19:14.1","Tử Vi","be3e29e75cf7d070289acc39f55102146c75be9d460ba2a21ffc9d1b8faf6dc8","NON_SUPPORTING"],
+    ["T1:208:35:14.2","Liêm Trinh","896c17f8487bacebb91f3b02d98ab9fcf2a9c8263f83e825fdf100584f4369d9","NON_SUPPORTING"],
+    ["T1:209:8:14.3","Thiên Đồng","4d4ec803361056163287a83bc7539dfc59103e4177b359a5ac8cd153bbdb4545","NON_SUPPORTING"],
+    ["T1:209:25:14.4","Vũ Khúc","6afb9f1e459bbf1f0e433c670415812dbfdecf6d2c7b0d509fa1fef51e26a0b2","NON_SUPPORTING"],
+    ["T1:210:3:14.5","Thái Dương","492efedba644ff8c3203977b14ccf6ae02da25bf0ee0939665d41f5fc47abb45","NON_SUPPORTING"],
+    ["T1:210:14:14.6","Thiên Cơ","44ec9c254778f871d7a37c8753a430bc2be6c3801afd76bf6ea0f01268adf011","NON_SUPPORTING"],
+    ["T1:210:31:14.7","Thiên Phủ","cada98477dceed6b25e982cbfee7026ebe7f85d93be27156c9f6690f9976ac77","NON_SUPPORTING"],
+    ["T1:211:4:14.8","Thái Âm","3bda1a3b130b80dcd7de5bd5cf23f518152ffa6b5b04cc5393a6e5d51e0f460e","NON_SUPPORTING"],
+    ["T1:211:22:14.9","Tham Lang","b708229d5d3dff51b1c0b19faedcf360c7fd2345e2cdd23dfeb6aa3345d270f4","NON_SUPPORTING"],
+    ["T1:211:38:14.10","Cự Môn","df2b47a4c663f32acf8fa9ac01e2e9c056151075eb7796bbd32cc26401bf5a65","NON_SUPPORTING"],
+    ["T1:212:14:14.11","Thiên Tướng","9018397732f081eb31638e6e7b9a601112d0944712b352404d04fb179c4d1353","NON_SUPPORTING"],
+    ["T1:212:32:14.12","Thiên Lương","a1324700f713ace93e96cf7d4dbfaafec06f24665b3d2da09a073f7fde77cf41","NON_SUPPORTING"],
+    ["T1:213:9:14.13","Thất Sát","e779221e98b27ece3a7864ace286fa97e8b5e046529403f1618dd4f4dd1b4e9b","NON_SUPPORTING"],
+    ["T1:213:24:14.14","Phá Quân","41996202f104269ce384c99cd26201544426e7f38d1407aac549294ed85cd272","NON_SUPPORTING"],
+    ["T1:213:38:14.14","Sát Tinh","be075a072796bee41224feb2c930e1280693c67a154c2d10bf610e6615997670","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:214:6:14.16","Xương, Khúc","2bd11489ce69cecbf3a85bc18cc94813b082459c380e03e7582cc1be83e6f5a6","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:214:9:14.17","Khôi, Việt","33bb3e615d2e9d0fe75c49869fc172ac4416aa206bb51cb8b13c3feeee5f14fe","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:214:12:14.18","Tả, Hữu","1446f29bc675ec5f67325af18c341364b0408f2dc8b2405bd2815b23323ad635","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:214:16:14.19","Hóa Lộc","22ab8af91cee6679c68331ff0871dcf1e47b7fdefc0932bc9c901aa1f4d097ed","NON_SUPPORTING"],
+    ["T1:214:18:14.20","Hóa Quyền","7c04010b09150142117e1a9c39e5ef4235b3d71d00e258ff848fbe61f4a524ee","NON_SUPPORTING"],
+    ["T1:214:20:14.21","Hóa Khoa","f614553cb41a07351a7b99fbb365c17e599bfce6f8222049bd77a08e43b77115","NON_SUPPORTING"],
+    ["T1:214:22:14.22","Hóa Kỵ","fa39ce5f0182cc50ed68b3fd6b54d72e4e25e3364b3ee1dbd058f7d4c8398093","NON_SUPPORTING"],
+    ["T1:214:35:14.28","Quang, Qúy","888c8c2c5a05609aa4a95daa07638d05153f9c77b8d972871d5ebe2c61917134","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:3:14.29","Song Hao","60a72826924f08f46deab8f63259f08c4559a93f59089c847c408d1d64ef2b02","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:6:14.30","Cô, Quả","163bd3841c21391a50131354122b915fe6cb632841e27209df579aaff5df1cbb","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:8:14.31","Đào, Hồng","ef9b0c74d738d7379cc59a7c454191e58398bd6305c6a0804801db31c6d707bb","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:16:14.33","Thiên Riêu","54428801249bef952eadf1c417b0568f4b5f4d92af0ba2dc0a5a1b3da2054cb9","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:18:14.34","Tuần, Triệt án ngữ","0671851c94c6c27a21af475a823f94961e6c71d4ff84875ce37677b693f46057","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:21:14.35","Phá Quân, Tuần, Triệt án ngữ","6b4a6ed0ecfef63c8bbd7939d533cc139f68ab8f31302c709a96f862558ed9d8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:23:14.36","Cự, Hỏa, Linh","3b0df16740907bf668bc453b7189ed98c7f0a483fdbfa8c3cbc61b98537b1107","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:25:14.37","Phu Quân có Cự, Kỵ - Mệnh có Cô, Qủa, Kình, Đà, Linh - Tử Tức có","a4245c94ac7bcec7b14a95b241e0901cb1eb0df77acf7149fe2c49fb7421a7c2","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:28:14.38","Tham, Sát Tinh","21a38200a8d27fab33ca2c03a4475b2183b81630932ab75a77646fa6bbd0ecf3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:30:14.39","Thiên Tướng, Đào, Hồng đồng cung","35553ad30c6234b8c2ec86c7097dc0dff5b869c833547af97a421816a4ad9462","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:32:14.40","Tham, Đà đồng cung","62449dc7d7720fd8df51426c29c5b5b1b63d2e38766dd2f2d71fbc88cd6f9145","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:34:14.41","Sát, Đà, Riêu, Dưỡng, Linh, Hỏa","83dc67c18344a788ce3f3f51ec59347fa138f2683189941662781882cbb8f3b8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:215:36:14.42","Kiếp, Kỵ","08da9c7b84dedf769c1efd24dd1efca2490e545025afefa081f056ff6529e4d4","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:4:14.43","Kỵ, Đà, Hồng, Đào","0b52fca4729548ba9d5744151a2bafc75adc5f87d0547ed016fb9444d14653d6","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:7:14.44","Kỵ, Riêu","e64e9be95597ec89aafe2fa44ff5430e039bcd6fbc3253014157f66cf1d05ba8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:9:14.45","Kỵ, Phục cung chiếu","2f8df97adb84f08529e5c2eab6e6f99736cb24ee22d23410d9616815a9f78c69","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:11:14.46","Lộc, Hồng đồng cung","01370b664539e39a2282084579ae20033152a30abd5b0d8042f3a2aadb64c414","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:13:14.47","Lộc, Phượng, Long","68246d2fa1f82544fb01eca52bacf05cafb14e7221f8b03d5bbd088b7b515090","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:20:14.50","Đào, Hồng, Cái","b6dadeff3526d776cd71970d570ec9edd3e05163abc102110ce3832a317b2caf","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:22:14.51","Hồng, Đào, Kỵ","fb80dcebb1b2c11287aa2b597770c2c3bc7b0ec0ea55422e696e0f839d6f7e26","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:25:14.52","Đào, Riêu","b8062beb76db38261a28e851ce28368e697f3776af0a7d1d8da077b567fa9795","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:27:14.53","Mộc, Cái","1274857f360351a6fe310257b2d02e6638f3327b04e5c05a32a305ccd3effc1d","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:216:29:14.54","Đào, Hồng, Tả, Hữu","0f1723d2a067791e23ba038eea96a806b2d002988dba38cdf3b1362dc8f0ae3f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:217:16:15.1","Tiên quyết","e7890bc35f49925bf6e9e30c95f00d0d6bfe84ccf3a6b7207bd68a19116aaf35","CONTEXT"],
+    ["T1:218:4:15.2","Nhận định ảnh hưởng các sao","b5e616531273890f202f0f07f04c50b1ad36c8eece678c4637b1537d574fd03f","CONTEXT"],
+    ["T1:218:5:15.2.1","Tử Vi","a790874b3789fabd1ade0490b667849206efda6e7249b849e1a6cd74ec0b6464","NON_SUPPORTING"],
+    ["T1:218:17:15.2.2","Liêm Trinh","4b19c9b46e96f2f5ad1b1d6ae920be7bc60dd6f903defd9bc4f7e5c5540a6dfc","NON_SUPPORTING"],
+    ["T1:218:27:15.2.3","Thiên Đồng","970ea908b3d2b96abf89ecee215cf04d325d2083ed769d220b11649b1ad180a8","NON_SUPPORTING"],
+    ["T1:219:7:15.2.4","Vũ Khúc","4f4b0b9da4567c29a222a3771192979501da002f114fcb4f8695e21a03efe111","NON_SUPPORTING"],
+    ["T1:219:17:15.2.5","Thái Dương","c571656e9fe74747b630cf2bfa88f3356f07ffb56e919099f03ff93dd3e77760","NON_SUPPORTING"],
+    ["T1:219:33:15.2.7","Thiên Phủ","03735a69666007ac549d1100022f63476040fdc1d69b057b3c72cc2ec707837f","NON_SUPPORTING"],
+    ["T1:220:14:15.2.9","Tham Lang","455275e8a4b6b113e5fd672f5df920c5ee4a0208d7cff0ab7e3b752e3ba49598","NON_SUPPORTING"],
+    ["T1:220:26:15.2.10","Cự Môn","3700bdfdb9ce3f6ff720e83000cd6248ed5a01e9d2a91fafc6f833a1e3fd36c5","NON_SUPPORTING"],
+    ["T1:220:37:15.2.11","Thiên Tướng","6092a6ef6d07c4194a42c45a26b0110eb20296c394b79e1147203a859951825f","NON_SUPPORTING"],
+    ["T1:221:8:15.2.12","Thiên Lương","4b592603954d1ada0dc648a3b9c3eb89b72b86d375e901da34d03bce464b3897","NON_SUPPORTING"],
+    ["T1:221:16:15.2.13","Thất Sát","a92a3db5aefd863ac298067542cf839ab5d2668a7881d3bed8553efb0db0bb17","NON_SUPPORTING"],
+    ["T1:221:27:15.2.14","Phá Quân","f0dd3fd17637229e12a32688993ac070d897ec053b25fa467743490c7a8b19d6","NON_SUPPORTING"],
+    ["T1:222:3:15.2.15","Sát tinh","584f354e91ce98e29d3dfebc6188880ce6c7fe34471442db7075ec52a0ea9eed","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:222:8:15.2.16","Xương, Khúc","16f327eba4099d8c6c695bc83ecc09004cf965854feefa301f288eff4ab98294","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:222:12:15.2.17","Khôi, Việt","07382054e3c07f65b03772f84b2127e7db6f6eeea3f8433da265d3721b7da135","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:222:14:15.2.18","Tả, Hữu","6c492805eb5941e8f936bb1e78d32d23b41fd638c93f966a06e33fae72055fc3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:222:21:15.2.20","Khoa, Quyền, Lộc","37aee63cd9796b00a1046fe099ded8816eb6c4ff93a416e66ccb7c56d8a96030","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:222:23:15.2.21","Hóa Kỵ","9a5ff4c7cf2018e6adf2bd2856248b79acb118691bc59da4f47bec4e72202c85","NON_SUPPORTING"],
+    ["T1:222:25:15.2.22","Song Hao","3b634c7b6737a26d92d446923a8c53226b725be62059ebbe5a4cba26bace72b3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:222:30:15.2.24","Quang, Qúy","c5a4aa0335fee4d43dcd0c93f7f40bd2a7b0061436c330f1aacda0b753fab117","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:222:32:15.2.25","Cô, Qủa","1e0fcaae8481dfd20114d02169196072a630ba0222d7c171a6534c02ec6dea29","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:3:15.2.26","Tràng Sinh","f67ae1302df4eb95e9afb011be061d7189199feb1643d1c088357971acf11a82","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:5:15.2.27","Đế Vượng","9aab93bd886f3ed77d1e97e5d3609611e4387680370440a952940de0c3b7c967","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:7:15.2.28",". Quan Đới, Lâm Quan","4e46e777f916bb63dfa2b11eb1a4aa361f70f74e107274310907142688c01279","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:9:15.2.29","Suy","923ca396c84548e386dab23a4e2512ed41ac669ca77b3822a4e2671f9947afb3","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:11:15.2.30","Bệnh, Thai","3a7a5a9b96b6001272c66a15a5ad76afe25647966c8b0c0db3a72754ec9c50bc","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:13:15.2.31","Dưỡng","01a4d1fc517e502c0c8cac985acb9a430c52253465b73eed282b29541c53b31f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:15:15.2.32","Tử","b3f5e8c553693076acc90e0e4fa77799264ee821f021a013f137db7fbcfd42d7","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:17:15.2.33","Tuyệt","b09a2275ada9a1bce4ae0fcb730ad222d07d268ad5906bf5f5b6022cb44715a6","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:19:15.2.34","Tuần, Triệt án ngữ","3fa6a33f7389c816140302d0de9f570bdb376f4ebfd5939337687e56b0ab14d9","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:25:15.2.35","Tử Vi, Tả, Hữu","464fd6b3af82c52a77d09b26d4b85aa26773178691d306917e450e131bb8b8e5","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:27:15.2.36","Tử Vi, Tang, Tả, Hữu","b320610a691725a3a14425ece39bdce212f165effd6e6fb6ce8b3a4a4244de1e","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:29:15.2.37","Nhật, Nguyệt, Thai đồng cung - Tử Tức có Thai tọa thủ và có","532b03b259fad9f15c69cdbc6ccf37cf8a10d4db50f37c49e3491c1eb1c0ae4c","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:32:15.2.38","Phá, Tướng","12738d6f10bdcc1f80a92e79c270a26db3d083102bcb01d763fd26874e929e5f","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:223:34:15.2.39","Phá, Hình, Kỵ","a37991d104cbd3c8b52af0f4135658edbf1d0dcf11fea7ec140e5b5d1c50dd30","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:224:4:15.2.40","Tang, Mã","423bfe8204a80251f15304278183a3faad5f272439e83e5b8dbf1519e79ebef8","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:224:6:15.2.41","Tang, Trực, Tuế","72aa9d8224389f72f68250ba9a63aa1665bde65b038b7b8c6db95ba591646f25","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:224:8:15.2.42","Tuế, Xương, Khúc","213246c09fd98ad525cc12a166a8abbf25b02ec0aa3bfcf20cf3d58c05bc3ee7","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:224:11:15.2.43","Hồng, Đào, Cái","19f3c114f026841b956549ec802e3ec1b1e4dad01a8451a8cac63ffc42579606","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:224:13:15.2.44","Hồng, Đào, Thai, Binh, Tướng","a591d85b7ce99d41d3e556615811c78e6a3256e896c36d253ca0dcd5bd88bc98","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:224:15:15.2.45","Đào, Riêu, Hỉ","6a2fe2a7c30cd06f35b443ed4d5476437552eb39b173ddfdf591f413ddeefa46","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:224:17:15.2.46","Dưỡng, Tam Không","eaf883518487afe1da2c82bd2f632aafa339de2217120f9a3dca24a5dedec1b0","UNMAPPED_OR_NON_SUPPORTING"],
+    ["T1:224:19:15.2.47","Vô Chính diệu","57e135e240b78b55f678ec46eeec67d03d298ed1bfec157d33fac601a4844e7b","UNMAPPED_OR_NON_SUPPORTING"]
+  ],
+  "higherPrecisionEvidence": [
+    {
+      "starId": "dau_quan",
+      "palaceId": "quan_loc",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "dau_quan:conditions:1"
+      },
+      "evidenceLfSha256": [
+        "7bf6eb029592c964c177f0187cc6dc94cd564347d91b487bb0126a1dcde95e91"
+      ]
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "dien_trach",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "giai_than:conditions:0"
+      },
+      "evidenceLfSha256": [
+        "0351087047837e66ebdc710e6037e6f5916bea0899f0405901478528b00b59d5"
+      ]
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "tai_bach",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "giai_than:conditions:0"
+      },
+      "evidenceLfSha256": [
+        "0351087047837e66ebdc710e6037e6f5916bea0899f0405901478528b00b59d5"
+      ]
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "luu_ha:conditions:1"
+      },
+      "evidenceLfSha256": [
+        "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+      ]
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "luu_ha:conditions:2"
+      },
+      "evidenceLfSha256": [
+        "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1"
+      ]
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "pha_toai:conditions:0"
+      },
+      "evidenceLfSha256": [
+        "e91f26c04ae902feb4349638f8054d4465d77fe968d87aeacdcbb19193f83a31"
+      ]
+    },
+    {
+      "starId": "pha_toai",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "pha_toai:conditions:0"
+      },
+      "evidenceLfSha256": [
+        "e91f26c04ae902feb4349638f8054d4465d77fe968d87aeacdcbb19193f83a31"
+      ]
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "thai_tue:conditions:4"
+      },
+      "evidenceLfSha256": [
+        "4dd338240debf0c6c6cf3c2994c1bf597565891fad8988bc1e794b8b5cb47032"
+      ]
+    },
+    {
+      "starId": "thien_hu",
+      "palaceId": "tat_ach",
+      "file": "docs/engineering/supporting-campaign/contextual-sources/candidates.authored.json",
+      "selector": {
+        "records.proposalId": "SUP-CONTEXT:thien_hu:tat_ach:T1-11.2.25"
+      },
+      "evidenceLfSha256": [
+        "20955fbe35efe6e33eb2ac926c9b7a38bcbecf15e35c17fe1fb22525f5d34177"
+      ]
+    },
+    {
+      "starId": "thien_khoc",
+      "palaceId": "tat_ach",
+      "file": "docs/engineering/supporting-campaign/contextual-sources/candidates.authored.json",
+      "selector": {
+        "records.proposalId": "SUP-CONTEXT:thien_khoc:tat_ach:T1-11.2.24"
+      },
+      "evidenceLfSha256": [
+        "c907843c71e88eae210de250b3b286ad8912244252473350b8d44d25bb7c5f99"
+      ]
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "thien_khong:conditions:0"
+      },
+      "evidenceLfSha256": [
+        "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+      ]
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "thien_khong:conditions:1"
+      },
+      "evidenceLfSha256": [
+        "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba"
+      ]
+    },
+    {
+      "starId": "tue_pha",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "tue_pha:conditions:0"
+      },
+      "evidenceLfSha256": [
+        "cd6506cc6099f0c93bb3d35319267b755c1ddbf8f0e66f1134cd522db59d9ea0"
+      ]
+    },
+    {
+      "starId": "tuong_quan",
+      "palaceId": "menh",
+      "file": "docs/engineering/supporting-campaign/inventory.generated.json",
+      "selector": {
+        "contextualClaims.id": "tuong_quan:conditions:2"
+      },
+      "evidenceLfSha256": [
+        "d3ca82d89035c2241c2fe5cd3ceb6646b820886aa433bf9fde1472cecdc582cd"
+      ]
+    }
+  ],
+  "limitations": [
+    "A located heading is a discovery witness, not source-fidelity approval, an applicability predicate, a reviewed interpretation or publication authority.",
+    "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED is bounded to the stated edition, chapter pages and exact identity method. It is not absence of body mentions, chapter3 clauses, other names or other sources.",
+    "Group headings never supply individual meanings. Unmapped abbreviated headings remain visible for targeted future source/identity review.",
+    "Section spans retain intervening page furniture and stop at the next parsed numeric heading; the index does not rewrite OCR, resolve typography, infer conditions or authenticate the source.",
+    "Existing higher-precision structured/private clauses remain separate and are not downgraded by this heading-only census."
+  ]
+}

@@ -64,9 +64,10 @@ it('committed release: real uncertain nominal-positive cast never displays the r
     transport(host.committed);
     const view = render(<TuViChart {...props('unknown-calendar')}/>);
     await clickStar(view);
-    // The existing single-selection hook maps not_evaluable to its generic
-    // unavailable state. Preserve that behavior; API tests assert the exact code.
-    await screen.findByText('Chưa tải được diễn giải theo sách cổ cho lá số này.');
+    // Calendar uncertainty uses the explicit not-evaluable message.
+    // API tests assert the exact code; transport failures stay distinct.
+    await screen.findByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.');
+    expect(screen.queryByText('Chưa tải được diễn giải theo sách cổ cho lá số này.')).not.toBeInTheDocument();
     expect(screen.queryByRole('region', {name: regionName})).not.toBeInTheDocument();
     expect(view.container.textContent).not.toMatch(/biên di|biên viễn/);
     view.unmount();

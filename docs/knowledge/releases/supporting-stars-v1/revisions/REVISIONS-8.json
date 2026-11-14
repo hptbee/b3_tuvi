@@ -1,0 +1,450 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Eighth append-only supporting-star wording revisions. Motivated only by genuine recorded rejections (2026-11-11); structured claims, conditions, polarity, source evidence and status remain unchanged. New digests require a fresh eligible editorial review.",
+  "revisions": [
+    {
+      "revisionId": "dao_hoa.r8",
+      "starId": "dao_hoa",
+      "base": {
+        "recordId": "supporting-stars-v1.dao_hoa",
+        "contentDigest": "edcd144aefe4d65375eb13881e2226436344fdaa7003298f2907abb0682f7e9e",
+        "sourceRevision": "8a979b3944a244359d9934a3004e34e9a507b54462c491434cdafaf9712d7981",
+        "editorialVersion": "supporting-source-closure-2.1"
+      },
+      "editorialVersion": "supporting-source-closure-2.1+dao_hoa.r8",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dao_hoa-edcd144aefe4.json",
+        "reviewedDigest": "edcd144aefe4d65375eb13881e2226436344fdaa7003298f2907abb0682f7e9e",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": [
+          "Mục an Đào Hoa Sát trong bản chép Toàn Tập quyển ba nêu nơi an sao cho bốn nhóm năm sinh, và chỉ ở hai nhóm sách có lời luận bất lợi riêng. Phần này giữ đúng hai lời luận ấy; không lấy nghĩa chung của cặp Đào–Hồng làm nghĩa riêng và không mở rộng cho mọi người có Đào Hoa."
+        ],
+        "favourableVi": [
+          "Đoạn sách này không cho lời luận tốt riêng nào. Hai nhóm còn lại chỉ được nêu nơi an sao: sinh năm Dần, Ngọ hoặc Tuất thì Đào Hoa Sát an tại Mão; sinh năm Tỵ, Dậu hoặc Sửu thì an tại Ngọ. Sách không luận tốt hay xấu cho hai nhóm này, nên không suy ra nghĩa cho chúng từ hai nhóm kia."
+        ],
+        "unfavourableVi": [
+          "Theo sách ghi, người sinh năm Thân, Tý hoặc Thìn có Đào Hoa Sát an tại Dậu thì làm loạn nhân luân, tức làm rối luân thường đạo lý.",
+          "Theo sách ghi, người sinh năm Hợi, Mão hoặc Mùi có Đào Hoa Sát an tại Tý thì phạm điều kỵ ngay trước mặt (đương đầu kỵ); sách không nói rõ kỵ việc gì.",
+          "Đây là lời luận cổ, không phải lời đoán chắc chắn cho một người cụ thể."
+        ],
+        "conditionsVi": [
+          "Sách ghi lấy năm sinh làm chủ. Lời luận chỉ áp dụng khi đúng chi năm sinh và đúng cung địa chi nơi an sao: sinh năm Thân, Tý hoặc Thìn với sao tại Dậu; hoặc sinh năm Hợi, Mão hoặc Mùi với sao tại Tý. Không thay bằng chi ngày sinh, năm đang xem vận hay tên cung (Mệnh, Tài, Quan…) đóng tại đó."
+        ],
+        "disputesVi": [
+          "Lời làm loạn nhân luân được giữ theo nghĩa rộng là làm rối luân thường đạo lý; sách không nói đó là một tội danh hay một sự việc tình ái cụ thể. Lời kỵ ngay trước mặt không nêu kỵ việc gì hay kết quả ra sao."
+        ],
+        "limitationsVi": [
+          "Nội dung chỉ dựa trên một bản chép mạng tự ghi là Toàn Tập quyển ba; phần chuyển ngữ do AI thực hiện.",
+          "Không diễn rộng lời làm loạn nhân luân thành một tội danh hoặc sự việc cụ thể, và không thêm nghĩa cho chữ kỵ. Phần này không gồm tên gọi khác, ngũ hành, nghĩa tốt của cặp Đào–Hồng, bảng an theo ngày hay sao lưu niên."
+        ]
+      },
+      "citationsUsed": [
+        "SC2-Q-DAO:1-3",
+        "SC2-Q-DAO:2-2",
+        "SC2-Q-DAO:2-3"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (unsupported_assertions, provenance_and_rights_constraints): limitations stated print-edition, image-check, authentication, rights and editorial-review status in public text.",
+          "change": "Deleted every status clause; limitations now only attribute the self-described Toàn Tập quyển ba transcription and say the Vietnamese rendering was done by AI. Statuses stay UNRESOLVED in metadata, unchanged."
+        },
+        {
+          "finding": "MEDIUM (source_fidelity, unsupported_assertions): uncited 'Đối chiếu Tân Biên' cross-check sentence.",
+          "change": "Removed the sentence; no Tân Biên content or citation is used."
+        },
+        {
+          "finding": "MEDIUM (polarity_preservation): hedge 'không biến thành kết luận phẩm hạnh, quan hệ hoặc dự báo cho cá nhân' denied the morality domain of the reading.",
+          "change": "Restated at full strength under a 'Theo sách ghi' frame ('làm loạn nhân luân, tức làm rối luân thường đạo lý'), followed only by the non-certain-prediction sentence."
+        },
+        {
+          "finding": "LOW (polarity, vietnamese_accuracy): 'chỉ dùng lời kỵ' minimised the clause and dropped 當頭.",
+          "change": "Rendered as 'phạm điều kỵ ngay trước mặt (đương đầu kỵ); sách không nói rõ kỵ việc gì', without 'chỉ'."
+        },
+        {
+          "finding": "LOW (source_fidelity): placement-only groups lacked their branches.",
+          "change": "Favourable section now gives Dần/Ngọ/Tuất at Mão and Tỵ/Dậu/Sửu at Ngọ, stating the source gives them no reading."
+        },
+        {
+          "finding": "LOW: engineering status 'Điều kiện được lưu như lời nguồn, chưa là quy tắc diễn giải tự động', 'chi vật lý', 'review editorial', inconsistent 'Đào Hoa sát', 'Hồ sơ' as narrator.",
+          "change": "Removed the engineering sentence; used 'cung địa chi nơi an sao', 'Đào Hoa Sát', 'Phần này'; added the source's 'lấy năm sinh làm chủ' basis. All conditions (birth-year branches, star branches, not day branch, not viewing year, not function palace) kept."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-subagent-author",
+        "model": "claude-opus-5-5",
+        "method": "Source-faithful Vietnamese wording from the retained canonical record and the committed rejection report; wording only; no authentication, rights clearance, approval or publication is supplied."
+      }
+    },
+    {
+      "revisionId": "long_tri.r8",
+      "starId": "long_tri",
+      "base": {
+        "recordId": "supporting-stars-v1.long_tri",
+        "contentDigest": "a4ecc44850b49416ea9764f08d4b91f0fdad5f0b493ea4eef57660aa6bee5ea9",
+        "sourceRevision": "61a2d6aded78ed92fe5cbead0fb720d5936c9cbb5f75b16b4191e80c27c0224f",
+        "editorialVersion": "supporting-source-closure-1.1"
+      },
+      "editorialVersion": "supporting-source-closure-1.1+long_tri.r8",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/long_tri-a4ecc44850b4.json",
+        "reviewedDigest": "a4ecc44850b49416ea9764f08d4b91f0fdad5f0b493ea4eef57660aa6bee5ea9",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Trong bài an Long Trì và Phượng Các của bản chép Toàn Tập quyển ba, nửa đầu câu thơ dành riêng cho Long Trì và gọi vị trí Long Trì là \"phúc nguyên\" (gốc phúc). Phần này chỉ giữ sắc thái phúc lành ấy; các mô tả chung của cặp Long Trì–Phượng Các ở nguồn khác không được chia riêng cho Long Trì tại đây.",
+        "favourableVi": "Theo sách ghi, vị trí Long Trì an theo năm sinh chính là \"phúc nguyên\" (gốc phúc), tức mang tính chất phúc lành theo truyền thống. Câu này không nói riêng về tài lộc, khoa bảng, nhà đất hay hôn nhân, nên ở đây không suy ra những kết quả cụ thể đó.",
+        "unfavourableVi": "Nửa câu dành cho Long Trì không nêu nghĩa bất lợi nào. Không nên suy từ đó rằng có Long Trì thì lá số chỉ còn điều tốt hoặc mọi hoàn cảnh đều được phúc.",
+        "conditionsVi": [
+          "An Long Trì bắt đầu từ cung Thìn, tính cung này là năm Tý, rồi đếm thuận đến chi năm sinh. Ví dụ, người sinh năm Giáp Tý thì Long Trì ở Thìn; người sinh năm Ất Sửu thì đếm từ Thìn sang Tỵ, Long Trì ở Tỵ. Nguồn ghi cách an này áp dụng cho mọi lá số, cả nam và nữ.",
+          "Đây là vị trí an trong lá số gốc theo chi năm sinh. Phần này chỉ dùng cách an theo chi năm sinh như nguồn ghi; không áp dụng cho các hệ phi tinh khác hay sao lưu niên."
+        ],
+        "limitationsVi": [
+          "Phần này biên soạn từ câu riêng về Long Trì trong một bản chép trên mạng ghi là Toàn Tập quyển ba; phần diễn giải tiếng Việt do AI soạn. Đây là tri thức truyền thống, không phải kết luận về lá số của một cá nhân.",
+          "Việc an đúng vị trí giúp xác định đúng sao và cách an trong lá số gốc, nhưng không tự chứng minh nghĩa của sao. Phần này không thêm hành, hóa khí, biệt danh hay nghĩa chung của cặp hoặc nhóm sao."
+        ]
+      },
+      "citationsUsed": [
+        "SC1-LP:2-2",
+        "SC1-LP:1-3"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (unsupported_assertions, provenance_and_rights_constraints): public limitations text stated authentication, image-check, rights and editorial-review status.",
+          "change": "Deleted every status sentence from limitationsVi; kept only attribution to an online transcription labelled Toàn Tập quyển ba and the note that the Vietnamese rendering was written by AI. Internal gaps stay unchanged in the structured record."
+        },
+        {
+          "finding": "MEDIUM (unsupported_assertions): conditions claimed that the eighteen-flying-star system uses an hour-based formula, which the cited lines do not say.",
+          "change": "Replaced with the reviewer's neutral wording: only the birth-year-branch placement the source gives is used; it does not apply to other flying-star systems or annual stars."
+        },
+        {
+          "finding": "MEDIUM (vietnamese_accuracy): English jargon 'natal', 'profile natal', 'review editorial' in public Vietnamese.",
+          "change": "Replaced with 'vị trí an trong lá số gốc theo chi năm sinh' and 'xác định đúng sao và cách an trong lá số gốc'; removed 'review editorial'; removed 'Hồ sơ' as narrator."
+        },
+        {
+          "finding": "LOW (source_fidelity): overview named Tân Biên, which no cited line supports.",
+          "change": "Replaced with 'các mô tả chung của cặp Long Trì–Phượng Các ở nguồn khác'."
+        },
+        {
+          "finding": "LOW (conditional_applicability): line 3 says the rule applies regardless of sex.",
+          "change": "Added 'áp dụng cho mọi lá số, cả nam và nữ' and the two worked examples from line 3 (Giáp Tý at Thìn, Ất Sửu at Tỵ)."
+        },
+        {
+          "finding": "LOW (vietnamese_accuracy): 'dùng lời phúc nguyên' read awkwardly.",
+          "change": "Rewrote as 'gọi vị trí Long Trì là \"phúc nguyên\" (gốc phúc)', keeping the classical term with an explanation, under a 'Theo sách ghi' frame; favourable polarity unchanged and not amplified."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-subagent-author",
+        "model": "claude-opus-5-5",
+        "method": "Source-faithful Vietnamese wording from the retained canonical record and the committed rejection report; wording only; no authentication, rights clearance, approval or publication is supplied."
+      }
+    },
+    {
+      "revisionId": "phuong_cac.r8",
+      "starId": "phuong_cac",
+      "base": {
+        "recordId": "supporting-stars-v1.phuong_cac",
+        "contentDigest": "489db2653938589ae54ae8e587a60c5999fee8ea87768210e10940df991da3e4",
+        "sourceRevision": "84a78e1bdc2bb32e188e974f5500666c7103ef077954a321d1c03cbe5e68b12f",
+        "editorialVersion": "supporting-source-closure-1.1"
+      },
+      "editorialVersion": "supporting-source-closure-1.1+phuong_cac.r8",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/phuong_cac-489db2653938.json",
+        "reviewedDigest": "489db2653938589ae54ae8e587a60c5999fee8ea87768210e10940df991da3e4",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Trong bài an sao Long Trì và Phượng Các của bản chép Toàn Tập quyển ba, nửa sau câu thơ nói riêng về Phượng Các và gọi sao này là cát thần. Mục này chỉ trình bày tên gọi tốt lành đó; nghĩa chung của cặp Long Trì–Phượng Các ở các sách khác chưa được đưa vào mục này.",
+        "favourableVi": "Theo sách ghi, Phượng Các là cát thần, tức sao mang ý tốt lành, theo lời an sao trong nguồn. Câu này không nêu riêng kết quả nào về thi cử, công danh, cưới hỏi, sinh nở hay nhà đất, nên mục này không suy thêm các kết quả ấy.",
+        "unfavourableVi": "Phần câu nói riêng về Phượng Các không có nghĩa bất lợi. Việc nguồn không ghi lời xấu không có nghĩa là sao luôn tốt hay chắc chắn đem lại may mắn.",
+        "conditionsVi": [
+          "Nguồn an Phượng Các khởi từ cung Tuất ứng với năm Tý, rồi đếm nghịch đến chi năm sinh: người sinh năm Giáp Tý có Phượng Các ở Tuất, người sinh năm Ất Sửu có Phượng Các ở Dậu, các năm khác cứ thế suy ra. Cách an này áp dụng như nhau cho nam và nữ.",
+          "Lời gọi cát thần gắn với Phượng Các trong cách an theo năm sinh này. Nguồn không nói đến bảng sao lưu niên và không đặt điều kiện phải có Long Trì cùng cung."
+        ],
+        "limitationsVi": [
+          "Nội dung dựa trên một câu hẹp trong một bản chép điện tử tự ghi là Toàn Tập quyển ba; bản dịch nghĩa do AI chuyển ngữ. Các câu thơ này được chép lại ở nơi khác không được coi là bản đối chứng độc lập.",
+          "An đúng vị trí giúp xác định sao đang được nói đến theo cách an theo năm sinh, nhưng không tự chứng minh ý nghĩa của sao. Mục này không nhận thêm ngũ hành, hóa khí, tên gọi khác, nghĩa chung của cặp hay nhóm sao, và không phải kết luận cho lá số của một người cụ thể."
+        ]
+      },
+      "citationsUsed": [
+        "SC1-LP:2-2",
+        "SC1-LP:1-3"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (unsupported_assertions, provenance_and_rights_constraints): public limitations text stated authentication, image-check, rights and editorial-review status.",
+          "change": "Deleted every authentication, image-check, rights and review-status clause; limitations now keep only the attribution to a digital transcription self-titled Toàn Tập quyển ba and state that the Vietnamese rendering was done by AI. Internal gaps are unchanged."
+        },
+        {
+          "finding": "MEDIUM (vietnamese_accuracy): English jargon 'profile natal', 'review editorial', 'cách an natal'.",
+          "change": "Replaced with 'cách an theo năm sinh'; removed 'review editorial' together with the status sentence."
+        },
+        {
+          "finding": "MEDIUM (vietnamese_accuracy): 'nhân chứng độc lập' mistranslates witness.",
+          "change": "Rewritten as 'không được coi là bản đối chứng độc lập'; the claim of authenticated original was removed."
+        },
+        {
+          "finding": "LOW (source_fidelity): overview pointed at uncited Tân Biên pair meaning.",
+          "change": "Replaced with the reviewer's neutral wording that the shared Long Trì–Phượng Các meaning in other books is not included here."
+        },
+        {
+          "finding": "LOW (conditional_applicability): source line 3 says the placement applies to every chart regardless of sex.",
+          "change": "Added 'Cách an này áp dụng như nhau cho nam và nữ' and the source's own worked examples (Giáp Tý at Tuất, Ất Sửu at Dậu); no condition invented or dropped."
+        },
+        {
+          "finding": "LOW (vietnamese_accuracy): unnatural phrases 'trong riêng lời an sao của nguồn', 'Hồ sơ chỉ biên soạn tên gọi thuận này', 'Nửa câu riêng'.",
+          "change": "Rewritten in natural Vietnamese without 'Hồ sơ' as narrator; favourable reading kept at full strength under a 'Theo sách ghi' frame, unfavourable section still refuses to infer the star is always auspicious."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-subagent-author",
+        "model": "claude-opus-5-5",
+        "method": "Source-faithful Vietnamese wording from the retained canonical record and the committed rejection report; wording only; no authentication, rights clearance, approval or publication is supplied."
+      }
+    },
+    {
+      "revisionId": "thien_khong.r8",
+      "starId": "thien_khong",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_khong",
+        "contentDigest": "acb66276942ec2d406c685466072a91e6993045dae02646a0ce170cd1a7a619b",
+        "sourceRevision": "a2757bf421c1fd5104d3bf24066443641a9cdc32bdfec5201113455837dba35b",
+        "editorialVersion": "supporting-source-closure-2.1"
+      },
+      "editorialVersion": "supporting-source-closure-2.1+thien_khong.r8",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_khong-acb66276942e.json",
+        "reviewedDigest": "acb66276942ec2d406c685466072a91e6993045dae02646a0ce170cd1a7a619b",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": [
+          "Thiên Không ở đây là sao an theo chi năm sinh: an ở cung đứng ngay trước cung Thái Tuế. Tân Biên (mục 8.36) lấy ví dụ Thái Tuế ở Mùi thì Thiên Không ở Thân; phần chú giải của bản chép Toàn Tập (quyển 3) cũng nói người sinh năm Tý có Thái Tuế ở Tý, Thiên Không ở Sửu.",
+          "Nghĩa chính lấy từ mục 3.22 của Tân Biên; tiêu đề mục này ghi Thiên Không thuộc hành Hỏa. Bản chép Toàn Tập có thêm một câu thơ về cung Thân, cung Mệnh gặp sao này."
+        ],
+        "favourableVi": [
+          "Mục 3.22 không nêu một nghĩa cát riêng cho Thiên Không.",
+          "Theo sách ghi, cung Mệnh có Không và Đào tọa thủ đồng cung thì đa mưu, túc trí; nhưng cùng câu ấy sách cũng ghi xảo trá, nên hai nghĩa đi liền nhau, không tách riêng phần mưu trí. Cung Mệnh có Không và Hồng đồng cung thì sách ghi thích ẩn dật, tu hành."
+        ],
+        "unfavourableVi": [
+          "Theo sách ghi, Thiên Không chủ hoang hủy, phá tán, gian hùng, quỷ quyệt, nhưng chẳng làm nên việc gì.",
+          "Theo sách ghi, cung Mệnh có Không và Đào tọa thủ đồng cung thì xảo trá, đi cùng đa mưu, túc trí.",
+          "Bản chép Toàn Tập có câu thơ cho rằng cung Thân, cung Mệnh vốn không nên gặp Thiên Không. Câu thơ còn ghi: nếu hai chủ (Mệnh chủ và Thân chủ) cùng Lộc Tồn gặp sao này thì Diêm Vương chẳng sợ người anh hùng, tức theo sách là điềm rất xấu, nói đến cả chuyện sống chết. Đây chỉ là lời sách cổ, không dùng để kết luận về tuổi thọ của một người cụ thể."
+        ],
+        "conditionsVi": [
+          "Hai câu điều kiện của Tân Biên chỉ nói về cung Mệnh: Không và Đào tọa thủ đồng cung; hoặc Không và Hồng đồng cung (bản chép ghi là \"tọa chủ đồng cung\"). Hai câu này không mở rộng sang các cung khác và chưa được áp dụng tự động vào lá số.",
+          "Câu thơ Toàn Tập nói về cung Thân, cung Mệnh gặp Thiên Không, và về hai chủ cùng Lộc Tồn gặp sao này. Cách hai chủ kết hợp với Lộc Tồn chưa được phân giải, nên câu này chưa được biên soạn thành điều kiện áp dụng cho lá số.",
+          "Phép an dùng chi năm sinh, không dùng giờ sinh hay năm đang xem."
+        ],
+        "disputesVi": [
+          "Thiên Không an theo chi năm sinh ở đây không mặc nhiên được coi là một với sao cùng tên an theo giờ sinh mà một số tài liệu khác nhắc đến.",
+          "Trong câu thơ Toàn Tập, phần chú giải chỉ nói hai chủ là Mệnh chủ và Thân chủ, không nói rõ hai chủ và Lộc Tồn phải gặp Thiên Không theo cách nào. Vì vậy ý câu thơ được nêu đầy đủ ở trên, nhưng chưa biên soạn thành nghĩa áp dụng."
+        ],
+        "limitationsVi": [
+          "Tân Biên ở đây là bản điện tử chép lại. Đoạn Toàn Tập được dẫn từ một bản chép duy nhất đăng trên mạng, chưa rõ thuộc bản in nào; các bản chép lại câu thơ ở nơi khác không được tính là nguồn độc lập.",
+          "Tiêu đề mục 3.22 ghi hành Hỏa; phần này nêu theo tiêu đề đó nhưng chưa dùng làm thuộc tính chung của sao. Phần này không suy rộng thêm tên gọi khác hay nghĩa nào ngoài các câu đã dẫn, và không phải kết luận về lá số cá nhân."
+        ]
+      },
+      "citationsUsed": [
+        "SC2-T1-KHONG:1-4",
+        "SC2-T1-KHONG:2-2",
+        "SC2-T1-KHONG:3-3",
+        "SC2-T1-KHONG:4-4",
+        "SC2-Q-KHONG:1-3",
+        "SC2-P-KHONG:1-3"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (unsupported_assertions, provenance_and_rights_constraints): public limitations text stated authentication, image-check, rights and editorial-review status.",
+          "change": "Deleted that clause entirely; limitations now say only that Tân Biên is an electronic retyped copy and that the Toàn Tập passage comes from a single posted transcription of unidentified print edition. Unresolved provenance and rights stay internal and unchanged."
+        },
+        {
+          "finding": "HIGH (polarity_preservation): adverse Toàn Tập readings (Thân/Mệnh should not meet the star; two chủ plus Lộc Tồn meeting it, the King of Hell clause) were silently omitted.",
+          "change": "Added both readings at full strength to unfavourableVi under a 'theo sách ghi' frame, with an explicit note that it is not a certain longevity prediction; conditionsVi and disputesVi state that the combination rule is unresolved and not compiled into an applied condition."
+        },
+        {
+          "finding": "MEDIUM (source_fidelity, disputes_and_gaps): Toàn Tập passage mischaracterised as identity-only; single working transcription not disclosed.",
+          "change": "Removed 'chỉ hỗ trợ định danh'; overview and disputes say the passage gives placement, the Thân/Mệnh verse and the gloss that hai chủ means Mệnh chủ and Thân chủ, with only the combination unresolved; limitations disclose the single transcription of unidentified print edition."
+        },
+        {
+          "finding": "MEDIUM (source_fidelity): Hỏa element in the cited heading SC2-T1-KHONG line 1 was withheld and implicitly denied.",
+          "change": "Overview and limitations now state that the heading of mục 3.22 gives hành Hỏa and that it is not adopted as a general attribute; facts.attributes is structured and was not patched."
+        },
+        {
+          "finding": "MEDIUM (vietnamese_accuracy): engineering jargon 'mệnh đề P2/P3', 'biệt danh toàn cục', 'review editorial'.",
+          "change": "Removed all three; replaced with plain Vietnamese ('không suy rộng thêm tên gọi khác hay nghĩa nào ngoài các câu đã dẫn')."
+        },
+        {
+          "finding": "LOW: disclaimer negating the morality reading; awkward 'kèm giới hạn'; internal transcription note; unsupported 'bảo đảm phúc lộc' gloss; unattributed hour-based 'truyền thống Địa Không'.",
+          "change": "Used 'Theo sách ghi' frames without a negating disclaimer; rewrote to '..., quỷ quyệt, nhưng chẳng làm nên việc gì'; rephrased the tọa chủ note as 'bản chép ghi là tọa chủ đồng cung'; dropped the phúc lộc gloss; hedged the hour-based star as one 'mà một số tài liệu khác nhắc đến' without naming a tradition."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-subagent-author",
+        "model": "claude-opus-5-5",
+        "method": "Source-faithful Vietnamese wording from the retained canonical record and the committed rejection report; wording only; no authentication, rights clearance, approval or publication is supplied."
+      }
+    },
+    {
+      "revisionId": "thien_phuc.r8",
+      "starId": "thien_phuc",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_phuc",
+        "contentDigest": "0bfade47e6c7222aa73a53b5de5e959b4fff377907e36f5ea7e6673906606a73",
+        "sourceRevision": "48ad2f341f5f72e8fdccd78840abac4c04d797955dd38e7034e5596874666dd2",
+        "editorialVersion": "supporting-source-closure-1.1"
+      },
+      "editorialVersion": "supporting-source-closure-1.1+thien_phuc.r8",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_phuc-0bfade47e6c7.json",
+        "reviewedDigest": "0bfade47e6c7222aa73a53b5de5e959b4fff377907e36f5ea7e6673906606a73",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": [
+          "Thiên Phúc được an theo can năm sinh, theo bài quyết an sao trong Tử Vi Đẩu Số Toàn Tập, quyển ba (theo tiêu đề bản chép). Tiêu đề bài quyết gọi Thiên Phúc là sao quý nhân; đây chỉ là lời trong tiêu đề, không dùng để xếp sao vào một nhóm nào.",
+          "Câu nói về ý nghĩa trong bài quyết gắn với người sinh năm can Tân hoặc Quý, khi đó Thiên Phúc an tại Tỵ. Tám can còn lại có quy tắc an sao trong bài nhưng không có câu nghĩa riêng ở đây."
+        ],
+        "favourableVi": [
+          "Theo sách ghi, người sinh năm can Tân hoặc Quý, Thiên Phúc an tại Tỵ, thì tước lộc ưu hậu, tức chức tước và bổng lộc tốt đẹp, theo cách nói truyền thống.",
+          "Đây là lời luận cổ, không phải lời bảo đảm chức tước hay thu nhập cho một người cụ thể, và không mở rộng sang các can năm sinh khác."
+        ],
+        "unfavourableVi": [
+          "Bài quyết không nêu mặt bất lợi nào cho trường hợp này. Với các can ngoài Tân, Quý, bài quyết chỉ cho vị trí an sao mà không nêu nghĩa riêng; không vì thế mà coi các trường hợp đó là xấu hay thiếu phúc."
+        ],
+        "conditionsVi": [
+          "Câu nghĩa áp dụng khi đủ cả hai điều kiện nguồn nêu: can năm sinh là Tân hoặc Quý, và Thiên Phúc an tại chi Tỵ. Theo quy tắc an sao, với hai can này sao luôn ở Tỵ, nên hai điều kiện luôn đi cùng nhau.",
+          "Can ở đây là can năm sinh, Tỵ là vị trí địa chi của sao trên lá số gốc; không phải can của cung, cung chức năng hay năm đang xem.",
+          "Bài quyết lấy can năm sinh làm gốc để an sao: Giáp tại Dậu, Ất tại Thân, Bính tại Tý, Đinh tại Hợi, Mậu tại Mão, Kỷ tại Dần, Canh và Nhâm tại Ngọ, Tân và Quý tại Tỵ."
+        ],
+        "limitationsVi": [
+          "Nội dung dựa trên một bản chép trên mạng, tự ghi là Tử Vi Đẩu Số Toàn Tập quyển ba; phần chuyển ý sang tiếng Việt do AI thực hiện.",
+          "Câu cuối của bài quyết có thể hiểu là chỉ nói riêng về người sinh năm can Tân, Quý, hoặc là lời kết chung cho cả sao Thiên Phúc; việc tiêu đề gọi sao là sao quý nhân có thể nghiêng về cách hiểu thứ hai. Phần này theo cách hiểu hẹp và chưa chọn cách hiểu nào là chuẩn.",
+          "Quy tắc an sao chỉ cho biết sao nằm ở đâu trong lá số gốc; vị trí an sao tự nó không nói lên ý nghĩa của sao. Phần này không nêu thêm ngũ hành, hóa khí, tên gọi khác, nghĩa khi đi cặp hay đi nhóm, và không phải kết luận về lá số của một người."
+        ],
+        "themeLabelsVi": {
+          "tan_quy_ty_emolument": "Tước lộc ưu hậu khi sinh năm Tân hoặc Quý, Thiên Phúc tại Tỵ"
+        }
+      },
+      "citationsUsed": [
+        "SC1-PHUC:1-3",
+        "SC1-PHUC:2-2",
+        "SC1-PHUC:3-3"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (unsupported_assertions, provenance_and_rights_constraints): public text stated print/image check, authentication, rights and review status.",
+          "change": "Deleted every such sentence from Giới hạn; kept only attribution to the self-described Toàn Tập quyển ba web transcription and that the Vietnamese rendering was done by AI. Internal unresolved provenance and rights statuses are unchanged."
+        },
+        {
+          "finding": "MEDIUM (provenance_and_rights_constraints): pipeline status sentence 'Điều kiện chỉ được lưu như lời nguồn, chưa phải mệnh đề diễn giải tự động' in conditions.",
+          "change": "Deleted the sentence; both source conditions (birth-year stem Tân or Quý; physical branch Tỵ; not palace stem, functional palace or viewing year) are kept in full."
+        },
+        {
+          "finding": "MEDIUM (polarity_preservation): 'ưu' in the closing clause softened to 'thuận', in the favourable text and the theme label.",
+          "change": "Favourable text now reads 'tước lộc ưu hậu, tức chức tước và bổng lộc tốt đẹp' under a 'Theo sách ghi' frame; theme label patched to 'Tước lộc ưu hậu khi sinh năm Tân hoặc Quý, Thiên Phúc tại Tỵ'. The no-guarantee disclaimer stays, without weakening the degree."
+        },
+        {
+          "finding": "MEDIUM (vietnamese_accuracy): English/internal jargon ('profile natal', 'review editorial', 'Hồ sơ' as narrator, 'mệnh đề diễn giải tự động').",
+          "change": "Replaced with reader-facing Vietnamese ('lá số gốc', 'Phần này'); jargon sentences removed or rewritten as the reviewer suggested."
+        },
+        {
+          "finding": "MEDIUM (vietnamese_accuracy): 'nhánh Tân hoặc Quý' misreads heavenly stems as branches.",
+          "change": "Every occurrence replaced with 'người sinh năm can Tân hoặc Quý' or 'trường hợp này'."
+        },
+        {
+          "finding": "MEDIUM (disputes_and_gaps): the closing words of the verse may be read narrowly (Tân/Quý at Tỵ) or as a general closing tag for the star; the alternative was not disclosed.",
+          "change": "Added a Giới hạn paragraph stating both readings, noting the heading's 'sao quý nhân' may favour the broad one, and that the text follows the narrow reading without choosing a standard. Structured claims and the disputes list are unchanged, so no disputesVi section is used (it requires a structured dispute)."
+        },
+        {
+          "finding": "LOW (source_fidelity): heading designation 'quý nhân tinh' never disclosed.",
+          "change": "Overview now says the heading calls Thiên Phúc a sao quý nhân, as heading wording only with no classification adopted."
+        },
+        {
+          "finding": "LOW (vietnamese_accuracy): 'Toàn Tập quyển ba' should name the work.",
+          "change": "Now 'Tử Vi Đẩu Số Toàn Tập, quyển ba (theo tiêu đề bản chép)'."
+        },
+        {
+          "finding": "INFO (conditional_applicability): the two conditions always co-occur for these stems.",
+          "change": "Conditions now state this explicitly and give the full stem-to-branch placement paraphrase from lines 2-3 (no verse reproduced, no Han)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-subagent-author",
+        "model": "claude-opus-5-5",
+        "method": "Source-faithful Vietnamese wording from the retained canonical record and the committed rejection report; wording only; no authentication, rights clearance, approval or publication is supplied."
+      }
+    },
+    {
+      "revisionId": "thien_quan.r8",
+      "starId": "thien_quan",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_quan",
+        "contentDigest": "94450cc3cf26615de08f392f5cbf2e28124626a561e1537ca75e2ab96a72c128",
+        "sourceRevision": "bfced811258c0a75122e707acaa88c16be301cdf3e08fe2ee5d0b76fa85e86e9",
+        "editorialVersion": "supporting-source-closure-1.1"
+      },
+      "editorialVersion": "supporting-source-closure-1.1+thien_quan.r8",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_quan-94450cc3cf26.json",
+        "reviewedDigest": "94450cc3cf26615de08f392f5cbf2e28124626a561e1537ca75e2ab96a72c128",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Trong bài an sao Thiên Quan quý nhân của một bản chép ghi là Toàn Tập quyển ba, câu thơ an sao kết bằng lời luận về sự quý hiển của người có sao này. Phần này chỉ trình bày lời luận riêng ấy, không gộp lời luận chung của Thiên Quan với sao khác.",
+        "favourableVi": "Theo sách ghi, người có Thiên Quan an theo thiên can năm sinh thì quý hiển, tức địa vị được coi trọng và hiển đạt theo cách nói truyền thống, và sách cho rằng điều ấy có thể biết trước. Đây là lời luận truyền thống gắn với sao trong bài an sao, không bảo đảm một người cụ thể sẽ có chức tước hoặc thành đạt.",
+        "unfavourableVi": "Bài an sao này không nêu nghĩa bất lợi nào của Thiên Quan. Không suy từ đó rằng Thiên Quan luôn đem lại kết quả tốt hoặc loại trừ mọi điều bất lợi khác trong lá số.",
+        "conditionsVi": "Bài an sao lấy thiên can năm sinh làm gốc để định cung an Thiên Quan; chẳng hạn người sinh năm Giáp thì an tại cung Mùi, người sinh năm Ất thì an tại cung Thìn. Lời quý hiển không kèm điều kiện về cung chức năng, sao đi cùng, giới tính hay độ sáng, và phần này không thêm những điều kiện ấy.",
+        "limitationsVi": [
+          "Chỉ biên soạn lời luận riêng trong bài an Thiên Quan của một bản chép điện tử đăng trên mạng, ghi là Toàn Tập quyển ba; đây chưa phải toàn bộ lời bàn về sao này.",
+          "Việc đối chiếu cách an sao chỉ giúp xác định đúng sao và vị trí của sao trên lá số gốc; an đúng vị trí không tự chứng minh nghĩa sao. Không thêm ngũ hành, hóa khí, tên gọi khác, nghĩa theo cặp hay nhóm sao, hoặc kết luận cho riêng một người."
+        ]
+      },
+      "citationsUsed": [
+        "SC1-QUAN:1-3",
+        "SC1-QUAN:2-2"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (unsupported_assertions; provenance_and_rights_constraints): limitations stated authentication, image-check, rights and editorial-review status in public text ('Xác thực lịch sử, quyền và review editorial chưa hoàn tất'; 'Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực...').",
+          "change": "Both sentences deleted. The first limitations paragraph now gives only the attribution (an online digital transcription titled Toàn Tập quyển ba) and the narrow scope; open authentication and rights statuses remain internal and unchanged."
+        },
+        {
+          "finding": "MEDIUM (vietnamese_accuracy): English and internal jargon in public text ('profile natal', 'review editorial', 'chủ thể', 'nghĩa cặp/nhóm').",
+          "change": "Rewrote the second limitations paragraph in natural Vietnamese along the reviewer's suggestion: 'xác định đúng sao và vị trí của sao trên lá số gốc', 'ngũ hành, hóa khí, tên gọi khác, nghĩa theo cặp hay nhóm sao'."
+        },
+        {
+          "finding": "LOW (vietnamese_accuracy): 'hồ sơ' used as narrator in overview and conditions.",
+          "change": "Replaced with 'Phần này chỉ trình bày...' and 'phần này không thêm...'."
+        },
+        {
+          "finding": "LOW (source_fidelity): uncited reference to a Tân Biên shared Thiên Quan–Thiên Phúc reading.",
+          "change": "Removed; replaced with the neutral scope statement 'không gộp lời luận chung của Thiên Quan với sao khác'."
+        },
+        {
+          "finding": "LOW (source_fidelity): the 'có thể biết trước' nuance of line 2 was not rendered.",
+          "change": "Favourable reading now says, under a 'Theo sách ghi' frame, that the book holds this can be known beforehand, while keeping the explicit no-guarantee statement for any individual. Polarity and strength unchanged."
+        },
+        {
+          "finding": "INFO (conditional_applicability): placement by birth-year stem is the only basis; no extra condition.",
+          "change": "Condition kept; added the two placement examples given in line 3 (Giáp at Mùi, Ất at Thìn). No structured claim, condition, evidence, polarity or status is changed."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-subagent-author",
+        "model": "claude-opus-5-5",
+        "method": "Source-faithful Vietnamese wording from the retained canonical record and the committed rejection report; wording only; no authentication, rights clearance, approval or publication is supplied."
+      }
+    }
+  ]
+}

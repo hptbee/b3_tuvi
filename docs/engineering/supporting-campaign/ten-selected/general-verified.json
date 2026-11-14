@@ -1,0 +1,215 @@
+{
+  "testedSha": "de5ac454cf6feebeb443418a4ed4f374681f7c81",
+  "records": [
+    {
+      "starId": "dao_hoa",
+      "name": "Đào Hoa",
+      "recordId": "supporting-stars-v1.dao_hoa",
+      "contentDigest": "edcd144aefe4d65375eb13881e2226436344fdaa7003298f2907abb0682f7e9e",
+      "sourceRevision": "8a979b3944a244359d9934a3004e34e9a507b54462c491434cdafaf9712d7981",
+      "editorialVersion": "supporting-source-closure-2.1",
+      "sourceInput": "STANDARD_SOURCE_INPUT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dao_hoa",
+      "privateBundle": ".b3/ai-review/supporting/dao_hoa.json"
+    },
+    {
+      "starId": "thien_khong",
+      "name": "Thiên Không",
+      "recordId": "supporting-stars-v1.thien_khong",
+      "contentDigest": "acb66276942ec2d406c685466072a91e6993045dae02646a0ce170cd1a7a619b",
+      "sourceRevision": "a2757bf421c1fd5104d3bf24066443641a9cdc32bdfec5201113455837dba35b",
+      "editorialVersion": "supporting-source-closure-2.1",
+      "sourceInput": "STANDARD_SOURCE_INPUT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_khong",
+      "privateBundle": ".b3/ai-review/supporting/thien_khong.json"
+    },
+    {
+      "starId": "phuong_cac",
+      "name": "Phượng Các",
+      "recordId": "supporting-stars-v1.phuong_cac",
+      "contentDigest": "489db2653938589ae54ae8e587a60c5999fee8ea87768210e10940df991da3e4",
+      "sourceRevision": "84a78e1bdc2bb32e188e974f5500666c7103ef077954a321d1c03cbe5e68b12f",
+      "editorialVersion": "supporting-source-closure-1.1",
+      "sourceInput": "STANDARD_SOURCE_INPUT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star phuong_cac",
+      "privateBundle": ".b3/ai-review/supporting/phuong_cac.json"
+    },
+    {
+      "starId": "long_tri",
+      "name": "Long Trì",
+      "recordId": "supporting-stars-v1.long_tri",
+      "contentDigest": "a4ecc44850b49416ea9764f08d4b91f0fdad5f0b493ea4eef57660aa6bee5ea9",
+      "sourceRevision": "61a2d6aded78ed92fe5cbead0fb720d5936c9cbb5f75b16b4191e80c27c0224f",
+      "editorialVersion": "supporting-source-closure-1.1",
+      "sourceInput": "STANDARD_SOURCE_INPUT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star long_tri",
+      "privateBundle": ".b3/ai-review/supporting/long_tri.json"
+    },
+    {
+      "starId": "thien_quan",
+      "name": "Thiên Quan",
+      "recordId": "supporting-stars-v1.thien_quan",
+      "contentDigest": "94450cc3cf26615de08f392f5cbf2e28124626a561e1537ca75e2ab96a72c128",
+      "sourceRevision": "bfced811258c0a75122e707acaa88c16be301cdf3e08fe2ee5d0b76fa85e86e9",
+      "editorialVersion": "supporting-source-closure-1.1",
+      "sourceInput": "STANDARD_SOURCE_INPUT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_quan",
+      "privateBundle": ".b3/ai-review/supporting/thien_quan.json"
+    },
+    {
+      "starId": "thien_phuc",
+      "name": "Thiên Phúc",
+      "recordId": "supporting-stars-v1.thien_phuc",
+      "contentDigest": "0bfade47e6c7222aa73a53b5de5e959b4fff377907e36f5ea7e6673906606a73",
+      "sourceRevision": "48ad2f341f5f72e8fdccd78840abac4c04d797955dd38e7034e5596874666dd2",
+      "editorialVersion": "supporting-source-closure-1.1",
+      "sourceInput": "STANDARD_SOURCE_INPUT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_phuc",
+      "privateBundle": ".b3/ai-review/supporting/thien_phuc.json"
+    },
+    {
+      "starId": "thien_tai",
+      "name": "Thiên Tài",
+      "recordId": "supporting-stars-v1.thien_tai",
+      "contentDigest": "60812176966f56b1101b5a804fc31129dd12ebd3bc8df0024367c99bea06ac67",
+      "sourceRevision": "fbef5d65c43a5877126a9bb0994fcd45f26405f943917b7609c4ef9ed7b1aa35",
+      "editorialVersion": "supporting-thien-tai-proposal.1+thien_tai.r7",
+      "sourceInput": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_tai --complete-source-context",
+      "privateBundle": ".b3/ai-review/supporting/thien_tai.json"
+    },
+    {
+      "starId": "giai_than",
+      "name": "Giải Thần",
+      "recordId": "supporting-stars-v1.giai_than",
+      "contentDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
+      "sourceRevision": "24f022d47a935b74a50824e74a716867e48002acc2e4dbf7140143930ac29e71",
+      "editorialVersion": "supporting-giai-than.editorial.1+giai_than.r7",
+      "sourceInput": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star giai_than --complete-source-context",
+      "privateBundle": ".b3/ai-review/supporting/giai_than.json"
+    },
+    {
+      "starId": "luu_ha",
+      "name": "Lưu Hà",
+      "recordId": "supporting-stars-v1.luu_ha",
+      "contentDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
+      "sourceRevision": "21f3f04b330f25588e9a207fc26274a6c8db19a0fb79504847b0bed12695cd86",
+      "editorialVersion": "supporting-luu-ha.1",
+      "sourceInput": "STANDARD_SOURCE_INPUT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star luu_ha",
+      "privateBundle": ".b3/ai-review/supporting/luu_ha.json"
+    },
+    {
+      "starId": "thai_tue",
+      "name": "Thái Tuế",
+      "recordId": "supporting-stars-v1.thai_tue",
+      "contentDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+      "sourceRevision": "1ac59e397645922ab423598b5e85337c021e0afba6b5a2a1a59d5af6aa014fcd",
+      "editorialVersion": "supporting-d-completion.1",
+      "sourceInput": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "evaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thai_tue --complete-source-context",
+      "privateBundle": ".b3/ai-review/supporting/thai_tue.json"
+    }
+  ]
+}

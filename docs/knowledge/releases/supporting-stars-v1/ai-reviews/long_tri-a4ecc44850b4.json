@@ -1,0 +1,108 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "long_tri",
+  "reviewedDigest": "a4ecc44850b49416ea9764f08d4b91f0fdad5f0b493ea4eef57660aa6bee5ea9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:47:35Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable theme is supported by SC1-LP:2 (the Long Tri half-verse: start Ty at Thin, count forward, the birth-year position is 'phuc nguyen chan'). The placement rule matches SC1-LP:2-3. Nothing is copied at length.",
+          "locator": "SC1-LP:2-2; SC1-LP:1-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview names 'Tan Bien' as holding shared pair descriptions, but no Tan Bien line is cited in this bundle. Either cite it or say 'cac mo ta chung cua cap Long Tri-Phuong Cac o nguon khac' without naming an uncited work.",
+          "locator": "publicContent.sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Line 3 states the rule applies to every chart regardless of sex. The conditions paragraph could add 'ap dung cho ca nam va nu' so the reader does not wonder whether a sex condition was dropped.",
+          "locator": "SC1-LP:3-3; publicContent.sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable polarity is kept without amplification. The record says the half-verse gives no adverse reading, and it says that pair-level and annual readings are not distributed here, so nothing is silently omitted. The source has no sex-specific or period reading for this star.",
+          "locator": "publicContent.sections[1-2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public Vietnamese text mixes in English internal jargon: 'vi tri natal', 'profile natal', 'review editorial'. Replace 'Day la vi tri natal theo nam sinh' with 'Day la vi tri an trong la so goc theo chi nam sinh', replace 'xac dinh chu the va profile natal' with 'xac dinh dung sao va cach an trong la so goc', and remove 'review editorial' (see provenance finding).",
+          "locator": "publicContent.sections[3].paragraphs[0]; publicContent.sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'dung loi phuc nguyen' reads awkwardly. Prefer 'goi vi tri Long Tri la \"phuc nguyen\" (goc phuc)' so the classical term is kept and explained.",
+          "locator": "publicContent.sections[0].paragraphs[0]; publicContent.sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school disputes apply. Content gaps (narrow core only, no pair/group meanings, no annual profile) are acknowledged. The internal gaps about edition, authentication and rights must be carried by the platform's canonical disclosure, not by the public prose (see provenance finding).",
+          "locator": "claims.gaps"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The public text states internal review and rights status: 'Xac thuc lich su, quyen va review editorial chua hoan tat.' Delete this sentence; the platform appends the canonical disclosure.",
+          "locator": "publicContent.sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'khong phai cong thuc theo gio cua he muoi tam phi tinh hoac sao luu nien' says that another system has an hour-based formula for this star. The cited lines say nothing of that. Replace with: 'Ho so chi dung cach an theo chi nam sinh nhu nguon ghi; khong ap dung cho cac he phi tinh khac hay sao luu nien.'",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The public text states authentication and verification status: 'Chua xac dinh hoac kiem anh ban in; khong goi day la nguyen ban da xac thuc hoac nhan chung doc lap voi moi ban sao khac.' plus 'Xac thuc lich su, quyen va review editorial chua hoan tat.' These are internal statuses. Remove both. Attribution can stay as 'Bien soan tu cau rieng trong mot ban chep tren mang ghi la Toan Tap quyen ba' (stating that it is a transcription is acceptable).",
+          "locator": "publicContent.sections[4].paragraphs[0]; publicContent.sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "There are no Han characters in the public content. Attribution to the Toan Tap vol. 3 working transcription is correct. unresolved.sourceAuthentication and unresolved.rights stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and fact against SC1-LP lines 1-3 (the Long Tri/Phuong Cac placement verse and its natal explanation). The favourable 'phuc nguyen' theme and the placement rule (start Ty at Thin, count forward to the birth-year branch) are faithful, polarity is preserved, and there are no Han characters, name-based inferences or certain predictions. Rejected because the limitations section states internal authentication, image-verification, rights and editorial-review status in public text (HIGH). The text also includes an unsupported claim that the eighteen-flying-star system uses an hour-based formula (MEDIUM), and English jargon ('natal', 'profile', 'review editorial') in public Vietnamese (MEDIUM).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -73,7 +73,10 @@ test('real mounted HTTP serves the corrected 04a reading on exactly its Hợi/Ca
   if(f.proseNecessaryMatch){
    assert.equal(served.length,1,f.id);
    assert.deepEqual(served[0].interpretations,[{...released04a.publicContent,applicability:'APPLIES',provenance:released04a.provenance}],f.id);
-  }else assert.equal(served.length,0,f.id);
+  }else{
+   assert.equal(served.length,0,f.id);
+   assert.ok(!JSON.stringify(body).includes(released04a.publicContent.paragraphs[0]),f.id);
+  }
   assert.deepEqual(body.formations,{availability:'withheld',interpretation:null,method:'NONE'});
   assert.doesNotMatch(JSON.stringify(body),/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|sourceRevision|"input"|"name"/u);
  }

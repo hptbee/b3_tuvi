@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dao_hoa",
+  "reviewedDigest": "4e3d76201f96b22c13edf74d7d61f7f34508404ed3f2a5be77b3958dd71d542c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T11:03:33Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All four placements check against the verse plus line 3: Dần/Ngọ/Tuất go to Mão (rabbit, and stated explicitly in line 3), Thân/Tý/Thìn to Dậu (rooster), Hợi/Mão/Mùi to Tý (rat) and Tỵ/Dậu/Sửu to Ngọ (horse). 'lấy năm sinh làm chủ' renders 以生年為主 correctly. 亂人倫 and 當頭忌 are rendered without additions. The Han verse is not reproduced.",
+          "locator": "SC2-Q-DAO:1-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview states as fact that only two groups have their own readings ('chỉ ở hai nhóm sách có lời luận bất lợi riêng'). That rests on an editorial choice: treating 兔茅裡出 and 馬南方走 as placement images only. The disputes section discloses that choice ('được coi là lời chỉ nơi an sao'), so this is not a defect. A fully consistent wording would be: 'chỉ ở hai nhóm câu thơ có lời luận bất lợi rõ ràng; hình ảnh của hai nhóm kia được coi là lời chỉ nơi an sao'.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text keeps each reading to its birth-year branch triad and the physical branch where the star sits (Dậu, Tý). It excludes the day branch, the viewing year and the function palace, which is consistent with 以生年為主. It does not invent a condition on palace function, sex or period.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The morality reading 亂人倫 is kept at full strength ('làm loạn nhân luân, tức làm rối luân thường đạo lý') and is not euphemised. 當頭忌 is kept as unfavourable. The source has no sex-specific or period readings. The limitations section discloses the omitted scope (shared Đào–Hồng meanings, the day-based table, the annual star). No favourable reading is invented.",
+          "locator": "sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In modern Vietnamese 'đương đầu' usually means 'to confront'. The parenthetical gloss offsets this, but the sentence reads awkwardly. Optional smoother wording: 'thì gặp điều kỵ \"đương đầu\" (sách ghi đương đầu kỵ, có thể hiểu là điều kỵ ngay trước mặt)'.",
+          "locator": "sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text discloses neutrally the broad scope of 亂人倫, the undefined object of 忌, the alternative positional reading of 當頭 (Tý heads the twelve branches), and the choice to treat the rabbit and horse images as placement only. Its single-source basis and narrow scope are acknowledged in the limitations section.",
+          "locator": "sections[4], sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction. Readings carry 'Theo sách ghi', and the text adds a classical-frame sentence. No medical, mortality, fertility or kin-harm certainty appears. The statement that Tý heads the twelve branches is accurate and offered only as a possible reading.",
+          "locator": "sections[2].paragraphs[2], sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The bundle supports 'bản chép mạng tự ghi là Toàn Tập quyển ba' (attributedTitle 紫微斗數全集卷三, an online posting, print edition UNVERIFIED). The text claims no authentication, rights, image check, review or approval status. The bundle has no field recording who translated the text. 'phần chuyển ngữ do AI thực hiện' is a production statement, not a status claim, and is acceptable, but the authoring pipeline should confirm it is accurate.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public sentence of dao_hoa against SC2-Q-DAO lines 1-3 (the 安桃花殺訣 heading, the four-clause verse, and the 以生年為主 note). The placements, the two unfavourable readings (亂人倫 at Dậu for Thân/Tý/Thìn; 當頭忌 at Tý for Hợi/Mão/Mùi) and the birth-year condition are faithful. The morality reading is kept at full strength. The editorial choice to treat the rabbit and horse images as placement only, and the alternative positional reading of 當頭, are disclosed. The public text has no Han characters and no status claims. The remaining findings are LOW or INFO only. Every dimension passes; the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

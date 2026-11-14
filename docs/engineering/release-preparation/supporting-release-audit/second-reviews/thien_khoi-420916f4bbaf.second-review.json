@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "420916f4bbafd1367cda691705dfd6fb775baef55084cb98cf703d14907e201c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T18:08:20Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The note to 魁鉞命身多折桂 reads 如吉方論. The text gives 'phải có cát tinh mới luận như vậy' as its main reading and 'luận như ở phương vị tốt' as an alternative. The more literal sense is the second one (judge it as at an auspicious position). The alternative is visible, so the hedge is adequate. A possible improvement is to lead with the literal reading.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:493"
+        },
+        {
+          "severity": "LOW",
+          "text": "諸吉加臨 is rendered 'các cát tinh gia hội'. 'gia lâm' would be closer to the source, but the meaning is preserved.",
+          "locator": "sections[1].paragraphs[0]; KV-J2:449"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked against KV-J2:85-86 and 449, KV-WS1:10, and KV-J3:492-496 and 505: classification, element, Thiên Ất quý nhân, the J2 favourable and unfavourable predicates, the Hy Di answer (司科, 上界和合之神, 坐貴向貴, 更迭相守, 美妻, 貴人扶助, 有凶不以為災, 居官, 僧道, 宰輔之妻, 加惡殺 私情淫佚) and the J3 formations all match the cited lines. The example note to 夾命 (辰宮, 卯, 巳) is omitted; it is illustrative only.",
+          "locator": "all sections"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept as stated: Mệnh/Thân placement; extra cát tinh where the source requires it; hung tinh/Hóa Kỵ; 坐貴向貴; Khôi at Mệnh with Việt at Thân or the reverse, plus the listed co-stars; no 刑殺沖 for the đài phụ formation; and nữ mệnh. The text visibly flags as open: whether one star alone at Mệnh/Thân satisfies the pair-subject condition, the scope of the after-forty 墓庫 clause, the sex condition of the 美妻 line, the meaning of 輔星, and which three stars line 505 means. Palace lines are disclosed as not encoded, which is consistent with OD-SUP-KV-01 point 2.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings are kept at full strength: not becoming a distinguished man of letters, only a teacher; for women with 惡殺, wealthy but unable to avoid 私情淫佚 (attributed to nữ mệnh as an explicit contextual inference); and 平常, 只宜僧道. The period (hạn) readings, including the childbirth-related ones, are disclosed rather than silently dropped. The chronic-illness variant clause is disclosed as withheld under OD-SUP-KV-01 point 4. The women-only readings (宰相婦, 逢兇殺也主富貴, 旺夫益子) are present.",
+          "locator": "sections[2], sections[4], sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'phụ nữ có thêm tin vui' for 女子添喜 is acceptable but loose; it appears only in the disclosure of omitted period readings.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing 痼疾尤多 / Ming 痼疾烟霞 variant is described neutrally, with no precedence and no reading presented, as OD-SUP-KV-01 point 4 requires while the Ming witness has not been read from the page image. The statement that one reading concerns prolonged illness is defensible, because 烟霞痼疾 is an idiom for love of reclusion. The gaps (palace lines, pair identity, period readings, the illegible note to line 496) are acknowledged.",
+          "locator": "sections[4].paragraphs[0]; disputes[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The claim that the lines naming Thiên Khôi alone or with other stars repeat the joint predicates rests on OD-SUP-KV-01 and is not cited in this bundle, so it cannot be verified here.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'ắt' appears only with examination success, marriage and noble help, as in the source (必). There is no certain medical, mortality, fertility or kin-harm prediction. The text is framed as the book's traditional statement, not a conclusion about the reader. Nothing is inferred from the star's name or placement.",
+          "locator": "sections[0], sections[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is to Tử Vi Đẩu Số Toàn Thư and to Hy Di tiên sinh for the 問答 passage. The public text has no Han characters and no claims about rights, authentication, image-check, review or approval status. The content is paraphrase, not lengthy reproduction. Source authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of the current digest of the joint Khôi Việt general record for Thiên Khôi against KV-J2:85-86 and 449, KV-WS1:10 and KV-J3:492-496 and 505. Every statement is traceable to the cited lines. Conditions are kept, and their open scope questions are visibly flagged. Favourable, unfavourable, women-only and period readings are present or explicitly disclosed. The Qing/Ming variant clause is withheld neutrally per OD-SUP-KV-01 point 4. The text states visibly that the source speaks of the pair and gives Thiên Việt no separate meaning. There is no Han text, no status text and no certain health or kin prediction. Only LOW and INFO findings remain, so every dimension passes and the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

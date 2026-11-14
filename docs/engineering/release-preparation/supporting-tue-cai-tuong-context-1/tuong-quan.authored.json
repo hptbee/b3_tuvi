@@ -1,0 +1,183 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "supporting-tuong-quan-context-1",
+  "about": "Source-scoped supporting Mệnh clause with complete edition context and scoped identity mapping; no registered editorial review or publication.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "codex-supporting-tue-tuong-context",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/tuong-quan-units.json",
+    "sha256": "8fbf429cd45780c1bc54126b6db4f8830aa94172493f75caf07f701974c49466"
+  },
+  "sources": [
+    {
+      "id": "T1-TUONG-CLAUSE",
+      "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt",
+      "startLine": 9,
+      "endLine": 9,
+      "sha256": "449dda2b82066c78cf47fad70e956043e977a16164754ff84e01a75c3bea40e1",
+      "fullFileSha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "- Đàn bà mà cung Mệnh có tướng tọa thủ: hay ghen tuông, hay lấn át chồng. ",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-TUONG-QUAN-CONTEXT",
+      "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt",
+      "startLine": 1,
+      "endLine": 9,
+      "sha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+      "fullFileSha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3.67. Tướng Quân (Mộc) \n- Can đảm, dũng mãnh, hiên ngang, kiêu căng, có óc lãnh tụ, thích cầm đầu. \nLợi ích cho việc cầu công danh. \n- Chủ uy quyền, những việc có liên quan đến quân sự. \n- Gặp Thiên, Tướng đồng cung: uy quyền hiển hách. \n- Gặp Tuần, Triệt án ngữ, ví như ông tướng cụt đầu (đoản đầu tướng quân): \ntổn hại đến công  danh, quyền thế. Chủ sự truất giáng, bãi cách, tai nạn, xe cộ hay \ndao súng, sát hại rất khủng khiếp. \n- Đàn bà mà cung Mệnh có tướng tọa thủ: hay ghen tuông, hay lấn át chồng. ",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-TUONG-MAPPING",
+      "path": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json",
+      "sha256": "8000085317df2b3e3cf116454aa157ab7d3a1f7dde00dc93f7923c0933e84fca",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_mapping"
+    },
+    {
+      "id": "T1-TUONG-SOURCE-DESCRIPTOR",
+      "path": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/sources.json",
+      "sha256": "2ba5f3577e4bb65ae878f6846d8c03dc08f6dcbd7b6d2af02b99fc13edceb39f",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_descriptor"
+    },
+    {
+      "id": "T1-TUONG-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/tuong-quan-units.json",
+      "sha256": "8fbf429cd45780c1bc54126b6db4f8830aa94172493f75caf07f701974c49466",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:tuong_quan:menh:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tuong_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-tue-cai-tuong-context.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Tướng Quân của Tân Biên, đàn bà có Tướng Quân tọa thủ cung Mệnh được nguồn mô tả là hay ghen tuông, hay lấn át chồng."
+        ],
+        "conditionVi": "Đàn bà có Tướng Quân tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Chỉ xét trường hợp đàn bà có sao tọa Mệnh; không mở rộng lời luận cho nam, Thân, cung khác hoặc trường hợp chỉ hội chiếu.",
+        "detailVi": "Tên tướng trong câu cuối mục 3.67 được hiểu riêng theo tiêu đề Tướng Quân của mục ấy, không phải sao Thiên Tướng.",
+        "relationNoticeVi": "Những câu trước về quân sự, Thiên, Tướng hoặc Tuần, Triệt được giữ trong ngữ cảnh nguồn; không tự thêm chúng làm điều kiện hay loại trừ cho câu cuối dành cho đàn bà.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.67, trang 48 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu cuối mục Tướng Quân 3.67; giữ trọn mục để đối chiếu điều kiện đàn bà có sao tọa Mệnh và phạm vi tên gọi."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6dfc8658beb0db4a840b9b488caae4414e686a863b7f6f5c101900f73fdd17ea",
+          "sourceIds": [
+            "T1-TUONG-CLAUSE",
+            "T1-TUONG-QUAN-CONTEXT",
+            "T1-TUONG-MAPPING",
+            "T1-TUONG-SOURCE-DESCRIPTOR",
+            "T1-TUONG-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1004aa33590869ed07e4b1972710ced29993b8345c230d4deded348f8f1b9117",
+          "sourceIds": [
+            "T1-TUONG-CLAUSE",
+            "T1-TUONG-QUAN-CONTEXT",
+            "T1-TUONG-MAPPING",
+            "T1-TUONG-SOURCE-DESCRIPTOR",
+            "T1-TUONG-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "13ee4becbd29d8690799bb3ed08c657fa462586bf010bb27b0dba29d08407bca",
+          "sourceIds": [
+            "T1-TUONG-CLAUSE",
+            "T1-TUONG-QUAN-CONTEXT",
+            "T1-TUONG-MAPPING",
+            "T1-TUONG-SOURCE-DESCRIPTOR",
+            "T1-TUONG-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "81261e5d9b295a9620c1ab25585fab18f0c4d569d796eac7aeb40380f56125bc",
+          "sourceIds": [
+            "T1-TUONG-CLAUSE",
+            "T1-TUONG-QUAN-CONTEXT",
+            "T1-TUONG-MAPPING",
+            "T1-TUONG-SOURCE-DESCRIPTOR",
+            "T1-TUONG-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7687d43891e0ef85e398d3ae3806ed6845c4f33c81650729eda4d1c9262695d4",
+          "sourceIds": [
+            "T1-TUONG-CLAUSE",
+            "T1-TUONG-QUAN-CONTEXT",
+            "T1-TUONG-MAPPING",
+            "T1-TUONG-SOURCE-DESCRIPTOR",
+            "T1-TUONG-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e58b6f8fb3c237a4409c9061b71e2d08872d585ca2f5239bebaa4d875d55b089",
+          "sourceIds": [
+            "T1-TUONG-CLAUSE",
+            "T1-TUONG-QUAN-CONTEXT",
+            "T1-TUONG-MAPPING",
+            "T1-TUONG-SOURCE-DESCRIPTOR",
+            "T1-TUONG-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "4ad5987f1e3bd0615bc283069c40fc10e34dcbd58c037dc3624c482adfe08fd3",
+          "sourceIds": [
+            "T1-TUONG-CLAUSE",
+            "T1-TUONG-QUAN-CONTEXT",
+            "T1-TUONG-MAPPING",
+            "T1-TUONG-SOURCE-DESCRIPTOR",
+            "T1-TUONG-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "22cdf9dd69e36197faae90bc85a581e00efbb5c0388ec2295b3234efba37926a",
+          "sourceIds": [
+            "T1-TUONG-CLAUSE",
+            "T1-TUONG-QUAN-CONTEXT",
+            "T1-TUONG-MAPPING",
+            "T1-TUONG-SOURCE-DESCRIPTOR",
+            "T1-TUONG-UNITS"
+          ]
+        }
+      ]
+    }
+  ]
+}

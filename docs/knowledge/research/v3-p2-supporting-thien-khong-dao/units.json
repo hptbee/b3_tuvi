@@ -1,0 +1,144 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PRIVATE_COMPILED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "path": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",
+    "fileLfSha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206",
+    "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPage1Based": 40,
+    "section": "3.22",
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+  },
+  "units": [
+    {
+      "unitId": "P2:thien_khong:menh:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_khong",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_SAME_PALACE_COHOST",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",
+        "line": 3,
+        "endLine": 3,
+        "lfSpanSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+      },
+      "clause": "- Cung Mệnh có Không, Đào tọa thủ đồng cung: xảo trá, đa mưu, túc trí.",
+      "gloss": "The Thiên Không section of the Tân Biên working edition describes slyness, many stratagems and resourcefulness when Không and Đào occupy Mệnh together. The exact local heading and same-edition §3.36 bind these scoped operands to Thiên Không and Đào Hoa, not global aliases.",
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "MORALITY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Exact §3.22 line3 only: same functional Mệnh, named Thiên Không host plus Đào Hoa cohost. Complete §3.22 is retained; complete §3.36 supports scoped Đào/Hồng shorthand only. Do not import its shared meanings, brightness, sex, branch or longevity clauses as conditions/exclusions. Thiên Không is the source natal-year star, never hour-based Địa Không. No global Không/Đào alias or new owner convention is introduced. Xảo trá remains adverse; đa mưu/túc trí remain explicit capacities without a net benefit score. No rule is created for the separately placement-ambiguous Không/Hồng clause. Source binding is not editorial approval or publication.",
+      "encodeStatus": "READY",
+      "blockers": [],
+      "sourceScopeEvidence": {
+        "completeContext": [
+          {
+            "source": "T1-KHONG",
+            "startLine": 1,
+            "endLine": 4,
+            "spanLfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c"
+          },
+          {
+            "source": "T1-DAO-HONG-CONTEXT",
+            "startLine": 1,
+            "endLine": 15,
+            "spanLfSha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199"
+          }
+        ],
+        "sourceDescriptor": "docs/engineering/supporting-campaign/thien-khong-menh/sources.json",
+        "scopedOperandBindings": [
+          {
+            "token": "Không",
+            "starId": "thien_khong",
+            "basis": "Own§3.22 heading, source-scoped natal-year identity already retained; never global Không alias or ĐịaKhông substitution."
+          },
+          {
+            "token": "Đào",
+            "starId": "dao_hoa",
+            "basis": "Same-edition§3.36 full paired heading explicitly expands ĐàoHoa/HồngLoan and reuses Đào/Hồng; scoped source reading only."
+          }
+        ],
+        "placementEvidence": {
+          "thien_khong": {
+            "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-thien-khong.txt",
+            "fileLfSha256": "3cee2a0d697fb16179e326496ec489efd4a0a6f544fe99fa12a80a80086e242b",
+            "physicalLines": 4,
+            "terminalLF": true,
+            "recordedRepositoryBytesSha256": "3cee2a0d697fb16179e326496ec489efd4a0a6f544fe99fa12a80a80086e242b"
+          },
+          "dao_hoa": {
+            "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-dao.txt",
+            "fileLfSha256": "9d86cb04199be6416a031a414cc3304d08aa223e394c1f145bac1d7769628b0f",
+            "physicalLines": 9,
+            "terminalLF": true,
+            "recordedRepositoryBytesSha256": "9d86cb04199be6416a031a414cc3304d08aa223e394c1f145bac1d7769628b0f"
+          }
+        },
+        "canonicalSourceFiles": {
+          "T1-KHONG": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",
+          "T1-DAO-HONG-CONTEXT": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.36.txt"
+        }
+      }
+    }
+  ],
+  "sourceScopePacket": "docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json",
+  "excludedRule": {
+    "unit": "KHONG_HONG_NOT_REGISTERED",
+    "reason": "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT"
+  }
+}

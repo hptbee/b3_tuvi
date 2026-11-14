@@ -1,0 +1,107 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_viet",
+  "reviewedDigest": "94c47afb107b85864b5ccace23685a6d2c2754cc7a83a953433809d3284bbebe",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:19:40Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'có tin vui về con cái' renders 限步巡逢必主女子添喜 and drops 女子 (the woman/female party who has the joy). It sits in the disclosed, non-presented period list, so the effect is small; closer: 'nữ nhân có tin vui (sinh nở)'.",
+          "locator": "KV-WS1:10; sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'chữ phụ tinh không ghi rõ là Tả Phù hay Hữu Bật' presupposes that 輔星 means one of those two. It may also be a generic 'assisting star'. Closer: 'sách không ghi rõ phụ tinh là sao nào'.",
+          "locator": "KV-J3:496; sections[1].paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "All of KV-J2:449, KV-WS1:10, KV-J3:492-494, 496 and 505 are covered. The only omission is the flanking example (命辰, 魁卯, 鉞巳), which does not change the meaning. Classification (吉星, not 正曜), element 火 and 天乙貴人 match KV-J2:85-86 and 449. The Hy Di tiên sinh attribution matches KV-WS1:10."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The conditions paragraph withholds the function-palace lines because their subject is the whole pair and the two stars never share a palace in B3. Yet the Mệnh/Thân readings are also about the pair: 'người có Khôi Việt ở Mệnh hoặc Thân', 'Khôi Việt vào Mệnh theo thế tọa quý hướng quý' and 'Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt'. Mệnh is itself a function palace, and these readings are presented without that limit. A reader whose chart has only Thiên Việt in Mệnh cannot tell whether one star meets the source condition (身命逢之, 入命). The record's own rationale, applied consistently, undercuts these readings, so the conditions are not stated exactly. Fix: append to sections[3].paragraphs[0] 'Các câu về Mệnh, Thân ở trên cũng có chủ ngữ là cả cặp Khôi Việt; sách không nói rõ chỉ một sao ở Mệnh hoặc Thân thì đã đủ điều kiện hay chưa. Riêng câu Khôi ở Mệnh, Việt ở Thân (hoặc ngược lại) và thế tọa quý hướng quý nói đến hai sao ở hai cung khác nhau.' Alternatively, rephrase the palace-line sentence so it no longer gives the never-share-a-palace reason (for example 'Các câu theo từng cung chức năng ngoài Mệnh, Thân chưa được trình bày ở đây.'), and still disclose the pair-subject ambiguity for Mệnh/Thân.",
+          "locator": "sections[3].paragraphs[0]; sections[1].paragraphs[0-1,3]; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Phần lớn lời luận tốt đi kèm điều kiện: ... và không bị sát tinh xung' generalises the 刑殺無沖 condition of the 臺輔 formation (KV-J3:494). Most other favourable lines do not state it. 'Phần lớn' softens this, but a narrower wording would be exact.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The record assigns the 若加恶杀 ... 不免私情淫佚 clause to nữ mệnh by inference from context, and says it is an inference. That is acceptable. However, the theme label 'Nữ mệnh gặp ác sát' states the inferred condition without hedging.",
+          "locator": "KV-WS1:10; facts.themes[female_illicit_affairs_with_malefics]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings are kept at full strength: 不為文章秀士, 不免私情淫佚, 平常只宜僧道. The women-only readings are given both ways (wife of a minister, 旺夫益子, affairs). The period readings and the 40-year 墓庫 caveat are disclosed, not silently omitted. The disputed 痼疾 clause is disclosed as withheld, and the text says one witness reading concerns chronic illness."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural, and the classical terms are kept (tọa quý hướng quý, tể phụ, đài phụ, mệnh phụ, Thiên Ất quý nhân). No Han characters appear in the public text."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing (尤多) and Ming-copy (烟霞) variants of KV-J3:495 are shown neutrally and not presented as a reading, in line with OD-SUP-KV-01 point 4. The public text does not claim an image check. The limitations section discloses that the source speaks of the pair, that no line gives Thiên Việt its own meaning, and that lines naming Thiên Khôi alone repeat the joint predicates."
+        },
+        {
+          "severity": "LOW",
+          "text": "The disclosures that some phú lines name only Thiên Khôi and that no line gives Thiên Việt its own meaning have no citation in this bundle. They rest on OD-SUP-KV-01 and cannot be checked from the bundle.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every 'ắt' is attributed to the book ('Theo sách', 'sách nói') and is attached to favourable outcomes (đỗ đạt, vợ đẹp, quý nhân giúp). None is attached to illness, death or kin harm. No scientific or diagnostic claim is made, and the text says twice that it is not a conclusion about the chart being read."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is a paraphrase, with no lengthy reproduction. It is attributed to Toàn Thư and to Hy Di tiên sinh in the Q&A. The public text states no rights, authentication, review or release status. Source authentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and fact against the cited lines KV-J2:85-86 and 449, KV-WS1:9-10, KV-J3:492-496 and 505. The translation is faithful and the adverse and women-only readings are kept at full strength. Period readings and the KV-J3:495 edition variant are disclosed and not presented, in line with OD-SUP-KV-01. There are no Han characters, no status text and no certain health or death predictions. Rejected on conditional_applicability: the conditions paragraph withholds function-palace lines because their subject is the pair and the two stars never share a palace. The Mệnh/Thân readings are equally about the pair, and the text does not say whether a single star in Mệnh or Thân meets their condition.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

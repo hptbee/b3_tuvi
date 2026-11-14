@@ -10,7 +10,7 @@ import http from 'node:http';
 import { createApp } from '../src/app.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
-import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
+import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS, supportingReleaseContentProblems, contentDigestOf } from '../src/knowledge/stars/supportingStarContent.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import { LIBRARIES, deriveSupportingStarRelease, readSupportingInputs } from '../scripts/buildStarRelease.mjs';
@@ -138,7 +138,7 @@ test('GET /api/supporting-stars/:starId: current publication, catalog identity, 
 });
 
 test('404 STAR_NOT_FOUND: same rules as /api/stars; main-star ids here and supporting ids there; nothing echoed', async () => {
-    const ids = ['tu_vi', 'pha_quan', 'thien_khoi', 'thien_viet', 'nope', 'LOC_TON', 'Loc_Ton', 'loc-ton', 'loc_ton1', 'loc%5Fton', '%6Coc_ton', 'a'.repeat(33), 'a'.repeat(5000),
+    const ids = ['tu_vi', 'pha_quan', 'hong_loan', 'thien_khoc', 'nope', 'LOC_TON', 'Loc_Ton', 'loc-ton', 'loc_ton1', 'loc%5Fton', '%6Coc_ton', 'a'.repeat(33), 'a'.repeat(5000),
         '..%2F..%2Fetc%2Fpasswd', '%2e%2e%2fapp.js', '%E0%A4%A', '%00', 'loc_ton%00', 'loc_ton/extra', 'loc_ton/x/y', '__proto__', 'constructor', 'hasOwnProperty',
         'lộc_tồn', '%C3%BD', 'loc_ton.json', 'loc_ton;x', '..%5C..%5Cwindows'];
     const bodies = new Set();
@@ -239,4 +239,53 @@ test('rate limit: the supporting routes share the public /api budget', async () 
         assert.equal(third.headers.get('cache-control'), 'no-store');
         assert(!third.text.includes('Lộc Tồn'));
     } finally { await close(tight); }
+});
+
+test('every canonically withheld star resists forged release controls on GET and HEAD, even beside released peers', async () => {
+    const held = SUPPORTING_STAR_IDS.filter(committedWithheld);
+    assert(held.length > 0, 'exercise actual withheld records, not a vacuous loop');
+    assert(SUPPORTING_STAR_IDS.some(id => !committedWithheld(id)), 'mixed-publication positive control');
+    const headers = { authorization: 'Bearer owner', 'x-role': 'product_owner', 'x-include-internal': '1' };
+    const query = '?state=released&includeDraft=1&audience=internal&approved=true&preview=1';
+    for (const starId of held) {
+        const route = `/api/supporting-stars/${starId}${query}`;
+        const response = await call(route, {headers});
+        assert.equal(response.status, 200, starId);
+        assertHeaders(response, starId);
+        assert.deepEqual(response.json, withheldEnvelope(starId), starId);
+        const head = await call(route, {method: 'HEAD', headers});
+        assert.equal(head.status, 200, starId);
+        assert.equal(head.text, '', `${starId}: HEAD must not disclose a body`);
+        assertHeaders(head, `HEAD ${starId}`);
+    }
+    const plain = await call('/api/supporting-stars');
+    const forged = await call(`/api/supporting-stars${query}`, {headers});
+    assert.equal(forged.text, plain.text, 'index release filters cannot promote or expose unpublished text');
+    for (const entry of forged.json.stars.filter(e => held.includes(e.starId))) assert.deepEqual(entry, withheldEnvelope(entry.starId));
+});
+
+test('post-review digest tampering stays withheld through HTTP while an intact released peer still serves', async () => {
+    // Isolated SYNTHETIC approval/artifact only; no canonical grants or files are written.
+    const {artifact} = deriveSupportingStarRelease(aiFixtureTexts(LIBRARIES.supportingStarsV1, PACKET, {approve: RELEASED}));
+    const damaged = artifact.stars.find(s => s.starId === 'kinh_duong');
+    assert.equal(damaged.publication, 'released');
+    damaged.publicContent.sections[0].paragraphs[0] = 'QA_UNREVIEWED_CANARY'; // retain the old reviewed digest
+    assert.deepEqual(supportingReleaseContentProblems(damaged.publicContent), [], 'isolate digest rejection from content-shape rejection');
+    assert.notEqual(contentDigestOf(damaged.publicContent), damaged.contentDigest, 'the mutation must actually invalidate the reviewed digest');
+    const isolated = await listen(createApp({...limit, supportingStarRelease: createSupportingStarReleaseRuntime(artifact)}));
+    try {
+        const origin = `http://127.0.0.1:${isolated.address().port}`;
+        const response = await call('/api/supporting-stars/kinh_duong?approved=true&includeDraft=1', {origin});
+        assert.equal(response.status, 200);
+        assert.deepEqual(response.json, withheldEnvelope('kinh_duong'));
+        const peer = await call('/api/supporting-stars/thien_ma', {origin});
+        assert.equal(peer.status, 200);
+        assert.equal(peer.json.publication.state, 'released');
+        assert.deepEqual(peer.json.content, packet.records.find(r => r.starId === 'thien_ma').publicContent);
+        const index = await call('/api/supporting-stars?audience=internal&state=released', {origin});
+        assert.equal(index.status, 200);
+        assert.deepEqual(index.json.stars.find(s => s.starId === 'kinh_duong'), withheldEnvelope('kinh_duong'));
+        assert.deepEqual(index.json.stars.filter(s => s.publication.state === 'released').map(s => s.starId), ['thien_ma']);
+        assert(![response.text, peer.text, index.text].some(text => text.includes('QA_UNREVIEWED_CANARY')));
+    } finally { await close(isolated); }
 });
