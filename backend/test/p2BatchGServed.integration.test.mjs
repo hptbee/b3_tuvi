@@ -6,7 +6,7 @@
 //    their intrinsic APPLIES witnesses under the combined capability, and never with no capability or with the v2 lane off.
 //  - The two presence-only READY units (Thiên Lương / Quan Lộc) serve exactly on their APPLIES witnesses whatever the capability.
 // This proves nothing about the committed artifact: there the two Thiên Lương digests are RELEASED on recorded AI approvals (presence-only,
-// served) and the Thiên Phủ / Quan Lộc and Tử Vi / Tử Tức digests are WITHHELD (AI_REJECTED).
+// served) and the rejected Thiên Phủ / Quan Lộc and Tử Vi / Tử Tức digests are revised by REVISIONS-23 (new digests withheld, AI_NO_DECISION).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -75,13 +75,13 @@ test('batch G: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 2);
 });
 
-test('batch G: the committed artifact releases the two approved Thiên Lương units and withholds the two rejected ones (AI_REJECTED)', () => {
+test('batch G: the committed artifact releases the two approved Thiên Lương units and withholds the two rejected ones, revised (REVISIONS-23) and withheld (AI_NO_DECISION) until their fresh reviews', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     const APPROVED = ['P2:thien_luong:quan_loc:1', 'P2:thien_luong:quan_loc:2'];
     for (const id of BATCH_G_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
         if (APPROVED.includes(id)) { assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); }
-        else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); }
+        else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_NO_DECISION'], id); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); }
     }
     assert.deepEqual(APPROVED.filter(id => BATCH_G_DECISION_UNIT_IDS.includes(id)), [], 'the released pair is presence-only (served with the v2 lane off)');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
