@@ -59,7 +59,7 @@ export function loadP2Palaces(root,{corpus:shared,unitSuccessors=false}={}){
 }
 
 const publishedDisputeIds=Object.freeze([
-    'CSI-D-022','CSI-D-024','CSI-D-025','CSI-D-027','CSI-D-028','CSI-D-029','CSI-D-030','CSI-D-031','CSI-D-034','CSI-D-036','CSI-D-037',
+    'CSI-D-022','CSI-D-024','CSI-D-025','CSI-D-027','CSI-D-028','CSI-D-029','CSI-D-030','CSI-D-031','CSI-D-032','CSI-D-034','CSI-D-036','CSI-D-037',
     'CSI-D-038','CSI-D-039','CSI-D-040','CSI-D-041','CSI-D-048','CSI-D-053','CSI-D-054','CSI-D-057','CSI-D-058',
     'CSI-D-059','CSI-D-060','CSI-D-063','CSI-D-064','CSI-D-065','CSI-D-066','CSI-D-067','CSI-D-068',
     'CSI-D-069','CSI-D-070'
@@ -80,7 +80,8 @@ export function verifyPalacesPublishedClosure(relations,rawUnits){
     const keys=new Set(['id','kind','severity','cells','summary','locators','proposedHandling']);
     const locatorKeys=new Set(['source','startLine','endLine','lfSha256']);
     const kinds=new Set(['reciprocal_contradiction','reciprocal_divergence','textual_corruption',
-        'cross_juan_divergence','parse_dependent_contradiction','structural_impossible_cohost','suspected_modern_gloss','structural_parse_note']);
+        'cross_juan_divergence','parse_dependent_contradiction','structural_impossible_cohost','suspected_modern_gloss','structural_parse_note',
+        'structural_impossible_branch']);
     const disputes=relations.cellDisputes.filter(d=>d.cells.some(cell=>cells.has(cell)));
     if(disputes.length!==publishedDisputeIds.length||disputes.some((d,i)=>d.id!==publishedDisputeIds[i]))
         fail('PALACE_PUBLISHED_DISPUTE_CLOSURE_REQUIRED');

@@ -1,9 +1,33 @@
 {
-  "schema": "b3.batch-h-registration-blocker/1",
-  "cohortId": "tu-tuc-h-cohort",
-  "unitId": "P2:thien_co:tu_tuc:7",
-  "status": "NOT_REGISTERED",
-  "publication": "NONE",
-  "blocker": "The published palace-family closure (backend/src/knowledge/semantics/interpretationV3/p2Palaces.js verifyPalacesPublishedClosure) admits only the fixed cell-dispute list publishedDisputeIds and a fixed set of dispute kinds. Registering this unit adds cell thien_co:tu_tuc, whose registered dispute CSI-D-032 (kind structural_impossible_branch, J2:607 天梁同在寅宮, an EVIDENCE_NOTE about a different clause) is in neither, so the whole palace registry fails closed (PALACE_PUBLISHED_DISPUTE_CLOSURE_REQUIRED). Admitting it changes that gate and needs its own review; not done here.",
-  "candidates": "candidates.authored.json in this directory is an unregistered editorial draft only; no prepared record is derivable (wave-5 compilation needs a registered palace packet)."
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 102,
+    "totalCells": 168,
+    "registeredRecords": 167,
+    "releasedRecords": 153,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "298568c7fb19891777f359630c57d800410504279928754cf5b9444271730c1e",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:thien_co:tu_tuc:7",
+      "token": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjc",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fY286dHVfdHVjOjc",
+      "contentDigest": "e1a4c906c2fc4d1adef1185c53c4029c8416bee97af40bfc643fed81a02d9d2a",
+      "sourceRevision": "1aee644202c554aaacdc71bf16928cea40f63844e48d9e5648ab6803c25cfb33",
+      "editorialVersion": "70dec746eaeb8dba83722884e6ef08d6f65bf2c369798831b5643401f1e2165c",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
 }
