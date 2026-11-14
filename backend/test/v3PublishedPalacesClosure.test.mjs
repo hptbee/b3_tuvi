@@ -25,14 +25,15 @@ test('published family retains identical preparation and full-corpus applicabili
  assert.deepEqual(published.sources,full.sources);
  assert.deepEqual(published.relations,full.relations);
  assert.deepEqual(published.inventory,full.inventory);
- assert.equal(published.handles.length,85);
- assert.equal(published.sources.packets.length,32);
- assert.equal(published.handles.filter(h=>preparedP2Data(h).pendingDecisions?.length).length,33);
+ assert.equal(published.handles.length,87);
+ assert.equal(published.sources.packets.length,34);
+ assert.equal(published.handles.filter(h=>preparedP2Data(h).pendingDecisions?.length).length,35);
  assert.ok(published.handles.every(h=>preparedP2Data(h).relations.length===0));
- assert.equal(p2RegistryMembers(published.registry).recordCount,85);
+ assert.equal(p2RegistryMembers(published.registry).recordCount,87);
  assert.deepEqual(loadP2Palaces(root,{corpus:full.corpus}).handles.map(preparedP2Data),full.handles.map(preparedP2Data));
  assert.deepEqual(published.handles.map(preparedP2Data),full.handles.map(preparedP2Data));
- assert.equal(published.closure.cellDisputeIds.length,30);
+ assert.equal(published.closure.cellDisputeIds.length,31);
+ assert.ok(published.closure.cellDisputeIds.includes('CSI-D-032')); // structural_impossible_branch, thien_co:tu_tuc (batch H), disclosure only
  const disclosed=new Map(published.handles.flatMap(h=>preparedP2Data(h).disputes).map(d=>[d.id,d]));
  for(const id of published.closure.cellDisputeIds)assert.deepEqual(disclosed.get(id),full.relations.cellDisputes.find(d=>d.id===id));
  // Bounded real natal casts: one witness for each declared role, plus a pending
@@ -90,7 +91,7 @@ test('published closure rejects every peer reference mechanism and widened dispu
 
 test('all complete pinned source inputs reject missing and changed bytes',t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-published-palace-pins-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
- assert.equal(Object.keys(pins.files).length,37);
+ assert.equal(Object.keys(pins.files).length,39);
  for(const ref of Object.keys(pins.files)){
   const dest=path.join(dir,ref);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,ref),dest);
  }

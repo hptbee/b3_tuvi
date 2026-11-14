@@ -2,12 +2,14 @@
 // Same SIMULATED main base as p2BatchGServed.integration.test.mjs: a local clone with refs/remotes/origin/main moved to HEAD, the real
 // trusted-base adapters, v1 at the production pin and the AUTHORITY_V2 lane at HEAD (V3_DOMAIN_AUTHORITY_V2_BASE stays null in production).
 // SYNTHETIC in-memory approvals of the batch-H records stand in for reviews (never written).
-//  - The registered unit Thái Âm / Phụ Mẫu :6 is READY_PENDING_DECISION (servedUnder the v2 P2-SETS record, P2-SISHA). It serves exactly
-//    on its intrinsic APPLIES witnesses (both seats) under the combined capability, and never with no capability or with the v2 lane off.
-//  - The Tử Tức packet unit P2:thien_co:tu_tuc:7 is NOT registered (its cell carries the structural dispute CSI-D-032, outside the fixed
-//    published palace dispute closure): it is never served, whatever the capability.
-// The committed artifact RELEASES the registered record on its recorded AI approval; it cites AUTHORITY_V2 and stays unserved while the v2
-// lane is off (V3_COMMITTED_UNSERVED). The frozen REF001 units of the same clauses stay unregistered.
+//  - Both units are READY_PENDING_DECISION (servedUnder the v2 P2-SETS record: P2-SISHA for Thái Âm / Phụ Mẫu, P2-J2-604 for
+//    Thiên Cơ / Tử Tức). They serve exactly on their intrinsic APPLIES witnesses under the combined capability, and never with no
+//    capability or with the v2 lane off. The Dần seat of Thiên Cơ / Thái Âm (R-GRADE gate) is never served.
+//  - Thiên Cơ / Tử Tức :7 is registered with its cell dispute CSI-D-032 (structural_impossible_branch, disclosure only) admitted by the
+//    published palace dispute closure (p2Palaces.js; PUBLISHED_PALACES_CLOSURE_RECEIPT.md).
+// The committed artifact RELEASES Thái Âm / Phụ Mẫu :6 on its recorded AI approval; it cites AUTHORITY_V2 and stays unserved while the v2
+// lane is off (V3_COMMITTED_UNSERVED). Thiên Cơ / Tử Tức :7 is WITHHELD (AI_REJECTED, digest e1a4c906). The frozen REF001 units of the same clauses
+// stay unregistered.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,8 +25,7 @@ import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {V3_COMMITTED_RELEASED, V3_COMMITTED_UNSERVED} from './fixtures/v3CommittedRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const KEYS = ['MDC-P2SETS/1#P2-SISHA'];
-const UNREGISTERED = 'P2:thien_co:tu_tuc:7';
+const KEYS = ['MDC-P2SETS/1#P2-J2-604', 'MDC-P2SETS/1#P2-SISHA'];
 
 function simulatedMain(t) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-batch-h-main-'));
@@ -52,12 +53,6 @@ test('batch H: every unit serves exactly on its APPLIES engine-cast witnesses, o
     const served = new Set();
     let positives = 0, negatives = 0;
     for (const c of w.cases) {
-        if (c.unitId === UNREGISTERED) {
-            assert.ok(!packet.records.some(r => r.starId === tokenOf(c.unitId)), c.id);
-            const all = dto => dto.interpretations.filter(i => i.paragraphs[0].includes('nhị tam nhân'));
-            for (const rt of [on, off, v1Lane]) assert.equal(all(rt.interpret({...c.input, name: ''}, {starId: 'thien_co', palaceId: 'tu_tuc'})).length, 0, c.id);
-            negatives++; continue;
-        }
         assert.ok(BATCH_H_UNIT_IDS.includes(c.unitId), c.id);
         const record = packet.records.find(r => r.starId === tokenOf(c.unitId));
         const [, starId, palaceId] = c.unitId.split(':');
@@ -74,18 +69,24 @@ test('batch H: every unit serves exactly on its APPLIES engine-cast witnesses, o
         assert.equal(mine(v1Lane.interpret(input, selection)).length, 0, `${c.id} with the v2 lane off`);
     }
     assert.deepEqual([...served].sort(), [...BATCH_H_UNIT_IDS].sort());
-    assert.equal(positives, 2, 'both Phụ Mẫu seats');
+    assert.equal(positives, 3, 'both Phụ Mẫu seats and the ungated Tử Tức seat (Thân)');
+    assert.ok(w.cases.some(c => c.role === 'grade_seat' && c.facts.branchId === 3 && c.expected === 'UNRESOLVED'), 'the gated Dần seat is a witness');
     assert.ok(negatives > positives * 2);
 });
 
-test('batch H: the committed artifact releases the registered unit (unserved while the v2 lane is off); the Tử Tức unit and the REF001 units are not registered', () => {
+test('batch H: the committed artifact releases Phụ Mẫu :6 (unserved while the v2 lane is off) and holds Tử Tức :7 WITHHELD on its recorded AI rejection; the REF001 units are not registered', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
-    for (const id of BATCH_H_UNIT_IDS) {
-        const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
-        assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
-        assert.ok(V3_COMMITTED_UNSERVED.includes(tokenOf(id)), `${id} unserved while the v2 lane is off`);
+    assert.deepEqual([...BATCH_H_UNIT_IDS], ['P2:thai_am:phu_mau:6', 'P2:thien_co:tu_tuc:7']);
+    const released = 'P2:thai_am:phu_mau:6', withheld = 'P2:thien_co:tu_tuc:7';
+    {
+        const c = artifact.candidates.find(x => x.candidateId === tokenOf(released)), reasons = evaluation.records.find(r => r.starId === tokenOf(released)).reasons;
+        assert.equal(c.publication, 'released', released); assert.deepEqual(reasons, [], released); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(released)), released);
+        assert.ok(V3_COMMITTED_UNSERVED.includes(tokenOf(released)), `${released} unserved while the v2 lane is off`);
     }
-    assert.deepEqual([...BATCH_H_UNIT_IDS], ['P2:thai_am:phu_mau:6']);
-    for (const id of ['P2:thai_am:phu_mau:5', 'P2:thien_co:tu_tuc:5', UNREGISTERED]) assert.ok(!V3_UNIT_IDS.includes(id), id);
+    {
+        const c = artifact.candidates.find(x => x.candidateId === tokenOf(withheld)), reasons = evaluation.records.find(r => r.starId === tokenOf(withheld)).reasons;
+        assert.equal(c.publication, 'withheld', withheld); assert.deepEqual(reasons, ['AI_REJECTED'], withheld); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(withheld)), withheld);
+    }
+    for (const id of ['P2:thai_am:phu_mau:5', 'P2:thien_co:tu_tuc:5']) assert.ok(!V3_UNIT_IDS.includes(id), id);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
 });
