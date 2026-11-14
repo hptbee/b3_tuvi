@@ -41,7 +41,9 @@
     "docs/knowledge/research/v3-p2-batch-f-units/phu-the-units-f.json": "6e9845c716c1810539924d2314c63ad175a7991d808fb4339f038925a50ef277",
     "docs/knowledge/research/v3-p2-batch-f-units/tu-tuc-units-f.json": "e59688e5ebac79b8f97e9d690532bc7ee5ffb2789222b40a352f4db43524db70",
     "docs/knowledge/research/v3-p2-batch-g-units/quan-loc-units-g.json": "48a8775a78a00acf2c37811a5356a6b6040b9711b81c7975c26cfb0ee577fdd3",
-    "docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json": "9015b4643d11579332218c9b78675a515b50ac0c59c5893a788e4b42c1b141f9"
+    "docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json": "9015b4643d11579332218c9b78675a515b50ac0c59c5893a788e4b42c1b141f9",
+    "docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json": "93657b38c5aac769d6b69f9d3898f8377be7dc6f504c4392047b5e1db702dceb",
+    "docs/knowledge/research/v3-p2-batch-h-units/tu-tuc-units-h.json": "298568c7fb19891777f359630c57d800410504279928754cf5b9444271730c1e"
   },
   "families": [
     {
@@ -607,6 +609,36 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:tu_vi:tu_tuc:1": "584a88dfd14ae8239d7849ac346d7754c96290d915e9d73c9d4dab7731c62af4"
+      }
+    },
+    {
+      "id": "phumauh",
+      "palace": "phu_mau",
+      "packetRef": "docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json",
+      "stars": [
+        "thai_am"
+      ],
+      "packet": "919644a05275e92331e154cce7937691d927c57f689db8ffebab390595839230",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_am:phu_mau:6": "172f1ea9569242d450e85624b93139e6caa55da380d5f214bfbcb930fa59b1c7"
+      }
+    },
+    {
+      "id": "tutuch",
+      "palace": "tu_tuc",
+      "packetRef": "docs/knowledge/research/v3-p2-batch-h-units/tu-tuc-units-h.json",
+      "stars": [
+        "thien_co"
+      ],
+      "packet": "585c355f411bd3b79af3141a51ac8dbcd41c6c1d5d53fc04088cedda0da5b8b8",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_co:tu_tuc:7": "2ded36741d5ace632e0435b979ec88efca898d2debd9ea90de8cc17ae0264897"
       }
     }
   ]
