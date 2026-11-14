@@ -79,7 +79,8 @@ it('an uncertain real nominal-positive chart never displays the released prose',
     const requests = transport(), view = render(<TuViChart {...props('unknown-natal-calendar')}/>);
     await clickVuKhuc(view);
     await waitFor(() => expect(requests).toHaveLength(1));
-    await screen.findByText('Chưa tải được diễn giải theo sách cổ cho lá số này.');
+    await screen.findByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.');
+    expect(screen.queryByText('Chưa tải được diễn giải theo sách cổ cho lá số này.')).not.toBeInTheDocument();
     expect(screen.queryByRole('region', {name: panelName})).not.toBeInTheDocument();
     expect(view.container.textContent).not.toContain('thân tâm bất đắc tĩnh thủ');
     view.unmount();

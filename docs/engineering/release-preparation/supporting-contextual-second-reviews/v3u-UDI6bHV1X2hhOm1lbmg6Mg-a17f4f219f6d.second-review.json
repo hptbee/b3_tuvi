@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bHV1X2hhOm1lbmg6Mg",
+  "reviewedDigest": "a17f4f219f6dccfad0826ecb1aaba3b9466a6a3112c9abfd861c303135014322",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:24:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph reproduces only the short phrase 'chết khi lâm bồn' from the female half of the cited clause; matches t1-section-3.54.txt lines 4-5 (file hash 9e271d9e... verified). 'Lưu' in line 4 is within §3.54 headed 'Lưu Hà (Thủy)', so the identity luu_ha is supported. Page 46 attribution matches sources.json originalPdfPage1Based 46.",
+          "locator": "publicContent.paragraphs[0]; T1-LUU-HA-CLAUSE lines 4-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Predicate and(star_present(menh, luu_ha), native_sex(female)) matches the source conditions 'Cung Mệnh có Lưu tọa thủ' + 'đàn bà'. Kiếp Sát (previous bullet) and the Phá Toái co-presence (§3.55) are correctly not imported; no brightness, branch or exclusion invented. conditionVi mirrors the predicate.",
+          "locator": "definition.condition; publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable death-in-childbirth reading is stated explicitly, not softened or euphemised; valence UNFAVOURABLE and domains DEATH/LONGEVITY are appropriate. The favourable §3.55 reading is kept separate without cancellation.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceDisclosureVi 'Diễn giải riêng câu nam hoặc nữ' is generic; for this unit it could read 'Diễn giải riêng vế nữ của câu Lưu Hà tại Mệnh trong mục 3.54'. Not a meaning error.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Single-source reading is attributed to Tân Biên; the section-scoped name reading of 'Lưu' is disclosed in sourceExplanationVi; no school dispute is suppressed.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mortality/childbirth reading is framed as an attributed traditional statement ('Theo Tân Biên ... được luận bằng lời bất lợi'), with an explicit 'không phải dự đoán cá nhân hay kết luận y khoa'; no 'ắt/sẽ/chắc chắn'.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han characters; no rights, authentication, review, release or approval status in public text. Attribution to Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, §3.54/3.55, p. 46 is correct. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Independent second review of P2:luu_ha:menh:2. The unit faithfully renders the female half of T1 §3.54 line 4-5 (Lưu Hà tọa thủ Mệnh, woman: death in childbirth) as an attributed traditional unfavourable reading with a non-medical, non-personal caveat. Predicate exactly matches the source conditions (star in Mệnh + female) without importing Kiếp Sát or Phá Toái conditions. No Han, no status claims, correct attribution and page. One LOW wording suggestion for sourceDisclosureVi. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6bHV1X2hhOm1lbmg6Mg at digest a17f4f219f6d, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

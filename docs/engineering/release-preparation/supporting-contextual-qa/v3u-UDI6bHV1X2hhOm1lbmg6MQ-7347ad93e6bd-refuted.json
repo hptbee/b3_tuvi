@@ -1,0 +1,39 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:luu_ha:menh:1",
+  "starId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+  "reviewedDigest": "7347ad93e6bde088611d8dcf1ffe16cb80611e4e7ee73cc5553f06c8efef9b00",
+  "bundleSha256": "dc7721f34e066440f63d2c44320530eb8b6080dbd7c6d2fe62d2755cb9ab8e3f",
+  "allegedDefect": "Alleged: relationNoticeVi is byte-identical to the relation notice of the withheld unit P2:pha_toai:menh:1. Because this unit's own section 3.54 clause is unfavourable only, the phrase 'các lời thuận lợi và bất lợi ở hai mục riêng' can refer only to the unreleased section 3.55 Lưu Hà with Phá Toái clause. The claim is that the released text therefore reveals that an unreleased peer reading exists and is favourable, and that this is a relation disclosure about an unreleased peer, which the serving rule forbids.",
+  "verdict": "defect_refuted",
+  "findings": [
+    {
+      "defect": "The alleged serving-rule violation is not supported. The bundle serving rule does not forbid a relation disclosure about an unreleased peer. It requires one: 'The relation disclosure preserves open SCOPE-1 without quoting an unreleased peer.' The only bar is on quoting, and relationNoticeVi quotes nothing. It gives no wording, no outcome (võ nghiệp, uy danh), no condition (Phá Toái đồng cung) and no formation name (toán quân lưỡng phá) from the section 3.55 clause. The factual premise is correct: in the 3.54 and 3.55 context the only favourable bullet is the 3.55 Lưu with Phá Mệnh clause, so an attentive reader can infer that a favourable statement exists in the neighbouring section. But that is polarity-level relation disclosure, which the rule permits. It is also consistent with Rule E and with the project's practice of disclosing readings that are not shown. The existence of section 3.55 is disclosed anyway by attributionVi ('mục 3.54 và 3.55') and sourceDisclosureVi ('giữ trọn mục 3.54 và 3.55 ... các lời luận lân cận'). The notice being byte-identical to the withheld unit's notice exposes nothing in itself. The same string is also used by the released sibling P2:luu_ha:menh:2.",
+      "evidence": "Bundle servingRules[2]: 'The relation disclosure preserves open SCOPE-1 without quoting an unreleased peer.' Policy section 7 forbids exposing withheld candidates, meaning serving them as readings. It does not forbid naming a related reading. T1-LUU-HA-CONTEXT (3.54, lines 1-5) holds only adverse bullets: thâm trầm/gian hiểm, Kiếp Sát tác họa, and the male and female death clause. T1-PHA-TOAI-CONTEXT (3.55, lines 1-5) holds the adverse temperament bullet and the favourable clause 'Cung Mệnh có Lưu tọa thủ gặp Phá đồng cung (toán quân lưỡng phá): dũng mãnh, hiển đạt về võ nghiệp...'. backend/src/knowledge/v3Release/v3-release.v1.json lists only P2:luu_ha:menh:1 and P2:luu_ha:menh:2 as released for these stars. P2:pha_toai:menh:1 is absent (withheld). Its authored relationNoticeVi in docs/engineering/release-preparation/supporting-luu-pha-context-1/pha-toai.authored.json line 111 is the identical string. Lineage notes: 'Other favourable/adverse bullets do not cancel or create unstated exclusions.'",
+      "severity": "LOW",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "relationNoticeVi is written in the editor's voice ('Giữ các lời ...'), like a process instruction, and is vague for a reader. Its polarity hint ('thuận lợi và bất lợi') is the only part that points at the content of the withheld clause. This is a clarity issue, not a rule violation.",
+      "evidence": "publicContent.relationNoticeVi: 'Giữ các lời thuận lợi và bất lợi ở hai mục riêng theo điều kiện của từng câu; chúng không tự triệt tiêu nhau và không tạo thêm điều kiện hay loại trừ cho câu này.'",
+      "severity": "LOW",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "sourceDisclosureVi says 'Diễn giải riêng câu nam hoặc nữ', a generic string shared with P2:luu_ha:menh:2. This unit renders only the male clause. The wording does not misstate the condition, because conditionVi says 'mệnh tạo là nam' and the female reading is released separately as :2, so no adverse reading is silently omitted. It is still imprecise about which clause this unit renders.",
+      "evidence": "publicContent.sourceDisclosureVi vs conditionVi 'Lưu Hà tọa thủ cung Mệnh và mệnh tạo là nam.'; definition.condition native_sex male; v3-release.v1.json candidate v3u-UDI6bHV1X2hhOm1lbmg6Mg (female) released.",
+      "severity": "LOW",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "No mandatory change. The alleged defect is refuted and the unit is serving-safe as released. Optional clarity revision, which would need a new digest and a new review: (a) relationNoticeVi: 'Các câu khác trong mục 3.54 và 3.55 được giữ riêng theo điều kiện của từng câu; chúng không tự triệt tiêu nhau và không tạo thêm điều kiện hay loại trừ cho câu này.' This removes the editor-voice imperative and the polarity hint, and adds no quote, content, polarity or condition of the withheld clause. (b) sourceDisclosureVi: 'Diễn giải riêng câu dành cho nam có Lưu Hà tại Mệnh trong mục 3.54; câu dành cho nữ được diễn giải riêng. Giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi, phạm vi và các lời luận lân cận.' Paragraphs, conditionVi, exclusionVi, cautionVi and the condition tree stay unchanged.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "agentId": "aa781286cc6fbc0b4"
+  },
+  "reviewedAt": "2026-11-12T14:35:47Z"
+}

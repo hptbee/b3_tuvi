@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khong",
+  "reviewedDigest": "1c32eb4b36e4d3aa779c675a994a38c157b0b3408b3fc46682f6635e6c6346a6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:59:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All four Tan Bien 3.22 lines (heading with Hoa, hoang huy/pha tan/gian hung/quy quyet/chang lam nen viec gi, Menh Khong-Dao xao tra/da muu/tuc tri, Menh Khong-Hong an dat/tu hanh) are rendered without additions or drops. Placement (Tan Bien 8.36 Mui->Than; Toan Tap note Ty->Suu, 'drive-front one position' = palace immediately before Thai Tue) matches SC2-P-KHONG:2-3 and SC2-Q-KHONG:2-3. Verse lines 2 are rendered faithfully: 'than menh nguyen lai bat kha phung' -> 'cung Than, cung Menh von khong nen gap'; 'nhi chu Loc Ton nhuoc tri thu, Diem Vuong bat pha nhi anh hung' -> 'Diem Vuong chang so nguoi anh hung'; note glosses nhi chu as Menh chu and Than chu. 'qủy' normalised to 'quỷ' is orthographic only.",
+          "locator": "SC2-T1-KHONG:1-4; SC2-P-KHONG:1-3; SC2-Q-KHONG:1-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Phép an dùng chi năm sinh, không dùng giờ sinh hay năm đang xem' is an inference: the sources support birth-year Thai Tue (Toan Tap note 'tý niên sinh nhân'), but neither line explicitly excludes hour or current year. Consistent with the cited placement rule; acceptable as a scope statement.",
+          "locator": "sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both conditional tails are kept to cung Menh with the named co-host (Dao tọa thủ đồng cung; Hong, with the source's 'tọa chủ đồng cung' wording disclosed), explicitly not extended to other palaces and not executed. The verse's Than/Menh and nhi chu + Loc Ton clauses are kept as source prose and marked as not compiled into an applicable condition, matching operandBinding NOT_EXECUTABLE and the QUANJI compound exclusion.",
+          "locator": "sections[3].paragraphs[0-1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Khong-Dao 'đa mưu, túc trí' and Khong-Hong 'thích ẩn dật, tu hành' readings appear under the 'Ý nghĩa cát' heading although their themes are polarity neutral. Mitigated: the section opens by stating 3.22 gives no separate favourable meaning, and the Dao reading is explicitly tied to 'xảo trá' in the same sentence, which is also repeated at full strength under 'Ý nghĩa hung'. Not an amplification, but a future revision could move these two readings to a neutral/conditional heading.",
+          "locator": "sections[1].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Death verse is rendered at full strength ('Diêm Vương chẳng sợ người anh hùng', 'điềm rất xấu, nói đến cả chuyện sống chết') with a traditional frame. The closing 'Đây chỉ là lời sách cổ' uses 'chỉ' which leans slightly diminishing; the purpose (no certain longevity prediction about an individual) is policy-compliant and the reading itself is not weakened. Optional wording: 'Đây là lời sách cổ, không dùng để kết luận về tuổi thọ của một người cụ thể.'",
+          "locator": "sections[2].paragraphs[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is natural and correctly toned; classical terms (hoang hủy, phá tán, gian hùng, quỷ quyệt, xảo trá, đa mưu, túc trí, tọa thủ đồng cung, Mệnh chủ, Thân chủ, Diêm Vương) are kept. No Han characters in public text or facts labels.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'sao cùng tên an theo giờ sinh mà một số tài liệu khác nhắc đến' refers to other materials that are not among the cited lines. It is a hedged non-identity disclaimer (claims.excludedScopes HOUR_BASED_DIA_KHONG_NOT_ALIASED) and asserts no meaning, so it is acceptable; a citation would strengthen it.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The unresolved nhi chu + Loc Ton combination is shown neutrally, and the single-witness nature of the Toan Tap transcription and the narrow scope of the record are acknowledged.",
+          "locator": "sections[4].paragraphs[1]; sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction: adverse and death readings are framed 'Theo sách ghi' / 'theo sách' with no 'ắt/sẽ/chắc chắn'. No meaning is inferred from the star's name, colour or ring order; the Hoa element is attributed to the 3.22 heading and not adopted as a global attribute.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chưa rõ thuộc bản in nào' describes the unidentified print edition of the Toan Tap transcription. It is bibliographic description supported by printEditionIdentification UNVERIFIED, not a rights, authentication, image-check, review, release or approval status claim; attribution to Tan Bien 3.22/8.36 and Toan Tap quyen 3 is correct. Rights and source authentication remain UNRESOLVED and are not claimed anywhere in public text.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and facts theme against SC2-T1-KHONG:1-4 (Tan Bien 3.22), SC2-P-KHONG:1-3 (Tan Bien 8.36 placement) and SC2-Q-KHONG:1-3 (Toan Tap quyen 3 verse and note). All four 3.22 lines are rendered faithfully with their Menh-only co-host conditions; the adverse core and the Khong-Dao 'xảo trá' are kept at full strength; the Toan Tap death verse is given in full with a traditional frame and no certain longevity prediction; the unresolved nhi chu + Loc Ton clause and the hour-based namesake are disclosed and not compiled into applicable meaning. No Han characters and no rights/authentication/review/release status text in public content. Only LOW/INFO findings remain (neutral readings under the favourable heading, 'chỉ là' wording, uncited reference to other materials, edition-identification wording). Decision: approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

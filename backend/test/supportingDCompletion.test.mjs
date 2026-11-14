@@ -1,8 +1,9 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger} from '../scripts/buildStarRelease.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger,servedResultOf} from '../scripts/buildStarRelease.mjs';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
 import {SUPPORTING_PATCH_KEYS,revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
 import {SUPPORTING_D_COMPLETION as descriptor,SUPPORTING_INDIVIDUAL_SUCCESSORS,SUPPORTING_SOURCE_CLOSURE_1,SUPPORTING_SOURCE_CLOSURE_2} from '../src/knowledge/stars/supportingRegistrations.js';
@@ -20,6 +21,11 @@ const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),baselin
 // The registration baseline was pinned before any genuine review or per-record revision. It is checked on the
 // pre-revision canonical packet with a freshly synced, decision-free ledger; the current lifecycle (committed revisions,
 // report-backed decisions, evaluator-derived publication) is checked separately.
+// OD-SUP-TQ-01: one declared secondary record (Tướng Quân, Toàn Thư) is appended last; every other record is a star's primary record.
+const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu';
+const isPrimary=r=>r.recordId===`supporting-stars-v1.${r.starId}`;
+const primaryOf=p=>p.records.filter(isPrimary);
+function assertOnlySecondaryLast(p){const others=p.records.filter(r=>!isPrimary(r));assert.deepEqual(others.map(r=>[r.recordId,r.starId]),[[SECONDARY_ID,'tuong_quan']]);assert.equal(p.records.at(-1).recordId,SECONDARY_ID);}
 const lib=LIBRARIES.supportingStarsV1;
 const canonicalText=composeSupportingPacket(inputs.rawPacket,read),canonical=JSON.parse(canonicalText);
 const revisionChain=id=>Object.entries(inputs.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,t])=>JSON.parse(t).revisions).filter(r=>r.starId===id);
@@ -27,7 +33,7 @@ const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorial
 function assertOnlyCommittedRevisions(){
  const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;
  assert.deepEqual(effectiveRest,canonicalRest);assert.equal(a.length,b.length);
- a.forEach((r,i)=>{const c=b[i],chain=revisionChain(r.starId);assert.equal(r.starId,c.starId);
+ a.forEach((r,i)=>{const c=b[i],chain=isPrimary(r)?revisionChain(r.starId):[];assert.equal(r.recordId,c.recordId);assert.equal(r.starId,c.starId);
   if(!chain.length){assert.deepEqual(r,c);return;}
   assert.deepEqual(chain[0].base,{recordId:c.recordId,contentDigest:c.contentDigest,sourceRevision:c.sourceRevision,editorialVersion:c.editorialVersion});
   assert.equal(r.editorialVersion,[c.editorialVersion,...chain.map(x=>x.revisionId)].join('+'));
@@ -37,21 +43,23 @@ function assertOnlyCommittedRevisions(){
 }
 const preReviewInputs={...inputs,packet:canonicalText,aiLedger:JSON.stringify(syncAiLedger(lib,canonicalText,null)),reports:{}};
 const currentEvaluation=lib.evaluator.evaluate({...inputs,now:Date.now()});
-function assertDecisionsBackedByReports(id){
- const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===id),r=packet.records.find(x=>x.starId===id);
+// Keyed by record (a star's primary record by default); report paths are per star, so they cover all of the star's records.
+function assertDecisionsBackedByReports(id,r=packet.records.find(x=>x.starId===id&&isPrimary(x))){
+ const entries=JSON.parse(inputs.aiLedger).entries,entry=entries.find(e=>e.recordId===r.recordId);
  assert.deepEqual([entry.recordId,entry.contentDigest,entry.sourceRevision,entry.editorialVersion],[r.recordId,r.contentDigest,r.sourceRevision,r.editorialVersion]);
  for(const d of entry.aiVerification){const text=inputs.reports[d.reportPath];assert.equal(typeof text,'string');assert.equal(sha256Hex(text),d.reportSha256);
   const report=JSON.parse(text);assert.equal(report.starId,id);assert.equal(report.reviewedDigest,d.reviewedDigest);assert.equal(report.decision,d.decision);assert.equal(d.reportPath,aiReportPath(lib.libraryId,id,d.reviewedDigest));}
- assert.deepEqual(Object.keys(inputs.reports).filter(p=>p.startsWith(`${lib.reviewsDir}/${id}-`)).sort(),entry.aiVerification.map(d=>d.reportPath).sort());
+ assert.deepEqual(Object.keys(inputs.reports).filter(p=>p.startsWith(`${lib.reviewsDir}/${id}-`)).sort(),entries.filter(e=>e.starId===id).flatMap(e=>e.aiVerification.map(d=>d.reportPath)).sort());
  assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
- const ev=currentEvaluation.records.find(x=>x.starId===id);
+ const ev=currentEvaluation.records.find(x=>x.recordKey===lib.evaluator.recordKeyOf(r));
  if(ev.eligible)assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===r.contentDigest));
  return ev;
 }
 function assertArtifactFollowsEvaluator(){
- const {artifact:a,evaluation}=deriveSupportingStarRelease(inputs);assert.equal(a.stars.length,packet.records.length);
- for(const s of a.stars){const ev=evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
-  if(ev.eligible){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
+ const {artifact:a,evaluation}=deriveSupportingStarRelease(inputs);assert.deepEqual(a.stars.map(s=>s.starId),CANONICAL_SUPPORTING_STAR_IDS);
+ // A star is served from its only eligible record (primary or declared secondary).
+ for(const s of a.stars){const ev=servedResultOf(evaluation.records,s.starId),r=ev&&packet.records.find(x=>lib.evaluator.recordKeyOf(x)===ev.recordKey);
+  if(ev){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
   else assert.deepEqual(s,{starId:s.starId,publication:'withheld'});}
  return a;
 }
@@ -59,7 +67,7 @@ function assertArtifactFollowsEvaluator(){
 const throughD=structuredClone(canonical);throughD.records=throughD.records.slice(0,42);for(const id of [...Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_2.sources)])delete throughD.sourceFiles[id];
 const before=()=>{const p=structuredClone(throughD);p.records=p.records.slice(0,39);for(const id of Object.keys(descriptor.sources))delete p.sourceFiles[id];return p;};
 test('three additions preserve every previous full record, source, decision and release entry',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(canonical.records.length,51);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(primaryOf(packet).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(packet);assert.deepEqual(primaryOf(canonical).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(canonical);
  // Registration baseline: pre-revision records, sources, decision-free ledger and all-withheld artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,39))),baseline.recordObjectsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,canonical.sourceFiles[k]])))),baseline.sourceFilesSha256);
@@ -68,11 +76,11 @@ test('three additions preserve every previous full record, source, decision and 
  const preArtifact=deriveSupportingStarRelease(preReviewInputs).artifact;
  assert.equal(sha256Hex(canonicalJson(preArtifact.stars.slice(0,39))),baseline.artifactEntriesSha256);
  assert.ok(preArtifact.stars.every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
- assert.equal(appendPreparedSupportingCohort(before(),read,descriptor),JSON.stringify(throughD,null,2)+'\n');
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,descriptor)),throughD);
  // Current lifecycle: effective records differ only through committed revisions; every ledger decision is a committed
  // report; publication follows the evaluator. The three additions stay unreviewed, unrevised and withheld.
  assertOnlyCommittedRevisions();
- for(const r of packet.records)assertDecisionsBackedByReports(r.starId);
+ for(const r of packet.records)assertDecisionsBackedByReports(r.starId,r);
  const artifact=assertArtifactFollowsEvaluator();
  for(const id of descriptor.ids){
   assert.equal(revisionChain(id).length,0);

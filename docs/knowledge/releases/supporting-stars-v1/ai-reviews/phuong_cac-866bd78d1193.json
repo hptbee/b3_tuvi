@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "phuong_cac",
+  "reviewedDigest": "866bd78d1193185b751000981da99f316f03d73777bc5f18f6f615bac247f9e7",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:59:04Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The cat than (吉神) designation is correctly drawn from the second hemistich of line 2 (鳳閣戌上逆數子，遇至生年是吉神), which concerns Phuong Cac specifically. The placement description (start at Tuat for Ty year, count backward to the birth-year branch; Giap Ty -> Tuat, At Suu -> Dau; 餘倣此) matches line 3 exactly. No statement found that lacks support in lines 1-3, and no verse is reproduced at length.",
+          "locator": "SC1-LP:2-3; sections[0], sections[1], sections[3]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The sex condition (凡命不拘男女) is rendered as 'ap dung nhu nhau cho nam va nu'. The text correctly states that the source has no annual (luu nien) table and no Long Tri co-palace condition. No condition is invented or dropped.",
+          "locator": "sections[3].paragraphs[0-1]; SC1-LP:3"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source gives only a favourable designation. It is kept at source strength without amplification: no exam, career, marriage, birth or property outcomes are added. The unfavourable section correctly says the passage has no adverse reading and warns against treating the star as always fortunate. No adverse, sex-specific or period reading exists in the cited lines to omit.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The attribution repeats itself in 'Theo sach ghi, Phuong Cac la cat than, ... theo loi an sao trong nguon.' One of the two frames could be dropped, but this does not affect accuracy.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Phan cau noi rieng ve Phuong Cac khong co nghia bat loi' is slightly stiff. Something like 'Phan cau noi rieng ve Phuong Cac khong ghi y nghia bat loi nao' would read more naturally. Optional.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes are recorded. The gaps are acknowledged: there is one working transcription, copied verses are not independent witnesses, the meaning shared by the Long Tri-Phuong Cac pair is not included, and five-element, hoa khi and alias data are not adopted.",
+          "locator": "sections[0], sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction, no medical, mortality or fertility content, and no meaning inferred from the star name or placement. The text explicitly says that correct placement does not prove meaning and is not a conclusion about any individual chart.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text names the source as an electronic copy that calls itself Toan Tap quyen ba, which matches the attributedTitle 紫微斗數全集卷三. It does not claim authentication, rights clearance, an image check, review, release or approval status. It describes the translation as AI-made, which is acceptable framing. The public text contains no Han characters. Source authentication and rights remain UNRESOLVED.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and the theme label against SC1-LP lines 1-3, the cited verse and natal explanation for placing Long Tri and Phuong Cac. The cat than designation is correctly scoped to the Phuong Cac hemistich. The placement rule, the worked examples and the 'both sexes' condition match the source. The text correctly says the source has no annual table and no Long Tri co-palace condition. Polarity is kept without amplification, and gaps and limits are disclosed. The public text has no Han characters, no status claims and no certain predictions. Only two LOW stylistic notes remain. Decision: approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

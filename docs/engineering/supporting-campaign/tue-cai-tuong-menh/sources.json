@@ -1,0 +1,125 @@
+{
+  "schema": "b3.supporting-tue-cai-tuong-source-evidence/1",
+  "scope": "PRIVATE_SOURCE_READING_PROPOSALS_NOT_PUBLICATION",
+  "workingPdf": {
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pages": 277,
+    "edition": "tan-bien-retypeset-277-cover-1956",
+    "attribution": "Vân Đằng Thái Thứ Lang",
+    "extractor": "pypdf6.10.0 PdfReader.pages[n-1].extract_text(); CRLF to LF only",
+    "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+  },
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "imageVerification": "NOT_PERFORMED",
+  "sources": {
+    "T1-THAI-TUE": {
+      "path": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.58.txt",
+      "section": "3.58",
+      "originalPdfPage1Based": 47,
+      "originalPhysicalLines": [
+        6,
+        19
+      ],
+      "fileLfSha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+      "physicalLineCount": 14,
+      "terminalLF": false,
+      "capture": "Complete section; pypdf6.10.0 physical trailing spaces retained, UTF-8 LF joins, no terminal LF."
+    },
+    "T1-HOA-CAI": {
+      "path": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.44.txt",
+      "section": "3.44",
+      "originalPdfPage1Based": 45,
+      "originalPhysicalLines": [
+        7,
+        13
+      ],
+      "fileLfSha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a",
+      "physicalLineCount": 7,
+      "terminalLF": false,
+      "capture": "Complete section; pypdf6.10.0 physical trailing spaces retained, UTF-8 LF joins, no terminal LF."
+    },
+    "T1-TUONG-QUAN": {
+      "path": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.67.txt",
+      "section": "3.67",
+      "originalPdfPage1Based": 48,
+      "originalPhysicalLines": [
+        30,
+        38
+      ],
+      "fileLfSha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+      "physicalLineCount": 9,
+      "terminalLF": false,
+      "capture": "Complete section; pypdf6.10.0 physical trailing spaces retained, UTF-8 LF joins, no terminal LF."
+    }
+  },
+  "placementEvidence": {
+    "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+    "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+    "rows": {
+      "thai_tue": "/rows/9",
+      "tuong_quan": "/rows/25",
+      "hoa_cai": "/rows/47"
+    },
+    "scope": "FINITE_ARCHIVED_SOURCE_COMPARISONS_NOT_GLOBAL_NATAL_VERIFICATION"
+  },
+  "nativeSexContract": {
+    "path": "backend/src/knowledge/semantics/contextualLeaves.js",
+    "fileLfSha256": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25",
+    "op": "native_sex",
+    "sex": "female",
+    "inputEncoding": {
+      "1": "male",
+      "-1": "female"
+    },
+    "missingOrInconsistent": "UNRESOLVED",
+    "scope": "Existing native_sex literal only; no sex-contrast/default-reading owner decision is made."
+  },
+  "sectionBoundaries": [
+    {
+      "section": "3.58",
+      "nextHeading": {
+        "pdfPage1Based": 47,
+        "physicalLine": 20,
+        "prefix": "3.59."
+      }
+    },
+    {
+      "section": "3.44",
+      "nextHeading": {
+        "pdfPage1Based": 45,
+        "physicalLine": 14,
+        "prefix": "3.45."
+      }
+    },
+    {
+      "section": "3.67",
+      "nextHeading": {
+        "pdfPage1Based": 49,
+        "physicalLine": 3,
+        "prefix": "3.68."
+      },
+      "intervening": "End of PDF48; first two lines of PDF49 are page furniture only."
+    }
+  ],
+  "hashConvention": "Exact new captures preserve physical trailing spaces and omit terminal LF; LF normalization is in-memory. Original historical captures are never rewritten; PDF replay is separate.",
+  "unresolvedContextTerms": [
+    {
+      "source": "T1-HOA-CAI",
+      "term": "Tấn",
+      "disposition": "UNRESOLVED_NOT_AN_OPERAND_OF_THE_TUE_CAI_PROPOSAL"
+    },
+    {
+      "source": "T1-TUONG-QUAN",
+      "term": "Thiên, Tướng",
+      "disposition": "UNRESOLVED_OTHER_BULLET_NOT_AN_OPERAND_OR_EXCLUSION_OF_THE_FEMALE_PROPOSAL"
+    },
+    {
+      "source": "T1-THAI-TUE",
+      "term": "nhiều sao sáng sủa tốt đẹp / Sát tinh",
+      "disposition": "UNDEFINED_SETS_IN_OTHER_BULLETS_NOT_IMPORTED_INTO_THE_EXPLICIT_SAME_PALACE_SENTENCE"
+    }
+  ],
+  "comparisonLimit": "ONE_VIETNAMESE_WORKING_EDITION_ONLY; no independent school consensus or original-Chinese attribution is established."
+}

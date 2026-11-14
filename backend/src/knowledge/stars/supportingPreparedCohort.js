@@ -31,8 +31,14 @@ export function appendPreparedSupportingCohort(packet,read,descriptor){
  if(!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||selected.some(id=>!descriptor.ids.includes(id)))fail('SELECTION');
  const records=addition.records.filter(r=>selected.includes(r.starId)).map(prepared=>{
   if(descriptor.requiredMeaning&&prepared.status?.meaning!==descriptor.requiredMeaning)fail('SOURCE_READINESS');
-  if(prepared.recordId!==descriptor.recordPrefix+prepared.starId||packet.records.some(r=>r.starId===prepared.starId))fail('IDENTITY');visit(prepared);
-  const record={...prepared,recordId:'supporting-stars-v1.'+prepared.starId,status:{...prepared.status,canonicalRegistration:'REGISTERED_WITHHELD'}};
+  // A `recordScope` descriptor registers a star's secondary record `supporting-stars-v1.<starId>.<scope>` (OD-SUP-TQ-01): the
+  // star's primary record must already exist and is left untouched. Without it, a star may be registered only once.
+  const scope=descriptor.recordScope;
+  if(scope!==undefined&&!(typeof scope==='string'&&/^[a-z_][a-z0-9_]{0,31}$/.test(scope)))fail('SCOPE');
+  const primaryId='supporting-stars-v1.'+prepared.starId,finalId=scope===undefined?primaryId:primaryId+'.'+scope;
+  const taken=scope===undefined?packet.records.some(r=>r.starId===prepared.starId):!packet.records.some(r=>r.recordId===primaryId)||packet.records.some(r=>r.recordId===finalId);
+  if(prepared.recordId!==descriptor.recordPrefix+prepared.starId||taken)fail('IDENTITY');visit(prepared);
+  const record={...prepared,recordId:finalId,status:{...prepared.status,canonicalRegistration:'REGISTERED_WITHHELD'}};
   const publicContent=buildSupportingPublicContent(record);if(supportingPublicContentProblems(publicContent).length)fail('CONTENT');
   const {editorial,...claims}=record;
   const sourceRevision=sha256Hex(canonicalJson({record:{...claims,themes:claims.themes.map(({labelVi,...t})=>t)},sourceFiles:addition.sources}));

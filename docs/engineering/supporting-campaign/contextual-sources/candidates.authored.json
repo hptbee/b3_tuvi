@@ -1,0 +1,288 @@
+{
+  "schema": "b3.supporting-contextual-source-proposals/1",
+  "scope": "PRIVATE_SOURCE_RESEARCH_NOT_RUNTIME",
+  "baselineMain": "c52fb6cd",
+  "records": [
+    {
+      "proposalId": "SUP-CONTEXT:thien_khoc:tat_ach:T1-11.2.24",
+      "starId": "thien_khoc",
+      "nameVi": "Thiên Khốc",
+      "palaceId": "tat_ach",
+      "sourceSection": "11.2.24",
+      "sourceEvidence": {
+        "source": "t1-khoc-hu.txt",
+        "startLine": 1,
+        "endLine": 2,
+        "spanLfSha256": "c907843c71e88eae210de250b3b286ad8912244252473350b8d44d25bb7c5f99"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "t1-tat-context.txt",
+          "startLine": 1,
+          "endLine": 20,
+          "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+        },
+        {
+          "source": "t1-tat-adverse-heading.txt",
+          "startLine": 1,
+          "endLine": 1,
+          "spanLfSha256": "27a3de770fc296dcb56e494fc42e5c451653929c1d8ee9c5acd0ba015fe60381"
+        }
+      ],
+      "scope": "INDIVIDUAL_STAR_IN_FUNCTIONAL_PALACE_PRIVATE_PROPOSAL",
+      "polarity": "adverse",
+      "generalMeaningAuthority": "NONE_PAIR_GENERAL_ATTRIBUTION_STAYS_OPEN",
+      "predicateProposal": {
+        "kind": "ALL",
+        "evidence": [
+          {
+            "source": "t1-tat-context.txt",
+            "startLine": 1,
+            "endLine": 20,
+            "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+          },
+          {
+            "source": "t1-khoc-hu.txt",
+            "startLine": 1,
+            "endLine": 2,
+            "spanLfSha256": "c907843c71e88eae210de250b3b286ad8912244252473350b8d44d25bb7c5f99"
+          }
+        ],
+        "children": [
+          {
+            "kind": "STAR_OCCUPIES_FUNCTION_PALACE",
+            "starId": "thien_khoc",
+            "palaceId": "tat_ach",
+            "evidence": [
+              {
+                "source": "t1-khoc-hu.txt",
+                "startLine": 1,
+                "endLine": 2,
+                "spanLfSha256": "c907843c71e88eae210de250b3b286ad8912244252473350b8d44d25bb7c5f99"
+              },
+              {
+                "source": "t1-tat-context.txt",
+                "startLine": 1,
+                "endLine": 20,
+                "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+              }
+            ]
+          },
+          {
+            "kind": "SOURCE_CONTEXT_UNRESOLVED",
+            "key": "T1_TAT_ACH_CH11_CONTEXT",
+            "evidence": [
+              {
+                "source": "t1-tat-context.txt",
+                "startLine": 1,
+                "endLine": 20,
+                "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+              }
+            ],
+            "requiredObservations": [
+              "menh",
+              "than",
+              "phuc_duc",
+              "rescuing_and_adverse_stars"
+            ],
+            "unresolved": [
+              "source_has_no_adopted_threshold_for_brightness_or_rescue",
+              "no_approved_combination_or_strength_reconciliation"
+            ],
+            "onUnknown": "UNKNOWN"
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "descriptionVi": "Trước khi luận Tật Ách, nguồn yêu cầu xét Mệnh, Thân, Phúc Đức và các sao cứu giải, tác họa; nguồn không cho một ngưỡng hay thuật toán máy nào để tự cân bằng.",
+          "evidence": [
+            {
+              "source": "t1-tat-context.txt",
+              "startLine": 1,
+              "endLine": 20,
+              "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        "NO_UNCONDITIONAL_GENERAL_MEANING",
+        "NO_PERSONAL_MEDICAL_DIAGNOSIS",
+        "NO_AUTOMATIC_BORROWING_FROM_OPPOSITE_PALACE",
+        "NO_AUTOMATIC_POLARITY_NETTING",
+        "NO_EXECUTABLE_PREDICATE_OR_PUBLICATION_PERMISSION"
+      ],
+      "editorial": {
+        "textVi": "Theo mục 11.2.24 của Tử Vi đẩu số tân biên, Thiên Khốc tại cung Tật Ách được gắn với các biểu tượng bệnh tật: phổi yếu, hay ho vặt, thận kém. Đây là lời luận truyền thống của nguồn, không xác định một người mắc các bệnh ấy.",
+        "conditionsVi": "Phải giữ nguyên bối cảnh chương 11: xét Mệnh, Thân, Phúc Đức và những sao cứu giải, tác họa trước khi nhận định Tật Ách. Chưa có quy tắc được chấp nhận để chuyển việc xét ấy thành kết quả tự động.",
+        "sourceDisclosureVi": "Theo Tử Vi đẩu số tân biên, mục 11.2.24 ở trang187 của bản số hóa 277 trang; đọc cùng bối cảnh cung Tật Ách tại trang181–182.",
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-phutinh-contextual",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-contextual-tat-1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED_INDIVIDUAL_CONTEXTUAL_SECTION",
+        "authoring": "AUTHORED_PRIVATE",
+        "predicates": "NOT_IMPLEMENTED_SOURCE_CONTEXT_UNRESOLVED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "releasePermission": "NONE"
+      },
+      "witnessRequirements": {
+        "structuralPositive": "ENGINE_CAST_ONLY_NOT_INDEPENDENT_PLACEMENT_PROOF",
+        "structuralNegative": "ENGINE_CAST_ONLY",
+        "applicabilityPositive": "BLOCKED_SOURCE_CONTEXT_NOT_IMPLEMENTED",
+        "unknown": "REQUIRED_SOURCE_CONTEXT_OPERAND_UNRESOLVED",
+        "calendarUncertain": "MUST_NOT_PROMOTE_TO_APPLIES"
+      },
+      "editorialDigest": "4b26ee58b5e9adf504220c9a6e3a55e9169295efa4937e4470b81dbc5de141ff"
+    },
+    {
+      "proposalId": "SUP-CONTEXT:thien_hu:tat_ach:T1-11.2.25",
+      "starId": "thien_hu",
+      "nameVi": "Thiên Hư",
+      "palaceId": "tat_ach",
+      "sourceSection": "11.2.25",
+      "sourceEvidence": {
+        "source": "t1-khoc-hu.txt",
+        "startLine": 3,
+        "endLine": 4,
+        "spanLfSha256": "20955fbe35efe6e33eb2ac926c9b7a38bcbecf15e35c17fe1fb22525f5d34177"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "t1-tat-context.txt",
+          "startLine": 1,
+          "endLine": 20,
+          "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+        },
+        {
+          "source": "t1-tat-adverse-heading.txt",
+          "startLine": 1,
+          "endLine": 1,
+          "spanLfSha256": "27a3de770fc296dcb56e494fc42e5c451653929c1d8ee9c5acd0ba015fe60381"
+        }
+      ],
+      "scope": "INDIVIDUAL_STAR_IN_FUNCTIONAL_PALACE_PRIVATE_PROPOSAL",
+      "polarity": "adverse",
+      "generalMeaningAuthority": "NONE_PAIR_GENERAL_ATTRIBUTION_STAYS_OPEN",
+      "predicateProposal": {
+        "kind": "ALL",
+        "evidence": [
+          {
+            "source": "t1-tat-context.txt",
+            "startLine": 1,
+            "endLine": 20,
+            "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+          },
+          {
+            "source": "t1-khoc-hu.txt",
+            "startLine": 3,
+            "endLine": 4,
+            "spanLfSha256": "20955fbe35efe6e33eb2ac926c9b7a38bcbecf15e35c17fe1fb22525f5d34177"
+          }
+        ],
+        "children": [
+          {
+            "kind": "STAR_OCCUPIES_FUNCTION_PALACE",
+            "starId": "thien_hu",
+            "palaceId": "tat_ach",
+            "evidence": [
+              {
+                "source": "t1-khoc-hu.txt",
+                "startLine": 3,
+                "endLine": 4,
+                "spanLfSha256": "20955fbe35efe6e33eb2ac926c9b7a38bcbecf15e35c17fe1fb22525f5d34177"
+              },
+              {
+                "source": "t1-tat-context.txt",
+                "startLine": 1,
+                "endLine": 20,
+                "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+              }
+            ]
+          },
+          {
+            "kind": "SOURCE_CONTEXT_UNRESOLVED",
+            "key": "T1_TAT_ACH_CH11_CONTEXT",
+            "evidence": [
+              {
+                "source": "t1-tat-context.txt",
+                "startLine": 1,
+                "endLine": 20,
+                "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+              }
+            ],
+            "requiredObservations": [
+              "menh",
+              "than",
+              "phuc_duc",
+              "rescuing_and_adverse_stars"
+            ],
+            "unresolved": [
+              "source_has_no_adopted_threshold_for_brightness_or_rescue",
+              "no_approved_combination_or_strength_reconciliation"
+            ],
+            "onUnknown": "UNKNOWN"
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "SOURCE_PROSE_ONLY",
+          "descriptionVi": "Trước khi luận Tật Ách, nguồn yêu cầu xét Mệnh, Thân, Phúc Đức và các sao cứu giải, tác họa; nguồn không cho một ngưỡng hay thuật toán máy nào để tự cân bằng.",
+          "evidence": [
+            {
+              "source": "t1-tat-context.txt",
+              "startLine": 1,
+              "endLine": 20,
+              "spanLfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        "NO_UNCONDITIONAL_GENERAL_MEANING",
+        "NO_PERSONAL_MEDICAL_DIAGNOSIS",
+        "NO_AUTOMATIC_BORROWING_FROM_OPPOSITE_PALACE",
+        "NO_AUTOMATIC_POLARITY_NETTING",
+        "NO_EXECUTABLE_PREDICATE_OR_PUBLICATION_PERMISSION"
+      ],
+      "editorial": {
+        "textVi": "Theo mục 11.2.25 của Tử Vi đẩu số tân biên, Thiên Hư tại cung Tật Ách được gắn với các biểu tượng bệnh tật: thận suy, răng xấu, hay bị sâu. Đây là lời luận truyền thống của nguồn, không xác định một người mắc các bệnh ấy.",
+        "conditionsVi": "Phải giữ nguyên bối cảnh chương 11: xét Mệnh, Thân, Phúc Đức và những sao cứu giải, tác họa trước khi nhận định Tật Ách. Chưa có quy tắc được chấp nhận để chuyển việc xét ấy thành kết quả tự động.",
+        "sourceDisclosureVi": "Theo Tử Vi đẩu số tân biên, mục 11.2.25 ở trang187 của bản số hóa 277 trang; đọc cùng bối cảnh cung Tật Ách tại trang181–182.",
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-phutinh-contextual",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-contextual-tat-1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED_INDIVIDUAL_CONTEXTUAL_SECTION",
+        "authoring": "AUTHORED_PRIVATE",
+        "predicates": "NOT_IMPLEMENTED_SOURCE_CONTEXT_UNRESOLVED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "releasePermission": "NONE"
+      },
+      "witnessRequirements": {
+        "structuralPositive": "ENGINE_CAST_ONLY_NOT_INDEPENDENT_PLACEMENT_PROOF",
+        "structuralNegative": "ENGINE_CAST_ONLY",
+        "applicabilityPositive": "BLOCKED_SOURCE_CONTEXT_NOT_IMPLEMENTED",
+        "unknown": "REQUIRED_SOURCE_CONTEXT_OPERAND_UNRESOLVED",
+        "calendarUncertain": "MUST_NOT_PROMOTE_TO_APPLIES"
+      },
+      "editorialDigest": "20f4bd1b5c9b639b6189199dcdcc507a81ad1ad320feefb3d87ad52d182c0ee4"
+    }
+  ],
+  "newCanonicalRecords": 0,
+  "newEditorialApprovals": 0,
+  "newReleased": 0
+}

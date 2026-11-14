@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "94c47afb107b85864b5ccace23685a6d2c2754cc7a83a953433809d3284bbebe",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:19:29Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Limitations states 'Vài câu phú chỉ nhắc Thiên Khôi, nhưng ý của các câu ấy trùng với lời luận chung của cả cặp', but no cited line names Thiên Khôi alone, so this cannot be checked against the bundle's citations. It is consistent with the operator-stated OD-SUP-KV-01 framing. Citing the lines would make it checkable.",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The J3:493 gloss opening '如吉方論' and the J3:494 gloss '命身妙三方次' (Mệnh, Thân best, tam phương second) are not rendered for the đài phụ formation. This is a minor omission of a ranking, not of a condition.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:493-494"
+        },
+        {
+          "severity": "INFO",
+          "text": "All other favourable and unfavourable statements were checked against KV-J2:85-86, KV-J2:449, KV-WS1:10 and KV-J3:492-496/505 and are supported: early success, refined dignity, the noble helper, the beautiful wife, the official, religious and female readings, the illicit-affairs reading, the teacher reading, the ordinary or monastic reading, phúc thọ, and vượng phu ích tử."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The conditions summary generalises a condition the source attaches to one line only. It says 'Phần lớn lời luận tốt đi kèm điều kiện: Khôi Việt ở Mệnh hoặc Thân, có thêm cát tinh và không bị sát tinh xung.' Only J3:494 (刑殺無沖) requires the absence of sát xung. J2:449 and WS1:10 state the opposite for women: meeting hung sát or ác sát still gives phú quý. Several favourable lines (J2:449 refined dignity, J3:492, J3:493) do not require added cát tinh either. Replace the sentence with: 'Phần lớn lời luận tốt đi kèm điều kiện Khôi Việt ở Mệnh hoặc Thân; nhiều câu còn đòi có thêm cát tinh. Riêng cách có Văn Xương, Văn Khúc, Lộc Tồn đòi thêm không bị hình sát xung; với nữ mệnh, sách nói gặp hung sát vẫn chủ phú quý.'",
+          "locator": "sections[3].paragraphs[0]; KV-J2:449; KV-WS1:10; KV-J3:494"
+        },
+        {
+          "severity": "LOW",
+          "text": "Paragraphs on 'Khôi Việt ở Mệnh hoặc Thân' do not say whether the source means one or both stars. Under the record's own note, the two stars never share a palace. The conditions section explains this only for function-palace lines. Optional clarification: 'Sách không nói rõ chỉ một sao hay cả hai sao ở Mệnh, Thân là đủ.'",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Theme label noble_helper reads 'Khôi Mệnh Việt Thân hội cát tinh' and drops the source's 更迭相守 (or the reverse). The body text keeps it ('hoặc ngược lại'). Suggested label: 'Thiên Ất quý nhân; Khôi, Việt thủ Mệnh, Thân hội cát tinh thì gặp nạn có quý nhân giúp'.",
+          "locator": "facts.themes[0].labelVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "'có điều hung cũng không thành tai họa ... không đến nỗi hèn kém' directly follows the 限步 and 四十以後逢墓庫 clauses in WS1:10. It may still be period-bound. The text discloses this position ('Sau lời về vận hạn'), which is acceptable. Applicability stays uncertain.",
+          "locator": "sections[1].paragraphs[2]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are given at full strength: not becoming an outstanding scholar, with the teacher outcome; tư tình, dâm dật for women with ác sát; ordinary, only fit for monastic life. The omitted period readings are listed by content in limitations. Function-palace lines are disclosed as not encoded. The withheld J3:495 clause is disclosed with its adverse topic (bệnh lâu ngày). No silent omission or softening was found."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'có tin vui về con cái' for 女子添喜 is interpretive. 女子 may mean the woman or wife, as in a pregnancy or happy event, rather than children generally. This text appears only in the disclosure of omitted period readings. Consider 'phụ nữ có thêm tin vui'.",
+          "locator": "sections[5].paragraphs[1]; KV-WS1:10"
+        },
+        {
+          "severity": "LOW",
+          "text": "'người làm quan thì hiền mà có uy' slightly weakens 賢而威武 (hiền mà uy vũ). This is acceptable but could be 'hiền mà uy vũ'.",
+          "locator": "sections[1].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The J3:495 Qing/Ming variant (尤多 vs 煙霞) is shown neutrally and withheld as a reading, consistent with OD-SUP-KV-01 point 4. 'một trong hai cách đọc nói về bệnh lâu ngày' is a fair description: 痼疾煙霞 idiomatically means attachment to reclusive scenery. The sát gloss (Kình Dương, Linh Tinh, Địa Không, Địa Kiếp) matches 羊鈴空劫. The illegible J3:496 gloss and the 三星 count mismatch in J3:505 are honestly acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'ắt' appears only inside 'Theo sách'/'sách nói' frames, and only for scholarly success, marriage and helpers, never for illness, death or kin harm. The record states that it is traditional text and not a conclusion about the reader. No meaning is inferred from the star name or placement."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Tử Vi Đẩu Số Toàn Thư, and the 諸星問答論 answer is attributed to Hy Di tiên sinh. There are no Han characters in public text. Public text makes no claim of rights, authentication, image check, review or release status. The source is paraphrased, not reproduced at length. Authentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "I checked the current text of the Thiên Khôi general record (shared Khôi Việt text under OD-SUP-KV-01) against every cited line: KV-J2:85-86 and 449, KV-WS1:9-10, and KV-J3:492-496 and 505. The translations are faithful and adverse readings are kept at full strength. Period readings, function-palace lines and the Qing/Ming variant at J3:495 are visibly disclosed or withheld. Public text contains no Han and no status claims. The record is rejected for one MEDIUM conditional-applicability defect. The conditions summary says most favourable readings require 'không bị sát tinh xung', a condition the source attaches only to J3:494; J2:449 and WS1:10 state that women with hung or ác sát are still phú quý. The remaining findings are LOW or INFO.",
+  "provenanceEvidence": "",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

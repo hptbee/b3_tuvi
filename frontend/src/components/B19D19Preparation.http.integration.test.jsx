@@ -30,22 +30,36 @@ it.each(fixture.cases)('B19D19: the corrected, re-reviewed 04a Hợi/Canh prose 
  const response=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});
  expect(response.status).toBe(200);const chart=await response.json();expect(chart.calendar.certainty).toBe('COMPUTED');const menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
  expect(menh.branchId).toBe(f.branchId);expect(menh.stars.some(s=>s.starId==='thien_dong')).toBe(true);
+ expect(chart.normalizedChart.lunar.canName).toBe(f.birthStem);
+ expect(menh.branchId===12&&chart.normalizedChart.lunar.canName==='Canh').toBe(f.proseNecessaryMatch);
+ expect(menh.branchId===10&&chart.normalizedChart.lunar.canName==='Canh').toBe(f.qaNecessaryMatch);
  const calls=[];let body;
  vi.stubGlobal('fetch',async(url,options)=>{
   calls.push(url);const result=await remote(new URL(url,'http://localhost').pathname,options);body=await result.clone().json();return result;
  });
  const resource=await loadChartReadings(f.input);expect(resource.status).toBe('available');
  expect(calls).toEqual([`${API_BASE}/api/released-interpretations/v3/chart`]);
- const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong'&&r.availability==='released');
+ const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong'&&r.selection.palaceId==='menh'&&r.availability==='released');
  render(<ChartReadings resource={resource}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
+ // The pinned source witnesses distinguish the released Hợi/Canh prose from the separate Dậu/Canh Q&A context.
  // M3:menh:thien_dong:04a was held by the V3_PUBLIC_RIGHTS_WORDING gate (#387) until its post-release correction (86241e6e) was
  // re-reviewed and released. It is now served, as its exact released public content, only on the Hợi/Canh prose charts.
  expect(released04a.publication).toBe('released');
  if(f.proseNecessaryMatch){
   expect(td).toHaveLength(1);
   expect(td[0].interpretations).toEqual([{...released04a.publicContent,applicability:'APPLIES',provenance:released04a.provenance}]);
- }else expect(td).toHaveLength(0);
+  const reading=within(panel).getByRole('region',{name:/Thiên Đồng tại cung Mệnh.*diễn giải đã phát hành/});
+  for(const paragraph of released04a.publicContent.paragraphs)expect(within(reading).getByText(paragraph)).toBeVisible();
+  for(const field of ['conditionVi','exclusionVi','cautionVi','attributionVi','relationNoticeVi','sourceDisclosureVi'])expect(reading.textContent).toContain(released04a.publicContent[field]);
+  expect(within(reading).getByText(released04a.publicContent.sourceExplanationVi)).toBeInTheDocument();
+  for(const label of ['Điều kiện:','Loại trừ:','Lưu ý:'])expect(within(reading).getByText(label)).toBeVisible();
+ }else{
+  expect(td).toEqual([]);
+  for(const paragraph of released04a.publicContent.paragraphs)expect(within(panel).queryByText(paragraph)).not.toBeInTheDocument();
+  expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung Mệnh/})).not.toBeInTheDocument();
+ }
+ // Other palaces retain their canonical released/unknown state independently of the 04a source witness.
  // The preserved Dậu/Canh context is not a claim that every other registered reading is a settled negative.
  // The whole-chart endpoint is not_evaluable on this fixture; the panel preserves that global warning even at a palace without readings.
  // Whole-chart availability is the committed release state of feature/chinhtinh: other palaces' released readings
@@ -61,5 +75,6 @@ it.each(fixture.cases)('B19D19: the corrected, re-reviewed 04a Hợi/Canh prose 
   expect(within(panel).getByText(unknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
   expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
  }
+ expect(JSON.stringify(body)).not.toMatch(/sourceRevision|reviewerId|contentDigest|"input"|"name"/u);
  expect(panel.textContent).not.toMatch(/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|ENCODABLE_PENDING_RESEARCH/);
 },15000);

@@ -6,6 +6,6 @@ it.each([['thien_tru','Thiên Trù'],['thien_tho','Thiên Thọ']])('accepts reg
  expect(normalizeSupportingStarKnowledge(b,starId)).toEqual({status:'withheld'});
  expect(normalizeSupportingStarKnowledge({...b,content:{privateDraft:'never display'}},starId)).toEqual({status:'withheld'});
  expect(normalizeSupportingStarKnowledge({...b,starId:'thien_quan'},starId).status).not.toBe('available');
- expect(normalizeSupportingStarKnowledge(b,'thien_quan')).toEqual({status:'invalid_response'}); expect(normalizeSupportingStarKnowledge(b,'thien_khoi')).toEqual({status:'unsupported'});
+ expect(normalizeSupportingStarKnowledge(b,'thien_quan')).toEqual({status:'invalid_response'}); expect(normalizeSupportingStarKnowledge(b,'hong_loan')).toEqual({status:'unsupported'});
 
 });

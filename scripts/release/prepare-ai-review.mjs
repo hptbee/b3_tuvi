@@ -90,20 +90,30 @@ function citation(locator, sourceFiles, root, cache) {
     return { ...base, lines: lines.map((line, i) => ({ line: locator.startLine + i, text: line })), lfSha256Matches: locator.lfSha256 ? sha256Hex(lines.join('\n')) === locator.lfSha256 : null };
 }
 
+/** A complete-source requirement belongs to the cited source as well as the record. */
+export function requiresFullOriginalContext(record, citations) {
+    return record.sourceEvidence?.fullOriginalReviewRequired === true || citations.some(c =>
+        /^FULL_ORIGINAL_(?:PDF_SECTION|SECTION)_REQUIRED_FOR_EDITORIAL_REVIEW(?:;|$)/u.test(c.sourceDefinition?.originalContext?.requirement ?? ''));
+}
+
 /** The review bundle of one record (pure apart from reading the cited source files under `root`). */
-export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
+export function buildBundle(libraryName, recordKey, { root = REPO_ROOT } = {}) {
     if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName)) throw new Error(`Unknown library (${LIBRARY_USAGE})`);
     const library = REVIEW_LIBRARIES[libraryName];
-    if (!library.starIds.includes(starId)) throw new Error(`Unknown star for ${libraryName}`);
-    if (library === CONTEXTUAL_LIBRARY) return buildContextualBundle(starId, { root });
-    if (library === V3_LIBRARY) return buildV3Bundle(starId, { root });
+    if (library === CONTEXTUAL_LIBRARY && library.starIds.includes(recordKey)) return buildContextualBundle(recordKey, { root });
+    if (library === V3_LIBRARY && library.starIds.includes(recordKey)) return buildV3Bundle(recordKey, { root });
+    // A general library accepts a starId (its primary record) or a declared secondary record key `<starId>.<scope>`.
+    const recordKeys = library.evaluator?.recordKeys ?? library.starIds;
+    if (!recordKeys.includes(recordKey)) throw new Error(`Unknown star for ${libraryName}`);
+    const starId = library.evaluator?.starIdOf ? library.evaluator.starIdOf(recordKey) : recordKey;
+    const keyOf = (r) => (library.evaluator?.recordKeyOf ? library.evaluator.recordKeyOf(r) : r?.starId);
     const inputs = readLibraryInputs(library, root);
     let packet;
     try { packet = parseStrictJson(inputs.packet); } catch { throw new Error('Packet missing or malformed'); }
-    const record = list(packet?.records).find((r) => r?.starId === starId);
+    const record = list(packet?.records).find((r) => keyOf(r) === recordKey);
     if (!record) throw new Error('Record missing from the packet');
     const evaluation = library.evaluator.evaluate({ ...inputs, now: Date.now() });
-    const result = evaluation.records.find((r) => r.starId === starId);
+    const result = evaluation.records.find((r) => (r.recordKey ?? r.starId) === recordKey);
     if (evaluation.fileReasons.length || !result.checks.integrity) throw new Error(`Record is not intact (${result.reasons.join(', ')}); nothing to review`);
     const claims = Object.fromEntries(['nameVi', 'nameHan', 'aliases', 'classification', 'attributes', 'themes', 'conditions', 'limitationsVi', 'excludedScopes', 'gaps', 'sourceCorrections']
         .filter((key) => Object.hasOwn(record, key)).map((key) => [key, record[key]]));
@@ -126,7 +136,7 @@ export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
         sourceRevision: record.sourceRevision,
         editorialVersion: record.editorialVersion,
         currentEvaluation: { reasons: result.reasons, checks: result.checks },
-        ...(record.sourceEvidence?.fullOriginalReviewRequired === true ? {reviewInputReadiness: 'BLOCKED_FULL_ORIGINAL_CONTEXT'} : {}),
+        ...(requiresFullOriginalContext(record, citations) ? {reviewInputReadiness: 'BLOCKED_FULL_ORIGINAL_CONTEXT'} : {}),
         publicContent: record.publicContent,
         claims,
         disputes: record.disputedReadings ?? [],
@@ -260,6 +270,66 @@ export function checkAncestors(target) {
     }
 }
 
+/** Bounded private cache read shared by both retained source-coordinate formats. */
+function readPrivateSourceContext(root, digest) {
+    const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY, 'source-context');
+    checkAncestors(directory);
+    const target = path.join(directory, digest + '.txt');
+    let fd;
+    let text;
+    try {
+        const prior = fs.lstatSync(target);
+        if (!prior.isFile() || prior.isSymbolicLink() || prior.nlink !== 1 || prior.size > 65536) throw Error();
+        fd = fs.openSync(target, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
+        const stat = fs.fstatSync(fd);
+        if (!stat.isFile() || stat.nlink !== 1 || stat.size > 65536) throw Error();
+        const bytes = Buffer.alloc(65537);
+        let count = 0;
+        for (;;) {const n = fs.readSync(fd, bytes, count, bytes.length - count, null);count += n;if (!n || count === bytes.length) break;}
+        if (count > 65536) throw Error();
+        text = bytes.subarray(0, count).toString('utf8').replace(/\r\n/g, '\n');
+    } catch {throw Error('SOURCE_CONTEXT_UNAVAILABLE');}
+    finally {if (fd !== undefined) fs.closeSync(fd);}
+    if (sha256Hex(text) !== digest) throw Error('SOURCE_CONTEXT_HASH');
+    return text;
+}
+
+/** The existing pypdf section schema uses clause indices and codepoint offsets, never global parser lines. */
+function completePdfSectionCitation(citation, original, contexts, root) {
+    const digest = original.sectionLfSha256;
+    if (!/^[a-f0-9]{64}$/.test(digest ?? '') || original.parsedSectionLfSha256 !== undefined
+        || !/^[a-f0-9]{64}$/.test(original.pdfSha256 ?? '')
+        || typeof original.pdfUrl !== 'string' || !/^https?:\/\//u.test(original.pdfUrl)
+        || !Number.isInteger(original.pdfPage1Based) || original.pdfPage1Based < 1
+        || typeof original.section !== 'string' || !original.section.trim()
+        || typeof original.extractor !== 'string' || !original.extractor.startsWith('pypdf 6.10.0;')
+        || !original.requirement?.startsWith('FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW')) throw Error('SOURCE_CONTEXT_IDENTITY');
+    const identity = {url: original.pdfUrl, pdfSha256: original.pdfSha256, section: original.section,
+        pdfPage1Based: original.pdfPage1Based, extractor: original.extractor,
+        sourceId: citation.sourceDefinition.sourceId ?? null, editionId: citation.sourceDefinition.editionId ?? null};
+    let context = contexts.get(digest);
+    if (!context) {
+        if (contexts.size >= 4) throw Error('SOURCE_CONTEXT_LIMIT');
+        const text = readPrivateSourceContext(root, digest), lines = text.split('\n');
+        if (lines.length > 129) throw Error('SOURCE_CONTEXT_RANGE');
+        context = {sha256: digest, ...identity,
+            sectionLines: lines.map((text, i) => ({sectionLine: i + 1, text})),
+            verification: 'SECTION_TEXT_HASH_ONLY_NOT_AUTHENTICATION'};
+        contexts.set(digest, context);
+    } else if (!context.sectionLines || Object.entries(identity).some(([key, value]) => context[key] !== value)) throw Error('SOURCE_CONTEXT_IDENTITY');
+    // This exact retained segmentation reproduces all existing clause hashes: heading, then LF + '- ' bullets; trim each chunk.
+    const clauses = context.sectionLines.map(line => line.text).join('\n').split('\n- ').map(clause => clause.trim());
+    if (!Number.isInteger(original.clauseIndex) || original.clauseIndex < 0 || original.clauseIndex >= clauses.length) throw Error('SOURCE_CONTEXT_CLAUSE');
+    const clause = clauses[original.clauseIndex];
+    if (sha256Hex(clause) !== original.clauseLfSha256) throw Error('SOURCE_CONTEXT_CLAUSE');
+    const offset = original.anchorCodepointOffset;
+    if (!Number.isInteger(offset) || offset < 0 || citation.lfSha256Matches !== true || !Array.isArray(citation.lines)
+        || citation.lines.some(line => typeof line.text !== 'string')) throw Error('SOURCE_CONTEXT_ANCHOR');
+    const anchor = citation.lines.map(line => line.text).join('\n'), codepoints = Array.from(clause), length = Array.from(anchor).length;
+    if (!length || offset + length > codepoints.length || codepoints.slice(offset, offset + length).join('') !== anchor) throw Error('SOURCE_CONTEXT_ANCHOR');
+    return {...citation, sourceContextSha256: digest};
+}
+
 /** Optional private source completion, never a review, authentication or release grant.
  * Only canonical parsed-section hashes select files; no caller-selected source path.
  * Default bundle generation remains inspection-only when complete context is absent.
@@ -269,8 +339,9 @@ export function withCompleteSourceContext(bundle, {root = REPO_ROOT} = {}) {
     const contexts = new Map();
     const citations = bundle.citations.map(citation => {
         const original = citation.sourceDefinition?.originalContext;
+        if (original?.sectionLfSha256 !== undefined) return completePdfSectionCitation(citation, original, contexts, root);
         if (!original?.parsedSectionLfSha256) {
-            if (citation.sourceDefinition?.witnessKind?.startsWith('PARSED_PDF_TEXT_')) throw Error('SOURCE_CONTEXT_IDENTITY');
+            if (citation.sourceDefinition?.witnessKind?.startsWith('PARSED_PDF_TEXT_') || /^FULL_ORIGINAL_/u.test(original?.requirement ?? '')) throw Error('SOURCE_CONTEXT_IDENTITY');
             return citation; // Existing complete Qing/placement citations stay intact.
         }
         const digest = original.parsedSectionLfSha256;
@@ -280,26 +351,7 @@ export function withCompleteSourceContext(bundle, {root = REPO_ROOT} = {}) {
         let context = contexts.get(digest);
         if (!context) {
             if (contexts.size >= 4) throw Error('SOURCE_CONTEXT_LIMIT');
-            const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY, 'source-context');
-            checkAncestors(directory);
-            const target = path.join(directory, digest + '.txt');
-            let fd;
-            let text;
-            try {
-                const prior = fs.lstatSync(target);
-                if (!prior.isFile() || prior.isSymbolicLink() || prior.nlink !== 1 || prior.size > 65536) throw Error();
-                fd = fs.openSync(target, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
-                const stat = fs.fstatSync(fd);
-                if (!stat.isFile() || stat.nlink !== 1 || stat.size > 65536) throw Error();
-                // Bounded reads also reject growth after fstat, before decoding or including any text.
-                const bytes = Buffer.alloc(65537);
-                let count = 0;
-                for (;;) {const n = fs.readSync(fd, bytes, count, bytes.length - count, null);count += n;if (!n || count === bytes.length) break;}
-                if (count > 65536) throw Error();
-                text = bytes.subarray(0, count).toString('utf8').replace(/\r\n/g, '\n');
-            } catch {throw Error('SOURCE_CONTEXT_UNAVAILABLE');}
-            finally {if (fd !== undefined) fs.closeSync(fd);}
-            if (sha256Hex(text) !== digest) throw Error('SOURCE_CONTEXT_HASH');
+            const text = readPrivateSourceContext(root, digest);
             const lines = text.split('\n');
             if (lines.length !== end - start + 1) throw Error('SOURCE_CONTEXT_RANGE');
             context = {sha256: digest, url: original.url, section: original.section,
@@ -321,9 +373,12 @@ export function withCompleteSourceContext(bundle, {root = REPO_ROOT} = {}) {
     return {...bundle, citations, sourceContexts: [...contexts.values()], reviewInputReadiness: 'COMPLETE_PARSED_SOURCE_CONTEXT'};
 }
 
+/** The selectable keys of a review library: its starIds, plus any declared secondary record key `<starId>.<scope>`. */
+const reviewKeys = (library) => library.evaluator?.recordKeys ?? library.starIds;
+
 /** Writes the bundle to <root>/.b3/ai-review/<library>/<starId>.json only; returns the repository-relative path. */
 export function writeBundle(root, libraryName, starId, bundle) {
-    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName) || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) throw new Error('Invalid review output entry');
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName) || !reviewKeys(REVIEW_LIBRARIES[libraryName]).includes(starId)) throw new Error('Invalid review output entry');
     if (bundle.reviewInputReadiness === 'BLOCKED_FULL_ORIGINAL_CONTEXT') throw new Error('Full original source context is required before writing a review bundle');
     const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY, libraryName);
     checkAncestors(directory);
@@ -351,7 +406,7 @@ function selection(args) {
         seen.add(flag);
         if (flag === '--library') libraryName = args[++i]; else starId = args[++i];
     }
-    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || typeof starId !== 'string' || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) {
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || typeof starId !== 'string' || !reviewKeys(REVIEW_LIBRARIES[libraryName]).includes(starId)) {
         throw new Error(`Invalid selection: --library ${LIBRARY_USAGE} and a star (or contextual candidate) of that library`);
     }
     return { libraryName, starId, dryRun, completeSourceContext };

@@ -1,0 +1,123 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "7e69b67b3da96df5d8c00634a9da74d865b0ce96688414e502c07a671d21e1ce",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:15:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The line-505 note says 'three stars in Mệnh' (三星在命論宮), but the text says 'Tả Phù, Hữu Bật cùng Khôi Việt ở Mệnh thì phúc thọ vẹn toàn', which means all four stars are in Mệnh. That changes what the source says. It also contradicts the record's own conditions section, which says the two stars are never in the same palace, so four stars in Mệnh cannot happen. Fix: replace that clause with 'Tả Phù, Hữu Bật, Khôi Việt thì phúc thọ; lời chú ghi ba sao ở Mệnh thì phúc thọ đều tốt đẹp, nhưng không nói rõ là ba sao nào, nữ mệnh gặp thì vượng chồng, ích con.' Change the theme fortune_longevity_with_assistants label to match, e.g. 'Phúc thọ khi cùng phụ tinh; khi ba sao trong Tả Phù, Hữu Bật, Khôi Việt ở Mệnh (lời chú không nói rõ ba sao nào)'.",
+          "locator": "publicContent.sections[1].paragraphs[3]; KV-J3:505-505; facts.themes[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The line-496 note reads 二上在命. 二上 looks like a garbled 二星, and the text silently turns it into 'hai sao ở Mệnh'. Read as Khôi and Việt, that is also something the conditions section says cannot happen. Consider: 'lời chú (chữ trong bản chép có vẻ sai, đọc là hai sao) ở Mệnh thì phúc thọ vẹn toàn ở mọi cung'.",
+          "locator": "publicContent.sections[1].paragraphs[3]; KV-J3:496-496"
+        },
+        {
+          "severity": "LOW",
+          "text": "上界和合之神 is rendered only as 'thần hòa hợp', which drops 上界. Consider 'thần hòa hợp của thượng giới'.",
+          "locator": "publicContent.sections[1].paragraphs[1]; KV-WS1:9-10"
+        },
+        {
+          "severity": "LOW",
+          "text": "In 女命逢吉多為宰相婦, 多 is counted twice: once in 'gặp nhiều cát tinh' and again in 'phần nhiều'. Use one reading, e.g. 'nữ mệnh gặp cát tinh thì phần nhiều làm vợ bậc tể tướng'.",
+          "locator": "publicContent.sections[1].paragraphs[4]; KV-J2:449-449"
+        },
+        {
+          "severity": "INFO",
+          "text": "The limitations section says some fu lines name Thiên Khôi alone and repeat the joint predicates, but the bundle cites none of those lines, so this could not be checked. It matches the operator's description of OD-SUP-KV-01.",
+          "locator": "publicContent.sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The line-505 condition is changed: the source's 'three stars in Mệnh' becomes 'Tả Phù, Hữu Bật and Khôi Việt in Mệnh', i.e. four stars. Apply the same fix as under source_fidelity: keep the source's three-star condition and say it does not name which three.",
+          "locator": "publicContent.sections[1].paragraphs[3]; KV-J3:505-505"
+        },
+        {
+          "severity": "LOW",
+          "text": "In the source, 逢兇忌不為文章秀士 continues the Mệnh/Thân sentence (若人身命逢之...). The text 'Khôi Việt mà gặp hung tinh hoặc Hóa Kỵ' drops that frame. Consider 'Khôi Việt ở Mệnh, Thân mà gặp hung tinh hoặc Hóa Kỵ...'.",
+          "locator": "publicContent.sections[2].paragraphs[0]; KV-J2:449-449"
+        },
+        {
+          "severity": "INFO",
+          "text": "The '40 tuổi gặp mộ khố' clause is correctly flagged as having unclear scope. The women-only lines are labelled. The step that applies the 'ác sát' line to women's charts is disclosed as an inference from context.",
+          "locator": "publicContent.sections[3].paragraphs[0]; publicContent.sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings are kept at full strength. These are: no outstanding man of letters, only a teacher, when meeting hung/Kỵ; for a woman, wealth but unavoidable tư tình, dâm dật with ác sát; only ordinary, fit only for a monk or Taoist, with hình sát. The disputed many-sát clause is disclosed, including that one reading concerns chronic illness, and is not suppressed. The omitted period readings (vận hạn) are disclosed in the limitations section.",
+          "locator": "publicContent.sections[2], sections[4], sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The favourable period line in J2:449, 限步逢之必主清高，名成利就, is covered only by the generic 'lời về vận hạn, như...' disclosure, whose examples all come from WS1. Consider naming it too: '...và câu gặp ở vận thì thanh cao, danh thành lợi tựu'.",
+          "locator": "publicContent.sections[5].paragraphs[1]; KV-J2:449-449"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and the classical terms are kept: Thiên Ất quý nhân, tọa quý hướng quý, tể phụ, đài phụ, mệnh phụ, tam phương, mộ khố. The 'ắt' in 'ắt đỗ đạt' and 'ắt cưới được vợ đẹp' sits under 'Theo sách' and concerns neither illness, death nor kin harm.",
+          "locator": "publicContent.sections"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing/Ming variant in J3:495 (尤多 / 烟霞) is reported neutrally, and neither reading is presented, as OD-SUP-KV-01 point 4 requires. The text states that the source speaks only of the pair, that Thiên Việt gets no separate meaning, and that the Thiên Khôi-only lines repeat the joint predicates. It also states that the palace lines are not encoded (point 2).",
+          "locator": "publicContent.sections[4], sections[5], sections[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The statement that the two stars never share a palace under the app's placement method is an engineering fact, not an interpretive claim. It is true of the standard year-stem placement. The text gives no certain prediction about the reader and says explicitly that this is general star meaning, not a conclusion about the chart.",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements are attributed to Tử Vi Đẩu Số Toàn Thư and, for the Q&A, to Hy Di tiên sinh. The public text has no Han characters and no rights, authentication, image-check, review or approval status. The text is paraphrase, not long quotation. Authentication and rights are left UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked all public paragraphs and facts of the joint Khôi Việt general record against the cited lines KV-J2:85-86, KV-J2:449, KV-WS1:9-10 and KV-J3:492-496, 505. The record follows OD-SUP-KV-01 as the operator described it: the text is framed as being about the pair, palace lines are excluded, and the Ming/Qing variant is withheld and disclosed. The adverse readings keep their full strength. One defect blocks approval. The line-505 note's 'three stars in Mệnh' (三星在命) is rendered as all four of Tả Phù, Hữu Bật, Khôi and Việt in Mệnh. That changes the source condition and contradicts the record's own statement that the pair never shares a palace. Source fidelity and conditional applicability therefore fail. The other findings are minor (LOW).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

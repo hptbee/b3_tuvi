@@ -13,6 +13,8 @@ import {evaluateP2CrossWaveCells} from '../../backend/src/knowledge/semantics/in
 import {castLocalChart,LOCAL_PROFILE} from '../../backend/src/knowledge/semantics/interpretationV3/natalCast.js';
 import {prepareV3Chart} from '../../backend/src/knowledge/semantics/interpretationV3/applicability.js';
 import {hourBranchIndex} from '../../backend/src/engine/hourBranch.js';
+import {getStarById} from '../../backend/src/engine/starCatalog.js';
+import {getPalaceById} from '../../backend/src/engine/palaceCatalog.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release,V3_PATHS} from '../../backend/scripts/buildV3Release.mjs';
 import {BUNDLE_SCHEMA,RUBRIC,checkAncestors} from './prepare-ai-review.mjs';
 import {verify as verifyQuanLocWitnesses} from '../../docs/knowledge/research/v3-p2-quan-loc-units/tools/verify-witnesses.mjs';
@@ -104,10 +106,21 @@ export function cohortEvaluator(root=ROOT){
 export function currentCoverage(root=ROOT){
  const {artifact}=deriveV3Release(readV3Inputs(V3_LIBRARY,root));
  if(canonicalJson(artifact)!==canonicalJson(parseStrictJson(read(root,V3_PATHS.artifact))))fail('STALE_CANONICAL_ARTIFACT');
- const released=artifact.candidates.filter(r=>r.publication==='released');
  const states=parseStrictJson(read(root,'docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json'));
- const cells=new Set(released.map(r=>`${r.publicContent.starId}:${r.publicContent.palace}`));
- const ledgerSnapshotMatches=cells.size===states.byState.RELEASED&&released.length===states.units.released;
+ return coverageFromArtifact(artifact,states);
+}
+// Pure engineering metadata projection; synthetic fixtures never write a release.
+export function coverageFromArtifact(artifact,states){
+ const released=artifact.candidates.filter(r=>r.publication==='released');
+ // The168-cell ledger covers14 major identities. Supporting releases belong
+ // to their own79×12 inventory; global record counts below still include them.
+ const majorReleased=released.filter(r=>{
+  const star=getStarById(r.publicContent?.starId),palace=getPalaceById(r.publicContent?.palace);
+  if(!star||star.category==='unknown'||palace?.kind!=='function')fail('INVALID_RELEASE_ANCHOR');
+  return star.category==='chinh_tinh';
+ });
+ const cells=new Set(majorReleased.map(r=>`${r.publicContent.starId}:${r.publicContent.palace}`));
+ const ledgerSnapshotMatches=cells.size===states.byState.RELEASED&&majorReleased.length===states.units.released;
  return {releasedCells:cells.size,totalCells:states.cells,registeredRecords:artifact.candidates.length,releasedRecords:released.length,byState:null,
   ledgerSnapshot:{path:'docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json',matchesCurrentRelease:ledgerSnapshotMatches}};
 }

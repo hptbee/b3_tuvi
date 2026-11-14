@@ -38,6 +38,10 @@ const jsonBlocks = markdown => [...markdown.matchAll(/^(`{3,})json\n([\s\S]*?)^\
 const identity = markdown => jsonBlocks(markdown).find(value => value?.starId && Object.hasOwn(value, 'recomputedContentDigest'));
 const output = (library, inputs = INPUT[library]) => buildReviewPackets(inputs, { library, now: NOW });
 const all = inputs => buildUnifiedReviewPackets(inputs ?? INPUT, { now: NOW });
+// Record keys: a star's primary record is keyed by its starId; a declared secondary record (OD-SUP-TQ-01) by
+// `<starId>.<scope>` and gets its own review packet `<starId>.<scope>.md`.
+const keyOf = (library, record) => CONFIG[library].evaluator.recordKeyOf(record);
+const KEYS = { main: MAIN, supporting: CONFIG.supporting.evaluator.recordKeys };
 const fileFor = (library, id) => `${library === 'supporting' ? 'supporting/' : ''}${id}.md`;
 const contains = (text, value, label) => assert.ok(text.includes(value), `Missing ${label}`);
 const strings = value => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
@@ -65,18 +69,20 @@ function assertClosed(library, inputs, id = library === 'main' ? 'tu_vi' : 'loc_
 
 for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) {
     test(`multi-library: exact ${library} cohort, stable paths, library-bound identities and canonical gates`, () => {
-        assert.deepEqual(LIBRARY[library].records.map(record => record.starId), ids);
+        assert.deepEqual(LIBRARY[library].records.filter(record => keyOf(library, record) === record.starId).map(record => record.starId), ids);
+        assert.deepEqual(LIBRARY[library].records.map(record => keyOf(library, record)), KEYS[library]);
         const packets = output(library);
-        assert.deepEqual([...packets.keys()], [...ids.map(id => fileFor(library, id)), library === 'main' ? 'index.md' : 'supporting/index.md']);
+        assert.deepEqual([...packets.keys()], [...KEYS[library].map(id => fileFor(library, id)), library === 'main' ? 'index.md' : 'supporting/index.md']);
         const evaluation = CONFIG[library].evaluator.evaluate({ ...INPUT[library], now: NOW });
         const legacy = CONFIG[library].legacyEvaluator.evaluate({ ...INPUT[library], packet: INPUT[library].rawPacket, now: NOW });
         const artifact = JSON.parse(INPUT[library].artifact);
-        for (const id of ids) {
+        for (const id of KEYS[library]) {
             const markdown = packets.get(fileFor(library, id));
             const header = identity(markdown);
-            const record = LIBRARY[library].records.find(record => record.starId === id);
-            const result = evaluation.records.find(record => record.starId === id);
-            const legacyResult = legacy.records.find(record => record.starId === id);
+            const record = LIBRARY[library].records.find(record => keyOf(library, record) === id);
+            const result = evaluation.records.find(record => (record.recordKey ?? record.starId) === id);
+            const legacyResult = id === record.starId ? legacy.records.find(record => record.starId === id)
+                : { gates: Object.fromEntries(GATES.map(gate => [gate, { passed: false, reason: 'NOT_IN_LEGACY_LEDGER' }])) };
             assert.equal(header.libraryId, CONFIG[library].libraryId);
             assert.equal(header.contentVersion, CONFIG[library].contentVersion);
             assert.equal(header.recordId, record.recordId);
@@ -87,7 +93,9 @@ for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) {
             assert.equal(header.digestMatches, true);
             assert.equal(header.publicContentMatchesDerivation, true);
             assert.equal(header.evaluatedReleaseEligibility, result.eligible ? 'ELIGIBLE' : 'WITHHELD');
-            assert.equal(header.committedArtifactPublication, artifact.stars.find(star => star.starId === id).publication.toUpperCase());
+            // Per record: RELEASED only when the star's artifact item carries this record's digest.
+            const item = artifact.stars.find(star => star.starId === record.starId);
+            assert.equal(header.committedArtifactPublication, item.publication === 'released' && item.contentDigest === record.contentDigest ? 'RELEASED' : 'WITHHELD');
             for (const gate of GATES) {
                 const shown = jsonBlocks(markdown).find(value => value?.canonicalEvaluation?.gate === gate)
                     ?? jsonBlocks(markdown).filter(value => Object.hasOwn(value ?? {}, 'canonicalEvaluation'))[GATES.indexOf(gate)];
@@ -99,11 +107,11 @@ for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) {
 
 test('multi-library: unified index covers every registered canonical packet, both groups and library-specific links', () => {
     const packets = all();
-    assert.equal(packets.size, MAIN.length + SUPPORTING.length + 2);
-    assert.equal([...packets.keys()].filter(name => !name.endsWith('index.md')).length, MAIN.length + SUPPORTING.length);
+    assert.equal(packets.size, MAIN.length + KEYS.supporting.length + 2);
+    assert.equal([...packets.keys()].filter(name => !name.endsWith('index.md')).length, MAIN.length + KEYS.supporting.length);
     const index = packets.get('index.md');
     assert.match(index, /Main Stars[^\n]*14/i);
-    assert.match(index, new RegExp(`Supporting Stars[^\\n]*${SUPPORTING.length}`, 'i'));
+    assert.match(index, new RegExp(`Supporting Stars[^\\n]*${KEYS.supporting.length}`, 'i'));
     for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) for (const id of ids) {
         contains(index, fileFor(library, id), `${id} local link`);
         contains(index, LIBRARY[library].records.find(record => record.starId === id).nameVi, `${id} name`);
@@ -117,7 +125,7 @@ test('multi-library: unified index covers every registered canonical packet, bot
 test('multi-library: supporting content retains every section paragraph, fact, condition, dispute, exclusion and gap', () => {
     const packets = output('supporting');
     for (const record of LIBRARY.supporting.records) {
-        const markdown = packets.get(`supporting/${record.starId}.md`);
+        const markdown = packets.get(`supporting/${keyOf('supporting', record)}.md`);
         const blocks = jsonBlocks(markdown);
         assert.deepEqual(record.publicContent, buildSupportingPublicContent(record));
         for (const section of record.publicContent.sections) {
@@ -134,7 +142,7 @@ test('multi-library: supporting content retains every section paragraph, fact, c
 test('multi-library: source family, evidence line/hash metadata and rights caveats are retained without authenticity claims', () => {
     const packets = output('supporting');
     for (const record of LIBRARY.supporting.records) {
-        const markdown = packets.get(`supporting/${record.starId}.md`);
+        const markdown = packets.get(`supporting/${keyOf('supporting', record)}.md`);
         const blocks = jsonBlocks(markdown);
         for (const text of strings({ classification: record.classification, aliases: record.aliases, conditions: record.conditions, attributes: record.attributes, themes: record.themes })) {
             assert.ok(strings(blocks).includes(text), `${record.starId}: recorded evidence text`);
@@ -192,7 +200,8 @@ test('multi-library: unsupported packet schema, missing packet, duplicate IDs an
             packet => { packet.libraryId = CONFIG[library === 'main' ? 'supporting' : 'main'].libraryId; },
             packet => { packet.records[1] = packet.records[0]; },
             packet => { packet.records[0].recordId = `${CONFIG[library === 'main' ? 'supporting' : 'main'].libraryId}.${packet.records[0].starId}`; },
-            packet => { packet.records.pop(); }
+            // Remove a primary record (a declared secondary record is optional, its absence is not malformed).
+            packet => { packet.records.splice(packet.records.findLastIndex(record => keyOf(library, record) === record.starId), 1); }
         ]) {
             const packet = structuredClone(LIBRARY[library]); mutate(packet);
             assertClosed(library, { ...INPUT[library], packet: JSON.stringify(packet) });
@@ -314,10 +323,10 @@ test('multi-library: legacy/explicit main, supporting singles and unified CLI wr
     assert.deepEqual(runCli(['--library', 'main', '--star', 'thien_phu'], { root, now: NOW }), ['thien_phu.md']);
     assert.deepEqual(runCli(['--library', 'supporting', '--star', 'loc_ton'], { root, now: NOW }), ['supporting/loc_ton.md']);
     assert.deepEqual(runCli(['--star', 'van_xuong', '--library', 'supporting'], { root, now: NOW }), ['supporting/van_xuong.md']);
-    assert.equal(runCli(['--library', 'supporting', '--all'], { root, now: NOW }).length, SUPPORTING.length + 1);
-    assert.equal(runCli(['--library', 'all', '--all'], { root, now: NOW }).length, MAIN.length + SUPPORTING.length + 2);
+    assert.equal(runCli(['--library', 'supporting', '--all'], { root, now: NOW }).length, KEYS.supporting.length + 1);
+    assert.equal(runCli(['--library', 'all', '--all'], { root, now: NOW }).length, MAIN.length + KEYS.supporting.length + 2);
     const onDisk = fs.readFileSync(path.join(root, '.b3/star-review/index.md'), 'utf8');
-    assert.match(onDisk, /Main Stars[^\n]*14/i); assert.match(onDisk, new RegExp(`Supporting Stars[^\\n]*${SUPPORTING.length}`, 'i'));
+    assert.match(onDisk, /Main Stars[^\n]*14/i); assert.match(onDisk, new RegExp(`Supporting Stars[^\\n]*${KEYS.supporting.length}`, 'i'));
 });
 
 test('multi-library: combined invalid input leaves an existing successful index and packets untouched', t => {

@@ -20,3 +20,13 @@ it('missing input makes no request, empty state stays empty and failures remain 
  view.rerender({input:birth});await waitFor(()=>expect(view.result.current.status).toBe('ready'));expect(view.result.current.interpretations).toEqual([]);
  loader.mockResolvedValue({status:'invalid_response'});view.rerender({input:{...birth,hour:2}});await waitFor(()=>expect(view.result.current.status).toBe('error'));
 });
+it('keeps a valid not_evaluable result distinct from transport failure and no matching released unit',async()=>{
+ const loader=vi.fn(async()=>({status:'available',...payload('not_evaluable',[])}));const chart={};
+ const view=renderHook(({input})=>useV3PublicInterpretations(chart,input,selection,loader),{initialProps:{input:birth}});
+ await waitFor(()=>expect(view.result.current.status).toBe('uncertain'));expect(view.result.current.interpretations).toEqual([]);
+ loader.mockResolvedValue({status:'available',...payload('no_applicable',[])});view.rerender({input:{...birth,hour:2}});
+ expect(view.result.current.status).toBe('loading');await waitFor(()=>expect(view.result.current.status).toBe('ready'));
+ expect(view.result.current.interpretations).toEqual([]);
+ loader.mockResolvedValue({status:'unavailable'});view.rerender({input:{...birth,hour:4}});
+ await waitFor(()=>expect(view.result.current.status).toBe('error'));expect(view.result.current.interpretations).toEqual([]);
+});

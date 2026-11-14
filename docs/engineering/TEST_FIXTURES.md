@@ -101,6 +101,7 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 - `v3PostPublicationRejection.test.mjs`: immutable post-publication rejection and digest-bound withholding controls using isolated fixtures; no real decisions written.
 - `supportingSourceContext.test.mjs`: source-context and lexical scope fidelity for canonical supporting records; no source authentication.
 - `supportingIndividualSuccessors.test.mjs`: individual successor source/identity and canonical-registration regressions; no independent natal oracle.
+- `supportingSecondaryRecord.test.mjs`: secondary general records (OD-SUP-TQ-01): declaration, composition, per-record evaluation and ledger, one-served-record rule, revision and review-bundle targeting; no editorial approval.
 - `supportingSourceClosure1.test.mjs`: scoped individual meaning and registration/source-pin regressions; source/editorial/release gates stay separate.
 - `supportingSourceClosure2.test.mjs`: Thiên Không/Đào Hoa identity, scoped source and withholding regressions; no merged identities or invented shared meaning.
 
@@ -579,3 +580,66 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 ## Supporting Cohort D
 
 `supportingCohortDPlacement.test.mjs` compares actual engine placements against independently source-transcribed natal-ring offsets for ten assigned stars across all year branches, both sexes and first/last month/hour controls. It separately locks catalog Quan Phù/Phủ and star/palace/origin boundaries. `supportingCohortDRegistration.test.mjs` uses the pre-D18-record engineering checksum, exact source captures and synthetic mutation controls; it is not an expert natal golden or editorial verdict. `SupportingCohortD.http.integration.test.jsx` verifies actual canonical HTTP→strict client→React withholding, without synthetic publication approvals.
+
+- `supportingLuuHaRegistration.test.mjs`: complete Tân Biên source-span/condition/registration/privacy regressions; existing Lưu Hà profile suite provides independent natal placement witnesses. No editorial approval or new engine formula.
+- `supportingCampaignPlacement.test.mjs`: source-comparative complete natal Thái Tuế ring with 48 controlled lunar inputs/576 positions; raw/LF pin and path mutation controls. The 79-row map retains finite historical/profile evidence, not global verification.
+
+- `supportingCampaignInventory.test.mjs`: actual identity/digest/publication/source-census integrity and mutation guards; no placement or editorial approval.
+- `supportingContextualSources.test.mjs`: private Khốc/Hư source captures, unknown context and five actual engine-cast structural/calendar controls; no executable interpretation or medical evidence.
+- `supportingHeldReview.test.mjs`: exact-current handoff metadata, genuine rejection-motivated wording and bounded private source-cache/privacy regressions; synthetic cache/link attacks are explicit.
+- supportingContextP2.test.mjs: source-bound Giai Than compiler and calendar controls; literal source-host expectations on real casts, synthetic missing data, source/link mutations and eleven valid baseline encodings plus three preserved migration refusals. No editorial or independent placement approval.
+
+- supportingContextV3Registration.test.mjs: ENGINE_CAST positive/negative/uncertain source-host controls, canonical WITHHELD public HTTP/privacy and explicitly in-memory synthetic future-release tests; never authentic editorial approval.
+
+- supportingThienKhongDaoP2.test.mjs: source-bound same-Mệnh Không/Đào conjunction, six actual ENGINE_CAST controls, synthetic invalid/missing operands and exact frozen Giải Thần/legacy compiler preservation. No global aliases, Hồng activation or editorial approval.
+
+- supportingKhongDaoV3Registration.test.mjs: exact full-context canonical WITHHELD identity, actual source/cohost positive/negative/calendar-uncertain ENGINE_CAST and HTTP/private-data boundaries; synthetic future approvals remain memory-only, never real reviews.
+
+- v3LazyTaiBach.test.mjs: real source/corpus and ENGINE_CAST positive/negative/unknown controls; missing/tampered Tài Bạch inputs do not affect other families, failures remain cached per executor and a fresh repaired-root executor can recover. No publication authorization is fabricated.
+
+- v3PublishedTaiBachClosure.test.mjs: pinned 24-unit Tài Bạch/Thiên Di/Nô Bộc source closure, eight complete disputes and full-private versus bounded applicability parity across 95 real ENGINE_CAST inputs/160 source witness expectations; 13 source-byte pins, identity/dispute mutations and new relation dependencies fail closed. No editorial authorization.
+- supportingTueCaiTuongP2.test.mjs: source-bound Thái Tuế/Hoa Cái and female Tướng Quân predicates, actual ENGINE_CAST positive/negative/uncertain controls, synthetic missing/inconsistent native-sex UNRESOLVED versus missing-date NOT_EVALUABLE, and exact frozen Giải Thần/Không–Đào/legacy compatibility. No editorial approval or general-record repair.
+
+- luuHaCalculationIdentity.test.mjs: real ENGINE_CAST T1/legacy table comparisons, producer metadata and strict optional identity schema; synthetic missing/getter/proxy and unknown metadata controls are not natal proof.
+- luuHaPublicIdentity.test.mjs: actual public-caster identity forwarding into private executor options, privacy and client-claim rejection, including calendar uncertainty; no source applicability or approval inferred.
+
+- luuHaCalculationDependency.test.mjs: source-bound technical table dependency, real ENGINE_CAST operand comparisons and synthetic isolated pinned peer/absence-guard mutations; preserves ordinary unknown handling, not source approval.
+- luuHaPublishedIdentity.test.mjs: actual server ENGINE_CAST sidecar reaches published prepared chart references; unidentified external contexts never inherit the default, unrelated units remain compatible. No editorial authorization.
+
+- supportingTueCaiTuongV3Registration.test.mjs: exact source/context/digest binding and immutable62-record baseline; real ENGINE_CAST positive/negative/female/uncertain controls, actual canonical WITHHELD privacy and in-memory synthetic future-publication HTTP checks, never genuine review or approval.
+
+- supportingLuuHaPhaToaiP2.test.mjs: exact source/context/profile dependencies and actual ENGINE_CAST sex/cohost/calendar controls across T1/legacy tables; synthetic missing-profile/sex mutations remain distinct from natal evidence. All earlier private/canonical identities unchanged; no editorial approval or formation adoption.
+
+- v3PublishedSupportingClosure.test.mjs: full-private versus bounded published source preparation/applicability across four fixed supporting families, exact eight-unit scope, Rule E closure mutations, 47 pinned source checks and nonregular paths. ENGINE_CAST/profile controls are not source authentication, natal or editorial approval.
+
+- supportingLuuPhaV3Registration.test.mjs: complete source/profile/current-digest registration, immutable64-record predecessor proof, canonical WITHHELD HTTP privacy and in-memory synthetic future approval through actual ENGINE_CAST sex/cohost/calendar/T1 gates. First supporting call budget starts after documented shared major initialization; no whole cold-HTTP PASS or genuine approval.
+
+- supportingContextualReleased.integration.test.mjs (integration list): regression fixture on the committed release state: the seven supporting contextual units are released at their committed-ledger-approved digests and Phá Toái × Mệnh stays withheld; actual public HTTP over real ENGINE_CAST matching/non-matching/wrong-sex/cohost-absent/wrong-palace/uncertain-calendar controls serves exactly the released public content and provenance, never withheld text, Han text or private birth data. Reads committed approvals only; no synthetic approval, ledger write, source authentication or natal golden.
+
+- v3PalaceRegistryLifetime.test.mjs: real source-bound executor construction and cached palace selection after isolated temporary-source removal; detects accidental per-selection registry rebuilding, plus lazy Quan Lộc source failure isolation/cached closure/fresh-executor recovery, without changing source or publication authority.
+
+- releaseAudit.test.mjs: Live source/digest/release-policy regression checks plus committed ENGINE_CAST HTTP audit receipts; not independent natal or source authentication.
+
+- domainContractsD1Delegated.test.mjs: Pinned delegated-record and authority-base contract checks with synthetic activation/invalid-capability controls; not a new owner decision or human approval.
+
+- domainContractsDelegated.test.mjs: Synthetic in-memory delegated-record/capability validation against source-bound contracts; no owner statement or publication permission created.
+
+- v3PostReleaseCorrection.test.mjs: Read-only source-bound QA-report and in-memory post-release revision/ledger controls; no committed review, decision or source byte rewritten.
+
+- p2Decisions2Served.integration.test.mjs: Actual ENGINE_CAST/runtime/HTTP under an isolated simulated main authority base and synthetic in-memory permissions; not genuine review or canonical publication.
+
+- v3PublishedPalacesClosure.test.mjs: All55 prepared palace units and26 full disputes match the full private registry; eight real casts/440 applicability rows plus strict source/closure mutations. No new decision or approval.
+
+- quanLocPublishedBounded.test.mjs: All seven current/r2 source definitions and full disputes/SHOWN peer match the private registry on24 real casts, with missing/hash/stale/foreign-peer controls; no publication authority.
+
+## Main AUTHORITY_V2, D-2 and D-1 gate tests (classified at the feature/phutinh catch-up merge of main 8bb26890)
+
+- domainAuthorityHistoryRegression.test.mjs: Regression fixture over the real accepted Git history, read only: acceptance ancestry does not authorize rewritten decisions; no record or decision created.
+- domainAuthorityV2.test.mjs: Synthetic test case: AUTHORITY_V2 lane mechanism over isolated synthetic Git histories; no real v2 record, pin or owner decision is created.
+- domainAuthorityV2Records.test.mjs: Regression fixture: the real AUTHORITY_V2 records validated against this checkout's history inside a private clone; activates nothing (v3Runtime.js keeps the v2 lane off).
+- domainAuthorityV2Wiring.test.mjs: Synthetic test case: AUTHORITY_V2 wiring into the public V3 runtime through the existing test seam only, inside a private clone; V3_DOMAIN_AUTHORITY_V2_BASE stays null in production.
+- fiveMajorQuanTaiControls.test.mjs: Real chart-engine structural controls (ENGINE_CAST); not source authentication or interpretation applicability.
+- p2UnitValidator.test.mjs: Regression fixture: the generated dependency-free interpretation-unit:3 validator is fresh and decides exactly as the reference Ajv compilation; mutations are synthetic.
+- thaiDuongMenhCalendar.integration.test.mjs: Real ENGINE_CAST uncertainty controls for the private Sun/Menh 20a unit; genuine uncertain natal inputs, not invented positive witnesses.
+- v3ServedUnderV2Citation.test.mjs: Property/invariant test of servedUnder citations of AUTHORITY_V2 records (exact path, pinned LF sha, genesis and record scope; v1 citations unchanged, lanes never mixed).
+- v3TrineDisclosure.test.mjs: Property/invariant lint over every V3 P2 palace candidate: adverse trine/opposite stars are disclosed or UNRESOLVED, never dropped.

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
+  "reviewedDigest": "1c2098be3c9773037a419a9a38a18deba83f779aa0b50935d8090acf8a54e47e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:26:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph paraphrases the single §3.58 line 14 clause 'Cung Mệnh có Tuế, Cái tọa thủ đồng cung: ăn nói kiêu kỳ.' with no added content. 'Tuế' is bound by the own §3.58 heading Thái Tuế; 'Cái' is bound by the §3.44 Hoa Cái heading, whose last bullet uses bare 'Cái' in the same edition, as sourceExplanationVi states. Only the four-word reading is reproduced; no copying at length.",
+          "locator": "publicContent.paragraphs[0]; T1-TUE-CAI-CLAUSE line 14; T1-HOA-CAI-CONTEXT line 7"
+        },
+        {
+          "severity": "INFO",
+          "text": "Page numbers 47 and 45 match sources.json originalPdfPage1Based for T1-THAI-TUE and T1-HOA-CAI; they are PDF page indices of the 277-page digitised copy, which the attribution correctly describes as 'bản số hóa 277 trang'.",
+          "locator": "publicContent.attributionVi; sources.json sources.T1-THAI-TUE / T1-HOA-CAI"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Predicate and(star_present menh thai_tue, star_present menh hoa_cai) matches the source condition exactly: both stars seated (tọa thủ) in the same function palace Mệnh. No brightness, sex, branch or exclusion is stated in the clause and none is added. Other §3.58 bullets (sáng sủa, Văn tinh, Đà/Kỵ, Sát tinh) are correctly kept out of the condition and disclosed in relationNoticeVi. cautionVi correctly forbids extension to Thân, other palaces, hội chiếu or time periods.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'ăn nói kiêu kỳ' (haughty, affected speech) is a character fault; UNFAVOURABLE valence and CHARACTER domain match the source. Reading is stated plainly, neither softened nor amplified.",
+          "locator": "publicContent.polarity; definition.attributes.valence"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'nguồn luận là ăn nói kiêu kỳ' and 'Tuế và Cái được hiểu riêng trong phạm vi câu nguồn này' are understandable but slightly stilted; optional smoother wording: 'nguồn luận rằng người này ăn nói kiêu kỳ' and 'Tên gọi tắt Tuế và Cái chỉ được hiểu như vậy trong phạm vi câu nguồn này'. Not a fidelity issue.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Only one Vietnamese working edition is compared (sources.json comparisonLimit). The public text attributes the reading to this one book and does not claim consensus, and the platform appends the unverified-source note, so this is acceptable; an explicit 'chỉ đối chiếu một bản' note would be optional.",
+          "locator": "publicContent.attributionVi; sources.json comparisonLimit"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No medical, mortality, fertility or kin claim; no certainty markers (ắt/sẽ/chắc chắn). The reading is framed as the source's statement ('nguồn luận').",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Public text contains no Han characters and states no rights, authentication, review, release or approval status. Attribution names author, work, sections and pages. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent; definition.sourceAuthentication; definition.rights"
+        },
+        {
+          "severity": "INFO",
+          "text": "Internal path inconsistency only: the bundle cites evidence under docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/, while sources.json lists docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/; the file hashes are the same. Not public-facing.",
+          "locator": "citations[*].path vs sources.json sources.*.path"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit is a faithful, scoped paraphrase of the §3.58 clause that Thái Tuế and Hoa Cái seated together in Mệnh mean haughty speech (ăn nói kiêu kỳ). The typed predicate matches the source condition exactly with no invented or omitted conditions, the unfavourable character polarity is kept, the scoped binding of Tuế and Cái is disclosed, and the public text has no Han characters or status claims. Only LOW wording and single-edition notes remain.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6dGhhaV90dWU6bWVuaDox at digest 1c2098be3c97, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

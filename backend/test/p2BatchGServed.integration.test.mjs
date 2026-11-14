@@ -16,6 +16,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {readV3Inputs, deriveV3Release, V3_LIBRARY} from '../scripts/buildV3Release.mjs';
 import {createV3ReleaseRuntime, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
+import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS} from './fixtures/supportingContextualRelease.mjs';
 import {BATCH_G_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 import {activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
@@ -84,5 +85,5 @@ test('batch G: the committed artifact releases the two approved Thiên Lương u
     }
     assert.deepEqual(APPROVED.filter(id => BATCH_G_DECISION_UNIT_IDS.includes(id)), [], 'the released pair is presence-only (served with the v2 lane off)');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
-    assert.equal(V3_COMMITTED_RELEASED.length, 143);
+    assert.equal(V3_COMMITTED_RELEASED.length, 143 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus the seven supporting contextual units released on main');
 });

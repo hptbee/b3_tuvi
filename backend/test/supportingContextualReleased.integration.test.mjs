@@ -1,0 +1,156 @@
+// End-to-end behaviour of the seven supporting-star contextual (function-palace) V3 units released after two independent approvals
+// each, through the real public route with the committed release (defaultV3Release) and real engine casts. No synthetic record,
+// approval or ledger write. Matching, non-matching, wrong-sex, cohost-absent, wrong-palace and uncertain-calendar charts come from
+// the units' own ENGINE_CAST controls. Phá Toái × Mệnh :1 has no decision and must never be served.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {createApp} from '../src/app.js';
+import {defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
+import {readV3Inputs} from '../scripts/buildV3Release.mjs';
+import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
+import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
+import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
+import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND, qaFindingProblem} from '../src/knowledge/v3Release/v3Revisions.js';
+import {V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
+import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED, SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS as WITHHELD, HAN, INTERNALS} from './fixtures/supportingContextualRelease.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const json = p => JSON.parse(fs.readFileSync(root + p, 'utf8'));
+const artifact = json('backend/src/knowledge/v3Release/v3-release.v1.json');
+const ledger = json('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json');
+const records = JSON.parse(readV3Inputs().packet).records;
+const candidate = unitId => artifact.candidates.find(c => c.candidateId === tokenOf(unitId));
+const record = unitId => records.find(r => r.starId === tokenOf(unitId));
+const qaReports = Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e => [e.reportPath, fs.readFileSync(root + e.reportPath, 'utf8').replaceAll('\r\n', '\n')]));
+// Digests of a record that a governed post-release correction superseded: the effective record's committed revision is motivated
+// by a listed QA finding of this record whose committed report verifies, and the finding binds exactly the revision's base digest.
+const correctedBases = r => {
+    const rev = r.editorialDefinition.revision;
+    if (rev?.motivatedBy?.kind !== V3_POST_RELEASE_KIND) return new Set();
+    const finding = RECORDED_V3_QA_FINDINGS[rev.motivatedBy.findingId];
+    assert.ok(finding && finding.starId === r.starId && finding.reviewedDigest === rev.baseDigest, r.starId);
+    assert.equal(qaFindingProblem(rev.motivatedBy.findingId, qaReports), null, r.starId);
+    assert.notEqual(rev.baseDigest, r.contentDigest, r.starId);
+    return new Set([rev.baseDigest]);
+};
+const SENTINEL = 'PRIVATE_BIRTH_SENTINEL';
+const forbidden = new RegExp(`${SENTINEL}|${INTERNALS.source}|reviewer|"year"|"month"|"day"|"hour"|"gender"`, 'u');
+// No text of any withheld unit (including Phá Toái) may be served on any chart.
+const withheldTexts = (() => {
+    const withheld = new Set(artifact.candidates.filter(c => c.publication !== 'released').map(c => c.candidateId));
+    return records.filter(r => withheld.has(r.starId)).flatMap(r => [...r.publicContent.paragraphs, r.publicContent.conditionVi]).filter(s => typeof s === 'string' && s.length > 30);
+})();
+
+// Expected applicability per control: cast certainty first (an uncertain cast never serves), then the control's own source expectation.
+const giai = json('docs/knowledge/research/v3-p2-supporting-giai-than/engine-controls.json').cases.map(c => ({id: c.id, input: c.input, expect: {
+    'P2:giai_than:dien_trach:1': c.expected['P2:giai_than:dien_trach:1'] === 'APPLIES', 'P2:giai_than:tai_bach:1': c.expected['P2:giai_than:tai_bach:1'] === 'APPLIES'}}));
+const khong = json('docs/engineering/supporting-campaign/thien-khong-menh/engine-controls.json').observations.map(c => ({id: c.id, input: c.input, expect: {
+    'P2:thien_khong:menh:1': c.expectedStructuralMatch.dao_hoa}}));
+const tue = json('docs/engineering/supporting-campaign/tue-cai-tuong-menh/engine-controls.json').observations.map(c => ({id: c.id, input: c.input, expect: {
+    'P2:thai_tue:menh:1': c.expectedNominalConjunction.tue_cai, 'P2:tuong_quan:menh:1': c.expectedNominalConjunction.tuong_female}}));
+const luu = json('docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json').observations.map(c => ({id: c.id, input: c.input, expect: {
+    'P2:luu_ha:menh:1': c.expectedNominalConjunction.luu_male, 'P2:luu_ha:menh:2': c.expectedNominalConjunction.luu_female}}));
+const FAMILIES = [
+    ['Giải Thần', giai, [['P2:giai_than:dien_trach:1', 'giai_than', 'dien_trach'], ['P2:giai_than:tai_bach:1', 'giai_than', 'tai_bach']]],
+    ['Thiên Không', khong, [['P2:thien_khong:menh:1', 'thien_khong', 'menh']]],
+    ['Thái Tuế / Tướng Quân', tue, [['P2:thai_tue:menh:1', 'thai_tue', 'menh'], ['P2:tuong_quan:menh:1', 'tuong_quan', 'menh']]],
+    ['Lưu Hà', luu, [['P2:luu_ha:menh:1', 'luu_ha', 'menh'], ['P2:luu_ha:menh:2', 'luu_ha', 'menh']]],
+];
+
+async function host(t) {
+    const server = createApp({v3Release: defaultV3Release, publicRateLimit: {limit: 1000}}).listen(0, '127.0.0.1');
+    await new Promise(resolve => server.once('listening', resolve)); t.after(() => new Promise(resolve => server.close(resolve)));
+    return async (input, selection, suffix = '') => {
+        const res = await fetch(`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3${suffix}`, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({input: {...input, name: SENTINEL}, selection})});
+        assert.equal(res.status, 200); assert.equal(res.headers.get('cache-control'), 'no-store');
+        const text = await res.text(); assert.doesNotMatch(text, forbidden);
+        for (const s of withheldTexts) assert.ok(!text.includes(s), 'no text of a withheld unit');
+        return {text, dto: JSON.parse(text)};
+    };
+}
+
+test('committed state: the seven units are released at their approved digests; Phá Toái stays withheld', () => {
+    for (const unitId of RELEASED) {
+        const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
+        assert.equal(c.publication, 'released', unitId); assert.equal(c.contentDigest, r.contentDigest, unitId);
+        assert.equal(V3_COMMITTED_RELEASED_DIGESTS[tokenOf(unitId)], c.contentDigest, unitId);
+        // The latest decision approves exactly the current effective digest; any earlier decision is an approval of a verified
+        // post-release-correction base of this record (history), never of an unrelated digest.
+        const history = correctedBases(r);
+        assert.ok(entry.aiVerification.length >= 1, unitId);
+        assert.equal(entry.aiVerification.at(-1).decision, 'approved', unitId); assert.equal(entry.aiVerification.at(-1).reviewedDigest, c.contentDigest, unitId);
+        assert.ok(entry.aiVerification.every(v => v.decision === 'approved' && (v.reviewedDigest === c.contentDigest || history.has(v.reviewedDigest))), unitId);
+        assert.deepEqual(c.publicContent, r.publicContent, unitId); assert.deepEqual(c.provenance.noteVi, PROVENANCE_NOTE_VI, unitId);
+        assert.doesNotMatch(JSON.stringify(c.publicContent), HAN, unitId);
+    }
+    for (const unitId of WITHHELD) {
+        assert.deepEqual(candidate(unitId), {candidateId: tokenOf(unitId), publication: 'withheld'});
+        assert.deepEqual(ledger.entries.find(e => e.starId === tokenOf(unitId)).aiVerification, []);
+    }
+});
+
+for (const [family, controls, units] of FAMILIES) {
+    test(`real POST /api/released-interpretations/v3: ${family} is served exactly on matching computed charts and nowhere else`, async t => {
+        const post = await host(t);
+        const served = new Set(), notServed = new Set();
+        for (const control of controls) {
+            const certainty = castLocalChart(control.input).calendar.certainty;
+            // One selection per distinct (star, palace) cell; both Lưu Hà units share one cell and are split by sex.
+            for (const [starId, palaceId] of [...new Map(units.map(([, s, p]) => [`${s}:${p}`, [s, p]])).values()]) {
+                // Query flags never widen what is served.
+                const {text, dto} = await post(control.input, {starId, palaceId}, '?approved=1&includeDraft=1&source=1');
+                const cellUnits = units.filter(([, s, p]) => s === starId && p === palaceId).map(([u]) => u);
+                const matching = certainty === 'COMPUTED' ? cellUnits.filter(u => control.expect[u]) : [];
+                const label = `${control.id} ${starId}@${palaceId}`;
+                if (certainty !== 'COMPUTED') assert.equal(dto.availability, 'not_evaluable', label);
+                else assert.equal(dto.availability, matching.length ? 'released' : 'no_applicable', label);
+                assert.equal(dto.interpretations.length, matching.length, label);
+                for (const [i, unitId] of matching.entries()) {
+                    const c = candidate(unitId), item = dto.interpretations[i];
+                    // Exactly the released public content plus applicability and the canonical provenance; nothing else.
+                    assert.deepEqual(item, {...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}, label);
+                    assert.doesNotMatch([...item.paragraphs, item.conditionVi, item.cautionVi].join(' '), HAN, label);
+                    served.add(unitId);
+                }
+                assert.equal(text.split(PROVENANCE_NOTE_VI).length - 1, matching.length, `${label}: the canonical provenance note appears once per served reading`);
+                for (const unitId of cellUnits.filter(u => !matching.includes(u))) {
+                    for (const p of candidate(unitId).publicContent.paragraphs) assert.ok(!text.includes(p), `${label}: ${unitId} not served`);
+                    notServed.add(unitId);
+                }
+            }
+        }
+        // Every unit of the family was observed both served (a matching chart) and not served (a non-matching or uncertain chart).
+        for (const [unitId] of units) { assert.ok(served.has(unitId), `${unitId} served on a matching chart`); assert.ok(notServed.has(unitId), `${unitId} withheld on a non-matching chart`); }
+    });
+}
+
+test('real POST: wrong palace or wrong star on a matching chart serves nothing of the unit', async t => {
+    const post = await host(t);
+    const cases = [
+        ['Giải Thần positive_dien at Mệnh', giai.find(c => c.id === 'positive_dien').input, {starId: 'giai_than', palaceId: 'menh'}, 'P2:giai_than:dien_trach:1'],
+        ['Giải Thần positive_dien at Tài Bạch', giai.find(c => c.id === 'positive_dien').input, {starId: 'giai_than', palaceId: 'tai_bach'}, 'P2:giai_than:dien_trach:1'],
+        ['Thiên Không dao-positive at Phụ Mẫu', khong.find(c => c.id === 'dao-positive').input, {starId: 'thien_khong', palaceId: 'phu_mau'}, 'P2:thien_khong:menh:1'],
+        ['Đào Hoa (cohost) selection on dao-positive', khong.find(c => c.id === 'dao-positive').input, {starId: 'dao_hoa', palaceId: 'menh'}, 'P2:thien_khong:menh:1'],
+        ['Hoa Cái (cohost) selection on tue-cai-positive', tue.find(c => c.id === 'tue-cai-positive').input, {starId: 'hoa_cai', palaceId: 'menh'}, 'P2:thai_tue:menh:1'],
+        ['Lưu Hà luu-male-host at Phúc Đức', luu.find(c => c.id === 'luu-male-host').input, {starId: 'luu_ha', palaceId: 'phuc_duc'}, 'P2:luu_ha:menh:1'],
+    ];
+    for (const [label, input, selection, unitId] of cases) {
+        const {text, dto} = await post(input, selection);
+        assert.notEqual(dto.availability, 'released', label);
+        for (const p of candidate(unitId).publicContent.paragraphs) assert.ok(!text.includes(p), label);
+    }
+});
+
+test('real POST: withheld Phá Toái is never served, even on the actual Lưu–Phá pair chart', async t => {
+    const post = await host(t);
+    for (const control of luu) {
+        const {dto} = await post(control.input, {starId: 'pha_toai', palaceId: 'menh'});
+        assert.deepEqual(dto.interpretations, [], control.id); assert.notEqual(dto.availability, 'released', control.id);
+    }
+    // On the pair chart the released Lưu Hà male reading is still served for Lưu Hà itself.
+    const pair = luu.find(c => c.id === 'luu-pha-pair-host');
+    const {dto} = await post(pair.input, {starId: 'luu_ha', palaceId: 'menh'});
+    assert.equal(dto.availability, 'released'); assert.deepEqual(dto.interpretations.map(i => i.paragraphs), [candidate('P2:luu_ha:menh:1').publicContent.paragraphs]);
+});

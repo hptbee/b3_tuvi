@@ -610,8 +610,12 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         throw new TypeError('createAiReleaseEvaluator: invalid profile');
     }
     const { libraryId, starIds } = base;
+    // Record keys: each starId, then any code-declared secondary record key `<starId>.<scope>` (starReleaseGates.js).
+    const recordKeys = Object.freeze([...(base.recordKeys ?? starIds)]);
+    const starIdOf = typeof base.starIdOf === 'function' ? base.starIdOf : (key) => (starIds.includes(key) ? key : null);
+    const keyOfEntry = (e) => (typeof e?.recordId === 'string' && e.recordId.startsWith(`${libraryId}.`) ? e.recordId.slice(libraryId.length + 1) : null);
 
-    /** AI ledger entries keyed by starId, or { reason } (buildStarRelease --sync-ledger refuses on any reason). */
+    /** AI ledger entries keyed by record key (= starId for a star's primary record), or { reason } (--sync-ledger refuses on any reason). */
     function readLedger(source) {
         const parsed = parseFile(source, REASONS.AI_LEDGER_MISSING, REASONS.AI_LEDGER_MALFORMED);
         if (parsed.reason) return parsed;
@@ -620,12 +624,13 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
             || !Array.isArray(file.entries) || (file.policy !== undefined && typeof file.policy !== 'string')) return { reason: REASONS.AI_LEDGER_MALFORMED };
         const map = new Map();
         for (const e of file.entries) {
-            const valid = exactKeys(e, AI_ENTRY_KEYS) && starIds.includes(e.starId) && e.recordId === `${libraryId}.${e.starId}`
+            const key = keyOfEntry(e);
+            const valid = exactKeys(e, AI_ENTRY_KEYS) && recordKeys.includes(key) && starIdOf(key) === e.starId
                 && typeof e.contentDigest === 'string' && typeof e.sourceRevision === 'string' && typeof e.editorialVersion === 'string'
                 && Array.isArray(e.aiVerification) && statusShapeOk(e.sourceAuthentication, SOURCE_AUTHENTICATION_VALUES) && statusShapeOk(e.rights, RIGHTS_VALUES);
             if (!valid) return { reason: REASONS.AI_LEDGER_MALFORMED };
-            if (map.has(e.starId)) return { reason: REASONS.AI_LEDGER_DUPLICATE_ENTRY, starId: e.starId };
-            map.set(e.starId, e);
+            if (map.has(key)) return { reason: REASONS.AI_LEDGER_DUPLICATE_ENTRY, starId: key };
+            map.set(key, e);
         }
         return { value: map };
     }
@@ -669,8 +674,9 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
     /**
      * @param {{ packet, aiLedger, aiReviewers, reviewers, reports?: Record<string,string>, now?: number }} texts raw file
      *   contents (null = missing); `reports` maps repository paths to report texts; `now` (epoch ms) is the build time.
-     * @returns {{ fileReasons: string[], records: Array<{ starId, eligible, reasons, checks, provenance, rightsStatus,
-     *   contentDigest }>, eligibleStarIds: string[] }}
+     * @returns {{ fileReasons: string[], records: Array<{ recordKey, starId, eligible, reasons, checks, provenance, rightsStatus,
+     *   contentDigest }>, eligibleStarIds: string[], eligibleRecordKeys: string[] }} one result per record key, in
+     *   `recordKeys` order; `recordKey` equals `starId` for a star's primary record.
      */
     function evaluate({ packet = null, aiLedger = null, aiReviewers = null, reviewers = null, reports = {}, now } = {}) {
         const lib = base.readPacket(packet);
@@ -678,15 +684,18 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         const registries = readRegistries({ reviewers, aiReviewers, now });
         const reportsOk = isObject(reports) && Object.values(reports).every((value) => typeof value === 'string');
         const fileReasons = [lib.reason, led.reason, registries.reason, reportsOk ? null : REASONS.REPORTS_MALFORMED].filter(Boolean);
-        const records = starIds.map((starId) => {
-            const withheld = { starId, eligible: false, contentDigest: null, checks: { integrity: false, regression: false, aiVerification: false },
+        // Every star is evaluated; a declared secondary record only when the packet carries it (absent = nothing to serve).
+        const keys = fileReasons.length ? starIds : recordKeys.filter((key) => starIds.includes(key) || lib.value.has(key));
+        const records = keys.map((recordKey) => {
+            const starId = starIdOf(recordKey);
+            const withheld = { recordKey, starId, eligible: false, contentDigest: null, checks: { integrity: false, regression: false, aiVerification: false },
                 provenance: { sourceAuthentication: 'unverified' }, rightsStatus: 'UNRESOLVED' };
             if (fileReasons.length) return { ...withheld, reasons: [...fileReasons] };
-            const record = lib.value.get(starId);
+            const record = lib.value.get(recordKey);
             const reasons = [];
             const problem = base.recordProblem(record);
             if (problem) reasons.push(problem);
-            const entry = led.value.get(starId);
+            const entry = led.value.get(recordKey);
             if (!entry) reasons.push(REASONS.AI_LEDGER_ENTRY_MISSING);
             else if (!problem && (entry.contentDigest !== record.contentDigest || entry.sourceRevision !== record.sourceRevision || entry.editorialVersion !== record.editorialVersion)) {
                 reasons.push(REASONS.AI_LEDGER_ENTRY_STALE);
@@ -705,17 +714,22 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
             const authenticated = Boolean(entry) && !authProblem && entry.sourceAuthentication.status === 'AUTHENTICATED';
             const unique = [...new Set(reasons)];
             return {
-                starId, eligible: unique.length === 0, contentDigest: problem ? null : record.contentDigest, reasons: unique,
+                recordKey, starId, eligible: unique.length === 0, contentDigest: problem ? null : record.contentDigest, reasons: unique,
                 checks: { integrity, regression: !problem && regression.length === 0, aiVerification: ai.passed },
                 provenance: { sourceAuthentication: authenticated ? 'authenticated' : 'unverified' },
                 // Internal (OD-REL-03): reported by the build, never written to an artifact or a response.
                 rightsStatus: entry && !rightsProblem ? entry.rights.status : 'UNRESOLVED'
             };
         });
-        return { fileReasons, records, eligibleStarIds: records.filter((r) => r.eligible).map((r) => r.starId) };
+        const eligible = records.filter((r) => r.eligible);
+        // eligibleStarIds: stars with exactly one eligible record, i.e. the stars that are served (two eligible records of
+        // one star withhold it, buildStarRelease.mjs servedResultOf). Without secondary records this is every eligible record.
+        const servedStars = [...new Set(eligible.map((r) => r.starId))].filter((starId) => eligible.filter((r) => r.starId === starId).length === 1);
+        return { fileReasons, records, eligibleStarIds: servedStars, eligibleRecordKeys: eligible.map((r) => r.recordKey) };
     }
 
-    return Object.freeze({ libraryId, starIds, policy: RELEASE_POLICY, readLedger, readRegistries, evaluate });
+    const recordKeyOf = typeof base.recordKeyOf === 'function' ? base.recordKeyOf : (record) => record?.starId;
+    return Object.freeze({ libraryId, starIds, recordKeys, starIdOf, recordKeyOf, policy: RELEASE_POLICY, readLedger, readRegistries, evaluate });
 }
 
 export const mainAiReleaseEvaluator = createAiReleaseEvaluator({ base: starLibraryV2Evaluator, servedTexts: mainServedTexts });

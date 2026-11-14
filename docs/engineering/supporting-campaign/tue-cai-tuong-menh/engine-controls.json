@@ -1,0 +1,392 @@
+{
+  "schema": "b3.supporting-tue-cai-tuong-engine-controls/1",
+  "profile": {
+    "engineVersion": "b3-normalized-natal-v1",
+    "schoolId": "vn-tam-hop-default",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "brightnessProfile": null,
+    "tuHoaTable": "RUNTIME_ENGINE",
+    "chuMenhBy": "yearChi"
+  },
+  "limitations": [
+    "ENGINE_CAST_NOT_INDEPENDENT_NATAL_ORACLE",
+    "LITERAL_SOURCE_GEOMETRY_NOT_APPLICABILITY",
+    "ACTUAL_UNCERTAIN_NOMINAL_POSITIVES_NOT_SYNTHETIC_STAR_MOVES",
+    "NO_CANONICAL_REGISTRATION_REVIEW_OR_RELEASE"
+  ],
+  "enginePins": {
+    "backend/src/engine/tuviRules.mjs": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
+    "backend/src/engine/normalizeChart.js": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
+    "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16",
+    "backend/src/knowledge/semantics/interpretationV3/natalCast.js": "5b3fa734fbadb672a173b3a53540d2c67a72b9cc1c4c3e136a3764db8bd1a20c"
+  },
+  "observations": [
+    {
+      "id": "tue-cai-positive",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1985,
+        "month": 3,
+        "day": 10,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "menhBranch": 2,
+        "nativeSex": "male",
+        "menhStarIds": [
+          "thanh_long",
+          "an_quang",
+          "thien_quy",
+          "hoa_cai",
+          "thai_tue",
+          "dia_kiep",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "namedStarBranches": {
+          "thai_tue": 2,
+          "hoa_cai": 2,
+          "tuong_quan": 12
+        }
+      },
+      "expectedSourceGeometry": {
+        "thai_tue": true,
+        "hoa_cai": true,
+        "tuong_quan": false
+      },
+      "expectedNominalConjunction": {
+        "tue_cai": true,
+        "tuong_female": false
+      },
+      "expectedFutureSourceResult": {
+        "tue_cai": "TRUE",
+        "tuong_female": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "tue-cai-pair-outside-menh",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1985,
+        "month": 3,
+        "day": 10,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "menhBranch": 3,
+        "nativeSex": "male",
+        "menhStarIds": [
+          "tham_lang",
+          "luc_si",
+          "thieu_duong",
+          "hong_loan",
+          "thien_y",
+          "an_quang",
+          "da_la",
+          "hoa_tinh",
+          "co_than",
+          "thien_dieu",
+          "thien_khong",
+          "kiep_sat"
+        ],
+        "namedStarBranches": {
+          "thai_tue": 2,
+          "hoa_cai": 2,
+          "tuong_quan": 12
+        }
+      },
+      "expectedSourceGeometry": {
+        "thai_tue": false,
+        "hoa_cai": false,
+        "tuong_quan": false
+      },
+      "expectedNominalConjunction": {
+        "tue_cai": false,
+        "tuong_female": false
+      },
+      "expectedFutureSourceResult": {
+        "tue_cai": "FALSE",
+        "tuong_female": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "tue-host-without-cai",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1986,
+        "month": 3,
+        "day": 10,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "menhBranch": 3,
+        "nativeSex": "male",
+        "menhStarIds": [
+          "tham_lang",
+          "thien_y",
+          "dai_hao",
+          "thai_tue",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_dieu",
+          "dau_quan"
+        ],
+        "namedStarBranches": {
+          "thai_tue": 3,
+          "hoa_cai": 11,
+          "tuong_quan": 10
+        }
+      },
+      "expectedSourceGeometry": {
+        "thai_tue": true,
+        "hoa_cai": false,
+        "tuong_quan": false
+      },
+      "expectedNominalConjunction": {
+        "tue_cai": false,
+        "tuong_female": false
+      },
+      "expectedFutureSourceResult": {
+        "tue_cai": "FALSE",
+        "tuong_female": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "uncertain-tue-cai-nominal-positive",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1967,
+        "month": 7,
+        "day": 20,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "BOUNDARY_UNCERTAIN",
+        "menhBranch": 8,
+        "nativeSex": "male",
+        "menhStarIds": [
+          "tu_vi",
+          "pha_quan",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "thai_tue"
+        ],
+        "namedStarBranches": {
+          "thai_tue": 8,
+          "hoa_cai": 8,
+          "tuong_quan": 3
+        }
+      },
+      "expectedSourceGeometry": {
+        "thai_tue": true,
+        "hoa_cai": true,
+        "tuong_quan": false
+      },
+      "expectedNominalConjunction": {
+        "tue_cai": true,
+        "tuong_female": false
+      },
+      "expectedFutureSourceResult": {
+        "tue_cai": "NOT_EVALUABLE",
+        "tuong_female": "NOT_EVALUABLE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "tuong-female-host-positive",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1985,
+        "month": 3,
+        "day": 10,
+        "hour": 16,
+        "gender": -1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "menhBranch": 8,
+        "nativeSex": "female",
+        "menhStarIds": [
+          "thai_am",
+          "thai_duong",
+          "tuong_quan",
+          "an_quang",
+          "thien_quy",
+          "tue_pha",
+          "dia_kiep",
+          "thien_hu",
+          "hoa_ky"
+        ],
+        "namedStarBranches": {
+          "thai_tue": 2,
+          "hoa_cai": 2,
+          "tuong_quan": 8
+        }
+      },
+      "expectedSourceGeometry": {
+        "thai_tue": false,
+        "hoa_cai": false,
+        "tuong_quan": true
+      },
+      "expectedNominalConjunction": {
+        "tue_cai": false,
+        "tuong_female": true
+      },
+      "expectedFutureSourceResult": {
+        "tue_cai": "FALSE",
+        "tuong_female": "TRUE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "tuong-male-host-sex-negative",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1985,
+        "month": 3,
+        "day": 10,
+        "hour": 8,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "menhBranch": 12,
+        "nativeSex": "male",
+        "menhStarIds": [
+          "thien_dong",
+          "tuong_quan",
+          "quoc_an",
+          "thien_ma",
+          "an_quang",
+          "tam_thai",
+          "dieu_khach",
+          "hoa_tinh"
+        ],
+        "namedStarBranches": {
+          "thai_tue": 2,
+          "hoa_cai": 2,
+          "tuong_quan": 12
+        }
+      },
+      "expectedSourceGeometry": {
+        "thai_tue": false,
+        "hoa_cai": false,
+        "tuong_quan": true
+      },
+      "expectedNominalConjunction": {
+        "tue_cai": false,
+        "tuong_female": false
+      },
+      "expectedFutureSourceResult": {
+        "tue_cai": "FALSE",
+        "tuong_female": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "tuong-female-nonhost",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1985,
+        "month": 3,
+        "day": 10,
+        "hour": 8,
+        "gender": -1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "menhBranch": 12,
+        "nativeSex": "female",
+        "menhStarIds": [
+          "thien_dong",
+          "quoc_an",
+          "thien_ma",
+          "an_quang",
+          "tam_thai",
+          "benh_phu",
+          "dieu_khach"
+        ],
+        "namedStarBranches": {
+          "thai_tue": 2,
+          "hoa_cai": 2,
+          "tuong_quan": 8
+        }
+      },
+      "expectedSourceGeometry": {
+        "thai_tue": false,
+        "hoa_cai": false,
+        "tuong_quan": false
+      },
+      "expectedNominalConjunction": {
+        "tue_cai": false,
+        "tuong_female": false
+      },
+      "expectedFutureSourceResult": {
+        "tue_cai": "FALSE",
+        "tuong_female": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "uncertain-tuong-female-nominal-positive",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1967,
+        "month": 7,
+        "day": 20,
+        "hour": 18,
+        "gender": -1
+      },
+      "observed": {
+        "calendarCertainty": "BOUNDARY_UNCERTAIN",
+        "menhBranch": 11,
+        "nativeSex": "female",
+        "menhStarIds": [
+          "vu_khuc",
+          "tuong_quan",
+          "thieu_am",
+          "dia_vong"
+        ],
+        "namedStarBranches": {
+          "thai_tue": 8,
+          "hoa_cai": 8,
+          "tuong_quan": 11
+        }
+      },
+      "expectedSourceGeometry": {
+        "thai_tue": false,
+        "hoa_cai": false,
+        "tuong_quan": true
+      },
+      "expectedNominalConjunction": {
+        "tue_cai": false,
+        "tuong_female": true
+      },
+      "expectedFutureSourceResult": {
+        "tue_cai": "NOT_EVALUABLE",
+        "tuong_female": "NOT_EVALUABLE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    }
+  ],
+  "syntheticMissingSex": {
+    "class": "SYNTHETIC_MISSING_OPERAND_REQUIREMENT",
+    "basedOn": "tuong-female-host-positive",
+    "missingOperand": "nativeSex",
+    "requiredLeafStatus": "UNKNOWN_OR_UNRESOLVED",
+    "requiredApplicability": "NOT_EVALUABLE_IF_REQUIRED_NATAL_INPUT_MISSING",
+    "actualInterpretationEvaluation": "NOT_IMPLEMENTED",
+    "notice": "Do not invent a reachable birth input with unknown sex; the chart input validator rejects missing gender."
+  }
+}

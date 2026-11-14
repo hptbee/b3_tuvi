@@ -1,0 +1,737 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thien_khoi",
+    "thien_viet"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "KV-J2": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "locator": "紫微斗數全書 卷二 (iztro): star list lines 85-86 (魁鉞 吉星, not 正曜; 屬火) and the 魁鉞 section line 449",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "KV-J3": {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "locator": "紫微斗數全書 卷三 (iztro): 魁鉞 formation section lines 491-496 and 左右魁鉞 line 505",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "KV-WS1": {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+      "fileLfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_wikisource_excerpt",
+      "editionId": "zh.wikisource 紫微斗數全書/卷一 oldid 7913704",
+      "locator": "諸星問答論, answer on 天魁天鉞 (wikitext line 396; excerpt lines 9-10; simplified characters in this transcription)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "KV-W1-GUSUI": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "family": "MING_NAJ_AI_TRANSCRIPTION",
+      "witnessKind": "single_pass_ai_visual_transcription",
+      "editionId": "Ming-NAJ-子060-0001-冊1",
+      "locator": "斗數骨髓賦註解: 魁星臨命位列三台 with its interlinear commentary (lines 108-109)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-khoi-viet-joint.thien_khoi",
+      "starId": "thien_khoi",
+      "nameVi": "Thiên Khôi",
+      "nameHan": "天魁",
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "General record carrying the joint 魁鉞 classical text (OD-SUP-KV-01 point 1). The source treats 天魁 only together with 天鉞; this record has the same public text as its partner's. The Ming note on 魁星臨命 reads it with both stars (KV-W1-GUSUI).",
+        "evidence": [
+          {
+            "source": "KV-J2",
+            "startLine": 85,
+            "endLine": 86,
+            "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6"
+          },
+          {
+            "source": "KV-J2",
+            "startLine": 449,
+            "endLine": 449,
+            "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+          },
+          {
+            "source": "KV-W1-GUSUI",
+            "startLine": 108,
+            "endLine": 109,
+            "lfSha256": "5d5b686683f491edea1ba273a611af263d60907c44e6f906c3a73d5f51d10d71"
+          }
+        ]
+      },
+      "classification": {
+        "value": "cat_tinh",
+        "groupVi": "Cát tinh, không thuộc chính diệu",
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "KV-J2",
+            "startLine": 85,
+            "endLine": 86,
+            "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 85,
+              "endLine": 86,
+              "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6"
+            },
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "BIRTH_YEAR_STEM",
+        "note": "B3 engine placement (backend/src/data/khoiMap.json, vietMap.json); the two stars never share a palace. Canh-year convention (丑未) differs from the Tân Biên T1 reading (午寅); not adjudicated here and not meaning.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "PINNED_CLASSICAL_LINES",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-KV-01.decision.md",
+        "scope": "JOINT_PAIR_TEXT_ONLY",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "noble_helper",
+          "labelVi": "Thiên Ất quý nhân; Khôi, Việt thủ Mệnh, Thân gặp Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc thì gặp nạn có quý nhân giúp",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            },
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            }
+          ]
+        },
+        {
+          "key": "early_scholarly_success",
+          "labelVi": "Đỗ đạt từ trẻ khi ở Mệnh, Thân có cát tinh",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            },
+            {
+              "source": "KV-J3",
+              "startLine": 492,
+              "endLine": 494,
+              "lfSha256": "ba87de604e4f72488323c853ca1375cfe3b50d014fd331028a36740c6fe69ddc"
+            }
+          ]
+        },
+        {
+          "key": "refined_dignity",
+          "labelVi": "Ở Mệnh, Thân: dù không giàu sang vẫn thông minh, thanh tú, có uy và phong thái",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            }
+          ]
+        },
+        {
+          "key": "wealth_with_auspicious",
+          "labelVi": "Vào Mệnh theo thế tọa quý hướng quý, hoặc hội Tả Hữu, cát tinh: giàu sang; cách Xương Khúc Lộc Tồn không bị hình sát xung: bậc đài phụ",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            },
+            {
+              "source": "KV-J3",
+              "startLine": 492,
+              "endLine": 494,
+              "lfSha256": "ba87de604e4f72488323c853ca1375cfe3b50d014fd331028a36740c6fe69ddc"
+            }
+          ]
+        },
+        {
+          "key": "unharmed_by_adversity",
+          "labelVi": "Trong đoạn hỏi đáp: có điều hung cũng không thành tai họa; hòa thuận, không hèn kém",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            }
+          ]
+        },
+        {
+          "key": "fortune_longevity_with_assistants",
+          "labelVi": "Phúc thọ khi cùng phụ tinh; cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh)",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J3",
+              "startLine": 496,
+              "endLine": 496,
+              "lfSha256": "bc23a5ca7021e960c026e623ea7ff85df3efa45c3d1cab1037deb7ccd52fa663"
+            },
+            {
+              "source": "KV-J3",
+              "startLine": 505,
+              "endLine": 505,
+              "lfSha256": "4ffd3799677febff8482c9dc20c07fcd4dcc7dd40a791b3b7f214ca0e06bc9c3"
+            }
+          ]
+        },
+        {
+          "key": "female_noble_marriage",
+          "labelVi": "Nữ mệnh gặp cát tinh: phần nhiều làm vợ bậc tể tướng; cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh): vượng chồng ích con",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            },
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            },
+            {
+              "source": "KV-J3",
+              "startLine": 505,
+              "endLine": 505,
+              "lfSha256": "4ffd3799677febff8482c9dc20c07fcd4dcc7dd40a791b3b7f214ca0e06bc9c3"
+            }
+          ]
+        },
+        {
+          "key": "limited_with_malefics",
+          "labelVi": "Ở Mệnh, Thân gặp hung tinh, Hóa Kỵ: không thành văn chương xuất chúng",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            }
+          ]
+        },
+        {
+          "key": "female_illicit_affairs_with_malefics",
+          "labelVi": "Nữ mệnh (theo mạch văn) gặp ác sát: vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            }
+          ]
+        },
+        {
+          "key": "ordinary_with_sha",
+          "labelVi": "Cách Khôi Việt, Văn Xương, Văn Khúc, Lộc Tồn gặp hình sát xung hội: chỉ bình thường, chỉ hợp người tu hành",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J3",
+              "startLine": 492,
+              "endLine": 494,
+              "lfSha256": "ba87de604e4f72488323c853ca1375cfe3b50d014fd331028a36740c6fe69ddc"
+            }
+          ]
+        },
+        {
+          "key": "disputed_many_malefics_clause",
+          "labelVi": "Câu về Khôi Việt gặp nhiều sát tinh: hai bản chép ghi khác nhau",
+          "polarity": "neutral",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J3",
+              "startLine": 495,
+              "endLine": 495,
+              "lfSha256": "0961c3091447bd8c38e0295f797b048d9084ec7bc64eec790b52ac2f2b65e3a2"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "many_malefics_clause_edition_variant",
+          "affects": [
+            "theme:disputed_many_malefics_clause"
+          ],
+          "editorialKind": "source_reading_uncertainty",
+          "note": "Qing J3:495 魁鉞重逢殺湊痼疾尤多 vs Ming SDZJ0170 卷五 重逢殺凑，痼疾烟霞 (platform transcription, not image-checked). Not presented as a reading until the Ming reading is read from the page image (OD-SUP-KV-01 point 4).",
+          "evidence": [
+            {
+              "source": "KV-J3",
+              "startLine": 495,
+              "endLine": 495,
+              "lfSha256": "0961c3091447bd8c38e0295f797b048d9084ec7bc64eec790b52ac2f2b65e3a2"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "PALACE_LINES_NOT_ENCODED_OD_SUP_KV_01_POINT_2"
+        },
+        {
+          "kind": "NO_PAIR_IDENTITY_OD_SUP_KV_01_POINT_3"
+        },
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "MING_VARIANTS_NOT_IMAGE_CHECKED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_PAIR",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp, gọi là Khôi Việt, và không tách nghĩa riêng cho từng sao. Sách xếp hai sao vào hàng cát tinh nhưng không thuộc chính diệu, ghi hai sao thuộc Hỏa và gọi là Thiên Ất quý nhân. Phần này trình bày lời luận chung ấy, giống hệt nhau ở mục Thiên Khôi và mục Thiên Việt. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, người có Khôi Việt ở Mệnh hoặc Thân, lại được các cát tinh gia hội và tam hợp có cát tinh chiếu, thì ắt đỗ đạt từ trẻ. Sách cũng nói: đại để người có Khôi Việt ở Mệnh hoặc Thân thì dù không giàu sang cũng thông minh, dáng vẻ thanh tú, trong sạch, có uy đáng nể và có phong thái đáng noi theo.",
+          "Ở phần hỏi đáp về các sao, lời Hy Di tiên sinh gọi Khôi Việt là sao chủ việc khoa cử trong Đẩu số và là thần hòa hợp ở thượng giới. Khôi Việt vào Mệnh theo thế tọa quý hướng quý, hoặc có Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì không ai không giàu sang. Khi Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, lại gặp Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Hóa Quyền, Hóa Lộc, thì sách nói tuổi trẻ ắt cưới được vợ đẹp; gặp nạn lớn ắt có quý nhân giúp đỡ, dù tiểu nhân không chỉ một cũng không thành hung.",
+          "Sau lời về vận hạn, đoạn hỏi đáp viết tiếp: có điều hung cũng không thành tai họa; người làm quan thì hiền mà uy vũ, danh tiếng xa; người tu hành được hưởng phúc; sống hòa thuận với người, không đến nỗi hèn kém; nữ mệnh nhiều cát tinh thì làm vợ bậc tể phụ, được luận là mệnh phụ.",
+          "Sách nêu thêm một số cách: Khôi Việt kẹp Mệnh là kỳ cách; Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt, theo lời chú, phải có cát tinh mới luận như vậy (lời chú ngắn, cũng có thể hiểu là luận như ở phương vị tốt), ở Mệnh, Thân là đẹp nhất, ở tam phương thì kém hơn; Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn giúp mà không bị hình sát xung thì quý hiển ở bậc đài phụ, theo lời chú ở Mệnh, Thân là đẹp, ở tam phương thì kém hơn; Khôi Việt cùng phụ tinh thì phúc thọ (chữ phụ tinh có thể chỉ riêng Tả Phù hoặc chỉ chung các phụ tinh, sách không nói rõ; lời chú của câu này có chữ khó đọc nên điều kiện cung trong lời chú không được trình bày); Tả Phù, Hữu Bật, Khôi Việt thì phúc thọ, lời chú ghi ba sao ở Mệnh thì phúc thọ đều tốt đẹp nhưng không nói rõ là ba sao nào, nữ mệnh gặp thì vượng chồng, ích con.",
+          "Ở mục Khôi Việt, sách cũng ghi nữ mệnh gặp cát tinh thì phần nhiều làm vợ bậc tể tướng, gặp hung sát cũng chủ phú quý."
+        ],
+        "unfavourableVi": [
+          "Theo sách, người có Khôi Việt ở Mệnh hoặc Thân mà gặp hung tinh hoặc Hóa Kỵ thì không thành người văn chương xuất chúng, có thể làm thầy dạy học.",
+          "Ở phần hỏi đáp, ngay sau câu về nữ mệnh, sách nói nếu thêm ác sát thì vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật; theo mạch văn và câu tương ứng ở mục Khôi Việt, câu này nói về nữ mệnh.",
+          "Với cách Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn, lời chú nói nếu gặp hình sát xung hội thì chỉ bình thường, chỉ hợp với người tu hành."
+        ],
+        "conditionsVi": "Phần lớn lời luận tốt đi kèm điều kiện Khôi Việt ở Mệnh hoặc Thân; nhiều câu còn đòi có thêm cát tinh. Riêng cách có Văn Xương, Văn Khúc, Lộc Tồn đòi thêm không bị hình sát xung; với nữ mệnh, sách nói gặp hung sát vẫn chủ phú quý. Các câu về Mệnh, Thân cũng có chủ ngữ là cả cặp Khôi Việt; sách không nói rõ chỉ một sao ở Mệnh hoặc Thân đã đủ điều kiện hay chưa. Riêng câu Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, nói đến hai sao ở hai cung khác nhau; thế tọa quý hướng quý theo nghĩa chữ cũng gợi ý một sao ở cung ngồi, một sao ở cung hướng về, nhưng câu gốc không giải thích thêm. Lời về vợ đẹp là lời nói về việc lấy vợ; sách không ghi rõ thêm điều kiện nam hay nữ mệnh. Các câu riêng cho nữ mệnh được ghi rõ là nữ mệnh. Trong phần hỏi đáp còn có câu: sau bốn mươi tuổi gặp mộ khố thì không đoán như trên; câu này đứng cuối lời về vận hạn nên chưa rõ áp dụng cho những câu nào. Các câu theo từng cung chức năng khác cũng có chủ ngữ là cả cặp, mà trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung, nên các câu ấy chưa được áp dụng theo cung. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Sách còn một câu về trường hợp Khôi Việt trùng phùng mà sát tinh hội tụ, lời chú kể Kình Dương, Linh Tinh, Địa Không, Địa Kiếp. Ở câu này, bản chép thuộc dòng in thời Thanh và một bản chép lại của bản in thời Minh ghi khác nhau ở hai chữ cuối, và một trong hai cách đọc nói về bệnh lâu ngày. Vì hai bản ghi khác nhau chưa được giải quyết, câu này chưa được trình bày như một lời luận.",
+        "limitationsVi": [
+          "Phần này chỉ trình bày lời luận chung về cặp Khôi Việt trong Toàn Thư. Sách không có câu nào cho Thiên Việt một nghĩa riêng. Một câu phú chỉ nhắc Thiên Khôi, vài câu khác nhắc Thiên Khôi cùng các sao khác; ý của các câu ấy trùng với lời luận chung của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.",
+          "Lời về vận hạn, như gặp ở vận thì thanh cao, danh thành lợi tựu, phụ nữ có thêm tin vui, sinh con trai tuấn tú, đi học có công danh, sinh con gái đoan trang hơn người, và các câu theo từng cung chức năng không được trình bày như lời luận ở đây. Đây là nghĩa chung của sao, không phải kết luận cho lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-khoi-viet-joint.6"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-khoi-viet-joint.thien_viet",
+      "starId": "thien_viet",
+      "nameVi": "Thiên Việt",
+      "nameHan": "天鉞",
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "General record carrying the joint 魁鉞 classical text (OD-SUP-KV-01 point 1). The source treats 天鉞 only together with 天魁; this record has the same public text as its partner's. The Ming note on 魁星臨命 reads it with both stars (KV-W1-GUSUI).",
+        "evidence": [
+          {
+            "source": "KV-J2",
+            "startLine": 85,
+            "endLine": 86,
+            "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6"
+          },
+          {
+            "source": "KV-J2",
+            "startLine": 449,
+            "endLine": 449,
+            "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+          },
+          {
+            "source": "KV-W1-GUSUI",
+            "startLine": 108,
+            "endLine": 109,
+            "lfSha256": "5d5b686683f491edea1ba273a611af263d60907c44e6f906c3a73d5f51d10d71"
+          }
+        ]
+      },
+      "classification": {
+        "value": "cat_tinh",
+        "groupVi": "Cát tinh, không thuộc chính diệu",
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "KV-J2",
+            "startLine": 85,
+            "endLine": 86,
+            "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 85,
+              "endLine": 86,
+              "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6"
+            },
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            }
+          ]
+        }
+      },
+      "placement": {
+        "origin": "NATAL",
+        "driver": "BIRTH_YEAR_STEM",
+        "note": "B3 engine placement (backend/src/data/khoiMap.json, vietMap.json); the two stars never share a palace. Canh-year convention (丑未) differs from the Tân Biên T1 reading (午寅); not adjudicated here and not meaning.",
+        "evidence": []
+      },
+      "sourceEvidence": {
+        "kind": "PINNED_CLASSICAL_LINES",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-KV-01.decision.md",
+        "scope": "JOINT_PAIR_TEXT_ONLY",
+        "fullOriginalReviewRequired": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "themes": [
+        {
+          "key": "noble_helper",
+          "labelVi": "Thiên Ất quý nhân; Khôi, Việt thủ Mệnh, Thân gặp Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc thì gặp nạn có quý nhân giúp",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            },
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            }
+          ]
+        },
+        {
+          "key": "early_scholarly_success",
+          "labelVi": "Đỗ đạt từ trẻ khi ở Mệnh, Thân có cát tinh",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            },
+            {
+              "source": "KV-J3",
+              "startLine": 492,
+              "endLine": 494,
+              "lfSha256": "ba87de604e4f72488323c853ca1375cfe3b50d014fd331028a36740c6fe69ddc"
+            }
+          ]
+        },
+        {
+          "key": "refined_dignity",
+          "labelVi": "Ở Mệnh, Thân: dù không giàu sang vẫn thông minh, thanh tú, có uy và phong thái",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            }
+          ]
+        },
+        {
+          "key": "wealth_with_auspicious",
+          "labelVi": "Vào Mệnh theo thế tọa quý hướng quý, hoặc hội Tả Hữu, cát tinh: giàu sang; cách Xương Khúc Lộc Tồn không bị hình sát xung: bậc đài phụ",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            },
+            {
+              "source": "KV-J3",
+              "startLine": 492,
+              "endLine": 494,
+              "lfSha256": "ba87de604e4f72488323c853ca1375cfe3b50d014fd331028a36740c6fe69ddc"
+            }
+          ]
+        },
+        {
+          "key": "unharmed_by_adversity",
+          "labelVi": "Trong đoạn hỏi đáp: có điều hung cũng không thành tai họa; hòa thuận, không hèn kém",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            }
+          ]
+        },
+        {
+          "key": "fortune_longevity_with_assistants",
+          "labelVi": "Phúc thọ khi cùng phụ tinh; cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh)",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J3",
+              "startLine": 496,
+              "endLine": 496,
+              "lfSha256": "bc23a5ca7021e960c026e623ea7ff85df3efa45c3d1cab1037deb7ccd52fa663"
+            },
+            {
+              "source": "KV-J3",
+              "startLine": 505,
+              "endLine": 505,
+              "lfSha256": "4ffd3799677febff8482c9dc20c07fcd4dcc7dd40a791b3b7f214ca0e06bc9c3"
+            }
+          ]
+        },
+        {
+          "key": "female_noble_marriage",
+          "labelVi": "Nữ mệnh gặp cát tinh: phần nhiều làm vợ bậc tể tướng; cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh): vượng chồng ích con",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            },
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            },
+            {
+              "source": "KV-J3",
+              "startLine": 505,
+              "endLine": 505,
+              "lfSha256": "4ffd3799677febff8482c9dc20c07fcd4dcc7dd40a791b3b7f214ca0e06bc9c3"
+            }
+          ]
+        },
+        {
+          "key": "limited_with_malefics",
+          "labelVi": "Ở Mệnh, Thân gặp hung tinh, Hóa Kỵ: không thành văn chương xuất chúng",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J2",
+              "startLine": 449,
+              "endLine": 449,
+              "lfSha256": "03553aa4bf2c5a41f0804215d039edbcdcf878b9ee39c99c16e53ffd54eb9a39"
+            }
+          ]
+        },
+        {
+          "key": "female_illicit_affairs_with_malefics",
+          "labelVi": "Nữ mệnh (theo mạch văn) gặp ác sát: vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-WS1",
+              "startLine": 9,
+              "endLine": 10,
+              "lfSha256": "97a078e2d429e1c7869305abbe7d4b65c3959f65b863cc582b5c33dc15eb7eb2"
+            }
+          ]
+        },
+        {
+          "key": "ordinary_with_sha",
+          "labelVi": "Cách Khôi Việt, Văn Xương, Văn Khúc, Lộc Tồn gặp hình sát xung hội: chỉ bình thường, chỉ hợp người tu hành",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J3",
+              "startLine": 492,
+              "endLine": 494,
+              "lfSha256": "ba87de604e4f72488323c853ca1375cfe3b50d014fd331028a36740c6fe69ddc"
+            }
+          ]
+        },
+        {
+          "key": "disputed_many_malefics_clause",
+          "labelVi": "Câu về Khôi Việt gặp nhiều sát tinh: hai bản chép ghi khác nhau",
+          "polarity": "neutral",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "KV-J3",
+              "startLine": 495,
+              "endLine": 495,
+              "lfSha256": "0961c3091447bd8c38e0295f797b048d9084ec7bc64eec790b52ac2f2b65e3a2"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "many_malefics_clause_edition_variant",
+          "affects": [
+            "theme:disputed_many_malefics_clause"
+          ],
+          "editorialKind": "source_reading_uncertainty",
+          "note": "Qing J3:495 魁鉞重逢殺湊痼疾尤多 vs Ming SDZJ0170 卷五 重逢殺凑，痼疾烟霞 (platform transcription, not image-checked). Not presented as a reading until the Ming reading is read from the page image (OD-SUP-KV-01 point 4).",
+          "evidence": [
+            {
+              "source": "KV-J3",
+              "startLine": 495,
+              "endLine": 495,
+              "lfSha256": "0961c3091447bd8c38e0295f797b048d9084ec7bc64eec790b52ac2f2b65e3a2"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "PALACE_LINES_NOT_ENCODED_OD_SUP_KV_01_POINT_2"
+        },
+        {
+          "kind": "NO_PAIR_IDENTITY_OD_SUP_KV_01_POINT_3"
+        },
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "MING_VARIANTS_NOT_IMAGE_CHECKED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_JOINT_PAIR",
+        "placement": "ENGINE_PLACEMENT_EXISTING",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp, gọi là Khôi Việt, và không tách nghĩa riêng cho từng sao. Sách xếp hai sao vào hàng cát tinh nhưng không thuộc chính diệu, ghi hai sao thuộc Hỏa và gọi là Thiên Ất quý nhân. Phần này trình bày lời luận chung ấy, giống hệt nhau ở mục Thiên Khôi và mục Thiên Việt. Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": [
+          "Theo sách, người có Khôi Việt ở Mệnh hoặc Thân, lại được các cát tinh gia hội và tam hợp có cát tinh chiếu, thì ắt đỗ đạt từ trẻ. Sách cũng nói: đại để người có Khôi Việt ở Mệnh hoặc Thân thì dù không giàu sang cũng thông minh, dáng vẻ thanh tú, trong sạch, có uy đáng nể và có phong thái đáng noi theo.",
+          "Ở phần hỏi đáp về các sao, lời Hy Di tiên sinh gọi Khôi Việt là sao chủ việc khoa cử trong Đẩu số và là thần hòa hợp ở thượng giới. Khôi Việt vào Mệnh theo thế tọa quý hướng quý, hoặc có Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì không ai không giàu sang. Khi Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, lại gặp Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Hóa Quyền, Hóa Lộc, thì sách nói tuổi trẻ ắt cưới được vợ đẹp; gặp nạn lớn ắt có quý nhân giúp đỡ, dù tiểu nhân không chỉ một cũng không thành hung.",
+          "Sau lời về vận hạn, đoạn hỏi đáp viết tiếp: có điều hung cũng không thành tai họa; người làm quan thì hiền mà uy vũ, danh tiếng xa; người tu hành được hưởng phúc; sống hòa thuận với người, không đến nỗi hèn kém; nữ mệnh nhiều cát tinh thì làm vợ bậc tể phụ, được luận là mệnh phụ.",
+          "Sách nêu thêm một số cách: Khôi Việt kẹp Mệnh là kỳ cách; Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt, theo lời chú, phải có cát tinh mới luận như vậy (lời chú ngắn, cũng có thể hiểu là luận như ở phương vị tốt), ở Mệnh, Thân là đẹp nhất, ở tam phương thì kém hơn; Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn giúp mà không bị hình sát xung thì quý hiển ở bậc đài phụ, theo lời chú ở Mệnh, Thân là đẹp, ở tam phương thì kém hơn; Khôi Việt cùng phụ tinh thì phúc thọ (chữ phụ tinh có thể chỉ riêng Tả Phù hoặc chỉ chung các phụ tinh, sách không nói rõ; lời chú của câu này có chữ khó đọc nên điều kiện cung trong lời chú không được trình bày); Tả Phù, Hữu Bật, Khôi Việt thì phúc thọ, lời chú ghi ba sao ở Mệnh thì phúc thọ đều tốt đẹp nhưng không nói rõ là ba sao nào, nữ mệnh gặp thì vượng chồng, ích con.",
+          "Ở mục Khôi Việt, sách cũng ghi nữ mệnh gặp cát tinh thì phần nhiều làm vợ bậc tể tướng, gặp hung sát cũng chủ phú quý."
+        ],
+        "unfavourableVi": [
+          "Theo sách, người có Khôi Việt ở Mệnh hoặc Thân mà gặp hung tinh hoặc Hóa Kỵ thì không thành người văn chương xuất chúng, có thể làm thầy dạy học.",
+          "Ở phần hỏi đáp, ngay sau câu về nữ mệnh, sách nói nếu thêm ác sát thì vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật; theo mạch văn và câu tương ứng ở mục Khôi Việt, câu này nói về nữ mệnh.",
+          "Với cách Khôi Việt có Văn Xương, Văn Khúc, Lộc Tồn, lời chú nói nếu gặp hình sát xung hội thì chỉ bình thường, chỉ hợp với người tu hành."
+        ],
+        "conditionsVi": "Phần lớn lời luận tốt đi kèm điều kiện Khôi Việt ở Mệnh hoặc Thân; nhiều câu còn đòi có thêm cát tinh. Riêng cách có Văn Xương, Văn Khúc, Lộc Tồn đòi thêm không bị hình sát xung; với nữ mệnh, sách nói gặp hung sát vẫn chủ phú quý. Các câu về Mệnh, Thân cũng có chủ ngữ là cả cặp Khôi Việt; sách không nói rõ chỉ một sao ở Mệnh hoặc Thân đã đủ điều kiện hay chưa. Riêng câu Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, nói đến hai sao ở hai cung khác nhau; thế tọa quý hướng quý theo nghĩa chữ cũng gợi ý một sao ở cung ngồi, một sao ở cung hướng về, nhưng câu gốc không giải thích thêm. Lời về vợ đẹp là lời nói về việc lấy vợ; sách không ghi rõ thêm điều kiện nam hay nữ mệnh. Các câu riêng cho nữ mệnh được ghi rõ là nữ mệnh. Trong phần hỏi đáp còn có câu: sau bốn mươi tuổi gặp mộ khố thì không đoán như trên; câu này đứng cuối lời về vận hạn nên chưa rõ áp dụng cho những câu nào. Các câu theo từng cung chức năng khác cũng có chủ ngữ là cả cặp, mà trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung, nên các câu ấy chưa được áp dụng theo cung. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Sách còn một câu về trường hợp Khôi Việt trùng phùng mà sát tinh hội tụ, lời chú kể Kình Dương, Linh Tinh, Địa Không, Địa Kiếp. Ở câu này, bản chép thuộc dòng in thời Thanh và một bản chép lại của bản in thời Minh ghi khác nhau ở hai chữ cuối, và một trong hai cách đọc nói về bệnh lâu ngày. Vì hai bản ghi khác nhau chưa được giải quyết, câu này chưa được trình bày như một lời luận.",
+        "limitationsVi": [
+          "Phần này chỉ trình bày lời luận chung về cặp Khôi Việt trong Toàn Thư. Sách không có câu nào cho Thiên Việt một nghĩa riêng. Một câu phú chỉ nhắc Thiên Khôi, vài câu khác nhắc Thiên Khôi cùng các sao khác; ý của các câu ấy trùng với lời luận chung của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.",
+          "Lời về vận hạn, như gặp ở vận thì thanh cao, danh thành lợi tựu, phụ nữ có thêm tin vui, sinh con trai tuấn tú, đi học có công danh, sinh con gái đoan trang hơn người, và các câu theo từng cung chức năng không được trình bày như lời luận ở đây. Đây là nghĩa chung của sao, không phải kết luận cho lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-khoi-viet-joint.6"
+      }
+    }
+  ]
+}

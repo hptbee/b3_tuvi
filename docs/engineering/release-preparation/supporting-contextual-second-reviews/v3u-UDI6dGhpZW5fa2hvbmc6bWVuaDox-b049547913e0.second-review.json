@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+  "reviewedDigest": "b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:23:51Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph restates exactly the three predicates of §3.22 line 3 (xảo trá, đa mưu, túc trí) with nothing added. Cited file line 3 re-hashed to 9612690e…850e and full file to cde6fc18…7206, matching the bundle. 'Không' sits under the §3.22 'Thiên Không (Hỏa)' heading, so it denotes Thiên Không, not Địa Không; 'Đào' is bound to Đào Hoa by the same-edition §3.36 heading, which expands Đào Hoa/Hồng Loan and then uses 'Đào, Hồng'. The binding is reasonable and is disclosed as source-scoped.",
+          "locator": "publicContent.paragraphs[0]; T1-KHONG-CLAUSE line 3; T1-DAO-HONG-CONTEXT line 1"
+        },
+        {
+          "severity": "INFO",
+          "text": "Short three-term quotation only; no copying at length.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source condition 'Cung Mệnh có Không, Đào tọa thủ đồng cung' is encoded as an AND of star_present(menh, thien_khong) and star_present(menh, dao_hoa), both in the function palace Mệnh. The source states no sex, brightness, branch or Thân condition and none is invented. The caution correctly forbids extending the reading to Thân, to other palaces or to mere hội chiếu, and the §3.36 Mệnh/Thân clauses are not imported.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse 'xảo trá' (MORALITY) is kept verbatim and not softened. 'Đa mưu, túc trí' are kept as stated capacities. MIXED polarity is a fair label and no net score is implied.",
+          "locator": "publicContent.polarity; definition.attributes.valence"
+        },
+        {
+          "severity": "LOW",
+          "text": "Read in context, the whole clause can be understood as one portrait of a cunning, scheming character, which leans more adverse than an even mix. The public text does not tilt it either way, so this is not a defect; it is noted only for consistency across units.",
+          "locator": "definition.attributes.valence"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Tên Đào trong câu tại Mệnh được hiểu riêng theo phạm vi nguồn này' is slightly stiff but accurate. It could optionally read 'Chữ \"Đào\" trong câu về cung Mệnh được hiểu là Đào Hoa theo phạm vi riêng của nguồn này.' Not required.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The shorthand binding of the names is disclosed as source-scoped rather than a global alias. The separate Không–Hồng clause is acknowledged neutrally without quoting it. No school dispute appears in the cited span.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The reading is attributed ('Theo Tân Biên… nguồn mô tả'). It makes no medical, mortality or fertility claim and uses no certainty markers.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, §3.22 and §3.36, pages 40 and 44 of the 277-page digitization matches sources.json (originalPdfPage1Based 40 and 44, pages 277). The public text has no Han characters and states no rights, authentication, review, release or approval status. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; docs/engineering/supporting-campaign/thien-khong-menh/sources.json"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully and narrowly renders Tân Biên §3.22 line 3 (Thiên Không and Đào Hoa together in the function palace Mệnh: xảo trá, đa mưu, túc trí). The typed predicate matches the source condition exactly, with no invented or omitted conditions. Adverse morality polarity is preserved and the result is shown as mixed. The Đào→Đào Hoa binding is disclosed as source-scoped. Attribution and page numbers were verified against the descriptor, and the public text has no Han characters or status claims. Only LOW/INFO observations.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox at digest b049547913e0, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -209,14 +209,36 @@ export function evaluateGate(gate, decisions, contentDigest, reviewers, { now } 
  * file, gates, reasons, separation of duties, bootstrap rule, timestamps) is shared by every library.
  * @returns {{ libraryId: string, starIds: readonly string[], readLedger: Function, evaluate: Function }}
  */
+const RECORD_KEY = /^([a-z_][a-z0-9_]{0,31})\.([a-z_][a-z0-9_]{0,31})$/;
+/** A secondary-record declaration is absent, or maps distinct `<starId>.<scope>` keys to that starId of the library. */
+function secondaryRecordsOk(value, starIds) {
+    if (value === undefined) return true;
+    // At most one secondary record per star (the served-record rule assumes a primary and one secondary).
+    return isObject(value) && new Set(Object.values(value)).size === Object.keys(value).length && Object.entries(value).every(([key, starId]) => {
+        const m = RECORD_KEY.exec(key);
+        return m !== null && m[1] === starId && Array.isArray(starIds) && starIds.includes(starId);
+    });
+}
+
 export function createReleaseEvaluator(profile) {
     const ok = isObject(profile) && typeof profile.libraryId === 'string' && VERSION.test(profile.libraryId) && typeof profile.packetSchema === 'string'
         && Array.isArray(profile.starIds) && profile.starIds.length > 0 && profile.starIds.every((id) => typeof id === 'string' && /^[a-z_][a-z0-9_]{0,31}$/.test(id))
         && new Set(profile.starIds).size === profile.starIds.length
-        && typeof profile.buildPublicContent === 'function' && typeof profile.publicContentProblems === 'function';
+        && typeof profile.buildPublicContent === 'function' && typeof profile.publicContentProblems === 'function'
+        && secondaryRecordsOk(profile.secondaryRecords, profile.starIds);
     if (!ok) throw new TypeError('createReleaseEvaluator: invalid library profile');
     const { libraryId, packetSchema, buildPublicContent: build, publicContentProblems: problems } = profile;
     const starIds = Object.freeze([...profile.starIds]);
+    // Secondary records (OD-SUP-TQ-01): a code-declared record key `<starId>.<scope>` gives one star a second, separately
+    // reviewed record `${libraryId}.<starId>.<scope>`. Without a declaration every record is keyed by its starId as before.
+    const secondary = Object.freeze({ ...(profile.secondaryRecords ?? {}) });
+    const recordKeys = Object.freeze([...starIds, ...Object.keys(secondary)]);
+    const starIdOf = (key) => (Object.hasOwn(secondary, key) ? secondary[key] : starIds.includes(key) ? key : null);
+    /** The evaluation key of a packet record: its declared secondary key, else its starId. */
+    const recordKeyOf = (record) => {
+        const key = typeof record?.recordId === 'string' && record.recordId.startsWith(`${libraryId}.`) ? record.recordId.slice(libraryId.length + 1) : null;
+        return key !== null && Object.hasOwn(secondary, key) && secondary[key] === record.starId ? key : record?.starId;
+    };
 
     /** Ledger entries keyed by starId, or { reason }. Used by buildStarRelease --sync-ledger, which refuses on any reason. */
     function readLedger(source) {
@@ -242,15 +264,15 @@ export function createReleaseEvaluator(profile) {
         if (parsed.reason) return parsed;
         const lib = parsed.value;
         if (!isObject(lib) || lib.schema !== packetSchema || lib.libraryId !== libraryId || !Array.isArray(lib.records)) return { reason: REASONS.PACKET_MALFORMED };
-        const ids = lib.records.map((r) => r?.starId);
+        const ids = lib.records.map((r) => recordKeyOf(r));
         if (new Set(ids).size !== ids.length) return { reason: REASONS.PACKET_MALFORMED };
-        return { value: new Map(lib.records.map((r) => [r.starId, r])) };
+        return { value: new Map(lib.records.map((r) => [recordKeyOf(r), r])) };
     }
 
     /** Reason code for the record itself (identity, digest binding), or null. */
     function recordProblem(record) {
         if (!record) return REASONS.RECORD_MISSING;
-        if (record.recordId !== `${libraryId}.${record.starId}` || !isDigest(record.contentDigest) || !isDigest(record.sourceRevision)
+        if (record.recordId !== `${libraryId}.${recordKeyOf(record)}` || !isDigest(record.contentDigest) || !isDigest(record.sourceRevision)
             || typeof record.editorialVersion !== 'string' || !VERSION.test(record.editorialVersion) || !isObject(record.publicContent)) return REASONS.RECORD_MALFORMED;
         try {
             if (problems(record.publicContent).length) return REASONS.RECORD_MALFORMED;
@@ -305,7 +327,7 @@ export function createReleaseEvaluator(profile) {
 
     // readPacket and recordProblem are shared with release policy V2 (aiReleasePolicy.js): the same packet reading and
     // the same digest re-derivation decide record integrity under both policies.
-    return Object.freeze({ libraryId, starIds, readLedger, evaluate, readPacket, recordProblem });
+    return Object.freeze({ libraryId, starIds, recordKeys, starIdOf, recordKeyOf, readLedger, evaluate, readPacket, recordProblem });
 }
 
 /** Star Knowledge V2 profile (the default library). */

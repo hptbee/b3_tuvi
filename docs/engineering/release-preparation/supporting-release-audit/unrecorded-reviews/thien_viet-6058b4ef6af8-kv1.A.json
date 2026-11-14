@@ -1,0 +1,158 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_viet",
+  "reviewedDigest": "6058b4ef6af88a6da4b5d76b33ed01559424a536814453662f7192284e0f7bd3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:10:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The limitations section says the Ming edition's commentary explains the line 'khôi tinh lâm Mệnh vị liệt tam thai' using both Khôi and Việt. No cited line in the bundle contains either that verse or that Ming commentary, so the statement cannot be checked against the evidence. Fix: add the verse and the Ming commentary line as citations, or delete the clause '; lời chú của một bản in thời Minh cũng giải câu này bằng cả Khôi lẫn Việt'. Keeping only the OD-SUP-KV-01 statement is acceptable, e.g. 'Vài câu phú chỉ nhắc Thiên Khôi nhưng lặp lại ý của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.'",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "In J3:494, both 'chỉ bình thường' (平常) and 'only suited to monks' (只宜僧道) come from the note. The main verse has only the favourable formula. The wording 'thì chỉ bình thường, theo lời chú chỉ hợp với người tu hành' wrongly suggests that the first half comes from the verse. Suggested wording: 'Lời chú câu này nói nếu gặp hình sát xung hội thì chỉ bình thường, chỉ hợp với người tu hành.'",
+          "locator": "sections[2].paragraphs[2]; KV-J3:494"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "In WS1:10 the sentence 若加惡殺亦為富貴，但不免私情淫佚 directly follows 女人吉多宰輔之妻，命婦之論 and continues the women's reading. It matches J2:449, 女命逢吉多為宰相婦，逢兇殺也主富貴. The record drops the sex condition and presents a morality reading (illicit affairs) as applying to every native. Fix sections[2].paragraphs[1] to: 'Ở phần hỏi đáp, sách nói nữ mệnh có Khôi Việt mà thêm ác sát thì vẫn phú quý, nhưng khó tránh chuyện tư tình, dâm dật.' Fix the theme label illicit_affairs_with_malefics in both facts and claims to: 'Nữ mệnh gặp ác sát: vẫn phú quý nhưng khó tránh tư tình, dâm dật'. If the author holds that the scope is ambiguous, say so in public text and do not keep the general wording.",
+          "locator": "sections[2].paragraphs[1]; facts.themes[illicit_affairs_with_malefics]; KV-WS1:10"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "WS1:10 says 若魁臨命，鉞守身，更迭相守. Here 更迭相守 means 'or the reverse', so Việt in Mệnh with Khôi in Thân also qualifies. The record states only 'Khi Khôi ở Mệnh, Việt ở Thân', which narrows the condition, and this is the Thiên Việt record. Fix: 'Khi Khôi ở Mệnh, Việt ở Thân, hoặc ngược lại, lại gặp ...'.",
+          "locator": "sections[1].paragraphs[1]; KV-WS1:10"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "WS1:10 says 入命坐貴向貴，或得左右吉聚無不富貴. The record renders this as 'Khôi Việt vào Mệnh, hoặc có Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì luận là giàu sang'. That drops the configuration 坐貴向貴 (one noble sitting in Mệnh, the other facing it) and makes a bare 'vào Mệnh' sufficient for wealth. It also weakens 無不 ('without exception'). Fix: 'Khôi Việt vào Mệnh theo thế ngồi chỗ quý, hướng về chỗ quý (tọa quý hướng quý), hoặc được Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì không ai không giàu sang.'",
+          "locator": "sections[1].paragraphs[1]; KV-WS1:10"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "In J2:449 the 大抵 sentence (雖不富貴亦主聰明…有儀可象) requires only 此星若身命逢之. The record attaches it to 'người ấy', the person who also has the added auspicious stars, and so invents a narrower condition. Meanwhile the theme refined_dignity is marked conditional:false, although the source conditions it on Mệnh/Thân. Fix the second sentence to: 'Sách cũng nói đại để người có sao này ở Mệnh hoặc Thân thì dù không giàu sang cũng thông minh, dáng vẻ thanh tú, trong sạch, có uy đáng nể, có phong thái đáng noi theo.' In facts and claims, set refined_dignity conditional to true and use the label 'Thông minh, thanh tú, có uy và phong thái khi ở Mệnh, Thân'.",
+          "locator": "sections[1].paragraphs[0]; themes[refined_dignity]; KV-J2:449"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The note to J3:496 (魁鉞輔星為福壽 二上在命，諸宮福壽雙全) places the combination in Mệnh. The record says only 'Khôi Việt cùng Tả Phù hoặc Hữu Bật thì phúc thọ', which drops the Mệnh condition and the strength 福壽雙全. Fix: 'Khôi Việt cùng phụ tinh (Tả Phù hoặc Hữu Bật) ở Mệnh thì phúc thọ song toàn'. In the theme label fortune_longevity_with_assistants, add 'ở Mệnh'.",
+          "locator": "sections[1].paragraphs[2]; KV-J3:496"
+        },
+        {
+          "severity": "LOW",
+          "text": "In J2:449, 逢兇忌不為文章秀士 sits inside the 若人身命逢之 clause. The unfavourable paragraph drops the Mệnh/Thân frame. Suggested wording: 'Theo sách, Khôi Việt ở Mệnh hoặc Thân mà gặp hung tinh hoặc Hóa Kỵ thì ...'.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "WS1:10 says 少年必聚美妻 ('marries a beautiful wife young'). This is a male-native reading, but the record does not mark it as such.",
+          "locator": "sections[1].paragraphs[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "J2:449 says 必少年登科及第 ('certainly passes the examinations young'). 'thường đỗ đạt từ trẻ' softens the source's certainty to 'usually'. Fix: 'thì theo sách ắt đỗ đạt từ trẻ'.",
+          "locator": "sections[1].paragraphs[0]; KV-J2:449"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Extending the women-only illicit-affairs reading to all natives amplifies an adverse morality reading beyond its source scope. See the HIGH finding under conditional_applicability; the same fix applies.",
+          "locator": "sections[2].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Some favourable WS1:10 clauses are omitted without disclosure: 小人不一，亦不為凶; 有凶不以為災; 與人和睦，不為下賤. They are not adverse, so OD-INTERP-02 is not violated, but a short mention or a general disclosure of omitted lines would be more complete.",
+          "locator": "sections[1].paragraphs[1]; KV-WS1:10"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'khôi tinh lâm Mệnh vị liệt tam thai' is left as untranslated Hán-Việt with inconsistent capitalisation. Consider adding a gloss, e.g. 'sao Khôi đến Mệnh thì đứng vào hàng tam thai (bậc đại thần)'.",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'vợ người quyền quý' for 宰相婦 / 宰輔之妻 loses specificity. 'vợ bậc tể tướng' is closer. Likewise 'quý hiển' for 臺輔貴 could be 'quý hiển như bậc đài phụ (đại thần)'.",
+          "locator": "sections[1].paragraphs[1]; sections[1].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The record renders 輔星 in J3:496 as 'Tả Phù hoặc Hữu Bật'. 輔星 may denote Tả Phù specifically. This interpretive choice is not disclosed.",
+          "locator": "sections[1].paragraphs[2]; KV-J3:496"
+        },
+        {
+          "severity": "INFO",
+          "text": "The J3:495 Ming/Qing variant (尤多 vs 烟霞) is correctly withheld under OD-SUP-KV-01 point 4. The record discloses that one reading concerns chronic illness, so the adverse health content is disclosed rather than silently dropped. The 40-year 墓庫 caveat and its uncertain scope are disclosed neutrally.",
+          "locator": "sections[3]; sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The claim about the Ming commentary on the 'khôi tinh lâm Mệnh' verse has no citation in the bundle, so it goes beyond the evidenced sources. Same fix as under source_fidelity: cite the verse and the commentary, or delete the clause.",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "'trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung' is a platform fact, not a source reading. It is used only to explain why palace lines are not applied, and infers no meaning from placement. Acceptable.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No certain predictions about death, illness, fertility or kin harm appear in public text. No Han characters appear in publicContent.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text states image-check status: 'Vì hai cách đọc chưa được đối chiếu với ảnh bản in, câu này chưa được trình bày như một lời luận.' The theme label 'hai cách đọc chưa đối chiếu' does the same. The brief forbids stating image-check status in public text, because the platform appends the canonical disclosure. Fix the paragraph ending to: '..., và một trong hai cách đọc nói về bệnh lâu ngày. Vì hai bản ghi khác nhau, câu này chưa được trình bày như một lời luận.' Change the disputed_many_malefics_clause label in facts and claims to: 'Câu gặp nhiều sát tinh: hai bản ghi khác nhau, chưa trình bày'.",
+          "locator": "sections[4].paragraphs[0]; facts.themes[disputed_many_malefics_clause]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư and to its Q&A section is correct. Citation hashes match. Source authentication and rights remain UNRESOLVED.",
+          "locator": "citations"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public statement in the Thiên Việt general record (shared Khôi Việt pair text under OD-SUP-KV-01) against the cited lines J2:85-86, J2:449, WS1:9-10 and J3:492-496/505. The record reads the pair correctly, includes the main favourable and unfavourable readings, discloses the omitted period and palace lines, and correctly withholds the J3:495 Ming/Qing variant. It is rejected on these grounds. (1) The WS1 illicit-affairs reading is a women's reading but is presented as applying to all natives (HIGH). (2) Several source conditions are dropped or invented: 更迭相守, 坐貴向貴, the Mệnh/Thân-only condition of the 大抵 sentence, and the Mệnh condition of J3:496. (3) The source's 必 is softened to 'thường'. (4) An uncited claim about a Ming commentary appears. (5) Public text states image-check status.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

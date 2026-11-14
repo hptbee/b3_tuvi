@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "phuong_cac",
+  "reviewedDigest": "489db2653938589ae54ae8e587a60c5999fee8ea87768210e10940df991da3e4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:46:27Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "SC1-LP:2 '鳳閣戌上逆數子，遇至生年是吉神' supports: Phượng Các starts at Tuất with the Tý year, counts backward to the birth-year branch, and is called cát thần. SC1-LP:3 worked examples (Giáp Tý at Tuất, Ất Sửu at Dậu) are consistent with the conditions paragraph. Reading 吉神 as belonging to the Phượng Các half-line follows the verse parallelism (福元真 for Long Trì / 吉神 for Phượng Các).",
+          "locator": "SC1-LP:2-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview names 'Tân Biên' and its shared pair meaning, which no citation in this bundle covers. As a disclosure of an excluded scope (T1_SHARED_GROUP_MEANINGS_NOT_DISTRIBUTED) it is acceptable, but it points at uncited content. Prefer: 'Nghĩa chung của cặp Long Trì–Phượng Các ở các sách khác chưa được đưa vào mục này.'",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "SC1-LP:3 says '凡命不拘男女' (applies to every chart, male or female). The conditions paragraph leaves this out. It is not a restriction, so nothing is wrongly narrowed, but adding 'Cách an này áp dụng như nhau cho nam và nữ.' would keep the source's condition exactly.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No lưu niên, sex-specific, palace or co-star condition is invented. Saying the reading does not require Long Trì in the same palace is correct, because the source does not state that condition.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "吉神 is rendered as cát thần / tốt lành. It is not amplified into specific benefits and is correctly limited to the placement verse. The cited lines have no unfavourable reading and no women-only, men-only or period reading, so nothing is omitted. The unfavourable section correctly avoids turning the absence of adverse text into a claim that the star is always auspicious.",
+          "locator": "sections[1]-sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public Vietnamese uses English jargon and internal terms: 'profile natal' and 'review editorial'. Replace 'profile natal' with 'cách an theo năm sinh'. Remove 'review editorial' (see the provenance finding).",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'nhân chứng độc lập' translates 'witness' as a human witness and reads wrongly in Vietnamese. Use 'bản đối chứng độc lập' or rewrite the clause. 'cách an natal này' should be 'cách an theo năm sinh này'.",
+          "locator": "sections[4].paragraphs[0]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "These phrases are unnatural: 'trong riêng lời an sao của nguồn', 'Hồ sơ chỉ biên soạn tên gọi thuận này' and 'Nửa câu riêng'. Suggested wording: 'Phượng Các được gọi là cát thần, tức sao mang ý tốt lành, theo lời an sao trong nguồn.' and 'Phần câu nói riêng về Phượng Các không có nghĩa bất lợi.'",
+          "locator": "sections[0]-sections[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school dispute is cited, and none is invented. The narrow scope (a single verse clause rather than a full star corpus) and the excluded pair meanings are disclosed. The wording of the provenance gaps must change; see provenance_and_rights_constraints.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal authentication, rights and review status: 'Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực' and 'Xác thực lịch sử, quyền và review editorial chưa hoàn tất.' Release status is internal, and the platform appends its own canonical disclosure. Delete both clauses. Acceptable replacement: 'Nội dung dựa trên một bản chép điện tử tự ghi là Toàn Tập quyển ba; bản dịch nghĩa do AI chuyển ngữ.'",
+          "locator": "sections[4].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Same defect seen from the provenance side. The public copy describes rights status ('quyền ... chưa hoàn tất'), authentication status ('nguyên bản đã xác thực', 'kiểm ảnh bản in') and editorial review status ('review editorial chưa hoàn tất'). These must stay internal (gaps PRINT_EDITION_UNIDENTIFIED, WORKING_TRANSCRIPTION_UNAUTHENTICATED, RIGHTS_UNRESOLVED, REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED) and must not be asserted in public text. Keep only the attribution ('bản chép mạng tự ghi là Toàn Tập quyển ba').",
+          "locator": "sections[4]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han characters appear in publicContent. The source is paraphrased and not reproduced. The attribution to the Toàn Tập quyển ba working transcription matches attributedTitle.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the Phượng Các record against SC1-LP lines 1-3 (安龍池鳳閣星訣). The cát thần reading, the Tuất-start backward placement from the Tý year, the limit to the placement verse, and the refusal to invent specific benefits are all supported by the source, and polarity is preserved. No Han characters appear in public text. Rejected for two reasons. First, the limitations section publishes internal authentication, rights and editorial-review status ('không gọi đây là nguyên bản đã xác thực', 'Xác thực lịch sử, quyền và review editorial chưa hoàn tất'). Second, the Vietnamese contains English jargon and mistranslated terms ('profile natal', 'review editorial', 'nhân chứng độc lập', 'cách an natal'). Minor: add the source's 'không phân nam nữ' condition and smooth several awkward phrases.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

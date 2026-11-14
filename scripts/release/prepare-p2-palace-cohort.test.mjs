@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {preparePalaceCohort,preparationSummary,currentCoverage,cohortEvaluator,proposedBundle,writeDraftBundles,ROOT,PREPARATION_DIR,IDS} from './prepare-p2-palace-cohort.mjs';
+import {preparePalaceCohort,preparationSummary,currentCoverage,coverageFromArtifact,cohortEvaluator,proposedBundle,writeDraftBundles,ROOT,PREPARATION_DIR,IDS} from './prepare-p2-palace-cohort.mjs';
 import {digestOf,V3_UNIT_IDS,validPublicContent,tokenOf} from '../../backend/src/knowledge/v3Release/v3Content.js';
 import {buildV3Bundle} from './prepare-ai-review.mjs';
 import {createV3Interpreter,defaultV3Release} from '../../backend/src/knowledge/v3Release/v3Runtime.js';
 import {prepareV3Chart,inspectV3Chart} from '../../backend/src/knowledge/semantics/interpretationV3/applicability.js';
 import {castLocalChart,LOCAL_PROFILE} from '../../backend/src/knowledge/semantics/interpretationV3/natalCast.js';
 import {hourBranchIndex} from '../../backend/src/engine/hourBranch.js';
+import {listCatalogStars} from '../../backend/src/engine/starCatalog.js';
 const dataPath=PREPARATION_DIR+'/candidates.authored.json';
 const authored=JSON.parse(fs.readFileSync(path.join(ROOT,dataPath),'utf8'));
 const source=JSON.parse(fs.readFileSync(path.join(ROOT,authored.unitsRef.path),'utf8'));
@@ -87,11 +88,58 @@ test('draft export is repeatable/private, refuses symlinks and differing content
 });
 
 test('canonical permission and coverage remain separate from preparation and private matches',()=>{
- const coverage=currentCoverage(),canonical=JSON.parse(fs.readFileSync(path.join(ROOT,'backend/src/knowledge/v3Release/v3-release.v1.json'))),released=canonical.candidates.filter(c=>c.publication==='released');assert.equal(coverage.releasedCells,new Set(released.map(r=>r.publicContent.starId+':'+r.publicContent.palace)).size);assert.equal(coverage.releasedRecords,released.length);assert.equal(coverage.registeredRecords,canonical.candidates.length);
+ const coverage=currentCoverage(),canonical=JSON.parse(fs.readFileSync(path.join(ROOT,'backend/src/knowledge/v3Release/v3-release.v1.json'))),released=canonical.candidates.filter(c=>c.publication==='released');assert.equal(coverage.releasedCells,new Set(released.filter(r=>listCatalogStars().some(s=>s.starId===r.publicContent.starId&&s.category==='chinh_tinh')).map(r=>r.publicContent.starId+':'+r.publicContent.palace)).size);assert.equal(coverage.releasedRecords,released.length);assert.equal(coverage.registeredRecords,canonical.candidates.length);
  assert.deepEqual(preparationSummary().baselineCoverage,coverage);assert.equal(preparationSummary().releaseDecisionsWritten,0);
  for(const r of records){const positive=fixtures.cases.find(f=>f.starId===r.publicContent.starId&&f.kind==='positive');const out=defaultV3Release.interpret(positive.input,{starId:r.publicContent.starId,palaceId:r.publicContent.palace});const allowed=released.filter(c=>c.publicContent.starId===r.publicContent.starId&&c.publicContent.palace===r.publicContent.palace);if(!allowed.length){assert.equal(out.availability,'no_applicable');assert.deepEqual(out.interpretations,[]);}else {assert.equal(out.availability,'released');assert.ok(out.interpretations.length>0);for(const item of out.interpretations)assert.ok(allowed.some(c=>JSON.stringify(Object.fromEntries(Object.keys(c.publicContent).map(k=>[k,item[k]])))===JSON.stringify(c.publicContent)));}}
  // Even a synthetic authorized unknown token cannot use the canonical published executor's bounded dispatch.
  const artifact=JSON.parse(fs.readFileSync(path.join(ROOT,'backend/src/knowledge/v3Release/v3-release.v1.json'))),seed=artifact.candidates.find(c=>c.publication==='released');
  const runtime=createV3Interpreter([{...seed,candidateId:tokenOf('P2:liem_trinh:phuc_duc:99999'),contentDigest:records[0].contentDigest,publicContent:records[0].publicContent}]);
  const r=records[0],positive=fixtures.cases.find(f=>f.starId===r.publicContent.starId&&f.kind==='positive');assert.equal(runtime.interpret(positive.input,{starId:r.publicContent.starId,palaceId:r.publicContent.palace}).availability,'not_evaluable');
+});
+
+
+// Deliberately synthetic projection inputs, not canonical records, reviews or approvals.
+const syntheticReleased=(candidateId,starId,palace)=>({candidateId,publication:'released',publicContent:{starId,palace}});
+const syntheticSnapshot=(cells,units)=>({cells:168,byState:{RELEASED:cells},units:{released:units}});
+test('SYNTHETIC coverage separates same-cell major records from supporting releases and preserves global counts',()=>{
+ const artifact={candidates:[
+  syntheticReleased('SYNTHETIC-major-a','vu_khuc','thien_di'),
+  syntheticReleased('SYNTHETIC-major-b','vu_khuc','thien_di'),
+  syntheticReleased('SYNTHETIC-supporting','giai_than','dien_trach'),
+  {candidateId:'SYNTHETIC-held-major',publication:'withheld'},
+  {candidateId:'SYNTHETIC-held-supporting',publication:'withheld'}
+ ]};
+ const actual=coverageFromArtifact(artifact,syntheticSnapshot(1,2));
+ assert.equal(actual.totalCells,168);assert.equal(actual.releasedCells,1);
+ assert.equal(actual.registeredRecords,5);assert.equal(actual.releasedRecords,3);
+ assert.equal(actual.ledgerSnapshot.matchesCurrentRelease,true,'major ledger compares two major units, not three global releases');
+ assert.equal(coverageFromArtifact(artifact,syntheticSnapshot(1,3)).ledgerSnapshot.matchesCurrentRelease,false,'global release count cannot stand in for major units');
+ assert.equal(coverageFromArtifact(artifact,syntheticSnapshot(2,2)).ledgerSnapshot.matchesCurrentRelease,false,'supporting cell cannot satisfy a missing major cell');
+});
+
+
+test('SYNTHETIC coverage handles empty, withheld, supporting-only and distinct-major cells without borrowing cohost or token identity',()=>{
+ const major=(id,star,palace)=>syntheticReleased('SYNTHETIC-'+id,star,palace);
+ const cases=[
+  {name:'empty',candidates:[],cells:0,majorUnits:0,released:0},
+  {name:'withheld has no public anchors',candidates:[{candidateId:'SYNTHETIC-held',publication:'withheld'}],cells:0,majorUnits:0,released:0},
+  {name:'supporting only',candidates:[major('giai','giai_than','dien_trach'),major('khong','thien_khong','menh')],cells:0,majorUnits:0,released:2},
+  {name:'two major subjects at one palace',candidates:[major('vu-khuc','vu_khuc','menh'),major('cu-mon','cu_mon','menh')],cells:2,majorUnits:2,released:2},
+  {name:'one major subject at two palaces',candidates:[major('vu-menh','vu_khuc','menh'),major('vu-thien-di','vu_khuc','thien_di')],cells:2,majorUnits:2,released:2},
+  {name:'supporting primary cannot borrow major cohost or token',candidates:[{...major('P2:vu_khuc:menh:1','giai_than','menh'),publicContent:{starId:'giai_than',palace:'menh',cohostStarIds:['vu_khuc']}}],cells:0,majorUnits:0,released:1}
+ ];
+ for(const {name,candidates,cells,majorUnits,released}of cases){
+  const result=coverageFromArtifact({candidates},syntheticSnapshot(cells,majorUnits));
+  assert.equal(result.releasedCells,cells,name);assert.equal(result.totalCells,168,name);
+  assert.equal(result.registeredRecords,candidates.length,name);assert.equal(result.releasedRecords,released,name);
+  assert.equal(result.ledgerSnapshot.matchesCurrentRelease,true,name);
+ }
+});
+
+test('SYNTHETIC coverage rejects unknown or missing released anchors instead of counting malformed cells',()=>{
+ for(const publicContent of [undefined,{starId:'not_a_catalog_star',palace:'menh'},
+  {starId:'vu_khuc',palace:'than'},{starId:'vu_khuc',palace:'dan'},
+  {starId:'giai_than',palace:'unknown'},{starId:'vu_khuc'}]){
+  assert.throws(()=>coverageFromArtifact({candidates:[{candidateId:'SYNTHETIC-invalid',publication:'released',publicContent}]},syntheticSnapshot(0,0)),/P2_COHORT_INVALID_RELEASE_ANCHOR/);
+ }
 });

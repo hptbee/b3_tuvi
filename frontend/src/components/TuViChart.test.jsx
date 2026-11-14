@@ -366,3 +366,24 @@ it('explains empty and partial chart responses without inventing missing palaces
   expect(screen.getByRole('region', { name: 'Đọc cấu trúc lá số' })).toBeVisible();
   expect(screen.getByRole('combobox', { name: 'Cung đang xem' }).options).toHaveLength(1);
 });
+
+// SYNTHETIC chart/API contract: exercise the actual inspector propagation boundary.
+it.each(['COMPUTED','BOUNDARY_UNCERTAIN'])('propagates natal %s certainty to the selected supporting resource',async certainty=>{
+ const info=chart();info.boxes[1].majorStars=[];info.boxes[1].goodStars=['Tướng Quân'];
+ const model={ok:true,menhPalaceId:'1',palaces:[{id:'1',functionLabel:'MỆNH',isMenh:true,stars:[
+  {instanceId:'1:tuong_quan',starId:'tuong_quan',canonicalName:'Tướng Quân',displayName:'Tướng Quân',list:'good',category:'phu_tinh'}
+ ]}]};
+ const fetcher=vi.fn(async()=>new Response(JSON.stringify({schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection:{starId:'tuong_quan',palaceId:'menh'},interpretations:[],undetermined:false}),{status:200}));
+ vi.stubGlobal('fetch',fetcher);
+ render(<TuViChart tuviInfo={info} normalizedChart={model} userInfo={{year:1985,month:3,day:10,hour:16,gender:-1}}
+  calendar={{certainty}} releasedChartResource={{status:'available',availability:'released',palaces:[]}}/>);
+ const user=userEvent.setup();await user.click(screen.getByRole('button',{name:'Tướng Quân',exact:true}));
+ if(certainty==='BOUNDARY_UNCERTAIN'){
+  expect(await screen.findByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+  expect(fetcher).not.toHaveBeenCalled();
+ }else{
+  expect(await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).toBeVisible();
+  expect(fetcher).toHaveBeenCalledTimes(1);
+ }
+ expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
+});
