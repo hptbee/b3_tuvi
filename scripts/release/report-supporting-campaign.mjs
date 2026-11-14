@@ -30,7 +30,7 @@ const PLACEMENT = 'docs/engineering/supporting-campaign/placement/coverage.gener
 const HEADINGS = 'docs/engineering/supporting-campaign/palace-source-index/census.generated.json';
 const ARTIFACT = 'backend/src/knowledge/stars/supporting-star-release.v1.json';
 // Timestamp of the verified integration baseline; explicit and deterministic, not a floating approval clock.
-export const EVALUATION_AS_OF = '2026-11-14T07:36:00.000Z';
+export const EVALUATION_AS_OF = '2026-11-14T16:55:00.000Z';
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const unique = (rows, key, label) => {
   assert.equal(new Set(rows.map(row => row[key])).size, rows.length, `Duplicate ${label}`);

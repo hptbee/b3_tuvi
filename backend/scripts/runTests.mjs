@@ -308,6 +308,7 @@ export const unitTests = [
     'test/aiReviewerFable52.test.mjs',
     'test/recordRevisions.test.mjs',
     'test/supportingRecordRevisions.test.mjs',
+    'test/supportingRevisionClaimsPatch.test.mjs',
     'test/supportingReleaseAudit.test.mjs',
     'test/contextualRelease.test.mjs',
     'test/starReleaseRuntime.test.mjs',

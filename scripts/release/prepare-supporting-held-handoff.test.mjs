@@ -13,6 +13,22 @@ const audit={...generated,records:generated.records.map(r=>({...r,release:r.publ
 // The handoff file is the committed metadata snapshot taken while these records were held. Records may since have
 // advanced only through committed, rejection-motivated revisions and report-backed decisions; publication follows the
 // evaluator. No literal release counts or post-review digests.
+// A revision is motivated by a committed rejection of its base digest: the ledger-recorded rejection it cites, or (only
+// for a post-release correction of an approved digest, e.g. REVISIONS-11) the ledger-recorded approval it cites plus a
+// committed, sha256-pinned rejection of that exact base digest listed as unrecorded (reports are never rewritten, so a
+// post-release rejection of an approved digest is committed beside the ledger and never counts as a ledger decision).
+const readText=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+const UNRECORDED_REVIEWS=JSON.parse(readText('docs/engineering/release-preparation/supporting-release-audit/unrecorded-reviews/INDEX.json')).reports;
+function assertRejectionMotivated(rev,entry,id){
+ const m=rev.motivatedBy,text=inputs.reports[m.reportPath];assert.equal(typeof text,'string',m.reportPath);const rep=JSON.parse(text);
+ assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[id,rev.base.contentDigest,m.decision],id);
+ assert.ok(entry.aiVerification.some(x=>x.reportPath===m.reportPath&&x.reviewedDigest===rev.base.contentDigest&&x.decision===m.decision),id);
+ if(m.decision==='rejected')return;
+ assert.equal(m.decision,'approved',id);
+ const post=UNRECORDED_REVIEWS.filter(u=>u.record===rev.base.recordId&&u.starId===id&&u.reviewedDigest===rev.base.contentDigest&&u.decision==='rejected'&&u.recordedInLedger===false);
+ assert.ok(post.length>0,id+': an approval-motivated revision needs a committed post-release rejection of its base digest');
+ for(const u of post){const t=readText(u.file);assert.equal(sha256Hex(t),u.lfSha256,u.file);const r=JSON.parse(t);assert.deepEqual([r.libraryId,r.starId,r.reviewedDigest,r.decision],['supporting-stars-v1',id,rev.base.contentDigest,'rejected'],u.file);}
+}
 const revisions=Object.entries(inputs.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,x])=>JSON.parse(x).revisions);
 const identityOf=r=>({recordId:r.recordId,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion});
 test('held handoff binds exact current canonical ledger identities without publishing review input',()=>{
@@ -34,11 +50,7 @@ test('held handoff binds exact current canonical ledger identities without publi
    const chain=own.slice(k);
    for(let i=1;i<chain.length;i++)assert.equal(chain[i].base.editorialVersion,chain[i-1].editorialVersion,row.starId);
    assert.equal(entry.editorialVersion,chain.at(-1).editorialVersion,row.starId);assert.equal(entry.recordId,row.recordId);
-   for(const rev of chain){
-    const text=inputs.reports[rev.motivatedBy.reportPath];assert.equal(typeof text,'string',rev.motivatedBy.reportPath);
-    const rep=JSON.parse(text);assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[row.starId,rev.base.contentDigest,'rejected']);
-    assert.ok(entry.aiVerification.some(d=>d.reportPath===rev.motivatedBy.reportPath&&d.reviewedDigest===rev.base.contentDigest&&d.decision==='rejected'),row.starId);
-   }
+   for(const rev of chain)assertRejectionMotivated(rev,entry,row.starId);
   }
   // Decisions at handoff are preserved; every decision is a committed report with the pinned sha256.
   assert.deepEqual(entry.aiVerification.slice(0,row.currentDecisions.length),row.currentDecisions,row.starId);

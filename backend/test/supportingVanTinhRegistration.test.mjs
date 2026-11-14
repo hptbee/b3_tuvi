@@ -1,3 +1,4 @@
+import {withoutClaimsDisclosure} from '../src/knowledge/stars/recordRevisions.js';
 import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,7 +24,7 @@ function assertOnlySecondaryLast(x){assert.deepEqual(x.records.filter(r=>!isPrim
 const rawPacket=JSON.parse(composeSupportingPacket(inputs.rawPacket,read));
 const revisionChain=id=>Object.values(inputs.revisions).flatMap(t=>JSON.parse(t).revisions).filter(r=>r.starId===id);
 const identityOf=r=>({recordId:r.recordId,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion});
-const wordingFree=r=>{const c=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete c[k];for(const f of Object.values(SECTION_FIELDS))delete c.editorial[f];c.themes=c.themes.map(({labelVi,...t})=>t);return c;};
+const wordingFree=r=>{const c=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete c[k];for(const f of Object.values(SECTION_FIELDS))delete c.editorial[f];c.themes=c.themes.map(({labelVi,...t})=>t);return withoutClaimsDisclosure(c,Object.values(inputs.revisions));}; // OD-REV-CLAIMS-01 add-only disclosure excluded on both sides
 // Revisions target a star's primary record only; a declared secondary record is never revised.
 function assertOnlyRevised(effective,raw){
  assert.equal(effective.recordId,raw.recordId);const chain=isPrimary(raw)?revisionChain(raw.starId):[];

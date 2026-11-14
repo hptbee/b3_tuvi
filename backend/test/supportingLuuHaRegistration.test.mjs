@@ -46,6 +46,21 @@ function assertRowFollowsEvaluator(row){
  if(ev){assert.equal(row.publication,'released');assert.equal(row.contentDigest,r.contentDigest);assert.deepEqual(row.publicContent,r.publicContent);assert.ok(e.aiVerification.some(x=>x.decision==='approved'&&x.reviewedDigest===r.contentDigest),row.starId);}
  else assert.deepEqual(row,{starId:row.starId,publication:'withheld'});
 }
+// A revision is motivated by a committed rejection of its base digest: the ledger-recorded rejection it cites, or (only
+// for a post-release correction of an approved digest, e.g. REVISIONS-11) the ledger-recorded approval it cites plus a
+// committed, sha256-pinned rejection of that exact base digest listed as unrecorded (reports are never rewritten, so a
+// post-release rejection of an approved digest is committed beside the ledger and never counts as a ledger decision).
+const UNRECORDED_REVIEWS=JSON.parse(read('docs/engineering/release-preparation/supporting-release-audit/unrecorded-reviews/INDEX.json')).reports;
+function assertRejectionMotivated(rev,entry,id){
+ const m=rev.motivatedBy,text=inputs.reports[m.reportPath];assert.equal(typeof text,'string',m.reportPath);const rep=JSON.parse(text);
+ assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[id,rev.base.contentDigest,m.decision],id);
+ assert.ok(entry.aiVerification.some(x=>x.reportPath===m.reportPath&&x.reviewedDigest===rev.base.contentDigest&&x.decision===m.decision),id);
+ if(m.decision==='rejected')return;
+ assert.equal(m.decision,'approved',id);
+ const post=UNRECORDED_REVIEWS.filter(u=>u.record===rev.base.recordId&&u.starId===id&&u.reviewedDigest===rev.base.contentDigest&&u.decision==='rejected'&&u.recordedInLedger===false);
+ assert.ok(post.length>0,id+': an approval-motivated revision needs a committed post-release rejection of its base digest');
+ for(const u of post){const t=read(u.file);assert.equal(sha256Hex(t),u.lfSha256,u.file);const r=JSON.parse(t);assert.deepEqual([r.libraryId,r.starId,r.reviewedDigest,r.decision],['supporting-stars-v1',id,rev.base.contentDigest,'rejected'],u.file);}
+}
 // A ledger identity changes only through a contiguous committed revision chain motivated by committed rejections.
 function assertIdentityAdvancedByRevisions(priorEntry,entry){
  if(JSON.stringify(identityOf(priorEntry))===JSON.stringify(identityOf(entry)))return;
@@ -53,7 +68,7 @@ function assertIdentityAdvancedByRevisions(priorEntry,entry){
  assert.ok(k>=0,entry.starId);const chain=own.slice(k);
  for(let i=1;i<chain.length;i++)assert.equal(chain[i].base.editorialVersion,chain[i-1].editorialVersion,entry.starId);
  assert.equal(entry.editorialVersion,chain.at(-1).editorialVersion,entry.starId);
- for(const rev of chain)assert.ok(entry.aiVerification.some(x=>x.reportPath===rev.motivatedBy.reportPath&&x.reviewedDigest===rev.base.contentDigest&&x.decision==='rejected'),entry.starId);
+ for(const rev of chain)assertRejectionMotivated(rev,entry,entry.starId);
 }
 const before=()=>{const p=withoutSecondary(packet);p.records=p.records.filter(r=>r.starId!=='luu_ha');for(const id of Object.keys(d.sources))delete p.sourceFiles[id];return p;};
 test('append only Luu Ha, preserving every previous artifact row and ledger decision/status byte-equivalently',()=>{
@@ -81,17 +96,28 @@ test('append only Luu Ha, preserving every previous artifact row and ledger deci
  // Luu Ha was appended with no decision (pre-review); its current decisions are committed reports only.
  const preLast=JSON.parse(preReviewInputs.aiLedger).entries.find(e=>e.recordId==='supporting-stars-v1.luu_ha');assert.equal(preLast.starId,'luu_ha');assert.deepEqual(preLast.aiVerification,[]);assert.deepEqual(preLast.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(preLast.rights,{status:'UNRESOLVED'});
  const last=ledger.entries.find(e=>e.recordId==='supporting-stars-v1.luu_ha');assert.equal(last.starId,'luu_ha');assert.deepEqual(identityOf(last),identityOf(record));assertDecisionsBackedByReports(last);assert.deepEqual(last.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(last.rights,{status:'UNRESOLVED'});
- assert.deepEqual({...last,aiVerification:[]},preLast);
- assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(withoutSecondary(packet),null,2)+'\n');
+ // Its identity advances from the registered one only through committed revisions (luu_ha.r1, OD-REV-CLAIMS-01); nothing else changes.
+ assertIdentityAdvancedByRevisions(preLast,last);
+ const withoutIdentity=({aiVerification,contentDigest,sourceRevision,editorialVersion,...rest})=>rest;assert.deepEqual(withoutIdentity(last),withoutIdentity(preLast));
+ // The cohort appends the registered (pre-revision) Lưu Hà record; the effective one differs only by its committed revisions.
+ const registeredPacket=withoutSecondary(packet),registeredLuuHa=JSON.parse(canonicalText).records.find(r=>r.recordId==='supporting-stars-v1.luu_ha');
+ registeredPacket.records=registeredPacket.records.map(r=>r.recordId===registeredLuuHa.recordId?registeredLuuHa:r);
+ assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(registeredPacket,null,2)+'\n');
 });
 test('complete source and precise adverse/favourable conditions survive without Han aliases or executable promotion',()=>{
  assert.equal(record.nameHan,null);assert.deepEqual(record.aliases,[]);assert.deepEqual(record.attributes.element.values,['Thủy']);
  assert.deepEqual(record.themes.map(t=>[t.key,t.polarity,t.conditional]),[['harmful_character','unfavourable',false],['violence_calamity','unfavourable',false],['kiep_sat_same_palace','unfavourable',true],['menh_sex_condition','unfavourable',true],['pha_toai_menh_exception','favourable',true]]);
- assert.deepEqual(record.conditions.map(c=>[c.key,c.palaceId??null,c.cohostStarId??null]),[['kiep_sat_same_palace',null,'kiep_sat'],['menh_sex_condition','menh',null],['pha_toai_menh_exception','menh','pha_toai']]);
+ // Registered record: the co-host as registered. Effective record: OD-REV-CLAIMS-01 (luu_ha.r1) marks the abbreviated "Phá"
+ // co-host unresolved with both readings, still non-executable.
+ const registered=JSON.parse(canonicalText).records.find(r=>r.recordId==='supporting-stars-v1.luu_ha');
+ assert.deepEqual(registered.conditions.map(c=>[c.key,c.palaceId??null,c.cohostStarId??null]),[['kiep_sat_same_palace',null,'kiep_sat'],['menh_sex_condition','menh',null],['pha_toai_menh_exception','menh','pha_toai']]);
+ assert.deepEqual(record.conditions.map(c=>[c.key,c.palaceId??null,c.cohostStarId??null]),[['kiep_sat_same_palace',null,'kiep_sat'],['menh_sex_condition','menh',null],['pha_toai_menh_exception','menh',null]]);
+ assert.deepEqual(record.conditions[2].cohostAlternatives,[['pha_toai'],['pha_toai','pha_quan']]);assert.equal(record.conditions[2].cohostBinding,'UNRESOLVED_SOURCE_ABBREVIATION');
+ assert.equal(record.publicContent.facts.themes.find(t=>t.key==='pha_toai_menh_exception').disputed,true);
  assert.ok(record.conditions.every(c=>c.operandBinding==='SOURCE_PROSE_ONLY_NOT_EXECUTABLE'));
  assert.equal(record.placement.profile,'t1-tan-bien-8-31');assert.equal(record.placement.anchor,'BIRTH_YEAR_STEM');
  assert.deepEqual(supportingReleaseContentProblems(buildSupportingPublicContent(record)),[]);
- assert.match(record.editorial.favourableVi,/Lưu Hà tọa Mệnh và Phá Toái đồng cung/);assert.match(record.editorial.unfavourableVi[1],/nam chết ở đường xá, nữ chết khi lâm bồn/);
+ assert.match(registered.editorial.favourableVi,/Lưu Hà tọa Mệnh và Phá Toái đồng cung/);assert.match(record.editorial.favourableVi,/gặp “Phá” đồng cung/);assert.match(record.editorial.unfavourableVi[1],/nam chết ở đường xá, nữ chết khi lâm bồn/);
  const bundle=buildBundle('supporting','luu_ha',{root});assert.equal(bundle.contentDigest,record.contentDigest);assert.equal(bundle.currentEvaluation.checks.integrity,true);assert.equal(bundle.currentEvaluation.checks.regression,true);const ev=current.evaluation.records.find(r=>r.starId==='luu_ha'),pre=lib.evaluator.evaluate({...preReviewInputs,now:Date.now()}).records.find(r=>r.starId==='luu_ha');
  // Pre-review the record was intact but undecided; the current bundle carries the evaluator's verdict over committed decisions.
  assert.deepEqual(pre.reasons,['AI_NO_DECISION']);assert.deepEqual(pre.checks,{integrity:true,regression:true,aiVerification:false});

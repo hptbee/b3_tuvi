@@ -10,7 +10,7 @@ import {SUPPORTING_DAI_HAO_PATH,SUPPORTING_DAI_HAO_SOURCES,SUPPORTING_TANBIEN_PA
 import {appendPreparedDaiHao} from '../src/knowledge/stars/supportingDaiHaoAddition.js';
 import {buildSupportingPublicContent,contentDigestOf} from '../src/knowledge/stars/supportingStarContent.js';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
-import {SUPPORTING_PATCH_KEYS, revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
+import {SUPPORTING_PATCH_KEYS, revisionFileNumber,withoutClaimsDisclosure} from '../src/knowledge/stars/recordRevisions.js';
 import {aiReportPath,supportingServedTexts,createAiReleaseEvaluator} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {createReleaseEvaluator} from '../src/knowledge/stars/starReleaseGates.js';
 import {SUPPORTING_STAR_PROFILE,supportingPublicContentProblems} from '../src/knowledge/stars/supportingStarContent.js';
@@ -32,7 +32,7 @@ const lib=LIBRARIES.supportingStarsV1;
 // The canonical packet before any per-record editorial revision (registrations composed, nothing patched).
 const canonicalText=composeSupportingPacket(inputs.rawPacket,read), canonical=JSON.parse(canonicalText);
 const revisionChain=id=>Object.entries(inputs.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,t])=>JSON.parse(t).revisions).filter(r=>r.starId===id);
-const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return x;};
+const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return withoutClaimsDisclosure(x,Object.values(inputs.revisions));};
 // Effective records differ from the canonical ones only through a committed revision chain of reviewed wording.
 function assertOnlyCommittedRevisions(){
  const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;

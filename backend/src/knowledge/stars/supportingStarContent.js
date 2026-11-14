@@ -116,8 +116,10 @@ export function buildSupportingPublicContent(record) {
             },
             aliases: (record.aliases ?? []).map((alias) => alias.name),
             attributes: facts,
+            // As for classification, a theme's own `disputed: true` (OD-REV-CLAIMS-01 add-only revision) can only add a dispute.
             themes: record.themes.map((theme) => ({
-                key: theme.key, labelVi: theme.labelVi, polarity: theme.polarity, conditional: theme.conditional, disputed: disputed.has(`theme:${theme.key}`)
+                key: theme.key, labelVi: theme.labelVi, polarity: theme.polarity, conditional: theme.conditional,
+                disputed: disputed.has(`theme:${theme.key}`) || theme.disputed === true
             }))
         }
     };
