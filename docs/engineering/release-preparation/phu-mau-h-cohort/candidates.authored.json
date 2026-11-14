@@ -1,0 +1,467 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "phu-mau-h-cohort",
+ "about": "Private draft editorial preparation for the batch-H phu_mau unit (research packet docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json); the unit names MDC-P2SETS/1 keys, is READY_PENDING_DECISION and cites the AUTHORITY_V2 P2-SETS record; no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json",
+  "sha256": "93657b38c5aac769d6b69f9d3898f8377be7dc6f504c4392047b5e1db702dceb"
+ },
+ "sources": [
+  {
+   "id": "J2-818",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 818,
+   "endLine": 818,
+   "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-825",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 825,
+   "endLine": 825,
+   "sha256": "3ec2b691c5b7748bca9da5b294e6a9c454f400f525253ed6387dd836a76627e5",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天同獨守廟旺無刑，加四殺重拜父母，巨門同欠和太陰同父母雙全，天梁同無刑或退祖業，加羊陀火鈴空劫父母不全。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-828",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 828,
+   "endLine": 828,
+   "sha256": "8c72e51a98a423895beefcb31e7473655a8d6910e10f9984441f71ccbc99d606",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "太陰入廟無克，加羊陀火鈴克母，不然過房棄祖，太陽同無四殺父母雙全，天機同無刑天同同極美。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-836",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 836,
+   "endLine": 836,
+   "sha256": "c4e8eaf73ad4f45da3e97713ddb258426e64e2f49ccea998352049a58cafb753",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌加吉星入廟無刑，加羊陀火鈴有刑，或退祖二姓延生。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-837",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 837,
+   "endLine": 837,
+   "sha256": "b9ecfcadd2eb48dc8a41c1518896bd5ce84aba60a1f2d361a3064c617c31357f",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-838",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 838,
+   "endLine": 838,
+   "sha256": "1a7dc4f63c216b4e55165df3e5f11374614598abc4ca27dccf8cbdf3b7cc28d4",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-839",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 839,
+   "endLine": 839,
+   "sha256": "c886aacf248088b6df4eea654fac58714d69afed0795830038b028dc7839453d",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-840",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 840,
+   "endLine": 840,
+   "sha256": "ac896b012d5ed58bca01342e4320631c4c0e40e71cb4aa21df62e59c015d00ff",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-841",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 841,
+   "endLine": 841,
+   "sha256": "d23875dd2577edcd195c40b50be4f47087a3856b4a146f8fea76f3edde3fb396",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊刑克早會日月重重退祖，加吉星眾免刑。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-842",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 842,
+   "endLine": 842,
+   "sha256": "0e37a6447f6555e9661c64f282446934f65b1c89d2be343948217ef1183651bf",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-843",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 843,
+   "endLine": 843,
+   "sha256": "65dd16a6e8adcb32ced19566a24818580e919d28dc897a646dcd5d706b0c2b13",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星獨守孤克，二姓延生，加吉星平和。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-844",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 844,
+   "endLine": 844,
+   "sha256": "7d419175bb91a753baa9d9b99d7f7b4a06cec65d2f54774a93ee927b672be527",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星刑克孤單，二姓安居，重拜父母，入贅過房。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-845",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 845,
+   "endLine": 845,
+   "sha256": "154b5c630723a591e242b446f48287ff65f49f53e2ef9c32361bd1f0c851d17d",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "魁鉞主父母榮貴同吉星雙全。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json",
+   "sha256": "93657b38c5aac769d6b69f9d3898f8377be7dc6f504c4392047b5e1db702dceb",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "DECISION-RECORD:P2-SETS",
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+   "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "AI_DELEGATED_DOMAIN_DECISION record (pinned; inactive until on origin/main)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thai_am:phu_mau:6",
+   "editorialVersion": "phu-mau-h-cohort-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2SETS/1#P2-SISHA"
+    ],
+    "adoptionRecordSha256s": [
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thái Âm ở cung Phụ Mẫu: đồng cung Thiên Đồng thì “cực mỹ”, tức rất tốt đẹp."
+    ],
+    "conditionVi": "Thái Âm và Thiên Đồng phải cùng ở cung Phụ Mẫu (hai sao này chỉ đồng cung ở Tý hoặc Ngọ). Lời luận nói về cha mẹ theo cách luận của sách cổ; sách chỉ nói “cực mỹ” (rất tốt đẹp) mà không nói rõ tốt đẹp về điều gì, và lời luận không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Phụ Mẫu, trừ khi có nói khác. Các vế về sát tinh: trong mục Thái Âm, ngay sau câu mở đầu và trước các vế về sao đồng cung, sách ghi “gia Dương Đà Hỏa Linh khắc mẫu, bất nhiên quá phòng khí tổ”: gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì khắc mẹ, nếu không thì phải làm con nuôi nhà khác, rời bỏ tổ tông. Mục Thiên Đồng, sao đồng cung, ngay sau câu mở đầu ghi “gia tứ sát trùng bái phụ mẫu”, và ở cuối mục, sau vế Thiên Lương, ghi “gia Dương Đà Hỏa Linh Không Kiếp phụ mẫu bất toàn”: gặp tứ sát (theo cách đọc mà dự án dùng, dựa vào chỗ sách nêu “tứ sát” tách riêng khỏi “Không Kiếp”: Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) thì phải bái thêm cha mẹ khác (nhận cha mẹ nuôi); gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì cha mẹ không được vẹn toàn. Theo cách hiểu khác, Địa Không, Địa Kiếp có thể được tính thêm vào “tứ sát” như một nhóm rộng hơn chưa xác định; với lời luận này kết quả không đổi, vì vế cuối mục Thiên Đồng đã gồm hai sao ấy. Khi một trong sáu sao này ở ngay cung Phụ Mẫu, lời bất lợi tương ứng với sao ấy chi phối và lời luận trên không áp dụng. Sách không nói rõ các vế ấy áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây chúng được hiểu là áp dụng cho cả mục. Theo cách hiểu khác, vế của mục Thái Âm và vế thứ nhất của mục Thiên Đồng chỉ gắn với câu mở đầu của mục mình, còn vế cuối mục Thiên Đồng chỉ gắn với vế Thiên Lương, nên các vế ấy không gắn với lời luận này; khi đó Kình Dương, Đà La, Hỏa Tinh, Linh Tinh chỉ làm lời luận không được đưa ra qua mục riêng của chúng (nói dưới đây), còn Địa Không, Địa Kiếp không làm lời luận thay đổi. Sao chỉ ở cung đối diện (đối cung): sách không nói rõ các sao gặp phải có gồm sao ở đối cung hay không. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Phụ Mẫu, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi của các vế về sát tinh nói trên (tùy sao: khắc mẹ, nếu không thì làm con nuôi nhà khác, rời bỏ tổ tông, và phải bái thêm cha mẹ khác khi là Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh; cha mẹ không được vẹn toàn khi là bất kỳ sao nào trong sáu sao) sẽ áp dụng. Theo cách hiểu chỉ xét ngay cung Phụ Mẫu, sao ở đối cung không được tính và lời luận vẫn được đưa ra. Sao chỉ ở hai cung tam hợp: khi các sao này chỉ ở hai cung tam hợp với cung Phụ Mẫu, ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, lời bất lợi tương ứng của các vế về sát tinh nói trên (tùy sao, như ở đoạn đối cung) sẽ áp dụng; các lời luận ấy được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt: khi một trong các sao này ở cung Phụ Mẫu, mục của sao ấy trong cùng phần có lời luận riêng về cha mẹ (có câu tùy độ sáng, có câu chỉ khi sao ấy đứng một mình, có câu nói “gia cát tinh” hay “tương sinh”), nên lời luận không được đưa ra. Kình Dương, Đà La, Hỏa Tinh và Linh Tinh cũng có mục riêng trong cùng phần Phụ Mẫu với lời luận riêng về cha mẹ, phần lớn bất lợi (có vế nhẹ hơn khi gặp cát tinh); theo cách đọc các vế về sát tinh ở trên, chúng đã làm lời luận này không áp dụng. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; việc không đưa ra lời luận trong trường hợp này là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc chữ “tứ sát”; (2) cách đọc các vế về sát tinh (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (3) việc chỉ xét các sao ở ngay cung Phụ Mẫu và ở đối cung, không xét hai cung tam hợp; (4) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; (5) việc coi câu mở đầu của mục là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về cha mẹ thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Đồng đồng cực mỹ” là vế cuối của mục Thái Âm trong cung Phụ Mẫu; trong dòng chép, câu này đứng liền sau vế Thiên Cơ mà không có dấu ngắt, và ở đây được đọc là một vế riêng. “Cực mỹ” là rất tốt đẹp. Câu mở đầu mục Thái Âm nói Thái Âm nhập miếu thì không khắc; đó là lời luận cát lợi gắn với độ sáng, chưa được xét, nhưng được nêu rõ ở đây. Theo quy ước của dự án, câu mở đầu ấy là lời luận riêng, không chi phối câu riêng của cặp sao; sách không nói rõ điều này. Theo cách hiểu khác, câu ấy cũng áp dụng cho cặp sao này; câu ấy cùng chiều cát lợi với lời luận này, và các câu được nêu cùng nhau, không gộp hay cộng trừ. Câu mở đầu mục Thiên Đồng chỉ nói khi Thiên Đồng đứng một mình ở đất miếu vượng, nên không ứng khi Thiên Đồng đồng cung Thái Âm. Mục Thái Âm còn có vế về Thái Âm đồng cung Thái Dương (với điều kiện không gặp tứ sát) và vế về Thái Âm đồng cung Thiên Cơ; các vế ấy không ứng khi Thái Âm đồng cung Thiên Đồng. Câu mở đầu phần Phụ Mẫu nói Thái Âm ở cung hãm thì chủ khắc mẹ trước; lời cảnh báo chung ấy được nêu kèm ở phần liên hệ dưới đây, có thể ứng với lá số có cặp sao này, và không được gộp hay cộng trừ với lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thái Âm. Mục Thiên Đồng trong cung Phụ Mẫu cũng có câu riêng về cặp sao này, cùng chiều cát lợi; mỗi câu là lời luận riêng của mục ấy và không được gộp hay cộng trừ với nhau. Sách không nói rõ câu mở đầu mục Thái Âm có còn áp dụng khi Thái Âm đồng cung chính tinh khác hay không; theo cách hiểu khác với quy ước của dự án, câu mở đầu ấy, cát lợi, cũng áp dụng cho cặp sao này. Câu mở đầu phần Phụ Mẫu còn ghi “tiên hữu bản cung mỗ tinh chủ hình khắc, hựu gia ác sát đích dĩ hình khắc đoán chi”: sao ở bản cung đã chủ hình khắc mà gặp thêm “ác sát” thì đoán là hình khắc; “ác sát” là những sao nào chưa được xác định, nên câu này chỉ được nêu kèm, không phải điều kiện. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Phụ Mẫu.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phụ Mẫu), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thai_am",
+    "functionPalaceId": "phu_mau",
+    "cohostStarIds": [
+     "thien_dong"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "927750aac87e43766990a90f6d8df3b4a1a0fd3249476069cb7d6300b8614a06",
+     "sourceIds": [
+      "J2-818",
+      "J2-825",
+      "J2-828",
+      "J2-836",
+      "J2-837",
+      "J2-838",
+      "J2-839",
+      "J2-840",
+      "J2-841",
+      "J2-842",
+      "J2-843",
+      "J2-844",
+      "J2-845",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "5d8e2e2fa2610ebf314a4e72dadf292b7175d4ffb05f7693b3c86f6f7f0f6268",
+     "sourceIds": [
+      "J2-818",
+      "J2-825",
+      "J2-828",
+      "J2-836",
+      "J2-837",
+      "J2-838",
+      "J2-839",
+      "J2-840",
+      "J2-841",
+      "J2-842",
+      "J2-843",
+      "J2-844",
+      "J2-845",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "3a465ae7e0198e7328ad6cb4241700a8608076d258122753c338721c4a6a48f0",
+     "sourceIds": [
+      "J2-818",
+      "J2-825",
+      "J2-828",
+      "J2-836",
+      "J2-837",
+      "J2-838",
+      "J2-839",
+      "J2-840",
+      "J2-841",
+      "J2-842",
+      "J2-843",
+      "J2-844",
+      "J2-845",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "3e16ed4c58010d04347d329fb361434db831d5895d73bab5ca9c20dfcfbf1720",
+     "sourceIds": [
+      "J2-818",
+      "J2-825",
+      "J2-828",
+      "J2-836",
+      "J2-837",
+      "J2-838",
+      "J2-839",
+      "J2-840",
+      "J2-841",
+      "J2-842",
+      "J2-843",
+      "J2-844",
+      "J2-845",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "0a10c9befd47e67c0aaec634c1f9c7e8bf713555f1e5ca5354dda94bd4f37cbf",
+     "sourceIds": [
+      "J2-818",
+      "J2-825",
+      "J2-828",
+      "J2-836",
+      "J2-837",
+      "J2-838",
+      "J2-839",
+      "J2-840",
+      "J2-841",
+      "J2-842",
+      "J2-843",
+      "J2-844",
+      "J2-845",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "53bbf0115ee88e184a78367e6a3da1c1d7bffeb7107744024753e6d15d135057",
+     "sourceIds": [
+      "J2-818",
+      "J2-825",
+      "J2-828",
+      "J2-836",
+      "J2-837",
+      "J2-838",
+      "J2-839",
+      "J2-840",
+      "J2-841",
+      "J2-842",
+      "J2-843",
+      "J2-844",
+      "J2-845",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "3e20d40b32ed96de0d59e731e04d43aa58a08420c04dfed39f5d2548a255ad9e",
+     "sourceIds": [
+      "J2-818",
+      "J2-825",
+      "J2-828",
+      "J2-836",
+      "J2-837",
+      "J2-838",
+      "J2-839",
+      "J2-840",
+      "J2-841",
+      "J2-842",
+      "J2-843",
+      "J2-844",
+      "J2-845",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "bc0f05dba8f9f847b714973439b1f4d5697b4a05de9966bb49ae5bd012501d21",
+     "sourceIds": [
+      "J2-818",
+      "J2-825",
+      "J2-828",
+      "J2-836",
+      "J2-837",
+      "J2-838",
+      "J2-839",
+      "J2-840",
+      "J2-841",
+      "J2-842",
+      "J2-843",
+      "J2-844",
+      "J2-845",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    }
+   ]
+  }
+ ]
+}

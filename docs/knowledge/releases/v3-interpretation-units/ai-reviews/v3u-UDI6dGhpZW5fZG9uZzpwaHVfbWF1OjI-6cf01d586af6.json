@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjI",
+  "reviewedDigest": "6cf01d586af6f9b879fa9b78bc80bce1c44e777a459f5655d8a3122a28175ea4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:56:40Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All 15 cited J2 spans were re-hashed from this unit's refs/derived-juan2.txt; every sha256 and original text matches. The reading renders 天梁同無刑或退祖業 (J2:825) as 'vô hình hoặc thoái tổ nghiệp, tức không có hình khắc với cha mẹ, hoặc phải rời bỏ tổ nghiệp', which matches the packet gloss. The host tails, the co-host Thiên Lương pair limb 天同同加四殺有刑 and tail 加四殺空劫亦克早 (J2:833), and the J2:818 notice are paraphrased faithfully. No long reproduction.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The R-GRADE arm summarises J2:832 天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑 as 'cô khắc, phải rời tổ', which drops 入贅 (marrying into the wife's family), 更名寄人 (taking another name and being placed with others) and the 保養免刑 qualifier. The arm only withholds the reading, and the core adverse sense (cô khắc, rời tổ) is kept, so nothing served is weakened. A fuller rendering would match how the Thái Âm-type tails are given in full elsewhere in the cohort.",
+          "locator": "exclusionVi (Vế độ sáng của mục Thiên Lương)"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Câu cuối mục' is used for both Thiên Đồng tails, but 加四殺重拜父母 is the second clause of J2:825, not the end of the entry. The following sentence ('vì câu ấy đứng ngay sau lời luận này…') is true only of 加羊陀火鈴空劫父母不全. The exclusion is unaffected because the four 四殺 members are a subset of the six named in that tail.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition matches the encoding (thien_dong present and same_palace with thien_luong in phu_mau). The Dần/Thân seat note matches engineObservedBranchIds [3,9]. Every exclusion arm is described: $.items[0], any of the six malefics in the palace, excludes (EX-1; the PAIR_LEVEL alternative is correctly called non-decisive because the tail directly follows this clause). $.items[1], one of the six only in the opposite palace, gives UNRESOLVED, and the HOST_ONLY alternative is stated. $.items[2], a CO-1 supporting star or a malefic's own entry, gives UNRESOLVED, and the REPORT_BOTH alternative is stated. $.items[3], Thiên Lương at Thân (branch 9), gives UNRESOLVED: the text says the reading is withheld at Thân and given at Dần. That matches the encoding and the packet's profile note (陷地/落陷 at Thân in two profiles; 入廟/廟/V at Dần in all three). The profiles themselves are not in this bundle. No age, sex, stem or Tứ Hóa condition is invented.",
+          "locator": "conditionVi; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Tam hợp: MDC-P2SETS S2 (P2-SISHA, the listed blocker) says a 四殺 member that reaches the palace only from the 三方 gives UNRESOLVED. The encoding does not evaluate the tam hợp palaces, so the reading may be served there. This rests on S7's 'disclosed or UNRESOLVED, never dropped' branch. The disclosure is present and gives the adverse alternative in full, so nothing is hidden. Recorded for consistency with the strict S2 wording. Also, the public parenthetical implies the J2:832 adverse needs 加羊陀火鈴, a case the in-palace arm already excludes. The Thân gate therefore effectively rests on 棄祖入贅… possibly applying on 陷地 alone. That scope ambiguity is not stated, but the gate is only more cautious.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The MIXED polarity is kept. Both limbs, 無刑 and 退祖業, are given and the source's 'hoặc' is explicitly preserved. The adverse kin tails ('phải bái thêm cha mẹ khác', 'cha mẹ không được vẹn toàn', 'khắc sớm') and the J2:818 khắc cha/khắc mẹ notice are given at full strength and attributed. The caution does not claim certainty and does not erase adverse readings. The J2:832 abbreviation is noted under source_fidelity.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi calls the co-host Thiên Lương pair clause (無殺無刑, favourable when no 四殺) 'cùng chiều' with this MIXED clause. It agrees on the 無刑 limb only and has no 退祖業 limb. 'cùng chiều ở vế không hình khắc' would be more exact. Otherwise the Vietnamese is accurate and natural, and the classical terms (vô hình, thoái tổ nghiệp, tứ sát, trùng bái, cô khắc, phản bối, ác sát) are kept.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text discloses: tail attachment, including why both readings bind here; the opposite-palace and tam hợp scope, each with its alternatives; the precedence of two same-section entries, with the report-both alternative; the brightness gate as project convention (5), with a more cautious and a table-decided alternative; that 'ác sát' is undefined; that day/night and miếu hãm are not computed for J2:818; and that the solo, grade-keyed host opening is not met. The co-host entry is kept separate and not netted, so SCOPE-1 stays open and the peer pair clause is not quoted.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "R-GRADE's registered alternative REVISION_1 is neither stated nor encoded. Under REVISION_1 the co-host's pair sub-clause governs its entry for the pair, so the 天梁陷地 opening would not gate, and the reading would be given at Thân too. The two alternatives that are stated cover only how brightness is decided. Omitting REVISION_1 hides no adverse content and only makes the unit more cautious. Separately, the closing sentence claims an alternative was given for convention (1), the reading of 'tứ sát', but none is stated. This is immaterial because the end tail names all six stars.",
+          "locator": "exclusionVi (conventions 1 and 5)"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no certain prediction about the reader's parents and no scientific or medical claim. The public text contains no internal codes, Han characters or rights status, and quotes no unreleased peer unit.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution is correct: Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thiên Đồng entry in the Phụ Mẫu section. sourceAuthentication and rights stay UNRESOLVED in the definition and citations, and neither is claimed publicly.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public reading of P2:thien_dong:phu_mau:2 (天梁同無刑或退祖業, J2:825) keeps the MIXED clause with both limbs, 'không hình khắc' or 'rời bỏ tổ nghiệp', and keeps the Thiên Đồng + Thiên Lương co-host condition (Dần/Thân). It matches all four encoded exclusion arms: the six in-palace malefics (EX-1, PAIR_LEVEL correctly non-decisive), the opposite-palace UNRESOLVED arm (HOST_ONLY alternative stated), the CO-1 supporting-star and own-entry arm (REPORT_BOTH stated) and the R-GRADE gate at Thân. Adverse kin tails and the J2:818 notice are given at full strength and attributed. No certain prediction. The project conventions are labelled. Only LOW findings: an abbreviated J2:832 adverse (入贅, 更名寄人 omitted), the 'câu cuối mục' label, the unstated R-GRADE REVISION_1 alternative, 'cùng chiều' for a mixed-vs-favourable pair, the tam hợp S2/S7 reliance, and a missing tứ sát alternative.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json b363fb6601ac9ddd (read: publicContent, definition, editorialDefinition, citations, rubric, servingRules, reportTemplate); derived-juan2.txt b824c61e1bdec55e (cited lines re-hashed and compared); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (Rules section read); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f, P2_DECISION_CONTRACT_SETS.md d417c5a13670de28, P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (searched for SISHA/KIAN statements); conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, R-GRADE, SCOPE-1 alternatives read); phu-mau-units-f.json 8700d9e68b1e8a7d (this unit's notes and R-GRADE arm read); relations.json e269428566242f34 (searched, no entry for this cell); p2-conventions.json 57157f09ce3b0bac (header opened); contract.authored.json ec54d07a5c660ee1 and RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a (verified, not read). The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

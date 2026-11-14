@@ -1,0 +1,557 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "phu-the-f-cohort",
+ "about": "Private draft editorial preparation for the batch-F phu_the units (research packet docs/knowledge/research/v3-p2-batch-f-units/phu-the-units-f.json); units naming MDC-P2SETS/1 keys are READY_PENDING_DECISION and cite the AUTHORITY_V2 P2-SETS record; no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-batch-f-units/phu-the-units-f.json",
+  "sha256": "6e9845c716c1810539924d2314c63ad175a7991d808fb4339f038925a50ef277"
+ },
+ "sources": [
+  {
+   "id": "J2-583",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 583,
+   "endLine": 583,
+   "sha256": "fd482629c88c8266c1f5f408c202731c19a43259b710ae8ed6817a37fae166da",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "廉貞三度作新郎，即貪狼同愈克七殺同亦刑，且欠和加，羊陀火鈴主生離，府諧老性剛者無克。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-586",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 586,
+   "endLine": 586,
+   "sha256": "bb69e72c6fd0009eb50d1a1bbba250421c43bba11afb6890acfec305488088c8",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "貪狼男女不得美，三次作新郎，入廟宜遲娶，廉貞同主克，加羊陀火鈴主生離，紫微同年長方可對。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-592",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 592,
+   "endLine": 592,
+   "sha256": "8632653ec823f460cee8ff2b25284a8ec4a9d66b4cf05187ee0a566623e86faa",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌妻少內助聰明，天機太陰同主美容，不宜陷地，加羊陀火鈴空劫深忌。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-593",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 593,
+   "endLine": 593,
+   "sha256": "e9971ba18c10863256d413a1e1e0ba966f8a77a8386dba7e66bcebcbf7182100",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲相生會太陰諸吉星諧老，同昌曲妻妾多，加羊陀火鈴空劫忌星有克。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-594",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 594,
+   "endLine": 594,
+   "sha256": "3e7c467d076c983fa1346bc2364b8f7a3a5ef76f6423131d88da5c5349f19440",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存相生無克，妻宜年少並頭遲娶者，加羊陀火鈴空劫見截路空亡孤單。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-595",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 595,
+   "endLine": 595,
+   "sha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-596",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 596,
+   "endLine": 596,
+   "sha256": "2cc1246a1f3b72ec826f137e526ba50b646136c2fcc7cdd2b7dc8d8c22a01315",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "羊陀入廟加吉星，遲娶免刑或久和，陷地早克，加日月巨機火鈴武殺，主生離。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-597",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 597,
+   "endLine": 597,
+   "sha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星鈴星入廟加吉無刑，陷地刑克。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-598",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 598,
+   "endLine": 598,
+   "sha256": "dfa84821878d3b1c1b7918b875d8c324fb260c2ca905ea84074f1f3329b42ca1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天魁天鉞多主夫婦美麗，坐妻宮必主得妻財，加吉星同主貴美夫婦。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-batch-f-units/phu-the-units-f.json",
+   "sha256": "6e9845c716c1810539924d2314c63ad175a7991d808fb4339f038925a50ef277",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:tham_lang:phu_the:1",
+   "editorialVersion": "phu-the-f-cohort-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tham Lang ở cung Phu Thê: “nam nữ bất đắc mỹ, tam thứ tác tân lang”, tức dù là nam hay nữ thì đường vợ chồng cũng không được tốt đẹp, ba lần làm chú rể (lấy vợ ba lần)."
+    ],
+    "conditionVi": "Tham Lang ở cung Phu Thê và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Dần, Thìn, Ngọ, Thân hoặc Tuất). Khi Tham Lang đồng cung Liêm Trinh hoặc Tử Vi, mục Tham Lang có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Tham Lang đồng cung Vũ Khúc, mục Tham Lang không có câu riêng; sách không nói rõ câu mở đầu có còn áp dụng hay không, nên lời luận không được đưa ra. Việc chỉ đưa ra lời luận khi Tham Lang đứng một mình là quy ước của dự án; theo cách hiểu khác, câu mở đầu áp dụng cho mọi trường hợp Tham Lang ở cung Phu Thê. Lời luận nói về đường vợ chồng, hôn nhân (cung Phu Thê) theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Phu Thê, trừ khi có nói khác. Câu cuối mục: trong mục Tham Lang, sau vế Liêm Trinh, sách ghi “gia Dương Đà Hỏa Linh chủ sinh ly”: gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì chủ sinh ly, tức vợ chồng chia lìa khi còn sống. Khi một trong bốn sao này ở ngay cung Phu Thê, lời bất lợi ấy chi phối và lời luận trên không áp dụng. Câu này không nhắc Địa Không, Địa Kiếp, và phần Phu Thê không có mục riêng cho hai sao ấy, nên chúng ở cung Phu Thê không làm lời luận thay đổi. Sách không nói rõ câu cuối mục áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây câu được hiểu là áp dụng cho cả mục. Theo cách hiểu khác, câu ấy chỉ gắn với vế đứng ngay trước và không với lời luận này; khi đó các sao ấy chỉ làm lời luận không được đưa ra qua mục riêng của chúng (nói dưới đây), còn Địa Không, Địa Kiếp vẫn không làm lời luận thay đổi. Vế độ sáng của mục Tham Lang: ngay sau câu trên, sách ghi “nhập miếu nghi trì thú”, tức Tham Lang nhập miếu thì nên cưới muộn; vế này có thể làm thay đổi cách hiểu lời luận trên, mà độ sáng chưa có bảng được chấp nhận cho cung này. Trong các bảng độ sáng mà dự án đang lưu, Tham Lang ở Thìn và Tuất có bảng xếp vào bậc miếu, còn ở Tý, Dần, Ngọ, Thân thì không bảng nào xếp như vậy; vì thế khi Tham Lang ở Thìn hoặc Tuất, lời luận không được đưa ra. Cách chọn cung này là quy ước của dự án; theo cách làm thận trọng hơn thì lời luận không được đưa ra ở mọi cung, còn theo cách xét độ sáng bằng một bảng được chấp nhận thì kết quả do bảng ấy quyết định. Sao chỉ ở cung đối diện (đối cung): sách không nói rõ các sao gặp phải có gồm sao ở đối cung hay không. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Phu Thê, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi “chủ sinh ly” (vợ chồng chia lìa) của câu cuối mục sẽ áp dụng; riêng Địa Không, Địa Kiếp không có trong câu ấy, nên khi chỉ ở đối cung chúng chỉ làm lời luận không được đưa ra. Theo cách hiểu chỉ xét ngay cung Phu Thê, sao ở đối cung không được tính và lời luận vẫn được đưa ra. Sao chỉ ở hai cung tam hợp: khi các sao này chỉ ở hai cung tam hợp với cung Phu Thê, ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, lời bất lợi “chủ sinh ly” (vợ chồng chia lìa) của câu cuối mục sẽ áp dụng; lời luận bất lợi ấy được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Lộc Tồn, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt: khi một trong các sao này ở cung Phu Thê, mục của sao ấy trong cùng phần có lời luận riêng về vợ chồng (có câu tùy độ sáng, có câu nói “tương sinh” hay “kỵ tinh” mà chưa xác định rõ), nên lời luận không được đưa ra. Kình Dương, Đà La, Hỏa Tinh và Linh Tinh cũng có mục riêng trong cùng phần Phu Thê với lời luận tùy độ sáng; theo cách đọc câu cuối mục ở trên, chúng đã làm lời luận này không áp dụng. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; việc không đưa ra lời luận trong trường hợp này là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: (1) việc chỉ đưa ra câu mở đầu khi Tham Lang đứng một mình; (2) cách đọc câu cuối mục (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (3) việc chỉ xét các sao ở ngay cung Phu Thê và ở đối cung, không xét hai cung tam hợp; (4) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; (5) việc chọn cung giữ lại lời luận theo vế tùy độ sáng dựa trên các bảng độ sáng mà dự án đang lưu.",
+    "cautionVi": "Đây là lời luận bất lợi của sách cổ, được nêu đúng mức của sách, không phải lời đoán chắc chắn về người phối ngẫu hay hôn nhân thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu “Tham Lang nam nữ bất đắc mỹ, tam thứ tác tân lang” là câu mở đầu mục Tham Lang trong cung Phu Thê; “bất đắc mỹ” là không được tốt đẹp, “tam thứ tác tân lang” là ba lần làm chú rể. Vế sau dùng hình ảnh của người nam; sách không nêu điều kiện giới tính cho câu này. Con số “ba lần” là cách nói của sách, không phải lời đoán chắc chắn về hôn nhân thực tế. Câu gốc không nêu điều kiện về tuổi hay Tứ Hóa; vế độ sáng đi liền sau được nêu ở phần loại trừ.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Tham Lang đứng một mình ở cung Phu Thê. Khi Tham Lang đồng cung Liêm Trinh hoặc Tử Vi, mục Tham Lang có câu riêng cho từng cặp; các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tham Lang trong phần cung Phu Thê.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tham_lang",
+    "functionPalaceId": "phu_the",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "8c271366dc65264908d69dd0caf56d9f0df943943f6b1b480adad3efb272de18",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "135c89ea2d921d25750a4c10c025ed18c3e3be50e733cbe45975dfe27c01a705",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "cd5f74c7c8cca4c99af6be3e22953d2f71972257895cbaddcedc7b8ed66a749b",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "ae6d114869ec01a195599f133352732aee8f3cc5a9624de37d1fbcf516a97f38",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "7016ec61ce1cc0130364630dd5e5e28816a766b71cae0143072572a9709f9153",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "28b33e0ee40b356cb7fb491f105215deb532c3b9bc122fa7f41a9d1899bb600a",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "42eacfdddcfee46cdcd84fa0859fc5dc9d65bd5cb4cb2b12f2f7d50bee2a8808",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "e5925b4b299b80ab3d4723925abd2c271c084384e1f6a4da0d4c0364633b25b3",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:tham_lang:phu_the:2",
+   "editorialVersion": "phu-the-f-cohort-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tham Lang ở cung Phu Thê: đồng cung Liêm Trinh thì “chủ khắc”, tức chủ về hình khắc giữa vợ chồng."
+    ],
+    "conditionVi": "Tham Lang và Liêm Trinh phải cùng ở cung Phu Thê (hai sao này chỉ đồng cung ở Tỵ hoặc Hợi). Lời luận nói về đường vợ chồng, hôn nhân (cung Phu Thê) theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Phu Thê, trừ khi có nói khác. Câu cuối mục: ngay sau câu trên, sách ghi “gia Dương Đà Hỏa Linh chủ sinh ly”: gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì chủ sinh ly, tức vợ chồng chia lìa khi còn sống. Khi một trong bốn sao này ở ngay cung Phu Thê, lời bất lợi ấy chi phối và lời luận trên không áp dụng. Câu này không nhắc Địa Không, Địa Kiếp, và phần Phu Thê không có mục riêng cho hai sao ấy, nên chúng ở cung Phu Thê không làm lời luận thay đổi. Sách không nói rõ câu cuối mục áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; vì câu ấy đứng ngay sau lời luận này, theo cả hai cách hiểu nó đều gắn với lời luận này. Mục Liêm Trinh, sao đồng cung, cũng ghi gặp bốn sao ấy thì chủ sinh ly; trường hợp này đã nằm trong điều kiện trên. Sao chỉ ở cung đối diện (đối cung): sách không nói rõ các sao gặp phải có gồm sao ở đối cung hay không. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Phu Thê, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi “chủ sinh ly” (vợ chồng chia lìa) của câu cuối mục sẽ áp dụng; riêng Địa Không, Địa Kiếp không có trong câu ấy, nên khi chỉ ở đối cung chúng chỉ làm lời luận không được đưa ra. Theo cách hiểu chỉ xét ngay cung Phu Thê, sao ở đối cung không được tính và lời luận vẫn được đưa ra. Sao chỉ ở hai cung tam hợp: khi các sao này chỉ ở hai cung tam hợp với cung Phu Thê, ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, lời bất lợi “chủ sinh ly” (vợ chồng chia lìa) của câu cuối mục sẽ áp dụng; lời luận bất lợi ấy được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Lộc Tồn, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt: khi một trong các sao này ở cung Phu Thê, mục của sao ấy trong cùng phần có lời luận riêng về vợ chồng (có câu tùy độ sáng, có câu nói “tương sinh” hay “kỵ tinh” mà chưa xác định rõ), nên lời luận không được đưa ra. Kình Dương, Đà La, Hỏa Tinh và Linh Tinh cũng có mục riêng trong cùng phần Phu Thê với lời luận tùy độ sáng; theo cách đọc câu cuối mục ở trên, chúng đã làm lời luận này không áp dụng. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; việc không đưa ra lời luận trong trường hợp này là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc câu cuối mục (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (2) việc chỉ xét các sao ở ngay cung Phu Thê và ở đối cung, không xét hai cung tam hợp; (3) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; (4) việc coi câu mở đầu của mục là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao.",
+    "cautionVi": "Đây là lời luận bất lợi của sách cổ, được nêu đúng mức của sách, không phải lời đoán chắc chắn về người phối ngẫu hay hôn nhân thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu “Liêm Trinh đồng chủ khắc” là một vế của mục Tham Lang trong cung Phu Thê; “chủ khắc” là chủ về hình khắc. Câu mở đầu mục Tham Lang là lời luận riêng dành cho Tham Lang đứng một mình, và vế “nhập miếu nghi trì thú” của mục Tham Lang gắn với độ sáng; Tham Lang đồng cung Liêm Trinh chỉ ở Tỵ hoặc Hợi, và không bảng độ sáng nào mà dự án đang lưu xếp Tham Lang ở hai cung này vào bậc miếu, nên vế ấy không làm lời luận này thay đổi. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Tham Lang. Mục Liêm Trinh trong cung Phu Thê cũng có câu riêng về cặp sao này, cùng chiều bất lợi; mỗi câu là lời luận riêng của mục ấy và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tham Lang trong phần cung Phu Thê.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tham_lang",
+    "functionPalaceId": "phu_the",
+    "cohostStarIds": [
+     "liem_trinh"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "07104a7548256a9106355a766de176b8057302d2f0484c3b0813664628651bdd",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "229c115293ea88e87784f8dc4626a70f5a72f8cfd0924955844236cba442079a",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "c44cc66014334c10ccdeb8f408b25ed77cf80658670a540f72c1ab4254b3ee18",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "ae6d114869ec01a195599f133352732aee8f3cc5a9624de37d1fbcf516a97f38",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "9844ebcce726e794687363026671c0032955ea17b7f9e6298402450b0129f013",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "7544a276c4ce0dde3e934ef5a4c2d22fbeab7493c0b2b5fa684c1b6da198809f",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "42eacfdddcfee46cdcd84fa0859fc5dc9d65bd5cb4cb2b12f2f7d50bee2a8808",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "e5925b4b299b80ab3d4723925abd2c271c084384e1f6a4da0d4c0364633b25b3",
+     "sourceIds": [
+      "J2-583",
+      "J2-586",
+      "J2-592",
+      "J2-593",
+      "J2-594",
+      "J2-595",
+      "J2-596",
+      "J2-597",
+      "J2-598",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}

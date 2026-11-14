@@ -9,6 +9,7 @@ import { reviewedDigest, REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { getStarById } from '../../../engine/starCatalog.js';
 import {calculationDependencies} from './calculationDependencies.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
+import { palaceSuccessorFamily } from './palaceSuccessors.js';
 import { P2_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
@@ -81,7 +82,8 @@ function checkedContext(input) {
     // A Quan Lộc r2 successor carries a batch-1 id under its own pinned digest (quan-loc-r2-registry-pins.v1.json): matched by id AND digest,
     // so the batch-1 bytes still resolve to the batch-1 registration.
     const familyR2=raw&&!family?quanLocR2Family(raw.unitId,reviewedDigest(raw)):null;
-    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?palaceFamily(raw.unitId):null;
+    // A palace-family (wave 5) successor resolves the same way (palace-successor-pins.v1.json, palaceSuccessors.js): id AND digest.
+    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,reviewedDigest(raw))??palaceFamily(raw.unitId)):null;
     const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?supportingContextFamily(raw.unitId):null, registration=family??family3??family4??family5??supportingFamily??{...pins,packetRef};
     if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
         || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');

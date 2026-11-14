@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6Mg",
+  "reviewedDigest": "a30039c6f8d12edc5e73c93b27afe6273cf25491e83c80a2e8b9dea6ccec4694",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:56:19Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi (\"Câu cuối mục\"; convention point (1))",
+          "text": "The tail 加羊陀火鈴主生離 is called \"câu cuối mục\" (the final sentence of the entry). In J2:586 (sha bb69e72c6fd0009e, verified), 紫微同年長方可對 follows it, so this description is inaccurate. For this unit the tail directly follows 廉貞同主克, and the text correctly says it binds this clause under both readings, so the result does not depend on the error. Correct the wording anyway, e.g. \"vế đi liền sau\"."
+        },
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs / relationNoticeVi",
+          "text": "廉貞同主克 is transliterated and rendered correctly (Liêm Trinh đồng chủ khắc; hình khắc giữa vợ chồng). The co-host Liêm Trinh entry J2:583 (即貪狼同愈克; tail 羊陀火鈴主生離) is described accurately as same-direction and as naming the same four malefics, without quoting the peer text."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "definition.condition / conditionVi",
+          "text": "The condition (Tham Lang and Liêm Trinh both in Phu Thê, which happens only at Tỵ/Hợi) matches the encoding: star_present plus same_palace, cohostMode ALL_OF. The exclusions in the text match items[0]-[2] and their encoded alternatives. No sex, age, brightness or Tứ Hóa condition is invented."
+        },
+        {
+          "severity": "LOW",
+          "locator": "definition.exclusion $.items[1] (dia_khong, dia_kiep opposite)",
+          "text": "Địa Không and Địa Kiếp do not affect the reading when they are in the palace, but they withhold it when they are only in the opposite palace. Neither tail (J2:586, J2:583) names them, and P2-SISHA does not count them as members. This fails closed and is disclosed, so it is not blocking."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable 主克 is kept as hình khắc giữa vợ chồng. The adverse tail 主生離 is stated plainly (vợ chồng chia lìa khi còn sống), and the text says it is never dropped under the opposite-palace and tam hợp readings. The caution does not weaken the reading."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and neutral, and classical terms are kept (chủ khắc, hình khắc, sinh ly, đối cung, tam hợp, miếu). The only wording inaccuracy is the \"câu cuối mục\" label recorded under source_fidelity."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceExplanationVi; exclusionVi convention point (4); relationNoticeVi",
+          "text": "Convention point (4) says the entry's opening is a reading for Tham Lang alone and does not govern the pair clause. The text says the alternative of each point \"đã nêu ở trên\", but for point (4) it is not given anywhere in this unit. sourceExplanationVi states the solo reading as fact: \"Câu mở đầu mục Tham Lang là lời luận riêng dành cho Tham Lang đứng một mình\". relationNoticeVi mentions only the Liêm Trinh entry. This is the open SCOPE-1 question, which has no chosen form and is escalated to owner decision D-8a. Under its ADD and DIRECTIONAL readings, the unfavourable opening of the Tham Lang entry also applies when Tham Lang shares the palace with Liêm Trinh, which is a same-direction pair. That unit is not served at Tỵ/Hợi, so a reader of this unit is never told that a further adverse reading may apply. This conflicts with the serving rule that the relation disclosure must preserve open SCOPE-1, and with OD-INTERP-02 (no hidden adverse reading). The sentence claiming the alternative was already stated is also untrue. Fix: in relationNoticeVi or sourceExplanationVi, state the alternative without quoting the unreleased opening, e.g. \"theo cách hiểu khác, câu mở đầu của mục Tham Lang cũng áp dụng khi Tham Lang đồng cung Liêm Trinh\", and present the solo reading as a project convention."
+        },
+        {
+          "severity": "LOW",
+          "locator": "sourceExplanationVi (nhập miếu nghi trì thú)",
+          "text": "The text treats the grade arm 入廟宜遲娶 as unable to affect Tỵ/Hợi because no stored brightness table grades Tham Lang miếu there. That conclusion depends on the project's stored, not accepted, brightness tables, and the sibling solo unit labels the same choice as a project convention. Here it is stated as fact. The traditional grading of Tham Lang as hãm at Tỵ/Hợi makes this low-risk, but it should be labelled consistently."
+        },
+        {
+          "severity": "INFO",
+          "text": "The other conventions are labelled and their alternatives stated. EX-1 is non-decisive here and the text says so. B3-ADJ-v1-016 has the host-only and host-plus-opposite alternatives. Tam hợp is disclosed as not evaluated, with the adverse tail named. CO-1 has the report-both alternative, never netted. No internal codes appear and no unreleased peer clause is quoted."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no scientific claim and no certain prediction about the reader or the spouse. The caution frames the reading as the book's statement."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, the Tham Lang entry of the Phu Thê section, which is correct for J2:586. The public text makes no rights or authentication claim. sourceAuthentication and rights stay UNRESOLVED. Only short quotations are used."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The unit encodes the Liêm Trinh pair clause of the Tham Lang entry in Phu Thê (J2:586, 廉貞同主克). Its condition (both stars in Phu Thê, Tỵ/Hợi), exclusions, unfavourable polarity, caution and attribution are faithful to the source and match the encoded definition and its alternatives. The tail 加羊陀火鈴主生離 is correctly shown to bind this clause under both attachment readings, and the opposite-palace, tam hợp and CO-1 disclosures are complete. One MEDIUM gap blocks approval. Convention point (4), that the entry's opening is for Tham Lang alone, says its alternative was already stated, but it is not stated anywhere in this unit, and the source explanation presents the solo reading as fact. SCOPE-1 is open (owner D-8a), and under its ADD and DIRECTIONAL readings the unfavourable opening also applies to this pair, so the text must disclose that without quoting the unreleased opening. LOW notes: the tail is mislabelled \"câu cuối mục\" (non-decisive here); Địa Không and Địa Kiếp withhold the reading only from the opposite palace, with no source basis (fails closed); and the brightness non-gating at Tỵ/Hợi is not labelled as a convention.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 42aef709c883b199 (publicContent, definition, alternatives, lineage unit, citations, servingRules, reportTemplate read; editorial vs public fields compared), derived-juan2.txt b824c61e1bdec55e (lines 577, 581, 583, 586 read; cited line hashes 583-598 recomputed), conventions.json 87c7cae61c1ce108 (SCOPE-1, EX-1 read), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (SISHA, KIAN searched), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (searched). Other refs in the manifest were hash-checked; they are byte-identical by sha to files read in full for the other unit. The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

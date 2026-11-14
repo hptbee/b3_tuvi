@@ -11,7 +11,9 @@ import {aiReportPath} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {fixtureReview} from './fixtures/aiReleaseFixtures.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const base=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);
+// Same-ID source successors are skipped for this pre-revision read (as in v3Publication, #572): their ledger gate binds approvals to the
+// successor's text-revision chain, which does not exist without the later revision files (the gate is covered by palaceSourceSuccessors).
+const base=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]}).packet);
 const committed=readV3Inputs(V3_LIBRARY,root);
 const VU='v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy',vu=base.records.find(r=>r.starId===VU);
 const C=RECORDED_V3_CORRECTIONS['V3-CORR-01'];

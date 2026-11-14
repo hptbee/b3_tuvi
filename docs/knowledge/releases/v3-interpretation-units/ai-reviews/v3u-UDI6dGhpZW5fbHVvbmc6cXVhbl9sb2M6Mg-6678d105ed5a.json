@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6Mg",
+  "reviewedDigest": "6678d105ed5ab05923fbd55096094f9c480fe9c0a271a4ced5e4fdfc26415838",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T17:48:08Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2:752 天同同權貴不小 accurately (quyền quý bất tiểu = power and nobility, not small). The tail 加羊陀火鈴空劫平 is placed exactly as in the line (end of the Thiên Lương entry, after the Thiên Cơ limb, not directly after this clause). Thiên Đồng entry J2:743 limbs (入廟文武皆宜, 無羊陀火鈴吉, run-together 同權貴, 陷宮胥更論) described consistently. All cited line hashes and originals match refs/ derived-juan2.txt; editorial equals publicContent; sentenceMap digests match.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition is exactly Thiên Lương + Thiên Đồng same palace in Quan Lộc (Dần/Thân); nothing invented. Exclusion text matches the encoded tree and every encoded alternative: chosen EX-1 entry-level tail (six malefics in palace exclude) with the decisive PAIR_LEVEL alternative described correctly (four malefics then withhold only via their own entries, Địa Không/Địa Kiếp in the palace do not change the reading); B3-ADJ-v1-016 opposite-only UNRESOLVED with HOST_ONLY alternative; tam hợp not evaluated, disclosed; CO-1 withholding with REPORT_BOTH; R-GRADE seat convention with fail-closed alternative. The encoded PAIR_LEVEL alternative keeps the opposite-palace arm for all six stars; this is consistent with the public scoping sentence that stars are considered in the palace itself unless stated otherwise and with the separate opposite-palace paragraph.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and strength (不小, not small) kept without amplification; adverse tail bình shown in full; Thiên Đồng 陷宮 limb labelled adverse; the Thiên Đồng absence limb 無羊陀火鈴吉 correctly stated as same direction as the exclusion."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The opening J2:752 天梁廟午 is rendered as đất miếu tại cung Ngọ with the reading marked uncertain, but the recorded alternative (a variant of 廟旺, then met at Dần on all three stored profiles) is not named. Favourable, same direction and not evaluated either way, so no gating or polarity effect.",
+          "locator": "sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The unpunctuated span 文武之材天同同權貴不小 is disclosed and read as two clauses, but the alternative segmentation (文武之材 attaching to the Thiên Đồng clause) is not named. Any alternative only adds a same-direction favourable phrase, so the effect is disclosure completeness only.",
+          "locator": "sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The run-together J2:743 span (possible Thiên Đồng pair clause) is disclosed as uncertain, favourable on every reading and not relied on, without quoting it. SCOPE-1 (owner D-8a open) and the other conventions are labelled as AI-proposed and not owner-approved, each with its alternative."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi states the reading is classical, not a guarantee or certain prediction, and does not cancel other (including adverse) readings. No scientific or personal-certainty claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro copy juan 2, Thiên Lương entry of Quan Lộc is correct. No internal codes, rights status or reviewer provenance in public text; citations keep sourceAuthentication and rights UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of P2:thien_luong:quan_loc:2 (Thiên Lương with Thiên Đồng in Quan Lộc, J2:752 天同同權貴不小, favourable). Public text matches the encoded condition, exclusion and all three encoded alternatives; here EX-1 is decisive and its PAIR_LEVEL alternative is described accurately, with the tail position stated exactly as in the source line (after the Thiên Cơ limb at the end of the entry). Opposite palace, tam hợp, CO-1, R-GRADE and SCOPE-1 disclosed with alternatives; run-together J2:743 span disclosed without quoting. Polarity preserved; no internal codes or rights claims. Two LOW disclosure-completeness findings (廟午 alternative reading and alternative segmentation of the unpunctuated span not named). All dimensions PASS; approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json db3a90d3a32ceffc (read in full), refs: derived-juan2 b824c61e1bdec55e (lines 742-752, cited-line hashes checked), quan-loc-units-g 48a8775a78a00acf (unit 2), conventions 87c7cae61c1ce108 (EX-1, B3-ADJ-v1-016, CO-1, SCOPE-1, R-GRADE, RU.READING_OPEN), RECOMMENDED_DECISIONS 6a4e68c6e1ff804f and P2_DECISION_CONTRACT_SETS d417c5a13670de28 (KIAN/SISHA lines), INTERPRETATION_EDITORIAL_POLICY cf165d06b829a9a2 (rules A-H); other refs (relations e269428566242f34, p2-conventions 57157f09ce3b0bac, p6 ec54d07a5c660ee1, P2-SETS 557dbe290c9ce055, RELEASE_GOVERNANCE_V2 b506a33b50ee5a6a) hash-checked only here; byte-identical copies were read in the other unit directory. The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
 import {DECISIONS2_UNIT_IDS,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
-import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_PALACE_SOURCE_SUCCESSORS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -42,8 +42,15 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  const RIGHTS_HELD='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ';
  // The six OD-PP-1 commissioned post-publication rejections withhold their approved digests with AI_REJECTED.
  const PP1_REJECTED=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19'].map(tokenOf);
+// Batch-E r2 source successor rejected by independent AI review (2026-11-13) and not yet revised: withheld with AI_REJECTED. Vu Khuc / Dien Trach 3
+// and Liem Trinh / Huynh De 3 are released on their approved REVISIONS-21 text successors.
+// Batch-H Thien Co / Tu Tuc 7 was rejected at e1a4c906 and is released on its approved REVISIONS-24 text successor (ff0480aa).
+// Main landing stage 1: the five batch-E r2 successors and the REVISIONS-21..24 text successors land in stage 2, so the five batch-E units,
+// the four rejected batch-F units, the two rejected batch-G units and Thien Co / Tu Tuc 7 sit at their rejected digests here (AI_REJECTED).
+ const STAGE_2=['P2:vu_khuc:no_boc:1','P2:thien_dong:no_boc:3','P2:vu_khuc:dien_trach:3','P2:liem_trinh:huynh_de:3','P2:tham_lang:phu_the:1','P2:tham_lang:phu_the:2','P2:pha_quan:tu_tuc:1','P2:pha_quan:tu_tuc:2','P2:thien_phu:quan_loc:1','P2:tu_vi:tu_tuc:1','P2:thien_co:tu_tuc:7'];
+ const BATCH_E_REJECTED=['P2:thien_dong:no_boc:2',...STAGE_2].map(tokenOf); // the four rejected batch-F units are released on their approved REVISIONS-22 text successors; the two rejected batch-G units are released on their approved REVISIONS-23 text successors
 const DECISIONS2_TOKENS=DECISIONS2_UNIT_IDS.map(tokenOf); // decisions-2 palace units: WITHHELD (rejected, no decision, or regression gate)
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:PP1_REJECTED.includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)||DECISIONS2_TOKENS.includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:[...PP1_REJECTED,...BATCH_E_REJECTED].includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)||DECISIONS2_TOKENS.includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  // The Quan Lộc Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh reviews of its current digests.
  // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
@@ -89,7 +96,9 @@ test('one canonical policy evaluator rejects missing/rejected/stale/malformed/re
  assert.equal(deriveV3Release(real).artifact.candidates[0].publication,'released');
 });
 test('existing report recorder and revision lifecycle work only in a scratch repository; stale report and unregistered motivation denied',t=>{
- const unrevised=readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet,rec0=JSON.parse(unrevised).records[0];
+ // The pre-revision base packet. Same-ID source successors are skipped for this read only: their ledger gate binds approvals to the
+ // successor's text-revision chain, which does not exist without revisions (the gate is covered by palaceSourceSuccessors.test.mjs).
+const unrevised=readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]}).packet,rec0=JSON.parse(unrevised).records[0];
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
@@ -138,7 +147,11 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const ref of JSON.parse(read(ql3Cohort)).sources)put(ref.path,read(ref.path));
  const dt4Cohort='docs/engineering/release-preparation/dien-trach-batch4-cohort/candidates.authored.json';put(dt4Cohort,read(dt4Cohort));
  for(const ref of JSON.parse(read(dt4Cohort)).sources)put(ref.path,read(ref.path));
+ // Same-ID palace source successors (V3_PALACE_SOURCE_SUCCESSORS): the encoding registry, each successor cohort and its cited sources.
+ put('backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json',read('backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json'));
+ for(const pin of V3_PALACE_SOURCE_SUCCESSORS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
  for(const c of ["dien-trach","huynh-de","phu-the","phuc-duc","tai-bach","tat-ach","tu-tuc"]){const p=`docs/engineering/release-preparation/${c}-d2-cohort/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
+ for(const c of ["tu-tuc","no-boc","dien-trach","huynh-de"].map(x=>x+"-e").concat(["phu-mau","phuc-duc","tai-bach","phu-the","tu-tuc"].map(x=>x+"-f"),["quan-loc","tu-tuc"].map(x=>x+"-g"),["phu-mau","tu-tuc"].map(x=>x+"-h"))){const p=`docs/engineering/release-preparation/${c}-cohort/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
 const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json';put(hd1Cohort,read(hd1Cohort));
  for(const ref of JSON.parse(read(hd1Cohort)).sources)put(ref.path,read(ref.path));
  {const f='docs/engineering/release-preparation/huynh-de-batch2-cohort/candidates.authored.json';put(f,read(f));for(const ref of JSON.parse(read(f)).sources)put(ref.path,read(ref.path));}
@@ -172,7 +185,12 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  assert.equal(missingSourceRead,true,'derivation verifies the registered supporting source');
  assert.equal(incomplete.packet,null);assert.equal(incomplete.problem,'V3_SOURCE_OR_DEFINITION_INVALID');
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
- const initial=aiFixtureTexts(V3_LIBRARY,unrevised);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ // A source successor requires the record's ledger to start with exactly its declared baseDecisions: carry those committed decisions
+ // (and their committed reports) into the fixture ledger unchanged.
+ const realLedger=JSON.parse(read(V3_PATHS.aiLedger));
+ const successorHistory=({entry})=>{for(const pin of V3_PALACE_SOURCE_SUCCESSORS){const tok=realLedger.entries.find(e=>e.recordId.endsWith('.'+tokenOf(pin.unitId))).starId,
+  history=realLedger.entries.find(e=>e.starId===tok).aiVerification.slice(0,pin.baseDecisions.length);entry(tok).aiVerification.push(...history);for(const d of history)put(d.reportPath,read(d.reportPath));}};
+ const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]}).packet,{edit:successorHistory});put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
