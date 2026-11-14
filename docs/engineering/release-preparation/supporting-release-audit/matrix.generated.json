@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-release-readiness/1",
-  "acceptedMain": "8bb26890320da7fd7cf233428b1127339a704995",
+  "acceptedMain": "f68ba8d707fe7df45360d5038039a7932ddf2de5",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
   "canonical": 55,
@@ -22,6 +22,15 @@
     {
       "profileId": "claude-fable-escalation",
       "model": "claude-fable-5-1",
+      "tier": "escalation",
+      "authorized": true,
+      "roles": [
+        "ai_editorial_verification"
+      ]
+    },
+    {
+      "profileId": "claude-fable52-escalation",
+      "model": "claude-fable-5-2",
       "tier": "escalation",
       "authorized": true,
       "roles": [
@@ -342,7 +351,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/loc_ton.json",
-        "canonicalJsonSha256": "dc9573a08b10cb4d6d51df95f02c9075ff4d09ce64734dc480289738bde14bcb",
+        "canonicalJsonSha256": "784f44619d875d83af95887c8592a9a876dea67198987899631bf3a88f913cce",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star loc_ton"
       },
       "pr": null
@@ -678,7 +687,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/kinh_duong.json",
-        "canonicalJsonSha256": "42e3dc24088b3c0402161e3c45b7397ded09a2ae9a89e2b36ee8b951bac52d34",
+        "canonicalJsonSha256": "967cb2d79361f0a8071ca51893ebf30fd0b76f3b5c32ef38d64ca22a82a536b1",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star kinh_duong"
       },
       "pr": null
@@ -924,7 +933,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/da_la.json",
-        "canonicalJsonSha256": "f06dbc10f6cd1f0452140608251e16a6455af966be797c71124767ade27cd863",
+        "canonicalJsonSha256": "2040dadd3cec6a169f369ac33686dffd4b1f57e1931fd37ecd9c931a8a448cb2",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star da_la"
       },
       "pr": null
@@ -1206,7 +1215,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/hoa_tinh.json",
-        "canonicalJsonSha256": "5d7eb084164dcca22446a3dc3598adff2e4d9e8c4c9447d61963d16e117c6b2a",
+        "canonicalJsonSha256": "e335aec8c0f0b20d76ce4f6c322655c8861704044de94d0e44d3559b14a6778c",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star hoa_tinh"
       },
       "pr": null
@@ -1470,7 +1479,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/linh_tinh.json",
-        "canonicalJsonSha256": "a3198f8ff0ec51a209f7a044963ca10883ca75144fb276f5128a0cbdf62d5027",
+        "canonicalJsonSha256": "3a371c163582d5e8af6955d3d9143f5d190afdf977e8f5e361c2bcef100a23a3",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star linh_tinh"
       },
       "pr": null
@@ -1644,7 +1653,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/dia_khong.json",
-        "canonicalJsonSha256": "8a9fb1fae2cce373a177f28c3e1a467aa19051dd298a64354fe60976636a98e4",
+        "canonicalJsonSha256": "f758afcc67fc96c9d90c985d663c547b647cc4e3ae77e97688455809af166b69",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dia_khong"
       },
       "pr": null
@@ -1878,7 +1887,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/dia_kiep.json",
-        "canonicalJsonSha256": "ab75c57c7a59cd95911f2defc8b86fa5b7dfda898ac512fc4fa070da18dd1bc6",
+        "canonicalJsonSha256": "35cf96b2fe27d467603d6cb90f518f6ad04c41ae1075fb0f9265c4915f69b418",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dia_kiep"
       },
       "pr": null
@@ -2268,7 +2277,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/van_xuong.json",
-        "canonicalJsonSha256": "ba924752c608a1dd5dc4df70e5943e103fc590a4acca97b6c0cb13c5d6de6ed1",
+        "canonicalJsonSha256": "0c9439d6d7a8b818adf2d0f8fb21ade81ac7661f61da47a6daa920566578de5e",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star van_xuong"
       },
       "pr": null
@@ -2646,7 +2655,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/van_khuc.json",
-        "canonicalJsonSha256": "d33b4e3f7079ec0266973f7fd9d26aba2ee86369286703ac53f3d00329cf8f16",
+        "canonicalJsonSha256": "ddc1fb75fedc15866156471ed7e5e84f574da625f8470e08cfe2c8ca6c6240e8",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star van_khuc"
       },
       "pr": null
@@ -2826,7 +2835,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_ma.json",
-        "canonicalJsonSha256": "560639c8fc174040e211248ae092a9b0a35b1cf789e5c29391a87d3acb0002e5",
+        "canonicalJsonSha256": "338dec07463b645ab9d3c5737de57d623a45202f4b38d4292cbebed5bc5cc49d",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_ma"
       },
       "pr": null
@@ -3138,7 +3147,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/ta_phu.json",
-        "canonicalJsonSha256": "e46ed826e383072862b4fc25ef12571141154bc4614c7dd8f95e973f8a60f5f1",
+        "canonicalJsonSha256": "1422640d3be604f1e7ba70c916493b92302a095142c7bfec56dfde9d7f934b73",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star ta_phu"
       },
       "pr": null
@@ -3450,7 +3459,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/huu_bat.json",
-        "canonicalJsonSha256": "b877d8f8687ad78412b2dd6571aba33dba3362b5b7a00eec2331fec5686a9a7c",
+        "canonicalJsonSha256": "5df6d893dd5e2cdcd1ab9254e641b6d533dbf6a2511da2a6d43485bb57eeaba1",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star huu_bat"
       },
       "pr": null
@@ -3504,7 +3513,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/quoc_an.json",
-        "canonicalJsonSha256": "009e863009d212bbd97bc6e6229ee567f6b38cbf7c2c4163006333926c99f716",
+        "canonicalJsonSha256": "f1889e3a9a0aad263e7c4964a22e4cc71f857e986593b495befea7615b7e1453",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star quoc_an"
       },
       "pr": null
@@ -3588,7 +3597,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_thuong.json",
-        "canonicalJsonSha256": "d3d7c3f343ef90cf9c1a3d3320372d1f51b008ead9327a7e0be150b518408edf",
+        "canonicalJsonSha256": "516d5b37790839092447426b614267d7f99bf16c3093504f7acc9af359d7b17d",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_thuong"
       },
       "pr": null
@@ -3648,7 +3657,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_su.json",
-        "canonicalJsonSha256": "ff7aca0d8cb941c8d9b5062b0e0a136e98d0b6ff6e7e7282ba808d90d05b8dc4",
+        "canonicalJsonSha256": "b0047a5c2798a3e1d8cf62087998ba5b6e0b2f62e58daba7dca09c93578b8379",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_su"
       },
       "pr": null
@@ -3702,7 +3711,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_tru.json",
-        "canonicalJsonSha256": "8ad5912335ee76a3f464af1d7bb6c07225741d1370fc7a8ed58f6dc8375488cb",
+        "canonicalJsonSha256": "38221d6732e05d71e669a701874de2885eae36d87d176da8c52e3e163eb13ca0",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_tru"
       },
       "pr": null
@@ -3756,7 +3765,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_tho.json",
-        "canonicalJsonSha256": "eb281133b4f965beb50a854ff2032ca1ad349fcc0ed784922e143d8c7c5f1851",
+        "canonicalJsonSha256": "ed6f35e38f0fc8147dcefa136a10d515001f787b95e63afe25f00e3077fe66a4",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_tho"
       },
       "pr": null
@@ -3816,7 +3825,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/dai_hao.json",
-        "canonicalJsonSha256": "f983a1b74e7c72510a0af6fbc78b6c95e71f3f5f2426c49f478a46d885205c69",
+        "canonicalJsonSha256": "a7a63870a9e646809a68ef0dd301bd5ad86241dc39f2830ab6bf5d22bb7e00fc",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dai_hao"
       },
       "pr": null
@@ -3882,7 +3891,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/duong_phu.json",
-        "canonicalJsonSha256": "dc01c0860b32eb37a965c6b68a195d609ba9f6c1f9492e6df5da3cca81adaea1",
+        "canonicalJsonSha256": "0300b70d7e1c44039b5738bc2182b94f471a5c15533efe77264f4d94b519e7a9",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star duong_phu"
       },
       "pr": null
@@ -3948,7 +3957,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/hoa_cai.json",
-        "canonicalJsonSha256": "45263395ee2f5635549d63788f449408f24c06647977c2f8ec18c201230b4c15",
+        "canonicalJsonSha256": "1ae8ac35c48e39341118c97a9c52ed5a74530506f114d85cc532f763e9a70bdf",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star hoa_cai"
       },
       "pr": null
@@ -4002,7 +4011,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thieu_duong.json",
-        "canonicalJsonSha256": "4f58a85aebc230004c1a97bcff55e94056653988c475f892ccf54cc086ebd4f4",
+        "canonicalJsonSha256": "38afcbb0017b7aca9a6fe42c2203b30e2952a22963aca29eb4f159e6146b5559",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thieu_duong"
       },
       "pr": null
@@ -4068,7 +4077,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/tue_pha.json",
-        "canonicalJsonSha256": "f2aa938d67467f931eabd927ef54d821e8a3dbe6b10fafccc716e6b3da1caa59",
+        "canonicalJsonSha256": "25cbd56a5cf67e5570a5102ba646f41238a39f483372e744fe5312e7fc75cec4",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tue_pha"
       },
       "pr": null
@@ -4134,7 +4143,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/dieu_khach.json",
-        "canonicalJsonSha256": "55c21c8c6f472d30dc67e57e2c822e9bd88fdcefa07cf9343a35c3ed3995602f",
+        "canonicalJsonSha256": "bab119a0d946af36e60cad49ad152b45e6d38c3c23be37a8383c28e6f3707399",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dieu_khach"
       },
       "pr": null
@@ -4194,7 +4203,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_hinh.json",
-        "canonicalJsonSha256": "d6f1fedd003c159c48250cd16abe9458e6e58fbb8d7b176972f4e48d542fe2d3",
+        "canonicalJsonSha256": "f2b425d1afda4754a53ab0785cfd9a3f8efe0912f6f13ae8a9c7ee889e317353",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_hinh"
       },
       "pr": null
@@ -4272,7 +4281,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_dieu.json",
-        "canonicalJsonSha256": "cec2952d2b10267b3bbc2eaf0406aac2b714e8e76e06030aee89452d4be7f24d",
+        "canonicalJsonSha256": "69248302478408c945fa94711887172578b538c734355f9627f4fb3c4d5cfccc",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_dieu"
       },
       "pr": null
@@ -4326,7 +4335,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_hy.json",
-        "canonicalJsonSha256": "86659f46799882449392988c28931842c939354c7a7e55d83f345a550fcdecc4",
+        "canonicalJsonSha256": "329e28df84c817cc45e8aef2d68efdf8ed1dc45bd362c18d60d581b6a30e2975",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_hy"
       },
       "pr": null
@@ -4392,7 +4401,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/bac_si.json",
-        "canonicalJsonSha256": "25f6da8e185ee6be33b7f7435e7d85e9e4bbd92a211f04045d57b965aa165c64",
+        "canonicalJsonSha256": "575df1e8c9ff8fe791cfb0a16da266a53017d174a953d97f5704c8ee7aa3b5aa",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star bac_si"
       },
       "pr": null
@@ -4452,7 +4461,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/luc_si.json",
-        "canonicalJsonSha256": "5603031d4d179602021e6c130c0679587fb738801cc53a8cf1cbf3933f8c09b3",
+        "canonicalJsonSha256": "73ba6a232fac062995df4bada649c865de458ecf26fa5e1d42d4070d97597689",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star luc_si"
       },
       "pr": null
@@ -4518,7 +4527,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thanh_long.json",
-        "canonicalJsonSha256": "1675fe2237b49f0d03a676f1085dd9a3bde029c9c3e63d572e33fe1cc07cece3",
+        "canonicalJsonSha256": "7d50fa59e3f9b8cb2c97aa7f0980f44095736dcdaf7dfb07cad9aaa545b5b6c2",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thanh_long"
       },
       "pr": null
@@ -4578,7 +4587,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/tau_thu.json",
-        "canonicalJsonSha256": "8b8a0c1b042b9971e8d0f3459cbde47e334e33802e6728240d4f25a3a3286d44",
+        "canonicalJsonSha256": "0b9dfe41679e98d7474be4d89884384528a1eb995bc393dc6f3334c268c60eab",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tau_thu"
       },
       "pr": null
@@ -4650,7 +4659,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/phi_liem.json",
-        "canonicalJsonSha256": "65a6e45e1bfa498fe8407ef83197fd587a33d86cbcf76fadc883ed0b43d731dd",
+        "canonicalJsonSha256": "bd88e37da54a49c7dfae5f17b4eb0181481fd726cc28d6ef0310364671a9e61e",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star phi_liem"
       },
       "pr": null
@@ -4722,7 +4731,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/hi_than.json",
-        "canonicalJsonSha256": "4f42a9b78197b91fc08e618a12fa72eaad42a61ba44c09c4034ee70440f5f6a1",
+        "canonicalJsonSha256": "e178d5581f39e03d948d2511328724d33d541985b34df25e526afd8abb2e0cfe",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star hi_than"
       },
       "pr": null
@@ -4782,7 +4791,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/phuc_binh.json",
-        "canonicalJsonSha256": "96582c34e522fd6e144b1d5387f8564133c5807d131a784f37180721d4e4b139",
+        "canonicalJsonSha256": "fc0793c14b1aafff8a0907914392583e6372affff92ab19b6e67c654beb442a0",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star phuc_binh"
       },
       "pr": null
@@ -4842,7 +4851,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/benh_phu.json",
-        "canonicalJsonSha256": "52feaf1f2cac69b2f2ae137cbfafa59b9f543c859a3333ac794d92db3e4ed41f",
+        "canonicalJsonSha256": "78c5bc1ba839b794fb516eef6f77ada309f104120ceb7ee0d2e692f0deb6e9da",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star benh_phu"
       },
       "pr": null
@@ -4902,7 +4911,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_y.json",
-        "canonicalJsonSha256": "780c1b83b831e5757e3018dbde7cb220a49e22263337d392bd60877f805e6798",
+        "canonicalJsonSha256": "9e542ca7c0d4bfb95e69cfbd24e1ec5babdaf9fb69f79bfa3ec728e2a2032802",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_y"
       },
       "pr": null
@@ -4962,7 +4971,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/kiep_sat.json",
-        "canonicalJsonSha256": "455f38a25955dc6933b848b404b34346ea26685e26f559a5aa38244d68a5d182",
+        "canonicalJsonSha256": "139d3559f5078c7ed9279603abdacc0594a773bf411738880363718094117887",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star kiep_sat"
       },
       "pr": null
@@ -5028,7 +5037,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/van_tinh.json",
-        "canonicalJsonSha256": "cc392cfabfe968626a15dde07856ece25e602831e024448c7fb2f5f1840a4b89",
+        "canonicalJsonSha256": "cce7c261558476ecf7e341a7eff27458fc5038f38e1ca30bfda8a6fbed52b7ba",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star van_tinh"
       },
       "pr": null
@@ -5095,7 +5104,7 @@
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_tai.json",
-        "canonicalJsonSha256": "7dce92bd2b1665aa0d38d46663c7dba41387ff0d87f576fbcd28748453664b63",
+        "canonicalJsonSha256": "209ad34a01f2a58602e7cbbb2864fc1c36c70e5dd4caa26a669a05ce267590a4",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_tai"
       },
       "pr": null
@@ -5156,7 +5165,7 @@
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/giai_than.json",
-        "canonicalJsonSha256": "06bd67712d4062f4d6c1d4222fa22dcf0529d1db25ddc8aab6ef5df84cfab8dd",
+        "canonicalJsonSha256": "7cdbbf505e7d09d7408ce14948dd84640891ee50879fd9d2a336aa334f436031",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star giai_than"
       },
       "pr": null
@@ -5223,7 +5232,7 @@
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/thai_tue.json",
-        "canonicalJsonSha256": "9ee5a2923d307f31c648502b3416f5af5998ee44bed7735c89e42e0f34afca98",
+        "canonicalJsonSha256": "0041d5011cd6874bbbba4e435188efef335877a6e114f17913d5e4268298a254",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thai_tue"
       },
       "pr": null
@@ -5290,7 +5299,7 @@
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/quan_phu_f9.json",
-        "canonicalJsonSha256": "f31e05d7e4e50bb190b976b2316c21ff14b53e7985373a01decc6c533a952e34",
+        "canonicalJsonSha256": "0a3ee6e33f0fc468d5e0e517f18e911d68d420ed282d85e57bd91791c515fb2f",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star quan_phu_f9"
       },
       "pr": null
@@ -5327,7 +5336,7 @@
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/thieu_am.json",
-        "canonicalJsonSha256": "f130e5f3b56218bfb1bbfdb31b284d6ca55ec2285eb430a24fd234962c1dec5c",
+        "canonicalJsonSha256": "91f8480e6713443c703dc8602aceef4c96fe034d6a8058d3e7b480486c157925",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thieu_am"
       },
       "pr": null
@@ -5412,7 +5421,7 @@
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/dau_quan.json",
-        "canonicalJsonSha256": "ab06aade27fafa74ecf0ad86a0cd17e1b8cda0d4e7511869ec97687872f4991b",
+        "canonicalJsonSha256": "2e4c05767d12e67007069188799472b3299690f0bb6d75311971d559430aea74",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dau_quan"
       },
       "pr": null
@@ -5461,7 +5470,7 @@
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/pha_toai.json",
-        "canonicalJsonSha256": "ee0bdd5944d59250c8f79b70171e9d68f60d3c6e17d6fa0e6768967af8aa93d1",
+        "canonicalJsonSha256": "9934976f324d60f4331130ac4889a5f989006bcb0690a3c2e72c1d571c497d79",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star pha_toai"
       },
       "pr": null
@@ -5521,7 +5530,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_quan.json",
-        "canonicalJsonSha256": "d628388fccd32509bad7ae85435363eb95291fb7b0f8673d28a1c238c10b3351",
+        "canonicalJsonSha256": "7208987879cdaf80706430d262ffdbef2825fe5fcafff79ab8f54fcdcfd52849",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_quan"
       },
       "pr": null
@@ -5581,7 +5590,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/phuong_cac.json",
-        "canonicalJsonSha256": "d71840f0298414589ec5ff1acacb6acf380cbf0a181fbd08341e4d1e1e2f81b4",
+        "canonicalJsonSha256": "ae30186bb551d19dea7d1c57f7bbb11172a2b52f72d0d0935299a208d4ac2ec9",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star phuong_cac"
       },
       "pr": null
@@ -5641,7 +5650,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/long_tri.json",
-        "canonicalJsonSha256": "d91378f11cb6c411073f87e1f563c31b99f415718e4808c2ddb59252b59ddb2f",
+        "canonicalJsonSha256": "fa0b391da13e7f819590aba9189a37bdf62e01b8ef20700338e903c42b733bc8",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star long_tri"
       },
       "pr": null
@@ -5707,7 +5716,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_phuc.json",
-        "canonicalJsonSha256": "664b4930df110f78052c4601e150fc4b0c51f49b0943db9bfd2dd8c0fa8be3d0",
+        "canonicalJsonSha256": "477f27dccda5675d14dcc6afbe2d08780b791cdae6c5ad0ee334e8b92da250e0",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_phuc"
       },
       "pr": null
@@ -5791,7 +5800,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_khong.json",
-        "canonicalJsonSha256": "6708b80b77c5023098917b6ca8197157ee09e20937b0cba51b89fc5f7ad73998",
+        "canonicalJsonSha256": "c41d03cc7f1ad5927c9fde451ef11d10304f79622e854579e3aef6af502b583f",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_khong"
       },
       "pr": null
@@ -5857,7 +5866,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/dao_hoa.json",
-        "canonicalJsonSha256": "f341ea51a764356df19409ee09a5e7df9688f583a69d79634e31eefe0b06095b",
+        "canonicalJsonSha256": "17c751af50fe7014d21cadd104fa2795d9e28585cb85d4fefd9c17e62e292c82",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dao_hoa"
       },
       "pr": null
@@ -5923,7 +5932,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/luu_ha.json",
-        "canonicalJsonSha256": "7afb5862ed26ee7128f4faab41b8a69ce15aa6e88d95a6a8f32a6b3a174f2c1d",
+        "canonicalJsonSha256": "a082186ff6e2ba8fb08fef9d32b93970bef939d7bbd287e0bc7de26238feef06",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star luu_ha"
       },
       "pr": null
@@ -6013,7 +6022,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_khoi.json",
-        "canonicalJsonSha256": "80423d884c4dab5f42de9cbbad8e180d4e65a8397a6a1cb4af21300cd883eb1a",
+        "canonicalJsonSha256": "e75e44849df60b23906a805cd2895bd993a518b4f627ee41d33f5042582be3a8",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_khoi"
       },
       "pr": null
@@ -6103,7 +6112,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_viet.json",
-        "canonicalJsonSha256": "d5dd575460f576f1faa9836d83860f5eb62ccdfa0ed35ec41880236033b33ecb",
+        "canonicalJsonSha256": "5d92519136068e6aac5dcd094466e831264d56eec587bb314153f4f7c16f7372",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_viet"
       },
       "pr": null
@@ -6169,7 +6178,7 @@
       "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/tuong_quan.toan_thu.json",
-        "canonicalJsonSha256": "c0d9d997354b2bd363532b02eaf76f643a924a61470b54955fb42cb60693be36",
+        "canonicalJsonSha256": "dee720d6d6aaba58ac7736920de0f4e459fab54cba5e6442cf12bd681d8a1f4b",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tuong_quan.toan_thu"
       },
       "pr": null
