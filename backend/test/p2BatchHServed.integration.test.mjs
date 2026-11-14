@@ -8,7 +8,7 @@
 //  - Thiên Cơ / Tử Tức :7 is registered with its cell dispute CSI-D-032 (structural_impossible_branch, disclosure only) admitted by the
 //    published palace dispute closure (p2Palaces.js; PUBLISHED_PALACES_CLOSURE_RECEIPT.md).
 // The committed artifact RELEASES Thái Âm / Phụ Mẫu :6 on its recorded AI approval; it cites AUTHORITY_V2 and stays unserved while the v2
-// lane is off (V3_COMMITTED_UNSERVED). Thiên Cơ / Tử Tức :7 is WITHHELD (AI_NO_DECISION). The frozen REF001 units of the same clauses
+// lane is off (V3_COMMITTED_UNSERVED). Thiên Cơ / Tử Tức :7 is WITHHELD (AI_REJECTED, digest e1a4c906). The frozen REF001 units of the same clauses
 // stay unregistered.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -74,7 +74,7 @@ test('batch H: every unit serves exactly on its APPLIES engine-cast witnesses, o
     assert.ok(negatives > positives * 2);
 });
 
-test('batch H: the committed artifact releases Phụ Mẫu :6 (unserved while the v2 lane is off) and holds Tử Tức :7 WITHHELD with no decision; the REF001 units are not registered', () => {
+test('batch H: the committed artifact releases Phụ Mẫu :6 (unserved while the v2 lane is off) and holds Tử Tức :7 WITHHELD on its recorded AI rejection; the REF001 units are not registered', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     assert.deepEqual([...BATCH_H_UNIT_IDS], ['P2:thai_am:phu_mau:6', 'P2:thien_co:tu_tuc:7']);
     const released = 'P2:thai_am:phu_mau:6', withheld = 'P2:thien_co:tu_tuc:7';
@@ -85,7 +85,7 @@ test('batch H: the committed artifact releases Phụ Mẫu :6 (unserved while th
     }
     {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(withheld)), reasons = evaluation.records.find(r => r.starId === tokenOf(withheld)).reasons;
-        assert.equal(c.publication, 'withheld', withheld); assert.deepEqual(reasons, ['AI_NO_DECISION'], withheld); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(withheld)), withheld);
+        assert.equal(c.publication, 'withheld', withheld); assert.deepEqual(reasons, ['AI_REJECTED'], withheld); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(withheld)), withheld);
     }
     for (const id of ['P2:thai_am:phu_mau:5', 'P2:thien_co:tu_tuc:5']) assert.ok(!V3_UNIT_IDS.includes(id), id);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
