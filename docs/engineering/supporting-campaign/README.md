@@ -233,3 +233,20 @@ All reports that were not recorded are committed under `unrecorded-reviews/`.
 General supporting records: **78 canonical, 78 RELEASED**, 0 WITHHELD, 1 unregistered (Quan Phủ `quan_phu_1ee7`, whose identity is ambiguous in Tân Biên). The campaign inventory clock moved to `2026-11-14T04:07:00Z`. Source authentication and rights stay UNRESOLVED.
 
 Open: the release-audit matrix still classifies 8 released records as `SOURCE_BLOCKED`. The complete section text those reviews used sits in a private folder, so a checkout without it cannot rebuild the same review input.
+
+---
+
+## Checkpoint 2026-11-14 (later) — Quan Phủ registered and released (OD-SUP-QPHU-01)
+
+The owner chose "Cả hai nguồn". The Quan Phủ (`quan_phu_1ee7`) record presents two readings:
+- the Toàn Thư element-list entry 官府主官符, shown without interpretation;
+- Tân Biên §3.73.
+
+The record also discloses how the Tân Biên section was matched to this star:
+- Tân Biên prints the name as "Quan Phù".
+- §3.73 is taken as Quan Phủ's section by ring position only.
+- Quan Phù of the Thái Tuế ring keeps its own separate record.
+
+Two independent reviewers approved digest `033398efbfb3`. See [`supporting-quan-phu-1/`](../release-preparation/supporting-quan-phu-1/README.md).
+
+General supporting records: **79 canonical, 79 RELEASED**, 0 WITHHELD, 0 unregistered. The campaign inventory clock moved to `2026-11-14T07:36:00Z`. Source authentication and rights stay UNRESOLVED.

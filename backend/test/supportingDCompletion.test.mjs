@@ -141,7 +141,8 @@ test('natal source, identities, adverse scope and both explicit OR branches rema
   assert.equal(r.sourceEvidence.sourceAuthentication,'UNRESOLVED');
  }
  assert.equal(packet.records.find(r=>r.starId==='thieu_am').conditions[0].operandBinding,'NOT_EXECUTABLE');
- assert.equal(packet.records.some(r=>r.starId==='quan_phu_1ee7'),false);
+ // Quan Phủ (quan_phu_1ee7) is never part of this completion: it is registered only later by its own cohort (OD-SUP-QPHU-01).
+ assert.ok(!descriptor.ids.includes('quan_phu_1ee7'));assert.ok(!packet.records.slice(0,42).some(r=>r.starId==='quan_phu_1ee7'));
  assert.equal(sha256Hex(read(old.originalProposal??'docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json')),baseline.originalProposalLfSha256);
 });
 test('forged/missing source, changed claims and duplicate registration fail closed',()=>{
@@ -171,7 +172,7 @@ test('real public HTTP serves exactly the release artifact for all three, digit 
   else assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
   assert.doesNotMatch(JSON.stringify(body),/contentDigest|sourceRevision|editorialVersion|reviewer|reportPath|reportSha256|profileId|UNRESOLVED|docs\/knowledge|\.b3\//);
  }
- for(const path of ['/api/supporting-stars/quan_phu_1ee7','/api/supporting-stars/quan_phu_f8','/api/supporting-stars/1quan_phu','/api/supporting-stars/quan_phu_%669','/'+descriptor.path,...new Set(Object.values(descriptor.sources).map(p=>'/'+p))])assert.equal((await fetch(base+path)).status,404,path);
+ for(const path of ['/api/supporting-stars/khong_co_sao','/api/supporting-stars/quan_phu_f8','/api/supporting-stars/1quan_phu','/api/supporting-stars/quan_phu_%669','/'+descriptor.path,...new Set(Object.values(descriptor.sources).map(p=>'/'+p))])assert.equal((await fetch(base+path)).status,404,path);
 });
 
 test('digit-bearing Quan Phù revision keeps exact identity and cannot omit a genuine motivating report',()=>{

@@ -56,7 +56,8 @@ test('four exact individual clauses append after unchanged30 records with no sou
  assert.equal(JSON.parse(read(SUPPORTING_LOC_RING_2.path)).records.find(r=>r.starId==='tuong_quan').status.meaning,'SOURCE_LIMITED');
  for(const p of [base,packet]){
   assert.deepEqual(p.records.slice(30,34).map(r=>[r.starId,r.sourceDefinition.clause]),[['phi_liem','飛廉屬火主孤'],['hi_than','喜神屬火主喜氣'],['phuc_binh','伏兵屬火主口舌'],['benh_phu','病符主病']]);
-  assert.ok(!p.records.some(r=>r.starId==='quan_phu_1ee7'));
+  // Loc ring 3 registered only Bệnh Phù; Quan Phủ is appended later by its own cohort (OD-SUP-QPHU-01), never by this ring.
+  assert.ok(!p.records.slice(0,34).some(r=>r.starId==='quan_phu_1ee7'));
   assert.equal(p.records.find(r=>r.starId==='tuong_quan').sourceEvidence.section,'3.67');
   assert.deepEqual(p.records.find(r=>r.starId==='benh_phu').attributes,{});
   assert.deepEqual(p.records.slice(30,34).map(r=>r.themes[0].polarity),['unfavourable','favourable','unfavourable','unfavourable']);
@@ -112,5 +113,5 @@ test('real HTTP never leaks current private meanings, source paths or reviewer p
    if(star.publication==='released'){assert.equal(body.publication.state,'released');assert.deepEqual(Object.keys(body).sort(),['content','contentVersion','displayName','provenance','publication','schema','scope','starId']);assert.deepEqual(body.content,star.publicContent);assert.deepEqual(body.provenance,star.provenance);}
    else{assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.doesNotMatch(JSON.stringify(body),/主孤|chủ khẩu thiệt/);}}
   assert.deepEqual(bodies[1],bodies[0],'query toggles change nothing');}
- for(const target of ['/api/supporting-stars/quan_phu_1ee7','/'+SUPPORTING_LOC_RING_2.path,'/.b3/ai-review/supporting/benh_phu.json'])assert.equal((await fetch(host+target)).status,404);
+ for(const target of ['/api/supporting-stars/khong_co_sao','/'+SUPPORTING_LOC_RING_2.path,'/.b3/ai-review/supporting/benh_phu.json'])assert.equal((await fetch(host+target)).status,404);
 });
