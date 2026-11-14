@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hu",
+  "reviewedDigest": "157291c7204b6fc7a62a13fd48a2280a15c50386e4d0afb3151ada46f008e0e6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:18:50Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The public sentence 'Sách ghi hai sao đắc địa ở Tý, Ngọ, Mão, Dậu, Sửu, Mùi' has no support in any cited line. The bundle cites only lines 1, 3, 4 and 5 of TB-3-29 and none of them lists branches; line 2 is never cited, and no claim or condition in the bundle carries this branch list. Fix: either add a citation for the source line that lists the đắc địa branches (and encode it under claims.conditions with that evidence), or delete 'Sách ghi hai sao đắc địa ở Tý, Ngọ, Mão, Dậu, Sửu, Mùi; ' so that the paragraph begins 'Câu về lời nói đanh thép chỉ áp dụng khi đắc địa.'",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'sự ngăn trở chỉ ở buổi đầu' adds the restrictive 'chỉ', which the source (line 4: 'làm ngăn trở mọi công việc buổi đầu (tiên trở, hậu thành)') expresses only through the gloss. Acceptable as a reading of 'tiên trở, hậu thành', but 'Sách cũng ghi sự ngăn trở ở buổi đầu, về sau thì thành (tiên trở, hậu thành).' would be closer.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The brightness condition attached to the source's đắc-địa line (line 5) is kept correctly, but the branch set defining đắc địa (Tý, Ngọ, Mão, Dậu, Sửu, Mùi) is a condition not present in any cited line and not encoded in claims.conditions (which is empty). An uncited condition cannot be verified. Fix as in source_fidelity: cite and encode it, or remove the branch list.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings from lines 3-4 (đa sầu, đa cảm, buồn rầu, hoảng hốt, hay suy nghĩ xa xôi, gây ra bệnh tật, tang thương, ngăn trở mọi công việc buổi đầu) are rendered in full strength and framed with 'Theo sách'. The favourable đắc-địa line is kept with its condition. 'Tiên trở, hậu thành' is shown in both the cát and hung sections without contradiction.",
+          "locator": "sections[1]-sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview repeats the same idea twice ('luận chung Thiên Khốc và Thiên Hư trong một mục' and 'Sách luận chung hai sao trong một mục và không tách nghĩa riêng cho từng sao'). Suggest merging: 'Tân Biên của Thái Thứ Lang luận chung Thiên Khốc và Thiên Hư trong một mục, không tách nghĩa riêng cho từng sao, xếp cả hai vào nhóm bại tinh và ghi cả hai thuộc Thủy.'",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "excludedScopes records FUNCTION_PALACE_LINES_NOT_ENCODED_OD_SUP_PAIR_01, i.e. the source section has palace-tied lines that are not shown, but the public text never tells the reader that such source lines exist and are omitted. 'chưa áp thành diễn giải theo cung chức năng' describes application, not omission; omitted readings (which may be adverse) must be disclosed. Fix: add to the limitations paragraph 'Mục này trong sách còn có những câu luận riêng khi sao ở một số cung chức năng; các câu ấy chưa được trình bày ở đây.'",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The joint-treatment disclosure required by OD-SUP-PAIR-01 is present and visible (overview and limitations). No disputes recorded; none apparent in the cited lines.",
+          "locator": "sections[0], sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Illness and mourning readings are attributed to the book ('Theo sách'), with no 'ắt/sẽ/chắc chắn', and the limitations paragraph states they are classical readings, not a prediction about a specific person. App statements (brightness not used for selection; no interaction rules) match the permitted app facts. The uncited branch list is handled under source_fidelity.",
+          "locator": "sections[2], sections[3], sections[4]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Thái Thứ Lang, Tân Biên is correct. No Han characters; no rights, authentication, image-check, review or release status in public text. The text paraphrases rather than reproducing the section at length. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and fact against TB-3-29 lines 1, 3, 4 and 5 (the only cited lines). Classification (Bại tinh), element (Thủy), the adverse readings and the conditional đắc-địa favourable line are faithful and at full strength, with correct traditional framing and the required joint-treatment disclosure. Rejected because the đắc-địa branch list 'Tý, Ngọ, Mão, Dậu, Sửu, Mùi' is not supported by any cited line or encoded condition, and because the omission of the section's palace-tied lines is not disclosed to the reader.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

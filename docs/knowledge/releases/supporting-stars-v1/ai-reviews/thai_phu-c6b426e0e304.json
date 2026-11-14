@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thai_phu",
+  "reviewedDigest": "c6b426e0e304fb9753fba8c0e2b34f4a530311620ddf26afd509301cf77536f9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:39:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Overview element statement (Thai Phụ Kim đới Thổ, Phong Cáo Thổ đới Thủy) matches heading TB-3-38:1. Favourable paragraph matches TB-3-38:3 ('Lợi ích cho việc thi cử, cầu công danh. Chủ bằng sắc.'); unfavourable paragraph matches TB-3-38:2 nearly verbatim; short list, not copying at length.",
+          "locator": "sections[0..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The parenthetical gloss '(văn bằng, sắc phong)' for 'bằng sắc' is an editorial explanation not in the source; it is a reasonable reading of the classical term and does not change meaning.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cited section lines 1-3 state no palace, sex, brightness, co-star or Tứ Hóa condition; the record states none, invents none, and themes are conditional:false.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both the favourable line (TB-3-38:3) and the adverse character line (TB-3-38:2: tự đắc, khoe khoang, hiếu danh, ưa hình thức bề ngoài) are rendered at full strength with no softening; no women/men-only or period readings exist in the cited section.",
+          "locator": "sections[1..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Facts theme label shortens 'ưa hình thức bề ngoài' to 'ưa bề ngoài'; the public paragraph keeps the full wording, so no polarity loss.",
+          "locator": "facts.themes[1].labelVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview repeats the joint-treatment statement twice ('luận chung Thai Phụ và Phong Cáo trong một mục' and 'Sách luận chung hai sao trong một mục ...'); stylistically redundant but accurate.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No witness variant or school dispute arises within the cited section; the record visibly states the source treats both stars jointly and gives neither a separate meaning (OD-SUP-PAIR-01), and limits scope to general meaning without palace/period application.",
+          "locator": "sections[0], sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All readings are framed 'Theo sách'; no medical, mortality, fertility or kin prediction; no meaning inferred from the star name; explicitly not a conclusion about the chart holder.",
+          "locator": "sections"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Thái Thứ Lang, Tân Biên; no Han characters; public text states no rights, authentication, image-check, review, release or approval status. Authentication and rights recorded as UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of the Thai Phụ (Kim đới Thổ) general record built from the joint Tân Biên §3.38 Thai Phụ – Phong Cáo section. Checked every public statement against cited lines TB-3-38:1-3: element, the favourable exam/career/bằng sắc reading and the adverse vanity/showiness reading are faithfully rendered at full strength, no conditions are invented, the joint treatment with Phong Cáo is disclosed, and no Han, status or certain-prediction text appears. Only LOW stylistic notes remain; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

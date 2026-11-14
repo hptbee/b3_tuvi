@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "pha_toai",
+  "reviewedDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:59:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All clauses of 3.55 (lines 1413-1417) are represented: Hỏa đới Kim, táo bạo, chóng chán, phá ngang, hao tán, gây trở ngại trong mọi công việc, and the Mệnh Lưu-Phá clause with its name 'toán quân lưỡng phá'.",
+          "locator": "3.55:1413-1417"
+        },
+        {
+          "severity": "LOW",
+          "text": "Structured attributes list Hỏa and Kim as two equal values, dropping the 'đới' (secondary) relation; the overview text keeps 'Hỏa đới Kim' correctly.",
+          "locator": "facts.attributes.element"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading is correctly restricted to the Mệnh đồng-cung pair and explicitly not generalised to Phá Toái alone or other palaces.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unconditional adverse traits are kept at full strength; the favourable pair reading is kept and not credited to Phá Toái alone. No sex- or period-specific sentence in the section.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The body text twice discloses that reading 'Lưu' and 'Phá' as Lưu Hà and Phá Toái is an interpretation, but the public theme label 'Võ nghiệp trong câu Lưu Hà, Phá Toái cùng Mệnh' states it as the source's wording. Suggest 'Võ nghiệp trong câu Lưu, Phá đồng cung ở Mệnh'.",
+          "locator": "facts.themes[1].labelVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Readings framed 'Theo sách' with a traditional-reading disclaimer; no certain prediction.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to 3.55 Tân Biên (Thái Thứ Lang) correct; quotation limited to the short cách name; no Han; no status claims.",
+          "locator": "sections[4].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked pha_toai against the complete parsed section 3.55 (lines 1413-1417). All clauses are represented faithfully with correct polarity; the favourable Lưu-Phá clause is restricted to the Mệnh pair, and the Lưu Hà / Phá Toái reading of the abbreviations is disclosed as interpretation in the body. Attribution correct, no Han, no status claims. Only LOW findings (theme label states the interpretation without the caveat; 'đới' relation flattened in structured attributes). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

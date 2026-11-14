@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "quan_phu_f9",
+  "reviewedDigest": "26162296f8d6b790145c0ce3c8d8a38260388b5a6353f4687f1baf3ffd2da062",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T04:04:09Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every reading in section 3.60 (lines 1453-1461) is in the record: xét đoán/lý luận/giúp đỡ; thị phi, kiện cáo, pháp luật; amplifying good and bad stars; Xương, Khúc, Tuế being good for legal matters; Liêm, Tang, Hổ causing harm to công danh/quyền thế, terrible misfortune, bệnh tật, tai nạn, tang thương, thị phi, kiện cáo, tù tội; Tuế, Đà, Kỵ causing harm to công danh/quyền thế, rắc rối, ngăn trở, thị phi, kiện cáo, giam cầm. Paraphrases are close and nothing is invented. 'Gây họa' for 'Tác họa' keeps the meaning.",
+          "locator": "sourceContexts[0]:1453-1461"
+        },
+        {
+          "severity": "LOW",
+          "text": "The element tag '(Hỏa)' in the section heading is not shown anywhere (attributes is {}). This is not adverse, so it does not fail the record. It could optionally be added as an attributed attribute.",
+          "locator": "sourceContexts[0]:1452"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Each consequence stays bound to its own named group. The record discloses that the source does not enumerate 'sao tốt đẹp' or 'sao xấu xa', and that it does not say whether all the listed stars or only one must be met. The ambiguous 'Tuế' is not resolved to a specific star. No condition on sex, palace, brightness or period is invented.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings keep their full strength: 'khủng khiếp', bệnh tật, tai nạn, tang thương, tù tội and giam cầm are all kept. The source section has no women-only, men-only or period-specific sentences, so nothing needed disclosure. No uncited adverse sentence is omitted.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Quan Phù chủ người biết xét đoán' is slightly awkward. The source simply says 'Biết xét đoán, lý luận'. A smoother option is 'Quan Phù chủ sự xét đoán, lý luận, hay giúp đỡ'. This is optional.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The record states that section 3.60 does not name the ring. It labels the Thái Tuế-ring assignment as the compiler's choice, based on where the section sits in the book, and keeps it separate from Quan Phủ of the Bác Sĩ ring. This is a neutral disclosure of the identity gap and does not use placement to infer meaning.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The claim that section 3.60 comes right after the Thái Tuế, Thiếu Dương and Thiếu Âm sections cannot be checked from the bounded source context in this bundle. It is presented as the compiler's reasoning, not as a reading, so it is acceptable, but it should be kept verifiable against the full table of contents.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The illness and harm readings are framed as 'sách ghi chủ ...' and followed by 'Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể.' 'Ắt', 'sẽ' and 'chắc chắn' do not appear. The app statements (brightness is not used, interaction conditions are not applied) are permitted app facts.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is to section 3.60, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang). The public text has no Han characters and makes no claim about rights, authentication, review, release or approval status. The content is a summary, not a long reproduction. Source authentication and rights remain UNRESOLVED.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked all public sections and facts of quan_phu_f9 (digest 26162296...) against the whole bounded source section 3.60 (parser lines 1452-1461) and the cited anchors. Every reading in the section is kept with its polarity and strength. Conditions stay bound to their named star groups, and the unresolved group membership and connectives are disclosed. The death and illness readings carry a traditional frame and no certain prediction. The ring-identity assignment is disclosed neutrally as the compiler's choice. There are no Han characters and no status text. Only LOW and INFO findings remain: the omitted '(Hỏa)' element, slightly awkward wording, and a claim about where the section sits in the book that cannot be checked here. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

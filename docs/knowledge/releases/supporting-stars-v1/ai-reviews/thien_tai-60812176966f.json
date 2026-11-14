@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_tai",
+  "reviewedDigest": "60812176966f56b1101b5a804fc31129dd12ebd3bc8df0024367c99bea06ac67",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:41:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All six clauses of section 3.56 are rendered: the element Thổ, the effect on dim/bad stars, the effect on bright/good stars, a bright Sun or Moon in the same palace, a dim Sun or Moon in the same palace, and the Tài, Nhật, Nguyệt triple at Sửu/Mùi. Nothing is invented or omitted.",
+          "locator": "section 3.56 lines 1-9"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text keeps the Sun-OR-Moon same-palace condition, the Sửu/Mùi triple condition and the absence of a precedence rule. It says that the method for judging bright or dim is not decided here, which is consistent with the app not using brightness to select readings.",
+          "locator": "sections[3].paragraphs[0-1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "For a dim Sun or Moon, the source says 'làm cho Nhật Nguyệt sáng tỏ'. The record says 'giúp ánh sáng của sao ấy rõ hơn', which is slightly weaker. 'Làm cho sao ấy trở nên sáng tỏ' would match the source exactly.",
+          "locator": "sections[1].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The two unfavourable readings (reducing the good influence of bright stars; obscuring a bright Sun or Moon) are kept at full strength, and the mixed polarity is not netted into one overall verdict."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and accurate. 'Che khuất' renders 'che lấp' and 'tăng thêm vẻ sáng đẹp' renders 'thêm rực rỡ tốt đẹp' adequately."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text acknowledges that the brightness criteria are not decided and that the source states no precedence between clauses. There are no school disputes."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is framed as traditional knowledge from the Tân Biên entry and not as a personal chart conclusion. It makes no prediction about the reader."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Tân Biên. It contains no Han characters and no status statements, and it paraphrases without lengthy reproduction."
+        }
+      ]
+    }
+  },
+  "summary": "I checked the Thiên Tài record against the whole of section 3.56 of Tân Biên (lines 1-9) and the cited anchors. All five conditional readings and the element are rendered faithfully. Conditions are kept exactly: Sun or Moon in the same palace, and the Sửu/Mùi triple. Favourable and unfavourable polarity are preserved and not netted into one verdict, and the public text contains no Han characters and no status statements. The only finding is LOW: 'rõ hơn' is slightly weaker than the source's 'sáng tỏ'. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

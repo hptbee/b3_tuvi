@@ -36,8 +36,11 @@ export const FIXTURE_OWNER = Object.freeze({
  */
 export const COMMITTED_PROFILES = Object.freeze([
     Object.freeze({ profileId: 'claude-opus-editorial', model: 'claude-opus-5-5', tier: 'default' }),
-    Object.freeze({ profileId: 'claude-fable-escalation', model: 'claude-fable-5-1', tier: 'escalation' })
+    Object.freeze({ profileId: 'claude-fable-escalation', model: 'claude-fable-5-1', tier: 'escalation' }),
+    // OD-REV-FABLE52-01: Claude Fable 5.2 (thinking effort low), the escalation reviewer for new escalations.
+    Object.freeze({ profileId: 'claude-fable52-escalation', model: 'claude-fable-5-2', tier: 'escalation' })
 ]);
+const COMMITTED_DECISION_IDS = Object.freeze({ 'claude-opus-editorial': 'OD-P2-02', 'claude-fable-escalation': 'OD-P2-02', 'claude-fable52-escalation': 'OD-REV-FABLE52-01' });
 /** Asserts that the committed registry holds exactly COMMITTED_PROFILES, each a well-formed OD-P2-02 delegation. */
 export function assertCommittedRegistry(assert, registryText) {
     const file = JSON.parse(registryText);
@@ -47,7 +50,7 @@ export function assertCommittedRegistry(assert, registryText) {
         assert.equal(p.provider, 'anthropic', p.profileId);
         assert.deepEqual(p.roles, ['ai_editorial_verification'], p.profileId);
         assert.equal(p.registration.basis, 'OWNER_DELEGATION', p.profileId);
-        assert.equal(p.registration.decisionId, 'OD-P2-02', p.profileId);
+        assert.equal(p.registration.decisionId, COMMITTED_DECISION_IDS[p.profileId], p.profileId);
         assert.equal(p.registration.registeredBy.kind, 'ai-agent', p.profileId);
         assert.equal(Object.hasOwn(p.registration, 'addedBy'), false, `${p.profileId}: a delegated registration names no human`);
     }

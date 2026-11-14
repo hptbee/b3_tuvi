@@ -1,0 +1,358 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Tenth append-only supporting-star wording revisions. Motivated only by genuine recorded rejections of complete-source-context reviews (2026-11-14): status and engineering wording removed from public text; structured claims, conditions, polarity, source evidence and status remain unchanged. New digests require a fresh eligible editorial review.",
+  "revisions": [
+    {
+      "revisionId": "thai_tue.r1",
+      "starId": "thai_tue",
+      "base": {
+        "recordId": "supporting-stars-v1.thai_tue",
+        "contentDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+        "sourceRevision": "1ac59e397645922ab423598b5e85337c021e0afba6b5a2a1a59d5af6aa014fcd",
+        "editorialVersion": "supporting-d-completion.1"
+      },
+      "editorialVersion": "supporting-d-completion.1+thai_tue.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thai_tue-e2a8bacbd510.json",
+        "reviewedDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Theo mục 3.58 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Thái Tuế chủ người biết xét đoán, hay lý luận; sách cũng ghi nét khinh người, lạnh lùng, không thích giao thiệp, ít cảm tình. Ngoài ra sách nêu các lời luận thuận hoặc nghịch tùy theo sao gặp.",
+        "favourableVi": "Theo sách, Thái Tuế gặp nhiều sao sáng sủa tốt đẹp thì nói năng đanh thép, hùng hồn, chủ phú quý và uy quyền. Gặp Xương, Khúc, Khôi, Việt thì kết hợp thành bộ Văn tinh, có lợi cho việc làm ăn, học hành, thi cử và cầu công danh.",
+        "unfavourableVi": "Theo sách, Thái Tuế chủ tính khinh người, lạnh lùng, không thích giao thiệp, ít cảm tình. Gặp Đà, Kỵ thì ngăn trở mọi công việc, gây rắc rối, tổn hại đến công danh, quyền thế, tài lộc; sách còn ghi chủ thị phi, kiện cáo, tranh chấp, giam cầm, bệnh tật, tang thương. Gặp Sát tinh thì chiết giảm phúc thọ, tổn hại đến công danh, quyền thế, tài lộc, gây ra nhiều sự chẳng lành; sách ghi chủ thị phi, kiện cáo, tù tội, bệnh tật, tai nạn, tang thương. Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể.",
+        "conditionsVi": "Mỗi lời luận chỉ áp dụng đúng trong điều kiện sách nêu: gặp nhiều sao sáng sủa tốt đẹp; gặp Xương, Khúc, Khôi, Việt; gặp Đà, Kỵ; hoặc gặp Sát tinh. Sách không kể tên các sao thuộc nhóm “sao sáng sủa tốt đẹp” hay “Sát tinh”, cũng không nói rõ phải gặp đủ hay chỉ cần gặp một trong các sao được liệt kê. Riêng câu cung Mệnh có Tuế, Cái tọa thủ đồng cung thì ăn nói kiêu kỳ chỉ nói về trường hợp ở cung Mệnh, không phải nghĩa chung của Thái Tuế.",
+        "limitationsVi": [
+          "Nội dung này nói về sao Thái Tuế trong lá số gốc, không dùng để luận Thái Tuế của năm đang xem.",
+          "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+          "Nội dung tóm lược theo mục 3.58, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+        ]
+      },
+      "citationsUsed": [
+        "D4-TUE-1:2-2",
+        "D4-TUE-2:3-3",
+        "D4-TUE-3:4-4",
+        "D4-TUE-4:5-5",
+        "D4-TUE-5:6-6",
+        "D4-TUE-6:7-7"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (A, B): limitations state anchor/hash, image-check, authentication, rights and editorial-review status",
+          "change": "Deleted both status paragraphs; limitations now hold only the reading scope, the permitted app facts and a plain attribution to mục 3.58."
+        },
+        {
+          "finding": "MEDIUM (A, B): English and engineering jargon (natal, hash, review, InterpretationUnit, byte PDF, AND/OR)",
+          "change": "Rewrote overview, conditions and limitations in plain Vietnamese; the comma ambiguity is now explained as 'sách không nói rõ phải gặp đủ hay chỉ cần gặp một trong các sao'."
+        },
+        {
+          "finding": "LOW (A, B): 'ngăn trở' dropped the scope 'mọi công việc'",
+          "change": "Now 'ngăn trở mọi công việc, gây rắc rối' as in line 1438."
+        },
+        {
+          "finding": "LOW (A, B): 'ít giao thiệp' should be 'không thích giao thiệp'",
+          "change": "Now 'không thích giao thiệp' (line 1432)."
+        },
+        {
+          "finding": "LOW (A): the neutral 'xét đoán, lý luận' sat under Ý nghĩa cát",
+          "change": "Moved it to the overview; the favourable section keeps only the two conditional favourable readings."
+        },
+        {
+          "finding": "Hedge 'không phải căn cứ định lượng phúc thọ hoặc xác định sự kiện riêng'",
+          "change": "Replaced it with the single traditional-frame sentence; all adverse readings stay at full strength, with 'Theo sách' and 'sách ghi'."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "Independent authoring subagent rewrote public wording from the whole Tân Biên section and both recorded/unrecorded rejection reports; claims, conditions, polarity and citations unchanged."
+      }
+    },
+    {
+      "revisionId": "thieu_am.r1",
+      "starId": "thieu_am",
+      "base": {
+        "recordId": "supporting-stars-v1.thieu_am",
+        "contentDigest": "936037fcace44031b0803e53955f2858b90bc5f8a0e60c05c0e5201a10b3a9b5",
+        "sourceRevision": "3f386c0aee08e282a3b02dbffe9f285d94586b4ad9cace327af4fcc1d245e83f",
+        "editorialVersion": "supporting-d-completion.1"
+      },
+      "editorialVersion": "supporting-d-completion.1+thieu_am.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thieu_am-936037fcace4.json",
+        "reviewedDigest": "936037fcace44031b0803e53955f2858b90bc5f8a0e60c05c0e5201a10b3a9b5",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Mục 3.59 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang) viết chung cho Thiếu Dương và Thiếu Âm. Phần này chỉ dùng câu sách nói rõ áp dụng cho cả Thiếu Âm: Thiếu Dương hay Thiếu Âm gặp Khoa.",
+        "favourableVi": "Theo sách, Thiếu Dương hay Thiếu Âm gặp Khoa, hoặc đồng cung, hoặc xung chiếu, thì kết hợp thành bộ sao gia tăng phúc thọ, cứu khốn phò nguy (sách in là “Cứu khổn”), giải trừ bệnh tật, tai họa. Chỉ cần một trong hai cách gặp: đồng cung hoặc xung chiếu.",
+        "unfavourableVi": "Câu sách dùng ở đây không nêu ý nghĩa bất lợi; không suy ra rằng không gặp Khoa thì sinh tai họa.",
+        "conditionsVi": "Lời luận áp dụng khi Thiếu Dương hoặc Thiếu Âm gặp Khoa, đồng cung hoặc xung chiếu. Câu về Thiếu Dương gặp Nhật sáng sủa chỉ nói riêng Thiếu Dương nên không áp cho Thiếu Âm. Ứng dụng không tự áp dụng điều kiện gặp Khoa này vào lá số.",
+        "limitationsVi": [
+          "Phần mô tả chung ở đầu mục 3.59 viết cho cả cặp Thiếu Dương, Thiếu Âm và chưa được quy riêng cho Thiếu Âm, nên không trình bày ở đây như nghĩa riêng của Thiếu Âm.",
+          "Lời luận giải trừ bệnh tật không phải chẩn đoán hay bảo đảm khỏi bệnh.",
+          "Nội dung tóm lược theo mục 3.59, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+        ]
+      },
+      "citationsUsed": [
+        "D4-AM-1:2-4"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (A, B): limitations state anchor/hash, image-check, source authentication, rights clearance and editorial approval",
+          "change": "Deleted those paragraphs; kept only 'không phải chẩn đoán hay bảo đảm khỏi bệnh' and a plain attribution to mục 3.59."
+        },
+        {
+          "finding": "MEDIUM (A, B): jargon ('school binding', 'quyền thực thi chuyển hóa Khoa', 'chủ thể lựa chọn', 'Không đổi hai lựa chọn thành yêu cầu đồng thời', hash, review, InterpretationUnit)",
+          "change": "Rewrote the overview, favourable and conditions sections in plain Vietnamese; the OR alternative is now 'Chỉ cần một trong hai cách gặp: đồng cung hoặc xung chiếu'; the non-application is the permitted app fact."
+        },
+        {
+          "finding": "LOW (A, B): 'cứu khổ phò nguy' mistranscribes 'Cứu khổn'; 'kết hợp thành bộ sao' was dropped",
+          "change": "Now 'kết hợp thành bộ sao gia tăng phúc thọ, cứu khốn phò nguy (sách in là “Cứu khổn”)'."
+        },
+        {
+          "finding": "LOW (A, B): the exclusion of the shared heading text is disclosed only cryptically; the overview is awkward",
+          "change": "The overview now says plainly that the section is shared and that only the Khoa sentence is used; the limitations disclose that the shared opening description is not assigned to Thiếu Âm; the conditions disclose that the Nhật clause is Thiếu Dương only."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "Independent authoring subagent rewrote public wording from the whole Tân Biên section and both recorded/unrecorded rejection reports; claims, conditions, polarity and citations unchanged."
+      }
+    },
+    {
+      "revisionId": "quan_phu_f9.r1",
+      "starId": "quan_phu_f9",
+      "base": {
+        "recordId": "supporting-stars-v1.quan_phu_f9",
+        "contentDigest": "fea7fd49b7bdd57ce337a96f8a4777b451ad4305012348f87d0e2c1e2500a700",
+        "sourceRevision": "8d2b6e23ab8090edb151bfda6ec4498057f5d95678b7488e4cd4faea60257cb6",
+        "editorialVersion": "supporting-d-completion.1"
+      },
+      "editorialVersion": "supporting-d-completion.1+quan_phu_f9.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/quan_phu_f9-fea7fd49b7bd.json",
+        "reviewedDigest": "fea7fd49b7bdd57ce337a96f8a4777b451ad4305012348f87d0e2c1e2500a700",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Quan Phù ở đây là sao thuộc vòng Thái Tuế. Theo mục 3.60 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Quan Phù chủ người biết xét đoán, lý luận, hay giúp đỡ; đồng thời chủ thị phi, kiện cáo và những việc có liên quan đến pháp luật.",
+        "favourableVi": "Theo sách, Quan Phù biết xét đoán, lý luận và hay giúp đỡ. Gặp sao tốt đẹp thì làm cho tốt đẹp thêm. Gặp Xương, Khúc, Tuế thì có lợi cho những việc liên quan đến pháp luật.",
+        "unfavourableVi": "Theo sách, Quan Phù chủ thị phi, kiện cáo. Gặp sao xấu xa thì làm cho xấu xa thêm. Gặp Liêm, Tang, Hổ thì tổn hại đến công danh, quyền thế, gây họa một cách khủng khiếp; sách ghi chủ bệnh tật, tai nạn, tang thương, thị phi, kiện cáo, tù tội. Gặp Tuế, Đà, Kỵ thì tổn hại đến công danh, quyền thế, gây rắc rối, ngăn trở mọi việc; sách ghi chủ thị phi, kiện cáo, giam cầm. Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể.",
+        "conditionsVi": "Mỗi lời luận gắn với đúng nhóm sao sách nêu (sao tốt đẹp; sao xấu xa; Xương, Khúc, Tuế; Liêm, Tang, Hổ; Tuế, Đà, Kỵ) và không chuyển sang nhóm khác. Sách không kể tên các sao thuộc nhóm “sao tốt đẹp” hay “sao xấu xa”, cũng không nói rõ phải gặp đủ hay chỉ cần gặp một trong các sao được liệt kê.",
+        "disputesVi": "Quan Phù ở đây là sao thuộc vòng Thái Tuế, khác với Quan Phủ thuộc vòng Bác Sĩ. Vì tên hai sao gần giống nhau nên hai sao được giữ riêng, không gộp lời luận của sao này cho sao kia.",
+        "limitationsVi": [
+          "Nội dung này chỉ nói về Quan Phù vòng Thái Tuế trong lá số gốc; không áp sang Quan Phủ vòng Bác Sĩ hay Quan Phù của năm đang xem.",
+          "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+          "Nội dung tóm lược theo mục 3.60, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+        ]
+      },
+      "citationsUsed": [
+        "D4-PHU-1:2-2",
+        "D4-PHU-2:3-3",
+        "D4-PHU-3:4-4",
+        "D4-PHU-4:5-5",
+        "D4-PHU-5:6-6",
+        "D4-PHU-6:7-7"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (A, B): limitations state anchor/hash, image-check, authentication, rights and editorial-approval status",
+          "change": "Deleted both status paragraphs; kept the reading-scope sentence in plain words, the permitted app facts and an attribution to mục 3.60."
+        },
+        {
+          "finding": "MEDIUM (A, B): jargon (natal, mệnh đề Boolean, catalog identity, alias, bản làm việc, không sửa lịch sử, hash, review, InterpretationUnit)",
+          "change": "Rewrote the overview, conditions, disputes and limitations in plain Vietnamese."
+        },
+        {
+          "finding": "MEDIUM (B) / LOW (A): the dispute paragraph is an internal data note that points to a working document",
+          "change": "Replaced it with a neutral note for readers: Quan Phù of the Thái Tuế ring differs from Quan Phủ of the Bác Sĩ ring, and their readings are kept apart."
+        },
+        {
+          "finding": "LOW (A, B): the overview attributes the ring membership to section 3.60",
+          "change": "The ring is now stated as a separate identification sentence before 'Theo mục 3.60 ...'."
+        },
+        {
+          "finding": "Hedge 'tất cả phải giữ nguyên điều kiện, không biến thành kết quả chắc chắn'",
+          "change": "Replaced it with the single traditional-frame sentence; 'Tác họa một cách khủng khiếp' is kept as 'gây họa một cách khủng khiếp'."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "Independent authoring subagent rewrote public wording from the whole Tân Biên section and both recorded/unrecorded rejection reports; claims, conditions, polarity and citations unchanged."
+      }
+    },
+    {
+      "revisionId": "dau_quan.r1",
+      "starId": "dau_quan",
+      "base": {
+        "recordId": "supporting-stars-v1.dau_quan",
+        "contentDigest": "c661ab6a10e6d56f9ff0e5c7403d698c8b067c4ace19952f8727d186c8a96024",
+        "sourceRevision": "ff12edc701d61adce364ceb1586f9c1b2ac5b4d08f33ad291a32805e95b03bfe",
+        "editorialVersion": "supporting-individual-successors.1"
+      },
+      "editorialVersion": "supporting-individual-successors.1+dau_quan.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dau_quan-c661ab6a10e6.json",
+        "reviewedDigest": "c661ab6a10e6d56f9ff0e5c7403d698c8b067c4ace19952f8727d186c8a96024",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Theo mục 3.51 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Đẩu Quân thuộc Hỏa, chủ tính nghiêm nghị, khắc nghiệt, giữ gìn của cải bền vững và không lợi ích cho sự sinh nở. Sách nêu thêm một lời luận nghịch khi gặp nhiều Sát tinh và một lời luận thuận khi Đẩu Quân ở cung Quan Lộc.",
+        "favourableVi": "Theo sách, Đẩu Quân giữ gìn của cải bền vững. Khi cung Quan Lộc có Đẩu tọa thủ (sách ghi tắt là “Đẩu”, trong mục này thường hiểu là Đẩu Quân), gặp nhiều sao sáng sủa, tốt đẹp hội hợp, nhất là Tử, Phủ, thì được hưởng phú quý song toàn, lại có uy quyền hiển hách, danh tiếng lừng lẫy.",
+        "unfavourableVi": "Theo sách, Đẩu Quân chủ tính khắc nghiệt và không lợi ích cho sự sinh nở. Gặp nhiều Sát tinh hội hợp thì gian giả, quỷ quyệt. Đây là lời luận truyền thống của sách, không phải kết luận vô sinh, chẩn đoán hay lời đoán cho một người cụ thể.",
+        "conditionsVi": "Lời luận gian giả, quỷ quyệt chỉ áp dụng khi gặp nhiều Sát tinh hội hợp. Lời luận phú quý, uy quyền, danh tiếng chỉ áp dụng khi Đẩu Quân tọa thủ cung Quan Lộc và gặp nhiều sao sáng sủa, tốt đẹp hội hợp, nhất là Tử, Phủ. Sách không kể tên các sao thuộc nhóm “Sát tinh” hay “sao sáng sủa, tốt đẹp”, và không nói rõ có bắt buộc phải gặp Tử, Phủ hay không.",
+        "limitationsVi": [
+          "Nội dung chỉ theo một mục của Tân Biên, không phải kết luận về lá số cá nhân và không đánh giá tổng cát hung.",
+          "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+          "Nội dung tóm lược theo mục 3.51, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+        ]
+      },
+      "citationsUsed": [
+        "IS-DAU-0:1-1",
+        "IS-DAU-1:2-2",
+        "IS-DAU-2:3-3",
+        "IS-DAU-3:4-4"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (A, B): limitations state anchor/hash, a stale bundle-blocked process claim, and PDF-byte, image, authentication and rights status",
+          "change": "Deleted the whole paragraph; added a plain attribution to mục 3.51."
+        },
+        {
+          "finding": "MEDIUM (A, B): jargon (Boolean, P2/P3 tương tác, hash, Bundle editorial, hồ sơ review, byte PDF)",
+          "change": "Rewrote the conditions and limitations in plain Vietnamese; non-application is the permitted app fact."
+        },
+        {
+          "finding": "LOW (A, B): 'Riêng tại Quan Lộc' should name the occupancy 'Cung Quan Lộc có Đẩu tọa thủ'",
+          "change": "Now 'Khi cung Quan Lộc có Đẩu tọa thủ', with the abbreviation 'Đẩu' disclosed as the usual reading Đẩu Quân; the conditions say 'Đẩu Quân tọa thủ cung Quan Lộc'."
+        },
+        {
+          "finding": "LOW (A): 'biểu tượng bất lợi về sinh nở' distances the reading",
+          "change": "Now 'Theo sách, ... không lợi ích cho sự sinh nở', followed by 'lời luận truyền thống của sách, không phải kết luận vô sinh, chẩn đoán ...'."
+        },
+        {
+          "finding": "LOW (B): stale process claim",
+          "change": "Removed with the HIGH fix."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "Independent authoring subagent rewrote public wording from the whole Tân Biên section and both recorded/unrecorded rejection reports; claims, conditions, polarity and citations unchanged."
+      }
+    },
+    {
+      "revisionId": "pha_toai.r1",
+      "starId": "pha_toai",
+      "base": {
+        "recordId": "supporting-stars-v1.pha_toai",
+        "contentDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d",
+        "sourceRevision": "de3284c1ffe8915835d474d45bbae9634e6c6a291d302cddd00d85fd5a1dbd9f",
+        "editorialVersion": "supporting-individual-successors.1"
+      },
+      "editorialVersion": "supporting-individual-successors.1+pha_toai.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/pha_toai-5a012f7c5a78.json",
+        "reviewedDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Theo mục 3.55 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Phá Toái thuộc Hỏa đới Kim, chủ tính táo bạo, chóng chán, phá ngang, hao tán. Sách nêu thêm một lời luận thuận cho trường hợp đồng cung ở cung Mệnh.",
+        "favourableVi": "Theo sách, cung Mệnh có Lưu tọa thủ gặp Phá đồng cung, sách gọi là “toán quân lưỡng phá”, thì dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. Sách chỉ ghi tắt “Lưu” và “Phá”; cách hiểu thường gặp là Lưu Hà và Phá Toái, đây là cách hiểu chứ không phải chữ của sách. Lời luận này dành cho cặp sao đồng cung ở Mệnh, không phải nghĩa cát riêng của Phá Toái.",
+        "unfavourableVi": "Theo sách, Phá Toái chủ tính táo bạo, chóng chán, phá ngang, hao tán và gây trở ngại trong mọi công việc. Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể.",
+        "conditionsVi": "Lời luận thuận chỉ áp dụng khi cung Mệnh có sao Lưu tọa thủ và gặp Phá đồng cung; không áp dụng cho Phá Toái đứng một mình hay ở cung khác. Ứng dụng không tự áp dụng điều kiện đồng cung này vào lá số.",
+        "limitationsVi": [
+          "Nội dung chỉ theo một mục của Tân Biên, không phải kết luận về lá số cá nhân và không đánh giá tổng cát hung.",
+          "Vì sách chỉ ghi tắt “Lưu” và “Phá” và không giải thích thêm tên “toán quân lưỡng phá”, việc hiểu hai chữ này là Lưu Hà và Phá Toái là cách hiểu thông thường, không phải lời sách ghi rõ.",
+          "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+          "Nội dung tóm lược theo mục 3.55, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+        ]
+      },
+      "citationsUsed": [
+        "IS-PHA-0:1-1",
+        "IS-PHA-1:2-2",
+        "IS-PHA-2:3-3"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH (A, B): limitations state anchor/hash, a bundle-blocked process claim, and PDF-byte, image, authentication and rights status",
+          "change": "Deleted the whole paragraph; added a plain attribution to mục 3.55."
+        },
+        {
+          "finding": "HIGH (B) / MEDIUM (A): jargon (sao natal, profile an Lưu Hà, công thức natal hiện hành, P2/P3 tương tác, Bundle editorial, hash, byte PDF, hồ sơ review, internal reader instruction)",
+          "change": "Rewrote the overview, conditions and limitations in plain Vietnamese; the only implementation statement left is the permitted app fact."
+        },
+        {
+          "finding": "MEDIUM (A, B): 'Lưu' and 'Phá' are silently resolved to Lưu Hà and Phá Toái, and '(toán quân lưỡng phá)' is dropped",
+          "change": "The text now gives the book's abbreviated wording, keeps the pattern name 'toán quân lưỡng phá', and presents Lưu Hà and Phá Toái as the usual interpretation, not the book's words; the ambiguity is disclosed in the limitations."
+        },
+        {
+          "finding": "MEDIUM (B) / LOW (A): unsupported 'sao natal theo năm sinh' placement scope",
+          "change": "Removed from the overview."
+        },
+        {
+          "finding": "MEDIUM (B) / LOW (A): the hedge 'không khẳng định mọi công việc thực tế ... đều thất bại' softens 'gây trở ngại trong mọi công việc' and introduces 'thất bại'",
+          "change": "Replaced it with 'Theo sách ... gây trở ngại trong mọi công việc' plus the standard traditional-frame sentence."
+        },
+        {
+          "finding": "MEDIUM (B): an undocumented Lưu Hà placement-profile dispute is asserted; MEDIUM (B): statements about the app/engine are unsupported",
+          "change": "Removed the profile-difference and engine-state statements; only the permitted fact that the app does not apply combination conditions remains."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "Independent authoring subagent rewrote public wording from the whole Tân Biên section and both recorded/unrecorded rejection reports; claims, conditions, polarity and citations unchanged."
+      }
+    },
+    {
+      "revisionId": "quan_phu_f9.r2",
+      "starId": "quan_phu_f9",
+      "base": {
+        "recordId": "supporting-stars-v1.quan_phu_f9",
+        "contentDigest": "f56a9c0d4411d6ee76cf1b17e6c4d7be8f1c12530a19caaf82aba85495c66d36",
+        "sourceRevision": "bd3615e669b1a7b3292ab93548095615c0cb993c2f514194d91661c41a391b6c",
+        "editorialVersion": "supporting-d-completion.1+quan_phu_f9.r1"
+      },
+      "editorialVersion": "supporting-d-completion.1+quan_phu_f9.r1+quan_phu_f9.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/quan_phu_f9-f56a9c0d4411.json",
+        "reviewedDigest": "f56a9c0d4411d6ee76cf1b17e6c4d7be8f1c12530a19caaf82aba85495c66d36",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Mục này được xếp cho Quan Phù vòng Thái Tuế (xem phần Khác biệt nguồn). Theo mục 3.60 sách Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), Quan Phù chủ người biết xét đoán, lý luận, hay giúp đỡ; đồng thời chủ thị phi, kiện cáo và những việc có liên quan đến pháp luật.",
+        "disputesVi": "Mục 3.60 chỉ ghi tên “Quan Phù”, không nói sao thuộc vòng nào. Việc xếp mục này cho Quan Phù vòng Thái Tuế dựa vào vị trí của mục trong sách, ngay sau các mục Thái Tuế và Thiếu Dương, Thiếu Âm; đây là cách xếp của người biên soạn, không phải lời sách ghi rõ. Vì vậy lời luận ở đây được giữ riêng, không gộp sang Quan Phủ vòng Bác Sĩ.",
+        "limitationsVi": [
+          "Nội dung này được xếp cho Quan Phù vòng Thái Tuế trong lá số gốc; không áp sang Quan Phủ vòng Bác Sĩ hay Quan Phù của năm đang xem.",
+          "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+          "Nội dung tóm lược theo mục 3.60, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+        ]
+      },
+      "citationsUsed": [
+        "D4-PHU-1:2-2"
+      ],
+      "rationale": [
+        {
+          "finding": "MEDIUM disputes_and_gaps: the text stated as fact that §3.60 is the Thái Tuế-ring Quan Phù, although the heading names no ring.",
+          "change": "The overview, disputes and limitations now say the ring assignment rests on the section's position in the book and is the compiler's arrangement, not the book's words; the uncited roster claim is not made."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "Wording revision applying the recorded rejection's fix, without the uncited roster claim; claims, conditions, polarity and citations unchanged."
+      }
+    }
+  ]
+}

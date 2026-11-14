@@ -213,3 +213,23 @@ The owner decided OD-SUP-KV-01 in chat:
 `thien_khoi` and `thien_viet` are registered with the same public text. The text reports what the 全書 says of the pair, discloses that the source gives neither star a meaning of its own, and discloses, but does not present, the Ming/Qing-disputed 痼疾 clause. Version `.6` (digest `420916f4bbaf`) was approved by four independent reviewers, two per record. Five earlier versions were rejected, partly rejected, or withdrawn after an audit, for scope, strength, condition and polarity defects. None of the earlier reports was recorded in the ledger; all are committed under [`supporting-release-audit/unrecorded-reviews/`](../release-preparation/supporting-release-audit/unrecorded-reviews/INDEX.json).
 
 General supporting records: **54 canonical, 47 RELEASED**, 7 WITHHELD, 25 unregistered. The campaign inventory clock (`EVALUATION_AS_OF`) moved to `2026-11-13T18:15:00Z`. Source authentication and rights stay UNRESOLVED.
+
+---
+
+## Checkpoint 2026-11-14 — Tân Biên pair cohort (OD-SUP-PAIR-01) and the seven withheld records released
+
+The owner adopted OD-SUP-PAIR-01 in chat. Under it, 24 stars that Tân Biên treats only as pairs or groups get a general record carrying their section's joint text. The text states visibly that the source gives none of them a meaning of its own. The cohort folder is [`supporting-tanbien-pairs-1/`](../release-preparation/supporting-tanbien-pairs-1/README.md).
+
+Two independent `claude-opus-editorial` reviewers approved each current digest. Reviewer A is recorded in the ledger; reviewer B is filed under `second-reviews/`.
+
+The seven records withheld since earlier waves (Thái Tuế, Thiếu Âm, Quan Phù, Giải Thần, Thiên Tài, Phá Toái, Đẩu Quân) were reviewed against their complete Tân Biên section.
+- **Private source text.** The section text was rebuilt from the PDF. Each file was selected only by the hash already committed in the record and stored in the private `.b3/ai-review/source-context/` folder. A hash match is not authentication.
+- **Giải Thần and Thiên Tài** were approved as they stood.
+- **The other five** were rejected for status wording and engineering jargon in the public text. Those rejections are recorded. The five were revised in `REVISIONS-10.json` and then approved by two new reviewers each.
+- **Quan Phù** needed a second revision (r2): its ring assignment is now disclosed as the compiler's arrangement.
+
+All reports that were not recorded are committed under `unrecorded-reviews/`.
+
+General supporting records: **78 canonical, 78 RELEASED**, 0 WITHHELD, 1 unregistered (Quan Phủ `quan_phu_1ee7`, whose identity is ambiguous in Tân Biên). The campaign inventory clock moved to `2026-11-14T04:07:00Z`. Source authentication and rights stay UNRESOLVED.
+
+Open: the release-audit matrix still classifies 8 released records as `SOURCE_BLOCKED`. The complete section text those reviews used sits in a private folder, so a checkout without it cannot rebuild the same review input.

@@ -1,0 +1,60 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "quan_phu_f9",
+  "reviewedDigest": "f56a9c0d4411d6ee76cf1b17e6c4d7be8f1c12530a19caaf82aba85495c66d36",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:57:33Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "All six clauses of section 3.60 (lines 1453-1461) are rendered; 'Tác họa một cách khủng khiếp' paraphrased as 'gây họa một cách khủng khiếp' without loss. Heading element '(Hỏa)' not shown; not a reading.", "locator": "3.60:1452-1461"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Each reading stays bound to its co-star group; unnamed sets and all-or-any connective disclosed.", "locator": "sections[3].paragraphs[0]"}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Adverse readings kept at full strength: bệnh tật, tai nạn, tang thương, tù tội, giam cầm, 'gây họa một cách khủng khiếp'. No sex- or period-specific sentence in the section.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "Section 3.60 itself does not say which ring its 'Quan Phù' belongs to; the Thái Tuế-ring identity rests on the section's position after Thái Tuế and Thiếu Dương/Thiếu Âm and on the spelling, and the bundle's dispute notes the book later repeats 'Quan Phù' in the Bác Sĩ roster. The public disputes section keeps the two stars separate neutrally, which is adequate; a clearer wording would add that the section does not itself name the ring, e.g. 'Mục 3.60 không tự ghi Quan Phù thuộc vòng nào; việc xếp vào vòng Thái Tuế dựa theo thứ tự các mục trong sách.'", "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "'Quan Phù ở đây là sao thuộc vòng Thái Tuế' and 'khác với Quan Phủ thuộc vòng Bác Sĩ' are identity/scope statements from general catalogue knowledge, not from 3.60. They assign no meaning, so they are not treated as an inferred reading.", "locator": "sections[0].paragraphs[0]"},
+        {"severity": "INFO", "text": "Death/illness/imprisonment items framed as 'sách ghi chủ ...' with a traditional-reading disclaimer; no certain prediction.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attributed to mục 3.60, Tân Biên (Thái Thứ Lang). No Han characters; no status claims.", "locator": "sections[5].paragraphs[2]"}
+      ]
+    }
+  },
+  "summary": "Checked public text against the complete parsed section 3.60 (lines 1452-1461). All favourable and adverse clauses are present with their exact co-star conditions; adverse readings keep full strength under a traditional frame; no Han text or status claims. LOW notes only, on the ring identity being a catalogue scoping assumption rather than a statement of the section. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

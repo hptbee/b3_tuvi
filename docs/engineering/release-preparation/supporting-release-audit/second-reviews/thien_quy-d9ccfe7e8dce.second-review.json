@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_quy",
+  "reviewedDigest": "d9ccfe7e8dce6a1116c337b03c7789d2147e9ba8d7fb942e22d0b50a0599a1f7",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:28:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every favourable statement maps to TB-3-35 lines 2-4, 7 and 8 (thông minh, vui vẻ, ôn hòa, trọng ân nghĩa; nhân hậu, từ thiện; cứu khổn phò nguy; đem lại nhiều sự may mắn; giải trừ bệnh tật tai họa; chế tính hoa nguyệt, dâm đãng của Đào, Hồng; gặp Sát tinh vô hại). Element Thổ for Thiên Quý matches line 1 ('Thiên Qúy (Thổ)'). 'Cứu khổn' is correctly read as 'cứu khốn'. Nothing invented; no long copying.",
+          "locator": "sections[1].paragraphs[0-1]; TB-3-35:1-8"
+        },
+        {
+          "severity": "LOW",
+          "text": "TB-3-35 lines 5-6 are not among the citations. Per the operator context the citations are the whole section excluding page footers, so lines 5-6 are taken to be footers (section spans a page break); this could not be independently confirmed from the bundle. The negative statement 'Mục này không nêu nghĩa xấu nào cho hai sao' depends on that.",
+          "locator": "TB-3-35:5-6; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The disputes paragraph names the comparison section 'mục Long Đức – Phúc Đức', but the cited TB-3-63 lines 4-5 do not include the section heading. The Tứ Đức context of line 4 makes the identification very likely; citing TB-3-63 line 1 would make it checkable.",
+          "locator": "sections[4].paragraphs[0]; TB-3-63:4-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Đào/Hồng restraint is kept conditional on Đào Hoa or Hồng Loan being present; the record discloses that the source abbreviates 'Đào, Hồng' and does not say whether same-palace or hội chiếu is required. The sát tinh statement is kept conditional and the unspecified set of sát tinh is disclosed. No brightness, palace, sex or period condition is invented; none is in the source.",
+          "locator": "sections[3].paragraphs[0]; TB-3-35:7-8"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All source readings are favourable and rendered at full strength. The section has no unfavourable, women-only, men-only or period reading to preserve; the record states the absence and warns against inferring that the stars are always good. 'dâm đãng' is correctly attributed to Đào, Hồng, not to these stars.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview says twice that the book treats the two stars in one item ('luận chung Ân Quang và Thiên Quý trong một mục' and 'Sách luận chung hai sao trong một mục và không cho sao nào...'). Optional tightening: 'Tân Biên của Thái Thứ Lang luận chung Ân Quang và Thiên Quý trong một mục và không cho sao nào một nghĩa riêng; sách ghi Ân Quang thuộc Mộc, Thiên Quý thuộc Thổ.'",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Source spelling 'Thiên Qúy' normalised to 'Thiên Quý' and 'khổn' to 'khốn'; classical terms (hoa nguyệt, sát tinh, cứu khốn phò nguy) kept.",
+          "locator": "sections[0], sections[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The single textual variant ('tinh hoa nguyệt' read as 'tính hoa nguyệt') is shown neutrally with the internal parallel in §3.63 lines 4-5, which read 'tính hoa nguyệt, dâm đãng của Đào, Hồng'. This is an emendation of one witness, not a disagreement between witnesses, so the pair rule against presenting either reading does not apply. Gaps (no individual meaning per star, unspecified sát tinh, unspecified placement) are acknowledged.",
+          "locator": "sections[4], sections[5]; TB-3-35:7; TB-3-63:4-5"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'Giải trừ bệnh tật, tai họa' is framed as a traditional reading and explicitly not a health guarantee; the text is labelled general star meaning, not a conclusion about the reader. No certain prediction, no scientific or diagnostic claim, no meaning inferred from the star name or placement.",
+          "locator": "sections[0], sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Thái Thứ Lang, Tân Biên is correct. Public text has no Han characters and states no rights, authentication, image-check, review, release or approval status. Short source lines are paraphrased, not reproduced at length. Authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and theme of the Thiên Quý record against the cited TB-3-35 lines 1-4, 7, 8 and TB-3-63 lines 4-5, under the pair context OD-SUP-PAIR-01. The joint text is faithful, the pair treatment is stated visibly, the element Thổ matches the heading, conditions on Đào/Hồng and sát tinh are kept and their open points disclosed, the health reading is framed traditionally, and the tinh/tính emendation is shown neutrally. The text matches its partner Ân Quang except for element. Only LOW/INFO findings (uncited lines 5-6 taken as footers per operator context, uncited §3.63 heading, a repetitive overview sentence). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

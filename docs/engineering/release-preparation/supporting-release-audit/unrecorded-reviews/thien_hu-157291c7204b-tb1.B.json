@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hu",
+  "reviewedDigest": "157291c7204b6fc7a62a13fd48a2280a15c50386e4d0afb3151ada46f008e0e6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:18:50Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The statement 'Sách ghi hai sao đắc địa ở Tý, Ngọ, Mão, Dậu, Sửu, Mùi' is not supported by any cited line. The bundle cites only TB-3-29 lines 1, 3, 4 and 5; none lists đắc địa branches (line 2 is never cited, and claims.conditions is empty). Fix: either cite the exact source line that lists the đắc địa branches (and encode it in claims.conditions), or delete the clause 'Sách ghi hai sao đắc địa ở Tý, Ngọ, Mão, Dậu, Sửu, Mùi;' and begin the paragraph with 'Câu về lời nói đanh thép chỉ áp dụng khi đắc địa.'",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'sự ngăn trở chỉ ở buổi đầu' adds 'chỉ', which the source (TB-3-29:4 'làm ngăn trở mọi công việc buổi đầu (tiên trở, hậu thành)') does not have; suggest 'Sách cũng ghi việc ngăn trở là ở buổi đầu, về sau thì thành (tiên trở, hậu thành).'",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "A brightness condition with six specific branches is published while claims.conditions is [] and no cited line supports the branch list, so the condition cannot be verified as the source's own and may be invented. The đắc địa gating of the 'lời nói thêm đanh thép' reading (TB-3-29:5) is itself correctly kept. Fix as in source_fidelity: cite and encode the branch list, or remove it.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (đa sầu, đa cảm, buồn rầu, hoảng hốt, hay suy nghĩ xa xôi; gây bệnh tật, tang thương; ngăn trở mọi công việc buổi đầu) are rendered at full strength; the favourable đắc địa reading and 'hậu thành' are kept without amplification.",
+          "locator": "sections[1-2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview says the same thing twice ('luận chung Thiên Khốc và Thiên Hư trong một mục' and 'Sách luận chung hai sao trong một mục và không tách nghĩa riêng cho từng sao'); suggest merging into one sentence.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "claims.excludedScopes declares FUNCTION_PALACE_LINES_NOT_ENCODED_OD_SUP_PAIR_01, i.e. the section has palace-tied lines that are left out, but the public text never tells the reader that such lines exist and are not shown ('chưa áp thành diễn giải theo cung chức năng' describes app scope, not an omission from the source). Fix: add to the limitations paragraph: 'Mục này trong sách còn có những câu luận theo từng cung chức năng; các câu ấy chưa được trình bày ở đây.'",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The uncited branch list 'Tý, Ngọ, Mão, Dậu, Sửu, Mùi' is a claim beyond the cited sources. Illness and mourning readings are correctly framed ('Theo sách', 'lời luận cổ, không phải lời đoán về một người cụ thể'); no certain prediction found.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Thái Thứ Lang, Tân Biên; joint treatment of Thiên Khốc and Thiên Hư stated visibly as OD-SUP-PAIR-01 requires; no Han characters; no rights, authentication, image-check, review or release status in public text; source authentication and rights remain UNRESOLVED. Content is identical to the Thiên Khốc record and both stars are Thủy per TB-3-29:1, consistent with the pair rule.",
+          "locator": "sections[0], sections[4]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and fact against TB-3-29 lines 1, 3, 4 and 5. Classification (Bại tinh), element (Thủy), the adverse readings, the tiên trở hậu thành reading and the đắc địa-gated sharp-speech reading are faithful, correctly framed and at full strength. The record is rejected because the conditions paragraph states a đắc địa branch list (Tý, Ngọ, Mão, Dậu, Sửu, Mùi) that no cited line supports and claims.conditions does not encode, and because the public text does not disclose that the source's palace-tied lines are omitted.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

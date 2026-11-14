@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "phuc_duc",
+  "reviewedDigest": "9d3cd21c7e4297af1436884e17afd01869e9dc6afe37fc4a007883fb0d53f273",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:39:20Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement maps to TB-3-63 lines 1-5: heading (Long Đức Thủy, Phúc Đức Thổ), lines 2-3 (đức độ, đoan chính, hòa nhã, nhân hậu, từ thiện; giải trừ những bệnh tật, tai họa), lines 4-5 (gặp Thiên Đức, Nguyệt Đức thành bộ Tứ Đức chế được tính hoa nguyệt, dâm đãng của Đào, Hồng). Close paraphrase of a five-line section; no lengthy copying. Element Thổ matches the heading for this star.",
+          "locator": "TB-3-63:1-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "Overview repeats the same fact twice ('luận chung Long Đức và Phúc Đức trong một mục' and 'Sách luận chung hai sao trong một mục'). Redundant but accurate; optional tightening.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tứ Đức condition (meeting both Thiên Đức and Nguyệt Đức) is kept; the record states that the source does not say whether same-palace or hội chiếu is required. Base qualities and the giải trừ reading are correctly unconditional; no brightness, palace, sex or period condition is invented.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph splits the source sentence into 'câu về bộ Tứ Đức' and 'câu chế tính hoa nguyệt' as if two sentences; in the source the restraint is performed by the assembled Tứ Đức set. The favourable paragraph keeps the chain correctly, and 'Đào Hoa hoặc Hồng Loan' is a reasonable reading of 'Đào, Hồng'. Optional: 'Câu chế tính hoa nguyệt thuộc cùng câu Tứ Đức, và chỉ có nghĩa khi có Đào Hoa hoặc Hồng Loan'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Section contains only favourable readings; the record says so and warns against inferring the stars are always good. 'dâm đãng' (attributed to Đào, Hồng) is retained at full strength. No women-only, men-only, period or adverse reading exists in the cited section to omit.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'hai sao chủ sự có đức độ' is slightly unidiomatic ('chủ sự' also means an office head); 'hai sao chủ về đức độ, ...' would read more naturally. Meaning is intelligible.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'lời luận cổ' for a twentieth-century Vietnamese compilation is loose; 'lời luận truyền thống' (as used in the overview) would be more consistent.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes in the bundle; joint treatment and absence of a separate meaning per star are disclosed visibly per OD-SUP-PAIR-01, the abbreviation Đào, Hồng is disclosed, and the open placement question is acknowledged. The star Phúc Đức is explicitly distinguished from the Phúc Đức palace, which is important for this star.",
+          "locator": "sections[0], sections[3], sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'giải trừ những bệnh tật, tai họa' is attributed to the book ('Theo sách') and the limitations paragraph states it is not a health guarantee. No certain prediction about the reader; the app-fact statement 'không áp dụng quy tắc tương tác nào' is permitted.",
+          "locator": "sections[1].paragraphs[0], sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Thái Thứ Lang, Tân Biên is correct. No Han characters. Public text makes no claim about rights, authentication, image check, review, release or approval status. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence, fact and theme of the Phúc Đức record against TB-3-63 lines 1-5 (the whole Tân Biên §3.63 Long Đức - Phúc Đức section). The joint text is disclosed as shared with no separate meaning per star, the star is distinguished from the Phúc Đức palace, element Thổ matches the heading, the Tứ Đức condition and Đào/Hồng abbreviation are kept and disclosed, 'dâm đãng' is not softened, the absence of adverse readings is stated without overgeneralising, and the health reading is framed as traditional, not a guarantee. No Han characters and no status text. The record differs from its partner only in element. Only LOW wording issues remain; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

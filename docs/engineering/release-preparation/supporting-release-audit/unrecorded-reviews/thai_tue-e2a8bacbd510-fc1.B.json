@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thai_tue",
+  "reviewedDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:38:27Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Đà, Kỵ clause: source says 'ngăn trở mọi công việc' (1438); public text has only 'ngăn trở', dropping the scope 'mọi công việc'. Write 'ngăn trở mọi công việc, gây rắc rối'.",
+          "locator": "sections[2].paragraphs[0] vs 1438"
+        },
+        {
+          "severity": "LOW",
+          "text": "'ít giao thiệp' renders 'không thích giao thiệp' (1432), which is a disposition (does not like socialising), not a frequency. Use 'không thích giao thiệp'.",
+          "locator": "sections[2].paragraphs[0] vs 1432"
+        },
+        {
+          "severity": "INFO",
+          "text": "All six bullets of section 3.58 (1432-1443) are represented; the heading element '(Hỏa)' is not stated, which is acceptable."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions 'nhiều sao sáng sủa tốt đẹp', 'Xương, Khúc, Khôi, Việt', 'Đà, Kỵ', 'Sát tinh' and 'Cung Mệnh có Tuế, Cái tọa thủ đồng cung' are kept separate and unresolved; no invented condition found."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings including 'chiết giảm phúc thọ', 'tù tội', 'bệnh tật', 'tai nạn', 'tang thương' are kept at full strength with a traditional frame; 'ăn nói kiêu kỳ' (1443) is stated in the conditions section."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public copy contains English/internal engineering jargon unintelligible to readers: 'natal', 'hash', 'review', 'InterpretationUnit', 'byte PDF', 'editorial review', 'AND/OR'. Replace with plain Vietnamese or remove, e.g. overview: 'Chỉ xét Thái Tuế trong lá số gốc (vòng an theo năm sinh).'; conditions: 'Mỗi điều kiện được giữ riêng như nguồn ghi; không tự gộp các sao thành nhóm.'",
+          "locator": "sections[0], sections[3], sections[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Workflow instruction 'Người review phải đọc đầy đủ mục gốc' is addressed to reviewers, not readers; remove from public text.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school disagreement exists in the section; gaps are recorded in claims.gaps."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; longevity and illness readings are framed as 'lời luận nêu' with an explicit traditional-reading caveat."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states image-check, authentication, rights and review status, which the platform discloses canonically and the record must not: 'Chưa tải lại được byte PDF hoặc kiểm tra ảnh, không phải một InterpretationUnit được thực thi.' and 'Xác thực lịch sử, ảnh nguồn, quyền và editorial review chưa được hoàn tất.' Delete both sentences (and the anchor/hash/reviewer sentence); keep at most 'Nội dung tóm lược theo mục 3.58, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang).'",
+          "locator": "sections[4].paragraphs[1-2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all public text and claims against the full section 3.58 (parser lines 1431-1443). Content is faithful and keeps adverse readings at full strength with traditional framing; two LOW wording drifts. Rejected because the limitations section states image-check, authentication, rights and editorial-review status (HIGH) and the public copy uses English engineering jargon (MEDIUM).",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

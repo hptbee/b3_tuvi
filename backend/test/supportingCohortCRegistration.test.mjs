@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease,SUPPORTING_PATHS,LIBRARIES,syncAiLedger,servedResultOf} from '../scripts/buildStarRelease.mjs';
-import {SUPPORTING_COHORT_C,SUPPORTING_ADDITION_FILES} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_COHORT_C,SUPPORTING_ADDITION_FILES,SUPPORTING_TANBIEN_PAIRS_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedCohortC} from '../src/knowledge/stars/supportingPreparedAdditions.js';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
 import {SUPPORTING_PATCH_KEYS, revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
@@ -106,7 +106,8 @@ test('two canonical C records preserve every previous full record, source semant
   const e=packet.records.find(r=>r.starId===id);assert.deepEqual(e.conditions,p.conditions);assert.equal(e.themes[1].polarity,'unfavourable');assert.equal(e.themes[1].conditional,true);}
  assert.deepEqual(JSON.parse(appendPreparedCohortC(before(),read)).records,canonical.records.slice(0,20));
  assertOnlyCommittedRevisions();
- for(const id of ['thai_phu','phong_cao','dia_giai','thien_giai','thien_duc','nguyet_duc'])assert.ok(!packet.records.some(r=>r.starId===id));
+ // Outside cohort C: absent from its composed output; registered only later by the Tân Biên pairs cohort.
+ for(const id of ['thai_phu','phong_cao','dia_giai','thien_giai','thien_duc','nguyet_duc']){assert.ok(!canonical.records.slice(0,20).some(r=>r.starId===id));assert.ok(SUPPORTING_TANBIEN_PAIRS_1.ids.includes(id));}
 });
 test('changed/forged/missing cohort is refused before source reads, with no dynamic research loading',()=>{
  for(const mutation of [()=>null,s=>s+' ',s=>s.replace('duong_phu','thai_phu'),s=>s.replace('unfavourable','favourable'),s=>s.replace('NOT_REGISTERED','RELEASED')]){

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "pha_toai",
+  "reviewedDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:40:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Source line 1416 reads only 'Cung Menh co Luu toa thu gap Pha dong cung (toan quan luong pha)'. The record silently resolves 'Luu' to 'Luu Ha' and 'Pha' to Pha Toai, and drops the parenthetical '(toan quan luong pha)'. The identification is an editorial inference not stated in the section. Fix: render as 'Tan Bien ghi: cung Menh co Luu toa thu gap Pha dong cung (sach chu thich \"toan quan luong pha\"); sach chi ghi tat \"Luu\" va \"Pha\", ban nay hieu la Luu Ha va Pha Toai nhung chua xac minh' or equivalent, and disclose the inference in limitations.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]; sourceContexts[0].lines[1416]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'Chi giu loi nguon cua sao natal theo nam sinh' asserts a placement basis (natal, by birth year) that section 3.55 does not state and no cited line supports. Remove it or cite a placement source.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable clause is correctly scoped to Menh with the 'Luu' star occupying and Pha in the same palace, and is explicitly not generalised to Pha Toai alone. The identity of 'Luu' is treated under source_fidelity.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The source states unconditionally 'Gay tro ngai trong moi cong viec'. The added hedge 'khong khang dinh moi cong viec thuc te cua mot nguoi deu that bai' introduces a stronger term ('that bai') only to deny it, and reads as softening the 'moi cong viec' scope (OD-INTERP-02). Fix: delete the second sentence, or replace with 'Day la loi luan truyen thong cua sach.'",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "'Tao bao' is placed in the overview without polarity; acceptable since the source lists it alongside adverse traits without explicit judgement.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text contains internal engineering jargon unintelligible to readers: 'sao natal', 'Chua thuc thi dieu kien nay', 'khac biet profile an Luu Ha', 'cong thuc natal hien hanh', 'khong co P2/P3 tuong tac moi duoc thuc thi', 'Bundle editorial', 'hash toan muc trich xuat', 'Khong doc nham chu the Luu thanh Pha Toai dung mot minh'. Rewrite conditions and limitations in plain reader Vietnamese, e.g. conditions: 'Cau thuan chi ap dung khi cung Menh co sao Luu toa thu va gap Pha dong cung; khong ap dung cho Pha Toai dung mot minh.' limitations: 'Noi dung chi theo mot muc cua Tan Bien, khong phai ket luan ve la so ca nhan va khong danh gia tong cat hung.'",
+          "locator": "sections[0].paragraphs[0]; sections[3].paragraphs[0]; sections[4].paragraphs[0..1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The real gap (the source's abbreviation 'Luu'/'Pha' and the unexplained parenthetical 'toan quan luong pha') is not disclosed, while an undocumented 'khac biet profile an Luu Ha' dispute is asserted with no disputes entry or evidence in the bundle (disputes: []). Disclose the abbreviation ambiguity; remove or evidence the placement-profile dispute.",
+          "locator": "sections[3].paragraphs[0]; disputes"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Statements about the app/engine ('Chua thuc thi dieu kien nay', 'khong doi cong thuc natal hien hanh', 'khong co P2/P3 tuong tac moi duoc thuc thi') and a Luu Ha placement-profile difference are not supported by any cited source line. Remove them.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states review/release/verification/authentication/rights status, which is forbidden (the platform appends the canonical disclosure): 'Chi luu doan neo toi thieu va hash toan muc trich xuat. Bundle editorial van bi chan cho den khi dua day du nguon goc vao ho so review theo quy trinh hien huu. Chua kiem byte PDF, anh, xac thuc lich su hoac quyen.' Delete limitations paragraph 2 entirely.",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tan Bien is correct; no Han characters. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the current publicContent of pha_toai against the full parsed Tan Bien section 3.55 (lines 1413-1417). The core meanings (Hoa doi Kim; tao bao, chong chan, pha ngang, hao tan, tro ngai trong moi cong viec; the Menh pair clause: dung manh, hien dat vo nghiep, uy danh) are present, but the record publishes review/verification/rights status text (HIGH), exposes internal engineering jargon (HIGH), silently resolves the source's abbreviated 'Luu'/'Pha' to Luu Ha/Pha Toai and drops '(toan quan luong pha)' (MEDIUM), adds an unsupported 'natal theo nam sinh' and placement-profile dispute (MEDIUM), and hedges the unconditional 'moi cong viec' adverse reading (MEDIUM). Rejected.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

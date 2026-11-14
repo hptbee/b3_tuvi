@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "bach_ho",
+  "reviewedDigest": "dd4d6b444944d254ee8b961cac050cb67babd8cea9361a84d9c42ad9d11314f0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:28:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Every public statement traces to TB-3-28 lines 1-10: heading (Bạch Hổ Kim, Tang Môn Mộc, Bại tinh), line 2 (đắc địa Dần, Thân, Mão, Dậu), lines 3-4 (dũng mãnh, bạo tợn, bi thảm; tang thương, bệnh tật, tai họa; hao hụt tài lộc; hãm địa phương hại công danh), lines 5-6 (Tấu, hổ đội hòm sắt, học hành, thi cử, công danh, chủ chức vị quyền thế), lines 7-9 (Phi, hổ mọc cánh), line 10 (chủ chức vị, quyền thế). The theme label 'Gặp Tấu Thư đồng cung: lợi học hành, công danh' condenses lines 5-6 and leaves out 'thi cử' and 'chủ chức vị, quyền thế'; the prose keeps both, so this is a label simplification only. Optional: 'Gặp Tấu Thư đồng cung: lợi học hành, thi cử, công danh; chủ chức vị, quyền thế'.",
+          "locator": "facts.themes[4].labelVi; TB-3-28:5-6"
+        },
+        {
+          "severity": "INFO",
+          "text": "Wording stays close to the source for a ten-line section (e.g. 'đem những sự may mắn đáng mừng đến một cách mau chóng' is verbatim). No no-reproduction constraint is documented in the bundle, and the copy is short and reorganised, so this is not 'copied at length'.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source abbreviates the co-hosts as 'Tấu' and 'Phi'; the record expands them to Tấu Thư and Phi Liêm. These are the only stars with those syllables in the standard set, and the conditions paragraph discloses the abbreviation ('sách chỉ ghi tắt là Tấu và Phi'), but the theme labels and the favourable paragraph state the full names without that caveat. Acceptable; no change required.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]; facts.themes[4..5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The two co-host lines use the image 'Hổ' (capitalised in the source), which traditionally evokes Bạch Hổ. The record does not claim this from the star's name; it states that the source does not say whether they apply to Tang Môn, Bạch Hổ or both. That is a cautious disclosure consistent with OD-SUP-PAIR-01 and the rule against inferring meaning from a name. The facts.themes chips carry 'disputed: false' and no caveat; optional hardening: mark the two co-host chips with the same applicability caveat.",
+          "locator": "sections[3].paragraphs[0]; facts.themes[4..5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Line 10 begins with its own bullet ('- Chủ chức vị, quyền thế.'), which typographically suggests a standalone item. The record says it is unclear whether it is general or continues the Phi line, while the fact chip sets conditional:false. Both treatments are conservative and the line is not attached to the Phi Liêm condition, so no condition is invented.",
+          "locator": "sections[3].paragraphs[0]; facts.themes[6]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Brightness (đắc địa Dần, Thân, Mão, Dậu; hãm địa clause) is stated as source prose and explicitly not used for selection, matching the permitted app fact. No hãm-địa branch list is invented.",
+          "locator": "sections[3].paragraphs[0]; claims.conditions[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (dũng mãnh, bạo tợn, bi thảm; gây tang thương, bệnh tật, tai họa; làm hao hụt tài lộc; hãm địa phương hại công danh) are rendered at full strength. Favourable co-host readings are not amplified. The limitations sentence frames the tang thương/bệnh tật lines as classical, not personal prediction, without weakening them. The source has no women-only, men-only or period reading to omit.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview repeats the same idea twice ('luận chung Tang Môn và Bạch Hổ trong một mục' and then 'Sách luận chung hai sao trong một mục'). Optional tightening of the second sentence to: 'Sách không cho sao nào trong hai sao một nghĩa riêng.'",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No witness variants or school disagreements are present in the cited section; the joint treatment, the unclear star applicability of the co-host lines and the standalone line 10 are disclosed. Authentication, rights and image-verification gaps are recorded in claims.gaps and left to the platform disclosure.",
+          "locator": "sections[3]; sections[4]; claims.gaps"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about illness, death or kin harm; no 'ắt/sẽ/chắc chắn'. Statements are framed with 'Theo sách' and the overview and limitations disclaim personal conclusions. No meaning is inferred from the star name, colour or ring order. App facts stated (brightness not used, no interaction rules) are among those permitted.",
+          "locator": "sections[0]; sections[2]; sections[4]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Thái Thứ Lang, Tân Biên is correct. No Han characters. Public text states no rights, authentication, image-check, review, release or approval status. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Bạch Hổ general record (shared Tân Biên §3.28 joint text, element Kim) against cited lines TB-3-28:1-10 on all seven rubric dimensions. All statements are supported; the đắc/hãm and co-host conditions are kept as source prose and not generalised; adverse readings keep full strength with a traditional frame; the joint treatment, the abbreviation of Tấu/Phi and the unclear star applicability of the co-host lines are disclosed without inferring from the star's name; there are no Han characters and no status claims. The record differs from its Tang Môn partner only in element. Only LOW/INFO findings remain. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

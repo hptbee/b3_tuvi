@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "phuc_duc",
+  "reviewedDigest": "9d3cd21c7e4297af1436884e17afd01869e9dc6afe37fc4a007883fb0d53f273",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:39:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement maps to TB-3-63 lines 1-5: Phúc Đức element Thổ (line 1), the five virtues (line 2), dispelling illness and calamity (lines 2-3), and Tứ Đức with Thiên Đức, Nguyệt Đức restraining the hoa nguyệt, dâm đãng nature of Đào, Hồng (lines 4-5). The citations cover the whole section, so the statements that the section has no unfavourable reading and no per-star meaning are verified.",
+          "locator": "TB-3-63:1-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "The public text renders the short source sentences almost word for word. No no-reproduction constraint is documented and the section is only five lines, so this is not a defect.",
+          "locator": "sections[1].paragraphs[0-1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph lists the Tứ Đức condition and the Đào/Hồng presence as two separate requirements. In the source, the restraint is the effect of forming Tứ Đức. The favourable paragraph states that link correctly. Optional tightening: 'câu chế tính hoa nguyệt chỉ áp dụng khi đã thành bộ Tứ Đức và có Đào Hoa hoặc Hồng Loan'.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Expanding 'Đào, Hồng' to Đào Hoa, Hồng Loan is disclosed. The text correctly states that the source does not say whether the stars must share a palace or only aspect it. No brightness, palace or sex condition is invented.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All source readings are favourable and are kept at source strength. The adverse wording 'dâm đãng' is kept. The source has no unfavourable, sex-specific or period readings, and the text says so without inferring universal good fortune.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview says twice that the book treats the two stars together in one section. The repetition is stylistic and harmless.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The shared pair text is disclosed, as OD-SUP-PAIR-01 requires. The text distinguishes the star Phúc Đức from the Phúc Đức palace, which matters most for this record. It notes that no function-palace or period application is made. There are no witness disputes in the section.",
+          "locator": "sections[0], sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The health-related reading is framed as 'Theo sách' and as 'không phải lời bảo đảm về sức khỏe'. There is no certain medical prediction and no meaning inferred from the star name (for example, from 'Phúc' or from the palace of the same name).",
+          "locator": "sections[1].paragraphs[0], sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Thái Thứ Lang's Tân Biên. It contains no Han characters and no rights, authentication, image-check, review or release status statement. Authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked all public sections and facts for Phúc Đức against the whole Tân Biên §3.63 section (TB-3-63 lines 1-5). The element (Thổ), the virtues, the dispelling of illness and calamity, and the conditional Tứ Đức restraint of Đào/Hồng are faithful to the source. The pair-text disclosure, the star-versus-palace distinction and the absence of unfavourable readings are stated accurately, and the health caveat is appropriate. The record differs from its partner only in element, as permitted. There is no Han text and no status claim. Only LOW/INFO findings remain, so the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

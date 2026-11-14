@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger,servedResultOf} from '../scripts/buildStarRelease.mjs';
-import {SUPPORTING_DAI_HAO_PATH,SUPPORTING_DAI_HAO_SOURCES} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_DAI_HAO_PATH,SUPPORTING_DAI_HAO_SOURCES,SUPPORTING_TANBIEN_PAIRS_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedDaiHao} from '../src/knowledge/stars/supportingDaiHaoAddition.js';
 import {buildSupportingPublicContent,contentDigestOf} from '../src/knowledge/stars/supportingStarContent.js';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
@@ -127,7 +127,8 @@ test('only the source-ready individual natal Đại Hao record is registered, pr
  assert.equal(record.contentDigest,contentDigestOf(buildSupportingPublicContent(record)));
  assertOnlyCommittedRevisions();
  assert.deepEqual(JSON.parse(appendPreparedDaiHao(before(),read)).records,canonical.records.slice(0,18));
- for(const id of ['tieu_hao','tang_mon','bach_ho','co_than','qua_tu','thien_khoc','thien_hu'])assert.ok(!packet.records.some(r=>r.starId===id));
+ // Outside this registration: absent from its composed output; registered only later by the Tân Biên pairs cohort.
+ for(const id of ['tieu_hao','tang_mon','bach_ho','co_than','qua_tu','thien_khoc','thien_hu']){assert.ok(!canonical.records.slice(0,18).some(r=>r.starId===id));assert.ok(SUPPORTING_TANBIEN_PAIRS_1.ids.includes(id));}
 });
 
 test('missing, tampered, substituted or promoted registration is rejected before source reads',()=>{
@@ -189,5 +190,6 @@ test('actual canonical HTTP with query toggles serves exactly the release artifa
   assert.deepEqual(await assertServed(url,id,'?released=true&includeDraft=1',/thoái tổ|Trọng Ni|RETIRE|退祖/u),plain);
   assert.doesNotMatch(JSON.stringify(plain),/RETIRE/);
  }
- assert.equal((await fetch(url+'/api/supporting-stars/tieu_hao')).status,404);
+ // The only canonical supporting star never registered stays absent from the public API.
+ assert.equal((await fetch(url+'/api/supporting-stars/quan_phu_1ee7')).status,404);
 });

@@ -1,12 +1,12 @@
 {
   "schema": "b3.supporting-release-readiness/1",
-  "acceptedMain": "8bb26890320da7fd7cf233428b1127339a704995",
+  "acceptedMain": "f68ba8d707fe7df45360d5038039a7932ddf2de5",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
-  "canonical": 55,
-  "released": 47,
+  "canonical": 79,
+  "released": 78,
   "classifications": {
-    "RELEASED": 47,
+    "RELEASED": 71,
     "SOURCE_BLOCKED": 8
   },
   "registeredReviewers": [
@@ -22,6 +22,15 @@
     {
       "profileId": "claude-fable-escalation",
       "model": "claude-fable-5-1",
+      "tier": "escalation",
+      "authorized": true,
+      "roles": [
+        "ai_editorial_verification"
+      ]
+    },
+    {
+      "profileId": "claude-fable52-escalation",
+      "model": "claude-fable-5-2",
       "tier": "escalation",
       "authorized": true,
       "roles": [
@@ -5086,16 +5095,35 @@
         "rights": "UNRESOLVED"
       },
       "regression": "PASS",
-      "review": "REVIEW_NOT_PERFORMED",
-      "currentDecisions": [],
-      "release": "withheld",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:41:03Z",
+          "reviewedDigest": "60812176966f56b1101b5a804fc31129dd12ebd3bc8df0024367c99bea06ac67",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tai-60812176966f.json",
+          "reportSha256": "265f918c3262ed367b2bafa778279763284bbfacdff063de4e857e53476b1fe2",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
       "blockers": [
-        "AI_NO_DECISION",
         "BLOCKED_FULL_ORIGINAL_CONTEXT"
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/thien_tai.json",
-        "canonicalJsonSha256": "7dce92bd2b1665aa0d38d46663c7dba41387ff0d87f576fbcd28748453664b63",
+        "canonicalJsonSha256": "20aaa8abe2c47551fe3e583321725d0711d7073596b74a5f5fdba6902c73a3ca",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_tai"
       },
       "pr": null
@@ -5147,16 +5175,35 @@
         "rights": "UNRESOLVED"
       },
       "regression": "PASS",
-      "review": "REVIEW_NOT_PERFORMED",
-      "currentDecisions": [],
-      "release": "withheld",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:41:03Z",
+          "reviewedDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/giai_than-3ccf2906e169.json",
+          "reportSha256": "411e0516d4773ab03bd9af9bfe4d47973f103740db433dea35e9226e2c1599fb",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
       "blockers": [
-        "AI_NO_DECISION",
         "BLOCKED_FULL_ORIGINAL_CONTEXT"
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/giai_than.json",
-        "canonicalJsonSha256": "06bd67712d4062f4d6c1d4222fa22dcf0529d1db25ddc8aab6ef5df84cfab8dd",
+        "canonicalJsonSha256": "f01fb1fc11c312701cf7ccd34904f89a6b6042cbbf6212d085f6533388bb90f0",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star giai_than"
       },
       "pr": null
@@ -5164,9 +5211,9 @@
     {
       "starId": "thai_tue",
       "recordId": "supporting-stars-v1.thai_tue",
-      "sourceRevision": "1ac59e397645922ab423598b5e85337c021e0afba6b5a2a1a59d5af6aa014fcd",
-      "editorialVersion": "supporting-d-completion.1",
-      "contentDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+      "sourceRevision": "8ee769fb7cdfe8f14a91cb53efc48962bcd27324c173dd02d01a3bc6f193f230",
+      "editorialVersion": "supporting-d-completion.1+thai_tue.r1",
+      "contentDigest": "016389f89bf31e29fad92b16b1589801cb836aa177cb6219de15740609a38588",
       "classification": "SOURCE_BLOCKED",
       "source": {
         "integrity": true,
@@ -5214,16 +5261,35 @@
         "rights": "UNRESOLVED"
       },
       "regression": "PASS",
-      "review": "REVIEW_NOT_PERFORMED",
-      "currentDecisions": [],
-      "release": "withheld",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:59:55Z",
+          "reviewedDigest": "016389f89bf31e29fad92b16b1589801cb836aa177cb6219de15740609a38588",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thai_tue-016389f89bf3.json",
+          "reportSha256": "09aec9ca7f02ffb77288356d62bb685456da3b5653500ef4c82bfc2782585c96",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
       "blockers": [
-        "AI_NO_DECISION",
         "BLOCKED_FULL_ORIGINAL_CONTEXT"
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/thai_tue.json",
-        "canonicalJsonSha256": "9ee5a2923d307f31c648502b3416f5af5998ee44bed7735c89e42e0f34afca98",
+        "canonicalJsonSha256": "01456bb13d18835879ac6058d5b846d720b819145386fcfa9d261b3626de4763",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thai_tue"
       },
       "pr": null
@@ -5231,9 +5297,9 @@
     {
       "starId": "quan_phu_f9",
       "recordId": "supporting-stars-v1.quan_phu_f9",
-      "sourceRevision": "8d2b6e23ab8090edb151bfda6ec4498057f5d95678b7488e4cd4faea60257cb6",
-      "editorialVersion": "supporting-d-completion.1",
-      "contentDigest": "fea7fd49b7bdd57ce337a96f8a4777b451ad4305012348f87d0e2c1e2500a700",
+      "sourceRevision": "6cafa12148b719a655d7ed5c34f111814868df17713fb145cb4213880f2d47f4",
+      "editorialVersion": "supporting-d-completion.1+quan_phu_f9.r1+quan_phu_f9.r2",
+      "contentDigest": "26162296f8d6b790145c0ce3c8d8a38260388b5a6353f4687f1baf3ffd2da062",
       "classification": "SOURCE_BLOCKED",
       "source": {
         "integrity": true,
@@ -5281,16 +5347,35 @@
         "rights": "UNRESOLVED"
       },
       "regression": "PASS",
-      "review": "REVIEW_NOT_PERFORMED",
-      "currentDecisions": [],
-      "release": "withheld",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T04:04:09Z",
+          "reviewedDigest": "26162296f8d6b790145c0ce3c8d8a38260388b5a6353f4687f1baf3ffd2da062",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/quan_phu_f9-26162296f8d6.json",
+          "reportSha256": "495595e9d816b8e945a32d7b24cf809cbaa07684d242b826a779ba5f2bb843a7",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
       "blockers": [
-        "AI_NO_DECISION",
         "BLOCKED_FULL_ORIGINAL_CONTEXT"
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/quan_phu_f9.json",
-        "canonicalJsonSha256": "f31e05d7e4e50bb190b976b2316c21ff14b53e7985373a01decc6c533a952e34",
+        "canonicalJsonSha256": "5994b10c8722ef2b020175775f2962c3c15308b40b6888dcbafff1e823499c7d",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star quan_phu_f9"
       },
       "pr": null
@@ -5298,9 +5383,9 @@
     {
       "starId": "thieu_am",
       "recordId": "supporting-stars-v1.thieu_am",
-      "sourceRevision": "3f386c0aee08e282a3b02dbffe9f285d94586b4ad9cace327af4fcc1d245e83f",
-      "editorialVersion": "supporting-d-completion.1",
-      "contentDigest": "936037fcace44031b0803e53955f2858b90bc5f8a0e60c05c0e5201a10b3a9b5",
+      "sourceRevision": "a791b85ab0b236b8afbf0b46614032e5188aec63164afbcf6cf7a47b12ac277c",
+      "editorialVersion": "supporting-d-completion.1+thieu_am.r1",
+      "contentDigest": "805a502ea216bc7b226e716246712e11f9bcd46deb9662e14f8e307054867982",
       "classification": "SOURCE_BLOCKED",
       "source": {
         "integrity": true,
@@ -5318,16 +5403,35 @@
         "rights": "UNRESOLVED"
       },
       "regression": "PASS",
-      "review": "REVIEW_NOT_PERFORMED",
-      "currentDecisions": [],
-      "release": "withheld",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:59:55Z",
+          "reviewedDigest": "805a502ea216bc7b226e716246712e11f9bcd46deb9662e14f8e307054867982",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thieu_am-805a502ea216.json",
+          "reportSha256": "b2a64f21698b65244effefb51be41bcdba9f1228b3d78d8229428cb842ed0cb6",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
       "blockers": [
-        "AI_NO_DECISION",
         "BLOCKED_FULL_ORIGINAL_CONTEXT"
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/thieu_am.json",
-        "canonicalJsonSha256": "f130e5f3b56218bfb1bbfdb31b284d6ca55ec2285eb430a24fd234962c1dec5c",
+        "canonicalJsonSha256": "1f559b417c330aa78da8ce82ad06e6b6f04e48d4cce138708c1b13cb7485d953",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thieu_am"
       },
       "pr": null
@@ -5365,9 +5469,9 @@
     {
       "starId": "dau_quan",
       "recordId": "supporting-stars-v1.dau_quan",
-      "sourceRevision": "ff12edc701d61adce364ceb1586f9c1b2ac5b4d08f33ad291a32805e95b03bfe",
-      "editorialVersion": "supporting-individual-successors.1",
-      "contentDigest": "c661ab6a10e6d56f9ff0e5c7403d698c8b067c4ace19952f8727d186c8a96024",
+      "sourceRevision": "0ad284221ad9a90f264f212b041cfd3b22e767dd9036defcac2466b534a7aa35",
+      "editorialVersion": "supporting-individual-successors.1+dau_quan.r1",
+      "contentDigest": "416acc04146428cfe35f95dd783435e8f4a074b09ca2176030643176666e903e",
       "classification": "SOURCE_BLOCKED",
       "source": {
         "integrity": true,
@@ -5403,16 +5507,35 @@
         "rights": "UNRESOLVED"
       },
       "regression": "PASS",
-      "review": "REVIEW_NOT_PERFORMED",
-      "currentDecisions": [],
-      "release": "withheld",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:59:55Z",
+          "reviewedDigest": "416acc04146428cfe35f95dd783435e8f4a074b09ca2176030643176666e903e",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dau_quan-416acc041464.json",
+          "reportSha256": "e402887a9d70b3743e7d24a2e2820a5a76a158bd1bc44c9936fe64f942accd56",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
       "blockers": [
-        "AI_NO_DECISION",
         "BLOCKED_FULL_ORIGINAL_CONTEXT"
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/dau_quan.json",
-        "canonicalJsonSha256": "ab06aade27fafa74ecf0ad86a0cd17e1b8cda0d4e7511869ec97687872f4991b",
+        "canonicalJsonSha256": "4c01e978ffd01d24d0141329761e819ff5cc83838d0458460ff47361ae10d4e9",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dau_quan"
       },
       "pr": null
@@ -5420,9 +5543,9 @@
     {
       "starId": "pha_toai",
       "recordId": "supporting-stars-v1.pha_toai",
-      "sourceRevision": "de3284c1ffe8915835d474d45bbae9634e6c6a291d302cddd00d85fd5a1dbd9f",
-      "editorialVersion": "supporting-individual-successors.1",
-      "contentDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d",
+      "sourceRevision": "a7d9f5c7ec28b3f1c57a4c235a3d1ae841de0d88fdf1cf5e5237096244e85bb9",
+      "editorialVersion": "supporting-individual-successors.1+pha_toai.r1",
+      "contentDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
       "classification": "SOURCE_BLOCKED",
       "source": {
         "integrity": true,
@@ -5452,16 +5575,35 @@
         "rights": "UNRESOLVED"
       },
       "regression": "PASS",
-      "review": "REVIEW_NOT_PERFORMED",
-      "currentDecisions": [],
-      "release": "withheld",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:59:55Z",
+          "reviewedDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/pha_toai-681f6e1a418e.json",
+          "reportSha256": "47bfae9bb96d4aa91d30cc948c7941bfd80422dc80111a8c393a1586671baffc",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
       "blockers": [
-        "AI_NO_DECISION",
         "BLOCKED_FULL_ORIGINAL_CONTEXT"
       ],
       "handoff": {
         "path": ".b3/ai-review/supporting/pha_toai.json",
-        "canonicalJsonSha256": "ee0bdd5944d59250c8f79b70171e9d68f60d3c6e17d6fa0e6768967af8aa93d1",
+        "canonicalJsonSha256": "3a8c4b2bdce2610e344ed59047a84c5ebd342531632bdac42ae08b8e186dc11d",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star pha_toai"
       },
       "pr": null
@@ -6105,6 +6247,1842 @@
         "path": ".b3/ai-review/supporting/thien_viet.json",
         "canonicalJsonSha256": "d5dd575460f576f1faa9836d83860f5eb62ccdfa0ed35ec41880236033b33ecb",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_viet"
+      },
+      "pr": null
+    },
+    {
+      "starId": "tieu_hao",
+      "recordId": "supporting-stars-v1.tieu_hao",
+      "sourceRevision": "7ceb144cbe0f3ce0f1090bb60455db8bfeaa61962ab13e061127ec757a8d409d",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "7d31b6dab6f555a9c75b3dcaf5fd7cd4268d526d8083abc9a8388d331af25df1",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "TB-3-27:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-27.txt",
+            "lfSha256": "fe48074c2313876f81b682dc9a18b0766a10fc00b75421a45c8f7f3a9ccca63b",
+            "checked": true
+          },
+          {
+            "key": "TB-3-27:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-27.txt",
+            "lfSha256": "3c4e175f39ffdd91d8323b1f3a1c502005b32b72fe2bc9810c1fe39d3877062b",
+            "checked": true
+          },
+          {
+            "key": "TB-3-27:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-27.txt",
+            "lfSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:26:42Z",
+          "reviewedDigest": "7d31b6dab6f555a9c75b3dcaf5fd7cd4268d526d8083abc9a8388d331af25df1",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/tieu_hao-7d31b6dab6f5.json",
+          "reportSha256": "6b175b91c26ef7891e6d0b271d3f3e336249bdb0614471aedfc70319749286fb",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/tieu_hao.json",
+        "canonicalJsonSha256": "0125086bc0ad6f30e0b0fa7fcc07fd9b057e4d305ea58f6d804d57b9d43f7954",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tieu_hao"
+      },
+      "pr": null
+    },
+    {
+      "starId": "tang_mon",
+      "recordId": "supporting-stars-v1.tang_mon",
+      "sourceRevision": "04b54019ed884a3a6f2a20c2424cb5d4f41fa5a309fcb1f17e320f76b9b6f2ed",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "66b84bdbb6491940dd8b5606685b453280c7dfe3fe5ce727b78d3cddb220294a",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 8,
+        "spans": [
+          {
+            "key": "TB-3-28:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "77d7a56cee2a54447c1826dc869a0b64825cd6bf5c26b57acbf1eb543b75d4fb",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "7200aaad2f940a13f36aeddc94bf46854e61e094d242cbe9cda230ddc4a6c7a9",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:3-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "aabdf48d2aa71fbdbba3819a96c3c5836ad50ed3efe82fcdb4b3ea3f890a41ea",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:4-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "da8ce8998dea18c866b89cbed609003b9639ce69c8eeea943f7eda199fe5055c",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:5-6",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "309272d77385b51dc5e9d98085670fad2829df39b95014b3efcafa02e5c09119",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:7-9",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "be01df8f41bce69a4712af4d3788c502a5f3bedcd796b185d36bbab1039df505",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:10-10",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "1ee85ea60310e73d25c7ec9e1be3005390ab1bdfacfbb48c40db023b349c7e8c",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:28:23Z",
+          "reviewedDigest": "66b84bdbb6491940dd8b5606685b453280c7dfe3fe5ce727b78d3cddb220294a",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/tang_mon-66b84bdbb649.json",
+          "reportSha256": "4662edd8cef4a9aa6c1099c61a8fb7381f22ff5f6c43aba86ebf88a78528a48f",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/tang_mon.json",
+        "canonicalJsonSha256": "67bcecf3cd002101cf2efe4ab56fe1f1da6522b52681c963244638598d37bf85",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tang_mon"
+      },
+      "pr": null
+    },
+    {
+      "starId": "bach_ho",
+      "recordId": "supporting-stars-v1.bach_ho",
+      "sourceRevision": "bfeaa41d700bd69cdea3c4f08c250e6e5ee4e0a55f2615232862d06f531f62e7",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "dd4d6b444944d254ee8b961cac050cb67babd8cea9361a84d9c42ad9d11314f0",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 8,
+        "spans": [
+          {
+            "key": "TB-3-28:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "77d7a56cee2a54447c1826dc869a0b64825cd6bf5c26b57acbf1eb543b75d4fb",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "7200aaad2f940a13f36aeddc94bf46854e61e094d242cbe9cda230ddc4a6c7a9",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:3-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "aabdf48d2aa71fbdbba3819a96c3c5836ad50ed3efe82fcdb4b3ea3f890a41ea",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:4-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "da8ce8998dea18c866b89cbed609003b9639ce69c8eeea943f7eda199fe5055c",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:5-6",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "309272d77385b51dc5e9d98085670fad2829df39b95014b3efcafa02e5c09119",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:7-9",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "be01df8f41bce69a4712af4d3788c502a5f3bedcd796b185d36bbab1039df505",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:10-10",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "1ee85ea60310e73d25c7ec9e1be3005390ab1bdfacfbb48c40db023b349c7e8c",
+            "checked": true
+          },
+          {
+            "key": "TB-3-28:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+            "lfSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:28:23Z",
+          "reviewedDigest": "dd4d6b444944d254ee8b961cac050cb67babd8cea9361a84d9c42ad9d11314f0",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/bach_ho-dd4d6b444944.json",
+          "reportSha256": "3ac8bd058b6bca1eb835d5133da3c4280c02990f6b76d24bad26b4aab4daac9b",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/bach_ho.json",
+        "canonicalJsonSha256": "2fd825fd071313e0369807e559077332a938f4ca5f0a6b6292b8b33ccf136219",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star bach_ho"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_khoc",
+      "recordId": "supporting-stars-v1.thien_khoc",
+      "sourceRevision": "9d58c48fb2eec320124a36641b8e01e355af5472b73ab21ba825523f4b01e9c4",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 6,
+        "spans": [
+          {
+            "key": "TB-3-29:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "2764df222fdcbfe77b74f976af9db6f0b751cd3db1e6e3b866a96da23123eda3",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "7bef175488acdf3d6848823f3062790077a62773f60db7008b85b23dbd8174be",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:3-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "650957d3a4b315fe86632771007064a66136624f29084a139a8b094a263777f4",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:4-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "9c3107d13678d3bd38f7d6e3afd3e5f44e8eb21b8be9f086a7747767d4e5900a",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:5-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "23565a6275465d059ac2ac31ac00460c6760e394444b66445f325fc68377b90f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "6bdd4c451ed20006d11862cc1009e9406b17530911a348a581fd2201b0b1c838",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:28:17Z",
+          "reviewedDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_khoc-ab860e0b1ebb.json",
+          "reportSha256": "8cd1b6079fe78048e9043da031d271a0a78ccfb71d8b08c47191d59d789eca72",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_khoc.json",
+        "canonicalJsonSha256": "6bf7f97077bdd51062cde78b1f0e516e3123b8274dc34aec5a8fd9925dbfa50d",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_khoc"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_hu",
+      "recordId": "supporting-stars-v1.thien_hu",
+      "sourceRevision": "c4d6bdfd367c51982dddf4090f40216141f2134e4f2b1aa1e7b6ab6176b6a7ea",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 6,
+        "spans": [
+          {
+            "key": "TB-3-29:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "2764df222fdcbfe77b74f976af9db6f0b751cd3db1e6e3b866a96da23123eda3",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "7bef175488acdf3d6848823f3062790077a62773f60db7008b85b23dbd8174be",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:3-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "650957d3a4b315fe86632771007064a66136624f29084a139a8b094a263777f4",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:4-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "9c3107d13678d3bd38f7d6e3afd3e5f44e8eb21b8be9f086a7747767d4e5900a",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:5-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "23565a6275465d059ac2ac31ac00460c6760e394444b66445f325fc68377b90f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-29:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+            "lfSha256": "6bdd4c451ed20006d11862cc1009e9406b17530911a348a581fd2201b0b1c838",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:28:17Z",
+          "reviewedDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_hu-ab860e0b1ebb.json",
+          "reportSha256": "2a46f8350fb205f62826bc22d812424bd5e578893ba970b8a3946c38aea50976",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_hu.json",
+        "canonicalJsonSha256": "2334a34132507ebc16cfb462505db99f9104ea26ac3b8ed9fc4777fa9bfc6cd1",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_hu"
+      },
+      "pr": null
+    },
+    {
+      "starId": "tam_thai",
+      "recordId": "supporting-stars-v1.tam_thai",
+      "sourceRevision": "a64b74dfa23e72dad66f96af45da30861d5f775ef9ad59b628ecd12edcbe3f27",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "fdbc9f875c37d76f0ff45c2d388021735044786594f1913b3d9524fbd7d0b8a8",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "TB-3-34:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+            "lfSha256": "7f28e9b04e7ce6db8e8bc51352943c1535376b236728c67cbb343e69212d4f7f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-34:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+            "lfSha256": "85039149314e1df1befca9ecd720e4406e0cb69d22d76e5ce261f458d15d15bf",
+            "checked": true
+          },
+          {
+            "key": "TB-3-34:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+            "lfSha256": "ccd37d23a6389d1b3493333a319b0c268bd30697167faecfcaec8d04097941d0",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:19:01Z",
+          "reviewedDigest": "fdbc9f875c37d76f0ff45c2d388021735044786594f1913b3d9524fbd7d0b8a8",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/tam_thai-fdbc9f875c37.json",
+          "reportSha256": "90f8c3514153d9801523e8e925ea6095a80e02a5c9d63d5d0343362bae4a4e46",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/tam_thai.json",
+        "canonicalJsonSha256": "717b625d48cfc34d4af8f61be17f2c4f9e731a2013e23ad40001be47ca465c38",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tam_thai"
+      },
+      "pr": null
+    },
+    {
+      "starId": "bat_toa",
+      "recordId": "supporting-stars-v1.bat_toa",
+      "sourceRevision": "3cc86feda514d77d1da359db7d07a94e7b7ef64e3a1832c5f2f850f32ffb0096",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "fff4af20b75b17b6501395c8c9b1d8c67853bd5bb8b37e23205433494ffccd52",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "TB-3-34:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+            "lfSha256": "7f28e9b04e7ce6db8e8bc51352943c1535376b236728c67cbb343e69212d4f7f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-34:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+            "lfSha256": "85039149314e1df1befca9ecd720e4406e0cb69d22d76e5ce261f458d15d15bf",
+            "checked": true
+          },
+          {
+            "key": "TB-3-34:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+            "lfSha256": "ccd37d23a6389d1b3493333a319b0c268bd30697167faecfcaec8d04097941d0",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:19:01Z",
+          "reviewedDigest": "fff4af20b75b17b6501395c8c9b1d8c67853bd5bb8b37e23205433494ffccd52",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/bat_toa-fff4af20b75b.json",
+          "reportSha256": "5e59b20f12b27658d6befa89854a5211759e6dcd7d644b195ef9e84c7e808a9c",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/bat_toa.json",
+        "canonicalJsonSha256": "b15c611b6f5eda3932ea9a1edaa06089f6bedbb929982f07fa1cc0d328cca0a1",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star bat_toa"
+      },
+      "pr": null
+    },
+    {
+      "starId": "an_quang",
+      "recordId": "supporting-stars-v1.an_quang",
+      "sourceRevision": "6345b75c07ed7da9c4da2cf420a380996a1c9fef1b5e9730e50de5fbda37b225",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "6b4d4417784c77a3bb6f044eaa803c09a5ada25150daf38b84216bdd6b7530f2",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 7,
+        "spans": [
+          {
+            "key": "TB-3-35:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "bcac4f122d2380d27315aa250b706758506bb8ca96bb951dc5fcc01f9d055d64",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:2-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "bbfc818166d0332599f1d40b3e2185ce02308f02ea8830ad5fed59ed46d779b2",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "2ebec4d6ca57c9387def96da605f8c2de91db014550d67c2a2dc85f1c7c2eed3",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:4-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "9b2e5dfa0326aee028c6aa4e7d55f57a23c8341b5c4687e3d97a56db9ef7ceae",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:7-7",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "130ab7a9d775948440b6bac23cd52cbbc52a4a42346c16591711c4c8eed8ff36",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:8-8",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "d9015088fb8325eba1f6ce33ef32c0aefe1a2cbbd99ed5fc0b7922c6efc93d40",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:28:21Z",
+          "reviewedDigest": "6b4d4417784c77a3bb6f044eaa803c09a5ada25150daf38b84216bdd6b7530f2",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/an_quang-6b4d4417784c.json",
+          "reportSha256": "7471f249fa429dd50a6b8668207c6b19d9c95a8bdbe8228ea3529a453b15937a",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/an_quang.json",
+        "canonicalJsonSha256": "291fb4a91dea9d6496c08f1799783c1721423c9751264624c913ae3e8e1f764d",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star an_quang"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_quy",
+      "recordId": "supporting-stars-v1.thien_quy",
+      "sourceRevision": "407e3c3a4d17c3b260c5ec99aec671a57c522bc19727d221e89fd99666839429",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "d9ccfe7e8dce6a1116c337b03c7789d2147e9ba8d7fb942e22d0b50a0599a1f7",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 7,
+        "spans": [
+          {
+            "key": "TB-3-35:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "bcac4f122d2380d27315aa250b706758506bb8ca96bb951dc5fcc01f9d055d64",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:2-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "bbfc818166d0332599f1d40b3e2185ce02308f02ea8830ad5fed59ed46d779b2",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "2ebec4d6ca57c9387def96da605f8c2de91db014550d67c2a2dc85f1c7c2eed3",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:4-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "9b2e5dfa0326aee028c6aa4e7d55f57a23c8341b5c4687e3d97a56db9ef7ceae",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:7-7",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "130ab7a9d775948440b6bac23cd52cbbc52a4a42346c16591711c4c8eed8ff36",
+            "checked": true
+          },
+          {
+            "key": "TB-3-35:8-8",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+            "lfSha256": "d9015088fb8325eba1f6ce33ef32c0aefe1a2cbbd99ed5fc0b7922c6efc93d40",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:28:21Z",
+          "reviewedDigest": "d9ccfe7e8dce6a1116c337b03c7789d2147e9ba8d7fb942e22d0b50a0599a1f7",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_quy-d9ccfe7e8dce.json",
+          "reportSha256": "9dc07772a83ee8419d08d110cf4f61afc83c0c1c5f798a80d33246b574f21777",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_quy.json",
+        "canonicalJsonSha256": "cbf9a4002fd948119ccd04b5dd27a926928bee7d767f6aadfff3b885a02be198",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_quy"
+      },
+      "pr": null
+    },
+    {
+      "starId": "hong_loan",
+      "recordId": "supporting-stars-v1.hong_loan",
+      "sourceRevision": "0a2530fea32c08eba07db5fd4ff196efaca4d1a78f66cf606d7617f57bc28f1e",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "09129f533d376a6a386853b8ae4814c54108bf198c59bf8d5587f9a9eb94acfd",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 13,
+        "spans": [
+          {
+            "key": "TB-3-36:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "736b280f03a60ad6c705b527e828468f4885013f6ca20c339e80a0930a3f44aa",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "5330b4a4b63d7a39bf8ceeb7ca3f652d7349378e6157bcdd148b5012e90b7f85",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "1c49627f7bda28834b5aa216730dadb9fd3eb8fedee1a1915efc854737b4fa45",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:2-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "7e10c2923b789c8977b9c53a919103b19c66761db5ba01621bb19b56c07d3a20",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:6-6",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "b87b6391d963565fc7f8faa485988ec84843a015f9f2d5086b0829676524803d",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:7-8",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "8625856aa3d59527e17b9c9954d9438353312a35dde76e3a091898bcb0d27d21",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:9-10",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:11-12",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "fdf70d2d0448fd5564ea6c2271d0f49ba79cc932c900c6ed00ce6910b3adcdab",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:13-14",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "baaada0efc576a4b9c29d6cb19c0f9177284743111b768fcd3c10ce46fb77fe6",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:14-15",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "6dc36af8adb91131e2bf8d5aa327cc7c8e51ed96e464bd7799a351a190ca245a",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:9-15",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "6a63c10b71bec980bf88592b694fdf86e77ab387f7697aac2bface6fe440f7fa",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:13-15",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "a3f37a47308a5d1cebc0c697b6bdfe5ae19b7e433ea38b508f37516794e383d8",
+            "checked": true
+          },
+          {
+            "key": "TB-3-36:4-6",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+            "lfSha256": "cc11257f671376d495d521943096a4e05c74961d192b0c18422b141f2e1ad432",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:27:10Z",
+          "reviewedDigest": "09129f533d376a6a386853b8ae4814c54108bf198c59bf8d5587f9a9eb94acfd",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/hong_loan-09129f533d37.json",
+          "reportSha256": "e196f47a7c5ce78a723cf3c04c802c0a7bd4b8f18f9d5ed10fc2315a6b2129bb",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/hong_loan.json",
+        "canonicalJsonSha256": "6d36160188f90584ac06b5cbdaa279a1b84e8f465ecdac8fe026a76783ccd872",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star hong_loan"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thai_phu",
+      "recordId": "supporting-stars-v1.thai_phu",
+      "sourceRevision": "06eb1633a14d9cbc81a58efefe55acd92246c466686cefd833e63c369f600dae",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "c6b426e0e304fb9753fba8c0e2b34f4a530311620ddf26afd509301cf77536f9",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "TB-3-38:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+            "lfSha256": "c0aca14ee1a84600215ba251b3dffeb122f40d6020322663165f8743fc5f0bc9",
+            "checked": true
+          },
+          {
+            "key": "TB-3-38:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+            "lfSha256": "2eed70df033e66dbb5e650d01fafd3c6377c98d9e617d86269ffda59a4d4f963",
+            "checked": true
+          },
+          {
+            "key": "TB-3-38:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+            "lfSha256": "f9701b9281adfcf94d9eac5b12ca498eb7a3244399a43b74551fe940af598e85",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:39:10Z",
+          "reviewedDigest": "c6b426e0e304fb9753fba8c0e2b34f4a530311620ddf26afd509301cf77536f9",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thai_phu-c6b426e0e304.json",
+          "reportSha256": "1245e4fdab5f79b04648c852a44e6eefcdcde5be5816f8596cb58fe4769b242a",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thai_phu.json",
+        "canonicalJsonSha256": "e715906831411a37aad7312354ca1ef426e4f5acaaa481a94bd0df0c78aa93fa",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thai_phu"
+      },
+      "pr": null
+    },
+    {
+      "starId": "phong_cao",
+      "recordId": "supporting-stars-v1.phong_cao",
+      "sourceRevision": "c571f71e6901f28fbc25a455d117d4db1c18465d7e92d4f97997f50d0930476d",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "727083c972348e8413925af56d7f669b7720455bd9428f8b7d47eeaf52307824",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "TB-3-38:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+            "lfSha256": "c0aca14ee1a84600215ba251b3dffeb122f40d6020322663165f8743fc5f0bc9",
+            "checked": true
+          },
+          {
+            "key": "TB-3-38:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+            "lfSha256": "2eed70df033e66dbb5e650d01fafd3c6377c98d9e617d86269ffda59a4d4f963",
+            "checked": true
+          },
+          {
+            "key": "TB-3-38:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+            "lfSha256": "f9701b9281adfcf94d9eac5b12ca498eb7a3244399a43b74551fe940af598e85",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:39:10Z",
+          "reviewedDigest": "727083c972348e8413925af56d7f669b7720455bd9428f8b7d47eeaf52307824",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/phong_cao-727083c97234.json",
+          "reportSha256": "d9333a3cd0c73460bbbab7aeb0019757216579fe2088ccd7608dc9595a98bb64",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/phong_cao.json",
+        "canonicalJsonSha256": "b52565eed3d6fa4b0a585c968b0368c43e0c6ac0b486bcc36c465aa162ea2eeb",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star phong_cao"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_giai",
+      "recordId": "supporting-stars-v1.thien_giai",
+      "sourceRevision": "960d4b8497a9581c02728a2b492b281fbd8b1ec63f3e73fd268ff11cc81e59fe",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "8390ed5b806d13d2c0fe2174aeb5f9e9ea47bbbcded10723634bf7e0923fdbf1",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 4,
+        "spans": [
+          {
+            "key": "TB-3-47:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+            "lfSha256": "9f744d5784bbcf5eddbc23262a3258a32fd7ced399ddfe5a8cde744dea304c2f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-47:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+            "lfSha256": "d7b190780b984b9abe2a8bd92ad4e7ddfac373015dcf817b462c66a401c2b427",
+            "checked": true
+          },
+          {
+            "key": "TB-3-47:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+            "lfSha256": "00ad2bb60dae3104edf11889050e706d0a570ebaee70a217972e9cfd5e389329",
+            "checked": true
+          },
+          {
+            "key": "TB-3-47:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+            "lfSha256": "8626cfa77a6352bde7820ae74a1d1d54f1a8f2ce79d58806f1a570c10f302819",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:49:23Z",
+          "reviewedDigest": "8390ed5b806d13d2c0fe2174aeb5f9e9ea47bbbcded10723634bf7e0923fdbf1",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_giai-8390ed5b806d.json",
+          "reportSha256": "3cd3f18b18016d90ec85e329b0afe5479ce14d7e1fc5be207a02b9c64b7601bb",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_giai.json",
+        "canonicalJsonSha256": "40af68cee3df585c257ec378c68b20639792a0d6cfbff7115cf13e6b86b86b5f",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_giai"
+      },
+      "pr": null
+    },
+    {
+      "starId": "dia_giai",
+      "recordId": "supporting-stars-v1.dia_giai",
+      "sourceRevision": "783d295c8d18e2bfbc2ed739f1eaf243bb825e785ba6b461ac0f511e9d580a64",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "50bbb403745b75324ebd8711fc9071e6b8333c464050113e852a122aad42d317",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 4,
+        "spans": [
+          {
+            "key": "TB-3-47:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+            "lfSha256": "9f744d5784bbcf5eddbc23262a3258a32fd7ced399ddfe5a8cde744dea304c2f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-47:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+            "lfSha256": "d7b190780b984b9abe2a8bd92ad4e7ddfac373015dcf817b462c66a401c2b427",
+            "checked": true
+          },
+          {
+            "key": "TB-3-47:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+            "lfSha256": "00ad2bb60dae3104edf11889050e706d0a570ebaee70a217972e9cfd5e389329",
+            "checked": true
+          },
+          {
+            "key": "TB-3-47:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+            "lfSha256": "8626cfa77a6352bde7820ae74a1d1d54f1a8f2ce79d58806f1a570c10f302819",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:49:23Z",
+          "reviewedDigest": "50bbb403745b75324ebd8711fc9071e6b8333c464050113e852a122aad42d317",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_giai-50bbb403745b.json",
+          "reportSha256": "50bed403880d3d5b6e5160670f63b941eeaee4d47c0bf02dec8dcfe42d7e2ecd",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/dia_giai.json",
+        "canonicalJsonSha256": "97db858172d9081450ac0887cace4f80943900a9cb05bba138ba753de1607ac2",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dia_giai"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_duc",
+      "recordId": "supporting-stars-v1.thien_duc",
+      "sourceRevision": "7b4b29512669ea989e653974084751cb0d4e7ce5ec32e75ab54cc63185fbd5e3",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 5,
+        "spans": [
+          {
+            "key": "TB-3-48:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+            "lfSha256": "8b62958d26ae7d8f08583ee2e292dc66460041ff07de7ace2c172939c8c28c96",
+            "checked": true
+          },
+          {
+            "key": "TB-3-48:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+            "lfSha256": "210dd499c5ac1e82f9813d8325fe373dd4209a39be9cd3005263ca832227942d",
+            "checked": true
+          },
+          {
+            "key": "TB-3-48:2-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+            "lfSha256": "f95a581a0e9bf7609467ae2e18deea6672da431024856310e9782d8a32c48170",
+            "checked": true
+          },
+          {
+            "key": "TB-3-48:4-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+            "lfSha256": "c90ab898abffa312cb021f75e02be0de1100d5492065145df3628f4af0579ff3",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:39:23Z",
+          "reviewedDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_duc-2f01f22be9c2.json",
+          "reportSha256": "ad9a1612b04d8dc6e7b5545405d8aa77b6b273716bda2b86689b3fa586219a95",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_duc.json",
+        "canonicalJsonSha256": "fd50dce7cedb47b1cb69c6d87b0c51be3596d2ec4b37222f1f5ee0c9e2cb765d",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_duc"
+      },
+      "pr": null
+    },
+    {
+      "starId": "nguyet_duc",
+      "recordId": "supporting-stars-v1.nguyet_duc",
+      "sourceRevision": "bc9b35509c428eafa318739f55890bb2201e000215dcdb1e7ac5976c21fce2e1",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 5,
+        "spans": [
+          {
+            "key": "TB-3-48:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+            "lfSha256": "8b62958d26ae7d8f08583ee2e292dc66460041ff07de7ace2c172939c8c28c96",
+            "checked": true
+          },
+          {
+            "key": "TB-3-48:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+            "lfSha256": "210dd499c5ac1e82f9813d8325fe373dd4209a39be9cd3005263ca832227942d",
+            "checked": true
+          },
+          {
+            "key": "TB-3-48:2-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+            "lfSha256": "f95a581a0e9bf7609467ae2e18deea6672da431024856310e9782d8a32c48170",
+            "checked": true
+          },
+          {
+            "key": "TB-3-48:4-4",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+            "lfSha256": "c90ab898abffa312cb021f75e02be0de1100d5492065145df3628f4af0579ff3",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:39:23Z",
+          "reviewedDigest": "2f01f22be9c2e99faeaf4d9337a509d026374fd425ffb7b52be04312a88b6a0a",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/nguyet_duc-2f01f22be9c2.json",
+          "reportSha256": "be45d1df8f9ae20191be4dc67c887d05d5ff5c42640046b823b9d864cf02f83a",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/nguyet_duc.json",
+        "canonicalJsonSha256": "6fe01a761488eab2f8955b279f35e1a89019a5d45a24c3c94f741652900b9b82",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star nguyet_duc"
+      },
+      "pr": null
+    },
+    {
+      "starId": "co_than",
+      "recordId": "supporting-stars-v1.co_than",
+      "sourceRevision": "73f0f4bb7ff8cf2779e2c5291a65c4cf8eabe52f4ef393dde89e9cc0b646e25d",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 4,
+        "spans": [
+          {
+            "key": "TB-3-50:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+            "lfSha256": "475544b97c59f166370d470905d41ca50b4294ba79d6e5e57397bb0b8736c075",
+            "checked": true
+          },
+          {
+            "key": "TB-3-50:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+            "lfSha256": "f2f3717bbe2f882a012807910ad8dbbf85201e6b16ae6dc394ca0e56af1f047f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-50:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+            "lfSha256": "5b3a136c3c465e373441de157f5220acb8edea5129b69adfc4b119c32558d6d1",
+            "checked": true
+          },
+          {
+            "key": "TB-3-50:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+            "lfSha256": "4fe5fb3ae2507f4c2ed0c2c7e29de38057c0d6f75a5243495a06c4167d11ee36",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:39:13Z",
+          "reviewedDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/co_than-630a7db60dbd.json",
+          "reportSha256": "655308cbb60d0c2c6a28296508b2fbd446bf57742573e29fdf11239eecd86e58",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/co_than.json",
+        "canonicalJsonSha256": "21464010d1a2e33bea8dff2de16dd752dc184ca729172a6581e5f769619d6282",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star co_than"
+      },
+      "pr": null
+    },
+    {
+      "starId": "qua_tu",
+      "recordId": "supporting-stars-v1.qua_tu",
+      "sourceRevision": "17379f518052cdee0fed77252bcbc5d2205e1ddceee27354a48e7c603933b789",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 4,
+        "spans": [
+          {
+            "key": "TB-3-50:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+            "lfSha256": "475544b97c59f166370d470905d41ca50b4294ba79d6e5e57397bb0b8736c075",
+            "checked": true
+          },
+          {
+            "key": "TB-3-50:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+            "lfSha256": "f2f3717bbe2f882a012807910ad8dbbf85201e6b16ae6dc394ca0e56af1f047f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-50:3-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+            "lfSha256": "5b3a136c3c465e373441de157f5220acb8edea5129b69adfc4b119c32558d6d1",
+            "checked": true
+          },
+          {
+            "key": "TB-3-50:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+            "lfSha256": "4fe5fb3ae2507f4c2ed0c2c7e29de38057c0d6f75a5243495a06c4167d11ee36",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:39:13Z",
+          "reviewedDigest": "630a7db60dbd3b5f1b9e77d3759953f5a6cb80ab76c03413e071bbb54fe1324d",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/qua_tu-630a7db60dbd.json",
+          "reportSha256": "284fb11ddbb7000072c4956fd8831bde425486f691a1b1b580e06c820ce37184",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/qua_tu.json",
+        "canonicalJsonSha256": "2232975f829a507a15709c03879660d3c4acd5ac99e41b2bc0bb818070b642da",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star qua_tu"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_la",
+      "recordId": "supporting-stars-v1.thien_la",
+      "sourceRevision": "5ac87da511462657cf431b89f60cc60b2538e379265bb0e00c766f6d15417bff",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "TB-3-57:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+            "lfSha256": "59be71aee6ba3cc76b5ff981a99cadfb40ec943682031df1a0f630aefe460502",
+            "checked": true
+          },
+          {
+            "key": "TB-3-57:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+            "lfSha256": "d97bfb09037f1d3b833266d7a7094e26316dba418223fc69eadd70ba3bfd967b",
+            "checked": true
+          },
+          {
+            "key": "TB-3-57:2-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+            "lfSha256": "4e68a1f47401649895d3a245500cdcaba4e6da88f2a6a575f3571d3d255c749b",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:40:30Z",
+          "reviewedDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_la-167e627b8a51.json",
+          "reportSha256": "0e6c026d3db202e9e74d75e724cdfb3c8ebc26ddb7a4fdd3db67e5f1ca81219e",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_la.json",
+        "canonicalJsonSha256": "880f08bba9ac2d2428195b7ea8106ca250ad30e6ecd1ad13ecd41d6dba585284",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_la"
+      },
+      "pr": null
+    },
+    {
+      "starId": "dia_vong",
+      "recordId": "supporting-stars-v1.dia_vong",
+      "sourceRevision": "fffbb07c07b31e3011b7139663461f2e42b1653fa7dcba257129e714771683f7",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "TB-3-57:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+            "lfSha256": "59be71aee6ba3cc76b5ff981a99cadfb40ec943682031df1a0f630aefe460502",
+            "checked": true
+          },
+          {
+            "key": "TB-3-57:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+            "lfSha256": "d97bfb09037f1d3b833266d7a7094e26316dba418223fc69eadd70ba3bfd967b",
+            "checked": true
+          },
+          {
+            "key": "TB-3-57:2-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+            "lfSha256": "4e68a1f47401649895d3a245500cdcaba4e6da88f2a6a575f3571d3d255c749b",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:40:30Z",
+          "reviewedDigest": "167e627b8a51ecb60bdcf0e2f679889ab3fc24dc1b5ee307ae3ba40080e4f57b",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_vong-167e627b8a51.json",
+          "reportSha256": "7a7ea332e371c0cfaa807a29c306df9f630ff42ac0bbd4527bfbbb33db8a25d7",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/dia_vong.json",
+        "canonicalJsonSha256": "655851c19e8c7ff14d4e97199ec9fa702b622aa75d6bafcf4a870388d380488d",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dia_vong"
+      },
+      "pr": null
+    },
+    {
+      "starId": "tu_phu",
+      "recordId": "supporting-stars-v1.tu_phu",
+      "sourceRevision": "a84fec79204661dbd25ffbc300fc5ebd304b14c711294832749d0d060e16caff",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 2,
+        "spans": [
+          {
+            "key": "TB-3-61:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-61.txt",
+            "lfSha256": "21c1a3a0c3182bd2612b19c101e2974d7946ce4642844122e740f30812f71bd1",
+            "checked": true
+          },
+          {
+            "key": "TB-3-61:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-61.txt",
+            "lfSha256": "ddcec6ee9620504d1acd570f57105aae73e8f45d7cde35cbbca67ffdb7d1f7f1",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:38:59Z",
+          "reviewedDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/tu_phu-14dc3d55b0b3.json",
+          "reportSha256": "e710bb3c0186f7d736e9d451471dbb4e8a7c419263027ca4f883b0a1dc4d6167",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/tu_phu.json",
+        "canonicalJsonSha256": "99a687d8f0ea388f0b40a9c08b90d9b9b5ed74db9811143c5dc0cf34f0d3cb2f",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tu_phu"
+      },
+      "pr": null
+    },
+    {
+      "starId": "truc_phu",
+      "recordId": "supporting-stars-v1.truc_phu",
+      "sourceRevision": "7ad20a9bb90a10725a21cadd7302f87b04ea9d79735efb51b6573b4c717e7968",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 2,
+        "spans": [
+          {
+            "key": "TB-3-61:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-61.txt",
+            "lfSha256": "21c1a3a0c3182bd2612b19c101e2974d7946ce4642844122e740f30812f71bd1",
+            "checked": true
+          },
+          {
+            "key": "TB-3-61:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-61.txt",
+            "lfSha256": "ddcec6ee9620504d1acd570f57105aae73e8f45d7cde35cbbca67ffdb7d1f7f1",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:38:59Z",
+          "reviewedDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/truc_phu-14dc3d55b0b3.json",
+          "reportSha256": "2699bf2219c66cbb04328f1666aee8bb3891281f93a14ccefa005753944e1f5e",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/truc_phu.json",
+        "canonicalJsonSha256": "272733dde4fb09640703c964bae4694f2086c174017d0f45d2e1f388f73f27d3",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star truc_phu"
+      },
+      "pr": null
+    },
+    {
+      "starId": "long_duc",
+      "recordId": "supporting-stars-v1.long_duc",
+      "sourceRevision": "32a2fa1e4a91816fb8ebd1240719639849569059a40993a04813aba8c499cd21",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "56535c2d6ce6a58c6390f0dac8a48371fc8a7e4d23f057bc7340d7917512aeb1",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 4,
+        "spans": [
+          {
+            "key": "TB-3-63:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "5a985e82fc6c33a4023857a04977107515905e2de3d659d4aac76c73fd664430",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "4ab3a473ec7183bf2cb9225ef6627ddc2ecb34bb9e608ee4411495b824e11cc9",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:2-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "2846150cfdd59b438e90dd3028eea53936a097f54ca3656aad506077f515ef2f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:39:20Z",
+          "reviewedDigest": "56535c2d6ce6a58c6390f0dac8a48371fc8a7e4d23f057bc7340d7917512aeb1",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/long_duc-56535c2d6ce6.json",
+          "reportSha256": "7c6056ea3afe5c6c3d99e32f4d8c1eb403b58b04194f9d446746b314d29ae9db",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/long_duc.json",
+        "canonicalJsonSha256": "6bde6976b25038df3e523b3b6185f7006818a27139ed55fdf20ef43de1a9b7a1",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star long_duc"
+      },
+      "pr": null
+    },
+    {
+      "starId": "phuc_duc",
+      "recordId": "supporting-stars-v1.phuc_duc",
+      "sourceRevision": "d31e0083d1b7c8c249b2730146d645910224f4a3e549b1d308271430b92d9845",
+      "editorialVersion": "supporting-tanbien-pairs-1.2",
+      "contentDigest": "9d3cd21c7e4297af1436884e17afd01869e9dc6afe37fc4a007883fb0d53f273",
+      "classification": "RELEASED",
+      "source": {
+        "integrity": true,
+        "citationCount": 4,
+        "spans": [
+          {
+            "key": "TB-3-63:1-1",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "5a985e82fc6c33a4023857a04977107515905e2de3d659d4aac76c73fd664430",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:2-2",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "4ab3a473ec7183bf2cb9225ef6627ddc2ecb34bb9e608ee4411495b824e11cc9",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:2-3",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "2846150cfdd59b438e90dd3028eea53936a097f54ca3656aad506077f515ef2f",
+            "checked": true
+          },
+          {
+            "key": "TB-3-63:4-5",
+            "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+            "lfSha256": "8cfdcc7edd66e8f0e99217f4905b76a2748c2a65dfaa976a145f6a0b90426632",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "RECORDED_CURRENT_DIGEST",
+      "currentDecisions": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T03:39:20Z",
+          "reviewedDigest": "9d3cd21c7e4297af1436884e17afd01869e9dc6afe37fc4a007883fb0d53f273",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/phuc_duc-9d3cd21c7e42.json",
+          "reportSha256": "cfee3a78636f6e0a072ac5b3e9bd36334f412dcf4b305f1e76ff77bc7e524738",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
+      "release": "released",
+      "blockers": [],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/phuc_duc.json",
+        "canonicalJsonSha256": "af54159764670fa805ec09147a816944ab7c6129f5024902e4007d5401dfa143",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star phuc_duc"
       },
       "pr": null
     },

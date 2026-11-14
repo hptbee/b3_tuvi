@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tam_thai",
+  "reviewedDigest": "fdbc9f875c37d76f0ff45c2d388021735044786594f1913b3d9524fbd7d0b8a8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:19:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement traces to TB-3-34 lines 1-3: elements Thủy/Mộc (line 1), khôn ngoan, bệ vệ, phúc hậu, thích an nhàn (line 2), làm cho nhà đất thêm cao đẹp (line 3). The truncated fragment 'Đem lại sự.' (line 2) is disclosed, not completed. The verbatim phrases are short; nothing is copied at length.",
+          "locator": "TB-3-34:1-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "The negative statements 'Mục này không nêu nghĩa xấu nào' and 'Mục này không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng' are claims about the whole §3.34. The bundle shows only lines 1-3 and is consistent with them; whether the section has further lines cannot be verified from the bundle alone. If the evidence file has any line after line 3, these sentences must be re-checked.",
+          "locator": "sections[2].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The cited lines state no palace, sex, brightness, co-star or Tứ Hóa condition; the record invents none and encodes all themes as conditional=false. The statement that no interaction rule is applied matches the permitted app fact.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'thích an nhàn' appears in prose under the heading 'Ý nghĩa cát' while facts.themes.likes_leisure carries polarity 'neutral'. The source lists it among favourable traits without polarity, so the prose is not a distortion, but the record is internally inconsistent. Optional fix: either set likes_leisure polarity to 'favourable', or keep it neutral and move it out of the cát sentence (e.g. 'Sách cũng ghi hai sao thích an nhàn.').",
+          "locator": "sections[1].paragraphs[0]; facts.themes[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The section gives no adverse reading, and the record says so while warning against inferring that the stars are always good. No adverse, women-only, men-only or period reading is omitted from the cited lines.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The joint-treatment statement is repeated three times: overview sentence 1 ('luận chung Tam Thai và Bát Tọa trong một mục'), overview sentence 2 ('Sách luận chung hai sao trong một mục và không tách nghĩa riêng cho từng sao') and limitations[0]. Optional tightening of the overview to: 'Tân Biên của Thái Thứ Lang luận chung Tam Thai và Bát Tọa trong một mục và không tách nghĩa riêng cho từng sao; sách ghi Tam Thai thuộc Thủy, Bát Tọa thuộc Mộc.'",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No witness or school dispute is in the bundle. Gaps are acknowledged: the truncated sentence is disclosed and not presented as a reading, the joint treatment is stated visibly as OD-SUP-PAIR-01 requires, and the limits on palace, period and whole-chart application are stated.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No health, death, fertility or kin prediction; readings are framed 'Theo sách' and the overview says they are not conclusions about the person. Nothing is inferred from the star name or placement.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Thái Thứ Lang, Tân Biên, is correct. No Han characters. Public text states no rights, authentication, image-check, review, release or approval status; sourceAuthentication and rights remain UNRESOLVED in the citation definitions.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Tam Thai general record (digest fdbc9f87...) against TB-3-34 lines 1-3 and OD-SUP-PAIR-01. The element (Thủy) and the three joint themes are supported; the joint treatment is stated visibly; the truncated 'Đem lại sự' is disclosed and not rendered as a reading; no conditions, polarity shifts, certain predictions, Han characters or status claims were found. Only LOW findings remain (theme polarity label versus cát heading for 'thích an nhàn', repetition, and section completeness being unverifiable from the bundle alone). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

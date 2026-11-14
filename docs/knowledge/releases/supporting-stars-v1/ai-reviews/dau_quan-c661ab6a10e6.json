@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dau_quan",
+  "reviewedDigest": "c661ab6a10e6d56f9ff0e5c7403d698c8b067c4ace19952f8727d186c8a96024",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:38:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All clauses of section 3.51 (lines 1392-1398) are represented: Hỏa, nghiêm nghị, khắc nghiệt, giữ gìn của cải, không lợi cho sinh nở, gian giả/quỷ quyệt with nhiều Sát tinh, and the Quan Lộc clause with 'nhất là Tử, Phủ'.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Source condition is 'Cung Quan Lộc có Đẩu tọa thủ'; 'Riêng tại Quan Lộc' is acceptable but 'Khi Đẩu Quân tọa thủ cung Quan Lộc' would be exact.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'đây là biểu tượng bất lợi về sinh nở' — 'biểu tượng' slightly distances the reading; 'đây là lời luận truyền thống, không phải kết luận vô sinh hay chẩn đoán' keeps strength while framing.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Reader-facing copy contains internal engineering/workflow language and English terms ('Boolean', 'P2/P3', 'Bundle editorial', 'hồ sơ review', 'hash'). Rewrite in plain Vietnamese for readers or delete; e.g. remove the anchor/hash/reviewer sentence and any 'InterpretationUnit', 'Boolean', 'AND/OR', 'school binding', 'catalog identity', 'alias', 'P2/P3' wording.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0-1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Fertility reading carries a no-diagnosis frame; no certain prediction.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states source-authentication, rights, image-check and/or editorial-review status, which the platform discloses canonically and public copy must not state. Delete the sentence(s) entirely: 'Chỉ lưu đoạn neo tối thiểu và hash toàn mục trích xuất. Bundle editorial vẫn bị chặn cho đến khi đưa đầy đủ nguồn gốc vào hồ sơ review theo quy trình hiện hữu. Chưa kiểm byte PDF, ảnh, xác thực lịch sử hoặc quyền.' (also stale: the review bundle now carries the full section)",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Đẩu Quân record against the whole Tân Biên section 3.51 (parser lines 1392-1398). Content is faithful with conditions kept and adverse readings (khắc nghiệt, không lợi cho sinh nở, gian giả quỷ quyệt) present with appropriate framing. Rejected because the Giới hạn section states review-pipeline, image-check, authentication and rights status (HIGH, and partly stale) and public copy uses internal jargon (MEDIUM).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "giai_than",
+  "reviewedDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:41:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source line says 'tất không thể giàu có lớn được'. The record drops 'tất' and writes 'không thể giàu có lớn'. 'Không thể' is still categorical, so the meaning holds. Restoring 'tất' would match the source more exactly.",
+          "locator": "sections[2].paragraphs[0]; section 3.47 lines 4-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "The element (Mộc), the shared three-star virtues (đức độ, khoan hòa, nhân hậu, từ thiện, cứu khổn phò nguy), the relief and longevity clause (giải trừ bệnh tật tai họa, gia tăng phúc thọ) and the individual Điền Trạch/Tài Bạch clause all match the whole of section 3.47. Nothing in the section is missing or invented.",
+          "locator": "section 3.47 lines 1-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition 'tọa thủ' at Điền Trạch OR Tài Bạch is kept exactly. Projection, flanking and other palaces are explicitly excluded. The shared favourable lines stay group context, and their attribution to each individual star is marked unresolved rather than asserted.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse wealth reading is kept at full strength: no great wealth, and assets often diminished. The favourable group lines are also kept. Nothing adverse is omitted from the section. The reader-applicability caveat after the adverse clause frames the reading without weakening it."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Lời chung ấy còn luận giải trừ bệnh tật' can be misread as 'luận giải' (interpret) followed by 'trừ'. A clearer wording would be: 'Lời chung ấy còn nói đến việc giải trừ bệnh tật, tai họa và gia tăng phúc thọ.'",
+          "locator": "sections[1].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There are no school disputes in the bundle. The gaps are acknowledged: group attribution is unresolved, and the star is not identified with monthly or annual Giải stars.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The health and longevity clause is framed as a traditional belief, not a diagnosis or a guarantee. The wealth clause is framed as the book's conditional reading. The text makes no certain prediction about the reader.",
+          "locator": "sections[1].paragraphs[1]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Tân Biên. It contains no Han characters and no statement of rights, authentication, review or release status. It paraphrases without reproducing long passages."
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public sentence, theme and fact of the Giải Thần record against the whole of section 3.47 of Tân Biên in the bundle (lines 1-5) and against the cited anchors. The element, the shared three-star virtues, the relief and longevity clause and the individual Điền Trạch/Tài Bạch wealth clause are all rendered faithfully. Conditions are kept exactly, adverse polarity is kept at full strength, health wording is framed as traditional belief, and the public text contains no Han characters and no status statements. The only findings are LOW: the dropped 'tất' and one ambiguous phrase. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

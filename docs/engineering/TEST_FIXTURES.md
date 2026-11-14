@@ -102,6 +102,7 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 - `supportingSourceContext.test.mjs`: source-context and lexical scope fidelity for canonical supporting records; no source authentication.
 - `supportingIndividualSuccessors.test.mjs`: individual successor source/identity and canonical-registration regressions; no independent natal oracle.
 - `supportingSecondaryRecord.test.mjs`: secondary general records (OD-SUP-TQ-01): declaration, composition, per-record evaluation and ledger, one-served-record rule, revision and review-bundle targeting; no editorial approval.
+- `aiReviewerFable52.test.mjs`: OD-REV-FABLE52-01 escalation reviewer: Fable 5.2 escalation accepted, default tier refused, missing escalationReason refused, fake models/profiles and out-of-scope registrations refused, Fable 5.1 history verifies, no retroactive approval; fixtures only.
 - `supportingSourceClosure1.test.mjs`: scoped individual meaning and registration/source-pin regressions; source/editorial/release gates stay separate.
 - `supportingSourceClosure2.test.mjs`: Thiên Không/Đào Hoa identity, scoped source and withholding regressions; no merged identities or invented shared meaning.
 

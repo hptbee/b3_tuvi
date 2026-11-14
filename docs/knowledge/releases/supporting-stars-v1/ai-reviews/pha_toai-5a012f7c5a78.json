@@ -1,0 +1,111 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "pha_toai",
+  "reviewedDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:41:03Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The source says only 'Cung Mệnh có Lưu tọa thủ gặp Phá đồng cung'. The public text presents 'Lưu Hà' as if the source named it ('Đoạn sau nêu riêng Mệnh có Lưu Hà tọa thủ'; 'Câu thuận đòi hỏi Lưu Hà ở Mệnh'). Reading 'Lưu' as Lưu Hà is an editorial interpretation and must be marked as one. Fix: 'Đoạn sau nêu riêng Mệnh có sao Lưu (thường hiểu là Lưu Hà) tọa thủ gặp Phá Toái đồng cung ...'.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]; section 3.55 line 1416"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Chỉ giữ lời nguồn của sao natal theo năm sinh' asserts a birth-year placement scope. The meaning section does not support this, and the bundle cites no placement source for it.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The pair condition (Mệnh, the 'Lưu' star seated there, Phá Toái in the same palace) is kept, and the favourable result is confined to the pair and not attributed to Phá Toái alone.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The disclaimer 'không khẳng định mọi công việc thực tế của một người đều thất bại' introduces 'thất bại', which is not in the source; the source says 'gây trở ngại'. The adverse reading itself is kept at full strength. Fix: 'không khẳng định mọi việc của người xem đều gặp trở ngại'.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "All adverse traits are kept: táo bạo, chóng chán, phá ngang, hao tán, and 'gây trở ngại trong mọi công việc'. The favourable pair reading is also kept: dũng mãnh, hiển đạt về võ nghiệp, uy danh lừng lẫy."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public text mixes in internal and English jargon that readers will not understand: 'natal', 'profile an Lưu Hà', 'P2/P3 tương tác', 'Bundle editorial', 'hash toàn mục trích xuất', 'byte PDF', 'hồ sơ review', and 'Câu thuận'. Fix: remove these terms or render them in plain Vietnamese. For example, replace 'khác biệt profile an Lưu Hà vẫn để mở' with 'các cách an sao Lưu Hà khác nhau giữa các nguồn chưa được phân xử', and drop the P2/P3 and bundle/hash sentences entirely.",
+          "locator": "sections[0].paragraphs[0]; sections[3].paragraphs[0]; sections[4].paragraphs[0-1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The record omits the source's own name for the pattern, '(toán quân lưỡng phá)'. Keeping it, attributed to the source, would preserve a meaningful classical term.",
+          "locator": "section 3.55 line 1416"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Không đọc nhầm chủ thể Lưu thành Phá Toái đứng một mình' is an awkward internal instruction, not reader prose.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text says that differences in how Lưu Hà is placed remain open, and it relies on a single source. There are no recorded disputes."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no certain prediction about the reader and no medical or mortality statement."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states review, release, authentication and rights status, which the platform's canonical disclosure owns: 'Bundle editorial vẫn bị chặn cho đến khi đưa đầy đủ nguồn gốc vào hồ sơ review theo quy trình hiện hữu. Chưa kiểm byte PDF, ảnh, xác thực lịch sử hoặc quyền.' It also states internal capture details ('Chỉ lưu đoạn neo tối thiểu và hash toàn mục trích xuất'). Fix: delete the whole of sections[4].paragraphs[1].",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'không có P2/P3 tương tác mới được thực thi' and 'Chưa thực thi điều kiện này' expose implementation and release-pipeline state in public prose. The fact that the app does not apply interaction rules may be stated, but in plain words, for example: 'Ứng dụng không tự áp dụng điều kiện phối hợp này vào lá số.'",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked the Phá Toái record against the whole of section 3.55 of Tân Biên (parser lines 1413-1417) and the cited anchors. The meaning content is substantially faithful: all adverse traits are kept, the favourable Mệnh pair reading is kept and confined to the pair, and the record contains no Han characters. It is rejected for three reasons. First (HIGH), the limitations section states review, release, PDF/image verification, authentication and rights status in public text. Second (MEDIUM), the public text uses internal and English jargon (natal, profile, P2/P3, bundle, hash, review). Third (MEDIUM), the source's bare 'Lưu' is presented as 'Lưu Hà' without marking that reading as an interpretation. The record should be resubmitted after these are corrected.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

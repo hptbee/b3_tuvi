@@ -1,0 +1,95 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "bach_ho",
+  "reviewedDigest": "13c2aab52e2f7cec15cb479fa86e0129d1dd6aabb39ba71c9a69186792839731",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:19:03Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The brightness claim 'Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu' is not supported by any cited line. The bundle cites TB-3-28 lines 1 and 3-10 only. Line 2, which presumably holds the đắc địa list, is never cited, so the branch list cannot be checked against the evidence. Fix: either add a claim with evidence TB-3-28:2-2 (so the line is shown in citations and its text matches 'Dần, Thân, Mão, Dậu' exactly), or replace the opening sentence with 'Sách nói nếu hãm địa thì phương hại công danh.'",
+          "locator": "sections[3].paragraphs[0]; TB-3-28:2-2 (uncited)"
+        },
+        {
+          "severity": "LOW",
+          "text": "In the Tấu sentence, the text puts 'chủ chức vị, quyền thế' inside the clause. In the source it stands as a separate sentence after a full stop (line 6). This is within the same bullet, so it is acceptable, but a full stop would mirror the source more closely: '... cầu công danh. Chủ chức vị, quyền thế.'",
+          "locator": "sections[1].paragraphs[0]; TB-3-28:5-6"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The text expands 'Tấu' and 'Phi' to Tấu Thư and Phi Liêm. That is an editorial reading, but it is disclosed ('sách chỉ ghi tắt là Tấu và Phi'). The đồng cung conditions are kept, and the hãm địa condition is kept and disclosed as not used for filtering. 'gợi chủ thể là Bạch Hổ' is an editorial inference from the 'Hổ' imagery and is framed as such, with the scope left open.",
+          "locator": "sections[3].paragraphs[0]; TB-3-28:5-9"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings (dũng mãnh, bạo tợn, bi thảm; tang thương, bệnh tật, tai họa; hao hụt tài lộc; hãm địa phương hại công danh) are rendered at full strength under 'Theo sách'. The favourable readings are not amplified."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Hai câu tốt về Tấu Thư và Phi Liêm đòi sao ấy đồng cung' reads slightly awkwardly. Suggest: 'Hai câu tốt về Tấu Thư và Phi Liêm chỉ ứng khi sao ấy đồng cung'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The record declares FUNCTION_PALACE_LINES_NOT_ENCODED_OD_SUP_PAIR_01 and TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE, and it cites only lines 1 and 3-10 of a section described as complete. The public text never tells the reader that the book's section holds further lines (line 2, and any palace-specific or hạn lines) that are not presented here. 'chưa áp thành diễn giải theo cung chức năng, vận hạn' says the app does not apply the reading; it does not disclose omitted source readings. That is a silent omission under OD-INTERP-02. Fix: if the evidence section contains such lines, add to Giới hạn: 'Mục này trong sách còn có những câu gắn với cung chức năng hoặc vận hạn; các câu ấy chưa được trình bày ở đây.' If the section has no such lines, remove the excluded scope so record and text agree.",
+          "locator": "sections[4].paragraphs[1]; claims.excludedScopes"
+        },
+        {
+          "severity": "INFO",
+          "text": "The ambiguity of the standalone 'Chủ chức vị, quyền thế' line (line 10), and of whether the tiger lines also apply to Tang Môn, is disclosed neutrally."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction. Bệnh tật and tang thương are framed as 'Theo sách' and 'lời luận cổ, không phải lời đoán về sức khỏe hay sự việc của một người cụ thể'. There is no ắt/sẽ/chắc chắn. The only app facts stated are the permitted ones."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Thái Thứ Lang's Tân Biên. There are no Han characters, and no rights, authentication, review or release status is stated in the public text. Quotation is limited to short phrases. Rights and authentication remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public sentence and fact of the Bạch Hổ general record against the cited lines 1 and 3-10 of Tân Biên §3.28. Element (Kim, line 1), group (Bại tinh), the adverse themes, the Tấu and Phi đồng cung lines and the standalone chủ chức vị line are faithful, at full strength and properly framed. The joint treatment of the two stars is visibly stated. I rejected the record for two reasons. First, the đắc địa branch list (Dần, Thân, Mão, Dậu) rests on line 2, which is not cited. Second, the public text does not disclose that source lines excluded by the declared scopes (palace or period lines) are omitted.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
