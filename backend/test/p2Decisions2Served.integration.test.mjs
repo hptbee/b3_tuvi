@@ -24,8 +24,8 @@ import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const PACKETS = ['dien-trach', 'huynh-de', 'phu-the', 'phuc-duc', 'tai-bach', 'tat-ach', 'tu-tuc'];
-// Withheld by the regression gate (certain-with-topic wording in its J2:604 notice) even when approved.
-const REGRESSION_WITHHELD = ['P2:thien_tuong:tu_tuc:1'];
+// Withheld by the regression gate even when approved.
+const REGRESSION_WITHHELD = []; // none: P2:thien_tuong:tu_tuc:1 is served on its REVISIONS-18 text (released; the J2:604 wording no longer trips the regression gate)
 // Intrinsically APPLIES only under the opposite-palace convention (a decisive convention): the runtime never serves it (fail closed).
 const CONVENTION_DECIDED = new Set(['P2:thien_tuong:tai_bach:2#opposite_only_tail_star', 'P2:thien_tuong:tai_bach:3#opposite_only_tail_star']);
 

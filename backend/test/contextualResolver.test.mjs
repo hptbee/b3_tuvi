@@ -470,7 +470,9 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     const v3Closure = [...reachableFiles(V3_RUNTIME, { skip: new Set([RUNTIME]) })];
     assert.deepEqual(v3Closure.filter(f => f.startsWith(`${V3_ROOT}${path.sep}`)).map(f => path.relative(V3_ROOT, f).replaceAll('\\', '/')).sort(), [
         // ajvRuntime.js + p2UnitValidator.generated.js: p2Encoding.js's dependency-free interpretation-unit:3 validator (buildP2UnitValidator.mjs).
-        'ajvRuntime.js', 'alternatives.js', 'applicability.js', 'applicabilityReport.js', 'calculationDependencies.js', 'contextualMigration.js', 'crossWave.js', 'domainContractBatch.js', 'migration.js', 'natalRelationUnit.js', 'p2Corpus.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Integration.js', 'p2Palaces.js', 'p2Preparation.js', 'p2QuanLoc.js', 'p2SupportingContext.js', 'p2TaiBach.js', 'p2UnitValidator.generated.js', 'peers.js', 'quanLocRelations.js', 'quanLocSuccessors.js', 'reviewedPacket.js', 'reviewedV2.js', 'validate.js', 'wave1Sources.js', 'wave2Sources.js'
+        // palaceSuccessors.js + sameIdSuccessors.js: the same-ID source-successor lookup p2Encoding.js consults (id AND digest). Pure apart from
+        // reading the committed palace-successor-pins.v1.json; no I/O beyond pinned files, no env, no evaluation, no preview (2026-11-13).
+        'ajvRuntime.js', 'alternatives.js', 'applicability.js', 'applicabilityReport.js', 'calculationDependencies.js', 'contextualMigration.js', 'crossWave.js', 'domainContractBatch.js', 'migration.js', 'natalRelationUnit.js', 'p2Corpus.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Integration.js', 'p2Palaces.js', 'p2Preparation.js', 'p2QuanLoc.js', 'p2SupportingContext.js', 'p2TaiBach.js', 'p2UnitValidator.generated.js', 'palaceSuccessors.js', 'peers.js', 'quanLocRelations.js', 'quanLocSuccessors.js', 'reviewedPacket.js', 'reviewedV2.js', 'sameIdSuccessors.js', 'validate.js', 'wave1Sources.js', 'wave2Sources.js'
 
     ]);
     assert.deepEqual(v3Closure.filter(f => MARK.test(f)).map(f => path.relative(SEM, f).replaceAll('\\', '/')).sort(), ['contextualLeaves.js', 'profiles/tu-hoa-school-tables.v1.json']);

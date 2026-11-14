@@ -1,0 +1,55 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 93,
+    "totalCells": 168,
+    "registeredRecords": 143,
+    "releasedRecords": 129,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "5274fc7f62ff92d8d07dfe355fdadc890c268e8af71fddc0fba874c56ab77f95",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:liem_trinh:huynh_de:1",
+      "token": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox",
+      "recordId": "v3-interpretation-units.v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox",
+      "contentDigest": "424e09c5f581c56ba86ddccd37f91958c33d02684a99cf92594a68b5a4e7d91d",
+      "sourceRevision": "a8fa9c213aae0825f9785d7d8a60141c5b071755c88362f1114b498313e24bca",
+      "editorialVersion": "89363daffe3a017ba14ddc3ad27483e71a8a05cda1055dfe84ecf5b75cb666f7",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:liem_trinh:huynh_de:2",
+      "token": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy",
+      "recordId": "v3-interpretation-units.v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy",
+      "contentDigest": "4e2df7ad136affa97a433157002612e936c442a1eb16c4e5145e86e67eeef9a9",
+      "sourceRevision": "f835a4df76277d8f0537f3abd08076fc489bcb49e595cdc3223688f1d2174546",
+      "editorialVersion": "7d282cc9d2a79ae1fda0da5fa0c36c3692fbcdb1c0971e4ad52b8514ae71677a",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "token": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz",
+      "recordId": "v3-interpretation-units.v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz",
+      "contentDigest": "2248170bc695417a49c9c137de90b6b06c5f9977869732781ae13ff4c8db141c",
+      "sourceRevision": "ad50e237ab7b2c91d531a56a7263e2fa1da98fff95e3a527ac243c32f00901b5",
+      "editorialVersion": "171d590e223c990b8f7888fd09fbd61727d9132a1c039fc058794fcac0530052",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
+}

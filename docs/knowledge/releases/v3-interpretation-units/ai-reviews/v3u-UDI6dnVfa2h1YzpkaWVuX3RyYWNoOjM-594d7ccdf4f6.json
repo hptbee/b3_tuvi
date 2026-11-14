@@ -1,0 +1,64 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM",
+  "reviewedDigest": "594d7ccdf4f6fa4d726e9c0a7f89a3eaffad0b3a70df16d68812f48894463599",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T09:45:48Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "All twelve J2 citations (769, 770, 773, 775, 780-787) match refs/derived-juan2.txt byte-for-byte (LF span sha256 and original text). The clause 貪狼同晚置 is on J2:770 and its sha256 matches clauseSha256. The paraphrase 'muộn mới tạo dựng được điền sản' for 晚置 is faithful; the Hán-Việt renderings of the J2:770 tail and of 破軍大耗同破蕩家產，有也不耐久 are correct and short."},
+        {"severity": "LOW", "text": "The Kình Dương description 'có vế bất lợi khi ở đất hãm' simplifies J2:784 擎羊入廟先破後成陷地加空劫退祖業: the adverse limb is hãm plus Không/Kiếp, and the miếu limb is itself mixed (先破後成). Gating is unaffected (Kình Dương present is UNRESOLVED and Không/Kiếp present already excludes), so this is cosmetic.", "locator": "exclusionVi: Kình Dương"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The condition (Vũ Khúc and Tham Lang in the same palace in Điền Trạch, only at Sửu/Mùi) matches the encoded and/star_present/same_palace tree. No age, sex, brightness or Tứ Hóa condition is invented, and the detail text says so. The 單居旺地 favourable opening limb is correctly treated as solo-scoped, and the 陷地 limb as grade-keyed and not evaluated (disclosed). Every encoded exclusion arm is described in exclusionVi with the matching outcome: tail Hỏa/Linh/Không/Kiếp exclude; opposite-palace six stars UNRESOLVED; Văn Xương/Văn Khúc/Tả Phù/Lộc Tồn UNRESOLVED; Đà La exclude; Kình Dương UNRESOLVED; Đại Hao UNRESOLVED."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "MIXED valence fits 晚置 (property, but late). Adverse material is kept at full strength: 有進有退 with Không/Kiếp, Đà La 退祖辛勤度日, the Tham Lang tail 恐火焚屋宅, and 破軍大耗同破蕩家產，有也不耐久 (stated even though the app's placement never triggers it). Nothing is softened."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "'lời luận được giữ lại chỉ để thận trọng' (opposite-palace Kình Dương/Đà La) is ambiguous. 'giữ lại' commonly reads as 'kept/retained', which could suggest the reading is still shown, but the encoding and the preceding sentence mean it is withheld (UNRESOLVED). A wording such as 'lời luận vẫn không được đưa ra, chỉ để thận trọng' would be unambiguous.", "locator": "exclusionVi: Sao chỉ ở cung đối diện"},
+        {"severity": "LOW", "text": "'không được xét ở đây và không bị bỏ qua' (detail and relation notice) reads as slightly paradoxical to a lay reader. The intent (not evaluated, but disclosed rather than silently dropped) can be recovered from context.", "locator": "sourceExplanationVi; relationNoticeVi"}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {"severity": "MEDIUM", "text": "The Đà La precedence is a project convention (CO-1, node $.items[2], origin PROJECT_CONVENTION) with an encoded alternative, REPORT_BOTH. That alternative (EXCLUSION_FRAGMENT_REMOVE) removes the supporting-star and own-entry arms, so with Đà La present both readings would be reported. The public text states the precedence as settled fact: 'khi Đà La ở cung Điền Trạch, lời bất lợi ấy chi phối và lời luận trên không áp dụng'. J2 states no precedence between the Đà La entry (J2:785) and the Vũ Khúc pair clause, and the two do not plainly contradict each other. The closing convention sentence lists the 見 reading, the tail reading and the zone choice as AI-proposed project conventions but omits this one, which implies the Đà La rule comes from the book. The text should label the same-section precedence as a project convention and disclose the report-both alternative, as it does for the tail (EX-1) and the zone (B3-ADJ-v1-016). This breaks Rule D (keep a B3 convention apart from the traditional statement) and the brief's check that every encoded alternative is disclosed.", "locator": "exclusionVi: Đà La; final convention sentence"},
+        {"severity": "INFO", "text": "The other disclosures are present and neutral: the EX-1 entry/pair attachment question (both readings attach, matching the PAIR_LEVEL alternative); the opposite palace as UNRESOLVED, with the include-opposite reading named and the host-only reading implied by 'có gồm ... hay không'; tam hợp not evaluated, with the corresponding readings stated (KIAN); the list vs compound reading of 破軍大耗同, with the Đại Hao arm UNRESOLVED; the co-host Tham Lang entry agreeing, with its grade-keyed limbs disclosed as not evaluated; and no netting. The registry's EX-1 NO_TAIL alternative is not encoded for this unit, so its absence from the text is not a mismatch."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "There is no certain prediction: cautionVi frames the reading as a classical statement, not a forecast about real assets. The claim that Đại Hao never meets the pair in Điền Trạch is attributed to the app's star placement. It agrees with the Bác Sĩ ring: Lộc Tồn is never at Tứ Mộ and Đại Hao sits at a ±3 offset, so it is never at Sửu/Mùi. The Đà La precedence claim is covered under disputes_and_gaps."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The attribution to Tử Vi Đẩu Số Toàn Thư (iztro transcription, quyển 2, Vũ Khúc entry of the Điền Trạch section) is correct. No internal codes, rights status or authentication claim appear in the public text, and quotations are short. Peer entries (Đà La, the Tham Lang tail, the supporting stars) are paraphrased; only short operand terms (hội chư cát, gia cát tinh) are quoted. Source authentication and rights stay UNRESOLVED. The sentenceMap hashes could not be reproduced with a plain sha256 of each field (the bundle does not state the hash method); this does not affect the editorial verdict."}
+      ]
+    }
+  },
+  "summary": "Rejected on one MEDIUM finding. The unit P2:vu_khuc:dien_trach:3 (貪狼同晚置, J2:770) is faithful to its source. The late-acquisition paraphrase, the Sửu/Mùi pair condition, the MIXED polarity, and every encoded exclusion arm and its outcome are rendered correctly. The public content matches the editorial definition field for field. Adverse readings (Không/Kiếp 有進有退, Đà La 退祖辛勤度日, Tham Lang's fire risk, 破軍大耗同破蕩家產) are kept at full strength. The EX-1 tail attachment, the opposite palace as UNRESOLVED, the non-evaluation of tam hợp, and the list vs compound reading of 破軍大耗同 are all disclosed. The failure: the Đà La same-section precedence is a CO-1 project convention with an encoded REPORT_BOTH alternative, but it is stated as fact ('lời bất lợi ấy chi phối') and left out of the closing sentence that lists the AI-proposed conventions. The fix is to label it a project convention and disclose the report-both alternative. LOW findings: the 'giữ lại' wording for opposite-palace Kình Dương/Đà La is ambiguous (kept vs withheld); 'không được xét ... không bị bỏ qua' reads as slightly paradoxical; the Kình Dương limb is simplified.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 64af2166e5372ffb (read in full), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read), P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read), derived-juan2.txt b824c61e1bdec55e (J2:765-790 read, cited lines hash-checked), dien-trach-units-e-r2.json 8dacbcb51bed99ac (keys, notes and CO-1 lines grepped), conventions.json 87c7cae61c1ce108 (EX-1, CO-1, SCOPE-1, B3-ADJ-v1-016 read), p2-conventions.json 57157f09ce3b0bac (read), contract.authored.json ec54d07a5c660ee1 (read), P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (read); RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a and relations.json e269428566242f34 checksum-verified, not read. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

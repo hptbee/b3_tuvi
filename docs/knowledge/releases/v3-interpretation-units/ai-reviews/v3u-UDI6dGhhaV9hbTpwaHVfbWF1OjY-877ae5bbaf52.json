@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjY",
+  "reviewedDigest": "877ae5bbaf529b31148857de9a0c5c7cef786aff81356bc46f65cf064cdb0607",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T13:05:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All 13 cited J2 lines (818, 825, 828, 836-845) match refs/derived-juan2.txt exactly, with matching span sha256. The clause 天同同極美 is the last clause of J2:828 and is rendered as “cực mỹ” (rất tốt đẹp), faithful. The host limb 加羊陀火鈴克母，不然過房棄祖 and the co-host Thiên Đồng limbs 加四殺重拜父母 and 加羊陀火鈴空劫父母不全 are paraphrased with their exact positions (after the opening / after the Thiên Lương limb), as in the source line. The J2:818 section notice is paraphrased faithfully; the author's 余試之屢驗矣 and closing 據理參詳 remark are omitted, which neither weakens nor strengthens any reading.",
+          "locator": "J2:818, J2:825, J2:828"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Thái Âm in Phụ Mẫu with Thiên Đồng in the same palace, Tý or Ngọ) matches the encoded and/star_present/same_palace tree. Exclusion text matches every encoded arm: six malefics in the palace (EX-1), opposite-palace arm UNRESOLVED (B3-ADJ-v1-016), supporting-star and malefic own-entry arms UNRESOLVED (CO-1). All three encoded alternatives (PAIR_LEVEL, HOST_ONLY, REPORT_BOTH) are stated in public text. No age, sex, brightness or Tứ Hóa condition is invented.",
+          "locator": "conditionVi, exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Under the PAIR_LEVEL alternative the public text says Địa Không/Địa Kiếp in the palace no longer change the reading, while the encoded alternative still keeps the opposite-palace arm including those two stars. The opposite-palace paragraph is stated separately and the preface scopes the sentence to stars in the palace itself, so the text does not misdescribe the encoding; the cautious retention is merely not explained.",
+          "locator": "exclusionVi; definition.alternatives EX-1"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable clause kept at source strength (cực mỹ, not amplified). Adverse limbs kept at full strength: khắc mẹ, làm con nuôi nhà khác / rời bỏ tổ tông, bái thêm cha mẹ khác, cha mẹ không được vẹn toàn; the J2:818 notice keeps khắc cha / khắc mẹ trước. Malefic own entries are described as mostly adverse with milder limbs when cát tinh are present, consistent with J2:841-844. Nothing euphemised."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Hán-Việt quotations (gia Dương Đà Hỏa Linh khắc mẫu, bất nhiên quá phòng khí tổ; gia tứ sát trùng bái phụ mẫu; gia Dương Đà Hỏa Linh Không Kiếp phụ mẫu bất toàn; tiên hữu bản cung mỗ tinh chủ hình khắc...) are correct readings of the source; glosses are accurate and natural. No Chinese characters in public text."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Disclosed with alternatives: tứ sát membership; entry-level vs pair-level attachment of tails; opposite palace (cautious withholding, HOST_PLUS_OPPOSITE and host-only readings); tam hợp not evaluated with the adverse consequence named; CO-1 precedence with REPORT_BOTH; SCOPE-1 opening 太陰入廟無克 (grade-keyed, not evaluated, alternative stated); unpunctuated 天機同無刑天同同極美 reading; Thiên Đồng solo opening not met; P-D J2:818 notice shown as unresolved notice, never an exclusion; undefined ác sát. All five project conventions labelled as AI-proposed and not owner-approved. Peer Thiên Đồng clause mentioned as agreeing favourable without quoting it."
+        },
+        {
+          "severity": "LOW",
+          "text": "SISHA-A says a tứ sát member reaching the palace only from the 三方 gives UNRESOLVED, whereas the unit leaves tam hợp unevaluated and serves the reading with a disclosure (allowed by KIAN-A modified and B3-ADJ-v1-016). The public text discloses this and names the adverse alternative, so it is not hidden; the tension between the two decision wordings is noted for consistency.",
+          "locator": "exclusionVi tam hợp sentence; RECOMMENDED_DECISIONS SISHA/KIAN"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and the J2:818 notice state the readings are classical, not guarantees or certain predictions about real parents; no medical, mortality or scientific claim; no internal codes, rights status or self-contradicting gating sentences in public text."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phụ Mẫu section, Thái Âm entry is correct. sourceAuthentication and rights remain UNRESOLVED in the definition and citations and are not claimed in public text. Only short quotations used. The supporting decision record P2-SETS is AI-delegated and effective only after owner merge; public text correctly does not claim owner approval."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Public text for P2:thai_am:phu_mau:6 (Thái Âm with Thiên Đồng in Phụ Mẫu, J2:828 天同同極美) is identical to the editorial definition, faithful to the verified source lines, and matches the encoded condition, every exclusion arm and all three encoded alternatives (EX-1 PAIR_LEVEL, B3-ADJ-v1-016 HOST_ONLY, CO-1 REPORT_BOTH). Adverse limbs of the host and co-host entries are stated at full strength with their exact clause positions; the J2:818 section notice is shown beside the reading as an unresolved notice; SCOPE-1, grade-keyed arms, tam hợp, the unpunctuated line reading and the tứ sát reading are disclosed with alternatives and labelled as AI-proposed project conventions. No certain prediction, internal code, rights claim or quote of the peer clause. Two LOW findings only (PAIR_LEVEL opposite-arm retention unexplained; SISHA vs KIAN tam hợp wording tension, disclosed).",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 57861bde754f3e33 (all sections), derived-juan2.txt b824c61e1bdec55e (lines 815-846), phu-mau-units-h.json 93657b38c5aac769 (unit P2:thai_am:phu_mau:6), conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016), p2-conventions.json 57157f09ce3b0bac (full), contract.authored.json ec54d07a5c660ee1 (full), P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (full), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (full, lines cut at 700 chars), P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (grep), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (first 150 lines, cut at 600 chars); RELEASE_GOVERNANCE_V2.md 6523e9e4921f236a and relations.json e269428566242f34 checksum-verified only, not read. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

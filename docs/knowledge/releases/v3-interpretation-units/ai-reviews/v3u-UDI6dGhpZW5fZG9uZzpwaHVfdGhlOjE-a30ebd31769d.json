@@ -1,0 +1,122 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE",
+  "reviewedDigest": "a30ebd31769d32e4144344f38a747a5e68fbb467f17c30017f9c7aa3e0a05548",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T01:49:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "citations J2-582, J2-592..J2-597",
+          "text": "All seven cited J2 lines match refs/derived-juan2.txt lines 582 and 592-597 verbatim; the file sha256 matches the cited fullFileSha256. The opening 天同遲娶諧老，夫宜長妻宜少 is rendered correctly (trì thú = late marriage, giai lão = grow old together, husband older / wife younger). Only short clause fragments are quoted."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.paragraphs[0]",
+          "text": "\"nên lấy vợ (kết hôn) muộn thì vợ chồng sống với nhau đến già\" turns the juxtaposed 遲娶諧老 into an explicit if-then causal advice. This is a defensible reading but slightly stronger than the source's juxtaposition."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "definition.condition/exclusion",
+          "text": "Encoded definition matches the public conditions: host_stars exact [thien_dong] in phu_the; 四殺 = Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in the palace excludes; a member only in tam phương tứ chính is UNRESOLVED (withheld); Văn Xương hãm (brightness H, no accepted table), Văn Khúc / Lộc Tồn with undefined sets, Kình/Đà/Hỏa/Linh brightness arms, Tả Phù/Hữu Bật + Địa Không/Địa Kiếp, and Văn Xương + any of six malefics are all encoded as exclusion or UNRESOLVED arms consistent with J2:592-597. No sex, brightness or Tứ Hóa condition is invented for the host clause."
+        },
+        {
+          "severity": "LOW",
+          "locator": "conditionVi",
+          "text": "The solo gate (chính tinh duy nhất) is a PROJECT_CONVENTION (SCOPE-1), not a source-stated condition. It is encoded conservatively (withholding), so the reading is not over-applied; how it is presented is covered under disputes_and_gaps."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unit is favourable. The immediately following adverse tail 加四殺欠和生離 is disclosed, not netted with the favourable reading, and the Văn Xương 深忌 limb is described as a separate adverse reading. The J2:506 count gradation is not collapsed."
+        },
+        {
+          "severity": "LOW",
+          "locator": "exclusionVi, first sentence",
+          "text": "The gloss of 欠和生離 adds \"có thể\" (có thể chia lìa khi còn sống); the source states 生離 without hedging. The certainty caveat belongs in cautionVi / sourceExplanationVi (where it already is) rather than inside the gloss itself."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "exclusionVi",
+          "text": "\"Địa Không, Địa Kiếp ... không được thêm làm điều kiện loại trừ\" is followed later by Không/Kiếp appearing as exclusion arms (with Văn Xương or Tả Phù/Hữu Bật). The sentence is scoped to the tứ sát group, but it can read as self-inconsistent to a lay reader; the exclusion paragraph is also very long and dense."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "conditionVi; relationNoticeVi",
+          "text": "SCOPE-1 (scope of the opening when a main star co-hosts) is an open, escalated project convention with three recorded alternatives (REPLACE, DIRECTIONAL, ADD; refs conventions.json, owner D-8a). The public text asserts the REPLACE reading as the book's own rule (\"mục Thiên Đồng có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng\"). The source line itself reads 巨門同加四殺亦克, whose 亦 arguably points to co-application. The serving rule requires the relation disclosure to preserve open SCOPE-1; the text presents it as settled. It should state that the solo scope is the app's conservative convention and that whether the opening also applies with a co-host is unresolved."
+        },
+        {
+          "severity": "INFO",
+          "locator": "exclusionVi",
+          "text": "The opposite-palace / tam phương duty of P2-SISHA and P2-KIAN is met: a 四殺 member only there leaves the reading withheld and the gap is stated, not dropped."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceExplanationVi; exclusionVi",
+          "text": "Self-contradicting gating sentences. The public text says the tứ sát interpretation rests on \"quyết định P2-SISHA do AI đề xuất, chưa được kích hoạt; khi chưa kích hoạt, lời luận này không được hiển thị\", and exclusionVi says \"(P2-SISHA, chưa được kích hoạt)\". The unit can only be served once the decision is active, so a displayed reading would tell the reader that the decision is not activated and that the reading is therefore not shown. This is false at serving time and is internal release-status text."
+        },
+        {
+          "severity": "INFO",
+          "locator": "cautionVi",
+          "text": "No medical, mortality or fertility prediction; the caution frames the reading as classical, not a guarantee about the spouse, age or marital happiness."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusionVi; sourceExplanationVi",
+          "text": "The internal decision code \"P2-SISHA\" and its activation status appear twice in public text. Internal codes and gating/status text must not be public; the reading of tứ sát should be described in plain Vietnamese with attribution."
+        },
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceExplanationVi",
+          "text": "The explanation quotes and glosses the peer pair clauses 巨門同加四殺亦克, 太陰同助美容 and 天梁同極美夫婦 (in Hán-Việt with meanings). The serving rule requires the relation disclosure without quoting an unreleased peer, and the P6 contract allows no withheld peer text; nothing in the bundle shows these peers are released (lineage.relations is empty). relationNoticeVi correctly avoids quoting them; sourceExplanationVi does not."
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phu Thê section is correct. sourceAuthentication and rights remain UNRESOLVED in citations and definition; nothing claims authentication or rights clearance."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The reading of J2:582 (Thiên Đồng alone in Phu Thê: late marriage, grow old together, husband older, wife younger) is faithful and its favourable polarity is correct. The adverse tail 加四殺欠和生離 and the J2:592-597 supporting-star limbs are disclosed and encoded as exclusion or UNRESOLVED arms that match the public text, and the editorial text matches publicContent field by field. It fails on presentation: (1) public text carries the internal code P2-SISHA and says the decision is \"chưa được kích hoạt\" and that the reading is not shown while inactive, which contradicts itself whenever the unit is served; (2) sourceExplanationVi quotes and glosses peer pair clauses (Cự Môn, Thái Âm, Thiên Lương) with no evidence they are released, against the serving rule and the P6 no-withheld-peer-text partition; (3) the open SCOPE-1 convention is presented as the book's rule (the pair clause governs) instead of being disclosed as an unresolved project convention. Minor: the \"có thể\" hedge in the 生離 gloss, causal phrasing of 遲娶諧老, and a confusing sentence about Không/Kiếp. Suggested fix: remove the internal code and status text, drop the peer quotations, and disclose SCOPE-1 as an open app convention.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 264ad0136f00ab1f (full); derived-juan2.txt b824c61e1bdec55e (lines 575-600); phu-the-units-d2-r2.json 2ce8e86d7cec47ec (unit metadata); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (full); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (full); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (full); conventions.json 87c7cae61c1ce108 (SCOPE-1 entry); contract.authored.json ec54d07a5c660ee1 (full); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (grep excerpts); RELEASE_GOVERNANCE_V2.md 655f0b11dbd9a6ec (grep); relations.json e269428566242f34 and p2-conventions.json 57157f09ce3b0bac (hash verified only). API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

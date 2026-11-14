@@ -1,0 +1,108 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE",
+  "reviewedDigest": "94e5196d1a63964a36a4b71624e5c0e39f070e4e30b4fd56dc472599c07bda37",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:55:23Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi (opposite-palace and tam hop alternative sentences)",
+          "text": "Twice the text says that under the wider-zone readings 'lời bất lợi của các câu cuối mục nói trên (ít con; chỉ được một đôi; không có con) sẽ áp dụng'. The only end-of-entry tails described above for this pair are the Phá Quân tail J2:622 無製見空劫火陀少子 (ít con) and the Tử Vi tail J2:605 加羊陀火鈴空劫只一雙 (chỉ được một đôi). Neither says 'không có con' (全無 / 絕祀). That item is not supported by any tail this unit cites for the pair; it appears to be carried over from the sibling Liêm Trinh pair (J2:612 再加羊陀火鈴空劫全無). Public text therefore attributes a no-children reading to the source that the cited lines do not contain. Remove 'không có con' from both parentheticals (or name its actual source if one is intended)."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi (Tử Vi tail)",
+          "text": "J2:605 continues after 只一雙 with 不然偏室生者多，或招祀子居長 (otherwise many children by a secondary wife, or an adopted heir as eldest). Its attachment is uncertain, but it is part of the same co-host tail and is neither paraphrased nor disclosed as not evaluated."
+        },
+        {
+          "severity": "INFO",
+          "text": "All cited J2 lines (601, 604, 605, 606, 612, 622-630) were checked against refs/derived-juan2.txt and match the citation originals. The main clause 紫微同三人 (J2:622) is rendered correctly as 'đồng cung Tử Vi thì tam nhân, tức có ba người con'; the J2:601 and J2:604 notices are faithful, and the J2:604 contrast 必然 / 恐 is preserved."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Phá Quân and Tử Vi same palace in Tử Tức, Sửu/Mùi, engine branches 2 and 8) matches the encoded condition. The exclusion text matches all three encoded arms: host-palace six malefics exclude (EX-1 entry level); opposite-palace six give UNRESOLVED (shown as 'không được đưa ra'); CO-1 supporting-star and own-entry malefic arms give UNRESOLVED. The encoded alternatives PAIR_LEVEL, HOST_ONLY and REPORT_BOTH are each described in the public text."
+        },
+        {
+          "severity": "LOW",
+          "text": "Under P2-XIANGSHENG-ZHI (有製 at J2:622 = 紫微/天府/天梁 present), Tử Vi itself would satisfy 有製 for this pair, so the host tail's 無製…少子 arm would not reach it. The unit does not use that decision (disclosed internally in notComputable) and the result is unchanged because the Tử Vi tail excludes the same six, but the public 'ít con' item in the wider-zone alternatives does not mention this."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi",
+          "text": "Same defect as under source_fidelity, viewed as strength: adding 'không có con' to the list of adverse readings that would apply under the opposite-palace and tam hợp readings amplifies the adverse fertility reading beyond what the cited tails state (少子, 只一雙). Rule H forbids rendering a reading stronger than the source."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "The grade-keyed host opening 破軍入廟三人，剛強之子 is disclosed only by its count; its character reading 剛強之子 (strong-willed, unyielding children) is omitted rather than disclosed as not evaluated."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi",
+          "text": "Accurate and correctly toned, with Sino-Vietnamese terms kept (tam nhân, thiểu tử, chỉ nhất song, tương sinh, hữu chế). The exclusion paragraph is very long and dense for a public reader; consider splitting it."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi convention list item (1)",
+          "text": "The closing list says the alternative of every convention was given above. For item (1) the alternative to reading 見 as host-palace presence is given (opposite palace / tam phương), but no alternative reading of the abbreviation 火陀 is stated."
+        },
+        {
+          "severity": "INFO",
+          "text": "Opposite palace and tam hợp are both disclosed with their alternatives; the tail-attachment dispute (EX-1 entry vs pair level), the CO-1 / REPORT_BOTH alternative, the co-host opening scope (SCOPE-1-type, counts not netted), grade-keyed arms not evaluated, and the J2:601 and J2:604 section notices with UNRESOLVED conditions are all present. The co-host pair clause is referenced ('cùng con số') without being quoted."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction: conditionVi says the count is the book's traditional way of speaking, cautionVi says it is not a certain prediction about real children, and both notices are framed as classical statements. No scientific or medical claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, juan 2, Phá Quân entry of Tử Tức is correct. No internal codes, rights status or authentication claim appear in public text; sourceAuthentication and rights stay UNRESOLVED in the definition and citations. Paraphrase with short quotations only."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The unit encodes the J2:622 pair clause 紫微同三人 for Phá Quân with Tử Vi in Tử Tức. The condition, the three exclusion arms and the three encoded alternatives (PAIR_LEVEL, HOST_ONLY, REPORT_BOTH) are faithfully described, and the J2:601 / J2:604 notices, opposite-palace and tam hợp disclosures, grade-keyed arms and attribution meet policy. One MEDIUM defect blocks approval: exclusionVi twice lists 'không có con' among the adverse end-of-entry readings that would apply under the wider-zone readings, but the only tails cited for this pair say 少子 (ít con) and 只一雙 (chỉ được một đôi). This attributes, and amplifies, a no-children reading the cited source lines do not give. Lower-severity notes: the J2:605 不然偏室… continuation and the opening's 剛強之子 are not disclosed; the 火陀 reading has no stated alternative; P2-XIANGSHENG-ZHI would treat Tử Vi as 有製, which the public 'ít con' item does not mention.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 2f888e71a17ed509 (read in full), refs INTERPRETATION_EDITORIAL_POLICY cf165d06b829a9a2 (read in full), RECOMMENDED_DECISIONS 6a4e68c6e1ff804f (read in full), P2_DECISION_CONTRACT_SETS d417c5a13670de28 (read in full), derived-juan2 b824c61e1bdec55e (lines 598-633 read), p6 contract ec54d07a5c660ee1 (read in full), p2-conventions 57157f09ce3b0bac (read in full), p1 conventions 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, RU.UNDEFINED_SET, SCOPE-1 entries read), tu-tuc-units-f e59688e5ebac79b8 and relations e269428566242f34 (grep only), RELEASE_GOVERNANCE_V2 b506a33b50ee5a6a and P2-SETS record 557dbe290c9ce055 (hash-checked, not read). The same session reviewed one other unit separately; its bundle was read before this report was written, but this report's MEDIUM finding was formed before then and no content of that unit is used as evidence here. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

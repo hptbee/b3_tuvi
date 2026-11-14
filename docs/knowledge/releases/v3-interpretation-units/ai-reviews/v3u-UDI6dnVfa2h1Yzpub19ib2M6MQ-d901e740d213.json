@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6MQ",
+  "reviewedDigest": "d901e740d21318d5571c8d15e7afae1e47256f60ff99446d2c789ef1ace1ba1a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:33:42Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:716 天府同多奴多婢 correctly (đa nô đa tỳ, nhiều người giúp việc cả nam lẫn nữ). The co-host Thiên Phủ tail J2:719 加陀羊火鈴空劫多背主，逃走 is paraphrased accurately (kẻ dưới phần nhiều phản chủ, bỏ trốn). The statement that the Vũ Khúc entry has no malefic tail is correct. All J2 citation span hashes and unit/arm line hashes match refs.",
+          "locator": "paragraphs; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi paraphrases the content of the grade-keyed opening 武曲旺宮不少，一呼百諾 (gọi một tiếng có trăm người dạ) while disclosing it as not evaluated. This is a disclosure of an unencoded arm, not a quote of a released peer reading, but the content could be stated more briefly.",
+          "locator": "sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text and encoded definition disagree on the EX-1 attachment. exclusionVi says the Thiên Phủ end tail (J2:719) stands right after its Vũ Khúc sub-clause, so 'theo cả hai cách hiểu' (entry-level or pair-level) it attaches to this pair. But definition.alternatives[0] (EX-1 PAIR_LEVEL, path $.items[0]) is labelled 'the tail 加陀羊火鈴空劫多背主，逃走 does not reach this clause' and removes the host-malefic arm. Under that alternative, the favourable reading would be served with Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không or Địa Kiếp in Nô Bộc. The tail belongs to the co-host's entry and, at pair level, to the Thiên Phủ clause 武曲同奴仆有, so whether it reaches the Vũ Khúc clause 天府同多奴多婢 is a real convention question. The public text presents it as settled, which contradicts the encoding. Either the alternative must keep the host-malefic exclusion (EX-1 non-decisive), or the public text must disclose that under the pair-level reading the adverse tail would not govern this clause.",
+          "locator": "definition.alternatives[0]; exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Primary condition matches source and text: Vũ Khúc with Thiên Phủ in Nô Bộc, Tý/Ngọ only (engineObservedBranchIds 1, 7). No invented brightness, sex, stem or Tứ Hóa condition; grade-keyed opening excluded and disclosed.",
+          "locator": "conditionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable reading not amplified; the adverse co-host tail is shown at full strength as the governing exclusion under the primary encoding; caution keeps other unfavourable readings in force.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; đa nô đa tỳ is kept and glossed; 背主，逃走 rendered as phản chủ, bỏ trốn.",
+          "locator": "all fields"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Opposite palace UNRESOLVED with adverse consequence stated; tam hợp disclosed as not evaluated with the adverse alternative stated; grade-keyed opening disclosed as not evaluated; supporting-star arms (J2:727-731) withheld with 耗/忌 disclosed as not evaluated; agreeing Thiên Phủ peer (J2:719 武曲同奴仆有) mentioned without quoting. Conventions labelled AI-proposed and not owner-approved. The EX-1 inconsistency is recorded under conditional_applicability.",
+          "locator": "exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No guarantee or certain prediction about real people; scope limited to subordinates and not generalised to the whole chart.",
+          "locator": "conditionVi; cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Nô Bộc section, Vũ Khúc entry is correct. sourceAuthentication and rights remain UNRESOLVED and are not claimed; no internal codes or rights status in public text.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The public reading of J2:716 天府同多奴多婢 (Vũ Khúc with Thiên Phủ in Nô Bộc, Tý/Ngọ, favourable) is faithful and correctly conditioned, with the co-host Thiên Phủ tail (J2:719) as the governing adverse exclusion, plus KIAN-style opposite-palace, tam hợp, grade-keyed and supporting-star disclosures. However, the encoded EX-1 PAIR_LEVEL alternative states the co-host tail does not reach this clause and drops the host-malefic exclusion, while the public text says the tail attaches under both readings. Because the tail sits in the co-host's entry after its own pair clause, this is a real attachment question that the public text presents as settled, contradicting the encoding. One MEDIUM finding.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 28fa83e2a0e9975d (read in full), derived-juan2.txt b824c61e1bdec55e (J2:706-736 read, span hashes checked), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f and P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read), conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, RU.UNDEFINED_SET read), p2-conventions.json 57157f09ce3b0bac, P6 contract ec54d07a5c660ee1, P2-SETS adoption 557dbe290c9ce055 (read), no-boc-units-e.json 4614927be4649338 (unit list), relations.json e269428566242f34 (searched), RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (hash-checked). An initial glob in this session printed partial output from one other unit's review directory (v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox); that output was not used in this review. The same session reviewed three other units separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
