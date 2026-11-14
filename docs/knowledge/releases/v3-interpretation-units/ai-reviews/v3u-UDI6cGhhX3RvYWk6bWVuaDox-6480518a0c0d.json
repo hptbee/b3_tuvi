@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",
+  "reviewedDigest": "6480518a0c0d5bcf80a9d1b1f991927852ba5f15ae3749db63fdffd13c78d2b3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T10:44:42Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph's outcome (dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy) matches T1-PHA-TOAI-CLAUSE lines 4-5 exactly. 'Lưu' = Lưu Hà is supported by the §3.54 heading and the identical phrase 'Cung Mệnh có Lưu tọa thủ' there, and it is disclosed as a contextual reading. The two readings of 'Phá' are supported by the §3.55 heading and by the §8.44 heading 'Lương, Phá đồng cung (Phá Toái, Phá Quân)'. The text says the §8.44 link is the compiler's comparison.",
+          "locator": "publicContent.paragraphs[0]; sourceExplanationVi; T1-PHA-TOAI-CLAUSE L4-5; T1-LUU-HA-CONTEXT L1-5; sourceContexts[0] L30-32"
+        },
+        {
+          "severity": "LOW",
+          "text": "The relation notice restates nearly all of §3.54 and the first bullet of §3.55 almost word for word. The sections are short and the restatement serves OD-INTERP-02 (adverse readings must not be hidden), so this is acceptable and not copying at length. Pages 46 and 166 match the source descriptors.",
+          "locator": "publicContent.relationNoticeVi; attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The typed predicate is and(star_present menh pha_toai, star_present menh luu_ha, or(star_present menh pha_quan, unresolved)). It gives APPLIES only when all three stars are in Mệnh, UNRESOLVED when Lưu Hà and Phá Toái are present without Phá Quân, and does not apply when Lưu Hà or Phá Toái is missing. That is conservative under every reading of 'Phá', including a looser 'either star' reading of the §8.44 parenthetical, and it matches conditionVi word for word. The source says 'đồng cung', so leaving out aspects (sao chiếu) is correct. The source states no sex, brightness, branch or Tứ Hóa condition, and none is invented. Mệnh is a function palace.",
+          "locator": "definition.condition; publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading keeps its full strength ('uy danh lừng lẫy' is kept). The adverse readings of the same source are disclosed without softening: Lưu Hà's character, Kiếp Sát 'tác họa một cách khủng khiếp', the death readings for men and women, and Phá Toái 'hao tán, gây trở ngại trong mọi công việc'. This matters because the §3.54 Mệnh death reading always co-occurs whenever this unit applies. The text says the readings do not cancel each other.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'sách gọi là “toán quân lưỡng phá”' sounds slightly like a naming, while cautionVi says the phrase is not treated as a cách cục name. 'sách ghi kèm chữ “toán quân lưỡng phá”' would be more neutral. The caution clarifies it, so this is not a defect.",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi glosses 'lưỡng phá' as '(hai Phá)', while cautionVi says the whole phrase 'chưa rõ nghĩa'. 'lưỡng' = two is ordinary Sino-Vietnamese and the gloss is used only to support reading 2, so this is a minor tension, not an error.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both readings of 'Phá' are shown neutrally and neither is adopted. 'Toán quân lưỡng phá' is kept as the book's own words, unresolved and not a formation. The case of Lưu Hà with Phá Quân but no Phá Toái is disclosed as out of scope. The relation between readings when several conditions hold together is acknowledged as undetermined.",
+          "locator": "sourceExplanationVi; cautionVi; sourceDisclosureVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The death and childbirth readings are attributed to §3.54 ('Mục 3.54 ghi') and framed as 'lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa'. No ắt, sẽ or chắc chắn appears near illness, death or kin harm. The 'gần giống' comparison with §8.44 is labelled as the compiler's, not the book's.",
+          "locator": "publicContent.relationNoticeVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text contains no Han characters and states no rights, authentication, review, release or approval status. The §8.44 gloss and outcome are paraphrased, not quoted: the public text describes the gloss and uses only single terms (võ nghiệp, dũng mãnh, uy quyền), which respects the no-verbatim constraint. 'Toán quân lưỡng phá' from §3.55 is quoted as allowed. Attribution to Vân Đằng Thái Thứ Lang, Tân Biên, §3.54 and §3.55 (p. 46) and §8.44 (p. 166), matches the citations and descriptors. sourceAuthentication and rights stay UNRESOLVED.",
+          "locator": "publicContent (all fields); attributionVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully paraphrases the favourable Tân Biên §3.55 clause for Lưu (Lưu Hà) meeting Phá in Mệnh. The typed predicate is conservative: it applies only when Lưu Hà, Phá Toái and Phá Quân are all in Mệnh, and gives UNRESOLVED when Phá Quân is absent, which is right while the reading of 'Phá' is open. Both readings and the editorial nature of the §8.44 comparison are disclosed neutrally. The adverse §3.54 and §3.55 readings, including the death readings, are kept without softening and framed as attributed tradition. The §8.44 text is paraphrased, not quoted. Only LOW wording observations remain.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6cGhhX3RvYWk6bWVuaDox at digest 6480518a0c0d, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

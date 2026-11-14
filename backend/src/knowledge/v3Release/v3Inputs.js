@@ -61,7 +61,23 @@ export const V3_REF001_COHORTS=Object.freeze([
   `${R}v3-p2-ref001-star-specs/star-specs.json`,'8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb',REF001_COHORT_UNIT_IDS)]);
 const semanticUnit=u=>Object.fromEntries(Object.entries(u).filter(([k])=>!['expected','witnesses','coverage'].includes(k)));
 const lfRead=(read,p)=>{const t=read(p);return typeof t==='string'?t.replaceAll('\r\n','\n'):null;};
-function verifySpan(read,ref){
+// Hash-only external citation (OD-SRC-TB-01): a source span identified by its working-PDF locator and the sha256 of its exact LF text,
+// whose text is NOT committed (reviewers rebuild it into the Git-ignored .b3/ai-review/source-context/). It is accepted only for a
+// registration that declares externalSources, never reads a file, and grants nothing: source authentication and rights stay UNRESOLVED.
+const EXTERNAL_KEYS=Object.freeze(['id','hashMethod','role','sourceUrl','pdfSha256','pdfPage1Based','section','physicalLines','transform','sha256','sourceAuthentication','rights','sourceId','editionId','sourceFamily']);
+const HEX64=/^[0-9a-f]{64}$/;
+function verifyExternal(ref){
+ const l=ref.physicalLines;
+ if(!exact(ref,EXTERNAL_KEYS)||ref.role!=='external_source_span'||typeof ref.sourceUrl!=='string'||!/^https:\/\/[^\s]+\.pdf$/u.test(ref.sourceUrl)||!HEX64.test(ref.pdfSha256??'')||!HEX64.test(ref.sha256??'')
+  ||!Number.isInteger(ref.pdfPage1Based)||ref.pdfPage1Based<1||typeof ref.section!=='string'||!/^[0-9]+(\.[0-9]+)+$/u.test(ref.section)
+  ||!Array.isArray(l)||l.length!==2||!l.every(Number.isInteger)||l[0]<1||l[1]<l[0]||l[1]-l[0]>=16||typeof ref.transform!=='string'||!ref.transform.trim()
+  ||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED'||typeof ref.sourceId!=='string'||typeof ref.editionId!=='string'||typeof ref.sourceFamily!=='string')throw Error('V3_EXTERNAL_SOURCE_INVALID');
+ return ref;
+}
+/** Test/tool seam: the same citation check cohortRecords applies (external hash-only citations only with {external:true}). */
+export const verifyV3CohortSource=(read,ref,options)=>verifySpan(read,ref,options);
+function verifySpan(read,ref,{external=false}={}){
+ if(ref?.hashMethod==='EXTERNAL_PDF_TEXT_SHA256'){if(!external)throw Error('V3_EXTERNAL_SOURCE_NOT_ALLOWED');return verifyExternal(ref);}
  const raw=read(ref.path);if(typeof raw!=='string')throw Error();
  if(ref.hashMethod==='FULL_FILE_BYTES'){if(!exact(ref,['id','path','sha256','hashMethod','role'])||sha256Hex(raw)!==ref.sha256)throw Error();}
  else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){const t=raw.replaceAll('\r\n','\n'),lines=t.split('\n');if(!Number.isInteger(ref.startLine)||!Number.isInteger(ref.endLine)||ref.startLine<1||ref.endLine<ref.startLine||ref.endLine>lines.length||sha256Hex(t)!==ref.fullFileSha256||lines.slice(ref.startLine-1,ref.endLine).join('\n')!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')throw Error();}
@@ -110,7 +126,7 @@ function cohortRecords(read,pin){
  if(!exact(cohort,['schema','cohortId','about','author','unitsRef','sources','candidates'])||!COHORT_SCHEMAS.includes(cohort.schema)
   ||cohort.unitsRef?.path!==pin.units||cohort.unitsRef?.sha256!==pin.unitsSha256||!Array.isArray(cohort.candidates)||cohort.candidates.length!==pin.unitIds.length
   ||!Array.isArray(cohort.sources)||new Set(cohort.sources.map(s=>s?.id)).size!==cohort.sources.length)throw Error();
- const sources=new Map(cohort.sources.map(s=>[s.id,verifySpan(read,s)]));
+ const sources=new Map(cohort.sources.map(s=>[s.id,verifySpan(read,s,{external:pin.externalSources===true})]));
  return pin.unitIds.map((id,i)=>{
   const c=cohort.candidates[i],found=units.units.filter(u=>u.unitId===id);if(found.length!==1)throw Error();const u=found[0];
   if(!exact(c,v2?['unitId','scope','anchors','editorialVersion','editorial','sentenceMap','servedUnder']:['unitId','scope','anchors','editorialVersion','editorial','sentenceMap'])||c.unitId!==id||c.scope!=='STAR_PLACEMENT'
@@ -123,10 +139,21 @@ function cohortRecords(read,pin){
   const refs=[...new Set(c.sentenceMap.flatMap(m=>m.sourceIds))].sort().map(s=>sources.get(s));
   // Cite the exact source line (or the explicitly registered T1 span) and the frozen units file.
   const luuPha=pin.sourceFamily==='T1_SUPPORTING_LUU_PHA',khongDao=pin.sourceFamily==='T1_SUPPORTING_KHONG_DAO',tueTuong=pin.sourceFamily==='T1_SUPPORTING_TUE_CAI_TUONG',supporting=luuPha||khongDao||tueTuong||pin.sourceFamily==='T1_SUPPORTING_GIAI_THAN';
-  if(supporting&&(u.supporting!==true||u.locator.source!=='T1'||(luuPha?(!SUPPORTING_LUU_PHA_UNIT_IDS.includes(u.unitId)||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,u.starId==='pha_toai'?['luu_ha']:[])||!equal(u.requiredCalculationIdentity,{luuHaTable:'t1-tan-bien-8-31'})):(tueTuong?(!SUPPORTING_TUE_CAI_TUONG_UNIT_IDS.includes(u.unitId)||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,u.starId==='thai_tue'?['hoa_cai']:[])):(khongDao?(u.starId!=='thien_khong'||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,['dao_hoa'])):(u.starId!=='giai_than'||!['dien_trach','tai_bach'].includes(u.palace)))))))throw Error();
+  if(supporting&&(u.supporting!==true||u.locator.source!=='T1'||(luuPha?(!SUPPORTING_LUU_PHA_UNIT_IDS.includes(u.unitId)||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,u.starId==='pha_toai'?(pin.successorOf?['luu_ha','pha_quan']:['luu_ha']):[])||!equal(u.requiredCalculationIdentity,{luuHaTable:'t1-tan-bien-8-31'})):(tueTuong?(!SUPPORTING_TUE_CAI_TUONG_UNIT_IDS.includes(u.unitId)||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,u.starId==='thai_tue'?['hoa_cai']:[])):(khongDao?(u.starId!=='thien_khong'||u.palace!=='menh'||!equal(c.anchors.cohostStarIds,['dao_hoa'])):(u.starId!=='giai_than'||!['dien_trach','tai_bach'].includes(u.palace)))))))throw Error();
   if(khongDao&&!['T1-KHONG-CLAUSE','T1-KHONG-CONTEXT','T1-DAO-HONG-CONTEXT','T1-KHONG-MAPPING','T1-KHONG-SOURCE-DESCRIPTOR','T1-KHONG-UNITS'].every(id=>refs.some(r=>r.id===id)))throw Error('V3_SUPPORTING_SOURCE_SCOPE');
   if(tueTuong){const required=u.starId==='thai_tue'?['T1-TUE-CAI-CLAUSE','T1-THAI-TUE-CONTEXT','T1-HOA-CAI-CONTEXT','T1-TUE-CAI-MAPPING','T1-TUE-CAI-SOURCE-DESCRIPTOR','T1-TUE-CAI-UNITS']:['T1-TUONG-CLAUSE','T1-TUONG-QUAN-CONTEXT','T1-TUONG-MAPPING','T1-TUONG-SOURCE-DESCRIPTOR','T1-TUONG-UNITS'];if(!required.every(id=>refs.some(r=>r.id===id)))throw Error('V3_SUPPORTING_SOURCE_SCOPE');}
   if(luuPha){const code=u.starId==='luu_ha'?'LUU-HA':'PHA-TOAI';if(![`T1-${code}-CLAUSE`,'T1-LUU-HA-CONTEXT','T1-PHA-TOAI-CONTEXT','T1-LUU-PHA-MAPPING','T1-LUU-PHA-SOURCE-DESCRIPTOR',`T1-${code}-UNITS`,'OD-CALC-LH-01'].every(id=>refs.some(r=>r.id===id)))throw Error('V3_SUPPORTING_SOURCE_SCOPE');}
+  // A successor encoding cites the §8.44 gloss, its own descriptor and the exact superseded base packet, and binds the base unit it supersedes.
+  if(luuPha&&pin.successorOf){const so=pin.successorOf;
+   if(u.starId!=='pha_toai'||!['T1-LUONG-PHA-QUAN-LOC','T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR','T1-PHA-TOAI-BASE-UNITS'].every(id=>refs.some(r=>r.id===id))
+    ||!refs.some(r=>r.id==='T1-PHA-TOAI-BASE-UNITS'&&r.path===so.units&&r.sha256===so.unitsSha256)
+    ||!equal(u.supersedes,{packetRef:so.units,packetFileSha256:so.unitsSha256,unitId:id,unitDigest:so.unitDigest}))throw Error('V3_SUPPORTING_SUCCESSOR_SCOPE');
+   // The hash-only §8.44 citation must equal the hash-verified committed descriptor and the unit's own reading evidence.
+   const ext=refs.find(r=>r.id==='T1-LUONG-PHA-QUAN-LOC'),desc=refs.find(r=>r.id==='T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR');
+   const d=desc&&parseStrictJson(lfRead(read,desc.path)),ds=d?.sources?.['T1-LUONG-PHA-QUAN-LOC'],ev=u.sourceScopeEvidence?.readingEvidence?.find(e=>e.source==='T1-LUONG-PHA-QUAN-LOC');
+   if(ext?.hashMethod!=='EXTERNAL_PDF_TEXT_SHA256'||!ds||!ev||ev.textCommitted!==false||d.workingPdf.url!==ext.sourceUrl||d.workingPdf.sha256!==ext.pdfSha256||ev.sourceUrl!==ext.sourceUrl||ev.pdfSha256!==ext.pdfSha256
+    ||ds.textLfSha256!==ext.sha256||ev.textLfSha256!==ext.sha256||ds.originalPdfPage1Based!==ext.pdfPage1Based||ev.pdfPage1Based!==ext.pdfPage1Based||ds.section!==ext.section
+    ||!equal(ds.originalPhysicalLines,ext.physicalLines)||!equal(ev.physicalLines,ext.physicalLines)||ds.transform!==ext.transform||ev.transform!==ext.transform)throw Error('V3_SUPPORTING_SUCCESSOR_SCOPE');}
   const endLine=supporting?u.locator.endLine:u.locator.line,spanHash=supporting?u.locator.lfSpanSha256:u.locator.lfLineSha256;
   if(supporting&&(!Number.isInteger(endLine)||endLine<u.locator.line||endLine-u.locator.line>=16))throw Error();
   if(!refs.some(r=>r.path===u.locator.path&&r.startLine===u.locator.line&&r.endLine===endLine&&r.sha256===spanHash&&(supporting?r.original===u.clause:r.original.includes(u.clause)))
@@ -312,10 +339,32 @@ export const V3_SUPPORTING_LUU_PHA_REGISTRATIONS=Object.freeze([
  Object.freeze({"cohort":"docs/engineering/release-preparation/supporting-luu-pha-context-1/pha-toai.authored.json","cohortSha256":"b3a3a0f711091e1b9dfac2ea574a331c134196ddaf5481d061f1ea2d04447b51","units":"docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json","unitsSha256":"864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30","sourceFamily":"T1_SUPPORTING_LUU_PHA",unitIds:Object.freeze(["P2:pha_toai:menh:1"])})
 ]);
 export const SUPPORTING_LUU_PHA_CONTENT_DIGESTS=Object.freeze({"P2:luu_ha:menh:1":"7347ad93e6bde088611d8dcf1ffe16cb80611e4e7ee73cc5553f06c8efef9b00","P2:luu_ha:menh:2":"a17f4f219f6dccfad0826ecb1aaba3b9466a6a3112c9abfd861c303135014322","P2:pha_toai:menh:1":"1ae38750dc0cd3658cd327defa6c4c5a3fe656e7caff7dd2868ceb86d8c53ae7"});
-export function deriveSupportingLuuPhaRecords(read){
+/** The three records exactly as first registered (before any successor). */
+export function deriveSupportingLuuPhaBaseRecords(read){
  if(!equal(V3_SUPPORTING_LUU_PHA_REGISTRATIONS.flatMap(p=>p.unitIds),SUPPORTING_LUU_PHA_UNIT_IDS))throw Error('V3_SUPPORTING_REGISTRY_SCOPE');
  const records=V3_SUPPORTING_LUU_PHA_REGISTRATIONS.flatMap(pin=>cohortRecords(read,pin));
  if(!equal(records.map(r=>r.definition.unitId),SUPPORTING_LUU_PHA_UNIT_IDS)||records.some(r=>r.contentDigest!==SUPPORTING_LUU_PHA_CONTENT_DIGESTS[r.definition.unitId]))throw Error('V3_SUPPORTING_RECORD_IDENTITY');
+ return records;
+}
+// Successor registration (supporting-pha-toai-context-2): the withheld base record of P2:pha_toai:menh:1 (never reviewed) is replaced, in
+// place and under the same id/token, by the record of its r2 successor encoding (docs/knowledge/research/v3-p2-supporting-pha-toai-r2). The base
+// cohort, packet and digest pins above are unchanged and still verified; the base digest must match. The successor is registered WITHHELD: no
+// review, approval or release exists for it, and nothing about the base digest transfers.
+export const V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS=Object.freeze([Object.freeze({
+ cohort:'docs/engineering/release-preparation/supporting-pha-toai-context-2/pha-toai.authored.json',cohortSha256:'bc9664d1d312675ed219b7486360af7f5d97fb7cd93d3393f5439717fcc3f1df',
+ units:'docs/knowledge/research/v3-p2-supporting-pha-toai-r2/pha-toai-units-r2.json',unitsSha256:'20c381da6466a2206eda677a643ab3d3b23f5b3099157afd82552512fcc5c0d3',
+ sourceFamily:'T1_SUPPORTING_LUU_PHA',unitIds:Object.freeze(['P2:pha_toai:menh:1']),externalSources:true,
+ successorOf:Object.freeze({units:'docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json',unitsSha256:'864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30',unitDigest:'e294d4e85b646c17dfa8cd391b4260115c41c9f0e7fef76b384b9922ffbe81d1'}),
+ baseDigest:'1ae38750dc0cd3658cd327defa6c4c5a3fe656e7caff7dd2868ceb86d8c53ae7',contentDigest:'6480518a0c0d5bcf80a9d1b1f991927852ba5f15ae3749db63fdffd13c78d2b3'})]);
+/** The current Lưu Hà / Phá Toái records: the base records with each registered successor substituted in place. */
+export function deriveSupportingLuuPhaRecords(read){
+ const records=[...deriveSupportingLuuPhaBaseRecords(read)];
+ for(const pin of V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS){
+  const i=records.findIndex(r=>r.definition.unitId===pin.unitIds[0]),found=cohortRecords(read,pin);
+  if(pin.unitIds.length!==1||i<0||records[i].contentDigest!==pin.baseDigest||found.length!==1||found[0].definition.unitId!==pin.unitIds[0]||found[0].contentDigest!==pin.contentDigest
+   ||found[0].definition.lineage.unit.supersedes?.unitId!==pin.unitIds[0])throw Error('V3_SUPPORTING_SUCCESSOR_IDENTITY');
+  records[i]=found[0];
+ }
  return records;
 }
 

@@ -14,6 +14,7 @@ export const unitTests = [
     'test/supportingLuuPhaV3Registration.test.mjs',
     'test/v3PublishedSupportingClosure.test.mjs',
     'test/supportingLuuHaPhaToaiP2.test.mjs',
+    'test/supportingPhaToaiSuccessor.test.mjs',
     'test/supportingTueCaiTuongV3Registration.test.mjs',
     'test/luuHaCalculationDependency.test.mjs',
     'test/luuHaPublishedIdentity.test.mjs',

@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "46810049792a4d6b2544d4c31928922530c381f9ba978665ceec681256125777",
-    "aiLedgerSha256": "639cb15b8535b9b96b45fdd2fba4eb0a6f9aa29848138ddf1b8ac5da5565ad38",
+    "packetSha256": "2b1a69f54c928fc5abf7aae21f60d841319803238bd434188558282fce8599d5",
+    "aiLedgerSha256": "6ff3b0cfc0f701d5899e46f99a2f9a5029995ef6a6dc9223b4b390531469d297",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "d79b3fd223c683c18e9e65da2bc889a38f1bb9184090e641f52c0f358963f78e"
+    "reportsSha256": "47ed0d92afb535b3c431b35bbae7f3e641a620c85325639d66e11429892a1197"
   },
   "candidates": [
     {
@@ -3225,7 +3225,31 @@
     },
     {
       "candidateId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "6480518a0c0d5bcf80a9d1b1f991927852ba5f15ae3749db63fdffd13c78d2b3",
+      "publicContent": {
+        "starId": "pha_toai",
+        "palace": "menh",
+        "cohostStarIds": [
+          "luu_ha",
+          "pha_quan"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tân Biên, mục Phá Toái ghi: cung Mệnh có Lưu tọa thủ gặp Phá đồng cung, sách gọi là “toán quân lưỡng phá”, thì dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. Lời luận thuận lợi này chỉ được nêu khi Lưu Hà, Phá Toái và Phá Quân cùng tọa thủ cung Mệnh, vì chữ “Phá” trong câu có hai cách đọc và chỉ trường hợp này hợp với cả hai cách đọc."
+        ],
+        "conditionVi": "Lưu Hà, Phá Toái và Phá Quân cùng tọa thủ cung Mệnh. Khi cung Mệnh có Lưu Hà và Phá Toái mà không có Phá Quân thì chưa kết luận được câu này có áp dụng hay không; khi cung Mệnh thiếu Lưu Hà hoặc thiếu Phá Toái thì câu này không áp dụng. Không xét sao chiếu và không xét cung Thân.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ nguyên sức nặng lời thuận lợi của nguồn nhưng không suy rộng sang trường hợp chỉ có Lưu Hà và Phá Toái. “Toán quân lưỡng phá” là chữ của sách, được giữ nguyên và chưa rõ nghĩa; ở đây không xem đó là tên của một cách cục.",
+        "sourceExplanationVi": "Chữ “Lưu” được hiểu là Lưu Hà, vì mục 3.54 ngay trước đó dùng đúng câu “Cung Mệnh có Lưu tọa thủ” cho Lưu Hà; đây là cách đọc theo văn cảnh, sách không chú thích. Chữ “Phá” có hai cách đọc. Thứ nhất, theo tiêu đề mục 3.55, Phá là Phá Toái. Thứ hai, theo chữ “lưỡng phá” (hai Phá) trong chính câu này và theo mục 8.44 chương Quan Lộc, nơi sách chú chữ Phá đứng một mình bằng tên của cả hai sao Phá Toái và Phá Quân, kèm lời luận gần giống về võ nghiệp, sự dũng mãnh và uy quyền, thì cần cả Phá Toái và Phá Quân. Sách không nói mục 3.55 theo cách đọc nào. Việc đặt mục 8.44 cạnh mục 3.55 là sự đối chiếu của người biên soạn, không phải lời của sách.",
+        "relationNoticeVi": "Lời thuận lợi này không xóa các lời bất lợi của cùng nguồn. Mục 3.54 ghi Lưu Hà thâm trầm, gian hiểm, độc ác, sát phạt, giết chóc, gây tai họa; gặp Kiếp Sát đồng cung thì tác họa một cách khủng khiếp; cung Mệnh có Lưu tọa thủ thì đàn ông chết ở giữa nơi đường xá, đàn bà chết khi lâm bồn. Mục 3.55 mở đầu bằng lời Phá Toái táo bạo, chóng chán, phá ngang, hao tán, gây trở ngại trong mọi công việc. Các câu được xét riêng theo điều kiện của từng câu, không triệt tiêu nhau, và quan hệ giữa các câu khi nhiều điều kiện cùng hội đủ chưa được xác định. Đây là lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.54 và 3.55 (trang 46) và mục 8.44 chương Quan Lộc (trang 166) của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lưu gặp Phá đồng cung tại cung Mệnh trong mục 3.55; giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi và các lời luận lân cận. Mục 8.44 thuộc chương Quan Lộc và chỉ được dẫn vì lời chú của sách cho chữ “Phá” gồm cả Phá Toái và Phá Quân; lời luận riêng của mục ấy cho cung Quan Lộc không được diễn giải ở đây. Trường hợp cung Mệnh có Lưu Hà gặp Phá Quân mà không có Phá Toái không thuộc lời luận về Phá Toái này và không được xét ở đây."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     }
   ]
 }

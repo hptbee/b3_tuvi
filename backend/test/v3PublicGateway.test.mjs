@@ -197,9 +197,10 @@ test('declared production image data supports canonical checks and real released
   // Supporting-star contextual units: each registration receipt's sourceInputs (derivation) plus every file the supporting
   // context pin descriptors make the public executor load (hash-checked, fail closed).
   ...['giai','khong-dao','tue-cai-tuong','luu-pha'].flatMap(n=>JSON.parse(fs.readFileSync(path.join(root,`docs/engineering/release-preparation/supporting-${n}-context-1/handoff.json`),'utf8')).sourceInputs),
-  ...['supporting-context','supporting-thien-khong-context','supporting-tue-cai-tuong-context','supporting-luu-ha-pha-toai-context']
+  ...JSON.parse(fs.readFileSync(path.join(root,'docs/engineering/release-preparation/supporting-pha-toai-context-2/handoff.json'),'utf8')).sourceInputs,
+  ...['supporting-context','supporting-thien-khong-context','supporting-tue-cai-tuong-context','supporting-luu-ha-pha-toai-context','supporting-pha-toai-r2-context']
    .flatMap(n=>Object.keys(JSON.parse(fs.readFileSync(path.join(root,`backend/src/knowledge/semantics/interpretationV3/${n}-registry-pins.v1.json`),'utf8')).files)),
-  ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
+  ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path).filter(p=>typeof p==='string')),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
  const docker=fs.readFileSync(new URL('../../deploy/backend.Dockerfile',import.meta.url),'utf8');
  const copies=docker.split('\n').filter(l=>l.startsWith('COPY ')&&!l.includes('--from')).flatMap(l=>l.split(/\s+/u).slice(1,-1));
  for(const file of new Set(files)){

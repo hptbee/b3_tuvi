@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-campaign-inventory/1",
-  "evaluationAsOf": "2026-11-14T07:36:00.000Z",
+  "evaluationAsOf": "2026-11-14T13:02:00.000Z",
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
@@ -24,7 +24,7 @@
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 8,
     "contextualCanonicalUnits": 8,
-    "contextualReleasedUnits": 7,
+    "contextualReleasedUnits": 8,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -17622,7 +17622,9 @@
       "canonicalUnitIds": [
         "P2:pha_toai:menh:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:pha_toai:menh:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -20318,7 +20320,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "f212b401d58709c780f5ff9cf70c8d244270ef64c881cf153695b712eec355b5",
-    "effectiveV3PacketSha256": "46810049792a4d6b2544d4c31928922530c381f9ba978665ceec681256125777",
+    "effectiveV3PacketSha256": "2b1a69f54c928fc5abf7aae21f60d841319803238bd434188558282fce8599d5",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20350,11 +20352,11 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "35ad8352c0433a4ec839850b5bb9e02de1dbfa2526390072c445168174d086b5"
+        "sha256": "55cdea64f7c863f43add5062bf55a957486f04ce8b7e91f16d8ea9170470c356"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "bddbaee96d7ab905967aa1d44aaade3250d8ee546eb9bee26fe0a23cde48235a"
+        "sha256": "85576770e3fbda1701e415ec734ee103e8b4cce359a618d4a422819ea46e9022"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
@@ -20363,6 +20365,10 @@
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-luu-ha-pha-toai-context-registry-pins.v1.json",
         "sha256": "3f7fe6eb9134627bbf3ef014e37759dd6f83b431f1a09b8ef8e6281ff526ba95"
+      },
+      {
+        "file": "backend/src/knowledge/semantics/interpretationV3/supporting-pha-toai-r2-context-registry-pins.v1.json",
+        "sha256": "1751a64917a99e5bef5dd343e3fd556a236396909e2791a1c35d50377e1060e5"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-thien-khong-context-registry-pins.v1.json",
@@ -20378,7 +20384,7 @@
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",
-        "sha256": "92e0e4f8719bbcea2b51ca25ee65455cad94d144f75ceae145340e6feef6f0ab"
+        "sha256": "b0b3a02fe8f9dd9c91a9ead5d07053220a6f3c79e4229e63feaa98ec6de5f85c"
       },
       {
         "file": "backend/src/knowledge/stars/supportingStarContent.js",
@@ -20390,7 +20396,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "a487fcf8e116d7aece9d366809904f5738fb1a2286d5e9f43b51f3cad03d5ee1"
+        "sha256": "f3223057f7a5d421a94f65c257c7d93d32c10e2e7cfb4eadaad795d32a690dd6"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
@@ -20895,6 +20901,14 @@
       {
         "file": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
         "sha256": "864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/pha-toai-units-r2.json",
+        "sha256": "20c381da6466a2206eda677a643ab3d3b23f5b3099157afd82552512fcc5c0d3"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/sources.json",
+        "sha256": "b92cc87dbb87a16c6f946278e2e15d62930b69d856ef70355e56828233a87be9"
       },
       {
         "file": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",
