@@ -5033,9 +5033,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dnVfa2h1Yzpub19ib2M6MQ",
       "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6MQ",
-      "contentDigest": "d901e740d21318d5571c8d15e7afae1e47256f60ff99446d2c789ef1ace1ba1a",
-      "sourceRevision": "baf4ab441db34fcc3b0e5eda63aa688cd20ad36824377a330cb99e978645f171",
-      "editorialVersion": "3ca216c123ca53af8700b45764160d1939f88278c3ef934d0dbd10e712cde98d",
+      "contentDigest": "f748eed60407e192be01eafcdd6ed5eac407373cba2692a3d5d4a2b2ff31b726",
+      "sourceRevision": "00bce34ce3b9a1c2109a68faccc3eee77ea6416b0481b9f0bbdc25612de8aeee",
+      "editorialVersion": "c96ab0eefdbedede95e33149f5a8b1f7b38bf6a58382f8aaef391aa6f5dc7309",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5049,6 +5049,25 @@
           "dimensions": {
             "source_fidelity": "PASS",
             "conditional_applicability": "FAIL",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T09:44:23Z",
+          "reviewedDigest": "f748eed60407e192be01eafcdd6ed5eac407373cba2692a3d5d4a2b2ff31b726",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dnVfa2h1Yzpub19ib2M6MQ-f748eed60407.json",
+          "reportSha256": "cf0bdb277606ba366cf6e46f3f258ea491b67c484c4dbfd51062490a807846cd",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
             "polarity_preservation": "PASS",
             "vietnamese_accuracy": "PASS",
             "disputes_and_gaps": "PASS",
@@ -5237,9 +5256,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg",
       "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg",
-      "contentDigest": "0cfe4cdc526c74a96a4496c59aa21b0fe99f45224a001f29696f08b9d2a3301a",
-      "sourceRevision": "50ad4d776a6229efb71a8cd3e77f86aa50cc7bf5436db84115ad9f93fb151efe",
-      "editorialVersion": "aea77c6c3f763959413c41705ba7ca312d13bece3fee101d5c66b8966e96c74b",
+      "contentDigest": "8b8a776854f3195ba2f5180259854da8127bc3548dd806a24e271ea22753b8a9",
+      "sourceRevision": "4abfe3f108095c23bc4a038464be904d7d3b68a07cf1303f665a689de92e63ce",
+      "editorialVersion": "8e22c0c9ad97e45096aa6aebd7468a343d4e573264f7984f4a4c721f8eb276f4",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5250,6 +5269,25 @@
           "reviewedDigest": "0cfe4cdc526c74a96a4496c59aa21b0fe99f45224a001f29696f08b9d2a3301a",
           "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg-0cfe4cdc526c.json",
           "reportSha256": "c3202abd7e74fe2ea3a1fe992e25893597908360dcc6af805fbf2902b5245fc4",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "FAIL",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "rejected",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T09:44:36Z",
+          "reviewedDigest": "8b8a776854f3195ba2f5180259854da8127bc3548dd806a24e271ea22753b8a9",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg-8b8a776854f3.json",
+          "reportSha256": "dd94ce118bcb428203ee79bf9b75df6c32062e62c93d5def7ab8172660fd3dd5",
           "dimensions": {
             "source_fidelity": "PASS",
             "conditional_applicability": "FAIL",
@@ -5271,9 +5309,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw",
       "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw",
-      "contentDigest": "8c9ac9915848ed0a9fa8f9ad41c04a71824a79548e4cb20e7d39a0a2628734b5",
-      "sourceRevision": "ddef0b6aeaf676ca1cafe0e5884089837172b7d40a05259b46e505c5655f4f1d",
-      "editorialVersion": "fa56c8c5f01e90d7965626264514e94a40065f34169df928b82ec2580e4f9889",
+      "contentDigest": "3b91bcdc589054551f52341f5d3ca6211dedb22108d05cfc27ce061832f26f25",
+      "sourceRevision": "a618c9880bb5323c6fb206f622015736fac3d85a993e7c140e2036dee17d3cba",
+      "editorialVersion": "eb9028033f3b1033830846f17cc0166c1106efa9ef2f560f865c8f3ac1540884",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5287,6 +5325,25 @@
           "dimensions": {
             "source_fidelity": "PASS",
             "conditional_applicability": "FAIL",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T09:43:44Z",
+          "reviewedDigest": "3b91bcdc589054551f52341f5d3ca6211dedb22108d05cfc27ce061832f26f25",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw-3b91bcdc5890.json",
+          "reportSha256": "bdbae20528844cfb42e4a08451eeea31a587aeeeec20a87e4f871207d62e1547",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
             "polarity_preservation": "PASS",
             "vietnamese_accuracy": "PASS",
             "disputes_and_gaps": "PASS",
@@ -5373,9 +5430,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM",
       "starId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM",
-      "contentDigest": "bd98fc113401b565e567ce89f353e90e37142928caaabe5391d3aed2abd033a2",
-      "sourceRevision": "e4d4e8f68f36a110439d036a877b90b1b7743e5716a1863707eaea1e8be22bb3",
-      "editorialVersion": "f4fa685052c98da237edf4f7e1b7856125cda60b70bffed37052229093d45675",
+      "contentDigest": "ee5d642997638d67be7f4b2fc8168c979a51f670d5a119f63c75178d4b7668a5",
+      "sourceRevision": "10f603a803965a1370d1d9f07f7e614916cd945a8122dd345b50011c63f6ffbd",
+      "editorialVersion": "dd29f020daaa1e5b0da0696d76da103f9caa669f8799be90a84c96865843851d",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5392,6 +5449,44 @@
             "polarity_preservation": "PASS",
             "vietnamese_accuracy": "PASS",
             "disputes_and_gaps": "FAIL",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "rejected",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T09:45:48Z",
+          "reviewedDigest": "594d7ccdf4f6fa4d726e9c0a7f89a3eaffad0b3a70df16d68812f48894463599",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM-594d7ccdf4f6.json",
+          "reportSha256": "e071f131b3e51f05528075a3afbe0fd7ff7abd5bd4b3861ccbc1486759cf41a4",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "FAIL",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T12:02:59Z",
+          "reviewedDigest": "ee5d642997638d67be7f4b2fc8168c979a51f670d5a119f63c75178d4b7668a5",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM-ee5d64299763.json",
+          "reportSha256": "3bc06c175c8508447786aa3cb938d6d41b7d790703086ef03b03d8082ca8b620",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
             "unsupported_assertions": "PASS",
             "provenance_and_rights_constraints": "PASS"
           }
@@ -5475,9 +5570,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz",
       "starId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz",
-      "contentDigest": "2248170bc695417a49c9c137de90b6b06c5f9977869732781ae13ff4c8db141c",
-      "sourceRevision": "ad50e237ab7b2c91d531a56a7263e2fa1da98fff95e3a527ac243c32f00901b5",
-      "editorialVersion": "171d590e223c990b8f7888fd09fbd61727d9132a1c039fc058794fcac0530052",
+      "contentDigest": "5a6cfa2140ba38bd68ec91b9801be6a0d34db26af647f63f44f5456be3ac9a39",
+      "sourceRevision": "ec227bb6bbb27471b512641c4ee9f4a32bdd7edbb2a27ba20937b1f78111aa06",
+      "editorialVersion": "c3e0ca447997d003b99910588de040d8f4b67f6a8009e5f818dd3e5d91b94c9b",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5491,6 +5586,44 @@
           "dimensions": {
             "source_fidelity": "PASS",
             "conditional_applicability": "FAIL",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "rejected",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T09:44:46Z",
+          "reviewedDigest": "64ed993e5597331b23d5a6b7e9f43eebdf6215245cb0acee22ea34b0b8070167",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz-64ed993e5597.json",
+          "reportSha256": "b106553e6e3812842ccc24883dddefe676dac2b218d69e2be51f9d0402dc7322",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "FAIL",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T12:03:06Z",
+          "reviewedDigest": "5a6cfa2140ba38bd68ec91b9801be6a0d34db26af647f63f44f5456be3ac9a39",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz-5a6cfa2140ba.json",
+          "reportSha256": "88ea35a5d019bd08a755a9854e1cc5162471dd97437e15cfb8b610de5c4de2b9",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
             "polarity_preservation": "PASS",
             "vietnamese_accuracy": "PASS",
             "disputes_and_gaps": "PASS",
@@ -5713,9 +5846,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6MQ",
       "starId": "v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6MQ",
-      "contentDigest": "ddf77a5fd1b303f2308c7f7387ddff416a211e72633f40c2b7285351d4475c9a",
+      "contentDigest": "9397aa059cf41ab8141cf8b5c2e25917582cb66cec3f20cccab645c9d1ae3123",
       "sourceRevision": "147070cc7245ba093c648c3b3061cca9e659b2075f8785f33c3ce85fe3d1901b",
-      "editorialVersion": "517eed356d4e1bcdef7eac0672f249f5698b0c609a0eeb684c6399f60b4ba845",
+      "editorialVersion": "2afc0b13914b0bf5d1f4d04e7ab2e6e0b5304f75d61260cfe20239b38355e415",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5735,6 +5868,25 @@
             "unsupported_assertions": "PASS",
             "provenance_and_rights_constraints": "PASS"
           }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T14:58:27Z",
+          "reviewedDigest": "9397aa059cf41ab8141cf8b5c2e25917582cb66cec3f20cccab645c9d1ae3123",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6MQ-9397aa059cf4.json",
+          "reportSha256": "b07d4a8de36b16dfc5f60f7c0d97e892731e549ddc54f0635c6b08a078f8abf9",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
         }
       ],
       "sourceAuthentication": {
@@ -5747,9 +5899,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6Mg",
       "starId": "v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6Mg",
-      "contentDigest": "a30039c6f8d12edc5e73c93b27afe6273cf25491e83c80a2e8b9dea6ccec4694",
+      "contentDigest": "cd320f82b0ff78095c927ad3387b086f39f35764394a942e14c64a6a9e213813",
       "sourceRevision": "7ed4f89ec06d7496a662d6d48a4a58ec748c9a7c27bb6fb13a6894b7f05e86c4",
-      "editorialVersion": "7cb30be1cb1ddb472f25d0f6413fc5f8ce7083b7e823a3136720b1ba022e09c2",
+      "editorialVersion": "7bc8d8d81cce53c6b1d83d26a297c016ccec1b80ee5ec936a0ed2a904c464c83",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5769,6 +5921,25 @@
             "unsupported_assertions": "PASS",
             "provenance_and_rights_constraints": "PASS"
           }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T15:00:36Z",
+          "reviewedDigest": "cd320f82b0ff78095c927ad3387b086f39f35764394a942e14c64a6a9e213813",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6Mg-cd320f82b0ff.json",
+          "reportSha256": "46ce57eddc4fe22693397cb3984cd1d2ab6583a330d3d9b07136d2feff81967c",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
         }
       ],
       "sourceAuthentication": {
@@ -5781,9 +5952,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE",
       "starId": "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE",
-      "contentDigest": "94e5196d1a63964a36a4b71624e5c0e39f070e4e30b4fd56dc472599c07bda37",
+      "contentDigest": "10bbba4bb9871bb594b82344b1b5112b6689f983a7c8a9d955f98f41a30c2225",
       "sourceRevision": "7516bc0bc0f6f54ab6ff36b0ba55004930900e9c33d73c72ae400803ce152903",
-      "editorialVersion": "9689abd501da0713aa5d004e3d244f24d5820ccb1a2f4f50f7b9b7fc8eb1d629",
+      "editorialVersion": "b8b16b1373658e4664818c1dd4bb5d9a95d89f82ed5013f31633661efc42d0a5",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5803,6 +5974,25 @@
             "unsupported_assertions": "PASS",
             "provenance_and_rights_constraints": "PASS"
           }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T14:59:49Z",
+          "reviewedDigest": "10bbba4bb9871bb594b82344b1b5112b6689f983a7c8a9d955f98f41a30c2225",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE-10bbba4bb987.json",
+          "reportSha256": "435e6e889a95d43566b0120385de9f85e5cb0692d4bd459636b90dc519e83e9d",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
         }
       ],
       "sourceAuthentication": {
@@ -5815,9 +6005,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI",
       "starId": "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI",
-      "contentDigest": "aafde013833828f5fc64f44220b9dfb8ea927587bafba16e259a068ceccbec60",
+      "contentDigest": "3942eaf712c035c4b50cae0a5219a0b7bcebfff9b902eec17424c5af33106a78",
       "sourceRevision": "f5147fc6ad62fd5ba1b12054d70bfa4c9fd61f62369bce38cd24fe4f3bc4cfec",
-      "editorialVersion": "3b1526b3c7089a92f57c95fe7865e448666017430ba54ab70b0a157cd40cf408",
+      "editorialVersion": "fc3d962912bade106d30702ec3a9b0a4836ce5cd49911733410da19dff458f16",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5830,6 +6020,25 @@
           "reportSha256": "940900f482d15f8fe2b7c59421c96d66075f7675e86c5b081a6c8c786ba40ff7",
           "dimensions": {
             "source_fidelity": "FAIL",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-13T15:01:39Z",
+          "reviewedDigest": "3942eaf712c035c4b50cae0a5219a0b7bcebfff9b902eec17424c5af33106a78",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI-3942eaf712c0.json",
+          "reportSha256": "3025f739b8e5051f4d13eb7d438862330ce26f4bba0941bee789f375f10d8f1f",
+          "dimensions": {
+            "source_fidelity": "PASS",
             "conditional_applicability": "PASS",
             "polarity_preservation": "PASS",
             "vietnamese_accuracy": "PASS",
@@ -5917,9 +6126,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE",
       "starId": "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE",
-      "contentDigest": "3cfa3ef6cba3248f0cf4d284d94ea9de2b4cbe323461cc6f344e3d83d22e8e40",
+      "contentDigest": "8a97324a18652f42725541259fc25184f03101e3737cb0d1c4b078eee56aa330",
       "sourceRevision": "7af6293f8df06b0bf96e42d25b15170d7450e032094b2d303fdf40b2dec07b34",
-      "editorialVersion": "d2d5de740882484d0dc143a8452e5748adbf5909a1abb3cadf13f82a0246fd80",
+      "editorialVersion": "6b39a215499523805c4299f80d0352dd4ed015444cd18fc9027a486957c789d5",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5939,6 +6148,25 @@
             "unsupported_assertions": "PASS",
             "provenance_and_rights_constraints": "PASS"
           }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T08:42:14Z",
+          "reviewedDigest": "8a97324a18652f42725541259fc25184f03101e3737cb0d1c4b078eee56aa330",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE-8a97324a1865.json",
+          "reportSha256": "9e196481d4342748bf4fe3bdbc849121098615a69a89d5f0e1f9e9ff88dd7ae3",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
         }
       ],
       "sourceAuthentication": {
@@ -5951,9 +6179,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dHVfdmk6dHVfdHVjOjE",
       "starId": "v3u-UDI6dHVfdmk6dHVfdHVjOjE",
-      "contentDigest": "ec395acd3661caf08639271049cfef6f0aeeb6386a79ed8925a7b6f05c4dc038",
+      "contentDigest": "17f128c9106b288acf018e292cdac8a1adcc208b4881c6a9196669c5667e925e",
       "sourceRevision": "be90438c2178c303b1802c39b78da3a7dc9cac1a8a2ca595c674c066e79e1a8e",
-      "editorialVersion": "883cd036aa52dced582af119bd5672ff0bd07842c65d6f9ee261e38c5b9c242c",
+      "editorialVersion": "1d2d0c0f06709ce224c8dcca9498846ece2660d31f2eb990f78a0b938671f0be",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -5972,6 +6200,25 @@
             "disputes_and_gaps": "PASS",
             "unsupported_assertions": "PASS",
             "provenance_and_rights_constraints": "FAIL"
+          }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T08:44:45Z",
+          "reviewedDigest": "17f128c9106b288acf018e292cdac8a1adcc208b4881c6a9196669c5667e925e",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dHVfdmk6dHVfdHVjOjE-17f128c9106b.json",
+          "reportSha256": "9b15858360ae602d5e02594a6d39596e981f81ad6fee0433d1576579fae6ba80",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
           }
         }
       ],
@@ -6019,9 +6266,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fY286dHVfdHVjOjc",
       "starId": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjc",
-      "contentDigest": "e1a4c906c2fc4d1adef1185c53c4029c8416bee97af40bfc643fed81a02d9d2a",
+      "contentDigest": "ff0480aaf86345d6788222fa04a54feaf9ab7a60e2cbe0ddd8023b408f765b8d",
       "sourceRevision": "1aee644202c554aaacdc71bf16928cea40f63844e48d9e5648ab6803c25cfb33",
-      "editorialVersion": "70dec746eaeb8dba83722884e6ef08d6f65bf2c369798831b5643401f1e2165c",
+      "editorialVersion": "f5b0ad5aba663c7cb64d87511436cf1e39df1e149bf667833bc099ada2e85adc",
       "aiVerification": [
         {
           "decision": "rejected",
@@ -6038,6 +6285,25 @@
             "polarity_preservation": "PASS",
             "vietnamese_accuracy": "PASS",
             "disputes_and_gaps": "FAIL",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-14T15:04:43Z",
+          "reviewedDigest": "ff0480aaf86345d6788222fa04a54feaf9ab7a60e2cbe0ddd8023b408f765b8d",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fY286dHVfdHVjOjc-ff0480aaf863.json",
+          "reportSha256": "028bfae892ffa0f558aa12c5f58c372137fd23addbd9ecfef4eef71c0ec8970d",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
             "unsupported_assertions": "PASS",
             "provenance_and_rights_constraints": "PASS"
           }

@@ -34,9 +34,7 @@ const BASE_PACKET='docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-
 // `allPins` is the committed registry; `pins` is its first family (the Phu Thê d2 successor), the family these tests exercise. Later
 // families (the batch-E r2 successors) are checked by the first test and by the append-only and governance tests.
 const basePins=JSON.parse(lf(PALACE_BASE_PINS_PATH)),allPins=palaceSuccessorPins(),pins={...allPins,families:[allPins.families[0]]};
-// Main landing stage 1: the batch-E r2 families (noboce2, dientrache2, huynhdee2) are registered in stage 2, after the batch-E rejections
-// they supersede are on main; at this stage the committed registry holds the Phu Thê d2 family only.
-const BATCH_E_R2={};
+const BATCH_E_R2={noboce2:['P2:vu_khuc:no_boc:1','P2:thien_dong:no_boc:2','P2:thien_dong:no_boc:3'],dientrache2:['P2:vu_khuc:dien_trach:3'],huynhdee2:['P2:liem_trinh:huynh_de:3']};
 const base=loadPalaceSources(root),successors=loadPalaceSuccessorPackets(root,basePins);
 /** A synthetic successor registration whose packet/unit digests are recomputed after `edit(unit)` (so only the rule under test fails). */
 function variant(edit){

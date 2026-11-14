@@ -45,10 +45,7 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
 // Batch-E r2 source successor rejected by independent AI review (2026-11-13) and not yet revised: withheld with AI_REJECTED. Vu Khuc / Dien Trach 3
 // and Liem Trinh / Huynh De 3 are released on their approved REVISIONS-21 text successors.
 // Batch-H Thien Co / Tu Tuc 7 was rejected at e1a4c906 and is released on its approved REVISIONS-24 text successor (ff0480aa).
-// Main landing stage 1: the five batch-E r2 successors and the REVISIONS-21..24 text successors land in stage 2, so the five batch-E units,
-// the four rejected batch-F units, the two rejected batch-G units and Thien Co / Tu Tuc 7 sit at their rejected digests here (AI_REJECTED).
- const STAGE_2=['P2:vu_khuc:no_boc:1','P2:thien_dong:no_boc:3','P2:vu_khuc:dien_trach:3','P2:liem_trinh:huynh_de:3','P2:tham_lang:phu_the:1','P2:tham_lang:phu_the:2','P2:pha_quan:tu_tuc:1','P2:pha_quan:tu_tuc:2','P2:thien_phu:quan_loc:1','P2:tu_vi:tu_tuc:1','P2:thien_co:tu_tuc:7'];
- const BATCH_E_REJECTED=['P2:thien_dong:no_boc:2',...STAGE_2].map(tokenOf); // the four rejected batch-F units are released on their approved REVISIONS-22 text successors; the two rejected batch-G units are released on their approved REVISIONS-23 text successors
+ const BATCH_E_REJECTED=['P2:thien_dong:no_boc:2'].map(tokenOf); // the four rejected batch-F units are released on their approved REVISIONS-22 text successors; the two rejected batch-G units are released on their approved REVISIONS-23 text successors
 const DECISIONS2_TOKENS=DECISIONS2_UNIT_IDS.map(tokenOf); // decisions-2 palace units: WITHHELD (rejected, no decision, or regression gate)
  assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:[...PP1_REJECTED,...BATCH_E_REJECTED].includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)||DECISIONS2_TOKENS.includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  // The Quan Lộc Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh reviews of its current digests.

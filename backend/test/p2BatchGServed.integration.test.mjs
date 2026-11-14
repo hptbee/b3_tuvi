@@ -76,17 +76,15 @@ test('batch G: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 2);
 });
 
-// Main landing stage 1: the REVISIONS-23 text successors land in stage 2, so the two units rejected at their first digests are WITHHELD here.
-test('batch G: the committed artifact releases the two Thiên Lương units; the two rejected units are withheld until their text successors land', () => {
+test('batch G: the committed artifact releases all four batch-G units: the two Thiên Lương units and the two REVISIONS-23 text successors', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     for (const id of BATCH_G_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
-        if (BATCH_G_DECISION_UNIT_IDS.includes(id)) { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id); continue; }
         assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
         // Decision-gated units (servedUnder AUTHORITY_V2) stay unserved while the v2 lane is off; presence-only units are served.
         assert.equal(V3_COMMITTED_UNSERVED.includes(tokenOf(id)), BATCH_G_DECISION_UNIT_IDS.includes(id), `${id} unserved iff decision-gated`);
     }
     assert.deepEqual([...BATCH_G_DECISION_UNIT_IDS].sort(), ['P2:thien_phu:quan_loc:1', 'P2:tu_vi:tu_tuc:1']);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
-    assert.equal(V3_COMMITTED_RELEASED.length, 136 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus the seven supporting contextual units released on main (stage 1: 11 records wait for stage 2)');
+    assert.equal(V3_COMMITTED_RELEASED.length, 147 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus the seven supporting contextual units released on main');
 });

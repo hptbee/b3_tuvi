@@ -1,0 +1,64 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6MQ",
+  "reviewedDigest": "9397aa059cf41ab8141cf8b5c2e25917582cb66cec3f20cccab645c9d1ae3123",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T14:58:27Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "publicContent.exclusionVi (vế về sát tinh)", "text": "The prior MEDIUM is fixed. J2:586 (verified) reads 貪狼男女不得美，三次作新郎，入廟宜遲娶，廉貞同主克，加羊陀火鈴主生離，紫微同年長方可對. The text now places the tail 加羊陀火鈴主生離 right after the Liêm Trinh clause and before the final Tử Vi clause, says this position favours the pair-level reading, and no longer calls it the last sentence of the entry. The opening clause is transliterated and glossed correctly. The J2:592-598 descriptions match the lines: 不宜陷地 at 592, 相生 and 忌星 at 593-594, and 入廟 / 陷地 at 596-597."},
+        {"severity": "LOW", "locator": "publicContent.exclusionVi (\"Vế độ sáng ... ngay sau câu trên\")", "text": "\"ngay sau câu trên\" is ambiguous. The sentence just before it in this field is the malefic tail, so the phrase can be read as saying 入廟宜遲娶 follows the tail. In J2:586 it follows the opening clause and comes before 廉貞同主克. sourceExplanationVi (\"vế độ sáng đi liền sau\") and the parallel \"lời luận trên\" in the same sentence point to the correct reading, so this is not blocking. Suggested wording: \"ngay sau câu mở đầu, trước vế Liêm Trinh\"."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "definition.condition / exclusion / conditionVi / exclusionVi", "text": "The public text matches the encoding. The solo seats are Tý, Dần, Thìn, Ngọ, Thân and Tuất (host_stars exact; engine branch ids 1,3,5,7,9,11). The Liêm Trinh and Tử Vi pair seats do not apply. The Vũ Khúc seat is UNRESOLVED and the reading is withheld there. In-palace Kình Dương, Đà La, Hỏa Tinh or Linh Tinh excludes (EX-1). A malefic, Địa Không or Địa Kiếp only in the opposite palace gives UNRESOLVED. The 11-star CO-1 arm gives UNRESOLVED. The R-GRADE gate at branches 5 and 11 (Thìn, Tuất) gives UNRESOLVED. No sex, age or Tứ Hóa condition is invented."},
+        {"severity": "LOW", "locator": "definition.exclusion $.items[1] (dia_khong, dia_kiep)", "text": "Carried over from the prior review and still present. Địa Không and Địa Kiếp in the palace do not change the reading, but when they are only in the opposite palace they withhold it. The tail names only 羊陀火鈴, so no source line supports this asymmetry. It fails closed and the text discloses it, so it is not blocking."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The unfavourable opening is given at full strength: 不得美 for man and woman alike, and three times a bridegroom. The stronger adverse 主生離 is rendered plainly as \"vợ chồng chia lìa khi còn sống\", and the text says it would apply under the opposite-palace and tam phương readings. The caution frames the reading as the book's statement without weakening it."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The Sino-Vietnamese readings are correct: nam nữ bất đắc mỹ, tam thứ tác tân lang, gia Dương Đà Hỏa Linh chủ sinh ly, nhập miếu nghi trì thú. The terms đối cung, tam hợp, tam phương tứ chính, miếu and sinh ly are kept. The tone is natural and neutral. The only wording issue is the \"câu trên\" ambiguity recorded under source_fidelity."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "conditionVi / exclusionVi / definition.alternatives", "text": "Every encoded alternative is stated, and its effect matches the encoding. SCOPE-1: ADD, the opening applies to every Tham Lang in Phu Thê. EX-1: PAIR_LEVEL, the malefics withhold only through their own entries, and Không/Kiếp still change nothing. B3-ADJ-v1-016: the cautious, host-plus-opposite and host-only readings. CO-1: REPORT_BOTH, never netted. Tam hợp is disclosed as not evaluated, and the adverse tail under the tam phương view is named. R-GRADE is disclosed as having no accepted brightness table, with alternatives. The closing list marks the five points as AI proposals not adopted by the owner."},
+        {"severity": "LOW", "locator": "conditionVi / relationNoticeVi (SCOPE-1)", "text": "SCOPE-1 is open three ways (REPLACE, DIRECTIONAL, ADD), but only ADD is named. Under DIRECTIONAL, the same-direction Liêm Trinh pair clause would co-apply with the opening, and the Tử Vi pair case is undefined. The ADD disclosure covers these outcomes, so this is not blocking. relationNoticeVi says \"chỉ dành cho Tham Lang đứng một mình\" without repeating that this is a convention; conditionVi discloses that it is. No unreleased peer clause is quoted: 廉貞同主克 and 紫微同年長方可對 are named by star only."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "There is no scientific claim and no certain personal claim. \"Ba lần\" is stated to be the book's expression, not a prediction. The brightness seat claim (miếu at Thìn and Tuất on stored profiles, not at Tý, Dần, Ngọ or Thân) matches the packet's exclusion-arm record and is labelled a project convention. No internal codes, rights status or self-contradicting gating sentence appear in the public text."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The reading is attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, the Tham Lang entry of the Phu Thê section, which is correct for J2:586. Only short clause quotations are used. sourceAuthentication and rights are UNRESOLVED in the citations and the definition, and the public text makes no claim about either."}
+      ]
+    }
+  },
+  "summary": "Approved. The unit gives the unfavourable solo opening of the Tham Lang entry in Phu Thê (J2:586, 貪狼男女不得美，三次作新郎) at full strength, attributed, and not as a certain prediction. This revision fixes the MEDIUM finding that rejected digest ddf77a5f: the tail 加羊陀火鈴主生離 is now placed correctly, after the Liêm Trinh clause and before the final Tử Vi clause, and the text notes that this favours the pair-level reading. Conditions, exclusions and every encoded alternative (SCOPE-1 ADD, EX-1 PAIR_LEVEL, opposite palace HOST_ONLY, CO-1 REPORT_BOTH) match the public text. Tam hợp and the brightness gate at Thìn and Tuất are disclosed. No peer clause, internal code or rights claim appears. Three LOW notes do not block. \"ngay sau câu trên\" can be misread as placing 入廟宜遲娶 after the tail. The DIRECTIONAL reading of SCOPE-1 is not named, though ADD covers its outcomes. Địa Không and Địa Kiếp withhold the reading only from the opposite palace, which has no source basis but fails closed and is disclosed.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 51c044ed441f8c7d (read in full); EDITORIAL_POLICY cf165d06b829a9a2 (full); RECOMMENDED_DECISIONS 6a4e68c6e1ff804f (full); P2_DECISION_CONTRACT_SETS d417c5a13670de28 (full); derived-juan2 b824c61e1bdec55e (lines 580-600); phu-the-units-f 6e9845c716c18105 (unit list); relations e269428566242f34 (searched for this unit's ids, none found); conventions 87c7cae61c1ce108 (SCOPE-1, EX-1, B3-ADJ-v1-016, CO-1, RU.UNDEFINED_SET, R-GRADE); p2-conventions 57157f09ce3b0bac (full); p6 contract ec54d07a5c660ee1 (full); prior ai-review ddf77a5fd1b3 da21f171ea13fddd (full); RELEASE_GOVERNANCE_V2 b506a33b50ee5a6a verified but not read. The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

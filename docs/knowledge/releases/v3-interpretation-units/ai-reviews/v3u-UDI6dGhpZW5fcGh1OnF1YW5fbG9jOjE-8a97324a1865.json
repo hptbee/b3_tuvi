@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE",
+  "reviewedDigest": "8a97324a18652f42725541259fc25184f03101e3737cb0d1c4b078eee56aa330",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T08:42:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All 14 cited J2 lines (738, 739, 743, 745, 752, 755-763) match refs/derived-juan2.txt verbatim and by LF-span sha256. The released clause 紫微同文武聲名 (J2:745) is rendered as “văn võ thanh danh” (tiếng tăm trên cả đường văn lẫn đường võ) without amplification. Tails 見空劫平常 (J2:745), 加羊陀火鈴平常 (J2:738), the absence clause 無羊陀火鈴空耗全美 and the openings 天府入廟文武皆吉 / 紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯 are paraphrased accurately; only short clause fragments are quoted. The statement that the Quan Lộc section has no entry for Thiên Khôi, Thiên Việt, Địa Không or Địa Kiếp is correct against J2:737-764.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Thiên Phủ and Tử Vi same palace in Quan Lộc; Dần/Thân) matches definition.condition. The four exclusion arms (in-palace six malefics; opposite-palace UNRESOLVED; own-entry supporting/malefic stars UNRESOLVED under CO-1/RU.UNDEFINED_SET; Địa Không/Đại Hao/Tiểu Hao UNRESOLVED for the mid-entry absence clause) are each described, and all four encoded alternatives (EX-1 PAIR_LEVEL at items[0], HOST_ONLY at items[1], CO-1 REPORT_BOTH at items[2], EX-1 PAIR_LEVEL at items[3]) are stated with effects that match the alternative trees (e.g. under items[0] PAIR_LEVEL Địa Kiếp in palace no longer changes the reading; under items[3] PAIR_LEVEL Đại Hao/Tiểu Hao no longer do). No age, sex, brightness or Tứ Hóa condition is invented; the 廉貞武曲同 limb is correctly said not to apply at this pair's seats.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity kept at source strength. The adverse 平常 (công danh bình thường) readings that govern when a malefic is present are sourced for this pair (J2:745 host tail, J2:738 co-host limb) and stated plainly, including under the opposite-palace and tam phương alternatives. The caution keeps it a classical statement, not a guarantee, and does not suppress other adverse readings. The claim that neither entry has a grade-keyed adverse limb is correct for J2:738 and J2:745.",
+          "locator": "cautionVi; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and correctly toned; Hán-Việt terms (văn võ thanh danh, bình thường, toàn mỹ, phong hầu phong bá, đối cung, tam phương tứ chính, không vong) are kept and glossed. exclusionVi (3993 characters) is dense but correct.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The prior MEDIUM (missing KONG-B) is resolved: exclusionVi now states that the other reading of bare 空 is Tuần/Triệt (không vong), not computed and so not used, and sourceExplanationVi states its effect (Địa Không not counted at the mid-entry clause while 見空劫 still counts it) and that the Địa Không reading is an unadopted recommendation. Convention point (1) (kiến, Không, Hao) is now true: each has its alternative stated. HAO-B (Đại Hao only), opposite palace (HOST_PLUS_OPPOSITE and HOST_ONLY), tam hợp (not evaluated, with the tam phương 平常 reading stated), EX-1 attachment, CO-1 REPORT_BOTH, SCOPE-1 openings (both same-direction favourable) and the grade-keyed openings not evaluated are disclosed neutrally and labelled as AI-proposed project conventions not adopted by the owner.",
+          "locator": "exclusionVi: Ở đây “Không” ...; sourceExplanationVi: Về chữ “Không” ..."
+        },
+        {
+          "severity": "LOW",
+          "text": "KONG-B is disclosed in public text but not carried as an encoded alternative in definition.alternatives (S6 requires disclosure only, and the alternative is uncomputable, so the text's statement that it is not used is accurate). An explicit NOT_COMPUTABLE alternative entry would make the encoding self-describing.",
+          "locator": "definition.alternatives"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction, scientific claim, internal code or rights/authentication status appears in public text. The co-host Tử Vi pair clause and the supporting-star entries that bear on this pair are described only generically and are not quoted. No gating sentence contradicts another.",
+          "locator": "relationNoticeVi; exclusionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thiên Phủ entry of Quan Lộc matches locator J2:745. Citations and the definition carry sourceAuthentication and rights UNRESOLVED; nothing claims authentication or cleared rights.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. This text-only successor of rejected digest 3cfa3ef6 renders J2:745 紫微同文武聲名 faithfully as a favourable Quan Lộc reading for Thiên Phủ with Tử Vi (Dần/Thân). The encoded condition, four exclusion arms and four encoded alternatives match the public text. The previously missing KONG-B (Tuần/Triệt) alternative for bare 空 in 無羊陀火鈴空耗全美 is now disclosed neutrally with its effect and recommendation status, so the convention list's claim that each alternative is stated is true. Opposite palace, tam hợp, HAO-B, EX-1, CO-1, SCOPE-1 and the grade-keyed openings are all disclosed. Adverse 平常 readings are sourced for this pair and kept at source strength. One LOW: KONG-B is disclosed but not encoded as an explicit alternative entry.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 6409f3d49026428e (read in full); EDITORIAL_POLICY cf165d06b829a9a2 (§1-2); RELEASE_GOVERNANCE_V2 6523e9e4921f236a (not read); RECOMMENDED_DECISIONS 6a4e68c6e1ff804f (read); P2_DECISION_CONTRACT_SETS d417c5a13670de28 (read); derived-juan2 b824c61e1bdec55e (lines 733-766, cited spans hashed); quan-loc-units-g 48a8775a78a00acf (this unit); relations e269428566242f34 (not read); conventions 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, RU.UNDEFINED_SET, SCOPE-1); p2-conventions 57157f09ce3b0bac (read); P6 contract ec54d07a5c660ee1 (read); P2-SETS record 557dbe290c9ce055 (grep); prior review 2a0c8aa9caf460a9 (read). The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
