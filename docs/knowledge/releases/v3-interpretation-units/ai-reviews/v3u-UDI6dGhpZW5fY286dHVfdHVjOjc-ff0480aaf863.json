@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjc",
+  "reviewedDigest": "ff0480aaf86345d6788222fa04a54feaf9ab7a60e2cbe0ddd8023b408f765b8d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T15:04:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All 13 cited J2 spans (601, 604, 607, 614, 615, 623-630) were re-hashed from refs/derived-juan2.txt (LF span, no terminal LF); each matches its sha256 and its 'original' text. The reading 太陰同二三人 is rendered faithfully as 'nhị tam nhân', two or three children. Source positions are correct: the host tail 加羊陀火鈴空劫全無子 directly follows the clause at the end of the Thiên Cơ entry, and the co-host tail 加羊陀火鈴空劫子少 follows the brightness limb 廟地無克，陷宮有克 at the end of the Thái Âm entry (J2:615). The structural description of the 天梁同在寅宮…在申宮…只可一子 limb is accurate: Cơ–Lương share only Thìn/Tuất, and Đồng–Lương share Dần/Thân (J2:610-611). Nothing is reproduced at length.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Carried over from the previous review and not changed in this revision. S8 (P2-J2-604) asks that 必然絕祀 be quoted verbatim. The text paraphrases it as 'sách luận là tất yếu tuyệt tự' and quotes only “tất nhiên”. Source strength and the 必然 vs 恐 contrast are kept, so polarity is not affected. The revision's rationale gives a release-linter reason for the paraphrase.",
+          "locator": "relationNoticeVi, J2:604 notice"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The public condition (Thiên Cơ with Thái Âm in Tử Tức, Dần or Thân only) matches the encoded condition. The exclusion arms match the encoding: the six malefics in the palace (EX-1); a malefic only in the opposite palace leads to UNRESOLVED and the reading is withheld (B3-ADJ-v1-016); supporting-star and own-entry malefic arms lead to UNRESOLVED (CO-1); the Dần seat is gated by R-GRADE. The witness casts in the source unit (Cơ–Âm at branchId 3 and 9, Cơ–Cự at 4) confirm that branchIds [3] is Dần. Thân is ungated because none of the three stored tables grades Thái Âm as hãm there. No age, sex, Tứ Hóa or brightness condition is invented. 魁鉞單守 (J2:631) is not met when main stars co-host (SOLO-DEF, under both readings).",
+          "locator": "conditionVi; exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The neutral count is not amplified. The adverse readings keep source strength: 'hoàn toàn không có con' (全無子), 'ít con' (子少), 'có khắc' (陷宮有克), the J2:601 hình khắc notice, and the J2:604 tuyệt tự / 'e không có con' contrast. The adverse limb of the co-host opening J2:614 is disclosed by direction. The newly disclosed alternative-segmentation limb at Thân (女多男少，只可一子) is stated as adverse, at the seat where the reading is served, and is not netted. Every adverse reading is framed as a classical statement, not a certain prediction.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "只可一子 is rendered 'chỉ được một con trai'. Following 女多男少, reading 子 as 'son' is reasonable, but 子 can also mean 'child'. This is a minor interpretive narrowing, not a softening; the adverse direction is unchanged.",
+          "locator": "sourceExplanationVi, alternative segmentation at Thân"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural, and it keeps meaningful Hán-Việt terms ('nhị tam nhân', 'toàn vô tử', 'tử thiểu', 'tất nhiên', 'khủng'). The previous LOW about the CO-1 REPORT_BOTH sentence is resolved: that sentence is now scoped to Tả Phù, Hữu Bật, Văn Xương, Văn Khúc and Lộc Tồn. exclusionVi is 3957 characters, within the 4000 limit.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The previous MEDIUM (CSI-D-032) is resolved. The transposition reading (from the Đồng–Lương pair) is labelled as an AI-proposed project reading, not the book's words and not owner-approved. Its alternative is disclosed neutrally: detached from Thiên Lương, the Dần and Thân limbs concern Thiên Cơ at Dần and Thân, always with Thái Âm. The Dần count coincides with this reading, and the adverse Thân limb would apply at Thân, where this unit is served. That alternative is not evaluated, is shown rather than dropped, and is not netted. The unsupported 'no effect' assertion is gone. All other required disclosures remain: the EX-1 tail-scope alternatives; the opposite palace, with HOST_PLUS_OPPOSITE and HOST_ONLY consequences; tam hợp not evaluated, with its adverse alternative listed; CO-1 REPORT_BOTH; the R-GRADE seat convention with the cautious, accepted-table and adjacent-limb alternatives; SCOPE-1 for both entry openings; the J2:614 adverse limb, possible only at Dần; the Cự Môn limb not met; the unresolved J2:601 and J2:604 operands. The five project conventions are listed as AI-proposed and not owner-approved.",
+          "locator": "sourceExplanationVi; exclusionVi; relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "S8 attaches the J2:604 luminary arm to tu_tuc:thai_am and tu_tuc:thai_duong by occupancy. This unit is the Thiên Cơ cell, but Thái Âm occupies Tử Tức on every seat of the pair. The source unit records attaching the arm as a notice on that basis. It is shown as an unresolved, non-excluding notice, which errs toward disclosure (OD-INTERP-02).",
+          "locator": "relationNoticeVi, J2:604 luminary sentence"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no scientific, medical or certain fertility claim, and no number of children stated as fact. cautionVi states that this is a classical reading and not a certain prediction, and that it does not cancel other readings, including adverse ones. The unsupported 'no effect' assertion from the previous digest has been removed.",
+          "locator": "cautionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, the Thiên Cơ entry in Tử Tức; this matches the J2:607 locator. The public text has no Han characters, no internal codes, no rights or authentication claims and no reviewer provenance. sourceAuthentication and rights are UNRESOLVED in the definition and in every citation, and they stay UNRESOLVED here.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. This digest (ff0480aa) is a text-only successor of the rejected digest e1a4c906. The definition, exclusion arms, alternatives and polarity are unchanged, and the public text matches the editorial definition field for field. All 13 cited J2 spans re-hash correctly. The reading 太陰同二三人 (Thiên Cơ with Thái Âm in Tử Tức, two or three children) is rendered faithfully, and its conditions match the encoding: branchIds [3] is confirmed as Dần by the unit's witness casts. The adverse tails and the J2:601 and J2:604 notices are kept at source strength, attributed, and never presented as certain predictions. The blocking MEDIUM from the previous review is resolved. The transposition reading of the structurally impossible Thiên Lương branch limbs is now labelled an AI-proposed project reading. Its alternative, under which the adverse Thân limb (more daughters, fewer sons, only one son) would apply at the served seat, is disclosed neutrally and not netted, and the unsupported 'no effect' claim is removed. The earlier LOW on the CO-1 sentence is fixed. Remaining LOW findings: 必然絕祀 is still paraphrased rather than quoted verbatim under S8, with source strength kept; and 只可一子 is rendered as 'one son' rather than the more open 'one child'. Neither changes polarity or blocks release.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json bf0b8b1d3a9a4096 (read in full), derived-juan2.txt b824c61e1bdec55e (lines 598-632 read, cited spans re-hashed), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read in full), P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read in full), prior review e1a4c906 826410c7c150ba69 (read in full), tu-tuc-units-h.json 298568c7fb199187 (this unit and its witnesses read), conventions.json 87c7cae61c1ce108 (EX-1, B3-ADJ-v1-016, CO-1, R-GRADE, RU.UNDEFINED_SET read), p2-conventions.json 57157f09ce3b0bac (read in full), relations.json e269428566242f34 (keyword search only), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (keyword search only), contract.authored.json ec54d07a5c660ee1, P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 and RELEASE_GOVERNANCE_V2.md 6523e9e4921f236a (checksum only, not read). API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

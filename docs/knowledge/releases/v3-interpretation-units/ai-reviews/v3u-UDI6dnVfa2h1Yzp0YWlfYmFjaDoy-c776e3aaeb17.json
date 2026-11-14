@@ -1,0 +1,106 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoy",
+  "reviewedDigest": "c776e3aaeb17ba2a5e814ae3a78d759c8ee950ae02a084e00d91616e37d779b4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:56:59Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cited lines J2:638-661 match refs/derived-juan2.txt. The clause 貪狼同三十年後方發財 (J2:639) is rendered as 'qua ba mươi năm mới phát tài', which is faithful and keeps 方 ('only then'). The tail directly follows this clause, as the text says. The claim that the Tham Lang entry (J2:645) has no Vũ Khúc clause is verified. Its 見火星 clause and its 廟旺 / 陷地 arms are described accurately without being quoted.",
+          "locator": "paragraphs; exclusionVi; J2:639, J2:645"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the encoded condition (vu_khuc + tham_lang same palace in tai_bach). The seats Sửu/Mùi are correct and match engineObservedBranchIds [2,8]. The exclusion text matches the encoded arms: EX-1 host arm, the opposite-palace UNRESOLVED arm and the CO-1 own-entry arm. The PAIR_LEVEL alternative is correctly described as non-decisive (the encoded alternative is identical). HOST_ONLY and REPORT_BOTH are disclosed. The R-GRADE seat convention for Tham Lang's 陷地貧窮 is disclosed, together with the cautious alternative (withheld at both seats) and the accepted-table alternative.",
+          "locator": "definition.condition; definition.exclusion; definition.alternatives; notComputable R-GRADE"
+        },
+        {
+          "severity": "LOW",
+          "text": "As in the sibling unit, the opposite-palace arm includes Địa Kiếp, although Địa Kiếp in Tài Bạch itself does not change the reading and no source line names it as a trigger. The rationale 'riêng Địa Kiếp không có trong câu ấy, nên khi chỉ ở đối cung sao ấy chỉ làm lời luận không được đưa ra' reads as a non sequitur. The effect is fail-closed (withheld, no polarity claim) and it is disclosed as a project caution, so this is not blocking.",
+          "locator": "exclusionVi (đối cung); definition.exclusion $.items[1].items[0].items[5]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The MIXED valence is right for 'wealth only after thirty years': the reading is late but favourable. The text keeps both sides ('vừa có phần muộn màng, vừa có phần cát lợi'). cautionVi correctly omits 'cát lợi'. The adverse tail and Tham Lang's adverse 陷地 arm are disclosed and not softened.",
+          "locator": "sourceExplanationVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'dự án không giữ lại lời luận vì vế bất lợi ấy' and convention (6) 'chọn cung giữ lại lời luận' use 'giữ lại' to mean 'withhold'. A reader can also take 'giữ lại' as 'keep', which would invert the sense. The next sentence ('theo cách làm thận trọng hơn thì lời luận không được đưa ra ở cả hai cung') resolves it, and the rest of the text consistently uses 'không được đưa ra'. Using that phrasing here as well is suggested.",
+          "locator": "exclusionVi (Vế độ sáng của mục Tham Lang); convention (6)"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Sino-Vietnamese readings 'Tham Lang đồng tam thập niên hậu phương phát tài' and 'gia Dương Đà Hỏa Linh bất tụ, cực phạ Không Vong' are correct, and the glosses are accurate."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "These conventions are labelled as AI-proposed and owner-unapproved, each with its alternative: KONG (with the Tuần/Triệt alternative), EX-1 attachment (non-decisive here), opposite palace and tam hợp (P2-KIAN, with the adverse reading under the wider zone stated), CO-1 versus REPORT_BOTH, SCOPE-1 for the solo opening, and the brightness seat convention (6). Grade-keyed and unevaluated arms (Tham Lang 廟旺 / 陷地, the 化吉 / 無吉 limbs, and supporting-star brightness) are disclosed as not evaluated.",
+          "locator": "exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "relations.json records CSI-D-036 (cross_juan_divergence, soft) on the cells vu_khuc:tai_bach and tham_lang:tai_bach: J2 gives wealth only after thirty, while J3 (with Ming W1) gives sudden wealth (橫發) in the 財宅 palaces. The registry calls these 'compatible as late-but-sudden; not adjudicated'. The unit's lineage cellDisputes is empty and the public text does not mention the divergence. There is no polarity conflict (both are favourable wealth readings) and the registry treats the two as compatible, so this is not blocking. Confirm that the runtime cell-dispute signal for this cell is surfaced, or add one neutral sentence ('các nguồn ghi khác nhau: quyển 3 nói Vũ Tham phát mạnh…') in a successor.",
+          "locator": "relations.json CSI-D-036; definition.lineage.cellDisputes"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'thường được hiểu là sau tuổi ba mươi' is an unattributed claim about common understanding that no cited source supports. It is hedged, and the text first states that the source does not say from when the thirty years are counted. Attributing it, for example 'có cách hiểu là…', would be cleaner.",
+          "locator": "sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text says the three stored brightness tables grade Tham Lang 廟 at Sửu/Mùi. The tables themselves are not in this bundle, but the claim agrees with the lineage note and with standard grading. There is no certain prediction, no internal codes, no rights status and no quote of an unreleased peer clause."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, juan 2, the Vũ Khúc entry in Tài Bạch, is correct. sourceAuthentication and rights remain UNRESOLVED, and neither is claimed. The P2-KONG decision is an AI-delegated record that becomes effective only after owner merge, and owner approval is not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of P2:vu_khuc:tai_bach:2 (貪狼同三十年後方發財, J2:639). The mixed reading (late but favourable wealth) is faithful and both sides are kept. The condition and the Sửu/Mùi seats are correct. The exclusion text matches every encoded arm and alternative, including the non-decisive EX-1 attachment, the adverse tail with the P2-KONG reading and its Tuần/Triệt alternative, the opposite palace and tam hợp, CO-1, SCOPE-1, and the disclosed Tham Lang brightness seat convention with its alternatives. No certain prediction, no internal codes and no unreleased peer quote. LOW findings: the Địa Kiếp opposite arm has no source basis (fail-closed), 'giữ lại' is ambiguous, 'thường được hiểu' is unattributed, and the soft J2/J3 divergence CSI-D-036 on this cell is not disclosed in the unit. No MEDIUM or HIGH finding, so the unit is approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 5ff49d01f35a52cc (publicContent, definition, lineage, alternatives, citations, servingRules, template); derived-juan2.txt b824c61e1bdec55e (lines 636-662); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (S1-S7 grep); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (KONG/KIAN sections); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (rule grep); conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, SCOPE-1, R-GRADE, SCH.BRIGHTNESS); tai-bach-units-f.json 2492c3e0f603c279 (unit 2 notes, witnesses); relations.json e269428566242f34 (CSI-D-036/037); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (status, scope); contract.authored.json ec54d07a5c660ee1 and p2-conventions.json 57157f09ce3b0bac (heads); RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a (not read). The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

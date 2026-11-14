@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg",
+  "reviewedDigest": "0cfe4cdc526c74a96a4496c59aa21b0fe99f45224a001f29696f08b9d2a3301a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:35:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All cited J2 lines (716-735) re-hashed against refs/derived-juan2.txt and match; clause sha256 matches and the clause is in J2:717. 得力 is rendered as servants who are effective and truly help, which is faithful."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The co-host Thái Âm entry J2:720 (太陰廟地得力成行 … 天同同旺主 … 陷地全無) has a grade-keyed adverse arm (陷地全無, none at all) that runs directly against this unit's 得力. Per conventions R-GRADE ('A co-host entry's grade-keyed clause still applies next to its pair sub-clause') and SCH.BRIGHTNESS ('any brightness leaf that can change the result keeps the unit UNRESOLVED'), and policy §4 ('not served when a related reading of the same palace and star applies, or may apply'), the exclusion should carry an UNRESOLVED brightness arm for Thái Âm. The definition's exclusion has no such arm, so the favourable reading MATCHES on Thiên Đồng + Thái Âm charts at either Tý or Ngọ, including Ngọ, where Thái Âm is commonly graded hãm. The relationNoticeVi disclosure ('các vế tùy độ sáng của mục Thái Âm … không được xét ở đây') reports the gap but does not withhold the reading. notComputable covers only the host entry's grade-keyed arms.",
+          "locator": "definition.exclusion; lineage.unit.notComputable; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Condition otherwise matches the source: Thiên Đồng + Thái Âm same palace in Nô Bộc (Tý/Ngọ, engine branches 1 and 7); no invented sex, stem or Tứ Hóa condition."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable 得力 kept at source strength. The adverse tails (有背主之奴; 怨主會走) are quoted and translated in full and said to govern when present. The polarity risk from the undisclosed-as-gate Thái Âm hãm arm is recorded under conditional_applicability."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "會走 is rendered 'hay bỏ đi'; 'sẽ bỏ đi' would be closer to 會 (will). The tam hợp sentence says 'các lời luận ấy được nêu ra ở đây', slightly awkward wording.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The reading of 旺相 in the opening 天同得力旺相 as a brightness grade is a project interpretation; the public text says so ('ở đây được hiểu là chỉ độ sáng'), which is adequate.",
+          "locator": "publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Disclosed: EX-1 tail attachment with the Thiên Lương alternative named, opposite-palace reading unresolved with its consequence, tam hợp not evaluated with its consequence, the 耗/忌 gap in the supporting-star entries, and that the 見 reading is an AI project convention not adopted by the owner. No unreleased peer clause is quoted verbatim."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Framed as a classical favourable reading with a caution that it is not a guarantee or certain prediction about real people."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Thiên Đồng entry, Nô Bộc section, is correct. sourceAuthentication and rights remain UNRESOLVED; no internal codes or rights status in public text."
+        }
+      ]
+    }
+  },
+  "summary": "Unit P2:thien_dong:no_boc:2 (J2:717 太陰同得力). The clause, its favourable polarity, the full adverse tails 加羊陀火鈴有背主之奴 / 若見空劫怨主會走, the opposite-palace UNRESOLVED arm, the disclosed tam hợp gap, the EX-1 attachment dispute and the CO-1 supporting-star arms are rendered faithfully and match the encoded definition; attribution and caution are correct. Rejected for one MEDIUM finding: the co-host Thái Âm entry (J2:720) ends with the grade-keyed adverse arm 陷地全無, which directly contradicts 得力. The project conventions R-GRADE (a co-host entry's grade-keyed clause still applies next to its pair sub-clause) and SCH.BRIGHTNESS (a brightness leaf that can change the result keeps the unit UNRESOLVED), and policy §4 (not served when a related reading may apply), call for an UNRESOLVED arm, but the definition has none; the arm is only disclosed. Since the pair also occurs at Ngọ, where Thái Âm is commonly graded hãm, the favourable reading would be served on charts where the co-host entry's adverse verdict may apply.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 24bba5f79c3a191c (publicContent, definition incl. lineage/exclusionArms/alternatives, editorialDefinition, citations, rubric, servingRules, reportTemplate read in full); derived-juan2.txt b824c61e1bdec55e (cited lines 716-735 re-hashed and matched); no-boc-units-e.json 4614927be4649338 (about, notAuthored, unit notes); conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, SCOPE-1, RU.UNDEFINED_SET, R-GRADE, SCH.BRIGHTNESS entries); p2-conventions.json 57157f09ce3b0bac (read); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read §1-§7); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (read); contract.authored.json ec54d07a5c660ee1 (read); relations.json e269428566242f34 and RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (hash-verified only). The same session reviewed three other units separately. An initial citation hash-check glob in this session also matched other units' review directories and printed only true/false values; none of that output was used in this review. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

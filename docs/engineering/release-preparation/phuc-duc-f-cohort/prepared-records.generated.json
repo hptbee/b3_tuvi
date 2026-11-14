@@ -1,0 +1,44 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 93,
+    "totalCells": 168,
+    "registeredRecords": 153,
+    "releasedRecords": 129,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "da8f5259dfb213b06a5c8c8de0010bccb2006f1123be508292b19b3e42f1db30",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:vu_khuc:phuc_duc:1",
+      "token": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox",
+      "recordId": "v3-interpretation-units.v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox",
+      "contentDigest": "57df168c057d9a22f8f09f0f19c7b40526a8f1cc66d13e82c7fc13828c54ea21",
+      "sourceRevision": "49ea19e23b88df5215c0b8128f18b5b787718992c8294aeb2c17b87165d5048c",
+      "editorialVersion": "4f216a0405b5bfa604d63b8bc7a45e47e2b11487641f6042722e078c5aec100a",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:vu_khuc:phuc_duc:2",
+      "token": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy",
+      "recordId": "v3-interpretation-units.v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy",
+      "contentDigest": "d4ccafb1ec3c915a16dbd40bb0e3870f95948c08d3b7e906ef68cb691786e200",
+      "sourceRevision": "bdd66efce2112902ec6703a0fcf1cfbb19c2e3c81e855f70e7fac290dfef8ded",
+      "editorialVersion": "699dbb355284c1b427bd64a11c76dbfff328fb524cb318929ece5bd2550353db",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
+}
