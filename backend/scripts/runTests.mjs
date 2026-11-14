@@ -305,6 +305,7 @@ export const unitTests = [
     'test/starLibraryV2.test.mjs',
     'test/starReleaseGates.test.mjs',
     'test/aiReleasePolicy.test.mjs',
+    'test/aiReviewerFable52.test.mjs',
     'test/recordRevisions.test.mjs',
     'test/supportingRecordRevisions.test.mjs',
     'test/supportingReleaseAudit.test.mjs',

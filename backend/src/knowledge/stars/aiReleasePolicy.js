@@ -65,7 +65,8 @@ export const SOURCE_AUTHENTICATION_VALUES = Object.freeze(['UNRESOLVED', 'AUTHEN
 export const RIGHTS_VALUES = Object.freeze(['UNRESOLVED', 'CLEARED', 'NOT_REQUIRED']);
 export const PROFILE_KEYS = Object.freeze(['profileId', 'kind', 'provider', 'model', 'rubricVersion', 'roles', 'tier', 'registration']);
 // default: the ordinary reviewer (default model claude-opus-5-5). escalation: used only on a documented escalation
-// criterion (default model claude-fable-5-1); its reports must carry escalationReason.
+// criterion (models claude-fable-5-1, and claude-fable-5-2 preferred for new escalations under OD-REV-FABLE52-01);
+// its reports must carry escalationReason.
 export const PROFILE_TIERS = Object.freeze(['default', 'escalation']);
 export const REGISTRATION_BASES = Object.freeze(['OWNER_RECORD', 'OWNER_DELEGATION']);
 export const OWNER_RECORD_KEYS = Object.freeze(['basis', 'addedBy', 'registeredAt']);
@@ -87,18 +88,52 @@ export const REVIEWER_MODEL_POLICY = Object.freeze({
     provider: 'anthropic',
     tiers: Object.freeze({
         default: Object.freeze(['claude-opus-5-5', 'claude-sonnet-5-5']),
+        // claude-fable-5-2 (thinking effort low) is the preferred escalation model for new escalations
+        // (OD-REV-FABLE52-01); claude-fable-5-1 stays allowed so its recorded history keeps verifying.
+        escalation: Object.freeze(['claude-fable-5-1', 'claude-fable-5-2'])
+    }),
+    models: Object.freeze(['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5', 'claude-fable-5-2'])
+});
+/**
+ * The coverage of delegation OD-P2-02 exactly as it was recorded (2026-10-24): the reviewer model policy of that date.
+ * It is frozen here so that widening REVIEWER_MODEL_POLICY never widens an earlier delegation retroactively.
+ */
+export const OD_P2_02_MODEL_POLICY = Object.freeze({
+    provider: 'anthropic',
+    tiers: Object.freeze({
+        default: Object.freeze(['claude-opus-5-5', 'claude-sonnet-5-5']),
         escalation: Object.freeze(['claude-fable-5-1'])
     }),
     models: Object.freeze(['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5'])
 });
+/**
+ * OD-REV-FABLE52-01 (docs/planning/adoption/OD-REV-FABLE52-01.decision.md): the owner's instruction of 2026-11-14 to
+ * make Claude Fable 5.2 (thinking effort low) the escalation reviewer for new reviews. It covers one pairing only,
+ * claude-fable-5-2 on tier escalation; the registering agent must be a listed model. It does not cover any default-tier
+ * model, so Fable can never be registered as default under it.
+ */
+export const OD_REV_FABLE52_01_MODEL_POLICY = Object.freeze({
+    provider: 'anthropic',
+    tiers: Object.freeze({ default: Object.freeze([]), escalation: Object.freeze(['claude-fable-5-2']) }),
+    models: Object.freeze(['claude-fable-5-2'])
+});
 export const RECORDED_DELEGATIONS = Object.freeze({
     'OD-P2-02': Object.freeze({
         effectiveFrom: '2026-10-24T00:00:00Z',
-        // The delegation covers exactly the reviewer model policy (provider, models and tier pairing).
-        modelPolicy: REVIEWER_MODEL_POLICY,
-        provider: REVIEWER_MODEL_POLICY.provider,
-        models: REVIEWER_MODEL_POLICY.models,
+        // The delegation covers exactly the reviewer model policy of its date (provider, models and tier pairing).
+        modelPolicy: OD_P2_02_MODEL_POLICY,
+        provider: OD_P2_02_MODEL_POLICY.provider,
+        // Registering-agent models allowed by this delegation.
+        models: OD_P2_02_MODEL_POLICY.models,
         record: 'docs/tuvi/RELEASE_GOVERNANCE_V2.md#revision-3-b3-release-policy3'
+    }),
+    'OD-REV-FABLE52-01': Object.freeze({
+        effectiveFrom: '2026-11-14T02:50:00Z',
+        modelPolicy: OD_REV_FABLE52_01_MODEL_POLICY,
+        provider: OD_REV_FABLE52_01_MODEL_POLICY.provider,
+        // Registering-agent models allowed by this delegation (the operator agent).
+        models: Object.freeze(['claude-opus-5-5']),
+        record: 'docs/planning/adoption/OD-REV-FABLE52-01.decision.md'
     })
 });
 /**
