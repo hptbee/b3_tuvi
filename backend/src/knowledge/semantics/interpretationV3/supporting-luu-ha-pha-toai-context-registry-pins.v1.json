@@ -1,0 +1,60 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/luu-ha-units.json": "f8a7631c88483ea4473529e22c5c9317b53dc4ff42c8f566d845054a8e139a0a",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json": "864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json": "3c1c13f6642ec3281c1f6b470f4fa0bad8473921ef3ab07c22240b613299ce8a",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json": "8cabdd271dbfafcdaad7a12dbf35cd517636c63f6117689854582bf01f43d641",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json": "17d185b6f26fdfdf36365a9ecbdaeb7c3f7c01486afe9607a5741256d6066736",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+    "docs/engineering/supporting-campaign/placement/coverage.generated.json": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+    "backend/src/knowledge/semantics/contextualLeaves.js": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25",
+    "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md": "02fedfc530b5ef0a8ce33a6408f18c70f7842abe222140dbe5f1fa8945ee62df",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-luu_ha-t1",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/luu-ha-units.json",
+      "stars": [
+        "luu_ha"
+      ],
+      "palaces": [
+        "menh"
+      ],
+      "packet": "6205938c431b0aae88d5b04aaff1c6fa1da0826e6557d394b4f57dc59100e3d5",
+      "source": "8e5052e40d90f16718013c83f0aeff9891bc6d624ee36048bae1e1880b0b9721",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:luu_ha:menh:1": "ebaa990273e51076568b7ff67d15c2341af09080ce55799a531e9a1892e820e6",
+        "P2:luu_ha:menh:2": "2c39d5201a5dd60c363e851cf43747ac2da1977faecb843dfccce51b9bc310b7"
+      }
+    },
+    {
+      "id": "supporting-pha_toai-t1",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
+      "stars": [
+        "pha_toai"
+      ],
+      "palaces": [
+        "menh"
+      ],
+      "packet": "6538473e7b938a5e5f0ff2b9a418adca474a33f0afcd5e717b9d57c094ef3481",
+      "source": "dacb0d1a9c2d36dbd427d371bf403f9dca42c09023a35afefcbc05d121e19982",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:pha_toai:menh:1": "e294d4e85b646c17dfa8cd391b4260115c41c9f0e7fef76b384b9922ffbe81d1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.v3-supporting-source-handoff/1",
+  "scope": "EXACT_SOURCE_AND_CONTENT_BINDING_NOT_REVIEW",
+  "canonicalPrerequisite": "Integration owner must perform existing V3 identity sync and release-builder checks; no review or release is granted here.",
+  "sourceFamilies": 1,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "records": [
+    {
+      "unitId": "P2:giai_than:dien_trach:1",
+      "starId": "v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ",
+      "sourceRevision": "ee516a62dbbe41a03562d16b7939044d58f0f6bb63e0cedccc8eabe1289b0adf",
+      "editorialVersion": "673aa0cd3722b68e2230f3989796cd9a1f49da1707c53b13eb511402c0028a79",
+      "contentDigest": "e3d4a74a804170e6cb9ec0e5af2bef6f529b8a31809d1c946e2b4ccb82ad9f32",
+      "anchors": {
+        "hostStarId": "giai_than",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ"
+    },
+    {
+      "unitId": "P2:giai_than:tai_bach:1",
+      "starId": "v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE",
+      "sourceRevision": "9ba9b47370f1cd2876f850fbc1067ae277a029530a28c8c994c142bf10023c96",
+      "editorialVersion": "04fdaef041e073d5bc64a7dda37392f22bfa0a5d9625c0d62f257b4e3fd523c8",
+      "contentDigest": "037cfebc56cc5af196b8d2eda69742545231802318b1c4f03e63ef016c1bb51f",
+      "anchors": {
+        "hostStarId": "giai_than",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE"
+    }
+  ],
+  "sourceInputs": [
+    "docs/engineering/release-preparation/supporting-giai-context-1/candidates.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-giai-than/units.json",
+    "docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47.txt"
+  ]
+}

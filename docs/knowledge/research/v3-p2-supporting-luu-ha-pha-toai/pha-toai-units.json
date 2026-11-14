@@ -1,0 +1,155 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PRIVATE_COMPILED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+    "fileLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+    "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPage1Based": 46,
+    "section": "3.55",
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+  },
+  "units": [
+    {
+      "unitId": "P2:pha_toai:menh:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "pha_toai",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_SAME_PALACE_COHOST",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+        "line": 4,
+        "endLine": 5,
+        "lfSpanSha256": "95e9f7a58fe4a8dabf60cd6211417d20dbe34c4730af1f6d71bc6809fd8cf422"
+      },
+      "clause": "- Cung Mệnh có Lưu tọa thủ gặp Phá đồng cung (toán quân lưỡng phá): \ndũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. ",
+      "gloss": "In the Phá Toái section, Lưu at Mệnh together with Phá is described as martial, successful in military vocation and renowned; the parenthetical name remains unresolved and is not required to evaluate this explicit primitive conjunction.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "VOCATION",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "pha_toai"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "luu_ha"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Both complete adjacent sections and both sex clauses are retained. Local Lưu/Phá are section-scoped identities, not global aliases. Other favourable/adverse bullets do not cancel or create unstated exclusions. No named formation or D-2 adoption. The actual T1 Lưu Hà calculation identity is required even where legacy placements coincide. Private source preparation is not editorial/source authentication or publication.",
+      "encodeStatus": "READY",
+      "blockers": [],
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "sourceScopeEvidence": {
+        "completeContext": [
+          {
+            "source": "T1-LUU-HA",
+            "startLine": 1,
+            "endLine": 5,
+            "spanLfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c"
+          },
+          {
+            "source": "T1-PHA-TOAI",
+            "startLine": 1,
+            "endLine": 5,
+            "spanLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8"
+          }
+        ],
+        "sourceDescriptor": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json",
+        "scopedOperandBindings": [
+          {
+            "token": "Lưu",
+            "starId": "luu_ha",
+            "basis": "Own §3.54 Lưu Hà heading and adjacent §3.55 use; local source reading only, not annual star aliases."
+          },
+          {
+            "token": "Phá",
+            "starId": "pha_toai",
+            "basis": "Own §3.55 Phá Toái heading; local source reading only."
+          }
+        ],
+        "placementEvidence": {
+          "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+          "rows": {
+            "luu_ha": "/rows/63",
+            "pha_toai": "/rows/65"
+          }
+        },
+        "canonicalSourceFiles": {
+          "T1-LUU-HA": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt",
+          "T1-PHA-TOAI": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt"
+        },
+        "nativeSexContract": null,
+        "calculationDecision": {
+          "path": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+          "fileLfSha256": "02fedfc530b5ef0a8ce33a6408f18c70f7842abe222140dbe5f1fa8945ee62df",
+          "locator": "§4 Effects — future consumers must carry luuHaTable in calculation identity; existing default T1 adopted, no new decision"
+        },
+        "unresolvedTerms": [
+          {
+            "term": "toán quân lưỡng phá",
+            "status": "UNRESOLVED",
+            "handling": "RETAIN_LABEL_NOT_EXECUTABLE_NO_FORMATION_ACTIVATION",
+            "ownerDecision": "D-2 OPEN"
+          }
+        ],
+        "knownNonClaims": [
+          "Named toán quân lưỡng phá definition remains UNRESOLVED and D-2 OPEN; explicit two-star clause does not activate a formation.",
+          "No polarity-based contradiction or automatic favourable/adverse cancellation.",
+          "No extra brightness/cohost/exclusion condition is invented.",
+          "Missing, legacy or unidentified table closes technically before source evaluation; schoolId or matching positions do not substitute."
+        ]
+      }
+    }
+  ],
+  "sourceScopePacket": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json"
+}

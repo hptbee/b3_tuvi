@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
+  "reviewedDigest": "e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:23:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph restates source line 9 exactly in substance ('hay ghen tuông, hay lấn át chồng') with attribution framing; nothing added. Lower-case 'tướng' in the final bullet of §3.67 (heading 'Tướng Quân (Mộc)') is reasonably bound to Tướng Quân, not Thiên Tướng; the explanation field discloses this scoped reading. Quotation is a single short clause, not copying at length.",
+          "locator": "publicContent.paragraphs[0]; citations T1-TUONG-CLAUSE line 9"
+        },
+        {
+          "severity": "LOW",
+          "text": "Citation path in the bundle is docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt, while the source descriptor lists docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.67.txt. The checked file content matches the cited span; path aliasing is an internal bookkeeping note only.",
+          "locator": "citations[0].path vs sources.json T1-TUONG-QUAN.path"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source states two conditions: female native ('Đàn bà') and the star seated in cung Mệnh ('cung Mệnh có tướng tọa thủ'). Predicate is and(star_present menh tuong_quan, native_sex female): both kept, nothing invented. Mệnh is used as a function palace. Earlier bullets (Thiên/Tướng đồng cung, Tuần/Triệt) are correctly not imported as conditions or exclusions. cautionVi correctly bars extension to males, Thân, other palaces and mere hội chiếu.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable character/marriage reading kept at source strength ('hay ghen tuông, hay lấn át chồng'); women-only adverse reading neither omitted nor softened. Polarity 'unfavourable' matches.",
+          "locator": "publicContent.polarity; paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The scoped reading of lower-case 'tướng' and the non-adoption of surrounding bullets are disclosed neutrally in sourceExplanationVi and relationNoticeVi. No school disagreement is stated in the source for this clause.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han characters in public text; no rights, authentication, review, release or approval status claimed. Attribution (Thái Thứ Lang, Tân Biên, mục 3.67, trang 48 of the 277-page digitisation) matches the source descriptor (originalPdfPage1Based 48, pages 277). Rights and authentication remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; sources.json T1-TUONG-QUAN"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully renders the final bullet of Tân Biên §3.67 (female native, Tướng Quân seated in Mệnh: jealous, tends to dominate her husband). Predicate matches the two source-stated conditions exactly, adverse polarity is preserved without softening, scope limits and the local reading of 'tướng' are disclosed, and the public text carries no Han characters or status claims. Only LOW/INFO notes (internal citation path aliasing).",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE at digest e28031baaf3f, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

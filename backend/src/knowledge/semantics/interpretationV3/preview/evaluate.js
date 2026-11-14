@@ -4,7 +4,7 @@ import {castLocalChart, LOCAL_PROFILE} from '../natalCast.js';
 export {castLocalChart, LOCAL_PROFILE} from '../natalCast.js';
 import { isDeepStrictEqual } from 'node:util';
 import { snapshotData } from '../../plainSnapshot.js';
-import { hourBranchIndex } from '../../../../engine/hourBranch.js';
+import {chartRefForCast} from '../calculationIdentity.js';
 import { loadWholeChartRuntime, buildWholeChartDossier } from '../wholeChartDossier.js';
 import { createChartPreview } from './chartDto.js';
 import { loadPalaceDossierRuntime, buildPalaceDossiers, validatePalaceDossiers, selectPalaceDossier } from '../palaceDossiers.js';
@@ -60,7 +60,7 @@ export function createLocalEvaluator(root) {
         if (chartDigest(chart)!==request.chartDigest || chart.schoolId!==profile.schoolId) throw Error('CHART_IDENTITY_MISMATCH');
         const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
         if (!chartRequest&&(!palace || !palaceRequest&&!palace.stars.some(s=>s.starId===selection.starId && ['chinh_tinh','phu_tinh'].includes(s.category)&&corpus.packet.units.some(u=>u.starId===s.starId)))) throw Error('SELECTION_MISMATCH');
-        const prepared=prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(chart.input.hour)});
+        const prepared=prepareV3Chart(chart,chartRefForCast(cast));
         if (!prepared.valid) throw Error('CHART_PREPARATION_FAILED');
         if(chartRequest)return createChartPreview(buildWholeChartDossier(wholeRuntime,prepared.handle),selection,prepared.handle);
         if(palaceRequest){

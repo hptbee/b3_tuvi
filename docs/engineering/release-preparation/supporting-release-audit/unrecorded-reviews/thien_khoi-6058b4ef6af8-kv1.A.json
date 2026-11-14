@@ -1,0 +1,143 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "6058b4ef6af88a6da4b5d76b33ed01559424a536814453662f7192284e0f7bd3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:10:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "KV-J3:496 reads 'Khôi Việt + 輔星' (the Phụ star, i.e. Tả Phù). The text renders it as 'Khôi Việt cùng Tả Phù hoặc Hữu Bật thì phúc thọ', adding Hữu Bật as an alternative the line does not name (Tả Phù + Hữu Bật together is the separate line J3:505). It also drops the commentary condition that the stars are in Mệnh (二上在命). Fix: 'Khôi Việt cùng sao Phụ (Tả Phù) ở Mệnh thì phúc thọ, theo lời chú thì phúc thọ vẹn toàn'. Alternatively, if 輔 is to be read as Phụ Bật in general, state that the line says only 'sao Phụ' and that it is unclear whether Hữu Bật is included. Also fix the theme label 'Phúc thọ khi cùng Tả Phù, Hữu Bật' to match.",
+          "locator": "publicContent.sections[1].paragraphs[2]; KV-J3:496-496"
+        },
+        {
+          "severity": "LOW",
+          "text": "In J3:494 the whole clause 'gặp hình sát xung hội thì chỉ bình thường, chỉ nên tu hành' is interlinear commentary, not only the last part. Fix: 'Lời chú ghi thêm: nếu gặp hình sát xung hội thì chỉ bình thường, chỉ nên làm người tu hành.'",
+          "locator": "publicContent.sections[2].paragraphs[2]; KV-J3:494"
+        },
+        {
+          "severity": "LOW",
+          "text": "Some favourable WS1 predicates are dropped silently: 小人不一亦不為凶 (petty people are not harmful), 有凶不以為災 (misfortune is not counted a calamity), 與人和睦不為下賤 (lives in harmony with others, is not lowly). The 更迭相守 alternation (Việt at Mệnh, Khôi at Thân) and the J3:493 note that the tam phương ranks next after Mệnh/Thân are also dropped. Add them or disclose them in Giới hạn.",
+          "locator": "publicContent.sections[1].paragraphs[1]; KV-WS1:10"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "In KV-WS1:10 the clause 若加惡殺亦為富貴，但不免私情淫佚 directly follows 女人吉多宰輔之妻，命婦之論. It parallels J2:449 女命逢吉多為宰相婦，逢兇殺也主富貴, so its subject is most plausibly the women's chart. The text generalises it to everyone: 'Khôi Việt gặp ác sát thì vẫn phú quý nhưng khó tránh chuyện tư tình, dâm dật'. Fix: 'Ở phần hỏi đáp, ngay sau câu về nữ mệnh, sách viết: nếu thêm ác sát thì cũng phú quý, nhưng không tránh khỏi chuyện tư tình, dâm dật; câu này nhiều khả năng nói về nữ mệnh.' Change the theme label to 'Nữ mệnh gặp ác sát: phú quý nhưng không tránh khỏi tư tình, dâm dật' or mark the subject as unresolved.",
+          "locator": "publicContent.sections[2].paragraphs[1]; facts.themes[illicit_affairs_with_malefics]; KV-WS1:10"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "In KV-WS1:10, 入命坐貴向貴，或得左右吉聚無不富貴 makes the wealth reading conditional on the 坐貴向貴 configuration (one star seated at Mệnh, the other facing it). The text drops this ('Khôi Việt vào Mệnh, hoặc có Tả Phù...'), which broadens the condition. It also weakens 無不 ('không ai không') to 'thì luận là'. Fix: 'Khôi Việt vào Mệnh theo thế tọa quý hướng quý, hoặc có Tả Phù, Hữu Bật cùng cát tinh tụ lại, thì không ai không giàu sang.'",
+          "locator": "publicContent.sections[1].paragraphs[1]; KV-WS1:10"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "J2:449 大抵此星若身命逢之，雖不富貴亦主聰明... is conditioned only on the star being in Mệnh/Thân. (1) The theme refined_dignity is marked conditional:false, which drops that condition. Set conditional:true and label it 'Ở Mệnh, Thân: thông minh, thanh tú, có uy và phong thái'. (2) In the text, 'người ấy' links the sentence to the previous one, which carries extra cát-tinh conditions, so it over-narrows. Fix: 'Sách cũng nói: hễ Khôi Việt ở Mệnh hoặc Thân thì dù không giàu sang cũng thông minh, ...'",
+          "locator": "publicContent.sections[1].paragraphs[0]; facts.themes[refined_dignity]; KV-J2:449"
+        },
+        {
+          "severity": "LOW",
+          "text": "In WS1, 若遇大難，必得貴人成就扶助 follows the Khôi-Mệnh/Việt-Thân configuration. The theme noble_helper is conditional:false, and the text 'Sách cũng nói gặp nạn lớn...' detaches it from that context. Consider stating the context or marking it conditional.",
+          "locator": "facts.themes[noble_helper]; KV-WS1:10"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "不免私情淫佚 means 'cannot avoid illicit affairs and licentiousness'. 'khó tránh' ('hard to avoid') softens an adverse morality reading (OD-INTERP-02). Fix: replace 'khó tránh chuyện tư tình, dâm dật' with 'không tránh khỏi chuyện tư tình, dâm dật' in the text and in the theme label.",
+          "locator": "publicContent.sections[2].paragraphs[1]; facts.themes[illicit_affairs_with_malefics]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "J2:449 必少年登科及第 states the outcome with 必 (surely). 'thì thường đỗ đạt từ trẻ' ('usually') weakens the strength the source gives. This is not a death, illness or kin prediction, so the source strength should be kept. Fix: 'thì sách nói ắt đỗ đạt từ trẻ'.",
+          "locator": "publicContent.sections[1].paragraphs[0]; KV-J2:449"
+        },
+        {
+          "severity": "LOW",
+          "text": "可為弟子之師 ('can be a teacher') is rendered as 'chỉ có thể làm thầy dạy học', which slightly amplifies the limitation. 'chỉ có thể làm thầy dạy học' -> 'có thể làm thầy dạy học'.",
+          "locator": "publicContent.sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "奇格 is better rendered as 'kỳ cách' / 'cách đặc biệt' than 'cách lạ'. 宰輔之妻 / 宰相婦 is better rendered as 'vợ bậc tể tướng, đại thần' than the generic 'vợ người quyền quý'. 只宜僧道 means 'chỉ nên làm người tu hành' rather than 'chỉ hợp với người tu hành'.",
+          "locator": "publicContent.sections[1].paragraphs[1-2]; sections[2].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Han check: no CJK characters in publicContent. 'khôi tinh lâm Mệnh vị liệt tam thai' is Hán-Việt transliteration, not Han characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The J3:495 Ming/Qing variant (尤多 vs 烟霞) is disclosed neutrally and withheld per OD-SUP-KV-01 point 4. The disclosure says that one reading concerns chronic illness, so nothing is silently hidden. The period (hạn) lines, the uncertain scope of the after-40 mộ khố clause and the non-encoding of palace lines are disclosed. The wording issue in this paragraph is recorded under provenance_and_rights_constraints.",
+          "locator": "publicContent.sections[3-5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Giới hạn cites a specific rhapsody line ('khôi tinh lâm Mệnh vị liệt tam thai') and claims that 'lời chú của một bản in thời Minh cũng giải câu này bằng cả Khôi lẫn Việt'. Neither the line nor the Ming commentary is among the bundle's citations, so neither can be verified. Fix: add citations for both, or reduce the sentence to 'Vài câu phú chỉ nhắc Thiên Khôi, nhưng ý của chúng lặp lại lời luận chung của cả cặp, nên không được trình bày như nghĩa riêng của Thiên Khôi.'",
+          "locator": "publicContent.sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Sách không có câu nào cho Thiên Việt một nghĩa riêng' is a whole-book negative claim. The cited lines cannot verify it; it rests on the owner decision. Consider 'Các đoạn được dùng ở đây không có câu nào...'.",
+          "locator": "publicContent.sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The statement that the two stars are never in the same palace concerns the app's star placement, not the source. It is acceptable as an explanation of why palace lines are not encoded. No certain death, illness or fertility prediction was found.",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public text states an image-check status: 'Vì hai cách đọc chưa được đối chiếu với ảnh bản in, câu này chưa được trình bày như một lời luận.' The platform appends the canonical disclosure, so public text must not state this. Fix: 'Vì hai bản ghi khác nhau và chưa xác định được cách đọc nào đúng, câu này chưa được trình bày như một lời luận.'",
+          "locator": "publicContent.sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư and to its Q&A section and formation lines is correct. All citations are QING_QUANSHU pinned transcriptions with lfSha256Matches true. Source authentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "citations"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and fact theme against KV-J2:85-86 and 449, KV-WS1:9-10 and KV-J3:492-496 and 505. Element, classification, Thiên Ất quý nhân, the joint-pair framing and the Ming/Qing dispute handling are supported, and the text contains no Han characters. The record is rejected for these reasons. (1) The WS1 illicit-affairs clause, which most plausibly concerns the women's chart, is generalised to everyone, and 不免 is softened to 'khó tránh'. (2) The 坐貴向貴 condition is dropped, and 必 and 無不 are weakened. (3) J3:496 輔星 is expanded to 'Tả Phù hoặc Hữu Bật', and its Mệnh condition is dropped. (4) refined_dignity loses its Mệnh/Thân condition. (5) An uncited rhapsody line and an uncited Ming commentary appear in Giới hạn. (6) The public text states an image-check status.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -106,13 +106,15 @@ function sourceSection(record, library, registry, availability) {
     return sections.length ? sections.join('\n') : missing;
 }
 
-function artifactStatus(artifact, starId, config, consistent) {
+function artifactStatus(artifact, starId, config, consistent, record = null) {
     if (!object(artifact) || artifact.schema !== STAR_RELEASE_SCHEMA || artifact.libraryId !== config.canonical.libraryId
         || artifact.contentVersion !== config.canonical.contentVersion) return 'UNKNOWN (artifact missing or malformed)';
     const matches = list(artifact.stars).filter((star) => star?.starId === starId);
     if (matches.length !== 1 || !['withheld', 'released'].includes(matches[0].publication)) return 'UNKNOWN (artifact entry missing, duplicate or malformed)';
     // This is the committed artifact field, not a new claim that the live service has published it.
-    const state = matches[0].publication.toUpperCase();
+    // A star is served from at most one record: a record is RELEASED only when the artifact carries its digest.
+    const served = matches[0].publication === 'released' && (record === null || matches[0].contentDigest === record.contentDigest);
+    const state = served ? 'RELEASED' : 'WITHHELD';
     return consistent ? state : `${state} (INVALID / CONFLICT with canonical inputs)`;
 }
 
@@ -124,7 +126,7 @@ function renderPacket(record, context) {
         digest = contentDigestOf(record.publicContent);
         rederived = canonicalJson(config.deriveContent(record)) === canonicalJson(record.publicContent);
     } catch { /* explicitly displayed as invalid below */ }
-    const entries = list(ledger?.entries).filter((entry) => entry?.starId === record.starId);
+    const entries = list(ledger?.entries).filter((entry) => entry?.starId === record.starId && entry?.recordId === record.recordId);
     const entry = entries.length === 1 ? entries[0] : null;
     const lines = [
         `# Star review: ${record.starId}\n\n**${LABEL}**\n`,
@@ -134,7 +136,7 @@ function renderPacket(record, context) {
         json({ libraryId: config.canonical.libraryId, starId: record.starId, nameVi: record.nameVi, recordId: record.recordId, contentVersion: config.canonical.contentVersion,
             editorialVersion: record.editorialVersion, contentDigest: record.contentDigest, recomputedContentDigest: digest,
             digestMatches: digest !== null && digest === record.contentDigest, publicContentMatchesDerivation: rederived,
-            sourceRevision: record.sourceRevision, committedArtifactPublication: artifactStatus(artifact, record.starId, config, artifactConsistent),
+            sourceRevision: record.sourceRevision, committedArtifactPublication: artifactStatus(artifact, record.starId, config, artifactConsistent, record),
             evaluatedReleaseEligibility: result.eligible ? 'ELIGIBLE' : 'WITHHELD',
             artifactConsistentWithCanonicalInputs: artifactConsistent,
             publicationReadiness: result.eligible && artifactConsistent ? 'ELIGIBLE — no publication performed' : 'WITHHELD' }),
@@ -201,10 +203,17 @@ function buildLibrary(inputs, { now, library }) {
     const config = configuration(library);
     const ids = config.canonical.starIds;
     const packet = parse(inputs.packet);
+    // One review packet per record: each star's primary record (`<starId>.md`), then any declared secondary record
+    // present in the packet (`<starId>.<scope>.md`, OD-SUP-TQ-01).
+    const evaluator = config.canonical.evaluator;
+    const keyOf = record => evaluator.recordKeyOf(record);
+    const primary = Array.isArray(packet?.records) ? packet.records.filter(record => keyOf(record) === record?.starId) : [];
+    const secondary = Array.isArray(packet?.records) ? packet.records.filter(record => keyOf(record) !== record?.starId) : [];
+    const keys = [...ids, ...(evaluator.recordKeys ?? ids).filter(key => !ids.includes(key) && secondary.some(record => keyOf(record) === key))];
     if (!object(packet) || packet.schema !== config.schema || packet.libraryId !== config.canonical.libraryId
-        || !Array.isArray(packet.records) || packet.records.length !== ids.length
-        || new Set(packet.records.map(record => record?.starId)).size !== ids.length
-        || !ids.every(id => packet.records.some(record => record?.starId === id))) throw new Error('Invalid canonical library packet');
+        || !Array.isArray(packet.records) || packet.records.length !== keys.length || primary.length !== ids.length
+        || new Set(primary.map(record => record?.starId)).size !== ids.length
+        || !ids.every(id => primary.some(record => record?.starId === id))) throw new Error('Invalid canonical library packet');
     // The existing canonical builder evaluates the correct library profile and derives its expected artifact.
     // Comparing artifacts is an integrity observation, not another approval policy.
     const derived = deriveRelease(config.canonical, inputs, { now });
@@ -216,13 +225,15 @@ function buildLibrary(inputs, { now, library }) {
         ledger: parse(inputs.ledger), sourceAvailability: inputs.sourceAvailability, config, artifactConsistent };
     const packets = new Map();
     const rows = [];
-    for (const starId of ids) {
-        const record = packet.records.find(item => item.starId === starId);
-        const result = derived.evaluation.records.find(item => item.starId === starId);
-        const legacyResult = legacy.records.find(item => item.starId === starId);
-        const filename = `${config.directory}${starId}.md`;
+    for (const key of keys) {
+        const record = packet.records.find(item => keyOf(item) === key);
+        const starId = record.starId;
+        const result = derived.evaluation.records.find(item => (item.recordKey ?? item.starId) === key);
+        // The legacy V1 human ledger is per star and covers primary records only.
+        const legacyResult = key === starId ? legacy.records.find(item => item.starId === starId) : { reasons: ['NOT_IN_LEGACY_LEDGER'], gates: Object.fromEntries(GATES.map(gate => [gate, { passed: false, reason: 'NOT_IN_LEGACY_LEDGER' }])) };
+        const filename = `${config.directory}${key}.md`;
         packets.set(filename, renderPacket(record, { ...context, result, legacy: legacyResult }));
-        rows.push({ starId, name: record.nameVi, filename, artifact: artifactStatus(artifact, starId, config, artifactConsistent),
+        rows.push({ starId: key, name: record.nameVi, filename, artifact: artifactStatus(artifact, starId, config, artifactConsistent, record),
             digest: typeof record.contentDigest === 'string' && /^[a-f0-9]{64}$/.test(record.contentDigest) ? record.contentDigest : 'INVALID',
             eligibility: result.eligible ? 'ELIGIBLE' : 'WITHHELD', validGates: GATES.filter(gate => legacyResult.gates[gate].passed).length,
             artifactConsistent });
@@ -277,7 +288,7 @@ export function writeReviewPackets(root, packets) {
     const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY);
     checkAncestors(directory);
     const allowed = new Set(['index.md', ...Object.values(REVIEW_LIBRARIES).flatMap(config =>
-        [`${config.directory}index.md`, ...config.canonical.starIds.map(id => `${config.directory}${id}.md`)])]);
+        [`${config.directory}index.md`, ...(config.canonical.evaluator.recordKeys ?? config.canonical.starIds).map(id => `${config.directory}${id}.md`)])]);
     for (const [filename, content] of packets) {
         if (!allowed.has(filename) || typeof content !== 'string') throw new Error('Invalid review output entry');
         const target = path.join(directory, filename);

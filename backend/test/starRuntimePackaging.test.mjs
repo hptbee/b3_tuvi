@@ -14,6 +14,47 @@ import { V3_WAVE_COHORTS } from '../src/knowledge/v3Release/v3Inputs.js';
 import { RELEASED_STAR_IDS, unreleasedTextIn } from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
+// Exact supporting-star contextual image inputs (literal, so any new file needs an explicit contract change).
+const SUPPORTING_CONTEXT_IMAGE_INPUTS = Object.freeze([
+    'docs/engineering/release-preparation/supporting-giai-context-1/candidates.authored.json',
+    'docs/engineering/release-preparation/supporting-khong-dao-context-1/candidates.authored.json',
+    'docs/engineering/release-preparation/supporting-luu-pha-context-1/luu-ha.authored.json',
+    'docs/engineering/release-preparation/supporting-luu-pha-context-1/pha-toai.authored.json',
+    'docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt',
+    'docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/thai-tue.authored.json',
+    'docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/tuong-quan.authored.json',
+    'docs/engineering/supporting-campaign/placement/coverage.generated.json',
+    'docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json',
+    'docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json',
+    'docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json',
+    'docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt',
+    'docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt',
+    'docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json',
+    'docs/engineering/supporting-campaign/thien-khong-menh/sources.json',
+    'docs/engineering/supporting-campaign/thien-khong-menh/evidence/t1-section-3.36.txt',
+    'docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json',
+    'docs/engineering/supporting-campaign/tue-cai-tuong-menh/sources.json',
+    'docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.44.txt',
+    'docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.58.txt',
+    'docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.67.txt',
+    'docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-dao.txt',
+    'docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-thien-khong.txt',
+    'docs/knowledge/research/v3-p2-supporting-giai-than/units.json',
+    'docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47.txt',
+    'docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/luu-ha-units.json',
+    'docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json',
+    'docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt',
+    'docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt',
+    'docs/knowledge/research/v3-p2-supporting-thien-khong-dao/units.json',
+    'docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt',
+    'docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.36.txt',
+    'docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/thai-tue-units.json',
+    'docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/tuong-quan-units.json',
+    'docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.44.txt',
+    'docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt',
+    'docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt',
+    'docs/planning/OD_CALC_LH_01_DECISION_RECORD.md'
+]);
 const dockerfile = fs.readFileSync(path.join(root, 'deploy/backend.Dockerfile'), 'utf8').replace(/\r\n/g, '\n');
 const logical = dockerfile.replace(/\\\n/g, ' ').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 
@@ -162,12 +203,19 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json',
         'docs/planning/adoption/M3-D3.ai-delegated.json',
         'docs/planning/adoption/P2-SETS.ai-delegated.json',
+        // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (the v2 lane stays off; V3_DOMAIN_AUTHORITY_V2_BASE=null).
+        'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json',
+        'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',
+        'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',
         'docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-phu-mau-units-2/phu-mau-units-2.json',
         'docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json',
         'docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json',
+        // Supporting-star contextual units: the registration receipts' sourceInputs plus every file the four
+        // supporting-*-context-registry-pins.v1.json descriptors load in the public executor (exact files only).
+        ...SUPPORTING_CONTEXT_IMAGE_INPUTS,
 
         'backend/scripts/buildStarRelease.mjs', 'backend/scripts/buildV3Release.mjs',
         'docs/knowledge/releases/ai-reviewers.json', 'docs/knowledge/releases/authorized-reviewers.json',
@@ -311,6 +359,20 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
             `docs/engineering/release-preparation/no-boc-batch2-cohort/${n}`,
             `docs/knowledge/research/v3-p2-no-boc-units-2/${n}`
         ]),
+        // Supporting contextual siblings: receipts, verifiers, builders, validators and READMEs stay outside.
+        ...['README.md', 'handoff.json', 'verify.mjs'].flatMap(n => ['giai', 'khong-dao', 'tue-cai-tuong', 'luu-pha']
+            .map(f => `docs/engineering/release-preparation/supporting-${f}-context-1/${n}`)),
+        'docs/engineering/release-preparation/supporting-luu-pha-context-1/baseline.json',
+        ...['README.md', 'build-controls.mjs', 'capture-source.py', 'validate.mjs'].flatMap(n => [
+            `docs/engineering/supporting-campaign/thien-khong-menh/${n}`,
+            `docs/engineering/supporting-campaign/tue-cai-tuong-menh/${n}`,
+            `docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/${n}`]),
+        'docs/engineering/supporting-campaign/thien-khong-menh/engine-controls.json',
+        'docs/engineering/supporting-campaign/README.md', 'docs/engineering/supporting-campaign/inventory.generated.json',
+        ...['README.md', 'ENGINEERING_HANDOFF.md', 'build-pins.mjs', 'validate.mjs'].flatMap(n => ['giai-than', 'thien-khong-dao', 'tue-cai-tuong', 'luu-ha-pha-toai']
+            .map(f => `docs/knowledge/research/v3-p2-supporting-${f}/${n}`)),
+        'docs/knowledge/research/v3-p2-supporting-giai-than/engine-controls.json',
+        ...['README.md', 'build.mjs', 'input-pins.json'].map(n => `docs/engineering/supporting-campaign/placement/${n}`),
         'docs/knowledge/research/v3-domain-rulings-p1/build.mjs', 'docs/tuvi/RELEASE_GOVERNANCE_V2.md',
         '.b3/ai-review/v3/private.json',
         ...['README.md','tool.mjs','private-bundle.json'].map(n=>'docs/knowledge/releases/v3-interpretation-units/cohorts/'+n)
@@ -335,7 +397,11 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
     // Post-release QA finding reports that buildV3Release reads (RECORDED_V3_QA_FINDINGS) ship as exact JSON records only.
     for (const target of [
         'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox-31e58f5bd0e4-qa1.json',
-        'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json'
+        'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json',
+        'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6MQ-7347ad93e6bd-qa1.json',
+        'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6Mg-a17f4f219f6d-qa1.json',
+        'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-19.json',
+        'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-22.json'
     ]) assert(included(target), `missing from build context: ${target}`);
     assert(!included('docs/knowledge/releases/v3-interpretation-units/qa-findings/README.md'), 'unexpected build-context input: qa-findings README');
 });
@@ -376,4 +442,18 @@ test('every registered V3 identity derives from only the image-admitted files', 
         ? fs.readFileSync(path.join(root, relative), 'utf8').replace(/\r\n/g, '\n') : null);
     assert.equal(result.problem, null);
     assert.deepEqual(result.packet.records.map(r => r.starId), V3_RECORD_IDS);
+});
+
+// The public executor loads every file its supporting context pin descriptor names (hash-checked, fail closed); the
+// registration receipts name the derivation inputs. Both sets must be in the image, and the literal inventory must
+// be exactly what they require beyond files the image already carried.
+test('every supporting contextual receipt input and executor-pinned file is image-admitted', () => {
+    const pinned = ['supporting-context', 'supporting-thien-khong-context', 'supporting-tue-cai-tuong-context', 'supporting-luu-ha-pha-toai-context']
+        .flatMap(n => Object.keys(JSON.parse(fs.readFileSync(path.join(root, `backend/src/knowledge/semantics/interpretationV3/${n}-registry-pins.v1.json`), 'utf8')).files));
+    const receipts = ['giai', 'khong-dao', 'tue-cai-tuong', 'luu-pha']
+        .flatMap(n => JSON.parse(fs.readFileSync(path.join(root, `docs/engineering/release-preparation/supporting-${n}-context-1/handoff.json`), 'utf8')).sourceInputs);
+    const required = [...new Set([...pinned, ...receipts])];
+    assert.deepEqual(required.filter(target => !sources.some(source => copies(source, target))), []);
+    const elsewhere = target => sources.some(source => !SUPPORTING_CONTEXT_IMAGE_INPUTS.includes(source) && copies(source, target));
+    assert.deepEqual(required.filter(target => !elsewhere(target)).sort(), [...SUPPORTING_CONTEXT_IMAGE_INPUTS].sort());
 });

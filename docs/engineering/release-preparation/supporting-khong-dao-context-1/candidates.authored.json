@@ -1,0 +1,208 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "supporting-khong-dao-context-1",
+  "about": "One source-scoped Thien Khong/Dao Hoa same-Menh clause with complete3.22/3.36 and bounded mapping lineage; no registered editorial review or publication.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "codex-supporting-khong-context",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/units.json",
+    "sha256": "2cd0475af2d6157094f69dfee5240a45b110f0d2d05ab3cfbb96e6c75a021187"
+  },
+  "sources": [
+    {
+      "id": "T1-KHONG-CLAUSE",
+      "path": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",
+      "startLine": 3,
+      "endLine": 3,
+      "sha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e",
+      "fullFileSha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "- Cung Mệnh có Không, Đào tọa thủ đồng cung: xảo trá, đa mưu, túc trí.",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-KHONG-CONTEXT",
+      "path": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",
+      "startLine": 1,
+      "endLine": 4,
+      "sha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c",
+      "fullFileSha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3.22. Thiên Không (Hỏa)\n- Hoang hủy, phá tán, gian hùng, qủy quyệt, nhưng chẳng làm nên việc gì.\n- Cung Mệnh có Không, Đào tọa thủ đồng cung: xảo trá, đa mưu, túc trí.\n- Cung Mệnh, Không, Hồng, tọa chủ đồng cung: thích ẩn dật, tu hành.",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-DAO-HONG-CONTEXT",
+      "path": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.36.txt",
+      "startLine": 1,
+      "endLine": 15,
+      "sha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199",
+      "fullFileSha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3.36. Đào Hoa (Mộc) - Hồng Loan (Thủy đới Kim) \n- Vui vẻ, mau mắn, đa tình, lẳng lơ, hoa nguyệt. Chủ mọi sự thuộc về đàn \nbà, con gái. \n- Có ảnh hưởng đến vợ hay chồng. Có lý do đến việc cưới hỏi, lợi ích cho \nviệc thi cử, cầu công danh. Đem lại nhiều sự vui mừng. \n- Làm cho Tử, Phủ, Nhật, Nguyệt thêm rực vỡ, tốt đẹp. \n- Đào, Hồng, Hỷ, kết hợp thành bộ sao Tam Minh, gia tăng sức sáng cho \nNhật, Nguyệt. \n- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. \n- Cung Mệnh có Đào hay Hồng thủ, gặp nhiều Sát tinh hội, hợp tất không \nthể sống lâu được. \n- Đàn bà mà cung Mệnh, Thân có Đào hay Hồng thủ, hội hợp Riêu, Đà, Kỵ \nlà người bất chính, không giữ được toàn danh tiết, nếu lại hội hợp thêm Binh, \nTướng, Thai tất bị hãm hiếp, chửa hoang. ",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-KHONG-MAPPING",
+      "path": "docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json",
+      "sha256": "5951c18b2b41ef70be34da23c8d8c46b02a0a1d3ac4548677db9e9e0438503f1",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_mapping"
+    },
+    {
+      "id": "T1-KHONG-SOURCE-DESCRIPTOR",
+      "path": "docs/engineering/supporting-campaign/thien-khong-menh/sources.json",
+      "sha256": "346739251958b97c4ac45e02ca2b991543936b05b26b3bef3dbb1e93bbbaa703",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_descriptor"
+    },
+    {
+      "id": "T1-KHONG-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/units.json",
+      "sha256": "2cd0475af2d6157094f69dfee5240a45b110f0d2d05ab3cfbb96e6c75a021187",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:thien_khong:menh:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_khong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "dao_hoa"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-khong-dao-context.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tân Biên, khi Thiên Không và Đào Hoa cùng tọa thủ cung Mệnh, nguồn mô tả tính xảo trá, đa mưu, túc trí."
+        ],
+        "conditionVi": "Thiên Không và Đào Hoa cùng tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Chỉ xét hai sao cùng tọa Mệnh; không chuyển lời luận sang Thân, cung khác hoặc trường hợp chỉ hội chiếu.",
+        "detailVi": "Mục 3.22 có tiêu đề Thiên Không; mục 3.36 viết đầy đủ Đào Hoa và Hồng Loan rồi dùng tên Đào, Hồng trong cùng đoạn. Tên Đào trong câu tại Mệnh được hiểu riêng theo phạm vi nguồn này.",
+        "relationNoticeVi": "Đào Hoa là sao đồng cung được nêu trong câu này; câu Không và Hồng thuộc trường hợp riêng.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.22 và 3.36, trang 40 và 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải theo câu Không và Đào tại Mệnh ở mục 3.22; mục 3.36 được giữ để làm rõ tên gọi trong cùng nguồn."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "0b090eecde28864c795390a530b652ab94930fc1dd24fba7c5c74be78b28b8d1",
+          "sourceIds": [
+            "T1-KHONG-CLAUSE",
+            "T1-KHONG-CONTEXT",
+            "T1-DAO-HONG-CONTEXT",
+            "T1-KHONG-MAPPING",
+            "T1-KHONG-SOURCE-DESCRIPTOR",
+            "T1-KHONG-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "4bb7f610be9939a1f55e325262d6d140d6f1a71f6f87a50aff6663778183065c",
+          "sourceIds": [
+            "T1-KHONG-CLAUSE",
+            "T1-KHONG-CONTEXT",
+            "T1-DAO-HONG-CONTEXT",
+            "T1-KHONG-MAPPING",
+            "T1-KHONG-SOURCE-DESCRIPTOR",
+            "T1-KHONG-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "13ee4becbd29d8690799bb3ed08c657fa462586bf010bb27b0dba29d08407bca",
+          "sourceIds": [
+            "T1-KHONG-CLAUSE",
+            "T1-KHONG-CONTEXT",
+            "T1-DAO-HONG-CONTEXT",
+            "T1-KHONG-MAPPING",
+            "T1-KHONG-SOURCE-DESCRIPTOR",
+            "T1-KHONG-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4a46ee09aa6017c03fe65e03e58728d901a203efd478118a081551a9a1764336",
+          "sourceIds": [
+            "T1-KHONG-CLAUSE",
+            "T1-KHONG-CONTEXT",
+            "T1-DAO-HONG-CONTEXT",
+            "T1-KHONG-MAPPING",
+            "T1-KHONG-SOURCE-DESCRIPTOR",
+            "T1-KHONG-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "5a93e0c2bbf7a5d293be92cb4109af76eaa4e529cfbd218b99e7bb9b786f12ad",
+          "sourceIds": [
+            "T1-KHONG-CLAUSE",
+            "T1-KHONG-CONTEXT",
+            "T1-DAO-HONG-CONTEXT",
+            "T1-KHONG-MAPPING",
+            "T1-KHONG-SOURCE-DESCRIPTOR",
+            "T1-KHONG-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "9b5abd4a0e96b029dc90dd1f3d3e07d29fd54d085d8f93b79b4294f9fe544307",
+          "sourceIds": [
+            "T1-KHONG-CLAUSE",
+            "T1-KHONG-CONTEXT",
+            "T1-DAO-HONG-CONTEXT",
+            "T1-KHONG-MAPPING",
+            "T1-KHONG-SOURCE-DESCRIPTOR",
+            "T1-KHONG-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "641ba3a75548e1f7d5f6e8da3c3760c82dde8025189dd9cdcba310c5cc65f320",
+          "sourceIds": [
+            "T1-KHONG-CLAUSE",
+            "T1-KHONG-CONTEXT",
+            "T1-DAO-HONG-CONTEXT",
+            "T1-KHONG-MAPPING",
+            "T1-KHONG-SOURCE-DESCRIPTOR",
+            "T1-KHONG-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "2813fe5caeb8e6eb006b97ca82a98e5c319c46e169c014a46dcd302b72a2b970",
+          "sourceIds": [
+            "T1-KHONG-CLAUSE",
+            "T1-KHONG-CONTEXT",
+            "T1-DAO-HONG-CONTEXT",
+            "T1-KHONG-MAPPING",
+            "T1-KHONG-SOURCE-DESCRIPTOR",
+            "T1-KHONG-UNITS"
+          ]
+        }
+      ]
+    }
+  ]
+}

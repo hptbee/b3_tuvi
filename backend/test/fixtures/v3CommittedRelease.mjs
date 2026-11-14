@@ -177,6 +177,16 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // served); the Thien Phu / Quan Loc and Tu Vi / Tu Tuc units are withheld (AI_REJECTED).
     'v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6MQ': '3bb2d2a4008a483457a6cb8fa5222e53db2d08dd13dae0f361a02afab72baf53', // P2:thien_luong:quan_loc:1
     'v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6Mg': '6678d105ed5ab05923fbd55096094f9c480fe9c0a271a4ced5e4fdfc26415838', // P2:thien_luong:quan_loc:2
+    // Supporting-star contextual (function-palace) units, two independent approvals each: Giải Thần × Điền Trạch :1 and
+    // × Tài Bạch :1, Thiên Không × Mệnh :1 (Đào Hoa), Thái Tuế × Mệnh :1 (Hoa Cái), Tướng Quân × Mệnh :1 (female),
+    // Lưu Hà × Mệnh :1 (male) and :2 (female). Phá Toái × Mệnh :1 stays withheld.
+    'v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ': 'e3d4a74a804170e6cb9ec0e5af2bef6f529b8a31809d1c946e2b4ccb82ad9f32',
+    'v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE': '037cfebc56cc5af196b8d2eda69742545231802318b1c4f03e63ef016c1bb51f',
+    'v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox': 'b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560',
+    'v3u-UDI6dGhhaV90dWU6bWVuaDox': '1c2098be3c9773037a419a9a38a18deba83f779aa0b50935d8090acf8a54e47e',
+    'v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE': 'e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4',
+    'v3u-UDI6bHV1X2hhOm1lbmg6MQ': 'd9dc48a3314a9a87cf3d543832b64f98db885721c9401f7cbd62f917246b7ea2',
+    'v3u-UDI6bHV1X2hhOm1lbmg6Mg': 'a336f9406270f4f41657db066c96b2af6cbe0f590a0a4645731944614c784402',
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.

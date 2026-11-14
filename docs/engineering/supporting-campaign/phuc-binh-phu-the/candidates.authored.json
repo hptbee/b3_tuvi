@@ -1,0 +1,45 @@
+{
+  "schema": "b3.supporting-contextual-source-note/1",
+  "scope": "PRIVATE_SOURCE_RESEARCH_NOT_RUNTIME",
+  "records": [
+    {
+      "proposalId": "SUP-CONTEXT:phuc_binh:phu_the:T1-14.26",
+      "starId": "phuc_binh",
+      "nameVi": "Phục Binh",
+      "palaceId": "phu_the",
+      "sourceSection": "14.26",
+      "sourceEvidence": {
+        "source": "section.txt",
+        "fileLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "chapter.txt",
+          "fileLfSha256": "1ac9ce129b2cb6f10415a99256804509cf758dd843faffe82b2f4c701319c182"
+        }
+      ],
+      "scope": "INDIVIDUAL_STAR_IN_FUNCTIONAL_PALACE_PRIVATE_PROPOSAL",
+      "polarity": "unclassified",
+      "predicateProposal": {
+        "kind": "ALL",
+        "children": [
+          {
+            "kind": "STAR_OCCUPIES_FUNCTION_PALACE",
+            "starId": "phuc_binh",
+            "palaceId": "phu_the"
+          },
+          {
+            "kind": "SOURCE_CONTEXT_UNRESOLVED",
+            "key": "T1_PHU_THE_CH14_CONTEXT"
+          }
+        ]
+      },
+      "editorialVi": "Theo Tử Vi đẩu số tân biên, Phục Binh tại cung Phu Thê gắn với việc quen biết, thường đi lại với nhau trước khi cưới. Nguồn yêu cầu xét thêm Mệnh, Thân, Phúc Đức, Quan Lộc và Nô Bộc trước khi luận đoán; cách phối hợp chưa được xác định.",
+      "publication": "WITHHELD_PRIVATE_NOT_CANONICAL",
+      "applicability": "UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialReview": "REVIEW_NOT_PERFORMED"
+    }
+  ]
+}

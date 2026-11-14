@@ -1,0 +1,263 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+      "baseDigest": "7347ad93e6bde088611d8dcf1ffe16cb80611e4e7ee73cc5553f06c8efef9b00",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-03"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tân Biên, đàn ông có Lưu Hà tọa thủ cung Mệnh được luận bằng lời bất lợi “chết ở giữa nơi đường xá”. Đây là lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa."
+        ],
+        "conditionVi": "Lưu Hà tọa thủ cung Mệnh và mệnh tạo là nam.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ nguyên lời luận bất lợi của nguồn theo giới tính và cung Mệnh; không xem đây là dự đoán cá nhân hay kết luận y khoa.",
+        "detailVi": "Tên Lưu trong mục 3.54 được hiểu là Lưu Hà theo tiêu đề của chính mục này; câu nguồn nêu riêng nam và nữ. Không gán điều kiện Kiếp Sát ở câu trước cho lời luận này.",
+        "relationNoticeVi": "Các câu khác trong mục 3.54 và 3.55 có điều kiện riêng và được xét riêng; chúng không tạo thêm điều kiện hay loại trừ cho câu này, và quan hệ giữa các câu khi nhiều điều kiện cùng hội đủ chưa được xác định.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.54 và 3.55, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu dành cho nam có Lưu Hà tọa thủ cung Mệnh trong mục 3.54; câu dành cho nữ được diễn giải riêng. Giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi, phạm vi và các lời luận lân cận."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d037c2a005ed191591c87d31af5d34e5262d5ff7c39935ec6a4d219e208b9628",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "56ebbbe7d87091217ecb35bc977501630978f195729452b0128b59b17ac2fcae",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "13ee4becbd29d8690799bb3ed08c657fa462586bf010bb27b0dba29d08407bca",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2f2198c8205c77f4773d291e0fcf3cdaba8b2c44e31077aa46d8b849dc812cfc",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "13251b3df51acc02c92d69b98fc8726a1d5451dd301f76e890a4135b0e4ec1b7",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "f39986ad508d04a6aeb4036233c624bde193eaba89a0ac043f5504fe7328e693",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6d9673bc9ea1988c50338bb4c720e7bdfc3f134ca4f7edc1948646bd606f2fa6",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "c9a69d0713c293c69874be8540c20bed657505c1af5f815b9733e96938185ce7",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        }
+      ],
+      "rationale": "Post-release correction V3-QA-03: relationNoticeVi no longer matches the withheld P2:pha_toai:menh:1 notice nor implies the unreleased §3.55 reading, and keeps SCOPE-1 open; sourceDisclosureVi names this unit's own sex-specific clause. Only these two fields change."
+    },
+    {
+      "starId": "v3u-UDI6bHV1X2hhOm1lbmg6Mg",
+      "baseDigest": "a17f4f219f6dccfad0826ecb1aaba3b9466a6a3112c9abfd861c303135014322",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-04"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tân Biên, đàn bà có Lưu Hà tọa thủ cung Mệnh được luận bằng lời bất lợi “chết khi lâm bồn”. Đây là lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa."
+        ],
+        "conditionVi": "Lưu Hà tọa thủ cung Mệnh và mệnh tạo là nữ.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ nguyên lời luận bất lợi của nguồn theo giới tính và cung Mệnh; không xem đây là dự đoán cá nhân hay kết luận y khoa.",
+        "detailVi": "Tên Lưu trong mục 3.54 được hiểu là Lưu Hà theo tiêu đề của chính mục này; câu nguồn nêu riêng nam và nữ. Không gán điều kiện Kiếp Sát ở câu trước cho lời luận này.",
+        "relationNoticeVi": "Các câu khác trong mục 3.54 và 3.55 có điều kiện riêng và được xét riêng; chúng không tạo thêm điều kiện hay loại trừ cho câu này, và quan hệ giữa các câu khi nhiều điều kiện cùng hội đủ chưa được xác định.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.54 và 3.55, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu dành cho nữ có Lưu Hà tọa thủ cung Mệnh trong mục 3.54; câu dành cho nam được diễn giải riêng. Giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi, phạm vi và các lời luận lân cận."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "76668a8d02b1704b923a4a2f338b5448dfddcce05298acaceb57abeac0544f3e",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "6542842c4a673d0aa0109a69624bcf6bbea22c27e981ec53cd4dc311b99f32c3",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "13ee4becbd29d8690799bb3ed08c657fa462586bf010bb27b0dba29d08407bca",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2f2198c8205c77f4773d291e0fcf3cdaba8b2c44e31077aa46d8b849dc812cfc",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "13251b3df51acc02c92d69b98fc8726a1d5451dd301f76e890a4135b0e4ec1b7",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "f39986ad508d04a6aeb4036233c624bde193eaba89a0ac043f5504fe7328e693",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6d9673bc9ea1988c50338bb4c720e7bdfc3f134ca4f7edc1948646bd606f2fa6",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "76134cb2c7fb8d767269a24ef526038e243855da5ad25a92bdea12b89d96040d",
+          "sourceIds": [
+            "T1-LUU-HA-CLAUSE",
+            "T1-LUU-HA-CONTEXT",
+            "T1-PHA-TOAI-CONTEXT",
+            "T1-LUU-PHA-MAPPING",
+            "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+            "T1-LUU-HA-UNITS",
+            "OD-CALC-LH-01"
+          ]
+        }
+      ],
+      "rationale": "Post-release correction V3-QA-04: relationNoticeVi no longer matches the withheld P2:pha_toai:menh:1 notice nor implies the unreleased §3.55 reading, and keeps SCOPE-1 open; sourceDisclosureVi names this unit's own sex-specific clause. Only these two fields change."
+    }
+  ]
+}

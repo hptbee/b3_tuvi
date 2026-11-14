@@ -20,6 +20,11 @@ export const SUPPORTING_STAR_IDS = Object.freeze([
     'loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat'
 ]);
 export const CANONICAL_SUPPORTING_STAR_IDS = Object.freeze([...SUPPORTING_STAR_IDS, ...SUPPORTING_ADDITION_IDS]);
+// Secondary records (record key -> starId): a star's second, separately reviewed general record
+// `supporting-stars-v1.<starId>.<scope>`. Owner decision OD-SUP-TQ-01 (docs/planning/adoption/OD-SUP-TQ-01.decision.md):
+// Tướng Quân's record bound solely to the 全書 element-list entry, beside its Tân Biên §3.67 primary record. A star is
+// served from at most one record: with two releasable records no precedence is adopted and the star stays withheld.
+export const SUPPORTING_SECONDARY_RECORDS = Object.freeze({ 'tuong_quan.toan_thu': 'tuong_quan' });
 // Fixed section order; `disputes` is the only optional section.
 export const SECTION_KEYS = Object.freeze(['overview', 'favourable', 'unfavourable', 'conditions', 'disputes', 'limitations']);
 export const SECTION_TITLES = Object.freeze({
@@ -187,6 +192,7 @@ export const SUPPORTING_STAR_PROFILE = Object.freeze({
     libraryId: SUPPORTING_LIBRARY_ID,
     packetSchema: SUPPORTING_LIBRARY_SCHEMA,
     starIds: CANONICAL_SUPPORTING_STAR_IDS,
+    secondaryRecords: SUPPORTING_SECONDARY_RECORDS,
     buildPublicContent: buildSupportingPublicContent,
     publicContentProblems: supportingReleaseContentProblems
 });

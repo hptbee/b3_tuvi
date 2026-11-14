@@ -1,0 +1,59 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/thai-tue-units.json": "5ad55aae81c3d507c1ce9814d82e054922ba3f43a922ca23b9667300b84088b9",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/tuong-quan-units.json": "8fbf429cd45780c1bc54126b6db4f8830aa94172493f75caf07f701974c49466",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.44.txt": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+    "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json": "8000085317df2b3e3cf116454aa157ab7d3a1f7dde00dc93f7923c0933e84fca",
+    "docs/engineering/supporting-campaign/tue-cai-tuong-menh/sources.json": "2ba5f3577e4bb65ae878f6846d8c03dc08f6dcbd7b6d2af02b99fc13edceb39f",
+    "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.58.txt": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+    "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.44.txt": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a",
+    "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.67.txt": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+    "docs/engineering/supporting-campaign/placement/coverage.generated.json": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+    "backend/src/knowledge/semantics/contextualLeaves.js": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-thai_tue-t1",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/thai-tue-units.json",
+      "stars": [
+        "thai_tue"
+      ],
+      "palaces": [
+        "menh"
+      ],
+      "packet": "124bf6895d3c0ee7c229e606dbaff9772d8192be3f1a2d721c63e9766d19ba05",
+      "source": "5c47ccd9257f5deab5c7f3a91fbf8cf5840759ca16c2de35f174cd05f3fd9d63",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_tue:menh:1": "bdb8576447cf2a20bf55f9feadb11f67f00f5d2e1ab1b190262d841d5ae329b4"
+      }
+    },
+    {
+      "id": "supporting-tuong_quan-t1",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/tuong-quan-units.json",
+      "stars": [
+        "tuong_quan"
+      ],
+      "palaces": [
+        "menh"
+      ],
+      "packet": "4cdd74d3cde0245194c3a0aaafd41927189fe3e4c6eb3529b7b9e904cf6ca553",
+      "source": "7772a0efd95d803cc54e6417ac5f8692f1cd2ccb3efe5a7d18b9bab6228761a3",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tuong_quan:menh:1": "6d3b0c97314f0fceaea7cde2dcc8bfb6d0283dbddd5689bb36cce9c6ff37fa78"
+      }
+    }
+  ]
+}

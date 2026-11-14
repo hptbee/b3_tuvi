@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "bce228b6d6dcc937e864550c9123b030d2f09836a153f3fd0a00163b1e44588d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:25:45Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every reading in the overview, favourable, unfavourable and conditions sections maps to the cited lines: J2:85-86 (cát tinh, not chính diệu, Hỏa), J2:449 (Thiên Ất quý nhân; đỗ đạt từ trẻ; hung/Kỵ -> not 文章秀士, can teach; clever/refined/dignified; nữ mệnh), WS1:10 (Hy Di answer, including 美妻, quý nhân, 有凶不以為災, officials, clergy, nữ mệnh, 私情淫佚), J3:492-494, 496, 505. No invented reading found.",
+          "locator": "publicContent.sections[0..3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "J3:493 gloss opens with 如吉方論 (the reading holds when auspicious), which the paraphrase drops; it keeps only the palace ranking. Optional: add 'khi có cát tinh' to the clause 'Khôi Việt ở Mệnh, Thân thì nhiều phần đỗ đạt'.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:493"
+        },
+        {
+          "severity": "LOW",
+          "text": "The limitations claims ('Sách không có câu nào cho Thiên Việt một nghĩa riêng'; lines naming Thiên Khôi alone repeat the joint predicates) are statements about source coverage that carry no citation in this bundle, so they cannot be checked here. They match the operator-stated OD-SUP-KV-01 framing and assert no reading.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions kept: Mệnh/Thân plus 諸吉加臨 and 三合吉星守照 for early success; 坐貴向貴 or 左右吉聚 for wealth; 魁臨命鉞守身 更迭 plus the listed stars for the 美妻/quý nhân clause; 刑殺無沖 for đài phụ; nữ mệnh conditions marked; the 四十以後逢墓庫 clause disclosed with its unclear scope; the pair-subject problem and the fact that in B3 the stars never share a palace disclosed.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Theme labels compress conditions: 'early_scholarly_success' omits 三合吉星守照; 'noble_helper' turns the listed stars (Tử Vi, Thiên Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc) into 'hội cát tinh'; 'female_noble_marriage' drops 多 ('phần nhiều'). Body text is exact; labels are summaries.",
+          "locator": "facts.themes[0], [1], [6]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'thế tọa quý hướng quý nói đến hai sao ở hai cung khác nhau' is an interpretive gloss of 坐貴向貴, not stated in the line. It is a reasonable reading, but could be marked 'theo cách hiểu thông thường'.",
+          "locator": "sections[3].paragraphs[0]; KV-WS1:10"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are given at full strength: not becoming 文章秀士 under hung/Kỵ; 私情淫佚 for nữ mệnh with ác sát (stated in full, with the inferred female subject disclosed); 平常, 只宜僧道 under 刑殺沖會. The adverse 痼疾 variant is disclosed as withheld (OD-SUP-KV-01 point 4), not silently dropped. Period readings (限步 lines, including the female-specific 女子添喜) and palace lines are disclosed as not presented. The illegible J3:496 gloss is disclosed.",
+          "locator": "sections[2], sections[4], sections[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "奇格 rendered 'cách lạ' may read as merely 'strange' rather than remarkable/auspicious. Suggest 'kỳ cách (cách hiếm và quý)'.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:492"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The J3:495 Qing/Ming variant (尤多 vs 煙霞 in the last two characters) is described neutrally and accurately, and is not presented as a reading. Pair-subject and single-star uncertainty, the unclear scope of the 40-year clause, the 三星 ambiguity in J3:505 and the 輔星 ambiguity in J3:496 are all acknowledged.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No medical, mortality or fertility certainty. 'bệnh lâu ngày' appears only inside the withheld dispute. 'ắt' is used only where the source has 必 and only for favourable outcomes (đỗ đạt, vợ đẹp, quý nhân), never next to illness, death or kin harm. Overview and limitations frame the text as the book's traditional reading, not a conclusion about the chart. Nothing is inferred from the star name or placement.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư and to Hy Di tiên sinh's answer in the 問答 section is correct. Public text has no Han characters and no statement of rights, authentication, image-check, review, release or approval status. The Ming witness is described only as 'một bản chép lại của bản in thời Minh'. The citations record sourceAuthentication and rights as UNRESOLVED. The text is a paraphrase with no long verbatim copying.",
+          "locator": "publicContent; citations[*].sourceDefinition"
+        }
+      ]
+    }
+  },
+  "summary": "I checked all public text and theme labels against cited lines KV-J2:85-86, KV-J2:449, KV-WS1:9-10, KV-J3:492-496 and KV-J3:505, against the dispute note and against the brief's rules (no Han characters, no status statements, full-strength adverse and female and period readings or disclosure, no certain health or death prediction). The joint Khôi Việt framing, the conditions, both polarities and the withheld Qing/Ming variant at J3:495 are faithful and properly disclosed. The only findings are LOW: compressed theme labels, a dropped 如吉方論 gloss, the 'cách lạ' wording for 奇格, an interpretive gloss of 坐貴向貴, and uncited coverage claims in the limitations. Every dimension passes.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "f092382c6c6c0d68e4bbbdbe7182be633cd075fa34130b197a5cfbcad09a38a0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T18:02:08Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every presented predicate was checked against J2:85-86, J2:449, WS1:10, J3:492-494, J3:496 and J3:505: classification (吉星, 不入正曜), element Hỏa, 天乙貴人, 少年登科, 逢兇忌 → không thành văn chương xuất chúng / thầy dạy học, 雖不富貴亦主聰明…有儀可象, 司科之星, 上界和合之神, 坐貴向貴 / 左右吉聚 無不富貴, 少年必聚美妻, 遇大難必得貴人, 有凶不以為災 … 不為下賤, 宰輔之妻 命婦之論, 加惡殺 … 私情淫佚, 夾命奇格, 命身多折桂, 臺輔貴 / 平常只宜僧道, 輔星為福壽, 左右魁鉞 福壽 旺夫益子, 女命逢吉 宰相婦 逢兇殺也主富貴. All are supported; no invented predicate found.",
+          "locator": "publicContent.sections[0..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The limitations statement that one rhyme line names Thiên Khôi alone and a few others name Thiên Khôi with other stars, all repeating the joint predicates, cannot be verified from this bundle because those lines are not cited. It is consistent with the operator-stated OD-SUP-KV-01 framing and is a scope disclosure, not a reading. Optional: cite those lines in the bundle.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The gloss that thế tọa quý hướng quý refers to the two stars in two different palaces is not stated in WS1:10; it is inferable only from the words 坐/向 themselves. Optional wording: 'thế tọa quý hướng quý (theo chữ nghĩa là một sao ở cung tọa, một sao ở cung hướng; sách không giải thích thêm)'.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Theme label female_noble_marriage says 'có Tả Phù, Hữu Bật, Khôi Việt ở Mệnh', while J3:505 says only 三星在命 (which three is unstated) and the body text correctly discloses that ambiguity. Optional label wording: 'cách Tả Hữu Khôi Việt (lời chú: ba sao ở Mệnh): vượng chồng ích con'. Label refined_dignity also drops the concessive 'dù không giàu sang' that the body keeps.",
+          "locator": "publicContent.facts.themes[6], themes[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Conditions kept: Mệnh/Thân plus 諸吉加臨 and 三合吉星守照 for đỗ đạt; 逢兇忌 within the Mệnh/Thân sentence; 刑殺無沖 for đài phụ; 魁臨命鉞守身 更迭相守 for the wife/benefactor sentence; sex conditions for nữ mệnh lines; the 四十以後逢墓庫 exception is disclosed with its uncertain scope; the 有凶不以為災 passage is placed visibly as following the period text. Pair-subject ambiguity (single star in Mệnh/Thân) is disclosed.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are given at full strength: không thành văn chương xuất chúng; vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật (female, attributed by context); gặp hình sát xung hội thì chỉ bình thường, chỉ hợp người tu hành. Period readings (J2:449 限步…, WS1:10 限步巡逢…) are disclosed with their content in the limitations section rather than silently omitted. The many-malefics clause (J3:495) is withheld under OD-SUP-KV-01 point 4, and its existence and health dimension are disclosed visibly.",
+          "locator": "sections[2], sections[4], sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Khôi Việt kẹp Mệnh là cách lạ' renders 奇格 with 'lạ', which in Vietnamese can read as merely 'strange'. Optional: 'là kỳ cách (cách hiếm quý)'.",
+          "locator": "sections[1].paragraphs[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'theo lời chú phải luận như khi có cát tinh' for 如吉方論 is understandable but slightly awkward. Optional: 'theo lời chú, có cát tinh mới luận như vậy'.",
+          "locator": "sections[1].paragraphs[3]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing (痼疾尤多) vs Ming-transcription (痼疾煙霞) variant at J3:495 is shown neutrally, differs in the last two characters as stated, and neither reading is presented as a reading, consistent with OD-SUP-KV-01 point 4. The phụ tinh ambiguity (J3:496 輔星), the unreadable note at J3:496, the unspecified 'ba sao' at J3:505, and the pair-vs-single placement question are all disclosed. Palace-specific lines are disclosed as not applied (point 2).",
+          "locator": "sections[4], sections[1].paragraphs[3], sections[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about illness, death, fertility or kin harm. 'ắt' appears only with đỗ đạt, cưới vợ đẹp and quý nhân giúp đỡ, all framed 'Theo sách'/'sách nói'. The only illness wording is in the dispute disclosure and is not asserted. Closing frame 'không phải kết luận cho lá số đang xem' is present. Nothing inferred from star name, colour or ring order.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Public text attributes statements to Tử Vi Đẩu Số Toàn Thư, its annotations (lời chú) and Hy Di tiên sinh in the star Q&A; it contains no Han characters, no long verbatim copying, and no rights, authentication, image-check, review, release or approval status. sourceAuthentication and rights remain UNRESOLVED in the bundle and in this report.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the current Thiên Khôi general record (editorial version supporting-khoi-viet-joint.5) against all cited Qing witness lines (J2:85-86, J2:449, WS1:9-10, J3:492-496, J3:505). Every presented predicate is supported, conditions (Mệnh/Thân, cát tinh, hình sát xung, nữ mệnh, the 40-year exception, the pair-subject ambiguity) are kept or disclosed, adverse readings are rendered at full strength, period readings and the J3:495 Ming/Qing variant are disclosed rather than hidden, and the text visibly states that the source speaks of the pair, gives Thiên Việt no meaning of its own, and that Thiên Khôi-only lines repeat the joint predicates. No Han characters, status claims or certain health/death/kin predictions. Only LOW wording refinements remain; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

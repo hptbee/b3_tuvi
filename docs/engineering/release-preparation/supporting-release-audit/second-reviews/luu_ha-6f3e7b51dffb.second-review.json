@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "luu_ha",
+  "reviewedDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:49:53Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Thủy (MEANING line 1), character/violence statements (line 2), Kiếp Sát same-palace (line 3) and the sex-differentiated Mệnh death reading (lines 4-5) all match the cited lines. The favourable Lưu-Phá case matches EXCEPTION lines 4-5 and is correctly attributed to the Phá Toái section.",
+          "locator": "sections[0..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The source writes the abbreviations 'Lưu' and 'Phá'; the copy expands them to Lưu Hà and Phá Toái. This reading is consistent with the 3.54/3.55 section context but is an editorial expansion, not literal text.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three source conditions are kept exactly: Kiếp Sát same palace (no palace restriction invented); Lưu Hà seated in Mệnh with male/female alternatives; Lưu Hà seated in Mệnh with Phá Toái in the same palace. The favourable case is explicitly not generalised to other palaces, and the adverse Mệnh reading is kept alongside it rather than overridden.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (thâm trầm, gian hiểm, độc ác, sát phạt, giết chóc, gây tai họa; 'tác họa một cách khủng khiếp') keep the source's strength. Both the men-only and the women-only death readings are rendered, not omitted or softened. The favourable reading is not amplified.",
+          "locator": "sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Meta-editorial phrasing aimed at editors rather than readers: 'Câu thuận này giữ đủ hai sao, đồng cung và cung Mệnh.' and 'Giữ riêng ba điều kiện ... Không chuyển trường hợp thuận ... hoặc loại bỏ các câu bất lợi.' Meaning is accurate, but reader-facing wording such as 'Lời đoán thuận này chỉ áp dụng khi Lưu Hà tọa Mệnh và đồng cung với Phá Toái.' and 'Ba trường hợp sau được nêu riêng, không gộp thành nghĩa chung ở mọi cung.' would read more naturally.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes in the bundle. Missing Han name and absence of an independent tradition for comparison are disclosed; the copy limits itself to one Tân Biên edition.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The death/childbirth reading carries a traditional frame ('quy thuộc trong sách Tử Vi truyền thống, không phải kết luận về cái chết hay sinh nở của một người'). No 'ắt/sẽ/chắc chắn' near death, illness, fertility or kin harm. No meaning inferred from the name, colour or placement table.",
+          "locator": "sections[2].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Không suy thêm diễn giải vận hạn hoặc cách chữa bệnh' mentions healing, which the source never raises; harmless as a limitation but slightly stray.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements are attributed to Tân Biên. Public text states no rights, authentication, review, release or approval status, and contains no Han characters. Source text is paraphrased, not reproduced at length. Authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Independent second review of supporting-stars-v1.luu_ha against cited lines LH1-T1-MEANING:1-5, LH1-T1-EXCEPTION:1-5 and LH1-T1-PLACEMENT:1-15. Every public statement is supported. The three source conditions (Kiếp Sát same palace; Mệnh with male/female death readings; Mệnh with Phá Toái same palace) are kept without generalisation. Adverse and sex-specific readings are rendered at full strength, and the death reading has a traditional, non-predictive frame. There are no Han characters, no status claims and no certain predictions. Only LOW/INFO findings remain: editorial expansion of the 'Lưu'/'Phá' abbreviations, editor-facing meta phrasing, and a stray mention of healing. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review (second reviewer), session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

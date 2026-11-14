@@ -38,7 +38,7 @@ test('real authenticated loopback evaluator: all requested Ref001 selections sur
         const absent=missingDto.units.find(u=>u.id==='CSI-v1-tu_vi-tai_bach-10');
         assert.equal(absent.status,'NOT_EVALUABLE');assert.ok(absent.reasons.includes('MISSING_ENCODING_OR_BATCH_MEMBER'));
         assert.ok(absent.relatedUnitIds.includes('CSI-v1-tu_vi-tai_bach-01'));
-        for(const change of [r=>{r.chartDigest='0'.repeat(64);},r=>{r.input.hour=13;},r=>{r.profile.schoolId='invented';},
+        for(const change of [r=>{r.chartDigest='0'.repeat(64);},r=>{r.input.hour=13;},r=>{r.profile.schoolId='invented';},r=>{r.profile.luuHaTable='t1-tan-bien-8-31';},r=>{r.profile.luuHaTable='b3-legacy-initial';},
             r=>{r.selection.palaceId='phu_the';},r=>{r.boxes={};},r=>{r.input.name='PRIVATE_NAME';}]){
             const bad=structuredClone(request);change(bad);assert.equal((await post(bad)).status,400);
         }

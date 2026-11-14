@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_viet",
+  "reviewedDigest": "420916f4bbafd1367cda691705dfd6fb775baef55084cb98cf703d14907e201c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T18:08:20Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations statement that the lines naming Thien Khoi alone, or Thien Khoi with other stars, repeat the joint predicates cannot be checked from this bundle: those lines are not cited. The wording matches what OD-SUP-KV-01 requires, so it is accepted as an OD-mandated disclosure, not as a verified source claim.",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked every favourable and unfavourable sentence against J2:85-86 and 449, WS1:10, and J3:492-494, 496 and 505. Classification (吉星, not 正曜), element (火), Thien At quy nhan, early success (必少年登科及第), refined dignity (秀麗清白/有威可畏/有儀可象), Hy Di's answer, the formation lines and notes, the women's lines and the adverse lines are all faithful to the source. The note readings of 如吉方論 are hedged with an alternative reading. The corrupt 二上 note is withheld and the withholding is disclosed.",
+          "locator": "sections[1]-sections[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The 若遇大難…亦不為凶 clause is joined to the 更遇紫微府… co-star condition in one sentence, and the noble_helper theme label makes that condition explicit. The source punctuation allows that link but does not force it. This is a defensible reading, but a reader may take the rescue reading as strictly conditional on those co-stars.",
+          "locator": "sections[1].paragraphs[1]; facts.themes[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: Menh/Than, extra auspicious stars, no 刑殺 for the Xuong Khuc Loc Ton formation, and the women-only lines labelled as such. The hedge 'theo mạch văn' for the 私情淫佚 sentence is supported by the source context and by J2:449. The 四十以后逢墓库 caveat and its unclear scope are disclosed. The lack of a stated sex condition for 聚美妻 is disclosed. Palace lines are not encoded, per OD-SUP-KV-01 point 2, and that is disclosed.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are given at full strength: 不為文章秀士, 私情淫佚 and 平常只宜僧道. The withheld 魁鉞重逢殺湊 clause is disclosed as containing a chronic-illness reading, so the adverse content is not silently dropped; withholding it is authorized by OD-SUP-KV-01 point 4. The period (限步) readings are listed with their content in the limitations section and are not softened.",
+          "locator": "sections[2]; sections[4]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Khôi Việt kẹp Mệnh' renders 夾命 correctly but colloquially. The usual Tu Vi term is 'giáp Mệnh'; consider 'Khôi Việt giáp Mệnh là kỳ cách'. This is optional.",
+          "locator": "sections[1].paragraphs[3]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Ming witness (SDZJ0170 卷五 重逢殺凑，痼疾烟霞) appears only in the dispute note and is not a cited line in the bundle. The public statement that the witnesses differ in the last two characters is consistent with that note (尤多 vs 烟霞) but cannot be checked against a cited Ming line.",
+          "locator": "disputes[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The variant is described neutrally, the sha list (Kinh Duong, Linh Tinh, Dia Khong, Dia Kiep) matches 羊鈴空劫, no reading is presented, and no image-check status is stated in the public text. This complies with OD-SUP-KV-01 point 4.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction about illness, death, fertility or kin harm. 'ắt' appears only with examination success, marriage and help in hardship, as the source's 必 does. The text says it records the book's traditional statements and is not a conclusion about the reader. The note that the two stars never share a palace in the app's placement is an implementation fact given to explain why the palace lines are not applied. No meaning is inferred from it.",
+          "locator": "sections[0]; sections[3]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Toan Thu and the Hy Di Q&A are attributed correctly. There are no Han characters in the public text. The text makes no rights, authentication, review or release claims. The text paraphrases and does not reproduce the source at length. Authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the current joint Khoi Viet text (supporting-khoi-viet-joint.6) for Thien Viet against all cited lines (J2:85-86 and 449; WS1:10; J3:492-496 and 505). It meets OD-SUP-KV-01. It says visibly that the source speaks of the pair, that no line gives Thien Viet its own meaning, and that lines naming Thien Khoi alone repeat the joint predicates. Palace lines are not encoded and that is disclosed. The Ming/Qing variant at J3:495 is withheld, with a neutral disclosure that names its illness content. Favourable and unfavourable readings are faithful and at full strength, including the women-only 私情淫佚 line. Conditions and their uncertain scope are kept, and there is no Han text or status text. Only LOW and INFO findings remain, so the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

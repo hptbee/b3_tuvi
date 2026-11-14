@@ -11,14 +11,16 @@ import {createP2Integration} from '../semantics/interpretationV3/p2Integration.j
 import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';
 import {DEFAULT_SCHOOL} from '../../engine/schoolProfile.js';
 import {hourBranchIndex} from '../../engine/hourBranch.js';
-import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
+import {calculationIdentityFromProducer} from '../../engine/calculationIdentity.js';
+import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
-import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
-import {loadP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS} from './v3Content.js';
+import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext} from '../semantics/interpretationV3/p2SupportingContext.js';
+import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
+import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS} from './v3Content.js';
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
-const prepareChart=chart=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour)});
+const prepareChart=(chart,calculationIdentity)=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour),...calculationIdentityFromProducer(calculationIdentity)});
 const closure=(seed,relations)=>{const ids=new Set(seed);let changed=true;while(changed){changed=false;for(const r of relations)if(ids.has(r.left)||ids.has(r.right)){for(const id of [r.left,r.right])if(!ids.has(id)){ids.add(id);changed=true;}}}return ids;};
 function ref001Handles(root){
  const {packet,...context}=loadP2EncodingInputs(root);
@@ -71,24 +73,24 @@ function waveRegistry(root){
  return {registries:families.map(f=>f.registry),cells};
 }
 /**
- * Tài Bạch (non-Menh) batch-1 family. The loader compiles and prepares every unit of the pinned packet and registers them beside the
- * complete Ref001/legacy corpus, evaluated through the same cross-wave evaluator as the wave path (no second evaluator). The cell of
+ * Tài Bạch (non-Menh) pinned families. The loader compiles and prepares all 24 managed Tài Bạch / Thiên Di / Nô Bộc units after verifying their complete reviewed peer
+ * closure, evaluated through the same cross-wave evaluator as the wave path (no second evaluator). The cell of
  * each unit is read from its own source unit. Built lazily once per executor so the Ref001 and Menh paths pay nothing.
  */
 function taiBachRegistry(root){
- const loaded=loadP2TaiBach(root),cells=new Map();
+ const loaded=loadPublishedP2TaiBach(root),cells=new Map();
  for(const id of TAI_BACH_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
   cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
  }
- return {registries:[loaded.registry],cells,corpus:loaded.corpus};
+ return {registries:[loaded.registry],cells};
 }
-/** P2 palace families (Phúc Đức, Điền Trạch, ...; wave 5): same shape as the Tài Bạch family, one registry beside the full corpus. */
+/** P2 palace families: same compiler and complete verified peer/dispute closure, without unrelated legacy preparation. */
 // Same-ID source successors (palace-successor-pins.v1.json) replace their frozen units in place, so the executed definition is the one
 // the release record carries (v3Inputs.js V3_PALACE_SOURCE_SUCCESSORS substitutes the same successor).
-function palaceRegistry(root,corpus){
- const loaded=loadP2Palaces(root,{corpus,unitSuccessors:true}),cells=new Map();
+function palaceRegistry(root){
+ const loaded=loadPublishedP2Palaces(root,{unitSuccessors:true}),cells=new Map();
  for(const id of PALACE_FAMILY_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
@@ -97,16 +99,14 @@ function palaceRegistry(root,corpus){
  return {registries:[loaded.registry],cells};
 }
 /**
- * Quan Lộc (non-Menh) batch-1 family. The loader compiles and prepares every unit of the pinned packet and registers them beside the
- * complete Ref001/legacy corpus, evaluated through the same cross-wave evaluator as the wave path (no second evaluator). Only the
- * non-blocked candidate units are executable; the four blocked units, and any unit whose required SHOWN_TOGETHER relation is absent,
- * are never executed. Built once with the executor, sharing the Tài Bạch execution corpus (a lazy build inside the first chart request
- * re-loaded the whole corpus and stalled that request for several seconds); a failed build only disables Quan Lộc units (fail closed).
+ * Quan Lộc uses the same cross-wave evaluator and complete verified peer/dispute closure.
+ * The fixed published closure is built once on first use; a failed build stays cached closed.
+ * Blocked units and units missing required SHOWN_TOGETHER relations remain non-executable.
  */
-function quanLocRegistry(root,corpus){
+function quanLocRegistry(root){
  // The r2 successor encodings (CO-1 supporting-star exclusion of P2:that_sat:quan_loc:2) replace their batch-1 units in place, so the
  // executed definition is the one the release record carries (deriveQuanLocBatch1Records substitutes the same successor).
- const loaded=loadP2QuanLoc(root,{relationSuccessors:true,unitSuccessors:true,corpus}),cells=new Map();
+ const loaded=loadPublishedP2QuanLoc(root),cells=new Map();
  for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
@@ -115,8 +115,18 @@ function quanLocRegistry(root,corpus){
  for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS)if(!hasShownTogether(loaded.relations.relations,a,b))throw Error('V3_QUAN_LOC_RELATION_MISSING');
  return {registries:[loaded.registry],cells};
 }
+// Same source-pinned /3 preparation and cross-wave guard as the existing families; never a second interpreter.
+function supportingContextRegistry(root,loader=loadPublishedP2SupportingContext,unitIds=SUPPORTING_CONTEXT_UNIT_IDS){
+ const loaded=loader(root),cells=new Map();
+ for(const id of unitIds){
+  const rows=loaded.inventory.filter(row=>row.unitId===id);
+  if(rows.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
+  cells.set(id,Object.freeze({palaceId:rows[0].palaceId,starId:rows[0].starId}));
+ }
+ return {registries:[loaded.registry],cells};
+}
 /**
- * executor(chart, unitId, calendarCertainty, {underDecision}) -> applicability row for one released unit, or null. The runtime
+ * executor(chart, unitId, calendarCertainty, {underDecision, calculationIdentity}) -> applicability row for one released unit, or null. The runtime
  * passes the certainty of its own calendar conversion; the wave path hands it to the cross-wave guard, which yields NOT_EVALUABLE
  * for anything but 'COMPUTED' (the runtime has already refused such charts before calling).
  * `underDecision` (wave and palace-family units only): evaluate under the owner domain-contract `capability` given at construction. Without that
@@ -124,12 +134,17 @@ function quanLocRegistry(root,corpus){
  */
 export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
- // Built with the executor (a lazy first build would stall the first Tài Bạch request); a failed build is null: fail closed.
- let taiBach;try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}
- let palaces;try{palaces=palaceRegistry(root,taiBach?.corpus);}catch{palaces=null;console.error('V3 palace-family registry unavailable');}
- let quanLoc;try{quanLoc=quanLocRegistry(root,taiBach?.corpus);}catch{quanLoc=null;console.error('V3 Quan Lộc registry unavailable');}
- return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false}={})=>{
-  const prepared=prepareChart(chart);if(!prepared.valid)return null;
+ // Each optional family is loaded only on its first selected unit. A failed build stays null: fail closed.
+ let supportingLuuPha; // actual table identity remains a required source dependency
+ let supportingTueTuong; // independent fixed-source successor; no approval implied
+ let supportingKhongDao; // fixed source successor, cached failure closed independently
+ let supportingContext; // undefined: not built; null: failed, never retried.
+ let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
+ let taiBach; // undefined: not built; null: failed, never retried.
+ // Fixed palace source is prepared once per executor, never per selected star.
+ let palaces;try{palaces=palaceRegistry(root);}catch{palaces=null;console.error('V3 palace-family registry unavailable');}
+ return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity}={})=>{
+  const prepared=prepareChart(chart,calculationIdentity);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
    return actual.results.find(r=>r.unitId===unitId)??null;
@@ -142,8 +157,37 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(TAI_BACH_UNIT_IDS.includes(unitId)){
+   if(taiBach===undefined){try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}}
    if(!taiBach)return null;
    const out=evaluateP2CrossWaveCells(taiBach.registries,prepared.handle,[taiBach.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_CONTEXT_UNIT_IDS.includes(unitId)){
+   if(supportingContext===undefined){try{supportingContext=supportingContextRegistry(root);}catch{supportingContext=null;}}
+   if(!supportingContext)return null;
+   const out=evaluateP2CrossWaveCells(supportingContext.registries,prepared.handle,[supportingContext.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_KHONG_DAO_UNIT_IDS.includes(unitId)){
+   if(supportingKhongDao===undefined){try{supportingKhongDao=supportingContextRegistry(root,loadPublishedP2SupportingThienKhongDaoContext,SUPPORTING_KHONG_DAO_UNIT_IDS);}catch{supportingKhongDao=null;}}
+   if(!supportingKhongDao)return null;
+   const out=evaluateP2CrossWaveCells(supportingKhongDao.registries,prepared.handle,[supportingKhongDao.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_TUE_CAI_TUONG_UNIT_IDS.includes(unitId)){
+   if(supportingTueTuong===undefined){try{supportingTueTuong=supportingContextRegistry(root,loadPublishedP2SupportingTueCaiTuongContext,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS);}catch{supportingTueTuong=null;}}
+   if(!supportingTueTuong)return null;
+   const out=evaluateP2CrossWaveCells(supportingTueTuong.registries,prepared.handle,[supportingTueTuong.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_LUU_PHA_UNIT_IDS.includes(unitId)){
+   if(supportingLuuPha===undefined){try{supportingLuuPha=supportingContextRegistry(root,loadPublishedP2SupportingLuuHaPhaToaiContext,SUPPORTING_LUU_PHA_UNIT_IDS);}catch{supportingLuuPha=null;}}
+   if(!supportingLuuPha)return null;
+   const out=evaluateP2CrossWaveCells(supportingLuuPha.registries,prepared.handle,[supportingLuuPha.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
@@ -154,6 +198,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(unitId)){
+   if(quanLoc===undefined){try{quanLoc=quanLocRegistry(root);}catch{quanLoc=null;console.error('V3 Quan Lộc registry unavailable');}}
    if(!quanLoc)return null;
    const out=evaluateP2CrossWaveCells(quanLoc.registries,prepared.handle,[quanLoc.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
