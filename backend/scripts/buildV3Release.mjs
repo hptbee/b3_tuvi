@@ -66,12 +66,18 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
   // may sit in a later file than lexical order puts first, e.g. REVISIONS-15 after REVISIONS-7).
   // Committed QA finding reports (post-release corrections) are read only at their listed paths.
   const qaReports=Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.reportPath,read(e.reportPath)]).filter(([,t])=>typeof t==='string'));
-  const applied=applyV3Revisions(packet,Object.keys(revisions).sort((a,b)=>revisionFileNumber(a)-revisionFileNumber(b)).map(k=>revisions[k]),{...reports,...qaReports},verify,verifyCorrection,
-   (digest,starId)=>!ledger.reason&&Boolean(ledger.value?.get(starId)?.aiVerification.some(d=>d?.reviewedDigest===digest)));packet=applied.packet;superseded=applied.superseded;supersededByRecord=applied.supersededByRecord;postReleaseBases=applied.postReleaseBases;
+  const applyAll=revs=>applyV3Revisions(derivation.packet,Object.keys(revs).sort((a,b)=>revisionFileNumber(a)-revisionFileNumber(b)).map(k=>revs[k]),{...reports,...qaReports},verify,verifyCorrection,
+   (digest,starId)=>!ledger.reason&&Boolean(ledger.value?.get(starId)?.aiVerification.some(d=>d?.reviewedDigest===digest)));
+  const applied=applyAll(revisions);packet=applied.packet;superseded=applied.superseded;supersededByRecord=applied.supersededByRecord;postReleaseBases=applied.postReleaseBases;
+  // BUILDER-ONLY (options.gateRevisions): a revision builder reads its pre-revision base from the files numbered below its own, but the ledger
+  // already holds decisions of the digests its own committed file produces. The gate is then evaluated against the chain of the full committed
+  // revision set (the chain this builder produces); the gate code is unchanged and the production path (no option) derives the chain from the
+  // applied revisions alone. The packet the builder reads is unaffected.
+  const chainSource=options.gateRevisions?applyAll(options.gateRevisions):applied;
   // Same-ID source successors (no source successor for a released or once-approved record): the record's ledger history must equal the
   // declared baseDecisions, hold no approval except of a successor digest, and bind every later decision to a successor digest (the
   // registered successor and its verified text-revision chain). A readable ledger is required.
-  const chain=new Map(registrations.map(pin=>{const t=tokenOf(pin.unitId);return [t,new Set([...(supersededByRecord.get(t)??[]),...packet.records.filter(r=>r.starId===t).map(r=>r.contentDigest)])];}));
+  const chain=new Map(registrations.map(pin=>{const t=tokenOf(pin.unitId);return [t,new Set([...(chainSource.supersededByRecord.get(t)??[]),...chainSource.packet.records.filter(r=>r.starId===t).map(r=>r.contentDigest)])];}));
   const sourceSuccessorProblem=palaceSourceSuccessorProblem(ledger,registrations,chain);if(sourceSuccessorProblem)throw Error(sourceSuccessorProblem);}catch(e){revisionProblem=e.message;packet=null;}
  return {packet:packet?JSON.stringify(packet):'{}',derivation,revisionProblem,superseded,supersededByRecord,postReleaseBases,revisions,reports,
   aiLedger:read(library.paths.aiLedger),aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers)};

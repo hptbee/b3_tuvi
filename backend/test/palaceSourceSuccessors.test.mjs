@@ -218,3 +218,23 @@ test('Quan Lộc: the r2 successor goes through the same core with its historica
  const inputs=readV3Inputs(V3_LIBRARY,root),q=JSON.parse(inputs.packet).records.find(x=>x.definition.unitId==='P2:that_sat:quan_loc:2');
  assert.equal(q.contentDigest,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest);
 });
+
+test('builder-only gateRevisions: a pre-revision read stays refused by the production path and every bypass case is still refused with the option',async()=>{
+ const {readRevisions}=await import('../scripts/buildStarRelease.mjs');
+ const {revisionFileNumber}=await import('../src/knowledge/stars/recordRevisions.js');
+ const all=readRevisions(V3_LIBRARY,root),pin=V3_PALACE_SOURCE_SUCCESSORS[0];
+ const earlier=Object.fromEntries(Object.entries(all).filter(([k])=>revisionFileNumber(k.split('/').pop())<20));
+ assert.ok(Object.keys(earlier).length<Object.keys(all).length,'the committed set holds revision files numbered 20 or above');
+ // The production reader (no option) derives the chain from the applied revisions only: the truncated read is refused by the strict gate.
+ const strict=readV3Inputs(V3_LIBRARY,root,{revisions:earlier});
+ assert.equal(strict.revisionProblem,'V3_SOURCE_SUCCESSOR_BASE_APPROVED');assert.equal(strict.packet,'{}');
+ // The builder option evaluates the unchanged gate against the chain of the full committed set and leaves the packet read untouched.
+ const built=readV3Inputs(V3_LIBRARY,root,{revisions:earlier,gateRevisions:all});
+ assert.equal(built.revisionProblem,null);assert.notEqual(built.packet,'{}');
+ // The option does not relax any other rule: a declaration that does not match the committed ledger is still refused with the option set.
+ const wrongHistory=readV3Inputs(V3_LIBRARY,root,{revisions:earlier,gateRevisions:all,sourceSuccessors:[{...pin,baseDecisions:[]}]});
+ assert.equal(wrongHistory.revisionProblem,'V3_SOURCE_SUCCESSOR_BASE_HISTORY');assert.equal(wrongHistory.packet,'{}');
+ // An approval of the base digest is refused whatever chain is supplied (the chain only ever adds successor digests).
+ const ledger={value:new Map([[TOKEN,{aiVerification:[{...pin.baseDecisions[0]},{decision:'approved',reviewedDigest:BASE_RECORD}]}]])};
+ assert.equal(palaceSourceSuccessorProblem(ledger,[pin],new Map([[TOKEN,new Set([NEXT_RECORD])]])),'V3_SOURCE_SUCCESSOR_BASE_APPROVED');
+});

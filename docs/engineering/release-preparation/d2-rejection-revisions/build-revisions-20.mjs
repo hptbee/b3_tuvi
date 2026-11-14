@@ -20,7 +20,8 @@ const N=20,NAME=`REVISIONS-${N}.json`;
 const OUT=ROOT+'docs/knowledge/releases/v3-interpretation-units/revisions/'+NAME;
 // Base = the effective packet under every revision file numbered below this one, so later files never move the base.
 const earlier=Object.fromEntries(Object.entries(readRevisions(V3_LIBRARY,ROOT)).filter(([k])=>revisionFileNumber(k.split('/').pop())<N));
-const inputs=readV3Inputs(V3_LIBRARY,ROOT,{revisions:earlier});
+// gateRevisions (builder-only): the ledger gate evaluates the chain of the full committed revision set, which already holds decisions of this file digests.
+const inputs=readV3Inputs(V3_LIBRARY,ROOT,{revisions:earlier,gateRevisions:readRevisions(V3_LIBRARY,ROOT)});
 if(inputs.revisionProblem)throw Error(inputs.revisionProblem);
 const base=JSON.parse(inputs.packet);
 const rec=id=>base.records.find(r=>r.starId===id);
