@@ -4,11 +4,11 @@
   "libraryId": "supporting-stars-v1",
   "contentVersion": "supporting-stars-v1",
   "derivedFrom": {
-    "packetSha256": "7835891d6b98e4b317eda7f5c6c5d3539623b6d388cfef942e08bc9dbe212ddd",
-    "aiLedgerSha256": "6bf33feabe55cfa4f740d3d80e50ef275eea9a16dd265ece9deab0dee54149ea",
+    "packetSha256": "f212b401d58709c780f5ff9cf70c8d244270ef64c881cf153695b712eec355b5",
+    "aiLedgerSha256": "3e9752cefb17b5ade166a627aaaaf226787c937d721ea33006f79b33b6762cf4",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "0bdfb0f19b0ee27961eae375c226952ca2a1f288530801c485fdb82c5c0c552f",
+    "reportsSha256": "51eb9a025b10a49ebfa429781d53c78fda6bf7e14a82cfa5b1b650a9a4084a53",
     "revisionsSha256": "155b78b3c9743bb7fe96b7d114fe7e802ed748d9d634659c2cc632a32d89f4af"
   },
   "stars": [
@@ -7404,6 +7404,94 @@
               "polarity": "favourable",
               "conditional": true,
               "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "starId": "quan_phu_1ee7",
+      "publication": "released",
+      "contentDigest": "033398efbfb30201738cff5de48e111725df93b364ef5fa468eb11e0a6277988",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Quan Phủ là sao cuối của vòng Bác Sĩ, vòng sao an theo Lộc Tồn. Danh sách ngũ hành các sao của Tử Vi Đẩu Số Toàn Thư ghi đúng tên Quan Phủ trong các sao của vòng này và nói sao chủ quan phù. Tân Biên của Thái Thứ Lang có mục 3.73 cho sao cuối vòng này, ghi thuộc Hỏa, nhưng in tên là “Quan Phù”; việc nhận mục ấy là của Quan Phủ dựa vào vị trí của sao trong vòng (xem phần Khác biệt nguồn). Đây là lời truyền thống của sách, không phải kết luận về người xem lá số."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Hai nguồn không nêu nghĩa cát nào cho sao này."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo Tân Biên, sao gây rắc rối, phiền nhiễu và ngăn trở mọi công việc. Theo Toàn Thư, sao chủ quan phù; sách chỉ ghi hai chữ ấy và không giải thích, nên ở đây không xếp câu này vào cát hay hung. Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Hai nguồn không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Tân Biên in sao cuối vòng Lộc Tồn là “Quan Phù”, trùng cách viết với sao Quan Phù của vòng Thái Tuế (mục 3.60), trong khi Toàn Thư ghi tên Quan Phủ. Việc nhận mục 3.73 của Tân Biên là của Quan Phủ dựa vào cách an sao của chính sách ấy, kể sao này là sao cuối của vòng, sau Phục Binh; đây là cách xếp của người biên soạn, không phải lời sách ghi rõ. Lời luận của Quan Phù vòng Thái Tuế được giữ riêng, không gộp vào đây. Hai chữ quan phù trong câu của Toàn Thư cũng trùng với tên sao Quan Phù vòng Thái Tuế; sách không nói câu ấy chỉ giấy tờ, việc của quan hay chỉ tính chất giống sao Quan Phù, nên ở đây không chọn cách hiểu nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nội dung tóm lược theo danh sách ngũ hành các sao trong Tử Vi Đẩu Số Toàn Thư và mục 3.73, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang).",
+              "Phần này là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "quan_phu_gloss",
+              "labelVi": "Theo Toàn Thư: chủ quan phù (sách không giải thích)",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": true
+            },
+            {
+              "key": "troubles_obstruction",
+              "labelVi": "Theo Tân Biên: gây rắc rối, phiền nhiễu; ngăn trở mọi công việc",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": true
             }
           ]
         }

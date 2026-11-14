@@ -10,7 +10,7 @@ import {composeSupportingPacket} from '../src/knowledge/stars/supportingAddition
 import {revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
 import {sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
-import {SUPPORTING_LUU_HA as d,SUPPORTING_TOAN_THU_TUONG_QUAN,SUPPORTING_KHOI_VIET_JOINT,SUPPORTING_TANBIEN_PAIRS_1} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_LUU_HA as d,SUPPORTING_TOAN_THU_TUONG_QUAN,SUPPORTING_KHOI_VIET_JOINT,SUPPORTING_TANBIEN_PAIRS_1,SUPPORTING_QUAN_PHU_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {buildSupportingPublicContent,supportingReleaseContentProblems} from '../src/knowledge/stars/supportingStarContent.js';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {createApp} from '../src/app.js';
@@ -22,9 +22,9 @@ const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu';
 const isPrimary=r=>r.recordId===`supporting-stars-v1.${r.starId}`;
 function assertOnlySecondaryLast(items){assert.deepEqual(items.filter(r=>!isPrimary(r)).map(r=>[r.recordId,r.starId]),[[SECONDARY_ID,'tuong_quan']]);assert.equal(items.at(-1).recordId,SECONDARY_ID);}
 // The packet as it was right after the Lưu Hà append: later additions (Thiên Khôi / Thiên Việt, OD-SUP-KV-01; the Tân Biên
-// pairs cohort, OD-SUP-PAIR-01) and the
+// pairs cohort, OD-SUP-PAIR-01; Quan Phủ, OD-SUP-QPHU-01) and the
 // Tướng Quân secondary record (OD-SUP-TQ-01) removed in memory, with their sources.
-const withoutSecondary=p=>{const x=structuredClone(p);x.records=x.records.filter(r=>isPrimary(r)&&!SUPPORTING_KHOI_VIET_JOINT.ids.includes(r.starId)&&!SUPPORTING_TANBIEN_PAIRS_1.ids.includes(r.starId));for(const id of [...Object.keys(SUPPORTING_TOAN_THU_TUONG_QUAN.sources),...Object.keys(SUPPORTING_KHOI_VIET_JOINT.sources),...Object.keys(SUPPORTING_TANBIEN_PAIRS_1.sources)])delete x.sourceFiles[id];return x;};
+const withoutSecondary=p=>{const x=structuredClone(p);x.records=x.records.filter(r=>isPrimary(r)&&!SUPPORTING_KHOI_VIET_JOINT.ids.includes(r.starId)&&!SUPPORTING_TANBIEN_PAIRS_1.ids.includes(r.starId)&&!SUPPORTING_QUAN_PHU_1.ids.includes(r.starId));for(const id of [...Object.keys(SUPPORTING_TOAN_THU_TUONG_QUAN.sources),...Object.keys(SUPPORTING_KHOI_VIET_JOINT.sources),...Object.keys(SUPPORTING_TANBIEN_PAIRS_1.sources),...Object.keys(SUPPORTING_QUAN_PHU_1.sources)])delete x.sourceFiles[id];return x;};
 const BASE='c52fb6cddd13001a6154a490a71c4c6a2421f6ce',historical=p=>JSON.parse(execFileSync('git',['show',`${BASE}:${p}`],{cwd:root,encoding:'utf8'}));
 // ---- lifecycle helpers (derived from committed files; no literal release counts or post-review digests)
 // Registration was pinned before any genuine review: it is checked against the historical base and a freshly synced,

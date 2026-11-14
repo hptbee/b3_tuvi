@@ -1,0 +1,278 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "quan_phu_1ee7"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "QP-QING": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 110,
+      "endLine": 110,
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "locator": "紫微斗數全書 卷二 in the iztro pinned transcription (derived-juan2.txt line 110), element list of the stars, 博士-ring entries; Qing family",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "499e9c1da550f1ff29405e3bbee9dc10ab9b49bc43a7d03b521596cb45683d40",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "QP-MING-1": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 159,
+      "endLine": 159,
+      "family": "MING_NAJ_AI_TRANSCRIPTION",
+      "witnessKind": "single_pass_ai_visual_transcription",
+      "editionId": "Ming-NAJ-子060-0001-冊1",
+      "locator": "retained first AI read, crop K line 159 (same element list as the Tướng Quân entry at line 156)",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "lfSha256": "adf836ea74590fb689ed97e82ede9550383f807cf97475747079b77999b67b4d",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "QP-TB-3-73": {
+      "path": "docs/engineering/release-preparation/supporting-quan-phu-1/evidence/t1-3-73.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "locator": "Tân Biên §3.73, whole section (heading and one line)",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 49,
+      "imageVerification": "NOT_PERFORMED",
+      "fileLfSha256": "ae36ee3aed455aa2f12f0f57257e47a95f65eb1b7618b0d909d40555e32750ce",
+      "lfSha256": "eb986f6271377e38192fe9a23c8bcb33c9c158b6384c64de2c1f8767dad787df",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "QP-PLACEMENT": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+      "startLine": 1,
+      "endLine": 12,
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "fileLfSha256": "cfaffa2a7dbd8244526f57af6460ae225d5429a56279922406fe25e8121206bf",
+      "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-quan-phu-1.quan_phu_1ee7",
+      "starId": "quan_phu_1ee7",
+      "nameVi": "Quan Phủ",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "OD-SUP-QPHU-01. The 全書 element list names 官府 among the 博士-ring stars; B3 places Quan Phủ as the last (ordinal 11) star of the Bác Sĩ / Lộc Tồn ring. Tân Biên prints that last ring member as \"Quan Phù\"; §3.73 is taken as this star by ring position only (placement rule lines 9-12). Not merged with quan_phu_f9.",
+        "evidence": [
+          {
+            "source": "QP-QING",
+            "startLine": 110,
+            "endLine": 110,
+            "lfSha256": "499e9c1da550f1ff29405e3bbee9dc10ab9b49bc43a7d03b521596cb45683d40"
+          },
+          {
+            "source": "QP-MING-1",
+            "startLine": 159,
+            "endLine": 159,
+            "lfSha256": "adf836ea74590fb689ed97e82ede9550383f807cf97475747079b77999b67b4d"
+          },
+          {
+            "source": "QP-PLACEMENT",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          },
+          {
+            "source": "QP-TB-3-73",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "23969380f18fe1b1c1a8efa93d9b30901cb38548dda4ab97b2f73cd216bbfe98"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "evidence": [
+          {
+            "source": "QP-TB-3-73",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "23969380f18fe1b1c1a8efa93d9b30901cb38548dda4ab97b2f73cd216bbfe98"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "QP-TB-3-73",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "23969380f18fe1b1c1a8efa93d9b30901cb38548dda4ab97b2f73cd216bbfe98"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "quan_phu_gloss",
+          "labelVi": "Theo Toàn Thư: chủ quan phù (sách không giải thích)",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "QP-QING",
+              "startLine": 110,
+              "endLine": 110,
+              "lfSha256": "499e9c1da550f1ff29405e3bbee9dc10ab9b49bc43a7d03b521596cb45683d40"
+            },
+            {
+              "source": "QP-MING-1",
+              "startLine": 159,
+              "endLine": 159,
+              "lfSha256": "adf836ea74590fb689ed97e82ede9550383f807cf97475747079b77999b67b4d"
+            }
+          ]
+        },
+        {
+          "key": "troubles_obstruction",
+          "labelVi": "Theo Tân Biên: gây rắc rối, phiền nhiễu; ngăn trở mọi công việc",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "QP-TB-3-73",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "11ce30a8e84bf8562e29ff35965b93c1edfdf483328573a084dbec25e2601f06"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "tan_bien_printed_name",
+          "affects": [
+            "theme:troubles_obstruction"
+          ],
+          "editorialKind": "source_identity_scope",
+          "note": "Tân Biên prints the last Bác Sĩ-ring member and §3.73 as \"Quan Phù\", the same spelling as the Thái Tuế-ring star of §3.60. §3.73 is attributed to Quan Phủ by ring position (OD-SUP-QPHU-01), disclosed as the compiler's arrangement.",
+          "evidence": [
+            {
+              "source": "QP-TB-3-73",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "23969380f18fe1b1c1a8efa93d9b30901cb38548dda4ab97b2f73cd216bbfe98"
+            },
+            {
+              "source": "QP-PLACEMENT",
+              "startLine": 1,
+              "endLine": 12,
+              "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+            }
+          ]
+        },
+        {
+          "key": "guan_fu_gloss_ambiguous",
+          "affects": [
+            "theme:quan_phu_gloss"
+          ],
+          "editorialKind": "source_reading_uncertainty",
+          "note": "主官符 may mean \"governs official writs\" or echo the Thái Tuế-ring star name 官符; the source does not say. No reading adopted.",
+          "evidence": [
+            {
+              "source": "QP-QING",
+              "startLine": 110,
+              "endLine": 110,
+              "lfSha256": "499e9c1da550f1ff29405e3bbee9dc10ab9b49bc43a7d03b521596cb45683d40"
+            },
+            {
+              "source": "QP-MING-1",
+              "startLine": 159,
+              "endLine": 159,
+              "lfSha256": "adf836ea74590fb689ed97e82ede9550383f807cf97475747079b77999b67b4d"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "QUAN_PHU_F9_READINGS_NOT_MERGED"
+        },
+        {
+          "kind": "TEMPORAL_AND_EXECUTABLE_INTERACTION_OUT_OF_SCOPE"
+        }
+      ],
+      "gaps": [
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "MING_READING_FROM_AI_IMAGE_READS_ONLY",
+        "TAN_BIEN_IDENTITY_BY_RING_POSITION",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "EXISTING_SOURCE_DERIVED_VERIFICATION_REUSED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "technicalVerification": "LOCAL_LINES_PINNED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "sourceEvidence": {
+        "kind": "PINNED_CLASSICAL_LINE_AND_BOUNDED_PDF_SECTION",
+        "ownerDecision": "docs/planning/adoption/OD-SUP-QPHU-01.decision.md",
+        "scope": "TWO_SOURCES_ONE_ENTRY_EACH",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "fullOriginalReviewRequired": false
+      },
+      "editorial": {
+        "overviewVi": "Quan Phủ là sao cuối của vòng Bác Sĩ, vòng sao an theo Lộc Tồn. Danh sách ngũ hành các sao của Tử Vi Đẩu Số Toàn Thư ghi đúng tên Quan Phủ trong các sao của vòng này và nói sao chủ quan phù. Tân Biên của Thái Thứ Lang có mục 3.73 cho sao cuối vòng này, ghi thuộc Hỏa, nhưng in tên là “Quan Phù”; việc nhận mục ấy là của Quan Phủ dựa vào vị trí của sao trong vòng (xem phần Khác biệt nguồn). Đây là lời truyền thống của sách, không phải kết luận về người xem lá số.",
+        "favourableVi": "Hai nguồn không nêu nghĩa cát nào cho sao này.",
+        "unfavourableVi": "Theo Tân Biên, sao gây rắc rối, phiền nhiễu và ngăn trở mọi công việc. Theo Toàn Thư, sao chủ quan phù; sách chỉ ghi hai chữ ấy và không giải thích, nên ở đây không xếp câu này vào cát hay hung. Đây là lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể.",
+        "conditionsVi": "Hai nguồn không nêu điều kiện nào về cung, giới tính, độ sáng hay sao đi cùng, và phần này không thêm điều kiện. Phần này không áp dụng quy tắc tương tác nào.",
+        "disputesVi": "Tân Biên in sao cuối vòng Lộc Tồn là “Quan Phù”, trùng cách viết với sao Quan Phù của vòng Thái Tuế (mục 3.60), trong khi Toàn Thư ghi tên Quan Phủ. Việc nhận mục 3.73 của Tân Biên là của Quan Phủ dựa vào cách an sao của chính sách ấy, kể sao này là sao cuối của vòng, sau Phục Binh; đây là cách xếp của người biên soạn, không phải lời sách ghi rõ. Lời luận của Quan Phù vòng Thái Tuế được giữ riêng, không gộp vào đây. Hai chữ quan phù trong câu của Toàn Thư cũng trùng với tên sao Quan Phù vòng Thái Tuế; sách không nói câu ấy chỉ giấy tờ, việc của quan hay chỉ tính chất giống sao Quan Phù, nên ở đây không chọn cách hiểu nào.",
+        "limitationsVi": [
+          "Nội dung tóm lược theo danh sách ngũ hành các sao trong Tử Vi Đẩu Số Toàn Thư và mục 3.73, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang).",
+          "Phần này là nghĩa chung của sao; chưa áp thành diễn giải theo cung chức năng, vận hạn hay tổng cát hung của lá số đang xem."
+        ],
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "claude-opus-5-5-supporting-campaign",
+        "version": "supporting-quan-phu-1.1"
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 11,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "QP-PLACEMENT",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      }
+    }
+  ]
+}

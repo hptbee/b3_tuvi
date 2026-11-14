@@ -190,6 +190,6 @@ test('actual canonical HTTP with query toggles serves exactly the release artifa
   assert.deepEqual(await assertServed(url,id,'?released=true&includeDraft=1',/thoái tổ|Trọng Ni|RETIRE|退祖/u),plain);
   assert.doesNotMatch(JSON.stringify(plain),/RETIRE/);
  }
- // The only canonical supporting star never registered stays absent from the public API.
- assert.equal((await fetch(url+'/api/supporting-stars/quan_phu_1ee7')).status,404);
+ // An identity outside every star catalog stays absent from the public API (every catalog supporting identity is now registered).
+ assert.equal((await fetch(url+'/api/supporting-stars/khong_co_sao')).status,404);
 });
