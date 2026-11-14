@@ -75,7 +75,12 @@ test('duplicate and cross-library identity substitutions are rejected', () => {
 
 test('stale content digests and false release claims cannot inflate the census', () => {
   assert.throws(() => buildSupportingCampaign(mutate(x => x.records[0].contentDigest = '0'.repeat(64))), /Current content digest mismatch/);
-  assert.throws(() => buildSupportingCampaign(mutate(x => x.artifact.stars.find(row => row.publication === 'withheld').publication = 'released')), /Release evaluation mismatch/);
+  // A release claim the evaluator does not support is refused: a withheld row promoted to released (when one exists), and a
+  // released row whose records the evaluator finds ineligible (always exercised, since every canonical row may be released).
+  const withheldRow = input.artifact.stars.find(row => row.publication === 'withheld');
+  if (withheldRow) assert.throws(() => buildSupportingCampaign(mutate(x => x.artifact.stars.find(row => row.starId === withheldRow.starId).publication = 'released')), /Release evaluation mismatch/);
+  const releasedRow = input.artifact.stars.find(row => row.publication === 'released');
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.evaluation.records.filter(result => result.starId === releasedRow.starId).forEach(result => { result.eligible = false; }))), /Release evaluation mismatch/);
   assert.throws(() => buildSupportingCampaign(mutate(x => x.artifact.stars.find(row => row.publication === 'released').contentDigest = '0'.repeat(64))), /Artifact digest mismatch/);
   assert.throws(() => buildSupportingCampaign(mutate(x => x.evaluation.fileReasons.push('BROKEN_SOURCE'))), /Invalid source\/review inputs/);
 });

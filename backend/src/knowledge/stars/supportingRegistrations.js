@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat', 'van_tinh', 'thien_tai', 'giai_than', 'thai_tue', 'quan_phu_f9', 'thieu_am', 'tuong_quan', 'dau_quan', 'pha_toai', 'thien_quan', 'phuong_cac', 'long_tri', 'thien_phuc', 'thien_khong', 'dao_hoa', 'luu_ha', 'thien_khoi', 'thien_viet']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat', 'van_tinh', 'thien_tai', 'giai_than', 'thai_tue', 'quan_phu_f9', 'thieu_am', 'tuong_quan', 'dau_quan', 'pha_toai', 'thien_quan', 'phuong_cac', 'long_tri', 'thien_phuc', 'thien_khong', 'dao_hoa', 'luu_ha', 'thien_khoi', 'thien_viet', 'tieu_hao', 'tang_mon', 'bach_ho', 'thien_khoc', 'thien_hu', 'tam_thai', 'bat_toa', 'an_quang', 'thien_quy', 'hong_loan', 'thai_phu', 'phong_cao', 'thien_giai', 'dia_giai', 'thien_duc', 'nguyet_duc', 'co_than', 'qua_tu', 'thien_la', 'dia_vong', 'tu_phu', 'truc_phu', 'long_duc', 'phuc_duc']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -306,6 +306,55 @@ export const SUPPORTING_KHOI_VIET_JOINT = Object.freeze({
   },
   "requiredMeaning": "BOUNDED_SOURCE_READY"
 });
+// OD-SUP-PAIR-01: stars that Tân Biên treats only as a pair or group carry that section's joint text (one evidence file
+// per complete bounded section, byte-identical extraction to the committed §3.54 evidence).
+export const SUPPORTING_TANBIEN_PAIRS_1 = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/registration.json",
+  "sha256": "dfff76aa780e34bf4e0091fdf294500f9f061303a39ca79c32cd51b70bf6ec36",
+  "ids": [
+    "tieu_hao",
+    "tang_mon",
+    "bach_ho",
+    "thien_khoc",
+    "thien_hu",
+    "tam_thai",
+    "bat_toa",
+    "an_quang",
+    "thien_quy",
+    "hong_loan",
+    "thai_phu",
+    "phong_cao",
+    "thien_giai",
+    "dia_giai",
+    "thien_duc",
+    "nguyet_duc",
+    "co_than",
+    "qua_tu",
+    "thien_la",
+    "dia_vong",
+    "tu_phu",
+    "truc_phu",
+    "long_duc",
+    "phuc_duc"
+  ],
+  "recordPrefix": "proposal.supporting-tanbien-pairs-1.",
+  "sources": {
+    "TB-3-27": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-27.txt",
+    "TB-3-28": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-28.txt",
+    "TB-3-29": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-29.txt",
+    "TB-3-34": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-34.txt",
+    "TB-3-35": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-35.txt",
+    "TB-3-63": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-63.txt",
+    "TB-3-36": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "TB-3-38": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-38.txt",
+    "TB-3-47": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-47.txt",
+    "TB-3-48": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-48.txt",
+    "TB-3-50": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-50.txt",
+    "TB-3-57": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-57.txt",
+    "TB-3-61": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-61.txt"
+  },
+  "requiredMeaning": "BOUNDED_SOURCE_READY"
+});
 // OD-SUP-TQ-01: a separate general record of Tướng Quân bound solely to the 全書 element-list entry. It is the star's
 // secondary record `supporting-stars-v1.tuong_quan.toan_thu`; the Tân Biên §3.67 primary record is not revised.
 export const SUPPORTING_TOAN_THU_TUONG_QUAN = Object.freeze({
@@ -324,4 +373,4 @@ export const SUPPORTING_TOAN_THU_TUONG_QUAN = Object.freeze({
   },
   "requiredMeaning": "BOUNDED_SOURCE_READY"
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources),SUPPORTING_VAN_TINH.path,...Object.values(SUPPORTING_VAN_TINH.sources),SUPPORTING_COHORT_A_PATH,...Object.values(SUPPORTING_COHORT_A_SOURCES),SUPPORTING_D_COMPLETION.path,...Object.values(SUPPORTING_D_COMPLETION.sources),SUPPORTING_INDIVIDUAL_SUCCESSORS.path,...Object.values(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),SUPPORTING_SOURCE_CLOSURE_1.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_1.sources),SUPPORTING_SOURCE_CLOSURE_2.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_2.sources),SUPPORTING_LUU_HA.path,...Object.values(SUPPORTING_LUU_HA.sources),SUPPORTING_KHOI_VIET_JOINT.path,...Object.values(SUPPORTING_KHOI_VIET_JOINT.sources),SUPPORTING_TOAN_THU_TUONG_QUAN.path,...Object.values(SUPPORTING_TOAN_THU_TUONG_QUAN.sources)])]);
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources),SUPPORTING_VAN_TINH.path,...Object.values(SUPPORTING_VAN_TINH.sources),SUPPORTING_COHORT_A_PATH,...Object.values(SUPPORTING_COHORT_A_SOURCES),SUPPORTING_D_COMPLETION.path,...Object.values(SUPPORTING_D_COMPLETION.sources),SUPPORTING_INDIVIDUAL_SUCCESSORS.path,...Object.values(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),SUPPORTING_SOURCE_CLOSURE_1.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_1.sources),SUPPORTING_SOURCE_CLOSURE_2.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_2.sources),SUPPORTING_LUU_HA.path,...Object.values(SUPPORTING_LUU_HA.sources),SUPPORTING_KHOI_VIET_JOINT.path,...Object.values(SUPPORTING_KHOI_VIET_JOINT.sources),SUPPORTING_TANBIEN_PAIRS_1.path,...Object.values(SUPPORTING_TANBIEN_PAIRS_1.sources),SUPPORTING_TOAN_THU_TUONG_QUAN.path,...Object.values(SUPPORTING_TOAN_THU_TUONG_QUAN.sources)])]);

@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "bach_ho",
+  "reviewedDigest": "dd4d6b444944d254ee8b961cac050cb67babd8cea9361a84d9c42ad9d11314f0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:28:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The text expands the source abbreviations 'Tấu' and 'Phi' (TB-3-28 lines 5 and 7) to 'Tấu Thư' and 'Phi Liêm' after 'Theo sách,'. This is the conventional reading, and sections[3] says the book writes only 'Tấu' and 'Phi', so it is disclosed. The expansion is still an editorial identification, not the book's words.",
+          "locator": "sections[1].paragraphs[0]; TB-3-28:5-9"
+        },
+        {
+          "severity": "INFO",
+          "text": "Every statement in the favourable, unfavourable and conditions sections matches TB-3-28 lines 2-10: the đắc địa branches (Dần, Thân, Mão, Dậu), 'dũng mãnh, bạo tợn, bi thảm', 'gây tang thương, bệnh tật, tai họa', 'làm hao hụt tài lộc', 'nếu hãm địa: lại phương hại đến công danh', both the Tấu and Phi đồng cung sentences, and both 'chủ chức vị, quyền thế' occurrences (line 6, inside the Tấu sentence, and line 10, standalone). The element Kim matches line 1. No stray claims were found. The 10-line section is rendered closely but briefly, framed and attributed."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The facts theme rank_power_line is conditional:false and disputed:false, while sections[3] says it is unclear whether the line is a general statement or continues the Phi sentence. The source sets it as its own dash item (line 10), so treating it as standalone is a defensible literal reading. The prose ambiguity note is the only signal of the doubt.",
+          "locator": "facts.themes[6]; sections[3].paragraphs[0]; TB-3-28:10"
+        },
+        {
+          "severity": "INFO",
+          "text": "The đồng cung conditions for Tấu and Phi are kept. Brightness is stated as prose, with a correct note that the app does not use it. No hãm địa branches are invented. 'Lại' is kept, so the adverse readings stay general and hãm địa adds career harm. Although 'Hổ đội hòm sắt' and 'Hổ mọc cánh' could tempt an editor to assign them to Bạch Hổ from the star's name, the record does not do this and states that the source leaves the attribution open."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Dũng mãnh' (valiant) is grouped under 'Ý nghĩa hung' with 'bạo tợn, bi thảm' as the unfavourable theme fierce_tragic. The source gives these words as one undivided list with no polarity label, so this grouping is an editorial classification.",
+          "locator": "sections[2].paragraphs[0]; facts.themes[0]; TB-3-28:3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The adverse readings (tang thương, bệnh tật, tai họa, hao hụt tài lộc, phương hại công danh) are given at full strength and not softened. The limitations disclaimer frames them as traditional readings and does not weaken them. The source has no women-only, men-only, period, palace or kin-specific lines, so nothing is omitted."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview says twice that the book treats the two stars together in one section ('luận chung Tang Môn và Bạch Hổ trong một mục' and 'Sách luận chung hai sao trong một mục'). It also uses 'mục' both for the book section and for the app records ('ở mục Tang Môn và mục Bạch Hổ'). Optional fix: drop the repeated clause, so the sentence reads 'Sách không cho sao nào trong hai sao một nghĩa riêng.' Also consider 'ở trang Tang Môn và trang Bạch Hổ' for the app records.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The record states that the treatment is joint and that neither star is given a meaning of its own. It discloses the abbreviations, which star the tiger sentences apply to, and the status of the standalone line. The source has no witness variants or school disputes, and disputes[] is empty, which is consistent with that."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Illness, mourning and calamity are attributed with 'Theo sách' and explicitly disclaimed as not a prediction about a specific person. No 'ắt/sẽ/chắc chắn' appears, and nothing is presented as scientific or medical fact. There is no inference from the star's name, colour or ring order."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Thái Thứ Lang's Tân Biên. There are no Han characters, and no rights, authentication, image-check, review, release or approval status appears in the public text. sourceAuthentication and rights remain UNRESOLVED. The bundle documents no no-reproduction constraint."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and fact of the Bạch Hổ record against all ten cited lines of Tân Biên section 3.28 (the whole section). The joint-text disclosure required by OD-SUP-PAIR-01 is present and visible. The element (Kim) is correct, and the record differs from its partner only in element. Both đồng cung conditions and the brightness prose are kept without invention. The tiger imagery is not used to assign the sentences to Bạch Hổ. Adverse readings are kept at full strength under a traditional frame, with no certain prediction, no Han characters and no status text. Only LOW/INFO findings remain: the Tấu/Phi expansion (disclosed), the conditional:false flag on the standalone line, putting 'dũng mãnh' under hung, and redundant wording in the overview. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

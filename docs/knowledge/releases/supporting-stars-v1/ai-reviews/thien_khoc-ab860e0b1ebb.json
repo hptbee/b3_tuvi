@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoc",
+  "reviewedDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:28:17Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement maps to TB-3-29 lines 1-5: Bai tinh and Thuy for both stars (L1), dac dia branches Ty, Ngo, Mao, Dau, Suu, Mui (L2), the melancholy, illness, mourning and obstruction list with 'tien tro, hau thanh' (L3-4), and sharp speech when dac dia (L5). No content was invented or dropped; 'hay suy nghi xa xoi' is kept in the unfavourable paragraph.",
+          "locator": "TB-3-29:1-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "The unfavourable paragraph reproduces L3-4 almost word for word. The section is a short list of terms, there is no documented no-reproduction constraint, and the text is attributed, so this is acceptable. It is noted only because rights are unresolved.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Only L5 is conditioned on dac dia, and the record restricts only the sharp-speech reading to dac dia (theme conditional:true). The L3-4 readings are unconditional in the source and stay unconditional. The dac dia list matches L2 exactly. The text says brightness is not used to select readings and that no interaction rules are applied, which matches the app facts.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'điều kiện đắc địa hay hãm địa chỉ được nêu ở đây' mentions hãm địa, but the section lists no hãm địa positions or readings. Suggested wording: 'nên điều kiện đắc địa chỉ được nêu ở đây, không dùng để lọc'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Illness and mourning ('benh tat, tang thuong') and obstruction of all affairs at the start ('ngan tro moi cong viec') are kept at full strength in the hung section, attributed with 'Theo sach' and not softened. Moving 'tien tro, hau thanh' into the cat section as well is a fair reading of the source's parenthetical, because the hung section keeps the full obstruction. The source has no sex-specific, period or ham-dia readings, so nothing is omitted.",
+          "locator": "sections[1]-sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview repeats itself: 'luận chung Thiên Khốc và Thiên Hư trong một mục' is followed by 'Sách luận chung hai sao trong một mục'. Suggested wording for the second sentence: 'Sách không cho sao nào trong hai sao một nghĩa riêng.'",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The theme label 'Da sau, da cam, buon rau, hoang hot' leaves out 'hay suy nghi xa xoi'. The paragraph includes it, so this is a label abbreviation, not an omission.",
+          "locator": "facts.themes[0].labelVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text states visibly, in both the overview and the limitations, that the source treats the pair jointly and gives neither star a meaning of its own, as OD-SUP-PAIR-01 requires. No witness variants or school disagreements arise within this section, and there are no disputes.",
+          "locator": "sections[0], sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Illness and mourning are presented as the book's traditional reading ('Theo sach'), and a disclaimer says they are not a prediction about a specific person. There is no 'at/se/chac chan', no diagnosis and no meaning inferred from the star names.",
+          "locator": "sections[2], sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to the Tan Bien of Thai Thu Lang. It contains no Han characters and does not state rights, authentication, image-check, review, release or approval status. Authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and fact of the Thien Khoc general record against the whole of Tan Bien section 3.29 (lines 1-5, footers excluded). Classification, element, the dac dia branches, the unconditional hung list (melancholy, illness, mourning, early obstruction with 'tien tro, hau thanh') and the dac-dia-only sharp-speech reading are all faithful. Their conditions and full adverse strength are preserved, the joint pair treatment is disclosed, and there are no certain predictions, no Han characters and no status text. The only findings are LOW: a stray 'hay ham dia' mention, a repeated sentence in the overview and an abbreviated theme label. All seven dimensions PASS, so the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

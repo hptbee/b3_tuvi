@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease,servedResultOf} from '../scripts/buildStarRelease.mjs';
-import {SUPPORTING_FIVE_CORE} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_FIVE_CORE,SUPPORTING_TANBIEN_PAIRS_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
@@ -56,7 +56,8 @@ test('three bounded original cores preserve all23 preceding records byte-equival
  for(const r of base.records)assertOnlyCommittedRevisions(r.starId,r);
  assert.deepEqual(packet.records.map(r=>r.recordId),base.records.map(r=>r.recordId));
  assert.deepEqual(proposal.records.map(r=>r.starId),ids);
- for(const id of ['hong_loan'])assert.ok(!packet.records.some(r=>r.starId===id));
+ // The limited Hồng Loan reading stays outside this cohort; Hồng Loan is registered only later, by the Tân Biên pairs cohort.
+ for(const id of ['hong_loan']){assert.ok(!base.records.slice(0,26).some(r=>r.starId===id));assert.ok(SUPPORTING_TANBIEN_PAIRS_1.ids.includes(id));}
  const originals=prepareSupportingFive().prepared;
  for(const id of ids){const r=base.records.find(r=>r.starId===id),p=originals.find(p=>p.record.starId===id).record;
   for(const key of ['identity','nameHan','aliases','attributes','themes','conditions','disputedReadings','excludedScopes','meaningEvidence'])assert.deepEqual(r[key],p[key],id+':'+key);

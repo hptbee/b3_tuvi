@@ -1,0 +1,92 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thai_tue",
+  "reviewedDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:38:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'ngăn trở' drops the source's scope 'mọi công việc' (line 1438). Suggested: 'sách luận ngăn trở mọi công việc, gây rắc rối, ...'.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'ít giao thiệp' shifts source 'không thích giao thiệp' (line 1432) from disposition to frequency. Suggested: 'không thích giao thiệp, ít cảm tình'.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions Đà/Kỵ, Sát tinh, Xương/Khúc/Khôi/Việt, 'nhiều sao sáng sủa tốt đẹp' and the Mệnh Tuế–Cái same-palace clause are kept as source prose and not generalised.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All adverse readings of section 3.58 (character, giam cầm, tù tội, bệnh tật, tai nạn, tang thương, chiết giảm phúc thọ, ăn nói kiêu kỳ) are present at full strength with traditional framing; the section has no sex- or period-specific sentence.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Reader-facing copy contains internal engineering/workflow language and English terms ('AND/OR', 'InterpretationUnit', 'hash', 'Người review phải đọc đầy đủ mục gốc'). Rewrite in plain Vietnamese for readers or delete; e.g. remove the anchor/hash/reviewer sentence and any 'InterpretationUnit', 'Boolean', 'AND/OR', 'school binding', 'catalog identity', 'alias', 'P2/P3' wording.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'khả năng xét đoán, lý luận' is placed under 'Ý nghĩa cát' while the claim theme reasoning_description is neutral; harmless but inconsistent.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states source-authentication, rights, image-check and/or editorial-review status, which the platform discloses canonically and public copy must not state. Delete the sentence(s) entirely: 'Đã lưu các đoạn neo tối thiểu ... không phải một InterpretationUnit được thực thi.'",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "HIGH",
+          "text": "Public text states source-authentication, rights, image-check and/or editorial-review status, which the platform discloses canonically and public copy must not state. Delete the sentence(s) entirely: 'Xác thực lịch sử, ảnh nguồn, quyền và editorial review chưa được hoàn tất.'",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Thái Tuế record against the whole Tân Biên section 3.58 (parser lines 1431-1443). Content is faithful: every clause is represented with conditions kept and adverse readings (giam cầm, tù tội, bệnh tật, tang thương, chiết giảm phúc thọ) at full strength under a traditional frame; only minor LOW wording drift. Rejected because the Giới hạn section states authentication, image-check, rights and editorial-review status (HIGH) and public copy contains internal English/engineering jargon (MEDIUM).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

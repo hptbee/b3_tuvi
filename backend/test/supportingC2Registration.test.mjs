@@ -177,5 +177,6 @@ test('real HTTP serves exactly the release artifact, never draft meaning, source
   // Query toggles cannot release, unhide or change anything.
   assert.deepEqual(await assertServed(url,id,'?approved=true&includeDraft=1',/虛耗|傳使|Trọng Ni|Đặng Thông/),plain);
  }
- for(const id of ['co_than','qua_tu','thien_khoc','thien_hu'])assert.equal((await fetch(url+'/api/supporting-stars/'+id)).status,404);
+ // The only canonical supporting star never registered stays absent from the public API.
+ for(const id of ['quan_phu_1ee7'])assert.equal((await fetch(url+'/api/supporting-stars/'+id)).status,404);
 });

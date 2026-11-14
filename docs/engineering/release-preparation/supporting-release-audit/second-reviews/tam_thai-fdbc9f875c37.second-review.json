@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tam_thai",
+  "reviewedDigest": "fdbc9f875c37d76f0ff45c2d388021735044786594f1913b3d9524fbd7d0b8a8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:18:54Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement traces to TB-3-34 lines 1-3: heading (Tam Thai Thủy, Bát Tọa Mộc), line 2 (khôn ngoan, bệ vệ, phúc hậu, thích an nhàn), line 3 (làm cho nhà đất thêm cao đẹp). Element Thủy matches line 1. Nothing invented; no long copying (the source is three short lines).",
+          "locator": "TB-3-34:1-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The bundle cites only lines 1-3; line 3 carries no trailing space, consistent with it being the last line of the stripped section file, so the statements that the section gives no unfavourable reading and no palace/sex/brightness/co-star condition are consistent with the cited evidence. The excludedScope FUNCTION_PALACE_LINES_NOT_ENCODED_OD_SUP_PAIR_01 appears to be a generic scope marker; no palace line is visible in the cited text.",
+          "locator": "sections[2].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source states no condition; all themes are encoded conditional:false and the text says it adds none and applies no interaction rule (an allowed app fact).",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'thích an nhàn' is listed under the heading 'Ý nghĩa cát' while facts.themes marks likes_leisure as polarity neutral. The source lists it in the same sentence as the favourable traits, so this is not a material amplification, but prose and facts are slightly inconsistent. Optional: keep it in the same sentence but write 'Theo sách, hai sao chủ sự khôn ngoan, bệ vệ, phúc hậu, và làm cho nhà đất thêm cao đẹp; sách cũng ghi tính thích an nhàn.'",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No adverse, women-only, men-only or period reading exists in the cited section; the 'Ý nghĩa hung' section correctly says none is given and warns against inferring the stars are always good.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview states twice that the book treats the two stars in one section ('luận chung Tam Thai và Bát Tọa trong một mục' and 'Sách luận chung hai sao trong một mục và không tách nghĩa riêng cho từng sao'), and limitations repeats it a third time. Optional tightening: 'Tân Biên của Thái Thứ Lang luận chung Tam Thai và Bát Tọa trong một mục, không tách nghĩa riêng cho từng sao; sách ghi Tam Thai thuộc Thủy, Bát Tọa thuộc Mộc.'",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Đây là nghĩa chung của sao' (singular) in limitations sits beside text that is joint for two stars; 'Đây là nghĩa chung của hai sao' would be more exact.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The truncated fragment 'Đem lại sự.' (line 2) is disclosed and not presented as a reading; the joint, non-separated treatment is stated visibly as OD-SUP-PAIR-01 requires. No school dispute is recorded and none appears in the cited lines.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No medical, mortality, fertility or kin prediction; readings are framed as 'Theo sách' and the overview states they are traditional text, not a conclusion about the chart holder. No inference from name, colour or ring order.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Thái Thứ Lang, Tân Biên is correct. No Han characters. Public text states no rights, authentication, image-check, review, release or approval status. Authentication and rights remain UNRESOLVED in the bundle and in this report.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and fact of the tam_thai record against TB-3-34 lines 1-3 (Tân Biên §3.34, joint Tam Thai - Bát Tọa section). The traits khôn ngoan, bệ vệ, phúc hậu, thích an nhàn and the line on nhà đất cao đẹp are rendered faithfully, the element Thủy matches the heading, the joint treatment and the truncated 'Đem lại sự' fragment are disclosed, no condition or polarity is invented, and no forbidden status text or Han appears. Only LOW wording/consistency notes remain (thích an nhàn under the cát heading versus neutral fact polarity; repetition in the overview). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

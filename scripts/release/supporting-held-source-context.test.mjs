@@ -68,9 +68,16 @@ test('deduplicated section hashes still reject contradictory URL, source, editio
 test('actual public HTTP cannot reveal completed Tai/Giai inputs or honor source-completion query flags',async t=>{
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));
  const base=`http://127.0.0.1:${server.address().port}`;
+ const served=JSON.parse(fs.readFileSync(new URL('../../backend/src/knowledge/stars/supporting-star-release.v1.json',import.meta.url),'utf8'));
  for(const id of ['thien_tai','giai_than']){
   const response=await fetch(`${base}/api/supporting-stars/${id}?completeSourceContext=1&includeDraft=1`),body=await response.json();
-  assert.equal(response.status,200);assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
+  const plain=await (await fetch(`${base}/api/supporting-stars/${id}`)).json();
+  // Source-completion flags change nothing: the body is exactly the committed artifact item's public view.
+  const item=served.stars.find(s=>s.starId===id);
+  assert.equal(response.status,200);assert.deepEqual(body,plain);assert.equal(body.publication.state,item.publication);
+  if(item.publication==='released'){assert.deepEqual(Object.keys(body).sort(),['content','contentVersion','displayName','provenance','publication','schema','scope','starId']);assert.deepEqual(body.content,{sections:item.publicContent.sections,facts:item.publicContent.facts});}
+  else assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
+  assert.doesNotMatch(JSON.stringify(body),/sourceContext|sectionLines|COMPLETE_PARSED_SOURCE_CONTEXT|BLOCKED_FULL_ORIGINAL_CONTEXT|originalContext|pdfSha256|sectionLfSha256|contentDigest|reportPath|\.b3\//);
  }
  for(const suffix of ['supporting/thien_tai.json','supporting/giai_than.json','source-context/'+ '0'.repeat(64)+'.txt'])assert.equal((await fetch(base+'/.b3/ai-review/'+suffix)).status,404);
 });

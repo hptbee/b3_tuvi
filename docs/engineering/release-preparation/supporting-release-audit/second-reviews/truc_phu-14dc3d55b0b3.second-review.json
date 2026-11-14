@@ -1,0 +1,63 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "truc_phu",
+  "reviewedDigest": "14dc3d55b0b33b12088407f32d2beb18c28f84e51ec498dbe49b2fe4cec31a96",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:39:53Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Heading line 1 ('Tử Phù (Hỏa) - Trực Phù (Hỏa)') supports the joint treatment and the Hỏa element for both stars; line 2 ('Buồn thảm. Chủ tang thương. Gây rắc rối, ngăn trở mọi việc.') supports every unfavourable statement and both themes. No invented meaning; no lengthy copying.", "locator": "TB-3-61:1-2"},
+        {"severity": "LOW", "text": "'chủ sự buồn thảm' adds the verb 'chủ' before 'buồn thảm', which the source states bare; acceptable paraphrase, meaning unchanged.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The section states no palace, sex, brightness or co-star condition; the record states that and adds none. Interaction-rule disclaimer matches the permitted app fact.", "locator": "sections[3].paragraphs[0]"}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "All three adverse readings (buồn thảm, chủ tang thương, gây rắc rối/ngăn trở mọi việc) are kept at full strength, including 'mọi việc'. The favourable section correctly states no good meaning is given; nothing omitted or softened.", "locator": "sections[1..2]"}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "Overview repeats the same idea in two consecutive sentences ('luận chung Tử Phù và Trực Phù trong một mục' then 'Sách luận chung hai sao trong một mục'); stylistic redundancy only.", "locator": "sections[0].paragraphs[0]"},
+        {"severity": "LOW", "text": "'Đây là lời luận cổ' calls the Tân Biên (a 20th-century compilation) 'cổ'; 'lời luận truyền thống' would be more precise. Not misleading about meaning.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "No disputes exist (single source, both witnesses not at issue). The record visibly discloses that the source treats the two stars together and gives neither an individual meaning, as OD-SUP-PAIR-01 requires.", "locator": "sections[0], sections[4].paragraphs[0]"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "'chủ tang thương' (mourning) is framed 'Theo sách' and followed by a disclaimer that it is not a prediction of a specific event; no ắt/sẽ/chắc chắn. No inference from star name, colour or ring order.", "locator": "sections[2].paragraphs[0]"}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Thái Thứ Lang, Tân Biên is correct. Public text contains no Han characters and no rights, authentication, image-check, review, release or approval status statement. Rights and authentication remain UNRESOLVED.", "locator": "publicContent"}
+      ]
+    }
+  },
+  "summary": "Reviewed the truc_phu general record against TB-3-61 lines 1-2 (the complete §3.61 section, heading plus one content line). The joint Tử Phù – Trực Phù treatment is disclosed visibly, the Hỏa element and all three adverse readings are faithful and unsoftened, no conditions are invented, the mourning reading is framed traditionally without a certain prediction, and public text has no Han or status statements. Only LOW stylistic findings (redundant overview sentence, 'lời luận cổ' wording). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

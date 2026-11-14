@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dau_quan",
+  "reviewedDigest": "416acc04146428cfe35f95dd783435e8f4a074b09ca2176030643176666e903e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:59:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All clauses of 3.51 (lines 1392-1398) are represented: element Hỏa, nghiêm nghị, khắc nghiệt, giữ gìn của cải bền vững, không lợi ích cho sự sinh nở, the many-Sát-tinh clause and the Quan Lộc clause. 'qủy'/'qúy' typos correctly normalised.",
+          "locator": "3.51:1392-1398"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The favourable section discloses that the source writes only 'Đẩu' ('trong mục này thường hiểu là Đẩu Quân'), but the conditions section then states 'khi Đẩu Quân tọa thủ cung Quan Lộc' without the caveat. Reading 'Đẩu' as Đẩu Quân within its own section is well grounded, so this is minor.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'không nói rõ có bắt buộc phải gặp Tử, Phủ hay không' is over-hedged: 'nhất là' in the source means 'especially', which already signals Tử, Phủ are preferred rather than required. Not misleading.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The fertility reading 'không lợi ích cho sự sinh nở', 'khắc nghiệt' and 'gian giả, quỷ quyệt' are kept at full strength; the disclaimer adds no softening of the reading itself.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Abbreviation 'Đẩu' and unnamed star sets are acknowledged. No school dispute in the bundle.",
+          "locator": "sections[1], sections[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Fertility reading is framed 'Theo sách' with 'không phải kết luận vô sinh, chẩn đoán hay lời đoán cho một người cụ thể'; no certain fertility prediction.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to 3.51 Tân Biên (Thái Thứ Lang) correct; no Han; no status claims.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked dau_quan against the complete parsed section 3.51 (lines 1392-1398). Every clause is represented faithfully, the fertility and character readings keep full strength with a non-diagnostic traditional frame, conditions are bound to their source groups, and attribution is correct with no Han and no status claims. Only LOW findings (caveat on 'Đẩu' not repeated in conditions; over-hedged 'nhất là'). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

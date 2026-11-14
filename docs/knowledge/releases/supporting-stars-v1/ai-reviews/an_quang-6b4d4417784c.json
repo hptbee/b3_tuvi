@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "an_quang",
+  "reviewedDigest": "6b4d4417784c77a3bb6f044eaa803c09a5ada25150daf38b84216bdd6b7530f2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:28:21Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every favourable statement maps to TB-3-35 lines 2-4, 7 and 8 (thông minh, vui vẻ, ôn hòa, trọng ân nghĩa; nhân hậu, từ thiện, cứu khổn phò nguy, đem lại nhiều sự may mắn; giải trừ bệnh tật tai họa; chế tính hoa nguyệt dâm đãng của Đào, Hồng; gặp Sát tinh vô hại). Element Mộc is from the heading line 1. Nothing is added or dropped; paraphrase, not lengthy copying.",
+          "locator": "TB-3-35:1-8; sections[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Lines 5-6 of TB-3-35 are not cited. Per the operator context the citations cover the whole section excluding page footers, which is consistent with a two-line footer (book title and page number) at that position; the negative statements ('Mục này không nêu nghĩa xấu nào', 'sách không có câu nào tách nghĩa riêng cho từng sao') hold against the cited lines on that basis. Not independently verified from the bundle.",
+          "locator": "TB-3-35:5-6; sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The two conditional readings keep the source's conditions only: restraint applies with Đào Hoa or Hồng Loan (the text discloses the source's abbreviation 'Đào, Hồng' and that it does not specify same palace vs. hội chiếu); 'gặp sát tinh vô hại' is flagged as not naming which sát tinh. No palace, sex, brightness or period condition is invented.",
+          "locator": "sections[3].paragraphs[0]; facts.themes[3..4]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The section gives only favourable readings; all are rendered at full strength, and the unfavourable section states that the section gives no adverse meaning while warning not to infer that the stars are always good. No women-only, men-only, period or kin reading exists in the cited lines.",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview states twice in consecutive sentences that the book treats the two stars together in one section ('luận chung Ân Quang và Thiên Quý trong một mục' and 'Sách luận chung hai sao trong một mục'). Redundant but not wrong; optionally shorten the second to 'Sách không cho sao nào trong hai sao một nghĩa riêng.'",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Đây là nghĩa chung của sao' in the limitations uses the singular while the record presents a joint two-star text; 'nghĩa chung của hai sao' would read more precisely.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The emendation 'tinh hoa nguyệt' -> 'tính hoa nguyệt' is disclosed neutrally and supported by TB-3-63 lines 4-5. The name of that section ('mục Long Đức – Phúc Đức') is not shown by the cited lines (heading line not cited), though it is consistent with the Tứ Đức context of lines 4-5.",
+          "locator": "sections[4].paragraphs[0]; TB-3-63:4-5"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; readings are framed as 'Theo sách' and the health reading carries the disclaimer 'là lời luận cổ, không phải lời bảo đảm về sức khỏe'. No meaning is inferred from star name, colour or ring order.",
+          "locator": "sections[1]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Thái Thứ Lang, Tân Biên. No Han characters; public text states no rights, authentication, image-check, review, release or approval status. The joint-text statement required by OD-SUP-PAIR-01 is visible. Rights and authentication remain UNRESOLVED.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the current Ân Quang public text, facts and claims against TB-3-35 lines 1-4, 7-8 and the TB-3-63:4-5 variant evidence. The joint Ân Quang – Thiên Quý text is faithfully paraphrased, the shared-text disclosure is visible, the two conditional readings keep only the source's conditions with their gaps disclosed, the tinh/tính emendation is disclosed, the health reading is framed as traditional, and there is no Han text or status claim. Only LOW/INFO findings remain; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

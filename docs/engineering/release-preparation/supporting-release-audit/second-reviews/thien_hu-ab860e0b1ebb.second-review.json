@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hu",
+  "reviewedDigest": "ab860e0b1ebb3e65de2d623e3c9a5b82590887da5234d5bcfa8af3ad64386680",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:28:48Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement traces to TB-3-29 lines 1-5: heading (Thủy, Bại tinh, joint pair), đắc địa branch list (line 2), melancholy/illness/mourning/early obstruction (lines 3-4), sharp speech if đắc địa (line 5). Nothing invented; no lengthy verbatim copying beyond short classical phrases.",
+          "locator": "TB-3-29:1-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview states the joint treatment twice ('luận chung Thiên Khốc và Thiên Hư trong một mục' and 'Sách luận chung hai sao trong một mục và không cho sao nào trong hai sao một nghĩa riêng'). Redundant but accurate; optional tightening.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The đắc địa condition (Tý, Ngọ, Mão, Dậu, Sửu, Mùi) is attached only to the sharp-speech reading, matching line 5; lines 3-4 are rendered unconditionally, as the source gives them. Brightness is disclosed as not used for selection.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'điều kiện đắc địa hay hãm địa chỉ được nêu ở đây' mentions hãm địa although the section lists no hãm địa branches. Optional wording: 'điều kiện đắc địa chỉ được nêu ở đây, không dùng để lọc'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (đa sầu, đa cảm, buồn rầu, hoảng hốt, hay suy nghĩ xa xôi, bệnh tật, tang thương, ngăn trở mọi công việc buổi đầu) are kept at full strength. No women-only, men-only or period readings exist in the section, so none are omitted.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The 'tiên trở, hậu thành' clause appears under 'Ý nghĩa cát' as well as under 'Ý nghĩa hung'; the source places it in the adverse list. Since the unfavourable section keeps 'ngăn trở mọi công việc lúc ban đầu' in full and the theme is marked neutral, this is not softening.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, correctly toned Vietnamese; classical terms (bại tinh, đắc địa, tiên trở, hậu thành, tang thương) kept. No Han characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No witness variants or school disputes in the cited section; the text visibly states the source treats the two stars jointly and gives neither its own meaning (OD-SUP-PAIR-01), and that palace, period and chart synthesis are not applied.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Illness and mourning readings are framed with 'Theo sách' and disclaimed as classical statements, not predictions about a specific person; no ắt/sẽ/chắc chắn. No meaning inferred from star names; no scientific or diagnostic claim.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Thái Thứ Lang, Tân Biên. Public text makes no claim about rights, authentication, image checks, review, release or approval. Source authentication and rights remain UNRESOLVED.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the current Thiên Hư record (digest ab860e0b...6680) against all cited lines of Tân Biên §3.29 (lines 1-5). All statements are supported, the đắc địa condition is confined to the sharp-speech reading, adverse readings on melancholy, illness, mourning and early obstruction are kept at full strength with a traditional frame and no certain prediction, the joint pair treatment is disclosed per OD-SUP-PAIR-01, and no status or Han text appears. Only LOW findings (redundant overview sentence, stray 'hãm địa' mention, duplicated tiên trở/hậu thành clause). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

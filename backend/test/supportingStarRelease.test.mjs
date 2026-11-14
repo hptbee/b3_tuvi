@@ -307,7 +307,7 @@ test('runtime envelopes: catalog identity, exact keys, deep freeze, ids outside 
         entry.content.facts, entry.content.facts.classification, entry.content.facts.aliases, entry.content.facts.attributes, entry.content.facts.attributes.element,
         entry.content.facts.themes, entry.content.facts.themes[0], entry.provenance, index.stars]) assert(Object.isFrozen(value));
     assert.throws(() => { entry.content.sections[0].paragraphs[0] = 'x'; }, TypeError);
-    for (const id of ['tu_vi', 'hong_loan', 'thien_khoc', '__proto__', 'constructor', 'LOC_TON', '', null, undefined, 42]) assert.equal(runtime.entry(id), null, String(id));
+    for (const id of ['tu_vi', 'quan_phu_1ee7', '__proto__', 'constructor', 'LOC_TON', '', null, undefined, 42]) assert.equal(runtime.entry(id), null, String(id));
 });
 
 test('import boundary and packaging: the runtime reads only its artifact; the image carries no supporting packet or ledger', () => {

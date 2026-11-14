@@ -1,0 +1,87 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "quan_phu_f9",
+  "reviewedDigest": "f56a9c0d4411d6ee76cf1b17e6c4d7be8f1c12530a19caaf82aba85495c66d36",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:59:55Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All interpretive clauses of 3.60 (lines 1453-1461) are paraphrased faithfully, including 'tác họa một cách khủng khiếp' rendered as 'gây họa một cách khủng khiếp'.",
+          "locator": "3.60:1453-1461"
+        },
+        {
+          "severity": "LOW",
+          "text": "Heading element '(Hỏa)' not carried into attributes.",
+          "locator": "3.60:1452"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Each reading stays tied to its star group; unnamed good/bad sets and the all-or-any connective are disclosed.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (bệnh tật, tai nạn, tang thương, tù tội, giam cầm, gây họa khủng khiếp) are at full strength; amplification in both directions kept. No sex- or period-specific sentence in the section.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Star identity is asserted as fact but is not stated by the source. Section 3.60 is headed only 'Quan Phù (Hỏa)' and names no ring; the bundle's own dispute note records that the book later writes 'Quan Phù' again in the Bác Sĩ roster. Allocating 3.60 to the Thái Tuế-ring star rests on the section's position (after 3.58 Thái Tuế and 3.59 Thiếu Dương - Thiếu Âm), i.e. an editorial identification. The public disputes paragraph instead frames the issue as two names that are merely 'gần giống nhau', which misstates the gap: in this source the spellings coincide. Because this identity decides which chart star shows these strongly adverse readings, the basis must be disclosed. Fix: replace sections[4].paragraphs[0] with: 'Mục 3.60 chỉ ghi tên “Quan Phù”, không nói sao thuộc vòng nào; sách về sau cũng ghi “Quan Phù” trong danh sách vòng Bác Sĩ. Việc quy mục này cho Quan Phù vòng Thái Tuế dựa vào vị trí của mục, đặt sau Thái Tuế và Thiếu Dương, Thiếu Âm; đây là cách xếp của người biên soạn, không phải lời sách ghi rõ. Vì vậy lời luận ở đây không được gộp sang Quan Phủ vòng Bác Sĩ.' And in sections[0].paragraphs[0] replace 'Quan Phù ở đây là sao thuộc vòng Thái Tuế.' with 'Mục này được xếp cho Quan Phù vòng Thái Tuế (xem phần Khác biệt nguồn).'",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]; disputes[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The ring-membership sentence in the overview is not in the cited lines (covered as MEDIUM under disputes_and_gaps). Otherwise readings are framed 'Theo sách' with a traditional-reading disclaimer and no certain prediction.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to 3.60 Tân Biên (Thái Thứ Lang) correct; no Han; no status claims.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked quan_phu_f9 against the complete parsed section 3.60 (lines 1452-1461). The interpretive paraphrase is faithful, conditions are kept and adverse readings are at full strength with a traditional frame. Rejected on one MEDIUM disputes_and_gaps finding: the public text states as fact that this section describes the Thái Tuế-ring Quan Phù and presents the Bác Sĩ distinction as mere name similarity, whereas the section names no ring, the book reportedly uses the same spelling in the Bác Sĩ roster, and the allocation rests on section placement. Disclose the editorial basis of the identification using the wording given.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

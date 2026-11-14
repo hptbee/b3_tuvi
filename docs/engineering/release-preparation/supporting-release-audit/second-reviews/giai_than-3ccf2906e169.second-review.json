@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "giai_than",
+  "reviewedDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:40:58Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All five lines of section 3.47 are represented: element Moc (line 1), shared virtues (line 2), shared relief/blessing/longevity (line 3) and the Giai Than-specific Dien Trach/Tai Bach wealth clause (lines 4-5). Paraphrase 'cuu giup khi khon kho va nguy nan' faithfully renders 'Cuu khon, pho nguy'. Nothing invented; nothing copied at length.",
+          "locator": "sections[0..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The source intensifier 'tat' ('tat khong the giau co lon duoc') is not rendered; 'khong the giau co lon' still keeps the impossibility, so the strength loss is minor. Optional: 'thi tat khong the giau co lon'.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The occupancy condition (toa thu) and the two named palaces (Dien Trach OR Tai Bach) are kept exactly; the record explicitly refuses extension to projection, adjacency or other palaces. Group clauses (lines 2-3) are correctly kept as shared three-star context with individual attribution unresolved.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The trailing hedge 'khong phai khang dinh tai san cua nguoi dang xem' is a reader-scope disclaimer rather than a weakening of the reading itself, and the adverse wealth reading is stated in full; acceptable, but it should not be extended further.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No uncited adverse, sex-specific or period-specific sentence exists in the section; nothing is silently omitted.",
+          "locator": "sourceContexts[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unresolved individual attribution of the shared three-star favourable clauses is disclosed in both the favourable and limitations sections; no school dispute is present in the bundle.",
+          "locator": "sections[1].paragraphs[1]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The health/longevity clause is framed as traditional belief, not diagnosis or guarantee; no certain prediction about illness, death or kin.",
+          "locator": "sections[1].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'khong duoc dong nhat voi moi sao mang ten Giai theo thang hoac van han' is a scope statement only loosely supported by the placement excerpt (Thien Giai/Dia Giai are placed by month, Giai Than by Phuong Cac). Not a meaning claim; acceptable.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tan Bien is explicit; no Han characters; public text states no rights, authentication, review or release status. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the current publicContent of giai_than against the full parsed Tan Bien section 3.47 (5 lines) and the cited anchors. Every sentence is supported; the Dien Trach/Tai Bach occupancy condition is kept exactly; the shared three-star favourable clauses are disclosed as unresolved for individual attribution; the adverse wealth reading is kept at essentially full strength (only the intensifier 'tat' dropped, LOW); health claims are framed traditionally. No Han, no status text. All dimensions PASS; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

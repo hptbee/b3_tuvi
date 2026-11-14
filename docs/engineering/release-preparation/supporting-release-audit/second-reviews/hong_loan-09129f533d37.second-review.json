@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hong_loan",
+  "reviewedDigest": "09129f533d376a6a386853b8ae4814c54108bf198c59bf8d5587f9a9eb94acfd",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:27:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement maps to TB-3-36 lines 1-15, and the whole section is used: element Thủy đới Kim (L1); vui vẻ, mau mắn, đa tình, lẳng lơ, hoa nguyệt, chủ việc đàn bà con gái (L2-3); vợ hay chồng, cưới hỏi, thi cử, công danh, vui mừng (L4-5); Tử/Phủ/Nhật/Nguyệt (L6); Tam Minh (L7-8); hai đời vợ/chồng (L9-10); thọ yểu (L11-12); the two women-only clauses (L13-15). Nothing is invented or dropped, and nothing is copied at length beyond short attributed paraphrase.",
+          "locator": "TB-3-36:1-15"
+        },
+        {
+          "severity": "LOW",
+          "text": "Source 'Hỷ' (L7) is expanded to 'Thiên Hỷ' without the disclosure given to the other abbreviations. Thiên Hỷ is the usual reading of the Tam Minh set, but 'Hỷ' could also be taken as Hỷ Thần. Optional fix: add 'Hỷ được hiểu là Thiên Hỷ' to the abbreviation sentence in the conditions section.",
+          "locator": "sections[1].paragraphs[1]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept as the source states them. Two marriages: Mệnh or Thân, Đào or Hồng seated, split by sex (men: two wives or a concubine; women: two husbands). Longevity: Mệnh only, plus 'nhiều sát tinh', and the text notes that the sát tinh are not named. Women-only clauses: Mệnh or Thân, plus Riêu, Đà, Kỵ, then additionally Binh, Tướng, Thai. The conditions section restates all of this accurately and marks the palace lines as not encoded as palace units (OD-SUP-PAIR-01).",
+          "locator": "sections[2]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The theme label 'Nữ mệnh hội Riêu, Đà, Kỵ: không giữ toàn danh tiết' leaves out the Mệnh/Thân seat condition, which the sibling label two_marriages_menh_than keeps. The paragraph text carries the full condition, so this is cosmetic. Optional: 'Nữ, Mệnh/Thân có Đào hay Hồng hội Riêu, Đà, Kỵ: bất chính, không giữ toàn danh tiết'.",
+          "locator": "facts.themes[female_misconduct_combo].labelVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings keep full strength. 'đa tình, lẳng lơ, hoa nguyệt', 'hai đời vợ hoặc có vợ lẽ / hai đời chồng', 'tất không thể sống lâu được', 'người bất chính, không giữ được toàn danh tiết' and 'tất bị hãm hiếp, chửa hoang' are all rendered without euphemism. The men-only and women-only branches of L9-10 and the women-only L13-15 are both presented, so nothing is silently omitted (OD-INTERP-02). The favourable readings are not amplified.",
+          "locator": "sections[2].paragraphs[0..3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The label for female_misconduct_combo shortens 'là người bất chính, không giữ được toàn danh tiết' to 'không giữ toàn danh tiết'. The paragraph keeps 'bất chính' in full, so the public reading is not softened. Optional: add 'bất chính' to the label.",
+          "locator": "facts.themes[female_misconduct_combo].labelVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chưa được ứng dụng áp thành lời luận theo cung' is awkward Vietnamese ('ứng dụng' used as a noun before the verb 'áp'). Optional: 'nhưng ứng dụng chưa áp thành lời luận theo cung'.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han characters. Tones and classical terms (tọa thủ, hội hợp, sát tinh, danh tiết, hoa nguyệt, Tam Minh) are correct. The abbreviation expansions Tử/Phủ/Nhật/Nguyệt to Tử Vi/Thiên Phủ/Thái Dương/Thái Âm and Riêu/Đà/Kỵ to Thiên Riêu/Đà La/Hóa Kỵ are standard.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The two textual problems in L4 and L6 are disclosed neutrally: 'rực vỡ' is read as 'rực rỡ', and 'có lý do đến việc cưới hỏi' is rendered only as 'có liên quan'. The text also discloses that Binh, Tướng, Thai are not given full names, that the sát tinh for the longevity line are unspecified, and that the Đào Hoa record uses a separate, unreconciled source.",
+          "locator": "sections[4]; sections[3]; sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Bản sách có hai chữ khó đọc' could imply that the page was inspected visually, and no image check was performed. Optional: 'Bản chữ của sách có hai chỗ có vẻ in sai hoặc chưa rõ'.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The longevity line and the hãm hiếp / chửa hoang line keep the source's 'tất'. Each is framed with 'Theo sách' or 'sách nói' and followed by an explicit disclaimer: 'Đây là lời luận cổ, không phải lời đoán về tuổi thọ của một người cụ thể' and 'không phải lời đoán về một người cụ thể'. The certainty is therefore attributed to the book and is not a prediction about the reader. Removing 'tất' would soften the reading, so keeping it with attribution is correct. No scientific or diagnostic claim is made.",
+          "locator": "sections[2].paragraphs[2..3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Binh, Tướng, Thai thường được hiểu là Phục Binh, Tướng Quân và Thai' asserts a convention that the cited lines do not support. It is hedged ('thường', 'sách không ghi đủ tên'), so it is acceptable. Optional: 'có thể là Phục Binh, Tướng Quân và Thai; sách không ghi đủ tên'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Thái Thứ Lang, Tân Biên, and says visibly that the source treats Đào Hoa and Hồng Loan jointly and gives neither its own meaning, as OD-SUP-PAIR-01 requires. The public text states no rights, authentication, image-check, review or release status. Source authentication and rights remain UNRESOLVED.",
+          "locator": "sections[0]; sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the current text of supporting-stars-v1.hong_loan (digest 09129f53...) against the complete TB-3-36 section, lines 1-15, under all seven rubric dimensions. Every statement is supported. The joint Đào–Hồng treatment is stated visibly, and the element is correct. Every adverse reading is presented at full strength with its source conditions intact: amorous nature, two marriages split by sex, short life with many sát tinh, and the women-only bất chính and hãm hiếp / chửa hoang clauses. These readings are attributed to the book and explicitly disclaimed as not predictions about any person. The textual problems and the unnamed co-stars are disclosed. There are only LOW and INFO findings (an undisclosed Hỷ expansion, label shortening, minor wording), so the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tieu_hao",
+  "reviewedDigest": "7bb17ace4744169814d65e7eea8126adda297e1ee8779f25c4bc2dfb80feda3e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T03:17:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The statement 'Sách ghi hai sao đắc địa ở Dần, Thân, Mão, Dậu' (repeated in favourable and conditions) is not supported by any cited line. The bundle cites only TB-3-27 line 1 (heading) and line 3 (Hoang hủy... xa cách); no claim or citation carries the brightness placement. Fix: add a claim with evidence for the exact source line that gives the đắc địa branches (e.g. TB-3-27:2-2) so the reviewer can check it, or remove both sentences.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'Sách chỉ ghi hai sao đắc địa ... mà không nói khi đắc địa thì nghĩa thay đổi ra sao' and 'không nêu điều kiện cung, giới tính hay sao đi cùng cho lời luận' are claims about the absence of content in the whole section, but only lines 1 and 3 are cited, and excludedScopes FUNCTION_PALACE_LINES_NOT_ENCODED_OD_SUP_PAIR_01 indicates the section does contain function-palace lines. The absence claim is unverifiable and likely false. Fix: replace with 'Mục này còn có lời luận theo cung chức năng; theo quy ước của ứng dụng, các lời ấy không được trình bày ở phần nghĩa chung này.' (only if the source has such lines) and cite the full section bounds for any absence claim.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'chủ sự hoang hủy' adds the verb 'chủ'; the source line reads simply 'Hoang hủy, làm hao hụt tài lộc.' Acceptable framing but slightly stronger than the source wording.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public text asserts a brightness condition (đắc địa ở Dần, Thân, Mão, Dậu) while claims.conditions is empty and no evidence supports it. A source condition must be either encoded with evidence or not stated. Fix: encode the brightness statement as an evidenced condition/claim, keeping the existing app-fact sentence 'Ứng dụng chưa dùng độ sáng của sao để chọn lời luận', or drop the đắc địa sentences.",
+          "locator": "sections[3].paragraphs[0]; claims.conditions"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The record excludes function-palace lines of the section (excludedScopes FUNCTION_PALACE_LINES_NOT_ENCODED_OD_SUP_PAIR_01) but the public text does not disclose that these readings exist and are omitted; instead it says the book gives no palace condition. Readings of Hao stars by palace are typically adverse (wealth, kin), so this is a silent omission under OD-INTERP-02. Fix: in Giới hạn add 'Mục này của sách còn có lời luận gắn với từng cung chức năng; các lời ấy chưa được trình bày ở đây.' and delete 'không nêu điều kiện cung' from the conditions paragraph.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[1]; claims.excludedScopes[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese is natural and correctly toned; 'hoang hủy', 'ly tán, xa cách', 'bại tinh' are kept. 'chủ sự hoang hủy' is idiomatic Tử Vi phrasing.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "OD-SUP-PAIR-01 requires the text to state visibly that the source treats the stars together and gives none of them a meaning of its own. The record says only 'Sách không tách nghĩa riêng cho Tiểu Hao' and 'sách không có câu nào cho Tiểu Hao một nghĩa riêng'. Fix: 'Sách luận chung hai sao và không cho sao nào trong hai sao một nghĩa riêng.'",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'Mục Đại Hao của ứng dụng dựa trên một nguồn khác và được trình bày riêng' introduces an undisclosed cross-source divergence between partner records (pair records may differ only in element) without showing what the other source says or whether it conflicts. Fix: delete the sentence, or replace it with a neutral visible note naming the other source and stating that the two sources are not reconciled here.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Mục Đại Hao của ứng dụng dựa trên một nguồn khác' is an app/system claim that is neither in the cited source nor among the app facts the text may state (brightness not used; interaction rules not applied). Fix: delete the sentence.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No certain prediction, medical or mortality claim; the overview frames the reading as 'lời truyền thống của sách, không phải kết luận về người xem lá số'. 'Lời hao hụt tài lộc không định lượng mức tổn thất' is an acceptable editorial caveat.",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Thái Thứ Lang, Tân Biên is correct; no Han characters; no rights, authentication, image-check, review, release or approval status in public text; quotation is a short paraphrase. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence of the Tiểu Hao general record against the two cited lines of Tân Biên §3.27 (heading line 1; reading line 3) and the OD-SUP-PAIR-01 pair rules. Element Hỏa, Bại tinh and the two unfavourable themes (hoang hủy/hao hụt tài lộc; ly tán, xa cách) are faithful. Rejected because: the đắc địa ở Dần, Thân, Mão, Dậu statement has no cited evidence and is not encoded as a condition; the text claims the book gives no palace condition while the record excludes function-palace lines, silently omitting likely adverse readings; the pair disclosure names only Tiểu Hao rather than stating that neither star has its own meaning; and a sentence about the app's Đại Hao record using another source is an unsupported, undisclosed cross-source claim.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
