@@ -343,8 +343,9 @@ it('covers every actually released record with a literal real-chart rendering wi
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
  // Preserve main's held cohort plus the one source-bound supporting record (Phá Toái) without an editorial approval; the released
  // count is whatever remains of the committed candidates. Main's nine decisions-2 releases (REVISIONS-16/-17/-18 successors and the
- // AUTHORITY_V2-cited D-2 units) are released and served through the AUTHORITY_V2 lane (none is unserved); only Thiên Đồng / Phu Thê :1 stays withheld.
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:thien_dong:phu_the:1','P2:pha_toai:menh:1'];
+ // AUTHORITY_V2-cited D-2 units) are released and served through the AUTHORITY_V2 lane (none is unserved); Thiên Đồng / Phu Thê :1 is released on its same-ID source successor, and the batch-E Thiên Đồng / Nô Bộc :2
+ // r2 successor stays withheld (AI_REJECTED).
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:thien_dong:no_boc:2','P2:pha_toai:menh:1'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });
