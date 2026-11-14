@@ -35,7 +35,7 @@ function assertOnlyRevised(effective,raw){
 
 test('one additive canonical record preserves all frozen records and source definitions exactly',()=>{
  assert.equal(SUPPORTING_STAR_IDS.length,12);
- assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho','dai_hao','duong_phu','hoa_cai','thieu_duong','tue_pha','dieu_khach','thien_hinh','thien_dieu','thien_hy','bac_si','luc_si','thanh_long','tau_thu','phi_liem','hi_than','phuc_binh','benh_phu','thien_y','kiep_sat','van_tinh','thien_tai','giai_than','thai_tue','quan_phu_f9','thieu_am','tuong_quan','dau_quan','pha_toai','thien_quan','phuong_cac','long_tri','thien_phuc','thien_khong','dao_hoa','luu_ha','thien_khoi','thien_viet','tieu_hao','tang_mon','bach_ho','thien_khoc','thien_hu','tam_thai','bat_toa','an_quang','thien_quy','hong_loan','thai_phu','phong_cao','thien_giai','dia_giai','thien_duc','nguyet_duc','co_than','qua_tu','thien_la','dia_vong','tu_phu','truc_phu','long_duc','phuc_duc']);
+ assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho','dai_hao','duong_phu','hoa_cai','thieu_duong','tue_pha','dieu_khach','thien_hinh','thien_dieu','thien_hy','bac_si','luc_si','thanh_long','tau_thu','phi_liem','hi_than','phuc_binh','benh_phu','thien_y','kiep_sat','van_tinh','thien_tai','giai_than','thai_tue','quan_phu_f9','thieu_am','tuong_quan','dau_quan','pha_toai','thien_quan','phuong_cac','long_tri','thien_phuc','thien_khong','dao_hoa','luu_ha','thien_khoi','thien_viet','tieu_hao','tang_mon','bach_ho','thien_khoc','thien_hu','tam_thai','bat_toa','an_quang','thien_quy','hong_loan','thai_phu','phong_cao','thien_giai','dia_giai','thien_duc','nguyet_duc','co_than','qua_tu','thien_la','dia_vong','tu_phu','truc_phu','long_duc','phuc_duc','quan_phu_1ee7']);
  assert.deepEqual(rawPacket.records.slice(0,12),frozen.records);
  assert.equal(packet.records.length,rawPacket.records.length);packet.records.forEach((r,i)=>assertOnlyRevised(r,rawPacket.records[i]));
  for(const [key,value] of Object.entries(frozen.sourceFiles))assert.deepEqual(packet.sourceFiles[key],value);
@@ -118,6 +118,6 @@ test('actual HTTP with generated private bundle serves only the committed public
  }
  const hidden=await fetch(base+'/.b3/ai-review/supporting/quoc_an.json');assert.equal(hidden.status,404);
  assert.ok(!(await hidden.text()).includes(record.contentDigest));
- // The only canonical supporting star never registered stays absent from the public API.
- for(const id of ['quan_phu_1ee7'])assert.equal((await fetch(base+'/api/supporting-stars/'+id)).status,404);
+ // An identity outside every star catalog stays absent from the public API (every catalog supporting identity is now registered).
+ for(const id of ['khong_co_sao'])assert.equal((await fetch(base+'/api/supporting-stars/'+id)).status,404);
 });

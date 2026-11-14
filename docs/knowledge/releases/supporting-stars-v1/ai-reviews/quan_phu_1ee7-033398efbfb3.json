@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "quan_phu_1ee7",
+  "reviewedDigest": "033398efbfb30201738cff5de48e111725df93b364ef5fa468eb11e0a6277988",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T07:35:39Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Tân Biên reading 'gây rắc rối, phiền nhiễu và ngăn trở mọi công việc' matches QP-TB-3-73 line 2 exactly in substance, including the scope word 'mọi'. The element Hỏa and the printed name 'Quan Phù' match line 1. The Toàn Thư gloss 'chủ quan phù' matches 官府主官符 in QP-QING:110 and QP-MING-1:159. 'Sách chỉ ghi hai chữ ấy' is accurate: only 官符 follows 主.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The opening sentence 'Quan Phủ là sao cuối của vòng Bác Sĩ' is stated as fact. The cited placement lines (QP-PLACEMENT:9-12) list the last ring member under the Tân Biên spelling 'Quan Phù' and do not name 'Bác Sĩ'. The cited Toàn Thư line does not give ring order. The ring-position identity is disclosed in the same paragraph and in Khác biệt nguồn, and this is the conventional ring position, so it is not a defect. Optional tightening: 'Quan Phủ là sao cuối của vòng Bác Sĩ (vòng sao an theo Lộc Tồn) theo cách an sao thông thường'.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neither cited source states a palace, sex, brightness, co-star or period condition. The record encodes none (claims.conditions is empty) and says so in plain terms. The statement that no interaction rule is applied is an app fact the operator context permits.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Tân Biên adverse reading is kept at full strength and placed under Ý nghĩa hung. 'Hai nguồn không nêu nghĩa cát nào' is accurate. No women-only, men-only, period or kin/health/longevity reading exists in the cited lines, so nothing is omitted.",
+          "locator": "sections[1-2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Toàn Thư statement 主官符 is tagged neutral, and the text says outright that it is not classed as cát or hung. This follows the policy to encode only what the source supports. It does not soften the reading, because no favourable sense is claimed. Placing a neutral statement in the Ý nghĩa hung section is slightly awkward structurally, but it is labelled clearly.",
+          "locator": "sections[2].paragraphs[0]; facts.themes[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. The classical term 'chủ quan phù' is kept. The public text and labels contain no Han characters. The name distinction Quan Phủ (官府) / Quan Phù (官符) is handled correctly throughout.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three required disclosures are present and neutral: (1) Tân Biên prints the name as 'Quan Phù'; (2) taking §3.73 as Quan Phủ's section rests on ring position under the book's own placement rule, after Phục Binh, and is labelled 'cách xếp của người biên soạn, không phải lời sách ghi rõ'; (3) the Thái Tuế-ring Quan Phù (§3.60) is kept separate and not merged. The ambiguity of 官符 is shown without adopting a reading.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The references to §3.60 and to the Thái Tuế-ring Quan Phù name are not backed by any cited line in this bundle; only the operator context backs them. They are disclosure statements rather than readings, so this is acceptable. A citation to §3.60's heading would make them verifiable.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Of the Toàn Thư witnesses, the Ming one is a single-pass AI visual read (gap MING_READING_FROM_AI_IMAGE_READS_ONLY). The public text does not say so. The Qing pinned transcription agrees verbatim, so the content does not depend on the Ming read.",
+          "locator": "claims.gaps"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no certain prediction and no medical, mortality or fertility claim. Readings are framed as the books' traditional statements, not as conclusions about the chart holder. Nothing in the text is inferred from the star's name, colour or ring order. The only use of ring order is the disclosed identity attribution.",
+          "locator": "sections[0], sections[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư (element list) and to Tân Biên §3.73 (Thái Thứ Lang) is correct. The public text makes no claim about rights, authentication, image checks, review, release or approval. The text paraphrases and does not reproduce the sources at length. Authentication and rights stay UNRESOLVED.",
+          "locator": "sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public statement, fact and theme label against the cited lines: QP-QING:110, QP-MING-1:159, QP-TB-3-73:1-2 and QP-PLACEMENT:1-12. The Tân Biên adverse reading is rendered faithfully and at full strength. The Toàn Thư 主官符 gloss is kept neutral without adopting an interpretation, which is disclosed. No conditions are invented. The three required identity disclosures are present: the printed name 'Quan Phù', the identity resting on ring position, and the separate Thái Tuế-ring record. The public text contains no Han characters, no status claims and no certain predictions. Only LOW or INFO findings remain: the wording of the opening ring-position sentence, no cited line for the §3.60 cross-reference, and the AI-read Ming witness. Decision: approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

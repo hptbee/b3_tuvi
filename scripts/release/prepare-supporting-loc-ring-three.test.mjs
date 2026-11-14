@@ -53,6 +53,9 @@ test('one private authored draft and one blocked candidate create no canonical r
  const h=prepareSupportingLocRingThree();assert.deepEqual(h.cohort,IDS);assert.equal(h.newCanonicalRecords+h.newEditorialApprovals+h.newReleased,0);
  for(const r of [...h.records,...h.blockedRecords]){assert.equal(r.publication,'WITHHELD');assert.equal(r.editorialReview,'NOT_PERFORMED');}
  assert.equal(h.records[0].publicationIdentity,null);assert.equal(h.records[0].canonicalRegistration,'NOT_REGISTERED');assert.equal(h.records[0].releasePermission,'NONE');
- for(const id of IDS){if(id==='quan_phu_1ee7'){assert.ok(!CANONICAL_SUPPORTING_STAR_IDS.includes(id));assert.equal(defaultSupportingStarRelease.entry(id),null);}else{assert.ok(CANONICAL_SUPPORTING_STAR_IDS.includes(id));assertServedFollowsEvaluator(id);}}
+ // Both cohort identities are now canonical (Quan Phủ via its own later cohort, OD-SUP-QPHU-01); their served state follows only the evaluator.
+ for(const id of IDS){assert.ok(CANONICAL_SUPPORTING_STAR_IDS.includes(id));assertServedFollowsEvaluator(id);}
+ // Historical fact: this ring's handoff still records Quan Phủ only as a blocked candidate, so its registration grants this proposal nothing.
+ assert.deepEqual(h.blockedRecords.map(b=>[b.starId,b.placement,b.publication]),[['quan_phu_1ee7','SOURCE_PROFILE_IDENTITY_AMBIGUOUS','WITHHELD']]);
  const p=structuredClone(input);p.records[0].editorial.limitationsVi.push('Cần đối chiếu nguyên bản.');const revised=prepareSupportingLocRingThree(p);assert.notEqual(h.records[0].contentDigest,revised.records[0].contentDigest);assert.equal(h.records[0].sourceRevision,revised.records[0].sourceRevision);
 });

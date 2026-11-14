@@ -10,7 +10,7 @@ import userEvent from '@testing-library/user-event';
 import {startSupportingHost} from '../test/supportingHost';
 import {mapChart,palaceTitle} from '../tuvi/chartModel';
 import {functionPalaceId} from '../tuvi/contextualInterpretations';
-import {createStarKnowledgeClient} from '../tuvi/starKnowledge';
+import {SUPPORTING_STARS,createStarKnowledgeClient} from '../tuvi/starKnowledge';
 import StarQuickView from './StarQuickView';
 
 const artifact=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowledge/stars/supporting-star-release.v1.json',import.meta.url),'utf8'));
@@ -74,9 +74,9 @@ it('preserves the complete committed supporting publication index through canoni
 });
 
 it.each([
- // Every canonical record is now released through its recorded approvals; Quan Phủ (quan_phu_1ee7) is the only canonical
- // supporting identity never registered. The withheld general-knowledge UI is covered with withheld fixtures elsewhere.
- ['loc_ton','released'],['thien_quan','released'],['luu_ha','released'],['quan_phu_1ee7','unregistered'],
+ // Every canonical record is now released through its recorded approvals, including Quan Phủ (quan_phu_1ee7, OD-SUP-QPHU-01).
+ // The withheld and unregistered general-knowledge UI is covered with fixtures elsewhere (StarQuickView, SupportingStarMeaning).
+ ['loc_ton','released'],['thien_quan','released'],['luu_ha','released'],['quan_phu_1ee7','released'],
  ['giai_than','released']
 ])('keeps real-chart %s general knowledge separate from its unsupported contextual reading',async(starId,state)=>{
  vi.stubGlobal('fetch',fetchHttp);
@@ -85,7 +85,7 @@ it.each([
  const {star,palace}=selected(activeChart,starId);const selection={starId,palaceId:functionPalaceId(palace)};
  if(starId==='giai_than'){expect(activeChart.calendar.certainty).toBe('COMPUTED');expect(['dien_trach','tai_bach']).not.toContain(selection.palaceId);}
  expect(selection.palaceId).not.toBeNull();
- if(state!=='unregistered')expect(rows.get(starId).publication).toBe(state);else expect(rows.has(starId)).toBe(false);
+ expect(rows.get(starId).publication).toBe(state);
  const client=createStarKnowledgeClient({fetcher:fetchHttp,endpointForSupportingStar:id=>`${url}/api/supporting-stars/${id}`});
  const view=render(<StarQuickView star={star} palace={palace} committedChart={activeChart} committedBirth={activeBirth} client={client}/>);
  await waitFor(()=>expect(exchanges.some(e=>e.path==='/api/released-interpretations/v3'&&e.request.selection.starId===starId)).toBe(true));
@@ -95,42 +95,42 @@ it.each([
  expect(exchange.request.selection).toEqual(selection);expect(exchange.request.input).not.toHaveProperty('name');
  expect(exchange.response).toEqual({schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection,interpretations:[],undetermined:false});
  expect(exchanges.some(e=>e.path.startsWith('/api/supporting-stars/'))).toBe(false);
- if(state==='unregistered'){
-  expect(screen.queryByRole('button',{name:/Kiến thức chung về sao/})).not.toBeInTheDocument();
-  expect(screen.getByText('Sao này chưa có trong thư viện ý nghĩa.')).toBeVisible();
-  const absent=await fetchHttp(`${url}/api/supporting-stars/${starId}`);expect(absent.status).toBe(404);
-  expect(await absent.json()).toEqual({error:'Không tìm thấy sao.',code:'STAR_NOT_FOUND'});
- }else{
-  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
-  await userEvent.click(screen.getByRole('button',{name:/Kiến thức chung về sao/}));
-  if(state==='withheld')expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
-  else{
-   const record=rows.get(starId),paragraph=record.publicContent.sections[0].paragraphs[0];
-   expect(await screen.findByText(paragraph)).toBeVisible();expect(within(context).queryByText(paragraph)).not.toBeInTheDocument();
-   // Every released section is general knowledge only: shown in the disclosure, never substituted into the palace reading.
-   for(const section of record.publicContent.sections){
-    expect(screen.getAllByText(section.paragraphs[0]).length).toBeGreaterThan(0);
-    for(const text of section.paragraphs)expect(within(context).queryByText(text)).not.toBeInTheDocument();
-   }
-   for(const theme of record.publicContent.facts.themes)expect(within(context).queryByText(theme.labelVi,{exact:false})).not.toBeInTheDocument();
-   expect(within(context).getByText(missingContext)).toBeVisible();
-   expect(screen.queryByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeNull();
-   const served=exchanges.find(e=>e.path===`/api/supporting-stars/${starId}`).response;
-   expect(served.content).toEqual(record.publicContent);expect(served.provenance).toEqual(record.provenance);
-   expect(served.publication).toEqual({state:'released',audience:'public'});
-   const text=view.container.textContent;expect(text).not.toContain(record.contentDigest);
-   if(record.provenance.sourceAuthentication==='unverified'){const notes=screen.getAllByText(record.provenance.noteVi);expect(notes).toHaveLength(1);expect(notes[0]).toBeVisible();}
-   // Only the platform's canonical provenance disclosure may speak about the source; no rights/review/status wording.
-   expect(text.split(record.provenance.noteVi??'\u0000').join('')).not.toMatch(/review|rights|bản quyền|duyệt|xác thực|xác minh|authentic|draft|bản nháp|withheld|released|đã phát hành/i);
+ expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
+ await userEvent.click(screen.getByRole('button',{name:/Kiến thức chung về sao/}));
+ if(state==='withheld')expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
+ else{
+  const record=rows.get(starId),paragraph=record.publicContent.sections[0].paragraphs[0];
+  expect(await screen.findByText(paragraph)).toBeVisible();expect(within(context).queryByText(paragraph)).not.toBeInTheDocument();
+  // Every released section is general knowledge only: shown in the disclosure, never substituted into the palace reading.
+  for(const section of record.publicContent.sections){
+   expect(screen.getAllByText(section.paragraphs[0]).length).toBeGreaterThan(0);
+   for(const text of section.paragraphs)expect(within(context).queryByText(text)).not.toBeInTheDocument();
   }
-  const general=exchanges.find(e=>e.path===`/api/supporting-stars/${starId}`);
-  expect(general.request).toBeNull();expect(general.response.publication.state).toBe(state);
-  if(state==='withheld')expect(Object.keys(general.response).sort()).toEqual(['schema','starId','displayName','scope','publication'].sort());
-  expect(JSON.stringify(general.response)).not.toMatch(/contentDigest|sourceRevision|reviewerId|sourcePath|locator|predicate|privateAst|reviewReport|\p{Script=Han}/u);
+  for(const theme of record.publicContent.facts.themes)expect(within(context).queryByText(theme.labelVi,{exact:false})).not.toBeInTheDocument();
+  expect(within(context).getByText(missingContext)).toBeVisible();
+  expect(screen.queryByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeNull();
+  const served=exchanges.find(e=>e.path===`/api/supporting-stars/${starId}`).response;
+  expect(served.content).toEqual(record.publicContent);expect(served.provenance).toEqual(record.provenance);
+  expect(served.publication).toEqual({state:'released',audience:'public'});
+  const text=view.container.textContent;expect(text).not.toContain(record.contentDigest);
+  if(record.provenance.sourceAuthentication==='unverified'){const notes=screen.getAllByText(record.provenance.noteVi);expect(notes).toHaveLength(1);expect(notes[0]).toBeVisible();}
+  // Only the platform's canonical provenance disclosure may speak about the source; no rights/review/status wording.
+  expect(text.split(record.provenance.noteVi??'\u0000').join('')).not.toMatch(/review|rights|bản quyền|duyệt|xác thực|xác minh|authentic|draft|bản nháp|withheld|released|đã phát hành/i);
  }
+ const general=exchanges.find(e=>e.path===`/api/supporting-stars/${starId}`);
+ expect(general.request).toBeNull();expect(general.response.publication.state).toBe(state);
+ if(state==='withheld')expect(Object.keys(general.response).sort()).toEqual(['schema','starId','displayName','scope','publication'].sort());
+ expect(JSON.stringify(general.response)).not.toMatch(/contentDigest|sourceRevision|reviewerId|sourcePath|locator|predicate|privateAst|reviewReport|\p{Script=Han}/u);
  expect(view.container.textContent).not.toMatch(/contentDigest|sourceRevision|reviewerId|sourcePath|locator|\p{Script=Han}/u);
  expect(exchanges.map(e=>{const parsed=new NodeURL(e.url);return parsed.pathname+parsed.search;}).join('\n')).not.toMatch(/PRIVATE_CAMPAIGN_NAME|1993|1967/);
  expect(screen.getByText(missingContext)).toBeVisible();view.unmount();
+});
+
+it('registers every catalog supporting identity and keeps an id outside every catalog absent over canonical HTTP',async()=>{
+ // No catalog supporting star is left unregistered; the absent path is exercised with an invented, syntactically valid id.
+ expect(Object.keys(SUPPORTING_STARS).filter(id=>!rows.has(id))).toEqual([]);
+ const absent=await fetchHttp(`${url}/api/supporting-stars/khong_co_sao`);expect(absent.status).toBe(404);
+ expect(await absent.json()).toEqual({error:'Không tìm thấy sao.',code:'STAR_NOT_FOUND'});
 });
 
 it('shows a valid uncertain-calendar result as uncertainty rather than a failed request',async()=>{
