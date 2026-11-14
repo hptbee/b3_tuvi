@@ -282,7 +282,7 @@ const withDelegated = (profile, extra = {}) => reasonsOf({ profiles: [profile], 
 
 test('revision 3: a delegated registration under OD-P2-02 is authorized only within the recorded delegation', () => {
     assert.equal(RELEASE_POLICY, 'b3-release-policy/3');
-    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02']);
+    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02', 'OD-REV-FABLE52-01']); // OD-REV-FABLE52-01: aiReviewerFable52.test.mjs
     assert.deepEqual(RECORDED_DELEGATIONS['OD-P2-02'].models, ['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5']);
     assert(Object.isFrozen(RECORDED_DELEGATIONS) && Object.isFrozen(RECORDED_DELEGATIONS['OD-P2-02']) && Object.isFrozen(RECORDED_DELEGATIONS['OD-P2-02'].models));
     // Valid: a delegated registration, and a valid owner record.
@@ -323,7 +323,8 @@ test('revision 3 review: one model policy for every basis, tiers bound to models
     const owner = (extra) => ({ ...FIXTURE_PROFILE, ...extra });
     const delegated = (extra) => ({ ...DELEGATED_PROFILE, ...extra });
     assert(Object.isFrozen(REVIEWER_MODEL_POLICY) && Object.isFrozen(REVIEWER_MODEL_POLICY.tiers) && Object.isFrozen(REVIEWER_MODEL_POLICY.tiers.default));
-    assert.equal(RECORDED_DELEGATIONS['OD-P2-02'].modelPolicy, REVIEWER_MODEL_POLICY, 'the delegation references the one policy');
+    // OD-P2-02 records the policy of its date (frozen), so a later widening of REVIEWER_MODEL_POLICY never widens it.
+    assert.deepEqual(RECORDED_DELEGATIONS['OD-P2-02'].modelPolicy.tiers, { default: ['claude-opus-5-5', 'claude-sonnet-5-5'], escalation: ['claude-fable-5-1'] });
     // M1: the OWNER_RECORD path no longer bypasses the allowlist.
     for (const [label, make] of [['owner record', owner], ['delegation', delegated]]) {
         const bad = authorization(make({ provider: 'openai', model: 'gpt-9' }));

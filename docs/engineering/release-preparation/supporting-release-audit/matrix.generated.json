@@ -27,6 +27,15 @@
       "roles": [
         "ai_editorial_verification"
       ]
+    },
+    {
+      "profileId": "claude-fable52-escalation",
+      "model": "claude-fable-5-2",
+      "tier": "escalation",
+      "authorized": true,
+      "roles": [
+        "ai_editorial_verification"
+      ]
     }
   ],
   "reviewerAccess": {
