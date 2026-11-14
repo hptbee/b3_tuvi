@@ -52,7 +52,7 @@ export const RUBRIC = Object.freeze({
         'unresolved.sourceAuthentication and unresolved.rights are always "UNRESOLVED": an AI review never authenticates a source or clears rights.',
         'Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.',
         'Reviewer choice (revision 3, OD-P2-03): the default-tier profile reviews every record. Use an escalation-tier profile only on a documented criterion: ambiguous classical Chinese, conflicting traditions, important missing conditions, severe mistranslation, unresolved cát/hung polarity, a high-impact fidelity dispute, or an ordinary review that cannot reach a verdict. One targeted call per case, on the disputed spans where possible.',
-        'The template is for the default tier and has no escalationReason key. Only an escalation-tier review (profile tier escalation: model claude-fable-5-2 for new escalations, or claude-fable-5-1 for its recorded history) adds escalationReason: the criterion above and the disputed spans; without it the review is refused (AI_ESCALATION_REASON_MISSING).'
+        'The template is for the default tier and has no escalationReason key. Only an escalation-tier review (profile tier escalation, model claude-fable-5-1) adds escalationReason: the criterion above and the disputed spans; without it the review is refused (AI_ESCALATION_REASON_MISSING).'
     ])
 });
 
