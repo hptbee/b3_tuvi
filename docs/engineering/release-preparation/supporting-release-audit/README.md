@@ -51,7 +51,7 @@ npm run test --prefix frontend -- Supporting SupportingStarMeaning supportingSta
 
 ## Source-context reproducibility
 
-Added 2026-11-14. Eight records (`thien_tai`, `giai_than`, `thai_tue`, `quan_phu_f9`, `thieu_am`, `dau_quan`, `pha_toai` and the Tướng Quân primary `tuong_quan`) can only be reviewed with the complete original Tân Biên section, not with the retained anchors alone. Their default review bundle is `BLOCKED_FULL_ORIGINAL_CONTEXT`. The seven reviewed records were reviewed from complete contexts held in the Git-ignored folder `.b3/ai-review/source-context/`. Before this change the matrix classified all eight as `SOURCE_BLOCKED` permanently, even the released ones.
+Added 2026-11-14. Eight records (`thien_tai`, `giai_than`, `thai_tue`, `quan_phu_f9`, `thieu_am`, `dau_quan`, `pha_toai` and the Tướng Quân primary `tuong_quan`) can only be reviewed with the complete original Tân Biên section, not with the retained anchors alone. Their default review bundle is `BLOCKED_FULL_ORIGINAL_CONTEXT`. The seven reviewed records were reviewed from complete contexts held in the Git-ignored folder `.b3/ai-review/source-context/` (a local verification; see "What is and is not verified in CI" below). Before this change the matrix classified all eight as `SOURCE_BLOCKED` permanently, even the released ones.
 
 The [source-context manifest](source-context-manifest.json) (`b3.supporting-private-context-reproduction/2`) now records how to rebuild those private contexts from the authorized PDF. It holds no source text, only:
 
@@ -72,7 +72,7 @@ node scripts/release/rebuild-supporting-source-context.mjs --verify             
 node scripts/release/prepare-ai-review.mjs --library supporting --star thai_tue --complete-source-context
 ```
 
-`--pdf` sends the PDF bytes to `scripts/release/extract-supporting-source-pages.py` on stdin (pypdf; `python -I`; `B3_PYTHON` selects the interpreter). It needs no particular pypdf version, because the output hash is the guarantee. pypdf 6.20.0 reproduced all seven byte for byte. The command refuses a PDF with the wrong hash (`PDF_HASH_MISMATCH`) and any context whose output differs from the manifest (`CONTEXT_HASH`). It also refuses a manifest that disagrees with the committed source definitions (`SOURCE_DEFINITION_MISMATCH`). It writes nothing unless every context verifies. It writes only `.b3/ai-review/source-context/<sha256>.txt`, creating each file exclusively and mode 0600. It refuses symlinked or junctioned output components and ancestors (`OUTPUT_SYMLINK`). It refuses an existing file that differs or is hardlinked (`OUTPUT_CONFLICT`). It takes no output-path argument.
+`--pdf` sends the PDF bytes to `scripts/release/extract-supporting-source-pages.py` on stdin (pypdf; `python -I`; `B3_PYTHON` selects the interpreter). It needs no particular pypdf version, because the output hash is the guarantee. pypdf 6.20.0 reproduced all seven byte for byte. The command refuses a PDF with the wrong hash (`PDF_HASH_MISMATCH`) and any context whose output differs from the manifest (`CONTEXT_HASH`). It also refuses a manifest that disagrees with the committed source definitions (`SOURCE_DEFINITION_MISMATCH`). It writes nothing unless every context verifies. It writes only `.b3/ai-review/source-context/<sha256>.txt`, creating each file exclusively. The 0600 file and 0700 directory modes apply on POSIX only; on Windows the files inherit the folder's ACLs. After each create it re-checks the real path and every ancestor, and rolls back every file it created if a link appeared (`OUTPUT_SYMLINK`); a failed create also rolls the run back (`OUTPUT_WRITE`). It reads the PDF from the opened file with a 64 MiB bound (`PDF_TOO_LARGE`). It runs the extractor from the system temporary directory, never the checkout; `B3_PYTHON`, if set, must be an absolute path to an existing interpreter. Extractor output over 16 MiB fails as `EXTRACTOR_OUTPUT_LIMIT`. It refuses symlinked or junctioned output components and ancestors (`OUTPUT_SYMLINK`). It refuses an existing file that differs or is hardlinked (`OUTPUT_CONFLICT`). It takes no output-path argument.
 
 **Separate audit dimensions.** Each matrix row reports:
 
@@ -82,6 +82,14 @@ node scripts/release/prepare-ai-review.mjs --library supporting --star thai_tue 
 | Record integrity | `recordIntegrity` | `INTACT` / `NOT_INTACT` (reasons in `blockers`) |
 | Source reproducibility (tracked files only, so `--check` gives the same result on any host) | `source.reproducibility`, `source.reproducibilityBasis`, `source.contextSha256` | `NOT_REQUIRED`, `CLEAN_CHECKOUT` (reserved; never produced while the complete text is untracked), `REPRODUCIBLE_WITH_AUTHORIZED_SOURCE`, `NOT_REPRODUCIBLE` |
 | Source authentication, rights | `source.authentication`, `source.rights` | `UNRESOLVED` |
+
+**What is and is not verified in CI.** `--check` and the audit fail closed (`MANIFEST_REVIEW_BINDING`) unless every manifest row:
+
+- matches the committed source definitions;
+- has a `reviewedDigest` that is the record's current digest;
+- has an approved decision at that digest in the supporting ledger, whose committed report is present with its pinned sha256.
+
+`reviewInputSha256` itself can only be recomputed with the private contexts, by `--verify` on a host that rebuilt them. CI never recomputes it, and no AI report records it. Every reproducible row therefore carries `source.reviewInputBinding: MANIFEST_CLAIM_VERIFIED_LOCALLY_ONLY`. "Reviewed from the complete context" is a local verification (7/7 MATCH on 2026-11-14), not a fact that tracked evidence proves. Free-text manifest fields are limited to bounded printable ASCII, so Vietnamese source text cannot be placed there.
 
 `classification` summarises these dimensions. `RECORD_BLOCKED` is an integrity failure. `SOURCE_BLOCKED` now means only `NOT_REPRODUCIBLE` or an unchecked citation. A released record that is reproducible with the authorized source classifies as `RELEASED`. The matrix no longer embeds `origin/main`. `derivedFrom` holds the artifact's input hashes plus the manifest hash, so `--check` fails only when a tracked input changes.
 

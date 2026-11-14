@@ -14,7 +14,7 @@ import {auditSupportingRelease, MATRIX_PATH} from '../../scripts/release/audit-s
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {
     MANIFEST_PATH, MANIFEST_SCHEMA, applyTransform, checkManifestAgainstDefinitions, extractPagesWithPython, manifestProblems,
-    readManifest, rebuildSourceContexts, reviewInputSha256, sourceReproducibility, verifyReviewInputs
+    readManifest, readPdf, rebuildSourceContexts, reviewInputSha256, sourceReproducibility, verifyReviewInputs, REVIEW_INPUT_BINDING
 } from '../../scripts/release/rebuild-supporting-source-context.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -169,6 +169,19 @@ test('an existing differing, hardlinked or symlinked output, or a linked output 
     fs.writeFileSync(outside, hard.texts[0]);
     fs.linkSync(outside, path.join(hard.directory, `${hard.m.contexts[0].contextSha256}.txt`));
     assert.throws(() => hard.run(), /OUTPUT_CONFLICT/);
+    // The other (valid) context was not written either.
+    assert.deepEqual(listing(hard.directory), [`${hard.m.contexts[0].contextSha256}.txt`]);
+
+    // Same size, different bytes; and a large unexpected file is refused on size before any read.
+    const same = synthetic(t);
+    fs.mkdirSync(same.directory, {recursive: true});
+    fs.writeFileSync(path.join(same.directory, `${same.m.contexts[0].contextSha256}.txt`), 'X'.repeat(Buffer.byteLength(same.texts[0])));
+    assert.throws(() => same.run(), /OUTPUT_CONFLICT/);
+    const large = synthetic(t);
+    fs.mkdirSync(large.directory, {recursive: true});
+    fs.writeFileSync(path.join(large.directory, `${large.m.contexts[0].contextSha256}.txt`), Buffer.alloc(4 * 1024 * 1024));
+    assert.throws(() => large.run(), /OUTPUT_CONFLICT/);
+    assert.equal(fs.existsSync(path.join(large.directory, `${large.m.contexts[1].contextSha256}.txt`)), false);
 
     for (const component of ['.b3', '.b3/ai-review', '.b3/ai-review/source-context']) {
         const f = synthetic(t), elsewhere = path.join(f.dir, 'elsewhere');
@@ -179,6 +192,85 @@ test('an existing differing, hardlinked or symlinked output, or a linked output 
         assert.throws(() => f.run(), /OUTPUT_SYMLINK/, component);
         assert.deepEqual(fs.readdirSync(elsewhere), [], component);
     }
+});
+
+test('a failed create mid-run rolls back every file the run created (all or nothing)', t => {
+    const f = synthetic(t);
+    // After the first file is created, the second target appears as a directory: its exclusive create fails.
+    const result = () => f.run({hooks: {beforeWrite: (index, target) => {if (index === 1) fs.mkdirSync(target);}}});
+    assert.throws(result, /OUTPUT_WRITE/);
+    assert.equal(fs.existsSync(path.join(f.directory, `${f.m.contexts[0].contextSha256}.txt`)), false);
+    assert.ok(fs.statSync(path.join(f.directory, `${f.m.contexts[1].contextSha256}.txt`)).isDirectory());
+});
+
+test('an output directory swapped to a link after the checks is detected after the create and rolled back', t => {
+    const f = synthetic(t), elsewhere = path.join(f.dir, 'elsewhere'), moved = path.join(f.dir, 'moved');
+    fs.mkdirSync(elsewhere);
+    const swap = index => {
+        if (index !== 0) return;
+        fs.renameSync(f.directory, moved);
+        fs.symlinkSync(elsewhere, f.directory, process.platform === 'win32' ? 'junction' : 'dir');
+    };
+    assert.throws(() => f.run({hooks: {beforeWrite: swap}}), /OUTPUT_SYMLINK/);
+    assert.deepEqual(fs.readdirSync(elsewhere), []);
+    assert.deepEqual(fs.readdirSync(moved), []);
+});
+
+test('the PDF read is bounded on the opened file and the extractor launch is constrained', t => {
+    const dir = tmp(t), file = path.join(dir, 'x.pdf');
+    fs.writeFileSync(file, Buffer.alloc(32));
+    assert.equal(readPdf(file, 32).length, 32);
+    assert.throws(() => readPdf(file, 31), /PDF_TOO_LARGE/);
+    assert.throws(() => readPdf(dir), /PDF_UNAVAILABLE/);
+    assert.throws(() => readPdf(path.join(dir, 'missing.pdf')), /PDF_UNAVAILABLE/);
+    const prior = process.env.B3_PYTHON;
+    t.after(() => {if (prior === undefined) delete process.env.B3_PYTHON; else process.env.B3_PYTHON = prior;});
+    let called = false;
+    const spy = () => {called = true; return {status: 0, stdout: Buffer.from('{}')};};
+    for (const value of ['python', path.join('relative', 'python'), path.join(dir, 'missing-python')]) {
+        process.env.B3_PYTHON = value;
+        assert.throws(() => extractPagesWithPython(Buffer.alloc(1), manifest.source.pdf.sha256, [45], {spawn: spy}), /B3_PYTHON must be an absolute path/, value);
+    }
+    assert.equal(called, false);
+    delete process.env.B3_PYTHON;
+    let options;
+    extractPagesWithPython(Buffer.alloc(1), manifest.source.pdf.sha256, [45], {spawn: (cmd, args, o) => {options = o; return {status: 0, stdout: Buffer.from('{}')};}});
+    assert.equal(options.cwd, os.tmpdir());
+    assert.notEqual(path.resolve(options.cwd), path.resolve(ROOT));
+    assert.throws(() => extractPagesWithPython(Buffer.alloc(1), manifest.source.pdf.sha256, [45], {spawn: () => ({error: Object.assign(Error('big'), {code: 'ENOBUFS'})})}), /EXTRACTOR_OUTPUT_LIMIT/);
+    assert.throws(() => extractPagesWithPython(Buffer.alloc(1), manifest.source.pdf.sha256, [45], {spawn: () => ({error: Object.assign(Error('none'), {code: 'ENOENT'})})}), /EXTRACTOR_UNAVAILABLE: ENOENT/);
+});
+
+test('manifest rows must bind an approved, report-backed decision at the current digest', () => {
+    const inputs = readSupportingInputs(ROOT);
+    const rows = checkManifestAgainstDefinitions({root: ROOT, manifest, inputs});
+    assert.ok(rows.every(r => r.reviewInputBinding === REVIEW_INPUT_BINDING && r.reviewedDigestCurrent === true));
+    const stale = structuredClone(manifest);
+    stale.contexts[0].records[0].reviewedDigest = '0'.repeat(64);
+    assert.throws(() => checkManifestAgainstDefinitions({root: ROOT, manifest: stale, inputs}), /MANIFEST_REVIEW_BINDING:.*not the current digest/);
+    const target = manifest.contexts[0].records[0];
+    const ledger = JSON.parse(inputs.aiLedger), entry = ledger.entries.find(e => e.recordId === target.recordId);
+    const approval = entry.aiVerification.filter(d => d.reviewedDigest === target.reviewedDigest).at(-1);
+    const rejected = structuredClone(ledger);
+    rejected.entries.find(e => e.recordId === target.recordId).aiVerification = entry.aiVerification.map(d => d === approval ? {...d, decision: 'rejected'} : d);
+    assert.throws(() => checkManifestAgainstDefinitions({root: ROOT, manifest, inputs: {...inputs, aiLedger: JSON.stringify(rejected)}}), /MANIFEST_REVIEW_BINDING:.*no approved decision/);
+    const removed = structuredClone(ledger);
+    removed.entries.find(e => e.recordId === target.recordId).aiVerification = entry.aiVerification.filter(d => d.reviewedDigest !== target.reviewedDigest);
+    assert.throws(() => checkManifestAgainstDefinitions({root: ROOT, manifest, inputs: {...inputs, aiLedger: JSON.stringify(removed)}}), /MANIFEST_REVIEW_BINDING/);
+    const {[approval.reportPath]: _report, ...withoutReport} = inputs.reports;
+    assert.throws(() => checkManifestAgainstDefinitions({root: ROOT, manifest, inputs: {...inputs, reports: withoutReport}}), /approval report missing or sha mismatch/);
+    assert.throws(() => checkManifestAgainstDefinitions({root: ROOT, manifest, inputs: {...inputs, reports: {...inputs.reports, [approval.reportPath]: `${inputs.reports[approval.reportPath]} `}}}), /approval report missing or sha mismatch/);
+});
+
+test('free-text manifest fields are bounded printable ASCII, so source text cannot be placed there', () => {
+    const mutate = change => {const m = structuredClone(manifest); change(m); return manifestProblems(m);};
+    assert.deepEqual(manifestProblems(manifest), []);
+    const vietnamese = 'Gặp sao ở cung Mệnh';
+    for (const change of [m => {m.notice = vietnamese;}, m => {m.source.acquisition = vietnamese;}, m => {m.extractor.pageText = vietnamese;},
+        m => {m.extractor.versionPolicy = vietnamese;}, m => {m.extractor.observedReproducing.push(vietnamese);}, m => {m.notReproducible[0].reason = vietnamese;},
+        m => {m.reviewInput = vietnamese;}, m => {m.notice = 'a'.repeat(1201);}, m => {m.notReproducible[0].reason = 'a'.repeat(401);},
+        m => {m.source.acquisition = 'a'.repeat(601);}, m => {m.extractor.observedReproducing = Array(9).fill('pypdf');}])
+        assert.notDeepEqual(mutate(change), [], String(change));
 });
 
 test('the real extractor refuses PDF bytes whose sha256 differs from the manifest', t => {
@@ -232,6 +324,8 @@ test('audit dimensions: the seven are released and reproducible with the authori
         assert.equal(r.handoff.defaultReviewInputReadiness, 'BLOCKED_FULL_ORIGINAL_CONTEXT', star);
         assert.equal(r.handoff.completeSourceContext.reviewInputSha256, manifest.contexts.find(c => c.records.some(x => x.recordId === id(star))).records[0].reviewInputSha256, star);
         assert.match(r.handoff.completeSourceContext.command, /--complete-source-context$/);
+        // The matrix never implies CI recomputed reviewInputSha256.
+        assert.equal(r.source.reviewInputBinding, 'MANIFEST_CLAIM_VERIFIED_LOCALLY_ONLY', star);
     }
     const primary = row(id('tuong_quan')), secondary = row(id('tuong_quan.toan_thu'));
     assert.deepEqual([primary.classification, primary.release, primary.recordIntegrity, primary.source.reproducibility, primary.source.reproducibilityBasis],
@@ -241,6 +335,7 @@ test('audit dimensions: the seven are released and reproducible with the authori
     assert.equal(primary.starServedBy, id('tuong_quan.toan_thu'));
     assert.deepEqual([secondary.classification, secondary.release, secondary.source.reproducibility], ['RELEASED', 'released', 'NOT_REQUIRED']);
     assert.equal(Object.hasOwn(secondary, 'starServedBy'), false);
+    assert.equal(matrix.records.filter(r => Object.hasOwn(r.source, 'reviewInputBinding')).length, SEVEN.length);
     assert.deepEqual(matrix.classifications, {RECORD_BLOCKED: 1, RELEASED: 79});
     assert.deepEqual(matrix.sourceReproducibility, {NOT_REPRODUCIBLE: 1, NOT_REQUIRED: 72, REPRODUCIBLE_WITH_AUTHORIZED_SOURCE: 7});
     // OD-SRC-TB-01: Tân Biên text committed before the decision is never relied on, so nothing is CLEAN_CHECKOUT.

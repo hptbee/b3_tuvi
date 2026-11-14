@@ -7,7 +7,7 @@ import {decisionProblem} from '../../backend/src/knowledge/stars/aiReleasePolicy
 import {listCatalogStars, getStarById} from '../../backend/src/engine/starCatalog.js';
 import {canonicalJson, sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
 import {buildBundle, writeBundle} from './prepare-ai-review.mjs';
-import {MANIFEST_PATH, REPRODUCIBILITY, definitionCitations, readManifest, sourceReproducibility as reproducibilityOf} from './rebuild-supporting-source-context.mjs';
+import {MANIFEST_PATH, REPRODUCIBILITY, REVIEW_INPUT_BINDING, checkManifestAgainstDefinitions, definitionCitations, readManifest, sourceReproducibility as reproducibilityOf} from './rebuild-supporting-source-context.mjs';
 
 export const MATRIX_PATH = 'docs/engineering/release-preparation/supporting-release-audit/matrix.generated.json';
 /** Readiness of one record. Record integrity and source reproducibility are separate dimensions, and publication is never
@@ -41,6 +41,9 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
     if (canonicalJson(committed) !== canonicalJson(artifact)) throw Error('STALE_SUPPORTING_RELEASE');
     // Tracked metadata only (locators, transforms, hashes): reproducibility never depends on this host's private cache.
     const manifest = readManifest(root);
+    // Fails closed unless every manifest row matches the committed source definitions and an approved, report-backed
+    // decision at the record's current digest. reviewInputSha256 itself is only recomputed locally (--verify).
+    checkManifestAgainstDefinitions({root, manifest, inputs});
     const records = packet.records.map(record => {
         // A record that needs the complete original context is reviewable only from the private context rebuilt from the
         // authorized source (source-context manifest). If its registered base content is not releasable (for example it still
@@ -79,7 +82,9 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
             // source.authentication and source.rights (ledger). `classification` is the readiness summary over them.
             classification, recordIntegrity: result.checks.integrity ? 'INTACT' : 'NOT_INTACT',
             source: {integrity: result.checks.integrity, reproducibility: reproducibility.status, reproducibilityBasis: reproducibility.basis,
-                contextSha256: reproducibility.contextSha256, citationCount: bundle.citations.length,
+                contextSha256: reproducibility.contextSha256,
+                ...(reproducibility.status === REPRODUCIBILITY.REPRODUCIBLE_WITH_AUTHORIZED_SOURCE ? {reviewInputBinding: REVIEW_INPUT_BINDING} : {}),
+                citationCount: bundle.citations.length,
                 spans: bundle.citations.map(c => ({key: c.key, path: c.sourceDefinition?.path ?? null, lfSha256: c.lfSha256,
                     checked: c.lfSha256Matches === true && !c.unavailable})),
                 fidelity: 'REQUIRES_INDEPENDENT_EDITORIAL_VERDICT', authentication: entry.sourceAuthentication.status, rights: entry.rights.status},

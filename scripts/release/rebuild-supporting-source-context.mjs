@@ -11,6 +11,7 @@
 // No pypdf version is required: the output sha256 is the guarantee.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -34,6 +35,13 @@ const HEX = /^[a-f0-9]{64}$/u;
 // A heading locator is a section number only ("3.56."), never prose.
 const HEADING = /^\d{1,2}(?:\.\d{1,3}){1,3}\.$/u;
 const MAX_PDF_BYTES = 64 * 1024 * 1024;
+const MAX_EXTRACT_BYTES = 16 * 1024 * 1024;
+// Free-text manifest fields: printable ASCII only, bounded. Tan Bien text is Vietnamese, so it cannot fit (OD-SRC-TB-01).
+const ASCII_TEXT = /^[\x20-\x7e]+$/u;
+const freeText = (value, max) => typeof value === 'string' && value.length <= max && ASCII_TEXT.test(value);
+/** How far reviewInputSha256 is verified: tracked checks bind the row to an approved current digest, but only --verify
+ * with the private contexts recomputes the hash. CI never recomputes it. */
+export const REVIEW_INPUT_BINDING = 'MANIFEST_CLAIM_VERIFIED_LOCALLY_ONLY';
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const exactKeys = (value, keys) => isObject(value) && canonicalJson(Object.keys(value).sort()) === canonicalJson([...keys].sort());
 const positive = value => Number.isInteger(value) && value >= 1;
@@ -103,11 +111,17 @@ export function manifestProblems(manifest) {
     if (manifest.schema !== MANIFEST_SCHEMA) problems.push('schema');
     if (manifest.verification !== 'BYTE_AND_PARSED_TEXT_INTEGRITY_ONLY') problems.push('verification');
     if (manifest.sourceAuthentication !== 'UNRESOLVED' || manifest.rights !== 'UNRESOLVED') problems.push('authentication and rights must stay UNRESOLVED');
+    if (!freeText(manifest.notice, 1200)) problems.push('notice text');
+    if (!freeText(manifest.reviewInput, 600)) problems.push('reviewInput text');
     const source = manifest.source;
     if (!exactKeys(source, ['sourceId', 'editionId', 'pdf', 'acquisition']) || !exactKeys(source.pdf, ['url', 'sha256', 'pageCount'])
-        || !/^https:\/\//u.test(source.pdf.url) || !HEX.test(source.pdf.sha256) || !positive(source.pdf.pageCount)) problems.push('source');
-    if (!exactKeys(manifest.extractor, ['name', 'pageText', 'versionPolicy', 'observedReproducing']) || manifest.extractor.name !== 'pypdf'
-        || !Array.isArray(manifest.extractor.observedReproducing)) problems.push('extractor');
+        || !/^https:\/\//u.test(source.pdf.url) || !freeText(source.pdf.url, 300) || !HEX.test(source.pdf.sha256) || !positive(source.pdf.pageCount)
+        || !freeText(source.acquisition, 600) || !freeText(source.sourceId, 80) || !freeText(source.editionId, 80)) problems.push('source');
+    const extractor = manifest.extractor;
+    if (!exactKeys(extractor, ['name', 'pageText', 'versionPolicy', 'observedReproducing']) || extractor.name !== 'pypdf'
+        || !freeText(extractor.pageText, 300) || !freeText(extractor.versionPolicy, 300)
+        || !Array.isArray(extractor.observedReproducing) || extractor.observedReproducing.length > 8
+        || extractor.observedReproducing.some(v => !freeText(v, 120))) problems.push('extractor');
     if (!Array.isArray(manifest.contexts) || !Array.isArray(manifest.notReproducible)) return [...problems, 'lists'];
     const contextHashes = new Set(), recordRows = new Map();
     for (const context of manifest.contexts) {
@@ -132,7 +146,8 @@ export function manifestProblems(manifest) {
         }
     }
     for (const row of manifest.notReproducible) {
-        if (!exactKeys(row, ['recordId', 'contextSha256', 'reason']) || !HEX.test(row.contextSha256) || typeof row.reason !== 'string') problems.push('notReproducible row');
+        if (!exactKeys(row, ['recordId', 'contextSha256', 'reason']) || !HEX.test(row.contextSha256) || !freeText(row.reason, 400)
+            || typeof row.recordId !== 'string' || !row.recordId.startsWith(`${LIBRARY_ID}.`)) problems.push('notReproducible row');
         else if (recordRows.has(row.recordId) || contextHashes.has(row.contextSha256)) problems.push(`both reproducible and not ${row.recordId}`);
     }
     return problems;
@@ -196,16 +211,28 @@ export function sourceReproducibility({record, citations, required, manifest}) {
 
 const recordKeyOf = recordId => recordId.slice(LIBRARY_ID.length + 1);
 
-/** Every manifest context must equal the committed source definition of every record it serves. Throws on any gap. */
-export function checkManifestAgainstDefinitions({root = REPO_ROOT, manifest = readManifest(root)} = {}) {
-    const packet = JSON.parse(readSupportingInputs(root).packet);
+/**
+ * Every manifest context must equal the committed source definition of every record it serves, and every row's
+ * reviewedDigest must be the record's current digest with an approved decision in the supporting ledger whose committed
+ * report is present with the pinned sha256. Throws on any gap. This binds the row to an approval; it does not recompute
+ * reviewInputSha256 (only --verify, with the private contexts, does: REVIEW_INPUT_BINDING).
+ */
+export function checkManifestAgainstDefinitions({root = REPO_ROOT, manifest = readManifest(root), inputs = readSupportingInputs(root)} = {}) {
+    const packet = JSON.parse(inputs.packet), ledger = JSON.parse(inputs.aiLedger);
     const rows = [];
     for (const context of manifest.contexts) for (const row of context.records) {
         const record = packet.records.find(r => r.recordId === row.recordId);
         if (!record) throw Error(`SOURCE_DEFINITION_MISMATCH:${row.recordId}: record missing`);
         const problem = definitionMismatch(manifest, context, committedContexts(buildBundle('supporting', recordKeyOf(row.recordId), {root}).citations).get(context.contextSha256));
         if (problem) throw Error(`SOURCE_DEFINITION_MISMATCH:${row.recordId}: ${problem}`);
-        rows.push({recordId: row.recordId, contextSha256: context.contextSha256, reviewedDigestCurrent: record.contentDigest === row.reviewedDigest});
+        if (row.reviewedDigest !== record.contentDigest) throw Error(`MANIFEST_REVIEW_BINDING:${row.recordId}: reviewedDigest is not the current digest`);
+        const decisions = ledger.entries?.find(e => e.recordId === row.recordId)?.aiVerification ?? [];
+        const approved = decisions.filter(d => d.reviewedDigest === row.reviewedDigest).at(-1);
+        if (approved?.decision !== 'approved') throw Error(`MANIFEST_REVIEW_BINDING:${row.recordId}: no approved decision at reviewedDigest`);
+        const report = inputs.reports?.[approved.reportPath];
+        if (typeof report !== 'string' || sha256Hex(report) !== approved.reportSha256) throw Error(`MANIFEST_REVIEW_BINDING:${row.recordId}: approval report missing or sha mismatch`);
+        rows.push({recordId: row.recordId, contextSha256: context.contextSha256, reviewedDigestCurrent: true, approvalReport: approved.reportPath,
+            reviewInputBinding: REVIEW_INPUT_BINDING});
     }
     for (const row of manifest.notReproducible) {
         const record = packet.records.find(r => r.recordId === row.recordId);
@@ -215,28 +242,49 @@ export function checkManifestAgainstDefinitions({root = REPO_ROOT, manifest = re
 }
 
 /** Default extractor: the authorized PDF bytes go to pypdf on stdin; returns {version, pdfSha256, pageCount, pages}. */
-export function extractPagesWithPython(bytes, expectedSha256, pages) {
-    const python = process.env.B3_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
-    const run = spawnSync(python, ['-I', EXTRACTOR, expectedSha256, ...pages.map(String)], {input: bytes, maxBuffer: 16 * 1024 * 1024});
+export function extractPagesWithPython(bytes, expectedSha256, pages, {spawn = spawnSync} = {}) {
+    const configured = process.env.B3_PYTHON;
+    if (configured !== undefined && configured !== '') {
+        let stat = null;
+        try { stat = path.isAbsolute(configured) ? fs.statSync(configured) : null; } catch { /* reported below */ }
+        if (!stat?.isFile()) throw Error('EXTRACTOR_UNAVAILABLE: B3_PYTHON must be an absolute path to an existing interpreter');
+    }
+    const python = configured || (process.platform === 'win32' ? 'python' : 'python3');
+    // A neutral cwd: on Windows a bare command name is searched in the cwd before PATH, so never in the checkout.
+    const run = spawn(python, ['-I', EXTRACTOR, expectedSha256, ...pages.map(String)], {input: bytes, maxBuffer: MAX_EXTRACT_BYTES, cwd: os.tmpdir()});
+    if (run.error?.code === 'ENOBUFS') throw Error('EXTRACTOR_OUTPUT_LIMIT');
     if (run.error) throw Error(`EXTRACTOR_UNAVAILABLE: ${run.error.code ?? run.error.message}`);
     if (run.status !== 0) throw Error(`EXTRACTOR_FAILED: ${String(run.stderr).trim().split('\n').at(-1)}`);
     return JSON.parse(run.stdout.toString('utf8'));
 }
 
-function readPdf(pdfPath) {
+/** Bounded read of the opened file itself (no stat-then-read race): at most `maxBytes`. */
+export function readPdf(pdfPath, maxBytes = MAX_PDF_BYTES) {
     if (typeof pdfPath !== 'string' || !pdfPath) throw Error('PDF_PATH');
-    let stat;
-    try { stat = fs.statSync(pdfPath); } catch { throw Error('PDF_UNAVAILABLE'); }
-    if (!stat.isFile() || stat.size > MAX_PDF_BYTES) throw Error('PDF_UNAVAILABLE');
-    return fs.readFileSync(pdfPath);
+    let fd;
+    try { fd = fs.openSync(pdfPath, 'r'); } catch { throw Error('PDF_UNAVAILABLE'); }
+    try {
+        const stat = fs.fstatSync(fd);
+        if (!stat.isFile()) throw Error('PDF_UNAVAILABLE');
+        if (stat.size > maxBytes) throw Error('PDF_TOO_LARGE');
+        const buffer = Buffer.alloc(maxBytes + 1);
+        let count = 0;
+        for (;;) {
+            const n = fs.readSync(fd, buffer, count, buffer.length - count, null);
+            count += n;
+            if (!n || count === buffer.length) break;
+        }
+        if (count > maxBytes) throw Error('PDF_TOO_LARGE');
+        return buffer.subarray(0, count);
+    } finally { fs.closeSync(fd); }
 }
 
 function statIfPresent(target) {
     try { return fs.lstatSync(target); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
 }
 
-/** All-or-nothing exclusive writes into <root>/.b3/ai-review/source-context only. */
-function writeContexts(root, outputs) {
+/** All-or-nothing exclusive writes into <root>/.b3/ai-review/source-context only. `hooks` exist for tests only. */
+function writeContexts(root, outputs, hooks = {}) {
     const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY, 'source-context');
     let current = path.resolve(root);
     for (const component of [...OUTPUT_DIRECTORY.split('/'), 'source-context']) {
@@ -248,20 +296,32 @@ function writeContexts(root, outputs) {
     // Plan every target before creating anything: a differing or unsafe existing file refuses the whole run.
     const plan = outputs.map(({contextSha256, bytes}) => {
         const target = path.join(directory, `${contextSha256}.txt`), stat = statIfPresent(target);
-        if (stat && (stat.isSymbolicLink() || !stat.isFile() || stat.nlink !== 1 || !fs.readFileSync(target).equals(bytes))) throw Error(`OUTPUT_CONFLICT:${contextSha256}`);
+        // Size first, so an unexpected large existing file is never read.
+        if (stat && (stat.isSymbolicLink() || !stat.isFile() || stat.nlink !== 1 || stat.size !== bytes.length || !fs.readFileSync(target).equals(bytes))) throw Error(`OUTPUT_CONFLICT:${contextSha256}`);
         return {contextSha256, target, bytes, exists: Boolean(stat)};
     });
     fs.mkdirSync(directory, {recursive: true, mode: 0o700});
     try { checkAncestors(directory); } catch { throw Error('OUTPUT_SYMLINK'); }
-    const created = [];
-    try {
-        for (const item of plan.filter(p => !p.exists)) {
-            fs.writeFileSync(item.target, item.bytes, {flag: 'wx', mode: 0o600});
-            created.push(item.target);
+    const realDirectory = fs.realpathSync(directory), created = [];
+    // Remove only files this run created, by the real path each had right after its exclusive create.
+    const rollback = () => {
+        for (const {real, bytes} of created.reverse()) {
+            const stat = statIfPresent(real);
+            if (stat?.isFile() && !stat.isSymbolicLink() && stat.nlink === 1 && stat.size === bytes.length) fs.rmSync(real, {force: true});
         }
-    } catch (error) {
-        for (const target of created) fs.rmSync(target, {force: true});
-        throw Error(`OUTPUT_WRITE:${error.code ?? error.message}`);
+    };
+    for (const [index, item] of plan.filter(p => !p.exists).entries()) {
+        try {
+            hooks.beforeWrite?.(index, item.target);
+            fs.writeFileSync(item.target, item.bytes, {flag: 'wx', mode: 0o600});
+        } catch (error) { rollback(); throw Error(`OUTPUT_WRITE:${error.code ?? error.message}`); }
+        let real;
+        try { real = fs.realpathSync(item.target); } catch { real = null; }
+        if (real) created.push({real, bytes: item.bytes});
+        // An ancestor swapped to a link between the check and the create is caught here and the whole run rolled back.
+        let safe = real === path.join(realDirectory, path.basename(item.target));
+        try { checkAncestors(directory); } catch { safe = false; }
+        if (!safe) { rollback(); throw Error('OUTPUT_SYMLINK'); }
     }
     return {written: plan.filter(p => !p.exists).map(p => p.contextSha256), unchanged: plan.filter(p => p.exists).map(p => p.contextSha256)};
 }
@@ -272,7 +332,7 @@ function writeContexts(root, outputs) {
  * extractor and definition check, and a temporary output root.
  */
 export function rebuildSourceContexts({root = REPO_ROOT, outputRoot = root, pdfPath, extract = extractPagesWithPython,
-    manifest = readManifest(root), checkDefinitions = checkManifestAgainstDefinitions} = {}) {
+    manifest = readManifest(root), checkDefinitions = checkManifestAgainstDefinitions, hooks = {}} = {}) {
     const problems = manifestProblems(manifest);
     if (problems.length) throw Error(`SOURCE_CONTEXT_MANIFEST_INVALID: ${problems.join('; ')}`);
     checkDefinitions({root, manifest});
@@ -287,7 +347,7 @@ export function rebuildSourceContexts({root = REPO_ROOT, outputRoot = root, pdfP
         if (sha256Hex(text) !== context.contextSha256) throw Error(`CONTEXT_HASH:${context.records.map(r => r.recordId).join(',')}`);
         return {contextSha256: context.contextSha256, bytes: Buffer.from(text, 'utf8')};
     });
-    return {extractor: {name: 'pypdf', version: extracted.version ?? null}, ...writeContexts(outputRoot, outputs),
+    return {extractor: {name: 'pypdf', version: extracted.version ?? null}, ...writeContexts(outputRoot, outputs, hooks),
         verification: manifest.verification, sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED', review: 'REVIEW_NOT_PERFORMED'};
 }
 
