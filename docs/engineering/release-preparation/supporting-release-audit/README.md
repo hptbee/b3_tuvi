@@ -1,5 +1,7 @@
 # Canonical supporting-star release audit and editorial release
 
+> **Checkpoint 2026-11-14 (source reproducibility, branch `phutinh/source-reproducibility` from `main` `41d99352`).** The sections below are a dated snapshot and are kept as written. The [live matrix](matrix.generated.json) now covers 79 catalog identities and **80 canonical records: 79 RELEASED, 1 RECORD_BLOCKED** (the withheld Tướng Quân primary record; the star itself is served from `supporting-stars-v1.tuong_quan.toan_thu`). Publication is unchanged: the artifact was not touched and `buildStarRelease.mjs --check` still reports 79 released. See [Source-context reproducibility](#source-context-reproducibility) below.
+
 Baseline: `origin/main` `2d34343d`. The [live matrix](matrix.generated.json) covers **79 catalog supporting identities and 45 canonical knowledge records**. Outcome of this change: **37 RELEASED, 8 WITHHELD** (two rejected for missing source text, six `SOURCE_BLOCKED` and never reviewed).
 
 ## What happened
@@ -46,3 +48,54 @@ npm run test --prefix frontend -- Supporting SupportingStarMeaning supportingSta
 ```
 
 `--prepare` writes private local bundles and the metadata matrix, never a report or a decision. Do not commit the bundles.
+
+## Source-context reproducibility
+
+Added 2026-11-14. Eight records (`thien_tai`, `giai_than`, `thai_tue`, `quan_phu_f9`, `thieu_am`, `dau_quan`, `pha_toai` and the Tướng Quân primary `tuong_quan`) can only be reviewed with the complete original Tân Biên section, not with the retained anchors alone. Their default review bundle is `BLOCKED_FULL_ORIGINAL_CONTEXT`. The seven reviewed records were reviewed from complete contexts held in the Git-ignored folder `.b3/ai-review/source-context/`. Before this change the matrix classified all eight as `SOURCE_BLOCKED` permanently, even the released ones.
+
+The [source-context manifest](source-context-manifest.json) (`b3.supporting-private-context-reproduction/2`) now records how to rebuild those private contexts from the authorized PDF. It holds no source text, only:
+
+- the PDF identity: URL, sha256, page count, source and edition id;
+- for each context: its `contextSha256` (equal to the committed source definition's `sectionLfSha256` or `parsedSectionLfSha256`), the format, the page, the section number and the transform (a section-number heading substring, or a page-line range with rstrip and an explicit single-space line join);
+- for each record it serves: `recordId`, `reviewedDigest` (the approved current digest) and `reviewInputSha256`. `reviewInputSha256` is the sha256 of the canonical complete review bundle without `currentEvaluation`. On 2026-11-14 all seven equalled the review-time private bundles, with only that evaluation snapshot left out.
+
+**Owner decision [OD-SRC-TB-01](../../../planning/adoption/OD-SRC-TB-01.decision.md) (2026-11-14):** no new Tân Biên source text may be committed. Evidence is this locator and hash manifest plus a local rebuild from the PDF. Some Tân Biên evidence files were committed before this decision: `supporting-luu-ha-1` §3.54, `supporting-tanbien-pairs-1/evidence`, the `v3-p2-supporting-*` evidence and the `supporting-campaign/source-audit/*/evidence` files. They are left unchanged for a later decision. `source.reproducibility` never relies on those committed texts. That is why the seven records are `REPRODUCIBLE_WITH_AUTHORIZED_SOURCE` and not `CLEAN_CHECKOUT`, even though their text could be derived from those files.
+
+The manifest supersedes [held-review/context-reproduction.json](../../supporting-campaign/held-review/context-reproduction.json), which binds superseded digests and is kept as history. `scripts/release/recover-supporting-held-context.py` is also kept as history. It needs PyMuPDF and cannot rebuild Thiếu Âm. pypdf alone rebuilds all seven.
+
+**Acquisition and exact locator.** The source is Thái Thứ Lang, *Tử Vi Đẩu Số Tân Biên*, edition `tan-bien-retypeset-277-cover-1956` (`sourceId thai-thu-lang-tan-bien`). It is the public PDF at `https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf`, which is the URL the committed source definitions record. It must be byte-identical: sha256 `941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458`, 277 pages. The contexts are §3.47 (p. 45), §3.51 and §3.55 (p. 46), §3.56 (p. 46) and §3.58–3.60 (p. 47). The PDF, its text layer and the rebuilt contexts are never committed ([RIGHTS_MATRIX](../../../knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json) T1-WORK and T1-PDF2014; `sources.json`: "Không chép nguyên văn"). Lawful access to the public download is assumed, not established. Source authentication and rights stay **UNRESOLVED**.
+
+```sh
+node scripts/release/rebuild-supporting-source-context.mjs --check                 # tracked manifest vs committed source definitions
+node scripts/release/rebuild-supporting-source-context.mjs --pdf /path/to/Tu-vi-dau-so.pdf
+node scripts/release/rebuild-supporting-source-context.mjs --verify                # complete bundles vs reviewInputSha256 (local only)
+node scripts/release/prepare-ai-review.mjs --library supporting --star thai_tue --complete-source-context
+```
+
+`--pdf` sends the PDF bytes to `scripts/release/extract-supporting-source-pages.py` on stdin (pypdf; `python -I`; `B3_PYTHON` selects the interpreter). It needs no particular pypdf version, because the output hash is the guarantee. pypdf 6.20.0 reproduced all seven byte for byte. The command refuses a PDF with the wrong hash (`PDF_HASH_MISMATCH`) and any context whose output differs from the manifest (`CONTEXT_HASH`). It also refuses a manifest that disagrees with the committed source definitions (`SOURCE_DEFINITION_MISMATCH`). It writes nothing unless every context verifies. It writes only `.b3/ai-review/source-context/<sha256>.txt`, creating each file exclusively and mode 0600. It refuses symlinked or junctioned output components and ancestors (`OUTPUT_SYMLINK`). It refuses an existing file that differs or is hardlinked (`OUTPUT_CONFLICT`). It takes no output-path argument.
+
+**Separate audit dimensions.** Each matrix row reports:
+
+| Dimension | Field | Values |
+| --- | --- | --- |
+| Publication (from the artifact) | `release` | `released` / `withheld`; `starServedBy` when another record of the same star is served |
+| Record integrity | `recordIntegrity` | `INTACT` / `NOT_INTACT` (reasons in `blockers`) |
+| Source reproducibility (tracked files only, so `--check` gives the same result on any host) | `source.reproducibility`, `source.reproducibilityBasis`, `source.contextSha256` | `NOT_REQUIRED`, `CLEAN_CHECKOUT` (reserved; never produced while the complete text is untracked), `REPRODUCIBLE_WITH_AUTHORIZED_SOURCE`, `NOT_REPRODUCIBLE` |
+| Source authentication, rights | `source.authentication`, `source.rights` | `UNRESOLVED` |
+
+`classification` summarises these dimensions. `RECORD_BLOCKED` is an integrity failure. `SOURCE_BLOCKED` now means only `NOT_REPRODUCIBLE` or an unchecked citation. A released record that is reproducible with the authorized source classifies as `RELEASED`. The matrix no longer embeds `origin/main`. `derivedFrom` holds the artifact's input hashes plus the manifest hash, so `--check` fails only when a tracked input changes.
+
+| Record | Before | After | Source reproducibility |
+| --- | --- | --- | --- |
+| `thien_tai`, `giai_than`, `thai_tue`, `quan_phu_f9`, `thieu_am`, `dau_quan`, `pha_toai` | SOURCE_BLOCKED (released) | RELEASED | REPRODUCIBLE_WITH_AUTHORIZED_SOURCE |
+| `tuong_quan` (primary) | SOURCE_BLOCKED (withheld) | RECORD_BLOCKED (withheld; star served by `tuong_quan.toan_thu`) | NOT_REPRODUCIBLE |
+| `tuong_quan.toan_thu` | RELEASED | RELEASED | NOT_REQUIRED |
+
+The Tướng Quân primary record has two problems. Its registered public content carries Han characters (`RECORD_MALFORMED`), so no review bundle can be built. Separately, its §3.67 context hash `a207164e…` is not reproduced by any documented transform of pypdf page 48: four of its five clause hashes reproduce and the last does not. It stays withheld. Nothing here revises it or decides precedence between the two Tướng Quân records.
+
+Commands:
+
+```sh
+node scripts/release/audit-supporting-release.mjs --check
+node --test backend/test/supportingSourceReproducibility.test.mjs backend/test/supportingReleaseAudit.test.mjs
+```
