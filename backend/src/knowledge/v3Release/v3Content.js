@@ -152,12 +152,13 @@ export const BATCH_G_UNIT_IDS=Object.freeze([...QUAN_LOC_G_UNIT_IDS,...TU_TUC_G_
 export const BATCH_G_DECISION_UNIT_IDS=Object.freeze(['P2:thien_phu:quan_loc:1','P2:tu_vi:tu_tuc:1']);
 // Batch H palace cohorts (*-h-cohort, cohort /2; research packets docs/knowledge/research/v3-p2-batch-h-units): palace-family encodings of the
 // two pair clauses whose frozen REF001 star-spec units (P2:thai_am:phu_mau:5, P2:thien_co:tu_tuc:5) cannot be registered (the REF001
-// cohort path is convention-free only; the prepared registration is bounded to one record). Both are READY_PENDING_DECISION (servedUnder
-// the AUTHORITY_V2 P2-SETS record). All WITHHELD until each digest has its own registered AI editorial review.
+// cohort path is convention-free only; the prepared registration is bounded to one record). READY_PENDING_DECISION (servedUnder the
+// AUTHORITY_V2 P2-SETS record); WITHHELD until its digest has its own registered AI editorial review. The batch-H Tử Tức unit
+// P2:thien_co:tu_tuc:7 is NOT registered: its cell thien_co:tu_tuc carries the structural cell dispute CSI-D-032 (kind
+// structural_impossible_branch), which the fixed published palace dispute closure (p2Palaces.js) does not admit.
 export const PHU_MAU_H_UNIT_IDS=Object.freeze(['P2:thai_am:phu_mau:6']);
-export const TU_TUC_H_UNIT_IDS=Object.freeze(['P2:thien_co:tu_tuc:7']);
-export const BATCH_H_UNIT_IDS=Object.freeze([...PHU_MAU_H_UNIT_IDS,...TU_TUC_H_UNIT_IDS]);
-// Batch H units that carry a servedUnder declaration (READY_PENDING_DECISION): both.
+export const BATCH_H_UNIT_IDS=Object.freeze([...PHU_MAU_H_UNIT_IDS]);
+// Batch H units that carry a servedUnder declaration (READY_PENDING_DECISION): all registered ones.
 export const BATCH_H_DECISION_UNIT_IDS=Object.freeze([...BATCH_H_UNIT_IDS]);
 export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS]);
 // Supporting-star contextual units are separate from the 168 major-star cell matrix. Registration is not release.
@@ -235,7 +236,7 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral'],'P2:that_sat:huynh_de:1':['that_sat','huynh_de',[],'unfavourable'],
  'P2:tu_vi:dien_trach:1':['tu_vi','dien_trach',[],'favourable'],'P2:thien_co:dien_trach:1':['thien_co','dien_trach',[],'mixed'],'P2:thien_phu:dien_trach:1':['thien_phu','dien_trach',[],'favourable'],'P2:thien_luong:dien_trach:1':['thien_luong','dien_trach',['thien_co'],'favourable'],
  // Batch H palace cohorts.
- 'P2:thai_am:phu_mau:6':['thai_am','phu_mau',['thien_dong'],'favourable'],'P2:thien_co:tu_tuc:7':['thien_co','tu_tuc',['thai_am'],'neutral'],
+ 'P2:thai_am:phu_mau:6':['thai_am','phu_mau',['thien_dong'],'favourable'],
  // Batch G palace cohorts.
  'P2:thien_luong:quan_loc:1':['thien_luong','quan_loc',['thien_co'],'favourable'],'P2:thien_luong:quan_loc:2':['thien_luong','quan_loc',['thien_dong'],'favourable'],
  'P2:thien_phu:quan_loc:1':['thien_phu','quan_loc',['tu_vi'],'favourable'],'P2:tu_vi:tu_tuc:1':['tu_vi','tu_tuc',['pha_quan'],'neutral'],

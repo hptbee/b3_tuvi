@@ -95,7 +95,7 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Batch G palace cohorts (*-g-cohort), in BATCH_G_UNIT_IDS order.
  "00093b06a5efa9065e74667c39bc9440c07d3911cf495b8e3fb2ac43c7f2303d","f699f07b9076b928f118033bea0385fae65a1698c76da8ef71ed496c4a6ffc5a","7af6293f8df06b0bf96e42d25b15170d7450e032094b2d303fdf40b2dec07b34","be90438c2178c303b1802c39b78da3a7dc9cac1a8a2ca595c674c066e79e1a8e",
  // Batch H palace cohorts (*-h-cohort), in BATCH_H_UNIT_IDS order.
- "af7e7ce3f0bd8605953f12e5cdbcdf2717a237bc009e717d48b028bd59f4840b","1aee644202c554aaacdc71bf16928cea40f63844e48d9e5648ab6803c25cfb33",
+ "af7e7ce3f0bd8605953f12e5cdbcdf2717a237bc009e717d48b028bd59f4840b",
  // Supporting T1 definitions retain their reviewed source identities.
  "ee516a62dbbe41a03562d16b7939044d58f0f6bb63e0cedccc8eabe1289b0adf","9ba9b47370f1cd2876f850fbc1067ae277a029530a28c8c994c142bf10023c96","7bba42d9a1d76ea8c6b6a706f8a5d83de9afa7cbcb11870be0f9aac0ab1fd746","39c32bf32d6758d1732025f955f56a59f12bcc9eb5eca0253a7e778a42a23cf6","98c8095a035e07d9f8a5cda85268102bb0fbea704da3ae16e3c6cfc873d8777d","e6ee59ec2c1d713e148d3535d45fb81c8b443e0a102f352a8395955a065710d4","52f996606d81c563222740f28d8bbbd949ac02cc1ff5bf0eb0bbfb040ff55c9c","f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
