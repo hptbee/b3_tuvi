@@ -173,6 +173,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6Mg': 'cd320f82b0ff78095c927ad3387b086f39f35764394a942e14c64a6a9e213813', // P2:tham_lang:phu_the:2
     'v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE': '10bbba4bb9871bb594b82344b1b5112b6689f983a7c8a9d955f98f41a30c2225', // P2:pha_quan:tu_tuc:1
     'v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI': '3942eaf712c035c4b50cae0a5219a0b7bcebfff9b902eec17424c5af33106a78', // P2:pha_quan:tu_tuc:2
+    // Batch G palace cohorts (*-g-cohort, independent AI reviews): the two Thien Luong / Quan Loc units approved (READY, presence-only,
+    // served); the Thien Phu / Quan Loc and Tu Vi / Tu Tuc units are withheld (AI_REJECTED).
+    'v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6MQ': '3bb2d2a4008a483457a6cb8fa5222e53db2d08dd13dae0f361a02afab72baf53', // P2:thien_luong:quan_loc:1
+    'v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6Mg': '6678d105ed5ab05923fbd55096094f9c480fe9c0a271a4ced5e4fdfc26415838', // P2:thien_luong:quan_loc:2
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.

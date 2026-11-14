@@ -18,7 +18,9 @@ export const PALACE_REFS={
         // Batch E (v3-p2-batch-e-units): one packet per function palace.
         {id:'tutuce',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-e-units/tu-tuc-units-e.json`},{id:'noboce',palace:'no_boc',packetRef:`${R}v3-p2-batch-e-units/no-boc-units-e.json`},{id:'dientrache',palace:'dien_trach',packetRef:`${R}v3-p2-batch-e-units/dien-trach-units-e.json`},{id:'huynhdee',palace:'huynh_de',packetRef:`${R}v3-p2-batch-e-units/huynh-de-units-e.json`},
         // Batch F (v3-p2-batch-f-units): one packet per function palace.
-        {id:'phumauf',palace:'phu_mau',packetRef:`${R}v3-p2-batch-f-units/phu-mau-units-f.json`},{id:'phucducf',palace:'phuc_duc',packetRef:`${R}v3-p2-batch-f-units/phuc-duc-units-f.json`},{id:'taibachf',palace:'tai_bach',packetRef:`${R}v3-p2-batch-f-units/tai-bach-units-f.json`},{id:'phuthef',palace:'phu_the',packetRef:`${R}v3-p2-batch-f-units/phu-the-units-f.json`},{id:'tutucf',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-f-units/tu-tuc-units-f.json`}],
+        {id:'phumauf',palace:'phu_mau',packetRef:`${R}v3-p2-batch-f-units/phu-mau-units-f.json`},{id:'phucducf',palace:'phuc_duc',packetRef:`${R}v3-p2-batch-f-units/phuc-duc-units-f.json`},{id:'taibachf',palace:'tai_bach',packetRef:`${R}v3-p2-batch-f-units/tai-bach-units-f.json`},{id:'phuthef',palace:'phu_the',packetRef:`${R}v3-p2-batch-f-units/phu-the-units-f.json`},{id:'tutucf',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-f-units/tu-tuc-units-f.json`},
+        // Batch G (v3-p2-batch-g-units): one packet per function palace.
+        {id:'quanlocg',palace:'quan_loc',packetRef:`${R}v3-p2-batch-g-units/quan-loc-units-g.json`},{id:'tutucg',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-g-units/tu-tuc-units-g.json`}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{

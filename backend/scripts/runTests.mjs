@@ -320,6 +320,7 @@ export const integrationTests = [
     'test/v3DomainServed.integration.test.mjs',
     'test/p2BatchEServed.integration.test.mjs',
     'test/p2BatchFServed.integration.test.mjs',
+    'test/p2BatchGServed.integration.test.mjs',
     'test/m2VuKhucPrerequisites.integration.test.mjs',
     'test/p2ThienTuongQuanLoc.integration.test.mjs',
     'test/quanLocThaiDuongPublic.integration.test.mjs',
