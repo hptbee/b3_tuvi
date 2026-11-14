@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_viet",
+  "reviewedDigest": "7e69b67b3da96df5d8c00634a9da74d865b0ce96688414e502c07a671d21e1ce",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T16:15:36Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "WS1 says 上界和合之神; the text renders only 'thần hòa hợp' and drops 'thượng giới'. The meaning holds, but 'thần hòa hợp của thượng giới' would be closer.",
+          "locator": "sections[1].paragraphs[1]; KV-WS1:10"
+        },
+        {
+          "severity": "LOW",
+          "text": "J3:496 commentary has 二上在命, which looks like a transcription slip for 二星. The text renders it as 'hai sao' without saying it has emended the line. The emendation is reasonable.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:496"
+        },
+        {
+          "severity": "INFO",
+          "text": "J3:505 commentary counts the stars as 三星 while naming 左右魁鉞. The text sidesteps the count, which is acceptable.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:505"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "J2:449 says 女命逢吉多為宰相婦, which parses as either 逢吉 / 多為 or 逢吉多 / 為. The text reads 'gặp nhiều cát tinh thì phần nhiều', taking 多 both ways. It is slightly stricter than either reading and is harmless.",
+          "locator": "sections[1].paragraphs[4]; KV-J2:449"
+        },
+        {
+          "severity": "LOW",
+          "text": "The theme label 'khi hội cát tinh, gặp nạn có quý nhân giúp' compresses the WS1 condition, which is 魁臨命鉞守身 (or the reverse) plus the named star list. The body text keeps the full condition.",
+          "locator": "facts.themes[noble_helper]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The text says the 40-year 墓庫 clause 'đứng giữa lời về vận hạn'. In the source it closes the 限步 passage, just before 有凶不以為災. 'đứng cuối lời về vận hạn' would be more exact. Leaving its scope unresolved is correct.",
+          "locator": "sections[3].paragraphs[0]; KV-WS1:10"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "WS1 says 小人不一，亦不為凶, meaning petty people are not few. The text's 'dù có kẻ tiểu nhân' weakens 'many petty people' slightly. Suggested wording: 'dù tiểu nhân không ít cũng không thành hung'.",
+          "locator": "sections[1].paragraphs[1]; KV-WS1:10"
+        },
+        {
+          "severity": "INFO",
+          "text": "All adverse readings are kept at full strength: 逢兇忌不為文章秀士, the women's reading 不免私情淫佚, and 刑殺沖會者平常，只宜僧道. The withheld 痼疾 clause is disclosed as concerning prolonged illness. The 限步 period readings are disclosed as not presented, and the J2 限步逢之必主清高 line is covered by the general 'Lời về vận hạn, như ...' disclosure.",
+          "locator": "sections[2], sections[4], sections[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Lời về vợ đẹp nói theo việc lấy vợ' is unnatural. Suggested wording: 'Lời về vợ đẹp nói về người lấy vợ (sách không ghi rõ nam mệnh)'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The facts theme disputed_many_malefics_clause carries polarity 'unfavourable' even though the Ming/Qing reading is unresolved. It is a mild pre-judgement; the public prose stays neutral.",
+          "locator": "facts.themes[disputed_many_malefics_clause]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Qing 痼疾尤多 vs Ming 痼疾煙霞 variant is shown neutrally and nothing is presented as a reading (OD-SUP-KV-01 point 4). The 40-year clause's unclear scope and the non-application of palace lines are both disclosed.",
+          "locator": "sections[4]; disputes[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Two statements cannot be checked against the bundle: 'Sách không có câu nào cho Thiên Việt một nghĩa riêng' and 'Vài câu phú chỉ nhắc Thiên Khôi ... trùng với lời luận chung'. No Khôi-alone line is cited. Both are the visible statements that OD-SUP-KV-01 requires and are accepted on that basis.",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The certain-sounding phrases 'ắt đỗ đạt', 'ắt cưới được vợ đẹp' and 'ắt có quý nhân' are framed as 'Theo sách' / 'sách nói'. None concerns illness, death, fertility or kin harm.",
+          "locator": "sections[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements are attributed to Tử Vi Đẩu Số Toàn Thư, and the 諸星問答論 answer is attributed to Hy Di tiên sinh. There are no Han characters in the public text, no rights, authentication, image-check, review or release status claims, and no long verbatim reproduction. Rights and authentication remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and fact label against KV-J2:85-86 and 449, KV-WS1:9-10 (諸星問答論) and KV-J3:492-496 and 505. The pair framing required by OD-SUP-KV-01 is visible: the source speaks of the pair, gives no separate meaning for Thiên Việt, and its Khôi-alone lines repeat the joint predicates. Palace-specific lines and 限步 period readings are excluded and disclosed. The Qing/Ming 痼疾 variant is withheld and disclosed, including that one reading concerns prolonged illness. Adverse readings, including the women's 私情淫佚 reading, are kept at full strength. Conditions are preserved, the public text has no Han characters and no status claims. Only LOW and INFO findings remain, so every dimension passes.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

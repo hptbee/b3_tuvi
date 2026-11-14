@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khoi",
+  "reviewedDigest": "f092382c6c6c0d68e4bbbdbe7182be633cd075fa34130b197a5cfbcad09a38a0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T18:01:48Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every predicate in overview, favourable, unfavourable and conditions was checked against KV-J2:85-86, KV-J2:449, KV-WS1:10, KV-J3:492-496 and KV-J3:505. None is invented. All the content of J2:449 and WS1:10 is either rendered or disclosed: the period clauses appear in limitations, and the 40-year/mộ khố restriction appears in conditions. The text is a paraphrase, not a long copy.",
+          "locator": "publicContent.sections"
+        },
+        {
+          "severity": "LOW",
+          "text": "J3:493 annotation 如吉方論 is rendered 'theo lời chú phải luận như khi có cát tinh'. The phrase can also mean 'judged so only when auspicious stars are present'. The current wording works for both readings and does not reverse the meaning. A clearer optional wording: 'theo lời chú phải xét có cát tinh mới luận như vậy'.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:493"
+        },
+        {
+          "severity": "INFO",
+          "text": "The limitations claim that the lines naming Thiên Khôi alone repeat the joint predicates rests on the operator-stated OD-SUP-KV-01. Those lines are not cited in this bundle, so the claim cannot be checked here. It is a scope statement, not a reading.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The following conditions are kept: Mệnh/Thân plus auspicious stars and tam hợp (J2:449); hung/Kỵ (J2:449); Khôi in Mệnh with Việt in Thân, or the reverse, plus the listed stars (WS1); no hình sát xung (J3:494); nữ mệnh (J2:449, WS1, J3:505). The unclear scope of the 40-year/mộ khố restriction and the pair-subject ambiguity are disclosed. No sex condition is invented for 聚美妻. The illicit-affairs clause is attributed to nữ mệnh only as a stated inference from context.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The wealth_with_auspicious label 'Tọa quý hướng quý hoặc hội Tả Hữu, cát tinh: giàu sang' leaves out the 入命 frame of WS1 (入命坐贵向贵，或得左右吉聚). The body says 'vào Mệnh'. An optional label: 'Vào Mệnh theo thế tọa quý hướng quý, hoặc hội Tả Hữu, cát tinh: giàu sang'.",
+          "locator": "facts.themes[3].labelVi; KV-WS1:10"
+        },
+        {
+          "severity": "LOW",
+          "text": "'thế tọa quý hướng quý nói đến hai sao ở hai cung khác nhau' is the conventional reading of 坐貴向貴, but the cited line does not define the phrase. Optionally soften it to 'theo cách hiểu thông thường, thế tọa quý hướng quý là hai sao ở hai cung khác nhau'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings appear at full strength: 不為文章秀士; 不免私情淫佚, rendered 'không tránh khỏi chuyện tư tình, dâm dật'; and 平常，只宜僧道. The withheld variant clause (J3:495) is disclosed as one reading 'nói về bệnh lâu ngày', so it is not silently omitted. The excluded period readings, including the fertility and child readings, are listed in limitations at their original strength. The favourable 逢兇殺也主富貴 is kept as favourable.",
+          "locator": "sections[2], sections[4], sections[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "奇格 is rendered 'cách lạ'. The usual term is 'kỳ cách' or 'cách đặc biệt'. Optional: 'Khôi Việt kẹp Mệnh là kỳ cách'.",
+          "locator": "sections[1].paragraphs[3]; KV-J3:492"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned, and classical terms are kept: Thiên Ất quý nhân, tể phụ, mệnh phụ, đài phụ, tam phương, hình sát, mộ khố. Public text contains no Han characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The disputes section states neutrally that the Qing and Ming witnesses differ in the last two characters (尤多 vs 烟霞, per the dispute note). It does not present either reading, which complies with OD-SUP-KV-01 point 4. It names the sát stars correctly from the annotation 羊鈴空劫. The pair-only nature of the source, the lack of any line giving Thiên Việt its own meaning, the omitted palace lines and the ambiguous phụ tinh/三星 annotations are all acknowledged.",
+          "locator": "sections[4], sections[5], sections[1].paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Saying that only one reading concerns chronic illness relies on taking the Ming 痼疾烟霞 as the idiom for a love of reclusion. That reading is plausible and is not presented as a reading of the star.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'ắt' appears only with examination success, a beautiful wife and noble help, never next to illness, death or kin harm. The chronic-illness variant is described as source content, not as a prediction. The text twice frames the content as the book's traditional statement and not a conclusion about the reader. The placement remark (the two stars never share a palace) is used only to explain why the palace lines are not applied, not to infer meaning.",
+          "locator": "sections[0], sections[1], sections[3], sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Conditions gives the pair subject plus non-co-location as the reason the palace lines are not applied, while the pair-subject Mệnh/Thân lines are presented. The ambiguity is disclosed, so this is coherent, but the operative reason is the OD-SUP-KV-01 point 2 scope. Optional wording: 'Các câu theo từng cung chức năng khác không được đưa vào phần này; các câu ấy cũng có chủ ngữ là cả cặp, mà trong cách an sao của ứng dụng hai sao không bao giờ cùng một cung.'",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư and to Hy Di tiên sinh (希夷先生答曰) is correct. Public text makes no claim about rights, authentication, image checks, review, release or approval. The citations record sourceAuthentication and rights as UNRESOLVED. The text is paraphrase only.",
+          "locator": "publicContent; citations[*].sourceDefinition"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of the current digest f092382c against the cited KV-J2:85-86, KV-J2:449, KV-WS1:9-10, KV-J3:492-496 and KV-J3:505 lines, and against the operator-stated OD-SUP-KV-01 scope (joint pair text; palace lines not encoded; the Ming/Qing variant withheld until image-checked). Every rendered predicate is supported, conditions are kept, and the ambiguities (pair subject, the scope of the 40-year/mộ khố restriction, the phụ tinh and 三星 annotations, nữ mệnh by context) are disclosed. The adverse readings, including the illicit-affairs clause and the chronic-illness variant, are at full strength or disclosed. There are no Han characters, no status claims and no certain medical, death or fertility predictions. Only LOW and INFO wording suggestions remain, so every dimension passes.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

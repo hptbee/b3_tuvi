@@ -39,3 +39,19 @@ it('serves Tướng Quân from its Toàn Thư record only, with both readings an
  expect(text).not.toMatch(/truất giáng|ghen tuông|lấn át chồng|hiên ngang|reviewer|contentDigest|sourceRevision|\p{Script=Han}/u);
  view.unmount();
 });
+// OD-SUP-KV-01: Thiên Khôi and Thiên Việt are each served the same joint Khôi Việt text; no palace line, no own meaning.
+it.each([['thien_khoi','Thiên Khôi'],['thien_viet','Thiên Việt']])('serves %s the joint Khôi Việt text through real HTTP and React',async(starId,name)=>{
+ const responses=[];
+ const client=createStarKnowledgeClient({fetcher:(endpoint,options)=>new Promise((resolve,reject)=>{const request=http.request(endpoint,{method:options.method,headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>{const text=Buffer.concat(chunks).toString();responses.push(JSON.parse(text));resolve(new Response(text,{status:response.statusCode,headers:response.headers}));});});request.on('error',reject);request.end();}),endpointForSupportingStar:id=>`${url}/api/supporting-stars/${id}`});
+ const star={key:'1:'+starId,starId,name,list:'minor',category:'phu_tinh'};
+ const view=render(<StarQuickView star={star} palace={{id:1,cungName:'MỆNH',branchName:'Tý'}} client={client}/>);
+ await userEvent.click(screen.getByRole('button',{name:/Kiến thức chung về sao/}));
+ expect(await screen.findByText(/luận Thiên Khôi và Thiên Việt chung như một cặp/)).toBeVisible();
+ expect(responses).toHaveLength(1);expect(responses[0].publication.state).toBe('released');
+ const text=view.container.textContent;
+ expect(text).toMatch(/Sách không có câu nào cho Thiên Việt một nghĩa riêng/);
+ expect(text).toMatch(/không tránh khỏi chuyện tư tình, dâm dật/);
+ expect(text).toMatch(/chưa được trình bày như một lời luận/);
+ expect(text).not.toMatch(/reviewer|contentDigest|sourceRevision|\p{Script=Han}/u);
+ view.unmount();
+});
