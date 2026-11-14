@@ -6,7 +6,8 @@
 //    on its intrinsic APPLIES witnesses (both seats) under the combined capability, and never with no capability or with the v2 lane off.
 //  - The Tử Tức packet unit P2:thien_co:tu_tuc:7 is NOT registered (its cell carries the structural dispute CSI-D-032, outside the fixed
 //    published palace dispute closure): it is never served, whatever the capability.
-// The committed artifact holds the registered record WITHHELD (AI_NO_DECISION); the frozen REF001 units of the same clauses stay unregistered.
+// The committed artifact RELEASES the registered record on its recorded AI approval; it cites AUTHORITY_V2 and stays unserved while the v2
+// lane is off (V3_COMMITTED_UNSERVED). The frozen REF001 units of the same clauses stay unregistered.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,7 +20,7 @@ import {createV3ReleaseRuntime, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORIT
 import {BATCH_H_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS, V3_UNIT_IDS, tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 import {activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
-import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RELEASED, V3_COMMITTED_UNSERVED} from './fixtures/v3CommittedRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const KEYS = ['MDC-P2SETS/1#P2-SISHA'];
@@ -77,11 +78,12 @@ test('batch H: every unit serves exactly on its APPLIES engine-cast witnesses, o
     assert.ok(negatives > positives * 2);
 });
 
-test('batch H: the committed artifact holds the registered unit WITHHELD with no decision; the Tử Tức unit and the REF001 units are not registered', () => {
+test('batch H: the committed artifact releases the registered unit (unserved while the v2 lane is off); the Tử Tức unit and the REF001 units are not registered', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     for (const id of BATCH_H_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
-        assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_NO_DECISION'], id); assert.ok(!V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
+        assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
+        assert.ok(V3_COMMITTED_UNSERVED.includes(tokenOf(id)), `${id} unserved while the v2 lane is off`);
     }
     assert.deepEqual([...BATCH_H_UNIT_IDS], ['P2:thai_am:phu_mau:6']);
     for (const id of ['P2:thai_am:phu_mau:5', 'P2:thien_co:tu_tuc:5', UNREGISTERED]) assert.ok(!V3_UNIT_IDS.includes(id), id);

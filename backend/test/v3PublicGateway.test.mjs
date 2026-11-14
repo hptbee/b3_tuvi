@@ -268,6 +268,7 @@ test('declared production image data supports canonical checks and real released
   // Later D-2 / batch E-F-G palace units released under the same AUTHORITY_V2 citations (including the same-ID source successor P2:thien_dong:phu_the:1).
   'P2:liem_trinh:huynh_de:1','P2:liem_trinh:huynh_de:2','P2:liem_trinh:huynh_de:3','P2:pha_quan:tu_tuc:1','P2:pha_quan:tu_tuc:2','P2:that_sat:tu_tuc:1','P2:that_sat:tu_tuc:2',
   'P2:thien_dong:no_boc:1','P2:thien_dong:no_boc:3','P2:thien_dong:phu_mau:1','P2:thien_dong:phu_mau:2','P2:thien_dong:phu_the:1',
+  'P2:thai_am:phu_mau:6', // batch H
   'P2:thien_phu:quan_loc:1','P2:tu_vi:tu_tuc:1', // REVISIONS-23 batch-G text successors
   'P2:vu_khuc:dien_trach:1','P2:vu_khuc:dien_trach:2','P2:vu_khuc:dien_trach:3','P2:vu_khuc:no_boc:3','P2:vu_khuc:phuc_duc:1','P2:vu_khuc:phuc_duc:2','P2:vu_khuc:tai_bach:1','P2:vu_khuc:tai_bach:2'
  ].sort());
