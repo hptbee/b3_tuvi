@@ -8,9 +8,11 @@ import {
 } from '../sourceBrightness/sourceBrightness.js';
 import { PROPOSED_CLAUSE_BINDINGS } from '../sourceBrightness/bindings.js';
 import { profileContentSha256 } from '../brightnessProfiles.js';
-import { D1_PROFILE_PIN, BR_CONTEST, D1_DISPUTES } from './contracts.js';
+import { D1_PROFILE_PIN, BR_CONTEST, D1_DISPUTES, P2BR_DN_PALACES } from './contracts.js';
 
 export const D1_CONTRACT = 'MDC-D1-D6/1';
+/** MDC-P2BR/1 (owner decision OD-D1D6-P2-01): the palace hook's contract id on its leaf details. */
+export const P2BR_CONTRACT = 'MDC-P2BR/1';
 const FOLD = D1_PROFILE_PIN.foldInferenceId;
 const DISPLAY_SOURCE = 'T1 Tân Biên (display only; not used for evaluation)';
 export const DISPLAY_LABEL = 'theo Tân Biên';
@@ -91,6 +93,14 @@ function attributionOf(profile, starId, branch, evaluated, displayed) {
 }
 const cellEvaluated = (cell) => ({ grade: cell?.grade ?? null, printedLabel: cell?.printedLabel ?? null, foldedGrade: cell?.folded ? cell.grade : null });
 
+/** Several distinct single-letter grades as one positive word set, or null. */
+function letterSet(letters) {
+    if (!Array.isArray(letters) || letters.length < 2 || new Set(letters).size !== letters.length) return null;
+    const parts = letters.map((l) => decodeWave1Letters([l]));
+    if (!parts.every((x) => x.ok && !x.condition.negated)) return null;
+    return { ok: true, condition: { form: 'WORDS', words: parts.flatMap((x) => x.condition.words), negated: false } };
+}
+
 /** Leaf status over a grade g for word set `words` (normalised) and negation. */
 const leafUnder = (g, words, negated) => (words.has(g) !== negated ? 'MATCH' : 'NO_MATCH');
 
@@ -124,12 +134,21 @@ export function dnAgree({ hourBranch, inputMissing = false }) {
  * decided. Any other target is UNRESOLVED: a Thai Duong leaf with DN_GRADE_OPEN (DN-COMBINED is Menh-scoped too), any other star with
  * PALACE_BRIGHTNESS_NOT_DECIDED.
  */
-export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dnCombined = false } = {}) {
+export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dnCombined = false, palace: palaceScope = null } = {}) {
+    // palace = { dn } (MDC-P2BR/1, only when that key is active): the hook of P2 palace units. It decides only non-Menh targets, at the
+    // branch of the function palace holding the star, with exactly the Menh rules (BR-BIND/1, BR-CONTEST/1 agreement-only, R12 overlay,
+    // R13 no-referent, UNKNOWN_CELL, fold); a Menh target stays under MDC-D1-D6/1#D1 (MENH_NOT_IN_P2_SCOPE). Thai Duong is decided only
+    // when dn (MDC-P2BR/1#P2-BR-DN) is set and the target is one of P2BR_DN_PALACES, otherwise DN_GRADE_OPEN.
+    // palace = null: exactly the Menh-only behaviour (any other target PALACE_BRIGHTNESS_NOT_DECIDED / DN_GRADE_OPEN).
+    const p2 = palaceScope !== null && typeof palaceScope === 'object';
     return (node, side, path, env) => {
         if (node.op !== 'brightness') return undefined;
-        const detailBase = { contract: D1_CONTRACT, decision: 'D1', op: 'brightness', star: node.star, target: node.target, grades: node.grades };
+        const detailBase = p2 ? { contract: P2BR_CONTRACT, decision: 'P2-BR', op: 'brightness', star: node.star, target: node.target, grades: node.grades }
+            : { contract: D1_CONTRACT, decision: 'D1', op: 'brightness', star: node.star, target: node.target, grades: node.grades };
         const unresolved = (state, reasons, extra = {}) => ({ status: 'UNRESOLVED', detail: { ...detailBase, state, reasons, ...extra } });
-        if (node.target !== 'menh') return unresolved('UNRESOLVED', [node.star === 'thai_duong' ? 'DN_GRADE_OPEN' : 'PALACE_BRIGHTNESS_NOT_DECIDED']);
+        if (p2 && node.target === 'menh') return unresolved('UNRESOLVED', ['MENH_NOT_IN_P2_SCOPE']);
+        if (!p2 && node.target !== 'menh') return unresolved('UNRESOLVED', [node.star === 'thai_duong' ? 'DN_GRADE_OPEN' : 'PALACE_BRIGHTNESS_NOT_DECIDED']);
+        const dnActive = p2 ? palaceScope.dn === true && P2BR_DN_PALACES.includes(node.target) : dnCombined;
         const pin = profilePinProblem(profiles);
         if (pin) return unresolved('UNRESOLVED', [pin]);
         const profile = profilesOf(profiles)[D1_PROFILE_PIN.profileId];
@@ -140,14 +159,16 @@ export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dn
         const branch = palace.branchId;
         const attribution = (evaluated) => attributionOf(profile, node.star, branch, evaluated, star);
         const bound = resolveClauseBinding(D1_PROFILE_PIN.clauseSource, { bindings, profiles: profilesOf(profiles) });
-        const decoded = decodeWave1Letters(node.grades);
+        // MDC-P2BR/1 S2 only: a Thai Duong palace leaf under DN may list several grade letters, read as one grade-word set (J2 廟旺 =
+        // {廟, 旺}, the COMBINED set reading). Every other leaf keeps the Wave 1 letter encoding (a multi-letter leaf stays unsupported).
+        const decoded = p2 && node.star === 'thai_duong' && dnActive ? (letterSet(node.grades) ?? decodeWave1Letters(node.grades)) : decodeWave1Letters(node.grades);
         const norm = normaliser(profile);
         const words = decoded.ok ? new Set(decoded.condition.words.map(norm)) : null;
         const negated = decoded.ok ? decoded.condition.negated : false;
 
         // A2 / DN-AGREE/1 / COMBINED: Thai Duong's grade follows birth time (J2:164) against its seat (J2:165-170).
         if (node.star === 'thai_duong') {
-            if (!dnCombined) return unresolved('UNRESOLVED', ['DN_GRADE_OPEN'], { branch, attribution: attribution({}) });
+            if (!dnActive) return unresolved('UNRESOLVED', ['DN_GRADE_OPEN'], { branch, attribution: attribution({}) });
             if (bound.status !== 'BOUND') return unresolved('UNRESOLVED', contractReasons(bound.reasons), { branch, originalReasons: bound.reasons, attribution: attribution({}) });
             if (!decoded.ok) return unresolved('UNRESOLVED', ['UNSUPPORTED_LEAF_ENCODING'], { branch, attribution: attribution({}) });
             const dn = dnAgree({ hourBranch: env.chartRef?.hourBranch, inputMissing: env.inputMissing === true });
@@ -307,4 +328,20 @@ export function createProfileNotBoundHook() {
 export function d1Disputes({ unitId, hostStar, hostBranch }) {
     return D1_DISPUTES.filter((d) => d.units.includes(unitId) && d.star === hostStar && (d.branches === null || d.branches.includes(hostBranch)))
         .map((d) => ({ variant: d.variant, note: d.note, neverDecisive: true, hostStar, hostBranch }));
+}
+
+/**
+ * MDC-P2BR/1 disclosures for a P2 palace unit: the same non-J2 variants (D1-AM3), matched by host star and the branch of the function
+ * palace holding it (the M3 unit lists do not apply to palace units). They never decide.
+ */
+export function p2BrightnessDisputes({ hostStar, hostBranch }) {
+    return D1_DISPUTES.filter((d) => d.star === hostStar && (d.branches === null || d.branches.includes(hostBranch)))
+        .map((d) => ({ variant: d.variant, note: d.note, neverDecisive: true, hostStar, hostBranch }));
+}
+
+/** True when a compiled unit's binding sources are exactly the J2 edition the W2 profile is bound to (BR-BIND/1). */
+export function isJ2BoundUnit(unit) {
+    const j2 = PROPOSED_CLAUSE_BINDINGS.find((b) => b.clauseSource === D1_PROFILE_PIN.clauseSource);
+    const sources = unit?.binding?.sources;
+    return !!j2 && Array.isArray(sources) && sources.length > 0 && sources.every((x) => x?.sourceId === j2.sourceId && x?.editionId === j2.editionId);
 }

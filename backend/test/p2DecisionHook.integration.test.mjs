@@ -48,8 +48,9 @@ test('additive spec: M3-DFR/1 keeps its pinned sha (077a0803...) and P2-DFR/1 is
     assert.deepEqual(rows.map((r) => r.id), [...P2_STATEMENT_IDS]);
     assert.deepEqual(P2.decisions.map((d) => [d.statements, d.id, d.requires]), rows.map((r) => [[r.id], r.decision, r.requires]));
     assert.deepEqual(P2_KEYS, [DK.P2_HAO, DK.P2_J2_604, DK.P2_JI, DK.P2_KIAN, DK.P2_KONG, DK.P2_RECIPROCAL, DK.P2_SHA, DK.P2_SISHA, DK.P2_XIANGSHENG_ZHI].sort());
-    // D-1 is Menh-scoped: the record leaves "DK.D1 extension to P2 palace units" UNRESOLVED, so it is not P2-reachable
-    assert.deepEqual(P2_REACHABLE_DECISION_KEYS, [DK.L10, ...P2_KEYS].sort());
+    // D-1 is Menh-scoped: the record leaves "DK.D1 extension to P2 palace units" UNRESOLVED, so it is not P2-reachable. Palace brightness has
+    // its own keys (MDC-P2BR/1, owner decision OD-D1D6-P2-01; p2PalaceBrightness.test.mjs).
+    assert.deepEqual(P2_REACHABLE_DECISION_KEYS, [DK.L10, ...P2_KEYS, DK.P2_BR, DK.P2_BR_DN].sort());
     assert.equal(P2_REACHABLE_DECISION_KEYS.includes(DK.D1), false);
     assert.ok(P2_KEYS.every((k) => ALL_DECISION_KEYS.includes(k)));
     // JI needs KIAN, SHA needs SISHA (closure)

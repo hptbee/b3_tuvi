@@ -1,5 +1,6 @@
 import { memo, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
+import { brightnessText } from '../tuvi/brightnessProvenance';
 import { mapPublicStarIdentity } from '../tuvi/starKnowledge';
 import './Explorer.css';
 
@@ -71,7 +72,7 @@ function StarExplorer({ chart, selectedPalaceId = null, selectedStarKey = null, 
             aria-current={selectedPalaceId === palace.id && selectedStarKey === star.key ? 'true' : undefined}
             onClick={() => onSelect?.(palace.id, star.key)}>
             <strong>{star.name}</strong><span>{palaceTitle(palace)}{palace.branchName ? ` · ${palace.branchName}` : ''}</span>
-            <span className="star-explorer-facts">{[star.brightnessLabel ? `Độ sáng ${star.brightnessLabel} (${star.brightness})` : null,
+            <span className="star-explorer-facts">{[star.brightnessLabel ? `Độ sáng ${brightnessText(star)}` : null,
               CATEGORY_LABELS[star.category] || 'Chưa có phân loại', star.element ? `Ngũ hành ${star.element}` : null, hoa ? `mang ${hoa}` : null,
               star.tuHoa ? `gắn với ${star.tuHoa.sourceName}` : null].filter(Boolean).join(' · ')}</span>
           </button>

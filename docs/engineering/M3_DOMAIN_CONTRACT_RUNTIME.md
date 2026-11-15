@@ -268,6 +268,18 @@ A lifted positive is `APPLIES_UNDER_CONVENTION`, with `meta.decisions` equal to 
 
 No palace unit waits on a decision today, so nothing evaluated or released changes (`backend/test/p2DecisionHook.integration.test.mjs`).
 
+## P2 palace brightness (`MDC-P2BR/1`, spec `P2-BR-DFR/1`; inactive)
+
+`MDC-P2BR/1` implements owner decision [OD-D1D6-P2-01](../planning/adoption/OD-D1D6-P2-01.decision.md). It has its own spec `p2-brightness-decisions.v1.json` (`P2-BR-DFR/1`) and contract text `P2_DECISION_CONTRACT_BRIGHTNESS.md`, both in `backend/src/knowledge/semantics/domainContracts/`. `M3-DFR/1`, `P2-DFR/1` and the Mệnh key `MDC-D1-D6/1#D1` are unchanged. No record or pin exists, so every key below is inactive.
+
+| Statement | Key | Effect when active |
+| --- | --- | --- |
+| S1 | `MDC-P2BR/1#P2-BR` | P2-reachable. A J2-bound palace unit that lists it gets `createD1Hook({ palace: { dn } })`: W2 at the branch of the function palace holding the star, with the Mệnh rules unchanged (BR-CONTEST/1 agreement-only with 天梁申 contested, R12 閑 overlay, R13 `NO_REFERENT`, `UNKNOWN_CELL`, fold). A Mệnh target is `MENH_NOT_IN_P2_SCOPE`. A non-J2 unit is `PROFILE_NOT_BOUND`. B10D18/B4D08 are disclosed by host star and branch |
+| S2 | `MDC-P2BR/1#P2-BR-DN` (requires `P2-BR`) | P2-reachable. When the unit lists it: DN-AGREE/1 + COMBINED for a Thái Dương leaf targeting `no_boc` or `tai_bach`, decided only at 子/午 (`DN_BOUNDARY_OPEN` otherwise). Only such a leaf may carry a grade-letter set (廟旺). Every other Thái Dương palace leaf stays `DN_GRADE_OPEN` |
+| S3 | `MDC-P2BR/1#P2-D6-LABELS` | Not a unit blocker. D6-B labels in the frontend (`frontend/src/tuvi/brightnessProvenance.js`, `D6_LABELS_ACTIVE = false`). They change labels only |
+
+The key approves no profile. The hook reads the W2 approval from the capability (`d1Profiles`), and today only an active delegated D-1 record supplies one. Without it, every leaf is `PROFILE_NOT_APPROVED`. A listed `P2-BR` key with no brightness leaf, or a `P2-BR-DN` key with no Thái Dương leaf at Nô Bộc/Tài Bạch, is refused (`P2_DECISION_NOT_USED`). Tests: `backend/test/p2PalaceBrightness.test.mjs`.
+
 ## AUTHORITY_V2 lane (mechanism only; not wired, adopts nothing)
 
 Owner decision OD-AUTH-HIST-1 selected option B of [FORWARD_OPTIONS](major-remaining/authority-history/FORWARD_OPTIONS.md) (instruction relayed at https://github.com/hptbee/b3_tuvi/pull/506#issuecomment-6800649518). This section describes the forward-only lane mechanism only:

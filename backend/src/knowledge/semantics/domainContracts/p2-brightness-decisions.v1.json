@@ -1,0 +1,37 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "P2-BR-DFR/1",
+  "status": "AI_DECISION_PENDING_OWNER_ADOPTION",
+  "statusNote": "Versioned decision spec for brightness in P2 palace units and the D-6 display labels, separate from M3-DFR/1 and P2-DFR/1 (both unchanged). It activates nothing. A decision here is active only through an owner adoption or AI_DELEGATED_DOMAIN_DECISION record for MDC-P2BR/1 that is pinned and present on the trusted base. It names no owner, reviewer or signatory, approves no brightness profile, authenticates no source and clears no rights.",
+  "preparedOn": "2026-11-15",
+  "baseline": { "branch": "research/d1-d6-brightness-decision", "commit": "ab131e4b24657877d67402105794ce6384b194ef" },
+  "reviewsContracts": ["backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md"],
+  "ownerDecision": {
+    "path": "docs/planning/adoption/OD-D1D6-P2-01.decision.md",
+    "sha256": "0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1"
+  },
+  "package": {
+    "path": "docs/knowledge/research/d1-d6-brightness-decision/OWNER_DECISION_PACKAGE.md",
+    "sha256": "9e8693df5a6823ea1ed704f7f6b5736941ad91e12b8ca4cb368ea6ce49956675"
+  },
+  "decisions": [
+    {
+      "id": "P2-DFR-BR/1",
+      "contract": "MDC-P2BR/1",
+      "statements": [
+        { "id": "S1", "decision": "P2-BR", "ownerAnswer": "Q1 = B with Q1a-Q1e; Q2 rejected", "requires": [] },
+        { "id": "S2", "decision": "P2-BR-DN", "ownerAnswer": "Q3 accepted, limited", "requires": ["P2-BR"] },
+        { "id": "S3", "decision": "P2-D6-LABELS", "ownerAnswer": "Q4 = D6-B", "requires": [] }
+      ],
+      "notAdopted": [
+        "FX-1 (天梁申) exception to BR-CONTEST/1 (Q1a: waits for a page-image check)",
+        "Any 賦 or verse line as a grade referent, including Ming 骨髓賦 for Qing J2 巨門陷 (Q2 rejected)",
+        "Any Tân Biên (T1), WQC or Ming table for J2 clauses; any crosswalk between scales",
+        "A day/night boundary for hours other than 子 and 午 (Q3)",
+        "DN-COMBINED for Thái Dương clauses outside Nô Bộc and Tài Bạch",
+        "Approval of the w2-iztro-juan2 profile (Q1f: at least two independent AI reviewers, recorded separately)",
+        "MDC-D1-D6/1#D1 (Mệnh) scope, which is unchanged"
+      ]
+    }
+  ]
+}

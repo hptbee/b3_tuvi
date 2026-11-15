@@ -19,11 +19,11 @@
 //   * Rule E (resolveRuleE, relations, absence guards) is the unchanged batch machinery and sees the adjusted intrinsic results.
 import { evaluateV3Batch, evaluateV3Applicability, inspectPreparedP2Unit, inspectV3Chart, __registerDomainContractChannel } from './applicability.js';
 import { inspectAuthority, activeDecisions, authorityMode, simulationExtras, COMBINED_AUTHORITY_MODE } from '../domainContracts/authority.js';
-import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO } from '../domainContracts/contracts.js';
+import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO, P2BR_DN_PALACES } from '../domainContracts/contracts.js';
 import { loadM3Units } from '../domainContracts/m3Units.js';
 import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
 import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
-import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT } from '../domainContracts/d1Brightness.js';
+import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT, P2BR_CONTRACT, p2BrightnessDisputes, isJ2BoundUnit } from '../domainContracts/d1Brightness.js';
 import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsProblem, profileSetIdentity, lexicalGuardKinds, runtimeCastingProblem, D3_CONTRACT } from '../domainContracts/d3TuHoa.js';
 import { evaluateScope1, mainStarInventory } from '../domainContracts/d8aScope.js';
 
@@ -271,6 +271,10 @@ function m3Intrinsic(handle, view, info, ctx) {
  *   * L-10 (MDC-D3/1#L-10) evaluates Hoa leaves under every
  *     registered complete profile and is determinate only when all agree (natal only, the D3-AM2/AM3 guards, the runtime casting check);
  *   * an MDC-P2SETS/1 key authorises the unit's explicit member encoding; it adds no hook;
+ *   * MDC-P2BR/1#P2-BR (owner decision OD-D1D6-P2-01) gives the unit's brightness leaves the palace D-1 hook (createD1Hook palace scope:
+ *     W2 at the branch of the function palace holding the star) for a J2-bound unit, PROFILE_NOT_BOUND otherwise. MDC-P2BR/1#P2-BR-DN, when
+ *     the unit lists it, adds DN-AGREE/1 + COMBINED for a Thai Duong leaf at Nô Bộc / Tài Bạch (子/午 only). A listed P2-BR key with no
+ *     brightness leaf, or a listed P2-BR-DN key with no such Thai Duong leaf (or without P2-BR), is refused (P2_DECISION_NOT_USED);
  *   * a listed L-10 key whose leaves the unit does not have is refused (P2_DECISION_NOT_USED), never silently accepted;
  *   * the chart guards of the open gate apply (calendar certainty COMPUTED, complete host_stars inventory, L-10 casting).
  * A positive is lifted to APPLIES_UNDER_CONVENTION (meta.lifted, meta.decisions = the listed keys); a negative is restored. UNRESOLVED,
@@ -306,7 +310,16 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const failures = [];
     const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
     if (pending.includes(DK.L10) && !slots.length) failures.push(`P2_DECISION_NOT_USED:${DK.L10}`);
-    const d1 = null; // never ctx.d1Hook on a palace unit (gate above)
+    // Palace brightness only through MDC-P2BR/1 (never ctx.d1Hook, the Menh-scoped D-1 hook: gate above).
+    const brLeaves = [];
+    const collect = (t) => { if (!t || typeof t !== 'object') return; if (t.op === 'brightness') brLeaves.push(t); (t.items ?? []).forEach(collect); if (t.item) collect(t.item); };
+    collect(unit.condition); collect(unit.exclusion);
+    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN);
+    if (br && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR}`);
+    if (brDn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && P2BR_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR_DN}`);
+    const d1 = br && brLeaves.length
+        ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn } }) : createProfileNotBoundHook())
+        : null;
     const pinProblem = pending.includes(DK.L10) && slots.length ? profilePinsProblem() : null;
     const l10 = pending.includes(DK.L10) && slots.length > 0 && !pinProblem;
     let base, merge = null, hoaGuards = [];
@@ -321,6 +334,11 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const meta = metaOf(ctx, { reasons: base.domainOverlay ? leafReasons(base) : [] });
     finishDecisions(meta, pending);
     meta.details.p2Pending = pending;
+    if (br) {
+        const host = unit.anchors?.stars?.find((s) => s.role === 'host')?.starId ?? null;
+        const hostBranch = ctx.chart?.palaces?.find((p) => p.functionId === unit.anchors?.palace?.functionPalaceId)?.branchId ?? null;
+        meta.disputes = p2BrightnessDisputes({ hostStar: host, hostBranch });
+    }
     if (!base.domainOverlay?.authorityError) return { ...strip(base), domainContracts: meta }; // not determinate: unchanged
     if (pinProblem) failures.push(pinProblem);
     failures.push(...hoaGuards);
@@ -330,7 +348,7 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         meta.reasons = [...new Set([...meta.reasons, ...failures])];
         return { ...strip(base), result: 'UNRESOLVED', errors: [...base.errors, base.domainOverlay.authorityError, ...[...new Set(failures)].map((f) => fault('/domainContracts', f))], domainContracts: meta };
     }
-    const d1Rows = contractRows(base).filter((r) => r.contract.contract === D1_CONTRACT && r.contract.attribution);
+    const d1Rows = contractRows(base).filter((r) => (r.contract.contract === D1_CONTRACT || r.contract.contract === P2BR_CONTRACT) && r.contract.attribution);
     if (d1Rows.length) meta.attribution = { leaves: d1Rows.map((r) => ({ side: r.side, path: r.path, state: r.contract.state, ...r.contract.attribution })) };
     if (merge?.agree) meta.attribution = { ...(meta.attribution ?? {}), tuHoa: { profiles: D3_PROFILE_ORDER, rule: D3_CONTRACT, ...profileSetIdentity() } };
     meta.lifted = true; meta.liftedFrom = base.domainOverlay.authorityError.code;
