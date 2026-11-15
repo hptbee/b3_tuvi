@@ -1,0 +1,106 @@
+{
+ "schema": "b3.supporting-contextual-review-bundle/1",
+ "proposalId": "SUP-CTX2:thien_ma:menh:T1-3.30",
+ "proposedUnitId": "P2:thien_ma:menh:1",
+ "attributedCertaintyQuotations": [],
+ "sharedDetectorHits": [],
+ "starId": "thien_ma",
+ "palaceId": "menh",
+ "nativeSex": null,
+ "editorialDigest": "744e961d5810f1b65ed7ea75e874a843ce6ebb774db112393c07390c6048abb5",
+ "editorial": {
+  "paragraphs": [
+   "Theo mục Thiên Mã của Tân Biên, cung Mệnh, Thân có Thiên Mã tọa thủ (sách gọi là Dịch Mã) là người đa tài."
+  ],
+  "conditionVi": "Thiên Mã tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh Thân”.",
+  "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+  "cautionVi": "Câu nguồn viết liền “Mệnh Thân”, không nói rõ cần cả cung Mệnh và vị trí an Thân hay chỉ một trong hai; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Thiên Mã ở cung Mệnh.",
+  "detailVi": "Dịch Mã là tên sách dùng cho trường hợp Thiên Mã tọa thủ Mệnh, Thân, không phải một sao khác.",
+  "relationNoticeVi": "Cùng mục còn nêu nhiều cách Thiên Mã gặp sao khác, cả tốt lẫn xấu: gặp Tử Vi, Thiên Phủ, Nhật, Nguyệt hoặc Lộc Tồn thì tốt; gặp Thiên Hình, Đà La, Tuyệt, Tuần hoặc Triệt thì sách luận là tai họa, suy bại, có cách nói đến chết chóc. Các cách ấy là điều kiện riêng, không được gộp vào hay dùng để loại trừ câu này.",
+  "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.30, trang 42 của bản số hóa 277 trang.",
+  "sourceDisclosureVi": "Diễn giải riêng câu Thiên Mã tọa thủ Mệnh, Thân ở mục 3.30; giữ trọn mục để thấy các cách Thiên Mã gặp sao khác."
+ },
+ "valence": "FAVOURABLE",
+ "valenceRationale": "'là người đa tài' is favourable; adverse Mã formations in the same section are separate conditions and are disclosed.",
+ "predicateProposal": {
+  "op": "and",
+  "items": [
+   {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "thien_ma"
+   },
+   {
+    "op": "unresolved",
+    "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+   }
+  ]
+ },
+ "unresolvedOperands": {
+  "THAN_SCOPE_MENH_COMMA_THAN": {
+   "convention": "RU.READING_OPEN",
+   "relatedConventions": [],
+   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+   "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
+  }
+ },
+ "source": {
+  "clause": {
+   "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+   "pdfPage1Based": 42,
+   "section": "3.30",
+   "capture": "pdftotext -layout, named section start inclusive, next named heading exclusive (v3-f01-source-closure/q3-sources.json Q3-T1-MA). Layout indentation differs from pypdf captures.",
+   "startLine": 6,
+   "endLine": 6,
+   "spanLfSha256": "29d1a089d582818b1a8895f3ad1dcc190e9f97ad4ae1b34e18bb632491394bde",
+   "text": "     - Cung Mệnh Thân đã có Mã tọa thủ (Dịch Mã) là người đa tài."
+  },
+  "context": [
+   {
+    "source": "T1-3.30",
+    "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+    "startLine": 1,
+    "endLine": 27,
+    "spanLfSha256": "4cc6651072e742db32a8ae9cd4b7e82db2be6b83c9df125088c32e1b8d03fa06",
+    "text": "3.30. Thiên Mã (Hỏa)\n     - Đắc địa: Tỵ, Dần.\n     - Tháo vát, may mắn, nhanh nhẹn, hay đi xa. Chủ sự di chuyển, sự thay cũ\nđổi mới, mọi sự có liên quan đến chân tay, xe cộ. Có ảnh hưởng nhiều đến công\ndanh, tài lộc và phúc thọ.\n     - Cung Mệnh Thân đã có Mã tọa thủ (Dịch Mã) là người đa tài.\n     - Tọa thủ tại Dần, Thân gặp Tử, Phủ, đồng cung (Phù Du Mã - ngựa kéo xe\ncho vua chúa): tài giỏi, thao lược, có uy quyền hiển hách, giàu sang đến tột bực,\nphúc thọ song toàn).\n       - Gặp Nhật, Nguyệt sáng sủa hội hợp (Thư Hùng Mã - ngựa tốt đủ đôi): đa\ntài, giàu sang, vinh hiển.\n     - Lộc Tồn đồng cung (Chiết Tiễn Mã - bẻ roi đánh ngựa) mọi sự chóng\nthành tựu, công danh, tài lộc đều hưng vượng.\n     - Lộc Tồn xung chiếu (Lộc, Mã giao trì - Lộc, Mã gặp nhau): mau mắn, vui\nvẻ, mọi sự hành thông, tài, quan song mỹ.\n     - Hỏa (hay Linh) đồng cung (Chiến Mã - ngựa ra trận) dũng mãnh. Chủ\nquân sự, binh quyền.\n      - Khốc, Khách hội hợp (Tuấn Mã - ngựa tốt) Mã gặp Khốc, Khách, ví như\nngựa đeo nhạc hay (Khốc) lại có người cưỡi tài giỏi (Khách): dũng mãnh thao\nlược. Chuyên về quân sự, có liên quan đến việc chinh chiến.\n    - Hình đồng cung (Phù Thi Mã - ngựa mang xác người chết): gây tai họa\nkhủng khiếp, chết chóc thê thảm.\n      - Đà đồng cung, hay xung chiếu (Chiết Túc Mã - ngựa què) suy bại. Gây\nra sự ngăn trở trong mọi công việc: gây tai họa.\n      - Tuyệt đồng cung hay tọa thủ tại Hợi (Cùng Đồ Mã - ngựa cùng đường, hết\nlối chạy), bất tắc, thất bại.\n     - Tuần, Triệt án ngữ (Tử Mã - ngựa chết) gây tai họa, bại hoại, chết chóc."
+   }
+  ]
+ },
+ "scopedTokens": [
+  {
+   "token": "Mã",
+   "reading": "Thiên Mã (section heading §3.30).",
+   "basis": "Own section heading; 'Dịch Mã' is the source's name for this placement, not a separate star."
+  }
+ ],
+ "dependencies": [
+  "THAN_SCOPE_RULING",
+  "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+  "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+  "V3_PUBLIC_IDENTITY_ENTRY",
+  "ENGINE_CAST_CONTROLS"
+ ],
+ "excludedScopes": [
+  "Mã formations with Tử Phủ, Nhật Nguyệt, Lộc Tồn, Hỏa/Linh, Khốc Khách, Hình, Đà, Tuyệt, Tuần/Triệt (P3, not encoded)",
+  "Other palaces",
+  "Temporal"
+ ],
+ "reviewChecklist": [
+  "Fidelity: every public sentence is supported by the clause; nothing added, nothing omitted (both polarities, kin/health/longevity/morality readings).",
+  "Conditions: host anchor, native sex and every unresolved operand match the clause; no unstated condition or exclusion.",
+  "Attribution: source, section and page are correct; scoped abbreviations are justified by the same section.",
+  "Public-text rules: Vietnamese only, no Han characters, no rights/review/authentication status, no certain medical/mortality/fertility prediction.",
+  "Scope: Thân, other palaces, tam phương/xung chiếu and temporal readings are not silently included.",
+  "Valence: proposed value and rationale."
+ ],
+ "status": {
+  "canonicalRegistration": "NOT_REGISTERED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "runtimeAuthority": "NONE",
+  "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+ }
+}

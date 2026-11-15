@@ -1,0 +1,107 @@
+{
+ "schema": "b3.supporting-p2-source-units/1",
+ "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "source": {
+  "sourceId": "thai-thu-lang-tan-bien",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-51.txt",
+  "fileLfSha256": "1842af4e321bcd855befd2260e115be9adaeaaa842c4b86d9e58ab269cdedda5",
+  "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfPage1Based": null,
+  "section": "3.51",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+ },
+ "units": [
+  {
+   "unitId": "P2:dau_quan:quan_loc:1",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dau_quan",
+   "palace": "quan_loc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-51.txt",
+    "line": 5,
+    "endLine": 7,
+    "lfSpanSha256": "d1ae22996bf03d119cda6eab8a3ca1f14a81a3954874f8576e7ac0fce802c8c3"
+   },
+   "clause": "- Cung Quan Lộc có Đẩu tọa thủ, gặp nhiều sao sáng sủa, tốt đẹp hội hợp, \nnhất là Tử, Phủ được hưởng phú qúy song toàn, lại có uy quyền hiển hách, danh \ntiếng lừng lẫy.",
+   "gloss": "Phú quý song toàn, uy quyền, danh tiếng; the adverse 'nhiều Sát tinh' clause of the same section is general (no palace) and disclosed.",
+   "valence": "FAVOURABLE",
+   "domains": [
+    "CAREER",
+    "WEALTH",
+    "STATUS"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "starId": "dau_quan"
+     },
+     {
+      "op": "unresolved",
+      "operand": "undefined_bright_good_set"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:dau_quan:quan_loc:T1-3.51; editorial digest 18fc97b3da3b2439cec3d867339eefa9367e42759cda187a100c9ab73c865ab9. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "UNDEFINED_SET_RULING",
+    "T1_3_51_ACQUISITION_RECORD",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  }
+ ],
+ "sourceScopePacket": "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json"
+}

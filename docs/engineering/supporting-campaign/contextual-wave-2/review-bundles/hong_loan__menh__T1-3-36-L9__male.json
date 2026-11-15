@@ -1,0 +1,113 @@
+{
+ "schema": "b3.supporting-contextual-review-bundle/1",
+ "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L9:male",
+ "proposedUnitId": "P2:hong_loan:menh:1",
+ "attributedCertaintyQuotations": [],
+ "sharedDetectorHits": [],
+ "starId": "hong_loan",
+ "palaceId": "menh",
+ "nativeSex": "male",
+ "editorialDigest": "7f1df3b40cec65058b212a905cd7860b691704bb04bf4a18630ba9b48bb36abe",
+ "editorial": {
+  "paragraphs": [
+   "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn ông hai đời vợ (hay có vợ lẽ)."
+  ],
+  "conditionVi": "Đàn ông có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+  "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+  "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Hồng Loan ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
+  "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Đào Hoa ở một mục riêng.",
+  "relationNoticeVi": "Cùng câu nguồn có lời luận cho đàn bà (hai đời chồng), được giữ ở mục riêng. Các câu khác của mục 3.36 về gặp nhiều Sát tinh, hoặc về đàn bà gặp Riêu, Đà, Kỵ, cũng là những mục riêng; không gộp vào câu này.",
+  "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+  "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ trọn mục để đối chiếu cách viết tắt Đào, Hồng."
+ },
+ "valence": "UNFAVOURABLE",
+ "valenceRationale": "Two marriages / a secondary wife is a traditional adverse marriage reading.",
+ "predicateProposal": {
+  "op": "and",
+  "items": [
+   {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "hong_loan"
+   },
+   {
+    "op": "native_sex",
+    "sex": "male"
+   },
+   {
+    "op": "unresolved",
+    "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+   }
+  ]
+ },
+ "unresolvedOperands": {
+  "THAN_SCOPE_MENH_COMMA_THAN": {
+   "convention": "RU.READING_OPEN",
+   "relatedConventions": [],
+   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+   "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
+  }
+ },
+ "source": {
+  "clause": {
+   "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+   "pdfPage1Based": 44,
+   "section": "3.36",
+   "capture": "COMPLETE_BOUNDED_WORKING_PDF_SECTION (supporting-tanbien-pairs-1/registration.json TB-3-36).",
+   "startLine": 9,
+   "endLine": 10,
+   "spanLfSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e",
+   "text": "- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. "
+  },
+  "context": [
+   {
+    "source": "T1-3.36",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "startLine": 1,
+    "endLine": 15,
+    "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91",
+    "text": "3.36. Đào Hoa (Mộc) - Hồng Loan (Thủy đới Kim) \n- Vui vẻ, mau mắn, đa tình, lẳng lơ, hoa nguyệt. Chủ mọi sự thuộc về đàn \nbà, con gái. \n- Có ảnh hưởng đến vợ hay chồng. Có lý do đến việc cưới hỏi, lợi ích cho \nviệc thi cử, cầu công danh. Đem lại nhiều sự vui mừng. \n- Làm cho Tử, Phủ, Nhật, Nguyệt thêm rực vỡ, tốt đẹp. \n- Đào, Hồng, Hỷ, kết hợp thành bộ sao Tam Minh, gia tăng sức sáng cho \nNhật, Nguyệt. \n- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. \n- Cung Mệnh có Đào hay Hồng thủ, gặp nhiều Sát tinh hội, hợp tất không \nthể sống lâu được. \n- Đàn bà mà cung Mệnh, Thân có Đào hay Hồng thủ, hội hợp Riêu, Đà, Kỵ \nlà người bất chính, không giữ được toàn danh tiết, nếu lại hội hợp thêm Binh, \nTướng, Thai tất bị hãm hiếp, chửa hoang."
+   }
+  ]
+ },
+ "scopedTokens": [
+  {
+   "token": "Đào hay Hồng",
+   "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host.",
+   "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+  }
+ ],
+ "dependencies": [
+  "THAN_SCOPE_RULING",
+  "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+  "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+  "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+  "V3_PUBLIC_IDENTITY_ENTRY",
+  "ENGINE_CAST_CONTROLS"
+ ],
+ "excludedScopes": [
+  "General individual Hồng Loan meaning",
+  "Female reading (separate proposal)",
+  "Other §3.36 clauses",
+  "Other palaces",
+  "Temporal"
+ ],
+ "reviewChecklist": [
+  "Fidelity: every public sentence is supported by the clause; nothing added, nothing omitted (both polarities, kin/health/longevity/morality readings).",
+  "Conditions: host anchor, native sex and every unresolved operand match the clause; no unstated condition or exclusion.",
+  "Attribution: source, section and page are correct; scoped abbreviations are justified by the same section.",
+  "Public-text rules: Vietnamese only, no Han characters, no rights/review/authentication status, no certain medical/mortality/fertility prediction.",
+  "Scope: Thân, other palaces, tam phương/xung chiếu and temporal readings are not silently included.",
+  "Valence: proposed value and rationale."
+ ],
+ "status": {
+  "canonicalRegistration": "NOT_REGISTERED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "runtimeAuthority": "NONE",
+  "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+ }
+}
