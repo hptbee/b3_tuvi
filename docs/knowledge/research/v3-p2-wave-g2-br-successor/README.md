@@ -53,6 +53,19 @@ The unit ids are the original ids. The originals are unregistered, so the corpus
 
 The Vietnamese text is the frozen wave-G2 draft (`../../../engineering/release-preparation/wave-g2-br-cohorts/editorials.mjs`), unchanged, because only the tree layout changes. The cohort drafts follow the coordinator's builder approach (local commit `4c805d56`): one `wave-g2-br-<palace>/` directory per cohort, and a servedUnder that cites each contract's record. The builder is `../../../engineering/release-preparation/wave-g2-br-successor/build-candidates.mjs`, and the pre-registration bundles keep null digests.
 
+## Editorial revision r2 (2026-11-15)
+
+After the independent editorial reviews, five units were rejected and two approved: `P2:cu_mon:huynh_de:1` and `P2:tham_lang:tai_bach:2`. The text now lives in `../../../engineering/release-preparation/wave-g2-br-successor/editorials.mjs`. It is a copy of the frozen draft, which is not edited, and its editorialVersion is `wave-g2-br-vi/2`. Encodings are unchanged.
+
+| Unit | Change |
+| --- | --- |
+| `P2:tham_lang:huynh_de:1` | 孤單 is now "cô đơn, lẻ loi"; it was amplified to "không có anh em". |
+| `P2:tham_lang:tu_tuc:1` | There is no longer a claim of a same-entry 陷 clause, which J2:616 lacks. The Tân Biên alternative now says only that the clause would apply at Thìn and Tuất instead of Tý and Ngọ. |
+| `P2:tham_lang:dien_trach:1`, `P2:thai_am:tai_bach:3`, `P2:thai_am:tat_ach:1`, and also `P2:cu_mon:huynh_de:1` and `P2:tham_lang:huynh_de:1` / `tu_tuc:1` | Every Toàn Thư Q&A quotation or attribution is dropped from the public text. The prepared-cohort source scope admits only J2 lines, so these could not be cited. They stay in the unit notes. For Tật Ách, the whole passage is dropped, including 值貪殺損目, so no limb is selectively omitted. |
+| All 7 clean units | There is no "do AI đề xuất" or status wording. Each listed convention now states its alternative explicitly, including the SCOPE-1 alternative. A neutral count reading gets a neutral caution. Tật Ách glosses phong tật. |
+
+The freeze manifest records this as revision 2. The earlier hashes are kept, and the unit packets are unchanged.
+
 ## Compile and prepare dry-run (done; shared files restored)
 
 [`tools/dry-run.mjs`](tools/dry-run.mjs) ran with the registration patch below applied **in the working tree only**. I restored the shared files with `git checkout --` before committing.

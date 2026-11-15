@@ -1025,36 +1025,36 @@ export const deriveTatAchG1Records=read=>derivePinnedPalaceCohort(read,V3_TAT_AC
 export const V3_HUYNH_DE_G2_REGISTRATION=Object.freeze({
  cohortId:'wave-g2-br-huynh-de',
  cohort:'docs/engineering/release-preparation/wave-g2-br-huynh-de/candidates.authored.json',
- cohortSha256:'72c4ced85bfdb7557552f9efbeb184d8bcbf7b3561421d4623abf4c61bc95e8f',
- contentDigests:Object.freeze({"P2:cu_mon:huynh_de:1":"41dc8857c4cd553ae788713035c1e5e5a00f0e9b78e3e09719463fed49f3510b","P2:tham_lang:huynh_de:1":"dbdd9abf047bdddbb798866a5c4b7a0a572d6975b112f4c4a80a619c82490954"})
+ cohortSha256:'2e5bb79bca3fcc118652cfb5c3cfe908ee8fc7975895a4483804e3f4e637c571',
+ contentDigests:Object.freeze({"P2:cu_mon:huynh_de:1":"142c6c267beb5a8ae0d9bbcba925a90082192acafb7e5adb81cd5113a29933a7","P2:tham_lang:huynh_de:1":"e37a33d0b792042da2bbb1f149ff1cc45c1aef3220f479a918e4bbfd8cb24cd6"})
 });
 export const deriveHuynhDeG2Records=read=>derivePinnedPalaceCohort(read,V3_HUYNH_DE_G2_REGISTRATION,HUYNH_DE_G2_UNIT_IDS,'HUYNH_DE_G2');
 export const V3_TAI_BACH_G2_REGISTRATION=Object.freeze({
  cohortId:'wave-g2-br-tai-bach',
  cohort:'docs/engineering/release-preparation/wave-g2-br-tai-bach/candidates.authored.json',
- cohortSha256:'35d7f5447b57ee6dca4c6e63813e7f3a1f0b0b770de9d6db3ff341f6b6d7f1ea',
- contentDigests:Object.freeze({"P2:thai_am:tai_bach:3":"3ed363fd2f74e2bb03b96d753d2a4c6b6e9fc292c82fa48e1dbd0b9752146942","P2:tham_lang:tai_bach:2":"0fb2851fc68ca0de098cb70fd8e7531483318e46ff3801bbdeb765300579a2de"})
+ cohortSha256:'a5e7f8c5910e030939b2625091f940dce2b6b77ae9cf9c1fb03b306494029212',
+ contentDigests:Object.freeze({"P2:thai_am:tai_bach:3":"340b8d24448aba433b91eac238d7b65b8f49b2370b2fd2dbd3e29e6b0d0197d1","P2:tham_lang:tai_bach:2":"ac71b30a33d285a19e35ab97537dfdd0b673c7f113c1c321c5764f27a2c95a44"})
 });
 export const deriveTaiBachG2Records=read=>derivePinnedPalaceCohort(read,V3_TAI_BACH_G2_REGISTRATION,TAI_BACH_G2_UNIT_IDS,'TAI_BACH_G2');
 export const V3_TAT_ACH_G2_REGISTRATION=Object.freeze({
  cohortId:'wave-g2-br-tat-ach',
  cohort:'docs/engineering/release-preparation/wave-g2-br-tat-ach/candidates.authored.json',
- cohortSha256:'d60f6775321522667035bb816924d3efb1ea6d763bbddf1431387b27d728469a',
- contentDigests:Object.freeze({"P2:thai_am:tat_ach:1":"90167031e3cf8b57a102941193809682e706b66a5823639dce8da13311c90fb5"})
+ cohortSha256:'002dad84536ffeee4efbd6b1efc8df2587f9462388b184231e263417dcdf0c0e',
+ contentDigests:Object.freeze({"P2:thai_am:tat_ach:1":"1a9763a543346466bdd9a84a936f8fbd4fdf44fa241203731fcc77e24765ccea"})
 });
 export const deriveTatAchG2Records=read=>derivePinnedPalaceCohort(read,V3_TAT_ACH_G2_REGISTRATION,TAT_ACH_G2_UNIT_IDS,'TAT_ACH_G2');
 export const V3_TU_TUC_G2_REGISTRATION=Object.freeze({
  cohortId:'wave-g2-br-tu-tuc',
  cohort:'docs/engineering/release-preparation/wave-g2-br-tu-tuc/candidates.authored.json',
- cohortSha256:'65ea00354e0e32153bb51dcd411f8126f4ccc0a9e501b8e77b0099a074e6540f',
- contentDigests:Object.freeze({"P2:tham_lang:tu_tuc:1":"580d113b9fada6403c08e28f9f7967ecac507e6bac39f4babd4be45955a72cdd"})
+ cohortSha256:'01a753fb40224749799cb796791dac0c25cc1b8e3570682875397d6749518e4d',
+ contentDigests:Object.freeze({"P2:tham_lang:tu_tuc:1":"24f0229addfe99d40d6dbc97ab571b3786d506437019182c492e01ca2c91c818"})
 });
 export const deriveTuTucG2Records=read=>derivePinnedPalaceCohort(read,V3_TU_TUC_G2_REGISTRATION,TU_TUC_G2_UNIT_IDS,'TU_TUC_G2');
 export const V3_DIEN_TRACH_G2_REGISTRATION=Object.freeze({
  cohortId:'wave-g2-br-dien-trach',
  cohort:'docs/engineering/release-preparation/wave-g2-br-dien-trach/candidates.authored.json',
- cohortSha256:'0540638ab8c27b23eab0f53b05dfa2545d7a339b0403943f7f54d653de2d2340',
- contentDigests:Object.freeze({"P2:tham_lang:dien_trach:1":"b5636da7d29e81b053800f862e12819c8c861a735277fa5214891c610f171033"})
+ cohortSha256:'9b959ddb7dc374c5c39543ea69066d9361d5c68225b30861f1a173cb30983f57',
+ contentDigests:Object.freeze({"P2:tham_lang:dien_trach:1":"4697b5ff25645ec82ef30667c16c3300a54e04219fdbb7eb16d6a1e11af24cc0"})
 });
 export const deriveDienTrachG2Records=read=>derivePinnedPalaceCohort(read,V3_DIEN_TRACH_G2_REGISTRATION,DIEN_TRACH_G2_UNIT_IDS,'DIEN_TRACH_G2');
 // P2-BR G3 cohorts (*-g3-cohort, r2 packets), registered and pinned the same way (WITHHELD until each digest is reviewed).
