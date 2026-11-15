@@ -2,7 +2,7 @@
 // (SYNTHETIC_ONLY), not readings, releases or expected chart positions.
 import { expect, it } from 'vitest';
 import { createPreviewRequest } from './localProvider.js';
-import { adaptReleasedSynthesisPreview, adaptTemporalEvaluationPreview, temporalAdoptionViolation, OWNER_ADOPTED_TEMPORAL_CONVENTIONS } from './privateSynthesisPreview.js';
+import { adaptReleasedSynthesisPreview, adaptTemporalEvaluationPreview, validBrightnessAuthority, temporalAdoptionViolation, OWNER_ADOPTED_TEMPORAL_CONVENTIONS } from './privateSynthesisPreview.js';
 
 const committed = {
   chart: { normalizedChart: { ok: true, schoolId: 'vn-tam-hop-default', input: { name: 'x', day: 1, month: 2, year: 1990, hour: 3, gender: 1 }, palaces: [] },
@@ -132,4 +132,44 @@ it('rejects a temporal evaluation that is not WITHHELD, carries prose or belongs
     const wire = await temporalWire(); edit(wire.evaluation);
     expect((await adaptTemporalEvaluationPreview(wire, tSelection, committed)).state).toBe('invalid_response');
   }
+});
+
+// ---- scoped brightness authority -------------------------------------------------------------------------------
+const authorityOf = (authority, decisions, decisionStatus) => ({ authority, decisions, decisionStatus, scopeReason: authority === 'NONE' ? 'DN_GRADE_OPEN' : null,
+  leafOutcome: decisionStatus === 'ACTIVE' ? 'PER_UNIT_LEAF' : 'UNRESOLVED' });
+const majorStar = (starId, a) => ({ starId, category: 'chinh_tinh', hosted: true, brightnessAuthority: a,
+  brightnessInterpretation: a.leafOutcome === 'PER_UNIT_LEAF' ? 'ONLY_VIA_RELEASED_UNITS' : 'UNRESOLVED', reading: { status: 'NO_AUTHORIZED_RECORD', servedUnitIds: [], undeterminedUnitIds: [] } });
+
+it('brightness: Mệnh accepts only D-1 and never an MDC-P2BR/1 attribution', () => {
+  expect(validBrightnessAuthority(majorStar('tu_vi', authorityOf('MENH_D1', ['MDC-D1-D6/1#D1'], 'INACTIVE')), 'menh')).toBe(true);
+  expect(validBrightnessAuthority(majorStar('tu_vi', authorityOf('PALACE_P2BR', ['MDC-P2BR/1#P2-BR'], 'ACTIVE')), 'menh')).toBe(false);
+  expect(validBrightnessAuthority(majorStar('tu_vi', authorityOf('MENH_D1', ['MDC-P2BR/1#P2-BR'], 'ACTIVE')), 'menh')).toBe(false);
+  expect(validBrightnessAuthority(majorStar('thai_duong', authorityOf('MENH_D1_DN', ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED'], 'ACTIVE')), 'menh')).toBe(true);
+});
+
+it('brightness: P2-BR outside Mệnh, P2-BR-DN only at Nô Bộc and Tài Bạch', () => {
+  expect(validBrightnessAuthority(majorStar('tu_vi', authorityOf('PALACE_P2BR', ['MDC-P2BR/1#P2-BR'], 'ACTIVE')), 'quan_loc')).toBe(true);
+  expect(validBrightnessAuthority(majorStar('tu_vi', authorityOf('MENH_D1', ['MDC-D1-D6/1#D1'], 'ACTIVE')), 'quan_loc')).toBe(false);
+  const dn = authorityOf('PALACE_P2BR_DN', ['MDC-P2BR/1#P2-BR', 'MDC-P2BR/1#P2-BR-DN'], 'ACTIVE');
+  expect(validBrightnessAuthority(majorStar('thai_duong', dn), 'no_boc')).toBe(true);
+  expect(validBrightnessAuthority(majorStar('thai_duong', dn), 'quan_loc')).toBe(false);
+  expect(validBrightnessAuthority(majorStar('thai_duong', authorityOf('NONE', [], 'NOT_IN_SCOPE')), 'quan_loc')).toBe(true);
+  expect(validBrightnessAuthority(majorStar('thai_duong', authorityOf('PALACE_P2BR', ['MDC-P2BR/1#P2-BR'], 'ACTIVE')), 'quan_loc')).toBe(false);
+});
+
+it('brightness: a star-level outcome is never decided, and active status must match the leaf outcome', () => {
+  const a = authorityOf('PALACE_P2BR', ['MDC-P2BR/1#P2-BR'], 'ACTIVE');
+  expect(validBrightnessAuthority({ ...majorStar('tu_vi', a), brightnessAuthority: { ...a, leafOutcome: 'MATCH' } }, 'quan_loc')).toBe(false);
+  expect(validBrightnessAuthority({ ...majorStar('tu_vi', a), brightnessInterpretation: null }, 'quan_loc')).toBe(false);
+  expect(validBrightnessAuthority({ ...majorStar('tu_vi', a), brightnessAuthority: { ...a, decisionStatus: 'INACTIVE' } }, 'quan_loc')).toBe(false);
+  expect(validBrightnessAuthority({ ...majorStar('tu_vi', a), hosted: false }, 'quan_loc')).toBe(false);
+});
+
+it('rejects a synthesis whose Mệnh chính tinh is attributed to MDC-P2BR/1', async () => {
+  const wire = await synthWire();
+  wire.synthesis.palaces[0].structure.stars = [majorStar('tu_vi', authorityOf('PALACE_P2BR', ['MDC-P2BR/1#P2-BR'], 'ACTIVE'))];
+  expect((await adaptReleasedSynthesisPreview(wire, synthSelection, committed)).state).toBe('invalid_response');
+  const ok = await synthWire();
+  ok.synthesis.palaces[0].structure.stars = [majorStar('tu_vi', authorityOf('MENH_D1', ['MDC-D1-D6/1#D1'], 'INACTIVE'))];
+  expect((await adaptReleasedSynthesisPreview(ok, synthSelection, committed)).state).toBe('ready');
 });

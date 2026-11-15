@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildReleasedSynthesis, groupPalaceEvidence, GAP_TEXT_VI, RELEASED_SYNTHESIS_SCHEMA } from '../src/interpretation/releasedSynthesis.js';
+import { buildReleasedSynthesis, brightnessAuthorityOf, groupPalaceEvidence, GAP_TEXT_VI, RELEASED_SYNTHESIS_SCHEMA } from '../src/interpretation/releasedSynthesis.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 
 const INPUT = { day: 15, month: 6, year: 1990, hour: 10, gender: 1 };
@@ -110,4 +110,85 @@ test('an incomplete identity trace is disclosed', async () => {
     const out = await buildReleasedSynthesis(INPUT, { v3Runtime: rt });
     const unresolved = out.palaces.find((x) => x.functionId === PALACE).groups.unresolved;
     assert.ok(unresolved.some((u) => u.kind === 'SELECTION_TRACE_INCOMPLETE' && u.traceStatus === 'RESPONSE_BUDGET_EXCEEDED'));
+});
+
+// ---- scoped brightness authority (fix/preview-brightness-scope) -------------------------------------------------------
+const P2BR_ALL = ['MDC-P2BR/1#P2-BR', 'MDC-P2BR/1#P2-BR-DN', 'MDC-P2BR/1#P2-D6-LABELS'];
+
+test('brightness: an active MDC-P2BR/1 never decides or is attributed to a Mệnh leaf', () => {
+    for (const starId of ['tu_vi', 'thai_duong']) {
+        const a = brightnessAuthorityOf('menh', starId, P2BR_ALL);
+        assert.ok(a.decisions.every((k) => !k.startsWith('MDC-P2BR/')));
+        assert.equal(a.p2brScope, 'MENH_NOT_IN_P2_SCOPE');
+        assert.equal(a.decisionStatus, 'INACTIVE');
+        assert.equal(a.leafOutcome, 'UNRESOLVED');
+    }
+    assert.equal(brightnessAuthorityOf('menh', 'tu_vi', ['MDC-D1-D6/1#D1']).authority, 'MENH_D1');
+    assert.equal(brightnessAuthorityOf('menh', 'tu_vi', ['MDC-D1-D6/1#D1']).decisionStatus, 'ACTIVE');
+    // Thái Dương at Mệnh needs DN-COMBINED as well as D-1.
+    assert.equal(brightnessAuthorityOf('menh', 'thai_duong', ['MDC-D1-D6/1#D1']).decisionStatus, 'INACTIVE');
+});
+
+test('brightness: P2-BR covers only non-Mệnh palaces, P2-BR-DN only Thái Dương at Nô Bộc and Tài Bạch', () => {
+    assert.equal(brightnessAuthorityOf('quan_loc', 'tu_vi', P2BR_ALL).authority, 'PALACE_P2BR');
+    assert.equal(brightnessAuthorityOf('quan_loc', 'tu_vi', P2BR_ALL).decisionStatus, 'ACTIVE');
+    assert.equal(brightnessAuthorityOf('quan_loc', 'tu_vi', ['MDC-P2BR/1#P2-D6-LABELS']).decisionStatus, 'INACTIVE', 'display labels are not an interpretive authority');
+    for (const fn of ['no_boc', 'tai_bach']) assert.equal(brightnessAuthorityOf(fn, 'thai_duong', P2BR_ALL).authority, 'PALACE_P2BR_DN');
+    assert.equal(brightnessAuthorityOf('no_boc', 'thai_duong', ['MDC-P2BR/1#P2-BR']).decisionStatus, 'INACTIVE');
+    const outside = brightnessAuthorityOf('quan_loc', 'thai_duong', P2BR_ALL);
+    assert.equal(outside.authority, 'NONE');
+    assert.equal(outside.decisionStatus, 'NOT_IN_SCOPE');
+    assert.equal(outside.leafOutcome, 'UNRESOLVED');
+    assert.equal(outside.leafOutcomeReason, 'DN_GRADE_OPEN');
+    assert.equal(brightnessAuthorityOf('quan_loc', 'tu_vi', null).decisionStatus, 'UNKNOWN_NO_CAPABILITY');
+});
+
+test('brightness: a globally active contract never marks a chart-dependent leaf as decided', async () => {
+    const rt = { ...fakeRuntime(), activeDecisionIds: () => P2BR_ALL };
+    const out = await buildReleasedSynthesis(INPUT, { v3Runtime: rt });
+    const majors = out.palaces.flatMap((p) => p.structure.stars.filter((s) => s.category === 'chinh_tinh').map((s) => ({ fn: p.functionId, s, p })));
+    assert.ok(majors.length > 0);
+    for (const { fn, s, p } of majors) {
+        assert.equal(s.hosted, true);
+        assert.ok(['UNRESOLVED', 'PER_UNIT_LEAF'].includes(s.brightnessAuthority.leafOutcome));
+        assert.ok(!['MATCH', 'NO_MATCH'].includes(s.brightnessInterpretation));
+        assert.notEqual(s.brightnessInterpretation, null);
+        if (fn === 'menh') {
+            assert.equal(s.brightnessAuthority.decisionStatus, 'INACTIVE');
+            assert.ok(p.groups.unresolved.some((u) => u.kind === 'BRIGHTNESS_PROFILE_INACTIVE' && u.starId === s.starId && u.decisions.every((k) => !k.startsWith('MDC-P2BR/'))));
+        }
+    }
+    const b = out.wholeChart.domain.brightness;
+    assert.equal(b.palaces.status, 'ACTIVE');
+    assert.equal(b.menh.status, 'INACTIVE');
+    assert.deepEqual(b.palaces.excludes, ['menh']);
+    assert.deepEqual(b.palaceDayNight.scope, ['no_boc', 'tai_bach']);
+    assert.equal(b.displayLabels.interpretiveEffect, 'NONE');
+    assert.equal(b.displayLabels.displayWired, false);
+});
+
+test('brightness: per-star reading status reports only runtime-authorized identities', async () => {
+    const out = await buildReleasedSynthesis(INPUT, { v3Runtime: fakeRuntime({ undeterminedStar: other.starId }) });
+    const stars = out.palaces.find((x) => x.functionId === PALACE).structure.stars;
+    assert.equal(stars.find((s) => s.starId === major.starId).reading.status, 'RELEASED_SERVED');
+    assert.deepEqual(stars.find((s) => s.starId === major.starId).reading.servedUnitIds, [`P2:${major.starId}:${PALACE}:1`]);
+    assert.equal(stars.find((s) => s.starId === other.starId).reading.status, 'AUTHORIZED_NOT_EVALUABLE');
+    const unlisted = stars.find((s) => ![major.starId, supporting.starId, other.starId].includes(s.starId));
+    if (unlisted) assert.equal(unlisted.reading.status, 'NO_AUTHORIZED_RECORD');
+});
+
+test('brightness: a Mệnh unit served under an MDC-P2BR/1 key is disclosed as a scope mismatch', async () => {
+    const menhMajor = chart.palaces.find((p) => p.functionId === 'menh').stars.find((s) => s.category === 'chinh_tinh');
+    if (!menhMajor) return; // fixture chart has no chính tinh at Mệnh
+    const rt = {
+        activeDecisionIds: () => P2BR_ALL,
+        authorizedSelections: () => [{ starId: menhMajor.starId, palaceId: 'menh' }],
+        interpretIdentified: (input, selection) => ({
+            response: { availability: 'released', interpretations: [{ starId: selection.starId, palace: 'menh', cohostStarIds: [], polarity: 'neutral', paragraphs: ['p'], applicability: 'APPLIES' }] },
+            served: [{ unitId: `P2:${selection.starId}:menh:1`, candidateId: 'c', contentDigest: 'd', servedUnder: ['MDC-P2BR/1#P2-BR'] }], undetermined: [],
+        }),
+    };
+    const out = await buildReleasedSynthesis(INPUT, { v3Runtime: rt });
+    const menh = out.palaces.find((x) => x.functionId === 'menh');
+    assert.ok(menh.groups.unresolved.some((u) => u.kind === 'BRIGHTNESS_AUTHORITY_SCOPE_MISMATCH' && u.decisions.includes('MDC-P2BR/1#P2-BR')));
 });
