@@ -95,3 +95,6 @@ test('clean packets pull no unpublished cell dispute; disputed packets hold only
     }
     assert.deepEqual(PACKETS.filter(p => p.disputed.length).flatMap(p => p.units).sort(), ['P2:pha_quan:huynh_de:1', 'P2:thien_luong:tai_bach:1']);
 });
+test('solo units carry the explicit cohostStarId: null cohort anchor (the only field added to the frozen original)', () => {
+    for (const u of packets()) { assert.ok(Object.hasOwn(u, 'cohostStarId'), u.unitId); assert.equal(u.cohostStarId, null, u.unitId); }
+});

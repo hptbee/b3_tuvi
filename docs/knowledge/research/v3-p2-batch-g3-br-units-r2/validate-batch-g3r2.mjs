@@ -24,7 +24,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
 import { build, closeBlockers, REACHABLE } from './build-units.mjs';
-import { UNITS, PALACES, PACKETS, K } from './units.src.mjs';
+import { UNITS, PALACES, PACKETS, K, TAMHOP_NOTE } from './units.src.mjs';
 import { evaluate } from './tools/search-witnesses.mjs';
 import { palacePendingDecisions } from '../../../../backend/src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import { createD1Hook } from '../../../../backend/src/knowledge/semantics/domainContracts/d1Brightness.js';
@@ -88,8 +88,20 @@ export function validate() {
             // ---- semantics identical to the frozen original
             const o = original.get(u.unitId);
             if (!o) problems.push(`${u.unitId}: not in the frozen original`);
-            else for (const k of ['clause', 'locator', 'condition', 'exclusion', 'alternatives', 'nodes', 'conventions', 'encodeStatus', 'blockers', 'valence', 'domains', 'witnesses'])
-                if (JSON.stringify(o[k]) !== JSON.stringify(u[k])) problems.push(`${u.unitId}: ${k} differs from the frozen original`);
+            else {
+                // Whole-unit comparison. The ONLY permitted differences from the frozen original are the deterministic r2 text transforms
+                // below (status wording in notes / arm rules / notComputable, the moved tam hợp disclosure, the HAO entry re-filed under
+                // RU.UNDEFINED_SET) and the added cohostStarId: null (solo cohort anchor, absent in the original). Trees, alternatives,
+                // nodes, blockers, locators and witnesses must be byte-identical.
+                const txt = t => t.replaceAll('MDC-P2BR/1#P2-BR, not active', 'MDC-P2BR/1#P2-BR').replaceAll('MDC-P2BR/1, not active', 'MDC-P2BR/1')
+                    .replaceAll('under MDC-P2BR/1#P2-BR; W2 profile approval Q1f not recorded;', 'under MDC-P2BR/1#P2-BR;');
+                const expected = { ...o, cohostStarId: null, notes: txt(o.notes) + TAMHOP_NOTE,
+                    notComputable: o.notComputable.filter(d => !d.startsWith('Tam hợp')).map(d => txt(d.replace('HAO_KHONGVONG_IDENTITY / EX-1 (J2:652', 'RU.UNDEFINED_SET (HAO_KHONGVONG_IDENTITY / EX-1, J2:652'))),
+                    exclusionArms: o.exclusionArms.map(a => ({ ...a, rule: txt(a.rule) })) };
+                if (Object.hasOwn(o, 'cohostStarId') || u.cohostStarId !== null || !Object.hasOwn(u, 'cohostStarId')) problems.push(`${u.unitId}: cohostStarId must be the added explicit null (solo unit)`);
+                for (const k of new Set([...Object.keys(expected), ...Object.keys(u)])) if (JSON.stringify(expected[k]) !== JSON.stringify(u[k])) problems.push(`${u.unitId}: ${k} differs from the frozen original beyond the permitted r2 changes`);
+                if (JSON.stringify(Object.keys(u).sort()) !== JSON.stringify(Object.keys(expected).sort())) problems.push(`${u.unitId}: field set differs from the frozen original + cohostStarId`);
+            }
             // ---- decision gate
             const keys = closeBlockers(src.keys);
             if (u.encodeStatus !== 'READY_PENDING_DECISION') problems.push(`${u.unitId}: status ${u.encodeStatus}`);
