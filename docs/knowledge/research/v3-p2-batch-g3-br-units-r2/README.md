@@ -2,7 +2,7 @@
 
 AI domain research by Claude (claude-opus-5-5). It is not a human, expert or owner decision, not an editorial verification and not a release. The source transcription is not authenticated and no rights are cleared.
 
-This is a successor packet. The frozen original [`../v3-p2-batch-g3-br-units/`](../v3-p2-batch-g3-br-units/README.md) is untouched. Unit ids, clauses, locators, condition and exclusion trees, alternatives, node provenance, blockers and witnesses are byte-identical to the original; the validator checks this.
+This is a successor packet. The frozen original [`../v3-p2-batch-g3-br-units/`](../v3-p2-batch-g3-br-units/README.md) is untouched. Unit ids, clauses, locators, condition and exclusion trees, alternatives, node provenance, blockers and witnesses are byte-identical to the original. The validator compares each unit whole against the original. It allows only the r2 text changes described below and one added field, `cohostStarId: null`. Every unit here is solo, and the prepared-cohort solo anchor check (`derivePreparedPalaceCohort`, P2_COHORT_EDITORIAL_OR_ANCHOR) requires that field.
 
 ## Why a successor
 
@@ -72,7 +72,9 @@ On `57735648`, with the five clean packets temporarily added to `backend/scripts
 | `loadPublishedP2Palaces` | the published closure holds (31 disputes, 94 units) |
 | the same with the two disputed packets added | fails with `PALACE_PUBLISHED_DISPUTE_CLOSURE_REQUIRED` |
 
-Both shared files were restored afterwards (`git checkout --`). Registration belongs to the coordinator.
+**Second dry run (after `cohostStarId: null`).** I repeated the compile and closure checks and both still pass. I also ran `derivePreparedPalaceCohort` on `no-boc-g3-cohort`, re-pointed in memory at the r2 packet, with a temporary v3Inputs entry. It succeeds for `P2:pha_quan:no_boc:1`, with servedUnder `MDC-P2BR/1#P2-BR` on the v2 P2-BR record and solo anchors.
+
+All shared files were restored afterwards (`git checkout --`). Registration belongs to the coordinator.
 
 ## Commands
 
