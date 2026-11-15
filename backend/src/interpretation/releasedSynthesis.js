@@ -21,10 +21,13 @@ import { normalizedChartCastOf } from '../routes/contextualRoutes.js';
 import { requiredPairPeerOf } from '../knowledge/v3Release/v3Content.js';
 import { interpretChart } from './pipeline.js';
 import { publicAnalysis } from './publicAnalysis.js';
+import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, countervailingGroup, buildEvidenceIndex, buildMenhThanCuc,
+    buildPhucTaiQuanLinkage, buildFormationLinkage, defaultFormationEvaluator } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
 /** The only Vietnamese this layer authors: a fixed gap marker, never a reading. */
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
+export { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI };
 export const GROUPS = Object.freeze(['majorStarHosted', 'supporting', 'countervailing', 'conditional', 'unresolved', 'periodDependent']);
 /** MDC-P2SETS/1 S2 (P2-SISHA): 擎羊, 陀羅, 火星, 鈴星, presence in the palace itself. */
 const SISHA_MEMBERS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh']);
@@ -136,15 +139,15 @@ function evidenceItem(identity, content, starCategory, palaceId) {
  * - unresolved: authorized records not determinable on this chart, selections not evaluable, and structural unknowns.
  * - periodDependent: no released temporal unit exists; always empty with a disclosed reason.
  */
-export function groupPalaceEvidence(evidence, unresolved) {
+export function groupPalaceEvidence(evidence, unresolved, functionId = null) {
     const ids = (pred) => evidence.filter(pred).map((e) => e.evidenceId);
-    const byPolarity = Object.fromEntries(POLARITIES.map((p) => [p, ids((e) => e.sourcePolarity === p)]).filter(([, v]) => v.length));
-    // Only source-labelled favourable and unfavourable units coexisting make a countervailing view; mixed/neutral never trigger it.
-    const opposed = Boolean(byPolarity.favourable && byPolarity.unfavourable);
+    // Only source-labelled favourable and unfavourable units coexisting make a countervailing group; mixed/neutral never trigger it.
+    // The group keeps both sides with their source attributions (releasedSynthesisSections.js countervailingGroup).
+    const opposed = countervailingGroup(evidence, functionId);
     return {
         majorStarHosted: ids((e) => e.hostCategory === 'chinh_tinh'),
         supporting: ids((e) => e.hostCategory !== 'chinh_tinh'),
-        countervailing: opposed ? [{ bySourcePolarity: byPolarity, contradiction: false, winner: null, netting: false, bothSidesKept: true }] : [],
+        countervailing: opposed ? [opposed] : [],
         conditional: evidence.filter((e) => e.servedUnder).map((e) => ({ evidenceId: e.evidenceId, decisions: [...e.servedUnder] })),
         unresolved: unresolved.map((u) => ({ ...u })),
         periodDependent: [],
@@ -152,7 +155,7 @@ export function groupPalaceEvidence(evidence, unresolved) {
     };
 }
 
-function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen) {
+function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen, alsoSurfaced) {
     const evidence = [], unresolved = [], gaps = [];
     for (const star of palace.stars) {
         const selection = { starId: star.starId, palaceId: palace.functionId };
@@ -165,7 +168,9 @@ function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen) {
         if (response.availability === 'released') {
             response.interpretations.forEach((content, i) => {
                 const id = served[i];
-                if (!id || seen.has(id.unitId)) return; // dedup: one item per unit across the chart
+                if (!id) return;
+                // Dedup: one full citation per unit across the chart; a later surfacing is a cross-reference only.
+                if (seen.has(id.unitId)) { alsoSurfaced.push({ evidenceId: `unit:${id.unitId}`, functionId: palace.functionId, starId: star.starId }); return; }
                 seen.add(id.unitId);
                 evidence.push(evidenceItem(id, content, star.category, palace.functionId));
             });
@@ -214,13 +219,15 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const active = Array.isArray(reported) ? [...reported] : null;
         const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
         const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
-        const seen = new Set();
+        const seen = new Set(), alsoSurfaced = [];
         const evidenceIndex = new Map();
+        const formationEvaluator = options.formationEvaluator ?? await defaultFormationEvaluator().catch(() => null);
+        const formationLinkage = buildFormationLinkage(chart, formationEvaluator);
         const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
             const palace = chart.palaces.find((p) => p.functionId === functionId);
             if (!palace) throw Error('MISSING_PALACE');
             const statement = structure.statements.find((s) => s.statementId === `palace:${functionId}`);
-            const { evidence, unresolved, gaps } = evaluatePalace(chart, palace, birth, v3Runtime, authorized, seen);
+            const { evidence, unresolved, gaps } = evaluatePalace(chart, palace, birth, v3Runtime, authorized, seen, alsoSurfaced);
             const facts = structureOf(chart, palace, statement, active);
             if (facts.voChinhDieu) unresolved.push({ kind: 'VO_CHINH_DIEU_BORROWING', status: 'UNRESOLVED_D5' });
             if (facts.formations.length) unresolved.push({ kind: 'FORMATION_STRUCTURE_ONLY', catalogIds: facts.formations.map((f) => f.catalogId) });
@@ -228,7 +235,9 @@ export async function buildReleasedSynthesis(input, options = {}) {
             for (const e of evidence) evidenceIndex.set(e.evidenceId, functionId);
             return {
                 functionId, structure: facts, evidence,
-                groups: groupPalaceEvidence(evidence, unresolved),
+                groups: groupPalaceEvidence(evidence, unresolved, functionId),
+                groupLabelsVi: GROUP_LABELS_VI,
+                formationLinks: formationLinkage.palaceLinks[functionId] ?? [],
                 gaps: evidence.length ? gaps : [{ code: 'NO_RELEASED_READING_IN_PALACE', textVi: GAP_TEXT_VI }, ...gaps],
                 generalKnowledgeRefs: generalKnowledgeRefs(palace, supportingRuntime),
                 method: 'NONE', interpretation: null, publication: PUBLICATION,
@@ -249,6 +258,7 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const menh = chart.palaces.find((p) => p.isMenh), than = chart.palaces.find((p) => p.isThan);
         const link = (fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId), hasReleasedReading: byFn[fn].evidence.length > 0 });
         const tamHopOfMenh = relationsOf(chart, menh)?.tamHop ?? [];
+        const menhThanCuc = buildMenhThanCuc(chart, byFn);
         const wholeChart = {
             menh: { functionId: 'menh', branchName: menh?.branchName ?? null },
             than: { functionId: than?.functionId ?? null, branchName: than?.branchName ?? null, overlay: true, coLocatedWithMenh: Boolean(than?.isMenh) },
@@ -264,6 +274,13 @@ export async function buildReleasedSynthesis(input, options = {}) {
                 causalRelation: 'NOT_ASSERTED', interpretation: null,
             },
             crossPalace,
+            menhThanCuc,
+            phucTaiQuanLinkage: buildPhucTaiQuanLinkage(byFn),
+            formationLinkage: (({ palaceLinks, ...rest }) => rest)(formationLinkage),
+            evidenceIndex: buildEvidenceIndex(palaces, crossPalace, { menhThanCuc: [...menhThanCuc.menh.evidenceIds, ...menhThanCuc.than.evidenceIds],
+                phucTaiQuan: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].flatMap((fn) => byFn[fn].evidence.map((e) => e.evidenceId)) }, alsoSurfaced),
+            countervailingGroups: palaces.flatMap((p) => p.groups.countervailing),
+            sectionLabelsVi: SECTION_LABELS_VI,
             gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
             unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
             periodDependent: [], periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
