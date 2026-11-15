@@ -1,6 +1,8 @@
 # J2:604 post-release correction of five Tử Tức readings (author side)
 
 **Author:** Claude Code (claude-opus-5-5), an AI agent. This folder records no QA finding, review, approval, owner decision or authorization.
+**Update 2026-11-15 (H-D).** A Fable escalation decided Q1 (S8 applies; the `post_release_correction` path is right) and Q2: use **H-D**, a revision-level source addition. `v3Revisions.js` now accepts `addedSourceRefs` on a post-release correction (see [RELEASE_GOVERNANCE_V2](../../../tuvi/RELEASE_GOVERNANCE_V2.md), "V3 post-release correction: source addition"). `proposed/REVISIONS-NEXT.json` now adds `J2-604`, and `relationNoticeVi` cites it. The digests below are the regenerated values. An earlier set of QA reports was found procedurally invalid (one agent wrote all five, after reading this README). They are not on this branch, and fresh per-bundle QA reviews are pending. A fresh QA reviewer must not be given this README.
+
 **Status:** `PREPARED_NOT_RECORDED`. The release artifact, AI ledger, revisions directory and trust pins are untouched. All five records stay RELEASED at their current digests until the governed steps below are done.
 
 ## Defect
@@ -16,11 +18,11 @@ Five readings released before adoption, in the batch-1 cohort (`tu-tuc-batch1-co
 
 | Unit | Proposed finding | Base digest (released, approved) | Proposed new digest |
 |---|---|---|---|
-| `P2:vu_khuc:tu_tuc:1` | V3-QA-05 | `272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d` | `ccc4e53426c9ec5ec4eeb4c1de1afc3708559d809d8d27fcda85dd6cd8d71a40` |
-| `P2:liem_trinh:tu_tuc:1` | V3-QA-06 | `b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c` | `4aaac61a975796cb4f56f465e69d03efad58a7ea0648ddc2bc06329ed0187540` |
-| `P2:thien_phu:tu_tuc:1` | V3-QA-07 | `a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a` | `2968422eb9a03bb7510dd5f3a83f978b68d7a353bd4bd457b1ac5cb1349ec805` |
-| `P2:cu_mon:tu_tuc:1` | V3-QA-08 | `bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289` | `be650c26059b9b4b9889fb729f709eed8f49a60ad890f7fcf819dba0a595706d` |
-| `P2:thien_luong:tu_tuc:1` | V3-QA-09 | `1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9` | `3a776fc2997b770f84a2f4fa29ba9c804eac80d60c0c307e67efe1be9b7c8cbf` |
+| `P2:vu_khuc:tu_tuc:1` | V3-QA-05 | `272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d` | `5c11463631e82d26081b5dd54ec571e484047ae75963098f3f24211f9c058e62` |
+| `P2:liem_trinh:tu_tuc:1` | V3-QA-06 | `b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c` | `ee02ff5f2330bfca330d55aedb669cd8c5b34d28d6d9e537e8d5c96fea9e9a0b` |
+| `P2:thien_phu:tu_tuc:1` | V3-QA-07 | `a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a` | `cdc0f4618ed810d8253fe3cd9e1eaa835afd3be0c48ad938aeb6938a7aa13ff5` |
+| `P2:cu_mon:tu_tuc:1` | V3-QA-08 | `bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289` | `b7022a44e28cb6247d9b4bbf36041b252d50d842a8d8550543242329a04e82d6` |
+| `P2:thien_luong:tu_tuc:1` | V3-QA-09 | `1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9` | `047de3b3977559c1776bc79477c7ab7e7d4b97b42ddbc146b5b7d059cf9c12c6` |
 
 The proposed digest holds only if `proposed/REVISIONS-NEXT.json` lands byte for byte with these finding ids. `findingId` and `rationale` are part of `editorialVersion`, so they are part of the content digest. If an id is taken, edit `TARGETS` in `build-correction.mjs`, run `--write` again, and use the new digests.
 
@@ -68,7 +70,7 @@ The proposed digest holds only if `proposed/REVISIONS-NEXT.json` lands byte for 
 
 ## ESCALATIONS
 
-1. **Lineage cannot cite J2:604.** The frozen batch-1 definitions list J2-601, 607…628 and the support files, but not `J2-604` or `DECISION-RECORD:P2-SETS`. `applyV3Revisions` lets a sentence map cite only existing `sourceRefs`, so the revised `relationNoticeVi` keeps its old sourceIds. The new J2:604 sentence is then traceable only through its public attribution and the rationale.
+1. **RESOLVED by H-D (2026-11-15). Lineage cannot cite J2:604.** The frozen batch-1 definitions list J2-601, 607…628 and the support files, but not `J2-604` or `DECISION-RECORD:P2-SETS`. `applyV3Revisions` lets a sentence map cite only existing `sourceRefs`, so the revised `relationNoticeVi` keeps its old sourceIds. The new J2:604 sentence is then traceable only through its public attribution and the rationale.
    - A same-ID source successor could add the locator, but it is refused for released or once-approved records (`palaceSourceSuccessorProblem`).
    - **Options:**
      - (a) The reviewer accepts the rationale-level citation. The compliant records cite `J2-604` in their own lineage, so this is weaker than theirs.

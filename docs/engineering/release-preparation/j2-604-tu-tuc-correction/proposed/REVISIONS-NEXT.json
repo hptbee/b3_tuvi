@@ -189,7 +189,8 @@
             "P1-CONVENTIONS",
             "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "P6-PRESENTATION"
+            "P6-PRESENTATION",
+            "J2-604"
           ]
         },
         {
@@ -249,7 +250,21 @@
           ]
         }
       ],
-      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-05: an independent QA review of the approved and released base digest 272899f654a6 confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; AI-delegated record P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Vũ Khúc + Tham Lang. The frozen batch-1 definition does not list J2-604 among its sourceRefs, and a text revision may cite only existing locators, so the relationNoticeVi sentence map keeps its existing sourceIds. J2:604 is identified in the public text by its attribution and here. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
+      "addedSourceRefs": [
+        {
+          "id": "J2-604",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 604,
+          "endLine": 604,
+          "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED"
+        }
+      ],
+      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-05: an independent QA review of the approved and released base digest 272899f654a6 confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; decision record DECISION-RECORD:P2-SETS, P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Vũ Khúc + Tham Lang. The frozen batch-1 definition does not cite J2:604, so J2-604 is added as a revision-level source (addedSourceRefs, H-D; named in the finding report) and cited in the relationNoticeVi sentence map. The decision record is named here only. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
     },
     {
       "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
@@ -437,7 +452,8 @@
             "P1-CONVENTIONS",
             "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "P6-PRESENTATION"
+            "P6-PRESENTATION",
+            "J2-604"
           ]
         },
         {
@@ -497,7 +513,21 @@
           ]
         }
       ],
-      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-06: an independent QA review of the approved and released base digest b197e47257ab confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; AI-delegated record P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Liêm Trinh + Thiên Phủ. The frozen batch-1 definition does not list J2-604 among its sourceRefs, and a text revision may cite only existing locators, so the relationNoticeVi sentence map keeps its existing sourceIds. J2:604 is identified in the public text by its attribution and here. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
+      "addedSourceRefs": [
+        {
+          "id": "J2-604",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 604,
+          "endLine": 604,
+          "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED"
+        }
+      ],
+      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-06: an independent QA review of the approved and released base digest b197e47257ab confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; decision record DECISION-RECORD:P2-SETS, P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Liêm Trinh + Thiên Phủ. The frozen batch-1 definition does not cite J2:604, so J2-604 is added as a revision-level source (addedSourceRefs, H-D; named in the finding report) and cited in the relationNoticeVi sentence map. The decision record is named here only. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
     },
     {
       "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
@@ -685,7 +715,8 @@
             "P1-CONVENTIONS",
             "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "P6-PRESENTATION"
+            "P6-PRESENTATION",
+            "J2-604"
           ]
         },
         {
@@ -745,7 +776,21 @@
           ]
         }
       ],
-      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-07: an independent QA review of the approved and released base digest a760081b9a28 confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; AI-delegated record P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Thiên Phủ + Vũ Khúc. The frozen batch-1 definition does not list J2-604 among its sourceRefs, and a text revision may cite only existing locators, so the relationNoticeVi sentence map keeps its existing sourceIds. J2:604 is identified in the public text by its attribution and here. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
+      "addedSourceRefs": [
+        {
+          "id": "J2-604",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 604,
+          "endLine": 604,
+          "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED"
+        }
+      ],
+      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-07: an independent QA review of the approved and released base digest a760081b9a28 confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; decision record DECISION-RECORD:P2-SETS, P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Thiên Phủ + Vũ Khúc. The frozen batch-1 definition does not cite J2:604, so J2-604 is added as a revision-level source (addedSourceRefs, H-D; named in the finding report) and cited in the relationNoticeVi sentence map. The decision record is named here only. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
     },
     {
       "starId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
@@ -933,7 +978,8 @@
             "P1-CONVENTIONS",
             "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "P6-PRESENTATION"
+            "P6-PRESENTATION",
+            "J2-604"
           ]
         },
         {
@@ -993,7 +1039,21 @@
           ]
         }
       ],
-      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-08: an independent QA review of the approved and released base digest bca52482c77c confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; AI-delegated record P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Cự Môn + Thiên Cơ. The frozen batch-1 definition does not list J2-604 among its sourceRefs, and a text revision may cite only existing locators, so the relationNoticeVi sentence map keeps its existing sourceIds. J2:604 is identified in the public text by its attribution and here. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
+      "addedSourceRefs": [
+        {
+          "id": "J2-604",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 604,
+          "endLine": 604,
+          "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED"
+        }
+      ],
+      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-08: an independent QA review of the approved and released base digest bca52482c77c confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; decision record DECISION-RECORD:P2-SETS, P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Cự Môn + Thiên Cơ. The frozen batch-1 definition does not cite J2:604, so J2-604 is added as a revision-level source (addedSourceRefs, H-D; named in the finding report) and cited in the relationNoticeVi sentence map. The decision record is named here only. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
     },
     {
       "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
@@ -1181,7 +1241,8 @@
             "P1-CONVENTIONS",
             "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "P6-PRESENTATION"
+            "P6-PRESENTATION",
+            "J2-604"
           ]
         },
         {
@@ -1241,7 +1302,21 @@
           ]
         }
       ],
-      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-09: an independent QA review of the approved and released base digest 1fd1fc71bd42 confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; AI-delegated record P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Thiên Lương + Thiên Cơ. The frozen batch-1 definition does not list J2-604 among its sourceRefs, and a text revision may cite only existing locators, so the relationNoticeVi sentence map keeps its existing sourceIds. J2:604 is identified in the public text by its attribution and here. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
+      "addedSourceRefs": [
+        {
+          "id": "J2-604",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 604,
+          "endLine": 604,
+          "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED"
+        }
+      ],
+      "rationale": "Post-release correction (AI-QA-POST-RELEASE-01), finding V3-QA-09: an independent QA review of the approved and released base digest 1fd1fc71bd42 confirmed that relationNoticeVi lacks the J2:604 notice. MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604, H5-A modified; decision record DECISION-RECORD:P2-SETS, P2-SETS.ai-delegated.v2, active through AUTHORITY_V2) requires that notice on every Tu Tuc reading: attributed, the 必然 / 恐 strength contrast kept, conditions UNRESOLVED, never excluding or dropped. This record was released in the pre-adoption Tu Tuc batch-1 cohort, before S8, with only the J2:601 notice. Fix: relationNoticeVi only. The generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text) is appended after the J2:601 notice. It is byte-identical to the released Thien Tuong, That Sat, Pha Quan and Tu Vi Tu Tuc texts and has no Han characters. Its luminary sentence only reports what the book says. It is not attached as an applicable arm: S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of Thiên Lương + Thiên Cơ. The frozen batch-1 definition does not cite J2:604, so J2-604 is added as a revision-level source (addedSourceRefs, H-D; named in the finding report) and cited in the relationNoticeVi sentence map. The decision record is named here only. Paragraphs, conditionVi, exclusionVi, cautionVi, detailVi, attributionVi and sourceDisclosureVi are unchanged. Encoded conditions, exclusions and polarity are unchanged."
     }
   ]
 }

@@ -1,12 +1,15 @@
 {
- "purpose": "Planning preview only. NOT a b3.ai-review-bundle/1. After the revision lands, generate the canonical bundle with: node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
+ "purpose": "Planning preview only. NOT a b3.ai-review-bundle/1. The canonical bundle is generated with: node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
  "unitId": "P2:thien_phu:tu_tuc:1",
  "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
  "baseDigest": "a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a",
- "proposedDigest": "2968422eb9a03bb7510dd5f3a83f978b68d7a353bd4bd457b1ac5cb1349ec805",
- "proposedEditorialVersion": "2c8ce5bb46d9192047b419911dde1e98c7203873c7978184d71125ee6d6971a0",
+ "proposedDigest": "cdc0f4618ed810d8253fe3cd9e1eaa835afd3be0c48ad938aeb6938a7aa13ff5",
+ "proposedEditorialVersion": "d72cb2776b15f0b1f0850c2bb9e73dfe17204e08f79ee7ae69bc636b8f726546",
  "changedFields": [
   "relationNoticeVi"
+ ],
+ "addedSourceRefs": [
+  "J2-604"
  ],
  "appendedText": "Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
  "proposedPublicContent": {
