@@ -61,7 +61,8 @@ refused: { schema, ok:false, code, audience, publication:'WITHHELD', palaces:[],
 - **Position:** branch, `isMenh`, `isThan`, `trangSinh`, `daiHanStartAge`.
 - **Tuần/Triệt:** `tuan` and `triet`. Their effect is `ONLY_VIA_RELEASED_UNITS`.
 - **Vô chính diệu:** `voChinhDieu`, with `borrowing: 'UNRESOLVED_D5'`.
-- **Stars:** engine brightness for each star. `brightnessInterpretation` is `UNRESOLVED` for chính tinh while `MDC-P2BR/1` is inactive. A star that carries Tứ Hóa has it in `tuHoaCarried`.
+- **Stars:** engine brightness for each star (`brightnessDisplay: ENGINE_FACT_DISPLAY_ONLY`; D-6 labels stay display-only and unwired). Every listed star occupies the palace (`hosted: true`). A star that carries Tứ Hóa has it in `tuHoaCarried`. Each star has `reading.status`: `RELEASED_SERVED`, `AUTHORIZED_NOT_APPLICABLE`, `AUTHORIZED_NOT_EVALUABLE` or `NO_AUTHORIZED_RECORD`, from runtime-authorized identities only.
+- **Brightness authority (chính tinh, per function palace):** `brightnessAuthority.authority` is `MENH_D1` (Mệnh, `MDC-D1-D6/1#D1`), `MENH_D1_DN` (Thái Dương at Mệnh, plus `#DN-COMBINED`), `PALACE_P2BR` (any other function palace, `MDC-P2BR/1#P2-BR`), `PALACE_P2BR_DN` (Thái Dương at Nô Bộc or Tài Bạch, plus `#P2-BR-DN`) or `NONE` (Thái Dương elsewhere, `DN_GRADE_OPEN`). `decisionStatus` is `ACTIVE`, `INACTIVE`, `UNKNOWN_NO_CAPABILITY` or `NOT_IN_SCOPE`. `leafOutcome` is `UNRESOLVED` or `PER_UNIT_LEAF`, never `MATCH`/`NO_MATCH`: an active authority decides only the leaves of authorized units on the chart. MDC-P2BR/1 never decides a Mệnh leaf. `brightnessInterpretation` is `UNRESOLVED` or `ONLY_VIA_RELEASED_UNITS`.
 - **Tứ Hóa:** the Tứ Hóa stars present. Their effect is `ONLY_VIA_RELEASED_UNITS`.
 - **`satGiai`:**
   - `tuSat` lists the members present in the palace itself under the active `MDC-P2SETS/1#P2-SISHA`. Presence in the tam phương is `UNRESOLVED`.
@@ -87,7 +88,7 @@ refused: { schema, ok:false, code, audience, publication:'WITHHELD', palaces:[],
 | `supporting` | Supporting-star contextual units in this palace |
 | `countervailing` | Present only when source-favourable and source-unfavourable units coexist: `{bySourcePolarity, contradiction:false, winner:null, netting:false, bothSidesKept:true}` |
 | `conditional` | Units served under an owner-adopted decision, with the decision keys |
-| `unresolved` | `SELECTION_NOT_EVALUABLE`, `AUTHORIZED_RECORD_UNDETERMINED` (with unit id and digest), `SELECTION_TRACE_INCOMPLETE` (with `traceStatus`), `VO_CHINH_DIEU_BORROWING`, `FORMATION_STRUCTURE_ONLY`, `BRIGHTNESS_PROFILE_INACTIVE` (with `contractStatus`) |
+| `unresolved` | `SELECTION_NOT_EVALUABLE`, `AUTHORIZED_RECORD_UNDETERMINED` (with unit id and digest), `SELECTION_TRACE_INCOMPLETE` (with `traceStatus`), `VO_CHINH_DIEU_BORROWING`, `FORMATION_STRUCTURE_ONLY`, `BRIGHTNESS_PROFILE_INACTIVE` and `BRIGHTNESS_DN_OUT_OF_SCOPE` (one per chính tinh, with `authority`, `decisions`, `decisionStatus`), `BRIGHTNESS_AUTHORITY_SCOPE_MISMATCH` (a served unit's `servedUnder` names a brightness key outside the palace's scope) |
 | `periodDependent` | Always `[]`, with `periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT'` |
 
 ### `gaps[]`
@@ -109,7 +110,7 @@ The only Vietnamese this layer writes is the fixed marker `Chưa có luận gi�
 - **`phucTaiQuan`:** the evidence ids for Mệnh, Tài Bạch, Quan Lộc and Phúc Đức, plus two computed geometry facts: `taiQuanInMenhTamHop` and `phucDucOpposite`. `causalRelation` is `NOT_ASSERTED`.
 - **`crossPalace`:** for each palace, the evidence found in its tam phương tứ chính palaces, and its declared atomic pair peers (`requiredPairPeerOf`, with `peerServed`). These are references only.
 - **`gaps`, `unresolvedDisclosed`, `periodDependent`:** the chart-wide lists.
-- **`domain`:** the active decision keys (`null` when no capability is loaded), the D-4 status (`ACTIVE`, `NOT_ADOPTED` or `UNKNOWN_NO_CAPABILITY`) and the `MDC-P2BR/1` status (`ACTIVE`, `INACTIVE` or `UNKNOWN_NO_CAPABILITY`).
+- **`domain`:** the active decision keys (`null` when no capability is loaded), the D-4 status (`ACTIVE`, `NOT_ADOPTED` or `UNKNOWN_NO_CAPABILITY`) and the scoped brightness status: `menh` (D-1), `menhDayNight` (DN-COMBINED), `palaces` (P2-BR, excludes Mệnh), `palaceDayNight` (P2-BR-DN, Nô Bộc and Tài Bạch), `displayLabels` (D-6, display only), each `ACTIVE`, `INACTIVE` or `UNKNOWN_NO_CAPABILITY`.
 - **`method`** is `NONE` and **`interpretation`** is `null`.
 
 **Determinism:** the same chart and runtime give the same `synthesisDigest`, which is a sha256 of the canonical body. No birth input or name is retained. The output is private: the chart-derived content must not become a public identifier.
@@ -143,7 +144,7 @@ The worker allows 30 s for startup and 5 s per evaluation, so routing this kind 
 - No released Thân, Mệnh–Cục, Chủ Mệnh or Chủ Thân unit exists. These stay calculated facts with `NO_RELEASED_UNIT`.
 - No released formation (P3) or temporal unit exists. Formations are structure only, and `periodDependent` is always empty.
 - General main-star knowledge is not referenced (1/14 released). Only general supporting-star knowledge is referenced.
-- Brightness has no interpretive effect while `MDC-P2BR/1` is inactive.
+- Brightness has no interpretive effect outside the scoped authority that applies to the palace and star; even when active, it acts only on authorized unit leaves.
 - Membership in a resolver (giải) set is undefined. Sát presence covers only P2-SISHA in the palace itself.
 - Tam phương references are geometry, never asserted causation.
 
