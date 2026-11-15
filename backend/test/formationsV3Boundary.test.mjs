@@ -185,7 +185,7 @@ test('I3: evaluation is pure: input chart unchanged, results deep-frozen and rep
 
     const dir = fileURLToPath(new URL('../src/knowledge/semantics/formationsV3/', import.meta.url));
     const files = readdirSync(dir).filter(f => f.endsWith('.js'));
-    assert.deepEqual(files.sort(), ['chartFacts.js', 'definitions.js', 'evaluate.js', 'index.js', 'leaves.js', 'sources.js', 'status.js']);
+    assert.deepEqual(files.sort(), ['catalogV1.js', 'chartFacts.js', 'definitions.js', 'evaluate.js', 'index.js', 'leaves.js', 'sources.js', 'status.js', 'structure.js']);
     for (const file of files) {
         const source = readFileSync(dir + file, 'utf8');
         const importsFs = /from\s+['"](node:)?fs(\/promises)?['"]/.test(source) || /require\(['"](node:)?fs/.test(source);

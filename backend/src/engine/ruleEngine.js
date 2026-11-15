@@ -32,7 +32,7 @@ function palaceHasAny(chart, palace, spec) {
     return (spec.markers || []).some((marker) => markerOn(palace, marker));
 }
 
-function zoneIds(palace, at) {
+export function zoneIds(palace, at) {
     const rel = branchIndexRelations(palace.branchId);
     if (!rel) return [];
     if (at === 'target') return [rel.branchId];

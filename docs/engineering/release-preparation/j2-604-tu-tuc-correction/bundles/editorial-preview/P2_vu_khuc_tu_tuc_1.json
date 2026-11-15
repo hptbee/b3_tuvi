@@ -1,0 +1,30 @@
+{
+ "purpose": "Planning preview only. NOT a b3.ai-review-bundle/1. After the revision lands, generate the canonical bundle with: node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
+ "unitId": "P2:vu_khuc:tu_tuc:1",
+ "starId": "v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
+ "baseDigest": "272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d",
+ "proposedDigest": "ccc4e53426c9ec5ec4eeb4c1de1afc3708559d809d8d27fcda85dd6cd8d71a40",
+ "proposedEditorialVersion": "9e2c6fd2886f5fad3cbbbed0bed7238f2acb55cfc8cba85b3efc374d45e32457",
+ "changedFields": [
+  "relationNoticeVi"
+ ],
+ "appendedText": "Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+ "proposedPublicContent": {
+  "starId": "vu_khuc",
+  "palace": "tu_tuc",
+  "cohostStarIds": [
+   "tham_lang"
+  ],
+  "polarity": "neutral",
+  "paragraphs": [
+   "Toàn Thư luận Vũ Khúc ở cung Tử Tức: đồng cung Tham Lang thì “vãn chiêu nhị tử”, tức muộn mới có hai con."
+  ],
+  "conditionVi": "Vũ Khúc và Tham Lang phải cùng ở cung Tử Tức (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về đường con cái theo cách luận của sách cổ; con số trong câu là cách nói truyền thống của sách.",
+  "exclusionVi": "Trong mục Vũ Khúc, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp tuyệt tự”: cung Tử Tức gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì sách luận là tuyệt tự, không có con nối dõi; khi đó lời luận này không áp dụng. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị. Ngoài ra, khi Tả Phù hoặc Lộc Tồn ở cung Tử Tức, lời luận không được hiển thị: mục Tả Phù có câu “kiến phá sát…” mà chữ “phá sát” chưa được xác định, còn mục Lộc Tồn ghi “chủ cô” (đường con hiếm, cô quạnh) cùng “chư sát” chưa được xác định, nên chưa đánh giá được. Các câu bất lợi của Hữu Bật, Văn Xương, Văn Khúc, Kình Dương, Đà La, Hỏa Tinh và Linh Tinh trong cùng phần Tử Tức đều nằm trong trường hợp sáu sát tinh nêu trên.",
+  "cautionVi": "Đây là lời luận của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+  "sourceExplanationVi": "Câu “Tham Lang vãn chiêu nhị tử” nói Vũ Khúc gặp Tham Lang ở cung Tử Tức thì muộn mới có hai con. Câu mở đầu mục Vũ Khúc, “chủ nhất tử” (chủ một con), và câu “Phá Quân đồng chủ hình” (gặp Phá Quân thì chủ hình khắc) là những lời luận riêng, không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+  "relationNoticeVi": "Mục Tham Lang trong phần Tử Tức luận cùng cặp sao này là “Vũ Khúc đồng tam nhân, tiên nan hậu dị” (ba con, trước khó sau dễ), khác với câu trên; hai câu được nêu riêng theo sao được chọn, không gộp hay cộng trừ với nhau. Mục Tham Lang cũng mở đầu bằng câu “miếu vượng nhị nhân, tảo hữu hình khắc” (sớm có hình khắc), gắn với độ sáng của sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+  "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Vũ Khúc trong phần cung Tử Tức.",
+  "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), dựa trên bản chép iztro."
+ }
+}

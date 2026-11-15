@@ -1,0 +1,954 @@
+{
+  "schema": "b3.chinhtinh-domain-blocker-inventory/1",
+  "status": "RESEARCH_ONLY_NOT_ADOPTED",
+  "disclaimer": "Static AI-authored reading; no unit compiled or evaluated; no decision adopted, nothing released.",
+  "inputs": {
+    "matrix": {
+      "path": "docs/planning/chinhtinh-campaign/COVERAGE_MATRIX.md",
+      "sha256": "746cff8945ac2e2d9cead15ecfeed6cb8872e7e9b104cde973263434b4a54e2e"
+    },
+    "remainingCells": {
+      "path": "docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json",
+      "recomputedAgainst": "feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json"
+    },
+    "records": [
+      {
+        "path": "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json",
+        "lane": "AUTHORITY_V2",
+        "sha256": "4f0383b9fe88bd7421481ad05194e74fe24f74c6d8a996354f20bd9900d492fc",
+        "pinned": true,
+        "decisionKeys": [
+          "MDC-D1-D6/1#D1",
+          "MDC-D1-D6/1#DN-COMBINED"
+        ],
+        "leftUnresolved": [
+          "Q-BR-01a overlay (OVERLAY_PENDING_QBR01A)",
+          "cross-line contest preference (BR-CONTEST cells stay CONTESTED on disagreement)",
+          "NO_REFERENT",
+          "UNKNOWN_CELL",
+          "LI_LIYI_OPEN (li vs li-yi)",
+          "WQC registration (Q-BR-03, INF-WQC-01)",
+          "DK.D1 extension to P2 palace units",
+          "D6 display labels (S3)"
+        ]
+      },
+      {
+        "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+        "lane": "AUTHORITY_V2",
+        "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+        "pinned": true,
+        "decisionKeys": [
+          "MDC-D3/1#L-10"
+        ],
+        "leftUnresolved": [
+          "S3 / D3-HUA-AGREE (not selected)",
+          "disputed cells 庚 Khoa, 庚 Kỵ, 辛 Quyền, 壬 Khoa where they decide the result",
+          "化吉 (not a Hóa operand; J2:147, 183, 308, 638)",
+          "限 (decadal / annual) Hóa; natal only",
+          "zone of a Hóa operand where the clause names no verb",
+          "耗忌 and 家忌 compounds (also need the 耗 identity)",
+          "unknown stem, non-COMPUTED calendar, profile hash mismatch, unassigned cells"
+        ]
+      },
+      {
+        "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+        "lane": "AUTHORITY_V2",
+        "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+        "pinned": true,
+        "decisionKeys": [
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-J2-604",
+          "MDC-P2SETS/1#P2-JI",
+          "MDC-P2SETS/1#P2-KIAN",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-RECIPROCAL",
+          "MDC-P2SETS/1#P2-SHA",
+          "MDC-P2SETS/1#P2-SISHA",
+          "MDC-P2SETS/1#P2-XIANGSHENG-ZHI"
+        ],
+        "leftUnresolved": [
+          "GUI (貴): not adopted (GUI-B, deferred)",
+          "JI wider arm: 祿存 and main stars named in a 諸吉星 list",
+          "SISHA / SHA: members reaching the palace only from the opposite palace or 三方",
+          "SHA: 七殺, 地空, 地劫, 劫殺 arm; J2:601 殺 item; 兇殺, 惡殺, 諸殺, 耗殺",
+          "XIANGSHENG-ZHI: 相生 at every branch except 寅; two-element stars; 無製",
+          "KONG: J2:349 落空亡, J2:671 劫殺空亡, J2:714 陷空; 截路空亡 and 旬空 (refused markers)",
+          "KIAN: an adverse listed star only in the opposite palace or 三方 (disclosed or UNRESOLVED, never dropped)",
+          "J2-604: 刑殺 membership, 無製化相生, day/night birth boundary, 照 zone and the antecedent of 此星",
+          "RECIPROCAL: the scope of 加四殺空劫亦克早 at J2:833 and every conditional 加殺 clause",
+          "Tứ Hóa operands (MDC-D3/1#L-10) and brightness (MDC-D1-D6/1#D1) are outside this contract"
+        ]
+      },
+      {
+        "path": "docs/planning/adoption/M3-D8.adoption.json",
+        "lane": "V1",
+        "sha256": "6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3",
+        "pinned": true,
+        "decisionKeys": [
+          "MDC-D8/1#D8-REG"
+        ],
+        "leftUnresolved": []
+      },
+      {
+        "path": "docs/planning/adoption/M3-D8A.adoption.json",
+        "lane": "V1",
+        "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+        "pinned": true,
+        "decisionKeys": [
+          "MDC-D8A/1#D8A-SOLO"
+        ],
+        "leftUnresolved": []
+      }
+    ]
+  },
+  "activeDecisions": [
+    "MDC-D1-D6/1#D1",
+    "MDC-D1-D6/1#DN-COMBINED",
+    "MDC-D3/1#L-10",
+    "MDC-D8/1#D8-REG",
+    "MDC-D8A/1#D8A-SOLO",
+    "MDC-P2SETS/1#P2-HAO",
+    "MDC-P2SETS/1#P2-J2-604",
+    "MDC-P2SETS/1#P2-JI",
+    "MDC-P2SETS/1#P2-KIAN",
+    "MDC-P2SETS/1#P2-KONG",
+    "MDC-P2SETS/1#P2-RECIPROCAL",
+    "MDC-P2SETS/1#P2-SHA",
+    "MDC-P2SETS/1#P2-SISHA",
+    "MDC-P2SETS/1#P2-XIANGSHENG-ZHI"
+  ],
+  "notActiveKnown": [
+    "MDC-P2BR/1#P2-BR",
+    "MDC-P2BR/1#P2-BR-DN",
+    "MDC-P2BR/1#P2-D6-LABELS",
+    "MDC-D1-D6/1#D6",
+    "MDC-D3/1#D3-HUA-AGREE",
+    "MDC-D8/1#D8-L-AGREE/2"
+  ],
+  "matrixCounts": {
+    "BD3": 7,
+    "BH5": 2,
+    "BOD": 21
+  },
+  "questions": {
+    "Q-P2BR": {
+      "title": "Activate MDC-P2BR/1#P2-BR (palace brightness of J2 clauses, w2-iztro-juan2, strict 閑)",
+      "state": "OWNER_ANSWERED_NOT_RECORDED",
+      "evidence": [
+        "docs/planning/adoption/OD-D1D6-P2-01.decision.md",
+        "docs/planning/adoption/OD-D1D6-P2-01a.clarification.md",
+        "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md"
+      ],
+      "need": "An adoption (or AI_DELEGATED) record for MDC-P2BR/1 naming S1, pinned on the trusted base. Implemented in code (#602), inactive."
+    },
+    "Q-TD-DN-P2": {
+      "title": "Thái Dương P2 grade leaves outside Nô Bộc / Tài Bạch (DN_GRADE_OPEN)",
+      "state": "OWNER_QUESTION_OPEN",
+      "evidence": [
+        "docs/planning/adoption/OD-D1D6-P2-01.decision.md (Q3 limited DN-COMBINED to no_boc, tai_bach)",
+        "backend/src/knowledge/semantics/domainContracts/d1Brightness.js"
+      ],
+      "need": "An owner answer to widen (or not) P2-BR-DN to the other ten palaces; Q3 was answered \"limited\", so an agent may not widen it."
+    },
+    "Q-HAOJI": {
+      "title": "耗忌 inside a 加-list: two members (耗 = P2-HAO, 忌 = 化忌 under L-10) or one compound operand",
+      "state": "OPEN",
+      "evidence": [
+        "J2:585",
+        "J2:648",
+        "J2:655",
+        "J2:654 (家忌; Ming variant 耗忌)",
+        "M3-D3.ai-delegated.v2.json scope.leftUnresolved \"耗忌 and 家忌 compounds\""
+      ],
+      "need": "A list-vs-compound ruling (MDC-D3/1 or MDC-P2SETS/1 successor statement)."
+    },
+    "Q-XIONG": {
+      "title": "Identity of bare 兇 / 兇殺 / 耗殺 in palace tails",
+      "state": "OPEN",
+      "evidence": [
+        "J2:581 兇娶因妻去產",
+        "J2:693 三方有兇殺死於外道",
+        "J2:696 空劫耗殺",
+        "P2-SETS.ai-delegated.v2.json leftUnresolved (SHA: 兇殺, 惡殺, 諸殺, 耗殺)"
+      ],
+      "need": "A P2-SHA successor: member set (or permanent UNRESOLVED with disclosure) for 兇 / 兇殺 / 耗殺."
+    },
+    "Q-SZ-EXT": {
+      "title": "相生 for 天府 (土) at branches other than 寅",
+      "state": "OPEN",
+      "evidence": [
+        "J2:584 天府相生寵愛夫主貴",
+        "J2:61-64 element method",
+        "P2-SETS leftUnresolved (XIANGSHENG-ZHI: every branch except 寅)"
+      ],
+      "need": "A P2-XIANGSHENG-ZHI successor for branch elements beyond 寅."
+    },
+    "Q-KONG-349": {
+      "title": "落空亡 at J2:349 (Mệnh Thất Sát): 地空, 旬空/Tuần, 截路空亡 or Triệt",
+      "state": "OPEN",
+      "evidence": [
+        "J2:349 落空亡無威力",
+        "P2-SETS leftUnresolved (KONG: J2:349 UNRESOLVED)",
+        "M3:menh:that_sat:05 RU.MARKER (空亡)"
+      ],
+      "need": "An identity ruling for Mệnh scope (P2-KONG is P2-only and leaves J2:349 open)."
+    },
+    "Q-RPP1": {
+      "title": "OD-PP-1 co-live contrary-clause test for Thất Sát Mệnh, and a REVISIONS successor for rejected :19",
+      "state": "EDITORIAL_NOT_DOMAIN",
+      "evidence": [
+        "docs/planning/adoption/OD-PP-1.decision.md",
+        "remaining-cells.json menh:that_sat OTHER:R-PP1_RELATION"
+      ],
+      "need": "Editorial successor work; no new domain decision."
+    },
+    "Q-SOLO-P2": {
+      "title": "Definition of 單居 / 獨守 for P2 palaces (D8A-SOLO is Mệnh SCOPE-1 only)",
+      "state": "OPEN",
+      "evidence": [
+        "J2:696 貪狼獨守在外勞碌",
+        "J2:804 女人單居福德"
+      ],
+      "need": "A P2 SOLO-DEF decision."
+    },
+    "Q-J2-833": {
+      "title": "Scope of 加四殺空劫亦克早 at J2:833 (end tail of the Thiên Lương Phụ Mẫu entry)",
+      "state": "OPEN",
+      "evidence": [
+        "J2:833",
+        "P2-SETS leftUnresolved (RECIPROCAL: the scope of 加四殺空劫亦克早 at J2:833)"
+      ],
+      "need": "A tail-scope ruling."
+    },
+    "Q-LIUNIAN": {
+      "title": "流年 (annual) clause in a natal palace entry",
+      "state": "OUT_OF_NATAL_SCOPE",
+      "evidence": [
+        "J2:696 …流年遭兵劫掠",
+        "M3-D3 leftUnresolved \"限 (decadal / annual) Hóa; natal only\""
+      ],
+      "need": "Temporal layer (owner-deferred); the clause stays UNRESOLVED."
+    }
+  },
+  "cells": [
+    {
+      "cell": "dien_trach:thai_duong",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:768",
+        "D-1 J2:776",
+        "UNDEFINED_SET J2:768"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-JI",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-P2BR",
+        "Q-TD-DN-P2"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:768"
+    },
+    {
+      "cell": "huynh_de:thai_am",
+      "matrixClass": "BD3",
+      "staleBlockers": [
+        "D-1 J2:561",
+        "D-3 J2:561"
+      ],
+      "resolvedByActive": [
+        "MDC-D3/1#L-10",
+        "MDC-P2SETS/1#P2-KIAN",
+        "MDC-P2SETS/1#P2-SISHA",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [],
+      "staticClass": "NO_OPEN_DECISION_STATIC",
+      "bestClause": "J2:561 科權同四五人",
+      "caveat": "Solo seats only (Mão/Dậu/Thìn/Tuất/Tỵ/Hợi): co-host entries J2:554, 556, 558 carry grade-keyed adverse clauses. The Thái Âm entry itself has no 陷 clause. Counts are shown as stated, never averaged."
+    },
+    {
+      "cell": "huynh_de:thai_duong",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:556",
+        "UNDEFINED_SET J2:556"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-SHA",
+        "MDC-P2SETS/1#P2-SISHA",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-P2BR",
+        "Q-TD-DN-P2"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:556"
+    },
+    {
+      "cell": "huynh_de:thien_dong",
+      "matrixClass": "BD3",
+      "staleBlockers": [
+        "D-1 J2:558",
+        "D-3 J2:558"
+      ],
+      "resolvedByActive": [
+        "MDC-D3/1#L-10",
+        "MDC-P2SETS/1#P2-SHA",
+        "MDC-P2SETS/1#P2-SISHA",
+        "MDC-P2SETS/1#P2-KIAN",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:558",
+      "note": "Adverse 陷地，只二人 runs against every pair clause."
+    },
+    {
+      "cell": "huynh_de:vu_khuc",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:557",
+        "UNDEFINED_SET J2:564"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-SHA",
+        "MDC-P2SETS/1#P2-RECIPROCAL"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:557, 564"
+    },
+    {
+      "cell": "menh:thai_duong",
+      "matrixClass": "BD3",
+      "staleBlockers": [
+        "D-1 J2:164",
+        "D-3 J2:164"
+      ],
+      "resolvedByActive": [
+        "MDC-D3/1#L-10",
+        "MDC-D1-D6/1#D1",
+        "MDC-D1-D6/1#DN-COMBINED",
+        "MDC-D8A/1#D8A-SOLO"
+      ],
+      "residual": [],
+      "staticClass": "NO_OPEN_DECISION_STATIC",
+      "bestClause": "M3 units (see m3Units)",
+      "note": "D-3 is active (L-10). Several registered M3 units are blocker-covered; still need a V3 candidate, the R-PP1 co-live check, AI editorial review and an evaluator run. 化忌目疾 (J2:164) stays UNRESOLVED as a lexical HOST_CARRIER / MARKER_IN_HOST reading; 化權祿也兇 is guarded TU_HOA_TEMPORAL_READING_OPEN.",
+      "m3Units": {
+        "total": 44,
+        "coveredReady": [
+          "M3:menh:thai_duong:02a",
+          "M3:menh:thai_duong:04c",
+          "M3:menh:thai_duong:06a",
+          "M3:menh:thai_duong:06b",
+          "M3:menh:thai_duong:08a",
+          "M3:menh:thai_duong:08b",
+          "M3:menh:thai_duong:17",
+          "M3:menh:thai_duong:20a"
+        ],
+        "liftedByL10": [
+          "M3:menh:thai_duong:08b",
+          "M3:menh:thai_duong:20a"
+        ]
+      }
+    },
+    {
+      "cell": "menh:that_sat",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "HAO_KHONGVONG_IDENTITY J2:349",
+        "OTHER:R-PP1_RELATION J2:349",
+        "D-1 J2:349"
+      ],
+      "resolvedByActive": [
+        "MDC-D1-D6/1#D1",
+        "MDC-D8A/1#D8A-SOLO",
+        "MDC-D8/1#D8-REG"
+      ],
+      "residual": [
+        "Q-KONG-349",
+        "Q-RPP1"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "M3 units (see m3Units)",
+      "note": "Blocker-covered units exist; the adjacent 落空亡 contrary clause and R-PP1 block them.",
+      "m3Units": {
+        "total": 27,
+        "coveredReady": [
+          "M3:menh:that_sat:02",
+          "M3:menh:that_sat:03a",
+          "M3:menh:that_sat:04",
+          "M3:menh:that_sat:08b",
+          "M3:menh:that_sat:09b",
+          "M3:menh:that_sat:17a",
+          "M3:menh:that_sat:19",
+          "M3:menh:that_sat:20"
+        ],
+        "liftedByL10": []
+      }
+    },
+    {
+      "cell": "no_boc:liem_trinh",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:718",
+        "OTHER:FABRICATED_PAIR J2:718"
+      ],
+      "resolvedByActive": [],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:718 貪狼同欠力 / 七殺同背主",
+      "note": "天同同多奴多婢 is not a possible pair (ESCALATION E-2); it is disclosed, not encoded."
+    },
+    {
+      "cell": "phu_mau:thai_duong",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:822",
+        "RECIPROCAL_CONTRADICTION J2:833",
+        "UNDEFINED_SET J2:823"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-RECIPROCAL",
+        "MDC-P2SETS/1#P2-SISHA",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-P2BR",
+        "Q-TD-DN-P2"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:822-823",
+      "note": "P-D notice (OD-H5-SCOPE-01) applies; RC-B shows 823/833 together."
+    },
+    {
+      "cell": "phu_mau:tham_lang",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:829",
+        "UNDEFINED_SET J2:829"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-SHA"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:829 紫微同無殺加雙全"
+    },
+    {
+      "cell": "phu_mau:thien_co",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:820",
+        "UNDEFINED_SET J2:821"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-SHA",
+        "MDC-P2SETS/1#P2-SISHA",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:820-821"
+    },
+    {
+      "cell": "phu_mau:thien_luong",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:832",
+        "UNDEFINED_SET J2:833"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-SISHA",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-RECIPROCAL"
+      ],
+      "residual": [
+        "Q-P2BR",
+        "Q-J2-833"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:832-833"
+    },
+    {
+      "cell": "phu_the:thai_am",
+      "matrixClass": "BD3",
+      "staleBlockers": [
+        "D-1 J2:585",
+        "D-3 J2:585"
+      ],
+      "resolvedByActive": [
+        "MDC-D3/1#L-10",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ],
+      "residual": [
+        "Q-HAOJI"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:585 天機同美好宜少年 (Âm-Cơ pair, Dần/Thân)",
+      "note": "Tail 加羊陀火鈴空劫耗忌 is the only remaining gate for the Thiên Cơ pair (Thiên Cơ entry J2:578 is ungraded). The Thái Dương pair also needs Q-P2BR + Q-TD-DN-P2 (co-host J2:579)."
+    },
+    {
+      "cell": "phu_the:thai_duong",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:579",
+        "HAO_KHONGVONG_IDENTITY J2:580"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-P2SETS/1#P2-SISHA",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-P2BR",
+        "Q-TD-DN-P2"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:579-580",
+      "caveat": "With 遇耗 now P2-HAO, the 與天梁同加左右 pair may become computable if 早娶克 is read as an unconditional caution rather than a grade-keyed exclusion; not verified."
+    },
+    {
+      "cell": "phu_the:thien_phu",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "UNDEFINED_SET J2:584",
+        "KIEN_ZONE J2:584"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-KIAN",
+        "MDC-P2SETS/1#P2-XIANGSHENG-ZHI"
+      ],
+      "residual": [
+        "Q-SZ-EXT"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:584",
+      "note": "Under SZ-A′ 相生 is decidable only at 寅, where 木 does not generate 土, so the opening never matches."
+    },
+    {
+      "cell": "phu_the:vu_khuc",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "UNDEFINED_SET J2:581"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-JI"
+      ],
+      "residual": [
+        "Q-XIONG"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:581 貪狼同招遲無刑",
+      "note": "兇娶因妻去產: bare 兇 is undefined and the adverse arm cannot be proven absent."
+    },
+    {
+      "cell": "phuc_duc:that_sat",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:803",
+        "OTHER:SOLO-DEF J2:804"
+      ],
+      "resolvedByActive": [],
+      "residual": [
+        "Q-P2BR",
+        "Q-SOLO-P2"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:803-804",
+      "note": "女人單居 is a sex-keyed adverse (morality) reading; it may not be dropped (OD-INTERP-02)."
+    },
+    {
+      "cell": "quan_loc:thai_duong",
+      "matrixClass": "BD3",
+      "staleBlockers": [
+        "D-1 J2:746",
+        "D-3 J2:740",
+        "D-1 J2:740"
+      ],
+      "resolvedByActive": [
+        "MDC-D3/1#L-10"
+      ],
+      "residual": [],
+      "staticClass": "NO_OPEN_DECISION_STATIC",
+      "bestClause": "J2:740 左右昌曲魁鉞同更君科祿權，定居一品之貴",
+      "caveat": "Static reading treats the 科祿權 configuration as a sibling of the pair clauses, not a continuation of 太陽入廟. If it inherits 入廟, the cell needs Q-P2BR + Q-TD-DN-P2. Restrict to seats without the Thái Âm co-host (J2:746 陷地 adverse). 辛 Quyền / 壬 Khoa charts stay UNRESOLVED under L-10."
+    },
+    {
+      "cell": "quan_loc:vu_khuc",
+      "matrixClass": "BD3",
+      "staleBlockers": [
+        "D-1 J2:742",
+        "D-3 J2:742"
+      ],
+      "resolvedByActive": [
+        "MDC-D3/1#L-10"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:741-742",
+      "note": "The end tail 陷宮及陀鈴劫忌功名無分 runs against every Vũ Khúc clause; its 忌 arm is now L-10, its 陷宮 arm needs palace brightness."
+    },
+    {
+      "cell": "tai_bach:liem_trinh",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:641",
+        "HAO_KHONGVONG_IDENTITY J2:642"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:641-642",
+      "note": "天空 at J2:642 carries the disclosed KONG alternative."
+    },
+    {
+      "cell": "tai_bach:pha_quan",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:651",
+        "HAO_KHONGVONG_IDENTITY J2:652"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:651-652"
+    },
+    {
+      "cell": "tat_ach:liem_trinh",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:670",
+        "RECIPROCAL_CONTRADICTION J2:676",
+        "HAO_KHONGVONG_IDENTITY J2:671"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-RECIPROCAL"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:670 七殺破軍天府同災少 (with RC-B for Liêm-Sát)",
+      "note": "The Liêm-Phủ pair also needs J2:671 劫殺空亡 (KONG leaves it open); other units do not."
+    },
+    {
+      "cell": "tat_ach:thai_duong",
+      "matrixClass": "BD3",
+      "staleBlockers": [
+        "D-1 J2:667",
+        "D-3 J2:667"
+      ],
+      "resolvedByActive": [
+        "MDC-D3/1#L-10"
+      ],
+      "residual": [
+        "Q-P2BR",
+        "Q-TD-DN-P2"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:667 太陽頭風",
+      "note": "Adverse 陷宮亦主目疾欠光明 runs against the ungraded opening; Thái Dương outside Nô Bộc/Tài Bạch stays DN_GRADE_OPEN even after P2-BR. Health wording must stay a tendency."
+    },
+    {
+      "cell": "tat_ach:thien_dong",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:669",
+        "UNDEFINED_SET J2:669",
+        "D-3 J2:674"
+      ],
+      "resolvedByActive": [
+        "MDC-D3/1#L-10",
+        "MDC-P2SETS/1#P2-SISHA"
+      ],
+      "residual": [],
+      "staticClass": "NO_OPEN_DECISION_STATIC",
+      "bestClause": "J2:669 巨門同心氣疾 with J2:674 (Đồng-Cự pair, Sửu/Mùi)",
+      "caveat": "The Đồng-Cự pair is ungraded in both entries; exclusions are the 羊火 and 忌 arms (L-10; 庚 Kỵ charts UNRESOLVED). The Thái Âm pair needs Q-P2BR. The two entries name different ailments; both are shown, attributed, as tendencies."
+    },
+    {
+      "cell": "tat_ach:vu_khuc",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:668",
+        "UNDEFINED_SET J2:668"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-SISHA"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:668"
+    },
+    {
+      "cell": "thien_di:liem_trinh",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "UNDEFINED_SET J2:693"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-KIAN"
+      ],
+      "residual": [
+        "Q-XIONG"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:693",
+      "note": "Mortality-grade tail 三方有兇殺死於外道: 三方 is a named zone (KIAN), 兇殺 is undefined. Never a certain prediction."
+    },
+    {
+      "cell": "thien_di:tham_lang",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "OTHER:SOLO-DEF J2:696",
+        "UNDEFINED_SET J2:696",
+        "HAO_KHONGVONG_IDENTITY J2:696"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-SISHA",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-P2SETS/1#P2-KONG"
+      ],
+      "residual": [
+        "Q-SOLO-P2",
+        "Q-XIONG",
+        "Q-LIUNIAN"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:696"
+    },
+    {
+      "cell": "tu_tuc:thai_am",
+      "matrixClass": "BH5",
+      "staleBlockers": [
+        "H5_J2_604 J2:604",
+        "D-1 J2:614"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-J2-604"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:614 太陰女三男二先女後男",
+      "note": "Adverse 陷地減半 / 陷宮有克 (J2:614-615). Solo seats need only P2-BR; the Dương pair also Q-TD-DN-P2."
+    },
+    {
+      "cell": "tu_tuc:thai_duong",
+      "matrixClass": "BH5",
+      "staleBlockers": [
+        "H5_J2_604 J2:604",
+        "D-1 J2:608"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-J2-604"
+      ],
+      "residual": [
+        "Q-P2BR",
+        "Q-TD-DN-P2"
+      ],
+      "staticClass": "MULTI_DECISION",
+      "bestClause": "J2:608",
+      "note": "H5 (J2:604) is active as P2-J2-604; adverse 陷地有三子不成蓋 remains grade-keyed."
+    },
+    {
+      "cell": "tu_tuc:thien_dong",
+      "matrixClass": "BOD",
+      "staleBlockers": [
+        "D-1 J2:610",
+        "UNDEFINED_SET J2:611"
+      ],
+      "resolvedByActive": [
+        "MDC-P2SETS/1#P2-JI",
+        "MDC-P2SETS/1#P2-J2-604"
+      ],
+      "residual": [
+        "Q-P2BR"
+      ],
+      "staticClass": "SINGLE_DECISION",
+      "bestClause": "J2:610-611",
+      "note": "在午宮陷地減半 and 天同廟旺 are grade words; P2-BR reads them at the seat."
+    }
+  ],
+  "summary": {
+    "NO_OPEN_DECISION_STATIC": 4,
+    "SINGLE_DECISION": 16,
+    "MULTI_DECISION": 10
+  },
+  "ranking": [
+    {
+      "decision": "Q-P2BR",
+      "cells": 12,
+      "cellIds": [
+        "huynh_de:thien_dong",
+        "huynh_de:vu_khuc",
+        "no_boc:liem_trinh",
+        "phu_mau:tham_lang",
+        "phu_mau:thien_co",
+        "quan_loc:vu_khuc",
+        "tai_bach:liem_trinh",
+        "tai_bach:pha_quan",
+        "tat_ach:liem_trinh",
+        "tat_ach:vu_khuc",
+        "tu_tuc:thai_am",
+        "tu_tuc:thien_dong"
+      ]
+    },
+    {
+      "decision": "Q-P2BR + Q-TD-DN-P2",
+      "cells": 6,
+      "cellIds": [
+        "dien_trach:thai_duong",
+        "huynh_de:thai_duong",
+        "phu_mau:thai_duong",
+        "phu_the:thai_duong",
+        "tat_ach:thai_duong",
+        "tu_tuc:thai_duong"
+      ]
+    },
+    {
+      "decision": "Q-XIONG",
+      "cells": 2,
+      "cellIds": [
+        "phu_the:vu_khuc",
+        "thien_di:liem_trinh"
+      ]
+    },
+    {
+      "decision": "Q-HAOJI",
+      "cells": 1,
+      "cellIds": [
+        "phu_the:thai_am"
+      ]
+    },
+    {
+      "decision": "Q-KONG-349 + Q-RPP1",
+      "cells": 1,
+      "cellIds": [
+        "menh:that_sat"
+      ]
+    },
+    {
+      "decision": "Q-P2BR + Q-J2-833",
+      "cells": 1,
+      "cellIds": [
+        "phu_mau:thien_luong"
+      ]
+    },
+    {
+      "decision": "Q-P2BR + Q-SOLO-P2",
+      "cells": 1,
+      "cellIds": [
+        "phuc_duc:that_sat"
+      ]
+    },
+    {
+      "decision": "Q-SOLO-P2 + Q-XIONG + Q-LIUNIAN",
+      "cells": 1,
+      "cellIds": [
+        "thien_di:tham_lang"
+      ]
+    },
+    {
+      "decision": "Q-SZ-EXT",
+      "cells": 1,
+      "cellIds": [
+        "phu_the:thien_phu"
+      ]
+    },
+    {
+      "decision": "NONE",
+      "cells": 4,
+      "cellIds": [
+        "huynh_de:thai_am",
+        "menh:thai_duong",
+        "quan_loc:thai_duong",
+        "tat_ach:thien_dong"
+      ]
+    }
+  ],
+  "singleUnlock": [
+    {
+      "question": "Q-P2BR",
+      "cellsUnblockedAlone": 12,
+      "cellsTouched": 20
+    },
+    {
+      "question": "Q-XIONG",
+      "cellsUnblockedAlone": 2,
+      "cellsTouched": 3
+    },
+    {
+      "question": "Q-HAOJI",
+      "cellsUnblockedAlone": 1,
+      "cellsTouched": 1
+    },
+    {
+      "question": "Q-SZ-EXT",
+      "cellsUnblockedAlone": 1,
+      "cellsTouched": 1
+    },
+    {
+      "question": "Q-TD-DN-P2",
+      "cellsUnblockedAlone": 0,
+      "cellsTouched": 6
+    },
+    {
+      "question": "Q-SOLO-P2",
+      "cellsUnblockedAlone": 0,
+      "cellsTouched": 2
+    },
+    {
+      "question": "Q-KONG-349",
+      "cellsUnblockedAlone": 0,
+      "cellsTouched": 1
+    },
+    {
+      "question": "Q-RPP1",
+      "cellsUnblockedAlone": 0,
+      "cellsTouched": 1
+    },
+    {
+      "question": "Q-J2-833",
+      "cellsUnblockedAlone": 0,
+      "cellsTouched": 1
+    },
+    {
+      "question": "Q-LIUNIAN",
+      "cellsUnblockedAlone": 0,
+      "cellsTouched": 1
+    }
+  ],
+  "problems": []
+}
