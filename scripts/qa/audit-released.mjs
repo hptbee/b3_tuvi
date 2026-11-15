@@ -84,6 +84,9 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
  const auth=await load('backend/src/knowledge/semantics/domainContracts/authority.js');
  const capability=rt.loadPublishedDomainAuthority();
  const activeSet=capability?auth.activeDecisions(capability):new Set();
+ // With the AUTHORITY_V2 lane on (V3_DOMAIN_AUTHORITY_V2_BASE set), the runtime capability is the combined v1+v2 one.
+ const expectedModes=new Set(['OWNER_ADOPTION',...(rt.V3_DOMAIN_AUTHORITY_V2_BASE?[auth.COMBINED_AUTHORITY_MODE]:[])]);
+ const {verifyV3CohortSource}=await load('backend/src/knowledge/v3Release/v3Inputs.js');
  const pins=JSON.parse(fs.readFileSync(path.join(ROOT,'backend/src/knowledge/semantics/domainContracts/adoptionPins.json'),'utf8'));
  const pinsV2=JSON.parse(fs.readFileSync(path.join(ROOT,'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'),'utf8'));
  const declared=released.filter(id=>pkt.get(id)?.editorialDefinition?.servedUnder);
@@ -172,6 +175,8 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
    const refs=rec.definition.lineage?.sourceRefs??[];row.sourceRefs=refs.length;
    if(!refs.length)fail('HIGH','provenance','record has no sourceRefs');
    for(const s of refs){
+    // Hash-only external citation (OD-SRC-TB-01: no source text committed): validated by the canonical V3 input check, no file to read.
+    if(s.hashMethod==='EXTERNAL_PDF_TEXT_SHA256'){try{verifyV3CohortSource(null,s,{external:true});}catch{fail('HIGH','provenance',`${s.id}: invalid external hash-only citation`);}continue;}
     const t=readV3Text(ROOT,s.path);
     if(t===null){fail('HIGH','provenance',`source file ${s.path} unreadable`);continue;}
     if(s.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){
@@ -371,7 +376,7 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
    const conventionFree=actual&&actual.unitId===row.unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length;
    let ok=false;
    if(!su)ok=!!conventionFree&&actual.result==='APPLIES';
-   else{const m=actual?.domainContracts;ok=!!(conventionFree&&actual.result==='APPLIES_UNDER_CONVENTION'&&m&&m.lifted===true&&m.adopted===true&&m.simulated===false&&m.authorityMode==='OWNER_ADOPTION'&&!(m.flags??[]).length&&!(m.reasons??[]).length&&[...m.decisions].sort().join()===[...su.decisions].sort().join());}
+   else{const m=actual?.domainContracts;ok=!!(conventionFree&&actual.result==='APPLIES_UNDER_CONVENTION'&&m&&m.lifted===true&&m.adopted===true&&m.simulated===false&&expectedModes.has(m.authorityMode)&&!(m.flags??[]).length&&!(m.reasons??[]).length&&[...m.decisions].sort().join()===[...su.decisions].sort().join());}
    row.exec=ok?(su?'APPLIES (under decision)':'APPLIES'):`FAIL (${actual?.result??'null'})`;
    row.checks.witness=ok?'ok':'FAIL';
    if(!ok)add('CRITICAL','witness',id,`canonical executor returns ${actual?.result??'null'} (conventions ${JSON.stringify(actual?.conventions)}) on the HTTP-served witness chart ${JSON.stringify(input)}`);
@@ -379,7 +384,7 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
  }
  findings.sort((a,b)=>SEVERITIES.indexOf(a.severity)-SEVERITIES.indexOf(b.severity)||a.check.localeCompare(b.check)||String(a.record).localeCompare(String(b.record))||a.message.localeCompare(b.message));
  return {rows,findings,released:released.length,withheld:withheld.map(id=>({id,unitId:unitIdOf(id),reasons:evalOf.get(id)?.reasons??[]})),main,witness,
-  revisionCount:Object.keys(inputs.revisions??{}).length,capability:!!capability,acceptedBase:rt.V3_DOMAIN_AUTHORITY_BASE,activeDecisions:[...activeSet].sort()};
+  revisionCount:Object.keys(inputs.revisions??{}).length,capability:!!capability,acceptedBase:rt.V3_DOMAIN_AUTHORITY_BASE,acceptedBaseV2:rt.V3_DOMAIN_AUTHORITY_V2_BASE??null,activeDecisions:[...activeSet].sort()};
 }
 
 const esc=s=>String(s).replaceAll('|','\\|').replaceAll('\n',' ');
@@ -391,7 +396,7 @@ export function renderReport(a,{auditBase,mainSha}){
   `- Audit base (origin/feature/chinhtinh): \`${auditBase}\``,
   `- Main comparison commit (origin/main): \`${mainSha}\``,
   `- Frozen chart grid: ${a.witness.grid.charts} charts, sha256 \`${GRID_SHA256.slice(0,12)}...\``+(a.witness.skipped?' (SKIPPED: --fast)':''),
-  `- Runtime accepted base: \`${a.acceptedBase.slice(0,8)}\`; domain capability loaded: ${a.capability}; active decisions: ${a.activeDecisions.join(', ')||'none'}`,
+  `- Runtime accepted base: \`${a.acceptedBase.slice(0,8)}\`; AUTHORITY_V2 base: ${a.acceptedBaseV2?`\`${a.acceptedBaseV2.slice(0,8)}\``:'none (lane off)'}; domain capability loaded: ${a.capability}; active decisions: ${a.activeDecisions.join(', ')||'none'}`,
   `- Released records: ${a.released}; withheld: ${a.withheld.length}; REVISIONS files: ${a.revisionCount}`,'',
   '## Summary of findings by severity','',
   '| Severity | Count |','| --- | ---: |',...SEVERITIES.map(s=>`| ${s} | ${sevCount[s]} |`),'');

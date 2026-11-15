@@ -32,7 +32,7 @@ const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
  * origin/main missing, base not an ancestor of origin/main or of HEAD, record or pin problems) yields null: declared records are
  * then never served, and every undeclared record is unaffected.
- * With a v2 base (null in production), the v2 lane is resolved against the genuine v1 capability and the two are combined into ONE
+ * With a v2 base (V3_DOMAIN_AUTHORITY_V2_BASE, set in production since #600), the v2 lane is resolved against the genuine v1 capability and the two are combined into ONE
  * capability (authorityCombined.js). Any v2 failure (adapter absent, base refused, lane problem, ambiguity) closes the whole v2
  * contribution and returns the v1 capability unchanged; v2 never opens anything when v1 is closed.
  */
