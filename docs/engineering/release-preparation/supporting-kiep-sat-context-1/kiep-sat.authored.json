@@ -1,0 +1,296 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "supporting-kiep-sat-context-1",
+  "about": "Source-scoped supporting Kiếp Sát Mệnh & Tật Ách clauses with complete §3.53 context and comparison-only boundary; no registered editorial review or publication.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "kiepsat-prep",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-kiep-sat/kiep-sat-units.json",
+    "sha256": "582eee9b3ad99a33882f43bcf92f00e2c0df229747b3e1573af746f65f5c99dc"
+  },
+  "sources": [
+    {
+      "id": "T1-KIEP-CLAUSE",
+      "path": "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt",
+      "startLine": 3,
+      "endLine": 4,
+      "sha256": "0692ea99738b15117aff45aa37609fc556fd2888d2fd4dab08632908d947d176",
+      "fullFileSha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "- Tọa thủ cung Mệnh hay cung Tật Ách, có đặc tính như Địa Kiếp, thường\ngọi là Địa Kiếp thứ hai.",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-KIEP-CONTEXT",
+      "path": "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt",
+      "startLine": 1,
+      "endLine": 4,
+      "sha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e",
+      "fullFileSha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3.53. Kiếp Sát (Hỏa)\n- Sát phạt giết chóc, gây tai họa. Chủ sự đâm chém, mổ cắt, châm chích.\n- Tọa thủ cung Mệnh hay cung Tật Ách, có đặc tính như Địa Kiếp, thường\ngọi là Địa Kiếp thứ hai.",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-KIEP-MAPPING",
+      "path": "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json",
+      "sha256": "27f5aa93dac20761bbb706b53d0b71b5ffe31153ed66e45de3f1b33a27f8d87b",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_mapping"
+    },
+    {
+      "id": "T1-KIEP-SOURCE-DESCRIPTOR",
+      "path": "docs/engineering/supporting-campaign/contextual-wave-2/pins.generated.json",
+      "sha256": "3d690aaac5ca4ea0c2f6c05862ef049956b03b5ec9f886c0c4a931779a9837ef",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_descriptor"
+    },
+    {
+      "id": "T1-KIEP-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-kiep-sat/kiep-sat-units.json",
+      "sha256": "582eee9b3ad99a33882f43bcf92f00e2c0df229747b3e1573af746f65f5c99dc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:kiep_sat:menh:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "kiep_sat",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-kiep-sat-context.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Kiếp Sát của Tân Biên, khi Kiếp Sát tọa thủ cung Mệnh, sách nói sao có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”."
+        ],
+        "conditionVi": "Kiếp Sát tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không nói rõ những đặc tính nào của Địa Kiếp được áp dụng và không cho Kiếp Sát dùng độ sáng của Địa Kiếp; vì vậy không chuyển các lời luận về Địa Kiếp sang đây, và lời luận không phải dự báo chắc chắn cho một cá nhân.",
+        "detailVi": "“Địa Kiếp thứ hai” là cách gọi so sánh về đặc tính trong điều kiện ấy, không có nghĩa Kiếp Sát là Địa Kiếp.",
+        "relationNoticeVi": "Cùng câu nguồn cũng nêu trường hợp Kiếp Sát tọa thủ cung Tật Ách, được giữ ở một mục riêng. Nghĩa chung sát phạt, gây tai họa, đâm chém, mổ cắt của Kiếp Sát thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.53, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Kiếp Sát tọa thủ cung Mệnh ở mục 3.53; giữ trọn mục làm ngữ cảnh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b92490ee4620066b80133ff282567e2631e71ad64a4d5d0ac06130e189b0bd1e",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "bbda1a8dcf844d5eae09889fc4e61e631c086aa7269153a9e693f3344db823a2",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "b0ed5de3542279482f8b45e6c2152a40f276d320484aa0378c1e060a207f2c28",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "3f53ee65208d2b7bfb6776951a0655218d397b0181c34d22cb5fbe12c12c2bd1",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b37a16627f4aaed230c6a8d780225189a930501f9435cb90bb8cd8a8147c0b22",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5fda9baf447490da95fc97e2c4a1e556b9aea475850c0b1e57e55c6f515d34c7",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "30748f982cc4d22cb9a7613c8806eef8cca5daa600e7f7183fcc7c811b49b10a",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "1dde2b4ee0754de8be6b06f098887c2212acf84a750220555a2a1d7f56fdc114",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:kiep_sat:tat_ach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "kiep_sat",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-kiep-sat-context.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Kiếp Sát của Tân Biên, khi Kiếp Sát tọa thủ cung Tật Ách, sách nói sao có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”."
+        ],
+        "conditionVi": "Kiếp Sát tọa thủ tại cung Tật Ách.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không nói rõ những đặc tính nào của Địa Kiếp được áp dụng và không cho Kiếp Sát dùng độ sáng của Địa Kiếp; vì vậy không chuyển các lời luận về Địa Kiếp sang đây. Đây không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Địa Kiếp thứ hai” là cách gọi so sánh về đặc tính trong điều kiện ấy, không có nghĩa Kiếp Sát là Địa Kiếp.",
+        "relationNoticeVi": "Cùng câu nguồn cũng nêu trường hợp Kiếp Sát tọa thủ cung Mệnh, được giữ ở một mục riêng. Nghĩa chung sát phạt, gây tai họa, đâm chém, mổ cắt của Kiếp Sát thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.53, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Kiếp Sát tọa thủ cung Tật Ách ở mục 3.53; giữ trọn mục làm ngữ cảnh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "96baf0a917bbf81decf02b59eb4d6d7ab67749048fe3153a6ad8fb130252d77e",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3746b632952d55ce2fc653ef84c840847450b4fb2fbde228ab1400d708122787",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "b0ed5de3542279482f8b45e6c2152a40f276d320484aa0378c1e060a207f2c28",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "80a6973ca92c2cc4847b16c9824aad9a752518558610cd2a58b884ac49884828",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b37a16627f4aaed230c6a8d780225189a930501f9435cb90bb8cd8a8147c0b22",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "83ec3e4d55bea77a83fd422a436878464977871f312f85e6fa316be02181341f",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "30748f982cc4d22cb9a7613c8806eef8cca5daa600e7f7183fcc7c811b49b10a",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "584793d6f2e7e99f765d5f8c0988fecc20d5b5b03e86c68d280c57d7aadeaf55",
+          "sourceIds": [
+            "T1-KIEP-CLAUSE",
+            "T1-KIEP-CONTEXT",
+            "T1-KIEP-MAPPING",
+            "T1-KIEP-SOURCE-DESCRIPTOR",
+            "T1-KIEP-UNITS"
+          ]
+        }
+      ]
+    }
+  ]
+}

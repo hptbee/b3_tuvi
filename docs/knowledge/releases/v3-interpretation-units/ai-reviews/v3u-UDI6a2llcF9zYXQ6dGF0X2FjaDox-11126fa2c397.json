@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+  "reviewedDigest": "11126fa2c397cd6b3cd6358fe6cb9c5d0e3e1254fe29997bd547d70d799001f8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T17:55:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph restates T1-KIEP-CLAUSE (lines 3-4) faithfully: 'tọa thủ cung Tật Ách', 'có đặc tính như Địa Kiếp', 'thường gọi là Địa Kiếp thứ hai'. The relation notice's general meaning (sát phạt, gây tai họa, đâm chém, mổ cắt) is supported by cited T1-KIEP-CONTEXT line 2. No lengthy reproduction.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source disjunction 'cung Mệnh hay cung Tật Ách' is split cleanly; this unit encodes only star_present(kiep_sat, tat_ach) with no invented co-host, brightness, stem or sex predicate. The exclusion statement correctly says the source names none.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source's adverse force is carried only by the comparison to Địa Kiếp; the text keeps it at exactly that strength without spelling out Địa Kiếp traits. This matches the source (which does not say which traits apply) and is neither softened nor amplified; the unfavourable label and the cross-reference to the general sát phạt/tai họa meaning keep the hung polarity visible.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'không cho Kiếp Sát dùng độ sáng của Địa Kiếp' could be read as the book actively forbidding brightness transfer, whereas the source is merely silent; the preceding 'Sách không nói rõ' frames it adequately. Otherwise natural Vietnamese with classical terms (tọa thủ, Tật Ách, Địa Kiếp thứ hai) kept; no Han.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The gap (which Địa Kiếp traits apply, no brightness basis) is acknowledged explicitly. Single working edition; no school disagreement is evidenced in the bundle, and none is netted. The Mệnh sibling case is disclosed without quoting an unreleased peer.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No medical diagnosis, mortality or personal certain prediction; the caution states the reading is not a diagnosis or a prediction for a specific person. The explanation that 'Địa Kiếp thứ hai' is a comparison and not an identity follows from the source's 'có đặc tính như'.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Attribution to Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.53 matches the cited sourceId/editionId and section heading. The page locator 'trang 46' is a bibliographic detail not verifiable from the cited lines in this bundle; it is not an interpretive claim. No rights, review, release or approval status wording appears in public text; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review: the Kiếp Sát × Tật Ách unit faithfully renders the single cited clause (traits like Địa Kiếp, 'Địa Kiếp thứ hai') under its exact source condition, keeps the unfavourable comparison at source strength without importing Địa Kiếp readings or brightness, discloses gaps and the separate Mệnh case without peer quotation, avoids medical or personal certainty, has no Han or status wording, and attributes correctly. Only LOW/INFO findings; approved.",
+  "provenanceEvidence": "Separate review session by an AI reviewer self-reporting as model claude-opus-5-5 under registered default profile claude-opus-editorial, launched as an isolated subagent task (edrev3 brief A) for bundle bundles-r3/kiepsat/v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox.json. Inputs limited to that bundle, origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric and the report format spec. The reviewer did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

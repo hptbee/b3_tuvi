@@ -251,7 +251,9 @@
       "canonicalUnitIds": [
         "P2:thien_khong:menh:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:thien_khong:menh:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -1469,7 +1471,9 @@
       "canonicalUnitIds": [
         "P2:giai_than:dien_trach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:giai_than:dien_trach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -1557,7 +1561,9 @@
       "canonicalUnitIds": [
         "P2:giai_than:tai_bach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:giai_than:tai_bach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -1633,7 +1639,10 @@
         "P2:luu_ha:menh:1",
         "P2:luu_ha:menh:2"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:luu_ha:menh:1",
+        "P2:luu_ha:menh:2"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -1838,7 +1847,9 @@
       "canonicalUnitIds": [
         "P2:thai_tue:menh:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:thai_tue:menh:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -2884,7 +2895,7 @@
     }
   ],
   "inputPins": {
-    "docs/engineering/supporting-campaign/inventory.generated.json": "8ea6bd4c1a8c50f735c60692c770ee33d0dbc27ad0fe2cbaca536c58f42c2137",
+    "docs/engineering/supporting-campaign/inventory.generated.json": "80ecbd90969c7829e69574cb62dd790d4329a222c7715935cc63efc21d2b0c3a",
     "docs/engineering/supporting-campaign/palace-source-index/census.generated.json": "61bcf5c6bac4a175bc69e09f0c8ae6ea98b34b91d2c4938162dc8ee943a6206f"
   }
 }

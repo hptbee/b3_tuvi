@@ -51,7 +51,9 @@ const supportingTueTuongPins = JSON.parse(readFileSync(new URL('./supporting-tue
 freeze(supportingTueTuongPins);
 const supportingLuuPhaPins = JSON.parse(readFileSync(new URL('./supporting-luu-ha-pha-toai-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingLuuPhaPins);
-export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+const supportingKiepSatPins = JSON.parse(readFileSync(new URL('./supporting-kiep-sat-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingKiepSatPins);
+export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
 // Supporting successor encodings (supporting-pha-toai-r2-context-registry-pins.v1.json) carry a base id under their own pinned digest:
 // matched by id AND digest, so the unchanged base bytes still resolve to the base registration.
 const supportingPhaToaiR2Pins = JSON.parse(readFileSync(new URL('./supporting-pha-toai-r2-context-registry-pins.v1.json', import.meta.url), 'utf8'));

@@ -1,0 +1,58 @@
+{
+  "schema": "b3.v3-supporting-source-handoff/1",
+  "scope": "EXACT_SOURCE_AND_CONTENT_BINDING_NOT_REVIEW",
+  "canonicalPrerequisite": "Registered WITHHELD in shared V3 release inputs and published-executor routing; no editorial review or release is granted here.",
+  "sourceFamilies": 1,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "p0PdfReplay": "NOT_RUN",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "cohortPin": {
+    "cohort": "docs/engineering/release-preparation/supporting-kiep-sat-context-1/kiep-sat.authored.json",
+    "cohortSha256": "900422145d094f6308540b49eee5286fab4b8da57f44a675830a79a5310d220b",
+    "units": "docs/knowledge/research/v3-p2-supporting-kiep-sat/kiep-sat-units.json",
+    "unitsSha256": "582eee9b3ad99a33882f43bcf92f00e2c0df229747b3e1573af746f65f5c99dc"
+  },
+  "records": [
+    {
+      "unitId": "P2:kiep_sat:menh:1",
+      "starId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+      "sourceRevision": "8d0e52b57baa568072169dd7bfa882bebb7dfbe487f95dfaaba50838edb84f7e",
+      "editorialVersion": "7e7ea753ac47aecfea04c711c42728f2c9dae6c4c5ca5518ae8373ef7a338d8d",
+      "contentDigest": "4ac4c79663c99e6f256a46781194f8e3bb5515e580e1fa2fccc2697ab35cf1a8",
+      "editorialDigest": "ce6d8c983f43e1403721d871ef1333a738f4e390ad76dea245676d882f32cfe1",
+      "anchors": {
+        "hostStarId": "kiep_sat",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6a2llcF9zYXQ6bWVuaDox"
+    },
+    {
+      "unitId": "P2:kiep_sat:tat_ach:1",
+      "starId": "v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+      "sourceRevision": "e6c47eedff33fbe4c0e72a08fdf6f2e0cb133da14ecc2d673c6ffaa336c0aeed",
+      "editorialVersion": "87b560033c857b63f64503184d37e9615378c96a8b0c100baa7ce63387e67d4d",
+      "contentDigest": "11126fa2c397cd6b3cd6358fe6cb9c5d0e3e1254fe29997bd547d70d799001f8",
+      "editorialDigest": "8899cd7d5c9fb04832af168891006de69ee824c4134e5c80006731ba6b53b396",
+      "anchors": {
+        "hostStarId": "kiep_sat",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox"
+    }
+  ],
+  "sourceInputs": [
+    "docs/engineering/release-preparation/supporting-kiep-sat-context-1/kiep-sat.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-kiep-sat/kiep-sat-units.json",
+    "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt",
+    "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json",
+    "docs/engineering/supporting-campaign/contextual-wave-2/pins.generated.json"
+  ]
+}

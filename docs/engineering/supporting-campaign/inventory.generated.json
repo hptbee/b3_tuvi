@@ -22,9 +22,9 @@
       "boundedHeadingAbsences": 867
     },
     "contextualAuthoredPrivateProposals": 9,
-    "contextualCompiledSourceUnits": 8,
-    "contextualCanonicalUnits": 8,
-    "contextualReleasedUnits": 8,
+    "contextualCompiledSourceUnits": 10,
+    "contextualCanonicalUnits": 10,
+    "contextualReleasedUnits": 10,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -17411,16 +17411,22 @@
       "palaceId": "menh",
       "sourceStatus": "UNASSESSED",
       "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
+      "privateCompiledUnitIds": [
+        "P2:kiep_sat:menh:1"
+      ],
       "headingDiscovery": {
         "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
         "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:kiep_sat:menh:1"
+      ],
+      "releasedUnitIds": [
+        "P2:kiep_sat:menh:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "kiep_sat",
@@ -17525,16 +17531,22 @@
       "palaceId": "tat_ach",
       "sourceStatus": "UNASSESSED",
       "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
+      "privateCompiledUnitIds": [
+        "P2:kiep_sat:tat_ach:1"
+      ],
       "headingDiscovery": {
         "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
         "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:kiep_sat:tat_ach:1"
+      ],
+      "releasedUnitIds": [
+        "P2:kiep_sat:tat_ach:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "kiep_sat",
@@ -20320,7 +20332,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "80908665af3aecd6c6c839db21660733bb4c2f780f0124e34fd47f33f1f5820e",
+    "effectiveV3PacketSha256": "f0570fc5c5409cee3264609013351c3e85aa5f8081738f6313a019caaf824e7a",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20352,15 +20364,19 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "c0ccf09152da5b713d57443301fcf86401a1cbdae8f1586e08e5ad60f0e2e6ab"
+        "sha256": "fba58a91a35ef7e4fead7ea378f7b65244ad9b6e90a94cd5210c135462977f1a"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "85576770e3fbda1701e415ec734ee103e8b4cce359a618d4a422819ea46e9022"
+        "sha256": "ad1e75e714d4f654d3d8d70b3f9e02e809bf41c7707b3990d477631c6e723c36"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
         "sha256": "b4279bf84e47fd0362d2688f83db2e11fd84bde1e3ab3ee9b3e5d6a476115c93"
+      },
+      {
+        "file": "backend/src/knowledge/semantics/interpretationV3/supporting-kiep-sat-context-registry-pins.v1.json",
+        "sha256": "48e14f5fb5d68e3f77367f79c5bac8039e157568b4d4196c7fac76951bd844ec"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-luu-ha-pha-toai-context-registry-pins.v1.json",
@@ -20396,7 +20412,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "012835f1eb568ec139e6afab237fbd59516e12004dd260768721a6d7691fe8be"
+        "sha256": "f4664317357a5e3ab6816fc856be4f6ff5cc8be70651a024794887dd0c74f7b3"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
@@ -20591,6 +20607,10 @@
         "sha256": "8c7811e9e847aac4d962a44e40eecba8456f555d382f6dabfa4cf01bf4285e2a"
       },
       {
+        "file": "docs/engineering/release-preparation/supporting-y-kiep-1/acquisition.json",
+        "sha256": "61a681efb6a68e92b623a305a49903db71f79933dc6f612a5de9d1c506939e4d"
+      },
+      {
         "file": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
         "sha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40"
       },
@@ -20629,6 +20649,18 @@
       {
         "file": "docs/engineering/supporting-campaign/contextual-sources/validate.mjs",
         "sha256": "7a6c11e556b496d6ddc39742e082fafb94620435cff7648998585b53a1a25624"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json",
+        "sha256": "27f5aa93dac20761bbb706b53d0b71b5ffe31153ed66e45de3f1b33a27f8d87b"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-wave-2/p2-units.proposed/t1-3-53.json",
+        "sha256": "90e9da847a52e7412558f1e697cf9721d582bc985dbcd0eec84187b1d59fb845"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-wave-2/pins.generated.json",
+        "sha256": "3d690aaac5ca4ea0c2f6c05862ef049956b03b5ec9f886c0c4a931779a9837ef"
       },
       {
         "file": "docs/engineering/supporting-campaign/palace-source-index/build.py",
@@ -20885,6 +20917,14 @@
       {
         "file": "docs/knowledge/research/v3-p2-supporting-giai-than/units.json",
         "sha256": "2b00ba12c4bdc16eab7f97e959e1999f1b4fd88af7525d4f20095c49a25117d4"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt",
+        "sha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-kiep-sat/kiep-sat-units.json",
+        "sha256": "582eee9b3ad99a33882f43bcf92f00e2c0df229747b3e1573af746f65f5c99dc"
       },
       {
         "file": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt",
