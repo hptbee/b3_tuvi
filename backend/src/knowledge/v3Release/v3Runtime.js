@@ -68,6 +68,7 @@ function servedUnderDecision(actual,unitId,declared,capability){
   &&sortedEqual(meta.decisions,declared.decisions)&&Array.isArray(actual.conventions)&&!actual.conventions.length);
 }
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
+const identityOf=(r,unitId)=>({unitId,candidateId:r.candidateId,contentDigest:r.contentDigest,servedUnder:r.servedUnder?[...r.servedUnder.decisions].sort():null});
 const response=(availability,selection,interpretations=[],undetermined=false)=>freeze({schema:PUBLIC_V3_SCHEMA,availability,selection:{starId:selection.starId,palaceId:selection.palaceId},interpretations,undetermined});
 /** Fixtures supply only server-owned input texts, never a frontend allowlist or approval boolean. */
 export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=Date.now(),executorFactory=createPublishedP2Executor,domainAuthority=loadPublishedDomainAuthority}={}){
@@ -111,9 +112,9 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
  // A noncanonical id is not a pair member here; the per-selection checks below keep failing it closed as before.
  const peerOf=r=>{try{return requiredPairPeerOf(unitIdOf(r.candidateId));}catch{return null;}};
  const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));let executor=null;
- return Object.freeze({
-  releasedCount:()=>authorized.length,
-  interpret(input,selection){
+ // One evaluation path. `trace`, when given, receives the identity of each served item (aligned with `interpretations`) and of each
+ // undetermined record; it is a server-internal side channel (released-synthesis layer) and never changes the public response.
+ function evaluate(input,selection,trace){
    if(!authorized.length)return response('none_released',selection);
    try{
     const conversion=convertB3(input);
@@ -133,8 +134,8 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
      // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
      // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
      if(released.servedUnder){
-      if(servedUnderDecision(actual,unitId,released.servedUnder,capability))items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});
-      else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)))undetermined=true;
+      if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});trace?.served.push(identityOf(released,unitId));}
+      else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
       continue;
      }
      // CONTESTED or convention-dependent results require an independently reviewed typed
@@ -142,15 +143,38 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
      // A negative is determined only when it is convention-free too: a decisive convention (e.g. an EX-1 tail exclusion
      // whose alternative reading applies) leaves the record undetermined, never a settled DOES_NOT_APPLY/EXCLUDED.
      const conventionFree=actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length;
-     if(conventionFree&&actual.result==='APPLIES')
-      items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});
-     else if(!(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)))undetermined=true;
+     if(conventionFree&&actual.result==='APPLIES'){
+      items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});trace?.served.push(identityOf(released,unitId));}
+     else if(!(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
     }
     if(!items.length)return response(undetermined?'not_evaluable':'no_applicable',selection);
-    const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024)return response('not_evaluable',selection);
+    const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024){if(trace)trace.status='RESPONSE_BUDGET_EXCEEDED';return response('not_evaluable',selection);}
     return out;
-   }catch{return response('not_evaluable',selection);}
-  }
+   }catch{if(trace)trace.status='EVALUATION_FAILED';return response('not_evaluable',selection);}
+ }
+ return Object.freeze({
+  releasedCount:()=>authorized.length,
+  interpret:(input,selection)=>evaluate(input,selection,null),
+  /**
+   * Server-internal (not routed): the same frozen public response plus the identity of every served and undetermined record.
+   * Identities are copied from the authorized set only, so a WITHHELD record can never appear. A response that is not `released`
+   * carries no served identity. traceStatus discloses why a trace is incomplete: RESPONSE_BUDGET_EXCEEDED (64 KiB overflow
+   * turned a released selection into not_evaluable) or EVALUATION_FAILED (late exception; undetermined may be partial).
+   */
+  interpretIdentified(input,selection){
+   const trace={served:[],undetermined:[],status:'COMPLETE'};const out=evaluate(input,selection,trace);
+   const served=out.availability==='released'&&trace.served.length===out.interpretations.length?trace.served:[];
+   const undetermined=out.availability==='released'||out.availability==='not_evaluable'?trace.undetermined:[];
+   const traceStatus=trace.status==='COMPLETE'&&served.length!==trace.served.length?'SERVED_TRACE_DISCARDED':trace.status;
+   return freeze({response:out,served:served.map(x=>({...x})),undetermined:undetermined.map(x=>({...x})),traceStatus});
+  },
+  /** Star × function-palace pairs that have at least one authorized record (no content). */
+  authorizedSelections:()=>freeze([...new Map(authorized.map(r=>[`${r.publicContent.starId}|${r.publicContent.palace}`,{starId:r.publicContent.starId,palaceId:r.publicContent.palace}])).values()]),
+  /**
+   * Decision keys active under the capability this interpreter was built with, or null when no capability was loaded (the
+   * runtime loads one only when an authorized record declares servedUnder). null means UNKNOWN, never "not adopted".
+   */
+  activeDecisionIds:()=>capability?freeze([...activeDecisions(capability)].sort()):null
  });
 }
 export const defaultV3Release=createV3ReleaseRuntime(readV3Inputs(),readV3Text(REPO_ROOT,V3_PATHS.artifact));
