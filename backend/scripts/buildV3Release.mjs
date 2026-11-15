@@ -67,7 +67,9 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
   // Committed QA finding reports (post-release corrections) are read only at their listed paths.
   const qaReports=Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.reportPath,read(e.reportPath)]).filter(([,t])=>typeof t==='string'));
   const applyAll=revs=>applyV3Revisions(derivation.packet,Object.keys(revs).sort((a,b)=>revisionFileNumber(a)-revisionFileNumber(b)).map(k=>revs[k]),{...reports,...qaReports},verify,verifyCorrection,
-   (digest,starId)=>!ledger.reason&&Boolean(ledger.value?.get(starId)?.aiVerification.some(d=>d?.reviewedDigest===digest)));
+   (digest,starId)=>!ledger.reason&&Boolean(ledger.value?.get(starId)?.aiVerification.some(d=>d?.reviewedDigest===digest)),
+   // Committed source bytes, for verifying a post-release correction's addedSourceRefs (symlinks refused by readV3Text).
+   read);
   const applied=applyAll(revisions);packet=applied.packet;superseded=applied.superseded;supersededByRecord=applied.supersededByRecord;postReleaseBases=applied.postReleaseBases;
   // BUILDER-ONLY (options.gateRevisions): a revision builder reads its pre-revision base from the files numbered below its own, but the ledger
   // already holds decisions of the digests its own committed file produces. The gate is then evaluated against the chain of the full committed
