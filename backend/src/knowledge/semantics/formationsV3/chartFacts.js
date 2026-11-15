@@ -78,9 +78,11 @@ export function prepareFormationChart({ chart, provenance } = {}) {
     const known = kind === 'ENGINE_CAST'
         ? id => Boolean(copy.byStarId[id])
         : id => Boolean(copy.byStarId[id]) || cast.has(id);
+    // Tuần/Triệt flags are placement facts only for a complete engine cast or a synthetic chart that declares them cast.
+    const markersKnown = kind === 'ENGINE_CAST' || provenance.markersCast === true;
     const frozen = freeze(copy);
     const frozenProvenance = freeze(structuredClone(provenance));
-    records.set(key, Object.freeze({ valid: true, errors: Object.freeze([]), chart: frozen, provenance: frozenProvenance, known }));
+    records.set(key, Object.freeze({ valid: true, errors: Object.freeze([]), chart: frozen, provenance: frozenProvenance, known, markersKnown }));
     return Object.freeze({ valid: true, errors: Object.freeze([]), handle: key });
 }
 
