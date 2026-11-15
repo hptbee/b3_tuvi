@@ -21,6 +21,7 @@ const REFUSAL_TEXT = {
   SYNTHESIS_FAILED: 'Tổng hợp thất bại; không có kết quả thay thế.',
 };
 const UNRESOLVED_TEXT = {
+  SELECTION_TRACE_INCOMPLETE: 'Không ghi nhận đủ định danh các luận giải đã phục vụ cho sao này, nên phần này được ghi là chưa xác định.',
   SELECTION_NOT_EVALUABLE: 'Chưa thể đánh giá luận giải đã phát hành của sao này trên lá số này.',
   AUTHORIZED_RECORD_UNDETERMINED: 'Có luận giải đã phát hành của sao này nhưng chưa xác định được có áp dụng cho lá số này hay không, nên chưa đưa ra.',
   VO_CHINH_DIEU_BORROWING: 'Cung Vô Chính Diệu: việc mượn chính tinh cung đối diện chưa được quyết định (D-5); không mượn hay chuyển sao.',
@@ -33,6 +34,7 @@ const GAP_TEXT = {
   NO_APPLICABLE_RELEASED_READING: 'Các luận giải đã phát hành của sao này tại cung này không áp dụng với lá số này.',
 };
 const FACT_LABELS = { cuc: 'Cục', banMenh: 'Bản mệnh', menhCucRelation: 'Quan hệ Mệnh–Cục (nhãn của engine)', amDuong: 'Âm Dương', thuanLy: 'Thuận/nghịch lý', chuMenh: 'Chủ Mệnh', chuThan: 'Chủ Thân' };
+const domainText = (status, on, off) => status === 'ACTIVE' ? on : status === 'UNKNOWN_NO_CAPABILITY' ? 'chưa xác định (không nạp được trạng thái quyết định)' : off;
 const Code = ({ children }) => <code className="private-synthesis-code">{children}</code>;
 const factText = v => v === null || v === undefined ? 'Chưa xác định' : typeof v === 'object' ? (v.name ?? v.label ?? JSON.stringify(v)) : String(v);
 
@@ -76,6 +78,7 @@ function PalaceDossier({ palace, evidenceById, starName, onNavigate, open }) {
         {g.unresolved.length ? <ul>{g.unresolved.map((u, i) => <li key={i}>
           {u.starId && <strong>{starName(u.starId)}: </strong>}{UNRESOLVED_TEXT[u.kind] ?? 'Chưa xác định.'}
           {u.unitId && <> Mã đơn vị <Code>{u.unitId}</Code>{u.status && <> · trạng thái <Code>{u.status}</Code></>}</>}
+          {u.traceStatus && <> · <Code>{u.traceStatus}</Code></>}
           {u.catalogIds && <> Cách cục: {u.catalogIds.map(id => <Code key={String(id)}>{String(id)}</Code>)}</>}
         </li>)}</ul> : <p>Không có phần chưa xác định được ghi nhận.</p>}</section>
       <section aria-label={`Phụ thuộc thời hạn — ${name}`}><h5>Phụ thuộc thời hạn</h5>
@@ -122,7 +125,7 @@ function WholeChart({ whole, byFunction, onNavigate }) {
       <p>Chỉ là tham chiếu; không khẳng định tác động liên cung.</p>
     </details>
     <details><summary>Trạng thái quyết định miền</summary>
-      <p>Phương pháp tổng hợp D-4: {whole.domain?.d4?.status === 'ACTIVE' ? 'đã có hiệu lực' : 'chưa được thông qua'} · hồ sơ độ sáng MDC-P2BR/1: {whole.domain?.brightness?.status === 'ACTIVE' ? 'có hiệu lực' : 'chưa có hiệu lực'}.</p>
+      <p>Phương pháp tổng hợp D-4: {domainText(whole.domain?.d4?.status, 'đã có hiệu lực', 'chưa được thông qua')} · hồ sơ độ sáng MDC-P2BR/1: {domainText(whole.domain?.brightness?.status, 'có hiệu lực', 'chưa có hiệu lực')}.</p>
       <p>Quyết định đang có hiệu lực: {(whole.domain?.activeDecisions ?? []).length ? whole.domain.activeDecisions.map(d => <Code key={d}>{d}</Code>) : 'không có'}.</p>
     </details>
   </section>;

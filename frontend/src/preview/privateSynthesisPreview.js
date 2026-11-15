@@ -56,13 +56,8 @@ export async function fetchPrivatePreview({ selection, committed, signal }) {
 export function releasedSynthesisSelection(chartId) {
   return id(chartId) ? { kind: 'released-synthesis', chartId } : null;
 }
-const groupsOf = groups => {
-  // Coordinator rename (#605 review): `dominant` became the neutral `majorStarHosted`. Accept the older field only as
-  // the same neutral structural view until the stacked branch is merged; never present it as a ranking.
-  if (!groups || typeof groups !== 'object') return null;
-  const majorStarHosted = groups.majorStarHosted ?? groups.dominant;
-  return { ...groups, majorStarHosted };
-};
+// Group names are structural roles (#605 review: `majorStarHosted`, never presented as a ranking or "dominant").
+const groupsOf = groups => groups && typeof groups === 'object' && !Array.isArray(groups) ? groups : null;
 function validEvidence(e, functionId) {
   return e && e.kind === 'RELEASED_UNIT' && typeof e.evidenceId === 'string' && e.evidenceId === `unit:${e.unitId}` && typeof e.unitId === 'string'
     && typeof e.contentDigest === 'string' && e.palaceId === functionId && typeof e.starId === 'string' && e.applicability === 'APPLIES'
@@ -77,14 +72,15 @@ export function adaptReleasedSynthesisPreview(raw, selection) {
     if (!exact(wire, ['schemaVersion', 'selection', 'state', 'synthesis']) || wire.schemaVersion !== RELEASED_SYNTHESIS_PREVIEW_VERSION || wire.state !== 'ready'
       || !exact(wire.selection, ['kind', 'chartId']) || wire.selection.kind !== 'released-synthesis' || wire.selection.chartId !== selection?.chartId) return invalid;
     const s = wire.synthesis;
-    if (!s || s.schema !== RELEASED_SYNTHESIS_SCHEMA || s.audience !== 'PRIVATE_INTERNAL') return invalid;
+    // The synthesis DTO itself is never published (D4 hold); a value other than WITHHELD is a contract break.
+    if (!s || s.schema !== RELEASED_SYNTHESIS_SCHEMA || s.audience !== 'PRIVATE_INTERNAL' || s.publication !== 'WITHHELD') return invalid;
     if (s.ok !== true) return typeof s.code === 'string' ? { state: 'refused', code: s.code } : invalid;
     if (!Array.isArray(s.palaces) || s.palaces.length !== 12 || !s.wholeChart || s.wholeChart.method !== 'NONE' || s.wholeChart.interpretation !== null
-      || typeof s.synthesisDigest !== 'string') return invalid;
+      || s.wholeChart.publication !== 'WITHHELD' || typeof s.synthesisDigest !== 'string') return invalid;
     const palaces = [];
     for (const p of s.palaces) {
       const groups = groupsOf(p.groups);
-      if (typeof p.functionId !== 'string' || p.method !== 'NONE' || p.interpretation !== null || !groups || !Array.isArray(p.evidence) || !Array.isArray(p.gaps)
+      if (typeof p.functionId !== 'string' || p.method !== 'NONE' || p.interpretation !== null || p.publication !== 'WITHHELD' || !groups || !Array.isArray(p.evidence) || !Array.isArray(p.gaps)
         || !Array.isArray(p.generalKnowledgeRefs) || !p.structure || !GROUPS.every(g => Array.isArray(groups[g]))) return invalid;
       if (!p.evidence.every(e => validEvidence(e, p.functionId))) return invalid;
       // General knowledge is a reference only and never a contextual reading (OD-UX-01, policy §7).
