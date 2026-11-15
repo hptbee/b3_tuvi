@@ -72,7 +72,7 @@ if(!lines[616].includes('有吉星同二人'))fail('J2:617 changed');
 const ref604={id:'J2-604',path:J2,startLine:604,endLine:604,sha256:sha604,fullFileSha256:sha(j2),hashMethod:'LF_SPAN_NO_TERMINAL_LF',original:line604,sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'};
 
 const rationale=(t,b,hd)=>[
- `Post-release correction (AI-QA-POST-RELEASE-01), finding ${t.findingId}: a fresh independent QA review of the approved base digest ${b.slice(0,12)} (report ${qaFindingReportPath(tokenOf(t.unitId),b)}, committed on PR #620) confirmed that no served field renders J2:604.`,
+ `Post-release correction (AI-QA-POST-RELEASE-01), finding ${t.findingId}: a fresh independent QA review of the approved base digest ${b.slice(0,12)} (report ${qaFindingReportPath(tokenOf(t.unitId),b)}, committed with this correction; first proposed on PR #620) confirmed that no served field renders J2:604.`,
  `DECISION-RECORD:P2-SETS statement S8 (${J2_604_DECISION}, H5-A modified; AI-delegated decision record P2-SETS.ai-delegated.v2, listed in the AUTHORITY_V2 genesis) requires the attributed J2:604 notice on every Tu Tuc reading, conditions UNRESOLVED, never excluding or dropped.`,
  `(1) relationNoticeVi: the generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text, byte-identical to the released Thien Tuong :1, That Sat :1 and :2, Pha Quan :1 and :2 and Tu Vi :1 Tu Tuc texts, no Han characters, the 必然 / 恐 contrast kept) is appended after the J2:601 notice. Its luminary sentence reports the book's words only; S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of ${t.pair}.`,
  t.peer?`(2) Editorial round 1 (PR #620, branch release/j2-604-correction-hc @ b2863036, evidence only): the peer pair reading ${t.peer} is not released, so relationNoticeVi no longer quotes, glosses or counts the peer clause and no longer says it is presented by the selected star (policy section 7); it states only that the peer entry has its own clause and that the two are never netted.${t.peerNote?' '+t.peerNote:''}`:'(2) relationNoticeVi otherwise unchanged.',
@@ -86,7 +86,7 @@ const variants={hc:[],hd:[]},manifest=[];
 for(const t of TARGETS){
  const starId=tokenOf(t.unitId),r=base.get(starId)??fail(`${t.unitId} missing`);
  if(r.contentDigest!==t.base)fail(`${t.unitId}: base digest changed`);
- const cur=current.find(x=>x.starId===starId);if(cur.contentDigest!==t.base)fail(`${t.unitId}: main already revised this record`);
+ const cur=current.find(x=>x.starId===starId);if(cur.contentDigest!==t.base&&cur.editorialDefinition.revision?.motivatedBy?.findingId!==t.findingId)fail(`${t.unitId}: revised by something other than this correction`);
  if(r.definition.lineage.sourceRefs.some(s=>s.id==='J2-604'))fail(`${t.unitId} cites J2-604`);
  const ed=r.editorialDefinition;
  if(ed.editorial.relationNoticeVi!==`${t.old} ${L601}`)fail(`${t.unitId}: released relationNoticeVi is not "<old> <J2:601 notice>"`);

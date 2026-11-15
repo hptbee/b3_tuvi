@@ -1,4 +1,6 @@
-# J2:604 Tử Tức correction, round 2 (DRAFT; nothing recorded)
+# J2:604 Tử Tức correction, round 2
+
+> **Update:** the H-D variant has landed as `revisions/REVISIONS-25.json` on branch `release/j2-604-correction-hd` (OD-REL-HD-01 option A). Findings V3-QA-05..09 are recorded with `decisionKey`. The five records are WITHHELD pending fresh editorial review. The digests below are regenerated, because the rationale now says the reports are committed with this correction.
 
 **Author:** Claude Code (claude-opus-5-5), an AI agent. This folder holds no review, approval, owner decision or authorization.
 
@@ -18,11 +20,11 @@ The digests hold only with finding ids V3-QA-05..09, which are recorded (on PR #
 
 | Record | Base (released) | Round-2 H-C | Round-2 H-D |
 |---|---|---|---|
-| vu_khuc :1 | `272899f6…` | `2d9f1c0c59d4ba057a80a8300498dc504b7e669e8c4373b68245098aafa619eb` | `36b0b74d44832d8c358e76c59fb1b5f8ed70ce660586075549f306eda6d5c3fa` |
-| liem_trinh :1 | `b197e472…` | `7e264b23690b76bbc4e2c63480a5fc88d4dd4c8607e9ac88383fa7539710ae69` | `de83496bc2f862c9fa69a43cefc04e2165c6c43f4b0b010c61e5300dab09e6bc` |
-| thien_phu :1 | `a760081b…` | `8dac918701db0494e5459337dbcced01caa42f200b48573714d865969f07af04` | `1df3de8f8fb3b701e2faaa73700095e453e45ed8542e973745e86d565842ba63` |
-| cu_mon :1 | `bca52482…` | `e779d3a31b4f32502a75ff52df19453dd837dd8a46f80cf07f9ed069451cb9af` | `36e1744c4254852d759aa282f71cf68630c8df9d953fd839c8e3d10d5d603693` |
-| thien_luong :1 | `1fd1fc71…` | `f0737b578810e381124637e23b4170b3d65a8e656dad3910c9bf32edb6d0813a` | `d394f9fecde1c3dc5704c54d07e73b6e5de82d211b304920ed713491af5712e4` |
+| vu_khuc :1 | `272899f6…` | `f4ff4691b6ede78e52d152eac14dd0317f6edf28586dd33199fcd62987d6d994` | `e7b5d9a01798982c63ebdd9253f811f2f5e4fe70a324cd1ade71c13e1b1c0027` |
+| liem_trinh :1 | `b197e472…` | `125027399a0b05a88173d590ec3617eb409eef2c05e2a2796e5d4bfb7ffb9744` | `cc0691f2839045a2c6effae8426dac361b1540c38494e3b379a1ccc053e9482c` |
+| thien_phu :1 | `a760081b…` | `c12ba239e0d9341ad615f0657a79474696381aebb43686c219bd8e48e7ea9e6c` | `1c73abe94f2a377402523739b2814611ac0fa4cd397a1edc63e246999102b284` |
+| cu_mon :1 | `bca52482…` | `f532ff39ebc3b1561e8f3ac3302d13fec040de3e31976a3fd2e0c34fc20cf860` | `37f0cb19126baa9c003e3d617cc0999da9464e15ca84c00143b5fd7dd10d8245` |
+| thien_luong :1 | `1fd1fc71…` | `b010a7429e14311560f7634e3d44fca00dde3932a0dbcb3fdc443dd8e92b2b07` | `09e579b99dc5bf78a8b994b7f788e5fd2f98d8f3360ad73f3bbcd83d1f41d4f3` |
 
 ## Round-1 findings that do not depend on H-D
 

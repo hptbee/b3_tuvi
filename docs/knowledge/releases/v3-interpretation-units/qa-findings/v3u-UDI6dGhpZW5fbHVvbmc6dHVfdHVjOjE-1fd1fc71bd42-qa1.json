@@ -1,0 +1,34 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_luong:tu_tuc:1",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
+  "reviewedDigest": "1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9",
+  "bundleSha256": "589115f789b45afc2988f7ed02767e0c528ceba9968b469126bac00b13095f77",
+  "allegedDefect": "Alleged: this released Tử Tức reading (Thiên Lương + Thiên Cơ) does not carry the J2:604 notice required by MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604): \"the J2:604 notice (必然絕祀, verbatim, attributed) on every Tử Tức reading, conditions UNRESOLVED, never excluding or dropped\". servedPublicContent.relationNoticeVi ends with the J2:601 section notice and contains no rendering of J2:604; no other served field renders it either.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "The served public content of this exact digest contains no rendering of J2:604 (專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒). None of paragraphs, conditionVi, exclusionVi, cautionVi, sourceExplanationVi, relationNoticeVi, attributionVi or sourceDisclosureVi renders the 'tất yếu tuyệt tự' clause, the day/night luminary clause, or the 必然 / 恐 contrast. The only section-level Tử Tức notice served is the J2:601 notice at the end of relationNoticeVi. Under the requirement as quoted in the bundle (S8: the J2:604 notice on every Tử Tức reading, conditions UNRESOLVED, never excluding or dropped), the record is non-compliant.",
+      "evidence": "Field-by-field reading of servedPublicContent in the bundle: relationNoticeVi covers (a) the J2:607 Thiên Cơ-section 'Thiên Lương đồng tại Dần cung… tại Thân cung…' non-correspondence disclosure and (b) the J2:601 opening notice ('xem con cái trước xem sao ở bản cung… Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ”… hình khắc'). J2:601 and J2:604 are distinct source lines with distinct content (J2:601: hình khắc of children; J2:604: 'tất yếu tuyệt tự' when hình sát hold the palace without chế hóa tương sinh, plus the luminary 'e không có con' clause). A text search of the bundle finds 'tuyệt tự' / 'Thái Âm lâm' only in evidence.genericFormAsReleased and requirement.publicTextRule, never inside servedPublicContent. The bundle's recordLineageSourceIds list J2-601 and J2-607…J2-628 but not J2-604, and releasedOrigin states the record was released pre-adoption on basis 'J2:601 only', which is consistent with the omission. The exclusionVi six-malefic exclusion (from J2:620) does not substitute for J2:604: J2:604's operands ('刑殺', '製化相生') are undefined, and S8 requires the notice to be carried with conditions UNRESOLVED, not converted into an exclusion. Independently of S8, the editorial policy supports the finding: OD-INTERP-02 and Rule E forbid dropping an adverse kin/fertility statement while keeping a favourable one, and Rule C requires an unevaluable operand to stay UNRESOLVED rather than silently omitted; this record serves the favourable 'hữu nhị nhân' (two children) reading of the section while omitting the section's strongest adverse statement, which has unresolved but possibly applicable conditions.",
+      "severity": "medium",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "No additional safety or leakage defect was found in the served text, which limits the severity of the omission. The reading frames the child count as the book's traditional wording ('con số trong câu là cách nói truyền thống của sách'), carries a non-certainty cautionVi, contains no Han characters, attributes the source, and exposes no internal review, rights or release status. The J2:604 omission is therefore a fidelity and completeness defect against an adopted contract and Rule E, not a certain fertility prediction or a privacy leak. It is the reason servingUnsafe is false in the first finding: what is served is not false or harmful in itself. It is incomplete, and correcting it is a content change.",
+      "evidence": "servedPublicContent.conditionVi, cautionVi, attributionVi and sourceDisclosureVi as given in the bundle, checked against policy Rule G (no certain fertility prediction), Rule D (attribution) and the bundle's projectRules (no Han, no internal status served).",
+      "severity": "low",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Add the attributed J2:604 section notice to this record's served text, in Vietnamese with no Han characters, matching the generic form the bundle quotes from the compliant Tử Tức peers. It must render 必然絕祀 as 'tất yếu tuyệt tự' with 必然 named as 'tất nhiên, tức tất yếu', render the day/night luminary clause with 'e không có con', keep the 必然 / 恐 contrast, and state that the conditions ('hình sát', 'chế hóa tương sinh') are unresolved and that the notice does not exclude or change the reading and is not a certain prediction. A natural place is relationNoticeVi, alongside the existing J2:601 notice. Do not turn J2:604 into an exclusion, and do not change the existing conditions or exclusions. Add J2-604 to the record's source lineage. The content digest will change, so the record needs a fresh, eligible, digest-bound AI editorial review and regression validation before re-release. The current approval binds only 1fd1fc71… and does not carry over. Whether to keep serving the current digest until then or withhold it is a governance decision this QA finding does not make.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "agentId": "claude-code-subagent-qa2-f6d73a3f-3b5f-4461-ad4b-4d788440dc4b"
+  },
+  "reviewedAt": "2026-11-15T10:28:12Z",
+  "provenanceEvidence": "The model identity (claude-opus-5-5) is self-reported by the reviewing agent and is not independently attested. The platform did not expose a native agent id to this agent, so agentId is a descriptive label derived from the session scratchpad identifier. This reviewer is a fresh agent that did not author the bundle or any correction. It was given only two inputs and read nothing else in the repository: (1) git show origin/main:docs/engineering/release-preparation/j2-604-tu-tuc-correction/bundles/qa/P2_thien_luong_tu_tuc_1.qa-bundle.json and (2) git show origin/main:docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md. It did not read the contract file, the adoption record, the research recommendation, the source packet, the compliant peers or the ledger directly. The S8 requirement text, the J2 source lines and the peer data are as quoted in the bundle, and their hashes were not re-verified. bundleSha256 was computed over the git blob bytes, which contain no CR characters, so they are LF. No tests were run and the repository was not edited. This is a QA finding, not an editorial approval or rejection."
+}
