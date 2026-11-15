@@ -98,6 +98,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "af7e7ce3f0bd8605953f12e5cdbcdf2717a237bc009e717d48b028bd59f4840b","1aee644202c554aaacdc71bf16928cea40f63844e48d9e5648ab6803c25cfb33",
  // Tật Ách g1 palace cohort (tat-ach-g1-cohort), in TAT_ACH_G1_UNIT_IDS order.
  "401f6ddb8152033bc10d4da1de35f461e95ca2fa361eb7ddf67d27f7ba91eaed",
+ // P2-BR wave-G2 cohorts (wave-g2-br-<palace>, successor packets), in P2BR_G2_UNIT_IDS order.
+ "94af4db58152c67e34a5d5beb2bb2202c48b0eff22c336983e6efc27a4a93a68","f4ba5a58c06855a165511c8efde8a9d4e3a7f6a8eac3957940d01228c5abaeea","f72c7d5c7712024e1ec370e3c87c3ac46a93354f19ddb8176c60202fb2fe556f","bf162d4c5bf267c0f742d32f81533b9392602324e63bda82ed7d9c36f5f96fe2","dd0001f1e51b5f3114967a57e61c78b9797badad4a6af734ab85c8d94cd33d86","5c67fb85acbfbaf62a5d83c687be8d3c84e4d7473f720f7fae69858d653916dc","034a58ce9d9769bf3652bf41a3493c549ca970a385ef8952c5569a77c2f389e7",
  // Supporting T1 definitions retain their reviewed source identities.
  // P2:pha_toai:menh:1 is bound to its r2 successor definition (supporting-pha-toai-context-2: both readings of "Phá", applies only with
  // Phá Quân too); the withheld base definition f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d it supersedes is no longer current.

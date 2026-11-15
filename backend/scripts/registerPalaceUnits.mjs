@@ -24,7 +24,9 @@ export const PALACE_REFS={
         // Batch H (v3-p2-batch-h-units): one packet per function palace.
         {id:'phumauh',palace:'phu_mau',packetRef:`${R}v3-p2-batch-h-units/phu-mau-units-h.json`},{id:'tutuch',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-h-units/tu-tuc-units-h.json`},
         // Tật Ách g1 (v3-p2-tat-ach-units-g1): the Thiên Đồng / Cự Môn pair clause, READY_PENDING_DECISION on MDC-D3/1#L-10.
-        {id:'tatachg1',palace:'tat_ach',packetRef:`${R}v3-p2-tat-ach-units-g1/tat-ach-units-g1.json`}],
+        {id:'tatachg1',palace:'tat_ach',packetRef:`${R}v3-p2-tat-ach-units-g1/tat-ach-units-g1.json`},
+        // Wave-G2 successor (v3-p2-wave-g2-br-successor, PR #633): clean MDC-P2BR/1-gated solo packets.
+        {id:'huynhdeg2s',palace:'huynh_de',packetRef:`${R}v3-p2-wave-g2-br-successor/huynh-de-units-g2s.json`},{id:'taibachg2s',palace:'tai_bach',packetRef:`${R}v3-p2-wave-g2-br-successor/tai-bach-units-g2s.json`},{id:'tatachg2s',palace:'tat_ach',packetRef:`${R}v3-p2-wave-g2-br-successor/tat-ach-units-g2s.json`},{id:'tutucg2s',palace:'tu_tuc',packetRef:`${R}v3-p2-wave-g2-br-successor/tu-tuc-units-g2s.json`},{id:'dientrachg2s',palace:'dien_trach',packetRef:`${R}v3-p2-wave-g2-br-successor/dien-trach-units-g2s.json`}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{

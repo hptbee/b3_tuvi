@@ -166,13 +166,23 @@ export const BATCH_H_DECISION_UNIT_IDS=Object.freeze([...BATCH_H_UNIT_IDS]);
 // brightness leaf. WITHHELD until its own digest has a registered AI editorial review.
 export const TAT_ACH_G1_UNIT_IDS=Object.freeze(['P2:thien_dong:tat_ach:1']);
 export const TAT_ACH_G1_DECISION_UNIT_IDS=Object.freeze([...TAT_ACH_G1_UNIT_IDS]);
-export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS]);
+// P2-BR wave-G2 palace cohorts (wave-g2-br-<palace>, cohort /2; successor packets docs/knowledge/research/v3-p2-wave-g2-br-successor, PR #633):
+// MDC-P2BR/1 brightness-gated solo clauses in the solo-gate layout, READY_PENDING_DECISION servedUnder the AUTHORITY_V2 P2-BR owner adoption
+// record (P2:tham_lang:tu_tuc:1 also P2-SETS #P2-J2-604). Research-only packets (*.research.json) are not registered. Each is WITHHELD until its own
+// digest has a registered AI editorial review.
+export const HUYNH_DE_G2_UNIT_IDS=Object.freeze(['P2:cu_mon:huynh_de:1','P2:tham_lang:huynh_de:1']);
+export const TAI_BACH_G2_UNIT_IDS=Object.freeze(['P2:thai_am:tai_bach:3','P2:tham_lang:tai_bach:2']);
+export const TAT_ACH_G2_UNIT_IDS=Object.freeze(['P2:thai_am:tat_ach:1']);
+export const TU_TUC_G2_UNIT_IDS=Object.freeze(['P2:tham_lang:tu_tuc:1']);
+export const DIEN_TRACH_G2_UNIT_IDS=Object.freeze(['P2:tham_lang:dien_trach:1']);
+export const P2BR_G2_UNIT_IDS=Object.freeze([...HUYNH_DE_G2_UNIT_IDS,...TAI_BACH_G2_UNIT_IDS,...TAT_ACH_G2_UNIT_IDS,...TU_TUC_G2_UNIT_IDS,...DIEN_TRACH_G2_UNIT_IDS]);
+export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS]);
 // Supporting-star contextual units are separate from the 168 major-star cell matrix. Registration is not release.
 export const SUPPORTING_CONTEXT_UNIT_IDS=Object.freeze(['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1']);
 export const SUPPORTING_KHONG_DAO_UNIT_IDS=Object.freeze(['P2:thien_khong:menh:1']);
 export const SUPPORTING_TUE_CAI_TUONG_UNIT_IDS=Object.freeze(['P2:thai_tue:menh:1','P2:tuong_quan:menh:1']);
 export const SUPPORTING_LUU_PHA_UNIT_IDS=Object.freeze(['P2:luu_ha:menh:1','P2:luu_ha:menh:2','P2:pha_toai:menh:1']);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS]);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS,...SUPPORTING_KHONG_DAO_UNIT_IDS,...SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,...SUPPORTING_LUU_PHA_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -245,6 +255,8 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:thai_am:phu_mau:6':['thai_am','phu_mau',['thien_dong'],'favourable'],'P2:thien_co:tu_tuc:7':['thien_co','tu_tuc',['thai_am'],'neutral'],
  // Tật Ách g1 palace cohort.
  'P2:thien_dong:tat_ach:1':['thien_dong','tat_ach',['cu_mon'],'unfavourable'],
+ // P2-BR wave-G2 cohorts (wave-g2-br-<palace>, successor packets).
+ 'P2:cu_mon:huynh_de:1':['cu_mon','huynh_de',[],'neutral'],'P2:tham_lang:huynh_de:1':['tham_lang','huynh_de',[],'neutral'],'P2:thai_am:tai_bach:3':['thai_am','tai_bach',[],'unfavourable'],'P2:tham_lang:tai_bach:2':['tham_lang','tai_bach',[],'favourable'],'P2:thai_am:tat_ach:1':['thai_am','tat_ach',[],'unfavourable'],'P2:tham_lang:tu_tuc:1':['tham_lang','tu_tuc',[],'mixed'],'P2:tham_lang:dien_trach:1':['tham_lang','dien_trach',[],'mixed'],
  // Batch G palace cohorts.
  'P2:thien_luong:quan_loc:1':['thien_luong','quan_loc',['thien_co'],'favourable'],'P2:thien_luong:quan_loc:2':['thien_luong','quan_loc',['thien_dong'],'favourable'],
  'P2:thien_phu:quan_loc:1':['thien_phu','quan_loc',['tu_vi'],'favourable'],'P2:tu_vi:tu_tuc:1':['tu_vi','tu_tuc',['pha_quan'],'neutral'],
