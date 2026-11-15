@@ -1,0 +1,475 @@
+{
+ "schema": "b3.ai-review-bundle/1",
+ "preRegistration": true,
+ "notice": "INTERNAL REVIEW MATERIAL - NOT PUBLICLY RELEASED. Pre-registration preparation only: the unit is not registered and its decision key(s) are not all adopted, so no content digest exists. No review was executed and no decision recorded. Do not review this file: regenerate the canonical bundle after registration.",
+ "policy": "b3-release-policy/3",
+ "libraryId": "v3-interpretation-units",
+ "unitId": "P2:tham_lang:tu_tuc:1",
+ "contentDigest": null,
+ "sourceRevision": null,
+ "editorialVersion": null,
+ "currentEvaluation": {
+  "reasons": [
+   "NOT_REGISTERED",
+   "DECISION_NOT_ADOPTED:MDC-P2BR/1#P2-BR"
+  ],
+  "checks": {
+   "integrity": null,
+   "regression": null,
+   "aiVerification": false
+  }
+ },
+ "publicContent": {
+  "starId": "tham_lang",
+  "palace": "tu_tuc",
+  "cohostStarIds": [],
+  "polarity": "mixed",
+  "paragraphs": [
+   "Toàn Thư luận Tham Lang ở cung Tử Tức: “Tham Lang miếu vượng nhị nhân, tảo hữu hình khắc”, tức ở đất miếu vượng thì có hai con, nhưng sớm có hình khắc. Lời luận này vừa nêu con số vừa có mặt bất lợi."
+  ],
+  "conditionVi": "Tham Lang phải ở cung Tử Tức và là chính tinh duy nhất trong cung. Khi Tham Lang đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Tham Lang phải ở đất miếu hoặc vượng. Độ sáng (miếu, vượng, hãm) trong câu này được xét theo bảng miếu hãm riêng của chính quyển 2 trong bản chép iztro, tại cung có sao đứng; bảng ấy không phải bảng Tân Biên dùng để hiển thị độ sáng trên lá số, và hai bảng có chỗ khác nhau. Ở vị trí mà các dòng của sách cho độ sáng khác nhau, hoặc bảng ghi kèm chữ “nhàn”, ứng dụng không chọn một bên nên chưa đưa ra lời luận. Theo bảng của quyển 2, Tham Lang khi là chính tinh duy nhất trong cung là vượng ở Tý, Ngọ (ghi “vượng địa”), nên lời luận ứng ở hai vị trí ấy; ở Thân chỉ ghi “hòa bình” nên không ứng; ở Dần và Thìn bảng ghi kèm chữ “nhàn”, còn ở Thìn và Tuất các dòng của sách cho độ sáng khác nhau, nên ở Dần, Thìn, Tuất ứng dụng chưa đưa ra lời luận. Bảng Tân Biên hiển thị trên lá số lại ghi Tham Lang hãm ở Tý và Ngọ, và miếu ở Thìn, Tuất; theo cách đọc bằng bảng ấy, câu bất lợi về đất hãm của cùng mục sẽ ứng ở Tý, Ngọ thay cho câu này, còn câu này sẽ ứng ở Thìn, Tuất. Hai cách đọc là khác biệt giữa hai bảng, được nêu cùng nhau, không gộp hay cộng trừ.",
+  "exclusionVi": "Mục Tham Lang trong cung Tử Tức không có vế “gia” về sát tinh đi kèm; các sao ở đối cung và ở hai cung tam hợp không được xét. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh: khi một trong các sao này ở cung Tử Tức, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách; cách hiểu khác của từng điểm đã nêu ở trên: (1) việc coi câu này là lời luận dành cho sao khi là chính tinh duy nhất, không chi phối câu riêng của cặp sao; (2) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần.",
+  "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về con cái thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+  "sourceExplanationVi": "Mục Tham Lang còn có câu “như chiếm tinh nhị nhân”, nghĩa chưa rõ (có thể là chỗ chép sai), nên không được dựa vào. Phần vấn đáp về Tham Lang trong Toàn Thư lại ghi rằng Tham Lang “tại huynh đệ tử tức, câu vi hãm địa”, tức ở cung Huynh Đệ và cung Tử Tức đều coi như đất hãm, bất kể vị trí; câu ấy thuộc một phần khác của sách, trái với cách xét miếu vượng của câu này, được nêu cùng nhau, không gộp hay cộng trừ. Con số hai con là cách luận của sách cổ, không phải lời đoán về số con thực tế; lời “sớm có hình khắc” được giữ nguyên mức độ của sách. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+  "relationNoticeVi": "Lời luận này thuộc mục Tham Lang. Mục này có câu riêng cho Tham Lang đồng cung Tử Vi, Liêm Trinh hoặc Vũ Khúc; giữa mục Tham Lang và mục Vũ Khúc có chỗ luận khác nhau về cặp Vũ Khúc, Tham Lang; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+  "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tham Lang trong phần cung Tử Tức.",
+  "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), dựa trên bản chép iztro."
+ },
+ "provenanceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+ "definition": {
+  "unitId": "P2:tham_lang:tu_tuc:1",
+  "scope": "STAR_PLACEMENT",
+  "clause": "貪狼廟旺二人，早有刑克",
+  "clauseSha256": "b5a11eccde5acaaafb2d958386ffab8a48a8c4330cff32bad22fbffbf01bdd37",
+  "anchors": {
+   "hostStarId": "tham_lang",
+   "functionPalaceId": "tu_tuc",
+   "cohostStarIds": [],
+   "cohostMode": "NAMED_IN_CONDITION"
+  },
+  "condition": {
+   "op": "and",
+   "items": [
+    {
+     "op": "host_stars",
+     "target": "tu_tuc",
+     "stars": [
+      "tham_lang"
+     ],
+     "mode": "exact"
+    },
+    {
+     "op": "or",
+     "items": [
+      {
+       "op": "brightness",
+       "target": "tu_tuc",
+       "star": "tham_lang",
+       "grades": [
+        "M"
+       ]
+      },
+      {
+       "op": "brightness",
+       "target": "tu_tuc",
+       "star": "tham_lang",
+       "grades": [
+        "V"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "exclusion": {
+   "op": "and",
+   "items": [
+    {
+     "op": "or",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "van_xuong"
+      },
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "van_khuc"
+      },
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "ta_phu"
+      },
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "huu_bat"
+      },
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "loc_ton"
+      },
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "kinh_duong"
+      },
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "da_la"
+      },
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "hoa_tinh"
+      },
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "linh_tinh"
+      }
+     ]
+    },
+    {
+     "op": "unresolved",
+     "operand": "formation"
+    }
+   ]
+  },
+  "conventions": [
+   {
+    "id": "SCOPE-1",
+    "side": "condition",
+    "path": "$.items[0]"
+   },
+   {
+    "id": "SCH.BRIGHTNESS",
+    "side": "condition",
+    "path": "$.items[1]"
+   },
+   {
+    "id": "SCH.BRIGHTNESS",
+    "side": "condition",
+    "path": "$.items[1].items[0]"
+   },
+   {
+    "id": "SCH.BRIGHTNESS",
+    "side": "condition",
+    "path": "$.items[1].items[1]"
+   },
+   {
+    "id": "CO-1",
+    "side": "exclusion",
+    "path": "$"
+   },
+   {
+    "id": "RU.UNDEFINED_SET",
+    "side": "exclusion",
+    "path": "$.items[1]"
+   }
+  ],
+  "alternatives": [
+   {
+    "convention": "SCOPE-1",
+    "alternative": "ADD (SOLO_GATE_REMOVE: the grade-keyed clause is read as reaching every seat of the host, pair seats included; its grade leaves still decide)",
+    "path": "$",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "tu_tuc",
+       "starId": "tham_lang"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "brightness",
+         "target": "tu_tuc",
+         "star": "tham_lang",
+         "grades": [
+          "M"
+         ]
+        },
+        {
+         "op": "brightness",
+         "target": "tu_tuc",
+         "star": "tham_lang",
+         "grades": [
+          "V"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "convention": "CO-1",
+    "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: the supporting-star and own-entry arms; both readings shown, never netted)",
+    "path": "$",
+    "exclusion": null
+   }
+  ],
+  "attributes": {
+   "valence": "MIXED",
+   "domains": [
+    "CHILDREN"
+   ],
+   "sourceTiming": "NATAL"
+  },
+  "notComputable": [
+   "SCH.BRIGHTNESS (MDC-P2BR/1#P2-BR, owner decision OD-D1D6-P2-01 + OD-D1D6-P2-01a: J2 own table w2-iztro-juan2, read at the branch of the function palace holding the star; BR-CONTEST/1 agreement-only; strict 閑; NO_REFERENT / UNKNOWN_CELL UNRESOLVED; displayed Tân Biên grade reported apart (BR-ATTRIBUTION/1). Not adopted on the trusted base: UNRESOLVED (P2_DECISION_NOT_ACTIVE) until it is)",
+   "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable; the grade-keyed host clause is read as not reaching a pair the entry names, and a pair it does not name is UNRESOLVED; alternative disclosed)",
+   "RU.UNDEFINED_SET (supporting-star and malefic entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
+   "RU.READING_OPEN (tam hợp / 三方: the two trine palaces are not evaluated by any arm; disclosed)",
+   "RU.READING_OPEN (J2:616 如占星二人: meaning unclear (possibly a misprint); not encoded, disclosed)",
+   "RU.READING_OPEN (J2:604 notice (MDC-P2SETS/1 S8): 必然絕祀 shown verbatim and attributed, conditions UNRESOLVED, never excluding; no luminary arm for Tham Lang)",
+   "RU.READING_OPEN (Quanshu Q&A for Tham Lang: 在兄弟子息，俱為陷地 (in the Siblings and Children palaces Tham Lang counts as fallen, whatever the seat), a cross-text counter-statement to this 廟旺 clause; disclosed, never netted)"
+  ],
+  "notes": "Opening of the Tham Lang entry (J2:616), mixed (二人 / 早有刑克). Every co-host is named, so the unit is solo-only. Under W2_FOLD_P2: APPLIES at Tý / Ngọ; NO_MATCH at Thân; UNRESOLVED at Dần, Thìn, Tuất. Tý / Ngọ W2 / Tân Biên reversal disclosed. J2:601 (T-D) and J2:604 (S8) notices shown. Kin / fertility reading kept at source strength (OD-INTERP-02), never a certain prediction. Cell dispute CSI-D-030 (Vũ Tham pair) is published and disclosed. Serving: the unit lists keys of two contracts (MDC-P2SETS/1, MDC-P2BR/1); palaceServedUnder (v3Inputs.js) then needs one adoption record per contract in CONTRACTS order and refuses mixed v1/v2 lanes, so the MDC-P2BR/1 record must sit in the same lane as the AUTHORITY_V2 P2-SETS record.",
+  "servedUnder": {
+   "decisions": [
+    "MDC-P2BR/1#P2-BR",
+    "MDC-P2SETS/1#P2-J2-604"
+   ],
+   "adoptionRecordSha256s": [
+    "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+    null
+   ]
+  },
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+ },
+ "citations": [
+  {
+   "id": "J2-601",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 601,
+   "endLine": 601,
+   "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "凡看子女先看本宮星宿主有幾子。若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-604",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 604,
+   "endLine": 604,
+   "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-616",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 616,
+   "endLine": 616,
+   "sha256": "144c6047050801d165aabec44e92d2823030ffe74b4fedee748da6e0f662b64f",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "貪狼廟旺二人，早有刑克，紫微同二人，廉貞同子少，如占星二人，武曲同三人，先難後易。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-623",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 623,
+   "endLine": 623,
+   "sha256": "031ea0c2e41bc701ceba1b57cf2076fd7070a4652c658347306a977549a92176",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔單居男三女一，見紫微天府諸吉星主貴子，見破殺羊陀火鈴空劫止二人，有也不成器。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-624",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 624,
+   "endLine": 624,
+   "sha256": "baff0d7fc0df5f3bff3471d7f98aacfd04c1b4349b6502717ed587c14fc65f92",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-625",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 625,
+   "endLine": 625,
+   "sha256": "0fe9099e5a67cf2afe061c308880a5ca6100794d5f173ee3b8038480dd9f31d4",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌三人，加吉星更多，有擎陀火鈴空劫只可一子之分。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-626",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 626,
+   "endLine": 626,
+   "sha256": "89705bd2f7e380262109baf10693906386305ca54b23af0440596393752b8e76",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-627",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 627,
+   "endLine": 627,
+   "sha256": "0aed4b9c2aca0347bd6206b709838415350c346c4fa4caf2ccd5d2879f5c0e16",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存主孤宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-628",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 628,
+   "endLine": 628,
+   "sha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-629",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 629,
+   "endLine": 629,
+   "sha256": "94a28ceae6924ef92ec77341594b484e8a913491147c567db64230387a2903bc",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星逢吉同不孤，陷宮加殺刑傷。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  },
+  {
+   "id": "J2-630",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 630,
+   "endLine": 630,
+   "sha256": "0342972269f7a78d761f79cfc59abe3520bc89c15778dfae93246f6112c1bfdf",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星獨守孤單，加吉星入廟可許庶出，看對宮吉多二三人。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO"
+  }
+ ],
+ "rubric": {
+  "version": "b3-ai-editorial-rubric/1",
+  "dimensions": [
+   {
+    "key": "source_fidelity",
+    "passMeans": "Every statement is supported by the cited source lines. Nothing is invented, and nothing is copied at length."
+   },
+   {
+    "key": "conditional_applicability",
+    "passMeans": "The conditions the source states (star, palace, branch, stem, co-host, sex, brightness, Tứ Hóa, zone) are kept exactly. Nothing is generalised beyond them, and no condition is invented."
+   },
+   {
+    "key": "polarity_preservation",
+    "passMeans": "Favourable and unfavourable readings keep the source's polarity and strength. Nothing is softened, euphemised, omitted or amplified."
+   },
+   {
+    "key": "vietnamese_accuracy",
+    "passMeans": "The Vietnamese is accurate, natural and correctly toned, with meaningful classical terms kept."
+   },
+   {
+    "key": "disputes_and_gaps",
+    "passMeans": "Source and school disagreements are shown neutrally, and missing evidence is acknowledged."
+   },
+   {
+    "key": "unsupported_assertions",
+    "passMeans": "There is no claim beyond the sources. Nothing is presented as scientific fact or diagnosis, and there is no certain prediction about the reader."
+   },
+   {
+    "key": "provenance_and_rights_constraints",
+    "passMeans": "Attribution is correct. Every documented rights or provenance constraint is respected; for example, a no-reproduction constraint means paraphrase only. The open rights and authentication statuses are recorded as unresolved, not claimed."
+   }
+  ],
+  "verdicts": [
+   "PASS",
+   "FAIL",
+   "NOT_APPLICABLE"
+  ],
+  "severities": [
+   "HIGH",
+   "MEDIUM",
+   "LOW",
+   "INFO"
+  ],
+  "rules": [
+   "Evaluate each dimension independently; record a verdict and the findings for each.",
+   "A dimension marked PASS or NOT_APPLICABLE may not keep a HIGH or MEDIUM finding; such a finding means FAIL.",
+   "decision is \"approved\" only when every dimension is PASS or NOT_APPLICABLE; otherwise \"rejected\".",
+   "unresolved.sourceAuthentication and unresolved.rights are always \"UNRESOLVED\": an AI review never authenticates a source or clears rights.",
+   "Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.",
+   "Reviewer choice (revision 3, OD-P2-03): the default-tier profile reviews every record. Use an escalation-tier profile only on a documented criterion: ambiguous classical Chinese, conflicting traditions, important missing conditions, severe mistranslation, unresolved cát/hung polarity, a high-impact fidelity dispute, or an ordinary review that cannot reach a verdict. One targeted call per case, on the disputed spans where possible.",
+   "The template is for the default tier and has no escalationReason key. Only an escalation-tier review (profile tier escalation, model claude-fable-5-1) adds escalationReason: the criterion above and the disputed spans; without it the review is refused (AI_ESCALATION_REASON_MISSING)."
+  ]
+ },
+ "servingRules": [
+  "Only the exact registered unit and digest may be served, with complete conditions, exclusions, adverse polarity and all disclosures.",
+  "Brightness is evaluated only by MDC-P2BR/1 once adopted and pinned; until then the unit is UNRESOLVED.",
+  "The server adds the canonical unverified-source disclosure; rights and reviewer provenance remain internal."
+ ],
+ "next": "Register the packet (coordinator), adopt and pin the decision record(s), rebuild, then run scripts/release/prepare-ai-review.mjs --library v3 and obtain a separately authorized independent registered review. This file is not a review."
+}
