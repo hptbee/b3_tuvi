@@ -30,7 +30,7 @@ export function bundles(){
     policy:RELEASE_POLICY,unitId:cand.unitId,cohortId,editorialVersion:cand.editorialVersion,
     reviewInputReadiness:'PRE_REGISTRATION_DRAFT: no canonical contentDigest; bind any approval to the registered record\'s effective digest',
     servedUnder:cand.servedUnder,
-    decisionState:cand.servedUnder.adoptionRecordsPending.length?`PENDING: ${cand.servedUnder.adoptionRecordsPending.join(', ')} has no adoption / AI_DELEGATED_DOMAIN_DECISION record; the unit evaluates UNRESOLVED until one is pinned on the trusted base`:'Decision records present at the AUTHORITY_V2 base (verify the pin at review time)',
+    decisionState:(cand.servedUnder.adoptionRecordsPending??[]).length?`PENDING: ${cand.servedUnder.adoptionRecordsPending.join(', ')} has no adoption / AI_DELEGATED_DOMAIN_DECISION record; the unit evaluates UNRESOLVED until one is pinned on the trusted base`:'Decision records present at the AUTHORITY_V2 base (verify the pin at review time)',
     editorial:cand.editorial,anchors:cand.anchors,
     definition:{locator:u.locator,clause:u.clause,gloss:u.gloss,valence:u.valence,domains:u.domains,condition:u.condition,exclusion:u.exclusion,alternatives:u.alternatives,
      notComputable:u.notComputable,exclusionArms:u.exclusionArms,notes:u.notes,encodeStatus:u.encodeStatus,blockers:u.blockers,engineObservedBranchIds:u.engineObservedBranchIds},

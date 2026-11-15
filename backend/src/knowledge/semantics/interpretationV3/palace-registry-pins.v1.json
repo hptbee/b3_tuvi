@@ -43,7 +43,8 @@
     "docs/knowledge/research/v3-p2-batch-g-units/quan-loc-units-g.json": "48a8775a78a00acf2c37811a5356a6b6040b9711b81c7975c26cfb0ee577fdd3",
     "docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json": "9015b4643d11579332218c9b78675a515b50ac0c59c5893a788e4b42c1b141f9",
     "docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json": "93657b38c5aac769d6b69f9d3898f8377be7dc6f504c4392047b5e1db702dceb",
-    "docs/knowledge/research/v3-p2-batch-h-units/tu-tuc-units-h.json": "298568c7fb19891777f359630c57d800410504279928754cf5b9444271730c1e"
+    "docs/knowledge/research/v3-p2-batch-h-units/tu-tuc-units-h.json": "298568c7fb19891777f359630c57d800410504279928754cf5b9444271730c1e",
+    "docs/knowledge/research/v3-p2-tat-ach-units-g1/tat-ach-units-g1.json": "8be2456d0309f0481d410149b87c425d69594d61f29450da3d4429ffdd6ef031"
   },
   "families": [
     {
@@ -639,6 +640,21 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:thien_co:tu_tuc:7": "2ded36741d5ace632e0435b979ec88efca898d2debd9ea90de8cc17ae0264897"
+      }
+    },
+    {
+      "id": "tatachg1",
+      "palace": "tat_ach",
+      "packetRef": "docs/knowledge/research/v3-p2-tat-ach-units-g1/tat-ach-units-g1.json",
+      "stars": [
+        "thien_dong"
+      ],
+      "packet": "ccddaa898ea07364787f4c7ec119993b13309437ef78a026e6734bcccdbf0ff4",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_dong:tat_ach:1": "67022facc295e3acdbca9cba4adc8b37fcca0c6cc2829e6b9c0124ca90d450aa"
       }
     }
   ]

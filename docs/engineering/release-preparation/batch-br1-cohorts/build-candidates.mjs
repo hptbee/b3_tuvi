@@ -14,6 +14,7 @@ import {fileURLToPath} from 'node:url';
 import {canonicalJson} from '../../../../backend/src/knowledge/stars/starContent.js';
 import {releasePredictionFindings} from '../../../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import {PUBLIC_RIGHTS_WORDING} from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import {CONTRACTS} from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 const ROOT=fileURLToPath(new URL('../../../../',import.meta.url));
 const raw=p=>readFileSync(ROOT+p,'utf8');
 const lf=p=>raw(p).replaceAll('\r\n','\n');
@@ -25,6 +26,9 @@ const REC_D3='docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json';
 // Contract -> pinned record at the AUTHORITY_V2 base (null: no record exists; listed as pending).
 const RECORDS={'MDC-P2SETS/1':REC_SETS,'MDC-D3/1':REC_D3,'MDC-P2BR/1':null};
 const contractsOf=keys=>[...new Set(keys.map(k=>k.split('#')[0]))].sort();
+// Registered cohort /2 source id of a decision record: DECISION-RECORD:<contract adoptionName> (contracts.js), as v3Inputs.js
+// derivePreparedPalaceCohort requires (e.g. DECISION-RECORD:M3-D3 for MDC-D3/1).
+const recordSourceId=k=>'DECISION-RECORD:'+CONTRACTS.find(x=>x.id===k).adoptionName;
 const lines=lf(J2).split('\n');
 const span=n=>({id:'J2-'+n,path:J2,startLine:n,endLine:n,sha256:sha(lines[n-1]),fullFileSha256:sha(lf(J2)),hashMethod:'LF_SPAN_NO_TERMINAL_LF',original:lines[n-1],sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'});
 const file=(id,path,role)=>({id,path,sha256:sha(raw(path)),hashMethod:'FULL_FILE_BYTES',role});
@@ -221,7 +225,7 @@ export function build(cohortId){
   file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
   file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract'),
   ...(used.includes('MDC-P2BR/1')?P2BR_FILES:[]),
-  ...used.filter(k=>RECORDS[k]).map(k=>file('DECISION-RECORD:'+k,RECORDS[k],'AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base'))];
+  ...used.filter(k=>RECORDS[k]).map(k=>file(recordSourceId(k),RECORDS[k],'AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base'))];
  const ALL=sources.map(s=>s.id),E=EDITORIALS[cohortId];
  if(JSON.stringify(E.map(x=>x.unitId))!==JSON.stringify(packet.units.map(u=>u.unitId)))throw Error('BATCH_BR1_COHORT_IDENTITY '+cohortId);
  for(const e of E){const bad=lint(e.editorial);if(bad.length)throw Error(`BATCH_BR1_TEXT ${e.unitId}: ${bad.join('; ')}`);
@@ -232,7 +236,8 @@ export function build(cohortId){
   unitsRef:{path:c.packet,sha256:sha(lf(c.packet))},sources,
   candidates:packet.units.map(u=>{const e=E.find(x=>x.unitId===u.unitId);
    return {unitId:u.unitId,editorialVersion:`${cohortId}-vi/1`,
-    servedUnder:{decisions:[...u.blockers],adoptionRecordSha256s:contractsOf(u.blockers).filter(k=>RECORDS[k]).map(k=>sha(raw(RECORDS[k]))),adoptionRecordsPending:contractsOf(u.blockers).filter(k=>!RECORDS[k])},
+    // adoptionRecordsPending is listed only when a record is missing: the registered servedUnder has exactly {decisions, adoptionRecordSha256s}.
+    servedUnder:(pending=>({decisions:[...u.blockers],adoptionRecordSha256s:contractsOf(u.blockers).filter(k=>RECORDS[k]).map(k=>sha(raw(RECORDS[k]))),...(pending.length?{adoptionRecordsPending:pending}:{})}))(contractsOf(u.blockers).filter(k=>!RECORDS[k])),
     editorial:e.editorial,scope:'STAR_PLACEMENT',
     anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:u.cohostStarId?[u.cohostStarId]:[],cohostMode:u.cohostStarId?'ALL_OF':'NONE'},
     sentenceMap:FIELDS.map(field=>({field,sha256:sha(canonicalJson(e.editorial[field])),sourceIds:ALL}))};})};
