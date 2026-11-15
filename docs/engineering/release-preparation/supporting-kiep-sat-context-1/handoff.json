@@ -1,7 +1,7 @@
 {
   "schema": "b3.v3-supporting-source-handoff/1",
   "scope": "EXACT_SOURCE_AND_CONTENT_BINDING_NOT_REVIEW",
-  "canonicalPrerequisite": "Non-shared prep complete; @coordinator must integrate shared V3 release files (v3Content.js, v3Inputs.js, v3Policy.js, v3Execution.js, v3-release.v1.json, ai-release-ledger.json, v3CommittedRelease.mjs) sequentially after P0-C lands; no review or release is granted here.",
+  "canonicalPrerequisite": "Registered WITHHELD in shared V3 release inputs and published-executor routing; no editorial review or release is granted here.",
   "sourceFamilies": 1,
   "sourceAuthentication": "UNRESOLVED",
   "rights": "UNRESOLVED",

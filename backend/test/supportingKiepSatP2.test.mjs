@@ -54,7 +54,7 @@ test('two separately anchored §3.53 clauses compile with SUPPORTING_T1 and rema
   assert.equal(result.unit.statement.clause,input(i).raw.clause);
   assert.equal(result.unit.status.editorialRelease.state,'WITHHELD');
   assert.equal(result.unit.status.sourceFidelity,'NOT_REVIEWED');
-  assert.equal(V3_UNIT_IDS.includes(id),false,'shared V3 release wiring stays deferred to coordinator');
+  assert.equal(V3_UNIT_IDS.includes(id),true,'canonical registration is separate; private compiler still grants no publication');
  }
  assert(loaded.inventory.every(row=>row.compiled&&row.publication==='WITHHELD'&&row.interpretationAllowed===false));
  const pub=loadPublishedP2SupportingKiepSatContext(root);
