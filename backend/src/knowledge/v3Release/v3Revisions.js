@@ -2,6 +2,7 @@
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {readReport,aiReportPath,postPublicationReviewsFor,reportSha256Of,RELEASE_POLICY} from '../stars/aiReleasePolicy.js';
 import {V3_LIBRARY_ID,V3_RECORD_IDS,recordOf,exact,equal,validEditorial,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
+import {sha256Hex} from '../stars/starContent.js';
 export const V3_REVISIONS_SCHEMA='b3.v3-editorial-revisions/1';
 /**
  * Pre-publication editorial corrections recorded in code (like RECORDED_DELEGATIONS in aiReleasePolicy.js). A revision may
@@ -68,8 +69,10 @@ export const V3_POST_RELEASE_KIND='post_release_correction';
 export const V3_QA_FINDING_SCHEMA='b3.v3-qa-finding/1';
 export const V3_QA_FINDING_BASIS='docs/planning/adoption/AI-QA-POST-RELEASE-01.decision.md';
 export const qaFindingReportPath=(starId,digest)=>`docs/knowledge/releases/${V3_LIBRARY_ID}/qa-findings/${starId}-${digest.slice(0,12)}-qa1.json`;
-const qaEntry=(starId,reviewedDigest,reportSha256,defects)=>Object.freeze({starId,reviewedDigest,reportPath:qaFindingReportPath(starId,reviewedDigest),reportSha256,
- defects:Object.freeze(defects),basis:V3_QA_FINDING_BASIS,recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})});
+// decisionKey (optional): the adopted decision whose required source a correction under this finding may add (OD-REL-HD-01).
+// It is stored only when given, so the existing entries are unchanged.
+const qaEntry=(starId,reviewedDigest,reportSha256,defects,decisionKey)=>Object.freeze({starId,reviewedDigest,reportPath:qaFindingReportPath(starId,reviewedDigest),reportSha256,
+ defects:Object.freeze(defects),basis:V3_QA_FINDING_BASIS,recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'}),...(decisionKey===undefined?{}:{decisionKey})});
 export const RECORDED_V3_QA_FINDINGS=Object.freeze({
  // P2:thien_tuong:dien_trach:1 (released, approved digest 31e58f5b…)
  'V3-QA-01':qaEntry('v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox','31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5','1fd2b2e2cc141ee94118b5b24a15f3ca52b32a275b0c2507d4ed6f9ec0b5970b',
@@ -102,19 +105,87 @@ export function qaFindingProblem(id,reports){
 }
 const isPostRelease=m=>exact(m,['kind','findingId'])&&m.kind===V3_POST_RELEASE_KIND&&typeof m.findingId==='string';
 const isCorrection=m=>exact(m,['kind','correctionId'])&&m.kind===V3_CORRECTION_KIND&&typeof m.correctionId==='string'&&Object.hasOwn(RECORDED_V3_CORRECTIONS,m.correctionId);
+const REVISION_KEYS=Object.freeze(['starId','baseDigest','revision','motivatedBy','editorial','sentenceMap','rationale']);
+/**
+ * Decision-required source addition (H-D, option A of OD-REL-HD-01, docs/planning/adoption/OD-REL-HD-01.decision.md;
+ * docs/tuvi/RELEASE_GOVERNANCE_V2.md "V3 post-release correction: decision-required source addition").
+ * A `post_release_correction` revision may carry `addedSourceRefs` only when ALL of these hold:
+ *  1. its listed finding declares a `decisionKey` that DECISION_REQUIRED_SOURCE_REFS lists, and every added ref id is one of
+ *     that key's required refs (a code-owned map; adding an entry is a reviewed change);
+ *  2. the decision key is a decision of a contract in the committed AUTHORITY_V2 genesis (a static check; whether the key is
+ *     active on the trusted base stays a property of the runtime authority loader);
+ *  3. each ref is a J2 single-line ref in the exact shape of the record's own J2 refs (`J2-<n>`, LF_SPAN_NO_TERMINAL_LF, same
+ *     path and fullFileSha256, recomputed line sha256 and original text, sourceAuthentication/rights UNRESOLVED);
+ *  4. strict report binding: the finding's sha-bound report names the ref in a structured `requiredSourceRefs` array, or as an
+ *     exact token (J2:<n> or J2-<n>) in the `defect` text of a finding of severity MEDIUM or above (case-insensitive medium,
+ *     high, major, critical, blocking). A mention anywhere else (evidence, recommendedFix, allegedDefect, an observation or a
+ *     lower-severity finding) does not count.
+ *     A negated mention inside a qualifying defect text still binds (negation is not parsed); this is contained by the
+ *     one-entry map and the code-owned decisionKey.
+ * The refs are stored under the record's revision (cumulative over its chain), never in its definition, and emitted only when
+ * present, so a revision without them keeps its digest byte-identical.
+ */
+export const J2_REF_KEYS=Object.freeze(['id','path','startLine','endLine','sha256','fullFileSha256','hashMethod','original','sourceAuthentication','rights']);
+export const MAX_ADDED_SOURCE_REFS=8;
+export const DECISION_REQUIRED_SOURCE_REFS=Object.freeze({
+ // MDC-P2SETS/1 S8: the attributed J2:604 notice on every Tử Tức reading.
+ 'MDC-P2SETS/1#P2-J2-604':Object.freeze(['J2-604'])
+});
+export const AUTHORITY_V2_GENESIS_PATH='docs/planning/adoption/v2/AUTHORITY_V2.genesis.json';
+export const MEDIUM_OR_ABOVE=Object.freeze(['medium','high','major','critical','blocking']);
+const tokenRe=n=>new RegExp(`(?<![0-9A-Za-z])J2[:-]${n}(?![0-9])`,'u');
+/** true when the report (parsed JSON) binds locator J2-<n> under the strict rule; false otherwise. */
+export function reportBindsSourceRef(report,n){
+ if(!report||typeof report!=='object')return false;
+ if(Array.isArray(report.requiredSourceRefs)&&report.requiredSourceRefs.includes(`J2-${n}`))return true;
+ return Array.isArray(report.findings)&&report.findings.some(f=>f&&typeof f.defect==='string'&&typeof f.severity==='string'
+  &&MEDIUM_OR_ABOVE.includes(f.severity.trim().toLowerCase())&&tokenRe(n).test(f.defect));
+}
+/** true when decisionKey 'CONTRACT#DECISION' is a decision of a contract in the AUTHORITY_V2 genesis text. */
+export function genesisListsDecision(genesisText,decisionKey){
+ if(typeof genesisText!=='string'||typeof decisionKey!=='string')return false;
+ const i=decisionKey.lastIndexOf('#');if(i<1)return false;
+ let g;try{g=parseStrictJson(genesisText);}catch{return false;}
+ return Array.isArray(g?.contracts)&&g.contracts.some(c=>c?.contractId===decisionKey.slice(0,i)&&Array.isArray(c.decisions)&&c.decisions.includes(decisionKey.slice(i+1)));
+}
+function addedSourceRefsOf(refs,record,priorAdded,finding,reportText,readSource){
+ const bad=()=>{throw Error('V3_REVISION_SOURCE_ADDITION_INVALID');};
+ if(!Array.isArray(refs)||!refs.length||refs.length>MAX_ADDED_SOURCE_REFS||typeof readSource!=='function'||typeof reportText!=='string')bad();
+ const key=finding?.decisionKey,required=typeof key==='string'&&Object.hasOwn(DECISION_REQUIRED_SOURCE_REFS,key)?DECISION_REQUIRED_SOURCE_REFS[key]:null;
+ if(!required||!genesisListsDecision(readSource(AUTHORITY_V2_GENESIS_PATH),key))bad();
+ let report=null;try{report=parseStrictJson(reportText);}catch{bad();}
+ const own=record.definition.lineage.sourceRefs.filter(s=>/^J2-[1-9][0-9]*$/.test(s?.id)&&s.hashMethod==='LF_SPAN_NO_TERMINAL_LF');
+ if(!own.length||new Set(own.map(s=>s.path)).size!==1||new Set(own.map(s=>s.fullFileSha256)).size!==1)bad();
+ const {path,fullFileSha256}=own[0];
+ const text=readSource(path);if(typeof text!=='string')bad();
+ const lf=text.replaceAll('\r\n','\n');if(sha256Hex(lf)!==fullFileSha256)bad();
+ const lines=lf.split('\n'),taken=new Set([...record.definition.lineage.sourceRefs.map(s=>s.id),...priorAdded.map(s=>s.id)]);
+ for(const ref of refs){
+  if(!exact(ref,J2_REF_KEYS)||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||ref.id!==`J2-${ref.startLine}`
+   ||!required.includes(ref.id)||ref.path!==path||ref.fullFileSha256!==fullFileSha256||ref.hashMethod!=='LF_SPAN_NO_TERMINAL_LF'
+   ||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED'||taken.has(ref.id))bad();
+  const line=lines[ref.startLine-1];
+  if(typeof line!=='string'||!line||ref.original!==line||ref.sha256!==sha256Hex(line))bad();
+  if(!reportBindsSourceRef(report,ref.startLine))bad();
+  taken.add(ref.id);
+ }
+ return refs.map(r=>({...r}));
+}
 /**
  * `verifyMotivation(reportPath, digest, starId)` confirms a recorded rejection (for a listed `-pp` path: a recorded
  * commissioned post-publication rejection, OD-PP-1); `verifyCorrection(digest, starId)` confirms
- * that the AI ledger records no decision for `digest`. Both default to refusal.
+ * that the AI ledger records no decision for `digest`. Both default to refusal. `readSource(path)` returns the committed
+ * text of a source file; it is needed only to verify `addedSourceRefs` (absent: such a revision is refused).
  */
-export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCorrection,hasDecision){
+export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCorrection,hasDecision,readSource){
  const records=new Map(packet.records.map(r=>[r.starId,r])),counts=new Map();const superseded=new Set(),supersededByRecord=new Map(),usedCorrections=new Set(),usedFindings=new Set(),postReleaseBases=new Map();
  for(const text of files){
   const f=parseStrictJson(text);
   if(!exact(f,['schema','libraryId','policy','revisions'])||f.schema!==V3_REVISIONS_SCHEMA||f.libraryId!==V3_LIBRARY_ID||f.policy!==RELEASE_POLICY||!Array.isArray(f.revisions)||!f.revisions.length)throw Error('V3_REVISION_MALFORMED');
   for(const rev of f.revisions){
    let record=records.get(rev.starId);
-   if(!exact(rev,['starId','baseDigest','revision','motivatedBy','editorial','sentenceMap','rationale'])||!V3_RECORD_IDS.includes(rev.starId)||!record||rev.baseDigest!==record.contentDigest
+   const hasAdded=rev!==null&&typeof rev==='object'&&Object.hasOwn(rev,'addedSourceRefs');
+   if(!exact(rev,hasAdded?[...REVISION_KEYS,'addedSourceRefs']:REVISION_KEYS)||!V3_RECORD_IDS.includes(rev.starId)||!record||rev.baseDigest!==record.contentDigest
     ||!Number.isInteger(rev.revision)||rev.revision!==(counts.get(rev.starId)??0)+1||typeof rev.rationale!=='string'||!rev.rationale.trim()||!validEditorial(rev.editorial))throw Error('V3_REVISION_BASE_OR_PATCH_INVALID');
    const correction=typeof rev.motivatedBy==='object'&&rev.motivatedBy!==null;
    if(correction&&isPostRelease(rev.motivatedBy)){
@@ -143,9 +214,18 @@ export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCor
     if(parsed.reason||report.libraryId!==V3_LIBRARY_ID||report.starId!==rev.starId||report.reviewedDigest!==record.contentDigest||report.decision!=='rejected')throw Error('V3_REVISION_REPORT_MISMATCH');
     if(typeof verifyMotivation!=='function'||!verifyMotivation(rev.motivatedBy,record.contentDigest,rev.starId))throw Error('V3_REVISION_UNREGISTERED_REPORT');
    }
+   // Source additions: only on a post-release correction, verified against the source bytes and the finding's report.
+   const priorAdded=record.editorialDefinition.revision?.addedSourceRefs??[];
+   let added=[];
+   if(hasAdded){
+    if(!(correction&&isPostRelease(rev.motivatedBy)))throw Error('V3_REVISION_SOURCE_ADDITION_NOT_ALLOWED');
+    const finding=RECORDED_V3_QA_FINDINGS[rev.motivatedBy.findingId];
+    added=addedSourceRefsOf(rev.addedSourceRefs,record,priorAdded,finding,reports?.[finding.reportPath],readSource);
+   }
+   const addedRefs=[...priorAdded,...added],citable=new Set([...record.definition.lineage.sourceRefs.map(s=>s.id),...addedRefs.map(s=>s.id)]);
    if(!Array.isArray(rev.sentenceMap)||rev.sentenceMap.length!==EDITORIAL_FIELDS.length||new Set(rev.sentenceMap.map(m=>m.field)).size!==EDITORIAL_FIELDS.length
     ||!rev.sentenceMap.every(m=>exact(m,['field','sha256','sourceIds'])&&EDITORIAL_FIELDS.includes(m.field)&&m.sha256===digestOf(rev.editorial[m.field])
-     &&Array.isArray(m.sourceIds)&&m.sourceIds.every(id=>record.definition.lineage.sourceRefs.some(s=>s.id===id))))throw Error('V3_REVISION_SENTENCE_MAP_INVALID');
+     &&Array.isArray(m.sourceIds)&&m.sourceIds.every(id=>citable.has(id))))throw Error('V3_REVISION_SENTENCE_MAP_INVALID');
    // Only a rejection-motivated base may later carry a chained rejection (check-star-ledger); a corrected base never
    // receives a decision, so it is not offered as a superseded digest.
    if(!correction){
@@ -153,7 +233,8 @@ export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCor
     if(!supersededByRecord.has(rev.starId))supersededByRecord.set(rev.starId,new Set());supersededByRecord.get(rev.starId).add(record.contentDigest);
    }
    record=recordOf(record.definition,{candidateVersion:`${record.editorialDefinition.candidateVersion}+r${rev.revision}`,editorial:rev.editorial,
-    sentenceMap:rev.sentenceMap,revision:{revision:rev.revision,baseDigest:rev.baseDigest,motivatedBy:rev.motivatedBy,rationale:rev.rationale},
+    // addedSourceRefs (cumulative over the record's chain) is emitted only when present: other revisions keep their bytes.
+    sentenceMap:rev.sentenceMap,revision:{revision:rev.revision,baseDigest:rev.baseDigest,motivatedBy:rev.motivatedBy,rationale:rev.rationale,...(addedRefs.length?{addedSourceRefs:addedRefs}:{})},
     // A text revision never adds, drops or changes a reviewed domain-decision declaration.
     ...(record.editorialDefinition.servedUnder?{servedUnder:record.editorialDefinition.servedUnder}:{})});
    records.set(rev.starId,record);counts.set(rev.starId,rev.revision);

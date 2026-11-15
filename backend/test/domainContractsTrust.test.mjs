@@ -285,13 +285,17 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     // palaceSuccessors.js (#530, palace same-ID source successors) reads only P2_REACHABLE_DECISION_KEYS from the pure contracts.js data
     // to refuse a successor blocked on a non-P2 key (e.g. MDC-D1-D6/1#D1); it activates nothing (domainContractBatch.js decides that).
     const PSUCC = 'backend/src/knowledge/semantics/interpretationV3/palaceSuccessors.js';
-    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, P2ENC, PSUCC, RUNTIME].sort());
-    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js']])
+    // releasedSynthesis.js reads pure contract key constants (DK, P2BR_DN_PALACES) from contracts.js; no authority code.
+    const SYNTH = 'backend/src/interpretation/releasedSynthesis.js';
+    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, P2ENC, PSUCC, RUNTIME, SYNTH].sort());
+    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [SYNTH, '../knowledge/semantics/domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
-    // Exact named binding for the successor edge, so widening it is a test change, not a silent one.
+    // Exact named binding for the successor and synthesis edges, so widening them is a test change, not a silent one.
     assert.deepEqual([...readFileSync(join(root, PSUCC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['P2_REACHABLE_DECISION_KEYS'], PSUCC);
-    for (const f of [INPUTS, P2ENC, PSUCC]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
+    assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
+        ['DK, P2BR_DN_PALACES'], SYNTH);
+    for (const f of [INPUTS, P2ENC, PSUCC, SYNTH]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
     const code = (f) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
     // The runtime also takes the AUTHORITY_V2 lane (#548, switched on at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE): only the v2 loader and the
     // combiner, never authorityV2.js internals, the trusted-base registry (whose minter only scripts/trust/authority-v2-adapter.mjs claims)
