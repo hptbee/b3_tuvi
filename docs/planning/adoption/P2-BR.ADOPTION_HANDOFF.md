@@ -125,3 +125,20 @@ Under the strict 閑 rule, 7 of these 19 are decided at every seat: `dien_trach:
 ## 7. What this branch does not do
 
 It does not adopt, activate or release anything. It does not append to `adoptionPins.v2.json`, move `V3_DOMAIN_AUTHORITY_*`, edit the genesis or flip `D6_LABELS_ACTIVE`. It does not review its own content, authenticate a source or clear rights.
+
+## 8. Compile path for P2 brightness leaves (checked 2026-11-15 against `main` `e267b36a`; no code change)
+
+**Question.** Does `validate.js` (~line 147) reject every P2 palace unit that has a brightness leaf? It requires `node.schoolRef` with `schoolId === binding.school.schoolId` and a registered profile, else `INVALID_SCHOOL_PROFILE`. The P2 encoder (`p2Encoding.js` ~line 189) emits `binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET' }`.
+
+**Finding: no. The gap is not real for P2 placement units.**
+
+- **P2 units never reach `validate.js`.** They have schema `b3.interpretation-v3/3`. `p2Preparation.prepareV3P2Unit` validates them only with `p2Encoding.validateP2EncodedUnit`, which applies the generated /3 schema (`p2UnitValidator.generated.js`) and checks equality with an independent recompilation.
+- **`validate.js` is the /2 entry only.** `validateInterpretationUnitV2` returns `SCHEMA_VIOLATION` for any `schemaVersion` other than `b3.interpretation-v3/2` before any school check (`REVIEWED_SCHEMA_VERSION`). Its only production caller is `applicability.prepareV3Unit`, which serves the reviewed /2 contextual units (`applicabilityReport.js`).
+- **The /3 contract requires a null school.** It requires `binding.school` to be `{"type":"null"}` and `schoolBindingStatus` to be `UNSPECIFIED_IN_PACKET`. A /3 brightness leaf requires `target`, `star` and `grades`. `schoolRef` is allowed but optional.
+- **The Mệnh D-1 precedent is the same path.** The M3 Mệnh units are /3 placements compiled by the same encoder, with `school: null` and no `schoolRef`. Examples are the wave 1a/2b/2c packets, which hold hundreds of brightness leaves, and `M3:menh:thai_am:06b`. They are decided at runtime by the `MDC-D1-D6/1#D1` leaf hook, which reads the W2 approval (`d1Profiles`) from the capability, not from the unit.
+- **Existing P2 packets already compile this way.** Released P2 packets with brightness leaves include `v3-p2-phu-the-units*`, `v3-p2-phuc-duc-units*`, `v3-p2-dien-trach-units*`, `v3-p2-tai-bach-units*` and `v3-p2-quan-loc-units*`. Without an active hook those leaves evaluate through the default semantic evaluator.
+- **The palace path does the same.** Once `MDC-P2BR/1#P2-BR` is active, the palace hook (`createD1Hook({palace})` in `domainContractBatch.p2Intrinsic`) answers a J2-bound unit's brightness leaves from the capability's W2 approval. A non-J2 unit gets `PROFILE_NOT_BOUND`.
+
+**Why the suggested fix is not applied.** The suggestion was to set `binding.school` and `node.schoolRef` in the P2 encoder. That would break the /3 contract: `school` must be null, so every such unit would fail `SCHEMA_VIOLATION`. It would also give a unit a school binding that is decided only in the authority capability. Nothing is changed in `validate.js` or `p2Encoding.js`.
+
+**Condition for candidate PRs #611, #612 and G2.** The finding holds when those units are authored as /3 `STAR_PLACEMENT` packets compiled by `compileP2Placement`. A unit authored as a reviewed /2 unit for `validate.js` would need a real registered `schoolRef`, and that is a different path. A static invariant test was added, written but not run: `backend/test/p2BrightnessCompilePath.test.mjs`.

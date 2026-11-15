@@ -27,6 +27,8 @@ export const unitTests = [
     '../docs/knowledge/research/chinhtinh-d1-palace-gate/validate-d1-ready.test.mjs',
     // MDC-P2BR/1 (owner decision OD-D1D6-P2-01): palace brightness hook, inactive until adopted; W2 witness seats under a synthetic approval.
     'test/p2PalaceBrightness.test.mjs',
+    // P2 brightness leaves compile under the /3 contract (school null), not validate.js /2 (static invariant).
+    'test/p2BrightnessCompilePath.test.mjs',
     'test/runTestsScheduling.test.mjs',
     'test/domainAuthorityHistoryRegression.test.mjs',
     'test/domainAuthorityV2.test.mjs',
