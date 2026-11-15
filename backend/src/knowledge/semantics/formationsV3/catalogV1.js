@@ -12,6 +12,7 @@ import {
     FORMATION_DEFINITIONS_V1, FORMATION_CONVENTIONS_V1, FORMATION_RELATIONS_V1, EDITION,
     branch, zone, and, or, conv, markerQualifier
 } from './definitions.js';
+import { FORMATION_DEFINITIONS_CATALOG_V2 } from './catalogV2.js';
 
 const deepFreeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(deepFreeze); Object.freeze(x); } return x; };
 
@@ -233,7 +234,7 @@ export const FORMATION_DEFINITIONS_CATALOG_V1 = deepFreeze([
     }
 ]);
 
-/** Pool the evaluator trusts: the frozen V1 data plus this catalog. Synthetic fixtures are still the only override. */
-export const TRUSTED_FORMATION_DEFINITIONS = Object.freeze([...FORMATION_DEFINITIONS_V1, ...FORMATION_DEFINITIONS_CATALOG_V1]);
+/** Pool the evaluator trusts: the frozen V1 data plus catalogs V1 and V2. Synthetic fixtures are still the only override. */
+export const TRUSTED_FORMATION_DEFINITIONS = Object.freeze([...FORMATION_DEFINITIONS_V1, ...FORMATION_DEFINITIONS_CATALOG_V1, ...FORMATION_DEFINITIONS_CATALOG_V2]);
 export const TRUSTED_FORMATION_CONVENTIONS = Object.freeze([...FORMATION_CONVENTIONS_V1, ...FORMATION_CONVENTIONS_CATALOG_V1]);
 export const TRUSTED_FORMATION_RELATIONS = FORMATION_RELATIONS_V1;

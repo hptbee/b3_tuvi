@@ -10,7 +10,8 @@ import { ZONES, TREE_LIMITS } from './leaves.js';
 const deepFreeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(deepFreeze); Object.freeze(x); } return x; };
 
 const FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL));
-const USAGES = ['source_bound', 'unsourced_peer', 'synthetic_test_fixture'];
+// capture_bound: pinned to a repository research capture (digest of an excerpt) without an accepted review; never COMPLETE.
+const USAGES = ['source_bound', 'capture_bound', 'unsourced_peer', 'synthetic_test_fixture'];
 const DISPOSITIONS = ['ENCODED', 'QUALIFIER', 'NON_GATING'];
 // RESEARCH_ENUMERATED: one of several disclosed readings of a source clause the source itself leaves open (never a winner).
 const ORIGINS = ['SOURCE_STATED', 'REVIEW_A', 'REVIEW_B', 'FORMULA_V1_GEOMETRY', 'RESEARCH_ENUMERATED', 'SYNTHETIC'];
@@ -23,6 +24,7 @@ const ALLOWED_LEAF_KEYS = {
     flank_split: ['op', 'target', 'starIds'],
     flank_any: ['op', 'target', 'starIds'],
     cluster: ['op', 'target', 'starIds', 'at', 'min', 'setRef'],
+    star_on_branch: ['op', 'starIds', 'branches'],
     brightness: ['op', 'target', 'starId', 'grade'],
     marker: ['op', 'markers', 'scope', 'target'],
     tu_hoa: ['op', 'starIds', 'target', 'at'],
@@ -246,6 +248,10 @@ function validateTree(tree, path, conventions, state, errors, depth = 1) {
         case 'no_major': target(); return;
         case 'flank_split': target(); starIds(tree.starIds, 2, 2); return;
         case 'flank_any': target(); starIds(tree.starIds, 1); return;
+        case 'star_on_branch':
+            starIds(tree.starIds, 1);
+            if (!Array.isArray(tree.branches) || !tree.branches.length || tree.branches.some(b => !DIA_CHI.slice(1).map(normalizeChi).includes(normalizeChi(b)))) errors.push(err(`${path}.branches`, 'unknown branch'));
+            return;
         case 'cluster':
             target(); starIds(tree.starIds, 1);
             if (typeof tree.at === 'string') { if (!ZONES.includes(tree.at)) errors.push(err(`${path}.at`, 'unknown zone')); }
@@ -303,7 +309,20 @@ export function validateFormationDefinition(def, { conventions = FORMATION_CONVE
             if (isStr(s.spanFile) && (!/^(docs|backend)\/[A-Za-z0-9_./-]+$/.test(s.spanFile) || s.spanFile.split('/').includes('..'))) errors.push(err('$.source.spanFile', 'path'));
             if (!Array.isArray(s.literal) || s.literal.length === 0 || s.literal.some(l => !isStr(l))) errors.push(err('$.source.literal', 'literal must be non-empty'));
         }
-    } else if (def.source != null && def.usage === 'unsourced_peer') errors.push(err('$.source', 'unsourced_peer has no source'));
+    } else if (def.source != null && (def.usage === 'unsourced_peer' || def.usage === 'capture_bound')) errors.push(err('$.source', `${def.usage} has no source`));
+    if (def.usage === 'capture_bound') {
+        const c = def.sourceCapture;
+        if (!c || !/^(docs|backend)\/[A-Za-z0-9_./-]+$/.test(c.file ?? '') || String(c.file).split('/').includes('..') || !isStr(c.combinationId) || !Number.isInteger(c.passageIndex)
+            || !isStr(c.witness) || !isStr(c.locator) || !/^[0-9a-f]{64}$/.test(c.excerptDigest ?? '')) errors.push(err('$.sourceCapture', 'capture_bound needs file, combinationId, passageIndex, witness, locator and excerptDigest'));
+        if (!isStr(def.researchRef)) errors.push(err('$.researchRef', 'capture_bound needs researchRef'));
+    } else if (def.sourceCapture !== undefined) errors.push(err('$.sourceCapture', 'only capture_bound carries a capture'));
+    if (def.variantOf !== undefined || def.conflictHold !== undefined || def.attribution !== undefined) {
+        // Conflict variants: one per documented reviewer reading. No conflict decision is data here, so decided is always false.
+        if (!isStr(def.variantOf)) errors.push(err('$.variantOf', 'variant_of names the research entry'));
+        if (!def.conflictHold || !isStr(def.conflictHold.conflictId) || def.conflictHold.decided !== false || !isStr(def.conflictHold.decisionRef)) errors.push(err('$.conflictHold', 'conflictHold needs conflictId, decisionRef and decided:false'));
+        const a = def.attribution;
+        if (!a || !['REVIEW_A', 'REVIEW_B'].includes(a.reviewer) || !isStr(a.model) || !isStr(a.reviewRef) || !isStr(a.verdict)) errors.push(err('$.attribution', 'attribution needs reviewer, model, reviewRef and verdict'));
+    }
     if (def.usage === 'synthetic_test_fixture' && !(String(def.formationId).startsWith('synthetic_') && String(def.name).startsWith('synthetic_'))) {
         errors.push(err('$.formationId', 'synthetic fixtures must use a synthetic_ formationId and name, never a research or V1 identity'));
     }
