@@ -45,8 +45,9 @@ const LIVE_FORMATION = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLV
 //   BLOCKED             no source-backed rule; nothing is calculated
 // ---------------------------------------------------------------------------------------------------------------
 export const TEMPORAL_CONVENTIONS = freeze([
-    { id: 'CALENDAR_B3_VIETNAMESE_UTC7_V1', adoption: 'OWNER_ADOPTED', decisionRefs: ['docs/planning/OD_CALENDAR_V4_DECISION_RECORD.md#OD-CAL-01'], scope: 'civil date to lunar date, 1960-01-01..2199-12-31' },
-    { id: 'TIMEZONE_ASIA_HO_CHI_MINH', adoption: 'OWNER_ADOPTED', decisionRefs: ['docs/planning/OD_CALENDAR_V4_DECISION_RECORD.md#OD-CAL-01'], scope: 'UTC+7 product convention' },
+    // OD-CAL-02 adopts the Vietnamese lunisolar calendar on UTC+7; OD-CAL-01 fixes the supported range.
+    { id: 'CALENDAR_B3_VIETNAMESE_UTC7_V1', adoption: 'OWNER_ADOPTED', decisionRefs: ['docs/planning/OD_CALENDAR_V4_DECISION_RECORD.md#OD-CAL-02', 'docs/planning/OD_CALENDAR_V4_DECISION_RECORD.md#OD-CAL-01'], scope: 'civil date to lunar date, 1960-01-01..2199-12-31' },
+    { id: 'TIMEZONE_ASIA_HO_CHI_MINH', adoption: 'OWNER_ADOPTED', decisionRefs: ['docs/planning/OD_CALENDAR_V4_DECISION_RECORD.md#OD-CAL-02'], scope: 'UTC+7 product convention' },
     { id: 'YEAR_BOUNDARY_TET', adoption: 'ENGINE_CONVENTION', decisionRefs: ['docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md#3-year-boundary-tết-vs-lập-xuân', 'E-A9-03'], alternatives: ['LAP_XUAN'] },
     { id: 'AGE_CALLER_SUPPLIED_NOMINAL', adoption: 'ENGINE_CONVENTION', decisionRefs: ['docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md#4-nominal-age-tuổi-mụ'] },
     { id: 'AGE_LUNAR_YEAR_DIFFERENCE_PLUS_ONE', adoption: 'PROVISIONAL_OPT_IN', decisionRefs: ['A9-06', 'E-A9-04'], alternatives: ['WESTERN_BIRTHDAY_AGE', 'LUNAR_BIRTHDAY_AGE'] },
@@ -241,11 +242,13 @@ function annualStars(natal, r) {
     const dConv = conventionOf('ANNUAL_THIEN_DUC_NGUYET_DUC');
     for (const id of ['thien_duc', 'nguyet_duc']) {
         const cap = time?.capabilities?.[id];
-        const placed = cap?.status === 'SUPPORTED' && cap.branch;
+        // A branch outside the 12 earthly branches (indexOf -1 would give branchIndex -2) is not a placement: fail closed.
+        const branchNumber = cap?.branch ? DIA_CHI.indexOf(cap.branch) : -1;
+        const placed = cap?.status === 'SUPPORTED' && branchNumber >= 1 && branchNumber <= 12;
         out.push({ annualStarId: id, conventionId: dConv.id, profileAdoption: dConv.adoption, school: dConv.school,
             resolution: placed ? 'UNRESOLVED' : 'NOT_EVALUABLE', calculationReadiness: placed ? 'READY' : 'BLOCKED', contractReadiness: 'NONE',
             reasonCodes: uniq([...(cap?.reason ? [cap.reason] : []), 'INTERPRETATION_BLOCKED_BRANCH_PLACEMENT_ONLY', 'PROFILE_NOT_ADOPTED', 'D7_OPEN', 'DIRECTION_REVIEWER_DISAGREEMENT']),
-            branchIndex: placed ? DIA_CHI.indexOf(cap.branch) - 1 : null, natalFunctionId: placed ? cap.functionId : null, contextId: null });
+            branchIndex: placed ? branchNumber - 1 : null, natalFunctionId: placed ? cap.functionId : null, contextId: null });
     }
     for (const [annualStarId, conventionId] of [['luu_loc_kinh_da', 'LUU_TINH_LOC_KINH_DA'], ['tang_mon_group', 'LUU_TINH_TANG_MON_GROUP']]) {
         out.push({ annualStarId, conventionId, profileAdoption: 'BLOCKED', school: null, resolution: 'UNRESOLVED', calculationReadiness: 'BLOCKED', contractReadiness: 'NONE',

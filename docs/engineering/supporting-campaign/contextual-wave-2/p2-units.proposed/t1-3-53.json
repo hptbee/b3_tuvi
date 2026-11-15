@@ -1,0 +1,123 @@
+{
+ "schema": "b3.supporting-p2-source-units/1",
+ "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "source": {
+  "sourceId": "thai-thu-lang-tan-bien",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+  "fileLfSha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40",
+  "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfPage1Based": 46,
+  "section": "3.53",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+ },
+ "units": [
+  {
+   "unitId": "P2:kiep_sat:menh:1",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "kiep_sat",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+    "line": 3,
+    "endLine": 4,
+    "lfSpanSha256": "0692ea99738b15117aff45aa37609fc556fd2888d2fd4dab08632908d947d176"
+   },
+   "clause": "- Tọa thủ cung Mệnh hay cung Tật Ách, có đặc tính như Địa Kiếp, thường\ngọi là Địa Kiếp thứ hai.",
+   "gloss": "The palace clause compares Kiếp Sát with the sát tinh Địa Kiếp inside an entirely adverse section. The comparison does not import Địa Kiếp's brightness-dependent readings; reviewer may prefer NEUTRAL for a pure comparison.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "CHARACTER",
+    "MISFORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "kiep_sat"
+   },
+   "exclusion": null,
+   "conventions": [],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:kiep_sat:menh:T1-3.53; editorial digest ce6d8c983f43e1403721d871ef1333a738f4e390ad76dea245676d882f32cfe1. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:kiep_sat:tat_ach:1",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "kiep_sat",
+   "palace": "tat_ach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+    "line": 3,
+    "endLine": 4,
+    "lfSpanSha256": "0692ea99738b15117aff45aa37609fc556fd2888d2fd4dab08632908d947d176"
+   },
+   "clause": "- Tọa thủ cung Mệnh hay cung Tật Ách, có đặc tính như Địa Kiếp, thường\ngọi là Địa Kiếp thứ hai.",
+   "gloss": "Same comparison clause as the Mệnh proposal, in the Tật Ách palace (health/misfortune domain).",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "HEALTH",
+    "MISFORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "tat_ach",
+    "starId": "kiep_sat"
+   },
+   "exclusion": null,
+   "conventions": [],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:kiep_sat:tat_ach:T1-3.53; editorial digest 8899cd7d5c9fb04832af168891006de69ee824c4134e5c80006731ba6b53b396. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS",
+    "REVIEW_QUESTION_CH11_CONTEXT_APPLICABILITY"
+   ]
+  }
+ ],
+ "sourceScopePacket": "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json"
+}
