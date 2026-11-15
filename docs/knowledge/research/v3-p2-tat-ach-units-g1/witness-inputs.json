@@ -1,0 +1,410 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "state": "expected = result under the decided semantics (in-memory overlay evaluation with the unit READY); evaluatedPendingOverlay = the in-memory overlay with the unit READY_PENDING_DECISION on this checkout (the unit is NOT registered, so registeredToday = UNRESOLVED: no registered path exists)",
+  "cases": [
+    {
+      "id": "P2:thien_dong:tat_ach:1#positive",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 6,
+        "day": 19,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "thanh_long",
+          "hoa_loc",
+          "tue_pha",
+          "thien_hu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "hoa_cai",
+          "thien_tai",
+          "thien_tho",
+          "benh_phu",
+          "thai_tue",
+          "thien_hinh",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Thiên Đồng and Cự Môn share Tật Ách (Sửu / Mùi) with no malefic, no supporting star and no Hóa Kỵ there: under MDC-D3/1#L-10 the pair clause APPLIES (convention-free)."
+    },
+    {
+      "id": "P2:thien_dong:tat_ach:1#ji_on_host",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "ji_on_host",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 13,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "duong_phu",
+          "thien_dieu",
+          "thien_su",
+          "thien_khong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "da_la",
+          "quan_phu_1ee7",
+          "dia_kiep"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds and clean, and a star in Tật Ách carries natal Hóa Kỵ (all registered tables agree for this stem): the co-host end tail 加忌有耳目之憂 fires and the unit is UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_dong:tat_ach:1#malefic_open",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "malefic_open",
+      "input": {
+        "year": 1961,
+        "month": 5,
+        "day": 4,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "hoa_cai",
+          "tam_thai",
+          "bat_toa",
+          "hoa_loc",
+          "benh_phu",
+          "thai_tue",
+          "dia_khong",
+          "thien_su",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thanh_long",
+          "thien_tai",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with one of the six malefics in Tật Ách: the CO-1 malefic lines are live: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_dong:tat_ach:1#tail_yang_huo",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "tail_yang_huo",
+      "input": {
+        "year": 1961,
+        "month": 5,
+        "day": 4,
+        "hour": 20,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "tuong_quan",
+          "hoa_cai",
+          "tam_thai",
+          "bat_toa",
+          "hoa_loc",
+          "thai_tue",
+          "dia_khong",
+          "hoa_tinh",
+          "thien_su",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_tai",
+          "phuc_binh",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with Kình Dương or Hỏa Tinh in Tật Ách: the co-host tail 加羊火酒免之疾 intensifies and is not encoded: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_dong:tat_ach:1#supporting_arm",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1962,
+        "month": 3,
+        "day": 16,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "thanh_long",
+          "van_xuong",
+          "van_khuc",
+          "hong_loan",
+          "truc_phu",
+          "qua_tu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "quoc_an",
+          "thien_hy",
+          "nguyet_duc",
+          "benh_phu",
+          "tu_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with a supporting star and no malefic in Tật Ách: the CO-1 lines J2:678-682 are live: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_dong:tat_ach:1#opposite_only_malefic",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1961,
+        "month": 9,
+        "day": 16,
+        "hour": 18,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "thien_tho",
+          "hoa_loc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_hu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tuong_quan",
+          "van_xuong",
+          "van_khuc",
+          "hoa_cai",
+          "thien_tai",
+          "hoa_khoa",
+          "thai_tue",
+          "linh_tinh",
+          "pha_toai",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds and clean; a malefic sits only in the opposite palace. 加 tails are in-palace: the unit APPLIES once decided."
+    },
+    {
+      "id": "P2:thien_dong:tat_ach:1#opposite_only_ji",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "opposite_only_ji",
+      "input": {
+        "year": 1961,
+        "month": 9,
+        "day": 16,
+        "hour": 18,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "thien_tho",
+          "hoa_loc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_hu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tuong_quan",
+          "van_xuong",
+          "van_khuc",
+          "hoa_cai",
+          "thien_tai",
+          "hoa_khoa",
+          "thai_tue",
+          "linh_tinh",
+          "pha_toai",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds and clean; Hóa Kỵ sits only in the opposite palace. 加忌 is a host-palace tail: the unit APPLIES once decided."
+    },
+    {
+      "id": "P2:thien_dong:tat_ach:1#wrong_host",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "thien_su",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "phong_cao",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Thiên Đồng is not in Tật Ách: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_dong:tat_ach:1#other_seat",
+      "unitId": "P2:thien_dong:tat_ach:1",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "van_khuc",
+          "dia_giai",
+          "thien_su",
+          "luu_ha",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "linh_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "evaluatedPendingOverlay": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Thiên Đồng is in Tật Ách without Cự Môn: the pair clause does not apply."
+    },
+    {
+      "id": "tat_ach#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_giai",
+          "thai_phu",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_su"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thai_am",
+          "thai_duong",
+          "tau_thu",
+          "an_quang",
+          "thien_quy",
+          "thien_tho",
+          "tang_mon",
+          "dau_quan"
+        ]
+      },
+      "expected": null,
+      "evaluatedPendingOverlay": null,
+      "registeredToday": "UNRESOLVED",
+      "why": "Tật Ách holds no main star (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}
