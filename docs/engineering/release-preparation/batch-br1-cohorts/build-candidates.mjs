@@ -45,10 +45,10 @@ export const COHORTS={
  'tat-ach-g1-cohort':{packet:'docs/knowledge/research/v3-p2-tat-ach-units-g1/tat-ach-units-g1.json',palace:'tat_ach',lines:[663,664,669,674,...range(678,685)]},
  // Cohort successors of the three clean BR1 units on the r2 packets (PR #630, docs/knowledge/research/v3-p2-batch-br1-units-r2): solo-gate
  // layout (or([host_stars exact]); the negated brightness sits in the exclusion), anchored NAMED_IN_CONDITION with no cohost, citing the
- // MDC-P2BR/1 owner adoption record. Same editorial text as the base cohort (editorialOf). The disputed r2 packets are never built here.
- 'huynh-de-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json',palace:'huynh_de',lines:[553,555,...range(568,574)],r2:true,editorialOf:'huynh-de-br1-cohort'},
- 'no-boc-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json',palace:'no_boc',lines:[164,712,714,715,...range(727,735)],r2:true,editorialOf:'no-boc-br1-cohort'},
- 'tat-ach-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/tat-ach-units-br1r2.json',palace:'tat_ach',lines:[663,664,666,...range(678,685)],r2:true,editorialOf:'tat-ach-br1-cohort'},
+ // MDC-P2BR/1 owner adoption record. Editorial /2 of their own (r2Of below), after the independent reviews of /1; cited lines add the Thiên Cơ brightness lines J2:59/148/151/153 and drop the Thái Dương lines. The disputed r2 packets are never built here.
+ 'huynh-de-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json',palace:'huynh_de',lines:[59,148,151,153,553,555,...range(568,574)],r2:true},
+ 'no-boc-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json',palace:'no_boc',lines:[59,148,151,153,712,714,...range(727,735)],r2:true},
+ 'tat-ach-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/tat-ach-units-br1r2.json',palace:'tat_ach',lines:[59,148,151,153,663,664,666,...range(678,685)],r2:true},
 };
 // ---- shared house-style sentences
 const PV={quan_loc:'Quan Lộc',no_boc:'Nô Bộc',tat_ach:'Tật Ách',huynh_de:'Huynh Đệ',tai_bach:'Tài Bạch'};
@@ -211,7 +211,47 @@ const TG=[
   relationNoticeVi:'Lời luận này thuộc mục Thiên Đồng. Mục Cự Môn trong cung Tật Ách cũng có câu riêng cho cặp sao này, nêu một chứng bệnh khác, cùng chiều bất lợi; hai câu là lời luận riêng của từng mục, được ghi rõ nguồn và không được gộp hay cộng trừ với nhau.',
   attributionVi:ATTR('tat_ach','Thiên Đồng'),sourceDisclosureVi:DISC('tat_ach')}},
 ];
-export const EDITORIALS={'quan-loc-br1-cohort':QL,'no-boc-br1-cohort':NB,'tat-ach-br1-cohort':TA,'huynh-de-br1-cohort':HD,'tai-bach-br1-cohort':TB,'tat-ach-g1-cohort':TG};
+// ---- r2 cohort successors, editorial /2: revision after the independent editorial reviews rejected /1 (reports held by the coordinator).
+// The base cohorts' text above is unchanged. Changes, applied by exact replacement (each must hit once):
+//  - MEDIUM: the closing sentence says only that the listed points are project conventions, not the book's words, with their
+//    alternatives. All status / approval / authorship wording is removed. The fold of the table labels is no longer listed as a project
+//    convention: it is part of the adopted brightness rule.
+//  - r2 layout: exclusionVi names the brightness exclusion. A seat whose grade does not meet the clause is excluded; an undecided grade
+//    (a "nhàn" seat) withholds the reading.
+//  - LOW: the brightness table is attributed to its lines in the Thiên Cơ entry of the Mệnh section (J2:148 / 151 / 153, and J2:59 for the
+//    "nhàn" seat), and those lines are cited. 和平 is rendered "bình hòa". Pair lists use dashes. The Nô Bộc limb 陷空怨主 is named by its
+//    sense. The own-entry claims are limited to the cited lines: Huynh Đệ has 羊玲 / 火星 / 鈴星 entries and no Đà La entry; Tật Ách has
+//    no Hỏa Tinh, Địa Không or Địa Kiếp entry.
+const CLOSE_OLD='Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: ';
+const CLOSE_NEW='Các điểm sau là quy ước của dự án, không phải lời của sách; cách hiểu khác của từng điểm đã nêu ở trên: ';
+const TC_TABLE2=`Theo ${TABLE}, ở các dòng về vị trí của Thiên Cơ trong mục Thiên Cơ phần cung Mệnh, xét tại cung mà Thiên Cơ đang đóng (cung sao chỉ chiếu tới không được coi là sao đóng): khi Thiên Cơ đứng một mình, sao nhập miếu ở Tý và Ngọ, hãm địa ở Sửu và Mùi, bình hòa ở Hợi; ở Tị sách ghi Thiên Cơ bình hòa, và ở một dòng khác ghi Thiên Cơ ở Tị là “nhàn cung”; ở mọi cung có chữ “nhàn” lời luận về độ sáng đều không được đưa ra. Chữ “nhập miếu” và “hãm địa” của bảng được đọc là “miếu” và “hãm” để so với lời của câu này.`;
+const BR_EX=(p,word)=>`Độ sáng: khi bảng độ sáng nói ở phần điều kiện ghi Thiên Cơ ở mức khác ${word} tại cung ${PV[p]}, lời luận không áp dụng; khi độ sáng chưa xác định được (như ở cung có chữ “nhàn”), lời luận không được đưa ra.`;
+const DASH=[['các cặp Thiên Cơ, Thiên Lương, Thiên Cơ, Thái Âm và Thiên Cơ, Cự Môn','các cặp Thiên Cơ – Thiên Lương, Thiên Cơ – Thái Âm và Thiên Cơ – Cự Môn'],
+ ['các cặp Thiên Cơ, Cự Môn, Thiên Cơ, Thiên Lương và Thiên Cơ, Thái Âm','các cặp Thiên Cơ – Cự Môn, Thiên Cơ – Thiên Lương và Thiên Cơ – Thái Âm']];
+const HD_SUP2=CO1('huynh_de','Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn','số anh chị em (có câu nói con số khác, có câu kèm sát tinh hay “tương sinh”)','Trong cùng phần Huynh Đệ còn có một mục ghi “Dương Linh” (Kình Dương với Linh Tinh), một mục Hỏa Tinh và một mục Linh Tinh, mỗi mục với con số riêng; phần này không có mục riêng cho Đà La, và Đà La được xếp chung vào nhóm này như một cách làm thận trọng của dự án. Địa Không và Địa Kiếp không được mục Thiên Cơ nhắc tới và không có mục riêng ở đây; chúng chỉ được xét trong đoạn về sao ở đối cung.');
+const TA_SUP2=CO1('tat_ach','Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Đà La và Kình Dương','tai ách, bệnh tật (có câu nói ít tai họa, có câu nói tai họa nhiều hơn khi gặp sát tinh)',`Phần Tật Ách còn có một dòng “Dương Linh” nói chung về Kình Dương với Linh Tinh. Hỏa Tinh, Địa Không và Địa Kiếp không có mục riêng trong phần này, nhưng được các mục Văn Xương, Văn Khúc, Tả Phù, Hữu Bật và Lộc Tồn nhắc tới trong vế gặp sát tinh; khi một trong ${SIX} ở cung Tật Ách, lời luận cũng không được đưa ra. Các mục ấy có câu làm nhẹ đi, có câu làm nặng thêm lời luận; lời bất lợi không bao giờ được nói nhẹ đi.`);
+const NB_LIMB=['Ngay sau câu mở đầu, mục có một vế bất lợi cho Thiên Cơ ở đất hãm, kèm một chữ mà ứng dụng chưa xác định được nghĩa; vế ấy chưa được xét',
+ 'Ngay sau câu mở đầu, mục có một vế bất lợi cho Thiên Cơ ở đất hãm lại gặp “không”: người dưới oán chủ; chữ “không” ở đây chỉ sao nào thì ứng dụng chưa xác định được, nên vế ấy chưa được xét'];
+function r2Of(base, { word, sup, extra = [] }) {
+ const rep = (t, a, b) => { if (t.split(a).length !== 2) throw Error('BATCH_BR1_R2_REPLACE ' + base.unitId + ': ' + a.slice(0, 40)); return t.replace(a, b); };
+ const e = structuredClone(base.editorial);
+ e.conditionVi = rep(e.conditionVi, TC_TABLE, TC_TABLE2);
+ e.exclusionVi = rep(e.exclusionVi, OPEN(base.palace), `${OPEN(base.palace)} ${BR_EX(base.palace, word)}`);
+ e.exclusionVi = rep(e.exclusionVi, CLOSE_OLD, CLOSE_NEW);
+ e.exclusionVi = rep(e.exclusionVi, `; (5) ${C_TC_BRIGHT}.`, '.');
+ if (sup) e.exclusionVi = rep(e.exclusionVi, sup[0], sup[1]);
+ for (const [f, a, b] of extra) e[f] = rep(e[f], a, b);
+ for (const f of ['detailVi', 'relationNoticeVi']) for (const [a, b] of DASH) if (e[f].includes(a)) e[f] = e[f].replace(a, b);
+ return { ...base, version: 2, editorial: e };
+}
+const pick = (arr, id) => ({ ...arr.find(x => x.unitId === id), palace: id.split(':')[2] });
+const HD2 = [r2Of(pick(HD, 'P2:thien_co:huynh_de:1'), { word: 'miếu, vượng', sup: [HD_SUP, HD_SUP2], extra: [['exclusionVi', 'khi đó bốn sao ấy vẫn làm lời luận không được đưa ra qua mục riêng của chúng (nói dưới đây)', 'khi đó bốn sao ấy vẫn làm lời luận không được đưa ra theo đoạn về các mục riêng nói dưới đây']] })];
+const NB2 = [r2Of(pick(NB, 'P2:thien_co:no_boc:1'), { word: 'miếu', extra: [['detailVi', NB_LIMB[0], NB_LIMB[1]],
+ ['relationNoticeVi', 'Cùng mục còn có một vế bất lợi cho Thiên Cơ ở đất hãm', 'Cùng mục còn có một vế bất lợi cho Thiên Cơ ở đất hãm gặp “không” (người dưới oán chủ)']] })];
+const TA2 = [r2Of(pick(TA, 'P2:thien_co:tat_ach:1'), { word: 'hãm', sup: [TA_SUP, TA_SUP2] })];
+for (const x of [...HD2, ...NB2, ...TA2]) delete x.palace;
+export const EDITORIALS={'quan-loc-br1-cohort':QL,'no-boc-br1-cohort':NB,'tat-ach-br1-cohort':TA,'huynh-de-br1-cohort':HD,'tai-bach-br1-cohort':TB,'tat-ach-g1-cohort':TG,
+ 'huynh-de-br1r2-cohort':HD2,'no-boc-br1r2-cohort':NB2,'tat-ach-br1r2-cohort':TA2};
 const FIELDS=['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','relationNoticeVi','attributionVi','sourceDisclosureVi'];
 const HAN=/[㐀-鿿豈-﫿]/u, CODES=/\b(?:J2|MDC|P2|CO-1|EX-1|SCOPE-1|R-GRADE|KIAN|SISHA|KONG|HAO|B3-ADJ|D-1|D-6|D-8a?|L-10|W2|T1|DN)\b/u;
 export function lint(e){
