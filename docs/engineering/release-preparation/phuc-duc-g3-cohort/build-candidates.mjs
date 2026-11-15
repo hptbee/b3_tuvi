@@ -1,0 +1,21 @@
+// Builds candidates.authored.json and review-bundle.draft.json for the Phúc Đức batch-G3 unit P2:that_sat:phuc_duc:1 (J2:803 七殺入廟享福),
+// decision-gated under MDC-P2BR/1#P2-BR (not adopted), with the SOLO-DEF fail-closed female arm for J2:804. Drafting only: no review,
+// approval or release decision is written here.
+//   node docs/engineering/release-preparation/phuc-duc-g3-cohort/build-candidates.mjs --write | --check
+import { run, BRIGHT_NOTE, CAUTION, disclosure } from '../g3-br-cohort-lib.mjs';
+export const LINES = [803, 804, 806, 807, 808, 809, 810, 811, 812, 813, 814];
+export const SOLO_IDS = ['P2:that_sat:phuc_duc:1'];
+export const CANDIDATES = [
+    { unitId: 'P2:that_sat:phuc_duc:1', host: 'that_sat', editorial: {
+        paragraphs: ['Theo sách ghi, Thất Sát ở cung Phúc Đức mà nhập miếu thì “hưởng phúc”, được hưởng phúc. Cùng mục ấy, sách ghi điều ngược lại: Thất Sát ở vị trí hãm mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì “lao tâm phí lực”, nhọc lòng tốn sức. Sách còn ghi một câu bất lợi riêng cho người nữ: “nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. Đây là cách nói khắc nghiệt của sách cổ về người nữ có Thất Sát đơn cư ở cung Phúc Đức; câu này được nêu nguyên văn, không làm nhẹ đi, và là quan niệm đạo đức của sách cổ, không phải nhận định về một người thật.'],
+        conditionVi: 'Thất Sát là chính tinh duy nhất ở cung Phúc Đức, ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Dần, Thân hoặc Tuất), và lá số là của người nam. Khi Thất Sát đồng cung Vũ Khúc, Liêm Trinh hay Tử Vi, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về phúc phận theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.',
+        exclusionVi: 'Khi Thất Sát không ở vị trí nhập miếu (ở Tý và Ngọ là vượng địa theo bảng của Toàn Thư), câu “nhập miếu hưởng phúc” không áp dụng. Ở cung Thìn, bảng ghi nhập miếu kèm chữ “nhàn”, nên độ sáng chưa xác định và lời luận không được hiển thị. Với lá số của người nữ, chưa xác định chữ “đơn cư” (ở một mình) có ứng với Thất Sát đứng một mình hay không, nên lời luận không được hiển thị; câu bất lợi về người nữ không bị bỏ qua. Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Phúc Đức, hay chỉ ở cung xung chiếu (đối cung), sách không nói rõ câu “gia Dương Đà Hỏa Linh lao tâm phí lực” chỉ dành cho vị trí hãm hay không, và các mục của những sao này có lời luận riêng, nên lời luận không được hiển thị và sao ấy được nêu ra. Khi Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi hoặc Thiên Việt ở cung Phúc Đức, các mục của những sao này có lời luận riêng về phúc phận, nên lời luận không được hiển thị.',
+        cautionVi: CAUTION,
+        detailVi: `Câu gốc “Thất Sát nhập miếu hưởng phúc, hãm địa gia Dương Đà Hỏa Linh lao tâm phí lực, Vũ Khúc đồng khiếm an, Liêm Trinh đồng tân cần” và câu tiếp “Tử Vi đồng tiên lao hậu dật, mạt niên phương như ý toại tâm, nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. “Đơn cư” là ở một mình; “xướng tỳ” là kỹ nữ, tỳ nữ, một lời phán xét đạo đức của sách cổ. Chữ “tất” là lời của sách, không phải lời đoán chắc chắn. ${BRIGHT_NOTE} Theo bảng ấy, Thất Sát không có vị trí hãm, nên câu “hãm địa…” không xảy ra theo bảng này, nhưng vẫn được nêu đầy đủ. Câu gốc không nêu điều kiện về tuổi hay Tứ Hóa.`,
+        relationNoticeVi: 'Lời luận này chỉ dành cho Thất Sát đứng một mình ở cung Phúc Đức. Các câu về Thất Sát đồng cung sao khác và về các sao khác trong cung Phúc Đức được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.',
+        attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thất Sát trong phần cung Phúc Đức.',
+        sourceDisclosureVi: disclosure('Phúc Đức') } },
+];
+export const CONFIG = { cohortId: 'phuc-duc-g3-cohort', packetFile: 'phuc-duc-units-g3.json', palace: 'phuc_duc', lines: LINES, candidates: CANDIDATES, editorialVersion: 'phuc-duc-g3-vi/1',
+    about: 'Private draft editorial preparation for one READY_PENDING_DECISION Phúc Đức unit (J2:803 Thất Sát 入廟, solo, male charts only via the SOLO-DEF fail-closed female arm; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.' };
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);

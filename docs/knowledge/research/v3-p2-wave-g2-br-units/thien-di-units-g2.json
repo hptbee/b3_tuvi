@@ -1,0 +1,462 @@
+{
+  "schema": "b3.p2-palace-units/1",
+  "about": "Thiên Di (遷移宮) wave G2: grade-keyed J2 clause(s) whose only committed blocker is D-1, encoded with brightness leaves answered by the inactive palace brightness contract MDC-P2BR/1#P2-BR (owner decision OD-D1D6-P2-01, clarification OD-D1D6-P2-01a, profile W2_FOLD_P2). READY_PENDING_DECISION: UNRESOLVED until MDC-P2BR/1 is adopted and pinned on the trusted base. AI domain research by Claude (claude-opus-5-5); not a human, expert or owner decision; not reviewed; not registered; not a release.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "inputs": {
+    "source": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "witnessInputs": null
+  },
+  "counts": {
+    "units": 1,
+    "witnesses": 0,
+    "notAuthored": 1
+  },
+  "units": [
+    {
+      "unitId": "P2:thai_am:thien_di:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "thai_am",
+      "palace": "thien_di",
+      "supporting": false,
+      "kind": "SOLO_OPENING",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 695,
+        "lfLineSha256": "a25e17bc05dff0490ec7039c8349bf7a6b6c7407d2723f7c99a0cf955d7bae83"
+      },
+      "clause": "陷宮招是非",
+      "gloss": "Thái Âm (alone) in Thiên Di at a fallen seat: invites quarrels and gossip.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "TRAVEL"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "host_stars",
+                "target": "thien_di",
+                "stars": [
+                  "thai_am"
+                ],
+                "mode": "exact"
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "same_palace",
+                    "target": "thien_di",
+                    "starIds": [
+                      "thai_am",
+                      "thien_co"
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "brightness",
+            "target": "thien_di",
+            "star": "thai_am",
+            "grades": [
+              "H"
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "and",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "van_xuong"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "huu_bat"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "loc_ton"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "linh_tinh"
+              }
+            ]
+          },
+          {
+            "op": "unresolved",
+            "operand": "formation"
+          }
+        ]
+      },
+      "conventions": [
+        {
+          "id": "SCOPE-1",
+          "side": "condition",
+          "path": "$.items[0]"
+        },
+        {
+          "id": "SCH.BRIGHTNESS",
+          "side": "condition",
+          "path": "$.items[1]"
+        },
+        {
+          "id": "CO-1",
+          "side": "exclusion",
+          "path": "$"
+        },
+        {
+          "id": "RU.UNDEFINED_SET",
+          "side": "exclusion",
+          "path": "$.items[1]"
+        }
+      ],
+      "alternatives": [
+        {
+          "convention": "SCOPE-1",
+          "alternative": "ADD (SOLO_GATE_REMOVE: the grade-keyed clause is read as reaching every seat of the host, pair seats included; its grade leaves still decide)",
+          "path": "$",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "thai_am"
+              },
+              {
+                "op": "brightness",
+                "target": "thien_di",
+                "star": "thai_am",
+                "grades": [
+                  "H"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "CO-1",
+          "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: the supporting-star and own-entry arms; both readings shown, never netted)",
+          "path": "$",
+          "exclusion": null
+        }
+      ],
+      "notComputable": [
+        "SCH.BRIGHTNESS (MDC-P2BR/1#P2-BR, owner decision OD-D1D6-P2-01 + OD-D1D6-P2-01a: J2 own table w2-iztro-juan2, read at the branch of the function palace holding the star; BR-CONTEST/1 agreement-only; strict 閑; NO_REFERENT / UNKNOWN_CELL UNRESOLVED; displayed Tân Biên grade reported apart (BR-ATTRIBUTION/1). Not adopted on the trusted base: UNRESOLVED (P2_DECISION_NOT_ACTIVE) until it is)",
+        "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable; the grade-keyed host clause is read as not reaching a pair the entry names, and a pair it does not name is UNRESOLVED; alternative disclosed)",
+        "RU.UNDEFINED_SET (supporting-star and malefic entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
+        "RU.READING_OPEN (tam hợp / 三方: the two trine palaces are not evaluated by any arm; disclosed)",
+        "RU.READING_OPEN (J2:695 太陰同欠寧靜: a co-host clause naming Thái Âm inside its own entry, CSI-D-045 textual_corruption; possibly meant for Thiên Cơ; not relied on, so the Thiên Cơ pair seat stays UNRESOLVED)",
+        "RU.READING_OPEN (J2:695 天同同在廟旺地: whose grade is meant (Thái Âm or Thiên Đồng) is not stated; pair clause, not this unit)"
+      ],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0].items[0]",
+          "op": "host_stars",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0].items[1]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0].items[1].items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0].items[1].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "SCHOOL_RULE",
+          "conventions": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[6]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[7]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[8]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "RU.UNDEFINED_SET"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        }
+      ],
+      "cohostStarId": null,
+      "engineObservedBranchIds": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "exclusionArms": [
+        {
+          "path": "$",
+          "lines": [
+            {
+              "line": 702,
+              "lfLineSha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c"
+            },
+            {
+              "line": 703,
+              "lfLineSha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714"
+            },
+            {
+              "line": 704,
+              "lfLineSha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e"
+            },
+            {
+              "line": 705,
+              "lfLineSha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe"
+            },
+            {
+              "line": 706,
+              "lfLineSha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088"
+            },
+            {
+              "line": 707,
+              "lfLineSha256": "db9c9238406c794b69fc216620321c9681f692d7a50fcd6cedca5debcc0429f4"
+            },
+            {
+              "line": 708,
+              "lfLineSha256": "4d3c7fd6ad126de1e6719185ed4140b0ed11d2d619e43077d3ae0f559c5c7319"
+            },
+            {
+              "line": 709,
+              "lfLineSha256": "e146e90b2fed53d56102cfead35083294c79170921e064c3bf00877621385cda"
+            },
+            {
+              "line": 710,
+              "lfLineSha256": "256763de3783376dbcb1e2b2af7bd020b49a9f4965eeb3867102484b1aa4251f"
+            }
+          ],
+          "rule": "CO-1 supporting-star and own-entry arms (J2:702-710): J2:702 文昌, J2:703 文曲, J2:704 左輔, J2:705 右弼 and J2:706 祿存 give their own travel readings in Thiên Di; J2:707 擎羊 (入廟 / 陷地), J2:708 陀羅, J2:709 火星 (獨守) and J2:710 鈴星 give their own readings: UNRESOLVED when present. J2:711 鬥君 is annual."
+        }
+      ],
+      "notes": "Grade-keyed adverse limb of the Thái Âm entry (J2:695). Pair seats: Thái Dương (太陽同極美) and Thiên Đồng (天同同…) are named (DOES_NOT_APPLY); Thiên Cơ (Dần/Thân) is not named except possibly through the corrupt 太陰同欠寧靜 (CSI-D-045): UNRESOLVED. Under W2 the unit APPLIES at solo Mão, Thìn, Tỵ and is NO_MATCH at Dậu, Tuất, Hợi (contested cells agree): decided at every real seat. No 加 malefic tail. Thiên Di has no palace-family registration path in backend/scripts/registerPalaceUnits.mjs (Thiên Di units use the b3.p2-thien-di-units/1 schema); this packet uses the palace-family schema and needs a coordinator decision on the registration route. Cell disputes CSI-D-043 (Đồng Âm pair) and CSI-D-045 are disclosed.",
+      "witnesses": [],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2BR/1#P2-BR"
+      ]
+    }
+  ],
+  "notAuthored": [
+    {
+      "palace": "thien_di",
+      "cell": "thien_di:thai_am",
+      "line": 695,
+      "clause": "太陰入廟出外遇貴發財",
+      "reason": "W2: 入廟 only at pair seats or BR-CONTEST cells."
+    }
+  ]
+}
