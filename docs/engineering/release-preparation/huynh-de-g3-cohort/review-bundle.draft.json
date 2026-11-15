@@ -1,0 +1,1141 @@
+{
+ "schema": "b3.v3-g3-draft-review-bundles/1",
+ "cohortId": "huynh-de-g3-cohort",
+ "publication": "WITHHELD",
+ "releaseDecisionsWritten": 0,
+ "reviewsWritten": 0,
+ "bundles": [
+  {
+   "schema": "b3.ai-review-bundle/1",
+   "notice": "DRAFT PRE-REGISTRATION PROPOSAL ONLY. Not a canonical current-content review bundle and not publication permission. The canonical digests do not exist yet (no registration, no MDC-P2BR/1 decision record). After both land, regenerate with scripts/release/prepare-p2-palace-cohort.mjs --write-bundles --cohort=huynh-de-g3-cohort, compare every field, and review only the canonical bundle.",
+   "policy": "b3-release-policy/3",
+   "libraryId": "v3-interpretation-units",
+   "starId": "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ",
+   "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ",
+   "contentDigest": null,
+   "sourceRevision": null,
+   "editorialVersion": null,
+   "editorialDraftSha256": "9b8d84b7f1361f12af0aa7b48fe938971e67c410d29c8530e75040ad5f60c605",
+   "definitionPreview": {
+    "schema": "b3.v3-publication-definition/1",
+    "unitId": "P2:thien_luong:huynh_de:1",
+    "scope": "STAR_PLACEMENT",
+    "clause": "天梁廟旺二人和順，或多不同胞且不和",
+    "clauseSha256": "b2902ddd05959a66eb3d27d5d8b5b59cde5b4c395b37624e6fcfeb816acefde9",
+    "anchors": {
+     "hostStarId": "thien_luong",
+     "functionPalaceId": "huynh_de",
+     "cohostStarIds": [],
+     "cohostMode": "NAMED_IN_CONDITION"
+    },
+    "condition": {
+     "op": "or",
+     "items": [
+      {
+       "op": "host_stars",
+       "target": "huynh_de",
+       "stars": [
+        "thien_luong"
+       ],
+       "mode": "exact"
+      },
+      {
+       "op": "and",
+       "items": [
+        {
+         "op": "same_palace",
+         "target": "huynh_de",
+         "starIds": [
+          "thien_luong",
+          "thai_duong"
+         ]
+        },
+        {
+         "op": "unresolved",
+         "operand": "formation"
+        }
+       ]
+      }
+     ]
+    },
+    "exclusion": {
+     "op": "or",
+     "items": [
+      {
+       "op": "brightness",
+       "target": "huynh_de",
+       "star": "thien_luong",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ]
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "star_present",
+         "target": "huynh_de",
+         "starId": "kinh_duong"
+        },
+        {
+         "op": "star_present",
+         "target": "huynh_de",
+         "starId": "da_la"
+        },
+        {
+         "op": "star_present",
+         "target": "huynh_de",
+         "starId": "hoa_tinh"
+        },
+        {
+         "op": "star_present",
+         "target": "huynh_de",
+         "starId": "linh_tinh"
+        },
+        {
+         "op": "star_present",
+         "target": "huynh_de",
+         "starId": "dia_khong"
+        },
+        {
+         "op": "star_present",
+         "target": "huynh_de",
+         "starId": "dia_kiep"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "opposite",
+           "target": "huynh_de",
+           "starIds": [
+            "kinh_duong"
+           ]
+          },
+          {
+           "op": "opposite",
+           "target": "huynh_de",
+           "starIds": [
+            "da_la"
+           ]
+          },
+          {
+           "op": "opposite",
+           "target": "huynh_de",
+           "starIds": [
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "opposite",
+           "target": "huynh_de",
+           "starIds": [
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "opposite",
+           "target": "huynh_de",
+           "starIds": [
+            "dia_khong"
+           ]
+          },
+          {
+           "op": "opposite",
+           "target": "huynh_de",
+           "starIds": [
+            "dia_kiep"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "unresolved",
+         "operand": "formation"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "van_xuong"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "van_khuc"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "ta_phu"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "huu_bat"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "loc_ton"
+          }
+         ]
+        },
+        {
+         "op": "unresolved",
+         "operand": "formation"
+        }
+       ]
+      }
+     ]
+    },
+    "conventions": [
+     {
+      "id": "SCOPE-1",
+      "side": "condition",
+      "path": "$"
+     },
+     {
+      "id": "SCH.BRIGHTNESS",
+      "side": "exclusion",
+      "path": "$.items[0]"
+     },
+     {
+      "id": "EX-1",
+      "side": "exclusion",
+      "path": "$.items[1]"
+     },
+     {
+      "id": "B3-ADJ-v1-016",
+      "side": "exclusion",
+      "path": "$.items[2]"
+     },
+     {
+      "id": "CO-1",
+      "side": "exclusion",
+      "path": "$.items[3]"
+     },
+     {
+      "id": "RU.UNDEFINED_SET",
+      "side": "exclusion",
+      "path": "$.items[3].items[1]"
+     }
+    ],
+    "alternatives": [
+     {
+      "convention": "SCOPE-1",
+      "alternative": "ADD (SOLO_GATE_REMOVE)",
+      "path": "$",
+      "condition": {
+       "op": "star_present",
+       "target": "huynh_de",
+       "starId": "thien_luong"
+      }
+     },
+     {
+      "convention": "EX-1",
+      "alternative": "PAIR_LEVEL (ATTACH_PAIR_LEVEL: the tail 見羊陀火鈴空劫少 does not reach this clause)",
+      "path": "$.items[1]",
+      "exclusion": {
+       "op": "or",
+       "items": [
+        {
+         "op": "brightness",
+         "target": "huynh_de",
+         "star": "thien_luong",
+         "grades": [
+          "V",
+          "Đ",
+          "B",
+          "H"
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "linh_tinh"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "dia_khong"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "dia_kiep"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "van_xuong"
+            },
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "van_khuc"
+            },
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "ta_phu"
+            },
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "huu_bat"
+            },
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "loc_ton"
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "convention": "B3-ADJ-v1-016",
+      "alternative": "HOST_ONLY (the opposite-palace arm removed: a tail star only in the opposite palace is not evaluated)",
+      "path": "$.items[2]",
+      "exclusion": {
+       "op": "or",
+       "items": [
+        {
+         "op": "brightness",
+         "target": "huynh_de",
+         "star": "thien_luong",
+         "grades": [
+          "V",
+          "Đ",
+          "B",
+          "H"
+         ]
+        },
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "kinh_duong"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "da_la"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "hoa_tinh"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "linh_tinh"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "dia_khong"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "dia_kiep"
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "van_xuong"
+            },
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "van_khuc"
+            },
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "ta_phu"
+            },
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "huu_bat"
+            },
+            {
+             "op": "star_present",
+             "target": "huynh_de",
+             "starId": "loc_ton"
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "convention": "CO-1",
+      "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: the supporting-star arms)",
+      "path": "$.items[3]",
+      "exclusion": {
+       "op": "or",
+       "items": [
+        {
+         "op": "brightness",
+         "target": "huynh_de",
+         "star": "thien_luong",
+         "grades": [
+          "V",
+          "Đ",
+          "B",
+          "H"
+         ]
+        },
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "kinh_duong"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "da_la"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "hoa_tinh"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "linh_tinh"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "dia_khong"
+          },
+          {
+           "op": "star_present",
+           "target": "huynh_de",
+           "starId": "dia_kiep"
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "linh_tinh"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "dia_khong"
+             ]
+            },
+            {
+             "op": "opposite",
+             "target": "huynh_de",
+             "starIds": [
+              "dia_kiep"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "attributes": {
+     "valence": "MIXED",
+     "domains": [
+      "KIN"
+     ],
+     "sourceTiming": "NATAL"
+    },
+    "encodeStatus": "READY_PENDING_DECISION",
+    "blockers": [
+     "MDC-P2BR/1#P2-BR",
+     "MDC-P2SETS/1#P2-KIAN"
+    ],
+    "notComputable": [
+     "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable)",
+     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR, not active; W2 profile approval Q1f not recorded; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
+     "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
+     "Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm)",
+     "SCH.BRIGHTNESS (廟旺 is encoded by the \"not 廟\" gate alone: W2 grades no Thiên Lương seat 旺, so the 旺 half has no referent (NO_REFERENT) and adds no seat; a seat graded 旺 would need its own leaf)"
+    ],
+    "exclusionArms": [
+     {
+      "path": "$.items[0]",
+      "lines": [
+       {
+        "line": 565,
+        "lfLineSha256": "505ab6429209edd90cc14caac68551b4259eb0cbf845e42c23f76dd05645a66e"
+       }
+      ],
+      "rule": "Grade gate (MDC-P2BR/1#P2-BR, not active): brightness of Thiên Lương in Huynh Đệ (兄弟宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 廟旺 does not reach it, and the entry's own adverse grade clause 陷宮全無 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
+     },
+     {
+      "path": "$.items[1]",
+      "lines": [
+       {
+        "line": 565,
+        "lfLineSha256": "505ab6429209edd90cc14caac68551b4259eb0cbf845e42c23f76dd05645a66e"
+       }
+      ],
+      "rule": "EX-1 entry end tail 見羊陀火鈴空劫少 (J2:565; P2-KIAN bare tail 見 = host presence): the six malefics in Huynh Đệ EXCLUDE (few siblings governs, shown in full)."
+     },
+     {
+      "path": "$.items[2]",
+      "lines": [
+       {
+        "line": 565,
+        "lfLineSha256": "505ab6429209edd90cc14caac68551b4259eb0cbf845e42c23f76dd05645a66e"
+       }
+      ],
+      "rule": "Opposite palace (P2-KIAN / B3-ADJ-v1-016): a tail star only in the opposite palace is never dropped: UNRESOLVED. The two tam hợp palaces are not evaluated (disclosed)."
+     },
+     {
+      "path": "$.items[3]",
+      "lines": [
+       {
+        "line": 568,
+        "lfLineSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9"
+       },
+       {
+        "line": 569,
+        "lfLineSha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5"
+       },
+       {
+        "line": 570,
+        "lfLineSha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14"
+       },
+       {
+        "line": 571,
+        "lfLineSha256": "97f5e553accf35972c74ba1e90e13fd27426e909e87305218ac09009b622cc5e"
+       },
+       {
+        "line": 572,
+        "lfLineSha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87"
+       },
+       {
+        "line": 573,
+        "lfLineSha256": "ab8e3686985e2ca143f7b62129ef4fcfcb224c066ba72b7b20a6b2a3554d0869"
+       },
+       {
+        "line": 574,
+        "lfLineSha256": "6d6b1f9a233c0e9436caa7d1063e9f53113625d1e7f65e8c21a00f8d5ef886d8"
+       }
+      ],
+      "rule": "CO-1 supporting-star arms (J2:568-574): J2:568 文昌文曲 (諸宮皆有三人; grade-keyed malefic limbs), J2:569 左輔, J2:570 右弼 and J2:571 祿存 (相生 / 見殺) give their own sibling counts in Huynh Đệ: UNRESOLVED when present. J2:572-574 羊玲, 火星, 鈴星 are subsumed by the six-malefic tail; J2:575 鬥君 is annual."
+     }
+    ],
+    "notes": "Opening grade clause of the Thiên Lương entry (J2:565), one span: 天梁廟旺二人和順 and its alternative 或多不同胞且不和 (if more, not of the same mother and not harmonious), kept together and at full strength. Thiên Lương is alone among main stars at Tý, Sửu, Tỵ, Ngọ, Mùi, Hợi. Under W2 (MDC-P2BR/1, not active) Tý, Sửu, Ngọ, Mùi are 入廟 (MATCH); Tỵ 閑 only and Hợi not listed: UNRESOLVED. Solo-scoped (SCOPE-1): the entry reads Thiên Đồng (天同同三人; CO-1 / fail-closed, not authored) and Thiên Cơ (天機同二人; not authored here, a separate pair unit) in its own pair clauses; it has no clause for Thái Dương (Mão/Dậu): open arm UNRESOLVED. The adverse kin clause 陷宮全無 (no siblings at a 陷 seat) never fires on a solo seat under W2; it is disclosed beside this reading at full strength. Count words (二人, 全無, 少) are the book's, never a certain number of siblings (OD-INTERP-02).",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "editorial": {
+    "paragraphs": [
+     "Theo sách ghi, Thiên Lương ở cung Huynh Đệ mà miếu vượng thì “nhị nhân hòa thuận”: anh chị em hai người, hòa thuận; “hoặc đa bất đồng bào thả bất hòa”: nếu nhiều hơn thì không cùng mẹ sinh ra và không hòa thuận. Cùng câu ấy, sách ghi điều ngược lại: Thiên Lương ở cung hãm thì “toàn vô”, không có anh chị em. Cuối mục, sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì “thiểu”, anh chị em ít. Các lời luận bất lợi này được trình bày đầy đủ."
+    ],
+    "conditionVi": "Thiên Lương là chính tinh duy nhất ở cung Huynh Đệ và ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Tý, Sửu, Ngọ hoặc Mùi). Khi Thiên Lương đồng cung Thiên Đồng hay Thiên Cơ, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Khi Thiên Lương đồng cung Thái Dương, sách không có câu nào cho cặp này, nên lời luận không được hiển thị. Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Ở cung Tỵ, bảng độ sáng của Toàn Thư chỉ ghi chữ “nhàn”; ở cung Hợi, bảng không ghi; nên độ sáng chưa xác định và lời luận không được hiển thị. Bảng ấy không ghi vị trí “vượng” nào cho Thiên Lương, nên chữ “miếu vượng” ở đây chỉ được xét qua vị trí nhập miếu. Khi Thiên Lương ở vị trí hãm, câu “hãm cung toàn vô” (không có anh chị em) áp dụng thay cho lời luận này. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay cung Huynh Đệ, câu cuối mục “kiến Dương Đà Hỏa Linh Không Kiếp thiểu” (anh chị em ít) được áp dụng thay cho lời luận hai người. Khi một trong các sao ấy chỉ ở cung xung chiếu (đối cung), sách không nói rõ chữ “kiến” có gồm đối cung hay không, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Huynh Đệ, các mục của những sao này có lời luận riêng về số anh chị em, nên lời luận không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về gia đình thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu gốc “Thiên Lương miếu vượng nhị nhân hòa thuận, hoặc đa bất đồng bào thả bất hòa, hãm cung toàn vô, Thiên Đồng đồng tam nhân, Thiên Cơ đồng nhị nhân, kiến Dương Đà Hỏa Linh Không Kiếp thiểu”. “Bất đồng bào” là không cùng một mẹ sinh ra; “toàn vô” là không có ai; “thiểu” là ít. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị. Theo bảng ấy, Thiên Lương chỉ hãm ở Thân, là nơi Thiên Lương đồng cung Thiên Đồng và các bản ghi độ sáng còn khác nhau; vì vậy ở các cung Thiên Lương đứng một mình, câu “hãm cung toàn vô” không xảy ra theo bảng này, nhưng vẫn được nêu đầy đủ. Số người là lời của sách, không phải con số chắc chắn về anh chị em thực tế. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Lương đứng một mình ở cung Huynh Đệ. Các câu về Thiên Lương đồng cung sao khác và về các sao khác trong cung Huynh Đệ được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Lương trong phần cung Huynh Đệ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
+   },
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2BR/1#P2-BR",
+     "MDC-P2SETS/1#P2-KIAN"
+    ],
+    "adoptionRecordSha256s": [
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+    ]
+   },
+   "pendingDecisionRecords": [
+    {
+     "contract": "MDC-P2BR/1",
+     "id": "DECISION-RECORD:P2-BR",
+     "candidatePaths": [
+      "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+      "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
+      "docs/planning/adoption/P2-BR.adoption.json",
+      "docs/planning/adoption/P2-BR.ai-delegated.json"
+     ],
+     "status": "NOT_PRESENT_ON_THIS_BRANCH"
+    }
+   ],
+   "citations": [
+    {
+     "id": "J2-565",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 565,
+     "endLine": 565,
+     "sha256": "505ab6429209edd90cc14caac68551b4259eb0cbf845e42c23f76dd05645a66e",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "天梁廟旺二人和順，或多不同胞且不和，陷宮全無，天同同三人，天機同二人，見羊陀火鈴空劫少。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-568",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 568,
+     "endLine": 568,
+     "sha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-569",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 569,
+     "endLine": 569,
+     "sha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-570",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 570,
+     "endLine": 570,
+     "sha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-571",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 571,
+     "endLine": 571,
+     "sha256": "97f5e553accf35972c74ba1e90e13fd27426e909e87305218ac09009b622cc5e",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "祿存相生有兄弟見殺克害招怨。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-572",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 572,
+     "endLine": 572,
+     "sha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-573",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 573,
+     "endLine": 573,
+     "sha256": "ab8e3686985e2ca143f7b62129ef4fcfcb224c066ba72b7b20a6b2a3554d0869",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "火星入廟逢有吉星有一二人，加廉殺破鈴孤克。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-574",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 574,
+     "endLine": 574,
+     "sha256": "6d6b1f9a233c0e9436caa7d1063e9f53113625d1e7f65e8c21a00f8d5ef886d8",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "鈴星入廟相生有兄弟，加羊陀火空劫全無。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "P2-PACKET",
+     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/huynh-de-units-g3.json",
+     "sha256": "0735a780d8edbc43aea74de875c50ad601f600c1ef860ce7ea3fa728ce2bc309",
+     "hashMethod": "FULL_FILE_BYTES",
+     "role": "frozen source unit"
+    }
+   ],
+   "rubric": {
+    "version": "b3-ai-editorial-rubric/1",
+    "dimensions": [
+     {
+      "key": "source_fidelity",
+      "passMeans": "Every statement is supported by the cited source lines. Nothing is invented, and nothing is copied at length."
+     },
+     {
+      "key": "conditional_applicability",
+      "passMeans": "The conditions the source states (star, palace, branch, stem, co-host, sex, brightness, Tứ Hóa, zone) are kept exactly. Nothing is generalised beyond them, and no condition is invented."
+     },
+     {
+      "key": "polarity_preservation",
+      "passMeans": "Favourable and unfavourable readings keep the source's polarity and strength. Nothing is softened, euphemised, omitted or amplified."
+     },
+     {
+      "key": "vietnamese_accuracy",
+      "passMeans": "The Vietnamese is accurate, natural and correctly toned, with meaningful classical terms kept."
+     },
+     {
+      "key": "disputes_and_gaps",
+      "passMeans": "Source and school disagreements are shown neutrally, and missing evidence is acknowledged."
+     },
+     {
+      "key": "unsupported_assertions",
+      "passMeans": "There is no claim beyond the sources. Nothing is presented as scientific fact or diagnosis, and there is no certain prediction about the reader."
+     },
+     {
+      "key": "provenance_and_rights_constraints",
+      "passMeans": "Attribution is correct. Every documented rights or provenance constraint is respected; for example, a no-reproduction constraint means paraphrase only. The open rights and authentication statuses are recorded as unresolved, not claimed."
+     }
+    ],
+    "verdicts": [
+     "PASS",
+     "FAIL",
+     "NOT_APPLICABLE"
+    ],
+    "severities": [
+     "HIGH",
+     "MEDIUM",
+     "LOW",
+     "INFO"
+    ],
+    "rules": [
+     "Evaluate each dimension independently; record a verdict and the findings for each.",
+     "A dimension marked PASS or NOT_APPLICABLE may not keep a HIGH or MEDIUM finding; such a finding means FAIL.",
+     "decision is \"approved\" only when every dimension is PASS or NOT_APPLICABLE; otherwise \"rejected\".",
+     "unresolved.sourceAuthentication and unresolved.rights are always \"UNRESOLVED\": an AI review never authenticates a source or clears rights.",
+     "Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.",
+     "Reviewer choice (revision 3, OD-P2-03): the default-tier profile reviews every record. Use an escalation-tier profile only on a documented criterion: ambiguous classical Chinese, conflicting traditions, important missing conditions, severe mistranslation, unresolved cát/hung polarity, a high-impact fidelity dispute, or an ordinary review that cannot reach a verdict. One targeted call per case, on the disputed spans where possible.",
+     "The template is for the default tier and has no escalationReason key. Only an escalation-tier review (profile tier escalation, model claude-fable-5-1) adds escalationReason: the criterion above and the disputed spans; without it the review is refused (AI_ESCALATION_REASON_MISSING)."
+    ]
+   },
+   "witnesses": [
+    {
+     "role": "positive",
+     "cast": {
+      "year": 1960,
+      "month": 5,
+      "day": 1,
+      "hour": 20,
+      "gender": -1
+     },
+     "expectedDecided": "APPLIES",
+     "todayTree": "UNRESOLVED",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "NO_MATCH",
+       "reasons": []
+      }
+     ]
+    },
+    {
+     "role": "undecided_seat",
+     "cast": {
+      "year": 1960,
+      "month": 1,
+      "day": 28,
+      "hour": 16,
+      "gender": 1
+     },
+     "expectedDecided": "UNRESOLVED",
+     "todayTree": "UNRESOLVED",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "UNRESOLVED",
+       "reasons": [
+        "UNKNOWN_CELL",
+        "OVERLAY_ONLY"
+       ]
+      }
+     ]
+    },
+    {
+     "role": "tail_excluded",
+     "cast": {
+      "year": 1960,
+      "month": 1,
+      "day": 28,
+      "hour": 2,
+      "gender": 1
+     },
+     "expectedDecided": "EXCLUDED",
+     "todayTree": "EXCLUDED",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "NO_MATCH",
+       "reasons": []
+      }
+     ]
+    },
+    {
+     "role": "opposite_only",
+     "cast": {
+      "year": 1960,
+      "month": 2,
+      "day": 7,
+      "hour": 0,
+      "gender": 1
+     },
+     "expectedDecided": "UNRESOLVED",
+     "todayTree": "UNRESOLVED",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "NO_MATCH",
+       "reasons": []
+      }
+     ]
+    },
+    {
+     "role": "support_star",
+     "cast": {
+      "year": 1960,
+      "month": 4,
+      "day": 1,
+      "hour": 18,
+      "gender": 1
+     },
+     "expectedDecided": "UNRESOLVED",
+     "todayTree": "UNRESOLVED",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "NO_MATCH",
+       "reasons": []
+      }
+     ]
+    },
+    {
+     "role": "wrong_host",
+     "cast": {
+      "year": 1960,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "gender": 1
+     },
+     "expectedDecided": "DOES_NOT_APPLY",
+     "todayTree": "DOES_NOT_APPLY",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "UNRESOLVED",
+       "reasons": [
+        "STAR_NOT_AT_TARGET"
+       ]
+      }
+     ]
+    },
+    {
+     "role": "listed_cohost",
+     "cast": {
+      "year": 1960,
+      "month": 1,
+      "day": 1,
+      "hour": 4,
+      "gender": 1
+     },
+     "expectedDecided": "DOES_NOT_APPLY",
+     "todayTree": "DOES_NOT_APPLY",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "NO_MATCH",
+       "reasons": []
+      }
+     ]
+    },
+    {
+     "role": "open_cohost",
+     "cast": {
+      "year": 1960,
+      "month": 1,
+      "day": 7,
+      "hour": 6,
+      "gender": 1
+     },
+     "expectedDecided": "UNRESOLVED",
+     "todayTree": "UNRESOLVED",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "UNRESOLVED",
+       "reasons": [
+        "OVERLAY_PENDING_QBR01A"
+       ]
+      }
+     ]
+    }
+   ],
+   "currentEvaluation": {
+    "registered": false,
+    "canonicalEvaluation": null,
+    "releasePermission": "NONE"
+   },
+   "blockers": [
+    "CANONICAL_REGISTRATION_PENDING",
+    "DECISION_RECORD_PENDING:MDC-P2BR/1",
+    "W2_PROFILE_APPROVAL_PENDING (Q1f)",
+    "REGISTERED_EDITORIAL_REVIEWER_REQUIRED"
+   ],
+   "reportTemplate": {
+    "schema": "b3.ai-review-report/1",
+    "libraryId": "v3-interpretation-units",
+    "starId": "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ",
+    "reviewedDigest": "<canonical contentDigest after registration>",
+    "profileId": "<actual registered reviewer>",
+    "model": "<actual registered model>",
+    "rubricVersion": "b3-ai-editorial-rubric/1",
+    "reviewedAt": "<actual review time>",
+    "decision": "<actual approved|rejected>",
+    "dimensions": {
+     "source_fidelity": {
+      "verdict": "<actual verdict>",
+      "findings": []
+     },
+     "conditional_applicability": {
+      "verdict": "<actual verdict>",
+      "findings": []
+     },
+     "polarity_preservation": {
+      "verdict": "<actual verdict>",
+      "findings": []
+     },
+     "vietnamese_accuracy": {
+      "verdict": "<actual verdict>",
+      "findings": []
+     },
+     "disputes_and_gaps": {
+      "verdict": "<actual verdict>",
+      "findings": []
+     },
+     "unsupported_assertions": {
+      "verdict": "<actual verdict>",
+      "findings": []
+     },
+     "provenance_and_rights_constraints": {
+      "verdict": "<actual verdict>",
+      "findings": []
+     }
+    },
+    "summary": "<actual review>",
+    "provenanceEvidence": "<actual independent session evidence>",
+    "unresolved": {
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    }
+   },
+   "next": "Coordinator: register the packet (proposed patch in docs/engineering/release-preparation/g3-br-cohorts.PROPOSED_PATCHES.md), land the MDC-P2BR/1 decision record through the existing authority path, regenerate candidates.authored.json, run the canonical preparation, then obtain a genuine independent registered review of the canonical digest. A changed definition requires a fresh review. No release decision is provided here."
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "tai-bach-g3-cohort",
+ "about": "Private draft editorial preparation for one READY_PENDING_DECISION Tài Bạch unit (J2:649 Thiên Lương 富足 + 入廟, solo; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/tai-bach-units-g3.json",
+  "sha256": "6cfc8adee8662935e89e29e56f1c195d4547f17d2040620645e82e1e9ce5180e"
+ },
+ "sources": [
+  {
+   "id": "J2-649",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 649,
+   "endLine": 649,
+   "sha256": "5f12d80fbee3224231c01377fcd114f6eab020e6f9df28b86299e55a66ba1f8b",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天梁富足入廟上等富貴，陷宮辛勤求財度日，天同同白手生財勝祖，",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-650",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 650,
+   "endLine": 650,
+   "sha256": "32ab44d27e8f6d0374c656ceeb8ac9afcbdcb6febcd057f4bd0e665d3f2f9564",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天機同勞心用力發財不多，更改方見成家，加羊陀火鈴空劫，先難後易僅足度日。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-653",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 653,
+   "endLine": 653,
+   "sha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-654",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 654,
+   "endLine": 654,
+   "sha256": "998ac7b2d1de8005c14be9e85c7ea8f4b853e9fa4614e2ad4ad56f57109820e0",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫家忌，東來西去成敗不遂。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-655",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 655,
+   "endLine": 655,
+   "sha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-656",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 656,
+   "endLine": 656,
+   "sha256": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/tai-bach-units-g3.json",
+   "sha256": "6cfc8adee8662935e89e29e56f1c195d4547f17d2040620645e82e1e9ce5180e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "pendingDecisionRecords": [
+  {
+   "contract": "MDC-P2BR/1",
+   "id": "DECISION-RECORD:P2-BR",
+   "candidatePaths": [
+    "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+    "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
+    "docs/planning/adoption/P2-BR.adoption.json",
+    "docs/planning/adoption/P2-BR.ai-delegated.json"
+   ],
+   "status": "NOT_PRESENT_ON_THIS_BRANCH"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thien_luong:tai_bach:1",
+   "editorialVersion": "tai-bach-g3-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Theo sách ghi, Thiên Lương ở cung Tài Bạch thì “phú túc”, tiền của đầy đủ; nhập miếu thì “thượng đẳng phú quý”, giàu sang bậc nhất. Cùng câu ấy, sách ghi điều ngược lại: Thiên Lương ở cung hãm thì “tân cần cầu tài độ nhật”, vất vả kiếm tiền qua ngày. Cuối mục, sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì “tiên nan hậu dị, cận túc độ nhật”: trước khó sau dễ, chỉ vừa đủ sống."
+    ],
+    "conditionVi": "Thiên Lương là chính tinh duy nhất ở cung Tài Bạch và ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Tý, Sửu, Ngọ hoặc Mùi). Khi Thiên Lương đồng cung Thiên Đồng hay Thiên Cơ, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Khi Thiên Lương đồng cung Thái Dương, sách không có câu nào cho cặp này, nên lời luận không được hiển thị. Lời luận nói về tiền của theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Ở cung Tỵ, bảng độ sáng của Toàn Thư chỉ ghi chữ “nhàn”; ở cung Hợi, bảng không ghi; nên độ sáng chưa xác định và lời luận không được hiển thị. Khi Thiên Lương ở vị trí hãm, câu “hãm cung tân cần cầu tài độ nhật” áp dụng thay cho lời luận này. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay cung Tài Bạch, câu cuối mục “gia Dương Đà Hỏa Linh Không Kiếp, tiên nan hậu dị cận túc độ nhật” được áp dụng thay cho lời luận giàu sang. Khi một trong các sao ấy chỉ ở cung xung chiếu (đối cung), sách không nói rõ có tính hay không, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Thiên Không ở cung Tài Bạch, chưa xác định chữ “Không” trong câu ấy có gồm sao Thiên Không hay không, nên lời luận không được hiển thị. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch, các mục của những sao này có lời luận riêng về tiền của, nên lời luận không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu gốc “Thiên Lương phú túc, nhập miếu thượng đẳng phú quý, hãm cung tân cần cầu tài độ nhật, Thiên Đồng đồng bạch thủ sinh tài thắng tổ” và câu tiếp “Thiên Cơ đồng lao tâm dụng lực phát tài bất đa, cánh cải phương kiến thành gia, gia Dương Đà Hỏa Linh Không Kiếp, tiên nan hậu dị cận túc độ nhật”. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị. Theo bảng ấy, Thiên Lương chỉ hãm ở Thân, là nơi Thiên Lương đồng cung Thiên Đồng và các bản ghi độ sáng còn khác nhau; vì vậy ở các cung Thiên Lương đứng một mình, câu hãm cung không xảy ra theo bảng này, nhưng vẫn được nêu đầy đủ. “Không Kiếp” ở đây được hiểu là Địa Không và Địa Kiếp. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Lương đứng một mình ở cung Tài Bạch. Các câu về Thiên Lương đồng cung sao khác và về các sao khác trong cung Tài Bạch được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Lương trong phần cung Tài Bạch.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2BR/1#P2-BR"
+    ],
+    "adoptionRecordSha256s": []
+   },
+   "anchors": {
+    "hostStarId": "thien_luong",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "0ed55a52448370518bcd42e1a1c624c81873d0c79646164d212f19fce0d2abc1",
+     "sourceIds": [
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "305dd3f748333f7b32f59baba9a7bcb3261fa8a74f98566454f20f52005e0497",
+     "sourceIds": [
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "15355461076f235f89226f401dea641091db03a2f5935fcafde3ae592a66280a",
+     "sourceIds": [
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "b4f856f47f4b269c2f2ddbceddf5760df0cf3371d6bed236423a10a7bb28929e",
+     "sourceIds": [
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "14f150a0e007fce4d5b8789de7400800b46f8d8f1e8d409064d01cbd5c36edd3",
+     "sourceIds": [
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "4160a9cc62a96cc10d86b9782af3da1233121d502fd275884b45a0d257850c2a",
+     "sourceIds": [
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "6d5ac27cbb3f84c3b1256dd040335d2940cbd6c30334bddd70c903f4615e0b2d",
+     "sourceIds": [
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
+     "sourceIds": [
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}

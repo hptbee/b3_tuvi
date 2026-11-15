@@ -1,0 +1,22 @@
+// Builds candidates.authored.json and review-bundle.draft.json for the Huynh Đệ batch-G3 unit P2:thien_luong:huynh_de:1
+// (J2:565 天梁廟旺二人和順，或多不同胞且不和), decision-gated under MDC-P2BR/1#P2-BR (not adopted) and MDC-P2SETS/1#P2-KIAN.
+// Drafting only: no review, approval or release decision is written here.
+//   node docs/engineering/release-preparation/huynh-de-g3-cohort/build-candidates.mjs --write | --check
+import { run, BRIGHT_NOTE, CAUTION_KIN, disclosure } from '../g3-br-cohort-lib.mjs';
+export const LINES = [565, 568, 569, 570, 571, 572, 573, 574];
+export const SOLO_IDS = ['P2:thien_luong:huynh_de:1'];
+const SIX = 'Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp';
+export const CANDIDATES = [
+    { unitId: 'P2:thien_luong:huynh_de:1', host: 'thien_luong', editorial: {
+        paragraphs: ['Theo sách ghi, Thiên Lương ở cung Huynh Đệ mà miếu vượng thì “nhị nhân hòa thuận”: anh chị em hai người, hòa thuận; “hoặc đa bất đồng bào thả bất hòa”: nếu nhiều hơn thì không cùng mẹ sinh ra và không hòa thuận. Cùng câu ấy, sách ghi điều ngược lại: Thiên Lương ở cung hãm thì “toàn vô”, không có anh chị em. Cuối mục, sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì “thiểu”, anh chị em ít. Các lời luận bất lợi này được trình bày đầy đủ.'],
+        conditionVi: 'Thiên Lương là chính tinh duy nhất ở cung Huynh Đệ và ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Tý, Sửu, Ngọ hoặc Mùi). Khi Thiên Lương đồng cung Thiên Đồng hay Thiên Cơ, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Khi Thiên Lương đồng cung Thái Dương, sách không có câu nào cho cặp này, nên lời luận không được hiển thị. Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.',
+        exclusionVi: `Ở cung Tỵ, bảng độ sáng của Toàn Thư chỉ ghi chữ “nhàn”; ở cung Hợi, bảng không ghi; nên độ sáng chưa xác định và lời luận không được hiển thị. Bảng ấy không ghi vị trí “vượng” nào cho Thiên Lương, nên chữ “miếu vượng” ở đây chỉ được xét qua vị trí nhập miếu. Khi Thiên Lương ở vị trí hãm, câu “hãm cung toàn vô” (không có anh chị em) áp dụng thay cho lời luận này. Khi ${SIX} ở ngay cung Huynh Đệ, câu cuối mục “kiến Dương Đà Hỏa Linh Không Kiếp thiểu” (anh chị em ít) được áp dụng thay cho lời luận hai người. Khi một trong các sao ấy chỉ ở cung xung chiếu (đối cung), sách không nói rõ chữ “kiến” có gồm đối cung hay không, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Huynh Đệ, các mục của những sao này có lời luận riêng về số anh chị em, nên lời luận không được hiển thị.`,
+        cautionVi: CAUTION_KIN,
+        detailVi: `Câu gốc “Thiên Lương miếu vượng nhị nhân hòa thuận, hoặc đa bất đồng bào thả bất hòa, hãm cung toàn vô, Thiên Đồng đồng tam nhân, Thiên Cơ đồng nhị nhân, kiến Dương Đà Hỏa Linh Không Kiếp thiểu”. “Bất đồng bào” là không cùng một mẹ sinh ra; “toàn vô” là không có ai; “thiểu” là ít. ${BRIGHT_NOTE} Theo bảng ấy, Thiên Lương chỉ hãm ở Thân, là nơi Thiên Lương đồng cung Thiên Đồng và các bản ghi độ sáng còn khác nhau; vì vậy ở các cung Thiên Lương đứng một mình, câu “hãm cung toàn vô” không xảy ra theo bảng này, nhưng vẫn được nêu đầy đủ. Số người là lời của sách, không phải con số chắc chắn về anh chị em thực tế. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.`,
+        relationNoticeVi: 'Lời luận này chỉ dành cho Thiên Lương đứng một mình ở cung Huynh Đệ. Các câu về Thiên Lương đồng cung sao khác và về các sao khác trong cung Huynh Đệ được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.',
+        attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Lương trong phần cung Huynh Đệ.',
+        sourceDisclosureVi: disclosure('Huynh Đệ') } },
+];
+export const CONFIG = { cohortId: 'huynh-de-g3-cohort', packetFile: 'huynh-de-units-g3.json', palace: 'huynh_de', lines: LINES, candidates: CANDIDATES, editorialVersion: 'huynh-de-g3-vi/1',
+    about: 'Private draft editorial preparation for one READY_PENDING_DECISION Huynh Đệ unit (J2:565 Thiên Lương 廟旺, solo; blockers MDC-P2BR/1#P2-BR, not adopted, and MDC-P2SETS/1#P2-KIAN); no editorial approval or release decision.' };
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);

@@ -1,0 +1,21 @@
+// Builds candidates.authored.json and review-bundle.draft.json for the Tài Bạch batch-G3 unit P2:thien_luong:tai_bach:1
+// (J2:649 天梁富足入廟上等富貴), decision-gated under MDC-P2BR/1#P2-BR (not adopted). Drafting only: no review, approval or release decision.
+//   node docs/engineering/release-preparation/tai-bach-g3-cohort/build-candidates.mjs --write | --check
+import { run, BRIGHT_NOTE, CAUTION, NO_COND, disclosure } from '../g3-br-cohort-lib.mjs';
+export const LINES = [649, 650, 653, 654, 655, 656];
+export const SOLO_IDS = ['P2:thien_luong:tai_bach:1'];
+const SIX = 'Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp';
+export const CANDIDATES = [
+    { unitId: 'P2:thien_luong:tai_bach:1', host: 'thien_luong', editorial: {
+        paragraphs: ['Theo sách ghi, Thiên Lương ở cung Tài Bạch thì “phú túc”, tiền của đầy đủ; nhập miếu thì “thượng đẳng phú quý”, giàu sang bậc nhất. Cùng câu ấy, sách ghi điều ngược lại: Thiên Lương ở cung hãm thì “tân cần cầu tài độ nhật”, vất vả kiếm tiền qua ngày. Cuối mục, sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì “tiên nan hậu dị, cận túc độ nhật”: trước khó sau dễ, chỉ vừa đủ sống.'],
+        conditionVi: 'Thiên Lương là chính tinh duy nhất ở cung Tài Bạch và ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Tý, Sửu, Ngọ hoặc Mùi). Khi Thiên Lương đồng cung Thiên Đồng hay Thiên Cơ, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Khi Thiên Lương đồng cung Thái Dương, sách không có câu nào cho cặp này, nên lời luận không được hiển thị. Lời luận nói về tiền của theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.',
+        exclusionVi: `Ở cung Tỵ, bảng độ sáng của Toàn Thư chỉ ghi chữ “nhàn”; ở cung Hợi, bảng không ghi; nên độ sáng chưa xác định và lời luận không được hiển thị. Khi Thiên Lương ở vị trí hãm, câu “hãm cung tân cần cầu tài độ nhật” áp dụng thay cho lời luận này. Khi ${SIX} ở ngay cung Tài Bạch, câu cuối mục “gia Dương Đà Hỏa Linh Không Kiếp, tiên nan hậu dị cận túc độ nhật” được áp dụng thay cho lời luận giàu sang. Khi một trong các sao ấy chỉ ở cung xung chiếu (đối cung), sách không nói rõ có tính hay không, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Thiên Không ở cung Tài Bạch, chưa xác định chữ “Không” trong câu ấy có gồm sao Thiên Không hay không, nên lời luận không được hiển thị. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch, các mục của những sao này có lời luận riêng về tiền của, nên lời luận không được hiển thị.`,
+        cautionVi: CAUTION,
+        detailVi: `Câu gốc “Thiên Lương phú túc, nhập miếu thượng đẳng phú quý, hãm cung tân cần cầu tài độ nhật, Thiên Đồng đồng bạch thủ sinh tài thắng tổ” và câu tiếp “Thiên Cơ đồng lao tâm dụng lực phát tài bất đa, cánh cải phương kiến thành gia, gia Dương Đà Hỏa Linh Không Kiếp, tiên nan hậu dị cận túc độ nhật”. ${BRIGHT_NOTE} Theo bảng ấy, Thiên Lương chỉ hãm ở Thân, là nơi Thiên Lương đồng cung Thiên Đồng và các bản ghi độ sáng còn khác nhau; vì vậy ở các cung Thiên Lương đứng một mình, câu hãm cung không xảy ra theo bảng này, nhưng vẫn được nêu đầy đủ. “Không Kiếp” ở đây được hiểu là Địa Không và Địa Kiếp. ${NO_COND}`,
+        relationNoticeVi: 'Lời luận này chỉ dành cho Thiên Lương đứng một mình ở cung Tài Bạch. Các câu về Thiên Lương đồng cung sao khác và về các sao khác trong cung Tài Bạch được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.',
+        attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Lương trong phần cung Tài Bạch.',
+        sourceDisclosureVi: disclosure('Tài Bạch') } },
+];
+export const CONFIG = { cohortId: 'tai-bach-g3-cohort', packetFile: 'tai-bach-units-g3.json', palace: 'tai_bach', lines: LINES, candidates: CANDIDATES, editorialVersion: 'tai-bach-g3-vi/1',
+    about: 'Private draft editorial preparation for one READY_PENDING_DECISION Tài Bạch unit (J2:649 Thiên Lương 富足 + 入廟, solo; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.' };
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);
