@@ -12,6 +12,13 @@ export const LEAF_OPS = Object.freeze(['branch', 'stars_in_zone', 'no_major', 'f
 /** Marker scope that names no palace: the leaf stays blocked (Q-19.5 "xa lánh Tuần, Triệt" does not say where). */
 export const MARKER_SCOPE_UNSPECIFIED = 'UNSPECIFIED';
 /**
+ * No Tuần/Triệt scope contract exists (which palace a marker must sit on, whether chiếu counts, how a Tuần/Triệt span over
+ * two branches is read). Every marker leaf therefore stays UNRESOLVED (BLOCKED_OPERAND:marker), scoped or not. The scoped
+ * fact reader below is inert: evaluateLeaf calls it only when this frozen gate is active, which needs a versioned change
+ * citing an adopted contract. scopedMarkerFacts is exported for fixture tests of the geometry only.
+ */
+export const MARKER_LEAF_CONTRACT = Object.freeze({ contractId: null, state: 'NO_CONTRACT', active: false, reasonCode: 'BLOCKED_OPERAND:marker' });
+/**
  * Brightness operands are bound to the palace-brightness contract. MDC-P2BR/1 is implemented but not adopted, and formation
  * definitions are not registered with it, so every brightness leaf stays UNRESOLVED (BLOCKED_OPERAND:brightness). Activating it
  * for formations needs an adopted contract plus a versioned change here; nothing in this module reads an adoption record.
@@ -124,8 +131,14 @@ function clusterLeaf(node, chartData, assignment, path) {
     });
 }
 
-/** Tuần/Triệt on the zone of a target. An UNSPECIFIED scope (no palace stated by the source) stays blocked. */
+/** Tuần/Triệt on the zone of a target. Blocked unless MARKER_LEAF_CONTRACT is active and the scope names a zone. */
 function markerLeaf(node, chartData, path) {
+    if (!MARKER_LEAF_CONTRACT.active || node.scope === MARKER_SCOPE_UNSPECIFIED || !node.target) return blockedLeaves.marker(node, path);
+    return scopedMarkerFacts(node, chartData, path);
+}
+
+/** Inert geometry reader for a scoped marker (see MARKER_LEAF_CONTRACT). Never reached from evaluateLeaf while the gate is off. */
+export function scopedMarkerFacts(node, chartData, path = '$') {
     if (node.scope === MARKER_SCOPE_UNSPECIFIED || !node.target) return blockedLeaves.marker(node, path);
     const { chart, markersKnown } = chartData;
     const palace = getPalaceByFunction(chart, node.target);

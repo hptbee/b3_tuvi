@@ -301,6 +301,7 @@ export const unitTests = [
     'test/formationsV3Definitions.test.mjs',
     'test/formationsV3Peers.test.mjs',
     'test/formationsV3Boundary.test.mjs',
+    'test/formationsV3Catalog.test.mjs',
     'test/sprint9Closure.test.mjs',
     'test/conditionEval.test.mjs',
     'test/qualityEdges.test.mjs',

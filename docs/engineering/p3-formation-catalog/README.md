@@ -22,10 +22,12 @@ All additions are inside the existing formation V3 engine; no competing engine, 
 | File | Change |
 | --- | --- |
 | `formationsV3/catalogV1.js` (new) | 9 definitions, 1 convention, `TRUSTED_FORMATION_*` pools (V1 + catalog) |
-| `formationsV3/sources.js` | Optional `evidenceHolds` on a definition can only lower evidence below COMPLETE (never raise it); holds are listed as `EVIDENCE_HOLD:*` limitations |
-| `formationsV3/leaves.js` | New leaves `flank_any` (giáp by a star set), `cluster` (≥ n of an explicit source-bound set in a zone), scoped `marker` (Tuần/Triệt on a named zone). `BRIGHTNESS_LEAF_CONTRACT` records that brightness stays `BLOCKED_OPERAND:brightness` while `MDC-P2BR/1` is not adopted for formations |
+| `formationsV3/sources.js` | Optional `evidenceHolds` on a definition can only lower evidence below COMPLETE (never raise it); holds are listed as `EVIDENCE_HOLD:*` limitations. `normalizeEvidence` applies them from the evaluator's own pooled definition, so evidence loaded from a hold-free copy cannot bypass them |
+| `formationsV3/leaves.js` | New leaves `flank_any` (giáp by a star set), `cluster` (≥ n of an explicit source-bound set in a zone), scoped `marker` syntax (Tuần/Triệt on a named zone). No Tuần/Triệt scope contract exists, so every marker leaf stays `BLOCKED_OPERAND:marker` (`MARKER_LEAF_CONTRACT.active: false`). The zone reader `scopedMarkerFacts` is inert and exported only for fixture tests. `BRIGHTNESS_LEAF_CONTRACT` records that brightness stays `BLOCKED_OPERAND:brightness` while `MDC-P2BR/1` is not adopted for formations |
 | `formationsV3/definitions.js` | Validator support for the new leaves; `tu_hoa` may record its seat (still blocked); origin `RESEARCH_ENUMERATED`; builders exported for the catalog |
 | `formationsV3/structure.js` (new) | `cachStateOf` (thành cách / phá cách structural labels), `analyzeFormationSet` (geometry-derived mutual exclusion FX-01, FX-02; priority list empty, any priority `NOT_APPLIED`) |
+| `backend/test/formationsV3Catalog.test.mjs` (new, registered in `runTests.mjs`) | Covers the catalog, `flank_any`, `cluster`, the gated marker and `scopedMarkerFacts`, `markersKnown`, `structure.js` (FX-01/FX-02, priority `NOT_APPLIED`) and `evidenceHolds`, with a regression test for the hold bypass. **Not run** (owner-directed development mode) |
+| `backend/scripts/formationCatalogCohort.mjs` (new) | Read-only cohort oracle that prints the §3 figures as JSON |
 | `formationsV3/evaluate.js`, `chartFacts.js` | Evaluator trusts V1 + catalog; `markersKnown` fact (engine cast, or synthetic `markersCast: true`). V1 line positions cited by D-2 (`evaluate.js:99-102`) unchanged |
 | `engine/ruleEngine.js` | `zoneIds` exported (reuse, no behaviour change) |
 
@@ -47,7 +49,7 @@ All source-bound entries: Tân Biên retypeset, digest pinned in code, every acc
 | FD-P3-54 | Phủ Tướng Triều Viên | 19.2.5+19.5 | Mệnh/Quan Lộc: bright Phủ tọa + Tướng chiếu, or reverse (CONV-CHIEU-ZONE); Q-19.5 | CONFLICT (recorded against a superseded rule; flagged for re-review) | brightness, convention, Q-19.5 | DNA 868 / U 284 |
 | FD-P57 | Không Kiếp Giáp Mệnh | none (PASSAGE_NOT_LOCATED) | Địa Không / Địa Kiếp split flanks (formulaV1 geometry) | unsourced peer | never positive | DNA 1058 / U 94 |
 
-Cohort: 1,152 engine casts (years 1960–2007 × months 1/4/7/10 × hours 1/9/17 × both sexes, day 15), run as an ad-hoc smoke script, not a test. V1 results on the same cohort were unchanged in kind (FD-02 APPLIES 196, FD-06 APPLIES 174). `analyzeFormationSet` found 0 exclusion violations. Geometry checked on the cohort: Thiên Tướng is always 4 branches after Thiên Phủ, Cự Môn 1 after Tham Lang, Kình Dương and Đà La 2 apart.
+Cohort: 1,152 engine casts (years 1960–2007 × months 1/4/7/10 × hours 1/9/17 × both sexes, day 15), produced by `node backend/scripts/formationCatalogCohort.mjs`. That oracle is a local script run at this branch's head, not a test or CI result. V1 results on the same cohort were unchanged in kind (FD-02 APPLIES 196, FD-06 APPLIES 174). `analyzeFormationSet` found 0 exclusion violations. Geometry checked on the cohort: Thiên Tướng is always 4 branches after Thiên Phủ, Cự Môn 1 after Tham Lang, Kình Dương and Đà La 2 apart.
 
 Convention added (`UNAPPROVED`): `CONV-CHIEU-ZONE` (aspect | opposite) for bare "chiếu". The `opposite` alternative is recorded as unsatisfiable and not source-stated. A `CONV-LOC-MA-SEAT` convention from the first revision was dropped: its `opposite` seat contradicted the source.
 

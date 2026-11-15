@@ -108,6 +108,10 @@ const BLANK = { researchId: null, sourceId: null, editionId: null, locator: null
  * Unsourced peers: never positive anyway (capBySource), evidence is disclosed only. Synthetic fixtures: plain objects allowed.
  */
 export function normalizeEvidence(definition, raw) {
+    return applyEvidenceHolds(definition, normalizeRaw(definition, raw));
+}
+
+function normalizeRaw(definition, raw) {
     const own = { researchId: definition.source?.researchId ?? definition.researchRef ?? null };
     if (definition.usage === 'synthetic_test_fixture') {
         return raw && ['COMPLETE', 'INCOMPLETE', 'CONFLICT'].includes(raw.state)
@@ -117,4 +121,17 @@ export function normalizeEvidence(definition, raw) {
     const matches = raw && trusted.has(raw) && raw.researchId === own.researchId
         && (definition.usage !== 'source_bound' || (raw.passageDigest === s.passageDigest && raw.sourceId === s.sourceId && raw.editionId === s.editionId && raw.locator === s.locator));
     return matches ? raw : freeze({ ...BLANK, ...own });
+}
+
+/**
+ * Holds come from the definition the evaluator resolved from its own pool, never from the definition a caller handed to
+ * loadFormationSources: a loader-stamped COMPLETE built from a hold-free copy is still lowered here. Holds only lower
+ * COMPLETE to INCOMPLETE; CONFLICT and INCOMPLETE keep their state.
+ */
+function applyEvidenceHolds(definition, evidence) {
+    const holds = Array.isArray(definition?.evidenceHolds) ? definition.evidenceHolds.filter(h => typeof h === 'string' && h.length > 0) : [];
+    if (!holds.length) return evidence;
+    const tags = holds.map(h => `EVIDENCE_HOLD:${h}`);
+    const limitations = [...evidence.limitations, ...tags.filter(tag => !evidence.limitations.includes(tag))];
+    return freeze({ ...evidence, state: evidence.state === 'COMPLETE' ? 'INCOMPLETE' : evidence.state, limitations });
 }
