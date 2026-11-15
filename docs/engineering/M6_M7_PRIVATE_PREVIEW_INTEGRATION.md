@@ -19,7 +19,7 @@
 
 Loading the default V3 release runtime and building its executor is synchronous. The M6 author measured about 17 s for the load and 7 s for the executor build. Run inside the shared worker, that work would block every other preview kind past the transport's 5 s timer, and that timer terminates the shared worker.
 
-So `transport.js` supervises a separate synthesis worker:
+So `transport.js` supervises a separate synthesis worker. It is **opt-in**: `startLocalPreview(root, { synthesis: true })` is passed only by the explicit Vite evaluator workflow (`frontend/localV3Transport.js`). Every other caller, including the existing preview tests, never starts it and gets `RELEASED_SYNTHESIS_UNAVAILABLE` for synthesis requests. Under the supervisor:
 
 - the shared worker's 30 s startup budget and 5 s request limit are unchanged;
 - the synthesis worker is started **only after the server listens**. If the shared worker or `server.listen` fails, the shared worker is terminated and no synthesis worker exists, so no startup failure path can leave a worker keeping the dev process alive;
@@ -65,7 +65,7 @@ Routing happens inside the existing request handler, after these existing checks
 - the `LOCAL_PROFILE` profile;
 - a digest that matches a fresh `castLocalChart` of the input.
 
-It then calls `buildReleasedSynthesis(input)`. The synthesis reads only runtime-authorized records (`interpretIdentified`), so no WITHHELD record can reach the envelope. Neither the envelope nor the synthesis retains birth input.
+It then calls `buildReleasedSynthesis(input)`. The envelope carries `natal: { chartId, revision }` (the committed digest), so the frontend adapter can bind the response to the committed chart. The adapter checks this digest and the school, the same way the temporal adapter checks `natal.revision`. The synthesis reads only runtime-authorized records (`interpretIdentified`), so no WITHHELD record can reach the envelope. Neither the envelope nor the synthesis retains birth input.
 
 The synthesis worker's heap limit is 1024 MB. That figure is an assumption: memory use was **not measured** in this change, because the worktree has no installed dependencies.
 
@@ -178,5 +178,8 @@ Ordinary dev must return 403 for:
   - an esbuild transform-only syntax check of the new JSX.
 - **Not measured:** warm-up time and heap of the synthesis worker. The 120 s and 1024 MB figures are conservative assumptions.
 - **Synthesis recovery:** the synthesis worker is restarted at most once. After that, the preview workflow must be restarted.
-- **No component tests:** none were added for the new panels, and they should be added before final integration.
+- **Tests authored, NOT_RUN:**
+  - `backend/test/privateSynthesisPreview.test.mjs` (registered in `unitTests`) covers the supervisor, orphan-free startup, opt-in, honest codes, digest binding and cast divergence;
+  - `frontend/src/preview/privateSynthesisPreview.test.js` covers adapter rejection of non-WITHHELD DTOs, chart binding and RESOLVED* without adoption.
+  - There are still no rendering tests for the two panels.
 - **Not in scope:** public synthesis or temporal sections. A public synthesis needs D-4 adoption, a versioned public contract and per-claim review (M6 §5). Public temporal readings need D-7 and released temporal clauses.

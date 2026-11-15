@@ -16,7 +16,8 @@ const exact = (v, keys) => v && typeof v === 'object' && !Array.isArray(v) && Ob
 const id = v => typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(v);
 
 /** selection: { kind: 'released-synthesis', chartId }. Returns a promise of the preview envelope; throws on any mismatch. */
-export async function createReleasedSynthesisPreview(raw, build = buildReleasedSynthesis) {
+/** `build` and `runtimeCast` are test seams; the defaults are the server's own synthesis and the V3 runtime's cast. */
+export async function createReleasedSynthesisPreview(raw, build = buildReleasedSynthesis, runtimeCast = normalizedChartCastOf) {
     const snap = snapshotData(raw, { nodes: 64, depth: 4, keys: 12, string: 256 });
     if (!snap.ok || !exact(snap.value, ['chartDigest', 'input', 'profile', 'selection'])) throw Error('INVALID_RELEASED_SYNTHESIS_REQUEST');
     const request = snap.value, selection = request.selection;
@@ -30,11 +31,13 @@ export async function createReleasedSynthesisPreview(raw, build = buildReleasedS
     const { day, month, year, hour, gender } = parsed.value;
     // buildReleasedSynthesis recasts through normalizedChartCastOf (the V3 runtime's own cast). Both casts must give the
     // committed digest, so the synthesis is about exactly the chart the browser committed; any divergence fails closed.
-    const runtimeChart = normalizedChartCastOf({ name: '', day, month, year, hour, gender })?.chart;
+    const runtimeChart = runtimeCast({ name: '', day, month, year, hour, gender })?.chart;
     if (!runtimeChart?.ok || chartDigest(runtimeChart) !== request.chartDigest) throw Error('RELEASED_SYNTHESIS_CAST_DIVERGENCE');
     // The synthesis reads only runtime-authorized records; it retains no birth input or name.
     const synthesis = await build({ day, month, year, hour, gender });
-    const dto = { schemaVersion: RELEASED_SYNTHESIS_PREVIEW_VERSION, selection: { ...selection }, state: 'ready', synthesis };
+    // `natal.revision` echoes the committed digest (as the temporal preview does) so the browser can bind the response.
+    const dto = { schemaVersion: RELEASED_SYNTHESIS_PREVIEW_VERSION, selection: { ...selection }, state: 'ready',
+        natal: { chartId: `natal:${request.chartDigest}`, revision: request.chartDigest }, synthesis };
     if (Buffer.byteLength(JSON.stringify(dto)) > RELEASED_SYNTHESIS_PREVIEW_LIMIT) throw Error('RELEASED_SYNTHESIS_RESPONSE_LIMIT');
     return dto;
 }

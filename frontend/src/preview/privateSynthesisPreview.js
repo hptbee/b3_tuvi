@@ -65,17 +65,20 @@ function validEvidence(e, functionId) {
     && e.content && typeof e.content === 'object' && e.content.applicability === 'APPLIES' && e.content.starId === e.starId
     && Array.isArray(e.content.paragraphs) && e.content.paragraphs.length > 0 && e.content.paragraphs.every(p => typeof p === 'string');
 }
-export function adaptReleasedSynthesisPreview(raw, selection) {
+export async function adaptReleasedSynthesisPreview(raw, selection, committed) {
   const invalid = { state: 'invalid_response' };
   try {
     const wire = snapshotPreviewData(raw);
-    if (!exact(wire, ['schemaVersion', 'selection', 'state', 'synthesis']) || wire.schemaVersion !== RELEASED_SYNTHESIS_PREVIEW_VERSION || wire.state !== 'ready'
+    if (!exact(wire, ['schemaVersion', 'selection', 'state', 'natal', 'synthesis']) || wire.schemaVersion !== RELEASED_SYNTHESIS_PREVIEW_VERSION || wire.state !== 'ready'
       || !exact(wire.selection, ['kind', 'chartId']) || wire.selection.kind !== 'released-synthesis' || wire.selection.chartId !== selection?.chartId) return invalid;
+    // Bind the response to the chart this browser committed (same digest the request carried), like the temporal adapter.
+    const expected = await createPreviewRequest({ selection, committed });
+    if (!exact(wire.natal, ['chartId', 'revision']) || wire.natal.revision !== expected.chartDigest || wire.natal.chartId !== `natal:${expected.chartDigest}`) return invalid;
     const s = wire.synthesis;
     // The synthesis DTO itself is never published (D4 hold); a value other than WITHHELD is a contract break.
     if (!s || s.schema !== RELEASED_SYNTHESIS_SCHEMA || s.audience !== 'PRIVATE_INTERNAL' || s.publication !== 'WITHHELD') return invalid;
     if (s.ok !== true) return typeof s.code === 'string' ? { state: 'refused', code: s.code } : invalid;
-    if (!Array.isArray(s.palaces) || s.palaces.length !== 12 || !s.wholeChart || s.wholeChart.method !== 'NONE' || s.wholeChart.interpretation !== null
+    if (s.schoolId !== expected.profile.schoolId || !Array.isArray(s.palaces) || s.palaces.length !== 12 || !s.wholeChart || s.wholeChart.method !== 'NONE' || s.wholeChart.interpretation !== null
       || s.wholeChart.publication !== 'WITHHELD' || typeof s.synthesisDigest !== 'string') return invalid;
     const palaces = [];
     for (const p of s.palaces) {

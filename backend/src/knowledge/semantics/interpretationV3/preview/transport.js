@@ -15,22 +15,25 @@ const loopback=address=>['127.0.0.1','::1','::ffff:127.0.0.1'].includes(address)
  * worker (startup failure or timeout, unexpected exit, request timeout) is terminated. It is replaced at most
  * SYNTHESIS_MAX_RESTARTS times, then the synthesis stays 'failed' (fail closed) until the workflow is restarted.
  */
-function superviseSynthesisWorker(){
+export const spawnSynthesisWorker=()=>new Worker(new URL('./synthesisWorker.js',import.meta.url),{resourceLimits:{maxOldGenerationSizeMb:1024,stackSizeMb:4},execArgv:[]});
+const createSharedWorker=root=>new Worker(new URL('./worker.js',import.meta.url),{workerData:{root},resourceLimits:{maxOldGenerationSizeMb:256,stackSizeMb:4},execArgv:[]});
+/** Exported for tests: `spawn` returns a worker-like EventEmitter with terminate(); limits are fixed by default. */
+export function superviseSynthesisWorker({spawn:spawnWorker=spawnSynthesisWorker,startupTimeoutMs=SYNTHESIS_STARTUP_TIMEOUT_MS,maxRestarts=SYNTHESIS_MAX_RESTARTS}={}){
     const state={status:'warming',worker:null,restarts:0,closed:false};
     const lost=()=>{
         const previous=state.worker;state.worker=null;void previous?.terminate();
-        if(state.closed||state.restarts>=SYNTHESIS_MAX_RESTARTS){state.status='failed';return;}
+        if(state.closed||state.restarts>=maxRestarts){state.status='failed';return;}
         state.restarts+=1;spawn();
     };
     function spawn(){
         state.status='warming';
         let worker;
-        try { worker=new Worker(new URL('./synthesisWorker.js',import.meta.url),{resourceLimits:{maxOldGenerationSizeMb:1024,stackSizeMb:4},execArgv:[]}); }
+        try { worker=spawnWorker(); }
         catch { state.status='failed'; return; }
         state.worker=worker;
         // Events of a replaced worker never touch the current state.
         const current=()=>state.worker===worker;
-        const timer=setTimeout(()=>{if(current())lost();},SYNTHESIS_STARTUP_TIMEOUT_MS);
+        const timer=setTimeout(()=>{if(current())lost();},startupTimeoutMs);
         worker.once('message',message=>{clearTimeout(timer);if(!current())return;if(message?.ready===true&&state.status==='warming')state.status='ready';else lost();});
         worker.on('error',()=>{clearTimeout(timer);if(current())lost();});
         worker.on('exit',()=>{clearTimeout(timer);if(current())lost();});
@@ -38,9 +41,14 @@ function superviseSynthesisWorker(){
     spawn();
     return {state,lost,close:async()=>{state.closed=true;state.status='failed';const previous=state.worker;state.worker=null;await previous?.terminate();}};
 }
-export async function startLocalPreview(root) {
+/**
+ * `synthesis` is opt-in (the explicit Vite workflow passes true): the released-synthesis worker loads the full V3 release
+ * runtime (~1 GB heap limit, ~24 s), so ordinary preview callers and their tests never start it; its requests then get
+ * RELEASED_SYNTHESIS_UNAVAILABLE. `createWorker` and `superviseSynthesis` are test seams only.
+ */
+export async function startLocalPreview(root,{synthesis:withSynthesis=false,createWorker=createSharedWorker,superviseSynthesis=superviseSynthesisWorker}={}) {
     const token=randomBytes(32).toString('hex');
-    const worker=new Worker(new URL('./worker.js',import.meta.url),{workerData:{root},resourceLimits:{maxOldGenerationSizeMb:256,stackSizeMb:4},execArgv:[]});
+    const worker=createWorker(root);
     let stopped=false,busy=false;
     try { await new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>{worker.terminate();reject(Error('PREVIEW_STARTUP_TIMEOUT'));},30000);
@@ -78,8 +86,9 @@ export async function startLocalPreview(root) {
             let value;
             if(request?.selection?.kind===SYNTHESIS_KIND){
                 // Honest status instead of a silent wait: the synthesis worker may still be warming or may have failed.
-                const current=synthesis?.state;
-                if(!current||current.status==='warming')return finish(503,{error:'RELEASED_SYNTHESIS_WARMING'});
+                if(!synthesis)return finish(503,{error:'RELEASED_SYNTHESIS_UNAVAILABLE'}); // not enabled for this preview
+                const current=synthesis.state;
+                if(current.status==='warming')return finish(503,{error:'RELEASED_SYNTHESIS_WARMING'});
                 if(current.status!=='ready'||!current.worker)return finish(503,{error:'RELEASED_SYNTHESIS_UNAVAILABLE'});
                 // A timeout terminates this worker; the supervisor replaces it within its restart cap, else stays failed.
                 try { value=await exchange(current.worker,request,SYNTHESIS_REQUEST_TIMEOUT_MS,()=>{synthesis.lost();}); }
@@ -92,7 +101,7 @@ export async function startLocalPreview(root) {
     server.headersTimeout=3000;server.requestTimeout=8000;server.keepAliveTimeout=1000;server.maxConnections=4;
     try { await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{server.off('error',reject);resolve();});}); }
     catch (error) { stopped=true; await worker.terminate(); throw error; }
-    synthesis=superviseSynthesisWorker();
+    if(withSynthesis)synthesis=superviseSynthesis();
     return {url:`http://127.0.0.1:${server.address().port}${PREVIEW_PATH}`,token,
-        close:async()=>{stopped=true;await synthesis.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await worker.terminate();}};
+        close:async()=>{stopped=true;await synthesis?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await worker.terminate();}};
 }
