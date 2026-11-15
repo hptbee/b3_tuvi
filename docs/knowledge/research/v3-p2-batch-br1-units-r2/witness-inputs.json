@@ -1,0 +1,2431 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "evaluationState": "expected = role expectation once MDC-P2BR/1 is active; expectedUnderSimulatedContract = encoded trees under the production palace hook with a SYNTHETIC in-memory W2 approval (SIMULATED_ADOPTION_TEST_ONLY, not an approval or adoption), equal to expected for every case; intrinsicToday = default path without a hook; registeredToday = UNRESOLVED (not registered; READY_PENDING_DECISION). r2: results re-derived for the r2 trees (tools/equivalence.mjs); frozenExpected keeps the frozen value",
+  "cases": [
+    {
+      "id": "P2:thien_co:quan_loc:1#positive",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 12,
+        "gender": 1
+      },
+      "hourBranch": 7,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "tuong_quan",
+          "thai_phu",
+          "thai_tue"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "dau_quan"
+        ]
+      },
+      "expected": "APPLIES",
+      "expectedUnderSimulatedContract": "APPLIES",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
+      "frozenExpected": "APPLIES"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#grade_fails",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "grade_fails",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 7,
+        "hour": 22,
+        "gender": 1
+      },
+      "hourBranch": 12,
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_co",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "da_la",
+          "quan_phu_1ee7"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_luong",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "phong_cao",
+          "duong_phu",
+          "thien_tho",
+          "hoa_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#grade_unresolved",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "grade_unresolved",
+      "input": {
+        "year": 1960,
+        "month": 9,
+        "day": 22,
+        "hour": 16,
+        "gender": 1
+      },
+      "hourBranch": 9,
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_co",
+          "thien_tho",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_am",
+          "ta_phu",
+          "van_tinh",
+          "thien_quan",
+          "hoa_khoa",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#tail_present",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "tail_present",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "hourBranch": 3,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_co",
+          "ta_phu",
+          "van_khuc",
+          "thien_tho",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "cu_mon",
+          "tuong_quan",
+          "an_quang",
+          "thai_tue",
+          "dau_quan"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#opposite_only",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 10,
+        "gender": 1
+      },
+      "hourBranch": 6,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "an_quang",
+          "dia_khong",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#listed_cohost",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 2,
+        "gender": 1
+      },
+      "hourBranch": 2,
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thien_co",
+          "thien_luong",
+          "thanh_long",
+          "hong_loan",
+          "an_quang",
+          "nguyet_duc",
+          "hoa_khoa",
+          "tu_phu",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thien_hy",
+          "thien_quy",
+          "benh_phu",
+          "truc_phu",
+          "dia_khong",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#wrong_host",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#positive",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 2,
+        "day": 25,
+        "hour": 10,
+        "gender": 1
+      },
+      "hourBranch": 6,
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_co",
+          "thien_y",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "thien_dieu",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_luong",
+          "thanh_long",
+          "dia_giai",
+          "phong_cao",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES",
+      "expectedUnderSimulatedContract": "APPLIES",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
+      "frozenExpected": "APPLIES"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#grade_fails",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "grade_fails",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 10,
+        "gender": 1
+      },
+      "hourBranch": 6,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "an_quang",
+          "dia_khong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#grade_unresolved",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "grade_unresolved",
+      "input": {
+        "year": 1960,
+        "month": 9,
+        "day": 22,
+        "hour": 16,
+        "gender": 1
+      },
+      "hourBranch": 9,
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_co",
+          "thien_tho",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_am",
+          "ta_phu",
+          "van_tinh",
+          "thien_quan",
+          "hoa_khoa",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#tail_present",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "tail_present",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 7,
+        "hour": 22,
+        "gender": -1
+      },
+      "hourBranch": 12,
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_co",
+          "luc_si",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "da_la"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_luong",
+          "hi_than",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "phong_cao",
+          "duong_phu",
+          "thien_tho",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#opposite_only",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 22,
+        "hour": 10,
+        "gender": 1
+      },
+      "hourBranch": 6,
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_co",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "duong_phu",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_luong",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "phong_cao",
+          "thien_tho",
+          "da_la",
+          "quan_phu_1ee7",
+          "hoa_tinh"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#listed_cohost",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 2,
+        "gender": 1
+      },
+      "hourBranch": 2,
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thien_co",
+          "thien_luong",
+          "thanh_long",
+          "hong_loan",
+          "an_quang",
+          "nguyet_duc",
+          "hoa_khoa",
+          "tu_phu",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thien_hy",
+          "thien_quy",
+          "benh_phu",
+          "truc_phu",
+          "dia_khong",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#wrong_host",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#positive",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 12,
+        "gender": 1
+      },
+      "hourBranch": 7,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "thien_quy",
+          "bat_toa",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "expectedUnderSimulatedContract": "APPLIES",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
+      "frozenExpected": "APPLIES"
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#grade_fails",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "grade_fails",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 7,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_co",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "an_quang",
+          "thien_quy",
+          "da_la",
+          "quan_phu_1ee7",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_luong",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "duong_phu",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "expectedUnderSimulatedContract": "EXCLUDED",
+      "intrinsicToday": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#grade_unresolved",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "grade_unresolved",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 28,
+        "hour": 8,
+        "gender": 1
+      },
+      "hourBranch": 5,
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_co",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_thuong",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_am",
+          "van_tinh",
+          "thien_quan",
+          "hoa_khoa",
+          "tieu_hao",
+          "truc_phu",
+          "thien_hinh"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#tail_present",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "tail_present",
+      "input": {
+        "year": 1960,
+        "month": 6,
+        "day": 1,
+        "hour": 10,
+        "gender": 1
+      },
+      "hourBranch": 6,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_co",
+          "huu_bat",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "dia_khong",
+          "thien_khoc",
+          "thien_hu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "cu_mon",
+          "tuong_quan",
+          "thien_giai",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "expectedUnderSimulatedContract": "EXCLUDED",
+      "intrinsicToday": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
+      "frozenExpected": "EXCLUDED"
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#opposite_only",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 4,
+        "hour": 2,
+        "gender": 1
+      },
+      "hourBranch": 2,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_co",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "cu_mon",
+          "tuong_quan",
+          "thai_tue",
+          "dia_kiep"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#listed_cohost",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 6,
+        "gender": 1
+      },
+      "hourBranch": 4,
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "thien_tho",
+          "tieu_hao",
+          "dau_quan",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thai_phu",
+          "van_tinh",
+          "thien_tai",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#wrong_host",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#positive",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 6,
+        "day": 16,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_co",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "thien_hinh",
+          "thien_su",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_luong",
+          "thanh_long",
+          "thien_tai",
+          "thien_tho",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES",
+      "expectedUnderSimulatedContract": "APPLIES",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
+      "frozenExpected": "APPLIES"
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#grade_fails",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "grade_fails",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 20,
+        "gender": 1
+      },
+      "hourBranch": 11,
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_co",
+          "thien_quy",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thai_am",
+          "nguyet_duc",
+          "hoa_khoa",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "expectedUnderSimulatedContract": "EXCLUDED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#grade_unresolved",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "grade_unresolved",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 8,
+        "gender": 1
+      },
+      "hourBranch": 5,
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_co",
+          "an_quang",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_su",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_am",
+          "van_tinh",
+          "thien_quan",
+          "hoa_khoa",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#tail_present",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "tail_present",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 2,
+        "gender": 1
+      },
+      "hourBranch": 2,
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_co",
+          "thien_giai",
+          "thai_phu",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_su"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_luong",
+          "tau_thu",
+          "thien_tho",
+          "hoa_khoa",
+          "tang_mon",
+          "dau_quan"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#opposite_only",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 14,
+        "gender": 1
+      },
+      "hourBranch": 8,
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_co",
+          "tau_thu",
+          "thai_phu",
+          "tang_mon",
+          "thien_su"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "thien_tho",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "dau_quan"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#listed_cohost",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 20,
+        "gender": 1
+      },
+      "hourBranch": 11,
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_co",
+          "thien_luong",
+          "thien_hy",
+          "thien_tho",
+          "hoa_khoa",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dau_quan",
+          "thien_su",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "thanh_long",
+          "hong_loan",
+          "thai_phu",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#wrong_host",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "thien_su",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "phong_cao",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#positive",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 22,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_quy",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "expectedUnderSimulatedContract": "APPLIES",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
+      "frozenExpected": "APPLIES"
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#grade_fails",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "grade_fails",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 22,
+        "gender": 1
+      },
+      "hourBranch": 12,
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_co",
+          "tau_thu",
+          "phong_cao",
+          "thien_tai",
+          "tang_mon"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_thuong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "expectedUnderSimulatedContract": "EXCLUDED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#grade_unresolved",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "grade_unresolved",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 13,
+        "hour": 16,
+        "gender": 1
+      },
+      "hourBranch": 9,
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_co",
+          "an_quang",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_am",
+          "van_tinh",
+          "thien_quan",
+          "hoa_khoa",
+          "tieu_hao",
+          "truc_phu",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#tail_present",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "tail_present",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 7,
+        "hour": 16,
+        "gender": -1
+      },
+      "hourBranch": 9,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_co",
+          "thanh_long",
+          "thien_phuc",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "cu_mon",
+          "van_khuc",
+          "bat_toa",
+          "benh_phu",
+          "thai_tue",
+          "thien_thuong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "expectedUnderSimulatedContract": "EXCLUDED",
+      "intrinsicToday": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
+      "frozenExpected": "EXCLUDED"
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#opposite_only",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 5,
+        "day": 10,
+        "hour": 8,
+        "gender": 1
+      },
+      "hourBranch": 5,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "tuong_quan",
+          "thai_tue",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "van_xuong",
+          "phong_cao",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#listed_cohost",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "hourBranch": 3,
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_co",
+          "thien_luong",
+          "thien_hy",
+          "thien_tai",
+          "hoa_khoa",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "thanh_long",
+          "hong_loan",
+          "phong_cao",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#wrong_host",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#positive",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 7,
+        "day": 13,
+        "hour": 12,
+        "gender": 1
+      },
+      "hourBranch": 7,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thai_duong",
+          "thien_y",
+          "thien_phuc",
+          "hoa_loc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_dieu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_luong",
+          "tuong_quan",
+          "dia_giai",
+          "thai_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "expectedUnderSimulatedContract": "APPLIES",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
+      "frozenExpected": "APPLIES"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#grade_fails",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "grade_fails",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 28,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thai_duong",
+          "thanh_long",
+          "van_xuong",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "hoa_loc",
+          "dieu_khach",
+          "linh_tinh",
+          "qua_tu",
+          "thien_thuong",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "thai_am",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_khuc",
+          "long_tri",
+          "thien_y",
+          "hoa_cai",
+          "hoa_khoa",
+          "benh_phu",
+          "thien_dieu",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#grade_unresolved",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "grade_unresolved",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 16,
+        "gender": 1
+      },
+      "hourBranch": 9,
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "tieu_hao",
+          "truc_phu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "an_quang",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#tail_present",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "tail_present",
+      "input": {
+        "year": 1960,
+        "month": 5,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "hourBranch": 7,
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thai_duong",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_xuong",
+          "long_tri",
+          "thien_y",
+          "hoa_cai",
+          "hoa_loc",
+          "benh_phu",
+          "linh_tinh",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thai_am",
+          "thanh_long",
+          "van_khuc",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "hoa_khoa",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "expectedUnderSimulatedContract": "EXCLUDED",
+      "intrinsicToday": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
+      "frozenExpected": "EXCLUDED"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#opposite_only",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1962,
+        "month": 7,
+        "day": 25,
+        "hour": 12,
+        "gender": 1
+      },
+      "hourBranch": 7,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thai_duong",
+          "hi_than",
+          "quan_phu_f9",
+          "long_tri",
+          "thien_y",
+          "bat_toa",
+          "thien_phuc",
+          "thien_dieu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "dia_giai",
+          "thai_phu",
+          "thien_quy",
+          "hoa_loc",
+          "kinh_duong",
+          "dieu_khach"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#listed_cohost",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 20,
+        "gender": 1
+      },
+      "hourBranch": 11,
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#wrong_host",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#positive",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 7,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_duong",
+          "tuong_quan",
+          "dia_giai",
+          "hoa_loc",
+          "thai_tue",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_luong",
+          "thien_y",
+          "thai_phu",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_dieu"
+        ]
+      },
+      "expected": "APPLIES",
+      "expectedUnderSimulatedContract": "APPLIES",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
+      "frozenExpected": "APPLIES"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#grade_fails",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "grade_fails",
+      "input": {
+        "year": 1960,
+        "month": 5,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "hourBranch": 7,
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thai_duong",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_xuong",
+          "long_tri",
+          "thien_y",
+          "hoa_cai",
+          "hoa_loc",
+          "benh_phu",
+          "linh_tinh",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thai_am",
+          "thanh_long",
+          "van_khuc",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "hoa_khoa",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#grade_unresolved",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "grade_unresolved",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 16,
+        "gender": 1
+      },
+      "hourBranch": 9,
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "tieu_hao",
+          "truc_phu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "an_quang",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#tail_present",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "tail_present",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 28,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thai_duong",
+          "thanh_long",
+          "van_xuong",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "hoa_loc",
+          "dieu_khach",
+          "linh_tinh",
+          "qua_tu",
+          "thien_thuong",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "thai_am",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_khuc",
+          "long_tri",
+          "thien_y",
+          "hoa_cai",
+          "hoa_khoa",
+          "benh_phu",
+          "thien_dieu",
+          "thien_la"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#opposite_only",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1966,
+        "month": 7,
+        "day": 25,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_duong",
+          "hi_than",
+          "dia_giai",
+          "thien_tru",
+          "thien_phuc",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "thien_y",
+          "thai_phu",
+          "kinh_duong",
+          "thai_tue",
+          "thien_dieu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#listed_cohost",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 20,
+        "gender": 1
+      },
+      "hourBranch": 11,
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#wrong_host",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#positive",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 4,
+        "day": 19,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_duong",
+          "van_tinh",
+          "hoa_quyen",
+          "dai_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_luong",
+          "ta_phu",
+          "thien_khoi",
+          "dao_hoa",
+          "thai_phu",
+          "thien_tru",
+          "nguyet_duc",
+          "tieu_hao",
+          "tu_phu"
+        ]
+      },
+      "expected": "APPLIES",
+      "expectedUnderSimulatedContract": "APPLIES",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
+      "frozenExpected": "APPLIES"
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#grade_fails",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "grade_fails",
+      "input": {
+        "year": 1961,
+        "month": 2,
+        "day": 22,
+        "hour": 12,
+        "gender": 1
+      },
+      "hourBranch": 7,
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thai_duong",
+          "tau_thu",
+          "thieu_am",
+          "ta_phu",
+          "van_xuong",
+          "thien_quy",
+          "hoa_quyen",
+          "linh_tinh",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thai_am",
+          "phuc_duc",
+          "huu_bat",
+          "van_khuc",
+          "an_quang",
+          "thien_duc",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#grade_unresolved",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "grade_unresolved",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 4,
+        "hour": 2,
+        "gender": 1
+      },
+      "hourBranch": 2,
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "tieu_hao",
+          "truc_phu",
+          "thien_hinh",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "van_khuc",
+          "thien_tho",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#tail_present",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "tail_present",
+      "input": {
+        "year": 1963,
+        "month": 4,
+        "day": 7,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_duong",
+          "loc_ton",
+          "bac_si",
+          "phuc_duc",
+          "dao_hoa",
+          "hong_loan",
+          "thien_duc"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_luong",
+          "thieu_am",
+          "ta_phu",
+          "thien_hy",
+          "thai_phu",
+          "thien_quan",
+          "phi_liem"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#opposite_only",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1966,
+        "month": 3,
+        "day": 25,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_duong",
+          "hi_than",
+          "an_quang",
+          "thien_tru",
+          "thien_phuc",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "ta_phu",
+          "thai_phu",
+          "kinh_duong",
+          "thai_tue"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "expectedUnderSimulatedContract": "UNRESOLVED",
+      "intrinsicToday": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
+      "frozenExpected": "UNRESOLVED"
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#listed_cohost",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 16,
+        "gender": 1
+      },
+      "hourBranch": 9,
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thai_am",
+          "thai_duong",
+          "tau_thu",
+          "tang_mon",
+          "hoa_tinh"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "dia_kiep",
+          "thien_khoc"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
+      "frozenExpected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#wrong_host",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "hourBranch": 1,
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
+      "intrinsicToday": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY.",
+      "frozenExpected": "DOES_NOT_APPLY"
+    }
+  ]
+}

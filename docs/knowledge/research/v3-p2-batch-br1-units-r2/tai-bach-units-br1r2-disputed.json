@@ -1105,7 +1105,8 @@
           "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
           "hourBranch": 1,
           "expectedUnderSimulatedContract": "APPLIES",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "APPLIES"
         },
         {
           "id": "grade_fails",
@@ -1151,7 +1152,8 @@
           "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
           "hourBranch": 7,
           "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "DOES_NOT_APPLY"
         },
         {
           "id": "grade_unresolved",
@@ -1192,7 +1194,8 @@
           "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
           "hourBranch": 2,
           "expectedUnderSimulatedContract": "UNRESOLVED",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "UNRESOLVED"
         },
         {
           "id": "tail_present",
@@ -1231,7 +1234,8 @@
           "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
           "hourBranch": 1,
           "expectedUnderSimulatedContract": "UNRESOLVED",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "UNRESOLVED"
         },
         {
           "id": "opposite_only",
@@ -1270,7 +1274,8 @@
           "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
           "hourBranch": 1,
           "expectedUnderSimulatedContract": "UNRESOLVED",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "UNRESOLVED"
         },
         {
           "id": "listed_cohost",
@@ -1307,7 +1312,8 @@
           "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
           "hourBranch": 9,
           "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "DOES_NOT_APPLY"
         },
         {
           "id": "wrong_host",
@@ -1346,7 +1352,8 @@
           "why": "The host star is not in the palace: DOES_NOT_APPLY.",
           "hourBranch": 1,
           "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "DOES_NOT_APPLY"
         }
       ],
       "encodeStatus": "READY_PENDING_DECISION",

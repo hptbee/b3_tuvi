@@ -36,7 +36,29 @@ Registering the frozen BR1 packets failed in two ways:
   | `no-boc-units-br1r2-disputed.json` | `P2:thai_duong:no_boc:1/2` | CSI-D-047 |
   | `tai-bach-units-br1r2-disputed.json` | `P2:thai_duong:tai_bach:1` | CSI-D-035 |
 
-- **Unchanged semantics.** `validate-batch-br1-r2.mjs` proves the following fields byte-identical to the frozen packets: unit ids, clauses, locators, conditions, exclusions, alternatives, nodes, conventions, exclusion arms, keys, encodeStatus and witnesses. The witnesses are read from the frozen `witness-inputs.json`.
+- **Cohort shape of the clean units (r2b).** Cohort registration failed with `P2_COHORT_EDITORIAL_OR_ANCHOR`. The solo gate of `derivePreparedPalaceCohort` (`v3Inputs.js`, unchanged) needs the exact host gate at the condition root, or as the first arm of a root `or`. The frozen root was `and(gate, brightness)`. Following the G3 successor, each clean unit now has:
+  - condition `or([host_stars exact [host]])`;
+  - the frozen exclusion arms unchanged at `$.items[0..2]`;
+  - the grade requirement **negated** at `$.items[3]`. An undecided leaf there (閑 seat, fold, inactive contract) is UNRESOLVED, so the unit stays fail-closed;
+  - `cohostStarId: null`.
+
+  The negation uses only leaf encodings the hook decodes:
+
+  | Unit | Clause grade | Negated arm |
+  | --- | --- | --- |
+  | `P2:thien_co:no_boc:1` | 廟 | `[V,Đ,B,H]` (= not 廟) |
+  | `P2:thien_co:huynh_de:1` | 廟旺 | `[V,Đ,B,H]` |
+  | `P2:thien_co:tat_ach:1` | 陷 | or of `[M]`, `[V]`, `[Đ]`, `[B]` |
+
+  The validator checks against the pinned W2 row that each negation is exact on every seat the gate admits. Thiên Cơ alone sits at Tý, Sửu, Tị, Ngọ, Mùi or Hợi, and the W2 grades there are only 入廟, 陷地 and 和平.
+
+  The disputed units keep the frozen trees. They are research only, and a Thái Dương set leaf has no decodable negation.
+- **Equivalence, not byte identity.** `tools/equivalence.mjs` re-casts every frozen witness and evaluates both trees with the production palace hook on a SYNTHETIC in-memory W2 approval (test-only). Result in `equivalence.json`: **56 witnesses; 53 identical; 3 changed; 0 not equivalent.**
+  - The 3 changes are the clean units' `grade_fails` witnesses, which go from DOES_NOT_APPLY to EXCLUDED. Neither result is served.
+  - APPLIES, EXCLUDED and UNRESOLVED are identical on every witness.
+  - Today's default path never decides a brightness leaf.
+  - Unit ids, clauses, locators, keys, encodeStatus, witness casts and facts stay identical to the frozen packets; the disputed units' trees are byte-identical too.
+  - `witness-inputs.json` records the r2 results, with `frozenExpected` beside each.
 
 ## Compile dry run
 
@@ -46,6 +68,15 @@ Registering the frozen BR1 packets failed in two ways:
 
 - **Clean packets:** LOADED on both loaders. Every unit is compiled and prepared, `READY_PENDING_DECISION`, publication WITHHELD.
 - **Disputed packets:** compile and prepare (LOADED on `loadP2Palaces`). The published loader fails with `PALACE_PUBLISHED_DISPUTE_CLOSURE_REQUIRED`, as expected.
+
+## Cohort gate dry check
+
+`tools/cohort-gate-check.mjs` reads the `gateOf` line and the solo-gate `if` line of `derivePreparedPalaceCohort` **verbatim** from `v3Inputs.js` and evaluates them on the units. Output is in `cohort-gate-check.observed.jsonl`:
+
+- the three clean r2 units pass;
+- the frozen shape fails with `P2_COHORT_EDITORIAL_OR_ANCHOR`, as reported.
+
+A full `derivePreparedPalaceCohort` run needs the coordinator's `PREPARED_PALACE_SOURCES` entry and a cohort successor. The cohort anchors must be `cohostMode: NAMED_IN_CONDITION` with no cohost; the BR1 drafts say `NONE`.
 
 ## Registration (coordinator)
 
@@ -61,5 +92,7 @@ The editorial drafts in `docs/engineering/release-preparation/{huynh-de,no-boc,t
 ```
 node docs/knowledge/research/v3-p2-batch-br1-units-r2/build-units.mjs --check
 node docs/knowledge/research/v3-p2-batch-br1-units-r2/validate-batch-br1-r2.mjs
-node docs/knowledge/research/v3-p2-batch-br1-units-r2/tools/dry-compile.mjs   # clean packets; exit 0
+node docs/knowledge/research/v3-p2-batch-br1-units-r2/tools/dry-compile.mjs        # clean packets; exit 0
+node docs/knowledge/research/v3-p2-batch-br1-units-r2/tools/equivalence.mjs        # 56 witnesses, 0 not equivalent
+node docs/knowledge/research/v3-p2-batch-br1-units-r2/tools/cohort-gate-check.mjs  # exit 0
 ```

@@ -39,7 +39,7 @@
       ],
       "timing": "NATAL",
       "condition": {
-        "op": "and",
+        "op": "or",
         "items": [
           {
             "op": "host_stars",
@@ -48,27 +48,6 @@
               "thien_co"
             ],
             "mode": "exact"
-          },
-          {
-            "op": "or",
-            "items": [
-              {
-                "op": "brightness",
-                "target": "huynh_de",
-                "star": "thien_co",
-                "grades": [
-                  "M"
-                ]
-              },
-              {
-                "op": "brightness",
-                "target": "huynh_de",
-                "star": "thien_co",
-                "grades": [
-                  "V"
-                ]
-              }
-            ]
           }
         ]
       },
@@ -214,24 +193,25 @@
                 "operand": "formation"
               }
             ]
+          },
+          {
+            "op": "brightness",
+            "target": "huynh_de",
+            "star": "thien_co",
+            "grades": [
+              "V",
+              "Đ",
+              "B",
+              "H"
+            ]
           }
         ]
       },
       "conventions": [
         {
-          "id": "SCH.BRIGHTNESS",
+          "id": "SCOPE-1",
           "side": "condition",
-          "path": "$.items[1]"
-        },
-        {
-          "id": "SCH.BRIGHTNESS",
-          "side": "condition",
-          "path": "$.items[1].items[0]"
-        },
-        {
-          "id": "SCH.BRIGHTNESS",
-          "side": "condition",
-          "path": "$.items[1].items[1]"
+          "path": "$"
         },
         {
           "id": "EX-1",
@@ -252,43 +232,22 @@
           "id": "RU.UNDEFINED_SET",
           "side": "exclusion",
           "path": "$.items[2].items[1]"
+        },
+        {
+          "id": "SCH.BRIGHTNESS",
+          "side": "exclusion",
+          "path": "$.items[3]"
         }
       ],
       "alternatives": [
         {
           "convention": "SCOPE-1",
-          "alternative": "ADD (SOLO_GATE_REMOVE: the grade clause read for every seat of the host, the brightness leaf kept)",
+          "alternative": "ADD (SOLO_GATE_REMOVE: the grade clause read for every seat of the host; the negated brightness arm of the exclusion kept)",
           "path": "$",
           "condition": {
-            "op": "and",
-            "items": [
-              {
-                "op": "star_present",
-                "target": "huynh_de",
-                "starId": "thien_co"
-              },
-              {
-                "op": "or",
-                "items": [
-                  {
-                    "op": "brightness",
-                    "target": "huynh_de",
-                    "star": "thien_co",
-                    "grades": [
-                      "M"
-                    ]
-                  },
-                  {
-                    "op": "brightness",
-                    "target": "huynh_de",
-                    "star": "thien_co",
-                    "grades": [
-                      "V"
-                    ]
-                  }
-                ]
-              }
-            ]
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "thien_co"
           }
         },
         {
@@ -412,6 +371,17 @@
                     "operand": "formation"
                   }
                 ]
+              },
+              {
+                "op": "brightness",
+                "target": "huynh_de",
+                "star": "thien_co",
+                "grades": [
+                  "V",
+                  "Đ",
+                  "B",
+                  "H"
+                ]
               }
             ]
           }
@@ -506,6 +476,17 @@
                     "operand": "formation"
                   }
                 ]
+              },
+              {
+                "op": "brightness",
+                "target": "huynh_de",
+                "star": "thien_co",
+                "grades": [
+                  "V",
+                  "Đ",
+                  "B",
+                  "H"
+                ]
               }
             ]
           }
@@ -597,6 +578,17 @@
                     "operand": "formation"
                   }
                 ]
+              },
+              {
+                "op": "brightness",
+                "target": "huynh_de",
+                "star": "thien_co",
+                "grades": [
+                  "V",
+                  "Đ",
+                  "B",
+                  "H"
+                ]
               }
             ]
           }
@@ -612,10 +604,9 @@
         {
           "side": "condition",
           "path": "$",
-          "op": "and",
-          "origin": "SOURCE_STATED",
-          "conventions": [],
-          "withinConventions": [
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
             "SCOPE-1"
           ]
         },
@@ -625,42 +616,6 @@
           "op": "host_stars",
           "origin": "PROJECT_CONVENTION",
           "conventions": [],
-          "withinConventions": [
-            "SCOPE-1"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1]",
-          "op": "or",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.BRIGHTNESS"
-          ],
-          "withinConventions": [
-            "SCOPE-1"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0]",
-          "op": "brightness",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.BRIGHTNESS"
-          ],
-          "withinConventions": [
-            "SCOPE-1"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1]",
-          "op": "brightness",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.BRIGHTNESS"
-          ],
           "withinConventions": [
             "SCOPE-1"
           ]
@@ -930,6 +885,15 @@
           "withinConventions": [
             "CO-1"
           ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3]",
+          "op": "brightness",
+          "origin": "SCHOOL_RULE",
+          "conventions": [
+            "SCH.BRIGHTNESS"
+          ]
         }
       ],
       "cohostStarId": null,
@@ -995,6 +959,16 @@
             }
           ],
           "rule": "CO-1 supporting-star and own-entry arms (J2:568-574): J2:568 文昌文曲 (諸宮皆有三人; grade-keyed malefic limbs; 加空劫全無), J2:569 左輔, J2:570 右弼 (加羊陀火鈴二人, 有空劫欠力不和) and J2:571 祿存 (相生 / 見殺) give their own sibling counts in Huynh Đệ; J2:572 羊玲, J2:573 火星 and J2:574 鈴星 give their own counts: UNRESOLVED when present (counts never netted). J2:575 鬥君 is annual."
+        },
+        {
+          "path": "$.items[3]",
+          "lines": [
+            {
+              "line": 555,
+              "lfLineSha256": "dd687988d1f0190541c324c81aff34951564045eda9bf96540beaa10d91dec80"
+            }
+          ],
+          "rule": "Grade requirement of the clause (M or V), moved from the condition and negated (MDC-P2BR/1#P2-BR): the host graded otherwise at its own function palace EXCLUDES; an undecided leaf (閑 seat, fold, inactive contract, unknown cell) is UNRESOLVED."
         }
       ],
       "notes": "Grade-keyed opening of the Thiên Cơ entry (J2:555). 廟旺 is read as either grade: or(廟, 旺). Under W2_FOLD_P2 it holds at the solo seats Tý / Ngọ (入廟), fails at Sửu / Mùi (陷地) and Hợi (和平) and is UNRESOLVED at Tị (閑, strict); W2 旺地 at Mão / Dậu is a Cự Môn pair seat named by the entry (DOES_NOT_APPLY). The entry names Cự Môn, Thiên Lương and Thái Âm in its own pair clauses. 二人 is the book's count, never a certain number of siblings. Recorded inference / ruling (not a convention): INF-W2-FOLD-01 (Thiên Cơ solo-seat grades 入廟 / 陷地 are folded labels; without fold approval the hook answers FOLD_NOT_APPROVED).",
@@ -1043,7 +1017,8 @@
           "why": "The host is alone among main stars at a seat (and, for Thái Dương, an hour) where the simulated active brightness leaf holds; no malefic, rider or CO-1 star in the palace and none opposite: APPLIES once MDC-P2BR/1 is active.",
           "hourBranch": 1,
           "expectedUnderSimulatedContract": "APPLIES",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "APPLIES"
         },
         {
           "id": "grade_fails",
@@ -1078,11 +1053,12 @@
               "thien_thuong"
             ]
           },
-          "expected": "DOES_NOT_APPLY",
+          "expected": "EXCLUDED",
           "why": "The host is alone, but the bound W2 grade at this seat (and hour) does not meet the clause: the condition fails, DOES_NOT_APPLY once MDC-P2BR/1 is active, whatever else is in the palace.",
           "hourBranch": 12,
-          "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
-          "registeredToday": "UNRESOLVED"
+          "expectedUnderSimulatedContract": "EXCLUDED",
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "DOES_NOT_APPLY"
         },
         {
           "id": "grade_unresolved",
@@ -1121,7 +1097,8 @@
           "why": "The host is alone at a seat or hour the contract leaves open (閑 overlay, or a Thái Dương hour other than 子 / 午, or a day/night disagreement): UNRESOLVED.",
           "hourBranch": 9,
           "expectedUnderSimulatedContract": "UNRESOLVED",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "UNRESOLVED"
         },
         {
           "id": "tail_present",
@@ -1160,7 +1137,8 @@
           "why": "The seat and hour hold and a star of the entry's own tail or rider is in the palace: EXCLUDED (adverse tail governs) or UNRESOLVED (withheld / reading open).",
           "hourBranch": 9,
           "expectedUnderSimulatedContract": "EXCLUDED",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "EXCLUDED"
         },
         {
           "id": "opposite_only",
@@ -1200,7 +1178,8 @@
           "why": "The seat and hour hold, nothing in the palace, but a malefic sits only in the opposite palace: never dropped, UNRESOLVED.",
           "hourBranch": 5,
           "expectedUnderSimulatedContract": "UNRESOLVED",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "UNRESOLVED"
         },
         {
           "id": "listed_cohost",
@@ -1241,7 +1220,8 @@
           "why": "The host shares the palace with a main star its entry reads in its own pair clause: DOES_NOT_APPLY (SCOPE-1).",
           "hourBranch": 3,
           "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "DOES_NOT_APPLY"
         },
         {
           "id": "wrong_host",
@@ -1286,7 +1266,8 @@
           "why": "The host star is not in the palace: DOES_NOT_APPLY.",
           "hourBranch": 1,
           "expectedUnderSimulatedContract": "DOES_NOT_APPLY",
-          "registeredToday": "UNRESOLVED"
+          "registeredToday": "UNRESOLVED",
+          "frozenExpected": "DOES_NOT_APPLY"
         }
       ],
       "encodeStatus": "READY_PENDING_DECISION",

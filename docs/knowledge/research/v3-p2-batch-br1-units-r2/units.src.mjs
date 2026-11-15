@@ -41,5 +41,41 @@ export const PACKETS = {
     'tai-bach-units-br1r2-disputed.json': { palace: 'tai_bach', ids: ['P2:thai_duong:tai_bach:1'], clean: false },
 };
 export const PALACES = FROZEN_PALACES;
-export const UNITS = FROZEN.map(u => ({ ...u, ...rekey(u.notComputable, u.notes) }));
 export const NOT_AUTHORED = FROZEN_NA;
+
+// ---- r2b: cohort-registrable shape of the CLEAN units (derivePreparedPalaceCohort, v3Inputs.js).
+// The solo cohort gate accepts the exact host gate at the condition root, or as the first arm of a root `or`. The frozen units had
+// and(gate, brightness) at the root. Following the G3 successor (v3-p2-batch-g3-br-units-r2), the CLEAN units get:
+//  - condition: or([host_stars exact [host]]) (SCOPE-1 at the root);
+//  - exclusion: the frozen arms unchanged at $.items[0..2], plus the NEGATED grade requirement appended as $.items[3]
+//    ("not the graded word => EXCLUDED"). An UNRESOLVED leaf there (閑 seat, fold not approved, contract inactive, unknown cell) leaves
+//    the unit UNRESOLVED, so it stays fail-closed.
+// The negation uses only the leaf encodings the hook decodes (sourceBrightness.js decodeWave1Letters): [V,Đ,B,H] = "not 廟", or single
+// letters. Exactness on the seats the gate admits (Thiên Cơ alone: Tý, Sửu, Tị, Ngọ, Mùi, Hợi; W2 入廟 / 陷地 / 和平 only) is checked by
+// the validator against the pinned w2-iztro-juan2 profile:
+//  - 廟 (no_boc:1) -> not 廟 = [V,Đ,B,H];
+//  - 廟旺 (huynh_de:1) -> [V,Đ,B,H] as well; exact because no admitted seat is graded 旺 or 利益;
+//  - 陷 (tat_ach:1) -> or([M],[V],[Đ],[B]); exact because every admitted seat is graded 廟, 陷 or 平和.
+// Applicability per witness is unchanged, except that a seat whose grade fails the clause becomes EXCLUDED instead of DOES_NOT_APPLY.
+// Neither result is served. validate-batch-br1-r2.mjs proves this mapping on every witness (equivalence.json).
+// The DISPUTED packets keep the frozen shape: they are research only, and a Thái Dương set leaf has no decodable negation.
+import { m, trees, clean } from '../v3-p2-palace-units-lib/lib.mjs';
+const S1 = ['SCOPE-1'], BR = ['SCH.BRIGHTNESS'];
+export const NEGATION = { 'P2:thien_co:no_boc:1': { of: ['M'], leaves: [['V', 'Đ', 'B', 'H']] }, 'P2:thien_co:huynh_de:1': { of: ['M', 'V'], leaves: [['V', 'Đ', 'B', 'H']] },
+    'P2:thien_co:tat_ach:1': { of: ['H'], leaves: [['M'], ['V'], ['Đ'], ['B']] } };
+function negArm(u) {
+    const { or } = trees(u.palace), leaf = g => m({ op: 'brightness', target: u.palace, star: u.host, grades: g }, 'SCHOOL_RULE', BR);
+    const n = NEGATION[u.id].leaves;
+    return n.length === 1 ? leaf(n[0]) : or(n.map(leaf), 'SCHOOL_RULE', BR);
+}
+function restructure(u) {
+    const { or } = trees(u.palace);
+    const gate = m({ op: 'host_stars', target: u.palace, stars: [u.host], mode: 'exact' }, 'PROJECT_CONVENTION', [], S1);
+    const neg = negArm(u), negClean = clean(neg);
+    const alternatives = u.alternatives.map(a => a.convention === 'SCOPE-1'
+        ? { ...a, alternative: 'ADD (SOLO_GATE_REMOVE: the grade clause read for every seat of the host; the negated brightness arm of the exclusion kept)', condition: { op: 'star_present', target: u.palace, starId: u.host } }
+        : { ...a, exclusion: { op: 'or', items: [...a.exclusion.items, negClean] } });
+    return { condition: or([gate], 'PROJECT_CONVENTION', S1), exclusion: or([...u.exclusion.items, neg]), alternatives,
+        arms: [...u.arms, { path: '$.items[3]', lines: [u.line], rule: `Grade requirement of the clause (${u.grades.join(' or ')}), moved from the condition and negated (MDC-P2BR/1#P2-BR): the host graded otherwise at its own function palace EXCLUDES; an undecided leaf (閑 seat, fold, inactive contract, unknown cell) is UNRESOLVED.` }] };
+}
+export const UNITS = FROZEN.map(u => ({ ...u, ...rekey(u.notComputable, u.notes), ...(NEGATION[u.id] ? restructure(u) : {}) }));

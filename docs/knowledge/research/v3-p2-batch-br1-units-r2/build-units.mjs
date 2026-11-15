@@ -1,4 +1,4 @@
-// Builds the six batch-BR1 r2 packets (three CLEAN, three DISPUTED) from units.src.mjs, the frozen BR1 witness-inputs.json and the pinned J2
+// Builds the six batch-BR1 r2 packets (three CLEAN, three DISPUTED) from units.src.mjs, witness-inputs.json (frozen casts, results re-derived) and the pinned J2
 // text (../v3-p2-palace-units-lib/lib.mjs buildPacket). The decision gate is the frozen builder's: every unit READY_PENDING_DECISION.
 //   node docs/knowledge/research/v3-p2-batch-br1-units-r2/build-units.mjs --check | --write
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -10,7 +10,9 @@ const here = p => fileURLToPath(new URL(p, import.meta.url));
 const ROOT = here('../../../../');
 const ABOUT = c => `Batch BR1 r2 ${c.palace} packet (${c.clean ? 'CLEAN: no cell dispute outside the published closure' : `DISPUTED (${[...new Set(c.ids.map(i => DISPUTED[i]))].join(', ')} outside the published closure): research only, not for registration`}). Successor of the frozen ${FROZEN_DIR} packet, with notComputable re-keyed to registered conventions; trees, keys and witnesses are unchanged. Brightness leaves under MDC-P2BR/1; every unit READY_PENDING_DECISION. AI domain research by Claude (claude-opus-5-5); not a human, expert or owner decision; not a review; not a release.`;
 export function build() {
-    const inputs = JSON.parse(readFileSync(ROOT + FROZEN_DIR + 'witness-inputs.json', 'utf8'));
+    // r2b witness inputs (tools/equivalence.mjs --write): the frozen casts with the results re-derived for the restructured clean units.
+    // Before they exist, the frozen inputs are used (bootstrap only).
+    const inputs = JSON.parse(readFileSync(existsSync(here('witness-inputs.json')) ? here('witness-inputs.json') : ROOT + FROZEN_DIR + 'witness-inputs.json', 'utf8'));
     return Object.fromEntries(Object.entries(PACKETS).map(([file, c]) => {
         const units = UNITS.filter(u => c.ids.includes(u.id));
         if (units.length !== c.ids.length || units.some(u => u.palace !== c.palace) || units.some(u => c.clean === Object.hasOwn(DISPUTED, u.id))) throw Error('BR1R2_PACKET_SPLIT ' + file);
@@ -22,7 +24,7 @@ export function build() {
             u.listedCohostStarIds = src.listed; u.openCohostStarIds = src.open;
             for (const w of u.witnesses) {
                 const k = inputs.cases.find(x => x.unitId === u.unitId && x.role === w.role);
-                w.hourBranch = k.hourBranch; w.expectedUnderSimulatedContract = k.expectedUnderSimulatedContract; w.registeredToday = k.registeredToday;
+                w.hourBranch = k.hourBranch; w.expectedUnderSimulatedContract = k.expectedUnderSimulatedContract; w.registeredToday = k.registeredToday; if (k.frozenExpected !== undefined) w.frozenExpected = k.frozenExpected;
             }
         }
         return [file, packet];
