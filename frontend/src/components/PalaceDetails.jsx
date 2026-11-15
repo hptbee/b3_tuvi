@@ -1,5 +1,6 @@
 import React from 'react';
 import { CATEGORY_LABELS, listLabel, palaceTitle } from '../tuvi/chartModel';
+import { brightnessText } from '../tuvi/brightnessProvenance';
 import { STATE_TEXT } from '../tuvi/vocabulary';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
@@ -30,7 +31,7 @@ function RelationTargets({ chart, ids, label, onNavigate }) {
 function StarRow({ star, selected, hoa, onSelect }) {
     const facts = [
         hoa ? `mang ${hoa}` : null,
-        star.brightnessLabel ? `${star.brightnessLabel} (${star.brightness})` : null,
+        brightnessText(star),
         star.category ? CATEGORY_LABELS[star.category] : null,
         star.element ? `hành ${star.element}` : null
     ].filter(Boolean);

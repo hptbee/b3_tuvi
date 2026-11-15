@@ -25,6 +25,8 @@ export const unitTests = [
     '../docs/engineering/release-preparation/phu-the-d2-source-successor/vx-khong-kiep-reachability.test.mjs',
     // D-1 palace gate: the research successor packet re-runs its generators against the production D-1 hook (deterministic, frozen grid).
     '../docs/knowledge/research/chinhtinh-d1-palace-gate/validate-d1-ready.test.mjs',
+    // MDC-P2BR/1 (owner decision OD-D1D6-P2-01): palace brightness hook, inactive until adopted; W2 witness seats under a synthetic approval.
+    'test/p2PalaceBrightness.test.mjs',
     'test/runTestsScheduling.test.mjs',
     'test/domainAuthorityHistoryRegression.test.mjs',
     'test/domainAuthorityV2.test.mjs',

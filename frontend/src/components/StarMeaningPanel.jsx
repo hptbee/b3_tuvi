@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
+import { brightnessText } from '../tuvi/brightnessProvenance';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { KNOWLEDGE_FLAG_TEXT, THEME_POLARITY_TEXT } from '../tuvi/vocabulary';
 import { STATUS_TEXT, POLARITY_ORDER, starKnowledgePresentation } from './starKnowledgePresentation';
@@ -104,7 +105,7 @@ export default function StarMeaningPanel({ star, palace, formations = [], knowle
       <dl className="star-meaning-facts">
         <div><dt>Phân loại</dt><dd>{classification}</dd></div>
         <div><dt>Ngũ hành</dt><dd>{star.element || 'Chưa có dữ liệu'}</dd></div>
-        <div><dt>Độ sáng trên lá số</dt><dd>{star.brightnessLabel ? `${star.brightnessLabel} (${star.brightness})` : 'Chưa có dữ liệu'}</dd></div>
+        <div><dt>Độ sáng trên lá số</dt><dd>{brightnessText(star) ?? 'Chưa có dữ liệu'}</dd></div>
         <div><dt>Liên kết Tứ Hóa</dt><dd>{hoaFacts || 'Chưa có dữ liệu liên kết'}</dd></div>
       </dl>
       <p className="star-meaning-note">Thuộc tính giữ nguyên theo dữ liệu lá số; không dùng để suy ra lời luận cá nhân.</p>

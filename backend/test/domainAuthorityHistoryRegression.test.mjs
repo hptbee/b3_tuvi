@@ -26,10 +26,12 @@ test('accepted ancestry with rewritten record and pin history grants no active p
  const loaded=loadDomainContractAuthority(root,Date.now(),{trustedBase});
  assert.equal(loaded.report.adopted,false);
  assert.deepEqual([...activeDecisions(loaded.capability)],[]);
- assert.deepEqual(Object.keys(loaded.report.contracts).sort(),['MDC-D8/1','MDC-D1-D6/1','MDC-D3/1','MDC-D8A/1','MDC-P2SETS/1'].sort(),'all five audited contracts must be present');
- for(const contract of Object.values(loaded.report.contracts)){
+ assert.deepEqual(Object.keys(loaded.report.contracts).sort(),['MDC-D8/1','MDC-D1-D6/1','MDC-D3/1','MDC-D8A/1','MDC-P2SETS/1','MDC-P2BR/1'].sort(),'all six audited contracts must be present');
+ for(const [id,contract] of Object.entries(loaded.report.contracts)){
   assert.equal(contract.adopted,false);
   assert.deepEqual(contract.decisions,[]);
+  // MDC-P2BR/1 (OD-D1D6-P2-01) has no record at all, at this base or anywhere: it is simply absent, never adopted.
+  if(id==='MDC-P2BR/1'){assert.deepEqual(contract.problems.map(p=>p.code),['ADOPTION_RECORD_ABSENT']);continue;}
   assert(contract.problems.some(p=>p.code==='ADOPTION_HISTORY_INVALID'));
  }
  assert.equal(loadPublishedDomainAuthority(root,Date.now(),rewritten),null,'public wrapper must not mint authority from this historical base');

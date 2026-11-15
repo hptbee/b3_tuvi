@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import useStarKnowledge from '../tuvi/useStarKnowledge';
 import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
+import { brightnessText } from '../tuvi/brightnessProvenance';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import useV3PublicInterpretations from '../tuvi/useV3PublicInterpretations';
 import ReleasedV3Readings from './ReleasedV3Readings';
@@ -83,7 +84,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     }}>
     <p className="star-quick-context">{classification}<span aria-hidden="true"> · </span>Cung {palaceName}{palace.canChi || palace.branchName ? ` · ${palace.canChi || palace.branchName}` : ''}</p>
     {(star.brightnessLabel || star.element || hoaFacts) && <dl className="star-quick-facts" aria-label="Thông tin trên lá số">
-      {star.brightnessLabel && <div><dt>Độ sáng</dt><dd>{star.brightnessLabel}{star.brightness ? ` (${star.brightness})` : ''}</dd></div>}
+      {star.brightnessLabel && <div><dt>Độ sáng</dt><dd>{brightnessText(star)}</dd></div>}
       {star.element && <div><dt>Ngũ hành</dt><dd>{star.element}</dd></div>}
       {hoaFacts && <div><dt>Tứ Hóa</dt><dd>{hoaFacts}</dd></div>}
     </dl>}

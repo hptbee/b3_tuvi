@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { getStarColor } from '../engine/constants';
+import { brightnessProvenance } from '../tuvi/brightnessProvenance';
 
 // Presentation-only contrast adjustment. Element assignments remain in constants.js.
 const chartPalette = {
@@ -47,6 +48,7 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 aria-pressed={selectedStar === star.key}
                 style={{ color: chartStarColor(star.displayName) }}
                 onClick={() => onStarClick?.(id, star.key)}
+                title={brightnessProvenance(star) ? `Độ sáng ${brightnessProvenance(star)}` : undefined}
             >
                 {starLabel(star.displayName)}
                 {hoa && <span className="tu-hoa-badge" aria-hidden="true">{hoa}</span>}
