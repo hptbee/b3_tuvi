@@ -30,8 +30,14 @@ try {
     }
     // Also warms the supporting-star runtime, formation catalogue and structure path used by every synthesis.
     await buildReleasedSynthesis(WARM_UP[0]);
+    const { createTemporalNatalOverlayPreview } = await import('./temporalNatalOverlay.js');
+    const kinds = { 'released-synthesis': createReleasedSynthesisPreview, 'temporal-natal-overlay': createTemporalNatalOverlayPreview };
     parentPort.on('message', async request => {
-        try { parentPort.postMessage({ ok: true, value: await createReleasedSynthesisPreview(request) }); }
+        const kind = request?.selection?.kind;
+        try {
+            if (typeof kind !== 'string' || !Object.hasOwn(kinds, kind)) throw Error('UNSUPPORTED_SYNTHESIS_KIND');
+            parentPort.postMessage({ ok: true, value: await kinds[kind](request) });
+        }
         catch { parentPort.postMessage({ ok: false }); } // Never serialize birth input, private diagnostics or stack traces.
     });
     parentPort.postMessage({ ready: true, executorWarm });

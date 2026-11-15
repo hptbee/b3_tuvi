@@ -75,9 +75,9 @@ A layer is RESOLVED only when at least one SUPPORTED candidate's profile convent
 
 ## 4. Gaps and blockers
 
-- D-7 (temporal profile choice) is open. Until an owner decision adopts a profile, nothing is RESOLVED.
+- D-7 (temporal profile choice) is open. Until an owner decision adopts a profile, nothing is RESOLVED. A decision-ready DRAFT package with a recommended minimal set is in [OD_D7_TEMPORAL_PROFILE_DECISION](../planning/OD_D7_TEMPORAL_PROFILE_DECISION.md). It recommends only; nothing is adopted.
 - No temporal clause is released, and no clause evaluator is authorized. T01 is `PROPOSED_NOT_ADOPTED` and still needs its source-family identity (E-6 / D-T01-4), operand decisiveness (E-3b) and a Tết/Lập Xuân choice (E-4b). T05 needs the annual Mã profile adopted. So the module produces no prose.
-- Overlays use only the natal V1 formation register (FD-01…FD-06, FD-P58). Star-level P2 readings are not attached to overlays, because natal readings must not be relabelled as period readings (`validate.js` PERIOD_BOUND rule).
+- The evaluation's own overlays use only the natal V1 formation register (FD-01…FD-06, FD-P58). Released natal readings are attached separately, as citations, by the increment-2 join (§6). They are never relabelled as period readings (`validate.js` PERIOD_BOUND rule).
 - Classical Đại Vận start age rests on one unverified AI read (`START_AGE_FROM_UNVERIFIED_AI_READ`).
 
 ## 5. Handoff to the product-integration agent
@@ -88,3 +88,53 @@ A layer is RESOLVED only when at least one SUPPORTED candidate's profile convent
 - No public route, `/analyze` field or `timeOverlay` change exists or is proposed here.
 
 Verification: `node --check` on the changed modules, plus a local smoke run of the pure builder and the preview adapter on three engine-cast charts and four dates. Results: deterministic ID, rederivation PASS, no RESOLVED value, over-cap candidate rejected, oversized DTO and over-limit request refused, tamper rejected, bare civil year rejected. The authored tests also cover the worker `kinds` dispatch through the real authenticated loopback (inherited and unknown kinds never reach the adapter). A mutagen whose palace id has no natal palace makes `DAI_VAN_TU_HOA` NOT_EVALUABLE (`DECADE_MUTAGEN_PALACE_UNMAPPED`). `backend/test/temporalEvaluation.test.mjs` is authored and registered but **NOT_RUN — OWNER-DIRECTED DEVELOPMENT MODE**.
+
+## 6. Increment 2: natal citations on period pointers (`b3.temporal-natal-overlay/1`)
+
+Module `interpretationV3/temporalNatalOverlay.js`, `joinTemporalNatalOverlay(evaluation, synthesis, natalRevision)`. It is a pure join of two server-built DTOs for one committed chart:
+- a `b3.temporal-evaluation/1` (the period pointers);
+- the private M6 released synthesis `b3.private-released-synthesis/1` ([M6_RELEASED_SYNTHESIS](M6_RELEASED_SYNTHESIS.md)). Its per-palace evidence comes only from the V3 runtime's served-identity channel, so a WITHHELD record cannot appear.
+
+For every natal palace a pointer reaches, the overlay lists:
+
+| Field | Content |
+| --- | --- |
+| `pointers[]` | Copied from the evaluation, each with `resolution` (UNRESOLVED unless owner-adopted and RESOLVED) and `candidateLabel: PERIOD_POINTER_CANDIDATE` |
+| `natalCitations[]` | One per released natal unit the runtime serves in that function palace. Identity only: `unitId`, `candidateId`, `contentDigest`, host and co-host stars, source polarity, `servedUnder`. Labels: `readingLayer: NATAL`, `timing: NATAL_NOT_PERIOD_BOUND`, `periodRelabel: FORBIDDEN`, `periodApplicability: UNRESOLVED_D7_OPEN`. No paragraph text is copied; the reading stays with its own released record |
+| `natalCitationStatus` | `CITED`, `NO_RELEASED_NATAL_READING_IN_PALACE`, or `NOT_EVALUABLE` with `natalCitationReason` (the synthesis refusal code, e.g. `NOT_EVALUABLE_CALENDAR`) |
+| `structuralFormations[]` | The engine formula-catalogue matches on that palace (from the synthesis structure) and the registered `formationsV3` matches anchored on its function. Structure only: `periodActivation: UNRESOLVED_D7_OPEN`, `interpretation: null` |
+| `link` | `PERIOD_POINTER_REACHES_NATAL_PALACE`, `resolution: UNRESOLVED_D7_OPEN`, `periodReading: null`, notice `NATAL_READINGS_ARE_CITED_AS_NATAL_NOT_AS_PERIOD_READINGS` |
+
+At the top level: `resolution: UNRESOLVED`, `publicRelease: WITHHELD`, `method: NONE`, `overlayId`.
+
+The join fails closed in four cases:
+- the evaluation is foreign or has a stale revision;
+- a synthesis palace does not sit on the overlay's branch (`LAYOUT_MISMATCH`);
+- evidence belongs to another palace (it is never cited);
+- dated-event text appears anywhere.
+
+Preview: selection `{ kind: 'temporal-natal-overlay', chartId, requestId, evaluation }`, envelope `v3-temporal-natal-overlay-preview/1`, capped at 128 KiB. The size is about 9 KiB on Ref001. It is served by the existing **synthesis worker**, which already holds the warm V3 runtime; the transport routes the exact kinds in `SYNTHESIS_KINDS`. The worker reuses `createReleasedSynthesisPreview` for chart binding and the cast-divergence check, so it is available only when the preview was started with `{ synthesis: true }`. Otherwise it answers 503, exactly as for `released-synthesis`.
+
+## 7. Increment 2: no period claim as a dated life event
+
+Every evaluation now carries `presentation`:
+- `claimKind: PERIOD_POSITION_NOT_EVENT`;
+- `datedEvents: FORBIDDEN`;
+- `noticeCode: POSITIONS_ARE_NOT_LIFE_EVENTS`;
+- a granularity per layer: decade pointer, lunar-year pointer, or none.
+
+`datedEventProblems(value)` scans every claim-bearing subtree. It skips the request echo, the viewing-year identity, the convention register and `presentation`. It reports:
+- ISO or day/month/year dates;
+- "ngày N", "tháng N" and "năm NNNN" phrases;
+- certain-future wording ("sẽ", "chắc chắn");
+- non-null event keys (`eventDate`, `occursOn`, `predictedDate`, `when`, …).
+
+Both builders throw `DATED_EVENT_CLAIM_REFUSED` instead of emitting such output. The product layer should show the notice beside any period position. A period is a span of positions, never a predicted event or a date.
+
+Verification (increment 2): `node --check` on the changed modules, plus a local smoke run of the real preview path on Ref001 (1993-03-10, 12:00, male; viewing date 2026-06-01). Results:
+- the cold synthesis took about 29 s;
+- 8 overlays, 2 palaces with natal citations, 2 citations;
+- no `RESOLVED` value, no Han characters and no paragraphs in the output;
+- a refused synthesis gave NOT_EVALUABLE citations, and a stale revision was rejected.
+
+`backend/test/temporalNatalOverlay.test.mjs` is authored and registered but **NOT_RUN — OWNER-DIRECTED DEVELOPMENT MODE**.

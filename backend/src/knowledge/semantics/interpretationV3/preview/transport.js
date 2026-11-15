@@ -5,6 +5,8 @@ import { Worker } from 'node:worker_threads';
 export const PREVIEW_PATH='/__internal/v3-preview';
 /** Private released synthesis (M6) runs in its own worker: cold runtime load + executor build is ~24 s on one workstation. */
 export const SYNTHESIS_KIND='released-synthesis';
+/** Kinds served by the synthesis worker (it holds the warm V3 runtime). Exact strings; nothing inherited matches. */
+export const SYNTHESIS_KINDS=Object.freeze([SYNTHESIS_KIND,'temporal-natal-overlay']);
 export const SYNTHESIS_STARTUP_TIMEOUT_MS=120000;
 export const SYNTHESIS_REQUEST_TIMEOUT_MS=5000;
 /** Bounded recovery: after a startup failure, exit or request timeout the worker is replaced at most this many times. */
@@ -84,7 +86,8 @@ export async function startLocalPreview(root,{synthesis:withSynthesis=false,crea
             if(res.destroyed)return;
             const request=JSON.parse(Buffer.concat(chunks).toString('utf8'));chunks=null;
             let value;
-            if(request?.selection?.kind===SYNTHESIS_KIND){
+            const kind=request?.selection?.kind;
+            if(typeof kind==='string'&&SYNTHESIS_KINDS.includes(kind)){
                 // Honest status instead of a silent wait: the synthesis worker may still be warming or may have failed.
                 if(!synthesis)return finish(503,{error:'RELEASED_SYNTHESIS_UNAVAILABLE'}); // not enabled for this preview
                 const current=synthesis.state;
