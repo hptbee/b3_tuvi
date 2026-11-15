@@ -11,7 +11,8 @@ export function localV3Transport(enabled) {
     async configureServer(server) {
       if (!enabled) return;
       const { startLocalPreview, PREVIEW_PATH } = await import(pathToFileURL(resolve(root, 'backend/src/knowledge/semantics/interpretationV3/preview/transport.js')).href);
-      const backend = await startLocalPreview(root);
+      // The explicit evaluator workflow opts in to the released-synthesis worker (heavy; off by default).
+      const backend = await startLocalPreview(root, { synthesis: true });
       server.httpServer.once('close', () => { void backend.close(); });
       server.middlewares.use(async (req, res, next) => {
         if (req.url !== PREVIEW_PATH) return next();
