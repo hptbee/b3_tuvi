@@ -131,6 +131,25 @@ A V3 text revision never changes a unit's encoded definition or `servedUnder`. A
   - The only governed change of a released digest remains the post-release QA-finding text revision, which cannot change the definition.
 - **Unchanged.** A successor carries no review. Its new digest is WITHHELD (`AI_NO_DECISION`) until its own independent review is recorded, and no decision on the base transfers. The first entry is `P2:thien_dong:phu_the:1`: rejected `145e7882…` becomes `a30ebd31…`. A successor digest then follows the ordinary text-revision path (that digest was rejected and revised by REVISIONS-20).
 
+#### V3 post-release correction: source addition (H-D, 2026-11-15)
+
+A released record cannot get a source successor (see above). When an adopted decision requires a released record to show a statement that its frozen definition does not cite, the post-release QA path may add that one locator. The first case is MDC-P2SETS/1 S8, the J2:604 notice on every Tử Tức reading.
+
+- **Mechanism.** A `post_release_correction` revision (`v3Revisions.js`, [AI-QA-POST-RELEASE-01](../planning/adoption/AI-QA-POST-RELEASE-01.decision.md)) may carry `addedSourceRefs`. Any other motivation is refused with `V3_REVISION_SOURCE_ADDITION_NOT_ALLOWED`.
+- **Shape.** Each ref is a J2 single-line locator `J2-<n>`:
+  - `LF_SPAN_NO_TERMINAL_LF`;
+  - the same `path` and `fullFileSha256` as the record's own J2 refs;
+  - `sha256` and `original` recomputed from the committed source bytes at build time;
+  - `sourceAuthentication` and `rights` `UNRESOLVED`.
+- **Report binding.** The listed finding's sha-bound QA report must name the locator. Any failure is `V3_REVISION_SOURCE_ADDITION_INVALID` and withholds the library.
+- **Storage.** The refs are stored under the record's `editorialDefinition.revision`, cumulative over its chain, and never in `definition`. `sourceRevision` and the encoded conditions, exclusions and polarity stay as they are.
+  - A revision's sentence map may cite the definition's refs and the added refs.
+  - `prepare-ai-review` lists the added refs among the citations.
+  - The field is emitted only when present, so every other revision keeps its bytes and digest.
+- **Limits.**
+  - Decision records (for example `DECISION-RECORD:P2-SETS`) are not added as refs. They are named in the revision `rationale` only.
+  - The corrected digest is WITHHELD until its own fresh editorial review is recorded. One review per digest applies as before.
+
 #### V3 post-publication rejection (OD-PP-1)
 
 Owner decision [OD-PP-1](../planning/adoption/OD-PP-1.decision.md) (K-PP-1 of the [Mệnh post-publication audit](../engineering/release-preparation/menh-post-publication-audit/README.md)) opens one narrow exception to "one review per digest" for a digest that is already approved and released.
