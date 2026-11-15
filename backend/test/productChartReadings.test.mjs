@@ -23,7 +23,7 @@ async function host(t,release=defaultV3Release){
  const url=`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`;
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
-test('actual artifact returns only the released Tham Lang at Phuc Duc, Vu Khuc at Thien Di and Tu Vi at Phu The across twelve palace groups',async t=>{
+test('actual artifact returns only the released Tham Lang at Phuc Duc, Thien Dong at No Boc, Vu Khuc at Thien Di and Tu Vi at Phu The across twelve palace groups',async t=>{
  // Thien Co 03a (declared under D-8, not yet on the pinned base) is released in the artifact but not authorized at runtime.
  assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RUNTIME_RELEASED_COUNT);
  const h=await host(t),r=await h.post({input}),body=await r.json();
@@ -31,9 +31,10 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Vu Khuc a
  assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
  const readings=body.palaces.flatMap(p=>p.readings);
   // P2:tu_vi:phu_the:1 was RELEASED by the chinh tinh campaign (Phu The cohort), so it now applies on this fixture too.
- assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'vu_khuc',palaceId:'thien_di'},{starId:'tu_vi',palaceId:'phu_the'}]);
+  // P2:thien_dong:no_boc:3 (AUTHORITY_V2-cited, batch-E r2 successor) is served since V3_DOMAIN_AUTHORITY_V2_BASE carries its decision; it applies here too.
+ assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'thien_dong',palaceId:'no_boc'},{starId:'vu_khuc',palaceId:'thien_di'},{starId:'tu_vi',palaceId:'phu_the'}]);
  for(const reading of readings)assert.deepEqual(reading,defaultV3Release.interpret(input,reading.selection));
- assert.ok(body.palaces.filter(p=>!['phuc_duc','thien_di','phu_the'].includes(p.palaceId)).every(p=>!p.readings.length));
+ assert.ok(body.palaces.filter(p=>!['phuc_duc','no_boc','thien_di','phu_the'].includes(p.palaceId)).every(p=>!p.readings.length));
  assert.equal(normalizeChartReadings(body).status,'available');
  assert.equal(body.synthesis.interpretation,null);assert.equal(body.formations.interpretation,null);
  assert.doesNotMatch(JSON.stringify(body),/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|1993|interpretationAllowed|semanticSupport/);

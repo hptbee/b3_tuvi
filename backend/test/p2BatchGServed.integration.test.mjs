@@ -1,6 +1,6 @@
 // Batch G palace cohorts (*-g-cohort, research packets docs/knowledge/research/v3-p2-batch-g-units): end to end on real engine casts.
 // Same SIMULATED main base as p2BatchFServed.integration.test.mjs: a local clone with refs/remotes/origin/main moved to HEAD, the real
-// trusted-base adapters, v1 at the production pin and the AUTHORITY_V2 lane at HEAD (V3_DOMAIN_AUTHORITY_V2_BASE stays null in production).
+// trusted-base adapters, v1 and the AUTHORITY_V2 lane at their production pins (V3_DOMAIN_AUTHORITY_V2_BASE, merge 8bb26890 of #530).
 // SYNTHETIC in-memory approvals of the batch-G records stand in for reviews (never written).
 //  - The two READY_PENDING_DECISION units (Thiên Phủ / Quan Lộc, Tử Vi / Tử Tức; servedUnder the v2 P2-SETS record) serve exactly on
 //    their intrinsic APPLIES witnesses under the combined capability, and never with no capability or with the v2 lane off.
@@ -21,7 +21,7 @@ import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS} from './fixtures/supportingCont
 import {BATCH_G_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 import {activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
-import {V3_COMMITTED_RELEASED, V3_COMMITTED_UNSERVED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RELEASED, V3_COMMITTED_UNSERVED, V3_COMMITTED_V2_CITED} from './fixtures/v3CommittedRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const KEYS = ['MDC-P2SETS/1#P2-HAO', 'MDC-P2SETS/1#P2-J2-604', 'MDC-P2SETS/1#P2-KIAN', 'MDC-P2SETS/1#P2-KONG'];
@@ -32,11 +32,12 @@ function simulatedMain(t) {
     execFileSync('git', ['clone', '-q', '--shared', root, dir], {stdio: 'pipe'});
     const head = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: dir, encoding: 'utf8'}).trim();
     execFileSync('git', ['update-ref', 'refs/remotes/origin/main', head], {cwd: dir});
-    return {v1Only: loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE), combined: loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head)};
+    // v1Only: the lane-off control (explicit null v2 base); combined: the production pins, v2 at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE.
+    return {v1Only: loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null), combined: loadPublishedDomainAuthority(dir, Date.now())};
 }
 
 test('batch G: every unit serves exactly on its APPLIES engine-cast witnesses; decision-gated units only under the v2 lane', (t) => {
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, null, 'production keeps the v2 lane off');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '8bb26890320da7fd7cf233428b1127339a704995', 'production v2 lane at the reviewed base');
     const sim = simulatedMain(t);
     assert.ok(sim.combined && sim.v1Only);
     for (const k of KEYS) { assert.ok(activeDecisions(sim.combined).has(k), k); assert.ok(!activeDecisions(sim.v1Only).has(k), `${k} off with the v2 lane off`); }
@@ -81,8 +82,10 @@ test('batch G: the committed artifact releases all four batch-G units: the two T
     for (const id of BATCH_G_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
         assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); assert.ok(V3_COMMITTED_RELEASED.includes(tokenOf(id)), id);
-        // Decision-gated units (servedUnder AUTHORITY_V2) stay unserved while the v2 lane is off; presence-only units are served.
-        assert.equal(V3_COMMITTED_UNSERVED.includes(tokenOf(id)), BATCH_G_DECISION_UNIT_IDS.includes(id), `${id} unserved iff decision-gated`);
+        // Decision-gated units (servedUnder AUTHORITY_V2) are served only through the v2 lane (unserved with it off); presence-only units
+        // are always served. At the reviewed v2 base no batch-G unit is unserved.
+        assert.equal(V3_COMMITTED_V2_CITED.includes(tokenOf(id)), BATCH_G_DECISION_UNIT_IDS.includes(id), `${id} v2-cited iff decision-gated`);
+        assert.ok(!V3_COMMITTED_UNSERVED.includes(tokenOf(id)), `${id} served at the reviewed v2 base`);
     }
     assert.deepEqual([...BATCH_G_DECISION_UNIT_IDS].sort(), ['P2:thien_phu:quan_loc:1', 'P2:tu_vi:tu_tuc:1']);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);

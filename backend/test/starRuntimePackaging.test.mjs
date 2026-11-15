@@ -218,7 +218,7 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-p2-batch-h-units/tu-tuc-units-h.json',
         'docs/planning/adoption/M3-D3.ai-delegated.json',
         'docs/planning/adoption/P2-SETS.ai-delegated.json',
-        // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (the v2 lane stays off; V3_DOMAIN_AUTHORITY_V2_BASE=null).
+        // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (source refs only: the Git-less image never opens the v2 lane).
         'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json',
         'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',
         'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',
