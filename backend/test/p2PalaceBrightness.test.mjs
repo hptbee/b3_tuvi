@@ -116,7 +116,8 @@ const seats = [];
 for (const c of WITNESSES.cells) for (const k of c.clauses) {
     const words = CLAUSE_WORDS.get(`${c.cell}|${k.clauseId}`);
     assert.ok(words, `${c.cell} ${k.clauseId}`);
-    for (const profile of ['W2_FOLD', 'W2_FOLD_DN']) {
+    // W2_FOLD_P2 is the decided P2 rule (OD-D1D6-P2-01 + clarification OD-D1D6-P2-01a, strict 閑); W2_FOLD / W2_FOLD_DN keep the Menh R12 reading.
+    for (const profile of ['W2_FOLD_P2']) {
         const pp = k.perProfile[profile];
         for (const kind of ['positive', 'negative']) if (pp[kind]) seats.push({ cell: c.cell, star: c.star, fn: c.palace, clause: k.clauseId, words, profile, kind, seat: pp[kind], expected: pp[kind].result });
         for (const u of k.uncertain) seats.push({ cell: c.cell, star: c.star, fn: c.palace, clause: k.clauseId, words, profile, kind: 'uncertain', seat: u, expected: u.results[profile] });
@@ -142,7 +143,7 @@ test('key NOT adopted: every witness palace leaf is PALACE_BRIGHTNESS_NOT_DECIDE
     }
 });
 
-test('key active (SYNTHETIC approval): every W2_FOLD / W2_FOLD_DN witness seat evaluates exactly as the package states', () => {
+test('key active (SYNTHETIC approval): every decided-rule (W2_FOLD_P2) witness seat evaluates exactly as the package states', () => {
     const fold = createD1Hook({ profiles: APPROVED, palace: { dn: false } });
     const foldDn = createD1Hook({ profiles: APPROVED, palace: { dn: true } });
     let n = 0;
@@ -151,9 +152,11 @@ test('key active (SYNTHETIC approval): every W2_FOLD / W2_FOLD_DN witness seat e
         // the recast chart is the witness chart: palace branch and hour branch agree
         assert.equal(chart.normalized.palaces.find((p) => p.functionId === s.fn).branchId, s.seat.branchId, `${s.cell} ${s.kind}`);
         assert.equal(chart.hourBranch, s.seat.hourBranch, `${s.cell} ${s.kind}`);
-        const dn = s.profile === 'W2_FOLD_DN';
-        const got = fmt(evaluateClause(dn ? foldDn : fold, chart, s.fn, s.star, s.words, dn));
+        const got = fmt(evaluateClause(foldDn, chart, s.fn, s.star, s.words, true));
         assert.equal(got, s.expected, `${s.profile} ${s.clause} ${s.kind} ${JSON.stringify(s.seat.input)}`);
+        // without P2-BR-DN only Thai Duong changes (DN_GRADE_OPEN); every other star gives the same answer
+        if (s.star !== 'thai_duong') assert.equal(fmt(evaluateClause(fold, chart, s.fn, s.star, s.words, false)), s.expected, `no-DN ${s.clause}`);
+        else assert.deepEqual(evaluateClause(fold, chart, s.fn, s.star, s.words, false).why, ['DN_GRADE_OPEN']);
         n++;
     }
     assert.ok(n > 150, `${n}`);
@@ -199,13 +202,30 @@ test('fail-closed seats under the active key: BR-CONTEST CONTESTED, 閑 / UNKNOW
     }
     // only a Thai Duong leaf under S2 may carry a grade set; any other multi-letter leaf stays unsupported (never a silent set reading)
     assert.deepEqual(run(hook, 'tai_bach', 'tham_lang', 5, ['M', 'V']).detail.reasons, ['UNSUPPORTED_LEAF_ENCODING']);
-    // 閑 overlay (Q1b), the Menh R12 rule unchanged: the 陷 reading of a 閑 seat is held (OVERLAY_PENDING_QBR01A), never converted to a grade.
-    // A favourable word is answered from the seat's own printed grade (e.g. 和平 is not 廟), exactly as the package's witnesses record.
+    // 閑 overlay, strict for P2 (Q1b clarified by OD-D1D6-P2-01a): at EVERY 閑 seat EVERY leaf, favourable or 陷, is UNRESOLVED; the printed
+    // base grade is never used. The Menh R12 path is unchanged: there a favourable word is still answered from the printed grade.
+    const menh = createD1Hook({ profiles: APPROVED });
+    const w2 = APPROVED['w2-iztro-juan2'];
+    let idle = 0, menhDecided = 0;
+    for (const [star, row] of Object.entries(w2.cells)) for (const [b, cell] of Object.entries(row)) {
+        if (!(cell.overlay ?? []).length) continue;
+        for (const g of ['M', 'V', 'H']) {
+            const r = run(hook, 'quan_loc', star, Number(b), [g]);
+            assert.equal(r.status, 'UNRESOLVED', `${star} ${b} ${g}`);
+            const m = run(menh, 'menh', star, Number(b), [g]);
+            if (m.status === 'MATCH' || m.status === 'NO_MATCH') {
+                // a seat the Menh R12 reading decides is held for P2
+                assert.deepEqual(r.detail.reasons, ['OVERLAY_PENDING_QBR01A'], `${star} ${b} ${g}`);
+                menhDecided++;
+            }
+            idle++;
+        }
+    }
+    assert.ok(idle >= 45 && menhDecided > 0, `${idle} ${menhDecided}`);
     for (const [star, b] of [['tham_lang', 3], ['thien_co', 6], ['pha_quan', 9], ['thien_luong', 10]]) {
-        const r = run(hook, 'quan_loc', star, b, ['H']);
-        assert.equal(r.status, 'UNRESOLVED', `${star} ${b}`);
-        assert.deepEqual(r.detail.reasons, ['OVERLAY_PENDING_QBR01A'], `${star} ${b}`);
-        assert.equal(run(hook, 'quan_loc', star, b, ['M']).status, 'NO_MATCH', `${star} ${b}`);
+        for (const g of ['M', 'V', 'H']) assert.equal(run(hook, 'quan_loc', star, b, [g]).status, 'UNRESOLVED', `${star} ${b} ${g}`);
+        assert.deepEqual(run(hook, 'quan_loc', star, b, ['M']).detail.reasons, ['OVERLAY_PENDING_QBR01A'], `${star} ${b}`);
+        assert.equal(run(menh, 'menh', star, b, ['M']).status, 'NO_MATCH', `Menh R12 unchanged: ${star} ${b}`);
     }
     // W2 gaps (Q1d): UNKNOWN_CELL
     for (const [star, b] of [['pha_quan', 6], ['pha_quan', 12], ['thien_luong', 6], ['thien_luong', 12]]) for (const g of ['M', 'H']) {

@@ -274,7 +274,7 @@ No palace unit waits on a decision today, so nothing evaluated or released chang
 
 | Statement | Key | Effect when active |
 | --- | --- | --- |
-| S1 | `MDC-P2BR/1#P2-BR` | P2-reachable. A J2-bound palace unit that lists it gets `createD1Hook({ palace: { dn } })`: W2 at the branch of the function palace holding the star, with the Mệnh rules unchanged (BR-CONTEST/1 agreement-only with 天梁申 contested, R12 閑 overlay, R13 `NO_REFERENT`, `UNKNOWN_CELL`, fold). A Mệnh target is `MENH_NOT_IN_P2_SCOPE`. A non-J2 unit is `PROFILE_NOT_BOUND`. B10D18/B4D08 are disclosed by host star and branch |
+| S1 | `MDC-P2BR/1#P2-BR` | P2-reachable. A J2-bound palace unit that lists it gets `createD1Hook({ palace: { dn } })`: W2 at the branch of the function palace holding the star, with the Mệnh rules (BR-CONTEST/1 agreement-only with 天梁申 contested, R13 `NO_REFERENT`, `UNKNOWN_CELL`, fold) and a strict 閑 rule ([OD-D1D6-P2-01a](../planning/adoption/OD-D1D6-P2-01a.clarification.md)): every leaf at a 閑 seat is `OVERLAY_PENDING_QBR01A`. The Mệnh R12 path is unchanged. A Mệnh target is `MENH_NOT_IN_P2_SCOPE`. A non-J2 unit is `PROFILE_NOT_BOUND`. B10D18/B4D08 are disclosed by host star and branch |
 | S2 | `MDC-P2BR/1#P2-BR-DN` (requires `P2-BR`) | P2-reachable. When the unit lists it: DN-AGREE/1 + COMBINED for a Thái Dương leaf targeting `no_boc` or `tai_bach`, decided only at 子/午 (`DN_BOUNDARY_OPEN` otherwise). Only such a leaf may carry a grade-letter set (廟旺). Every other Thái Dương palace leaf stays `DN_GRADE_OPEN` |
 | S3 | `MDC-P2BR/1#P2-D6-LABELS` | Not a unit blocker. D6-B labels in the frontend (`frontend/src/tuvi/brightnessProvenance.js`, `D6_LABELS_ACTIVE = false`). They change labels only |
 

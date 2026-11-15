@@ -107,7 +107,7 @@ export const P2_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4', 'S5', 'S6
 export const P2BR_DECISION_SPEC = deepFreeze({
     id: 'P2-BR-DFR/1',
     path: 'backend/src/knowledge/semantics/domainContracts/p2-brightness-decisions.v1.json',
-    sha256: 'bd7019dc7cd6d7eb139f579a47bda6d45a10d3c694857f10cf8749c2828168cf',
+    sha256: 'b4c68771a6a98e7bc85bde7b9bbaaee7ca7c3aa368eb5b4da539829c53adb9f3',
 });
 export const P2BR_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3']);
 /** S2 (Q3): DN-COMBINED reaches only the Thai Duong P2 clauses of these function palaces. */
@@ -143,7 +143,7 @@ export const CONTRACTS = deepFreeze([
         { id: 'P2-RECIPROCAL', statements: ['S9'], requires: [], title: 'RC-B: reciprocal pair conflicts shown together, CONTESTED' },
     ], { spec: P2_DECISION_SPEC, statementIds: P2_STATEMENT_IDS }),
     // Brightness of J2 palace clauses (owner decision OD-D1D6-P2-01). Bound to P2BR_DECISION_SPEC. The Menh key MDC-D1-D6/1#D1 is unchanged.
-    contract('MDC-P2BR', 1, 'P2-DFR-BR/1', 'P2-BR', 'backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md', 'e6baadbda897a8c8749380b2977a1bb9a539b74ec5beb40005f68e6b710fb6fc', [
+    contract('MDC-P2BR', 1, 'P2-DFR-BR/1', 'P2-BR', 'backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md', '8a791d88616bf27dcab89a4f699f157a51cf8d05e737057125cc8e27fe7108a7', [
         { id: 'P2-BR', statements: ['S1'], requires: [], title: 'J2 palace clauses graded by W2 at the branch of the function palace holding the star (BR-BIND/1, BR-CONTEST/1 agreement-only, BR-ATTRIBUTION/1, INF-W2-FOLD-01)' },
         { id: 'P2-BR-DN', statements: ['S2'], requires: ['P2-BR'], title: 'DN-AGREE/1 + COMBINED for Thai Duong P2 clauses at Nô Bộc and Tài Bạch, 子/午 hours only' },
         { id: 'P2-D6-LABELS', statements: ['S3'], requires: [], title: 'D6-B display labels: "theo Tân Biên" for the 14 Chính Tinh, "chưa có nguồn" for the 8 unsourced rows (labels only)' },

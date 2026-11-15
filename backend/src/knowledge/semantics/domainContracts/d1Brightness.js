@@ -136,8 +136,8 @@ export function dnAgree({ hourBranch, inputMissing = false }) {
  */
 export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dnCombined = false, palace: palaceScope = null } = {}) {
     // palace = { dn } (MDC-P2BR/1, only when that key is active): the hook of P2 palace units. It decides only non-Menh targets, at the
-    // branch of the function palace holding the star, with exactly the Menh rules (BR-BIND/1, BR-CONTEST/1 agreement-only, R12 overlay,
-    // R13 no-referent, UNKNOWN_CELL, fold); a Menh target stays under MDC-D1-D6/1#D1 (MENH_NOT_IN_P2_SCOPE). Thai Duong is decided only
+    // branch of the function palace holding the star, with the Menh rules (BR-BIND/1, BR-CONTEST/1 agreement-only, R13 no-referent,
+    // UNKNOWN_CELL, fold) and a STRICT 閑 rule (OD-D1D6-P2-01a: every leaf at a 閑 seat is OVERLAY_PENDING_QBR01A); a Menh target stays under MDC-D1-D6/1#D1 (MENH_NOT_IN_P2_SCOPE). Thai Duong is decided only
     // when dn (MDC-P2BR/1#P2-BR-DN) is set and the target is one of P2BR_DN_PALACES, otherwise DN_GRADE_OPEN.
     // palace = null: exactly the Menh-only behaviour (any other target PALACE_BRIGHTNESS_NOT_DECIDED / DN_GRADE_OPEN).
     const p2 = palaceScope !== null && typeof palaceScope === 'object';
@@ -203,6 +203,9 @@ export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dn
         }
 
         if (answer.result === 'MATCH' || answer.result === 'NO_MATCH') {
+            // MDC-P2BR/1 strict 閑 (owner clarification OD-D1D6-P2-01a): at a seat carrying the 閑 overlay EVERY palace leaf is UNRESOLVED,
+            // favourable or 陷; the printed base grade is never used. The Menh R12 path above (palace scope off) is unchanged.
+            if (p2 && (profile.cells[node.star]?.[String(branch)]?.overlay ?? []).length) return unresolved('UNRESOLVED', ['OVERLAY_PENDING_QBR01A'], { branch, originalReasons: [...answer.reasons], idleSeat: 'OD-D1D6-P2-01a', attribution: attribution(cellEvaluated(cell)) });
             // Defence in depth: a result that rests on the fold is refused unless the approval covers INF-W2-FOLD-01.
             const decodedWords = decoded.ok ? decoded.condition.words : [];
             if (!foldCovered(profile) && foldDependency(profile, node.star, branch, decodedWords)) return unresolved('UNRESOLVED', ['FOLD_NOT_APPROVED'], { branch, originalReasons: answer.reasons, attribution: attribution(cellEvaluated(cell)) });
