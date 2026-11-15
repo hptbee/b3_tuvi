@@ -268,7 +268,12 @@ export async function checkNoImplicitProfile() {
 // ---------- 5. git: runtime unchanged against the base; the change is additive ----------
 export const GUARDED = ['backend', 'docs/planning', 'docs/tuvi', 'docs/engineering/D1_D6_IMPLEMENTATION_SPEC.md', 'docs/knowledge/sources.json', 'scripts'];
 const INVENTORY = 'docs/engineering/meta/DOCUMENTATION_INVENTORY.json';
-export const ALLOWED_ADDITIONS = Object.freeze(['docs/planning/adoption/OD-D1D6-P2-01.decision.md']);
+// The verbatim owner record is pinned by its LF sha256, so any later edit of the owner text fails the guard.
+export const ALLOWED_ADDITION_SHA256 = Object.freeze({'docs/planning/adoption/OD-D1D6-P2-01.decision.md': '0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1'});
+export const ALLOWED_ADDITIONS = Object.freeze(Object.keys(ALLOWED_ADDITION_SHA256));
+const allowedAdditionIntact = (p) => {
+    try { return createHash('sha256').update(readFileSync(resolve(ROOT, p), 'utf8').replace(/\r\n/g, '\n')).digest('hex') === ALLOWED_ADDITION_SHA256[p]; } catch { return false; }
+};
 export function gitBase(run = (args) => execFileSync('git', args, {cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']})) {
     const ok = (args) => { try { return run(args).trim(); } catch { return null; } };
     if (ok(['rev-parse', '--is-inside-work-tree']) !== 'true') return {base: null, note: 'not a git work tree; git checks skipped'};
@@ -284,7 +289,7 @@ export function checkGit(g = gitBase()) {
     const untracked = g.run(['ls-files', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean).map((p) => ['A', p]);
     // Reviewed allowance: the owner decision record OD-D1D6-P2-01 (answers to this package) is the one guarded
     // addition; only as a new file ('A'), never a modification of an existing record.
-    const all = [...changed, ...untracked].filter(([s, p]) => !(s === 'A' && ALLOWED_ADDITIONS.includes(p)));
+    const all = [...changed, ...untracked].filter(([s, p]) => !(s === 'A' && ALLOWED_ADDITIONS.includes(p) && allowedAdditionIntact(p)));
     const guarded = all.filter(([, p]) => GUARDED.some((x) => p === x || p.startsWith(x + '/')));
     if (guarded.length) fail('GUARDED_PATH_CHANGED ' + guarded.map((x) => x.join(' ')).join(', '));
     const outside = all.filter(([s, p]) => !(p.startsWith(DIR + '/') && s === 'A') && !(p === INVENTORY && s === 'M'));
