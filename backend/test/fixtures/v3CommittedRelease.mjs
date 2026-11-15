@@ -86,11 +86,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjI': 'a914c2c057bcf43ee42e3570698efb5d9081badc4131b5bc8635d402c463af98',
     // Tử Tức batch 1 then Phụ Mẫu batch 1 (OD-H5-SCOPE-01 section notice). The five Tử Tức digests are their J2:604
     // post-release corrections (V3-QA-05..09, REVISIONS-25, OD-REL-HD-01); released only once their fresh editorial reviews are recorded.
-    'v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ': 'e7b5d9a01798982c63ebdd9253f811f2f5e4fe70a324cd1ade71c13e1b1c0027',
-    'v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ': 'cc0691f2839045a2c6effae8426dac361b1540c38494e3b379a1ccc053e9482c',
-    'v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox': '1c73abe94f2a377402523739b2814611ac0fa4cd397a1edc63e246999102b284',
-    'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox': '37f0cb19126baa9c003e3d617cc0999da9464e15ca84c00143b5fd7dd10d8245',
-    'v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE': '09e579b99dc5bf78a8b994b7f788e5fd2f98d8f3360ad73f3bbcd83d1f41d4f3',
+    'v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ': 'd5e99f3195b03738d77c9d0d0deb7221a591a0f490ffc4ec1436cd454a3838c4',
+    'v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ': 'c62cde61d9685ad5de9ac373c8da928f287bacac5711badaba91e82a084d2a6d',
+    'v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox': 'b369e5b12b822a3b76a5d02021b98c7bfab0e5a243d49b757f0342a0389f032e',
+    'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox': 'ce71d57e192b1a91c371e1e01c5c9fa243902de76e0d07e407b90b7ab7f83be8',
+    'v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE': '189101be16e0352927056cdb9bf44b2cbcd2e030b422fd483c59f95696aa4684',
     'v3u-UDI6dHVfdmk6cGh1X21hdTox': 'e01e73893b4658fb5e2646942095d76bc26d453b2fb95bc81da3bc185056ddce',
     'v3u-UDI6bGllbV90cmluaDpwaHVfbWF1OjE': '93baf0811bb8760977d4ec708cc31732bad3933902562de47ce6ddd13f086a9e',
     'v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6MQ': '8612976d939be7a5578d5f4b88954f77c2ffae4c33ecd93f787e4db6650707e5',
