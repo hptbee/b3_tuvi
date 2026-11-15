@@ -148,9 +148,9 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
      else if(!(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
     }
     if(!items.length)return response(undetermined?'not_evaluable':'no_applicable',selection);
-    const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024)return response('not_evaluable',selection);
+    const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024){if(trace)trace.status='RESPONSE_BUDGET_EXCEEDED';return response('not_evaluable',selection);}
     return out;
-   }catch{return response('not_evaluable',selection);}
+   }catch{if(trace)trace.status='EVALUATION_FAILED';return response('not_evaluable',selection);}
  }
  return Object.freeze({
   releasedCount:()=>authorized.length,
@@ -158,18 +158,23 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
   /**
    * Server-internal (not routed): the same frozen public response plus the identity of every served and undetermined record.
    * Identities are copied from the authorized set only, so a WITHHELD record can never appear. A response that is not `released`
-   * carries no served identity (a budget or late failure discards the trace).
+   * carries no served identity. traceStatus discloses why a trace is incomplete: RESPONSE_BUDGET_EXCEEDED (64 KiB overflow
+   * turned a released selection into not_evaluable) or EVALUATION_FAILED (late exception; undetermined may be partial).
    */
   interpretIdentified(input,selection){
-   const trace={served:[],undetermined:[]};const out=evaluate(input,selection,trace);
+   const trace={served:[],undetermined:[],status:'COMPLETE'};const out=evaluate(input,selection,trace);
    const served=out.availability==='released'&&trace.served.length===out.interpretations.length?trace.served:[];
    const undetermined=out.availability==='released'||out.availability==='not_evaluable'?trace.undetermined:[];
-   return freeze({response:out,served:served.map(x=>({...x})),undetermined:undetermined.map(x=>({...x}))});
+   const traceStatus=trace.status==='COMPLETE'&&served.length!==trace.served.length?'SERVED_TRACE_DISCARDED':trace.status;
+   return freeze({response:out,served:served.map(x=>({...x})),undetermined:undetermined.map(x=>({...x})),traceStatus});
   },
   /** Star × function-palace pairs that have at least one authorized record (no content). */
   authorizedSelections:()=>freeze([...new Map(authorized.map(r=>[`${r.publicContent.starId}|${r.publicContent.palace}`,{starId:r.publicContent.starId,palaceId:r.publicContent.palace}])).values()]),
-  /** Decision keys active under the capability this interpreter was built with (empty without one). */
-  activeDecisionIds:()=>freeze([...(capability?activeDecisions(capability):new Set())].sort())
+  /**
+   * Decision keys active under the capability this interpreter was built with, or null when no capability was loaded (the
+   * runtime loads one only when an authorized record declares servedUnder). null means UNKNOWN, never "not adopted".
+   */
+  activeDecisionIds:()=>capability?freeze([...activeDecisions(capability)].sort()):null
  });
 }
 export const defaultV3Release=createV3ReleaseRuntime(readV3Inputs(),readV3Text(REPO_ROOT,V3_PATHS.artifact));

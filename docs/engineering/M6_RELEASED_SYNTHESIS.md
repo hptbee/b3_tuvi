@@ -30,7 +30,14 @@ None of these synthesized over the **released** units. This layer fills that gap
 
 - **Unit identities.** These come only from `interpretIdentified`, an additive server-internal method on the existing interpreter in `v3Runtime.js`. It uses the same evaluation as `interpret`, which is unchanged, and records the `{unitId, candidateId, contentDigest, servedUnder}` of each served item and of each undetermined record, copied from the interpreter's authorized set.
 - **Which selections are queried.** `authorizedSelections()` returns star × palace pairs that have at least one authorized record. It returns no content.
-- **Active decisions.** `activeDecisionIds()` returns the decision keys active under the runtime's own capability.
+- **Active decisions.** `activeDecisionIds()` returns the decision keys active under the runtime's own capability. It returns `null` when the runtime loaded no capability, which happens when no authorized record declares `servedUnder`. The synthesis then reports `UNKNOWN_NO_CAPABILITY`, never `NOT_ADOPTED` or `INACTIVE`, and treats no decision as active.
+- **Trace completeness.** `interpretIdentified` also returns `traceStatus`, one of these values:
+  - `COMPLETE`;
+  - `RESPONSE_BUDGET_EXCEEDED`: the 64 KiB overflow turned a released selection into `not_evaluable`;
+  - `EVALUATION_FAILED`: a late exception occurred, so the undetermined list may be partial;
+  - `SERVED_TRACE_DISCARDED`.
+
+  Any value other than `COMPLETE` is disclosed in the synthesis as an `unresolved` entry, `SELECTION_TRACE_INCOMPLETE`.
 - **What the module never reads.** It never reads the V3 packet, the release artifact, a ledger, a review report or the private P2 corpus.
 - **Request inputs.** A request cannot supply units, permissions, a base or a decision.
 - **General supporting knowledge.** This comes only from `defaultSupportingStarRelease.entry()`. Only `released` envelopes count.
@@ -38,14 +45,16 @@ None of these synthesized over the **released** units. This layer fills that gap
 ## 4. Data contract
 
 ```text
-{ schema, ok, audience:'PRIVATE_INTERNAL', schoolId, synthesisDigest,
+{ schema, ok, audience:'PRIVATE_INTERNAL', publication:'WITHHELD', schoolId, synthesisDigest,
   palaces: [12 × PalaceDossier in PALACE_FUNCTION_ORDER],
   wholeChart }
-refused: { schema, ok:false, code, audience, palaces:[], wholeChart:null }
+refused: { schema, ok:false, code, audience, publication:'WITHHELD', palaces:[], wholeChart:null }
   code ∈ INVALID_CHART_INPUT | RUNTIME_UNAVAILABLE | NOT_EVALUABLE_CALENDAR | NOT_EVALUABLE_CHART | STRUCTURE_UNAVAILABLE | SYNTHESIS_FAILED
 ```
 
-**PalaceDossier:** `{functionId, structure, evidence[], groups, gaps[], generalKnowledgeRefs[], method:'NONE', interpretation:null}`.
+**PalaceDossier:** `{functionId, structure, evidence[], groups, gaps[], generalKnowledgeRefs[], method:'NONE', interpretation:null, publication:'WITHHELD'}`.
+
+`publication: 'WITHHELD'` appears on every dossier, on `wholeChart`, on the top-level DTO and on the refused DTO. It is the D4 §5 hold, and it does not change while D-4 is unadopted.
 
 ### `structure` (calculated facts only)
 
@@ -56,7 +65,8 @@ refused: { schema, ok:false, code, audience, palaces:[], wholeChart:null }
 - **Tứ Hóa:** the Tứ Hóa stars present. Their effect is `ONLY_VIA_RELEASED_UNITS`.
 - **`satGiai`:**
   - `tuSat` lists the members present in the palace itself under the active `MDC-P2SETS/1#P2-SISHA`. Presence in the tam phương is `UNRESOLVED`.
-  - `shaUnresolvedArm` lists Thất Sát, Địa Không and Địa Kiếp when present, under `P2-SHA`.
+  - `shaUnresolvedArm` lists the S3 star arm when present, under `P2-SHA`: Thất Sát, Địa Không, Địa Kiếp and Kiếp Sát (七殺, 地空, 地劫, 劫殺). The S3 terms 兇殺, 惡殺, 諸殺 and 耗殺 are categories, not stars, and are not listed.
+  - Without a loaded capability, `tuSatSet` is `UNKNOWN_NO_CAPABILITY`.
   - `resolverNamed` lists Giải Thần, Thiên Giải and Địa Giải when present, with `resolverSet: 'UNRESOLVED_NO_ADOPTED_SET'`.
   - `interpretiveEffect` is `NOT_AUTHORIZED`.
 - **Formations:** structural `MATCH` from the existing formula catalog only. `interpretation` is `null` and the reason is `FORMATION_PROSE_NOT_RELEASED`.
@@ -73,11 +83,11 @@ refused: { schema, ok:false, code, audience, palaces:[], wholeChart:null }
 
 | Group | Contents |
 | --- | --- |
-| `dominant` | Units hosted by a chính tinh of this palace |
+| `majorStarHosted` | Units hosted by a chính tinh of this palace. This is a structural role, never a rank or weight (D4-R6). |
 | `supporting` | Supporting-star contextual units in this palace |
 | `countervailing` | Present only when source-favourable and source-unfavourable units coexist: `{bySourcePolarity, contradiction:false, winner:null, netting:false, bothSidesKept:true}` |
 | `conditional` | Units served under an owner-adopted decision, with the decision keys |
-| `unresolved` | `SELECTION_NOT_EVALUABLE`, `AUTHORIZED_RECORD_UNDETERMINED` (with unit id and digest), `VO_CHINH_DIEU_BORROWING`, `FORMATION_STRUCTURE_ONLY`, `BRIGHTNESS_PROFILE_INACTIVE` |
+| `unresolved` | `SELECTION_NOT_EVALUABLE`, `AUTHORIZED_RECORD_UNDETERMINED` (with unit id and digest), `SELECTION_TRACE_INCOMPLETE` (with `traceStatus`), `VO_CHINH_DIEU_BORROWING`, `FORMATION_STRUCTURE_ONLY`, `BRIGHTNESS_PROFILE_INACTIVE` (with `contractStatus`) |
 | `periodDependent` | Always `[]`, with `periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT'` |
 
 ### `gaps[]`
@@ -99,7 +109,7 @@ The only Vietnamese this layer writes is the fixed marker `Chưa có luận gi�
 - **`phucTaiQuan`:** the evidence ids for Mệnh, Tài Bạch, Quan Lộc and Phúc Đức, plus two computed geometry facts: `taiQuanInMenhTamHop` and `phucDucOpposite`. `causalRelation` is `NOT_ASSERTED`.
 - **`crossPalace`:** for each palace, the evidence found in its tam phương tứ chính palaces, and its declared atomic pair peers (`requiredPairPeerOf`, with `peerServed`). These are references only.
 - **`gaps`, `unresolvedDisclosed`, `periodDependent`:** the chart-wide lists.
-- **`domain`:** the active decision keys, the D-4 status and the `MDC-P2BR/1` status.
+- **`domain`:** the active decision keys (`null` when no capability is loaded), the D-4 status (`ACTIVE`, `NOT_ADOPTED` or `UNKNOWN_NO_CAPABILITY`) and the `MDC-P2BR/1` status (`ACTIVE`, `INACTIVE` or `UNKNOWN_NO_CAPABILITY`).
 - **`method`** is `NONE` and **`interpretation`** is `null`.
 
 **Determinism:** the same chart and runtime give the same `synthesisDigest`, which is a sha256 of the canonical body. No birth input or name is retained. The output is private: the chart-derived content must not become a public identifier.
@@ -140,5 +150,5 @@ The worker allows 30 s for startup and 5 s per evaluation, so routing this kind 
 ## 7. Checks
 
 - `node --check` passed on the changed modules.
-- A manual smoke run on two real server-cast charts returned 12 dossiers. Repeated runs gave the same digest. The served units included a Giải Thần × Điền Trạch supporting unit and the Quan Lộc Liêm Trinh/Thất Sát pair, with `peerServed: true`. DTO size was about 56 KB.
+- After the review fixes, a smoke run with an injected runtime checked the `WITHHELD` fields, the `majorStarHosted` group and the `UNKNOWN_NO_CAPABILITY` status. Earlier, a manual smoke run on two real server-cast charts returned 12 dossiers. Repeated runs gave the same digest. The served units included a Giải Thần × Điền Trạch supporting unit and the Quan Lộc Liêm Trinh/Thất Sát pair, with `peerServed: true`. DTO size was about 56 KB.
 - The focused test `backend/test/releasedSynthesis.test.mjs`, registered in `runTests.mjs` `unitTests`, is **NOT_RUN** (owner-directed development mode).

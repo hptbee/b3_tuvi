@@ -25,16 +25,18 @@ import { publicAnalysis } from './publicAnalysis.js';
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
 /** The only Vietnamese this layer authors: a fixed gap marker, never a reading. */
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
-export const GROUPS = Object.freeze(['dominant', 'supporting', 'countervailing', 'conditional', 'unresolved', 'periodDependent']);
+export const GROUPS = Object.freeze(['majorStarHosted', 'supporting', 'countervailing', 'conditional', 'unresolved', 'periodDependent']);
 /** MDC-P2SETS/1 S2 (P2-SISHA): 擎羊, 陀羅, 火星, 鈴星, presence in the palace itself. */
 const SISHA_MEMBERS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh']);
-/** MDC-P2SETS/1 S3 (P2-SHA): named UNRESOLVED arm. */
-const SHA_UNRESOLVED = Object.freeze(['that_sat', 'dia_khong', 'dia_kiep']);
+/** MDC-P2SETS/1 S3 (P2-SHA): the named UNRESOLVED star arm 七殺, 地空, 地劫, 劫殺. (兇殺, 惡殺, 諸殺, 耗殺 are terms, not stars.) */
+const SHA_UNRESOLVED = Object.freeze(['that_sat', 'dia_khong', 'dia_kiep', 'kiep_sat']);
 /** Stars commonly named as resolvers; no adopted set defines them, so membership stays UNRESOLVED. */
 const RESOLVER_NAMED = Object.freeze(['giai_than', 'thien_giai', 'dia_giai']);
 const SISHA_KEY = 'MDC-P2SETS/1#P2-SISHA';
 const SHA_KEY = 'MDC-P2SETS/1#P2-SHA';
 const POLARITIES = Object.freeze(['favourable', 'unfavourable', 'mixed', 'neutral']);
+/** D4 §5 hold: every dossier and the whole-chart DTO stay WITHHELD. */
+export const PUBLICATION = 'WITHHELD';
 
 const canonical = (v) => (Array.isArray(v) ? v.map(canonical) : v !== null && typeof v === 'object'
     ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])])) : v);
@@ -43,7 +45,7 @@ const deepFreeze = (v) => { if (v && typeof v === 'object' && !Object.isFrozen(v
 const copy = (v) => JSON.parse(JSON.stringify(v));
 
 function refused(code) {
-    return deepFreeze({ schema: RELEASED_SYNTHESIS_SCHEMA, ok: false, code, audience: 'PRIVATE_INTERNAL', palaces: [], wholeChart: null });
+    return deepFreeze({ schema: RELEASED_SYNTHESIS_SCHEMA, ok: false, code, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION, palaces: [], wholeChart: null });
 }
 
 async function defaultRuntimes() {
@@ -71,7 +73,9 @@ function relationsOf(chart, palace) {
 
 /** Calculated facts only. Brightness and Tứ Hóa are copied as engine facts; their interpretive effect is never inferred. */
 function structureOf(chart, palace, statement, active) {
-    const brightnessActive = active.some((k) => k.startsWith('MDC-P2BR/'));
+    // active === null: the runtime loaded no capability, so decision state is UNKNOWN; nothing is treated as active.
+    const known = Array.isArray(active), keys = known ? active : [];
+    const brightnessActive = keys.some((k) => k.startsWith('MDC-P2BR/'));
     const stars = palace.stars.map((s) => ({
         starId: s.starId, category: s.category, list: s.list ?? null,
         brightness: s.brightness ?? null, brightnessStatus: s.brightnessStatus ?? null,
@@ -79,7 +83,7 @@ function structureOf(chart, palace, statement, active) {
         tuHoaCarried: s.association?.type === 'tu_hoa' ? copy(s.association) : null,
     }));
     const present = new Set(palace.stars.map((s) => s.starId));
-    const sisha = active.includes(SISHA_KEY);
+    const sisha = keys.includes(SISHA_KEY);
     return {
         branchId: palace.branchId, branchName: palace.branchName, palaceRef: palace.id,
         isMenh: Boolean(palace.isMenh), isThan: Boolean(palace.isThan),
@@ -93,8 +97,8 @@ function structureOf(chart, palace, statement, active) {
         tuHoaInterpretation: 'ONLY_VIA_RELEASED_UNITS',
         satGiai: {
             tuSat: sisha ? SISHA_MEMBERS.filter((id) => present.has(id)) : null,
-            tuSatSet: sisha ? { decision: SISHA_KEY, scope: 'PALACE_ITSELF', tamPhuongPresence: 'UNRESOLVED' } : 'UNRESOLVED_SET_NOT_ACTIVE',
-            shaUnresolvedArm: active.includes(SHA_KEY) ? SHA_UNRESOLVED.filter((id) => present.has(id)) : null,
+            tuSatSet: sisha ? { decision: SISHA_KEY, scope: 'PALACE_ITSELF', tamPhuongPresence: 'UNRESOLVED' } : known ? 'UNRESOLVED_SET_NOT_ACTIVE' : 'UNKNOWN_NO_CAPABILITY',
+            shaUnresolvedArm: keys.includes(SHA_KEY) ? SHA_UNRESOLVED.filter((id) => present.has(id)) : null,
             resolverNamed: RESOLVER_NAMED.filter((id) => present.has(id)),
             resolverSet: 'UNRESOLVED_NO_ADOPTED_SET',
             interpretiveEffect: 'NOT_AUTHORIZED',
@@ -124,7 +128,7 @@ function evidenceItem(identity, content, starCategory, palaceId) {
 
 /**
  * Groups are reference views over one deduplicated evidence map; they are structural roles, not weights.
- * - dominant: released units hosted by a chính tinh of this palace.
+ * - majorStarHosted: released units hosted by a chính tinh of this palace (a structural role, never a rank or weight).
  * - supporting: released contextual units hosted by a phụ tinh of this palace.
  * - countervailing: present only when served units with different source polarities coexist; every side is kept,
  *   contradiction false (D4-R2: opposite polarity alone is not a contradiction), no winner, no netting.
@@ -138,7 +142,7 @@ export function groupPalaceEvidence(evidence, unresolved) {
     // Only source-labelled favourable and unfavourable units coexisting make a countervailing view; mixed/neutral never trigger it.
     const opposed = Boolean(byPolarity.favourable && byPolarity.unfavourable);
     return {
-        dominant: ids((e) => e.hostCategory === 'chinh_tinh'),
+        majorStarHosted: ids((e) => e.hostCategory === 'chinh_tinh'),
         supporting: ids((e) => e.hostCategory !== 'chinh_tinh'),
         countervailing: opposed ? [{ bySourcePolarity: byPolarity, contradiction: false, winner: null, netting: false, bothSidesKept: true }] : [],
         conditional: evidence.filter((e) => e.servedUnder).map((e) => ({ evidenceId: e.evidenceId, decisions: [...e.servedUnder] })),
@@ -156,7 +160,8 @@ function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen) {
             if (star.category === 'chinh_tinh') gaps.push({ starId: star.starId, code: 'NO_AUTHORIZED_RECORD', textVi: GAP_TEXT_VI });
             continue;
         }
-        const { response, served, undetermined } = v3Runtime.interpretIdentified(input, selection);
+        const { response, served, undetermined, traceStatus } = v3Runtime.interpretIdentified(input, selection);
+        if (traceStatus && traceStatus !== 'COMPLETE') unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId: star.starId, traceStatus });
         if (response.availability === 'released') {
             response.interpretations.forEach((content, i) => {
                 const id = served[i];
@@ -205,7 +210,9 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const analysis = interpretChart(chart);
         if (!analysis.ok) return refused('STRUCTURE_UNAVAILABLE');
         const structure = publicAnalysis(analysis);
-        const active = [...(v3Runtime.activeDecisionIds?.() ?? [])];
+        const reported = typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null;
+        const active = Array.isArray(reported) ? [...reported] : null;
+        const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
         const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
         const seen = new Set();
         const evidenceIndex = new Map();
@@ -217,14 +224,14 @@ export async function buildReleasedSynthesis(input, options = {}) {
             const facts = structureOf(chart, palace, statement, active);
             if (facts.voChinhDieu) unresolved.push({ kind: 'VO_CHINH_DIEU_BORROWING', status: 'UNRESOLVED_D5' });
             if (facts.formations.length) unresolved.push({ kind: 'FORMATION_STRUCTURE_ONLY', catalogIds: facts.formations.map((f) => f.catalogId) });
-            if (facts.stars.some((s) => s.brightnessInterpretation === 'UNRESOLVED')) unresolved.push({ kind: 'BRIGHTNESS_PROFILE_INACTIVE', contract: 'MDC-P2BR/1' });
+            if (facts.stars.some((s) => s.brightnessInterpretation === 'UNRESOLVED')) unresolved.push({ kind: 'BRIGHTNESS_PROFILE_INACTIVE', contract: 'MDC-P2BR/1', contractStatus: status('MDC-P2BR/', 'ACTIVE', 'INACTIVE') });
             for (const e of evidence) evidenceIndex.set(e.evidenceId, functionId);
             return {
                 functionId, structure: facts, evidence,
                 groups: groupPalaceEvidence(evidence, unresolved),
                 gaps: evidence.length ? gaps : [{ code: 'NO_RELEASED_READING_IN_PALACE', textVi: GAP_TEXT_VI }, ...gaps],
                 generalKnowledgeRefs: generalKnowledgeRefs(palace, supportingRuntime),
-                method: 'NONE', interpretation: null,
+                method: 'NONE', interpretation: null, publication: PUBLICATION,
             };
         });
         const byFn = Object.fromEntries(palaces.map((p) => [p.functionId, p]));
@@ -262,12 +269,12 @@ export async function buildReleasedSynthesis(input, options = {}) {
             periodDependent: [], periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
             domain: {
                 activeDecisions: active,
-                d4: { contract: 'D4-SYNTHESIS-METHOD/v1', status: active.some((k) => k.startsWith('D4-SYNTHESIS-METHOD/')) ? 'ACTIVE' : 'NOT_ADOPTED' },
-                brightness: { contract: 'MDC-P2BR/1', status: active.some((k) => k.startsWith('MDC-P2BR/')) ? 'ACTIVE' : 'INACTIVE' },
+                d4: { contract: 'D4-SYNTHESIS-METHOD/v1', status: status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED') },
+                brightness: { contract: 'MDC-P2BR/1', status: status('MDC-P2BR/', 'ACTIVE', 'INACTIVE') },
             },
-            method: 'NONE', interpretation: null,
+            method: 'NONE', interpretation: null, publication: PUBLICATION,
         };
-        const body = { schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, audience: 'PRIVATE_INTERNAL', schoolId: chart.schoolId ?? null, palaces, wholeChart };
+        const body = { schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION, schoolId: chart.schoolId ?? null, palaces, wholeChart };
         return deepFreeze({ ...body, synthesisDigest: sha256(body) });
     } catch {
         return refused('SYNTHESIS_FAILED');
