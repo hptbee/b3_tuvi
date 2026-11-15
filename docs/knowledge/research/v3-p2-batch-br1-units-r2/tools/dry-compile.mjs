@@ -18,10 +18,12 @@ async function child(file) {
     const { reviewedDigest } = await import(pathToFileURL(ROOT + 'backend/src/knowledge/semantics/interpretationV3/reviewedPacket.js').href);
     const pins = JSON.parse(readFileSync(ROOT + 'backend/src/knowledge/semantics/interpretationV3/palace-registry-pins.v1.json', 'utf8'));
     const base = pins.families[0];
-    pins.files[ref] = sha(text);
-    pins.families.push({ id: 'br1r2' + file.replace(/[^a-z]/g, '').slice(0, 12), palace: packet.units[0].palace, packetRef: ref, stars: [...new Set(packet.units.map(u => u.starId))].sort(),
-        packet: reviewedDigest(packet), source: base.source, p1Conventions: base.p1Conventions, p2Conventions: base.p2Conventions,
-        units: Object.fromEntries(packet.units.map(u => [u.unitId, reviewedDigest(u)])) });
+    if (!pins.families.some(f => f.packetRef === ref)) {
+        pins.files[ref] = sha(text);
+        pins.families.push({ id: 'br1r2' + file.replace(/[^a-z]/g, '').slice(0, 12), palace: packet.units[0].palace, packetRef: ref, stars: [...new Set(packet.units.map(u => u.starId))].sort(),
+            packet: reviewedDigest(packet), source: base.source, p1Conventions: base.p1Conventions, p2Conventions: base.p2Conventions,
+            units: Object.fromEntries(packet.units.map(u => [u.unitId, reviewedDigest(u)])) });
+    }
     const orig = fs.readFileSync, norm = p => String(p instanceof URL ? fileURLToPath(p) : p).replaceAll('\\', '/');
     fs.readFileSync = function (p, ...a) {
         if (norm(p).endsWith('interpretationV3/palace-registry-pins.v1.json')) { const s = JSON.stringify(pins); return a.length ? s : Buffer.from(s); }
