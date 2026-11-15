@@ -41,7 +41,7 @@ function variant(spec) {
     return {
         definitionId: `FD-V${spec.combo.slice(6)}${k.toUpperCase()}`, formationId: spec.combo, name: spec.name, usage: 'source_bound',
         variantOf: spec.combo,
-        conflictHold: { conflictId: `CONFLICT:${spec.combo}`, decided: false, decisionRef: DECISION(spec.slug) },
+        conflictHold: { conflictId: spec.combo, decided: false, decisionRef: DECISION(spec.slug) },
         attribution: { reviewer: spec.reviewer, model: MODELS[spec.reviewer], reviewRef: REVIEW(spec.slug, k), verdict: spec.verdict },
         source: { researchId: spec.combo, ...EDITION, locator: spec.locator, spanFile: PASSAGE(spec.slug), decisionFile: DECISION(spec.slug), passageDigest: spec.digest, literal: spec.literal },
         formulaRef: null,
