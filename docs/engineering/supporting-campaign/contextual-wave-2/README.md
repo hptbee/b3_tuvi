@@ -94,7 +94,29 @@ did not review them, so the eligible editorial review must be independent.
 ```sh
 node docs/engineering/supporting-campaign/contextual-wave-2/build.mjs --check
 node docs/engineering/supporting-campaign/contextual-wave-2/build.mjs --write
+node docs/engineering/supporting-campaign/contextual-wave-2/validate.mjs
+node --test docs/engineering/supporting-campaign/contextual-wave-2/validate.test.mjs
 ```
+
+`validate.mjs` follows the convention of the `thien-khong-menh` and
+`tue-cai-tuong-menh` packets. It runs entirely in memory and checks that:
+
+- every candidate is WITHHELD with REVIEW_NOT_PERFORMED, and the packet
+  counters are zero;
+- the public Vietnamese fields contain no Han characters and no status or
+  rights wording;
+- “tất” appears only inside a quotation attributed to the book in the same
+  sentence;
+- every clause that names Mệnh and Thân keeps `THAN_SCOPE_MENH_COMMA_THAN`
+  (10 proposals), and the chapter-14 proposals keep `T1_PHU_THE_CH14_CONTEXT`
+  (2 proposals); neither operand may cite PVE or claim it applies;
+- `pins.generated.json` stays `AUTHOR_PINS_NOT_REGISTRATION` and its editorial
+  digests match;
+- running `buildOutputs` again reproduces every generated file exactly;
+- the definition pin of the candidates file matches.
+
+`validate.test.mjs` contains the tamper cases. In owner-directed development
+mode only `validate.mjs` was run. The test file was not run.
 
 ## Proposed coordinator steps (not done here)
 

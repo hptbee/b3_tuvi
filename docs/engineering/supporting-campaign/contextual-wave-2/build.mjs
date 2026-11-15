@@ -3,18 +3,21 @@
 // Usage: node build.mjs --check | --write
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,existsSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {canonicalJson,sha256Hex} from '../../../../backend/src/knowledge/stars/starContent.js';
 import {validEditorial,PUBLIC_RIGHTS_WORDING} from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import {personalPredictionHits} from '../../../../backend/src/knowledge/semantics/personalPrediction.js';
 
 const HERE=dirname(fileURLToPath(import.meta.url)),ROOT=resolve(HERE,'../../../..');
-const mode=process.argv[2];
-if(!['--check','--write'].includes(mode)||process.argv.length!==3)throw Error('Usage: node build.mjs --check|--write');
-const read=p=>readFileSync(join(ROOT,p),'utf8').replaceAll('\r\n','\n');
-const json=p=>JSON.parse(read(p));
+export const DIR='docs/engineering/supporting-campaign/contextual-wave-2';
+export const defaultRead=p=>readFileSync(join(ROOT,p),'utf8');
+export const serialize=v=>JSON.stringify(v,null,1)+'\n';
 const digest=x=>sha256Hex(canonicalJson(x));
 const fail=m=>{throw Error(m);};
+/** Pure: builds every generated output from repository text obtained through readText; never writes. */
+export function buildOutputs(readText=defaultRead){
+const read=p=>readText(p).replaceAll('\r\n','\n');
+const json=p=>JSON.parse(read(p));
 
 const CANDIDATES='docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json';
 const CENSUS='docs/engineering/supporting-campaign/palace-source-index/census.generated.json';
@@ -92,7 +95,7 @@ const EXISTING=[
  {starId:'thai_tue',palaceId:'phu_the',file:'docs/engineering/supporting-campaign/thai-tue-phu-the/candidates.authored.json',pointer:'/records/0',limit:'T1_PHU_THE_CH14_CONTEXT_UNRESOLVED'},
  {starId:'thien_khong',palaceId:'menh',file:'docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json',pointer:'/records/1',limit:'T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUOUS'}
 ];
-for(const x of EXISTING)if(!existsSync(join(ROOT,x.file)))fail('EXISTING_PROPOSAL_MISSING:'+x.file);
+for(const x of EXISTING){let ok=false;try{ok=read(x.file).length>0;}catch{}if(!ok)fail('EXISTING_PROPOSAL_MISSING:'+x.file);}
 
 // Captured clauses in repository evidence that are deliberately NOT authored here (identity/domain limits).
 const CAPTURED_LIMITED=[
@@ -220,15 +223,22 @@ const out={
  ...Object.fromEntries(Object.entries(packets).map(([k,v])=>[`p2-units.proposed/${k.toLowerCase().replaceAll('.','-')}.json`,v])),
  ...Object.fromEntries(bundles.map(b=>[`review-bundles/${b.proposalId.replace(/^SUP-CTX2:/,'').replaceAll(':','__').replaceAll('.','-')}.json`,b]))
 };
-const ser=v=>JSON.stringify(v,null,1)+'\n';
-let mismatches=0;
-for(const [rel,value] of Object.entries(out)){
- const file=join(HERE,rel);
- if(mode==='--write'){mkdirSync(dirname(file),{recursive:true});writeFileSync(file,ser(value));}
- else if(!existsSync(file)||readFileSync(file,'utf8').replaceAll('\r\n','\n')!==ser(value)){mismatches++;console.error('STALE:'+rel);}
+return {out,totals};
 }
-if(mode==='--check'){
- for(const dir of ['review-bundles','p2-units.proposed'])for(const f of existsSync(join(HERE,dir))?readdirSync(join(HERE,dir)):[])if(!Object.hasOwn(out,`${dir}/${f}`)){mismatches++;console.error('UNEXPECTED:'+dir+'/'+f);}
- if(mismatches)process.exit(1);
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const mode=process.argv[2];
+ if(!['--check','--write'].includes(mode)||process.argv.length!==3)throw Error('Usage: node build.mjs --check|--write');
+ const {out,totals}=buildOutputs();
+ let mismatches=0;
+ for(const [rel,value] of Object.entries(out)){
+  const file=join(HERE,rel);
+  if(mode==='--write'){mkdirSync(dirname(file),{recursive:true});writeFileSync(file,serialize(value));}
+  else if(!existsSync(file)||readFileSync(file,'utf8').replaceAll('\r\n','\n')!==serialize(value)){mismatches++;console.error('STALE:'+rel);}
+ }
+ if(mode==='--check'){
+  for(const dir of ['review-bundles','p2-units.proposed'])for(const f of existsSync(join(HERE,dir))?readdirSync(join(HERE,dir)):[])if(!Object.hasOwn(out,`${dir}/${f}`)){mismatches++;console.error('UNEXPECTED:'+dir+'/'+f);}
+  if(mismatches)process.exit(1);
+ }
+ console.log(JSON.stringify(totals));
 }
-console.log(JSON.stringify(totals));
