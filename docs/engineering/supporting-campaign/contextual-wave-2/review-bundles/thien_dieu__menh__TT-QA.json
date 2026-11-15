@@ -1,0 +1,108 @@
+{
+ "schema": "b3.supporting-contextual-review-bundle/1",
+ "proposalId": "SUP-CTX2:thien_dieu:menh:TT-QA",
+ "proposedUnitId": null,
+ "attributedCertaintyQuotations": [],
+ "sharedDetectorHits": [],
+ "starId": "thien_dieu",
+ "palaceId": "menh",
+ "nativeSex": null,
+ "editorialDigest": "74f25f5947d95f794cac7afd214c950701d9e2b3b2aa76216e9ffe7d7f7dfc89",
+ "editorial": {
+  "paragraphs": [
+   "Theo đoạn hỏi–đáp về Thiên Diêu trong Toàn Thư (bản đời Thanh), Thiên Diêu giữ Thân, Mệnh thì tâm tính âm độc, đa nghi, hay sợ, “thiện nhan sắc” (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ và chủ dâm."
+  ],
+  "conditionVi": "Thiên Diêu (Tân Biên gọi là Thiên Riêu) tọa thủ tại cung Mệnh; câu nguồn nói Thân, Mệnh.",
+  "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+  "cautionVi": "Câu nguồn không nói rõ cần cả Thân và Mệnh hay chỉ một, nên lời luận chưa được coi là áp dụng chỉ vì Thiên Diêu ở cung Mệnh. Đây là lời sách cổ về tính tình, không phải lời đoán chắc chắn cho một người.",
+  "detailVi": "Ngay sau câu này, sách ghi nhập miếu, vượng thì chủ phú quý, nhiều người hầu, ở Hợi thì có học thức; gặp ác tinh thì phá gia bại sản, vì sắc mà phạm hình; cùng các lời về gặp Tử Vi, cát tinh, Hồng Loan, Hình, Nhận, trong đó có lời về yểu chiết. Sách không nói rõ các câu tiếp theo ấy còn gắn với Thân, Mệnh hay là nghĩa chung, nên chúng không được dùng làm điều kiện hay loại trừ cho câu này.",
+  "relationNoticeVi": "Câu về khi vận hạn gặp Thiên Diêu thuộc phần vận hạn, không gộp vào lời luận bản mệnh này. Thiên Y an cùng cung với Thiên Riêu nhưng là sao riêng, không mang nghĩa này.",
+  "attributionVi": "Theo lời Hy Di tiên sinh trong đoạn hỏi–đáp về Thiên Diêu, Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, bản số hóa).",
+  "sourceDisclosureVi": "Diễn giải riêng câu Thiên Diêu giữ Thân, Mệnh trong đoạn hỏi–đáp; giữ trọn đoạn và bài ca đi kèm làm ngữ cảnh."
+ },
+ "valence": "UNFAVOURABLE",
+ "valenceRationale": "The encoded first sentence is adverse (âm độc, đa nghi, phong lưu, chủ dâm). Favourable miếu/vượng and Hợi sentences follow with unresolved scope and are disclosed, not encoded.",
+ "predicateProposal": {
+  "op": "and",
+  "items": [
+   {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "thien_dieu"
+   },
+   {
+    "op": "unresolved",
+    "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+   }
+  ]
+ },
+ "unresolvedOperands": {
+  "THAN_SCOPE_MENH_COMMA_THAN": {
+   "convention": "RU.READING_OPEN",
+   "relatedConventions": [],
+   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+   "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
+  }
+ },
+ "source": {
+  "clause": {
+   "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+   "sourceId": "toan-thu-qing-qa-iztro-digital",
+   "editionId": "iztro-html-blob-a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+   "family": "TOAN_THU_QING_QA_DIGITAL",
+   "pdfPage1Based": null,
+   "section": "Q&A Thiên Diêu (Hy Di tiên sinh)",
+   "capture": "Bounded Q&A excerpt reproduced from the same-pin iztro HTML (supporting-five-foundation/evidence/acquisition.json). Han source text is private review material only.",
+   "startLine": 3,
+   "endLine": 3,
+   "spanLfSha256": "5775aed069e19c8d33062192081cac0411172cd5ea19d70cd6a81d0f8320ddc4",
+   "text": "天姚守身命，心性陰毒，多疑恐、善顏色、風流多婢、主淫。"
+  },
+  "context": [
+   {
+    "source": "TT-QA-DIEU",
+    "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+    "startLine": 1,
+    "endLine": 10,
+    "spanLfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53",
+    "text": "問天姚星所主若何？\n希夷先生曰\n天姚守身命，心性陰毒，多疑恐、善顏色、風流多婢、主淫。\n入廟旺主富貴多奴，居亥有學識。會惡星破家敗產，因色犯刑。\n六合重逢，少年夭折。若臨限不用媒妁，招手成婚。或紫微吉星加，\n剛柔相濟，主風騷，加紅鸞愈淫，加刑刃主夭。\n歌曰\n天姚居戌卯酉遊，更入雙魚一並求，福厚生成耽酒色，無災無禍度春秋，\n天姚星與敗星同，號曰人間掃氣囂，辛苦平生過一世，不曾安跡在客中，\n人身偶爾值天姚，戀色貪花性帚兇，此曜若居生旺地，位登極品亦風騷。"
+   }
+  ]
+ },
+ "scopedTokens": [
+  {
+   "token": "Thiên Diêu",
+   "reading": "Engine thien_dieu; T1 calls the same placement Riêu.",
+   "basis": "supporting-five-foundation README identity table."
+  }
+ ],
+ "dependencies": [
+  "NEW_SUPPORTING_SOURCE_FAMILY_TOAN_THU_QA",
+  "THAN_SCOPE_RULING",
+  "DIEU_FOLLOWING_CLAUSE_SCOPE_RULING",
+  "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+  "V3_PUBLIC_IDENTITY_ENTRY",
+  "ENGINE_CAST_CONTROLS"
+ ],
+ "excludedScopes": [
+  "Hạn clause (臨限, temporal)",
+  "Verse lines (general, not palace-specific)",
+  "Thiên Y meanings",
+  "Other palaces"
+ ],
+ "reviewChecklist": [
+  "Fidelity: every public sentence is supported by the clause; nothing added, nothing omitted (both polarities, kin/health/longevity/morality readings).",
+  "Conditions: host anchor, native sex and every unresolved operand match the clause; no unstated condition or exclusion.",
+  "Attribution: source, section and page are correct; scoped abbreviations are justified by the same section.",
+  "Public-text rules: Vietnamese only, no Han characters, no rights/review/authentication status, no certain medical/mortality/fertility prediction.",
+  "Scope: Thân, other palaces, tam phương/xung chiếu and temporal readings are not silently included.",
+  "Valence: proposed value and rationale."
+ ],
+ "status": {
+  "canonicalRegistration": "NOT_REGISTERED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "runtimeAuthority": "NONE",
+  "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "schema": "b3.supporting-p2-source-units/1",
+ "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "source": {
+  "sourceId": "thai-thu-lang-tan-bien",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+  "fileLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499",
+  "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfPage1Based": 214,
+  "section": "14.26-14.27",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+ },
+ "units": [
+  {
+   "unitId": "P2:tuong_quan:phu_the:1",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "tuong_quan",
+   "palace": "phu_the",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+    "line": 3,
+    "endLine": 5,
+    "lfSpanSha256": "416b230239e38edb05e6fc211c5ea9bbf6863fd9016bb1679f9b01cd821f28c3"
+   },
+   "clause": "14.27. Tướng Quân \nCũng như trên nhưng trai sợ vợ vì vợ hay ghen. Gái tuy nể chồng, nhưng \nvẫn tìm cách để bắt nạt.",
+   "gloss": "The inherited 'quen nhau rồi mới cưới' is neutral; the male-specific 'sợ vợ vì vợ hay ghen' is adverse. Overall UNFAVOURABLE proposed; MIXED is a reviewer alternative.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MARRIAGE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_the",
+      "starId": "tuong_quan"
+     },
+     {
+      "op": "native_sex",
+      "sex": "male"
+     },
+     {
+      "op": "unresolved",
+      "operand": "t1_phu_the_ch14_context"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:tuong_quan:phu_the:T1-14.27:male; editorial digest 9217cba42d5982c4405d7c0b97177f963df19ff27bb364b4ff407f428444f2a2. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "T1_PHU_THE_CH14_CONTEXT_RULING",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:tuong_quan:phu_the:2",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "tuong_quan",
+   "palace": "phu_the",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+    "line": 3,
+    "endLine": 5,
+    "lfSpanSha256": "416b230239e38edb05e6fc211c5ea9bbf6863fd9016bb1679f9b01cd821f28c3"
+   },
+   "clause": "14.27. Tướng Quân \nCũng như trên nhưng trai sợ vợ vì vợ hay ghen. Gái tuy nể chồng, nhưng \nvẫn tìm cách để bắt nạt.",
+   "gloss": "'tuy nể chồng nhưng vẫn tìm cách để bắt nạt' is adverse for the marriage relation; the inherited 'quen nhau rồi mới cưới' is neutral.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MARRIAGE",
+    "CHARACTER"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_the",
+      "starId": "tuong_quan"
+     },
+     {
+      "op": "native_sex",
+      "sex": "female"
+     },
+     {
+      "op": "unresolved",
+      "operand": "t1_phu_the_ch14_context"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:tuong_quan:phu_the:T1-14.27:female; editorial digest fa1f9df04ad540836232b30331d996b6fa7751c66f7f9d0bde26c754a6d2995e. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "T1_PHU_THE_CH14_CONTEXT_RULING",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  }
+ ],
+ "sourceScopePacket": "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json"
+}

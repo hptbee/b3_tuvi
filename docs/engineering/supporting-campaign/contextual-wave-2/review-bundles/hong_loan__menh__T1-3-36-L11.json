@@ -1,0 +1,115 @@
+{
+ "schema": "b3.supporting-contextual-review-bundle/1",
+ "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L11",
+ "proposedUnitId": "P2:hong_loan:menh:3",
+ "attributedCertaintyQuotations": [
+  "tất không thể sống lâu được"
+ ],
+ "sharedDetectorHits": [],
+ "starId": "hong_loan",
+ "palaceId": "menh",
+ "nativeSex": null,
+ "editorialDigest": "feadced14107a5768ef073ef0d4cf7c61eabeed84f20436bd0a3a9017531568c",
+ "editorial": {
+  "paragraphs": [
+   "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì sách viết “tất không thể sống lâu được”.",
+   "Đây là lời luận cổ về thọ yểu, không phải dự báo cho một cá nhân."
+  ],
+  "conditionVi": "Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
+  "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+  "cautionVi": "Sách không kể tên các sao thuộc nhóm “Sát tinh”, không nói thế nào là “nhiều” và không nói “hội hợp” xét ở những cung nào; vì vậy điều kiện này chưa xác định được trên một lá số.",
+  "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao; lời luận này vì vậy cũng được ghi cho Đào Hoa ở một mục riêng.",
+  "relationNoticeVi": "Các câu khác của mục 3.36 về hai đời vợ chồng, hoặc về đàn bà gặp Riêu, Đà, Kỵ, là những mục riêng; không gộp vào câu này.",
+  "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+  "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh gặp nhiều Sát tinh ở mục 3.36; giữ trọn mục làm ngữ cảnh."
+ },
+ "valence": "UNFAVOURABLE",
+ "valenceRationale": "Traditional adverse longevity reading kept as an attributed quotation with the source certainty word (Fable escalation, OD-INTERP-02); framed as a classical statement, never a personal mortality prediction.",
+ "predicateProposal": {
+  "op": "and",
+  "items": [
+   {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "hong_loan"
+   },
+   {
+    "op": "unresolved",
+    "operand": "UNDEFINED_SAT_TINH_SET"
+   }
+  ]
+ },
+ "unresolvedOperands": {
+  "UNDEFINED_SAT_TINH_SET": {
+   "convention": "RU.UNDEFINED_SET",
+   "relatedConventions": [
+    "DSP-64"
+   ],
+   "question": "'nhiều Sát tinh hội hợp': membership, count threshold ('nhiều') and meeting zone ('hội hợp') are not defined in the section.",
+   "effect": "UNRESOLVED."
+  }
+ },
+ "source": {
+  "clause": {
+   "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+   "pdfPage1Based": 44,
+   "section": "3.36",
+   "capture": "COMPLETE_BOUNDED_WORKING_PDF_SECTION (supporting-tanbien-pairs-1/registration.json TB-3-36).",
+   "startLine": 11,
+   "endLine": 12,
+   "spanLfSha256": "fdf70d2d0448fd5564ea6c2271d0f49ba79cc932c900c6ed00ce6910b3adcdab",
+   "text": "- Cung Mệnh có Đào hay Hồng thủ, gặp nhiều Sát tinh hội, hợp tất không \nthể sống lâu được. "
+  },
+  "context": [
+   {
+    "source": "T1-3.36",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "startLine": 1,
+    "endLine": 15,
+    "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91",
+    "text": "3.36. Đào Hoa (Mộc) - Hồng Loan (Thủy đới Kim) \n- Vui vẻ, mau mắn, đa tình, lẳng lơ, hoa nguyệt. Chủ mọi sự thuộc về đàn \nbà, con gái. \n- Có ảnh hưởng đến vợ hay chồng. Có lý do đến việc cưới hỏi, lợi ích cho \nviệc thi cử, cầu công danh. Đem lại nhiều sự vui mừng. \n- Làm cho Tử, Phủ, Nhật, Nguyệt thêm rực vỡ, tốt đẹp. \n- Đào, Hồng, Hỷ, kết hợp thành bộ sao Tam Minh, gia tăng sức sáng cho \nNhật, Nguyệt. \n- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. \n- Cung Mệnh có Đào hay Hồng thủ, gặp nhiều Sát tinh hội, hợp tất không \nthể sống lâu được. \n- Đàn bà mà cung Mệnh, Thân có Đào hay Hồng thủ, hội hợp Riêu, Đà, Kỵ \nlà người bất chính, không giữ được toàn danh tiết, nếu lại hội hợp thêm Binh, \nTướng, Thai tất bị hãm hiếp, chửa hoang."
+   }
+  ]
+ },
+ "scopedTokens": [
+  {
+   "token": "Đào hay Hồng",
+   "reading": "Either star alone.",
+   "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+  }
+ ],
+ "dependencies": [
+  "UNDEFINED_SET_RULING",
+  "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+  "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+  "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+  "V3_PUBLIC_IDENTITY_ENTRY",
+  "ENGINE_CAST_CONTROLS"
+ ],
+ "excludedScopes": [
+  "General individual Hồng Loan meaning",
+  "Other §3.36 clauses",
+  "Thân",
+  "Other palaces",
+  "Temporal",
+  "Mortality prediction"
+ ],
+ "reviewChecklist": [
+  "Fidelity: every public sentence is supported by the clause; nothing added, nothing omitted (both polarities, kin/health/longevity/morality readings).",
+  "Conditions: host anchor, native sex and every unresolved operand match the clause; no unstated condition or exclusion.",
+  "Attribution: source, section and page are correct; scoped abbreviations are justified by the same section.",
+  "Public-text rules: Vietnamese only, no Han characters, no rights/review/authentication status, no certain medical/mortality/fertility prediction.",
+  "Scope: Thân, other palaces, tam phương/xung chiếu and temporal readings are not silently included.",
+  "Valence: proposed value and rationale."
+ ],
+ "status": {
+  "canonicalRegistration": "NOT_REGISTERED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "runtimeAuthority": "NONE",
+  "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+ }
+}
