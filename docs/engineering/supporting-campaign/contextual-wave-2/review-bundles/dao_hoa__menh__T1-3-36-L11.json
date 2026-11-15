@@ -2,16 +2,20 @@
  "schema": "b3.supporting-contextual-review-bundle/1",
  "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L11",
  "proposedUnitId": "P2:dao_hoa:menh:3",
+ "attributedCertaintyQuotations": [
+  "tất không thể sống lâu được"
+ ],
+ "sharedDetectorHits": [],
  "starId": "dao_hoa",
  "palaceId": "menh",
  "nativeSex": null,
- "editorialDigest": "e5b4df597273923475a10a1501e7c5416e2235210cee9bbf3307399bb2605c96",
+ "editorialDigest": "1ffc7e5c778b8b8c29979885867cd989ef52658778dab666208ebb4f967bb52c",
  "editorial": {
   "paragraphs": [
-   "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì khó sống lâu.",
+   "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì sách viết “tất không thể sống lâu được”.",
    "Đây là lời luận cổ về thọ yểu, không phải dự báo cho một cá nhân."
   ],
-  "conditionVi": "Đào Hoa tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
+  "conditionVi": "Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
   "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
   "cautionVi": "Sách không kể tên các sao thuộc nhóm “Sát tinh”, không nói thế nào là “nhiều” và không nói “hội hợp” xét ở những cung nào; vì vậy điều kiện này chưa xác định được trên một lá số.",
   "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao; lời luận này vì vậy cũng được ghi cho Hồng Loan ở một mục riêng.",
@@ -20,7 +24,7 @@
   "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh gặp nhiều Sát tinh ở mục 3.36; giữ trọn mục làm ngữ cảnh."
  },
  "valence": "UNFAVOURABLE",
- "valenceRationale": "Traditional adverse longevity reading; never a mortality prediction.",
+ "valenceRationale": "Traditional adverse longevity reading kept as an attributed quotation with the source certainty word (Fable escalation, OD-INTERP-02); framed as a classical statement, never a personal mortality prediction.",
  "predicateProposal": {
   "op": "and",
   "items": [
@@ -74,12 +78,11 @@
   {
    "token": "Đào hay Hồng",
    "reading": "Either star alone.",
-   "basis": "Explicit 'hay' (or)."
+   "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
   }
  ],
  "dependencies": [
   "UNDEFINED_SET_RULING",
-  "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
   "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
   "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
   "SUPPORTING_T1_REGISTRY_FAMILY_PIN",

@@ -66,6 +66,18 @@ certainty wording near health, death or harm. They are lint, not an editorial
 review. Adverse kin, health, longevity, morality and sexual-harm readings are
 rendered in traditional framing. None is omitted.
 
+After the Fable escalation on #610, the §3.36 L11 and L13 proposals keep the
+source's certainty word “tất” as an attributed quotation (“sách viết
+“tất không thể sống lâu được””; “… thì “tất bị hãm hiếp, chửa hoang””). Each
+of these proposals keeps a sentence saying it is not a personal prediction.
+`build.mjs` allows a certainty word only inside an attributed quotation, and
+this allowance applies to this packet's own lint only. The shared Rule G
+detector (`personalPredictionHits`) is called read-only, and its hits are
+recorded in `pins.generated.json` and in each bundle. It currently reports
+none for these texts, and it was not modified. Each §3.36 `conditionVi` names
+“Đào Hoa hoặc Hồng Loan”, because attributing the clause to each star is
+resolved (precedent: `P2:thien_khong:menh:1`).
+
 `p2-units.proposed/` holds the 15 Tân Biên proposals in
 `b3.supporting-p2-source-units/1` raw-unit form, ready for an integration
 owner to register. They are **not** registered, because no registry pins
@@ -86,10 +98,15 @@ node docs/engineering/supporting-campaign/contextual-wave-2/build.mjs --write
 
 ## Proposed coordinator steps (not done here)
 
-1. Rule on the open readings: `THAN_SCOPE_MENH_COMMA_THAN` (8 + 3 proposals),
-   the chapter-intro context gate (`T1_PHU_THE_CH14_CONTEXT`, shared with the 4
-   earlier Phu Thê/Tật Ách proposals), the meeting zone in T1 and the
-   undefined sets.
+1. Get owner rulings on the open readings in the
+   [OD-SUP-THAN-01 draft question](OD-SUP-THAN-01.draft.md). It is a draft,
+   not a decision.
+   - Q1, `THAN_SCOPE_MENH_COMMA_THAN`: 10 proposals, 8 Tân Biên and 2 Toàn Thư.
+     The 2 Toàn Thư proposals need their own statement.
+   - Q2, the chapter-intro context gate `T1_PHU_THE_CH14_CONTEXT`: 2 proposals
+     here plus 4 earlier Phu Thê/Tật Ách proposals. The question is whether to
+     extend the OD-H5-SCOPE-01 companion-notice model.
+   - Also open: the meeting zone in T1 and the undefined sets.
 2. Registration: a separately pinned supporting registry descriptor per packet
    (as for `supporting-tue-cai-tuong-context-registry-pins.v1.json`), plus
    `PUBLIC_IDENTITIES` entries in `v3Content.js`, then engine-cast controls.

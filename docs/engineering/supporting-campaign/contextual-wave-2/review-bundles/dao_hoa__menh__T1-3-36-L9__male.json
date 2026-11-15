@@ -2,15 +2,17 @@
  "schema": "b3.supporting-contextual-review-bundle/1",
  "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:male",
  "proposedUnitId": "P2:dao_hoa:menh:1",
+ "attributedCertaintyQuotations": [],
+ "sharedDetectorHits": [],
  "starId": "dao_hoa",
  "palaceId": "menh",
  "nativeSex": "male",
- "editorialDigest": "c4319c7211456c0bd9e26e52af01df4a54888fbe68864c7fef930775a59209e2",
+ "editorialDigest": "9abc44bedbdcf7c47107f7c2d9c3cfa25ed2e864fb7a9c0d7a90a47ee86b1208",
  "editorial": {
   "paragraphs": [
    "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn ông hai đời vợ (hay có vợ lẽ)."
   ],
-  "conditionVi": "Đàn ông có Đào Hoa tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+  "conditionVi": "Đàn ông có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
   "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
   "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Đào Hoa ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
   "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Hồng Loan ở một mục riêng.",
@@ -41,11 +43,9 @@
  "unresolvedOperands": {
   "THAN_SCOPE_MENH_COMMA_THAN": {
    "convention": "RU.READING_OPEN",
-   "relatedConventions": [
-    "PVE"
-   ],
-   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Joint (both Mệnh and the Thân-host palace) or disjunctive (either) reading is not stated. Under PVE a condition takes the narrower (joint) reading; no Thân-host leaf exists in the evaluator, so a Mệnh-only host match stays UNRESOLVED.",
-   "effect": "Never APPLIES on a Mệnh host match alone until a domain ruling or a Thân-host leaf exists."
+   "relatedConventions": [],
+   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+   "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
   }
  },
  "source": {
@@ -77,12 +77,11 @@
   {
    "token": "Đào hay Hồng",
    "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host (disjunctive pair, cf. DSP-12).",
-   "basis": "Explicit 'hay' (or) in the clause; §3.36 heading expands Đào Hoa / Hồng Loan."
+   "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
   }
  ],
  "dependencies": [
   "THAN_SCOPE_RULING",
-  "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
   "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
   "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
   "SUPPORTING_T1_REGISTRY_FAMILY_PIN",

@@ -89,43 +89,54 @@
   "unresolvedOperands": {
     "THAN_SCOPE_MENH_COMMA_THAN": {
       "convention": "RU.READING_OPEN",
-      "relatedConventions": ["PVE"],
-      "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Joint (both Mệnh and the Thân-host palace) or disjunctive (either) reading is not stated. Under PVE a condition takes the narrower (joint) reading; no Thân-host leaf exists in the evaluator, so a Mệnh-only host match stays UNRESOLVED.",
-      "effect": "Never APPLIES on a Mệnh host match alone until a domain ruling or a Thân-host leaf exists."
+      "relatedConventions": [],
+      "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+      "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
     },
     "T1_PHU_THE_CH14_CONTEXT": {
       "convention": "RU.READING_OPEN",
       "relatedConventions": [],
-      "question": "Chapter 14 introduction requires prior assessment of Mệnh, Thân, Phúc Đức, Quan Lộc and Nô Bộc and gives no reconciliation method. Same open question as the existing Phục Binh / Thái Tuế Phu Thê and Khốc/Hư Tật Ách proposals.",
-      "effect": "SOURCE_CONTEXT_UNRESOLVED: a structural host match is never promoted to APPLIES."
+      "question": "Chapter 14 introduction requires prior assessment of Mệnh, Thân, Phúc Đức, Quan Lộc and Nô Bộc and gives no reconciliation method. The advisory reading is a caution, not a condition, but this is not decided. Same open question as the existing Phục Binh / Thái Tuế Phu Thê and Khốc/Hư Tật Ách proposals; OD-SUP-THAN-01.draft.md Q2 asks whether the OD-H5-SCOPE-01 companion-notice model extends to Tân Biên chapters 11 and 14.",
+      "effect": "SOURCE_CONTEXT_UNRESOLVED: a structural host match is never promoted to APPLIES until decided."
     },
     "UNDEFINED_SAT_TINH_SET": {
       "convention": "RU.UNDEFINED_SET",
-      "relatedConventions": ["DSP-64"],
+      "relatedConventions": [
+        "DSP-64"
+      ],
       "question": "'nhiều Sát tinh hội hợp': membership, count threshold ('nhiều') and meeting zone ('hội hợp') are not defined in the section.",
       "effect": "UNRESOLVED."
     },
     "UNDEFINED_BRIGHT_GOOD_SET": {
       "convention": "RU.UNDEFINED_SET",
-      "relatedConventions": ["DSP-64"],
+      "relatedConventions": [
+        "DSP-64"
+      ],
       "question": "'nhiều sao sáng sủa, tốt đẹp hội hợp': membership, brightness test, count and meeting zone undefined; 'nhất là Tử, Phủ' names examples, not a required condition.",
       "effect": "UNRESOLVED."
     },
     "MEETING_RIEU_DA_KY": {
       "convention": "RU.READING_OPEN",
-      "relatedConventions": ["DSP-64", "EX-2"],
+      "relatedConventions": [
+        "DSP-64",
+        "EX-2"
+      ],
       "question": "'hội hợp Riêu, Đà, Kỵ': zone of 'hội hợp' in T1 not ruled (DSP-64 is a J2 convention); whether all three or any are required is not stated; Riêu is a T1 profile correspondence of Thiên Diêu; Kỵ is the natal Hóa Kỵ carrier.",
       "effect": "UNRESOLVED."
     },
     "MEETING_BINH_TUONG_THAI": {
       "convention": "RU.READING_OPEN",
-      "relatedConventions": ["DSP-64"],
+      "relatedConventions": [
+        "DSP-64"
+      ],
       "question": "'Binh, Tướng, Thai' identities are not expanded in §3.36 (Phục Binh / Tướng Quân / Thai of the Tràng Sinh ring are plausible, Thiên Tướng and Thai Phụ are not excluded).",
       "effect": "UNRESOLVED; second-tier statement only."
     },
     "MIEU_REVERSAL_THIEN_HINH": {
       "convention": "SCH.BRIGHTNESS",
-      "relatedConventions": ["RU.READING_OPEN"],
+      "relatedConventions": [
+        "RU.READING_OPEN"
+      ],
       "question": "'nhập miếu thì cát' closes the same sentence. Whether it replaces or only mitigates the adverse reading is open, and the miếu list differs (Toàn Thư verse Dần/Dậu/Tuất/Mão; Tân Biên has Thân instead of Tuất). No brightness profile is adopted for Thiên Hình.",
       "effect": "UNRESOLVED."
     },
@@ -144,19 +155,67 @@
       "palaceId": "phu_the",
       "cohostStarIds": [],
       "nativeSex": "male",
-      "clause": {"source": "T1-14.26-27", "startLine": 3, "endLine": 5},
-      "context": [{"source": "T1-14.26-27", "startLine": 1, "endLine": 5}, {"source": "T1-CH14-INTRO", "startLine": 1, "endLine": 16}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "phu_the", "starId": "tuong_quan"},
-        {"op": "native_sex", "sex": "male"},
-        {"op": "unresolved", "operand": "T1_PHU_THE_CH14_CONTEXT"}
-      ]},
+      "clause": {
+        "source": "T1-14.26-27",
+        "startLine": 3,
+        "endLine": 5
+      },
+      "context": [
+        {
+          "source": "T1-14.26-27",
+          "startLine": 1,
+          "endLine": 5
+        },
+        {
+          "source": "T1-CH14-INTRO",
+          "startLine": 1,
+          "endLine": 16
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "tuong_quan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          },
+          {
+            "op": "unresolved",
+            "operand": "T1_PHU_THE_CH14_CONTEXT"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "The inherited 'quen nhau rồi mới cưới' is neutral; the male-specific 'sợ vợ vì vợ hay ghen' is adverse. Overall UNFAVOURABLE proposed; MIXED is a reviewer alternative.",
-      "domains": ["MARRIAGE"],
-      "scopedTokens": [{"token": "Cũng như trên", "reading": "Refers back to §14.26 Phục Binh ('Quen nhau, thường đi lại với nhau rồi mới cưới').", "basis": "Adjacent preceding section in the same capture; no other antecedent on the page."}],
-      "dependencies": ["T1_PHU_THE_CH14_CONTEXT_RULING", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Female reading (separate proposal)", "Thân", "Other palaces", "Tam phương / xung chiếu", "Temporal"],
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Cũng như trên",
+          "reading": "Refers back to §14.26 Phục Binh ('Quen nhau, thường đi lại với nhau rồi mới cưới').",
+          "basis": "Adjacent preceding section in the same capture; no other antecedent on the page."
+        }
+      ],
+      "dependencies": [
+        "T1_PHU_THE_CH14_CONTEXT_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Female reading (separate proposal)",
+        "Thân",
+        "Other palaces",
+        "Tam phương / xung chiếu",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Tướng Quân trong chương Thê Thiếp (Phu Quân) của Tân Biên, khi Tướng Quân ở cung Phu Thê, sách nói cũng như trường hợp Phục Binh ở mục ngay trước: quen nhau, thường đi lại với nhau rồi mới cưới.",
@@ -178,19 +237,68 @@
       "palaceId": "phu_the",
       "cohostStarIds": [],
       "nativeSex": "female",
-      "clause": {"source": "T1-14.26-27", "startLine": 3, "endLine": 5},
-      "context": [{"source": "T1-14.26-27", "startLine": 1, "endLine": 5}, {"source": "T1-CH14-INTRO", "startLine": 1, "endLine": 16}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "phu_the", "starId": "tuong_quan"},
-        {"op": "native_sex", "sex": "female"},
-        {"op": "unresolved", "operand": "T1_PHU_THE_CH14_CONTEXT"}
-      ]},
+      "clause": {
+        "source": "T1-14.26-27",
+        "startLine": 3,
+        "endLine": 5
+      },
+      "context": [
+        {
+          "source": "T1-14.26-27",
+          "startLine": 1,
+          "endLine": 5
+        },
+        {
+          "source": "T1-CH14-INTRO",
+          "startLine": 1,
+          "endLine": 16
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "tuong_quan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "T1_PHU_THE_CH14_CONTEXT"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "'tuy nể chồng nhưng vẫn tìm cách để bắt nạt' is adverse for the marriage relation; the inherited 'quen nhau rồi mới cưới' is neutral.",
-      "domains": ["MARRIAGE", "CHARACTER"],
-      "scopedTokens": [{"token": "Cũng như trên", "reading": "Refers back to §14.26 Phục Binh.", "basis": "Adjacent preceding section in the same capture."}],
-      "dependencies": ["T1_PHU_THE_CH14_CONTEXT_RULING", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Male reading (separate proposal)", "Thân", "Other palaces", "Tam phương / xung chiếu", "Temporal"],
+      "domains": [
+        "MARRIAGE",
+        "CHARACTER"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Cũng như trên",
+          "reading": "Refers back to §14.26 Phục Binh.",
+          "basis": "Adjacent preceding section in the same capture."
+        }
+      ],
+      "dependencies": [
+        "T1_PHU_THE_CH14_CONTEXT_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Male reading (separate proposal)",
+        "Thân",
+        "Other palaces",
+        "Tam phương / xung chiếu",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Tướng Quân trong chương Thê Thiếp (Phu Quân) của Tân Biên, khi Tướng Quân ở cung Phu Thê, sách nói cũng như trường hợp Phục Binh ở mục ngay trước: quen nhau, thường đi lại với nhau rồi mới cưới.",
@@ -212,18 +320,51 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "T1-3.62", "startLine": 3, "endLine": 3},
-      "context": [{"source": "T1-3.62", "startLine": 1, "endLine": 3}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "tue_pha"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"}
-      ]},
+      "clause": {
+        "source": "T1-3.62",
+        "startLine": 3,
+        "endLine": 3
+      },
+      "context": [
+        {
+          "source": "T1-3.62",
+          "startLine": 1,
+          "endLine": 3
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "tue_pha"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "Traditional adverse health reading (teeth, frequent pain/illness); no favourable clause in the section.",
-      "domains": ["HEALTH"],
+      "domains": [
+        "HEALTH"
+      ],
       "scopedTokens": [],
-      "dependencies": ["THAN_SCOPE_RULING", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Annual Lưu Tuế Phá", "Other palaces", "Tam phương / xung chiếu", "Medical diagnosis"],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Annual Lưu Tuế Phá",
+        "Other palaces",
+        "Tam phương / xung chiếu",
+        "Medical diagnosis"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Tuế Phá của Tân Biên, cung Mệnh, Thân có Tuế Phá tọa thủ thì răng xấu, hay đau.",
@@ -245,15 +386,49 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "T1-3.53", "startLine": 3, "endLine": 4},
-      "context": [{"source": "T1-3.53", "startLine": 1, "endLine": 4}],
-      "predicateProposal": {"op": "star_present", "target": "menh", "starId": "kiep_sat"},
+      "clause": {
+        "source": "T1-3.53",
+        "startLine": 3,
+        "endLine": 4
+      },
+      "context": [
+        {
+          "source": "T1-3.53",
+          "startLine": 1,
+          "endLine": 4
+        }
+      ],
+      "predicateProposal": {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "kiep_sat"
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "The palace clause compares Kiếp Sát with the sát tinh Địa Kiếp inside an entirely adverse section. The comparison does not import Địa Kiếp's brightness-dependent readings; reviewer may prefer NEUTRAL for a pure comparison.",
-      "domains": ["CHARACTER", "MISFORTUNE"],
-      "scopedTokens": [{"token": "Địa Kiếp thứ hai", "reading": "Comparative epithet, not an alias or identity.", "basis": "Released general Kiếp Sát record states the same boundary."}],
-      "dependencies": ["GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Import of Địa Kiếp readings or brightness", "Tật Ách (separate proposal)", "Thân", "Other palaces", "Temporal"],
+      "domains": [
+        "CHARACTER",
+        "MISFORTUNE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Địa Kiếp thứ hai",
+          "reading": "Comparative epithet, not an alias or identity.",
+          "basis": "Released general Kiếp Sát record states the same boundary."
+        }
+      ],
+      "dependencies": [
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Import of Địa Kiếp readings or brightness",
+        "Tật Ách (separate proposal)",
+        "Thân",
+        "Other palaces",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Kiếp Sát của Tân Biên, khi Kiếp Sát tọa thủ cung Mệnh, sách nói sao có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”."
@@ -274,15 +449,50 @@
       "palaceId": "tat_ach",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "T1-3.53", "startLine": 3, "endLine": 4},
-      "context": [{"source": "T1-3.53", "startLine": 1, "endLine": 4}],
-      "predicateProposal": {"op": "star_present", "target": "tat_ach", "starId": "kiep_sat"},
+      "clause": {
+        "source": "T1-3.53",
+        "startLine": 3,
+        "endLine": 4
+      },
+      "context": [
+        {
+          "source": "T1-3.53",
+          "startLine": 1,
+          "endLine": 4
+        }
+      ],
+      "predicateProposal": {
+        "op": "star_present",
+        "target": "tat_ach",
+        "starId": "kiep_sat"
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "Same comparison clause as the Mệnh proposal, in the Tật Ách palace (health/misfortune domain).",
-      "domains": ["HEALTH", "MISFORTUNE"],
-      "scopedTokens": [{"token": "Địa Kiếp thứ hai", "reading": "Comparative epithet, not an alias or identity.", "basis": "Released general Kiếp Sát record states the same boundary."}],
-      "dependencies": ["GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS", "REVIEW_QUESTION_CH11_CONTEXT_APPLICABILITY"],
-      "excludedScopes": ["Import of Địa Kiếp readings or brightness", "Mệnh (separate proposal)", "Other palaces", "Medical diagnosis", "Temporal"],
+      "domains": [
+        "HEALTH",
+        "MISFORTUNE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Địa Kiếp thứ hai",
+          "reading": "Comparative epithet, not an alias or identity.",
+          "basis": "Released general Kiếp Sát record states the same boundary."
+        }
+      ],
+      "dependencies": [
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS",
+        "REVIEW_QUESTION_CH11_CONTEXT_APPLICABILITY"
+      ],
+      "excludedScopes": [
+        "Import of Địa Kiếp readings or brightness",
+        "Mệnh (separate proposal)",
+        "Other palaces",
+        "Medical diagnosis",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Kiếp Sát của Tân Biên, khi Kiếp Sát tọa thủ cung Tật Ách, sách nói sao có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”."
@@ -303,18 +513,57 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "T1-3.30", "startLine": 6, "endLine": 6},
-      "context": [{"source": "T1-3.30", "startLine": 1, "endLine": 27}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "thien_ma"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"}
-      ]},
+      "clause": {
+        "source": "T1-3.30",
+        "startLine": 6,
+        "endLine": 6
+      },
+      "context": [
+        {
+          "source": "T1-3.30",
+          "startLine": 1,
+          "endLine": 27
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_ma"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
       "valence": "FAVOURABLE",
       "valenceRationale": "'là người đa tài' is favourable; adverse Mã formations in the same section are separate conditions and are disclosed.",
-      "domains": ["CHARACTER", "TALENT"],
-      "scopedTokens": [{"token": "Mã", "reading": "Thiên Mã (section heading §3.30).", "basis": "Own section heading; 'Dịch Mã' is the source's name for this placement, not a separate star."}],
-      "dependencies": ["THAN_SCOPE_RULING", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Mã formations with Tử Phủ, Nhật Nguyệt, Lộc Tồn, Hỏa/Linh, Khốc Khách, Hình, Đà, Tuyệt, Tuần/Triệt (P3, not encoded)", "Other palaces", "Temporal"],
+      "domains": [
+        "CHARACTER",
+        "TALENT"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Mã",
+          "reading": "Thiên Mã (section heading §3.30).",
+          "basis": "Own section heading; 'Dịch Mã' is the source's name for this placement, not a separate star."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Mã formations with Tử Phủ, Nhật Nguyệt, Lộc Tồn, Hỏa/Linh, Khốc Khách, Hình, Đà, Tuyệt, Tuần/Triệt (P3, not encoded)",
+        "Other palaces",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Thiên Mã của Tân Biên, cung Mệnh, Thân có Thiên Mã tọa thủ (sách gọi là Dịch Mã) là người đa tài."
@@ -335,24 +584,68 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": "male",
-      "clause": {"source": "T1-3.36", "startLine": 9, "endLine": 10},
-      "context": [{"source": "T1-3.36", "startLine": 1, "endLine": 15}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "dao_hoa"},
-        {"op": "native_sex", "sex": "male"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"}
-      ]},
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 9,
+        "endLine": 10
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "Two marriages / a secondary wife is a traditional adverse marriage reading.",
-      "domains": ["MARRIAGE"],
-      "scopedTokens": [{"token": "Đào hay Hồng", "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host (disjunctive pair, cf. DSP-12).", "basis": "Explicit 'hay' (or) in the clause; §3.36 heading expands Đào Hoa / Hồng Loan."}],
-      "dependencies": ["THAN_SCOPE_RULING", "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW", "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["General individual Đào Hoa meaning", "Female reading (separate proposal)", "Other §3.36 clauses", "Other palaces", "Temporal"],
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host (disjunctive pair, cf. DSP-12).",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Đào Hoa meaning",
+        "Female reading (separate proposal)",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn ông hai đời vợ (hay có vợ lẽ)."
         ],
-        "conditionVi": "Đàn ông có Đào Hoa tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+        "conditionVi": "Đàn ông có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
         "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
         "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Đào Hoa ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
         "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Hồng Loan ở một mục riêng.",
@@ -368,24 +661,68 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": "female",
-      "clause": {"source": "T1-3.36", "startLine": 9, "endLine": 10},
-      "context": [{"source": "T1-3.36", "startLine": 1, "endLine": 15}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "dao_hoa"},
-        {"op": "native_sex", "sex": "female"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"}
-      ]},
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 9,
+        "endLine": 10
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "Two marriages is a traditional adverse marriage reading.",
-      "domains": ["MARRIAGE"],
-      "scopedTokens": [{"token": "Đào hay Hồng", "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host.", "basis": "Explicit 'hay' (or) in the clause."}],
-      "dependencies": ["THAN_SCOPE_RULING", "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW", "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["General individual Đào Hoa meaning", "Male reading (separate proposal)", "Other §3.36 clauses", "Other palaces", "Temporal"],
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Đào Hoa meaning",
+        "Male reading (separate proposal)",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn bà hai đời chồng."
         ],
-        "conditionVi": "Đàn bà có Đào Hoa tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+        "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
         "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
         "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Đào Hoa ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
         "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Hồng Loan ở một mục riêng.",
@@ -401,24 +738,66 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "T1-3.36", "startLine": 11, "endLine": 12},
-      "context": [{"source": "T1-3.36", "startLine": 1, "endLine": 15}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "dao_hoa"},
-        {"op": "unresolved", "operand": "UNDEFINED_SAT_TINH_SET"}
-      ]},
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 11,
+        "endLine": 12
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          },
+          {
+            "op": "unresolved",
+            "operand": "UNDEFINED_SAT_TINH_SET"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
-      "valenceRationale": "Traditional adverse longevity reading; never a mortality prediction.",
-      "domains": ["LONGEVITY"],
-      "scopedTokens": [{"token": "Đào hay Hồng", "reading": "Either star alone.", "basis": "Explicit 'hay' (or)."}],
-      "dependencies": ["UNDEFINED_SET_RULING", "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW", "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["General individual Đào Hoa meaning", "Other §3.36 clauses", "Thân", "Other palaces", "Temporal", "Mortality prediction"],
+      "valenceRationale": "Traditional adverse longevity reading kept as an attributed quotation with the source certainty word (Fable escalation, OD-INTERP-02); framed as a classical statement, never a personal mortality prediction.",
+      "domains": [
+        "LONGEVITY"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "UNDEFINED_SET_RULING",
+        "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Đào Hoa meaning",
+        "Other §3.36 clauses",
+        "Thân",
+        "Other palaces",
+        "Temporal",
+        "Mortality prediction"
+      ],
       "editorial": {
         "paragraphs": [
-          "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì khó sống lâu.",
+          "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì sách viết “tất không thể sống lâu được”.",
           "Đây là lời luận cổ về thọ yểu, không phải dự báo cho một cá nhân."
         ],
-        "conditionVi": "Đào Hoa tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
+        "conditionVi": "Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
         "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
         "cautionVi": "Sách không kể tên các sao thuộc nhóm “Sát tinh”, không nói thế nào là “nhiều” và không nói “hội hợp” xét ở những cung nào; vì vậy điều kiện này chưa xác định được trên một lá số.",
         "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao; lời luận này vì vậy cũng được ghi cho Hồng Loan ở một mục riêng.",
@@ -434,30 +813,89 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": "female",
-      "clause": {"source": "T1-3.36", "startLine": 13, "endLine": 15},
-      "context": [{"source": "T1-3.36", "startLine": 1, "endLine": 15}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "dao_hoa"},
-        {"op": "native_sex", "sex": "female"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"},
-        {"op": "unresolved", "operand": "MEETING_RIEU_DA_KY"}
-      ]},
-      "valence": "UNFAVOURABLE",
-      "valenceRationale": "Traditional adverse morality reading with a second-tier statement on sexual assault and pregnancy outside marriage. Must be rendered, never hidden (OD-INTERP-02), in traditional framing and without certainty; the second tier's extra operands (MEETING_BINH_TUONG_THAI) are disclosed as a further condition only.",
-      "domains": ["MORALITY", "MARRIAGE", "MISFORTUNE"],
-      "scopedTokens": [
-        {"token": "Đào hay Hồng", "reading": "Either star alone.", "basis": "Explicit 'hay' (or)."},
-        {"token": "Riêu", "reading": "Thiên Diêu (T1 Riêu profile correspondence).", "basis": "supporting-five-foundation README: Riêu remains a T1 profile correspondence."},
-        {"token": "Kỵ", "reading": "Hóa Kỵ.", "basis": "Section-local shorthand; Hóa Kỵ is not a supporting-catalog identity."}
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 13,
+        "endLine": 15
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
       ],
-      "dependencies": ["THAN_SCOPE_RULING", "MEETING_ZONE_RULING", "BINH_TUONG_THAI_IDENTITY_RULING", "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW", "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW", "SENSITIVE_CONTENT_EDITORIAL_REVIEW", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Men (clause is female-only)", "General individual Đào Hoa meaning", "Other §3.36 clauses", "Other palaces", "Temporal", "Fertility or assault prediction"],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          },
+          {
+            "op": "unresolved",
+            "operand": "MEETING_RIEU_DA_KY"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Traditional adverse morality reading with a second-tier statement on sexual assault and pregnancy outside marriage, kept as an attributed quotation including the source certainty word (Fable escalation, OD-INTERP-02, Rule E symmetry). The second tier operands (MEETING_BINH_TUONG_THAI) are disclosed as a further condition only.",
+      "domains": [
+        "MORALITY",
+        "MARRIAGE",
+        "MISFORTUNE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        },
+        {
+          "token": "Riêu",
+          "reading": "Thiên Diêu (T1 Riêu profile correspondence).",
+          "basis": "supporting-five-foundation README: Riêu remains a T1 profile correspondence."
+        },
+        {
+          "token": "Kỵ",
+          "reading": "Hóa Kỵ.",
+          "basis": "Section-local shorthand; Hóa Kỵ is not a supporting-catalog identity."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "MEETING_ZONE_RULING",
+        "BINH_TUONG_THAI_IDENTITY_RULING",
+        "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+        "SENSITIVE_CONTENT_EDITORIAL_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Men (clause is female-only)",
+        "General individual Đào Hoa meaning",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal",
+        "Fertility or assault prediction"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, đàn bà mà cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ, hội hợp Thiên Riêu, Đà La, Hóa Kỵ thì bị sách luận là người bất chính, không giữ được trọn danh tiết.",
-          "Sách ghi thêm: nếu lại hội hợp cả Binh, Tướng, Thai thì gặp cảnh bị hãm hiếp, chửa hoang. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
+          "Sách ghi thêm: nếu lại hội hợp thêm Binh, Tướng, Thai thì “tất bị hãm hiếp, chửa hoang”. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
         ],
-        "conditionVi": "Đàn bà có Đào Hoa tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
+        "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
         "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
         "cautionVi": "Câu nguồn viết “cung Mệnh, Thân” mà không nói rõ cần cả hai vị trí hay chỉ một; sách cũng không nói “hội hợp” xét ở những cung nào, không nói cần đủ ba sao Riêu, Đà, Kỵ hay chỉ một, và không ghi rõ Binh, Tướng, Thai là những sao nào. Vì vậy điều kiện này chưa xác định được trên một lá số.",
         "detailVi": "Riêu là tên Tân Biên dùng cho Thiên Diêu; Kỵ là Hóa Kỵ. Câu nguồn viết “Đào hay Hồng”, nên lời luận này cũng được ghi cho Hồng Loan ở một mục riêng. Lời luận chỉ nói về đàn bà.",
@@ -473,24 +911,68 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": "male",
-      "clause": {"source": "T1-3.36", "startLine": 9, "endLine": 10},
-      "context": [{"source": "T1-3.36", "startLine": 1, "endLine": 15}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "hong_loan"},
-        {"op": "native_sex", "sex": "male"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"}
-      ]},
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 9,
+        "endLine": 10
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "Two marriages / a secondary wife is a traditional adverse marriage reading.",
-      "domains": ["MARRIAGE"],
-      "scopedTokens": [{"token": "Đào hay Hồng", "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host.", "basis": "Explicit 'hay' (or)."}],
-      "dependencies": ["THAN_SCOPE_RULING", "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW", "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["General individual Hồng Loan meaning", "Female reading (separate proposal)", "Other §3.36 clauses", "Other palaces", "Temporal"],
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Hồng Loan meaning",
+        "Female reading (separate proposal)",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn ông hai đời vợ (hay có vợ lẽ)."
         ],
-        "conditionVi": "Đàn ông có Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+        "conditionVi": "Đàn ông có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
         "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
         "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Hồng Loan ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
         "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Đào Hoa ở một mục riêng.",
@@ -506,24 +988,68 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": "female",
-      "clause": {"source": "T1-3.36", "startLine": 9, "endLine": 10},
-      "context": [{"source": "T1-3.36", "startLine": 1, "endLine": 15}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "hong_loan"},
-        {"op": "native_sex", "sex": "female"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"}
-      ]},
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 9,
+        "endLine": 10
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "Two marriages is a traditional adverse marriage reading.",
-      "domains": ["MARRIAGE"],
-      "scopedTokens": [{"token": "Đào hay Hồng", "reading": "Either star alone.", "basis": "Explicit 'hay' (or)."}],
-      "dependencies": ["THAN_SCOPE_RULING", "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW", "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["General individual Hồng Loan meaning", "Male reading (separate proposal)", "Other §3.36 clauses", "Other palaces", "Temporal"],
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Hồng Loan meaning",
+        "Male reading (separate proposal)",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn bà hai đời chồng."
         ],
-        "conditionVi": "Đàn bà có Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+        "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
         "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
         "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Hồng Loan ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
         "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Đào Hoa ở một mục riêng.",
@@ -539,24 +1065,66 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "T1-3.36", "startLine": 11, "endLine": 12},
-      "context": [{"source": "T1-3.36", "startLine": 1, "endLine": 15}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "hong_loan"},
-        {"op": "unresolved", "operand": "UNDEFINED_SAT_TINH_SET"}
-      ]},
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 11,
+        "endLine": 12
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          },
+          {
+            "op": "unresolved",
+            "operand": "UNDEFINED_SAT_TINH_SET"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
-      "valenceRationale": "Traditional adverse longevity reading; never a mortality prediction.",
-      "domains": ["LONGEVITY"],
-      "scopedTokens": [{"token": "Đào hay Hồng", "reading": "Either star alone.", "basis": "Explicit 'hay' (or)."}],
-      "dependencies": ["UNDEFINED_SET_RULING", "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW", "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["General individual Hồng Loan meaning", "Other §3.36 clauses", "Thân", "Other palaces", "Temporal", "Mortality prediction"],
+      "valenceRationale": "Traditional adverse longevity reading kept as an attributed quotation with the source certainty word (Fable escalation, OD-INTERP-02); framed as a classical statement, never a personal mortality prediction.",
+      "domains": [
+        "LONGEVITY"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "UNDEFINED_SET_RULING",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Hồng Loan meaning",
+        "Other §3.36 clauses",
+        "Thân",
+        "Other palaces",
+        "Temporal",
+        "Mortality prediction"
+      ],
       "editorial": {
         "paragraphs": [
-          "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì khó sống lâu.",
+          "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì sách viết “tất không thể sống lâu được”.",
           "Đây là lời luận cổ về thọ yểu, không phải dự báo cho một cá nhân."
         ],
-        "conditionVi": "Hồng Loan tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
+        "conditionVi": "Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
         "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
         "cautionVi": "Sách không kể tên các sao thuộc nhóm “Sát tinh”, không nói thế nào là “nhiều” và không nói “hội hợp” xét ở những cung nào; vì vậy điều kiện này chưa xác định được trên một lá số.",
         "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao; lời luận này vì vậy cũng được ghi cho Đào Hoa ở một mục riêng.",
@@ -572,30 +1140,89 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": "female",
-      "clause": {"source": "T1-3.36", "startLine": 13, "endLine": 15},
-      "context": [{"source": "T1-3.36", "startLine": 1, "endLine": 15}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "hong_loan"},
-        {"op": "native_sex", "sex": "female"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"},
-        {"op": "unresolved", "operand": "MEETING_RIEU_DA_KY"}
-      ]},
-      "valence": "UNFAVOURABLE",
-      "valenceRationale": "Same clause as the Đào Hoa female L13 proposal; rendered, never hidden, in traditional framing without certainty.",
-      "domains": ["MORALITY", "MARRIAGE", "MISFORTUNE"],
-      "scopedTokens": [
-        {"token": "Đào hay Hồng", "reading": "Either star alone.", "basis": "Explicit 'hay' (or)."},
-        {"token": "Riêu", "reading": "Thiên Diêu (T1 Riêu profile correspondence).", "basis": "supporting-five-foundation README."},
-        {"token": "Kỵ", "reading": "Hóa Kỵ.", "basis": "Section-local shorthand; not a supporting-catalog identity."}
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 13,
+        "endLine": 15
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
       ],
-      "dependencies": ["THAN_SCOPE_RULING", "MEETING_ZONE_RULING", "BINH_TUONG_THAI_IDENTITY_RULING", "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW", "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT", "SENSITIVE_CONTENT_EDITORIAL_REVIEW", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Men (clause is female-only)", "General individual Hồng Loan meaning", "Other §3.36 clauses", "Other palaces", "Temporal", "Fertility or assault prediction"],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          },
+          {
+            "op": "unresolved",
+            "operand": "MEETING_RIEU_DA_KY"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Traditional adverse morality reading with a second-tier statement on sexual assault and pregnancy outside marriage, kept as an attributed quotation including the source certainty word (Fable escalation, OD-INTERP-02, Rule E symmetry). The second tier operands (MEETING_BINH_TUONG_THAI) are disclosed as a further condition only.",
+      "domains": [
+        "MORALITY",
+        "MARRIAGE",
+        "MISFORTUNE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        },
+        {
+          "token": "Riêu",
+          "reading": "Thiên Diêu (T1 Riêu profile correspondence).",
+          "basis": "supporting-five-foundation README."
+        },
+        {
+          "token": "Kỵ",
+          "reading": "Hóa Kỵ.",
+          "basis": "Section-local shorthand; not a supporting-catalog identity."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "MEETING_ZONE_RULING",
+        "BINH_TUONG_THAI_IDENTITY_RULING",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+        "SENSITIVE_CONTENT_EDITORIAL_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Men (clause is female-only)",
+        "General individual Hồng Loan meaning",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal",
+        "Fertility or assault prediction"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, đàn bà mà cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ, hội hợp Thiên Riêu, Đà La, Hóa Kỵ thì bị sách luận là người bất chính, không giữ được trọn danh tiết.",
-          "Sách ghi thêm: nếu lại hội hợp cả Binh, Tướng, Thai thì gặp cảnh bị hãm hiếp, chửa hoang. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
+          "Sách ghi thêm: nếu lại hội hợp thêm Binh, Tướng, Thai thì “tất bị hãm hiếp, chửa hoang”. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
         ],
-        "conditionVi": "Đàn bà có Hồng Loan tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
+        "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
         "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
         "cautionVi": "Câu nguồn viết “cung Mệnh, Thân” mà không nói rõ cần cả hai vị trí hay chỉ một; sách cũng không nói “hội hợp” xét ở những cung nào, không nói cần đủ ba sao Riêu, Đà, Kỵ hay chỉ một, và không ghi rõ Binh, Tướng, Thai là những sao nào. Vì vậy điều kiện này chưa xác định được trên một lá số.",
         "detailVi": "Riêu là tên Tân Biên dùng cho Thiên Diêu; Kỵ là Hóa Kỵ. Câu nguồn viết “Đào hay Hồng”, nên lời luận này cũng được ghi cho Đào Hoa ở một mục riêng. Lời luận chỉ nói về đàn bà.",
@@ -611,18 +1238,60 @@
       "palaceId": "quan_loc",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "T1-3.51", "startLine": 5, "endLine": 7},
-      "context": [{"source": "T1-3.51", "startLine": 1, "endLine": 7}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "quan_loc", "starId": "dau_quan"},
-        {"op": "unresolved", "operand": "UNDEFINED_BRIGHT_GOOD_SET"}
-      ]},
+      "clause": {
+        "source": "T1-3.51",
+        "startLine": 5,
+        "endLine": 7
+      },
+      "context": [
+        {
+          "source": "T1-3.51",
+          "startLine": 1,
+          "endLine": 7
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "dau_quan"
+          },
+          {
+            "op": "unresolved",
+            "operand": "UNDEFINED_BRIGHT_GOOD_SET"
+          }
+        ]
+      },
       "valence": "FAVOURABLE",
       "valenceRationale": "Phú quý song toàn, uy quyền, danh tiếng; the adverse 'nhiều Sát tinh' clause of the same section is general (no palace) and disclosed.",
-      "domains": ["CAREER", "WEALTH", "STATUS"],
-      "scopedTokens": [{"token": "Đẩu", "reading": "Đẩu Quân (section heading §3.51).", "basis": "Own section heading; the released general Đẩu Quân record states the same scoped reading."}],
-      "dependencies": ["UNDEFINED_SET_RULING", "T1_3_51_ACQUISITION_RECORD", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "SUPPORTING_T1_REGISTRY_FAMILY_PIN", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Other palaces", "Thân", "Temporal", "Tử Vi / Thiên Phủ as required cohosts"],
+      "domains": [
+        "CAREER",
+        "WEALTH",
+        "STATUS"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đẩu",
+          "reading": "Đẩu Quân (section heading §3.51).",
+          "basis": "Own section heading; the released general Đẩu Quân record states the same scoped reading."
+        }
+      ],
+      "dependencies": [
+        "UNDEFINED_SET_RULING",
+        "T1_3_51_ACQUISITION_RECORD",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Other palaces",
+        "Thân",
+        "Temporal",
+        "Tử Vi / Thiên Phủ as required cohosts"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo mục Đẩu Quân của Tân Biên, cung Quan Lộc có Đẩu Quân tọa thủ, gặp nhiều sao sáng sủa, tốt đẹp hội hợp, nhất là Tử Vi, Thiên Phủ, thì được hưởng phú quý song toàn, lại có uy quyền hiển hách, danh tiếng lừng lẫy."
@@ -643,19 +1312,60 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "TT-QA-HINH", "startLine": 3, "endLine": 3},
-      "context": [{"source": "TT-QA-HINH", "startLine": 1, "endLine": 7}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "thien_hinh"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"},
-        {"op": "unresolved", "operand": "MIEU_REVERSAL_THIEN_HINH"}
-      ]},
+      "clause": {
+        "source": "TT-QA-HINH",
+        "startLine": 3,
+        "endLine": 3
+      },
+      "context": [
+        {
+          "source": "TT-QA-HINH",
+          "startLine": 1,
+          "endLine": 7
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_hinh"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          },
+          {
+            "op": "unresolved",
+            "operand": "MIEU_REVERSAL_THIEN_HINH"
+          }
+        ]
+      },
       "valence": "MIXED",
       "valenceRationale": "Strongly adverse (cô độc, hình khắc, yểu or bần, incomplete parents/siblings) unless the native becomes a monk/priest, and 'nhập miếu thì cát' closes the same sentence. Both polarities and the kin reading are retained (OD-INTERP-02).",
-      "domains": ["CHARACTER", "KIN", "LONGEVITY", "WEALTH", "RELIGION"],
+      "domains": [
+        "CHARACTER",
+        "KIN",
+        "LONGEVITY",
+        "WEALTH",
+        "RELIGION"
+      ],
       "scopedTokens": [],
-      "dependencies": ["NEW_SUPPORTING_SOURCE_FAMILY_TOAN_THU_QA", "THAN_SCOPE_RULING", "THIEN_HINH_BRIGHTNESS_PROFILE_DECISION", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Hạn clause (二限逢之, temporal)", "Verse lines (general, not palace-specific)", "Other palaces", "Thiên Hỷ (epithet is not an alias)"],
+      "dependencies": [
+        "NEW_SUPPORTING_SOURCE_FAMILY_TOAN_THU_QA",
+        "THAN_SCOPE_RULING",
+        "THIEN_HINH_BRIGHTNESS_PROFILE_DECISION",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Hạn clause (二限逢之, temporal)",
+        "Verse lines (general, not palace-specific)",
+        "Other palaces",
+        "Thiên Hỷ (epithet is not an alias)"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo đoạn hỏi–đáp về Thiên Hình trong Toàn Thư (bản đời Thanh), Thiên Hình giữ Mệnh, Thân thì nếu không đi tu (làm tăng hoặc đạo sĩ), sách cho là chủ cô độc, hình khắc, không yểu thì bần; cha mẹ, anh em không được toàn vẹn.",
@@ -677,18 +1387,59 @@
       "palaceId": "menh",
       "cohostStarIds": [],
       "nativeSex": null,
-      "clause": {"source": "TT-QA-DIEU", "startLine": 3, "endLine": 3},
-      "context": [{"source": "TT-QA-DIEU", "startLine": 1, "endLine": 10}],
-      "predicateProposal": {"op": "and", "items": [
-        {"op": "star_present", "target": "menh", "starId": "thien_dieu"},
-        {"op": "unresolved", "operand": "THAN_SCOPE_MENH_COMMA_THAN"}
-      ]},
+      "clause": {
+        "source": "TT-QA-DIEU",
+        "startLine": 3,
+        "endLine": 3
+      },
+      "context": [
+        {
+          "source": "TT-QA-DIEU",
+          "startLine": 1,
+          "endLine": 10
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_dieu"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
       "valence": "UNFAVOURABLE",
       "valenceRationale": "The encoded first sentence is adverse (âm độc, đa nghi, phong lưu, chủ dâm). Favourable miếu/vượng and Hợi sentences follow with unresolved scope and are disclosed, not encoded.",
-      "domains": ["CHARACTER", "MORALITY"],
-      "scopedTokens": [{"token": "Thiên Diêu", "reading": "Engine thien_dieu; T1 calls the same placement Riêu.", "basis": "supporting-five-foundation README identity table."}],
-      "dependencies": ["NEW_SUPPORTING_SOURCE_FAMILY_TOAN_THU_QA", "THAN_SCOPE_RULING", "DIEU_FOLLOWING_CLAUSE_SCOPE_RULING", "GENUINE_ELIGIBLE_EDITORIAL_REVIEW", "V3_PUBLIC_IDENTITY_ENTRY", "ENGINE_CAST_CONTROLS"],
-      "excludedScopes": ["Hạn clause (臨限, temporal)", "Verse lines (general, not palace-specific)", "Thiên Y meanings", "Other palaces"],
+      "domains": [
+        "CHARACTER",
+        "MORALITY"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Thiên Diêu",
+          "reading": "Engine thien_dieu; T1 calls the same placement Riêu.",
+          "basis": "supporting-five-foundation README identity table."
+        }
+      ],
+      "dependencies": [
+        "NEW_SUPPORTING_SOURCE_FAMILY_TOAN_THU_QA",
+        "THAN_SCOPE_RULING",
+        "DIEU_FOLLOWING_CLAUSE_SCOPE_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Hạn clause (臨限, temporal)",
+        "Verse lines (general, not palace-specific)",
+        "Thiên Y meanings",
+        "Other palaces"
+      ],
       "editorial": {
         "paragraphs": [
           "Theo đoạn hỏi–đáp về Thiên Diêu trong Toàn Thư (bản đời Thanh), Thiên Diêu giữ Thân, Mệnh thì tâm tính âm độc, đa nghi, hay sợ, “thiện nhan sắc” (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ và chủ dâm."

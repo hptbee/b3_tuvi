@@ -2,6 +2,8 @@
  "schema": "b3.supporting-contextual-review-bundle/1",
  "proposalId": "SUP-CTX2:thien_hinh:menh:TT-QA",
  "proposedUnitId": null,
+ "attributedCertaintyQuotations": [],
+ "sharedDetectorHits": [],
  "starId": "thien_hinh",
  "palaceId": "menh",
  "nativeSex": null,
@@ -42,11 +44,9 @@
  "unresolvedOperands": {
   "THAN_SCOPE_MENH_COMMA_THAN": {
    "convention": "RU.READING_OPEN",
-   "relatedConventions": [
-    "PVE"
-   ],
-   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Joint (both Mệnh and the Thân-host palace) or disjunctive (either) reading is not stated. Under PVE a condition takes the narrower (joint) reading; no Thân-host leaf exists in the evaluator, so a Mệnh-only host match stays UNRESOLVED.",
-   "effect": "Never APPLIES on a Mệnh host match alone until a domain ruling or a Thân-host leaf exists."
+   "relatedConventions": [],
+   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+   "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
   },
   "MIEU_REVERSAL_THIEN_HINH": {
    "convention": "SCH.BRIGHTNESS",

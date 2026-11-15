@@ -6,6 +6,7 @@ import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {canonicalJson,sha256Hex} from '../../../../backend/src/knowledge/stars/starContent.js';
 import {validEditorial,PUBLIC_RIGHTS_WORDING} from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import {personalPredictionHits} from '../../../../backend/src/knowledge/semantics/personalPrediction.js';
 
 const HERE=dirname(fileURLToPath(import.meta.url)),ROOT=resolve(HERE,'../../../..');
 const mode=process.argv[2];
@@ -48,7 +49,13 @@ function lint(rec){
   if(HAN.test(t))problems.push('HAN_IN_PUBLIC_TEXT');
   if(PUBLIC_RIGHTS_WORDING.test(t.normalize('NFC')))problems.push('RIGHTS_WORDING');
   if(STATUS.test(t))problems.push('STATUS_WORDING:'+t.match(STATUS)[0]);
-  for(const sentence of t.split(/(?<=[.!?])\s+/u))if(CERTAIN.test(sentence)&&HARM.test(sentence)&&!/không phải/u.test(sentence))problems.push('CERTAINTY_NEAR_HARM:'+sentence.slice(0,60));
+  for(const sentence of t.split(/(?<=[.!?])\s+/u)){
+   if(!HARM.test(sentence)||/không phải/u.test(sentence))continue;
+   // Own-lint allowance only: a certainty word inside an attributed quotation (“…” with "sách viết/ghi") is the source's word.
+   const unquoted=sentence.replace(/“[^”]*”/gu,' ');
+   if(CERTAIN.test(unquoted))problems.push('CERTAINTY_NEAR_HARM:'+sentence.slice(0,60));
+   else if(CERTAIN.test(sentence)&&!/sách (viết|ghi)/iu.test(t))problems.push('UNATTRIBUTED_QUOTED_CERTAINTY:'+sentence.slice(0,60));
+  }
  }
  const walk=n=>{if(n.op==='unresolved'&&!KNOWN_OPERANDS.has(n.operand))problems.push('UNKNOWN_OPERAND:'+n.operand);(n.items??[]).forEach(walk);};
  walk(rec.predicateProposal);
@@ -59,10 +66,15 @@ function lint(rec){
  return problems;
 }
 
+// Read-only call of the shared Rule G detector; its hits are recorded for the reviewer, never suppressed or edited here.
+const sharedDetectorHits=rec=>{const e=rec.editorial,out=[];
+ for(const [field,t] of [...e.paragraphs.map((p,i)=>[`paragraphs[${i}]`,p]),...Object.entries(e).filter(([k])=>k!=='paragraphs')]){const h=personalPredictionHits(t);if(h.length)out.push({field,hits:h});}
+ return out;};
 const records=packet.records.map(rec=>{
  const clause=span(rec.clause),context=rec.context.map(span),problems=lint(rec);
  if(problems.length)fail(`LINT:${rec.proposalId}:${problems.join('|')}`);
- return {rec,clause,context,editorialDigest:digest(rec.editorial)};
+ const quoted=[...rec.editorial.paragraphs.join(' ').matchAll(/“([^”]*)”/gu)].map(m=>m[1]).filter(q=>CERTAIN.test(q));
+ return {rec,clause,context,editorialDigest:digest(rec.editorial),attributedCertaintyQuotations:quoted,sharedDetectorHits:sharedDetectorHits(rec)};
 });
 const ids=new Set();for(const {rec} of records){if(ids.has(rec.proposalId))fail('DUPLICATE:'+rec.proposalId);ids.add(rec.proposalId);}
 
@@ -148,7 +160,7 @@ const outOfCatalogLeads=[
 
 // ---- Outputs -----------------------------------------------------------------------------------
 const pins={schema:'b3.supporting-contextual-wave2-pins/1',authority:'AUTHOR_PINS_NOT_REGISTRATION',candidatesFileLfSha256:sha256Hex(read(CANDIDATES)),sources:sourcePins,
- records:records.map(({rec,clause,context,editorialDigest})=>({proposalId:rec.proposalId,proposedUnitId:rec.proposedUnitId,editorialDigest,
+ records:records.map(({rec,clause,context,editorialDigest,attributedCertaintyQuotations,sharedDetectorHits})=>({proposalId:rec.proposalId,proposedUnitId:rec.proposedUnitId,editorialDigest,attributedCertaintyQuotations,sharedDetectorHits,
   clause:{source:clause.source,startLine:clause.startLine,endLine:clause.endLine,spanLfSha256:clause.spanLfSha256},
   context:context.map(c=>({source:c.source,startLine:c.startLine,endLine:c.endLine,spanLfSha256:c.spanLfSha256}))}))};
 const table={schema:'b3.supporting-contextual-cell-table/1',authority:'DISCOVERY_AND_AUTHORING_STATUS_ONLY_NOT_APPLICABILITY_OR_RELEASE',baseline:packet.baseline,
@@ -188,7 +200,7 @@ for(const {rec,clause} of records){
 }
 
 // Review bundles: everything an independent reviewer needs; the author performs no review.
-const bundles=records.map(({rec,clause,context,editorialDigest})=>({schema:'b3.supporting-contextual-review-bundle/1',proposalId:rec.proposalId,proposedUnitId:rec.proposedUnitId,
+const bundles=records.map(({rec,clause,context,editorialDigest,attributedCertaintyQuotations,sharedDetectorHits})=>({schema:'b3.supporting-contextual-review-bundle/1',proposalId:rec.proposalId,proposedUnitId:rec.proposedUnitId,attributedCertaintyQuotations,sharedDetectorHits,
  starId:rec.starId,palaceId:rec.palaceId,nativeSex:rec.nativeSex,editorialDigest,editorial:rec.editorial,valence:rec.valence,valenceRationale:rec.valenceRationale,
  predicateProposal:rec.predicateProposal,unresolvedOperands:Object.fromEntries([...JSON.stringify(rec.predicateProposal).matchAll(/"operand":"([A-Z0-9_]+)"/g)].map(m=>[m[1],packet.unresolvedOperands[m[1]]])),
  source:{clause:{...packet.sources[clause.source],startLine:clause.startLine,endLine:clause.endLine,spanLfSha256:clause.spanLfSha256,text:clause.text},

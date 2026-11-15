@@ -2,16 +2,20 @@
  "schema": "b3.supporting-contextual-review-bundle/1",
  "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L13:female",
  "proposedUnitId": "P2:hong_loan:menh:4",
+ "attributedCertaintyQuotations": [
+  "tất bị hãm hiếp, chửa hoang"
+ ],
+ "sharedDetectorHits": [],
  "starId": "hong_loan",
  "palaceId": "menh",
  "nativeSex": "female",
- "editorialDigest": "eaea5f16a8c6d95dde2b531f4391f299727cf36115aa35eb059a90cc11c71a55",
+ "editorialDigest": "784f3bbcccbf1cd65ddd2d3af92d233eed7ebd7100100e431a2dd96db97ac660",
  "editorial": {
   "paragraphs": [
    "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, đàn bà mà cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ, hội hợp Thiên Riêu, Đà La, Hóa Kỵ thì bị sách luận là người bất chính, không giữ được trọn danh tiết.",
-   "Sách ghi thêm: nếu lại hội hợp cả Binh, Tướng, Thai thì gặp cảnh bị hãm hiếp, chửa hoang. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
+   "Sách ghi thêm: nếu lại hội hợp thêm Binh, Tướng, Thai thì “tất bị hãm hiếp, chửa hoang”. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
   ],
-  "conditionVi": "Đàn bà có Hồng Loan tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
+  "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
   "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
   "cautionVi": "Câu nguồn viết “cung Mệnh, Thân” mà không nói rõ cần cả hai vị trí hay chỉ một; sách cũng không nói “hội hợp” xét ở những cung nào, không nói cần đủ ba sao Riêu, Đà, Kỵ hay chỉ một, và không ghi rõ Binh, Tướng, Thai là những sao nào. Vì vậy điều kiện này chưa xác định được trên một lá số.",
   "detailVi": "Riêu là tên Tân Biên dùng cho Thiên Diêu; Kỵ là Hóa Kỵ. Câu nguồn viết “Đào hay Hồng”, nên lời luận này cũng được ghi cho Đào Hoa ở một mục riêng. Lời luận chỉ nói về đàn bà.",
@@ -20,7 +24,7 @@
   "sourceDisclosureVi": "Diễn giải riêng câu về đàn bà có Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ nguyên cả hai tầng lời luận của sách và trọn mục làm ngữ cảnh."
  },
  "valence": "UNFAVOURABLE",
- "valenceRationale": "Same clause as the Đào Hoa female L13 proposal; rendered, never hidden, in traditional framing without certainty.",
+ "valenceRationale": "Traditional adverse morality reading with a second-tier statement on sexual assault and pregnancy outside marriage, kept as an attributed quotation including the source certainty word (Fable escalation, OD-INTERP-02, Rule E symmetry). The second tier operands (MEETING_BINH_TUONG_THAI) are disclosed as a further condition only.",
  "predicateProposal": {
   "op": "and",
   "items": [
@@ -46,11 +50,9 @@
  "unresolvedOperands": {
   "THAN_SCOPE_MENH_COMMA_THAN": {
    "convention": "RU.READING_OPEN",
-   "relatedConventions": [
-    "PVE"
-   ],
-   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Joint (both Mệnh and the Thân-host palace) or disjunctive (either) reading is not stated. Under PVE a condition takes the narrower (joint) reading; no Thân-host leaf exists in the evaluator, so a Mệnh-only host match stays UNRESOLVED.",
-   "effect": "Never APPLIES on a Mệnh host match alone until a domain ruling or a Thân-host leaf exists."
+   "relatedConventions": [],
+   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+   "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
   },
   "MEETING_RIEU_DA_KY": {
    "convention": "RU.READING_OPEN",
@@ -91,7 +93,7 @@
   {
    "token": "Đào hay Hồng",
    "reading": "Either star alone.",
-   "basis": "Explicit 'hay' (or)."
+   "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
   },
   {
    "token": "Riêu",
@@ -108,7 +110,6 @@
   "THAN_SCOPE_RULING",
   "MEETING_ZONE_RULING",
   "BINH_TUONG_THAI_IDENTITY_RULING",
-  "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
   "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
   "SENSITIVE_CONTENT_EDITORIAL_REVIEW",
   "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",

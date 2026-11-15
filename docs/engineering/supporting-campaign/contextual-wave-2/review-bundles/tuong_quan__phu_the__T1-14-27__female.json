@@ -2,6 +2,8 @@
  "schema": "b3.supporting-contextual-review-bundle/1",
  "proposalId": "SUP-CTX2:tuong_quan:phu_the:T1-14.27:female",
  "proposedUnitId": "P2:tuong_quan:phu_the:2",
+ "attributedCertaintyQuotations": [],
+ "sharedDetectorHits": [],
  "starId": "tuong_quan",
  "palaceId": "phu_the",
  "nativeSex": "female",
@@ -43,8 +45,8 @@
   "T1_PHU_THE_CH14_CONTEXT": {
    "convention": "RU.READING_OPEN",
    "relatedConventions": [],
-   "question": "Chapter 14 introduction requires prior assessment of Mệnh, Thân, Phúc Đức, Quan Lộc and Nô Bộc and gives no reconciliation method. Same open question as the existing Phục Binh / Thái Tuế Phu Thê and Khốc/Hư Tật Ách proposals.",
-   "effect": "SOURCE_CONTEXT_UNRESOLVED: a structural host match is never promoted to APPLIES."
+   "question": "Chapter 14 introduction requires prior assessment of Mệnh, Thân, Phúc Đức, Quan Lộc and Nô Bộc and gives no reconciliation method. The advisory reading is a caution, not a condition, but this is not decided. Same open question as the existing Phục Binh / Thái Tuế Phu Thê and Khốc/Hư Tật Ách proposals; OD-SUP-THAN-01.draft.md Q2 asks whether the OD-H5-SCOPE-01 companion-notice model extends to Tân Biên chapters 11 and 14.",
+   "effect": "SOURCE_CONTEXT_UNRESOLVED: a structural host match is never promoted to APPLIES until decided."
   }
  },
  "source": {
