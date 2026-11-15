@@ -2,8 +2,8 @@
 // CLEAN successor packet (the directory name is the cohort id, as v3Inputs.derivePreparedPalaceCohort reads it), and one pre-registration
 // review bundle per clean unit. Same approach as the coordinator's wave-G2 builder (local commit 4c805d56): servedUnder cites the decision
 // record of each contract in CONTRACTS order, MDC-P2BR/1 being the owner adoption record on the AUTHORITY_V2 lane
-// (docs/planning/adoption/v2/P2-BR.adoption.v2.json, sha256 9311d01e...). The Vietnamese text is the frozen wave-G2 draft (editorials.mjs),
-// unchanged: the successor changes only the tree layout, not the reading. Drafting only: no review, approval, registration or release.
+// (docs/planning/adoption/v2/P2-BR.adoption.v2.json, sha256 9311d01e...). The Vietnamese text is revision r2 (./editorials.mjs, revised after the 2026-11-15 editorial reviews),
+// copied from the frozen wave-G2 draft (not edited). Drafting only: no review, approval, registration or release.
 //   node docs/engineering/release-preparation/wave-g2-br-successor/build-candidates.mjs --write | --check
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -13,7 +13,7 @@ import { SECTION_SCOPE_NOTICES } from '../../../../backend/src/knowledge/v3Relea
 import { CONTRACTS, DECISION_INFO } from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { RUBRIC } from '../../../../scripts/release/prepare-ai-review.mjs';
 import { PACKETS } from '../../../knowledge/research/v3-p2-wave-g2-br-successor/units.src.mjs';
-import { EDITORIALS } from '../wave-g2-br-cohorts/editorials.mjs';
+import { EDITORIALS } from './editorials.mjs';
 import { lint } from '../wave-g2-br-cohorts/build-candidates.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -65,7 +65,7 @@ export function build(fileName) {
             if (e.polarity !== u.valence.toLowerCase()) throw Error('G2S_POLARITY ' + u.unitId);
             if (cfg.palace === 'tu_tuc' && !e.editorial.relationNoticeVi.includes(SECTION_SCOPE_NOTICES.tu_tuc.text)) throw Error('G2S_TU_TUC_NOTICE ' + u.unitId);
             const unitContracts = CONTRACTS.filter(x => u.blockers.some(k => DECISION_INFO[k]?.contractId === x.id));
-            return { unitId: u.unitId, editorialVersion: 'wave-g2-br-vi/1',
+            return { unitId: u.unitId, editorialVersion: 'wave-g2-br-vi/2',
                 servedUnder: { decisions: [...u.blockers], adoptionRecordSha256s: unitContracts.map(x => sha(raw(RECORDS[x.id]))) },
                 editorial: e.editorial, scope: 'STAR_PLACEMENT',
                 anchors: { hostStarId: u.starId, functionPalaceId: u.palace, cohostStarIds: [], cohostMode: 'NAMED_IN_CONDITION' },
