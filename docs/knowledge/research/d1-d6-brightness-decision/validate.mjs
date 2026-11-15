@@ -269,7 +269,10 @@ export async function checkNoImplicitProfile() {
 export const GUARDED = ['backend', 'docs/planning', 'docs/tuvi', 'docs/engineering/D1_D6_IMPLEMENTATION_SPEC.md', 'docs/knowledge/sources.json', 'scripts'];
 const INVENTORY = 'docs/engineering/meta/DOCUMENTATION_INVENTORY.json';
 // The verbatim owner record is pinned by its LF sha256, so any later edit of the owner text fails the guard.
-export const ALLOWED_ADDITION_SHA256 = Object.freeze({'docs/planning/adoption/OD-D1D6-P2-01.decision.md': '0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1'});
+export const ALLOWED_ADDITION_SHA256 = Object.freeze({
+    'docs/planning/adoption/OD-D1D6-P2-01.decision.md': '0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1',
+    'docs/planning/adoption/OD-D1D6-P2-01a.clarification.md': '46df46ec9dde08d519c3792081f96de9c73e67435132e41699cc77842b2419f6'
+});
 export const ALLOWED_ADDITIONS = Object.freeze(Object.keys(ALLOWED_ADDITION_SHA256));
 const allowedAdditionIntact = (p) => {
     try { return createHash('sha256').update(readFileSync(resolve(ROOT, p), 'utf8').replace(/\r\n/g, '\n')).digest('hex') === ALLOWED_ADDITION_SHA256[p]; } catch { return false; }
