@@ -1,0 +1,143 @@
+{
+  "schema": "research.d1-d6-brightness-decision.p2-notes/1",
+  "status": "RESEARCH_ONLY",
+  "note": "Authored per-cell notes for the 27 BLOCKED_D1 cells (AI research, independent audit of the 27 cells, re-checked at integration). Short J2 phrases only; J2 locators are derived-juan2.txt line numbers; # numbers are repository PRs.",
+  "cells": {
+    "phu_mau:cu_mon": {
+      "other": "W2 grades no 巨門 seat 陷 (lowest is 不得地 at Sửu/Mùi), so the only grade clause has NO_REFERENT under the J2 table. Pair clauses 太陽同少和 / 天機同重拜 / 天同同或退祖無刑 are ungraded but sit under the grade-keyed opening; co-host entries J2:820/J2:822 are grade-keyed. J2:818 section notice applies (OD-H5-SCOPE-01 option P-D, companion notice only). Kin reading 傷克棄祖過房 must be shown unweakened and never as certain. Rider 加羊陀火鈴空劫父母不周全.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; plus a Q-BR-01 part B ruling on which seats 巨門 陷 denotes (a new group; none exists), or Q-BR-01 C-LABELLED/C-POLARITY to read it in T1 (Thìn/Tuất/Sửu/Mùi/Tỵ) or WQC (Thìn/Tuất).",
+      "alone": "No. Under the J2 table the clause can never fire; only a cross-profile ruling or a new 陷-referent ruling makes it executable."
+    },
+    "dien_trach:thai_am": {
+      "other": "The 陷 clause is conjunctive with 加忌 (D-3 化忌) and 羊陀火鈴空劫 (加…及… reading not ruled). The 入廟 clause MATCHes in W2 only at co-host seats Tý (+thien_dong), Sửu (+thai_duong), Dần (+thien_co); the solo 入廟 seats Dậu/Tuất/Hợi are BR-CONTEST cells (J2:258 入廟 vs J2:260 得地). WQC Thái Âm cells are all INFERRED. remaining-cells.json lists only D-1; this audit agrees with #493 that D-3 is also present.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; plus D-3 (and the 加…及 operand reading) for the 陷 clause, or a pair-scope ruling + BR-CONTEST preference for the 入廟 clause.",
+      "alone": "No: D-3, or pair scope + BR-CONTEST, is needed even at source level (W2)."
+    },
+    "dien_trach:tham_lang": {
+      "other": "辰戌丑未 are BR-CONTEST cells (profile table vs J2:282) and Dần carries 閑 (Q-BR-01a). The 陷 clause fires in W2 only at Tỵ/Hợi (co-host Liêm Trinh, which has its own pair clause 廉貞同無分). Tý/Ngọ are a school difference: W2 旺地 (favourable clause) vs T1 hãm (adverse clause); brightness-authority disposition OWNER_DECISION_REQUIRED at Tý and Ngọ. Mixed-polarity clause (有祖業 but 也去).",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression. The profile choice decides Tý/Ngọ polarity.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (廟旺 clause at Tý/Ngọ solo); fail-closed residue stays UNRESOLVED."
+    },
+    "dien_trach:cu_mon": {
+      "other": "The 陷 clause has NO_REFERENT in W2. Tỵ is a polarity reversal: W2 旺宮 (favourable 廟旺橫發置買) vs T1 hãm (adverse 陷地無分). Rider 加羊陀火鈴空劫田宅全無; pair 太陽同先無後有.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (廟旺 clause, decided at every seat); fail-closed residue stays UNRESOLVED."
+    },
+    "quan_loc:thai_am": {
+      "release": "one WITHHELD unit `P2:thai_am:quan_loc:1` (天同同文武皆宜) in the artifact; nothing released; runtime-served: no",
+      "other": "The 入廟 clause is co-host-only in W2 (solo seats contested). remaining-cells notes J2:743 陷宮胥更論 also meets the withheld pair unit. Reversal at Dần (co-host Thiên Cơ): W2 入廟 vs T1 hãm.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (陷 clause at Mão/Thìn/Tỵ/Ngọ solo, decided everywhere); fail-closed residue stays UNRESOLVED."
+    },
+    "quan_loc:tham_lang": {
+      "other": "The 入廟 clause also needs 遇火鈴 (meeting geometry for 火星/鈴星 not ruled), and every W2 入廟 seat is BR-CONTEST (辰戌丑未). The 陷 clause fires in W2 only at Tỵ/Hợi (co-host Liêm Trinh); Dần 閑 held. Rider 加羊陀空劫平常; pair 紫微同文武之職.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; plus pair scope (陷 clause) or BR-CONTEST preference + 遇 geometry (入廟 clause).",
+      "alone": "No under W2 (needs pair scope, or BR-CONTEST + 遇). Under T1 the 陷 clause fires solo at Tý/Ngọ, but that is cross-profile."
+    },
+    "quan_loc:cu_mon": {
+      "other": "The entry begins at J2:748 (巨門入廟武職權貴，文人不耐久) and ends at J2:749. 入廟 seats are co-host only in every option: 寅申 with Thái Dương (J2:748 has its own pair clause 太陽同有進退，入廟久長) and 卯酉 with Thiên Cơ (天機同在卯宮吉美…). The 武職/文人 split is not chart-computable. The 陷 clause has NO_REFERENT in W2.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; plus pair scope and an occupation-qualifier ruling (入廟 clause), or a 巨門 陷 referent ruling / cross-profile binding (陷 clause).",
+      "alone": "No under W2. Under T1/WQC the 陷 clause fires solo, cross-profile only."
+    },
+    "quan_loc:thien_co": {
+      "other": "Riders 會文曲為良巨, 見羊陀火鈴方宜 and pair clauses 天梁同 / 太陰同 sit inside the grade split. W2 Tỵ carries 閑 (held for 陷). T1 puts 廟 only at co-host seats (Mão/Dậu, Thìn/Tuất); W2/WQC at Tý/Ngọ solo.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (入廟權貴 at Tý/Ngọ solo, decided everywhere); fail-closed residue stays UNRESOLVED."
+    },
+    "no_boc:thai_duong": {
+      "other": "Thái Dương grade leaves need DN-COMBINED (J2:164 夜生陷日生廟旺), which is Mệnh-scoped and inactive. With DN-COMBINED extended to this palace and a set-valued 廟旺 leaf, the favourable clause is decided only for Ngọ-hour births at Dần–Ngọ seats and the adverse clause only for Tý-hour births at Tý/Sửu/Tuất/Hợi seats; every other hour is DN_BOUNDARY_OPEN. Pair clauses 太陰同多招 / 巨門同有多招怨 and rider 加羊陀火鈴奴則背主 sit under the same split. WQC cells INFERRED.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; plus DN-COMBINED extended to P2 palaces and a day/night boundary ruling for the other 10 hour branches.",
+      "alone": "No, even at source level under W2 (DN). Under T1 (no DN rule) yes, cross-profile."
+    },
+    "no_boc:thai_am": {
+      "other": "陷地全無 is the last clause, after the rider 加羊陀火鈴空劫，雖有而走; read here, as in remaining-cells.json, as host-level (reading caveat). 天同同旺主 uses 旺 as a verb, not a grade, and is excluded. The 入廟 clause is co-host-only/contested in W2.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (陷地全無 at Mão–Ngọ solo, decided everywhere); fail-closed residue stays UNRESOLVED."
+    },
+    "no_boc:tham_lang": {
+      "other": "The only grade clause is 陷地全無. W2 陷 seats are Tỵ/Hợi, always co-host Liêm Trinh (pair clause 廉貞同亦少); Dần 閑 held. The opening 初難招敗主之奴 is ungraded. remaining-cells says 陷地全無 governs the pair seats; that is a scope reading, not an adopted ruling.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; plus a pair-scope ruling (does the host 陷 clause govern the 廉貞同 seat).",
+      "alone": "No under W2/WQC (co-host only). Under T1 yes at Tý/Ngọ solo, cross-profile."
+    },
+    "no_boc:cu_mon": {
+      "other": "入廟 never falls on a solo Cự Môn seat in any option (solo seats are Tý, Ngọ, Thìn, Tuất, Tỵ, Hợi). It MATCHes only at 寅申 (with Thái Dương; own pair clause 太陽同助主衛家) and 卯酉 (with Thiên Cơ; no pair clause). Same result as #493 (`witnesses.generated.json`).",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; plus a pair-scope ruling.",
+      "alone": "No in every option (pair scope)."
+    },
+    "no_boc:thien_co": {
+      "other": "陷空怨主 carries an undefined 空 operand. T1 puts 廟 only at co-host seats.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (入廟得力 at Tý/Ngọ solo, decided everywhere); fail-closed residue stays UNRESOLVED."
+    },
+    "no_boc:pha_quan": {
+      "other": "W2 Tỵ/Hợi are UNKNOWN (unmarked) and Thân carries 閑. The 陷 clause fires in W2/WQC only at Mão/Dậu (co-host Liêm Trinh; pair clause 廉貞同欠力). Pairs 武曲同違背, 紫微同得力.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (入廟得力 at Tý/Ngọ solo); fail-closed residue stays UNRESOLVED."
+    },
+    "thien_di:thai_am": {
+      "other": "The pair clause 天同同在廟旺地… does not say whose grade is meant (Thái Âm or Thiên Đồng): referent ambiguity, not encoded. 太陰同欠寧靜 inside a Thái Âm entry looks like a transcription slip (not relied on). WQC cells INFERRED.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (陷宮招是非 at Mão–Ngọ solo, decided everywhere); fail-closed residue stays UNRESOLVED."
+    },
+    "thien_di:pha_quan": {
+      "other": "The entry reverses polarity by grade: the ungraded opening 破軍出外勞心不寧 and 入廟在外崢嶸. Whether 入廟 replaces or adds to the opening is an ordering/exception reading (no ruling). W2 Tỵ/Hợi UNKNOWN.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; the opening-vs-入廟 ordering should be fixed editorially.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (入廟在外崢嶸 at Tý/Ngọ solo); fail-closed residue stays UNRESOLVED."
+    },
+    "tat_ach:thai_am": {
+      "other": "Health reading: never a certain medical prediction (policy). The gender qualifier 女人主大傷殘 is chart-computable. Section method J2:664 (TAT_ACH_J2_664) is an unruled scope item for Tật Ách. WQC cells INFERRED. 太陰廟旺 has no 旺 seat in W2 (residual NO_REFERENT).",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; J2:664 scope if the generator's no-section-scope assumption is not accepted.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (陷地災多 at Mão–Ngọ solo, decided everywhere); fail-closed residue stays UNRESOLVED."
+    },
+    "tat_ach:thien_co": {
+      "other": "Health reading (頭面破相), never certain. 加羊火陷宮有目疾 has a 陷宮 whose referent (Thiên Cơ or 羊/火) is ambiguous; not encoded. J2:664 as above. W2 Tỵ 閑 held.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (陷地頭面破相 at Sửu/Mùi solo); fail-closed residue stays UNRESOLVED."
+    },
+    "tai_bach:thai_duong": {
+      "other": "DN-COMBINED as for no_boc:thai_duong. With it, 入廟豐足 (入廟 alone) is never decided, because the COMBINED rule compares {廟,旺} by day; 陷宮勞碌不遂 is decided only for Tý-hour births. remaining-cells: config L637-4 also needs D-3 and the D-8 吉星 set.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; plus DN-COMBINED extended to P2 and a boundary ruling.",
+      "alone": "No, even at source level under W2 (DN). Under T1 yes, cross-profile."
+    },
+    "tai_bach:thai_am": {
+      "other": "WQC cells INFERRED; 入廟 co-host-only/contested in W2.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (陷宮成敗不聚 at Mão–Ngọ solo, decided everywhere); fail-closed residue stays UNRESOLVED."
+    },
+    "tai_bach:tham_lang": {
+      "other": "Tý/Ngọ school difference (W2 旺地 favourable vs T1 hãm adverse; authority disposition OWNER_DECISION_REQUIRED). 辰戌丑未 BR-CONTEST; the 陷 clause is co-host only. remaining-cells marks a source VARIANT. Rider 見火星三十年前成敗.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (廟旺橫發 at Tý/Ngọ solo); fail-closed residue stays UNRESOLVED."
+    },
+    "tai_bach:thien_luong": {
+      "other": "The opening 天梁富足 is ungraded; 入廟上等富貴 is the grade clause. The W2 陷 clause never fires (Thân contested J2:338/J2:341, Tỵ/Hợi unknown, Dậu 得地+閑). remaining-cells: the config-34 pair must be released atomically.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (入廟上等富貴 solo); fail-closed residue stays UNRESOLVED."
+    },
+    "tu_tuc:tham_lang": {
+      "other": "Child-count reading (二人, 早有刑克): never a certain fertility prediction. J2:601 companion notice applies (OD-H5-SCOPE-01 T-D). J2:604 section scope (H5) is unruled; the generator assumes it does not scope onto entries. 辰戌丑未 BR-CONTEST.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression; H5 J2:604 if that assumption is not accepted.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (廟旺二人 at Tý/Ngọ solo); fail-closed residue stays UNRESOLVED."
+    },
+    "huynh_de:tham_lang": {
+      "other": "Tý/Ngọ school difference (W2 旺地 vs T1 hãm). 辰戌丑未 BR-CONTEST. The 陷 clause is co-host only.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (廟旺二人 at Tý/Ngọ solo); fail-closed residue stays UNRESOLVED."
+    },
+    "huynh_de:cu_mon": {
+      "other": "The 陷 clause has NO_REFERENT in W2. Tỵ reversal (W2 旺宮 vs T1 hãm).",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (廟旺二人, decided at every seat); fail-closed residue stays UNRESOLVED."
+    },
+    "huynh_de:thien_co": {
+      "other": "陷地，相背不一心 follows 與巨門同二人: whether it is the host 陷 clause or part of the 巨門同 pair is a reading choice. W2 Tỵ 閑 held.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (廟旺有二人 at Tý/Ngọ/Mão/Dậu, decided everywhere); fail-closed residue stays UNRESOLVED."
+    },
+    "huynh_de:thien_luong": {
+      "other": "W2 grades no Thiên Lương seat 旺, so 廟旺 is decided only via 廟 (旺 residual NO_REFERENT). The W2 陷 clause never fires. Thân is a T1/WQC reversal.",
+      "decision": "U1 runtime activation of a D-1 profile (the D1-B record is not in the runtime pin base 57eee207; AUTHORITY_V2 lane off) and U2 the DK.D1 extension to P2 palace units (left UNRESOLVED; the hook returns PALACE_BRIGHTNESS_NOT_DECIDED off Mệnh), then authoring + AI editorial verification + regression.",
+      "alone": "No at runtime (U1+U2 for every cell). At source level: yes under W2_FOLD (廟旺二人 via 廟 seats); fail-closed residue stays UNRESOLVED."
+    }
+  }
+}
