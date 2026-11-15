@@ -1,0 +1,389 @@
+{
+ "schema": "b3.supporting-contextual-wave2-pins/1",
+ "authority": "AUTHOR_PINS_NOT_REGISTRATION",
+ "candidatesFileLfSha256": "bd5e9911cadd9d80a7d3745dbe5dd0acbbca61eb148e33a4da669e09f80ab247",
+ "sources": {
+  "T1-14.26-27": {
+   "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+   "fileLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499",
+   "physicalLines": 5
+  },
+  "T1-CH14-INTRO": {
+   "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/chapter.txt",
+   "fileLfSha256": "1ac9ce129b2cb6f10415a99256804509cf758dd843faffe82b2f4c701319c182",
+   "physicalLines": 16
+  },
+  "T1-3.62": {
+   "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt",
+   "fileLfSha256": "d88ca3e9aa1d519fcd9904c62490678afa4985697664bb53f174e8addbd7ac03",
+   "physicalLines": 3
+  },
+  "T1-3.53": {
+   "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+   "fileLfSha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40",
+   "physicalLines": 4
+  },
+  "T1-3.30": {
+   "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+   "fileLfSha256": "0c12cce3095a168f98d33040d33dabae6b41502b32c3f3fd4e2592e88d483ac1",
+   "physicalLines": 27
+  },
+  "T1-3.36": {
+   "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+   "fileLfSha256": "de12dbc85d3ef0b3f39f31a3007cf4d07a079539293425f389d02166e688bbdc",
+   "physicalLines": 15
+  },
+  "T1-3.51": {
+   "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-51.txt",
+   "fileLfSha256": "1842af4e321bcd855befd2260e115be9adaeaaa842c4b86d9e58ab269cdedda5",
+   "physicalLines": 7
+  },
+  "TT-QA-HINH": {
+   "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+   "fileLfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+   "physicalLines": 7
+  },
+  "TT-QA-DIEU": {
+   "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+   "fileLfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+   "physicalLines": 10
+  }
+ },
+ "records": [
+  {
+   "proposalId": "SUP-CTX2:tuong_quan:phu_the:T1-14.27:male",
+   "proposedUnitId": "P2:tuong_quan:phu_the:1",
+   "editorialDigest": "9217cba42d5982c4405d7c0b97177f963df19ff27bb364b4ff407f428444f2a2",
+   "clause": {
+    "source": "T1-14.26-27",
+    "startLine": 3,
+    "endLine": 5,
+    "spanLfSha256": "416b230239e38edb05e6fc211c5ea9bbf6863fd9016bb1679f9b01cd821f28c3"
+   },
+   "context": [
+    {
+     "source": "T1-14.26-27",
+     "startLine": 1,
+     "endLine": 5,
+     "spanLfSha256": "745145c50ab69b5643c3056fd2f32f4e997cdd43380ac86c031ef6fbb6128ea4"
+    },
+    {
+     "source": "T1-CH14-INTRO",
+     "startLine": 1,
+     "endLine": 16,
+     "spanLfSha256": "305b747021c384ffc9572fcc861eeca4a7487be49bdd983095de47f3d47db154"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:tuong_quan:phu_the:T1-14.27:female",
+   "proposedUnitId": "P2:tuong_quan:phu_the:2",
+   "editorialDigest": "fa1f9df04ad540836232b30331d996b6fa7751c66f7f9d0bde26c754a6d2995e",
+   "clause": {
+    "source": "T1-14.26-27",
+    "startLine": 3,
+    "endLine": 5,
+    "spanLfSha256": "416b230239e38edb05e6fc211c5ea9bbf6863fd9016bb1679f9b01cd821f28c3"
+   },
+   "context": [
+    {
+     "source": "T1-14.26-27",
+     "startLine": 1,
+     "endLine": 5,
+     "spanLfSha256": "745145c50ab69b5643c3056fd2f32f4e997cdd43380ac86c031ef6fbb6128ea4"
+    },
+    {
+     "source": "T1-CH14-INTRO",
+     "startLine": 1,
+     "endLine": 16,
+     "spanLfSha256": "305b747021c384ffc9572fcc861eeca4a7487be49bdd983095de47f3d47db154"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:tue_pha:menh:T1-3.62",
+   "proposedUnitId": "P2:tue_pha:menh:1",
+   "editorialDigest": "3eda4c967622446bec305c7d022323881df24230433c72a3b52e8e6164416401",
+   "clause": {
+    "source": "T1-3.62",
+    "startLine": 3,
+    "endLine": 3,
+    "spanLfSha256": "cd6506cc6099f0c93bb3d35319267b755c1ddbf8f0e66f1134cd522db59d9ea0"
+   },
+   "context": [
+    {
+     "source": "T1-3.62",
+     "startLine": 1,
+     "endLine": 3,
+     "spanLfSha256": "3b359f4e64f6a088d46bde73f64b2b997c749290e5ac546eb9b25337079e4116"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:kiep_sat:menh:T1-3.53",
+   "proposedUnitId": "P2:kiep_sat:menh:1",
+   "editorialDigest": "ce6d8c983f43e1403721d871ef1333a738f4e390ad76dea245676d882f32cfe1",
+   "clause": {
+    "source": "T1-3.53",
+    "startLine": 3,
+    "endLine": 4,
+    "spanLfSha256": "0692ea99738b15117aff45aa37609fc556fd2888d2fd4dab08632908d947d176"
+   },
+   "context": [
+    {
+     "source": "T1-3.53",
+     "startLine": 1,
+     "endLine": 4,
+     "spanLfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:kiep_sat:tat_ach:T1-3.53",
+   "proposedUnitId": "P2:kiep_sat:tat_ach:1",
+   "editorialDigest": "8899cd7d5c9fb04832af168891006de69ee824c4134e5c80006731ba6b53b396",
+   "clause": {
+    "source": "T1-3.53",
+    "startLine": 3,
+    "endLine": 4,
+    "spanLfSha256": "0692ea99738b15117aff45aa37609fc556fd2888d2fd4dab08632908d947d176"
+   },
+   "context": [
+    {
+     "source": "T1-3.53",
+     "startLine": 1,
+     "endLine": 4,
+     "spanLfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:thien_ma:menh:T1-3.30",
+   "proposedUnitId": "P2:thien_ma:menh:1",
+   "editorialDigest": "744e961d5810f1b65ed7ea75e874a843ce6ebb774db112393c07390c6048abb5",
+   "clause": {
+    "source": "T1-3.30",
+    "startLine": 6,
+    "endLine": 6,
+    "spanLfSha256": "29d1a089d582818b1a8895f3ad1dcc190e9f97ad4ae1b34e18bb632491394bde"
+   },
+   "context": [
+    {
+     "source": "T1-3.30",
+     "startLine": 1,
+     "endLine": 27,
+     "spanLfSha256": "4cc6651072e742db32a8ae9cd4b7e82db2be6b83c9df125088c32e1b8d03fa06"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:male",
+   "proposedUnitId": "P2:dao_hoa:menh:1",
+   "editorialDigest": "c4319c7211456c0bd9e26e52af01df4a54888fbe68864c7fef930775a59209e2",
+   "clause": {
+    "source": "T1-3.36",
+    "startLine": 9,
+    "endLine": 10,
+    "spanLfSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+   },
+   "context": [
+    {
+     "source": "T1-3.36",
+     "startLine": 1,
+     "endLine": 15,
+     "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:female",
+   "proposedUnitId": "P2:dao_hoa:menh:2",
+   "editorialDigest": "28336eec7d48d9146ccba97bc737fd32568c3099b4f092de196c0868a69315e9",
+   "clause": {
+    "source": "T1-3.36",
+    "startLine": 9,
+    "endLine": 10,
+    "spanLfSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+   },
+   "context": [
+    {
+     "source": "T1-3.36",
+     "startLine": 1,
+     "endLine": 15,
+     "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L11",
+   "proposedUnitId": "P2:dao_hoa:menh:3",
+   "editorialDigest": "e5b4df597273923475a10a1501e7c5416e2235210cee9bbf3307399bb2605c96",
+   "clause": {
+    "source": "T1-3.36",
+    "startLine": 11,
+    "endLine": 12,
+    "spanLfSha256": "fdf70d2d0448fd5564ea6c2271d0f49ba79cc932c900c6ed00ce6910b3adcdab"
+   },
+   "context": [
+    {
+     "source": "T1-3.36",
+     "startLine": 1,
+     "endLine": 15,
+     "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L13:female",
+   "proposedUnitId": "P2:dao_hoa:menh:4",
+   "editorialDigest": "cae195df36dfd3b6468b7f4dc2da13750539d852ad1afa644ebe6ada731f6f5d",
+   "clause": {
+    "source": "T1-3.36",
+    "startLine": 13,
+    "endLine": 15,
+    "spanLfSha256": "a3f37a47308a5d1cebc0c697b6bdfe5ae19b7e433ea38b508f37516794e383d8"
+   },
+   "context": [
+    {
+     "source": "T1-3.36",
+     "startLine": 1,
+     "endLine": 15,
+     "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L9:male",
+   "proposedUnitId": "P2:hong_loan:menh:1",
+   "editorialDigest": "b496b3aed734143f2f989fbc3f0a95b47333f61e115bb96c1059ac4b3129f42d",
+   "clause": {
+    "source": "T1-3.36",
+    "startLine": 9,
+    "endLine": 10,
+    "spanLfSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+   },
+   "context": [
+    {
+     "source": "T1-3.36",
+     "startLine": 1,
+     "endLine": 15,
+     "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L9:female",
+   "proposedUnitId": "P2:hong_loan:menh:2",
+   "editorialDigest": "f93e582360c1032f9bcb36f31252ddd85c81f6b9ba4d5b0d4e5744c14bc0155c",
+   "clause": {
+    "source": "T1-3.36",
+    "startLine": 9,
+    "endLine": 10,
+    "spanLfSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+   },
+   "context": [
+    {
+     "source": "T1-3.36",
+     "startLine": 1,
+     "endLine": 15,
+     "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L11",
+   "proposedUnitId": "P2:hong_loan:menh:3",
+   "editorialDigest": "b1bf7be79871de192e030c30f25d1553534064f57c8b8b6450a4ebef6df851ca",
+   "clause": {
+    "source": "T1-3.36",
+    "startLine": 11,
+    "endLine": 12,
+    "spanLfSha256": "fdf70d2d0448fd5564ea6c2271d0f49ba79cc932c900c6ed00ce6910b3adcdab"
+   },
+   "context": [
+    {
+     "source": "T1-3.36",
+     "startLine": 1,
+     "endLine": 15,
+     "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L13:female",
+   "proposedUnitId": "P2:hong_loan:menh:4",
+   "editorialDigest": "eaea5f16a8c6d95dde2b531f4391f299727cf36115aa35eb059a90cc11c71a55",
+   "clause": {
+    "source": "T1-3.36",
+    "startLine": 13,
+    "endLine": 15,
+    "spanLfSha256": "a3f37a47308a5d1cebc0c697b6bdfe5ae19b7e433ea38b508f37516794e383d8"
+   },
+   "context": [
+    {
+     "source": "T1-3.36",
+     "startLine": 1,
+     "endLine": 15,
+     "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:dau_quan:quan_loc:T1-3.51",
+   "proposedUnitId": "P2:dau_quan:quan_loc:1",
+   "editorialDigest": "18fc97b3da3b2439cec3d867339eefa9367e42759cda187a100c9ab73c865ab9",
+   "clause": {
+    "source": "T1-3.51",
+    "startLine": 5,
+    "endLine": 7,
+    "spanLfSha256": "d1ae22996bf03d119cda6eab8a3ca1f14a81a3954874f8576e7ac0fce802c8c3"
+   },
+   "context": [
+    {
+     "source": "T1-3.51",
+     "startLine": 1,
+     "endLine": 7,
+     "spanLfSha256": "ceb73f9f72126ce8670ef406f2988b17c12933f4824a8e4d4d5677d41a1ee4e7"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:thien_hinh:menh:TT-QA",
+   "proposedUnitId": null,
+   "editorialDigest": "e5898f15b093525dc5fb537029dc1dcf34d46fab66d96f211fffe98f2a21840b",
+   "clause": {
+    "source": "TT-QA-HINH",
+    "startLine": 3,
+    "endLine": 3,
+    "spanLfSha256": "5038ef9cbaa6454ed7c639838fd9dbe71d60ca967cf65009d04de53c5ffc9e69"
+   },
+   "context": [
+    {
+     "source": "TT-QA-HINH",
+     "startLine": 1,
+     "endLine": 7,
+     "spanLfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+    }
+   ]
+  },
+  {
+   "proposalId": "SUP-CTX2:thien_dieu:menh:TT-QA",
+   "proposedUnitId": null,
+   "editorialDigest": "74f25f5947d95f794cac7afd214c950701d9e2b3b2aa76216e9ffe7d7f7dfc89",
+   "clause": {
+    "source": "TT-QA-DIEU",
+    "startLine": 3,
+    "endLine": 3,
+    "spanLfSha256": "5775aed069e19c8d33062192081cac0411172cd5ea19d70cd6a81d0f8320ddc4"
+   },
+   "context": [
+    {
+     "source": "TT-QA-DIEU",
+     "startLine": 1,
+     "endLine": 10,
+     "spanLfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+    }
+   ]
+  }
+ ]
+}

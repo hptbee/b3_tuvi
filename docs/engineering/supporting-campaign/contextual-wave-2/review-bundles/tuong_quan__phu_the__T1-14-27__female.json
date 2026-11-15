@@ -1,0 +1,119 @@
+{
+ "schema": "b3.supporting-contextual-review-bundle/1",
+ "proposalId": "SUP-CTX2:tuong_quan:phu_the:T1-14.27:female",
+ "proposedUnitId": "P2:tuong_quan:phu_the:2",
+ "starId": "tuong_quan",
+ "palaceId": "phu_the",
+ "nativeSex": "female",
+ "editorialDigest": "fa1f9df04ad540836232b30331d996b6fa7751c66f7f9d0bde26c754a6d2995e",
+ "editorial": {
+  "paragraphs": [
+   "Theo mục Tướng Quân trong chương Thê Thiếp (Phu Quân) của Tân Biên, khi Tướng Quân ở cung Phu Thê, sách nói cũng như trường hợp Phục Binh ở mục ngay trước: quen nhau, thường đi lại với nhau rồi mới cưới.",
+   "Riêng với đàn bà, sách ghi là tuy nể chồng nhưng vẫn tìm cách để bắt nạt."
+  ],
+  "conditionVi": "Đàn bà có Tướng Quân tọa thủ tại cung Phu Thê (Phu Quân).",
+  "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+  "cautionVi": "Phần mở đầu chương Thê Thiếp yêu cầu xét kỹ cả Mệnh, Thân, Phúc Đức, Quan Lộc và Nô Bộc trước khi luận cung này nhưng không nói cách phối hợp; lời luận chỉ là một yếu tố, không phải kết luận về hôn nhân của một người.",
+  "detailVi": "Cụm “cũng như trên” trong mục 14.27 được hiểu là chỉ lời luận của mục 14.26 về Phục Binh ngay trước đó; phần nói riêng về đàn ông và đàn bà là lời luận của Tướng Quân.",
+  "relationNoticeVi": "Lời luận dành cho đàn ông trong cùng câu được giữ ở một mục riêng; không gộp hai lời luận theo giới tính và không suy ra lời luận cho Phục Binh từ câu này.",
+  "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 14.27 và 14.26, trang 214 của bản số hóa 277 trang.",
+  "sourceDisclosureVi": "Diễn giải riêng câu về Tướng Quân tại cung Phu Quân ở mục 14.27; giữ mục 14.26 để hiểu cụm “cũng như trên” và giữ phần mở đầu chương 14 làm ngữ cảnh."
+ },
+ "valence": "UNFAVOURABLE",
+ "valenceRationale": "'tuy nể chồng nhưng vẫn tìm cách để bắt nạt' is adverse for the marriage relation; the inherited 'quen nhau rồi mới cưới' is neutral.",
+ "predicateProposal": {
+  "op": "and",
+  "items": [
+   {
+    "op": "star_present",
+    "target": "phu_the",
+    "starId": "tuong_quan"
+   },
+   {
+    "op": "native_sex",
+    "sex": "female"
+   },
+   {
+    "op": "unresolved",
+    "operand": "T1_PHU_THE_CH14_CONTEXT"
+   }
+  ]
+ },
+ "unresolvedOperands": {
+  "T1_PHU_THE_CH14_CONTEXT": {
+   "convention": "RU.READING_OPEN",
+   "relatedConventions": [],
+   "question": "Chapter 14 introduction requires prior assessment of Mệnh, Thân, Phúc Đức, Quan Lộc and Nô Bộc and gives no reconciliation method. Same open question as the existing Phục Binh / Thái Tuế Phu Thê and Khốc/Hư Tật Ách proposals.",
+   "effect": "SOURCE_CONTEXT_UNRESOLVED: a structural host match is never promoted to APPLIES."
+  }
+ },
+ "source": {
+  "clause": {
+   "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+   "pdfPage1Based": 214,
+   "section": "14.26-14.27",
+   "capture": "Complete §14.26 and §14.27, bounded by the §14.28 heading (exclusive); pypdf 6.10.0, outer strip + LF (replayed by phuc-binh-phu-the/verify.py).",
+   "startLine": 3,
+   "endLine": 5,
+   "spanLfSha256": "416b230239e38edb05e6fc211c5ea9bbf6863fd9016bb1679f9b01cd821f28c3",
+   "text": "14.27. Tướng Quân \nCũng như trên nhưng trai sợ vợ vì vợ hay ghen. Gái tuy nể chồng, nhưng \nvẫn tìm cách để bắt nạt."
+  },
+  "context": [
+   {
+    "source": "T1-14.26-27",
+    "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+    "startLine": 1,
+    "endLine": 5,
+    "spanLfSha256": "745145c50ab69b5643c3056fd2f32f4e997cdd43380ac86c031ef6fbb6128ea4",
+    "text": "14.26. Phục Binh \nQuen nhau, thường đi lại với nhau rồi mới cưới \n14.27. Tướng Quân \nCũng như trên nhưng trai sợ vợ vì vợ hay ghen. Gái tuy nể chồng, nhưng \nvẫn tìm cách để bắt nạt."
+   },
+   {
+    "source": "T1-CH14-INTRO",
+    "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/chapter.txt",
+    "startLine": 1,
+    "endLine": 16,
+    "spanLfSha256": "305b747021c384ffc9572fcc861eeca4a7487be49bdd983095de47f3d47db154",
+    "text": "14. THÊ THIẾP (PHU QUÂN) \nXem cung Thê Thiếp (Phu Quân) để biết rõ những điều có liên quan đến vợ \nchồng, đến việc lập gia đình và hạnh phúc của cả một đời. \nTrước khi nhận xét những ảnh hưởng của các sao thuộc cung Thê Thiếp \n(Phu Quân), phải  \nluận đoán cẩn thận cung Mệnh, Thân, Phúc Đức, Quan Lộc và Nô Bộc, Phải cân \nnhắc những sự tốt  \nxấu của mỗi cung, đoạn phối hợp với cung Thê Thiếp (Phu Quân) để luận đoán \ncho thật tinh vi. \nCung Mệnh, Thân, Phức Đức sáng sủa tốt đẹp, thường giải trừ được khá \nnhiều những hình khắc đau thương, hay những cảnh chia ly tan nát, hay những \ntiếng đàn ngang cung gây ra bởi ảnh hưởng cua những sao ác độc mờ ám thuộc \ncung Thê Thiếp (Phu Quân). \nNếu chẳng may phải lập gia đình tới lần thứ hai, hay hơn nữa lần thứ ba, \nthứ tư... thì nên xem kỹ Quan Lộc và cung Nô Bộc đế tìm hiểu tương lai và hạnh \nphúc."
+   }
+  ]
+ },
+ "scopedTokens": [
+  {
+   "token": "Cũng như trên",
+   "reading": "Refers back to §14.26 Phục Binh.",
+   "basis": "Adjacent preceding section in the same capture."
+  }
+ ],
+ "dependencies": [
+  "T1_PHU_THE_CH14_CONTEXT_RULING",
+  "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+  "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+  "V3_PUBLIC_IDENTITY_ENTRY",
+  "ENGINE_CAST_CONTROLS"
+ ],
+ "excludedScopes": [
+  "Male reading (separate proposal)",
+  "Thân",
+  "Other palaces",
+  "Tam phương / xung chiếu",
+  "Temporal"
+ ],
+ "reviewChecklist": [
+  "Fidelity: every public sentence is supported by the clause; nothing added, nothing omitted (both polarities, kin/health/longevity/morality readings).",
+  "Conditions: host anchor, native sex and every unresolved operand match the clause; no unstated condition or exclusion.",
+  "Attribution: source, section and page are correct; scoped abbreviations are justified by the same section.",
+  "Public-text rules: Vietnamese only, no Han characters, no rights/review/authentication status, no certain medical/mortality/fertility prediction.",
+  "Scope: Thân, other palaces, tam phương/xung chiếu and temporal readings are not silently included.",
+  "Valence: proposed value and rationale."
+ ],
+ "status": {
+  "canonicalRegistration": "NOT_REGISTERED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "runtimeAuthority": "NONE",
+  "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+ }
+}

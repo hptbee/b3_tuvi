@@ -1,0 +1,808 @@
+{
+ "schema": "b3.supporting-p2-source-units/1",
+ "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "source": {
+  "sourceId": "thai-thu-lang-tan-bien",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+  "fileLfSha256": "de12dbc85d3ef0b3f39f31a3007cf4d07a079539293425f389d02166e688bbdc",
+  "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfPage1Based": 44,
+  "section": "3.36",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+ },
+ "units": [
+  {
+   "unitId": "P2:dao_hoa:menh:1",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dao_hoa",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "line": 9,
+    "endLine": 10,
+    "lfSpanSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+   },
+   "clause": "- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. ",
+   "gloss": "Two marriages / a secondary wife is a traditional adverse marriage reading.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MARRIAGE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "dao_hoa"
+     },
+     {
+      "op": "native_sex",
+      "sex": "male"
+     },
+     {
+      "op": "unresolved",
+      "operand": "than_scope_menh_comma_than"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:dao_hoa:menh:T1-3.36-L9:male; editorial digest c4319c7211456c0bd9e26e52af01df4a54888fbe68864c7fef930775a59209e2. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "THAN_SCOPE_RULING",
+    "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+    "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:dao_hoa:menh:2",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dao_hoa",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "line": 9,
+    "endLine": 10,
+    "lfSpanSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+   },
+   "clause": "- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. ",
+   "gloss": "Two marriages is a traditional adverse marriage reading.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MARRIAGE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "dao_hoa"
+     },
+     {
+      "op": "native_sex",
+      "sex": "female"
+     },
+     {
+      "op": "unresolved",
+      "operand": "than_scope_menh_comma_than"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:dao_hoa:menh:T1-3.36-L9:female; editorial digest 28336eec7d48d9146ccba97bc737fd32568c3099b4f092de196c0868a69315e9. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "THAN_SCOPE_RULING",
+    "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+    "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:dao_hoa:menh:3",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dao_hoa",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "line": 11,
+    "endLine": 12,
+    "lfSpanSha256": "fdf70d2d0448fd5564ea6c2271d0f49ba79cc932c900c6ed00ce6910b3adcdab"
+   },
+   "clause": "- Cung Mệnh có Đào hay Hồng thủ, gặp nhiều Sát tinh hội, hợp tất không \nthể sống lâu được. ",
+   "gloss": "Traditional adverse longevity reading; never a mortality prediction.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "LONGEVITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "dao_hoa"
+     },
+     {
+      "op": "unresolved",
+      "operand": "undefined_sat_tinh_set"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:dao_hoa:menh:T1-3.36-L11; editorial digest e5b4df597273923475a10a1501e7c5416e2235210cee9bbf3307399bb2605c96. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "UNDEFINED_SET_RULING",
+    "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+    "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:dao_hoa:menh:4",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dao_hoa",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "line": 13,
+    "endLine": 15,
+    "lfSpanSha256": "a3f37a47308a5d1cebc0c697b6bdfe5ae19b7e433ea38b508f37516794e383d8"
+   },
+   "clause": "- Đàn bà mà cung Mệnh, Thân có Đào hay Hồng thủ, hội hợp Riêu, Đà, Kỵ \nlà người bất chính, không giữ được toàn danh tiết, nếu lại hội hợp thêm Binh, \nTướng, Thai tất bị hãm hiếp, chửa hoang.",
+   "gloss": "Traditional adverse morality reading with a second-tier statement on sexual assault and pregnancy outside marriage. Must be rendered, never hidden (OD-INTERP-02), in traditional framing and without certainty; the second tier's extra operands (MEETING_BINH_TUONG_THAI) are disclosed as a further condition only.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MORALITY",
+    "MARRIAGE",
+    "MISFORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "dao_hoa"
+     },
+     {
+      "op": "native_sex",
+      "sex": "female"
+     },
+     {
+      "op": "unresolved",
+      "operand": "than_scope_menh_comma_than"
+     },
+     {
+      "op": "unresolved",
+      "operand": "meeting_rieu_da_ky"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[3]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[3]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:dao_hoa:menh:T1-3.36-L13:female; editorial digest cae195df36dfd3b6468b7f4dc2da13750539d852ad1afa644ebe6ada731f6f5d. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "THAN_SCOPE_RULING",
+    "MEETING_ZONE_RULING",
+    "BINH_TUONG_THAI_IDENTITY_RULING",
+    "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+    "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+    "SENSITIVE_CONTENT_EDITORIAL_REVIEW",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:hong_loan:menh:1",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "hong_loan",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "line": 9,
+    "endLine": 10,
+    "lfSpanSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+   },
+   "clause": "- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. ",
+   "gloss": "Two marriages / a secondary wife is a traditional adverse marriage reading.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MARRIAGE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "hong_loan"
+     },
+     {
+      "op": "native_sex",
+      "sex": "male"
+     },
+     {
+      "op": "unresolved",
+      "operand": "than_scope_menh_comma_than"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:hong_loan:menh:T1-3.36-L9:male; editorial digest b496b3aed734143f2f989fbc3f0a95b47333f61e115bb96c1059ac4b3129f42d. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "THAN_SCOPE_RULING",
+    "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+    "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:hong_loan:menh:2",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "hong_loan",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "line": 9,
+    "endLine": 10,
+    "lfSpanSha256": "f90a375284f4a7c2528d6e9621e26897dc275e02cfb9c08b2e4577a52ca29b8e"
+   },
+   "clause": "- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. ",
+   "gloss": "Two marriages is a traditional adverse marriage reading.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MARRIAGE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "hong_loan"
+     },
+     {
+      "op": "native_sex",
+      "sex": "female"
+     },
+     {
+      "op": "unresolved",
+      "operand": "than_scope_menh_comma_than"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:hong_loan:menh:T1-3.36-L9:female; editorial digest f93e582360c1032f9bcb36f31252ddd85c81f6b9ba4d5b0d4e5744c14bc0155c. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "THAN_SCOPE_RULING",
+    "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+    "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:hong_loan:menh:3",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "hong_loan",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "line": 11,
+    "endLine": 12,
+    "lfSpanSha256": "fdf70d2d0448fd5564ea6c2271d0f49ba79cc932c900c6ed00ce6910b3adcdab"
+   },
+   "clause": "- Cung Mệnh có Đào hay Hồng thủ, gặp nhiều Sát tinh hội, hợp tất không \nthể sống lâu được. ",
+   "gloss": "Traditional adverse longevity reading; never a mortality prediction.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "LONGEVITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "hong_loan"
+     },
+     {
+      "op": "unresolved",
+      "operand": "undefined_sat_tinh_set"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:hong_loan:menh:T1-3.36-L11; editorial digest b1bf7be79871de192e030c30f25d1553534064f57c8b8b6450a4ebef6df851ca. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "UNDEFINED_SET_RULING",
+    "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+    "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  },
+  {
+   "unitId": "P2:hong_loan:menh:4",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "hong_loan",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "line": 13,
+    "endLine": 15,
+    "lfSpanSha256": "a3f37a47308a5d1cebc0c697b6bdfe5ae19b7e433ea38b508f37516794e383d8"
+   },
+   "clause": "- Đàn bà mà cung Mệnh, Thân có Đào hay Hồng thủ, hội hợp Riêu, Đà, Kỵ \nlà người bất chính, không giữ được toàn danh tiết, nếu lại hội hợp thêm Binh, \nTướng, Thai tất bị hãm hiếp, chửa hoang.",
+   "gloss": "Same clause as the Đào Hoa female L13 proposal; rendered, never hidden, in traditional framing without certainty.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MORALITY",
+    "MARRIAGE",
+    "MISFORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "hong_loan"
+     },
+     {
+      "op": "native_sex",
+      "sex": "female"
+     },
+     {
+      "op": "unresolved",
+      "operand": "than_scope_menh_comma_than"
+     },
+     {
+      "op": "unresolved",
+      "operand": "meeting_rieu_da_ky"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[3]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[3]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:hong_loan:menh:T1-3.36-L13:female; editorial digest eaea5f16a8c6d95dde2b531f4391f299727cf36115aa35eb059a90cc11c71a55. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "THAN_SCOPE_RULING",
+    "MEETING_ZONE_RULING",
+    "BINH_TUONG_THAI_IDENTITY_RULING",
+    "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+    "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+    "SENSITIVE_CONTENT_EDITORIAL_REVIEW",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  }
+ ],
+ "sourceScopePacket": "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json"
+}

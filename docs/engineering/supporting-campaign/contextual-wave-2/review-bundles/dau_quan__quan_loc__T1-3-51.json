@@ -1,0 +1,108 @@
+{
+ "schema": "b3.supporting-contextual-review-bundle/1",
+ "proposalId": "SUP-CTX2:dau_quan:quan_loc:T1-3.51",
+ "proposedUnitId": "P2:dau_quan:quan_loc:1",
+ "starId": "dau_quan",
+ "palaceId": "quan_loc",
+ "nativeSex": null,
+ "editorialDigest": "18fc97b3da3b2439cec3d867339eefa9367e42759cda187a100c9ab73c865ab9",
+ "editorial": {
+  "paragraphs": [
+   "Theo mục Đẩu Quân của Tân Biên, cung Quan Lộc có Đẩu Quân tọa thủ, gặp nhiều sao sáng sủa, tốt đẹp hội hợp, nhất là Tử Vi, Thiên Phủ, thì được hưởng phú quý song toàn, lại có uy quyền hiển hách, danh tiếng lừng lẫy."
+  ],
+  "conditionVi": "Đẩu Quân tọa thủ tại cung Quan Lộc và gặp nhiều sao sáng sủa, tốt đẹp hội hợp.",
+  "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+  "cautionVi": "Sách không kể tên nhóm “sao sáng sủa, tốt đẹp”, không nói thế nào là “nhiều” và không nói “hội hợp” xét ở những cung nào; Tử Vi, Thiên Phủ chỉ được nêu làm ví dụ nổi bật, không phải điều kiện bắt buộc. Vì vậy điều kiện này chưa xác định được trên một lá số.",
+  "detailVi": "Câu nguồn viết tắt là “Đẩu”; trong mục 3.51 tên này được hiểu là Đẩu Quân theo tiêu đề của mục.",
+  "relationNoticeVi": "Cùng mục ghi khi gặp nhiều Sát tinh hội hợp thì gian giả, quỷ quyệt; lời ấy không gắn với cung nào. Sách không nói cách cân nhắc khi cả hai nhóm sao cùng có mặt.",
+  "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.51.",
+  "sourceDisclosureVi": "Diễn giải riêng câu Đẩu Quân tọa thủ cung Quan Lộc ở mục 3.51; giữ trọn mục làm ngữ cảnh."
+ },
+ "valence": "FAVOURABLE",
+ "valenceRationale": "Phú quý song toàn, uy quyền, danh tiếng; the adverse 'nhiều Sát tinh' clause of the same section is general (no palace) and disclosed.",
+ "predicateProposal": {
+  "op": "and",
+  "items": [
+   {
+    "op": "star_present",
+    "target": "quan_loc",
+    "starId": "dau_quan"
+   },
+   {
+    "op": "unresolved",
+    "operand": "UNDEFINED_BRIGHT_GOOD_SET"
+   }
+  ]
+ },
+ "unresolvedOperands": {
+  "UNDEFINED_BRIGHT_GOOD_SET": {
+   "convention": "RU.UNDEFINED_SET",
+   "relatedConventions": [
+    "DSP-64"
+   ],
+   "question": "'nhiều sao sáng sủa, tốt đẹp hội hợp': membership, brightness test, count and meeting zone undefined; 'nhất là Tử, Phủ' names examples, not a required condition.",
+   "effect": "UNRESOLVED."
+  }
+ },
+ "source": {
+  "clause": {
+   "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-51.txt",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+   "pdfPage1Based": null,
+   "section": "3.51",
+   "capture": "Committed complete §3.51 capture with NO acquisition record in repository metadata (no page, extractor or replay pin found). Provenance gap recorded as a dependency.",
+   "startLine": 5,
+   "endLine": 7,
+   "spanLfSha256": "d1ae22996bf03d119cda6eab8a3ca1f14a81a3954874f8576e7ac0fce802c8c3",
+   "text": "- Cung Quan Lộc có Đẩu tọa thủ, gặp nhiều sao sáng sủa, tốt đẹp hội hợp, \nnhất là Tử, Phủ được hưởng phú qúy song toàn, lại có uy quyền hiển hách, danh \ntiếng lừng lẫy."
+  },
+  "context": [
+   {
+    "source": "T1-3.51",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-51.txt",
+    "startLine": 1,
+    "endLine": 7,
+    "spanLfSha256": "ceb73f9f72126ce8670ef406f2988b17c12933f4824a8e4d4d5677d41a1ee4e7",
+    "text": "3.51. Đẩu Quân (Hỏa) \n- Nghiêm nghị, khắc nghiệt. Giữ gìn của cải bền vững. Không lợi ích cho sự \nsinh nở. \n- Gặp nhiều Sát tinh hội hợp: gian giả, qủy quyệt. \n- Cung Quan Lộc có Đẩu tọa thủ, gặp nhiều sao sáng sủa, tốt đẹp hội hợp, \nnhất là Tử, Phủ được hưởng phú qúy song toàn, lại có uy quyền hiển hách, danh \ntiếng lừng lẫy."
+   }
+  ]
+ },
+ "scopedTokens": [
+  {
+   "token": "Đẩu",
+   "reading": "Đẩu Quân (section heading §3.51).",
+   "basis": "Own section heading; the released general Đẩu Quân record states the same scoped reading."
+  }
+ ],
+ "dependencies": [
+  "UNDEFINED_SET_RULING",
+  "T1_3_51_ACQUISITION_RECORD",
+  "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+  "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+  "V3_PUBLIC_IDENTITY_ENTRY",
+  "ENGINE_CAST_CONTROLS"
+ ],
+ "excludedScopes": [
+  "Other palaces",
+  "Thân",
+  "Temporal",
+  "Tử Vi / Thiên Phủ as required cohosts"
+ ],
+ "reviewChecklist": [
+  "Fidelity: every public sentence is supported by the clause; nothing added, nothing omitted (both polarities, kin/health/longevity/morality readings).",
+  "Conditions: host anchor, native sex and every unresolved operand match the clause; no unstated condition or exclusion.",
+  "Attribution: source, section and page are correct; scoped abbreviations are justified by the same section.",
+  "Public-text rules: Vietnamese only, no Han characters, no rights/review/authentication status, no certain medical/mortality/fertility prediction.",
+  "Scope: Thân, other palaces, tam phương/xung chiếu and temporal readings are not silently included.",
+  "Valence: proposed value and rationale."
+ ],
+ "status": {
+  "canonicalRegistration": "NOT_REGISTERED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "runtimeAuthority": "NONE",
+  "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+ }
+}

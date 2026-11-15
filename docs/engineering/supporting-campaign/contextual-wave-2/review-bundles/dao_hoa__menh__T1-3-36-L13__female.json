@@ -1,0 +1,142 @@
+{
+ "schema": "b3.supporting-contextual-review-bundle/1",
+ "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L13:female",
+ "proposedUnitId": "P2:dao_hoa:menh:4",
+ "starId": "dao_hoa",
+ "palaceId": "menh",
+ "nativeSex": "female",
+ "editorialDigest": "cae195df36dfd3b6468b7f4dc2da13750539d852ad1afa644ebe6ada731f6f5d",
+ "editorial": {
+  "paragraphs": [
+   "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, đàn bà mà cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ, hội hợp Thiên Riêu, Đà La, Hóa Kỵ thì bị sách luận là người bất chính, không giữ được trọn danh tiết.",
+   "Sách ghi thêm: nếu lại hội hợp cả Binh, Tướng, Thai thì gặp cảnh bị hãm hiếp, chửa hoang. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
+  ],
+  "conditionVi": "Đàn bà có Đào Hoa tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
+  "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+  "cautionVi": "Câu nguồn viết “cung Mệnh, Thân” mà không nói rõ cần cả hai vị trí hay chỉ một; sách cũng không nói “hội hợp” xét ở những cung nào, không nói cần đủ ba sao Riêu, Đà, Kỵ hay chỉ một, và không ghi rõ Binh, Tướng, Thai là những sao nào. Vì vậy điều kiện này chưa xác định được trên một lá số.",
+  "detailVi": "Riêu là tên Tân Biên dùng cho Thiên Diêu; Kỵ là Hóa Kỵ. Câu nguồn viết “Đào hay Hồng”, nên lời luận này cũng được ghi cho Hồng Loan ở một mục riêng. Lời luận chỉ nói về đàn bà.",
+  "relationNoticeVi": "Các câu khác của mục 3.36 về hai đời vợ chồng, hoặc về gặp nhiều Sát tinh, là những mục riêng; không gộp vào câu này.",
+  "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+  "sourceDisclosureVi": "Diễn giải riêng câu về đàn bà có Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ nguyên cả hai tầng lời luận của sách và trọn mục làm ngữ cảnh."
+ },
+ "valence": "UNFAVOURABLE",
+ "valenceRationale": "Traditional adverse morality reading with a second-tier statement on sexual assault and pregnancy outside marriage. Must be rendered, never hidden (OD-INTERP-02), in traditional framing and without certainty; the second tier's extra operands (MEETING_BINH_TUONG_THAI) are disclosed as a further condition only.",
+ "predicateProposal": {
+  "op": "and",
+  "items": [
+   {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "dao_hoa"
+   },
+   {
+    "op": "native_sex",
+    "sex": "female"
+   },
+   {
+    "op": "unresolved",
+    "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+   },
+   {
+    "op": "unresolved",
+    "operand": "MEETING_RIEU_DA_KY"
+   }
+  ]
+ },
+ "unresolvedOperands": {
+  "THAN_SCOPE_MENH_COMMA_THAN": {
+   "convention": "RU.READING_OPEN",
+   "relatedConventions": [
+    "PVE"
+   ],
+   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Joint (both Mệnh and the Thân-host palace) or disjunctive (either) reading is not stated. Under PVE a condition takes the narrower (joint) reading; no Thân-host leaf exists in the evaluator, so a Mệnh-only host match stays UNRESOLVED.",
+   "effect": "Never APPLIES on a Mệnh host match alone until a domain ruling or a Thân-host leaf exists."
+  },
+  "MEETING_RIEU_DA_KY": {
+   "convention": "RU.READING_OPEN",
+   "relatedConventions": [
+    "DSP-64",
+    "EX-2"
+   ],
+   "question": "'hội hợp Riêu, Đà, Kỵ': zone of 'hội hợp' in T1 not ruled (DSP-64 is a J2 convention); whether all three or any are required is not stated; Riêu is a T1 profile correspondence of Thiên Diêu; Kỵ is the natal Hóa Kỵ carrier.",
+   "effect": "UNRESOLVED."
+  }
+ },
+ "source": {
+  "clause": {
+   "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+   "pdfPage1Based": 44,
+   "section": "3.36",
+   "capture": "COMPLETE_BOUNDED_WORKING_PDF_SECTION (supporting-tanbien-pairs-1/registration.json TB-3-36).",
+   "startLine": 13,
+   "endLine": 15,
+   "spanLfSha256": "a3f37a47308a5d1cebc0c697b6bdfe5ae19b7e433ea38b508f37516794e383d8",
+   "text": "- Đàn bà mà cung Mệnh, Thân có Đào hay Hồng thủ, hội hợp Riêu, Đà, Kỵ \nlà người bất chính, không giữ được toàn danh tiết, nếu lại hội hợp thêm Binh, \nTướng, Thai tất bị hãm hiếp, chửa hoang."
+  },
+  "context": [
+   {
+    "source": "T1-3.36",
+    "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+    "startLine": 1,
+    "endLine": 15,
+    "spanLfSha256": "75555e3db2f52a617bdad6e1c2c1cb3afcd83bf6a3b645d33e0325d48cb6ff91",
+    "text": "3.36. Đào Hoa (Mộc) - Hồng Loan (Thủy đới Kim) \n- Vui vẻ, mau mắn, đa tình, lẳng lơ, hoa nguyệt. Chủ mọi sự thuộc về đàn \nbà, con gái. \n- Có ảnh hưởng đến vợ hay chồng. Có lý do đến việc cưới hỏi, lợi ích cho \nviệc thi cử, cầu công danh. Đem lại nhiều sự vui mừng. \n- Làm cho Tử, Phủ, Nhật, Nguyệt thêm rực vỡ, tốt đẹp. \n- Đào, Hồng, Hỷ, kết hợp thành bộ sao Tam Minh, gia tăng sức sáng cho \nNhật, Nguyệt. \n- Cung Mệnh, Thân có Đào hay Hồng thủ: đàn ông hai đời vợ (hay có vợ lẽ), \nđàn bà hai đời chồng. \n- Cung Mệnh có Đào hay Hồng thủ, gặp nhiều Sát tinh hội, hợp tất không \nthể sống lâu được. \n- Đàn bà mà cung Mệnh, Thân có Đào hay Hồng thủ, hội hợp Riêu, Đà, Kỵ \nlà người bất chính, không giữ được toàn danh tiết, nếu lại hội hợp thêm Binh, \nTướng, Thai tất bị hãm hiếp, chửa hoang."
+   }
+  ]
+ },
+ "scopedTokens": [
+  {
+   "token": "Đào hay Hồng",
+   "reading": "Either star alone.",
+   "basis": "Explicit 'hay' (or)."
+  },
+  {
+   "token": "Riêu",
+   "reading": "Thiên Diêu (T1 Riêu profile correspondence).",
+   "basis": "supporting-five-foundation README: Riêu remains a T1 profile correspondence."
+  },
+  {
+   "token": "Kỵ",
+   "reading": "Hóa Kỵ.",
+   "basis": "Section-local shorthand; Hóa Kỵ is not a supporting-catalog identity."
+  }
+ ],
+ "dependencies": [
+  "THAN_SCOPE_RULING",
+  "MEETING_ZONE_RULING",
+  "BINH_TUONG_THAI_IDENTITY_RULING",
+  "GROUP_SECTION_DISJUNCTIVE_ATTRIBUTION_REVIEW",
+  "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+  "SENSITIVE_CONTENT_EDITORIAL_REVIEW",
+  "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+  "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+  "V3_PUBLIC_IDENTITY_ENTRY",
+  "ENGINE_CAST_CONTROLS"
+ ],
+ "excludedScopes": [
+  "Men (clause is female-only)",
+  "General individual Đào Hoa meaning",
+  "Other §3.36 clauses",
+  "Other palaces",
+  "Temporal",
+  "Fertility or assault prediction"
+ ],
+ "reviewChecklist": [
+  "Fidelity: every public sentence is supported by the clause; nothing added, nothing omitted (both polarities, kin/health/longevity/morality readings).",
+  "Conditions: host anchor, native sex and every unresolved operand match the clause; no unstated condition or exclusion.",
+  "Attribution: source, section and page are correct; scoped abbreviations are justified by the same section.",
+  "Public-text rules: Vietnamese only, no Han characters, no rights/review/authentication status, no certain medical/mortality/fertility prediction.",
+  "Scope: Thân, other palaces, tam phương/xung chiếu and temporal readings are not silently included.",
+  "Valence: proposed value and rationale."
+ ],
+ "status": {
+  "canonicalRegistration": "NOT_REGISTERED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "runtimeAuthority": "NONE",
+  "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+ }
+}
