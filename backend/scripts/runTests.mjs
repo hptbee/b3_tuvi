@@ -8,6 +8,7 @@ import { createExecutionEvidence } from './testExecutionEvidence.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/releasedSynthesis.test.mjs',
     'test/v3PublishedPalacesClosure.test.mjs',
     'test/quanLocPublishedBounded.test.mjs',
     'test/v3PalaceRegistryLifetime.test.mjs',
