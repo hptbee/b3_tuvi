@@ -1,7 +1,7 @@
 {
  "schema": "b3.v3-wave-editorial-candidates/2",
  "cohortId": "tai-bach-g3-cohort",
- "about": "Private draft editorial preparation for three READY_PENDING_DECISION Tài Bạch units (J2:649 Thiên Lương 富足 + 入廟; J2:651 Phá Quân 子午 and 辰戌旺宮; all solo; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.",
+ "about": "Private draft editorial preparation for the two registered READY_PENDING_DECISION Tài Bạch units (J2:651 Phá Quân 子午 and 辰戌旺宮; solo; blocker MDC-P2BR/1#P2-BR); editorial version -vi/2 (grade claims tied to cited position lines); no editorial approval or release decision.",
  "author": {
   "kind": "ai-agent",
   "agent": "claude",
@@ -13,6 +13,42 @@
   "sha256": "30c92f4acc521abe3b56aff4821f51b24ef7ff4196b1c0c3bd5168427cf0a9c6"
  },
  "sources": [
+  {
+   "id": "J2-369",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 369,
+   "endLine": 369,
+   "sha256": "79faa309ef41ff3f2239bce62bd134e98180febe59dd85cd1c95b2f7ec99d97a",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "子午宮入廟，丁己癸生人福厚，丙戊生人主困。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-370",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 370,
+   "endLine": 370,
+   "sha256": "678595162fca497b8d46a6013dfa74bc18b6caaee5b0bfbed3226922ae73cb2b",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "卯酉宮陷地與廉貞同度，乙辛癸生人利，甲庚丙生人不耐久。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-371",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 371,
+   "endLine": 371,
+   "sha256": "fd344b2de59e6364a5e94325651c8c9ca919a89fd7cc250d3c7e4fd175fb95ee",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "辰戌宮旺地，甲癸生人為福。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
   {
    "id": "J2-649",
    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -211,17 +247,17 @@
  "candidates": [
   {
    "unitId": "P2:pha_quan:tai_bach:1",
-   "editorialVersion": "tai-bach-g3-vi/1",
+   "editorialVersion": "tai-bach-g3-vi/2",
    "editorial": {
     "paragraphs": [
-     "Theo sách ghi, Phá Quân ở cung Tài Bạch tại Tý hoặc Ngọ thì “đa hữu kim ngân bảo bối súc tích”: có nhiều vàng bạc, của quý tích trữ. Cùng mục ấy, sách ghi điều ngược lại: Phá Quân ở cung hãm thì “phá bất tổ tụ”, phá tán, của tổ không tụ lại. Cuối mục, sách ghi gặp Không Kiếp thì “cực bần”, rất nghèo. Các lời luận bất lợi này được trình bày đầy đủ."
+     "Theo sách ghi, Phá Quân ở cung Tài Bạch tại Tý hoặc Ngọ thì “đa hữu kim ngân bảo bối súc tích”: có nhiều vàng bạc, của quý tích trữ. Cùng mục ấy, sách ghi điều ngược lại: Phá Quân ở cung hãm thì “phá bất tổ tụ”, phá tán, của tổ không tụ lại. Cuối mục, sách ghi gặp Không Kiếp thì “cực bần”, nghèo đến cùng cực."
     ],
     "conditionVi": "Phá Quân là chính tinh duy nhất ở cung Tài Bạch và cung này ở Tý hoặc Ngọ. Khi Phá Quân đồng cung Vũ Khúc, Tử Vi hay Liêm Trinh, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về tiền của theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
-    "exclusionVi": "Khi Phá Quân đứng một mình ở Dần, Thìn, Thân hoặc Tuất, câu này không áp dụng. Khi Phá Quân ở vị trí hãm theo bảng độ sáng của Toàn Thư, câu “hãm cung phá bất tổ tụ” áp dụng thay cho lời luận này. Khi Địa Không, Địa Kiếp hoặc Thiên Không ở cung Tài Bạch, hay chỉ ở cung xung chiếu (đối cung), chưa xác định câu cuối mục “gia Không Kiếp cực bần” có áp dụng cho câu này hay không và chữ “Không” gồm những sao nào, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Tài Bạch, các mục của những sao này có lời luận riêng về tiền của, nên lời luận không được hiển thị.",
+    "exclusionVi": "Khi Phá Quân đứng một mình ở Dần, Thìn, Thân hoặc Tuất, câu này không áp dụng. Câu “hãm cung phá bất tổ tụ” không ứng với trường hợp này, vì ở Tý hoặc Ngọ Phá Quân không ở vị trí hãm; nếu Phá Quân ở vị trí hãm thì lời luận này không được đưa ra. Khi Địa Không, Địa Kiếp hoặc Thiên Không ở cung Tài Bạch, hay chỉ ở cung xung chiếu (đối cung), chưa xác định câu cuối mục “gia Không Kiếp cực bần” có áp dụng cho câu này hay không và chữ “Không” gồm những sao nào, nên lời luận không được đưa ra. Các sao ở hai cung tam hợp không được xét cho câu này; chỉ cung đang xét và cung xung chiếu được xét. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Tài Bạch, các mục của những sao này có lời luận riêng về tiền của, nên lời luận không được đưa ra.",
     "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
-    "detailVi": "Câu gốc “Phá Quân tại Tý Ngọ cung, đa hữu kim ngân bảo bối súc tích, Thìn Tuất vượng cung diệc tài thịnh, hãm cung phá bất tổ tụ” và câu tiếp “Vũ Khúc đồng thủ Tỵ Hợi cung, đông lai tây khứ, Tử Vi đồng tiên khứ hậu sinh, Liêm Trinh đồng lao lục sinh tài, tiên nan hậu toại, gia Không Kiếp cực bần”. Theo bảng độ sáng của Toàn Thư, Phá Quân ở Tý và Ngọ là nhập miếu, không phải vị trí hãm. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị. Theo bảng ấy, Phá Quân hãm ở Mão và Dậu, là nơi Phá Quân luôn đồng cung Liêm Trinh. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
-    "relationNoticeVi": "Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Tài Bạch. Câu khác của cùng mục về Phá Quân đứng một mình, các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Tài Bạch được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
-    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Tài Bạch.",
+    "detailVi": "Câu gốc “Phá Quân tại Tý Ngọ cung, đa hữu kim ngân bảo bối súc tích, Thìn Tuất vượng cung diệc tài thịnh, hãm cung phá bất tổ tụ” và câu tiếp “Vũ Khúc đồng thủ Tỵ Hợi cung, đông lai tây khứ, Tử Vi đồng tiên khứ hậu sinh, Liêm Trinh đồng lao lục sinh tài, tiên nan hậu toại, gia Không Kiếp cực bần”. Các dòng vị trí của Phá Quân trong phần cung Mệnh ghi “Tý Ngọ cung nhập miếu”, nên ở Tý và Ngọ Phá Quân không ở vị trí hãm. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo các dòng vị trí của sao trong phần cung Mệnh của quyển 2 Toàn Thư (bản chép iztro), xét tại cung mà sao đang đóng, không theo bảng Tân Biên hiển thị trên lá số; hai nguồn có thể khác nhau. Ở cung mà các dòng ấy không ghi độ sáng, ghi là “nhàn cung”, hoặc ghi khác nhau, lời luận không được đưa ra. Các dòng vị trí ấy ghi “Mão Dậu cung hãm địa, dữ Liêm Trinh đồng độ”: Phá Quân hãm ở Mão và Dậu, nơi Phá Quân đồng cung Liêm Trinh. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Tài Bạch. Câu hãm cung và câu cuối mục của cùng mục được nêu ngay trong lời luận này. Câu khác của cùng mục về Phá Quân đứng một mình ở cung khác, các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Tài Bạch được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Tài Bạch; độ sáng theo các dòng vị trí của Phá Quân trong phần cung Mệnh.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
    },
    "scope": "STAR_PLACEMENT",
@@ -242,8 +278,11 @@
    "sentenceMap": [
     {
      "field": "paragraphs",
-     "sha256": "b635d2054f565cb0003b75fbd199a42229c25ac099dd66db1c621029baa113d4",
+     "sha256": "681199960fa0061a4cc4db94ab33ed0d7f7287c5857eb8306088884c5d04f6ba",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -269,6 +308,9 @@
      "field": "conditionVi",
      "sha256": "d44e7aa64b72921e6a66b3d50afbdf39c33d78d670ef40e2c57ab4ee2a924d69",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -292,8 +334,11 @@
     },
     {
      "field": "exclusionVi",
-     "sha256": "9c321afbe45ed7188620518c4ed48e6f369a011ecc85e7c825680446bcce44c6",
+     "sha256": "f52a50624687782562834786f7c475a96104ffad46b2dc050181539dac245a63",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -319,6 +364,9 @@
      "field": "cautionVi",
      "sha256": "b4f856f47f4b269c2f2ddbceddf5760df0cf3371d6bed236423a10a7bb28929e",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -342,8 +390,11 @@
     },
     {
      "field": "detailVi",
-     "sha256": "c545fb97fcf4e7cca29f0fcaa585ddd59d1b4ea4388f32b206b152f1302a1f96",
+     "sha256": "aa5461b780c744b446d2b03fd5779578cc19da777178d1b2079e87ac4f7497c9",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -367,8 +418,11 @@
     },
     {
      "field": "relationNoticeVi",
-     "sha256": "fb680441ad557a622955787fe88f651a47463c4e0a15a744479e7b0a7348de60",
+     "sha256": "475729777854bf5435ba2244989104d11cbe567c47ea69e9eea163ed15f24017",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -392,8 +446,11 @@
     },
     {
      "field": "attributionVi",
-     "sha256": "99dddae5d09a9e501ab69a9f841f232b254851f9c94cf0f82c82cda4cb2359c1",
+     "sha256": "cc7e189172992f7e5c806a2b878338e5172ded77bc9302a810db25d187571f5a",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -419,6 +476,9 @@
      "field": "sourceDisclosureVi",
      "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -444,17 +504,17 @@
   },
   {
    "unitId": "P2:pha_quan:tai_bach:2",
-   "editorialVersion": "tai-bach-g3-vi/1",
+   "editorialVersion": "tai-bach-g3-vi/2",
    "editorial": {
     "paragraphs": [
-     "Theo sách ghi, Phá Quân ở cung Tài Bạch tại Thìn hoặc Tuất, là vượng cung, thì “diệc tài thịnh”: tiền của cũng thịnh. Cùng mục ấy, sách ghi điều ngược lại: Phá Quân ở cung hãm thì “phá bất tổ tụ”, phá tán, của tổ không tụ lại. Cuối mục, sách ghi gặp Không Kiếp thì “cực bần”, rất nghèo. Các lời luận bất lợi này được trình bày đầy đủ."
+     "Theo sách ghi, Phá Quân ở cung Tài Bạch tại Thìn hoặc Tuất, là vượng cung, thì “diệc tài thịnh”: tiền của cũng thịnh. Cùng mục ấy, sách ghi điều ngược lại: Phá Quân ở cung hãm thì “phá bất tổ tụ”, phá tán, của tổ không tụ lại. Cuối mục, sách ghi gặp Không Kiếp thì “cực bần”, nghèo đến cùng cực."
     ],
     "conditionVi": "Phá Quân là chính tinh duy nhất ở cung Tài Bạch và cung này ở Thìn hoặc Tuất. Khi Phá Quân đồng cung Vũ Khúc, Tử Vi hay Liêm Trinh, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về tiền của theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
-    "exclusionVi": "Khi Phá Quân đứng một mình ở Tý, Dần, Ngọ hoặc Thân, câu này không áp dụng. Khi Phá Quân ở vị trí hãm theo bảng độ sáng của Toàn Thư, câu “hãm cung phá bất tổ tụ” áp dụng thay cho lời luận này. Khi Địa Không, Địa Kiếp hoặc Thiên Không ở cung Tài Bạch, hay chỉ ở cung xung chiếu (đối cung), chưa xác định câu cuối mục “gia Không Kiếp cực bần” có áp dụng cho câu này hay không và chữ “Không” gồm những sao nào, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Tài Bạch, các mục của những sao này có lời luận riêng về tiền của, nên lời luận không được hiển thị.",
+    "exclusionVi": "Khi Phá Quân đứng một mình ở Tý, Dần, Ngọ hoặc Thân, câu này không áp dụng. Câu “hãm cung phá bất tổ tụ” không ứng với trường hợp này, vì ở Thìn hoặc Tuất Phá Quân không ở vị trí hãm; nếu Phá Quân ở vị trí hãm thì lời luận này không được đưa ra. Khi Địa Không, Địa Kiếp hoặc Thiên Không ở cung Tài Bạch, hay chỉ ở cung xung chiếu (đối cung), chưa xác định câu cuối mục “gia Không Kiếp cực bần” có áp dụng cho câu này hay không và chữ “Không” gồm những sao nào, nên lời luận không được đưa ra. Các sao ở hai cung tam hợp không được xét cho câu này; chỉ cung đang xét và cung xung chiếu được xét. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Tài Bạch, các mục của những sao này có lời luận riêng về tiền của, nên lời luận không được đưa ra.",
     "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
-    "detailVi": "Câu gốc “Phá Quân tại Tý Ngọ cung, đa hữu kim ngân bảo bối súc tích, Thìn Tuất vượng cung diệc tài thịnh, hãm cung phá bất tổ tụ” và câu tiếp “Vũ Khúc đồng thủ Tỵ Hợi cung, đông lai tây khứ, Tử Vi đồng tiên khứ hậu sinh, Liêm Trinh đồng lao lục sinh tài, tiên nan hậu toại, gia Không Kiếp cực bần”. Sách gọi Thìn, Tuất là “vượng cung”; bảng độ sáng của Toàn Thư cũng ghi Phá Quân ở Thìn và Tuất là vượng địa, không phải vị trí hãm. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị. Theo bảng ấy, Phá Quân hãm ở Mão và Dậu, là nơi Phá Quân luôn đồng cung Liêm Trinh. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
-    "relationNoticeVi": "Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Tài Bạch. Câu khác của cùng mục về Phá Quân đứng một mình, các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Tài Bạch được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
-    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Tài Bạch.",
+    "detailVi": "Câu gốc “Phá Quân tại Tý Ngọ cung, đa hữu kim ngân bảo bối súc tích, Thìn Tuất vượng cung diệc tài thịnh, hãm cung phá bất tổ tụ” và câu tiếp “Vũ Khúc đồng thủ Tỵ Hợi cung, đông lai tây khứ, Tử Vi đồng tiên khứ hậu sinh, Liêm Trinh đồng lao lục sinh tài, tiên nan hậu toại, gia Không Kiếp cực bần”. Sách gọi Thìn, Tuất là “vượng cung”; các dòng vị trí của Phá Quân trong phần cung Mệnh cũng ghi “Thìn Tuất cung vượng địa”, nên ở Thìn và Tuất Phá Quân không ở vị trí hãm. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo các dòng vị trí của sao trong phần cung Mệnh của quyển 2 Toàn Thư (bản chép iztro), xét tại cung mà sao đang đóng, không theo bảng Tân Biên hiển thị trên lá số; hai nguồn có thể khác nhau. Ở cung mà các dòng ấy không ghi độ sáng, ghi là “nhàn cung”, hoặc ghi khác nhau, lời luận không được đưa ra. Các dòng vị trí ấy ghi “Mão Dậu cung hãm địa, dữ Liêm Trinh đồng độ”: Phá Quân hãm ở Mão và Dậu, nơi Phá Quân đồng cung Liêm Trinh. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Tài Bạch. Câu hãm cung và câu cuối mục của cùng mục được nêu ngay trong lời luận này. Câu khác của cùng mục về Phá Quân đứng một mình ở cung khác, các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Tài Bạch được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Tài Bạch; độ sáng theo các dòng vị trí của Phá Quân trong phần cung Mệnh.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
    },
    "scope": "STAR_PLACEMENT",
@@ -475,8 +535,11 @@
    "sentenceMap": [
     {
      "field": "paragraphs",
-     "sha256": "db473f149131d15c9b1c9ff5d64202e5bbd3c4e72ebbd14b60161295b7f08025",
+     "sha256": "a3f92f3e1bcc3be25c5fc9790b4f430feec7ee51a66c6adb5424923e93e0acfc",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -502,6 +565,9 @@
      "field": "conditionVi",
      "sha256": "71d769626462825e0aaa901b2d534e88f8bc9d162655de4ded0715090e73b082",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -525,8 +591,11 @@
     },
     {
      "field": "exclusionVi",
-     "sha256": "cf7b41d521df2c93094915659c59573d7864d2b34471f0f9e0bc0116d24efa53",
+     "sha256": "377fcb8dbccbc2a040d321788e89306074cbda2902a27b2ee483cef44003beb9",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -552,6 +621,9 @@
      "field": "cautionVi",
      "sha256": "b4f856f47f4b269c2f2ddbceddf5760df0cf3371d6bed236423a10a7bb28929e",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -575,8 +647,11 @@
     },
     {
      "field": "detailVi",
-     "sha256": "cfbb3376464af382d344b3206a4e3b508052b7e6d17f57610b0f41e51a5dec53",
+     "sha256": "b60a63856ad21fff556a502b10b84064cc9ccb99340953d419f13bdd28e1e3ca",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -600,8 +675,11 @@
     },
     {
      "field": "relationNoticeVi",
-     "sha256": "fb680441ad557a622955787fe88f651a47463c4e0a15a744479e7b0a7348de60",
+     "sha256": "475729777854bf5435ba2244989104d11cbe567c47ea69e9eea163ed15f24017",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -625,8 +703,11 @@
     },
     {
      "field": "attributionVi",
-     "sha256": "99dddae5d09a9e501ab69a9f841f232b254851f9c94cf0f82c82cda4cb2359c1",
+     "sha256": "cc7e189172992f7e5c806a2b878338e5172ded77bc9302a810db25d187571f5a",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
@@ -652,6 +733,9 @@
      "field": "sourceDisclosureVi",
      "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
      "sourceIds": [
+      "J2-369",
+      "J2-370",
+      "J2-371",
       "J2-649",
       "J2-650",
       "J2-651",
