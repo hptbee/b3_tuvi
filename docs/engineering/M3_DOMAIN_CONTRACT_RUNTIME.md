@@ -289,7 +289,9 @@ Owner decision OD-AUTH-HIST-1 selected option B of [FORWARD_OPTIONS](major-remai
 - `scripts/trust/authority-v2-adapter.mjs` `makeTrustedBaseV2` reuses the v1 acceptance checks (origin/main ancestry, base precedes HEAD, full SHAs, no shallow/replaced/Git-less history) and applies immutable-record / append-only-pin history to v2 paths only, starting at the single genesis introduction. v1 paths and `adoptionPins.json` are never consulted, so the v1 edge neither validates nor poisons v2.
 - `resolveDomainContractAuthorityV2` / `loadDomainContractAuthorityV2` mint a capability in mode `OWNER_ADOPTION_V2`, inspected with `inspectAuthorityV2` / `activeDecisionsV2` (the v1 helpers return nothing for it). Unknown operands, a v1 base, retired digests or missing v1 evidence close it. A contract active in both lanes is closed; there is no precedence or fallback.
 
-### Add-only scope extensions (mechanism only; none pinned)
+### Add-only scope extensions (PROPOSED; mechanism only; none pinned)
+
+> **Status: PROPOSED, not settled policy.** This section describes inert code added by draft PR #606. A reusable scope-extension mechanism is itself an authority-model change. [FORWARD_OPTIONS](major-remaining/authority-history/FORWARD_OPTIONS.md) requires a real decision to name the applicable contracts and any intended authority-model change. The owner has not decided whether to adopt this mechanism, either as reusable policy or as a one-off for `MDC-P2BR/1`. Until the owner decides, nothing below is governance. With nothing pinned, the code changes no behaviour.
 
 The genesis scope cannot grow in place. An edited genesis closes the lane. A contract outside it (today `MDC-P2BR/1`) therefore needs a separate immutable **scope extension** at `docs/planning/adoption/v2/AUTHORITY_V2.scope-NNN.json` (schema `b3.domain-authority-v2-scope-extension/1`).
 

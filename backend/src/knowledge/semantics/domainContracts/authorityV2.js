@@ -75,8 +75,10 @@ export const V2_SCOPE_EXTENSION_SCHEMA = 'b3.domain-authority-v2-scope-extension
 export const V2_SCOPE_EXTENSION_PATH_RE = /^docs\/planning\/adoption\/v2\/AUTHORITY_V2\.scope-[0-9]{3}\.json$/;
 /** Code-pinned extensions, in order: [{ path, sha256 }]. Only a reviewed change that carries an owner instruction may append one. */
 export const V2_SCOPE_EXTENSIONS = Object.freeze([]);
-const OWNER_INSTRUCTION_URL = /^https:\/\/github\.com\/hptbee\/b3_tuvi\/(?:pull|issues)\/[1-9]\d{0,9}(?:#(?:issuecomment|pullrequestreview)-[1-9]\d{0,19})?$/;
-const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
+// The owner instruction must be one exact comment or review permalink: a bare /pull/N or /issues/N is refused (fail closed).
+const OWNER_INSTRUCTION_URL = /^https:\/\/github\.com\/hptbee\/b3_tuvi\/(?:(?:pull|issues)\/[1-9]\d{0,9}#issuecomment-[1-9]\d{0,19}|pull\/[1-9]\d{0,9}#pullrequestreview-[1-9]\d{0,19})$/;
+// Non-empty text with no template placeholder: any '<' or '>' is refused, so an unfilled <...> template value never parses.
+const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0 && !/[<>]/.test(v);
 
 /** Parsed extension, or null. Requires the pinned bytes, the genesis link and contracts that are new relative to `priorContractIds`. */
 export function parseV2ScopeExtension(text, expectedSha256, priorContractIds = []) {

@@ -23,17 +23,20 @@ The procedure has three structural requirements. Each was checked against the co
 | Q1f: at least two independent AI reviews of the W2 table, the fold, the source cross-check and the tests | **Satisfied as research evidence, with limits** | `q1f-reviews/Q1F-review-A.json` (`c51f9454…`) and `-B.json` (`75640eda…`), both `approved` at research head `ab131e4b`. Limits: both are subagents of one parent session (`8790cfec…`); model identity is self-reported; they were checked against a text transcription, not page images; they reviewed the research package, **not** the #602 implementation (strict 閑 code), and #602's final state was not test-run |
 | W2 profile approval available at runtime | **Satisfied** | The palace hook reads `d1Profiles` from the capability. The active v2 D-1 record (`M3-D1-D6.ai-delegated.v2.json`, pin `4f0383b9…`) carries `w2-iztro-juan2` v1 / `INF-W2-FOLD-01` in the combined capability (since #600). If that record closes, every P2 leaf is `PROFILE_NOT_APPROVED` |
 | AUTHORITY_V2 scope covering MDC-P2BR/1 | **Missing (owner)**. Mechanism prepared here | See section 3 |
+| Owner decision on the scope-extension mechanism itself (an authority-model change; FORWARD_OPTIONS requires a decision to name it) | **Missing (owner)** | Proposed in section 3; the owner chooses reusable, one-off for MDC-P2BR/1, or another solution |
 | Exact owner ADOPT evidence | **Missing (owner)** | See section 4 |
 | v2 record and its pin in `adoptionPins.v2.json` | **Missing**. Template ready | Coordinator-owned pin file; not edited here |
 | Record and pin on the trusted base; `V3_DOMAIN_AUTHORITY_V2_BASE` moved | **Missing**. Separate reviewed change after owner merge | Not changed here (pins are never moved by this branch) |
 | Tests and independent code review (lean gate) | **Not run** | Owner-directed development mode |
 | Authored P2 units, AI editorial verification, release | **Not started for these cells** | No released unit exists for any of the 27 cells; one cell has a WITHHELD unit |
 
-## 3. What this branch prepares (inactive)
+## 3. What this branch prepares (inactive; the mechanism is PROPOSED)
+
+The scope-extension mechanism below is a **proposed** authority-model change, not settled policy. The owner has not decided it. [FORWARD_OPTIONS](../../engineering/major-remaining/authority-history/FORWARD_OPTIONS.md) requires a real decision to name the applicable contracts and any intended authority-model change, so the owner instruction in section 4 has to cover the mechanism explicitly.
 
 - `authorityV2.js`: **add-only scope extensions.**
   - `V2_SCOPE_EXTENSIONS` is a code-pinned list of `{path, sha256}`. It is **empty**.
-  - `parseV2ScopeExtension` checks each extension: schema `b3.domain-authority-v2-scope-extension/1`, a link to the genesis sha, an owner-instruction GitHub URL, and contracts that are new only. An extension never widens or re-declares a scope.
+  - `parseV2ScopeExtension` checks each extension: schema `b3.domain-authority-v2-scope-extension/1`, a link to the genesis sha, an owner-instruction permalink that must end in `#issuecomment-N` or `#pullrequestreview-N` (a bare `/pull/N` fails), text fields with no `<` or `>` (so an unfilled template placeholder never parses), and contracts that are new only. An extension never widens or re-declares a scope.
   - `effectiveV2Scope` accepts an extension only when it is valid at head, on the trusted base and in history. An inactive extension adds no scope and is never a lane-wide problem, so the D-1 Mệnh lane keeps working.
   - With the list empty, the scope and the report are unchanged.
 - `scripts/trust/authority-v2-adapter.mjs`: `scopeExtensionHistoryProblems`. It requires one immutable introduction after the genesis, with the pinned bytes on the base.
@@ -44,9 +47,17 @@ The procedure has three structural requirements. Each was checked against the co
 
 ## 4. The single owner action
 
-Post one comment on the draft PR of this branch. The suggested exact text is below. The owner may change it or refuse it:
+Post one comment on the draft PR of this branch. The texts below are **suggestions drafted by an agent**, not owner words. The owner may change either one, pick a different mechanism, or refuse. Each covers two things: the authority-model change and the adoption.
 
-> OD-D1D6-P2-02: I add contract MDC-P2BR/1 (decisions P2-BR, P2-BR-DN, P2-D6-LABELS) to the AUTHORITY_V2 lane scope set up under OD-AUTH-HIST-1, and ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3.
+**Option A: reusable mechanism.**
+
+> OD-D1D6-P2-02: I approve the add-only AUTHORITY_V2 scope-extension mechanism proposed in PR #606 (code-pinned extension files that may only add contracts, each needing its own owner instruction) as an authority-model change to the lane set up under OD-AUTH-HIST-1. Under it, I add contract MDC-P2BR/1 (decisions P2-BR, P2-BR-DN, P2-D6-LABELS) to the AUTHORITY_V2 scope, and ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3.
+
+**Option B: one-off for MDC-P2BR/1 only.**
+
+> OD-D1D6-P2-02: As a one-off authority-model change to the lane set up under OD-AUTH-HIST-1, limited to this contract and not a reusable policy, I authorize the single scope extension AUTHORITY_V2.scope-001 proposed in PR #606, adding contract MDC-P2BR/1 (decisions P2-BR, P2-BR-DN, P2-D6-LABELS) to the AUTHORITY_V2 scope, and ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3. Any further scope extension needs a new decision.
+
+If the owner picks Option B, the follow-up PR should also record in the runtime documentation that the mechanism is one-off. A later extension then needs a fresh decision on the mechanism, not only on the contract.
 
 S3 (D-6 labels) may be left out. S2 requires S1. Adopting S3 only activates the backend key. The frontend flag `D6_LABELS_ACTIVE` is a separate, labels-only change, and it never affects interpretation eligibility.
 

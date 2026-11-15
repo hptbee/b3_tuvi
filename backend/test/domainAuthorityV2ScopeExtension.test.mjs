@@ -60,6 +60,34 @@ test('parseV2ScopeExtension: exact pinned bytes, genesis link, owner-instruction
     for (const t of bad) assert.equal(parseV2ScopeExtension(t, hash(t), PRIOR), null, t.slice(0, 200));
 });
 
+test('parseV2ScopeExtension: an owner-instruction URL must be a comment or review permalink; a bare PR/issue URL fails closed', () => {
+    const oi = (url) => ({ decisionId: 'SYNTHETIC-OD', url, verbatim: 'SYNTHETIC', recordedBy: 'synthetic fixture' });
+    for (const url of ['https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1', 'https://github.com/hptbee/b3_tuvi/issues/7#issuecomment-12',
+        'https://github.com/hptbee/b3_tuvi/pull/5#pullrequestreview-3']) {
+        const t = extension({ ownerInstruction: oi(url) });
+        assert.ok(parseV2ScopeExtension(t, hash(t), PRIOR), url);
+    }
+    for (const url of ['https://github.com/hptbee/b3_tuvi/pull/999999', 'https://github.com/hptbee/b3_tuvi/issues/7', 'https://github.com/hptbee/b3_tuvi/pull/5#discussion_r1',
+        'https://github.com/hptbee/b3_tuvi/issues/7#pullrequestreview-3', 'https://github.com/hptbee/b3_tuvi/pull/5#issuecomment-0', 'https://github.com/other/repo/pull/5#issuecomment-1',
+        '<https://github.com/hptbee/b3_tuvi/pull/N#issuecomment-M>']) {
+        const t = extension({ ownerInstruction: oi(url) });
+        assert.equal(parseV2ScopeExtension(t, hash(t), PRIOR), null, url);
+    }
+});
+
+test('parseV2ScopeExtension: template placeholders (any < or >) in a text field fail closed', () => {
+    const base = { decisionId: 'SYNTHETIC-OD', url: 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1', verbatim: 'SYNTHETIC', recordedBy: 'synthetic fixture' };
+    for (const field of ['decisionId', 'verbatim', 'recordedBy']) for (const v of ['<owner decision id>', 'OD-1 <fill>', 'a > b']) {
+        const t = extension({ ownerInstruction: { ...base, [field]: v } });
+        assert.equal(parseV2ScopeExtension(t, hash(t), PRIOR), null, `${field}=${v}`);
+    }
+    for (const v of ['<purpose>', 'scope > genesis']) { const t = extension({ purpose: v }); assert.equal(parseV2ScopeExtension(t, hash(t), PRIOR), null, v); }
+    // the shipped draft template itself never parses, even with its own bytes pinned
+    const proposal = JSON.parse(readFileSync(join(root, 'docs/planning/adoption/P2-BR.adoption.v2.proposed.json'), 'utf8'));
+    const tpl = JSON.stringify(proposal.ownerSection.scopeExtensionTemplate, null, 2) + '\n';
+    assert.equal(parseV2ScopeExtension(tpl, hash(tpl), PRIOR), null);
+});
+
 test('effectiveV2Scope: an extension counts only at head AND on the base with valid history; failure adds no scope and stops the chain', () => {
     const text = extension(), pin = { path: EXT_PATH, sha256: hash(text) };
     const ok = effectiveV2Scope({ genesis: GENESIS, pins: [pin], readHead: () => text, readBase: () => text, historyProblems: () => [] });

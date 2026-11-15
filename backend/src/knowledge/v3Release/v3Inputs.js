@@ -1064,7 +1064,12 @@ const v2GenesisScopes=readRaw=>{const t=lfRead(readRaw,V3_V2_CITATION.genesisPat
 // Add-only AUTHORITY_V2 scope extensions as pure data; equal to authorityV2.js V2_SCOPE_EXTENSIONS (asserted by
 // domainAuthorityV2ScopeExtension.test.mjs). EMPTY: the citation scope is exactly the genesis scope.
 export const V3_V2_SCOPE_EXTENSIONS=Object.freeze([]);
-/** Genesis scopes followed by each pinned extension with its exact bytes, in order; the first invalid extension ends the chain. */
+/**
+ * Genesis scopes followed by each pinned extension with its exact bytes, in order; the first invalid extension ends the chain.
+ * This mirror deliberately validates LESS than authorityV2.js parseV2ScopeExtension / effectiveV2Scope: it checks only the pinned bytes,
+ * schema, lane, genesis link and add-only contract ids, and it reads the working tree, not the trusted base or history. It fails closed
+ * (a citation it accepts grants nothing): serving still requires the runtime capability, which applies the full checks at the accepted base.
+ */
 const v2Scopes=readRaw=>{const genesis=v2GenesisScopes(readRaw);if(!genesis)return null;const out=[...genesis];
  for(const pin of V3_V2_SCOPE_EXTENSIONS){const t=lfRead(readRaw,pin.path);if(t===null||sha256Hex(t)!==pin.sha256)break;
   let x;try{x=parseStrictJson(t);}catch{break;}
