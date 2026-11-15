@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger,servedResultOf} from '../scripts/buildStarRelease.mjs';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
-import {SUPPORTING_PATCH_KEYS,revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
+import {SUPPORTING_PATCH_KEYS,revisionFileNumber,withoutClaimsDisclosure} from '../src/knowledge/stars/recordRevisions.js';
 import {aiReportPath} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {SUPPORTING_INDIVIDUAL_SUCCESSORS as d,SUPPORTING_SOURCE_CLOSURE_1,SUPPORTING_SOURCE_CLOSURE_2} from '../src/knowledge/stars/supportingRegistrations.js';
@@ -27,7 +27,7 @@ function assertOnlySecondaryLast(p){const others=p.records.filter(r=>!isPrimary(
 const lib=LIBRARIES.supportingStarsV1;
 const canonicalText=composeSupportingPacket(t.rawPacket,read),canonical=JSON.parse(canonicalText);
 const revisionChain=id=>Object.entries(t.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,x])=>JSON.parse(x).revisions).filter(r=>r.starId===id);
-const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const th of x.themes)delete th.labelVi;return x;};
+const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const th of x.themes)delete th.labelVi;return withoutClaimsDisclosure(x,Object.values(t.revisions));};
 function assertOnlyCommittedRevisions(){
  const {records:a,...effectiveRest}=p,{records:b,...canonicalRest}=canonical;
  assert.deepEqual(effectiveRest,canonicalRest);assert.equal(a.length,b.length);
@@ -82,10 +82,11 @@ test('three independent source-scoped additions preserve every previous42 comple
  assertArtifactFollowsEvaluator();
 });
 const preReviewEvaluation=lib.evaluator.evaluate({...preReviewInputs,now:Date.now()});
+// OD-REV-CLAIMS-01: citations cited only by a dispute a committed claimsPatch added are dropped from the canonical rebuild.
 function intakeBundle(id,b){
  const r=canonical.records.find(x=>x.recordId===`supporting-stars-v1.${id}`),e=preReviewEvaluation.records.find(x=>x.recordKey===lib.evaluator.recordKeyOf(r));
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:{reasons:e.reasons,checks:e.checks},publicContent:r.publicContent,
-  claims:Object.fromEntries(Object.keys(b.claims).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath(lib.libraryId,id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
+  claims:Object.fromEntries(Object.keys(b.claims).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],citations:b.citations.map(c=>({...c,citedAt:c.citedAt.filter(at=>{const m=/^\$\.disputes\[(\d+)\]/.exec(at);return !m||Number(m[1])<(r.disputedReadings??[]).length;})})),reportPath:aiReportPath(lib.libraryId,id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('intact digest-bound inspection is distinct from a complete editorial bundle or approval',()=>{
  for(const row of JSON.parse(read(dir+'intake.json')).records){

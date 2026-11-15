@@ -22,10 +22,11 @@ export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
 // Accepted main commit that carries the owner adoption records the runtime may act on: M3-D8A (#391) and M3-DFR-D8/1 S1/S2 (D8-REG, #430; merge 57eee207). A later adoption
 // is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
 export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
-// AUTHORITY_V2 lane (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md, v2 section). It can only be set by a later reviewed change, to the
-// full SHA of an accepted origin/main commit that contains the v2 records. null means the v2 lane is never loaded: the public runtime
-// is v1 only. No environment variable, flag, option or request input sets or overrides it.
-export const V3_DOMAIN_AUTHORITY_V2_BASE=null;
+// AUTHORITY_V2 lane (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md, v2 section). Set by a reviewed change to the full SHA of an accepted
+// origin/main commit that contains the v2 records: merge 8bb26890 (#530) is the earliest main-line owner merge carrying the genesis, the
+// v2 records and adoptionPins.v2.json, byte-identical to every file the v2 lane reads on main today. null would close the lane (v1 only).
+// No environment variable, flag, option or request input sets or overrides it.
+export const V3_DOMAIN_AUTHORITY_V2_BASE='8bb26890320da7fd7cf233428b1127339a704995';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,

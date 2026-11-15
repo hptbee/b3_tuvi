@@ -278,7 +278,7 @@ try {
             // The Quan Loc and Tai Bach cohort loaders (2026-11): each compiles its own pinned units packet and registers it with the same cross-wave evaluator.
             "import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';",
             "import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';",
-            "import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext} from '../semantics/interpretationV3/p2SupportingContext.js';",
+            "import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context} from '../semantics/interpretationV3/p2SupportingContext.js';",
             "import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';",
             // The palace-family loader (Phúc Đức, Điền Trạch, ...; d7e03d7d/baa07f21) has the same import graph as p2TaiBach.js and
             // registers digest-pinned packets from palace-registry-pins.v1.json with the same cross-wave evaluator.
@@ -298,7 +298,7 @@ try {
         assert.deepEqual(semanticsLines(V3_RUNTIME), [
             "import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';",
             "import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';",
-            // AUTHORITY_V2 wiring (switched off: V3_DOMAIN_AUTHORITY_V2_BASE is null): the pure v2 file loader and the pure combiner that
+            // AUTHORITY_V2 wiring (on at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE): the pure v2 file loader and the pure combiner that
             // unions a genuine v1 and a genuine v2 capability into one minted capability; both are read-only and adopt nothing.
             "import {loadDomainContractAuthorityV2} from '../semantics/domainContracts/loadAuthorityV2.js';",
             "import {combineDomainAuthority} from '../semantics/domainContracts/authorityCombined.js';"

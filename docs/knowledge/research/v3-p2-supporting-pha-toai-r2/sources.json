@@ -1,0 +1,76 @@
+{
+  "schema": "b3.supporting-pha-toai-r2-source-evidence/2",
+  "scope": "PRIVATE_SOURCE_READING_EVIDENCE_NOT_PUBLICATION",
+  "textPolicy": "OD-SRC-TB-01 (2026-11-14): no new Tân Biên source text is committed. §8.44 is cited by locator and hash only; capture-source.py --write-private rebuilds the exact text locally into the Git-ignored .b3/ai-review/source-context/<sha256>.txt for reviewers.",
+  "workingPdf": {
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pages": 277,
+    "edition": "tan-bien-retypeset-277-cover-1956",
+    "attribution": "Vân Đằng Thái Thứ Lang",
+    "extractor": "pypdf6.20.0 PdfReader.pages[n-1].extract_text(); CRLF to LF only",
+    "extractorParity": "The same extractor reproduces the committed §3.55 capture (PDF page 46, physical lines 24-28) byte for byte, LF sha256 f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8; capture-source.py checks this on every replay.",
+    "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+  },
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "imageVerification": "NOT_PERFORMED",
+  "sources": {
+    "T1-LUONG-PHA-QUAN-LOC": {
+      "section": "8.44",
+      "chapter": {
+        "name": "Quan Lộc",
+        "pdfPage1Based": 158,
+        "physicalLine": 3,
+        "lineLfSha256": "5051ba150a31700faa059e37ce0ea2118811c081ec1670b18dfb9e2c07503cd0"
+      },
+      "originalPdfPage1Based": 166,
+      "printedPageLine": {
+        "physicalLine": 2,
+        "lineLfSha256": "5e63123639156b31011888861e250c89e7c0ab0aaae5f432b88d8a693cdb252f"
+      },
+      "originalPhysicalLines": [
+        30,
+        32
+      ],
+      "transform": "physical lines joined with LF; trailing spaces retained; no terminal LF",
+      "textLfSha256": "c54b473dd4e2f6d231edd270e7b7529f5c2a1cf6def034b3f686d01e1c5a5dc9",
+      "physicalLineCount": 3,
+      "spans": {
+        "heading": {
+          "startLine": 1,
+          "endLine": 1,
+          "lfSpanSha256": "646d974dfa449b067b9ec272ff379f488e674577c01f32f291339686898f9a55"
+        },
+        "outcome": {
+          "startLine": 2,
+          "endLine": 3,
+          "lfSpanSha256": "dd23e5aa02d5dfb8949de74a2f6b4181f63c099c6409febf04c8c1b3676327de"
+        }
+      },
+      "nextHeading": {
+        "pdfPage1Based": 166,
+        "physicalLine": 33,
+        "section": "8.45",
+        "lineLfSha256": "7e7eb96eec4c86abdac10ff8a88a7e1f84b0441156abaabb23398215950cd563"
+      },
+      "privateRebuild": ".b3/ai-review/source-context/c54b473dd4e2f6d231edd270e7b7529f5c2a1cf6def034b3f686d01e1c5a5dc9.txt"
+    }
+  },
+  "parityCheck": {
+    "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+    "originalPdfPage1Based": 46,
+    "originalPhysicalLines": [
+      24,
+      28
+    ],
+    "fileLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8"
+  },
+  "use": "Cited only for the book's own gloss of the bare abbreviation Phá as naming both Phá Toái and Phá Quân, and for its closely parallel outcome. It is a Quan Lộc entry; it is not encoded as a Quan Lộc or Mệnh reading of its own, and it does not settle which reading of Phá §3.55 intends.",
+  "sourceFamilyIndependence": "ONE_VIETNAMESE_WORKING_EDITION_NOT_INDEPENDENT_SOURCE_FAMILIES",
+  "nonClaims": [
+    "No page image, second printing or independent witness was read.",
+    "No misprint or corruption of any word in §3.55 or §8.44 is asserted.",
+    "No source authentication or rights clearance is claimed."
+  ]
+}

@@ -7,9 +7,10 @@ import {readCampaignInputs, buildSupportingCampaign, serializeCampaign, verifySo
 
 const input = readCampaignInputs();
 const mutate = change => {const copy = structuredClone(input); change(copy); return copy;};
-// Supporting contextual units released by genuine committed approvals (two independent approvals each); Pha Toai :1 stays withheld.
+// Supporting contextual units released by genuine committed approvals (two independent approvals each); Pha Toai :1 is released as
+// its governed r2 successor (supporting-pha-toai-context-2), on approvals of the successor digest only.
 // The inventory reads publication from the committed V3 artifact; these expectations name the committed release state.
-const RELEASED_CONTEXTUAL = ['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1','P2:thien_khong:menh:1','P2:thai_tue:menh:1','P2:tuong_quan:menh:1','P2:luu_ha:menh:1','P2:luu_ha:menh:2'];
+const RELEASED_CONTEXTUAL = ['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1','P2:thien_khong:menh:1','P2:thai_tue:menh:1','P2:tuong_quan:menh:1','P2:luu_ha:menh:1','P2:luu_ha:menh:2','P2:pha_toai:menh:1'];
 const releasedIn = (star, palace) => RELEASED_CONTEXTUAL.filter(id => id.startsWith(`P2:${star}:${palace}:`));
 
 test('current 79-identity and 948-cell census is deterministic and preserves general/contextual separation', () => {
@@ -177,7 +178,7 @@ test('Luu Ha sex clauses and Luu Pha primitive share existing cells without prof
  assert.deepEqual(cell('luu_ha').privateCompiledUnitIds,['P2:luu_ha:menh:1','P2:luu_ha:menh:2']);
  assert.deepEqual(cell('pha_toai').privateCompiledUnitIds,['P2:pha_toai:menh:1']);
  for(const star of ['luu_ha','pha_toai']){
-  assert.deepEqual(cell(star).canonicalUnitIds,star==='luu_ha'?['P2:luu_ha:menh:1','P2:luu_ha:menh:2']:['P2:pha_toai:menh:1']);assert.deepEqual(cell(star).releasedUnitIds,star==='luu_ha'?['P2:luu_ha:menh:1','P2:luu_ha:menh:2']:[]);
+  assert.deepEqual(cell(star).canonicalUnitIds,star==='luu_ha'?['P2:luu_ha:menh:1','P2:luu_ha:menh:2']:['P2:pha_toai:menh:1']);assert.deepEqual(cell(star).releasedUnitIds,star==='luu_ha'?['P2:luu_ha:menh:1','P2:luu_ha:menh:2']:['P2:pha_toai:menh:1']);
   assert.equal(cell(star).executionStatus,'REGISTERED_UNVERIFIED');
  }
  assert.equal(r.totals.contextualRuntimeAuthorized,'NOT_EVALUATED');assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);

@@ -16,6 +16,9 @@ const tueTuongPins=JSON.parse(readFileSync(new URL('./supporting-tue-cai-tuong-c
 freeze(tueTuongPins);
 const luuPhaPins=JSON.parse(readFileSync(new URL('./supporting-luu-ha-pha-toai-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(luuPhaPins);
+// Successor r2 of the withheld P2:pha_toai:menh:1 (its own pinned descriptor; the base descriptor above is unchanged and still loads).
+const phaToaiR2Pins=JSON.parse(readFileSync(new URL('./supporting-pha-toai-r2-context-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(phaToaiR2Pins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 
@@ -64,6 +67,8 @@ export const loadSupportingThienKhongDaoSources=root=>loadSources(root,khongPins
 export const loadSupportingTueCaiTuongSources=root=>loadSources(root,tueTuongPins);
 export const loadSupportingLuuHaPhaToaiSources=root=>loadSources(root,luuPhaPins);
 export const loadP2SupportingLuuHaPhaToaiContext=root=>loadPrepared(root,luuPhaPins);
+export const loadSupportingPhaToaiR2Sources=root=>loadSources(root,phaToaiR2Pins);
+export const loadP2SupportingPhaToaiR2Context=root=>loadPrepared(root,phaToaiR2Pins);
 export const loadP2SupportingTueCaiTuongContext=root=>loadPrepared(root,tueTuongPins);
 export const loadP2SupportingContext=root=>loadPrepared(root,pins);
 export const loadP2SupportingThienKhongDaoContext=root=>loadPrepared(root,khongPins);
@@ -91,7 +96,7 @@ function loadPrepared(root,descriptor){
  * have no peer edges or touching cell disputes. Any new dependency needs a reviewed closure adapter. */
 export function verifySupportingPublishedClosure(relations,rawUnits){
  const ids=new Set(rawUnits.map(u=>u.unitId));
- const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins].find(d=>{
+ const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins].find(d=>{
   const expected=d.families.flatMap(f=>Object.keys(f.units));
   return ids.size===rawUnits.length&&expected.length===ids.size&&expected.every(id=>ids.has(id));
  });
@@ -112,3 +117,4 @@ export const loadPublishedP2SupportingContext=root=>loadPublishedPrepared(root,p
 export const loadPublishedP2SupportingThienKhongDaoContext=root=>loadPublishedPrepared(root,khongPins);
 export const loadPublishedP2SupportingTueCaiTuongContext=root=>loadPublishedPrepared(root,tueTuongPins);
 export const loadPublishedP2SupportingLuuHaPhaToaiContext=root=>loadPublishedPrepared(root,luuPhaPins);
+export const loadPublishedP2SupportingPhaToaiR2Context=root=>loadPublishedPrepared(root,phaToaiR2Pins);

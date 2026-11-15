@@ -1,0 +1,256 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PRIVATE_COMPILED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+    "fileLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+    "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPage1Based": 46,
+    "section": "3.55",
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+  },
+  "units": [
+    {
+      "unitId": "P2:pha_toai:menh:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "pha_toai",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_SAME_PALACE_COHOST",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+        "line": 4,
+        "endLine": 5,
+        "lfSpanSha256": "95e9f7a58fe4a8dabf60cd6211417d20dbe34c4730af1f6d71bc6809fd8cf422"
+      },
+      "clause": "- Cung Mệnh có Lưu tọa thủ gặp Phá đồng cung (toán quân lưỡng phá): \ndũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. ",
+      "gloss": "In the Phá Toái section, Lưu at Mệnh together with Phá is described as martial, successful in military vocation and renowned. \"Lưu\" is Lưu Hà by the adjacent §3.54. \"Phá\" has two visible readings that this unit does not choose between: Phá Toái by the §3.55 heading, or both Phá Toái and Phá Quân by the clause's own words \"lưỡng phá\" and by the book's own gloss in §8.44 (Quan Lộc), where a bare \"Phá\" is glossed as naming both Phá Toái and Phá Quân (cited by locator and hash only). The clause applies only where every reading agrees (Lưu Hà, Phá Toái and Phá Quân all in Mệnh); with Lưu Hà and Phá Toái but no Phá Quân the readings split and the result is UNRESOLVED.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "VOCATION",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "pha_toai"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "luu_ha"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "pha_quan"
+              },
+              {
+                "op": "unresolved",
+                "operand": "pha_reading"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "or",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[0]",
+          "op": "star_present",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "RU.READING_OPEN"
+          ],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        }
+      ],
+      "notes": "Successor r2 of the withheld P2:pha_toai:menh:1 (base unit digest bound in supersedes; the base packet is unchanged). Both complete adjacent sections are retained. \"Lưu\" = Lưu Hà is a section-scoped reading. \"Phá\" is read two ways and neither is adopted: the third conjunct is satisfied only by Phá Quân in Mệnh, otherwise it stays UNRESOLVED (reading open), so the unit never applies on the Lưu Hà + Phá Toái pair alone. The Lưu Hà + Phá Quân case without Phá Toái has no Phá Toái host and is outside this unit. Other favourable/adverse bullets do not cancel or create unstated exclusions. No named formation, D-2 adoption or misprint conjecture. The actual T1 Lưu Hà calculation identity is required. Private source preparation is not editorial/source authentication or publication.",
+      "encodeStatus": "READY",
+      "blockers": [],
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "sourceScopeEvidence": {
+        "completeContext": [
+          {
+            "source": "T1-LUU-HA",
+            "startLine": 1,
+            "endLine": 5,
+            "spanLfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c"
+          },
+          {
+            "source": "T1-PHA-TOAI",
+            "startLine": 1,
+            "endLine": 5,
+            "spanLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8"
+          }
+        ],
+        "sourceDescriptor": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json",
+        "scopedOperandBindings": [
+          {
+            "token": "Lưu",
+            "starId": "luu_ha",
+            "basis": "Own §3.54 Lưu Hà heading and adjacent §3.55 use of the same phrase \"Cung Mệnh có Lưu tọa thủ\"; local source reading only, not annual star aliases."
+          },
+          {
+            "token": "Phá",
+            "starId": "pha_toai",
+            "basis": "Reading 1: own §3.55 Phá Toái heading; local source reading only. Not adopted over reading 2."
+          },
+          {
+            "token": "Phá",
+            "starIds": [
+              "pha_toai",
+              "pha_quan"
+            ],
+            "basis": "Reading 2: the clause's own words \"lưỡng phá\" (two Phá) and the book's gloss of a bare \"Phá\" as naming both Phá Toái and Phá Quân in §8.44 (Quan Lộc; cited by locator and hash only). Linking §8.44 to §3.55 is an editorial comparison, not the book's statement. Not adopted over reading 1."
+          }
+        ],
+        "placementEvidence": {
+          "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+          "rows": {
+            "luu_ha": "/rows/63",
+            "pha_toai": "/rows/65"
+          }
+        },
+        "canonicalSourceFiles": {
+          "T1-LUU-HA": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt",
+          "T1-PHA-TOAI": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt"
+        },
+        "nativeSexContract": null,
+        "calculationDecision": {
+          "path": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+          "fileLfSha256": "02fedfc530b5ef0a8ce33a6408f18c70f7842abe222140dbe5f1fa8945ee62df",
+          "locator": "§4 Effects — future consumers must carry luuHaTable in calculation identity; existing default T1 adopted, no new decision"
+        },
+        "unresolvedTerms": [
+          {
+            "term": "toán quân lưỡng phá",
+            "status": "UNRESOLVED",
+            "handling": "RETAIN_LABEL_QUOTED_NOT_A_FORMATION",
+            "ownerDecision": "D-2 OPEN"
+          },
+          {
+            "term": "Phá",
+            "status": "UNRESOLVED",
+            "handling": "BOTH_READINGS_SHOWN_APPLIES_ONLY_WHERE_ALL_READINGS_AGREE",
+            "ownerDecision": "NONE_REQUIRED_UNLESS_A_SINGLE_READING_IS_ADOPTED"
+          }
+        ],
+        "knownNonClaims": [
+          "Named toán quân lưỡng phá definition remains UNRESOLVED and D-2 OPEN; the label is quoted and never treated as a formation.",
+          "Neither reading of \"Phá\" is adopted; the pair Lưu Hà + Phá Toái without Phá Quân evaluates UNRESOLVED, never APPLIES.",
+          "The Lưu Hà + Phá Quân case without Phá Toái is not covered by this Phá Toái unit.",
+          "No misprint or corruption of \"toán quân\", \"Lương\" or any other word is asserted.",
+          "No polarity-based contradiction or automatic favourable/adverse cancellation.",
+          "No extra brightness/exclusion condition is invented.",
+          "Missing, legacy or unidentified table closes technically before source evaluation; schoolId or matching positions do not substitute."
+        ],
+        "readingEvidence": [
+          {
+            "source": "T1-LUONG-PHA-QUAN-LOC",
+            "section": "8.44",
+            "chapter": "Quan Lộc",
+            "textCommitted": false,
+            "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+            "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+            "pdfPage1Based": 166,
+            "physicalLines": [
+              30,
+              32
+            ],
+            "transform": "physical lines joined with LF; trailing spaces retained; no terminal LF",
+            "textLfSha256": "c54b473dd4e2f6d231edd270e7b7529f5c2a1cf6def034b3f686d01e1c5a5dc9",
+            "heading": {
+              "startLine": 1,
+              "endLine": 1,
+              "lfSpanSha256": "646d974dfa449b067b9ec272ff379f488e674577c01f32f291339686898f9a55"
+            },
+            "outcome": {
+              "startLine": 2,
+              "endLine": 3,
+              "lfSpanSha256": "dd23e5aa02d5dfb8949de74a2f6b4181f63c099c6409febf04c8c1b3676327de"
+            },
+            "descriptor": "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/sources.json",
+            "use": "Gloss of the bare abbreviation \"Phá\" only; not encoded as a reading of its own."
+          }
+        ]
+      },
+      "supersedes": {
+        "packetRef": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
+        "packetFileSha256": "864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30",
+        "unitId": "P2:pha_toai:menh:1",
+        "unitDigest": "e294d4e85b646c17dfa8cd391b4260115c41c9f0e7fef76b384b9922ffbe81d1"
+      }
+    }
+  ],
+  "sourceScopePacket": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+  "successorOf": {
+    "packetRef": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
+    "packetFileSha256": "864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30"
+  }
+}

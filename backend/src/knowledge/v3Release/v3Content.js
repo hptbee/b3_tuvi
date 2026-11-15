@@ -173,7 +173,7 @@ export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 const PUBLIC_IDENTITIES=Object.freeze({
  'P2:luu_ha:menh:1':['luu_ha','menh',[],'unfavourable'],
  'P2:luu_ha:menh:2':['luu_ha','menh',[],'unfavourable'],
- 'P2:pha_toai:menh:1':['pha_toai','menh',['luu_ha'],'favourable'],
+ 'P2:pha_toai:menh:1':['pha_toai','menh',['luu_ha','pha_quan'],'favourable'],
  'P2:thai_tue:menh:1':['thai_tue','menh',['hoa_cai'],'unfavourable'],
  'P2:tuong_quan:menh:1':['tuong_quan','menh',[],'unfavourable'],
  'P2:thien_khong:menh:1':['thien_khong','menh',['dao_hoa'],'mixed'],

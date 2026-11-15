@@ -30,7 +30,7 @@ const PLACEMENT = 'docs/engineering/supporting-campaign/placement/coverage.gener
 const HEADINGS = 'docs/engineering/supporting-campaign/palace-source-index/census.generated.json';
 const ARTIFACT = 'backend/src/knowledge/stars/supporting-star-release.v1.json';
 // Timestamp of the verified integration baseline; explicit and deterministic, not a floating approval clock.
-export const EVALUATION_AS_OF = '2026-11-14T07:36:00.000Z';
+export const EVALUATION_AS_OF = '2026-11-14T16:55:00.000Z';
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const unique = (rows, key, label) => {
   assert.equal(new Set(rows.map(row => row[key])).size, rows.length, `Duplicate ${label}`);
@@ -159,7 +159,7 @@ export function readCampaignInputs(root = ROOT) {
   pin('docs/engineering/supporting-campaign/placement/build.mjs');
   pin('docs/engineering/supporting-campaign/placement/input-pins.json');
   const compiledSourceUnits=[];
-  for(const descriptorPath of ['supporting-context-registry-pins.v1.json','supporting-thien-khong-context-registry-pins.v1.json','supporting-tue-cai-tuong-context-registry-pins.v1.json','supporting-luu-ha-pha-toai-context-registry-pins.v1.json']){
+  for(const descriptorPath of ['supporting-context-registry-pins.v1.json','supporting-thien-khong-context-registry-pins.v1.json','supporting-tue-cai-tuong-context-registry-pins.v1.json','supporting-luu-ha-pha-toai-context-registry-pins.v1.json','supporting-pha-toai-r2-context-registry-pins.v1.json']){
     const file='backend/src/knowledge/semantics/interpretationV3/'+descriptorPath,descriptor=read(file);
     for(const sourceFile of Object.keys(descriptor.files))pin(sourceFile);
   }

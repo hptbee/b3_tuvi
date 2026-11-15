@@ -206,11 +206,12 @@ COPY docs/knowledge/research/v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json /
 COPY docs/knowledge/research/v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json /app/docs/knowledge/research/v3-p2-batch-e-units-r2/
 
 # Supporting-star contextual V3 units (Giải Thần, Thiên Không/Đào Hoa, Thái Tuế/Hoa Cái/Tướng Quân, Lưu Hà/Phá Toái): exactly the
-# registration receipts' sourceInputs plus the files pinned by the four supporting-*-context-registry-pins.v1.json descriptors that
+# registration receipts' sourceInputs plus the files pinned by the five supporting-*-context-registry-pins.v1.json descriptors (Phá Toái r2 successor included) that
 # the public executor loads. No research directories, builders, private bundles or review tools.
 COPY docs/engineering/release-preparation/supporting-giai-context-1/candidates.authored.json /app/docs/engineering/release-preparation/supporting-giai-context-1/
 COPY docs/engineering/release-preparation/supporting-khong-dao-context-1/candidates.authored.json /app/docs/engineering/release-preparation/supporting-khong-dao-context-1/
 COPY docs/engineering/release-preparation/supporting-luu-pha-context-1/luu-ha.authored.json docs/engineering/release-preparation/supporting-luu-pha-context-1/pha-toai.authored.json /app/docs/engineering/release-preparation/supporting-luu-pha-context-1/
+COPY docs/engineering/release-preparation/supporting-pha-toai-context-2/pha-toai.authored.json /app/docs/engineering/release-preparation/supporting-pha-toai-context-2/
 COPY docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt /app/docs/engineering/release-preparation/supporting-source-closure-2/evidence/
 COPY docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/thai-tue.authored.json docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/tuong-quan.authored.json /app/docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/
 COPY docs/engineering/supporting-campaign/placement/coverage.generated.json /app/docs/engineering/supporting-campaign/placement/
@@ -225,6 +226,7 @@ COPY docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47
 COPY docs/knowledge/research/v3-p2-supporting-giai-than/units.json /app/docs/knowledge/research/v3-p2-supporting-giai-than/
 COPY docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt /app/docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/
 COPY docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/luu-ha-units.json docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json /app/docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/
+COPY docs/knowledge/research/v3-p2-supporting-pha-toai-r2/pha-toai-units-r2.json docs/knowledge/research/v3-p2-supporting-pha-toai-r2/sources.json /app/docs/knowledge/research/v3-p2-supporting-pha-toai-r2/
 COPY docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.36.txt /app/docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/
 COPY docs/knowledge/research/v3-p2-supporting-thien-khong-dao/units.json /app/docs/knowledge/research/v3-p2-supporting-thien-khong-dao/
 COPY docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.44.txt docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt /app/docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/

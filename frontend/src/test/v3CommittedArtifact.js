@@ -7,8 +7,8 @@ export const committedArtifact = JSON.parse(readFileSync(fileURLToPath(new NodeU
 export const committedReleased = committedArtifact.candidates.filter(c => c.publication === 'released');
 export const committedReleasedCount = committedReleased.length;
 export const committedTotalCount = committedArtifact.candidates.length;
-// Released in the artifact but not served by the runtime (declared under a decision the pinned authority bases do not carry): the
-// AUTHORITY_V2-cited decisions-2 records while V3_DOMAIN_AUTHORITY_V2_BASE is null. Taken from the backend regression fixture, which the
+// Released in the artifact but not served by the runtime (declared under a decision the pinned authority bases do not carry): none
+// since V3_DOMAIN_AUTHORITY_V2_BASE carries the AUTHORITY_V2 decisions. Taken from the backend regression fixture, which the
 // coverage matrix cross-checks against the artifact, so the frontend never keeps a second hand-written list.
 export const committedUnservedIds = Object.freeze([...V3_COMMITTED_UNSERVED]);
 
