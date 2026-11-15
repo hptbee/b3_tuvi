@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "pha_toai",
+  "reviewedDigest": "4b7e653060954fa158bdf748704726bae8aafdff21e12765c4a65a321228321f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T16:53:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The cited lines are minimal anchors ('Phá Toái', 'Táo', 'Lưu'). The review therefore relied on the complete parsed §3.55 context (lines 1413-1417, sha 337f3c95...). Every public statement matches it: Hỏa đới Kim; táo bạo, chóng chán, phá ngang, hao tán; gây trở ngại trong mọi công việc; Lưu at Mệnh with Phá same palace (toán quân lưỡng phá): dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. No sentence of the section is omitted and nothing is invented.",
+          "locator": "sourceContexts[0]:1413-1417"
+        },
+        {
+          "severity": "LOW",
+          "text": "The trait list and the favourable clause are close to verbatim. Because the section is only a short list of terms, this is not copying at length, but more paraphrase would reduce reproduction.",
+          "locator": "sections[1].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading is limited to Mệnh, with Lưu seated and Phá in the same palace. The text says it does not apply to Phá Toái alone or in another palace, and that the app does not apply the condition automatically. The co-host stays unresolved (cohostAlternatives [[pha_toai],[pha_toai,pha_quan]], UNRESOLVED_SOURCE_ABBREVIATION). No brightness or other condition is invented.",
+          "locator": "sections[3].paragraphs[0]; claims.conditions[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "claims.conditions[0].sourceSubject is 'Lưu Hà', while the public text treats 'Lưu' = Lưu Hà as a contextual inference. schoolBinding LUU_HA_PROFILE_UNRESOLVED_NOT_EXECUTABLE and the dispute note cover this, so it is acceptable. A sourceSubject token that records the inference (for example 'Lưu (inferred Lưu Hà)') would be more precise.",
+          "locator": "claims.conditions[0].sourceSubject"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse traits are kept in full, including 'gây trở ngại trong mọi công việc' with 'mọi' intact. The favourable clause keeps its strength and is correctly marked as belonging to the pair, not to Phá Toái alone. The section has no sex-specific, period or kin readings.",
+          "locator": "sections[1]-sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "facts.attributes.element lists ['Hỏa','Kim'] as two equal values, which loses the primary/secondary nuance of 'Hỏa đới Kim'. The public overview keeps 'Hỏa đới Kim' verbatim, so the reader still sees the correct term.",
+          "locator": "publicContent.facts.attributes.element"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'Phá' is not silently resolved to Phá Toái. Both readings are given (Phá Toái only, or Phá Toái and Phá Quân), the cross-reference and the 'lưỡng phá' hint are attributed to the compiler, no side is chosen, and the theme is flagged disputed. Reading 'Lưu' as Lưu Hà is disclosed as an inference, and the text notes that the book does not explain 'toán quân lưỡng phá'.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[1]; disputes[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The record has no medical, death or fertility content and no certain prediction. The adverse reading is framed as 'lời luận truyền thống của sách, không phải lời đoán cho một người cụ thể'. The app statements (no brightness, no automatic interaction rules) match the operator-stated facts.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The record is attributed to §3.55 of Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang). The §8.44 gloss is paraphrased only, never quoted (OD-SRC-TB-01). The public text contains no Han characters and no rights, authentication, review or release status. Gaps record SOURCE_AUTHENTICATION_UNRESOLVED, RIGHTS_UNRESOLVED and image verification not performed.",
+          "locator": "sections[5].paragraphs[3]; claims.gaps"
+        }
+      ]
+    }
+  },
+  "summary": "I checked all public sections, the facts and the structured claims against the complete parsed §3.55 context. The cited anchors are minimal, and the operator-supplied §8.44 note was used for the 'Phá' dispute. The record reproduces every element of §3.55 faithfully, with no omission or softening. It limits the favourable reading to the Lưu-at-Mệnh same-palace pair and presents the 'Phá' abbreviation neutrally with both readings, attributing the cross-reference and the 'lưỡng phá' hint to the compiler and choosing no side. It discloses 'Lưu' = Lưu Hà as an inference and paraphrases §8.44 without quoting it. There are no Han characters or status claims. Only LOW and INFO findings remain, so every dimension passes and the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

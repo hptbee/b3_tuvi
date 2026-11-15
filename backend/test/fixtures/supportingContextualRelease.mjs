@@ -1,14 +1,19 @@
 // Committed release state of the eight supporting-star contextual (function-palace) V3 units registered by the
-// supporting-giai / khong-dao / tue-cai-tuong / luu-pha context handoffs. Seven are RELEASED by genuine committed AI
-// approvals bound to their current digest; P2:pha_toai:menh:1 has no decision and stays WITHHELD. These helpers only
-// read the committed ledger and artifact; they record or fabricate no approval.
+// supporting-giai / khong-dao / tue-cai-tuong / luu-pha context handoffs. All eight are RELEASED by genuine committed AI
+// approvals bound to their current digest. P2:pha_toai:menh:1 is released as its governed r2 successor (supporting-pha-toai-context-2),
+// which replaced the never-reviewed base in place: no decision on file may bind that base digest. These helpers only read the
+// committed ledger and artifact; they record or fabricate no approval.
 import assert from 'node:assert/strict';
 import {V3_COMMITTED_RELEASED_DIGESTS} from './v3CommittedRelease.mjs';
 import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND} from '../../src/knowledge/v3Release/v3Revisions.js';
 
 export const SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS = Object.freeze(['P2:giai_than:dien_trach:1', 'P2:giai_than:tai_bach:1',
-    'P2:thien_khong:menh:1', 'P2:thai_tue:menh:1', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2']);
-export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze(['P2:pha_toai:menh:1']);
+    'P2:thien_khong:menh:1', 'P2:thai_tue:menh:1', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2', 'P2:pha_toai:menh:1']);
+export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze([]);
+// Registered base digests replaced in place by a governed successor registration before any review. They are never approved,
+// released or served; the successor is released only on approvals of its own digest.
+export const SUPPORTING_CONTEXTUAL_REPLACED_BASE_DIGESTS = Object.freeze({
+    'P2:pha_toai:menh:1': '1ae38750dc0cd3658cd327defa6c4c5a3fe656e7caff7dd2868ceb86d8c53ae7'});
 // Han characters (CJK ideographs) never appear in served Vietnamese interpretation text.
 export const HAN = /[㐀-䶿一-鿿豈-﫿]/u;
 
@@ -49,6 +54,12 @@ export function assertGenuinelyReleased({record, evaluation, ledger, artifact, p
     assert.equal(entry.aiVerification.at(-1).reviewedDigest, record.contentDigest, `${unitId}: latest decision binds the current digest`);
     const history = postReleaseBases.get(id) ?? new Set();
     assert.equal(history.has(record.contentDigest), false, unitId);
+    const replaced = SUPPORTING_CONTEXTUAL_REPLACED_BASE_DIGESTS[unitId];
+    if (replaced) {
+        assert.notEqual(record.contentDigest, replaced, `${unitId}: the replaced base is never the released digest`);
+        assert.equal(history.has(replaced), false, `${unitId}: the replaced base is not a post-release-correction base`);
+        assert.ok(entry.aiVerification.every(d => d.reviewedDigest !== replaced), `${unitId}: no decision binds the replaced base`);
+    }
     if (history.size && record.editorialDefinition) assert.equal(record.editorialDefinition.revision?.motivatedBy?.kind, V3_POST_RELEASE_KIND, unitId);
     for (const decision of entry.aiVerification) {
         assert.equal(decision.decision, 'approved', unitId);

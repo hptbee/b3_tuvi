@@ -1,0 +1,103 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "luu_ha",
+  "reviewedDigest": "def27a5d86155c0a5b97d8a011ecb2415553298bb0dc0ec3c24a4e29e3e2e8c7",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T15:45:38Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement matches §3.54 lines 1-5 (Thủy; thâm trầm, gian hiểm, độc ác, sát phạt, giết chóc, gây tai họa; Kiếp Sát đồng cung tác họa khủng khiếp; Mệnh: đàn ông chết giữa đường xá, đàn bà chết khi lâm bồn) and §3.55 lines 4-5 (dũng mãnh, hiển đạt võ nghiệp, uy danh lừng lẫy). The whole bounded §3.54 section is covered; nothing is invented and nothing is copied at length beyond short clause quotations.",
+          "locator": "LH1-T1-MEANING:1-5; LH1-T1-EXCEPTION:4-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "The statement that \"ở một mục khác, sách dùng chữ 'Phá' để chỉ cả Phá Toái và Phá Quân\" rests on a section (§8.44) that is not among this bundle's citations; it is supported by operator-supplied context and correctly paraphrased (no quotation, per OD-SRC-TB-01), but the record carries no evidence anchor for it.",
+          "locator": "publicContent.sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Structured claims contradict the public text on the identity of the co-host. Public text (limitations, conditions, theme label) states that 'Phá' in the §3.55 clause is unresolved (Phá Toái alone, or Phá Toái together with Phá Quân) and 'không chọn bên nào'. Yet claims.conditions[2].cohostStarId is \"pha_toai\", publicContent.facts.themes[4].disputed is false, and disputes is []. The record therefore silently encodes one side of an unresolved reading (policy: encode only what the source supports; anything else UNRESOLVED). Fix (structural revision, not a wording change): replace cohostStarId \"pha_toai\" with an unresolved operand (e.g. cohost UNRESOLVED with alternatives [pha_toai] and [pha_toai, pha_quan]), set facts.themes[4].disputed to true, and add a disputes entry describing the two readings. Impact is limited because operandBinding is SOURCE_PROSE_ONLY_NOT_EXECUTABLE, hence MEDIUM rather than HIGH.",
+          "locator": "claims.conditions[2].cohostStarId; publicContent.facts.themes[4].disputed; disputes"
+        },
+        {
+          "severity": "INFO",
+          "text": "Public text keeps all three source conditions exactly: Kiếp Sát đồng cung; Mệnh with male/female alternatives; Mệnh with 'Phá' đồng cung, restricted to Mệnh and not generalised.",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (character, violence, Kiếp Sát calamity) and the sex-specific death readings (men on the road, women in childbirth) are rendered at full strength and framed as book attributions ('sách nêu') with a disclaimer that it is not a conclusion about a person's death or childbirth; no softening or omission. The favourable exception is kept as favourable and confined to its condition. No period-specific readings exist in the section.",
+          "locator": "publicContent.sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph reads as an internal editorial instruction rather than reader-facing prose: \"Giữ riêng ba điều kiện ... Không chuyển trường hợp thuận này thành nghĩa chung ở mọi cung, và không bỏ các câu bất lợi.\" Suggested wording: \"Sách nêu ba trường hợp có điều kiện riêng: ... Lời luận thuận chỉ dành cho trường hợp đồng cung ở Mệnh, không phải nghĩa chung ở mọi cung; các lời luận bất lợi vẫn giữ nguyên.\"",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han characters. Paraphrases ('nam chết ở đường xá' for 'đàn ông chết ở giữa nơi đường xá') are accurate.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Public text discloses the unresolved 'Lưu'/'Phá' abbreviations neutrally and states the editor, not the book, made the cross-section comparison. Two minor gaps: (a) the inference from the name 'lưỡng phá' (hai Phá) is also editorial but is not explicitly attributed to the editor; (b) the list of readings omits a third possibility that a gloss naming both stars could support, namely 'Phá' meaning either star (including Phá Quân alone). The structured dispute omission is reported under conditional_applicability.",
+          "locator": "publicContent.sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about the reader: death readings carry a traditional frame and an explicit non-prediction statement; no ắt/sẽ/chắc chắn. No meaning inferred from name, colour or placement; no period interpretation added.",
+          "locator": "publicContent.sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tân Biên of Thái Thứ Lang; no rights, authentication, review, release or approval status is stated in public text; §8.44 is paraphrased, not quoted. Authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the revised public wording and structured claims of luu_ha against the complete §3.54 section and the §3.55 exception clause, plus operator context on §8.44. The public text is faithful, keeps every condition, renders the adverse and sex-specific death readings at full strength under a traditional frame, and discloses the unresolved 'Lưu'/'Phá' abbreviations without choosing a side. The record is rejected because its structured claims still encode the co-host as pha_toai with disputed=false and no dispute entry, contradicting the disclosed unresolved reading; this needs a structural revision that wording changes cannot make. Minor wording and attribution improvements are noted as LOW.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

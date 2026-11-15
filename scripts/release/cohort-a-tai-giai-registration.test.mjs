@@ -3,7 +3,7 @@
 // canonical packet; genuine decisions recorded later are checked as committed lifecycle data, never by literal counts.
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import{fileURLToPath}from'node:url';
 import{readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger}from'../../backend/scripts/buildStarRelease.mjs';
-import{SUPPORTING_PATCH_KEYS,revisionFileNumber}from'../../backend/src/knowledge/stars/recordRevisions.js';
+import {SUPPORTING_PATCH_KEYS,revisionFileNumber,withoutClaimsDisclosure}from'../../backend/src/knowledge/stars/recordRevisions.js';
 import{aiReportPath,createAiReleaseEvaluator,supportingServedTexts}from'../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import{createReleaseEvaluator}from'../../backend/src/knowledge/stars/starReleaseGates.js';
 import{composeSupportingPacket}from'../../backend/src/knowledge/stars/supportingAdditions.js';
@@ -24,7 +24,7 @@ const texts=readSupportingInputs(root),packet=JSON.parse(texts.packet),baseline=
 const lib=LIBRARIES.supportingStarsV1;
 const canonicalText=composeSupportingPacket(texts.rawPacket,raw),canonical=JSON.parse(canonicalText);
 const revisionChain=id=>Object.entries(texts.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,t])=>JSON.parse(t).revisions).filter(r=>r.starId===id);
-const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return x;};
+const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return withoutClaimsDisclosure(x,Object.values(texts.revisions));};
 // Effective records differ from the canonical ones only through a committed revision chain of reviewed wording.
 function assertOnlyCommittedRevisions(){
  const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;

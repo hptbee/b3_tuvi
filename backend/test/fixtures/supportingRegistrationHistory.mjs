@@ -59,8 +59,8 @@ export function assertCurrentSupportingMerge(root,raw,artifact){
   assert(!mainLedger.some(row=>row.starId===pin.starId));
   const record=packet.find(row=>row.starId===pin.starId);assert.deepEqual(identity(base.find(row=>row.starId===pin.starId)),identity(pin));
   assert.equal(record.definition.unitId,pin.unitId);
-  // Seven of the eight are now released by genuine committed approvals of their current effective digest (approvals of a
-  // verified post-release-correction base stay as history); Pha Toai stays withheld.
+  // Each pinned base keeps its registered identity; the committed state is checked against genuine committed approvals of the current
+  // effective digest (approvals of a verified post-release-correction base stay as history; Pha Toai :1 releases only as its r2 successor).
   assertCommittedState({record,ledger:{entries:ledger},artifact,postReleaseBases:raw.postReleaseBases});
  }
  const expected=[...mainLedger.map(row=>row.starId),...own.map(row=>row.starId)].sort();

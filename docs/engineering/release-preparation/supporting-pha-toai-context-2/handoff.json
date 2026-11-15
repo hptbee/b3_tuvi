@@ -1,0 +1,68 @@
+{
+  "schema": "b3.v3-supporting-source-handoff/1",
+  "scope": "EXACT_SOURCE_AND_CONTENT_BINDING_NOT_REVIEW",
+  "canonicalPrerequisite": "Successor registered WITHHELD in place of the never-reviewed base; the base record, packet and cohort stay unchanged and verified. No review or release is granted here.",
+  "sourceFamilies": 1,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "records": [
+    {
+      "unitId": "P2:pha_toai:menh:1",
+      "starId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6cGhhX3RvYWk6bWVuaDox",
+      "sourceRevision": "9204e2b5efc1b0fbae3e2db511858413266937d9600e0cbe8748caee85b7e0bf",
+      "editorialVersion": "faa174aafbf96413cd2b2d2ba377930308e6b147f8673cc869ef24684fba1956",
+      "contentDigest": "6480518a0c0d5bcf80a9d1b1f991927852ba5f15ae3749db63fdffd13c78d2b3",
+      "anchors": {
+        "hostStarId": "pha_toai",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "luu_ha",
+          "pha_quan"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "supersedes": {
+        "contentDigest": "1ae38750dc0cd3658cd327defa6c4c5a3fe656e7caff7dd2868ceb86d8c53ae7",
+        "sourceRevision": "f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d",
+        "editorialVersion": "39394e19d4c21dbc789d930c45bfc6ab91e287dded8d614a34f18d6f4d6648cb",
+        "unit": {
+          "packetRef": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
+          "packetFileSha256": "864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30",
+          "unitId": "P2:pha_toai:menh:1",
+          "unitDigest": "e294d4e85b646c17dfa8cd391b4260115c41c9f0e7fef76b384b9922ffbe81d1"
+        }
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6cGhhX3RvYWk6bWVuaDox --complete-source-context"
+    }
+  ],
+  "sourceInputs": [
+    "docs/engineering/release-preparation/supporting-pha-toai-context-2/pha-toai.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/pha-toai-units-r2.json",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+    "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json",
+    "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/sources.json",
+    "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
+    "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md"
+  ],
+  "externalSources": [
+    {
+      "id": "T1-LUONG-PHA-QUAN-LOC",
+      "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 166,
+      "section": "8.44",
+      "physicalLines": [
+        30,
+        32
+      ],
+      "transform": "physical lines joined with LF; trailing spaces retained; no terminal LF",
+      "sha256": "c54b473dd4e2f6d231edd270e7b7529f5c2a1cf6def034b3f686d01e1c5a5dc9",
+      "rebuild": "python docs/knowledge/research/v3-p2-supporting-pha-toai-r2/capture-source.py --pdf <working PDF> --write-private"
+    }
+  ]
+}

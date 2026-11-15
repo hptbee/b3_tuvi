@@ -4,12 +4,12 @@
   "libraryId": "supporting-stars-v1",
   "contentVersion": "supporting-stars-v1",
   "derivedFrom": {
-    "packetSha256": "f212b401d58709c780f5ff9cf70c8d244270ef64c881cf153695b712eec355b5",
-    "aiLedgerSha256": "3e9752cefb17b5ade166a627aaaaf226787c937d721ea33006f79b33b6762cf4",
+    "packetSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
+    "aiLedgerSha256": "29a7852272f6d0daa5dc5efaf9bbca01f919d137ee8c412de25d540f50db80ea",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "51eb9a025b10a49ebfa429781d53c78fda6bf7e14a82cfa5b1b650a9a4084a53",
-    "revisionsSha256": "155b78b3c9743bb7fe96b7d114fe7e802ed748d9d634659c2cc632a32d89f4af"
+    "reportsSha256": "3bf8834f988088ec14cf80325751c508a103bbd4f3391e19a0eda991391928bb",
+    "revisionsSha256": "80579bcd1ca92e464a9489b045034d6c4fd55294334baf7f2cba1d9de895462b"
   },
   "stars": [
     {
@@ -4169,7 +4169,7 @@
     {
       "starId": "pha_toai",
       "publication": "released",
-      "contentDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+      "contentDigest": "4b7e653060954fa158bdf748704726bae8aafdff21e12765c4a65a321228321f",
       "publicContent": {
         "sections": [
           {
@@ -4183,7 +4183,7 @@
             "key": "favourable",
             "titleVi": "Ý nghĩa cát",
             "paragraphs": [
-              "Theo sách, cung Mệnh có Lưu tọa thủ gặp Phá đồng cung, sách gọi là “toán quân lưỡng phá”, thì dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. Sách chỉ ghi tắt “Lưu” và “Phá”; cách hiểu thường gặp là Lưu Hà và Phá Toái, đây là cách hiểu chứ không phải chữ của sách. Lời luận này dành cho cặp sao đồng cung ở Mệnh, không phải nghĩa cát riêng của Phá Toái."
+              "Theo sách, cung Mệnh có Lưu (sách ghi tắt) tọa thủ gặp Phá đồng cung (sách ghi kèm chữ “toán quân lưỡng phá”) thì dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. Lời luận này dành cho trường hợp đồng cung ở Mệnh, không phải nghĩa cát riêng của Phá Toái."
             ]
           },
           {
@@ -4197,15 +4197,22 @@
             "key": "conditions",
             "titleVi": "Điều kiện và tương tác",
             "paragraphs": [
-              "Lời luận thuận chỉ áp dụng khi cung Mệnh có sao Lưu tọa thủ và gặp Phá đồng cung; không áp dụng cho Phá Toái đứng một mình hay ở cung khác. Ứng dụng không tự áp dụng điều kiện đồng cung này vào lá số."
+              "Lời luận thuận chỉ áp dụng khi cung Mệnh có Lưu (sách ghi tắt) tọa thủ và gặp Phá đồng cung (chữ “Phá” chưa xác định, xem phần Khác biệt nguồn); không áp dụng cho Phá Toái đứng một mình hay ở cung khác. Ứng dụng không tự áp dụng điều kiện đồng cung này vào lá số."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Ở câu “cung Mệnh có Lưu tọa thủ gặp Phá đồng cung” của mục 3.55, sách chỉ ghi tắt “Lưu” và “Phá”. “Lưu” được hiểu là Lưu Hà, vì mục Lưu Hà dùng cùng cách viết “cung Mệnh có Lưu tọa thủ”; đây là cách hiểu theo văn cảnh, không phải chữ của sách. Chữ “Phá” chưa xác định và có hai cách hiểu: chỉ Phá Toái, vì câu nằm trong mục Phá Toái; hoặc cả Phá Toái lẫn Phá Quân, vì ở một mục khác sách dùng chữ “Phá” để chỉ cả hai sao này. Việc đối chiếu với mục kia là của người biên soạn, không phải lời sách; người biên soạn cũng cho rằng tên “lưỡng phá” (hai Phá) có thể gợi cách hiểu thứ hai, và đó cũng là suy luận của người biên soạn. Phần này nêu cả hai cách hiểu và không chọn bên nào."
             ]
           },
           {
             "key": "limitations",
             "titleVi": "Giới hạn",
             "paragraphs": [
-              "Nội dung chỉ theo một mục của Tân Biên, không phải kết luận về lá số cá nhân và không đánh giá tổng cát hung.",
-              "Vì sách chỉ ghi tắt “Lưu” và “Phá” và không giải thích thêm tên “toán quân lưỡng phá”, việc hiểu hai chữ này là Lưu Hà và Phá Toái là cách hiểu thông thường, không phải lời sách ghi rõ.",
+              "Nội dung chủ yếu theo mục 3.55 của Tân Biên, không phải kết luận về lá số cá nhân và không đánh giá tổng cát hung.",
+              "Trong mục 3.55 sách không giải thích thêm tên “toán quân lưỡng phá”. Cách hiểu chữ “Lưu” và “Phá” được nêu ở phần Khác biệt nguồn.",
               "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
               "Nội dung tóm lược theo mục 3.55, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
             ]
@@ -4237,10 +4244,10 @@
             },
             {
               "key": "luu_pha_menh_pair",
-              "labelVi": "Võ nghiệp trong câu Lưu Hà, Phá Toái cùng Mệnh",
+              "labelVi": "Võ nghiệp khi Mệnh có Lưu gặp Phá đồng cung (cách hiểu chưa xác định)",
               "polarity": "favourable",
               "conditional": true,
-              "disputed": false
+              "disputed": true
             }
           ]
         }
@@ -4714,7 +4721,7 @@
     {
       "starId": "luu_ha",
       "publication": "released",
-      "contentDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
+      "contentDigest": "8f703d3dd63376c2f830ed42ae512aa5a227160335e5a4333fc269afc44eef5b",
       "publicContent": {
         "sections": [
           {
@@ -4728,7 +4735,7 @@
             "key": "favourable",
             "titleVi": "Ý nghĩa cát",
             "paragraphs": [
-              "Ở mục Phá Toái, nguồn nêu riêng trường hợp Lưu Hà tọa Mệnh và Phá Toái đồng cung, gọi là toán quân lưỡng phá: dũng mãnh, hiển đạt về võ nghiệp, uy danh lừng lẫy. Câu thuận này giữ đủ hai sao, đồng cung và cung Mệnh."
+              "Ở mục Phá Toái, sách ghi trường hợp cung Mệnh có Lưu tọa thủ gặp “Phá” đồng cung, kèm chữ “toán quân lưỡng phá”: dũng mãnh, hiển đạt về võ nghiệp, uy danh lừng lẫy. Lời luận thuận này chỉ dành cho trường hợp đồng cung ở cung Mệnh. Sách chỉ ghi tắt chữ “Phá”; xem phần Khác biệt nguồn."
             ]
           },
           {
@@ -4743,15 +4750,23 @@
             "key": "conditions",
             "titleVi": "Điều kiện và tương tác",
             "paragraphs": [
-              "Giữ riêng ba điều kiện: Kiếp Sát đồng cung; Lưu Hà tọa Mệnh với lời đoán phân biệt nam, nữ; và Lưu Hà tọa Mệnh gặp Phá Toái đồng cung. Không chuyển trường hợp thuận của bộ Lưu–Phá thành nghĩa chung ở mọi cung hoặc loại bỏ các câu bất lợi."
+              "Sách nêu ba trường hợp có điều kiện riêng: Kiếp Sát đồng cung; Lưu Hà tọa Mệnh với lời đoán phân biệt nam, nữ; và Lưu Hà tọa Mệnh gặp “Phá” đồng cung (sách ghi tắt; có thể hiểu là Phá Toái, hoặc cả Phá Toái lẫn Phá Quân). Lời luận thuận chỉ dành cho trường hợp đồng cung ở Mệnh, không phải nghĩa chung ở mọi cung; các lời luận bất lợi vẫn giữ nguyên."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Ở câu “cung Mệnh có Lưu tọa thủ gặp Phá đồng cung” trong mục Phá Toái (mục 3.55), sách chỉ ghi tắt “Lưu” và “Phá”. “Lưu” được hiểu là Lưu Hà, vì mục Lưu Hà dùng cùng cách viết “cung Mệnh có Lưu tọa thủ”; đây là cách hiểu theo văn cảnh, không phải chữ của sách. Chữ “Phá” chưa xác định và có hai cách hiểu: chỉ Phá Toái, vì câu nằm trong mục Phá Toái; hoặc cả Phá Toái lẫn Phá Quân, vì ở một mục khác sách dùng chữ “Phá” để chỉ cả hai sao này. Việc đối chiếu với mục kia là của người biên soạn, không phải lời sách; người biên soạn cũng cho rằng tên “lưỡng phá” (hai Phá) có thể gợi cách hiểu thứ hai, và đó cũng là suy luận của người biên soạn. Phần này nêu cả hai cách hiểu và không chọn bên nào."
             ]
           },
           {
             "key": "limitations",
             "titleVi": "Giới hạn",
             "paragraphs": [
-              "Đây là nghĩa chung và các trường hợp có điều kiện trong một bản Tân Biên; không phải kết luận áp dụng riêng cho lá số đang xem.",
-              "Bản trích không cung cấp tên Hán hay một truyền thống độc lập để đối chiếu. Không suy thêm diễn giải vận hạn hoặc cách chữa bệnh."
+              "Đây là nghĩa chung và các trường hợp có điều kiện trong Tân Biên của Thái Thứ Lang; không phải kết luận áp dụng riêng cho lá số đang xem.",
+              "Cách hiểu chữ “Lưu” và “Phá” trong lời luận đồng cung ở mục Phá Toái được nêu ở phần Khác biệt nguồn.",
+              "Bản trích không cung cấp một truyền thống độc lập để đối chiếu. Không suy thêm diễn giải vận hạn."
             ]
           }
         ],
@@ -4801,10 +4816,10 @@
             },
             {
               "key": "pha_toai_menh_exception",
-              "labelVi": "Lưu tại Mệnh, Phá đồng cung: võ nghiệp, uy danh",
+              "labelVi": "Lưu tại Mệnh gặp Phá đồng cung (chữ Phá chưa xác định): võ nghiệp, uy danh",
               "polarity": "favourable",
               "conditional": true,
-              "disputed": false
+              "disputed": true
             }
           ]
         }

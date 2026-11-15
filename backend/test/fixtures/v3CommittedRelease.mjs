@@ -185,7 +185,8 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhpZW5fY286dHVfdHVjOjc': 'ff0480aaf86345d6788222fa04a54feaf9ab7a60e2cbe0ddd8023b408f765b8d', // P2:thien_co:tu_tuc:7 (REVISIONS-24; P2-J2-604 cited, AUTHORITY_V2)
     // Supporting-star contextual (function-palace) units, two independent approvals each: Giải Thần × Điền Trạch :1 and
     // × Tài Bạch :1, Thiên Không × Mệnh :1 (Đào Hoa), Thái Tuế × Mệnh :1 (Hoa Cái), Tướng Quân × Mệnh :1 (female),
-    // Lưu Hà × Mệnh :1 (male) and :2 (female). Phá Toái × Mệnh :1 stays withheld.
+    // Lưu Hà × Mệnh :1 (male) and :2 (female), and Phá Toái × Mệnh :1 as its governed r2 successor (supporting-pha-toai-context-2;
+    // the never-reviewed base digest 1ae38750… was never approved or served).
     'v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ': 'e3d4a74a804170e6cb9ec0e5af2bef6f529b8a31809d1c946e2b4ccb82ad9f32',
     'v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE': '037cfebc56cc5af196b8d2eda69742545231802318b1c4f03e63ef016c1bb51f',
     'v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox': 'b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560',
@@ -193,13 +194,17 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE': 'e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4',
     'v3u-UDI6bHV1X2hhOm1lbmg6MQ': 'd9dc48a3314a9a87cf3d543832b64f98db885721c9401f7cbd62f917246b7ea2',
     'v3u-UDI6bHV1X2hhOm1lbmg6Mg': 'a336f9406270f4f41657db066c96b2af6cbe0f590a0a4645731944614c784402',
+    'v3u-UDI6cGhhX3RvYWk6bWVuaDox': '6480518a0c0d5bcf80a9d1b1f991927852ba5f15ae3749db63fdffd13c78d2b3',
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
-// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
-// The v1 base (#430 merge, D-8a and D-8 S1/S2) serves every v1-declared release, Thien Co 03a included; the listed records cite
-// AUTHORITY_V2 decisions and stay unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null. The real runtime serves
+// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
+// base (#430 merge, D-8a and D-8 S1/S2) serves every v1-declared release, Thien Co 03a included; the AUTHORITY_V2 base (#530 merge
+// 8bb26890) carries every decision the V3_COMMITTED_V2_CITED records cite, so none is unserved. The real runtime serves
 // V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
-export const V3_COMMITTED_UNSERVED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI", "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjE", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjI", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDox", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoy", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI", "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE", "v3u-UDI6dHVfdmk6dHVfdHVjOjE", "v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjY", "v3u-UDI6dGhpZW5fY286dHVfdHVjOjc"]);
+export const V3_COMMITTED_UNSERVED = Object.freeze([]);
+// Released records whose servedUnder cites AUTHORITY_V2 decisions: served only through the v2 lane, so they are unserved when the lane
+// is off (an explicit null V3_DOMAIN_AUTHORITY_V2_BASE, used by the lane-off controls) and served at the reviewed base.
+export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI", "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjE", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjI", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDox", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoy", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI", "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE", "v3u-UDI6dHVfdmk6dHVfdHVjOjE", "v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjY", "v3u-UDI6dGhpZW5fY286dHVfdHVjOjc"]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

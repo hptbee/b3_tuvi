@@ -38,7 +38,8 @@ test('accepted ancestry with rewritten record and pin history grants no active p
 });
 
 test('earlier intact accepted runtime base remains a valid two-decision control',()=>{
- const capability=loadPublishedDomainAuthority(root,Date.now(),accepted);
+ // v1 lane alone (explicit null v2 base): this is the v1 history control; the production v2 lane is tested in domainAuthorityV2Wiring.
+ const capability=loadPublishedDomainAuthority(root,Date.now(),accepted,null);
  assert.ok(capability,'a blanket authority refusal is not a passing control');
  const report=inspectAuthority(capability);
  assert.equal(report.trustedBaseRevision,accepted);assert.equal(report.adopted,true);assert.equal(report.simulated,false);

@@ -1,0 +1,282 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "supporting-pha-toai-context-2",
+ "about": "Successor editorial version of the withheld Phá Toái Mệnh clause: both readings of \"Phá\" shown, applicability only where every reading agrees, Tân Biên §8.44 cited for its gloss; no registered editorial review or publication.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-supporting-pha-toai-successor",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/pha-toai-units-r2.json",
+  "sha256": "20c381da6466a2206eda677a643ab3d3b23f5b3099157afd82552512fcc5c0d3"
+ },
+ "sources": [
+  {
+   "id": "T1-PHA-TOAI-CLAUSE",
+   "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+   "startLine": 4,
+   "endLine": 5,
+   "sha256": "95e9f7a58fe4a8dabf60cd6211417d20dbe34c4730af1f6d71bc6809fd8cf422",
+   "fullFileSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "- Cung Mệnh có Lưu tọa thủ gặp Phá đồng cung (toán quân lưỡng phá): \ndũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. ",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+  },
+  {
+   "id": "T1-LUU-HA-CONTEXT",
+   "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt",
+   "startLine": 1,
+   "endLine": 5,
+   "sha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+   "fullFileSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "3.54. Lưu Hà (Thủy) \n- Thâm trầm, gian hiểm, độc ác, sát phạt, giết chóc, gây tai họa. \n- Gặp Kiếp Sát đồng cung: tác họa một cách khủng khiếp. \n- Cung Mệnh có Lưu tọa thủ: đàn ông chết ở giữa nơi đường xá, đàn bà chết \nkhi lâm bồn. ",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+  },
+  {
+   "id": "T1-PHA-TOAI-CONTEXT",
+   "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+   "startLine": 1,
+   "endLine": 5,
+   "sha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+   "fullFileSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "3.55. Phá Toái (Hỏa đới Kim) \n- Táo bạo, chóng chán, phá ngang, hao tán. Gây trở ngại trong mọi công \nviệc. \n- Cung Mệnh có Lưu tọa thủ gặp Phá đồng cung (toán quân lưỡng phá): \ndũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. ",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+  },
+  {
+   "id": "T1-LUONG-PHA-QUAN-LOC",
+   "hashMethod": "EXTERNAL_PDF_TEXT_SHA256",
+   "role": "external_source_span",
+   "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+   "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+   "pdfPage1Based": 166,
+   "section": "8.44",
+   "physicalLines": [
+    30,
+    32
+   ],
+   "transform": "physical lines joined with LF; trailing spaces retained; no terminal LF",
+   "sha256": "c54b473dd4e2f6d231edd270e7b7529f5c2a1cf6def034b3f686d01e1c5a5dc9",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+  },
+  {
+   "id": "T1-LUU-PHA-MAPPING",
+   "path": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+   "sha256": "3c1c13f6642ec3281c1f6b470f4fa0bad8473921ef3ab07c22240b613299ce8a",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_mapping"
+  },
+  {
+   "id": "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+   "path": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json",
+   "sha256": "8cabdd271dbfafcdaad7a12dbf35cd517636c63f6117689854582bf01f43d641",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_descriptor"
+  },
+  {
+   "id": "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+   "path": "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/sources.json",
+   "sha256": "b92cc87dbb87a16c6f946278e2e15d62930b69d856ef70355e56828233a87be9",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_descriptor"
+  },
+  {
+   "id": "T1-PHA-TOAI-UNITS",
+   "path": "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/pha-toai-units-r2.json",
+   "sha256": "20c381da6466a2206eda677a643ab3d3b23f5b3099157afd82552512fcc5c0d3",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_units"
+  },
+  {
+   "id": "T1-PHA-TOAI-BASE-UNITS",
+   "path": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
+   "sha256": "864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "superseded_source_units"
+  },
+  {
+   "id": "OD-CALC-LH-01",
+   "path": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+   "sha256": "02fedfc530b5ef0a8ce33a6408f18c70f7842abe222140dbe5f1fa8945ee62df",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "calculation_identity_decision"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:pha_toai:menh:1",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "pha_toai",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [
+     "luu_ha",
+     "pha_quan"
+    ],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "supporting-luu-pha-context.2",
+   "editorial": {
+    "paragraphs": [
+     "Theo Tân Biên, mục Phá Toái ghi: cung Mệnh có Lưu tọa thủ gặp Phá đồng cung, sách gọi là “toán quân lưỡng phá”, thì dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. Lời luận thuận lợi này chỉ được nêu khi Lưu Hà, Phá Toái và Phá Quân cùng tọa thủ cung Mệnh, vì chữ “Phá” trong câu có hai cách đọc và chỉ trường hợp này hợp với cả hai cách đọc."
+    ],
+    "conditionVi": "Lưu Hà, Phá Toái và Phá Quân cùng tọa thủ cung Mệnh. Khi cung Mệnh có Lưu Hà và Phá Toái mà không có Phá Quân thì chưa kết luận được câu này có áp dụng hay không; khi cung Mệnh thiếu Lưu Hà hoặc thiếu Phá Toái thì câu này không áp dụng. Không xét sao chiếu và không xét cung Thân.",
+    "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+    "cautionVi": "Giữ nguyên sức nặng lời thuận lợi của nguồn nhưng không suy rộng sang trường hợp chỉ có Lưu Hà và Phá Toái. “Toán quân lưỡng phá” là chữ của sách, được giữ nguyên và chưa rõ nghĩa; ở đây không xem đó là tên của một cách cục.",
+    "detailVi": "Chữ “Lưu” được hiểu là Lưu Hà, vì mục 3.54 ngay trước đó dùng đúng câu “Cung Mệnh có Lưu tọa thủ” cho Lưu Hà; đây là cách đọc theo văn cảnh, sách không chú thích. Chữ “Phá” có hai cách đọc. Thứ nhất, theo tiêu đề mục 3.55, Phá là Phá Toái. Thứ hai, theo chữ “lưỡng phá” (hai Phá) trong chính câu này và theo mục 8.44 chương Quan Lộc, nơi sách chú chữ Phá đứng một mình bằng tên của cả hai sao Phá Toái và Phá Quân, kèm lời luận gần giống về võ nghiệp, sự dũng mãnh và uy quyền, thì cần cả Phá Toái và Phá Quân. Sách không nói mục 3.55 theo cách đọc nào. Việc đặt mục 8.44 cạnh mục 3.55 là sự đối chiếu của người biên soạn, không phải lời của sách.",
+    "relationNoticeVi": "Lời thuận lợi này không xóa các lời bất lợi của cùng nguồn. Mục 3.54 ghi Lưu Hà thâm trầm, gian hiểm, độc ác, sát phạt, giết chóc, gây tai họa; gặp Kiếp Sát đồng cung thì tác họa một cách khủng khiếp; cung Mệnh có Lưu tọa thủ thì đàn ông chết ở giữa nơi đường xá, đàn bà chết khi lâm bồn. Mục 3.55 mở đầu bằng lời Phá Toái táo bạo, chóng chán, phá ngang, hao tán, gây trở ngại trong mọi công việc. Các câu được xét riêng theo điều kiện của từng câu, không triệt tiêu nhau, và quan hệ giữa các câu khi nhiều điều kiện cùng hội đủ chưa được xác định. Đây là lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa.",
+    "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.54 và 3.55 (trang 46) và mục 8.44 chương Quan Lộc (trang 166) của bản số hóa 277 trang.",
+    "sourceDisclosureVi": "Diễn giải riêng câu Lưu gặp Phá đồng cung tại cung Mệnh trong mục 3.55; giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi và các lời luận lân cận. Mục 8.44 thuộc chương Quan Lộc và chỉ được dẫn vì lời chú của sách cho chữ “Phá” gồm cả Phá Toái và Phá Quân; lời luận riêng của mục ấy cho cung Quan Lộc không được diễn giải ở đây. Trường hợp cung Mệnh có Lưu Hà gặp Phá Quân mà không có Phá Toái không thuộc lời luận về Phá Toái này và không được xét ở đây."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "03b62aa1eb1af044fbf185e8d192daf8745e896a18c3b1660e32b517b6762049",
+     "sourceIds": [
+      "T1-PHA-TOAI-CLAUSE",
+      "T1-LUU-HA-CONTEXT",
+      "T1-PHA-TOAI-CONTEXT",
+      "T1-LUONG-PHA-QUAN-LOC",
+      "T1-LUU-PHA-MAPPING",
+      "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-UNITS",
+      "T1-PHA-TOAI-BASE-UNITS",
+      "OD-CALC-LH-01"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "6e577fc77663b997c2c94c86556263d253a0a48763bb517cf9196c99faaed0ff",
+     "sourceIds": [
+      "T1-PHA-TOAI-CLAUSE",
+      "T1-LUU-HA-CONTEXT",
+      "T1-PHA-TOAI-CONTEXT",
+      "T1-LUONG-PHA-QUAN-LOC",
+      "T1-LUU-PHA-MAPPING",
+      "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-UNITS",
+      "T1-PHA-TOAI-BASE-UNITS",
+      "OD-CALC-LH-01"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "13ee4becbd29d8690799bb3ed08c657fa462586bf010bb27b0dba29d08407bca",
+     "sourceIds": [
+      "T1-PHA-TOAI-CLAUSE",
+      "T1-LUU-HA-CONTEXT",
+      "T1-PHA-TOAI-CONTEXT",
+      "T1-LUONG-PHA-QUAN-LOC",
+      "T1-LUU-PHA-MAPPING",
+      "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-UNITS",
+      "T1-PHA-TOAI-BASE-UNITS",
+      "OD-CALC-LH-01"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "9a4a9dc8d29a8696db81fe5d7f8a939255aa5866070a7d4224ac18508bb99c27",
+     "sourceIds": [
+      "T1-PHA-TOAI-CLAUSE",
+      "T1-LUU-HA-CONTEXT",
+      "T1-PHA-TOAI-CONTEXT",
+      "T1-LUONG-PHA-QUAN-LOC",
+      "T1-LUU-PHA-MAPPING",
+      "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-UNITS",
+      "T1-PHA-TOAI-BASE-UNITS",
+      "OD-CALC-LH-01"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "62ca7beefa1a9b5da0d05925c9582b6184a0aba6eeab942081c4a19f4027c98b",
+     "sourceIds": [
+      "T1-PHA-TOAI-CLAUSE",
+      "T1-LUU-HA-CONTEXT",
+      "T1-PHA-TOAI-CONTEXT",
+      "T1-LUONG-PHA-QUAN-LOC",
+      "T1-LUU-PHA-MAPPING",
+      "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-UNITS",
+      "T1-PHA-TOAI-BASE-UNITS",
+      "OD-CALC-LH-01"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "bdf7fb960e6ddde38b9dd8400457c67ebd3930a5a1be55ff89207aa0f6b99f5b",
+     "sourceIds": [
+      "T1-PHA-TOAI-CLAUSE",
+      "T1-LUU-HA-CONTEXT",
+      "T1-PHA-TOAI-CONTEXT",
+      "T1-LUONG-PHA-QUAN-LOC",
+      "T1-LUU-PHA-MAPPING",
+      "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-UNITS",
+      "T1-PHA-TOAI-BASE-UNITS",
+      "OD-CALC-LH-01"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "37220f2f56f6ca691911ca08e4fde6ac09f736f4d17f122e142747f76c943d1f",
+     "sourceIds": [
+      "T1-PHA-TOAI-CLAUSE",
+      "T1-LUU-HA-CONTEXT",
+      "T1-PHA-TOAI-CONTEXT",
+      "T1-LUONG-PHA-QUAN-LOC",
+      "T1-LUU-PHA-MAPPING",
+      "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-UNITS",
+      "T1-PHA-TOAI-BASE-UNITS",
+      "OD-CALC-LH-01"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "7b3ef689ddae581e82ff1fe66fd096b0794a5c221659d0421423f0247d540e22",
+     "sourceIds": [
+      "T1-PHA-TOAI-CLAUSE",
+      "T1-LUU-HA-CONTEXT",
+      "T1-PHA-TOAI-CONTEXT",
+      "T1-LUONG-PHA-QUAN-LOC",
+      "T1-LUU-PHA-MAPPING",
+      "T1-LUU-PHA-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-R2-SOURCE-DESCRIPTOR",
+      "T1-PHA-TOAI-UNITS",
+      "T1-PHA-TOAI-BASE-UNITS",
+      "OD-CALC-LH-01"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,6 @@
 // Real AUTHORITY_V2 records against the real repository history. The candidate base is this checkout's own HEAD, accepted only
-// inside a private shared clone whose refs/remotes/origin/main is set to HEAD for the test. That proves the records are valid
-// once they are on accepted main; it does NOT activate anything: real activation needs these commits on actual origin/main,
-// and v3Runtime.js does not load the v2 lane.
+// inside a private shared clone whose refs/remotes/origin/main is set to HEAD for the test. The records are on actual origin/main
+// (merge 8bb26890, #530) and v3Runtime.js loads the v2 lane at that reviewed base (V3_DOMAIN_AUTHORITY_V2_BASE).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -45,11 +44,18 @@ test('v2 records at this HEAD as a candidate accepted base activate exactly the 
     assert.equal(EXPECTED.includes('MDC-D1-D6/1#D6'), false, 'D6 (S3) was not selected in v1 and is not re-selected');
 });
 
-test('the real repository refuses the v2 records until they are on actual origin/main', () => {
-    const accepted = execFileSync('git', ['-C', root, 'rev-parse', 'refs/remotes/origin/main'], { encoding: 'utf8' }).trim();
-    let base = null;
-    try { base = makeTrustedBaseV2({ repoRoot: root, revision: accepted }); } catch { base = null; }
+test('the real repository activates the v2 records on actual origin/main (main since merge 8bb26890, #530) and refuses a main commit before them', () => {
+    const v2Base = (revision) => { try { return makeTrustedBaseV2({ repoRoot: root, revision }); } catch { return null; } };
     const v1 = loadDomainContractAuthority(root, Date.now()).capability;
-    const r = loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: base, v1Capability: v1 });
-    assert.deepEqual([...activeDecisionsV2(r.capability)], []);
+    const at = (revision) => [...activeDecisionsV2(loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: v2Base(revision), v1Capability: v1 }).capability)].sort();
+    const accepted = execFileSync('git', ['-C', root, 'rev-parse', 'refs/remotes/origin/main'], { encoding: 'utf8' }).trim();
+    const merge = '8bb26890320da7fd7cf233428b1127339a704995';
+    // Actual origin/main and the reviewed merge that first carried the records on the main line both activate exactly the v2 decisions.
+    assert.deepEqual(at(accepted), EXPECTED);
+    assert.deepEqual(at(merge), EXPECTED);
+    // The main-line commit before that merge (its first parent) has no genesis or v2 records: nothing is active.
+    const before = execFileSync('git', ['-C', root, 'rev-parse', `${merge}^1`], { encoding: 'utf8' }).trim();
+    assert.deepEqual(at(before), []);
+    // No trusted base at all: nothing is active.
+    assert.deepEqual([...activeDecisionsV2(loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: null, v1Capability: v1 }).capability)], []);
 });

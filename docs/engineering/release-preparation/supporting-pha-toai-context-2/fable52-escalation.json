@@ -1,0 +1,41 @@
+{
+  "profileId": "claude-fable52-escalation",
+  "model": "claude-fable-5-2",
+  "thinkingEffort": "low",
+  "reviewedAt": "2026-11-14T09:33:32Z",
+  "escalationReason": "Disputed star identity / ambiguous source wording: the bare abbreviation \"Phá\" in Tân Biên §3.55 and the unexplained label \"toán quân lưỡng phá\".",
+  "disposition": "REVISE",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Claude Code subagent, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model and effort self-reported, no API request id available",
+  "disputedSpans": [
+    {
+      "locator": "Tân Biên §3.55 Phá Toái, tanbien.txt line 2633 (section heading at line 2629)",
+      "textSha256": "eee9ae7d568b4a3a1fdc9945cc36d7fc644951cfd8a23daf83959eaa2a2d0e80"
+    },
+    {
+      "locator": "Tân Biên §8.44 (chapter 8 Quan Lộc), tanbien.txt lines 7662-7664",
+      "textSha256": "8ee3c143ae344ebeb30b894619c2c5e1b48f09f0005252857268d1eeb2660ac0"
+    },
+    {
+      "locator": "Tân Biên §3.54 Lưu Hà, tanbien.txt line 2627 (section heading at line 2621)",
+      "textSha256": "fa5f33000db1a1fedbdac1575bfd638f63a6030a19bc97e13db4144e8331bfc8"
+    }
+  ],
+  "requiredChanges": [
+    "Do not submit the current digest (editorialVersion supporting-luu-pha-context.1) for release review; author a successor editorial version with a new digest.",
+    "Add Tân Biên §8.44 (heading and outcome sentence) as a cited source span, captured from the same edition by the project's normal capture method, with its own hash and with sourceAuthentication and rights UNRESOLVED; add it to the sentenceMap of every field that relies on it.",
+    "Change applicability so the unit applies only when every reading agrees: APPLIES when Lưu Hà, Phá Toái and Phá Quân all tọa thủ Mệnh; UNRESOLVED when Lưu Hà and Phá Toái tọa thủ Mệnh without Phá Quân; DOES_NOT_APPLY when Lưu Hà or Phá Toái is absent. Never APPLIES on the pair alone.",
+    "Rewrite conditionVi and cautionVi to match: all three stars in Mệnh for the reading to be applied; with only Lưu Hà and Phá Toái the matter is left unconcluded; no chiếu, no cung Thân.",
+    "Keep the label \"toán quân lưỡng phá\" quoted and unexplained; do not treat it as a named formation. Do not publish the conjectures that \"toán quân\" is a corruption of \"Toái, Quân\" or that \"Lương\" in §8.44 is a misprint of \"Lưu\".",
+    "Disclose in sourceDisclosureVi that the case Lưu Hà with Phá Quân but without Phá Toái is not treated in this unit, and that §8.44 is a Quan Lộc entry cited only for its gloss of \"Phá\".",
+    "Keep the favourable outcome at full source strength and keep the notice that it does not cancel the adverse clauses of §3.54 (including the Mệnh clause at line 2627, unsoftened and attributed) or the opening line of §3.55. Use no Han characters and no status or engineering wording (for example replace \"kích hoạt\") in public text.",
+    "Add controls for the three outcomes (all three stars; pair without Phá Quân; a host operand absent) and re-run regression validation on the successor digest before any new review.",
+    "Flag separately (out of scope for this unit) that any already-released general text which states the Phá Toái-only reading as settled needs the same two-reading disclosure."
+  ],
+  "requiredChangesOmitted": 1,
+  "fullReportSha256": "c71862e1f814b04a7c3d209307da05f3766c4b09de407b33de66cc71bce23bf0",
+  "note": "Advisory escalation, not a release event. Reasoning and any required change quoting Tân Biên §8.44 are omitted under OD-SRC-TB-01; the full report is kept outside the repository and identified by fullReportSha256."
+}

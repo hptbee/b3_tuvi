@@ -146,7 +146,8 @@ it('shows a valid uncertain-calendar result as uncertainty rather than a failed 
 });
 
 // Literal ENGINE_CAST positives of the released supporting contextual units (engine-controls.json of v3-p2-supporting-giai-than,
-// thien-khong-menh, tue-cai-tuong-menh and luu-ha-pha-toai-context). Each unit was released after two independent approvals.
+// thien-khong-menh, tue-cai-tuong-menh and luu-ha-pha-toai-context; Phá Toái :1 from its r2 successor's all-three witness, Lưu Hà
+// and Phá Quân both in Mệnh). Each unit was released after two independent approvals (Phá Toái :1 on approvals of its successor digest).
 it.each([
  ['Giải Thần Điền Trạch','giai_than',{year:1993,month:1,day:1,hour:4,gender:1},null,'P2:giai_than:dien_trach:1','dien_trach'],
  ['Giải Thần Tài Bạch','giai_than',{year:1993,month:1,day:1,hour:14,gender:1},null,'P2:giai_than:tai_bach:1','tai_bach'],
@@ -154,12 +155,13 @@ it.each([
  ['Tuế–Cái','thai_tue',{year:1985,month:3,day:10,hour:4,gender:1},'hoa_cai','P2:thai_tue:menh:1','menh'],
  ['female Tướng Quân','tuong_quan',{year:1985,month:3,day:10,hour:16,gender:-1},null,'P2:tuong_quan:menh:1','menh'],
  ['male Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:1},null,'P2:luu_ha:menh:1','menh'],
- ['female Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:-1},null,'P2:luu_ha:menh:2','menh']
+ ['female Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:-1},null,'P2:luu_ha:menh:2','menh'],
+ ['Phá Toái + Lưu Hà + Phá Quân','pha_toai',{year:2004,month:3,day:15,hour:12,gender:1},['luu_ha','pha_quan'],'P2:pha_toai:menh:1','menh']
 ])('%s actual matching chart displays exactly the released contextual reading',async(label,starId,input,cohost,unitId,palaceId)=>{
  vi.stubGlobal('fetch',fetchHttp);
  const actual=await cast(input),{star,palace}=selected(actual,starId),candidate=v3Candidate(unitId);
  expect(actual.calendar.certainty).toBe('COMPUTED');expect(functionPalaceId(palace)).toBe(palaceId);
- if(cohost)expect(palace.stars.some(s=>s.starId===cohost)).toBe(true);
+ for(const c of [cohost??[]].flat())expect(palace.stars.some(s=>s.starId===c)).toBe(true);
  expect(candidate.publication).toBe('released');
  const view=render(<StarQuickView star={star} palace={palace} committedChart={actual} committedBirth={input}/>);
  const region=await screen.findByRole('region',{name:releasedRegion(star.name)},{timeout:10000});
@@ -182,13 +184,12 @@ it.each([
  view.unmount();
 },20000);
 
-// Literal ENGINE_CAST non-matching controls (host in Mệnh without the source condition) and the withheld Lưu–Phá primitive: no
-// contextual prose is displayed and no general star knowledge is substituted.
+// Literal ENGINE_CAST non-matching controls (host in Mệnh without the source condition): no contextual prose is displayed and no
+// general star knowledge is substituted.
 it.each([
  ['Thiên Không without Đào Hoa','thien_khong',{year:1987,month:3,day:10,hour:22,gender:1},null,'P2:thien_khong:menh:1'],
  ['Thái Tuế without Hoa Cái','thai_tue',{year:1986,month:3,day:10,hour:2,gender:1},null,'P2:thai_tue:menh:1'],
- ['male Tướng Quân','tuong_quan',{year:1985,month:3,day:10,hour:8,gender:1},null,'P2:tuong_quan:menh:1'],
- ['Lưu–Phá primitive (withheld)','pha_toai',{year:2004,month:3,day:10,hour:12,gender:1},'luu_ha','P2:pha_toai:menh:1']
+ ['male Tướng Quân','tuong_quan',{year:1985,month:3,day:10,hour:8,gender:1},null,'P2:tuong_quan:menh:1']
 ])('%s actual Mệnh chart cannot display contextual prose',async(label,starId,input,cohost,unitId)=>{
  vi.stubGlobal('fetch',fetchHttp);
  const actual=await cast(input),{star,palace}=selected(actual,starId);
@@ -203,8 +204,30 @@ it.each([
  expect(exchange.response.interpretations).toEqual([]);expect(exchange.response.availability).toBe('no_applicable');
  expect(JSON.stringify(exchange.response)).not.toMatch(/contentDigest|sourceRevision|reviewerId|reportPath|native_sex|P2:|docs\//u);
  const candidate=v3Candidate(unitId);
- if(starId==='pha_toai')expect(candidate).toEqual({candidateId:candidate.candidateId,publication:'withheld'});
- else for(const paragraph of candidate.publicContent.paragraphs)expect(screen.queryByText(paragraph)).not.toBeInTheDocument();
+ for(const paragraph of candidate.publicContent.paragraphs)expect(screen.queryByText(paragraph)).not.toBeInTheDocument();
+ expect(screen.queryByRole('region',{name:releasedRegion(star.name)})).not.toBeInTheDocument();
+ expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
+ expect(exchanges.some(e=>e.path.startsWith('/api/supporting-stars/'))).toBe(false);
+ view.unmount();
+},20000);
+
+// The actual Lưu–Phá pair chart (Lưu Hà and Phá Toái in Mệnh, Phá Quân absent): the released Phá Toái r2 successor leaves this case
+// UNRESOLVED (the book does not say which reading of "Phá" applies), so it is shown as not evaluable, never as the reading and never
+// as an absence; no general star knowledge is substituted.
+it('Lưu–Phá pair without Phá Quân actual Mệnh chart shows the released Phá Toái reading as not evaluable, with no prose',async()=>{
+ vi.stubGlobal('fetch',fetchHttp);
+ const input={year:2004,month:3,day:10,hour:12,gender:1},actual=await cast(input),{star,palace}=selected(actual,'pha_toai');
+ expect(actual.calendar.certainty).toBe('COMPUTED');expect(functionPalaceId(palace)).toBe('menh');
+ expect(palace.stars.some(s=>s.starId==='luu_ha')).toBe(true);expect(palace.stars.some(s=>s.starId==='pha_quan')).toBe(false);
+ const candidate=v3Candidate('P2:pha_toai:menh:1');expect(candidate.publication).toBe('released');
+ const view=render(<StarQuickView star={star} palace={palace} committedChart={actual} committedBirth={input}/>);
+ expect(await screen.findByText(uncertainContext,{},{timeout:10000})).toBeVisible();
+ const exchange=exchanges.find(e=>e.path==='/api/released-interpretations/v3');
+ expect(exchange.request.selection).toEqual({starId:'pha_toai',palaceId:'menh'});expect(exchange.request.input).not.toHaveProperty('name');
+ expect(exchange.response.availability).toBe('not_evaluable');expect(exchange.response.interpretations).toEqual([]);
+ expect(JSON.stringify(exchange.response)).not.toMatch(/contentDigest|sourceRevision|reviewerId|reportPath|native_sex|P2:|docs\//u);
+ for(const paragraph of candidate.publicContent.paragraphs)expect(screen.queryByText(paragraph)).not.toBeInTheDocument();
+ expect(screen.queryByText(missingContext)).not.toBeInTheDocument();
  expect(screen.queryByRole('region',{name:releasedRegion(star.name)})).not.toBeInTheDocument();
  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
  expect(exchanges.some(e=>e.path.startsWith('/api/supporting-stars/'))).toBe(false);

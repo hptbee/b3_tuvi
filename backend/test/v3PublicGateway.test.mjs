@@ -32,6 +32,23 @@ test('default public endpoint serves only the committed release under every clie
  for(const body of [{input,selection,unitId:'H-MC-03'},{input,selection,sourceProfile:'T1_TANBIEN'},{input,selection,boxes:[]},{input:{...input,boxes:[]},selection},{input,selection:{...selection,unitId:PILOT_UNIT_ID}},{input,selection:{starId:'tu_vi',palaceId:'made_up'}},{input:{...input,year:null},selection}]){const r=await h.post(body);assert.equal(r.status,400);assert.doesNotMatch(await r.text(),privatePattern);}
  for(const p of ['/api/released-interpretations/v3/H-MC-03','/docs/knowledge/research/v3-p5-domain-completeness/units.authored.json','/__internal/v3-preview','/api/v3-preview','/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json','/api/released-interpretations/v3/unknown']){const r=await fetch(h.url+p);assert.equal(r.status,404);assert.doesNotMatch(await r.text(),privatePattern);}
 });
+test('default public endpoint serves AUTHORITY_V2-cited released records on their engine-cast APPLIES witnesses and not on their negatives',async t=>{
+ // Formerly unserved while V3_DOMAIN_AUTHORITY_V2_BASE was null; served now that it is the reviewed main merge (8bb26890, #530).
+ const h=await host(t,defaultV3Release),artifact=JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
+ const samples=[['P2:pha_quan:dien_trach:1','v3-p2-dien-trach-units-d2'],['P2:thien_tuong:tai_bach:2','v3-p2-tai-bach-units-d2'],['P2:thai_am:phu_mau:6','v3-p2-batch-h-units'],['P2:thien_co:tu_tuc:7','v3-p2-batch-h-units']];
+ for(const [id,packet] of samples){
+  const row=artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(id).toString('base64url'));assert.equal(row?.publication,'released',id);
+  const [,starId,palaceId]=id.split(':'),cases=JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${packet}/witness-inputs.json`,import.meta.url),'utf8')).cases.filter(c=>c.unitId===id&&c.input);
+  const positives=cases.filter(c=>c.expected==='APPLIES'&&c.id!=='P2:thien_tuong:tai_bach:2#opposite_only_tail_star'),negatives=cases.filter(c=>c.expected==='DOES_NOT_APPLY'||c.expected==='EXCLUDED');
+  assert.ok(positives.length&&negatives.length,id);
+  for(const c of [...positives,...negatives]){
+   const res=await h.post({input:{...c.input,name:''},selection:{starId,palaceId}});assert.equal(res.status,200);const d=await res.json();assert.doesNotMatch(JSON.stringify(d),privatePattern);
+   const mine=d.interpretations.filter(i=>i.paragraphs[0]===row.publicContent.paragraphs[0]);
+   if(c.expected==='APPLIES'){assert.equal(d.availability,'released',c.id);assert.equal(mine.length,1,c.id);assert.equal(mine[0].applicability,'APPLIES');assert.equal(mine[0].starId,starId);assert.equal(mine[0].palace,palaceId);}
+   else assert.equal(mine.length,0,`${c.id} (${c.expected}) not served`);
+  }
+ }
+});
 test('explicit released fixture serves only selected pilot on an authoritative real chart; all adverse conditions/disclosures remain',async t=>{
  const runtime=runtimeOf(approved()),h=await host(t,runtime);assert.equal(runtime.releasedCount(),1);
  const res=await h.post();assert.equal(res.status,200);const dto=await res.json();assert.equal(dto.availability,'released');assert.equal(dto.interpretations.length,1);
@@ -168,7 +185,7 @@ test('declared production image data supports canonical checks and real released
         'docs/knowledge/research/v3-p2-batch-h-units/tu-tuc-units-h.json',
         'docs/planning/adoption/M3-D3.ai-delegated.json',
         'docs/planning/adoption/P2-SETS.ai-delegated.json',
-        // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (the v2 lane stays off; V3_DOMAIN_AUTHORITY_V2_BASE=null).
+        // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (source refs only: the Git-less image never opens the v2 lane).
         'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json',
         'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',
         'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',
@@ -235,9 +252,10 @@ test('declared production image data supports canonical checks and real released
   // Supporting-star contextual units: each registration receipt's sourceInputs (derivation) plus every file the supporting
   // context pin descriptors make the public executor load (hash-checked, fail closed).
   ...['giai','khong-dao','tue-cai-tuong','luu-pha'].flatMap(n=>JSON.parse(fs.readFileSync(path.join(root,`docs/engineering/release-preparation/supporting-${n}-context-1/handoff.json`),'utf8')).sourceInputs),
-  ...['supporting-context','supporting-thien-khong-context','supporting-tue-cai-tuong-context','supporting-luu-ha-pha-toai-context']
+  ...JSON.parse(fs.readFileSync(path.join(root,'docs/engineering/release-preparation/supporting-pha-toai-context-2/handoff.json'),'utf8')).sourceInputs,
+  ...['supporting-context','supporting-thien-khong-context','supporting-tue-cai-tuong-context','supporting-luu-ha-pha-toai-context','supporting-pha-toai-r2-context']
    .flatMap(n=>Object.keys(JSON.parse(fs.readFileSync(path.join(root,`backend/src/knowledge/semantics/interpretationV3/${n}-registry-pins.v1.json`),'utf8')).files)),
-  ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
+  ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path).filter(p=>typeof p==='string')),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
  const docker=fs.readFileSync(new URL('../../deploy/backend.Dockerfile',import.meta.url),'utf8');
  const copies=docker.split('\n').filter(l=>l.startsWith('COPY ')&&!l.includes('--from')).flatMap(l=>l.split(/\s+/u).slice(1,-1));
  for(const file of new Set(files)){
@@ -264,7 +282,7 @@ test('declared production image data supports canonical checks and real released
   'M3:menh:thien_co:03a',
   'M3:menh:thien_luong:02','M3:menh:thien_luong:07a','M3:menh:thien_tuong:02',
   'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02',
-  // Decisions-2 palace units released on main under AUTHORITY_V2 citations (unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null).
+  // Decisions-2 palace units released on main under AUTHORITY_V2 citations (served on a Git runtime at V3_DOMAIN_AUTHORITY_V2_BASE, never by the Git-less image).
   'P2:cu_mon:tat_ach:1','P2:pha_quan:dien_trach:1','P2:thai_duong:phuc_duc:1','P2:thien_dong:dien_trach:1','P2:thien_phu:phuc_duc:1',
   'P2:thien_tuong:huynh_de:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:thien_tuong:tu_tuc:1',
   // Later D-2 / batch E-F-G palace units released under the same AUTHORITY_V2 citations (including the same-ID source successor P2:thien_dong:phu_the:1).
@@ -274,7 +292,7 @@ test('declared production image data supports canonical checks and real released
   'P2:thien_phu:quan_loc:1','P2:tu_vi:tu_tuc:1', // REVISIONS-23 batch-G text successors
   'P2:vu_khuc:dien_trach:1','P2:vu_khuc:dien_trach:2','P2:vu_khuc:dien_trach:3','P2:vu_khuc:no_boc:3','P2:vu_khuc:phuc_duc:1','P2:vu_khuc:phuc_duc:2','P2:vu_khuc:tai_bach:1','P2:vu_khuc:tai_bach:2'
  ].sort());
- assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority
+ assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority (v1 or AUTHORITY_V2)
  assert.equal(fs.existsSync(path.join(dir,'.git')),false);
  assert.equal(image.interpret({day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}).availability,'released');
  // A released supporting contextual unit executes from the image-admitted pinned sources alone.

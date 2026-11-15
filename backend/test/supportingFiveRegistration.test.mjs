@@ -1,3 +1,4 @@
+import {withoutClaimsDisclosure} from '../src/knowledge/stars/recordRevisions.js';
 import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 // Canonical registration is distinct from source authentication and publication.
 import test from 'node:test';
@@ -42,7 +43,9 @@ function assertOnlyCommittedRevisions(id,b=base.records.find(r=>r.starId===id&&i
  assert.equal(chain[0].base.contentDigest,b.contentDigest,id);assert.equal(e.sourceRevision,current.sourceRevision,id);assert.equal(e.editorialVersion,current.editorialVersion,id);
  const patched=new Set(chain.flatMap(r=>Object.keys(r.patch)));
  const fixed=({editorial,editorialVersion,sourceRevision,publicContent,contentDigest,themes,...rest})=>({...rest,themes:patched.has('themeLabelsVi')?themes.map(({labelVi,...t})=>t):themes,editorial:Object.fromEntries(Object.entries(editorial).filter(([k])=>!patched.has(k)))});
- assert.deepEqual(fixed(e),fixed(b),id);assert.equal(e.contentDigest,contentDigestOf(e.publicContent),id);
+ // OD-REV-CLAIMS-01: a committed claimsPatch may only add disclosure (dispute, disputed theme, unresolved co-host); everything else stays equal.
+ const claimsFree=x=>withoutClaimsDisclosure(x,Object.values(inputs.revisions));
+ assert.deepEqual(claimsFree(fixed(e)),claimsFree(fixed(b)),id);assert.equal(e.contentDigest,contentDigestOf(e.publicContent),id);
 }
 // The review bundle as it was built for the base record before any decision: binds historical intake digests exactly.
 function historicalBundle(id){

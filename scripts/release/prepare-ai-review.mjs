@@ -237,7 +237,10 @@ export function buildV3Bundle(token,{root=REPO_ROOT}={}){
     const result=evaluation.records.find(r=>r.starId===token);
     if(!result?.checks.integrity)throw Error('V3 record is not intact; nothing to review');
     const record=parseStrictJson(inputs.packet).records.find(r=>r.starId===token);
-    return {schema:BUNDLE_SCHEMA,notice:'INTERNAL REVIEW MATERIAL - NOT PUBLICLY RELEASED. Preparation only; no review was executed and no decision recorded.',
+    // A hash-only external citation (OD-SRC-TB-01) carries no committed text: the bundle is blocked until the exact text is supplied
+    // from the Git-ignored private source context (--complete-source-context).
+    const external=record.definition.lineage.sourceRefs.some(r=>r.hashMethod==='EXTERNAL_PDF_TEXT_SHA256');
+    return {schema:BUNDLE_SCHEMA,...(external?{reviewInputReadiness:'BLOCKED_FULL_ORIGINAL_CONTEXT'}:{}),notice:'INTERNAL REVIEW MATERIAL - NOT PUBLICLY RELEASED. Preparation only; no review was executed and no decision recorded.',
         policy:RELEASE_POLICY,libraryId:V3_LIBRARY.libraryId,starId:token,recordId:record.recordId,contentDigest:record.contentDigest,
         sourceRevision:record.sourceRevision,editorialVersion:record.editorialVersion,currentEvaluation:{reasons:result.reasons,checks:result.checks},
         publicContent:record.publicContent,definition:record.definition,editorialDefinition:record.editorialDefinition,
@@ -330,6 +333,28 @@ function completePdfSectionCitation(citation, original, contexts, root) {
     return {...citation, sourceContextSha256: digest};
 }
 
+/** V3 hash-only external citations: the exact text is read from .b3/ai-review/source-context/<sha256>.txt (Git-ignored, rebuilt
+ * locally from the working PDF) and accepted only when its LF sha256 equals the committed citation hash and its line count equals the
+ * cited physical line range. Never a review, authentication or release grant; no caller-selected path. */
+export function withV3ExternalSourceContext(bundle, {root = REPO_ROOT} = {}) {
+    if (bundle.libraryId !== V3_LIBRARY.libraryId || bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT') throw Error('SOURCE_CONTEXT_SELECTION');
+    const contexts = [];
+    const citations = bundle.citations.map(citation => {
+        if (citation.hashMethod !== 'EXTERNAL_PDF_TEXT_SHA256') return citation;
+        const digest = citation.sha256, lines = citation.physicalLines;
+        if (!/^[a-f0-9]{64}$/.test(digest ?? '') || !Array.isArray(lines) || lines.length !== 2 || !lines.every(Number.isInteger) || lines[1] < lines[0]) throw Error('SOURCE_CONTEXT_IDENTITY');
+        if (contexts.length >= 4) throw Error('SOURCE_CONTEXT_LIMIT');
+        const text = readPrivateSourceContext(root, digest), split = text.split('\n');
+        if (split.length !== lines[1] - lines[0] + 1) throw Error('SOURCE_CONTEXT_RANGE');
+        contexts.push({sha256: digest, url: citation.sourceUrl, pdfSha256: citation.pdfSha256, section: citation.section, pdfPage1Based: citation.pdfPage1Based,
+            physicalLines: [...lines], transform: citation.transform, lines: split.map((line, i) => ({line: lines[0] + i, text: line})),
+            verification: 'SECTION_TEXT_HASH_ONLY_NOT_AUTHENTICATION'});
+        return {...citation, sourceContextSha256: digest};
+    });
+    if (!contexts.length) throw Error('SOURCE_CONTEXT_MISSING');
+    return {...bundle, citations, sourceContexts: contexts, reviewInputReadiness: 'COMPLETE_EXTERNAL_SOURCE_CONTEXT'};
+}
+
 /** Optional private source completion, never a review, authentication or release grant.
  * Only canonical parsed-section hashes select files; no caller-selected source path.
  * Default bundle generation remains inspection-only when complete context is absent.
@@ -415,7 +440,7 @@ function selection(args) {
 export function runPrepare(args, { root = REPO_ROOT } = {}) {
     const { libraryName, starId, dryRun, completeSourceContext } = selection(args);
     let bundle = buildBundle(libraryName, starId, {root});
-    if (completeSourceContext) bundle = withCompleteSourceContext(bundle, {root});
+    if (completeSourceContext) bundle = libraryName === 'v3' ? withV3ExternalSourceContext(bundle, {root}) : withCompleteSourceContext(bundle, {root});
     if(dryRun){const b=bundle;return {libraryId:b.libraryId,recordId:b.recordId,contentDigest:b.contentDigest,reportPath:b.reportPath,currentEvaluation:b.currentEvaluation,...(b.reviewInputReadiness ? {reviewInputReadiness:b.reviewInputReadiness} : {})};}
     return writeBundle(root, libraryName, starId, bundle);
 }

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "pha_toai",
+  "reviewedDigest": "4b7e653060954fa158bdf748704726bae8aafdff21e12765c4a65a321228321f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T16:54:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked against the full §3.55 source context (parser lines 1413-1417), not only the minimal anchors. Element Hỏa đới Kim, the traits táo bạo, chóng chán, phá ngang, hao tán, \"gây trở ngại trong mọi công việc\", and the Mệnh/Lưu/Phá same-palace clause (dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy) are all rendered; nothing in the section is omitted and nothing is added. Quotations are short.",
+          "locator": "sourceContexts[0]:1413-1417"
+        },
+        {
+          "severity": "LOW",
+          "text": "facts.attributes.element lists Hỏa and Kim as equal values; the source says \"Hỏa đới Kim\" (Hỏa carrying Kim). The overview keeps the exact phrase, so the public text is accurate; the structured list loses the primary/secondary nuance.",
+          "locator": "publicContent.facts.attributes.element"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading is restricted to Mệnh with Lưu tọa thủ and \"Phá\" same palace, explicitly not to Phá Toái alone or in other palaces, and stated as not a favourable meaning of Phá Toái itself. cohostAlternatives [pha_toai] / [pha_toai, pha_quan] with UNRESOLVED_SOURCE_ABBREVIATION; scope PAIR_ONLY; non-executable. No invented condition.",
+          "locator": "sections[1], sections[3]; claims.conditions[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "claims.conditions[0].sourceSubject is the bare value \"Lưu Hà\" while the public text and dispute treat \"Lưu\" = Lưu Hà as a contextual inference; the schoolBinding LUU_HA_PROFILE_UNRESOLVED_NOT_EXECUTABLE partly carries this. Not a public-text defect.",
+          "locator": "claims.conditions[0].sourceSubject"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are kept at full strength, including \"mọi\" in \"gây trở ngại trong mọi công việc\". The favourable clause is neither amplified nor generalised to the star. The section has no sex-specific or period-specific sentence that could be omitted.",
+          "locator": "sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"chủ tính táo bạo, chóng chán, phá ngang, hao tán\" groups outcomes (phá ngang, hao tán) under \"tính\"; mildly loose but faithful to the source list. Classical terms (tọa thủ, đồng cung, toán quân lưỡng phá, Hỏa đới Kim) are kept.",
+          "locator": "sections[0].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The \"Phá\" abbreviation is shown neutrally with both readings and none chosen; the cross-reference to another section and the \"lưỡng phá\" hint are labelled the compiler's inference; \"Lưu\" = Lưu Hà is labelled a contextual inference. Limitations state that §3.55 does not explain \"toán quân lưỡng phá\". The theme is marked disputed. Gaps record full-original review, image verification, authentication and rights as open.",
+          "locator": "sections[4], sections[5]; disputes[0]; claims.gaps"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about the reader; adverse readings are framed as the book's traditional reading. App facts stated (no brightness selection, no automatic interaction application) are within the operator-permitted app facts. No meaning inferred from the star name or placement.",
+          "locator": "sections[2], sections[3], sections[5]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to §3.55 of Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang) is correct. §8.44 is not quoted; the cross-reference is paraphrased only (OD-SRC-TB-01). No Han characters; no rights, authentication, image-check, review, release or approval status in public text. Authentication and rights remain UNRESOLVED.",
+          "locator": "sections[4], sections[5]; citations[*].sourceDefinition"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the current pha_toai bundle (public sections, facts, claims, condition, dispute) against the complete §3.55 source context supplied in sourceContexts, not only the minimal anchors. The element, all adverse traits at full strength, and the conditional Mệnh/Lưu/\"Phá\" favourable clause are rendered faithfully and kept to their condition; the \"Phá\" abbreviation is disclosed with both readings unresolved and compiler inferences labelled, and §8.44 is paraphrased only. No Han and no status text. Only LOW/INFO findings remain; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
