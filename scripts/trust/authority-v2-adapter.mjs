@@ -1,7 +1,7 @@
 // AUTHORITY_V2 trusted base: same acceptance rules as oa1-adapter.mjs (which is unchanged and still owns v1), scoped to the v2
 // record paths and the v2 pin file, with history starting at the single introduction of the hash-pinned genesis.
 // The retired v1 edge (4bff42f0) is never consulted: v1 paths and adoptionPins.json are outside every v2 check, so they can
-// neither validate nor poison v2. Read-only; never fetches, writes or authenticates a human. Not wired into any runtime.
+// neither validate nor poison v2. Read-only; never fetches, writes or authenticates a human. Used by v3Runtime.js through loadAuthorityV2.js when V3_DOMAIN_AUTHORITY_V2_BASE is set (on since #600).
 import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';

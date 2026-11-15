@@ -642,8 +642,8 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 
 - domainAuthorityHistoryRegression.test.mjs: Regression fixture over the real accepted Git history, read only: acceptance ancestry does not authorize rewritten decisions; no record or decision created.
 - domainAuthorityV2.test.mjs: Synthetic test case: AUTHORITY_V2 lane mechanism over isolated synthetic Git histories; no real v2 record, pin or owner decision is created.
-- domainAuthorityV2Records.test.mjs: Regression fixture: the real AUTHORITY_V2 records validated against this checkout's history inside a private clone; activates nothing (v3Runtime.js keeps the v2 lane off).
-- domainAuthorityV2Wiring.test.mjs: Synthetic test case: AUTHORITY_V2 wiring into the public V3 runtime through the existing test seam only, inside a private clone; V3_DOMAIN_AUTHORITY_V2_BASE stays null in production.
+- domainAuthorityV2Records.test.mjs: Regression fixture: the real AUTHORITY_V2 records validated against this checkout's history inside a private clone; activates nothing itself (the production v2 lane is switched on separately by V3_DOMAIN_AUTHORITY_V2_BASE, since #600).
+- domainAuthorityV2Wiring.test.mjs: Synthetic test case: AUTHORITY_V2 wiring into the public V3 runtime through the existing test seam only, inside a private clone; production sets V3_DOMAIN_AUTHORITY_V2_BASE to the #530 merge 8bb26890 (since #600), and lane-off controls pass an explicit null.
 - fiveMajorQuanTaiControls.test.mjs: Real chart-engine structural controls (ENGINE_CAST); not source authentication or interpretation applicability.
 - p2UnitValidator.test.mjs: Regression fixture: the generated dependency-free interpretation-unit:3 validator is fresh and decides exactly as the reference Ajv compilation; mutations are synthetic.
 - thaiDuongMenhCalendar.integration.test.mjs: Real ENGINE_CAST uncertainty controls for the private Sun/Menh 20a unit; genuine uncertain natal inputs, not invented positive witnesses.
