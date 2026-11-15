@@ -1,0 +1,129 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE",
+  "reviewedDigest": "64c5a33a8b2165ca72838f3eab15d3644e515230b5dbaf0436860dad73049fad",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T10:55:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders the J2:669 limb 巨門同心氣疾 correctly: Hán-Việt 'Cự Môn đồng tâm khí tật' is accurate, it is placed in the Thiên Đồng entry of the Tật Ách section (heading J2:663), and the quotation is a single short limb, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; J2:663; J2:669"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Cự Môn-entry tails are read correctly from J2:674: 'gia Dương Hỏa tửu miễn chi tật' (加羊火酒免之疾, 羊 = Kình Dương, 火 = Hỏa Tinh) directly follows the pair limb 天同同下部主有瘋癥, and 'gia Kỵ hữu nhĩ mục chi ưu' (加忌有耳目之憂) ends the entry. The description of the supporting/malefic entries matches J2:678-685: Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Đà La, Kình Dương each have their own entry; Hỏa, Linh, Không, Kiếp appear only inside them as aggravators (加/見羊陀火鈴空劫); 羊鈴 appears in the short closing line J2:685. The J2:664 reading order is paraphrased faithfully and correctly framed as a reading order, not a condition. The other Thiên Đồng pair limbs (Thái Âm, Thiên Lương) are correctly said not to apply.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; J2:664; J2:669; J2:674; J2:678-685"
+        },
+        {
+          "severity": "LOW",
+          "text": "'bệnh về tim và khí' splits the compound 心氣 into two organs/functions with 'và'. In the classical idiom 心氣疾 is a single 'heart-qi' disorder (and 心氣 can also carry an emotional sense). The Hán-Việt term 'tâm khí tật' is kept and the gloss is hedged with 'theo cách nói của sách cổ', so the meaning is not distorted, but 'bệnh về tâm khí (khí của tim)' would be closer.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition and(star_present tat_ach thien_dong, same_palace tat_ach [thien_dong, cu_mon]) keeps exactly what the limb states (Thiên Đồng in Tật Ách with Cự Môn). No age, sex, stem or brightness condition is invented; conditionVi states this, and the Sửu/Mùi note is a correct structural fact, not an added condition.",
+          "locator": "definition.condition; publicContent.conditionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Intensifying tails are handled without weakening: the reading is withheld (UNRESOLVED) rather than served lighter whenever Kình Dương/Hỏa Tinh, any of the eleven separately-entered or aggravating stars, or a natal Hóa Kỵ on a star in Tật Ách is present; the disputed Canh Kỵ table is UNRESOLVED. The encoded exclusion tree matches exclusionVi. The in-palace-only reading of 加 is a disclosed project convention with its alternative (zone including opposite/tam hợp) stated.",
+          "locator": "definition.exclusion; publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Under the strict 'immediately preceding limb' reading, 加忌 would chain onto 加羊火酒免之疾 rather than directly onto the pair limb, so Hóa Kỵ alone might not trigger that tail. The text says both readings attach the tails to the pair, which is broadly true, but the chained nuance is not stated. The consequence is only additional withholding, never a weaker served reading, so no condition is generalised for the served text.",
+          "locator": "publicContent.exclusionVi ('theo cả hai cách đọc'); definition.exclusion.items[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The reading is unfavourable at source strength (a named ailment) and is neither softened nor amplified. The favourable host opening 天同入廟災少 is disclosed with its adopted scope reading and the alternative; the adverse Cự Môn-entry tails are described as aggravations that withhold the reading rather than cancel it, so the reading is never served lighter than the book. The favourable 羊鈴 line and 'ít tai họa' supporting-star clauses only arise in withheld cases and are acknowledged in the general description of those entries.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi is correct but very long and repetitive ('lời luận không được đưa ra' recurs many times), which makes it hard for a general reader to follow. Tone and terminology (Tật Ách, Hóa Kỵ, sát tinh, tam hợp, đối cung, nhập miếu) are correct and natural; Hán-Việt quotations are accurate. Readability, not accuracy, is the issue.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han characters appear in any public field; classical terms are given in Hán-Việt within quotation marks.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The known cell dispute is handled neutrally: relationNoticeVi states that the Cự Môn entry has its own limb for the same pair naming a different ailment of the same adverse polarity, that both are separate attributed readings, and that they are never merged or netted. Neither entry is preferred.",
+          "locator": "publicContent.relationNoticeVi; J2:669; J2:674"
+        },
+        {
+          "severity": "LOW",
+          "text": "The relation notice does not name the Cự Môn entry's ailment (lower-body 'phong chứng'), consistent with the serving rule against quoting an unreleased peer, while exclusionVi does quote that entry's two tails. The reader therefore learns the tails but not the peer pair limb they follow. The asymmetry is not misleading, since the existence and polarity of the other reading are disclosed, but it is slightly uneven.",
+          "locator": "publicContent.relationNoticeVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Gaps are acknowledged: the meaning of 'tửu miễn' is stated as undetermined; brightness of Thiên Đồng is stated as not evaluated; the minority Đà La reading of bare 忌, the Canh Tứ Hóa disagreement, the zone of 加, and the precedence between co-applying entries are each disclosed with the alternative, and the four project conventions are listed as conventions, not as the book's words.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "definition.lineage relations and cellDisputes arrays are empty even though the Cự Môn peer relation exists; the disclosure is carried by relationNoticeVi text. This is an engineering-metadata observation outside the editorial verdict.",
+          "locator": "definition.lineage.relations; definition.lineage.cellDisputes"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The health reading is framed as traditional symbolism ('Toàn Thư luận', 'theo cách nói của sách cổ'); cautionVi states it is a tendency, not a medical diagnosis, not a prediction of a person's actual health, and refers health questions to medical professionals. No certain medical, mortality or fertility prediction, no scientific claim and no claim beyond J2:663-685 is made.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is correct and specific (Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thiên Đồng entry of the Tật Ách section). The public text does not claim source authentication, rights clearance, review, approval or release status; sourceAuthentication and rights remain UNRESOLVED in every citation. Quotation is limited to short limbs with paraphrase elsewhere.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully renders the Thiên Đồng-entry limb 'Cự Môn đồng tâm khí tật' (J2:669) at its adverse source strength, with exactly the sourced condition (Thiên Đồng with Cự Môn in Tật Ách), conservative withholding whenever the Cự Môn-entry aggravating tails (J2:674) or the supporting/malefic entries (J2:678-685) could apply, neutral disclosure of the co-host Cự Môn entry's different ailment for the pair, disclosed conventions and alternatives, a non-diagnostic caution, correct attribution, no Han characters and no status wording in public text. Only LOW/INFO findings: a slightly loose gloss of 心氣 as 'tim và khí', an unstated chained reading of 加忌, an asymmetry between quoted tails and the unnamed peer ailment, and dense exclusion prose. Source authentication and rights remain UNRESOLVED; this review does not authenticate the source or clear rights.",
+  "provenanceEvidence": "Model identity self-reported as claude-opus-5-5 under the registered default-tier profile claude-opus-editorial. Independent review performed in a delegated subagent session separate from the authoring of the content, with no access to earlier reviews or authoring notes. Inputs limited to: the review bundle .b3/ai-review/v3/v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE.json in worktree reg-tdta (contentDigest 64c5a33a8b2165ca72838f3eab15d3644e515230b5dbaf0436860dad73049fad, including its embedded rubric b3-ai-editorial-rubric/1 and cited source lines J2:663-685); docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main; the report format spec; and the field layout only of the named structure example. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
