@@ -8,7 +8,7 @@ import { normalizeChi, wrapIndex } from '../../../engine/starNames.js';
 import { M, N, U, kleeneAnd, kleeneOr, kleeneNot } from './status.js';
 
 export const ZONES = Object.freeze(['target', 'tam_hop', 'tam_hop_partners', 'tam_phuong_tu_chinh', 'opposite', 'menh_or_opposite', 'aspect', 'nhi_hop']);
-export const LEAF_OPS = Object.freeze(['branch', 'stars_in_zone', 'no_major', 'flank_split', 'flank_any', 'cluster', 'brightness', 'marker', 'tu_hoa', 'undefined_set', 'unresolved']);
+export const LEAF_OPS = Object.freeze(['branch', 'stars_in_zone', 'no_major', 'flank_split', 'flank_any', 'cluster', 'star_on_branch', 'brightness', 'marker', 'tu_hoa', 'undefined_set', 'unresolved']);
 /** Marker scope that names no palace: the leaf stays blocked (Q-19.5 "xa lánh Tuần, Triệt" does not say where). */
 export const MARKER_SCOPE_UNSPECIFIED = 'UNSPECIFIED';
 /**
@@ -19,8 +19,8 @@ export const MARKER_SCOPE_UNSPECIFIED = 'UNSPECIFIED';
  */
 export const MARKER_LEAF_CONTRACT = Object.freeze({ contractId: null, state: 'NO_CONTRACT', active: false, reasonCode: 'BLOCKED_OPERAND:marker' });
 /**
- * Brightness operands are bound to the palace-brightness contract. MDC-P2BR/1 is implemented but not adopted, and formation
- * definitions are not registered with it, so every brightness leaf stays UNRESOLVED (BLOCKED_OPERAND:brightness). Activating it
+ * Brightness operands are bound to the palace-brightness contract. MDC-P2BR/1 is active for P2 palace units only; no adopted decision covers formation
+ * definitions, which are not registered with it, so every formation brightness leaf stays UNRESOLVED (BLOCKED_OPERAND:brightness). Activating it
  * for formations needs an adopted contract plus a versioned change here; nothing in this module reads an adoption record.
  */
 export const BRIGHTNESS_LEAF_CONTRACT = Object.freeze({ contractId: 'MDC-P2BR/1', state: 'NOT_ADOPTED_FOR_FORMATIONS', reasonCode: 'BLOCKED_OPERAND:brightness' });
@@ -150,6 +150,23 @@ export function scopedMarkerFacts(node, chartData, path = '$') {
     return leafResult(hits.length ? M : N, node.target, { matched: hits });
 }
 
+/** Absolute placement: every listed star sits on one of the listed branches (source text that seats a star "tại Tý"). */
+function starOnBranchLeaf(node, chartData, path) {
+    const { chart, known } = chartData;
+    const wanted = node.branches.map(normalizeChi);
+    const rows = node.starIds.map(starId => {
+        const hits = (chart.byStarId[starId] ?? []).map(hit => chart.palaces.find(p => p.id === String(hit.palaceId))).filter(Boolean);
+        const hit = hits.find(p => wanted.includes(normalizeChi(p.branchName)));
+        return { starId, hit, status: hit ? M : known(starId) ? N : U };
+    });
+    const status = kleeneAnd(rows.map(row => row.status));
+    return leafResult(status, null, {
+        matched: rows.filter(row => row.hit).map(row => ({ leafPath: path, starId: row.starId, palaceId: row.hit.id, branchId: row.hit.branchId })),
+        missing: status === U ? rows.filter(row => row.status === U).map(row => ({ leafPath: path, operand: row.starId, reasonCode: 'STAR_PLACEMENT_MISSING' })) : [],
+        reasonCode: status === U ? 'STAR_PLACEMENT_MISSING' : undefined
+    });
+}
+
 const blockedLeaf = (code, operandOf) => (node, path) => leafResult(U, node.target, {
     blocked: [{ leafPath: path, operand: operandOf(node), reasonCode: code }], reasonCode: code
 });
@@ -169,6 +186,7 @@ function evaluateLeaf(node, chartData, assignment, path) {
         case 'flank_split': return flankSplitLeaf(node, chartData, path);
         case 'flank_any': return flankAnyLeaf(node, chartData, path);
         case 'cluster': return clusterLeaf(node, chartData, assignment, path);
+        case 'star_on_branch': return starOnBranchLeaf(node, chartData, path);
         case 'marker': return markerLeaf(node, chartData, path);
         default:
             if (blockedLeaves[node.op]) return blockedLeaves[node.op](node, path);

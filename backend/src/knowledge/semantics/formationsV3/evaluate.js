@@ -153,9 +153,12 @@ function intrinsic(definition, record, evidenceRaw, conv) {
     if (parts.includes(null)) return notEvaluable(definition.definitionId, definition.formationId, 'CONVENTION_RESOURCE_LIMIT');
     const readingMerge = mergeReadings(parts.map(part => part.merged.status), definition.readingRelation);
     const cap = capBySource(readingMerge.status, evidence.state, definition.usage);
-    const status = cap.status;
-    const readingCodes = parts.filter(part => part.merged.status === status || part.merged.status === 'UNRESOLVED').flatMap(part => part.reasonCodes);
-    const reasonCodes = uniq([...readingMerge.reasonCodes, ...readingCodes, ...cap.reasonCodes]);
+    // A variant_of definition with an open conflict is UNRESOLVED whatever its geometry says (negatives included); the held
+    // structural status is disclosed beside it, never used. The hold is read from the pooled definition, never from a caller.
+    const conflictOpen = Boolean(definition.conflictHold) && definition.conflictHold.decided !== true;
+    const status = conflictOpen ? 'UNRESOLVED' : cap.status;
+    const readingCodes = parts.filter(part => part.merged.status === cap.status || part.merged.status === 'UNRESOLVED').flatMap(part => part.reasonCodes);
+    const reasonCodes = uniq([...readingMerge.reasonCodes, ...readingCodes, ...cap.reasonCodes, ...(conflictOpen ? [`VARIANT_CONFLICT_OPEN:${definition.conflictHold.conflictId}`] : [])]);
     const matchedAnchors = uniq(parts.flatMap(part => part.matchedAnchors)).filter(a => definition.anchors.includes(a));
     // Every unresolved leaf counts, whatever its parent decided; a targetless unresolved leaf ('*') could concern any anchor.
     const raw = uniq(parts.flatMap(part => part.possibleUnresolved));
@@ -180,7 +183,8 @@ function intrinsic(definition, record, evidenceRaw, conv) {
             passageDigest: evidence.passageDigest, digestVerified: evidence.digestVerified, literalFound: evidence.literalFound, state: evidence.state, limitations: [...evidence.limitations, ...(definition.limitations ?? [])] },
         grades: definition.grades.map(g => ({ gradeId: g.gradeId, evidenceRef: g.evidenceRef, status: g.status, blockers: [...g.blockers] })),
         unencodedClauses: definition.unencodedClauses.map(c => ({ clause: c.text, classification: c.classification, gating: c.gating })),
-        formulaParity: formulaParity(definition, record.chart), peers: [], interpretationAllowed: false
+        formulaParity: formulaParity(definition, record.chart), peers: [], interpretationAllowed: false,
+        ...(conflictOpen ? { variantHold: { variantOf: definition.variantOf, conflictId: definition.conflictHold.conflictId, heldStructuralStatus: cap.status, attribution: { ...definition.attribution } } } : {})
     };
     return { result, matchedAnchors, possibleUnresolved };
 }

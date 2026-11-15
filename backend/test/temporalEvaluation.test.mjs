@@ -177,6 +177,7 @@ test('only the authenticated private preview adapter imports the evaluation modu
     const walk = p => readdirSync(p, { withFileTypes: true }).flatMap(d => d.isDirectory() ? walk(join(p, d.name)) : [join(p, d.name)]);
     const importers = walk(join(root, 'backend/src')).filter(p => /\.m?js$/.test(p) && /(?:from|import\(?)\s*['"][^'"]*temporalEvaluation\.js['"]/.test(readFileSync(p, 'utf8')))
         .map(p => p.replaceAll('\\', '/').split('/src/')[1]).sort();
-    assert.deepEqual(importers, ['knowledge/semantics/interpretationV3/preview/temporalEvaluation.js', 'knowledge/semantics/interpretationV3/preview/worker.js']);
+    assert.deepEqual(importers, ['knowledge/semantics/interpretationV3/preview/temporalEvaluation.js', 'knowledge/semantics/interpretationV3/preview/temporalNatalOverlay.js',
+        'knowledge/semantics/interpretationV3/preview/worker.js', 'knowledge/semantics/interpretationV3/temporalNatalOverlay.js']);
     for (const p of walk(join(root, 'frontend/src')).filter(p => /\.[jt]sx?$/.test(p))) assert.doesNotMatch(readFileSync(p, 'utf8'), /temporalEvaluation\.js/);
 });
