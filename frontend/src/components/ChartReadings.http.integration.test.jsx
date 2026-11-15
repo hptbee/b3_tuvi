@@ -277,7 +277,7 @@ const palaceCases=[
  ['Thiên Lương + Thiên Cơ at Điền Trạch',birth(7,3,1960,4,-1),['P2:thien_luong:dien_trach:1'],false,'released','thien_luong','dien_trach'],
  ['Tử Vi alone at Huynh Đệ',birth(4,3,1960,16,1),['P2:tu_vi:huynh_de:1'],false,'released','tu_vi','huynh_de'],
  ['Thiên Phủ alone at Tật Ách',birth(22,2,1960,8,1),['P2:thien_phu:tat_ach:1'],false,'released','thien_phu','tat_ach'],
- // AUTHORITY_V2-cited palace units, served since V3_DOMAIN_AUTHORITY_V2_BASE is the reviewed main merge (8bb26890, #530): the first
+ // AUTHORITY_V2-cited palace units, served since V3_DOMAIN_AUTHORITY_V2_BASE was first set to the reviewed main merge (8bb26890, #530; now the #606 merge d539bf6e): the first
  // engine-cast APPLIES witness of each unit's research packet (a *-r2 successor packet replaces its base), with the served set and the
  // undetermined flag the committed runtime returns for that selection.
  ['AUTHORITY_V2-cited P2:pha_quan:dien_trach:1 (positive)',birth(10,3,1963,0,1),['P2:pha_quan:dien_trach:1'],false,'released','pha_quan','dien_trach'],

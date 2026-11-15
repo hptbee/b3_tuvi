@@ -1,7 +1,7 @@
-# MDC-P2BR/1 adoption handoff (pending one owner action)
+# MDC-P2BR/1 adoption handoff (adopted in #606; runtime base move in a separate PR)
 
 - **Prepared:** 2026-11-15 by Claude Code (claude-opus-5-5), Workstream C / Agent 7, on branch `domain/mdc-p2br1-activation` from `main` `e267b36a`.
-- **Status (2026-11-15):** **adopted at head, not yet active.** The owner posted OD-D1D6-P2-02 (Option B, one-off) at https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379. Author `hptbee` (OWNER); created and last updated at `2026-11-15T11:06:37Z`; body verified byte-identical via the GitHub API. The record, the extension and the pins are on the PR branch only. They activate nothing until the owner merges and a **separate** PR moves `V3_DOMAIN_AUTHORITY_V2_BASE` (section 9). Nothing is released. `D6_LABELS_ACTIVE` stays `false`.
+- **Status (2026-11-15):** **adopted and merged (#606, merge `d539bf6e1f1c0464b448273265ad5457e93b8864`).** The owner instruction is OD-D1D6-P2-02 (Option B, one-off), https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379. The separate base-move PR (`domain/authority-v2-base-p2br`) sets `V3_DOMAIN_AUTHORITY_V2_BASE` to that merge, which makes `MDC-P2BR/1#P2-BR`, `#P2-BR-DN` and `#P2-D6-LABELS` active at runtime (section 10). Nothing is released by either PR: no released unit cites P2-BR. `D6_LABELS_ACTIVE` stays `false`.
 - **Draft record:** [`P2-BR.adoption.v2.proposed.json`](P2-BR.adoption.v2.proposed.json) (schema `b3.owner-adoption-proposal/1`, status `PROPOSED_NOT_ADOPTED`). It holds the templates and contains no owner statement.
 
 ## 1. Why the owner decision alone does not activate anything
@@ -210,3 +210,11 @@ That PR must also:
 - run the focused authority tests and get an independent review.
 
 **Even after the base move, 0 cells are released.** The P2 units for the 19/21 eligible cells still need authoring, AI editorial verification, regression and release. The frontend D-6 flag is a separate labels-only change.
+
+## 10. Base move (separate PR `domain/authority-v2-base-p2br`)
+
+- **The pin.** `V3_DOMAIN_AUTHORITY_V2_BASE` is set to `d539bf6e1f1c0464b448273265ad5457e93b8864`, the merge of #606. The first v2 base stays documented: `8bb26890`, #530.
+- **What changes.** The unrun tests that pin the literal, or the 12-decision list, now expect the 15 v2 decisions at the new base. The tests keep two controls: the first parent of `d539bf6e` still activates only the earlier 12, and the first parent of `8bb26890` is still refused.
+- **Build-time mirror is weaker.** `V3_V2_SCOPE_EXTENSIONS` in `v3Inputs.js` is used only by the release builder for `servedUnder` citations. It reads the working tree and checks the pinned bytes, schema, lane, genesis link and add-only contract ids. It does **not** check the trusted base, history, the owner-instruction URL or placeholders. A citation it accepts grants nothing: serving still requires the runtime capability, which applies the full `effectiveV2Scope` / `scopeExtensionHistoryProblems` checks at the accepted base. The two lists must stay equal, and a test asserts this.
+- **Labels.** `D6_LABELS_ACTIVE` in the frontend stays `false`. Turning it on is a separate decision, even though the backend key `MDC-P2BR/1#P2-D6-LABELS` is active.
+- **Cells.** 0 new cells are served or released. The P2 units for the eligible cells still need authoring with `blockers: ["MDC-P2BR/1#P2-BR"]`, AI editorial verification, regression and release.

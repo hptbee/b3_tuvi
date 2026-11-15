@@ -33,7 +33,7 @@ test('default public endpoint serves only the committed release under every clie
  for(const p of ['/api/released-interpretations/v3/H-MC-03','/docs/knowledge/research/v3-p5-domain-completeness/units.authored.json','/__internal/v3-preview','/api/v3-preview','/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json','/api/released-interpretations/v3/unknown']){const r=await fetch(h.url+p);assert.equal(r.status,404);assert.doesNotMatch(await r.text(),privatePattern);}
 });
 test('default public endpoint serves AUTHORITY_V2-cited released records on their engine-cast APPLIES witnesses and not on their negatives',async t=>{
- // Formerly unserved while V3_DOMAIN_AUTHORITY_V2_BASE was null; served now that it is the reviewed main merge (8bb26890, #530).
+ // Formerly unserved while V3_DOMAIN_AUTHORITY_V2_BASE was null; served since the reviewed main merge 8bb26890 (#530); the base is now the #606 merge d539bf6e.
  const h=await host(t,defaultV3Release),artifact=JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
  const samples=[['P2:pha_quan:dien_trach:1','v3-p2-dien-trach-units-d2'],['P2:thien_tuong:tai_bach:2','v3-p2-tai-bach-units-d2'],['P2:thai_am:phu_mau:6','v3-p2-batch-h-units'],['P2:thien_co:tu_tuc:7','v3-p2-batch-h-units']];
  for(const [id,packet] of samples){

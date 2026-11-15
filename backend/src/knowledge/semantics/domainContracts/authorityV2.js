@@ -1,6 +1,6 @@
 // AUTHORITY_V2: a separately versioned, forward-only domain-authority lane (owner decision OD-AUTH-HIST-1, option B;
-// docs/engineering/major-remaining/authority-history/FORWARD_OPTIONS.md row 2). MECHANISM ONLY: v3Runtime.js loads this lane only when
-// V3_DOMAIN_AUTHORITY_V2_BASE is set by a reviewed change (it is null), and this file adopts nothing.
+// docs/engineering/major-remaining/authority-history/FORWARD_OPTIONS.md row 2). MECHANISM ONLY: v3Runtime.js loads this lane at the reviewed base
+// V3_DOMAIN_AUTHORITY_V2_BASE (on since #600; moved to the #606 merge for MDC-P2BR/1), and this file adopts nothing.
 //
 // Rules: a hash-pinned genesis must be present at head and on the accepted base; v2 records live at their own immutable paths and
 // are pinned only in adoptionPins.v2.json; record semantics reuse the v1 validators (adoptionRecordProblems /
@@ -69,7 +69,9 @@ export function parseV2Genesis(text) {
 // immutable file at V2_SCOPE_EXTENSION_PATH_RE whose LF sha256 is pinned HERE, in code, by a reviewed change. It only ADDS contracts that
 // neither the genesis nor an earlier extension declares; it never widens or narrows an existing scope and never activates anything: a
 // contract it adds still needs its own pinned, accepted v2 record. It must cite the owner instruction that authorizes the scope.
-// EMPTY: no extension is pinned, so the effective scope equals the genesis scope exactly (behaviour unchanged). An extension that is
+// ONE extension is pinned: AUTHORITY_V2.scope-001 (MDC-P2BR/1), authorized by the owner ONLY as a one-off (OD-D1D6-P2-02,
+// https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379); the reusable mechanism itself stays PROPOSED, so another
+// extension needs a new owner decision on the mechanism, not only on its contract. An extension that is
 // absent, edited, not on the trusted base or out of order contributes NOTHING and closes no other contract (it is reported, never global).
 export const V2_SCOPE_EXTENSION_SCHEMA = 'b3.domain-authority-v2-scope-extension/1';
 export const V2_SCOPE_EXTENSION_PATH_RE = /^docs\/planning\/adoption\/v2\/AUTHORITY_V2\.scope-[0-9]{3}\.json$/;
@@ -187,7 +189,7 @@ export function resolveDomainContractAuthorityV2(options) {
     const view = v2Base ? Object.freeze({ revision: trustedBase.revision, readText: (rel) => trustedBase.readText(rel === ADOPTION_PINS_PATH ? V2_PINS_PATH : rel),
         readTextAt: trustedBase.readTextAt, isAncestor: trustedBase.isAncestor, recordHistoryProblems: trustedBase.recordHistoryProblems }) : null;
 
-    // Genesis scope plus code-pinned add-only extensions (none today). An inactive extension adds no scope and is never a global problem.
+    // Genesis scope plus code-pinned add-only extensions (today: the one-off scope-001 for MDC-P2BR/1). An inactive extension adds no scope and is never a global problem.
     const scoped = effectiveV2Scope({ genesis, pins: V2_SCOPE_EXTENSIONS, readHead: read, readBase: v2Base ? baseRead : null,
         historyProblems: v2Base && typeof trustedBase.scopeExtensionHistoryProblems === 'function' ? trustedBase.scopeExtensionHistoryProblems : null });
     const contracts = {};

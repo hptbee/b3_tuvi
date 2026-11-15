@@ -1,4 +1,5 @@
-// AUTHORITY_V2 wiring into the public V3 runtime (switched ON: V3_DOMAIN_AUTHORITY_V2_BASE is the reviewed main merge 8bb26890, #530).
+// AUTHORITY_V2 wiring into the public V3 runtime (switched ON at merge 8bb26890, #530; base moved to the #606 merge d539bf6e, which adds the
+// one-off MDC-P2BR/1 scope extension and owner record, OD-D1D6-P2-02).
 // Candidate-base cases use a base injected ONLY through the existing test seam (loadPublishedDomainAuthority's revision
 // parameters / createV3ReleaseRuntime's domainAuthority option), inside a private shared clone whose refs/remotes/origin/main is
 // set to this checkout's HEAD. The production pin is asserted to be exactly the reviewed SHA; an explicit null base is the lane-off control.
@@ -24,7 +25,11 @@ import { aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const V2_EXPECTED = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
-    ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`)].sort();
+    ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`),
+    ...['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'].map(d => `MDC-P2BR/1#${d}`)].sort();
+// The 12 decisions of the first v2 base (8bb26890, #530), before the one-off MDC-P2BR/1 adoption (#606).
+const V2_FIRST = V2_EXPECTED.filter(k => !k.startsWith('MDC-P2BR/1#'));
+const FIRST_V2_MERGE = '8bb26890320da7fd7cf233428b1127339a704995';
 const V1_ONLY = k => k.startsWith('MDC-D8/1#') || k.startsWith('MDC-D8A/1#');
 
 let shared = null;
@@ -40,13 +45,13 @@ function candidate() {
     return shared;
 }
 
-// Reviewed AUTHORITY_V2 base: merge of #530, the earliest main-line owner merge that carries the v2 genesis, records and pins.
-const REVIEWED_V2_BASE = '8bb26890320da7fd7cf233428b1127339a704995';
+// Reviewed AUTHORITY_V2 base: merge of #606, which carries the v2 genesis, records, the one-off scope extension 001 and pins.
+const REVIEWED_V2_BASE = 'd539bf6e1f1c0464b448273265ad5457e93b8864';
 
 test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is exactly the reviewed SHA and the published loader returns the combined capability', () => {
     assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, REVIEWED_V2_BASE);
     const src = fs.readFileSync(path.join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
-    assert.match(src, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='8bb26890320da7fd7cf233428b1127339a704995';$/m);
+    assert.match(src, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='d539bf6e1f1c0464b448273265ad5457e93b8864';$/m);
     assert.doesNotMatch(src, /process\.env|argv/);
     // The real checkout yields null (Git-less, shallow, base not accepted) or, when v1 opens, the combined capability on the reviewed bases.
     const cap = loadPublishedDomainAuthority(root, Date.now());
@@ -55,7 +60,7 @@ test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is exactly the reviewed SHA an
         assert.equal(inspectAuthority(cap).trustedBaseRevision, V3_DOMAIN_AUTHORITY_BASE);
         assert.equal(inspectAuthority(cap).trustedBaseRevisionV2, REVIEWED_V2_BASE);
     }
-    // In an accepted clone the default loader is the combined capability on the reviewed base: exactly v1 plus the 12 v2 decisions.
+    // In an accepted clone the default loader is the combined capability on the reviewed base: exactly v1 plus the 15 v2 decisions (12 + MDC-P2BR/1).
     const { dir } = candidate();
     const published = loadPublishedDomainAuthority(dir, Date.now());
     assert.equal(authorityMode(published), COMBINED_AUTHORITY_MODE);
@@ -66,14 +71,18 @@ test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is exactly the reviewed SHA an
     assert.ok([...activeDecisions(v1Explicit)].every(V1_ONLY));
     assert.equal(inspectAuthority(v1Explicit).decisionLanes, undefined);
     assert.deepEqual([...activeDecisions(published)].sort(), [...activeDecisions(v1Explicit), ...V2_EXPECTED].sort());
-    // The main-line commit before the reviewed merge (its first parent, without the v2 records) is refused as a v2 base: v1 unchanged.
-    const before = execFileSync('git', ['-C', dir, 'rev-parse', `${REVIEWED_V2_BASE}^1`], { encoding: 'utf8' }).trim();
+    // The main-line commit before #606 (its first parent) carries the earlier v2 records but not the P2-BR record or extension: exactly
+    // the first 12 v2 decisions, never MDC-P2BR/1.
+    const pre606 = execFileSync('git', ['-C', dir, 'rev-parse', `${REVIEWED_V2_BASE}^1`], { encoding: 'utf8' }).trim();
+    assert.deepEqual([...activeDecisions(loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, pre606))].sort(), [...activeDecisions(v1Explicit), ...V2_FIRST].sort());
+    // The main-line commit before the first v2 merge (without the v2 records) is refused as a v2 base: v1 unchanged.
+    const before = execFileSync('git', ['-C', dir, 'rev-parse', `${FIRST_V2_MERGE}^1`], { encoding: 'utf8' }).trim();
     const refused = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, before);
     assert.equal(authorityMode(refused), 'OWNER_ADOPTION');
     assert.deepEqual([...activeDecisions(refused)].sort(), [...activeDecisions(v1Explicit)].sort());
 });
 
-test('candidate base: the combined capability activates exactly the 12 v2 decisions plus v1 D-8/D-8A, with lane provenance', () => {
+test('candidate base: the combined capability activates exactly the 15 v2 decisions plus v1 D-8/D-8A, with lane provenance', () => {
     const { dir, head } = candidate();
     const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
     const cap = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head);

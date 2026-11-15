@@ -23,10 +23,11 @@ export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
 // is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
 export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
 // AUTHORITY_V2 lane (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md, v2 section). Set by a reviewed change to the full SHA of an accepted
-// origin/main commit that contains the v2 records: merge 8bb26890 (#530) is the earliest main-line owner merge carrying the genesis, the
-// v2 records and adoptionPins.v2.json, byte-identical to every file the v2 lane reads on main today. null would close the lane (v1 only).
+// origin/main commit that contains the v2 records: merge d539bf6e (#606) carries the genesis, the v2 records, the one-off scope extension
+// AUTHORITY_V2.scope-001 and the MDC-P2BR/1 owner record (OD-D1D6-P2-02), and adoptionPins.v2.json. The first v2 base was merge 8bb26890
+// (#530). null would close the lane (v1 only).
 // No environment variable, flag, option or request input sets or overrides it.
-export const V3_DOMAIN_AUTHORITY_V2_BASE='8bb26890320da7fd7cf233428b1127339a704995';
+export const V3_DOMAIN_AUTHORITY_V2_BASE='d539bf6e1f1c0464b448273265ad5457e93b8864';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
