@@ -20,6 +20,13 @@
 // undecided ruling would unblock; nothing is counted as released. For unreleased cells listed in
 // docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json the class comes from that packet (see classifyRemaining);
 // unlisted cells fall back to the research input but are never called SOURCE_READY from it alone.
+// Blocker status follows the ACTIVE domain authority, not the dated packet labels: remaining-cells.json was recomputed before
+// AUTHORITY_V2 was activated (#600), so each of its blockers is re-derived against the decision keys of the pinned adoption records
+// (v1 adoptionPins.json, and adoptionPins.v2.json while V3_DOMAIN_AUTHORITY_V2_BASE is set), closed under `requires` (closeDecisions).
+// A blocker is cleared only when every decision key it needs is active AND none of the active records' scope.leftUnresolved items
+// is lexically named by its verbatim; anything unmapped stays open (fail closed). Mệnh cells use the registered M3 unit blockers
+// (source-dispositions.json) through blockerGroups.unitBlockerCoverage. The cell class then names the decision keys still open.
+// "No open domain decision" is the only eligibility claim: authoring, compilation, evaluator checks and editorial review remain.
 // Runtime-served is DERIVED from declarations and the pin, not executed against a chart: executing needs the backend runtime
 // with node_modules and a Git-capable trusted base, which this documentation script does not require.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
@@ -27,6 +34,9 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getStarById } from '../../backend/src/engine/starCatalog.js';
+import { CONTRACTS, DK, closeDecisions } from '../../backend/src/knowledge/semantics/domainContracts/contracts.js';
+import { decisionsForStatements } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
+import { unitBlockerCoverage } from '../../backend/src/knowledge/semantics/domainContracts/blockerGroups.js';
 
 const ROOT = new URL('../../', import.meta.url);
 const rd = (p) => readFileSync(new URL(p, ROOT), 'utf8').replace(/\r\n/g, '\n');
@@ -56,6 +66,32 @@ for (const n of readdirSync(new URL(V2_DIR, ROOT)).filter((x) => x.endsWith('.js
   const keys = JSON.parse(text)?.scope?.decisionKeys;
   if (Array.isArray(keys)) V2_SCOPE.set(sha, keys);
 }
+// ---- active domain authority (static derivation from the pinned records) ----
+// v1 lane: records under docs/planning/adoption/ whose LF sha256 is in adoptionPins.json; v2 lane: records under
+// docs/planning/adoption/v2/ pinned in adoptionPins.v2.json, counted only while V3_DOMAIN_AUTHORITY_V2_BASE is a full SHA.
+// Owner adoption records give the decisions whose statements are all adopted (authority.js decisionsForStatements); AI-delegated
+// records give scope.decisionKeys. Any other schema or status adds nothing. Like the runtime-served column this is a static upper
+// bound: ancestry and record presence at the trusted bases are checked only by the runtime loader.
+const lfSha = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
+const AUTH_RECORDS = [];
+for (const [dir, lane, pins] of [['docs/planning/adoption/', 'V1', V1_PINS], [V2_DIR, 'V2', V2_PINS]]) {
+  for (const n of readdirSync(new URL(dir, ROOT)).filter((x) => x.endsWith('.json')).sort()) {
+    const text = rd(`${dir}${n}`), sha = lfSha(text);
+    if (!pins.has(sha)) continue;
+    const r = JSON.parse(text);
+    let keys = [];
+    if (r.schema === 'b3.owner-adoption/1' && r.status === 'ADOPTED' && r.decision === 'ADOPT') {
+      const c = CONTRACTS.find((x) => x.decisionId === r.decisionRef?.decisionId);
+      keys = c ? decisionsForStatements(c, r.statementsAdopted ?? []).map((id) => `${c.id}#${id}`) : [];
+    } else if (r.schema === 'b3.ai-delegated-domain-decision/1' && r.status === 'DELEGATED_DECISION_RECORDED' && Array.isArray(r.scope?.decisionKeys)) keys = r.scope.decisionKeys;
+    const on = lane === 'V1' || (typeof v2Pin === 'string' && v2Pin !== 'UNKNOWN');
+    AUTH_RECORDS.push({ path: `${dir}${n}`, lane, sha, on, keys, leftUnresolved: r.scope?.leftUnresolved ?? [] });
+  }
+}
+const UNMATCHED_PINS = [...V1_PINS].filter((s) => !AUTH_RECORDS.some((r) => r.lane === 'V1' && r.sha === s)).concat([...V2_PINS].filter((s) => !AUTH_RECORDS.some((r) => r.lane === 'V2' && r.sha === s)));
+const ACTIVE = closeDecisions(AUTH_RECORDS.filter((r) => r.on).flatMap((r) => r.keys));
+const KNOWN_KEYS = CONTRACTS.flatMap((c) => c.decisions.map((d) => `${c.id}#${d.id}`));
+const INACTIVE = KNOWN_KEYS.filter((k) => !ACTIVE.has(k));
 
 const STARS = ledger.starOrder, PALACES = ledger.palaceOrder;
 const unitIdOf = (cid) => Buffer.from(cid.slice(4), 'base64url').toString('utf8');
@@ -193,22 +229,24 @@ const M = {
 
 // ---- coverage classes ----
 const input = js('docs/planning/chinhtinh-campaign/coverage-research-input.json');
-const CLASSES = ['RELEASED', 'READY_TO_RELEASE', 'SOURCE_READY_NEEDS_IMPLEMENTATION', 'NEEDS_EDITORIAL_REVIEW', 'BLOCKED_D1', 'BLOCKED_D3', 'BLOCKED_H5', 'BLOCKED_OTHER_DOMAIN', 'SOURCE_LIMITED', 'NO_SOURCE', 'NOT_RESEARCHED'];
-const CODE = { RELEASED: 'REL', READY_TO_RELEASE: 'RTR', SOURCE_READY_NEEDS_IMPLEMENTATION: 'SRI', NEEDS_EDITORIAL_REVIEW: 'NER', BLOCKED_D1: 'BD1', BLOCKED_D3: 'BD3', BLOCKED_H5: 'BH5', BLOCKED_OTHER_DOMAIN: 'BOD', SOURCE_LIMITED: 'SL', NO_SOURCE: 'NS', NOT_RESEARCHED: 'NR' };
+const CLASSES = ['RELEASED', 'READY_TO_RELEASE', 'SOURCE_READY_NEEDS_IMPLEMENTATION', 'NEEDS_EDITORIAL_REVIEW', 'NO_OPEN_DOMAIN_DECISION', 'BLOCKED_D1', 'BLOCKED_D3', 'BLOCKED_H5', 'BLOCKED_OTHER_DOMAIN', 'SOURCE_LIMITED', 'NO_SOURCE', 'NOT_RESEARCHED'];
+const CODE = { RELEASED: 'REL', READY_TO_RELEASE: 'RTR', SOURCE_READY_NEEDS_IMPLEMENTATION: 'SRI', NEEDS_EDITORIAL_REVIEW: 'NER', NO_OPEN_DOMAIN_DECISION: 'NOD', BLOCKED_D1: 'BD1', BLOCKED_D3: 'BD3', BLOCKED_H5: 'BH5', BLOCKED_OTHER_DOMAIN: 'BOD', SOURCE_LIMITED: 'SL', NO_SOURCE: 'NS', NOT_RESEARCHED: 'NR' };
 const DEF = {
   RELEASED: 'The artifact has at least one released unit in the cell (canonical).',
   READY_TO_RELEASE: 'A withheld unit has an AI approval on its current digest and no recorded blocker; only artifact regeneration remains.',
   SOURCE_READY_NEEDS_IMPLEMENTATION: 'A clause is computable under adopted decisions (no blocker) but no unit is authored yet.',
   NEEDS_EDITORIAL_REVIEW: 'A unit exists (artifact withheld, or a registered unit with only adopted blockers) and needs a fresh AI editorial review or revision.',
-  BLOCKED_D1: 'Best clause is blocked only by D-1/D-6 (brightness), not adopted.',
-  BLOCKED_D3: 'Best clause is blocked only by D-3 (Tu Hoa), not adopted.',
-  BLOCKED_H5: 'Best clause is blocked only by H5 (SECTION_SCOPE: whether a section-level adverse clause acts as an exclusion), no ruling.',
-  BLOCKED_OTHER_DOMAIN: 'Every clause needs something beyond one of D-1/D-3/H5 alone: CO-1, EX-1, SOLO-DEF, an identity or undefined set, a predicate, an owner gate, or two or more decisions.',
+  NO_OPEN_DOMAIN_DECISION: 'Every blocker the remaining-cells packet records is covered by an active decision key (static reading; Mệnh via registered M3 units). Not a source-ready, computability or eligibility claim: a unit must still be authored or revised, compiled, evaluated and pass a fresh editorial review.',
+  BLOCKED_D1: 'Every open item is brightness: MDC-P2BR/1#P2-BR (not adopted), MDC-P2BR/1#P2-BR-DN, or the Thái Dương P2 grade outside Nô Bộc / Tài Bạch (no contract). The Mệnh key MDC-D1-D6/1#D1 is active and is never an open item here.',
+  BLOCKED_D3: 'An open Tứ Hóa key (MDC-D3/1 other than the active L-10) and nothing else except brightness.',
+  BLOCKED_H5: 'MDC-P2SETS/1#P2-J2-604 open and nothing else except brightness.',
+  BLOCKED_OTHER_DOMAIN: 'Some open item has no single decision key: a leftUnresolved operand of an active record (耗忌, 兇殺, 空亡 lines, 相生 beyond 寅, 三方, J2:833 scope), SOLO-DEF outside Mệnh, a Mệnh set/identity, an editorial gate (R-PP1), an unmapped packet type, or a mix.',
   SOURCE_LIMITED: 'Source located but gives no computable condition for the cell (ledger SOURCE_LIMITED, or a SOURCE-LIMITED configuration).',
   NO_SOURCE: 'No J2 entry or clause for the star in this palace.',
   NOT_RESEARCHED: 'No research input covers the cell.',
 };
 const GAIN_NOW = new Set(['READY_TO_RELEASE', 'SOURCE_READY_NEEDS_IMPLEMENTATION', 'NEEDS_EDITORIAL_REVIEW']);
+// NO_OPEN_DOMAIN_DECISION is reported separately and is NOT counted as gain-now: the static reading is not a verified computable clause.
 const famOf = (c) => (c === 'D-1' ? 'D1' : c === 'D-3' ? 'D3' : c === 'SECTION_SCOPE' ? 'H5' : null);
 const PURE = { 'D-1': 'BLOCKED_D1', 'D-3': 'BLOCKED_D3', SECTION_SCOPE: 'BLOCKED_H5' };
 const DEC = { D1: ['D-1'], D3: ['D-3'], H5: ['SECTION_SCOPE'] };
@@ -294,9 +332,123 @@ function classifyRemaining(types) {
   if ([...t].every((k) => k === 'D-1' || SOURCE_SHAPE.has(k))) return 'SOURCE_LIMITED';
   return 'BLOCKED_OTHER_DOMAIN';
 }
-// Blocker type -> owner decision that would clear it. Types not listed (NO_ENTRY, OTHER:*, source-shape) are never cleared.
-const CLEARED_BY = { 'D-1': 'D-1', 'D-3': 'D-3', UNDEFINED_SET: 'UNDEF', KIEN_ZONE: 'UNDEF', HAO_KHONGVONG_IDENTITY: 'HAO', H5_J2_604: 'H5', TAT_ACH_J2_664: 'TATACH' };
 const rcTypes = (c) => [...new Set((c.blockers || []).map((b) => b.type))];
+
+// ---- blocker -> decision keys still open, under the ACTIVE authority ----
+// Open items that no contract key covers (named after the record's scope.leftUnresolved entry, or the packet type). Fail closed.
+const OPEN_ITEMS = {
+  'OPEN:TD-DN-GRADE-P2': 'Thái Dương P2 grade outside Nô Bộc / Tài Bạch (P2-BR-DN covers only those two palaces; DN_GRADE_OPEN)',
+  'OPEN:HAOJI-COMPOUND': '耗忌 / 家忌 compound (MDC-D3/1 leftUnresolved "耗忌 and 家忌 compounds")',
+  'OPEN:SHA-UNDEFINED': '兇 / 兇殺 / 惡殺 / 諸殺 / 耗殺 / 劫殺 / 刑殺 (MDC-P2SETS/1 leftUnresolved SHA and J2-604)',
+  'OPEN:JI-WIDER': '諸吉星 wider arm (MDC-P2SETS/1 leftUnresolved JI)',
+  'OPEN:XIANGSHENG-NON-YIN': '相生 at every branch except 寅 (MDC-P2SETS/1 leftUnresolved XIANGSHENG-ZHI)',
+  'OPEN:KONG-LISTED': '落空亡 J2:349, 劫殺空亡 J2:671, 陷空 J2:714, 截路空亡 / 旬空 (MDC-P2SETS/1 leftUnresolved KONG)',
+  'OPEN:KIAN-SANFANG': 'adverse listed star in 三方 (MDC-P2SETS/1 leftUnresolved KIAN: disclosed or UNRESOLVED)',
+  'OPEN:RECIPROCAL-SCOPE': 'scope of 加四殺空劫亦克早 at J2:833 and conditional 加殺 clauses (MDC-P2SETS/1 leftUnresolved RECIPROCAL)',
+  'OPEN:TEMPORAL': '流年 / 限 clause in a natal entry (MDC-D3/1 leftUnresolved "natal only"; temporal layer owner-deferred)',
+  'OPEN:SOLO-DEF-P2': '單居 / 獨守 outside Mệnh (MDC-D8A/1#D8A-SOLO is Mệnh SCOPE-1 only)',
+  'OPEN:MENH-SET-IDENTITY': 'set or identity operand in a Mệnh cell (MDC-P2SETS/1 keys reach P2 palaces only)',
+  'EDITORIAL:R-PP1': 'OD-PP-1 co-live contrary-clause test and a REVISIONS-n successor (editorial, not a domain decision)',
+};
+// RECIPROCAL_CONTRADICTION was a source shape in the dated packet; MDC-P2SETS/1#P2-RECIPROCAL (RC-B) now decides it.
+const SOURCE_SHAPE_TYPES = new Set([...SOURCE_SHAPE].filter((t) => t !== 'RECIPROCAL_CONTRADICTION'));
+const BRIGHTNESS = new Set([DK.P2_BR, DK.P2_BR_DN, 'OPEN:TD-DN-GRADE-P2']);
+const isD3Family = (k) => k.startsWith('MDC-D3/');
+const isH5Family = (k) => k === DK.P2_J2_604;
+// Lexical operand scan of one P2 verbatim (J2 text) -> decision keys / open items it needs. Compounds and leftUnresolved
+// tokens are matched first and removed, so a compound is never read as its parts alone.
+function operandNeeds(verbatim, j2Line) {
+  let s = String(verbatim ?? '');
+  const need = new Set();
+  const take = (re, ...items) => { if (re.test(s)) { items.forEach((x) => need.add(x)); s = s.replace(new RegExp(re.source, 'g'), ''); } };
+  take(/耗忌|家忌/, 'OPEN:HAOJI-COMPOUND', DK.L10, DK.P2_HAO);
+  take(/流年|大限|小限/, 'OPEN:TEMPORAL');
+  take(/劫殺空亡/, 'OPEN:SHA-UNDEFINED', 'OPEN:KONG-LISTED');
+  take(/兇殺|惡殺|諸殺|耗殺|劫殺|刑殺|兇/, 'OPEN:SHA-UNDEFINED');
+  take(/截路|旬空|空亡/, 'OPEN:KONG-LISTED');
+  if (j2Line === 714 && /陷空/.test(s)) take(/陷空/, 'OPEN:KONG-LISTED');
+  take(/諸吉/, 'OPEN:JI-WIDER');
+  take(/相生/, DK.P2_XIANGSHENG_ZHI, 'OPEN:XIANGSHENG-NON-YIN');
+  take(/單居|獨守/, 'OPEN:SOLO-DEF-P2');
+  take(/三方/, DK.P2_KIAN, 'OPEN:KIAN-SANFANG');
+  take(/化[祿權科忌]|科權|權祿|科祿|祿權|忌/, DK.L10);
+  take(/四殺/, DK.P2_SISHA);
+  take(/七殺|生殺/);
+  take(/殺/, DK.P2_SHA);
+  take(/吉/, DK.P2_JI);
+  take(/耗/, DK.P2_HAO);
+  take(/空/, DK.P2_KONG);
+  take(/見/, DK.P2_KIAN);
+  return need;
+}
+// One packet blocker -> { needs: Set, base: what the type itself needs }.
+function blockerNeeds(b, palace, star) {
+  const t = b.type, needs = new Set();
+  const isMenh = palace === 'menh';
+  if (t === 'NO_ENTRY') { needs.add('SOURCE:NO_ENTRY'); return needs; }
+  if (SOURCE_SHAPE_TYPES.has(t)) { needs.add(`SOURCE:${t}`); return needs; }
+  if (t === 'OTHER:R-PP1_RELATION') { needs.add('EDITORIAL:R-PP1'); return needs; }
+  if (t === 'D-1') {
+    if (isMenh) { needs.add(DK.D1); if (star === 'thai_duong') needs.add(DK.DN_COMBINED); }
+    else {
+      needs.add(DK.P2_BR);
+      if (star === 'thai_duong' || /太陽/.test(b.verbatim ?? '')) needs.add(palace === 'no_boc' || palace === 'tai_bach' ? DK.P2_BR_DN : 'OPEN:TD-DN-GRADE-P2');
+    }
+  } else if (t === 'D-3') needs.add(DK.L10);
+  else if (t === 'H5_J2_604') needs.add(DK.P2_J2_604);
+  else if (t === 'KIEN_ZONE') needs.add(DK.P2_KIAN);
+  else if (t === 'RECIPROCAL_CONTRADICTION') { needs.add(DK.P2_RECIPROCAL); if (/加殺/.test(b.verbatim ?? '') || (b.j2Line === 833 && /加四殺空劫/.test(b.verbatim ?? ''))) needs.add('OPEN:RECIPROCAL-SCOPE'); }
+  else if (t === 'OTHER:SOLO-DEF') needs.add(isMenh ? DK.D8A : 'OPEN:SOLO-DEF-P2');
+  else if (t === 'UNDEFINED_SET' || t === 'HAO_KHONGVONG_IDENTITY') { /* operands come from the verbatim scan below */ }
+  else needs.add(`UNMAPPED:${t}`);
+  if (b.j2Line === 833 && /加四殺空劫亦克早/.test(b.verbatim ?? '')) needs.add('OPEN:RECIPROCAL-SCOPE');
+  if (b.j2Line === 349) needs.add('OPEN:KONG-LISTED');
+  const ops = operandNeeds(b.verbatim, b.j2Line);
+  if (isMenh) {
+    // Mệnh: P2-SETS keys do not reach; any set / identity operand stays open. Tứ Hóa (L-10) and brightness keys are M3 keys.
+    for (const k of ops) needs.add(k.startsWith('MDC-P2SETS/') ? 'OPEN:MENH-SET-IDENTITY' : k === 'OPEN:SOLO-DEF-P2' ? DK.D8A : k);
+  } else ops.forEach((k) => needs.add(k));
+  // An identity / set blocker whose verbatim names no recognised operand cannot be cleared.
+  if ((t === 'UNDEFINED_SET' || t === 'HAO_KHONGVONG_IDENTITY') && !ops.size && b.j2Line !== 349) needs.add(`UNMAPPED:${t}`);
+  needs.delete(undefined);
+  return needs;
+}
+const openOf = (needs) => [...needs].filter((k) => !ACTIVE.has(k)).sort();
+// Mệnh: registered M3 units (engineering dispositions) checked by blockerGroups.unitBlockerCoverage under ACTIVE. A cell has no open
+// unit-level decision when one READY_PENDING_DECISION unit is fully covered; otherwise the fewest uncovered groups of any such unit.
+const MENH_DISP_PATH = 'docs/engineering/release-preparation/remaining-menh-five/source-dispositions.json';
+const menhDisp = js(MENH_DISP_PATH);
+function menhUnitOpen(star) {
+  const us = menhDisp.units.filter((u) => u.unitId.split(':')[2] === star && u.encodeStatus === 'READY_PENDING_DECISION');
+  if (!us.length) return { units: 0, covered: [], open: ['UNMAPPED:NO_READY_M3_UNIT'] };
+  const cov = us.map((u) => ({ u, c: unitBlockerCoverage(u.blockers, ACTIVE, { starId: star }) }));
+  const covered = cov.filter((x) => x.c.covered).map((x) => x.u.unitId);
+  if (covered.length) return { units: us.length, covered, open: [] };
+  const best = cov.sort((a, b) => a.c.uncovered.length - b.c.uncovered.length || a.u.unitId.localeCompare(b.u.unitId))[0];
+  return { units: us.length, covered, open: best.c.uncovered.map((g) => `M3-GROUP:${g}`).sort() };
+}
+// Cell open set: union over the cell's packet blockers (fail closed: a clause free of one blocker is not credited separately).
+function activeOpen(rcRow, palace, star) {
+  const perBlocker = (rcRow.blockers || []).map((b) => ({ b, open: openOf(blockerNeeds(b, palace, star)) }));
+  let open = new Set(perBlocker.flatMap((x) => x.open));
+  let menh = null;
+  if (palace === 'menh') {
+    menh = menhUnitOpen(star);
+    // D-1 / D-3 packet rows describe the registered units; the unit check replaces them. Other rows still apply.
+    open = new Set(perBlocker.filter((x) => x.b.type !== 'D-1' && x.b.type !== 'D-3').flatMap((x) => x.open).concat(menh.open));
+  }
+  return { open: [...open].sort(), perBlocker, menh };
+}
+function classifyOpen(open) {
+  if (open.includes('SOURCE:NO_ENTRY')) return 'NO_SOURCE';
+  if (!open.length) return 'NO_OPEN_DOMAIN_DECISION';
+  const rest = (pred) => open.filter((k) => !pred(k) && !BRIGHTNESS.has(k));
+  if (open.every((k) => BRIGHTNESS.has(k))) return 'BLOCKED_D1';
+  if (open.some(isD3Family) && !rest(isD3Family).length) return 'BLOCKED_D3';
+  if (open.some(isH5Family) && !rest(isH5Family).length) return 'BLOCKED_H5';
+  if (open.some((k) => k.startsWith('SOURCE:')) && !rest((k) => k.startsWith('SOURCE:')).length) return 'SOURCE_LIMITED';
+  return 'BLOCKED_OTHER_DOMAIN';
+}
 const cellInfo = new Map();
 const L15 = (cell) => cells.get(cell);
 for (const palace of PALACES) for (const star of STARS) {
@@ -311,9 +463,12 @@ for (const palace of PALACES) for (const star of STARS) {
   else if (L15(cell)?.state === 'SOURCE_LIMITED') cls = 'SOURCE_LIMITED';
   else { cls = 'NO_SOURCE'; reason = input.palaces[palace]?.missingHostEntries.includes(star) ? 'no J2 entry for this star in this palace (research input missingHostEntries)' : 'no clause for the star in this palace'; if (L15(cell)?.sourceLocated === 'LOCATED') reason += '; ledger snapshot says LOCATED (ledger scope differs)'; }
   const rcRow = rcByCell.get(cell);
-  let rcSrc = null;
+  let rcSrc = null, act = null, datedCls = null;
   if (cls !== 'RELEASED' && rcRow?.outcome === 'BLOCKED' && classifyRemaining(rcTypes(rcRow))) {
-    cls = classifyRemaining(rcTypes(rcRow)); rcSrc = rcRow; reason = 'class from remaining-cells.json (supersedes coverage-research-input.json)';
+    datedCls = classifyRemaining(rcTypes(rcRow));
+    act = activeOpen(rcRow, palace, star);
+    cls = classifyOpen(act.open); rcSrc = rcRow;
+    reason = `class from remaining-cells.json blockers re-derived against the active authority (dated packet class ${datedCls})`;
   } else if (cls !== 'RELEASED') {
     if (rcRow) reason = [reason, `remaining-cells.json row says ${rcRow.outcome} but the artifact does not release the cell; fallback class`].filter(Boolean).join('; ');
     if (cls === 'SOURCE_READY_NEEDS_IMPLEMENTATION') { cls = 'NOT_RESEARCHED'; reason = [reason, 'stale research input claims source-ready; not re-verified by remaining-cells.json, so not called SOURCE_READY'].filter(Boolean).join('; '); }
@@ -327,13 +482,14 @@ for (const palace of PALACES) for (const star of STARS) {
   const same = cl.filter((c) => c.cls === cls);
   const best = [...(same.length ? same : cl)].sort((a, b) => ORDER(a.cls) - ORDER(b.cls) || (a.rank ?? 1e9) - (b.rank ?? 1e9) || (a.j2 ?? 0) - (b.j2 ?? 0))[0];
   const minRank = Math.min(Infinity, ...ready.map((c) => c.rank ?? Infinity));
-  cellInfo.set(cell, { palace, star, cls, reason, cl, rcSrc, ready, rev, blocked, sufficient, hist, best, minRank, row });
+  cellInfo.set(cell, { palace, star, cls, reason, cl, rcSrc, act, datedCls, ready, rev, blocked, sufficient, hist, best, minRank, row });
 }
 
 // owner / next action / gain
 const OWNER = {
   READY_TO_RELEASE: 'Lead (regenerate artifact with buildV3Release.mjs)',
   NEEDS_EDITORIAL_REVIEW: 'fresh Opus editorial reviewer via prepare-ai-review / record-ai-review.mjs',
+  NO_OPEN_DOMAIN_DECISION: 'palace / Mệnh author agent (static reading only; verify clause scope before authoring)',
   SOURCE_LIMITED: 'Claude domain owner (source search only)',
   NO_SOURCE: 'Claude domain owner (source search only)',
   NOT_RESEARCHED: 'palace research agent',
@@ -357,6 +513,19 @@ for (const ci of cellInfo.values()) {
     NO_SOURCE: 'Source search only; show the neutral unavailable message until a source is located',
     NOT_RESEARCHED: 'Run palace research',
   }[ci.cls];
+  if (ci.act) {
+    // Active-authority derived cells: owner and next action name the keys / items still open.
+    const open = ci.act.open.filter((k) => !k.startsWith('SOURCE:'));
+    if (ci.cls.startsWith('BLOCKED')) {
+      ci.owner = `project owner: ${open.join(', ')}`;
+      ci.next = `Evidence packet only; open: ${open.join(', ')}; then author and fresh editorial review`;
+    } else if (ci.cls === 'NO_OPEN_DOMAIN_DECISION') {
+      ci.owner = OWNER.NO_OPEN_DOMAIN_DECISION;
+      ci.next = ci.palace === 'menh'
+        ? `Prepare a V3 candidate from a blocker-covered M3 unit (${ci.act.menh.covered.slice(0, 3).join(', ')}${ci.act.menh.covered.length > 3 ? ', ...' : ''}); compile, evaluate, fresh editorial review`
+        : 'Author a unit for a clause the cleared blockers cover; verify clause scope, compile, evaluate, fresh editorial review';
+    }
+  }
   ci.gainNow = GAIN_NOW.has(ci.cls) ? 1 : 0;
   ci.gainIfUnblocked = ci.cls.startsWith('BLOCKED') ? 1 : 0;
 }
@@ -379,26 +548,24 @@ for (const [p, v] of Object.entries(input.palaces)) for (const c of v.clauses) {
 }
 if (problems.length) { console.error(`COVERAGE CLASS VALIDATION FAILED:\n- ${problems.join('\n- ')}`); process.exit(1); }
 
-// impact of one undecided ruling (or a set): nothing here counts as released
-const uncovered = [...cellInfo.values()].filter((c) => c.cls !== 'RELEASED');
-function impact(label, ruling) {
-  const codes = new Set(ruling);
-  const touching = uncovered.map((c) => ({ c, cl: c.cl.filter((x) => x.codes.some((k) => codes.has(k) || (ruling.includes('D-3') && k === 'D-3/FAIL_CLOSED'))) })).filter((x) => x.cl.length);
-  const sufficient = uncovered.map((c) => ({ c, cl: c.cl.filter((x) => x.codes.length && x.codes.every((k) => codes.has(k))) })).filter((x) => x.cl.length);
-  const newCells = sufficient.filter((x) => !GAIN_NOW.has(x.c.cls));
-  return {
-    label,
-    units: touching.reduce((n, x) => n + x.cl.length, 0),
-    byKind: ['clause', 'config', 'unit'].map((k) => `${touching.reduce((n, x) => n + x.cl.filter((y) => y.kind === k).length, 0)} ${k === 'unit' ? 'Menh/other units' : `${k}s`}`).join(', '),
-    cells: touching.length,
-    sufficientUnits: sufficient.reduce((n, x) => n + x.cl.length, 0),
-    sufficientCells: sufficient.length,
-    newCells: newCells.length,
-    newCellList: newCells.map((x) => x.c),
-    already: sufficient.length - newCells.length,
-  };
-}
-const IMPACT = [impact('D-1/D-6 (brightness)', ['D-1']), impact('H5 (SECTION_SCOPE)', ['SECTION_SCOPE']), impact('D-3 (Tu Hoa), for context', ['D-3']), impact('D-1 + H5 together', ['D-1', 'SECTION_SCOPE'])];
+// Active-authority view of the unreleased cells classified from remaining-cells.json (nothing here is decided or released).
+const rcOpen = [...cellInfo.values()].filter((c) => c.act);
+const nonSource = (c) => c.act.open.filter((k) => !k.startsWith('SOURCE:'));
+const clearedBy = (c) => [...new Set(c.act.perBlocker.flatMap((x) => [...blockerNeeds(x.b, c.palace, c.star)].filter((k) => ACTIVE.has(k))).concat(c.palace === 'menh' && c.act.menh.covered.length ? ['(M3 units covered)'] : []))].sort();
+const OPEN_ALL = [...new Set(rcOpen.flatMap(nonSource))].sort();
+const openLabel = (k) => OPEN_ITEMS[k] ?? (k.startsWith('MDC-') ? 'contract decision key, not active' : k.startsWith('M3-GROUP:') ? 'M3 blocker group uncovered by every READY_PENDING_DECISION unit' : k.startsWith('UNMAPPED:') ? 'packet blocker type no decision maps (fail closed)' : '');
+const OPEN_IMPACT = OPEN_ALL.map((k) => ({ k, touched: rcOpen.filter((c) => nonSource(c).includes(k)), alone: rcOpen.filter((c) => !c.act.open.some((x) => x.startsWith('SOURCE:')) && nonSource(c).length === 1 && nonSource(c)[0] === k) }))
+  .sort((x, y) => y.alone.length - x.alone.length || y.touched.length - x.touched.length || x.k.localeCompare(y.k));
+const GAIN_SETS = [['MDC-P2BR/1#P2-BR alone', [DK.P2_BR]], ['MDC-P2BR/1#P2-BR + #P2-BR-DN', [DK.P2_BR, DK.P2_BR_DN]], ['All brightness items (P2-BR, P2-BR-DN, Thái Dương P2 grade outside Nô Bộc / Tài Bạch)', [...BRIGHTNESS]], ['Every open item', OPEN_ALL]]
+  .map(([label, ds]) => { const hit = rcOpen.filter((c) => !c.act.open.some((x) => x.startsWith('SOURCE:')) && nonSource(c).length && nonSource(c).every((k) => ds.includes(k))); return { label, n: hit.length, list: hit.map((c) => `${c.palace}:${c.star}`) }; });
+// Author reclassification proposals relayed by the integration coordinator (2026-11-15). ANNOTATIONS ONLY: they never change a
+// class; the mechanical class above stands until the packet evidence itself changes. Not verified by this generator.
+const PROPOSED = [
+  { cell: 'quan_loc:thien_dong', from: 'SOURCE_LIMITED', to: 'BLOCKED_D1', basis: 'J2:743 locator missed by the packet (MID_ENTRY_TAIL reading)' },
+  { cell: 'huynh_de:pha_quan', from: 'SOURCE_LIMITED', to: 'BLOCKED_D1', basis: 'J2:567' },
+  { cell: 'tat_ach:tham_lang', from: 'NO_SOURCE', to: 'SOURCE_LIMITED', basis: 'KRB37 Q&A clause' },
+];
+const DATED_CMP = CLASSES.map((k) => ({ k, dated: rcOpen.filter((c) => c.datedCls === k).length, now: rcOpen.filter((c) => c.cls === k).length })).filter((x) => x.dated || x.now);
 
 const esc = (s) => String(s).replace(/\|/g, '\\|');
 const ids = (us) => (us.length ? us.map((u) => `\`${u.unitId}\``).join('<br>') : '-');
@@ -411,7 +578,7 @@ out.push(`Inputs: \`v3-release.v1.json\` (${M.registeredCandidates} major-star c
 out.push(supportingLine, '');
 const short = (s, n = 110) => { const t = String(s ?? ''); return t.length > n ? `${t.slice(0, n)}...` : t; };
 const evid = (ci) => {
-  if (ci.rcSrc) return `${ci.rcSrc.blockers.map((b) => `${b.type}${b.j2Line ? ` J2:${b.j2Line}` : ''} ${short(b.verbatim, 60)}`).join('; ')}; ${ci.reason}`;
+  if (ci.rcSrc) return `${ci.rcSrc.blockers.map((b) => `${b.type}${b.j2Line ? ` J2:${b.j2Line}` : ''} ${short(b.verbatim, 60)}`).join('; ')}; open: ${ci.act.open.join(', ') || 'none'}; ${ci.reason}`;
   const b = ci.best;
   const parts = [];
   if (b) parts.push(`${short(b.ref, 140)}${b.codes.length ? ` [${b.codes.join(' + ')}]` : ''}${b.kind !== 'clause' && b.text ? `: ${short(b.text, 100)}` : ''}`);
@@ -422,7 +589,7 @@ const evid = (ci) => {
 };
 const ciList = [...cellInfo.values()];
 out.push('## Coverage classes (every cell has exactly one)', '');
-out.push('Method: a cell takes the BEST class of any non-released clause in it (best-first order below). A cell is `BLOCKED_D1` only when no clause is better and every clause is gated by D-1, and so on. `BLOCKED_OTHER_DOMAIN` means no clause is blocked by exactly one of D-1/D-3/H5 alone (see "also unlocks alone" in the cell table for cells whose best clause is not a single-decision one). Clause units are J2 clauses (10 palaces), Tai Bach host configurations (STATUS.md rows), or registered Menh M3 units. RELEASED is taken from the artifact and validated against it; the research input only supplies the non-released clauses.', '');
+out.push('Method: a cell takes the BEST class of any non-released clause in it (best-first order below). A cell is `BLOCKED_D1` only when no clause is better and every clause is gated by D-1, and so on. `BLOCKED_OTHER_DOMAIN` means no clause is blocked by exactly one of D-1/D-3/H5 alone (see "also unlocks alone" in the cell table for cells whose best clause is not a single-decision one). Clause units are J2 clauses (10 palaces), Tai Bach host configurations (STATUS.md rows), or registered Menh M3 units. RELEASED is taken from the artifact and validated against it; the research input only supplies the non-released clauses. Every unreleased cell listed in `remaining-cells.json` is instead classed by the decision keys still OPEN under the active domain authority (see "Active domain authority" and "Per-cell open items" below): the dated packet blocker labels are re-derived, unmapped blockers stay open (fail closed), and `NO_OPEN_DOMAIN_DECISION` claims only that no recorded blocker needs an inactive decision.', '');
 out.push('| Code | Class | Cells | Definition |', '|---|---|--:|---|');
 for (const k of CLASSES) out.push(`| ${CODE[k]} | ${k} | ${countsByClass[k]} | ${DEF[k]} |`);
 out.push(`| | **Total** | **${ciList.length}** | |`, '');
@@ -437,19 +604,30 @@ out.push(`### Next new cells (${ranked.length} cells could be newly covered with
 out.push('Order: class (READY_TO_RELEASE, SOURCE_READY_NEEDS_IMPLEMENTATION, NEEDS_EDITORIAL_REVIEW), then the research shortlist order of the best computable clause (batch, rank; the shortlist favours Phuc Duc, Thien Di, Dien Trach, No Boc first), then the number of computable clauses. This is a work-ordering aid, not a release decision. Gain is 1 only if a unit passes the full gate (fresh editorial review, regression validation) and the cell would then be newly covered. Top 40:', '');
 out.push('| # | Cell | Class | Computable clauses | Best clause (J2 line) | Owner |', '|--:|---|---|--:|---|---|');
 ranked.slice(0, 40).forEach((c, i) => out.push(`| ${i + 1} | ${c.palace}:${c.star} | ${CODE[c.cls]} | ${c.ready.length} | ${esc(short(c.best?.ref ?? '-', 130))} | ${esc(c.owner)} |`));
-out.push('', '### D-1 and H5 impact (nothing here is counted as released or decided)', '');
-out.push('"Blocked units" counts non-released clauses (10 palaces), configurations (Tai Bach) and registered units (Menh) whose blocker set includes the ruling. "Sufficient" units are blocked by that ruling and nothing else. "New source-ready cells" are uncovered cells that have at least one sufficient unit and are not already in a gain-now class (READY, SOURCE_READY, NEEDS_EDITORIAL_REVIEW): they would become source-ready, with a unit still to author and review. H5 assumes the ruling that a section-level adverse clause does not scope onto star entries (as the P2 star-specs already encode); the opposite ruling keeps those units blocked, because the section clause carries undefined 殺 and 忌 operands. `D-3/FAIL_CLOSED` blockers count as touching D-3 but are never sufficient (the same tail also has an open 空 identity).', '');
-out.push('| Ruling | Blocked units (by kind) | Uncovered cells affected | Sufficient units | New source-ready cells | Sufficient cells already source-ready | New cells |', '|---|---|--:|--:|--:|--:|---|');
-for (const x of IMPACT) out.push(`| ${x.label} | ${x.units} (${x.byKind}) | ${x.cells} | ${x.sufficientUnits} | ${x.newCells} | ${x.already} | ${x.newCellList.map((c) => `${c.palace}:${c.star}`).join(', ') || '-'} |`);
-out.push('');
-const DLABEL = { 'D-1': 'D-1/D-6 brightness', 'D-3': 'D-3 Tu Hoa', UNDEF: 'undefined-set and Kien-zone definitions', HAO: '耗/空亡 identity', H5: 'H5 J2:604 section scope', TATACH: 'Tat Ach J2:664 ruling' };
-const rcOpen = ciList.filter((c) => c.rcSrc);
-const GAIN = [['D-1 alone', ['D-1']], ['D-1 + undefined-set definitions', ['D-1', 'UNDEF']], ['D-1 + D-3', ['D-1', 'D-3']], ['D-1 + 耗/空亡 identity', ['D-1', 'HAO']], ['All decisions (D-1, D-3, UNDEF, HAO, H5, TATACH)', Object.keys(DLABEL)]]
-  .map(([label, ds]) => { const hit = rcOpen.filter((c) => rcTypes(c.rcSrc).every((t) => ds.includes(CLEARED_BY[t]))); return { label, n: hit.length, list: hit.map((c) => `${c.palace}:${c.star}`) }; });
-out.push('### Gain if adopted (remaining-cells.json; nothing here is decided or released)', '');
-out.push(`Counts unreleased cells (of ${rcOpen.length} classified from remaining-cells.json) whose blockers would ALL be cleared. Blocker type -> decision: ${Object.entries(CLEARED_BY).map(([t, d]) => `${t} -> ${DLABEL[d]}`).join('; ')}. NO_ENTRY, OTHER:*, MID_ENTRY_TAIL and RECIPROCAL_CONTRADICTION are never cleared by a decision. A cleared cell still needs authoring and editorial review.`, '');
-out.push('| Decision set | Cells fully cleared | Cells |', '|---|--:|---|');
-for (const g of GAIN) out.push(`| ${g.label} | ${g.n} | ${g.list.join(', ') || '-'} |`);
+out.push('', '### Active domain authority (static derivation)', '');
+out.push(`Decision keys counted active: the pinned records below (LF sha256 in \`adoptionPins.json\` for v1, \`adoptionPins.v2.json\` for v2; the v2 lane counts only while \`V3_DOMAIN_AUTHORITY_V2_BASE\` is set, now ${v2Pin === null ? 'null, lane off' : v2Pin === 'UNKNOWN' ? 'UNKNOWN, lane treated as off' : `\`${v2Pin.slice(0, 8)}\``}), closed under \`requires\`. Static upper bound: record presence, ancestry and pin history at the trusted bases are checked only by the runtime loader. Pins with no matching record file: ${UNMATCHED_PINS.length ? UNMATCHED_PINS.map((x) => `\`${x.slice(0, 12)}\``).join(', ') : 'none'}.`, '');
+out.push('| Record | Lane | sha256 | Counted | Decision keys |', '|---|---|---|---|---|');
+for (const r of AUTH_RECORDS) out.push(`| \`${r.path}\` | ${r.lane} | \`${r.sha.slice(0, 12)}\` | ${r.on ? 'yes' : 'no (lane off)'} | ${r.keys.map((k) => `\`${k}\``).join(', ') || '-'} |`);
+out.push('', `Active (${ACTIVE.size}): ${[...ACTIVE].sort().map((k) => `\`${k}\``).join(', ')}. Not active (${INACTIVE.length}): ${INACTIVE.map((k) => `\`${k}\``).join(', ') || 'none'}.`, '');
+out.push(`### Dated packet labels vs active authority (${rcOpen.length} unreleased cells of ${ciList.length})`, '');
+out.push(`\`remaining-cells.json\` was recomputed against \`${rcData.recomputedAgainst}\`, before AUTHORITY_V2 was activated. Its blocker rows are kept as dated evidence; each is re-derived here. A blocker clears only when every key it needs is active and its verbatim names no leftUnresolved item of the active records; unmapped types stay open. Blockers of one cell are unioned (a clause free of one blocker is not credited separately). Mệnh cells use the registered M3 units of \`${MENH_DISP_PATH}\` (READY_PENDING_DECISION only) via \`unitBlockerCoverage\`, plus the packet rows that are not D-1 / D-3.`, '');
+out.push('| Class | Dated packet label | Active authority |', '|---|--:|--:|');
+for (const x of DATED_CMP) out.push(`| ${x.k} | ${x.dated} | ${x.now} |`);
+out.push(`| **Total** | **${rcOpen.length}** | **${rcOpen.length}** |`, '');
+out.push('### Open items (nothing here is decided or released)', '');
+out.push('"Only open item" counts cells whose single remaining non-source item is this one (no source-shape blocker); deciding it would leave the cell with no open domain decision on this static reading, still to be authored and reviewed.', '');
+out.push('| Open item | Meaning | Cells touched | Only open item | Cells |', '|---|---|--:|--:|---|');
+for (const x of OPEN_IMPACT) out.push(`| \`${x.k}\` | ${esc(openLabel(x.k))} | ${x.touched.length} | ${x.alone.length} | ${x.touched.map((c) => `${c.palace}:${c.star}`).join(', ')} |`);
+out.push('', '### Gain if adopted (static; nothing here is decided or released)', '');
+out.push('| Decision set | Cells with no open item left | Cells |', '|---|--:|---|');
+for (const g of GAIN_SETS) out.push(`| ${g.label} | ${g.n} | ${g.list.join(', ') || '-'} |`);
+out.push('', '### Proposed reclassifications (annotations only; not applied)', '');
+out.push('Author proposals relayed by the integration coordinator. They are not applied: the class column stays the mechanical result, and a proposal takes effect only when the committed packet evidence changes and this generator is re-run. "Mechanical class" shows where the active-authority derivation already agrees.', '');
+out.push('| Cell | Proposed | Basis (as proposed) | Mechanical class now | Agrees |', '|---|---|---|---|---|');
+for (const x of PROPOSED) { const now = cellInfo.get(x.cell)?.cls ?? 'UNKNOWN'; out.push(`| ${x.cell} | ${x.from} -> ${x.to} | ${esc(x.basis)} | ${now} | ${now === x.to ? 'yes (already derived)' : 'no (proposal pending evidence)'} |`); }
+out.push('', `### Per-cell open items (${rcOpen.length})`, '');
+out.push('| Cell | Dated label | Class | Cleared by active keys | Still open |', '|---|---|---|---|---|');
+for (const c of rcOpen) out.push(`| ${c.palace}:${c.star} | ${CODE[c.datedCls]} | ${CODE[c.cls]} | ${clearedBy(c).map((k) => `\`${k}\``).join(', ') || '-'} | ${c.act.open.map((k) => `\`${k}\``).join(', ') || 'none'} |`);
 out.push('');
 out.push('## Metrics (separate; none is a completion percentage)', '');
 out.push('| Metric | Value | Source and caveat |', '|---|---|---|');
@@ -478,7 +656,7 @@ for (const p of PALACES) out.push(`| ${p} | ${STARS.map((s) => sym(rows.find((r)
 out.push('', '## Cell classes (168)', '');
 out.push('Evidence is the best clause (J2 line and text, or the unit or configuration) with its blocker codes, then a histogram of blocker codes over the cell\'s blocked clauses. "Gain now" is 1 when a new unit or review could newly cover the cell without a new owner decision; "Gain if unblocked" is 1 for blocked cells (conditional on the named decision, not counted as coverage). "Also unlocks alone" lists a single ruling that would make at least one clause of a worse-classed cell computable.', '');
 out.push('| Palace | Star | Class | Blocker / source evidence (J2 line + clause) | Owner | Next action | Gain now | Gain if unblocked | Also unlocks alone |', '|---|---|---|---|---|---|--:|--:|---|');
-for (const c of ciList) out.push(`| ${c.palace} | ${c.star} | ${CODE[c.cls]} | ${esc(c.cls === 'RELEASED' ? '-' : evid(c))} | ${esc(c.owner)} | ${esc(c.next)} | ${c.gainNow} | ${c.gainIfUnblocked} | ${c.cls === 'RELEASED' || GAIN_NOW.has(c.cls) ? '-' : c.sufficient.map((f) => DEC[f][0]).join(', ') || '-'} |`);
+for (const c of ciList) out.push(`| ${c.palace} | ${c.star} | ${CODE[c.cls]} | ${esc(c.cls === 'RELEASED' ? '-' : evid(c))} | ${esc(c.owner)} | ${esc(c.next)} | ${c.gainNow} | ${c.gainIfUnblocked} | ${c.cls === 'RELEASED' || GAIN_NOW.has(c.cls) || c.cls === 'NO_OPEN_DOMAIN_DECISION' ? '-' : c.act ? (nonSource(c).length === 1 && !c.act.open.some((x) => x.startsWith('SOURCE:')) ? nonSource(c)[0] : '-') : c.sufficient.map((f) => DEC[f][0]).join(', ') || '-'} |`);
 out.push('', '## Artifact detail per cell (168)', '');
 out.push('| Palace | Star | Artifact units | Artifact status | Runtime-served | Runtime-served units | Source | Registered (snapshot) | Blockers / notes | Next action |', '|---|---|---|---|---|--:|---|---|---|---|');
 for (const r of rows) {
@@ -497,7 +675,7 @@ if (rc) {
   const byType = {};
   for (const c of open) for (const t of new Set((c.blockers || []).map((b) => b.type))) byType[t] = (byType[t] || 0) + 1;
   out.push('', `## Remaining-cell evidence (${open.length} cells not released; from \`${RC}\`)`, '');
-  out.push(`Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision). ${sup} packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: ${missing.join(', ') || 'none'}.`, '');
+  out.push(`Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision), dated: recomputed against \`${rc.recomputedAgainst}\`, before AUTHORITY_V2; the blocker types below are the packet labels, and the class above re-derives them against the active authority. ${sup} packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: ${missing.join(', ') || 'none'}.`, '');
   out.push('| Blocker type | Cells |', '|---|--:|');
   for (const [k, v] of Object.entries(byType).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) out.push(`| ${esc(k)} | ${v} |`);
   out.push('', '| Cell | Outcome | Blockers (type, J2 line, verbatim) |', '|---|---|---|');
@@ -506,7 +684,7 @@ if (rc) {
 out.push('', '## Caveats', '');
 out.push('- UNKNOWN or derived values are labelled; nothing here is an owner decision, editorial verification or authentication of a source.');
 out.push(`- The registered-units column is the ${ledgerDir} snapshot and can lag the artifact (it was built from an earlier artifact); the artifact columns are current.`);
-out.push('- Decisions not adopted (D-1/D-6 brightness, D-3 Tu Hoa, D-5 S3, CO-1, EX-1, source variants) are not listed per cell because the artifacts do not name them per unit; dispositions such as READY_PENDING_DECISION mark where a decision gates a unit.');
+out.push(`- Open decision keys per unreleased cell come from the active-authority derivation (pinned records, static upper bound) applied to the dated \`remaining-cells.json\` blockers; inactive keys: ${INACTIVE.join(', ') || 'none'}. Decisions outside the contract registry (D-5 S3, CO-1, EX-1, source variants) are not keys and appear only as packet types or OPEN items. A cleared blocker is not a computed clause: nothing here compiles or evaluates a unit.`);
 out.push(`- ${decoded ? 'All candidate ids decoded to a known major-star cell or a known supporting star and function palace.' : 'WARNING: some candidate ids did not decode to a known star/palace.'}`);
 out.push(`- Supporting-star (phu tinh) units are classified by host-star category (\`starCatalog.js\` \`getStarById(...).category\`), validated separately and kept out of the 168 major-star cells: ${SUP.released} released, ${SUP.withheld} withheld.`, '');
 const text = out.join('\n');
