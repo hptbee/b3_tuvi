@@ -1,0 +1,313 @@
+{
+  "schema": "research.d1-d6-brightness-decision.fable-escalations/1",
+  "status": "ADVISORY_ONLY_NOT_AN_OWNER_DECISION",
+  "provenance": {
+    "model": "claude-fable-5-2",
+    "thinkingEffort": "low (self-reported)",
+    "channel": "Claude Code subagent, session 8790cfec-8b1d-421f-ba87-40639a727cd0",
+    "apiRequestId": null,
+    "note": "Model and effort are self-reported by the subagent; there is no API request id. Three escalation calls covering six disputes (FX-1 to FX-6). Each output is kept verbatim; originalSha256 is the sha256 of the output file as received. The outputs quote 全書 transcription lines from the repository (no Tân Biên text) and read no page image."
+  },
+  "calls": [
+    {
+      "call": "fable-FX1-FX2",
+      "originalSha256": "d121e17be6eff92d1b9761346718e30001d52ebdef82369d988ed75c467c4376",
+      "output": {
+        "profileId": "claude-fable52-escalation",
+        "model": "claude-fable-5-2",
+        "thinkingEffort": "low",
+        "reviewedAt": "2026-11-15",
+        "provenanceEvidence": "Claude Code subagent, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model and effort self-reported, no API request id",
+        "advisoryOnly": true,
+        "scopeNote": "Read-only check of repository transcriptions under D:/Project/.d1d6/docs/knowledge/research (juan2-palace/*/derived-juan2.txt, five byte-identical copies, md5 499f684ccc2dc7285878b002abd9348c; knowledge-wave-2/w1-transcriptions/*.txt). No page image was examined. No source authentication or rights claim is made. Nothing here is a release or an owner decision.",
+        "reviews": [
+          {
+            "id": "FX-1",
+            "disputedSpans": [
+              {
+                "locator": "J2:338",
+                "text": "寅宮入廟申宮陷地，與天同同度，丁己甲庚生人財官格。"
+              },
+              {
+                "locator": "J2:341",
+                "text": "天梁星宿壽星逢，機日文昌左右同，子午寅申為入廟，官資清顯至三公。"
+              }
+            ],
+            "disposition": "RESOLVED_FROM_TEXT",
+            "reading": "The Toàn Thư text supports 陷 (hãm) for Thiên Lương at Thân. J2:341 is a real but isolated verse-level dissent and must stay visible as an attributed variant; it is not a seat grade to encode.",
+            "reasoning": "1) J2:341 is not a formation-branch list. Its grammatical subject is 天梁 (opening hemistich), and 機/日 cannot be read as co-seated formation members at 子午寅申: the source's own rows put 天梁 with 天機 at 辰戌 (J2:336) and with 太陽 at 卯酉 (J2:335), and with 天同 at 寅申 (J2:338, J2:204). So the third hemistich does literally predicate 入廟 of 天梁 at 子午寅申, and the literal conflict with J2:338 at 申 is real. 2) The conflict is nevertheless decidable inside the same work, because every seat-specific grading instrument agrees with the row and none agrees with the verse: (a) the 天梁 row J2:338 splits the pair deliberately, 寅 入廟 / 申 陷地, the same way J2:335 splits 卯 入廟 / 酉 得地; (b) the 卷三 十二宮廟旺 table prints 梁 under 廟 at 寅 (K:189) and under 落陷 at 申 (K:198); (c) the 骨髓賦 note F:138 names 巳亥申 as the seats where 天梁 is 失陷; (d) palace clauses treat the 申 seat of 同梁 as the weaker one (J2:610 守在申宮只可留一子). 3) The verse is a four-branch metrical formula (compare J2:357 七殺寅申子午宮) whose branch list is right for 子午寅 (J2:334, J2:338) and over-generalises the 寅申 pair; no J2 line ranks verse over row, but here it is one unsupported hemistich against three independent seat-specific statements. 4) Residual caution: the partner row for 天同 grades the same seat 申宮旺 for 天同 (J2:204), which concerns 天同, not 天梁, and does not reopen the question. All of this rests on transcriptions; a page-image check of J2:338 and K:198 would only confirm the characters 陷 and 梁.",
+            "citedLines": [
+              "J2:334 子午宮入廟，丁己癸生人福厚財格。",
+              "J2:335 卯宮入廟酉宮得地，與太陽同度，乙壬辛生人財官格。",
+              "J2:336 辰戌宮入廟，與天機同度，丁己壬庚生人財官格。",
+              "J2:338 寅宮入廟申宮陷地，與天同同度，丁己甲庚生人財官格。",
+              "J2:341 天梁星宿壽星逢，機日文昌左右同，子午寅申為入廟，官資清顯至三公。",
+              "J2:204 寅宮利申宮旺，與天梁同度，乙甲丁生人福厚。",
+              "J2:357 七殺寅申子午宮，四夷拱手服英雄…",
+              "J2:610 …天梁同先女後男有二子，守在申宮只可留一子送終，",
+              "w1_juan3_K.txt:189 寅: 廟 紫相巨府 梁殺祿馬 | …",
+              "w1_juan3_K.txt:198 申: … | 落陷 梁",
+              "w1_gusui_F.txt:137-138 天梁天馬陷飄蕩無疑 〔巳亥申宮安命值天梁失陷而天馬同宮…〕"
+            ]
+          },
+          {
+            "id": "FX-2",
+            "disputedSpans": [
+              {
+                "locator": "J2:349",
+                "text": "辰宮安命六庚生人吉利，羊陀火鈴沖會，又在陷地殘疾下局，雖富貴不耐久。 女人入廟加權祿，旺夫益子，陷地遇羊火，則以傷克下賤論。"
+              },
+              {
+                "locator": "J2:803",
+                "text": "七殺入廟享福，陷地加羊陀火鈴勞心費力，武曲同欠安，廉貞同辛勤，"
+              },
+              {
+                "locator": "W1V E:97 (w1_tongyuan_E.txt:97)",
+                "text": "（廟）丑寅未申戌　（旺）子午卯酉　（平）巳亥　（無）（陷）"
+              },
+              {
+                "locator": "W1 D:182 (w1_tongyuan_D.txt:182)",
+                "text": "(廟)丑未[辰?]戌 (旺)子午 (平)巳亥 (無失陷)"
+              }
+            ],
+            "disposition": "UNDETERMINABLE_FROM_AVAILABLE_TEXT",
+            "reading": "The grade instruments define no 陷 seat for Thất Sát or Vũ Khúc, so 陷地 in their clauses has no referent in the source's graded scale. One verse line outside the tables (C:23) may name 巳亥 as 陷地 for 殺, which points to a looser prose usage (weakest seat called 陷地), but the text does not establish it. Clauses conditioned on 陷地 for these two stars should evaluate UNRESOLVED; no seat set may be borrowed from another school.",
+            "reasoning": "1) No referent in the graded scale, on three independent instruments. Thất Sát rows J2:350-355 run 旺地/入廟/和平 only; the Ming 卷五 list E:97 prints 廟/旺/平 and then 「（無）（陷）」; the 卷三 table (K:187-201) has 殺 under 廟/旺/得地/平和 and never under 不得地 or 落陷. Vũ Khúc rows J2:184-189 run 旺地/利益/得地/和平/入廟; D:182 prints 「(無失陷)」; the 卷三 table never lists 武 under 不得地 or 落陷. 2) Yet the same text conditions readings on 陷地 for both stars, repeatedly and not as a slip: Thất Sát J2:349 (twice), J2:358 殺居陷地不堪言, J2:803, E:59 note, E:100 note, G:175 note; Vũ Khúc J2:183 (陷地巧藝之人…, 陷地值殺孤單), J2:557 陷宮加殺, J2:668, J2:769. None of these names a branch. 3) The only seat-naming candidate found is w1_dingju_C.txt:23 「貪殺巳亥居陷地」 (卷二). If 殺 there is 七殺, the prose/verse layer calls the 巳亥 seat (graded 平/和平 in rows, list and table) 陷地, i.e. a coarser two-pole usage in which the weakest printed seat counts as 陷地. But the parse is not secure (貪殺 can be 貪狼 with 七殺, or 貪狼 under 殺; 貪狼 at 巳亥 is independently 落陷 at K:192 and K:201), it contradicts the explicit 無陷 notice at E:97, and no parallel line exists for 武曲. 4) So three hypotheses remain and the available text cannot choose: (i) formulaic 入廟/陷地 template applied to every star, with no referent for these two; (ii) coarser prose scale where 巳亥 (平和) is the 陷地 seat; (iii) a seat set defined in a passage not transcribed here. (i) and (ii) are both consistent with every line read; (iii) has no support. Evidence that would decide: page images of C:23 (characters and punctuation of 貪殺巳亥居陷地 and its neighbours), of E:97 and D:182 (whether 「（無）（陷）」 / 「(無失陷)」 are printed notices or empty cartouches); a full-text search of the untranscribed 卷 for 七殺/武曲 with 陷 plus a branch name; and any in-source definition of 陷地 against 平和. Whether a 賦/verse statement may serve as a grade referent at all is a method question for the owner, not a textual finding (it also governs FX-3).",
+            "citedLines": [
+              "J2:349 …又在陷地殘疾下局… 女人入廟加權祿，旺夫益子，陷地遇羊火，則以傷克下賤論。",
+              "J2:350 子午宮旺地 / J2:351 卯酉宮旺地 / J2:352 辰戌宮入廟 / J2:353 丑未宮入廟 / J2:354 寅申宮入廟 / J2:355 巳亥宮和平",
+              "J2:358 殺居陷地不堪言，兇禍猶如伴虎眠…",
+              "J2:803 七殺入廟享福，陷地加羊陀火鈴勞心費力…",
+              "J2:183 武曲… 陷地巧藝之人及僧道… 女命入廟權貴，陷地值殺孤單…",
+              "J2:184-189 武曲 rows: 子午旺地, 卯酉利益, 寅申得地, 巳亥和平, 辰戌入廟, 丑未入廟",
+              "J2:557 武曲廟旺有二人，不合，陷宮加殺只一人…",
+              "J2:668 武曲… 貪狼同廟旺無疾，陷地加四殺…",
+              "J2:769 武曲單居旺地，得祖父大業，陷地退後方成…",
+              "w1_tongyuan_E.txt:97 （廟）丑寅未申戌　（旺）子午卯酉　（平）巳亥　（無）（陷）",
+              "w1_tongyuan_E.txt:59 廉貞七殺居廟旺反為積富之人〔殺居午奇格若陷地化忌貧賤殘疾〕",
+              "w1_tongyuan_E.txt:100 七殺廉貞同位路上埋屍〔…陷地加化忌尤凶〕",
+              "w1_tongyuan_D.txt:182 (廟)丑未[辰?]戌 (旺)子午 (平)巳亥 (無失陷)",
+              "w1_gusui_G.txt:175 〔七殺守身命陷地加凶依此断…〕",
+              "w1_dingju_C.txt:23 亦不榮貪殺巳亥居陷地破軍卯酉不為清加殺遇刼為",
+              "w1_juan3_K.txt:187-201 十二宮廟旺 table: 殺 and 武 appear under 廟/旺/得地/利益/平和 only (平和 at 巳 K:192 and 亥 K:201); neither appears under 不得地 or 落陷"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "call": "fable-FX3-FX4",
+      "originalSha256": "76d8fce3a4232ef8f55cf083221f34f298f847b90a856255e41feaf913842c75",
+      "output": {
+        "profileId": "claude-fable52-escalation",
+        "model": "claude-fable-5-2",
+        "thinkingEffort": "low",
+        "thinkingEffortNote": "self-reported",
+        "reviewedAt": "2026-11-15",
+        "provenanceEvidence": "Claude Code subagent, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model and effort self-reported, no API request id",
+        "advisoryOnly": true,
+        "sourcesRead": {
+          "J2": "D:/Project/.d1d6/docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "W1G": "D:/Project/.d1d6/docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "WS1": "D:/Project/.d1d6/docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt (line 5; the full WS1 file numbered to L307 was not located as a text file in the repository, so the L307 locator itself is taken from BRIGHTNESS_SOURCE_MATRIX.md L458/L1171 and not independently confirmed)"
+        },
+        "limits": "AI transcriptions only; no page image read; no edition authenticated; no rights claim. Ming W1G and Qing J2/WS1 are different prints.",
+        "reviews": [
+          {
+            "id": "FX-3",
+            "disputedSpans": [
+              {
+                "locator": "J2:830",
+                "text": "巨門陷地傷克棄祖過房"
+              },
+              {
+                "locator": "J2:298",
+                "text": "辰戌宮和平，癸辛生人主貴，丁生人困。"
+              },
+              {
+                "locator": "J2:299",
+                "text": "丑未宮不得地，癸辛丙生人財官格。"
+              },
+              {
+                "locator": "W1G G:130",
+                "text": "巨門辰戌為陷地辛人化吉祿崢嶸"
+              },
+              {
+                "locator": "W1G G:131",
+                "text": "〔辰戌巨門坐命本為陷地如辛生人則巨門化祿在辰則 / 酉祿暗合在戌則酉祿夾命必主富貴加殺非也〕"
+              }
+            ],
+            "disposition": "GENUINELY_CONFLICTING",
+            "reasoning": "Verified as cited. J2's own seat rows for 巨門 (J2:294-299) print no 陷 at any branch: 子午 旺地, 卯酉 and 寅申 入廟, 巳亥 旺, 辰戌 和平, 丑未 不得地. J2 nevertheless uses 陷地 for 巨門 at J2:830 (and at J2:293 for the female chart) without naming a seat. The only text read here that names seats for 巨門's 陷地 is the Ming 骨髓賦 line G:130 and its commentary G:131, and both say 辰戌 explicitly (本為陷地). So for 辰戌 the two layers state different grades: 和平 in the J2 row, 陷地 in the 賦. Neither text ranks itself over the other, and they sit in different prints. Nothing read supports taking 丑未 as the 陷地 referent: J2 uses 不得地 and 陷地 as separate words (compare J2:256 卯辰巳宮陷地 for 太陰), so equating them would be an inference, not a reading. J2:291 六庚六丁生人，辰戌安命卻不富貴 shows J2 also treats 辰戌 as a weak seat for some birth stems, which is consistent in direction with the 賦 but is not a grade. Keep both readings visible: row grade 和平 and 賦 grade 陷地 for 辰戌. Whether a Ming 賦 line may serve as the referent for the Qing J2:830 clause is a cross-layer binding choice that belongs to the owner; within J2 alone the clause has no printed referent.",
+            "citedLines": [
+              "J2:291",
+              "J2:293",
+              "J2:294",
+              "J2:295",
+              "J2:296",
+              "J2:297",
+              "J2:298",
+              "J2:299",
+              "J2:830",
+              "J2:256",
+              "W1G G:130",
+              "W1G G:131"
+            ]
+          },
+          {
+            "id": "FX-4",
+            "disputedSpans": [
+              {
+                "locator": "WS1 L307 (read at qa-am-excerpt.txt:5)",
+                "text": "太陰化祿與日為配，以卯辰巳午未為陷地，以酉戌亥子丑為得垣。"
+              },
+              {
+                "locator": "J2:257",
+                "text": "午宮陷未申宮利益，丁庚甲入生人財官格。"
+              },
+              {
+                "locator": "J2:256",
+                "text": "卯辰巳宮陷地，乙壬戊生人孤寡不耐久。"
+              }
+            ],
+            "disposition": "GENUINELY_CONFLICTING",
+            "reasoning": "Verified as cited. The WS1 sentence is in the 希夷先生曰 answer and uses the grade words themselves: 陷地 for 卯辰巳午未 and 得垣 for 酉戌亥子丑. The word 反背 does not occur in the passage. The same passage ties the list to luminance (有輝為福，失陷必兇; 陷地失輝), so it is a two-way bright/dim partition by the Moon's day and night seats, five branches each, with 寅 and 申 left unassigned. It is therefore a brightness statement in the source's own terms, at coarser granularity than the J2 rows, and cannot be set aside as only a 反背 phase rule on the text's wording. The source does not separate the two notions either: J2:169 prints 戌宮陷反背 for 太陽, and J2:270 uses 反背 for 太陰 with no seat list. Compared with J2:255-257 the two layers agree on 卯辰巳 and 午 as 陷 and on 子丑 as bright, and differ at 未 only: WS1 陷地, J2 利益. Same Qing family, different layers, and no line ranks one over the other. Keep both visible for 未. Which layer the product binds is not a textual question.",
+            "citedLines": [
+              "WS1 L307 (qa-am-excerpt.txt:5)",
+              "J2:255",
+              "J2:256",
+              "J2:257",
+              "J2:169",
+              "J2:270"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "call": "fable-FX5-FX6",
+      "originalSha256": "c9841a27b1a3e1d54489ef2a19cffb6f7524b95279c038122886629a14457716",
+      "output": {
+        "profileId": "claude-fable52-escalation",
+        "model": "claude-fable-5-2",
+        "thinkingEffort": "low",
+        "reviewedAt": "2026-11-15",
+        "provenanceEvidence": "Claude Code subagent, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model and effort self-reported, no API request id",
+        "advisoryOnly": true,
+        "caveats": [
+          "All cited texts are AI transcriptions; no source is authenticated and no rights are claimed.",
+          "Lines were read in D:/Project/.d1d6 (read-only). J2 = docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt; E, K, I, G, A = docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt, w1_juan3_K.txt, w1_juan5a_I.txt, w1_gusui_G.txt, w1_shisi_A.txt; J3 = docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt."
+        ],
+        "items": [
+          {
+            "id": "FX-5",
+            "disputedSpans": [
+              {
+                "locator": "W1V w1_tongyuan_E.txt:32 (冊2 frame 53 L col 9)",
+                "text": "貪狼子午卯酉鼠竊狗偷之輩終身不能有為〔申子辰人命坐子宮寅午戌人命坐午宮亥卯未人命坐卯宮巳酉丑人命坐酉宮是也〕"
+              },
+              {
+                "locator": "derived-juan3.txt:392 (Qing-family parallel)",
+                "text": "貪狼子午卯酉鼠竊狗偷之輩終身不能有為 申子辰人命坐子宮，寅午戌人命坐午宮，亥卯末人命坐卯宮，巳酉丑人命坐酉宮是也。"
+              }
+            ],
+            "disposition": "RESOLVED_FROM_TEXT",
+            "reading": "The note is a specifying condition on the verse's adverse judgement, not an illustration, and it is not a condition on any brightness grade. In the commentary layer the verse applies when the birth-year branch triad matches the seat: 申子辰 year with Mệnh at 子, 寅午戌 at 午, 亥卯未 at 卯, 巳酉丑 at 酉. The verse and note state no grade; the grade table in the same section is unaffected.",
+            "reasoning": [
+              "The note closes with 是也 ('this is the case meant'). That is the identifying formula of a gloss that names the verse's referent. It has no 如 / 假如 or other example marker.",
+              "The four pairs are exhaustive and systematic: each of the four seats in the verse is matched to exactly one birth-year triad. An illustration would give one or two cases, not the full mapping.",
+              "The same section's grade line prints (旺)子午 for 貪狼 (E:28; J3:388; J2:273 子午宮旺地). An unconditional 'thief, never achieves anything' reading at 子午 would contradict the section's own grade. With the note as a condition the two lines are consistent, since the verse then speaks about a birth-year configuration, not about the seat's brightness.",
+              "Neighbouring notes in the same list work the same way: E:34 (frame 54 R col 1) 〔寅午戌火生人命坐寅…〕 specifies the birth class and seat for 貪狼加吉坐長生. Notes that only elaborate read differently, for example E:29 〔辰戌佳丑未次守照俱可〕.",
+              "Therefore the verse cannot serve as evidence that 貪狼 is 陷 at 子午卯酉. The hypothesis that T1's Hãm derives from this verse stays a hypothesis; if it does, it drops the commentary's condition.",
+              "Limit: the condition lives in the commentary layer (small-character note), not in the verse's main text. Whether the product encodes commentary conditions as gates is a layer policy question, not a textual one. Text-only answer: the commentator restricts the verse."
+            ],
+            "reasoningSummary": "是也 plus an exhaustive seat-to-triad mapping marks a defining gloss; it conditions the verse's judgement and says nothing about brightness, which the same section grades 旺 at 子午.",
+            "citedLines": [
+              "w1_tongyuan_E.txt:28 （廟）辰戌[丑?]未　（旺）子午　（陷）巳亥",
+              "w1_tongyuan_E.txt:29 貪狼遇鈴火四墓宮豪富家資侯伯貴〔辰戌佳丑未次守照俱可〕",
+              "w1_tongyuan_E.txt:32 貪狼子午卯酉鼠竊狗偷之輩終身不能有為〔申子辰人命坐子宮寅午戌人命坐午宮亥卯未人命坐卯宮巳酉丑人命坐酉宮是也〕",
+              "w1_tongyuan_E.txt:34-35 (frame 54 R col 1) 貪狼加吉坐長生壽考永如彭祖〔寅午戌火生人命坐寅 / 水申金〕",
+              "derived-juan3.txt:388 廟辰戌丑未 旺子午 陷巳亥",
+              "derived-juan3.txt:392 貪狼子午卯酉鼠竊狗偷之輩終身不能有為 申子辰人命坐子宮，寅午戌人命坐午宮，亥卯末人命坐卯宮，巳酉丑人命坐酉宮是也。",
+              "derived-juan2.txt:273 子午宮旺地，丁己生人福厚，丙戊庚生寅申人下局。",
+              "derived-juan2.txt:274 卯酉宮利益，與紫微同度，見火星貴，乙辛己生人宜之，財官格。"
+            ]
+          },
+          {
+            "id": "FX-6",
+            "disputedSpans": [
+              {
+                "locator": "derived-juan2.txt:56",
+                "text": "定十二宮星辰落閑"
+              },
+              {
+                "locator": "derived-juan2.txt:57",
+                "text": "紫微在子辰亥為閑宮，貪狼在寅辰為閑宮，"
+              },
+              {
+                "locator": "derived-juan2.txt:58",
+                "text": "天相在辰戌為閑宮，七殺在辰亥為閑宮，"
+              },
+              {
+                "locator": "derived-juan2.txt:59",
+                "text": "天梁在巳酉為閑宮，天機在巳為閑宮，"
+              },
+              {
+                "locator": "derived-juan2.txt:60",
+                "text": "破軍在巳申為閑宮，武曲在申為閑宮。"
+              }
+            ],
+            "disposition": "UNDETERMINABLE_FROM_AVAILABLE_TEXT",
+            "reading": "Two points are settled by the text; the status itself is not. Settled: (1) the list is a separate classification, not a rung of the 5/7-grade scale; (2) the generic word 閑宮 in verses and commentary does not refer to this list. Not settled: what status or effect 落閑 assigns to a listed star-seat pair.",
+            "reasoning": [
+              "The list stands under its own heading in the 定十二宮 block, next to 定十二宮弱強 (J2:53-55), which classifies palaces by a different axis. It is not part of any star's seat rows and uses none of the grade words.",
+              "The listed seats carry every kind of grade in J2's own rows, so 閑 cannot equal or replace one rung: 七殺 辰 入廟 (J2:352), 貪狼 辰 入廟 (J2:277), 天相 辰戌 得地 (J2:316), 天梁 酉 得地 (J2:335), 破軍 申 得地 (J2:373), 武曲 申 得地 (J2:186), 紫微 辰 得地 and 亥 旺地 (J2:132-133), 貪狼 寅 和平 (J2:275), 天機 巳 和平 (J2:151), 七殺 亥 和平 (J2:355). No listed seat is 陷地 in the rows.",
+              "Three listed seats have no grade word at all in the rows: 紫微 子 (J2:128), 破軍 巳 (J2:374) and 天梁 巳 (no row). The list does not fill only ungraded cells either, so it is not a gap-filler for the scale.",
+              "The list gives no consequence. J2:56-60 only says 'X at Y is 閑宮'. Nothing in J2 or the W1 sections read here defines 落閑 or says it lowers, cancels or coexists with the row grade.",
+              "Verse usage of 落閑宮 is adverse but generic. It is applied to stars absent from the list: 天同 (J2:211), 廉貞 (J2:228-229), 擎羊 (J2:459), 火鈴 (J2:491). J2:229 pairs it with 落陷 (廉貞落陷入閑宮). So these verses cannot be bound to the list seats.",
+              "The Ming commentary contradicts a list binding: G:103 武曲閑宮多手藝 is glossed at G:104 as 武曲巳亥宮守命加殺, while the list gives 武曲 only at 申. I:174-175 uses 為閑宮 for a conditional configuration (陷地逢忌及卯酉遇擎羊), not a fixed seat.",
+              "The Ming witness K:103-105 preserves only the tail of the list (the first columns on frame 81 L are not transcribed), and it agrees with J2 for 七殺, 天梁, 天機, 破軍, 武曲. It adds no definition.",
+              "Consequence for encoding: under the interpretation policy a 閑 list cell has no supported effect and evaluates as UNRESOLVED; it must not be mapped to 陷 or to any grade, and generic 閑宮 clauses have no table referent."
+            ],
+            "whatWouldDecide": [
+              "A defining passage for 落閑 / 閑宮 in another witness (for example 紫微斗數全集, or a commented edition) that states its effect or its relation to 廟旺得利平陷.",
+              "An image read of the Ming print frame 81 L (start of ○定十二宮星辰落閑宮) to confirm the heading, the first entries and any note attached to it.",
+              "A source passage that applies a listed pair by name (for example 七殺 at 辰 called 閑) and states an outcome.",
+              "Failing those, treating 閑 as an overlay or ignoring it is an owner decision, not a textual finding."
+            ],
+            "reasoningSummary": "閑 is a separately headed list that overlaps cells graded 入廟, 得地, 旺地 and 和平 and ungraded cells, so it is not a rung of the scale; no line defines its effect, and verse/commentary 閑宮 is a generic adverse term that does not track the list.",
+            "citedLines": [
+              "derived-juan2.txt:53-55 定十二宮弱強 … 男命 財帛、官祿、福德、遷移、田宅為強宮 …",
+              "derived-juan2.txt:56-60 定十二宮星辰落閑 … 武曲在申為閑宮。",
+              "derived-juan2.txt:128 子宮喜丁己庚生人貴格，壬癸生人不耐久。",
+              "derived-juan2.txt:132 巳亥宮旺地與七殺同度",
+              "derived-juan2.txt:133 辰戌宮得地與天相同度",
+              "derived-juan2.txt:151 巳亥宮和平，丙壬戊生人合局不耐久。",
+              "derived-juan2.txt:186 寅申宮得地，與天相同度",
+              "derived-juan2.txt:275 寅申宮和平，庚生人財官格。",
+              "derived-juan2.txt:277 辰戌宮入廟，戊己生人財官格。",
+              "derived-juan2.txt:316 辰戌宮得地，與紫微同度，財官格。",
+              "derived-juan2.txt:335 卯宮入廟酉宮得地，與太陽同度",
+              "derived-juan2.txt:352 辰戌宮入廟，加吉星財官格。",
+              "derived-juan2.txt:355 巳亥宮和平，與紫微同度",
+              "derived-juan2.txt:373 寅申宮得地，甲庚丁己生人財官格。",
+              "derived-juan2.txt:374 巳亥宮與武曲同度，戊生人福厚。",
+              "derived-juan2.txt:156 天機化忌落閑宮，縱有財官亦不榮",
+              "derived-juan2.txt:211 天同守命落閑宮，火鈴殺湊更為兇",
+              "derived-juan2.txt:228 廉貞坐命落閑宮，貪破羊火忌相逢",
+              "derived-juan2.txt:229 廉貞落陷入閑宮，吉曜相逢也有兇",
+              "derived-juan2.txt:342 天梁遇火落閑宮，陀殺重逢更是兇",
+              "derived-juan2.txt:359 七殺居命落閑宮，巨宿羊陀更照沖",
+              "derived-juan2.txt:459 擎羊一曜落閑宮，陀火沖兮便是兇",
+              "derived-juan2.txt:491 火鈴在命落閑宮，西北生人作事庸",
+              "w1_gusui_G.txt:103-104 武曲閑宮多手藝貪狼陷地作屠人 〔武曲巳亥宮守命加殺者手藝安身…〕",
+              "w1_juan5a_I.txt:174-175 入廟災晦減輕如陷地逢忌 / 及卯酉遇擎羊為閑宮午生人不利也",
+              "w1_juan3_K.txt:103-105 戌為閑宮　七殺在辰亥為閑宮　天梁在[己/巳]酉為閑宮 / 天機在[己/巳]為閑宮　破軍在[己/巳]申為閑宮　武曲在申為 / 閑宮",
+              "w1_shisi_A.txt:110 詩　閑宮貪狼何生業　不是屠人須打鐵"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
