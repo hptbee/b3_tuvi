@@ -7,22 +7,22 @@
 - Nothing in `revisions/`, the ledger, the artifact or the code is changed.
 - `buildV3Release.mjs --check` passes.
 
-**Inputs.** This round works from the editorial round-1 evidence on PR #620 (`editorial-round-1/`, not recorded) and from the H-D decision package `docs/planning/adoption/pending/HD/OD-REL-HD-01.decision-package.md`.
+**Inputs.** This round works from the editorial round-1 evidence, `editorial-round-1/` (on PR #620, branch `release/j2-604-correction-hc` @ `b2863036`), [pinned link](https://github.com/hptbee/b3_tuvi/tree/b2863036ac4cb306e36e633a9a6212d6bc6407a5/docs/engineering/release-preparation/j2-604-tu-tuc-correction/editorial-round-1); it is not recorded. and from the H-D decision package `docs/planning/adoption/pending/HD/OD-REL-HD-01.decision-package.md`.
 
 **Builder.** `node docs/engineering/release-preparation/j2-604-tu-tuc-correction/round-2/build-round2.mjs --write | --check` writes:
 - `REVISIONS-NEXT.hc.json`: path H-C under the current rules. The sentence maps cite only bound refs, and the rationale discloses that J2-604 is not bound.
 - `REVISIONS-NEXT.hd.json`: the H-D-ready variant. It adds `addedSourceRefs` `[J2-604]` and cites J2-604 for the notice. It is valid only after OD-REL-HD-01 option A or B is decided, and the matching code (#619, tightened) lands.
 - `manifest.json`: base and proposed digests for both variants.
 
-The digests hold only with finding ids V3-QA-05..09, which are recorded on #620, and with these exact rationales.
+The digests hold only with finding ids V3-QA-05..09, which are recorded (on PR #620, branch `release/j2-604-correction-hc` @ `b2863036`), and with these exact rationales.
 
 | Record | Base (released) | Round-2 H-C | Round-2 H-D |
 |---|---|---|---|
-| vu_khuc :1 | `272899f6…` | `e690b873277c7b12679a225b631d633b20b889b777022d6c1aca3377c7721568` | `79b209a27d4bd97f5b1a3bab3a4526d0829172416c1a97d6ab887d38e321e9b6` |
-| liem_trinh :1 | `b197e472…` | `2f141421b619a016dd8f4deea622873ecad77d0b5d64d9138b40c793cabf720d` | `1955629cda810a8e933e50ac5a63c5803f9b6e81f9dc7e9213b18035338779fe` |
+| vu_khuc :1 | `272899f6…` | `2d9f1c0c59d4ba057a80a8300498dc504b7e669e8c4373b68245098aafa619eb` | `36b0b74d44832d8c358e76c59fb1b5f8ed70ce660586075549f306eda6d5c3fa` |
+| liem_trinh :1 | `b197e472…` | `7e264b23690b76bbc4e2c63480a5fc88d4dd4c8607e9ac88383fa7539710ae69` | `de83496bc2f862c9fa69a43cefc04e2165c6c43f4b0b010c61e5300dab09e6bc` |
 | thien_phu :1 | `a760081b…` | `8dac918701db0494e5459337dbcced01caa42f200b48573714d865969f07af04` | `1df3de8f8fb3b701e2faaa73700095e453e45ed8542e973745e86d565842ba63` |
-| cu_mon :1 | `bca52482…` | `1f12f121d995230c25cbd5a3daa68749404cdca8cba79d458e46d8592c74de2c` | `ee174b6271e6a6a5cedcfab9c73b69b983c4fbae1227aa76a0f30f44c021b340` |
-| thien_luong :1 | `1fd1fc71…` | `cc501fef50897dc8f03ee7477fb07f61fdea8b9825bfa3a9ab4ad57310c94270` | `a19d5dd80bda05d222812dc4110f0f578130f5061ef1c913d40aa680f8b5ad5d` |
+| cu_mon :1 | `bca52482…` | `e779d3a31b4f32502a75ff52df19453dd837dd8a46f80cf07f9ed069451cb9af` | `36e1744c4254852d759aa282f71cf68630c8df9d953fd839c8e3d10d5d603693` |
+| thien_luong :1 | `1fd1fc71…` | `f0737b578810e381124637e23b4170b3d65a8e656dad3910c9bf32edb6d0813a` | `d394f9fecde1c3dc5704c54d07e73b6e5de82d211b304920ed713491af5712e4` |
 
 ## Round-1 findings that do not depend on H-D
 
@@ -30,7 +30,7 @@ The digests hold only with finding ids V3-QA-05..09, which are recorded on #620,
    - None of the four peer pair readings is released, and the builder checks this against the artifact. The peers are Thiên Phủ + Liêm Trinh, Thiên Cơ + Cự Môn, Tham Lang + Vũ Khúc and Thiên Cơ + Thiên Lương.
    - `relationNoticeVi` no longer quotes, glosses or counts those clauses. It also no longer says the peer is "nêu riêng theo sao được chọn", which was untrue because the peer is not served.
    - It now states only that the peer entry has its own clause, with "cách nói khác" where the counts differ (Vũ Khúc), and that the clauses are never netted (policy §7; precedent V3-QA-01, V3-CORR-02/03).
-   - vu_khuc also drops its mention of Tham Lang's opening clause. That clause belongs to the unreleased Tham Lang entry. **Reviewer note:** this removes an adverse mention of another star's entry from this card. That entry's adverse reading belongs to Tham Lang's own card when it is released. It is not a reading of this pair.
+   - vu_khuc also drops its quote of Tham Lang's opening clause, which belongs to the unreleased Tham Lang entry. Instead it says outright that the Tham Lang entry carries its own readings, adverse ones included, and that this card does not present them. No content or count of those readings is shown.
    - Thiên Phủ :1 is unchanged here: it already says the Vũ Khúc entry has no clause on Thiên Phủ.
 2. **cu_mon J2:617 有吉星同二人 gap. DISCLOSED in the draft; not encoded.**
    - `detailVi` now says the Cự Môn entry continues with "hữu cát tinh đồng nhị nhân". It says the book does not state whether this applies to the pair or to the entry, and that the reading does not evaluate it. It adds that, under the pair reading, the book gives two children when auspicious stars are present.

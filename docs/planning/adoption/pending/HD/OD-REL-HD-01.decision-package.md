@@ -19,9 +19,13 @@ Two things block a fix today:
 
 ## 2. Evidence
 
-All of the evidence is on branch `release/j2-604-correction-hc` (PR #620, head `b2863036`). Each sha256 below is of the file's LF bytes.
+**Not on main.** Every evidence path in this section exists only (on PR #620, branch `release/j2-604-correction-hc` @ `b2863036`), unless it is marked as on main. Pinned links:
+- [qa-findings/](https://github.com/hptbee/b3_tuvi/tree/b2863036ac4cb306e36e633a9a6212d6bc6407a5/docs/knowledge/releases/v3-interpretation-units/qa-findings)
+- [editorial-round-1/](https://github.com/hptbee/b3_tuvi/tree/b2863036ac4cb306e36e633a9a6212d6bc6407a5/docs/engineering/release-preparation/j2-604-tu-tuc-correction/editorial-round-1)
 
-**Fresh QA findings.** There is one fresh QA agent per bundle, and each was given only its bundle and the editorial policy. All five are `defect_confirmed`; Thiên Phủ is marked `servingUnsafe`. The reports are in `docs/knowledge/releases/v3-interpretation-units/qa-findings/`.
+Each sha256 below is of the file's LF bytes.
+
+**Fresh QA findings.** There is one fresh QA agent per bundle, and each was given only its bundle and the editorial policy. All five are `defect_confirmed`; Thiên Phủ is marked `servingUnsafe`. The reports are in `docs/knowledge/releases/v3-interpretation-units/qa-findings/` (on PR #620, branch `release/j2-604-correction-hc` @ `b2863036`).
 
 | Finding | Report | sha256 |
 |---|---|---|
@@ -33,7 +37,7 @@ All of the evidence is on branch `release/j2-604-correction-hc` (PR #620, head `
 
 Every QA report recommends adding J2-604 to the record lineage.
 
-**Editorial round 1.** Ten fresh independent reviews ran, two per H-C corrected digest. They are evidence only and are not recorded. They are in `docs/engineering/release-preparation/j2-604-tu-tuc-correction/editorial-round-1/`.
+**Editorial round 1.** Ten fresh independent reviews ran, two per H-C corrected digest. They are evidence only and are not recorded. They are in `docs/engineering/release-preparation/j2-604-tu-tuc-correction/editorial-round-1/` (on PR #620, branch `release/j2-604-correction-hc` @ `b2863036`).
 
 | Record (H-C digest) | Reviewer A | Reviewer B |
 |---|---|---|
