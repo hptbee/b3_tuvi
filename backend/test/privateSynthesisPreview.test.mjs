@@ -52,8 +52,19 @@ test('supervisor: bounded single restart, then UNAVAILABLE (failed) for good', a
 
 test('supervisor: startup timeout and request-timeout loss both count against the cap', async () => {
     const spawned = [];
-    const sup = superviseSynthesisWorker({ spawn: () => { const w = fakeWorker(); spawned.push(w); return w; }, startupTimeoutMs: 5, maxRestarts: 1 });
-    await new Promise((resolve) => setTimeout(resolve, 30)); // first startup times out → replaced
+    let markReplaced;
+    const replaced = new Promise((resolve) => { markReplaced = resolve; });
+    const sup = superviseSynthesisWorker({
+        spawn: () => {
+            const w = fakeWorker();
+            spawned.push(w);
+            if (spawned.length === 2) markReplaced();
+            return w;
+        },
+        startupTimeoutMs: 50,
+        maxRestarts: 1,
+    });
+    await replaced; // first startup times out → replaced before second startup can time out
     assert.equal(spawned.length, 2);
     spawned[1].emit('message', { ready: true });
     assert.equal(sup.state.status, 'ready');
