@@ -1,0 +1,123 @@
+// AUTHORITY_V2 add-only scope extensions (mechanism only). No extension is pinned in the repository, so the effective scope equals the
+// genesis scope and nothing activates. Synthetic extension bytes and isolated synthetic Git histories only; no real owner instruction,
+// extension, record or pin is created. The pending MDC-P2BR/1 adoption is described in docs/planning/adoption/P2-BR.ADOPTION_HANDOFF.md.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { makeTrustedBaseV2 } from '../../scripts/trust/authority-v2-adapter.mjs';
+import { CONTRACTS, specOf } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { ADOPTION_PINS_PATH } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { V2_GENESIS_PATH, V2_GENESIS_SHA256, V2_PINS_PATH, V2_SCOPE_EXTENSIONS, V2_SCOPE_EXTENSION_SCHEMA, V2_SCOPE_EXTENSION_PATH_RE,
+    parseV2Genesis, parseV2ScopeExtension, effectiveV2Scope, resolveDomainContractAuthorityV2 } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
+import { V3_V2_SCOPE_EXTENSIONS } from '../src/knowledge/v3Release/v3Inputs.js';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const hash = (s) => createHash('sha256').update(s.replaceAll('\r\n', '\n')).digest('hex');
+const GENESIS_TEXT = readFileSync(join(root, V2_GENESIS_PATH), 'utf8');
+const GENESIS = parseV2Genesis(GENESIS_TEXT);
+const EXT_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json';
+const extension = (patch = {}) => JSON.stringify({ schema: V2_SCOPE_EXTENSION_SCHEMA, lane: 'AUTHORITY_V2', purpose: 'SYNTHETIC test extension only',
+    extendsGenesisSha256: V2_GENESIS_SHA256,
+    ownerInstruction: { decisionId: 'SYNTHETIC-OD', url: 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1', verbatim: 'SYNTHETIC', recordedBy: 'synthetic fixture' },
+    contracts: [{ contractId: 'MDC-P2BR/1', decisions: ['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'] }], ...patch }, null, 2) + '\n';
+const PRIOR = GENESIS.contracts.map((c) => c.contractId);
+
+test('repository state: no scope extension is pinned; both copies of the pin list agree; no extension file exists', () => {
+    assert.deepEqual([...V2_SCOPE_EXTENSIONS], []);
+    assert.deepEqual([...V3_V2_SCOPE_EXTENSIONS], [...V2_SCOPE_EXTENSIONS]);
+    assert.equal(existsSync(join(root, EXT_PATH)), false);
+    assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/P2-BR.adoption.v2.json')), false);
+    const scoped = effectiveV2Scope({ genesis: GENESIS, readHead: () => null });
+    assert.deepEqual(scoped.scope.map((s) => s.contractId), ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1']);
+    // With nothing pinned the report shape is unchanged (no scopeExtensions key).
+    const r = resolveDomainContractAuthorityV2({ readText: (p) => { try { return readFileSync(join(root, p), 'utf8'); } catch { return null; } }, now: Date.now() });
+    assert.equal(Object.hasOwn(r.report, 'scopeExtensions'), false);
+    assert.equal(r.report.contracts['MDC-P2BR/1'].adopted, false);
+});
+
+test('parseV2ScopeExtension: exact pinned bytes, genesis link, owner-instruction URL and add-only contracts', () => {
+    const text = extension();
+    assert.ok(parseV2ScopeExtension(text, hash(text), PRIOR));
+    assert.equal(parseV2ScopeExtension(text, '0'.repeat(64), PRIOR), null, 'wrong pin');
+    assert.equal(parseV2ScopeExtension(text, hash(text), [...PRIOR, 'MDC-P2BR/1']), null, 'a contract already in scope is never re-declared or widened');
+    const bad = [
+        extension({ schema: 'b3.domain-authority-v2-genesis/1' }),
+        extension({ lane: 'AUTHORITY_V1' }),
+        extension({ extendsGenesisSha256: '0'.repeat(64) }),
+        extension({ ownerInstruction: { decisionId: 'X', url: 'https://example.com/x', verbatim: 'x', recordedBy: 'x' } }),
+        extension({ ownerInstruction: { decisionId: 'X', url: 'https://github.com/hptbee/b3_tuvi/pull/1', verbatim: '', recordedBy: 'x' } }),
+        extension({ contracts: [{ contractId: 'MDC-D3/1', decisions: ['L-10'] }] }),
+        extension({ contracts: [{ contractId: 'MDC-P2BR/1', decisions: ['P2-BR', 'NOT-A-DECISION'] }] }),
+        extension({ contracts: [{ contractId: 'MDC-P2BR/1', decisions: [] }] }),
+        extension({ contracts: [] }),
+        extension({ extra: true }),
+    ];
+    for (const t of bad) assert.equal(parseV2ScopeExtension(t, hash(t), PRIOR), null, t.slice(0, 200));
+});
+
+test('effectiveV2Scope: an extension counts only at head AND on the base with valid history; failure adds no scope and stops the chain', () => {
+    const text = extension(), pin = { path: EXT_PATH, sha256: hash(text) };
+    const ok = effectiveV2Scope({ genesis: GENESIS, pins: [pin], readHead: () => text, readBase: () => text, historyProblems: () => [] });
+    assert.deepEqual(ok.scope.map((s) => s.contractId), [...PRIOR, 'MDC-P2BR/1']);
+    assert.equal(ok.extensions[0].active, true);
+    const cases = [
+        [{ readHead: () => null, readBase: () => text, historyProblems: () => [] }, 'V2_SCOPE_EXTENSION_MISSING'],
+        [{ readHead: () => text, readBase: () => null, historyProblems: () => [] }, 'V2_SCOPE_EXTENSION_NOT_ON_TRUSTED_BASE'],
+        [{ readHead: () => text, readBase: () => text, historyProblems: () => ['SCOPE_EXTENSION_HISTORY_CHANGED'] }, 'V2_SCOPE_EXTENSION_HISTORY_INVALID'],
+        [{ readHead: () => text, readBase: () => text, historyProblems: null }, 'V2_SCOPE_EXTENSION_HISTORY_INVALID'],
+        [{ readHead: () => text + ' ', readBase: () => text, historyProblems: () => [] }, 'V2_SCOPE_EXTENSION_INVALID'],
+    ];
+    for (const [io, code] of cases) {
+        const r = effectiveV2Scope({ genesis: GENESIS, pins: [pin], ...io });
+        assert.deepEqual(r.scope.map((s) => s.contractId), PRIOR, code);
+        assert.ok(r.extensions[0].problems.includes(code), code);
+    }
+    for (const badPin of [{ path: 'docs/planning/adoption/v2/other.json', sha256: pin.sha256 }, { path: EXT_PATH, sha256: 'x' }, null]) {
+        const r = effectiveV2Scope({ genesis: GENESIS, pins: [badPin], readHead: () => text, readBase: () => text, historyProblems: () => [] });
+        assert.deepEqual(r.extensions[0].problems, ['V2_SCOPE_EXTENSION_PIN_INVALID']);
+    }
+    const chain = effectiveV2Scope({ genesis: GENESIS, pins: [{ path: EXT_PATH, sha256: '1'.repeat(64) }, pin], readHead: () => text, readBase: () => text, historyProblems: () => [] });
+    assert.equal(chain.extensions[1].active, false);
+    assert.deepEqual(chain.extensions[1].problems, ['V2_SCOPE_EXTENSION_PREDECESSOR_INACTIVE']);
+    assert.equal(effectiveV2Scope({ genesis: null, pins: [pin], readHead: () => text, readBase: () => text, historyProblems: () => [] }).extensions[0].active, false);
+    assert.ok(V2_SCOPE_EXTENSION_PATH_RE.test(EXT_PATH));
+});
+
+function repo(t) {
+    const dir = mkdtempSync(join(tmpdir(), 'b3-authority-v2-scope-')); t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: 'pipe' }).trim();
+    const put = (p, text) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), text); };
+    const commit = () => { git('add', '-A'); git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'SYNTHETIC scope extension test only', '--allow-empty'); return git('rev-parse', 'HEAD'); };
+    git('init', '-q', '-b', 'main');
+    for (const c of CONTRACTS) { put(c.docPath, readFileSync(join(root, c.docPath), 'utf8')); put(specOf(c).path, readFileSync(join(root, specOf(c).path), 'utf8')); }
+    put(ADOPTION_PINS_PATH, '[]\n'); put(V2_GENESIS_PATH, GENESIS_TEXT); put(V2_PINS_PATH, '[]\n');
+    const genesisCommit = commit();
+    const accept = (sha) => git('update-ref', 'refs/remotes/origin/main', sha);
+    return { dir, put, commit, accept, genesisCommit, base: () => makeTrustedBaseV2({ repoRoot: dir, revision: git('rev-parse', 'refs/remotes/origin/main') }) };
+}
+
+test('adapter scopeExtensionHistoryProblems: one immutable introduction after the genesis, pinned bytes on the base', (t) => {
+    const f = repo(t), text = extension();
+    f.put(EXT_PATH, text); f.accept(f.commit());
+    assert.deepEqual(f.base().scopeExtensionHistoryProblems(EXT_PATH, hash(text)), []);
+    assert.ok(f.base().scopeExtensionHistoryProblems(EXT_PATH, '0'.repeat(64)).length > 0, 'a different pin is refused');
+    assert.deepEqual(f.base().scopeExtensionHistoryProblems('docs/planning/adoption/v2/x.json', hash(text)), ['INVALID_SCOPE_EXTENSION_IDENTITY']);
+    // an edit after introduction is fatal for that extension (the earlier bytes stay pinned)
+    f.put(EXT_PATH, extension({ purpose: 'SYNTHETIC edited' })); f.accept(f.commit());
+    const edited = f.base().scopeExtensionHistoryProblems(EXT_PATH, hash(text));
+    assert.ok(edited.includes('SCOPE_EXTENSION_HISTORY_CHANGED'));
+    assert.ok(edited.includes('SCOPE_EXTENSION_NOT_ON_TRUSTED_BASE'));
+});
+
+test('adapter: an extension not yet on the accepted base is refused', (t) => {
+    const f = repo(t), text = extension();
+    f.accept(f.genesisCommit);
+    f.put(EXT_PATH, text); f.commit(); // head only
+    const problems = f.base().scopeExtensionHistoryProblems(EXT_PATH, hash(text));
+    assert.ok(problems.includes('SCOPE_EXTENSION_NOT_ON_TRUSTED_BASE'));
+});

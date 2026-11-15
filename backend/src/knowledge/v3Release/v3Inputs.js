@@ -1061,6 +1061,22 @@ export const v3V2DelegatedPathFor=id=>`docs/planning/adoption/v2/${contractName(
 /** Genesis contract scopes [{contractId,decisions}] from the exact pinned genesis bytes, or null. */
 const v2GenesisScopes=readRaw=>{const t=lfRead(readRaw,V3_V2_CITATION.genesisPath);if(t===null||sha256Hex(t)!==V3_V2_CITATION.genesisSha256)return null;
  try{const g=parseStrictJson(t);return g.schema==='b3.domain-authority-v2-genesis/1'&&g.lane==='AUTHORITY_V2'&&Array.isArray(g.contracts)?g.contracts:null;}catch{return null;}};
+// Add-only AUTHORITY_V2 scope extensions as pure data; equal to authorityV2.js V2_SCOPE_EXTENSIONS (asserted by
+// domainAuthorityV2ScopeExtension.test.mjs). EMPTY: the citation scope is exactly the genesis scope.
+export const V3_V2_SCOPE_EXTENSIONS=Object.freeze([]);
+/** Genesis scopes followed by each pinned extension with its exact bytes, in order; the first invalid extension ends the chain. */
+const v2Scopes=readRaw=>{const genesis=v2GenesisScopes(readRaw);if(!genesis)return null;const out=[...genesis];
+ for(const pin of V3_V2_SCOPE_EXTENSIONS){const t=lfRead(readRaw,pin.path);if(t===null||sha256Hex(t)!==pin.sha256)break;
+  let x;try{x=parseStrictJson(t);}catch{break;}
+  if(x?.schema!=='b3.domain-authority-v2-scope-extension/1'||x.lane!=='AUTHORITY_V2'||x.extendsGenesisSha256!==V3_V2_CITATION.genesisSha256||!Array.isArray(x.contracts)
+   ||x.contracts.some(c=>!c||out.some(s=>s.contractId===c.contractId)))break;
+  out.push(...x.contracts);}
+ return out;};
+/** Decision keys a v2 record grants: a delegated record's scope.decisionKeys; an owner record's decisions whose statements it all adopts. */
+const v2RecordKeys=(record,x)=>{
+ if(record?.schema==='b3.owner-adoption/1'){const st=record.statementsAdopted;
+  return Array.isArray(st)&&record.decision==='ADOPT'?x.decisions.filter(d=>d.statements.every(s=>st.includes(s))).map(d=>`${x.id}#${d.id}`):null;}
+ return Array.isArray(record?.scope?.decisionKeys)?record.scope.decisionKeys:null;};
 const pinList=(readRaw,path)=>{const t=lfRead(readRaw,path);try{return t===null?null:parseStrictJson(t);}catch{return null;}};
 /**
  * Lane of one DECISION-RECORD citation for contract x, or null when it is invalid. 'V1': the v1 adoption/delegated path with a sha pinned
@@ -1074,12 +1090,12 @@ export const v3GenesisCoversKeys=(scope,contractId,keys)=>!!scope&&scope.contrac
 function citationLane(readRaw,x,ref,keys){
  if(ref.path===adoptionPathFor(x.id)||ref.path===delegatedRecordPathFor(x.id)){const pins=pinList(readRaw,ADOPTION_PINS);return Array.isArray(pins)&&pins.includes(ref.sha256)?'V1':null;}
  if(ref.path!==v3V2AdoptionPathFor(x.id)&&ref.path!==v3V2DelegatedPathFor(x.id))return null;
- const pins=pinList(readRaw,V3_V2_CITATION.pinsPath),genesis=v2GenesisScopes(readRaw),text=lfRead(readRaw,ref.path);
+ const pins=pinList(readRaw,V3_V2_CITATION.pinsPath),genesis=v2Scopes(readRaw),text=lfRead(readRaw,ref.path);
  if(!Array.isArray(pins)||!pins.includes(ref.sha256)||!genesis||text===null||sha256Hex(text)!==ref.sha256)return null;
  const scope=genesis.find(g=>g.contractId===x.id);
  if(!v3GenesisCoversKeys(scope,x.id,keys))return null;
  let record;try{record=parseStrictJson(text);}catch{return null;}
- const own=record?.scope?.decisionKeys;
+ const own=v2RecordKeys(record,x);
  return Array.isArray(own)&&keys.every(k=>own.includes(k))?'V2':null;
 }
 function palaceServedUnder(readRaw,candidate,pending,sources){

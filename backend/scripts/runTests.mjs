@@ -32,6 +32,8 @@ export const unitTests = [
     'test/domainAuthorityV2.test.mjs',
     'test/domainAuthorityV2Records.test.mjs',
     'test/domainAuthorityV2Wiring.test.mjs',
+    // AUTHORITY_V2 add-only scope extensions (mechanism only; none pinned). Prepares the pending MDC-P2BR/1 adoption.
+    'test/domainAuthorityV2ScopeExtension.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
     'test/p2UnitValidator.test.mjs',
     'test/taiBachRegistration.test.mjs',

@@ -64,6 +64,75 @@ export function parseV2Genesis(text) {
     return deepFreeze(g);
 }
 
+// ---- add-only scope extensions -------------------------------------------------------------------------------------------------
+// The genesis is immutable (any edit is fatal for the lane), so its contract scope cannot grow in place. A scope extension is a separate,
+// immutable file at V2_SCOPE_EXTENSION_PATH_RE whose LF sha256 is pinned HERE, in code, by a reviewed change. It only ADDS contracts that
+// neither the genesis nor an earlier extension declares; it never widens or narrows an existing scope and never activates anything: a
+// contract it adds still needs its own pinned, accepted v2 record. It must cite the owner instruction that authorizes the scope.
+// EMPTY: no extension is pinned, so the effective scope equals the genesis scope exactly (behaviour unchanged). An extension that is
+// absent, edited, not on the trusted base or out of order contributes NOTHING and closes no other contract (it is reported, never global).
+export const V2_SCOPE_EXTENSION_SCHEMA = 'b3.domain-authority-v2-scope-extension/1';
+export const V2_SCOPE_EXTENSION_PATH_RE = /^docs\/planning\/adoption\/v2\/AUTHORITY_V2\.scope-[0-9]{3}\.json$/;
+/** Code-pinned extensions, in order: [{ path, sha256 }]. Only a reviewed change that carries an owner instruction may append one. */
+export const V2_SCOPE_EXTENSIONS = Object.freeze([]);
+const OWNER_INSTRUCTION_URL = /^https:\/\/github\.com\/hptbee\/b3_tuvi\/(?:pull|issues)\/[1-9]\d{0,9}(?:#(?:issuecomment|pullrequestreview)-[1-9]\d{0,19})?$/;
+const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
+
+/** Parsed extension, or null. Requires the pinned bytes, the genesis link and contracts that are new relative to `priorContractIds`. */
+export function parseV2ScopeExtension(text, expectedSha256, priorContractIds = []) {
+    if (typeof text !== 'string' || typeof expectedSha256 !== 'string' || !SHA256.test(expectedSha256) || sha256Hex(lf(text)) !== expectedSha256) return null;
+    let x;
+    try { x = parseStrictJson(lf(text)); } catch { return null; }
+    if (!exactKeys(x, ['schema', 'lane', 'purpose', 'extendsGenesisSha256', 'ownerInstruction', 'contracts'])) return null;
+    if (x.schema !== V2_SCOPE_EXTENSION_SCHEMA || x.lane !== AUTHORITY_V2_LANE || x.extendsGenesisSha256 !== V2_GENESIS_SHA256 || !nonEmpty(x.purpose)) return null;
+    const oi = x.ownerInstruction;
+    if (!exactKeys(oi, ['decisionId', 'url', 'verbatim', 'recordedBy']) || !nonEmpty(oi.decisionId) || typeof oi.url !== 'string' || !OWNER_INSTRUCTION_URL.test(oi.url)
+        || !nonEmpty(oi.verbatim) || !nonEmpty(oi.recordedBy)) return null;
+    const prior = new Set(priorContractIds);
+    if (!Array.isArray(x.contracts) || !x.contracts.length || new Set(x.contracts.map((c) => c?.contractId)).size !== x.contracts.length) return null;
+    for (const s of x.contracts) {
+        const c = byId.get(s?.contractId);
+        if (!c || prior.has(s.contractId) || !exactKeys(s, ['contractId', 'decisions']) || !Array.isArray(s.decisions) || !s.decisions.length
+            || new Set(s.decisions).size !== s.decisions.length || s.decisions.some((d) => !c.decisions.some((y) => y.id === d))) return null;
+    }
+    return deepFreeze(x);
+}
+
+/**
+ * Effective contract scope: the genesis scope followed by every pinned extension that is valid at head AND on the trusted base, in pin
+ * order. Pure. `readHead` / `readBase` return text or null; `historyProblems(path, sha)` returns [] for one immutable introduction after
+ * the genesis (scripts/trust/authority-v2-adapter.mjs scopeExtensionHistoryProblems). The first inactive extension stops the chain.
+ * resolveDomainContractAuthorityV2 always passes the code constant V2_SCOPE_EXTENSIONS; `pins` is a parameter only so tests can exercise it.
+ */
+export function effectiveV2Scope({ genesis, pins = V2_SCOPE_EXTENSIONS, readHead, readBase, historyProblems }) {
+    const scope = genesis ? [...genesis.contracts] : [];
+    const extensions = [];
+    let open = !!genesis;
+    const seenPaths = new Set();
+    for (const pin of pins) {
+        const path = pin?.path, sha = pin?.sha256;
+        const problems = [];
+        if (!open) problems.push(genesis ? 'V2_SCOPE_EXTENSION_PREDECESSOR_INACTIVE' : 'V2_GENESIS_INVALID');
+        else if (typeof path !== 'string' || !V2_SCOPE_EXTENSION_PATH_RE.test(path) || seenPaths.has(path) || typeof sha !== 'string' || !SHA256.test(sha)) problems.push('V2_SCOPE_EXTENSION_PIN_INVALID');
+        else {
+            let head = null, base = null, history = null;
+            try { head = readHead(path); } catch { head = null; }
+            try { base = typeof readBase === 'function' ? readBase(path) : null; } catch { base = null; }
+            try { history = typeof historyProblems === 'function' ? historyProblems(path, sha) : null; } catch { history = null; }
+            const parsed = parseV2ScopeExtension(head, sha, scope.map((s) => s.contractId));
+            if (typeof head !== 'string') problems.push('V2_SCOPE_EXTENSION_MISSING');
+            else if (!parsed) problems.push('V2_SCOPE_EXTENSION_INVALID');
+            if (typeof base !== 'string' || lf(base) !== lf(head ?? '')) problems.push('V2_SCOPE_EXTENSION_NOT_ON_TRUSTED_BASE');
+            if (!Array.isArray(history) || history.length) problems.push('V2_SCOPE_EXTENSION_HISTORY_INVALID');
+            if (!problems.length) scope.push(...parsed.contracts);
+        }
+        if (typeof path === 'string') seenPaths.add(path);
+        if (problems.length) open = false;
+        extensions.push({ path: typeof path === 'string' ? path : null, sha256: typeof sha === 'string' ? sha : null, active: problems.length === 0, problems });
+    }
+    return deepFreeze({ scope, extensions });
+}
+
 const registry = new WeakMap();
 function mint(decisions, report, d1ProfileApproval = null) {
     const capability = Object.freeze({ kind: 'b3-domain-contract-authority-v2' });
@@ -116,6 +185,9 @@ export function resolveDomainContractAuthorityV2(options) {
     const view = v2Base ? Object.freeze({ revision: trustedBase.revision, readText: (rel) => trustedBase.readText(rel === ADOPTION_PINS_PATH ? V2_PINS_PATH : rel),
         readTextAt: trustedBase.readTextAt, isAncestor: trustedBase.isAncestor, recordHistoryProblems: trustedBase.recordHistoryProblems }) : null;
 
+    // Genesis scope plus code-pinned add-only extensions (none today). An inactive extension adds no scope and is never a global problem.
+    const scoped = effectiveV2Scope({ genesis, pins: V2_SCOPE_EXTENSIONS, readHead: read, readBase: v2Base ? baseRead : null,
+        historyProblems: v2Base && typeof trustedBase.scopeExtensionHistoryProblems === 'function' ? trustedBase.scopeExtensionHistoryProblems : null });
     const contracts = {};
     const active = [];
     let d1ProfileApproval = null;
@@ -125,7 +197,7 @@ export function resolveDomainContractAuthorityV2(options) {
         if (ownerText === null && delegatedText === null) { contracts[c.id] = { lane: AUTHORITY_V2_LANE, adopted: false, decisions: [], problems: global.map((p) => ({ ...p })) }; continue; }
         const problems = global.map((p) => ({ ...p }));
         const add = (code, detail) => problems.push({ code, detail });
-        const scope = genesis?.contracts.find((s) => s.contractId === c.id) ?? null;
+        const scope = genesis ? scoped.scope.find((s) => s.contractId === c.id) ?? null : null;
         if (genesis && !scope) add(P.V2_CONTRACT_OUT_OF_SCOPE, c.id);
         if (ownerText !== null && delegatedText !== null) add(P.V2_CONFLICTING_RECORDS, `${ownerPath} + ${delegatedPath}`);
         const [path, text] = delegatedText !== null ? [delegatedPath, delegatedText] : [ownerPath, ownerText];
@@ -152,6 +224,8 @@ export function resolveDomainContractAuthorityV2(options) {
     const report = { mode: AUTHORITY_V2_MODE, lane: AUTHORITY_V2_LANE, adopted: effective.length > 0, simulated: false, status: CONTRACT_STATUS, decisionSpec: DECISION_SPEC.id,
         decisionSpecSha256: DECISION_SPEC.sha256, genesisSha256: V2_GENESIS_SHA256, trustedBaseRevision: v2Base ? trustedBase.revision : null, problems: global, contracts, decisions: effective };
     report.delegatedDecisions = effective.filter((k) => contracts[k.slice(0, k.indexOf('#'))]?.authorityKind === DELEGATED_KIND);
+    // Reported only when an extension is pinned, so the report shape is unchanged while V2_SCOPE_EXTENSIONS is empty.
+    if (V2_SCOPE_EXTENSIONS.length) report.scopeExtensions = structuredClone(scoped.extensions);
     const approval = d1ProfileApproval && typeof d1ProfileApproval === 'object' && effective.includes(DK.D1) ? d1ProfileApproval : null;
     return { capability: mint(effective, report, approval), report: deepFreeze(structuredClone(report)) };
 }
