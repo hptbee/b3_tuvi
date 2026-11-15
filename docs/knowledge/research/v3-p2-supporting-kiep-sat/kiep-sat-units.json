@@ -1,0 +1,192 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PRIVATE_COMPILED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "path": "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt",
+    "fileLfSha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40",
+    "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPage1Based": 46,
+    "section": "3.53",
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "retainedLegacyCapture": {
+      "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+      "acquisitionPath": "docs/engineering/release-preparation/supporting-y-kiep-1/acquisition.json",
+      "fileSha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40",
+      "provenance": "PARENT_OBSERVED_WEB_PDF_PARSED_TEXT_LITERAL_LF_NO_TYPO_REPAIR",
+      "p0PdfReplayStatus": "NOT_RUN",
+      "p0PdfReplayReason": "Pinned local Tân Biên PDF binary (941b1045...) is absent from disk and local pypdf is 6.20.0 vs pinned 6.10.0; exact frozen legacy capture bytes copied verbatim without modification."
+    }
+  },
+  "units": [
+    {
+      "unitId": "P2:kiep_sat:menh:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kiep_sat",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "INDIVIDUAL_STAR_PLACEMENT",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt",
+        "line": 3,
+        "endLine": 4,
+        "lfSpanSha256": "0692ea99738b15117aff45aa37609fc556fd2888d2fd4dab08632908d947d176"
+      },
+      "clause": "- Tọa thủ cung Mệnh hay cung Tật Ách, có đặc tính như Địa Kiếp, thường\ngọi là Địa Kiếp thứ hai.",
+      "gloss": "The Kiếp Sát section states that when Kiếp Sát occupies Mệnh (or Tật Ách), it shares traits like Địa Kiếp and is commonly called 'the second Địa Kiếp' — a comparison-only epithet, never an alias or brightness import.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "kiep_sat"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Exact §3.53 lines 3-4 split cleanly by explicit functional palace disjunction ('cung Mệnh hay cung Tật Ách'); this unit anchors Mệnh only. 'Địa Kiếp thứ hai' is comparison-only: never alias kiep_sat to dia_kiep, never import Địa Kiếp readings or brightness, and never transfer the released general Kiếp Sát record into contextual Mệnh without separate contextual editorial review. Line 2 general meaning remains in the general unit. Private source preparation is not editorial approval, source authentication or publication.",
+      "encodeStatus": "READY",
+      "blockers": [],
+      "sourceScopeEvidence": {
+        "completeContext": [
+          {
+            "source": "T1-3.53",
+            "startLine": 1,
+            "endLine": 4,
+            "spanLfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+          }
+        ],
+        "sourceDescriptor": "docs/engineering/supporting-campaign/contextual-wave-2/pins.generated.json",
+        "legacyAcquisitionDescriptor": "docs/engineering/release-preparation/supporting-y-kiep-1/acquisition.json",
+        "scopedTokens": [
+          {
+            "token": "Địa Kiếp thứ hai",
+            "boundary": "COMPARISON_ONLY_NOT_ALIAS",
+            "basis": "Section 3.53 characterizes Kiếp Sát at Mệnh/Tật Ách as having traits like Địa Kiếp without stating which traits apply or assigning Địa Kiếp brightness."
+          }
+        ],
+        "placementEvidence": {
+          "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+          "rows": {
+            "kiep_sat": "/rows/64"
+          },
+          "scope": "FINITE_ARCHIVED_SOURCE_COMPARISONS_NOT_GLOBAL_NATAL_VERIFICATION"
+        },
+        "canonicalSourceFiles": {
+          "T1-3.53": "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt"
+        },
+        "authoredCandidateEditorialDigest": "ce6d8c983f43e1403721d871ef1333a738f4e390ad76dea245676d882f32cfe1",
+        "knownNonClaims": [
+          "Line 2 general Kiếp Sát properties belong to the general star record, not this contextual unit.",
+          "Tật Ách is separated into P2:kiep_sat:tat_ach:1.",
+          "No Địa Kiếp readings, brightness, cohost, gender or exclusion absent from lines 3-4 is imported."
+        ]
+      }
+    },
+    {
+      "unitId": "P2:kiep_sat:tat_ach:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "kiep_sat",
+      "palace": "tat_ach",
+      "supporting": true,
+      "kind": "INDIVIDUAL_STAR_PLACEMENT",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt",
+        "line": 3,
+        "endLine": 4,
+        "lfSpanSha256": "0692ea99738b15117aff45aa37609fc556fd2888d2fd4dab08632908d947d176"
+      },
+      "clause": "- Tọa thủ cung Mệnh hay cung Tật Ách, có đặc tính như Địa Kiếp, thường\ngọi là Địa Kiếp thứ hai.",
+      "gloss": "The Kiếp Sát section states that when Kiếp Sát occupies Tật Ách (or Mệnh), it shares traits like Địa Kiếp and is commonly called 'the second Địa Kiếp' — a comparison-only epithet, never an alias, brightness import or personal medical diagnosis.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "HEALTH",
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "tat_ach",
+        "starId": "kiep_sat"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Exact §3.53 lines 3-4 split cleanly by explicit functional palace disjunction ('cung Mệnh hay cung Tật Ách'); this unit anchors Tật Ách only. 'Địa Kiếp thứ hai' is comparison-only: never alias kiep_sat to dia_kiep, never import Địa Kiếp readings or brightness, and never issue a certain medical or mortality claim. Line 2 general meaning remains in the general unit. Private source preparation is not editorial approval, source authentication or publication.",
+      "encodeStatus": "READY",
+      "blockers": [],
+      "sourceScopeEvidence": {
+        "completeContext": [
+          {
+            "source": "T1-3.53",
+            "startLine": 1,
+            "endLine": 4,
+            "spanLfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+          }
+        ],
+        "sourceDescriptor": "docs/engineering/supporting-campaign/contextual-wave-2/pins.generated.json",
+        "legacyAcquisitionDescriptor": "docs/engineering/release-preparation/supporting-y-kiep-1/acquisition.json",
+        "scopedTokens": [
+          {
+            "token": "Địa Kiếp thứ hai",
+            "boundary": "COMPARISON_ONLY_NOT_ALIAS",
+            "basis": "Section 3.53 characterizes Kiếp Sát at Mệnh/Tật Ách as having traits like Địa Kiếp without stating which traits apply or assigning Địa Kiếp brightness."
+          }
+        ],
+        "placementEvidence": {
+          "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+          "rows": {
+            "kiep_sat": "/rows/64"
+          },
+          "scope": "FINITE_ARCHIVED_SOURCE_COMPARISONS_NOT_GLOBAL_NATAL_VERIFICATION"
+        },
+        "canonicalSourceFiles": {
+          "T1-3.53": "docs/knowledge/research/v3-p2-supporting-kiep-sat/evidence/t1-section-3.53.txt"
+        },
+        "authoredCandidateEditorialDigest": "8899cd7d5c9fb04832af168891006de69ee824c4134e5c80006731ba6b53b396",
+        "knownNonClaims": [
+          "Line 2 general Kiếp Sát properties belong to the general star record, not this contextual unit.",
+          "Mệnh is separated into P2:kiep_sat:menh:1.",
+          "No Địa Kiếp readings, brightness, cohost, gender or medical diagnosis is imported."
+        ]
+      }
+    }
+  ],
+  "sourceScopePacket": "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json"
+}
