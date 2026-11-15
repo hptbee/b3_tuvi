@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI",
+  "reviewedDigest": "cb7d12bc1809cb44f414a124275a469284173ca0546a276074cbb529b3ed3d34",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T17:59:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 貪狼廟旺橫發 (J2:645) is rendered correctly as 'Tham Lang miếu vượng hoạnh phát' and glossed 'ở đất miếu vượng thì tiền tài phát lên bất ngờ'; 橫發 as sudden/unexpected prosperity in the Tài Bạch context matches the source strength. The quotation is short, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; J2:645"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Hán-Việt quotations of the brightness lines are accurate: J2:273 'Tý Ngọ cung vượng địa', J2:275 'Dần Thân cung hòa bình', J2:276 'Tị Hợi cung hãm địa, dữ Liêm Trinh đồng độ', J2:277 'Thìn Tuất cung nhập miếu', J2:57 'Tham Lang tại Dần Thìn vi nhàn cung', J2:282 bốn cung mộ 'miếu vượng cung'. The Hỏa Tinh limb 'kiến Hỏa tinh tam thập niên tiền thành bại, tam thập niên hậu hoạnh phát' and the adverse limb 'hãm địa bần cùng' (陷地貧窮) are also rendered accurately.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; J2:57, J2:273-277, J2:282, J2:645"
+        },
+        {
+          "severity": "LOW",
+          "text": "The cited lines J2:273-277 and J2:639 do not themselves name their headword star, and J2:645 does not name the Tài Bạch section; the attribution of J2:273-277 to Tham Lang, of J2:639 to the Vũ Khúc entry and of J2:645 to the Tài Bạch section rests on uncited heading lines. Each is strongly corroborated by the cited text itself (J2:276 與廉貞同度 at 巳亥 fits only Tham Lang; J2:639 七殺同 / 貪狼同 fits Vũ Khúc's pairings; J2:641 names 廉貞; J2:653-661 are all wealth readings), so this is not treated as an unsupported claim.",
+          "locator": "publicContent.conditionVi; publicContent.relationNoticeVi; J2:273-277; J2:639"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the encoded condition: solo host (host_stars exact) applies; Vũ Khúc and Liêm Trinh pairs (not named in the Tham Lang entry) are UNRESOLVED and stated as not given; the named Tử Vi pair (紫微同守現成) falls outside the condition (DOES_NOT_APPLY), which is what 'câu riêng ấy chi phối và lời luận này không áp dụng' states. The 廟旺 requirement is the exclusion arm not(M or V), and the seat outcome stated in public text (applies at Tý, Ngọ; not at Thân; withheld at Dần, Thìn, Tuất) follows from the cited lines under the disclosed strict-閑 / agreement-only convention.",
+          "locator": "definition.condition; definition.exclusion.items[0]; publicContent.conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "At Tuất both witnesses (J2:277 入廟, J2:282 四墓…廟旺宮) fall inside the clause's own set 廟旺, so the clause could arguably be read as satisfied there; withholding is a fail-closed convention, not a misstatement, and the public text gives its reason. Under-application, not over-generalisation; no condition is invented.",
+          "locator": "publicContent.conditionVi; J2:277; J2:282"
+        },
+        {
+          "severity": "INFO",
+          "text": "Exclusions are kept as encoded: Hỏa Tinh in Tài Bạch (J2:645 見火星 limb, zone limited to the palace and disclosed), and Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, Kình Dương, Đà La, Linh Tinh whose own entries J2:653-661 give their own Tài Bạch readings. The absence of a 加 limb for the six malefics in J2:645 and the non-evaluation of opposite/trine palaces are stated. No age, sex, stem or Tứ Hóa condition is added, correctly ('Câu gốc không nêu điều kiện…').",
+          "locator": "definition.exclusion.items[1..2]; publicContent.exclusionVi; J2:653-661"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and strength of 橫發 are preserved without amplification. The adverse limb of the same sentence, 陷地貧窮 'ở đất hãm thì nghèo khó', is stated in full with the reason it is not separately evaluated (W2 hãm seats Tỵ/Hợi are always shared with Liêm Trinh); the mixed Hỏa Tinh limb (thành bại before thirty, hoạnh phát after) is stated with both sides. cautionVi says this reading does not erase other readings, including unfavourable ones. No limb is dropped.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi; publicContent.exclusionVi; publicContent.cautionVi; J2:645"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and correctly toned; classical terms (miếu, vượng, hãm, nhàn cung, hoạnh phát, đồng độ, tam phương) are kept. conditionVi and exclusionVi are long and dense but grammatical and comprehensible. 'Tả Phù' is the common Vietnamese Tử Vi spelling for 左輔. No Chinese characters appear in public text.",
+          "locator": "publicContent"
+        },
+        {
+          "severity": "LOW",
+          "text": "'nên câu bất lợi ấy chưa được xét theo các câu ấy' is slightly awkward (two uses of 'câu ấy' with different referents); meaning remains clear. Stylistic only.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Each project convention (SCOPE-1 solo reading, 見 read as in-palace, CO-1 / undefined-set withholding when a supporting or malefic star has its own entry) is labelled as the application's reading, not the book's, and each carries its alternative ('cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ'), matching definition.alternatives. The W2 / Tân Biên displayed-brightness difference and the Thìn/Tuất witness disagreement are disclosed neutrally. No netting or scoring.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; definition.alternatives"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the cited lines; the reading is framed as a traditional statement ('Toàn Thư luận…', 'lời luận thuận lợi theo truyền thống') and cautionVi denies any guarantee or certain prediction about actual money. No medical, mortality or fertility content. No release, review, approval or rights status wording appears in public text; 'chưa được đưa ra' / 'không được nêu' describe chart applicability only. The relation notice names the Tử Vi, Vũ Khúc and Liêm Trinh pair sentences without quoting them, consistent with the serving rule.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi; servingRules"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tham Lang trong phần cung Tài Bạch' matches the registered source descriptor (ziwei-quanshu-iztro-transcription, edition iztro-juan2-2f00e2ab0c80). Quotations are short Hán-Việt renderings, not lengthy reproduction. Source authentication and rights remain UNRESOLVED and are not claimed in public text.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.lineage.sourceDescriptor"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Tham Lang × Tài Bạch opening clause 貪狼廟旺橫發 (J2:645) is rendered faithfully with its favourable strength; the conditions (solo host, 廟/旺 per the cited quyển 2 positional lines, Vũ Khúc/Liêm Trinh pairs unresolved, Tử Vi pair excluded) and exclusions (Hỏa Tinh limb, supporting/malefic own entries J2:653-661) match the encoding; the adverse 陷地貧窮 limb and the mixed Hỏa limb are stated; each project convention is labelled with its alternative; no Han, no status wording, no certain prediction. Only LOW/INFO findings: headword/section attribution of some cited lines rests on uncited headings but is corroborated by the cited text; Tuất withholding is conservative; one awkward phrase.",
+  "provenanceEvidence": "Independent corroborating default-tier review by a session self-reporting as model claude-opus-5-5 under profile claude-opus-editorial, run as a separate subagent that did not author the content and saw no other review of it. Inputs were limited to the review bundle for v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI (contentDigest cb7d12bc1809cb44f414a124275a469284173ca0546a276074cbb529b3ed3d34), the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md read from origin/main, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. No repository edits, commits or tests were made.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

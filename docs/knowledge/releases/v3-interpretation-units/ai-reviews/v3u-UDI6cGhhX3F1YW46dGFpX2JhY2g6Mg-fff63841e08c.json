@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg",
+  "reviewedDigest": "fff63841e08c10b397b40d6cb13d31adefaf5e6bfc6b71556ea30afe2917db25",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T17:59:06Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 辰戌旺宮亦財盛 (J2:651) is rendered faithfully: 'tại Thìn hoặc Tuất, là vượng cung, thì diệc tài thịnh: tiền của cũng thịnh'. The adverse 陷宮破不祖聚 (J2:651) is rendered 'phá bất tổ tụ: phá tán, của tổ không tụ lại', and the tail 加空劫極貧 (J2:652) is rendered 'gặp Không Kiếp thì cực bần, nghèo đến cùng cực'. Each claim rests on a cited line.",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The brightness statements in sourceExplanationVi rest on cited J2:369-371. 'Thìn Tuất cung vượng địa' (J2:371) and 'Mão Dậu cung hãm địa, dữ Liêm Trinh đồng độ' (J2:370) are quoted accurately. The stem conditions on those Mệnh lines (甲癸生人為福 and others) belong to the Mệnh readings. They are correctly not carried into this Tài Bạch clause, which has no stem condition.",
+          "locator": "publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The paragraph keeps 'cũng' (亦) but does not say which earlier clause it compares to (the Tý/Ngọ clause). The 'also' is faithful to the source; the missing referent is a small readability point, not a fidelity defect.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every condition and exclusion in the public text matches the encoded definition. Text and code agree on the following points. Phá Quân is the only main star in Tài Bạch (host_stars exact). The other solo seats Tý, Dần, Ngọ and Thân are excluded (branchIds 1,3,7,9 against the observed solo set 1,3,5,7,9,11). A hãm grade excludes the reading. The Vũ Khúc, Tử Vi and Liêm Trinh pairings are out of scope through their own J2:652 clauses. Địa Không, Địa Kiếp or Thiên Không in the palace, or only in the opposite palace, leave the reading unresolved and withheld. The supporting and malefic stars from J2:653-660 also leave it unresolved and withheld. Tam hợp palaces are not evaluated, and this is disclosed. No sex, stem or Tứ Hóa condition is invented.",
+          "locator": "publicContent.conditionVi / exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both adverse limbs of the entry are kept at full strength next to the favourable clause, and neither is softened: 'phá bất tổ tụ' and 'cực bần, nghèo đến cùng cực'. 財盛 is rendered 'tiền của cũng thịnh', with no amplification to great wealth. The caution states that adverse readings elsewhere in the chart are not cancelled.",
+          "locator": "publicContent.paragraphs[0]; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. Hán-Việt terms (vượng cung, hãm, diệc tài thịnh, phá bất tổ tụ, cực bần, nhàn cung) are kept and glossed. The public fields contain no Chinese characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Several gaps and differences are disclosed neutrally without netting. It is not decided whether the 加空劫 tail reaches the solo clause, or which stars 'Không' covers. The brightness reference (J2 Mệnh positional lines) can differ from the Tân Biên table shown on the chart. Nhàn cung, missing grades or differing grades leave the reading withheld. The relation notice keeps the other clauses separate and does not net them against this one.",
+          "locator": "publicContent.exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no claim beyond the sources. It makes no medical, mortality or fertility claim and no certain prediction about the reader: the caution states 'lời luận của sách cổ, không phải lời đoán chắc chắn', and the condition text does not widen the reading to the whole chart.",
+          "locator": "publicContent.cautionVi; conditionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution is correct: Toàn Thư, iztro transcription, quyển 2, the Phá Quân entry in Tài Bạch, with brightness from the Mệnh positional lines. The public text contains no wording about rights, review, approval, release or authorship status, and it does not claim the source is authenticated. Source authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent.attributionVi; sourceDisclosureVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "sourceExplanationVi quotes J2:651-652 in Hán-Việt transliteration, including the peer clauses (Tý/Ngọ and the pair clauses). This is a short quotation of the cited classical source, not of an unreleased peer unit's editorial text, and the peer clauses are not interpreted. No no-reproduction constraint is documented in the bundle.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public text renders the J2:651 clause 辰戌旺宮亦財盛 for Phá Quân alone in Tài Bạch at Thìn or Tuất faithfully. It keeps the entry's adverse 陷宮破不祖聚 and the 加空劫極貧 tail at full strength. Its conditions and exclusions match the encoded definition: the seat gate, the hãm gate, the pair-clause scope, the unresolved Không/Kiếp and opposite-palace arms, the unresolved J2:653-660 supporting-star arms, and the disclosed tam hợp gap. It discloses the gaps in the brightness reference and in tail attachment, and has no Han, no status wording and no certain prediction. The review found only one LOW and several INFO findings.",
+  "provenanceEvidence": "Independent corroborating review by an AI reviewer self-reporting as model claude-opus-5-5 under the default profile claude-opus-editorial, in a subagent session separate from the authoring of the content. The only inputs were the review bundle for v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg (contentDigest fff63841e08c10b397b40d6cb13d31adefaf5e6bfc6b71556ea30afe2917db25), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec (plus one existing report, read for field layout only). The reviewer saw no other review of this record. This is an AI review, not a human approval.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

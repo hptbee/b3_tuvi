@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6MQ",
+  "reviewedDigest": "e512aa262e4da0db94bdd71e35ef4a41a81dc29cf62d39a06359cbac96e565c3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T17:56:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 廟旺有祖業，也去中未自有置 (J2:775) is rendered correctly in Hán-Việt ('miếu vượng hữu tổ nghiệp, dã khứ trung vị tự hữu trí') and glossed faithfully: an ancestral estate at a temple/flourishing seat, which also goes, and midway not yet self-acquired. The quotation is a short clause, not lengthy copying. The Hỏa/Linh limb (見火鈴星守祖業，有自創，但恐火焚屋宅) and the opening hãm clause (貪狼陷宮退祖一世田少) are paraphrased accurately.",
+          "locator": "publicContent.paragraphs[0]; publicContent.exclusionVi; publicContent.sourceExplanationVi; J2:775"
+        },
+        {
+          "severity": "LOW",
+          "text": "The claim that the Vũ Khúc entry of the same section has its own clause for the Tham Lang pair rests on J2:770, whose cited span does not name its host star (it opens with 天相同). The attribution is supported by the section order (J2:772 Liêm Trinh, J2:775 Tham Lang) and by the agreement of J2:770 貪狼同晚置 with J2:775 武曲同晚置, so it is a sound inference from cited lines, but the host heading line itself is not cited. Likewise J2:273/275/277 do not name Tham Lang inside the span; J2:276 (與廉貞同度) and J2:282 anchor them to Tham Lang.",
+          "locator": "publicContent.relationNoticeVi; publicContent.conditionVi; J2:770; J2:273-277"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded scope matches the text: exact solo host Tham Lang in Điền Trạch (all three co-hosts Liêm Trinh, Tử Vi, Vũ Khúc are named pairs in J2:775); grade gate miếu/vượng from the J2 own table read at the seat; applies at Tý/Ngọ (J2:273 旺地), excluded at Thân (J2:275 和平), withheld at Dần/Thìn (J2:57 閑) and Tuất (J2:277 入廟 vs J2:282 廟旺 under the agreement-only rule). Hỏa/Linh in-palace arm (J2:775) and the own-entry arms for Văn Xương, Văn Khúc, Tả Phù, Lộc Tồn, Kình Dương, Đà La (J2:780-785) are encoded as UNRESOLVED and described in exclusionVi. Hữu Bật is correctly absent (no entry). No age, sex, stem or Tứ Hóa condition is invented; the text states the clause has none.",
+          "locator": "definition.condition; definition.exclusion; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Withholding at Tuất (and Thìn) because 入廟 and 廟旺 are treated as non-agreeing grades is stricter than the clause 廟旺 requires, since either grade would satisfy it. This only withholds and does not produce a wrong reading; it follows the adopted agreement-only convention and is disclosed in conditionVi.",
+          "locator": "publicContent.conditionVi; J2:277; J2:282"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity is preserved: the favourable limb (有祖業) and the adverse limbs (也去, 中未自有置) are both kept at source strength, and the text says so explicitly. The adverse fire risk (但恐火焚屋宅) of the Hỏa/Linh limb and the adverse opening hãm clause (退祖一世田少) are stated rather than dropped. Nothing is softened or amplified.",
+          "locator": "publicContent.paragraphs[0]; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The paragraph renders the transcribed 未 reading (adverse ending 'chưa tự tạo dựng được') while sourceExplanationVi says the application does not choose between 未 and 末 (末 would give a favourable late-life ending). The alternative is disclosed, so polarity is not hidden, but the wording 'không chọn cách đọc nào' sits slightly awkwardly beside a main paragraph that presents one reading.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The phrase 'nên câu bất lợi ấy chưa được xét theo các câu ấy' in sourceExplanationVi is unclear (the intended meaning is that the hãm clause is not served by this unit because the Q2 hãm seats Tị/Hợi always carry the Liêm Trinh pair, which has its own clause). Otherwise the Vietnamese is natural, correctly toned and keeps the classical terms (nghiệp tổ, miếu, vượng, hãm, nhàn cung, đồng độ, tam hợp).",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Disclosed neutrally without netting: the 未/末 wording uncertainty; the three project interpretive conventions (solo scope, in-palace reading of 見, own-entry precedence) each with an alternative; the non-evaluation of opposite and trine palaces; the Tham Lang vs Liêm Trinh entry disagreement on the Liêm-Tham pair (J2:775 廉貞同無分 vs J2:772 貪狼同有祖業，不耐久), mentioned without quoting the peer reading; and the possible difference between Q2 grades and the Tân Biên grade shown on the chart.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Tân Biên disclosure is generic ('có thể khác ở một số vị trí'). The only seats where this reading applies (Tý, Ngọ) are exactly where the notes say Tân Biên grades Tham Lang hãm, which under that school would point to the adverse hãm clause instead. Naming Tý/Ngọ in that sentence would make the school difference clearer to a reader who sees a hãm grade on the chart. The difference is disclosed and the hãm clause is stated, so this is not a hidden dispute.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the cited lines; the text is framed as a classical reading, and cautionVi states it is not a certain prediction about actual property. There is no medical, mortality or fertility content and no certain personal prediction.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Tham Lang entry of the Điền Trạch section matches the citations. No Han characters appear in public text (only Hán-Việt transliteration). No rights, review, release or approval status wording appears in public text, and no source authentication or rights clearance is claimed; both remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of unit P2:tham_lang:dien_trach:1 at digest e512aa26. The J2:775 clause 廟旺有祖業，也去中未自有置 is rendered faithfully with mixed polarity kept; conditions (solo host, J2 own-table miếu/vượng gate applying at Tý/Ngọ, excluded at Thân, withheld at Dần/Thìn/Tuất) and exclusions (in-palace Hỏa/Linh limb, own-entry arms J2:780-785) match the encoding and cited lines; the adverse Hỏa/Linh and hãm clauses are stated; the 未/末 uncertainty, project conventions with alternatives, and the Liêm-Tham entry disagreement are disclosed without netting. No Han, no status wording, no certain prediction. Only LOW findings (inferred host attribution of J2:770, generic Tân Biên note, wording clarity). Approved.",
+  "provenanceEvidence": "Reviewed in a separate subagent session as an independent corroborating reviewer under the registered default profile claude-opus-editorial; model identity self-reported as claude-opus-5-5. Inputs limited to the review bundle v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6MQ.json (bundles-r3/p2br), the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. The reviewer did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
