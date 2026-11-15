@@ -1,4 +1,6 @@
-# P3 formation catalog V1 (cách cục, structural)
+# P3 formation catalog (cách cục, structural)
+
+> **Catalog V2 update (branch `p3/formation-catalog-v2`, `main` `3b47f537`).** §8 adds 18 conflict variants and 12 capture-bound definitions, and links the [D-2 interpretation-authority package (DRAFT)](D2_INTERPRETATION_AUTHORITY_PACKAGE_DRAFT.md). §§1–7 describe catalog V1 (merged in #609) and stand as written, except where §8 updates the counts.
 
 Branch `p3/formation-catalog-v1`, baseline `main` `e267b36a`. Engineering and research state only. **Nothing here is released, reviewed or served.** A structural `APPLIES` is not a meaning (D2-R3), and every result keeps `interpretationAllowed: false`.
 
@@ -57,9 +59,9 @@ Convention added (`UNAPPROVED`): `CONV-CHIEU-ZONE` (aspect | opposite) for bare 
 
 | Group | Count | Why |
 | --- | --- | --- |
-| Research CONFLICT | 9 (combo_05, 07, 11, 12, 26, 34, 38, 48, 55) | Cross-reviewers disagree about the located passage; encoding needs one `variant_of` definition per reviewer reading (D2-C), from the review files. Next step, not done here |
+| Research CONFLICT | 9 (combo_05, 07, 11, 12, 26, 34, 38, 48, 55) | Encoded in catalog V2 as 18 variant definitions (§8), held UNRESOLVED |
 | Research UNRESOLVED | 1 (combo_41) | Open review outcome |
-| PASSAGE_NOT_LOCATED | 37 (39 minus combo_57, combo_58 encoded as unsourced peers) | No source span; no external source was imported in this branch |
+| PASSAGE_NOT_LOCATED | 37 (39 minus combo_57, combo_58 encoded as unsourced peers) | Re-checked in catalog V2 (§8.2): 11 entries encoded from repository T1 captures, 26 not encoded |
 
 ## 5. Counts
 
@@ -93,3 +95,70 @@ None of these files were edited.
 - `docs/planning/d2-d4-d5-contracts.v1.json` `FD` source ref: list `catalogV1.js` beside `definitions.js` when D-2 is next revised.
 - Research and review owners: re-review combo_54 `formulaComparison` against current formulaV1 (aspect). Freshly review the T1 3.30 context for combo_19 and correct its research locator label (sub-bullet of 3.30 Thiên Mã, not Phú giải).
 - formulaV1 owner (separate reviewed PR, D2-R9): `loc_ma_tan_bien_xung` seats Thiên Mã at `menh_or_opposite`; the `opposite` seat contradicts the source.
+
+## 8. Catalog V2 (`formationsV3/catalogV2.js`)
+
+### 8.1 Conflict variants (task a)
+
+For each of the 9 CONFLICT research entries there are two definitions, `FD-V<nn>A` (REVIEW_A, grok-4.7-high) and `FD-V<nn>B` (REVIEW_B, gpt-5.6-terra-medium). Each one has these properties:
+
+- It is `variant_of` its research entry.
+- It carries `attribution` (reviewer, model, review file, verdict).
+- Its `decisionConditions` equal that reviewer's condition list exactly.
+- It holds `conflictHold.decided: false`.
+
+`evaluate.js` reads the hold from the pooled definition and reports **UNRESOLVED** (`VARIANT_CONFLICT_OPEN:combo_nn`) on every chart, including charts where the geometry matches or fails. The held structural status is disclosed in `variantHold`. Evidence is CONFLICT.
+
+| Group | Formation | How the readings differ |
+| --- | --- | --- |
+| V05 | Nhật Nguyệt Tịnh Minh | REVIEW_A also lists `avoid_tuan`; the predicate is the same |
+| V07 | Cự Nhật Đồng Cung | Same conditions; the runtime verdicts differ (PARTIAL / MATCH) |
+| V11 | Thất Sát Triều Đẩu | Same conditions; verdicts CONFLICT / PARTIAL |
+| V12 | Tham Vũ Đồng Hành | REVIEW_B adds `branch_suu`; read conjunctively that is Sửu only |
+| V26 | Mã Lạc Không Vong | REVIEW_B adds `bright` (undefined) and labels the Tuần/Triệt requirement `avoid_tuan_triet` |
+| V34 | Tử Phủ Triều Viên | REVIEW_B adds a palace-level `bright` |
+| V38 | Nhật Nguyệt Đồng Lâm | REVIEW_A seats Nhật at Tý and Nguyệt at Hợi; REVIEW_B's ids carry no seats (encoded literally as both in the opposite palace) |
+| V48 | Hình Tù Giáp Ấn | REVIEW_A also lists `avoid_tuan`; "Ấn" stays an unresolved identity |
+| V55 | Nhật Lệ Trung Thiên | REVIEW_B gates on brightness (blocked) |
+
+Held structural status on a 3,840-chart smoke run (local, uncommitted): never APPLIES, because blocked operands, undefined sets and CONFLICT evidence apply before the hold.
+
+### 8.2 PASSAGE_NOT_LOCATED re-check (task b)
+
+Sources searched: `knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json` (Tân Biên T1, Toàn Thư WS1/WS3/IZ3, W2 and V1 witness captures) and `knowledge-wave-3/formation/FORMATION_ADJUDICATION.json`. No new span file and no external source was added.
+
+| Outcome | Count | Entries |
+| --- | --- | --- |
+| Encoded as `capture_bound` (T1 excerpt digest pinned, evidence INCOMPLETE) | 11 entries, 12 definitions | FD-C08, C20, C24, C29, C39, C40, C43, C49, C60A, C60B, C61, C63 |
+| T1 capture exists but is not encoded (label only, related clause, T1 differs from the catalog name, or fragment) | 11 | combo_02, 22, 30, 31, 37, 42, 44, 47, 53, 56, 62 |
+| Only Toàn Thư (Chinese) captures; not encoded without a reviewed reading of the passage | 15 | combo_04, 10, 13, 14, 15, 16, 17, 21, 23, 35, 45, 46, 50, 51, 52 |
+
+`capture_bound` is a new usage. It is pinned to `FORMATION_EVIDENCE_DELTA.json#<combo>.governingPassages[i].excerpt`, and the loader verifies the digest (`CAPTURE_DIGEST_VERIFIED`, or `CAPTURE_DIGEST_MISMATCH`). The evidence state is always INCOMPLETE (`CAPTURE_NOT_REVIEWED`), so no capture can be positive. A short AI research transcription is located evidence, not a reviewed span. No research table, passage table or decision file was changed.
+
+On the 1,152-chart cohort (`node backend/scripts/formationCatalogCohort.mjs`, run locally at this head, not a test) every capture is DOES_NOT_APPLY or UNRESOLVED.
+
+### 8.3 Engine changes
+
+- New leaf `star_on_branch`, for absolute seats such as "Nhật tọa thủ tại Tý".
+- New usage `capture_bound`.
+- New validator fields `variantOf`, `conflictHold`, `attribution` and `sourceCapture`.
+- `conflictHold` is enforced in `evaluate.js` from the pooled definition.
+- Formation brightness stays `BLOCKED_OPERAND:brightness`. MDC-P2BR/1 is active for P2 palaces only, and no adopted decision covers formations.
+
+New unrun test: `backend/test/formationsV3CatalogV2.test.mjs`, registered in `runTests.mjs`.
+
+### 8.4 Counts after V2
+
+| Measure | Value |
+| --- | --- |
+| Definitions | 46 (V1 7, catalog V1 9, catalog V2 30) |
+| Research entries with a definition | 14 AI_ACCEPTED + 9 CONFLICT + 11 capture-bound + 2 unsourced peers = 36 / 63 |
+| Evidence COMPLETE | 8 (unchanged) |
+| Executable | 46 / 46 |
+| Can reach structural APPLIES | 3 (unchanged) |
+| Interpretation-eligible | **0** |
+
+### 8.5 Proposed shared-file follow-ups
+
+- Research owners: run a tie-break review for each conflict group (package D2P-3). Turn usable captures into reviewed span files plus decisions (D2P-4).
+- CURRENT_STATUS F-13/F-14: formation definitions 16 → 46; public formation prose still 0.

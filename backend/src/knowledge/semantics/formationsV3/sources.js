@@ -72,6 +72,25 @@ export function bindEvidence(definition, research, passage, readSpan) {
     });
 }
 
+/**
+ * capture_bound: verify the pinned excerpt digest of a research capture. The state is INCOMPLETE whatever the result: a capture
+ * is located evidence without an accepted review, so it can disclose but never authorise a positive status.
+ */
+function bindCapture(definition, research, read) {
+    const c = definition.sourceCapture;
+    let verified = false;
+    try {
+        const doc = JSON.parse(read(c.file));
+        const row = (doc.entries ?? []).find(e => e.combinationId === c.combinationId);
+        const passage = row?.governingPassages?.[c.passageIndex];
+        verified = Boolean(passage) && passage.witness === c.witness && passage.locator === c.locator && typeof passage.excerpt === 'string' && sha256Text(passage.excerpt) === c.excerptDigest;
+    } catch { verified = false; }
+    return incomplete(definition, research, {
+        locator: c.locator, passageDigest: c.excerptDigest, digestVerified: verified, literalFound: verified,
+        limitations: [...(research?.limitations ?? []), verified ? 'CAPTURE_DIGEST_VERIFIED' : 'CAPTURE_DIGEST_MISMATCH', 'CAPTURE_NOT_REVIEWED']
+    });
+}
+
 /** Read-only evidence table: get / has / keys / size only. There is no set, delete or iteration of mutable state. */
 const tables = new WeakMap();
 class FormationEvidence {
@@ -94,7 +113,7 @@ export function loadFormationSources(root, definitions = FORMATION_DEFINITIONS_V
     for (const definition of definitions) {
         const entry = research.find(row => row.combinationId === (definition.source?.researchId ?? definition.researchRef)) ?? null;
         const passage = entry ? passages.find(row => row.combinationName === entry.combinationName && row.located === true) ?? null : null;
-        const evidence = bindEvidence(definition, entry, passage, read);
+        const evidence = definition.usage === 'capture_bound' ? bindCapture(definition, entry, read) : bindEvidence(definition, entry, passage, read);
         trusted.add(evidence);
         out.set(definition.definitionId, evidence);
     }
