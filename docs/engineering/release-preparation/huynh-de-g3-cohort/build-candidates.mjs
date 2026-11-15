@@ -26,6 +26,6 @@ export const CANDIDATES = [
         attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Huynh Đệ.',
         sourceDisclosureVi: disclosure('Huynh Đệ') } },
 ];
-export const CONFIG = { cohortId: 'huynh-de-g3-cohort', packetFile: 'huynh-de-units-g3.json', palace: 'huynh_de', lines: LINES, candidates: CANDIDATES, editorialVersion: 'huynh-de-g3-vi/1',
+export const CONFIG = { cohortId: 'huynh-de-g3-cohort', packetFile: 'huynh-de-units-g3r2.json', palace: 'huynh_de', lines: LINES, candidates: CANDIDATES.filter(c => c.unitId !== 'P2:pha_quan:huynh_de:1') /* disputed (CSI-D-023): r2 huynh-de-units-g3r2-disputed.json, not in this cohort */, editorialVersion: 'huynh-de-g3-vi/1',
     about: 'Private draft editorial preparation for two READY_PENDING_DECISION Huynh Đệ units (J2:565 Thiên Lương 廟旺, blockers MDC-P2BR/1#P2-BR and MDC-P2SETS/1#P2-KIAN; J2:567 Phá Quân 入廟, blocker MDC-P2BR/1#P2-BR; both solo; MDC-P2BR/1 not adopted); no editorial approval or release decision.' };
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);

@@ -16,6 +16,6 @@ export const CANDIDATES = [
         attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thất Sát trong phần cung Phúc Đức.',
         sourceDisclosureVi: disclosure('Phúc Đức') } },
 ];
-export const CONFIG = { cohortId: 'phuc-duc-g3-cohort', packetFile: 'phuc-duc-units-g3.json', palace: 'phuc_duc', lines: LINES, candidates: CANDIDATES, editorialVersion: 'phuc-duc-g3-vi/1',
+export const CONFIG = { cohortId: 'phuc-duc-g3-cohort', packetFile: 'phuc-duc-units-g3r2.json', palace: 'phuc_duc', lines: LINES, candidates: CANDIDATES, editorialVersion: 'phuc-duc-g3-vi/1',
     about: 'Private draft editorial preparation for one READY_PENDING_DECISION Phúc Đức unit (J2:803 Thất Sát 入廟, solo, male charts only via the SOLO-DEF fail-closed female arm; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.' };
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);

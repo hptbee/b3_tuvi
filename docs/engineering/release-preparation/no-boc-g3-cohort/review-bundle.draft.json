@@ -567,9 +567,8 @@
     ],
     "notComputable": [
      "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable)",
-     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR, not active; W2 profile approval Q1f not recorded; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
-     "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
-     "Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm)"
+     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
+     "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)"
     ],
     "exclusionArms": [
      {
@@ -580,7 +579,7 @@
         "lfLineSha256": "91b0da6da3483edb12bf6511b3c34f7c37110dcd8a255b4ec879a0c39a554b7e"
        }
       ],
-      "rule": "Grade gate (MDC-P2BR/1#P2-BR, not active): brightness of Phá Quân in Nô Bộc (奴仆宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause 陷宮招怨背主 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
+      "rule": "Grade gate (MDC-P2BR/1#P2-BR): brightness of Phá Quân in Nô Bộc (奴仆宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause 陷宮招怨背主 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
      },
      {
       "path": "$.items[1]",
@@ -645,7 +644,7 @@
       "rule": "CO-1 supporting-star arms (J2:727-735): J2:727 文昌, J2:728 文曲 (grade-keyed), J2:729 左輔 and J2:730 右弼 (獨守 limbs, 耗忌 limbs) and J2:731 祿存 (奴仆多 / 見…耗忌欠力) give their own servant readings in Nô Bộc: UNRESOLVED when present. J2:732-735 擎羊, 陀羅, 火星, 鈴星 are subsumed by the six-malefic tail; J2:736 鬥君 is annual."
      }
     ],
-    "notes": "Opening grade clause of the Phá Quân entry (J2:726). Phá Quân is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1, not active) it is 入廟 only at Tý and Ngọ (MATCH there); Dần 得地, Thìn and Tuất 旺地 are documented non-廟 seats (EXCLUDED: the clause does not reach them); Thân is 得地 with the 閑 overlay (strict 閑: UNRESOLVED). Solo-scoped (SCOPE-1 REPLACE): the entry reads all three possible co-hosts in its own pair clauses 武曲同違背, 紫微同得力, 廉貞同欠力, so those seats do not apply. The adverse grade clause 陷宮招怨背主 is not authored as its own unit: under W2 it fires only at Mão/Dậu, where Phá Quân always shares the palace with Liêm Trinh, and whether the host opening governs a co-host seat (pair scope) has no ruling (P2_IMPACT class 2). It is disclosed beside this reading. The three pair clauses are not authored here (pair scope against 陷宮招怨背主; W2 Tỵ/Hợi UNKNOWN). The end tail 加羊陀火鈴空劫難招 is the exclusion, shown in full.",
+    "notes": "Opening grade clause of the Phá Quân entry (J2:726). Phá Quân is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1) it is 入廟 only at Tý and Ngọ (MATCH there); Dần 得地, Thìn and Tuất 旺地 are documented non-廟 seats (EXCLUDED: the clause does not reach them); Thân is 得地 with the 閑 overlay (strict 閑: UNRESOLVED). Solo-scoped (SCOPE-1 REPLACE): the entry reads all three possible co-hosts in its own pair clauses 武曲同違背, 紫微同得力, 廉貞同欠力, so those seats do not apply. The adverse grade clause 陷宮招怨背主 is not authored as its own unit: under W2 it fires only at Mão/Dậu, where Phá Quân always shares the palace with Liêm Trinh, and whether the host opening governs a co-host seat (pair scope) has no ruling (P2_IMPACT class 2). It is disclosed beside this reading. The three pair clauses are not authored here (pair scope against 陷宮招怨背主; W2 Tỵ/Hợi UNKNOWN). The end tail 加羊陀火鈴空劫難招 is the exclusion, shown in full. Disclosure (moved from notComputable in the r2 successor, not a registered convention id): Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm).",
     "sourceAuthentication": "UNRESOLVED",
     "rights": "UNRESOLVED"
    },
@@ -665,21 +664,11 @@
     "decisions": [
      "MDC-P2BR/1#P2-BR"
     ],
-    "adoptionRecordSha256s": []
+    "adoptionRecordSha256s": [
+     "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da"
+    ]
    },
-   "pendingDecisionRecords": [
-    {
-     "contract": "MDC-P2BR/1",
-     "id": "DECISION-RECORD:P2-BR",
-     "candidatePaths": [
-      "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
-      "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
-      "docs/planning/adoption/P2-BR.adoption.json",
-      "docs/planning/adoption/P2-BR.ai-delegated.json"
-     ],
-     "status": "NOT_PRESENT_ON_THIS_BRANCH"
-    }
-   ],
+   "pendingDecisionRecords": [],
    "citations": [
     {
      "id": "J2-726",
@@ -803,8 +792,8 @@
     },
     {
      "id": "P2-PACKET",
-     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/no-boc-units-g3.json",
-     "sha256": "522765e07272a342870d9d025dfac62240e5f9c966b4235070cafface671e717",
+     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/no-boc-units-g3r2.json",
+     "sha256": "2beb1b7421ce8c32e2779bf029c59bb12f4b107b09dd28e277199f943a8295e5",
      "hashMethod": "FULL_FILE_BYTES",
      "role": "frozen source unit"
     }
@@ -1091,7 +1080,6 @@
    },
    "blockers": [
     "CANONICAL_REGISTRATION_PENDING",
-    "DECISION_RECORD_PENDING:MDC-P2BR/1",
     "W2_PROFILE_APPROVAL_PENDING (Q1f)",
     "REGISTERED_EDITORIAL_REVIEWER_REQUIRED"
    ],

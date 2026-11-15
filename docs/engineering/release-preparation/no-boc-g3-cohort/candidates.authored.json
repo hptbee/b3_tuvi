@@ -9,8 +9,8 @@
   "registeredEditorialReview": false
  },
  "unitsRef": {
-  "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/no-boc-units-g3.json",
-  "sha256": "522765e07272a342870d9d025dfac62240e5f9c966b4235070cafface671e717"
+  "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/no-boc-units-g3r2.json",
+  "sha256": "2beb1b7421ce8c32e2779bf029c59bb12f4b107b09dd28e277199f943a8295e5"
  },
  "sources": [
   {
@@ -135,8 +135,8 @@
   },
   {
    "id": "P2-PACKET",
-   "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/no-boc-units-g3.json",
-   "sha256": "522765e07272a342870d9d025dfac62240e5f9c966b4235070cafface671e717",
+   "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/no-boc-units-g3r2.json",
+   "sha256": "2beb1b7421ce8c32e2779bf029c59bb12f4b107b09dd28e277199f943a8295e5",
    "hashMethod": "FULL_FILE_BYTES",
    "role": "frozen source unit"
   },
@@ -174,21 +174,16 @@
    "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
    "hashMethod": "FULL_FILE_BYTES",
    "role": "presentation contract"
-  }
- ],
- "pendingDecisionRecords": [
+  },
   {
-   "contract": "MDC-P2BR/1",
    "id": "DECISION-RECORD:P2-BR",
-   "candidatePaths": [
-    "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
-    "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
-    "docs/planning/adoption/P2-BR.adoption.json",
-    "docs/planning/adoption/P2-BR.ai-delegated.json"
-   ],
-   "status": "NOT_PRESENT_ON_THIS_BRANCH"
+   "path": "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+   "sha256": "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "Decision record for MDC-P2BR/1 (pinned; active only on the trusted base)"
   }
  ],
+ "pendingDecisionRecords": [],
  "candidates": [
   {
    "unitId": "P2:pha_quan:no_boc:1",
@@ -210,7 +205,9 @@
     "decisions": [
      "MDC-P2BR/1#P2-BR"
     ],
-    "adoptionRecordSha256s": []
+    "adoptionRecordSha256s": [
+     "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da"
+    ]
    },
    "anchors": {
     "hostStarId": "pha_quan",
@@ -238,7 +235,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
@@ -260,7 +258,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
@@ -282,7 +281,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
@@ -304,7 +304,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
@@ -326,7 +327,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
@@ -348,7 +350,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
@@ -370,7 +373,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
@@ -392,7 +396,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     }
    ]

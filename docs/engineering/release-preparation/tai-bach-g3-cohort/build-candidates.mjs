@@ -32,6 +32,6 @@ export const CANDIDATES = [
         attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Tài Bạch.',
         sourceDisclosureVi: disclosure('Tài Bạch') } })),
 ];
-export const CONFIG = { cohortId: 'tai-bach-g3-cohort', packetFile: 'tai-bach-units-g3.json', palace: 'tai_bach', lines: LINES, candidates: CANDIDATES, editorialVersion: 'tai-bach-g3-vi/1',
+export const CONFIG = { cohortId: 'tai-bach-g3-cohort', packetFile: 'tai-bach-units-g3r2.json', palace: 'tai_bach', lines: LINES, candidates: CANDIDATES.filter(c => c.unitId !== 'P2:thien_luong:tai_bach:1') /* disputed (CSI-D-033): r2 tai-bach-units-g3r2-disputed.json, not in this cohort */, editorialVersion: 'tai-bach-g3-vi/1',
     about: 'Private draft editorial preparation for three READY_PENDING_DECISION Tài Bạch units (J2:649 Thiên Lương 富足 + 入廟; J2:651 Phá Quân 子午 and 辰戌旺宮; all solo; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.' };
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);

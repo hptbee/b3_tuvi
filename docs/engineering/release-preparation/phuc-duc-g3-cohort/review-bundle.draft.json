@@ -600,9 +600,8 @@
     ],
     "notComputable": [
      "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable)",
-     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR, not active; W2 profile approval Q1f not recorded; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
+     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
      "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
-     "Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm)",
      "SOLO-DEF (單居, J2:804 女人單居福德，則必為娼婢: not adopted; every female chart is UNRESOLVED through the fail-closed arm $.items[4])",
      "EX-1 (attachment of 加羊陀火鈴 in 陷地加羊陀火鈴勞心費力 beyond the 陷 seat: not ruled; UNRESOLVED arm)"
     ],
@@ -615,7 +614,7 @@
         "lfLineSha256": "9ed413986d389288dda3e2508ef7a2598285290532e24109f23cd51f610fce75"
        }
       ],
-      "rule": "Grade gate (MDC-P2BR/1#P2-BR, not active): brightness of Thất Sát in Phúc Đức (福德宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause 陷地加羊陀火鈴勞心費力 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
+      "rule": "Grade gate (MDC-P2BR/1#P2-BR): brightness of Thất Sát in Phúc Đức (福德宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause 陷地加羊陀火鈴勞心費力 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
      },
      {
       "path": "$.items[1]",
@@ -706,7 +705,7 @@
       "rule": "SOLO-DEF fail-closed arm (J2:804 女人單居福德，則必為娼婢): the clause is sex-keyed and adverse; 單居 (living alone in the palace) has no adopted definition (SOLO-DEF), so it may or may not be met by a solo Thất Sát. A female chart gives UNRESOLVED (withheld), never a favourable reading shown beside an undecided adverse one; the adverse clause is never dropped or softened."
      }
     ],
-    "notes": "Opening grade clause of the Thất Sát entry (J2:803). Thất Sát is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1, not active) it is 入廟 at Dần, Thân, Tuất (MATCH); Tý and Ngọ are 旺地 (documented non-廟: EXCLUDED); Thìn is 入廟 with the 閑 overlay (strict 閑: UNRESOLVED). Solo-scoped (SCOPE-1 REPLACE): the entry reads Vũ Khúc (武曲同欠安), Liêm Trinh (廉貞同辛勤) and Tử Vi (J2:804 紫微同先勞後逸，末年方如意遂心) in its own pair clauses. The adverse 陷地加羊陀火鈴勞心費力 never fires on a solo seat under W2 (no 陷 seat for Thất Sát); it is disclosed. The sex-keyed adverse clause 女人單居福德，則必為娼婢 is the book's wording, kept at full strength and never softened; because 單居 (SOLO-DEF) is undefined, every female chart is withheld (UNRESOLVED) rather than shown a favourable reading next to it. It is a classical moral judgement, never a statement about a real person.",
+    "notes": "Opening grade clause of the Thất Sát entry (J2:803). Thất Sát is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1) it is 入廟 at Dần, Thân, Tuất (MATCH); Tý and Ngọ are 旺地 (documented non-廟: EXCLUDED); Thìn is 入廟 with the 閑 overlay (strict 閑: UNRESOLVED). Solo-scoped (SCOPE-1 REPLACE): the entry reads Vũ Khúc (武曲同欠安), Liêm Trinh (廉貞同辛勤) and Tử Vi (J2:804 紫微同先勞後逸，末年方如意遂心) in its own pair clauses. The adverse 陷地加羊陀火鈴勞心費力 never fires on a solo seat under W2 (no 陷 seat for Thất Sát); it is disclosed. The sex-keyed adverse clause 女人單居福德，則必為娼婢 is the book's wording, kept at full strength and never softened; because 單居 (SOLO-DEF) is undefined, every female chart is withheld (UNRESOLVED) rather than shown a favourable reading next to it. It is a classical moral judgement, never a statement about a real person. Disclosure (moved from notComputable in the r2 successor, not a registered convention id): Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm).",
     "sourceAuthentication": "UNRESOLVED",
     "rights": "UNRESOLVED"
    },
@@ -726,21 +725,11 @@
     "decisions": [
      "MDC-P2BR/1#P2-BR"
     ],
-    "adoptionRecordSha256s": []
+    "adoptionRecordSha256s": [
+     "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da"
+    ]
    },
-   "pendingDecisionRecords": [
-    {
-     "contract": "MDC-P2BR/1",
-     "id": "DECISION-RECORD:P2-BR",
-     "candidatePaths": [
-      "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
-      "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
-      "docs/planning/adoption/P2-BR.adoption.json",
-      "docs/planning/adoption/P2-BR.ai-delegated.json"
-     ],
-     "status": "NOT_PRESENT_ON_THIS_BRANCH"
-    }
-   ],
+   "pendingDecisionRecords": [],
    "citations": [
     {
      "id": "J2-803",
@@ -876,8 +865,8 @@
     },
     {
      "id": "P2-PACKET",
-     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/phuc-duc-units-g3.json",
-     "sha256": "07c8ba25ea734128e0b809f6122010bbee9053833952102eb467da0807538f1a",
+     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/phuc-duc-units-g3r2.json",
+     "sha256": "99d46fb60cbd4372adb455f541ca6e1a5442deacc62f63f1c8a430c7068f3e54",
      "hashMethod": "FULL_FILE_BYTES",
      "role": "frozen source unit"
     }
@@ -1191,7 +1180,6 @@
    },
    "blockers": [
     "CANONICAL_REGISTRATION_PENDING",
-    "DECISION_RECORD_PENDING:MDC-P2BR/1",
     "W2_PROFILE_APPROVAL_PENDING (Q1f)",
     "REGISTERED_EDITORIAL_REVIEWER_REQUIRED"
    ],

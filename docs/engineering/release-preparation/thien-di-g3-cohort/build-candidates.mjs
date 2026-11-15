@@ -15,6 +15,6 @@ export const CANDIDATES = [
         attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Thiên Di.',
         sourceDisclosureVi: disclosure('Thiên Di') } },
 ];
-export const CONFIG = { cohortId: 'thien-di-g3-cohort', packetFile: 'thien-di-units-g3.json', palace: 'thien_di', lines: LINES, candidates: CANDIDATES, editorialVersion: 'thien-di-g3-vi/1',
+export const CONFIG = { cohortId: 'thien-di-g3-cohort', packetFile: 'thien-di-units-g3r2.json', palace: 'thien_di', lines: LINES, candidates: CANDIDATES, editorialVersion: 'thien-di-g3-vi/1',
     about: 'Private draft editorial preparation for one READY_PENDING_DECISION Thiên Di unit (J2:701 Phá Quân 入廟, solo; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.' };
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);

@@ -17,6 +17,6 @@ export const CANDIDATES = [
         attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Nô Bộc.',
         sourceDisclosureVi: disclosure('Nô Bộc') } },
 ];
-export const CONFIG = { cohortId: 'no-boc-g3-cohort', packetFile: 'no-boc-units-g3.json', palace: 'no_boc', lines: LINES, candidates: CANDIDATES, editorialVersion: 'no-boc-g3-vi/1',
+export const CONFIG = { cohortId: 'no-boc-g3-cohort', packetFile: 'no-boc-units-g3r2.json', palace: 'no_boc', lines: LINES, candidates: CANDIDATES, editorialVersion: 'no-boc-g3-vi/1',
     about: 'Private draft editorial preparation for one READY_PENDING_DECISION Nô Bộc unit (J2:726 Phá Quân 入廟, solo; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.' };
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);

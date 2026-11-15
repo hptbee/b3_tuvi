@@ -24,7 +24,8 @@ const raw = p => readFileSync(ROOT + p, 'utf8');
 const lf = p => raw(p).replaceAll('\r\n', '\n');
 const sha = t => createHash('sha256').update(t, 'utf8').digest('hex');
 export const J2 = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
-export const PACKET_DIR = 'docs/knowledge/research/v3-p2-batch-g3-br-units/';
+// r2 successor packets (PR #629): registered convention ids; the two disputed units are split into *-disputed.json packets, never registered here.
+export const PACKET_DIR = 'docs/knowledge/research/v3-p2-batch-g3-br-units-r2/';
 export const FIELDS = ['paragraphs', 'conditionVi', 'exclusionVi', 'cautionVi', 'detailVi', 'relationNoticeVi', 'attributionVi', 'sourceDisclosureVi'];
 // Candidate record paths per contract (owner adoption or AI-delegated, v1 or v2 lane). The first that exists is cited.
 const RECORD_PATHS = {
