@@ -1,0 +1,134 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
+  "reviewedDigest": "c3021e06ff62ef6396aa9e3fa4b580e7935c3d666f2bc6967d8b653fa550931b",
+  "profileId": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T10:45:46Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "location": "paragraphs, detailVi",
+          "finding": "The served clause 天機同一人 (J2-617) is rendered correctly as 'đồng cung Thiên Cơ thì nhất nhân, tức có một con'. The quoted malefic tails (加羊陀火鈴子少, 加空劫全無 at J2-617; 加羊陀火鈴空劫全無子 at J2-607) and the J2-601 section notice are rendered faithfully. Every cited original matches its stated LF line sha256."
+        },
+        {
+          "severity": "INFO",
+          "location": "relationNoticeVi (J2:604 sentence)",
+          "finding": "The supplementary J2:604 text matches the LF line sha256 fc3af239638e... recorded in the revision rationale. The rendering is faithful: 專看刑殺守本宮無製化相生 becomes 'chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh'; 必然絕祀 becomes 'tất yếu tuyệt tự, không có con nối dõi'; the day/night luminary limb is rendered, with 此星 kept ambiguous as 'sao ấy'; 恐無兒 becomes 'e không có con'. The 必然 vs 恐 strength contrast is kept and stated explicitly. Nothing is invented and nothing is copied at length."
+        },
+        {
+          "severity": "LOW",
+          "location": "detailVi 'nhập miếu nhị nhập'",
+          "finding": "The transcription 巨門入廟二入 almost certainly has 入 as a scribal error for 人 (二人, compare 天機廟旺二人 at J2-607). The text transliterates the error as 'nhị nhập' without a note. That clause is excluded from this reading, so the impact is cosmetic."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "location": "definition.exclusion; paragraphs; exclusionVi; detailVi",
+          "finding": "In the host's own line, J2-617 continues straight after the served clause: 天機同一人，有吉星同二人加空劫全無. The clause 有吉星同二人 ('with auspicious stars together, two') can be read as qualifying the Thiên Cơ pair. It at least states a different child count when 吉星 accompany Cự Môn. The record neither encodes nor discloses it. The exclusion makes only Tả Phù and Lộc Tồn UNRESOLVED (via 破殺/諸殺). So with Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi or Thiên Việt in Tử Tức (and no six malefics), the unit serves 'có một con', even though the same source line may say two. 吉星 is an undefined set, just like the 破殺 and 諸殺 that the record already treats as RU.UNDEFINED_SET. Consistent treatment would leave co-presence of auspicious stars UNRESOLVED, or at least disclose the clause and its scope ambiguity. As it stands, a source-stated modifier is dropped and the reading is generalised past the source's conditions (Rule C; Rule E covers the favourable direction too)."
+        },
+        {
+          "severity": "INFO",
+          "location": "conditionVi",
+          "finding": "The co-host condition (Cự Môn and Thiên Cơ same palace, Tử Tức) is kept, and the Mão/Dậu remark is correct chart mechanics. The brightness-keyed opening clause is correctly kept out of this unit. The six-malefic exclusion follows J2-617/J2-607. The opposite-palace alternative (B3-ADJ-v1-016) and the CO-1 supporting-star arms are disclosed as convention-dependent and not displayed."
+        },
+        {
+          "severity": "INFO",
+          "location": "relationNoticeVi (J2:604)",
+          "finding": "The J2:604 conditions stay UNRESOLVED. The notice says it excludes nothing and changes nothing, and it is not encoded as a predicate. The luminary limb cannot be met for this pair: with Cự Môn+Thiên Cơ in Mão or Dậu, Thái Dương and Thái Âm sit in Sửu or Mùi. Correctly, it is not presented as applicable."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "location": "exclusionVi, relationNoticeVi",
+          "finding": "The adverse readings are kept at source strength: 子少 (ít con), 全無 / 全無子 (không có con), the J2-601 hình khắc warning, and J2:604 必然絕祀 ('tất yếu tuyệt tự') with 恐無兒 ('e không có con'). None is softened or euphemised. The NEUTRAL valence for 一人 is not amplified. The omitted favourable 有吉星同二人 is recorded under conditional_applicability."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "location": "relationNoticeVi 'Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai'",
+          "finding": "The register is mixed. 'tất nhiên' is the Sino-Vietnamese reading of 必然, but 'e' is a Vietnamese gloss of 恐 (Sino-Vietnamese 'khủng'). The rendering just before also says 'tất yếu', not 'tất nhiên'. A consistent phrasing would be 'chữ “tất nhiên” (tất yếu) … chữ “khủng” (e, sợ rằng)'. The meaning and the strength contrast are still clear."
+        },
+        {
+          "severity": "INFO",
+          "location": "all public fields",
+          "finding": "The Vietnamese is natural and correctly toned. Classical terms are kept (nhất nhân, tử thiểu, toàn vô, hình khắc, tuyệt tự, chế hóa tương sinh). Public text has no Han characters (checked mechanically), and publicContent equals editorialDefinition.editorial field by field."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "location": "detailVi",
+          "finding": "detailVi lists the conditions the line does not state (tuổi, giới tính, độ sáng, Tứ Hóa). It does not acknowledge the adjacent 有吉星同二人 clause or that its scope is ambiguous. This is the same issue as the conditional_applicability MEDIUM finding and is not counted twice."
+        },
+        {
+          "severity": "INFO",
+          "location": "relationNoticeVi",
+          "finding": "The open undefined terms (sát, kỵ, hình sát, chế hóa tương sinh, phá sát, chư sát) are acknowledged as undetermined. The agreeing Thiên Cơ-entry clause is presented as a separate statement, without merging or netting, so SCOPE-1 stays open."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "location": "paragraphs, conditionVi, cautionVi, relationNoticeVi",
+          "finding": "The child count is framed as the book's traditional symbolic count ('con số trong câu là cách nói truyền thống của sách'). cautionVi rules out a guarantee or certain prediction. The J2:604 and J2-601 notices are each said not to be certain predictions. There is no medical, fertility or mortality claim as fact (Rule G). The text has no rights, review, release or approval status wording."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "location": "editorialDefinition.sentenceMap[relationNoticeVi]; citations",
+          "finding": "Weaker lineage: the J2:604 sentences in relationNoticeVi have no entry in the bound citation map (no J2-604 in citations or sourceRefs), so the field's sentenceMap overstates what its listed sourceIds support. This is disclosed honestly in the revision rationale, which gives the exact path, line 604 and LF line sha256; the supplied text matches that hash. The public attribution (Toàn Thư, quyển 2, cung Tử Tức) is correct, and the rendering checks out against the pinned line. I judge it acceptable for this digest. However, the citation map should gain J2-604 through a permitted lineage path, so that a bundle-only review can reproduce the support."
+        },
+        {
+          "severity": "LOW",
+          "location": "definition.lineage.unit.notComputable; exclusionArms[1].rule",
+          "finding": "The internal line references are off by two against the cited originals. 破殺 (Tả Phù 左輔) is at J2-623, not J2:621 (that is 七殺). 諸殺 (Lộc Tồn 祿存) is at J2-627, not J2:625 (that is 文昌). The exclusionArms rule also gives 'J2:621 Tả Phù' and 'J2:625 Lộc Tồn'. The 'J2:629 魁鉞 / J2:630 annual' references may be shifted the same way. These are internal only and the public text is unaffected, but the provenance locators should be corrected."
+        },
+        {
+          "severity": "LOW",
+          "location": "relationNoticeVi first sentence; servingRules[2]",
+          "finding": "The notice quotes the Thiên Cơ-entry clause 'Cự Môn nhất nhân' (J2-607), which is the clause of peer unit P2:thien_co:tu_tuc:3. The bundle does not establish whether that peer is released, and the serving rules forbid quoting an unreleased peer. The quoted words come from a cited line and carry the same claim as this unit, so nothing new is exposed. I do not treat this as a demonstrated violation, but the release gate should confirm the peer's status."
+        },
+        {
+          "severity": "INFO",
+          "location": "citations; unresolved",
+          "finding": "Every citation records sourceAuthentication and rights as UNRESOLVED, and nothing in the public text claims authentication or rights clearance. The paraphrase approach is respected, with short attributed quotes only."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The J2:604 correction itself is sound. The rendering matches the hash-pinned line, keeps the 必然 vs 恐 contrast, leaves its conditions UNRESOLVED, excludes nothing, has no Han characters or status wording, and its weaker lineage is honestly disclosed and acceptable (LOW). The record still fails conditional_applicability on a MEDIUM finding. J2-617 says 天機同一人，有吉星同二人 in the same breath, and the record neither encodes nor discloses the auspicious-star modifier. So 'có một con' is served when Hữu Bật, Xương, Khúc, Khôi or Việt are in Tử Tức, although the source may give two. The other undefined sets (破殺, 諸殺) are treated as UNRESOLVED, so the inconsistency is clear. Minor items: off-by-two internal line locators, mixed register in the 必然/恐 sentence, the uncorrected 二入 transcription, and an unconfirmed release status for the quoted peer clause.",
+  "provenanceEvidence": "Separate reviewer subagent session, not the authoring session. The model identity claude-opus-5-5 is self-reported and was not independently attested. Inputs were limited to: (1) the review bundle D:/Project/b3_tuvi/.claude/worktrees/j2-604-hc/.b3/ai-review/v3/v3u-UDI6Y3VfbW9uOnR1X3R1Yzox.json; (2) docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md read via 'git show origin/main:'; (3) the rubric and report template embedded in the bundle; (4) the supplementary J2:604 source line text supplied in the parent's review brief, whose sha256 I verified against the LF line hash fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d stated in the bundle's revision rationale. A local script checked public text for Han characters, checked field equality, and matched sentence-map and citation hashes. I did not read the repository source file, other bundles, PRs, git history or QA reports, and I edited no repository content.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

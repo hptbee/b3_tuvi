@@ -1,0 +1,129 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
+  "reviewedDigest": "b513adb8b592e19bc2417f370cdd462e9ebc404c8a7a4b3587718ba7bfa2aee7",
+  "profileId": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T10:45:40Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "field": "relationNoticeVi",
+          "finding": "The revision adds two sentences rendering J2:604 (the 'Lời cổ nhân' notice, including the 必然絕祀 and 恐無兒 limbs). J2-604 is absent from the bundle's citation list, from definition.lineage.sourceRefs and from the relationNoticeVi sentenceMap sourceIds. The rubric PASS criterion is that every statement is supported by the cited source lines; these statements are supported by no cited line. Checked against the supplementary J2:604 text (its UTF-8 sha256 matches the stated fc3af239...b12d), the rendering itself is faithful: 專看刑殺守本宮無製化相生 -> 'chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh'; 必然絕祀 -> 'tất yếu tuyệt tự, không có con nối dõi'; 日生最怕太陰臨，夜生最怕太陽照 -> day/night luminary fears; 此星若在兒女宮方恐無兒 -> 'e không có con'. The 必然 vs 恐 strength contrast is stated explicitly and kept. The defect is that the digest-bound citation map does not cover this content, not that the content is wrong."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "finding": "The J2:604 sentence is labelled 'Lời cổ nhân của cung Tử Tức'. The supplied J2:604 line has no 古人 marker, and no bound line establishes that it is an ancients' saying. The label may be correct from surrounding context, but the bundle and the supplementary line cannot verify it."
+        },
+        {
+          "severity": "LOW",
+          "field": "exclusionVi",
+          "finding": "The text says the adverse sentences of the Hỏa Tinh and Linh Tinh entries fall within the six-malefic case. No cited line (J2:601-628) contains a Hỏa/Linh entry. The claim holds logically, because those stars are themselves in the exclusion set, but it cannot be traced to a cited line."
+        },
+        {
+          "severity": "INFO",
+          "field": "paragraphs/exclusionVi/sourceExplanationVi",
+          "finding": "Verified against the cited lines: 武曲同二人 (J2:613) -> 'nhị nhân', two children; tail 加羊陀火鈴空劫止三人 (J2:613); the Vũ Khúc tail 加羊陀火鈴空劫絕祀 (J2:609); 左輔...見破殺... (J2:623); 祿存主孤...諸殺 (J2:627); the J2:601 section notice. The Vũ Khúc entry (J2:609) has no 天府 clause, so the relation notice is accurate. These fields are unchanged from the base digest."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "conditionVi/definition.condition",
+          "finding": "The condition is Thiên Phủ and Vũ Khúc together in Tử Tức (only at Tý/Ngọ), as J2:613 states. No age, sex, brightness or Tứ Hóa condition is invented, and sourceExplanationVi says so. The six-malefic exclusion, the opposite-palace convention divergence and the undefined 破殺/諸殺 sets for Tả Phù/Lộc Tồn are encoded as exclusion or UNRESOLVED, and each is disclosed."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "finding": "The J2:604 notice is attached only as an attributed companion statement. Its conditions ('hình sát', 'chế hóa tương sinh') are stated to be undetermined, and the text says it does not exclude or change the reading. The luminary limb is reported as the book's words, not as an applicable arm, which fits this pair: no luminary is host or co-host. The J2:604 conditions stay UNRESOLVED and exclude nothing, as required."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "all",
+          "finding": "The pair count reading is neutral, as in the source. Adverse readings are kept at full strength: 'chỉ tam nhân', 'tuyệt tự', 'chủ cô', the hình khắc of J2:601, 'tất yếu tuyệt tự' and 'e không có con' in J2:604. The 必然/恐 contrast is explicitly preserved. Nothing is softened or amplified."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "finding": "The text says 'Sách dùng chữ “tất nhiên”… và chữ “e” cho vế thứ hai'. 'tất nhiên' is the Hán-Việt reading of 必然, but 'e' is a Vietnamese gloss of 恐 (Hán-Việt 'khủng'), not the book's word. The meaning contrast is correct; the parallel phrasing is slightly inexact."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "finding": "The J2:601 rendering omits 主有幾子 ('to determine how many children'). This is an unchanged base-digest wording and a minor omission that does not alter the meaning. The Vietnamese is otherwise natural and keeps the classical terms (tuyệt tự, hình khắc, chế hóa tương sinh, lâm, chiếu)."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi/cautionVi",
+          "finding": "The Vũ Khúc entry's head clause 武曲主一子 (J2:609) gives a different child count for the same palace when Vũ Khúc is present. The serving rule forbids quoting an unreleased peer, so it is not quoted. The generic caution ('không xóa bỏ các lời luận khác') covers it, but the count divergence is not specifically flagged."
+        },
+        {
+          "severity": "INFO",
+          "field": "exclusionVi",
+          "finding": "Missing evidence is acknowledged: the undefined 'phá sát', 'chư sát', 'sát', 'kỵ', 'hình sát' and 'chế hóa tương sinh', and the convention-dependent opposite-palace treatment."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "conditionVi/cautionVi/relationNoticeVi",
+          "finding": "The child counts are framed as 'cách nói truyền thống của sách'. The severe fertility statements of J2:604 are attributed ('sách luận là') and explicitly said not to be a certain prediction. No medical, mortality or fertility certainty is asserted about the reader. The public text has no Han characters and no rights, review, release or approval status wording (checked mechanically)."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "field": "editorialDefinition.sentenceMap[relationNoticeVi] / definition.lineage.sourceRefs",
+          "finding": "The weaker lineage is honestly disclosed, but in the revision rationale only, which is internal. It is not acceptable for an approving digest-bound review. The rationale states that a text revision may cite only bound refs. It then introduces text derived from an unbound line (J2:604) and leaves the sentence map pointing at refs that do not contain it. That respects the letter of the constraint while defeating its purpose. Under the rubric rule 'Review only this bundle', the J2:604 content cannot be verified from bound bundle evidence, and this review verified it only through the supplementary line. Remedy: add J2-604 to the bound sourceRefs, citations and sentenceMap through an authorized lineage change (the QA report's own recommendation), then re-review. The public attribution (Toàn Thư, quyển 2, phần Tử Tức) is itself correct."
+        },
+        {
+          "severity": "LOW",
+          "field": "definition.lineage.unit.exclusionArms[1].rule / notComputable",
+          "finding": "The internal lineage gives the wrong line numbers. It says 'J2:621 Tả Phù 見破殺' and '諸殺 J2:625', but the bound citations show J2:621 = 七殺, J2:623 = 左輔 (破殺) and J2:627 = 祿存 (諸殺); J2:625 = 文昌. The 'J2:629 魁鉞; J2:630 annual' references are probably offset the same way. The public text is unaffected and the hashes bind the cited lines, but the provenance notes are inconsistent."
+        },
+        {
+          "severity": "INFO",
+          "field": "unresolved",
+          "finding": "Source authentication and rights are UNRESOLVED on every citation and are not claimed. The relation notice quotes only section-level lines (J2:601, J2:604), not a peer unit's clause. Its use of J2:604 rests on DECISION-RECORD P2-SETS S8, which is cited in the rationale but not in the bundle and could not be inspected. sourceExplanationVi names the Thiên Phủ head clause 'Thiên Phủ ngũ nhân'. It does so only to keep it separate; this is unchanged from the base digest and is not the relation disclosure."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The corrected relationNoticeVi renders J2:604 faithfully, verified against the supplementary line, whose sha256 matches. It keeps the 必然/恐 strength contrast, keeps the conditions UNRESOLVED, excludes nothing, attributes the statement correctly, has no Han characters or status wording, and makes no certain prediction. The other fields are unchanged and remain sound. But J2:604 is in neither the bound citation map nor the sentenceMap, so the served text contains statements that are not supported by any cited source line. The revision also works around the stated 'cite only bound refs' constraint instead of satisfying it. This is MEDIUM under source_fidelity and provenance_and_rights_constraints. Binding J2-604 into the record's lineage through an authorized change, then re-reviewing, would remove the blocker. LOW notes: the unverifiable 'Lời cổ nhân' label, the 'chữ e' phrasing and the internal lineage line-number offsets (621/625 vs 623/627).",
+  "provenanceEvidence": "Independent review performed in a separate subagent session spawned by the orchestrator. It did not author or edit the content. Reviewer model identity claude-opus-5-5 is self-reported, not externally attested. Inputs were limited to: (1) the review bundle .b3/ai-review/v3/v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox.json in worktree j2-604-hc; (2) origin/main:docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md; (3) the rubric and report template embedded in the bundle; (4) the supplementary J2:604 line text and hash supplied in the review brief. Local checks: the sha256 of the supplied J2:604 text equals fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d; publicContent equals editorialDefinition.editorial; sentenceMap hashes match the JSON-serialized fields; there are no CJK characters in publicContent. No repository edits, commits or tests were run.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

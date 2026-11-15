@@ -1,0 +1,154 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+  "reviewedDigest": "5d6c3661213e48727b9ddd77a02a54a3746b7c6057ef53a32df421111f741ec9",
+  "profileId": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T10:44:58Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "paragraphs",
+          "issue": "J2:612 clause 天府同主貴子三人 is rendered faithfully as an attributed reading (\"chủ quý tử tam nhân\", ba con, con hiển quý). The opening 廉貞一人 is kept separate in detailVi, as the source structure supports."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "issue": "J2:604 was checked against the supplied line (LF sha256 fc3af239...1b12d). 專看刑殺守本宮無製化相生 becomes hình sát thủ bản cung, không có chế hóa tương sinh. 必然絕祀 becomes tất yếu tuyệt tự, and 日生最怕太陰臨 / 夜生最怕太陽照 become sinh ban ngày sợ nhất Thái Âm lâm / sinh ban đêm sợ nhất Thái Dương chiếu. 此星若在兒女宮方恐無兒 becomes e không có con. The 必然 (tất nhiên/tất yếu) vs 恐 (e) strength contrast is stated explicitly and preserved. Nothing is added or weakened."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "issue": "The J2:604 notice is labelled \"Lời cổ nhân của cung Tử Tức\". The supplied line J2:604 contains no 古人 marker. The label may come from an adjacent heading that is not among the review inputs, so it could not be verified. The book-level attribution (Toàn Thư, quyển 2, cung Tử Tức) is correct."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "issue": "The J2:601 rendering \"xem con cái trước xem sao ở bản cung\" drops 主有幾子 (to judge how many children). This is a minor omission and does not change the polarity or the adverse 刑克 clause, which is kept."
+        },
+        {
+          "severity": "LOW",
+          "field": "exclusionVi",
+          "issue": "The text says adverse clauses of Hỏa Tinh and Linh Tinh in the Tử Tức section are covered by the six-malefic case. No Hỏa/Linh entry line is in the bound citations; the cited supporting lines end at J2:628 (羊陀). The claim holds logically, because their own presence triggers the exclusion, but the line is not cited."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "conditionVi",
+          "issue": "The condition is Liêm Trinh and Thiên Phủ in the same palace at Tử Tức, matching the source. The Thìn/Tuất note is structurally correct. No age, sex, brightness or Tứ Hóa condition is invented, and detailVi says so."
+        },
+        {
+          "severity": "INFO",
+          "field": "exclusionVi",
+          "issue": "The entry-level reading of the 再加羊陀火鈴空劫全無 tail is presented as an interpretation (\"được hiểu là\") and is the wider, fail-closed reading. Opposite-palace malefics and the undefined 破殺 (Tả Phù) and 諸殺 (Lộc Tồn) sets suppress the reading rather than being guessed. This is consistent with the encoded exclusion and alternatives."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "issue": "The J2:601 and J2:604 notices are not encoded as predicates and exclude nothing. The text says they do not remove or change the reading, and that their conditions (殺, 忌, 刑殺, 製化相生) stay undetermined. The J2:604 luminary limb cannot co-occur with this pair: Thái Âm always sits one palace from Thiên Phủ and Thái Dương five from Liêm Trinh. Reporting the book's words without attaching them as an applicable arm is therefore correct."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "issue": "J2:601's condition is called wholly undetermined, although its six named stars are evaluable and only 殺/忌 are undefined. This wording errs toward caution, and the notice is shown regardless. No impact."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "all",
+          "issue": "The favourable polarity of the main clause is kept without amplification. All adverse readings are kept at source strength: 全無 (không có con), 主孤 (Tham/Phá/Sát; Lộc Tồn), 刑克 (J2:601), 必然絕祀 (tất yếu tuyệt tự) and 恐無兒 (e không có con). None is softened or omitted."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "exclusionVi",
+          "issue": "\"chỉ tam nhân\" (J2:613 止三人) is left as Sino-Vietnamese without a gloss (chỉ ba con), unlike other quoted terms in the same text."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "issue": "\"sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh\" is a stiff calque of 專看. A phrasing such as \"riêng xét khi hình sát tinh thủ bản cung...\" would read more naturally. The meaning is intact."
+        },
+        {
+          "severity": "INFO",
+          "field": "exclusionVi",
+          "issue": "\"lời luận ... không được hiển thị\" describes display behaviour rather than the source. It is not review, release or rights status wording and is acceptable, but \"không áp dụng / chưa xét được\" would be more reader-oriented."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "exclusionVi",
+          "issue": "Under the six malefics, the Liêm Trinh entry tail gives 全無 (no children), while the Thiên Phủ entry tail gives 止三人 (only three). The text joins them with \"cũng ghi\" and does not say plainly that the two outcomes differ. Both are quoted and attributed, and serving is unaffected because the reading is excluded in that case. Still, the divergence should be named neutrally."
+        },
+        {
+          "severity": "INFO",
+          "field": "exclusionVi",
+          "issue": "The text acknowledges the missing evidence: the undefined 破殺 and 諸殺 sets, the opposite-palace convention, and the undefined 殺/忌/刑殺/製化相生."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "paragraphs",
+          "issue": "The child count (ba con) and the adverse outcomes (không có con, tuyệt tự) are always attributed to the book (\"Toàn Thư luận\", \"sách luận\"). conditionVi calls the number traditional phrasing, and cautionVi and the notices say none of this is a certain prediction. There is no medical, fertility or mortality claim about the reader and no scientific claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi / sentenceMap",
+          "issue": "Weaker lineage: the J2:604 sentence is rendered publicly but J2-604 is not in definition.lineage.sourceRefs, the citations or the relationNoticeVi sentenceMap. It is traced only through the public book attribution and the revision rationale, which gives the exact path, line and LF hash. That rationale also states that the QA recommendation to add J2-604 was not implemented. The disclosure is honest, and the rendering was verified faithful against the supplied line, so this is acceptable. It remains a traceability gap: bind J2-604 in the lineage when a rule permits."
+        },
+        {
+          "severity": "LOW",
+          "field": "definition.lineage.unit.exclusionArms / notComputable",
+          "issue": "Internal locators are off by two lines. The arm rule and notComputable cite \"J2:621 Tả Phù 見破殺\" and \"J2:625 Lộc Tồn 主孤…諸殺\". In the bound citations, J2:621 is 七殺, J2:623 is 左輔 (見破殺) and J2:625 is 文昌, with 祿存 (主孤…諸殺) at J2:627. The arm's line list also includes the major-star entries J2:621 and 622. The public text and the encoded predicates are correct and the cited set includes J2:623 and J2:627, but the prose locators should be corrected."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "issue": "Serving-rule check: the notice quotes the Thiên Phủ entry clause \"Liêm Trinh đồng tam nhân\" (J2:613). That line is in this record's own bound citations and is quoted as source words with an explicit no-merge statement. It does not reproduce a peer unit's B3 prose, conditions or exclusions, so I do not read it as quoting an unreleased peer. The bundle does not state the release status of the Thiên Phủ x Tử Tức (Liêm Trinh co-host) unit, so this could not be confirmed. The J2:601 and J2:604 notices are section-level companion notices, not peer quotes."
+        },
+        {
+          "severity": "INFO",
+          "field": "attributionVi / sourceDisclosureVi",
+          "issue": "Attribution to Tử Vi Đẩu Số Toàn Thư, quyển 2 (iztro transcription), cung Tử Tức is correct. Public text contains no Han characters and no rights, review, release or approval status wording. Source authentication and rights stay UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of digest 5d6c3661213e (Liêm Trinh + Thiên Phủ at Tử Tức, revision 1 appending the J2:604 notice). Every dimension is PASS, with LOW and INFO findings only, so the decision is approved. The main clause, the six-malefic exclusion, the undefined-set suppression, and the J2:601 and J2:604 notices keep source polarity and strength. The J2:604 必然/恐 contrast is preserved, and its conditions stay unresolved and exclude nothing. The weaker J2:604 lineage is honestly disclosed and verified faithful, but should be bound in the citation map when permitted. Recommended non-blocking fixes: gloss 止三人 and name the 全無 vs 止三人 divergence; verify or drop the \"Lời cổ nhân\" label; restore 主有幾子 in J2:601; cite the Hỏa/Linh line; correct the off-by-two internal locators; and confirm that the quoted Thiên Phủ peer clause complies with the serving rule.",
+  "provenanceEvidence": "Separate review session spawned as an isolated editorial-review subagent; I did not author this content. Model identity claude-opus-5-5 is self-reported. The profileId was taken from the review brief, and the reviewer did not verify the registration. Inputs were limited to the review brief (scratchpad edrev-brief.md); the bundle file .b3/ai-review/v3/v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ.json in worktree j2-604-hc, including its embedded rubric, serving rules and report template; docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md read via git show origin/main; and the supplementary J2:604 line quoted in the brief. No other repository files, PRs, history, QA reports or bundles were read. A local script checked publicContent for Han characters (none found), checked that it matches editorialDefinition.editorial (identical), and scanned for status wording (none found).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
+  "reviewedDigest": "6049e4573f687d16508b76a8b27bb58996d35dafd6d2acf454cb5a424f6851e7",
+  "profileId": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T10:45:42Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "location": "paragraphs",
+          "detail": "The core reading (Thiên Lương with Thiên Cơ in Tử Tức: “hữu nhị nhân”, two children) renders the J2:620 clause 天機同有二人 accurately and attributes it to Toàn Thư."
+        },
+        {
+          "severity": "INFO",
+          "location": "relationNoticeVi (J2:604 sentence)",
+          "detail": "Checked against the supplied J2:604 line. 專看刑殺守本宮無製化相生 / 必然絕祀 / 日生最怕太陰臨 / 夜生最怕太陽照 / 此星若在兒女宮方恐無兒 are all rendered with their meaning intact: tuyệt tự with “tất nhiên” for the first limb, “e không có con” for the second. The 必然 vs 恐 strength contrast is named and kept explicitly. The ambiguous 此星 stays ambiguous as “sao ấy”."
+        },
+        {
+          "severity": "LOW",
+          "location": "relationNoticeVi (J2:601 sentence)",
+          "detail": "The J2:601 paraphrase “xem con cái trước xem sao ở bản cung” drops 主有幾子 (to see how many children the palace stars indicate). The meaning is narrowed slightly, not inverted."
+        },
+        {
+          "severity": "LOW",
+          "location": "exclusionVi, last sentence",
+          "detail": "The claim that the adverse sentences of the Hỏa Tinh and Linh Tinh entries fall under the six-malefic case cannot be checked against the cited lines. J2:621–628 contain no separate Hỏa/Linh entry; J2:628 is the 羊陀 entry. The claim holds logically, because those stars trigger the exclusion, but no cited line supports it."
+        },
+        {
+          "severity": "LOW",
+          "location": "relationNoticeVi, label “Lời cổ nhân của cung Tử Tức”",
+          "detail": "The supplied J2:604 line contains no 古人 marker, so the label “lời cổ nhân” cannot be verified from the inputs provided. The attribution to Toàn Thư quyển 2 is correct."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "location": "conditionVi / definition.condition",
+          "detail": "The co-host condition is kept exactly (same_palace thien_luong + thien_co in tu_tuc). The Thìn/Tuất restriction is astronomically correct: Thiên Cơ and Thiên Lương share a palace only at Thìn or Tuất. No age, sex, brightness or Tứ Hóa condition is invented, and the grade-keyed opening 天梁廟旺二人 is kept out of scope and disclosed in detailVi."
+        },
+        {
+          "severity": "INFO",
+          "location": "exclusionVi / definition.exclusion",
+          "detail": "The six-malefic exclusion (J2:620 tails 早克 / 全無), the Tả Phù 見破殺 arm (J2:623) and the Lộc Tồn 主孤…諸殺 arm (J2:627) are encoded as RESEARCH_UNRESOLVED where the source term is undefined. Opposite-palace malefics are handled conservatively through the B3-ADJ-v1-016 alternative and disclosed. Applying the first tail 早克 to the pair clause is a convention (EX-1). It affects only non-serving and is not presented as a positive reading."
+        },
+        {
+          "severity": "INFO",
+          "location": "relationNoticeVi (J2:601, J2:604)",
+          "detail": "Both section notices are explicitly attributed. Their conditions are stated as undetermined (“sát”, “kỵ”, “hình sát”, “chế hóa tương sinh”), and the text says they exclude and change nothing. This matches the encoding: neither notice appears as a predicate. For this pair the luminary limb of J2:604 cannot apply in the same palace: with Cơ Lương at Thìn, Thái Dương is at Dần and Thái Âm at Tý. The notice shows it only as the book's words, which is acceptable."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "location": "exclusionVi, relationNoticeVi",
+          "detail": "Every adverse reading is kept at source strength and none is softened: tảo khắc, toàn vô (no children), Lộc Tồn chủ cô, J2:601 hình khắc, and J2:604 tất nhiên tuyệt tự / e không có con. The neutral valence of the core count clause is appropriate."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "location": "relationNoticeVi (J2:604 sentence)",
+          "detail": "Some wording is slightly stilted or redundant: “sách viết rằng … thì sách luận là …”, and “sợ nhất Thái Âm lâm”. The meaning stays correct, and the classical terms (lâm, chiếu, tuyệt tự, chế hóa tương sinh) are rightly kept."
+        },
+        {
+          "severity": "INFO",
+          "location": "public text",
+          "detail": "There are no Han characters in any public field, and no rights, review, release or approval status wording."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "location": "relationNoticeVi",
+          "detail": "The Thiên Cơ entry's 天梁同在寅宮 / 在申宮 (J2:607) is disclosed neutrally as unreconcilable with the Thìn/Tuất pair and is not resolved silently. The undefined sets (phá sát, chư sát, sát, kỵ, hình sát, chế hóa tương sinh) are acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "location": "paragraphs, conditionVi, cautionVi, relationNoticeVi",
+          "detail": "The child count is framed as the book's traditional expression. cautionVi and both notices state that nothing here is a certain prediction. The severe J2:604 fertility statements are attributed (“sách luận là”) and not addressed to the reader. This satisfies Rule G."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "location": "definition.lineage.unit.exclusionArms[1].rule and notComputable",
+          "detail": "The bound lineage misidentifies the source lines of the exclusion arms; the line references are off by two. It says “J2:621 Tả Phù 見破殺” and “J2:625 Lộc Tồn 主孤…諸殺”, and notComputable cites “破殺 J2:621, 諸殺 J2:625”. The bundle's own bound text has J2:621 = 七殺主孤…, J2:623 = 左輔…見破殺…, J2:625 = 文昌…, and J2:627 = 祿存主孤…諸殺孤刑. The same rule calls J2:627 “subsumed by the six-malefic exclusion”, although J2:627 is the Lộc Tồn line encoded as an UNRESOLVED arm. It also cites J2:629/J2:630, which are not in the citation set. The public text is correct, but the record's digest-bound provenance attributes its exclusion arms to the wrong lines, and the bundle does not disclose this. The provenance cannot be approved as correct until the lineage cites J2:623 and J2:627 and states which lines hold the Hỏa/Linh entry and the 魁鉞 and annual lines."
+        },
+        {
+          "severity": "LOW",
+          "location": "editorialDefinition.sentenceMap (relationNoticeVi) vs revision.rationale",
+          "detail": "The J2:604 sentence rests on a weaker lineage: J2-604 is absent from the citations and from the relationNoticeVi sentenceMap. The gap is disclosed honestly in the revision rationale, which gives the exact path, line and LF sha256. The public attribution (Toàn Thư quyển 2, Tử Tức) is correct, and the rendering matches the supplied line. As a disclosed, non-concealed gap it is acceptable on its own merits. It should still be bound into the lineage (sourceRefs and sentenceMap) when the lineage defect above is corrected, so that the sentence map stops implying the notice derives only from J2-601…628."
+        },
+        {
+          "severity": "LOW",
+          "location": "relationNoticeVi, Thiên Cơ entry quote",
+          "detail": "The notice quotes only the locator fragment of the peer Thiên Cơ clause (“Thiên Lương đồng tại Dần cung… tại Thân cung…”). The peer's reading content (二三人 / 女多男少只可一子) is elided. This does not reproduce a peer reading and is consistent with the serving rule against quoting an unreleased peer. It is recorded only because the fragment is verbatim."
+        },
+        {
+          "severity": "INFO",
+          "location": "citations, definition",
+          "detail": "Source authentication and rights stay UNRESOLVED on every source ref and are not claimed in public text."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected: six dimensions PASS, provenance_and_rights_constraints FAIL. The public Vietnamese text is faithful to J2:620, J2:601, J2:607, J2:623, J2:627 and the supplied J2:604 line. Adverse readings and the 必然/恐 strength contrast are kept, the section notices remain attributed and UNRESOLVED, exclude nothing, and make no certain prediction. The text has no Han characters and no status wording. The blocking finding (MEDIUM) is in the record's bound lineage, not the public text: the exclusion-arm rule and notComputable entry cite J2:621/J2:625 for the Tả Phù and Lộc Tồn arms, which the bound text places at J2:623/J2:627. That rule also mislabels J2:627 as subsumed and cites lines outside the citation set. The J2:604 weaker lineage is honestly disclosed and acceptable as LOW, but it should be bound into sourceRefs and sentenceMap with the lineage correction.",
+  "provenanceEvidence": "Independent review run as a subagent session separate from the authoring of this content; the reviewer did not author it. Model identity claude-opus-5-5 is self-reported and not externally attested. Inputs were limited to (1) the review bundle .b3/ai-review/v3/v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE.json in worktree j2-604-hc, (2) docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md read via git show origin/main, (3) the rubric and report template embedded in the bundle, and (4) the supplementary J2:604 line text supplied in the review brief. The J2:604 LF hash was not independently recomputed, because the source file was outside the permitted inputs. No other repository files, PRs, history or reports were read. The repository was not edited.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

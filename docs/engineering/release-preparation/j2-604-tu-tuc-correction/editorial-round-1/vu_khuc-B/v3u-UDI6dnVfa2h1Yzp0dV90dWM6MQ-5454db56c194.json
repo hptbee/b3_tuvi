@@ -1,0 +1,129 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
+  "reviewedDigest": "5454db56c1941837b36467754ad68158a7a641b9e56c61b5ff12c5dd20407062",
+  "profileId": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T10:45:54Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "paragraphs",
+          "detail": "The core clause 貪狼晚招二子 (J2:609, inside the Vũ Khúc entry) is rendered as \"đồng cung Tham Lang thì 'vãn chiêu nhị tử', tức muộn mới có hai con\". This is accurate, attributed to Toàn Thư, and not copied at length."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "detail": "I checked the J2:604 rendering against the supplied line. The sha256 of the supplied text matches the stated LF line hash fc3af239…81b12d. 專看刑殺守本宮無製化相生 becomes 'chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh', 必然絕祀 becomes 'tất yếu tuyệt tự, không có con nối dõi', 日生最怕太陰臨，夜生最怕太陽照 becomes 'sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu', and 此星若在兒女宮方恐無兒 becomes 'sao ấy nếu ở cung con cái thì sách luận là e không có con'. The text keeps the strength contrast 必然 / 恐 and names it explicitly. Only 方 ('chỉ khi ấy') is dropped, and nothing is added. The J2:601 and J2:616 renderings are also faithful."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "detail": "The label 'Lời cổ nhân của cung Tử Tức' is not supported by the J2:604 line text I was given, which carries no 古人 marker. It may be accurate from the surrounding section heading, which I was not given. It does not change the meaning, and the attribution to Toàn Thư quyển 2, cung Tử Tức is correct."
+        },
+        {
+          "severity": "LOW",
+          "field": "exclusionVi",
+          "detail": "The public sentence says adverse lines for Hỏa Tinh and Linh Tinh in the Tử Tức section are covered by the six-malefic case. No cited line carries a Hỏa/Linh-headed entry: the cited J2:621–628 run Thất Sát, Phá Quân, Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Lộc Tồn, Kình Dương/Đà La. The claim is still true by construction, because any such clause requires Hỏa/Linh in Tử Tức, which triggers the exclusion. But it rests on a line outside the citation map. This sentence is unchanged from the base text."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "conditionVi / definition.condition",
+          "detail": "The co-host condition, Vũ Khúc and Tham Lang in Tử Tức, matches the source. The structural note 'chỉ đồng cung ở Sửu hoặc Mùi' is correct. The source states no age, sex, brightness, stem or Tứ Hóa condition, and none is added; detailVi says so explicitly."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi (J2:604)",
+          "detail": "The J2:604 conditions (hình sát, chế hóa tương sinh) are explicitly UNRESOLVED. The notice is said not to exclude or change the reading, and it appears in no encoded exclusion. The luminary limb cannot fire for this pair: Thái Dương never shares a palace with Vũ Khúc, and Thái Âm never shares one with Tham Lang. The text reports only what the book says and does not attach that limb as a predicate, which is correct. A reader is not told that this limb is structurally inapplicable here, but nothing is misapplied."
+        },
+        {
+          "severity": "LOW",
+          "field": "exclusionVi",
+          "detail": "The tail 加羊陀火鈴空劫絕祀 sits after 破軍同主刑，止有一人 and before 貪狼晚招二子. Reading it as covering the whole entry is a project convention (EX-1, with the alternative PAIR_LEVEL). The public text discloses the opposite-palace convention but presents the entry-level tail scope without noting that it is an interpretive choice. The served outcome is unaffected: with a malefic in the palace the reading is not shown under either reading of the scope."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "all",
+          "detail": "The neutral valence of 晚招二子 is kept. The adverse readings 絕祀 ('tuyệt tự'), 刑克 ('hình khắc'), 主孤 ('chủ cô'), 早有刑克, 必然絕祀 and 恐無兒 are all kept at their stated strength. Nothing is softened or dropped."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "detail": "The repeated framing 'sách viết rằng … thì sách luận là …' in the J2:604 sentence is slightly heavy, but it is clear and keeps the attribution. Meaningful classical terms are kept: tuyệt tự, hình khắc, chế hóa tương sinh, lâm, chiếu. In the Tham Lang opener the gloss '(sớm có hình khắc)' covers only 早有刑克; 廟旺二人 is left in Sino-Vietnamese only. This is acceptable."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "detail": "The disagreement between the Vũ Khúc entry ('vãn chiêu nhị tử') and the Tham Lang entry ('Vũ Khúc đồng tam nhân, tiên nan hậu dị') is shown neutrally and is not netted. The undefined sets 'sát', 'kỵ', 'phá sát', 'chư sát' and 'hình sát' are acknowledged as undetermined."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi / servingRules",
+          "detail": "The notice quotes the classical clauses of J2:616 with its own short gloss. The serving rule forbids quoting an unreleased peer. The bundle does not state the release status of the Tham Lang × Tử Tức units, so I cannot confirm compliance from the bundle. I judge it acceptable for three reasons: what is quoted is this record's own cited source line (J2-616 is in its citation map), not peer editorial prose or a private dossier; Rule D requires the disagreement to stay visible; and the same quote was in the base text. If the integration owner knows that J2:616 is an unreleased peer unit's clause under the serving rule, this should be re-examined."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "conditionVi / cautionVi / relationNoticeVi",
+          "detail": "Every count and every tuyệt tự statement is attributed to the book. conditionVi calls the number a traditional manner of speech. cautionVi and both section notices state that nothing here is a certain prediction. There is no medical, mortality or fertility claim about the reader, and no Han characters, rights, review, release or approval status wording appear in public text. I checked this by script: there are no CJK code points in publicContent."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi lineage",
+          "detail": "Weaker lineage: J2:604 is rendered but is not in definition.lineage.sourceRefs, the citations or the relationNoticeVi sentenceMap. It is traced only through its public attribution and the revision rationale. The rationale discloses this honestly and states the line path and LF hash, and I verified that hash against the supplied text. The public attribution (Toàn Thư quyển 2, phần Tử Tức) is correct. I judge this acceptable for this revision. Recommendation: bind J2-604 into the record's source map once a rule permits it, so that later drift of the line is caught by integrity checks rather than only by review."
+        },
+        {
+          "severity": "LOW",
+          "field": "definition.lineage.unit.exclusionArms[1].rule / notComputable",
+          "detail": "The internal line references are off by two against the bound citations. They say 'J2:621 Tả Phù' and 'J2:625 Lộc Tồn', but the cited J2-621 is the Thất Sát line, J2-623 is Tả Phù and J2-627 is Lộc Tồn. The arm's hashed lines 621–628 therefore include the Thất Sát and Phá Quân lines and omit any Hỏa/Linh line. This is internal only; the public text names the Tả Phù and Lộc Tồn clauses correctly by content."
+        },
+        {
+          "severity": "INFO",
+          "field": "sourceAuthentication / rights",
+          "detail": "Both are recorded as UNRESOLVED on every citation and in the definition. Nothing is claimed. The public text paraphrases and only quotes short clauses in Sino-Vietnamese."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of the corrected Vũ Khúc × Tử Tức co-host unit (P2:vu_khuc:tu_tuc:1, digest 5454db56…). The served reading 'vãn chiêu nhị tử' faithfully renders J2:609 under the source-stated co-host condition, with fail-closed malefic, Tả Phù and Lộc Tồn exclusions and attributed cautions. The added J2:604 notice matches the supplied line and its hash. It keeps the 必然 (tất nhiên) versus 恐 (e) strength contrast, keeps its conditions UNRESOLVED and excludes nothing. The J2:601 notice and the Tham Lang J2:616 disagreement are shown attributed and neutral, without netting. There are no Han characters, no status wording and no certain prediction. Findings are LOW or INFO only: an unverified 'Lời cổ nhân' label; the uncited Hỏa/Linh reference; undisclosed tail-scope convention; the disclosed weaker lineage of J2:604, which I find acceptable but which should be bound later; and internal line-number offsets in the lineage notes. Every dimension is PASS.",
+  "provenanceEvidence": "Separate review session spawned as an isolated subagent on 2026-11-15. Model identity claude-opus-5-5 is self-reported; the profileId was taken from the brief and not checked against the reviewer registry. I did not author the content. My inputs were limited to: (1) the bundle file D:/Project/b3_tuvi/.claude/worktrees/j2-604-hc/.b3/ai-review/v3/v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ.json; (2) docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main; (3) the rubric and report template embedded in the bundle; (4) the supplementary J2:604 line text and hash supplied in the review brief. I read no README, PR, git history, QA report, other bundle or authoring note. Local checks: the sha256 of the supplied J2:604 text matched the stated hash; a script found no CJK code points in publicContent; publicContent fields equal editorialDefinition.editorial. No repository edit, commit or test run.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

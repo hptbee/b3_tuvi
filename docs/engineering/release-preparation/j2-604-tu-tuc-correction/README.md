@@ -1,5 +1,28 @@
 # J2:604 post-release correction of five Tử Tức readings (author side)
 
+> **Update 2026-11-15, editorial round 1: NO RELEASE PATH YET. Do NOT merge #620.**
+>
+> Ten fresh independent editorial reviews ran, two per corrected digest. Each reviewer was given only its bundle, the policy and the J2:604 line. The reports are kept as **evidence only** in `editorial-round-1/<record>-<A|B>/`, copied byte for byte. They are **not** recorded in the AI ledger or under `ai-reviews/`.
+>
+> | Record | Digest | Reviewer A | Reviewer B | Releasable |
+> |---|---|---|---|---|
+> | vu_khuc :1 | `5454db56…` | rejected | approved | no |
+> | liem_trinh :1 | `5d6c3661…` | approved | rejected | no |
+> | thien_phu :1 | `b513adb8…` | approved | rejected | no |
+> | cu_mon :1 | `c3021e06…` | rejected | rejected | no |
+> | thien_luong :1 | `6049e457…` | approved | rejected | no |
+>
+> **Blockers:**
+> 1. **J2-604 is not bound (MEDIUM; this failed the rubric in every rejection).** J2:604 is rendered in the public text, but it is not cited in the citations, the `sourceRefs` or the sentence map. Fixing this needs the H-D source addition (#619), which waits on an **owner decision**.
+> 2. **cu_mon definition gap (MEDIUM).** J2:617 有吉星同二人 is neither encoded nor disclosed. Changing the definition of an approved record needs a governed path. A text revision cannot do it, and a same-ID source successor is refused for released or once-approved records.
+> 3. **Off-by-two lineage labels (all five).** The internal labels say Tả Phù J2:621 and Lộc Tồn J2:625; the correct lines are J2:623 and J2:627. They live in the frozen packet `tu-tuc-units.json`, so fixing them needs a governed packet change.
+> 4. **Other findings:**
+>    - liem_trinh B: the text may quote the Thiên Phủ peer clause.
+>    - The "Lời cổ nhân" label cannot be verified.
+>    - The J2:601 rendering drops 主有幾子.
+>
+> **Merge hazard.** Merging #620 on its own withholds five readings that are currently released: the corrected digests carry no approval, and the base digests are superseded. #620 must not be merged until a release path exists for these records.
+
 > **Update 2026-11-15 (path H-C, branch `release/j2-604-correction-hc`).**
 > - **QA findings recorded.** Fresh per-bundle QA reports (V3-QA-05..09, all `defect_confirmed`; Thiên Phủ `servingUnsafe`) are committed under `qa-findings/` and listed in `RECORDED_V3_QA_FINDINGS`.
 > - **Revisions landed.** `proposed/REVISIONS-NEXT.json` is now `revisions/REVISIONS-25.json`. The exemption gate is empty, and the ledger and artifact are rebuilt.
