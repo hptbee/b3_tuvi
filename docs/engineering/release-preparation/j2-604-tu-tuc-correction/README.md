@@ -1,5 +1,17 @@
 # J2:604 post-release correction of five Tử Tức readings (author side)
 
+> **Update 2026-11-15 (path H-C, branch `release/j2-604-correction-hc`).**
+> - **QA findings recorded.** Fresh per-bundle QA reports (V3-QA-05..09, all `defect_confirmed`; Thiên Phủ `servingUnsafe`) are committed under `qa-findings/` and listed in `RECORDED_V3_QA_FINDINGS`.
+> - **Revisions landed.** `proposed/REVISIONS-NEXT.json` is now `revisions/REVISIONS-25.json`. The exemption gate is empty, and the ledger and artifact are rebuilt.
+> - **Lineage.** J2-604 is **not** in the bound source map. The rationale discloses this weaker lineage, and H-D (#619) is deferred.
+> - **Current digests.** These supersede the digest table below:
+>   - vu_khuc :1 `5454db56…7062`
+>   - liem_trinh :1 `5d6c3661…1ec9`
+>   - thien_phu :1 `b513adb8…aee7`
+>   - cu_mon :1 `c3021e06…931b`
+>   - thien_luong :1 `6049e457…51e7`
+> - **Release status.** The five records are WITHHELD (`AI_DIGEST_MISMATCH`) until a fresh editorial review of each new digest is recorded.
+
 **Author:** Claude Code (claude-opus-5-5), an AI agent. This folder records no QA finding, review, approval, owner decision or authorization.
 **Status:** `PREPARED_NOT_RECORDED`. The release artifact, AI ledger, revisions directory and trust pins are untouched. All five records stay RELEASED at their current digests until the governed steps below are done.
 

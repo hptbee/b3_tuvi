@@ -83,7 +83,19 @@ export const RECORDED_V3_QA_FINDINGS=Object.freeze({
   ['relationNoticeVi is byte-identical to the withheld P2:pha_toai:menh:1 notice and implies the unreleased favourable §3.55 Lưu Hà–Phá Toái reading (release audit leak-static)']),
  // P2:luu_ha:menh:2 (released, approved digest a17f4f21…)
  'V3-QA-04':qaEntry('v3u-UDI6bHV1X2hhOm1lbmg6Mg','a17f4f219f6dccfad0826ecb1aaba3b9466a6a3112c9abfd861c303135014322','37fc78f4e622b5ed0af601ece3a28953b6dfa8e1b8e5ecf7678ef5a2f6af260e',
-  ['relationNoticeVi is byte-identical to the withheld P2:pha_toai:menh:1 notice and implies the unreleased favourable §3.55 Lưu Hà–Phá Toái reading (release audit leak-static)'])
+  ['relationNoticeVi is byte-identical to the withheld P2:pha_toai:menh:1 notice and implies the unreleased favourable §3.55 Lưu Hà–Phá Toái reading (release audit leak-static)']),
+ // Tử Tức batch-1 cohort, released before MDC-P2SETS/1 S8 (P2-J2-604) without the J2:604 notice. Fresh per-bundle QA reviews
+ // (docs/engineering/release-preparation/j2-604-tu-tuc-correction/). Corrected by REVISIONS-25 (path H-C).
+ 'V3-QA-05':qaEntry('v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ','272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d','e318ed4e9660f65339aa863988c4f935daffdcbca7123b93acdad95344b13d89',
+  ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)']),
+ 'V3-QA-06':qaEntry('v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ','b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c','4f4b6ddda38fe6dca5a57964d30cb63776ba92df0cedeb1741e49a2c23a1f35a',
+  ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)']),
+ 'V3-QA-07':qaEntry('v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox','a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a','63622050738e915c6e4852d237c6ce36a0ab528d350d4b7962de2390f742d17b',
+  ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604); the report marks it servingUnsafe (an adverse section reading that may apply is absent)']),
+ 'V3-QA-08':qaEntry('v3u-UDI6Y3VfbW9uOnR1X3R1Yzox','bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289','86c473993a087f00fd3d6698ede2c735849b8a93d07bfe63bcebba3902f85737',
+  ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)']),
+ 'V3-QA-09':qaEntry('v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE','1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9','8a1118ee0ef4144aba81f98e0924fbd099738b311e4bdcc1188f48de2d527f5e',
+  ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)'])
 });
 const QA_MODELS=['claude-opus-5-5','claude-fable-5-1'];
 /** The listed QA findings of (starId, digest). Listing alone withholds that digest (fail closed). */

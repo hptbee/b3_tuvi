@@ -84,12 +84,13 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // Điền Trạch batch 1 (palace family): Liêm Trinh :1, :2.
     'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjE': 'e0e5f749806e6e5b8760e412a1da7ef86c640f43acfce54a7c1a8082ea041f68',
     'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjI': 'a914c2c057bcf43ee42e3570698efb5d9081badc4131b5bc8635d402c463af98',
-    // Tử Tức batch 1 then Phụ Mẫu batch 1 (OD-H5-SCOPE-01 section notice).
-    'v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ': '272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d',
-    'v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ': 'b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c',
-    'v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox': 'a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a',
-    'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox': 'bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289',
-    'v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE': '1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9',
+    // Tử Tức batch 1 then Phụ Mẫu batch 1 (OD-H5-SCOPE-01 section notice). The five Tử Tức digests are their J2:604
+    // post-release corrections (V3-QA-05..09, REVISIONS-25, H-C); they are released only once their fresh editorial reviews are recorded.
+    'v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ': '5454db56c1941837b36467754ad68158a7a641b9e56c61b5ff12c5dd20407062',
+    'v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ': '5d6c3661213e48727b9ddd77a02a54a3746b7c6057ef53a32df421111f741ec9',
+    'v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox': 'b513adb8b592e19bc2417f370cdd462e9ebc404c8a7a4b3587718ba7bfa2aee7',
+    'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox': 'c3021e06ff62ef6396aa9e3fa4b580e7935c3d666f2bc6967d8b653fa550931b',
+    'v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE': '6049e4573f687d16508b76a8b27bb58996d35dafd6d2acf454cb5a424f6851e7',
     'v3u-UDI6dHVfdmk6cGh1X21hdTox': 'e01e73893b4658fb5e2646942095d76bc26d453b2fb95bc81da3bc185056ddce',
     'v3u-UDI6bGllbV90cmluaDpwaHVfbWF1OjE': '93baf0811bb8760977d4ec708cc31732bad3933902562de47ce6ddd13f086a9e',
     'v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6MQ': '8612976d939be7a5578d5f4b88954f77c2ffae4c33ecd93f787e4db6650707e5',
