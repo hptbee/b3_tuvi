@@ -1,14 +1,29 @@
 // Formation V3 leaf grammar. Every leaf is a structural predicate over prepared chart facts, answered MATCH / NO_MATCH /
 // UNRESOLVED. evaluateRule returns null both for "no match" and for "invalid input", so operand knowledge is checked first
 // and star operands are always passed as canonical names (resolveStar('tu_vi') is unknown and would silently return null).
-import { evaluateRule } from '../../../engine/ruleEngine.js';
+import { evaluateRule, zoneIds } from '../../../engine/ruleEngine.js';
 import { getStarById, listCatalogStars } from '../../../engine/starCatalog.js';
 import { getPalaceByFunction } from '../../../engine/chartQuery.js';
-import { normalizeChi } from '../../../engine/starNames.js';
+import { normalizeChi, wrapIndex } from '../../../engine/starNames.js';
 import { M, N, U, kleeneAnd, kleeneOr, kleeneNot } from './status.js';
 
 export const ZONES = Object.freeze(['target', 'tam_hop', 'tam_hop_partners', 'tam_phuong_tu_chinh', 'opposite', 'menh_or_opposite', 'aspect', 'nhi_hop']);
-export const LEAF_OPS = Object.freeze(['branch', 'stars_in_zone', 'no_major', 'flank_split', 'brightness', 'marker', 'tu_hoa', 'undefined_set', 'unresolved']);
+export const LEAF_OPS = Object.freeze(['branch', 'stars_in_zone', 'no_major', 'flank_split', 'flank_any', 'cluster', 'brightness', 'marker', 'tu_hoa', 'undefined_set', 'unresolved']);
+/** Marker scope that names no palace: the leaf stays blocked (Q-19.5 "xa lánh Tuần, Triệt" does not say where). */
+export const MARKER_SCOPE_UNSPECIFIED = 'UNSPECIFIED';
+/**
+ * No Tuần/Triệt scope contract exists (which palace a marker must sit on, whether chiếu counts, how a Tuần/Triệt span over
+ * two branches is read). Every marker leaf therefore stays UNRESOLVED (BLOCKED_OPERAND:marker), scoped or not. The scoped
+ * fact reader below is inert: evaluateLeaf calls it only when this frozen gate is active, which needs a versioned change
+ * citing an adopted contract. scopedMarkerFacts is exported for fixture tests of the geometry only.
+ */
+export const MARKER_LEAF_CONTRACT = Object.freeze({ contractId: null, state: 'NO_CONTRACT', active: false, reasonCode: 'BLOCKED_OPERAND:marker' });
+/**
+ * Brightness operands are bound to the palace-brightness contract. MDC-P2BR/1 is implemented but not adopted, and formation
+ * definitions are not registered with it, so every brightness leaf stays UNRESOLVED (BLOCKED_OPERAND:brightness). Activating it
+ * for formations needs an adopted contract plus a versioned change here; nothing in this module reads an adoption record.
+ */
+export const BRIGHTNESS_LEAF_CONTRACT = Object.freeze({ contractId: 'MDC-P2BR/1', state: 'NOT_ADOPTED_FOR_FORMATIONS', reasonCode: 'BLOCKED_OPERAND:brightness' });
 export const TREE_LIMITS = Object.freeze({ depth: 8, nodes: 64 });
 
 const mainStarIds = listCatalogStars().filter(star => star.category === 'chinh_tinh').map(star => star.starId);
@@ -74,6 +89,67 @@ function flankSplitLeaf(node, chartData, path) {
     return leafResult(U, node.target, { missing: unknownIds.map(id => ({ leafPath: path, operand: id, reasonCode: 'STAR_PLACEMENT_MISSING' })), reasonCode: 'STAR_PLACEMENT_MISSING' });
 }
 
+const placedAt = (chart, starId) => (chart.byStarId[starId] ?? []).map(hit => Number(hit.palaceId));
+
+/** Giáp over a star set: each flank of the target holds at least one star of the set (the target itself does not count). */
+function flankAnyLeaf(node, chartData, path) {
+    const { chart, known } = chartData;
+    const palace = getPalaceByFunction(chart, node.target);
+    if (!palace) return leafResult(U, node.target, { missing: [{ leafPath: path, operand: node.target, reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], reasonCode: 'FUNCTION_PALACE_UNKNOWN' });
+    const sides = [wrapIndex(Number(palace.branchId) - 1), wrapIndex(Number(palace.branchId) + 1)];
+    const unknownIds = node.starIds.filter(id => !known(id));
+    const side = branchId => {
+        const hits = node.starIds.filter(id => placedAt(chart, id).includes(branchId));
+        return { status: hits.length ? M : unknownIds.length ? U : N, hits };
+    };
+    const rows = sides.map(side);
+    const status = kleeneAnd(rows.map(row => row.status));
+    const matched = status === M ? rows.flatMap((row, i) => row.hits.map(starId => ({ leafPath: path, starId, palaceId: String(sides[i]) }))) : [];
+    return leafResult(status, node.target, status === U
+        ? { missing: unknownIds.map(id => ({ leafPath: path, operand: id, reasonCode: 'STAR_PLACEMENT_MISSING' })), reasonCode: 'STAR_PLACEMENT_MISSING' }
+        : { matched });
+}
+
+/**
+ * Cát/sát cluster: at least `min` distinct stars of an explicit, source-bound set in the zone. The set is always a literal list;
+ * a set the source names but does not enumerate ("Sát tinh", "nhiều sao xấu") is an undefined_set leaf, never a cluster.
+ */
+function clusterLeaf(node, chartData, assignment, path) {
+    const { chart, known } = chartData;
+    const palace = getPalaceByFunction(chart, node.target);
+    if (!palace) return leafResult(U, node.target, { missing: [{ leafPath: path, operand: node.target, reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], reasonCode: 'FUNCTION_PALACE_UNKNOWN' });
+    const zone = resolveZone(node.at, assignment);
+    if (!ZONES.includes(zone)) return leafResult(U, node.target, { blocked: [{ leafPath: path, operand: node.at?.convention ?? String(node.at), reasonCode: 'CONVENTION_UNASSIGNED' }], reasonCode: 'CONVENTION_UNASSIGNED' });
+    const branches = zoneIds(palace, zone);
+    const hits = node.starIds.filter(id => placedAt(chart, id).some(b => branches.includes(b)));
+    const unknownIds = node.starIds.filter(id => !hits.includes(id) && !known(id));
+    const status = hits.length >= node.min ? M : hits.length + unknownIds.length < node.min ? N : U;
+    return leafResult(status, node.target, {
+        matched: hits.map(starId => ({ leafPath: path, starId, palaceId: String(placedAt(chart, starId)[0]) })),
+        missing: status === U ? unknownIds.map(id => ({ leafPath: path, operand: id, reasonCode: 'STAR_PLACEMENT_MISSING' })) : [],
+        count: hits.length, reasonCode: status === U ? 'STAR_PLACEMENT_MISSING' : undefined
+    });
+}
+
+/** Tuần/Triệt on the zone of a target. Blocked unless MARKER_LEAF_CONTRACT is active and the scope names a zone. */
+function markerLeaf(node, chartData, path) {
+    if (!MARKER_LEAF_CONTRACT.active || node.scope === MARKER_SCOPE_UNSPECIFIED || !node.target) return blockedLeaves.marker(node, path);
+    return scopedMarkerFacts(node, chartData, path);
+}
+
+/** Inert geometry reader for a scoped marker (see MARKER_LEAF_CONTRACT). Never reached from evaluateLeaf while the gate is off. */
+export function scopedMarkerFacts(node, chartData, path = '$') {
+    if (node.scope === MARKER_SCOPE_UNSPECIFIED || !node.target) return blockedLeaves.marker(node, path);
+    const { chart, markersKnown } = chartData;
+    const palace = getPalaceByFunction(chart, node.target);
+    if (!palace) return leafResult(U, node.target, { missing: [{ leafPath: path, operand: node.target, reasonCode: 'FUNCTION_PALACE_UNKNOWN' }], reasonCode: 'FUNCTION_PALACE_UNKNOWN' });
+    if (!markersKnown) return leafResult(U, node.target, { missing: [{ leafPath: path, operand: node.markers.join('+'), reasonCode: 'MARKER_PLACEMENT_MISSING' }], reasonCode: 'MARKER_PLACEMENT_MISSING' });
+    const branches = zoneIds(palace, node.scope);
+    const hits = chart.palaces.filter(p => branches.includes(Number(p.branchId)))
+        .flatMap(p => node.markers.filter(m => (m === 'tuan' ? p.isTuan : p.isTriet) === true).map(marker => ({ leafPath: path, marker, palaceId: p.id })));
+    return leafResult(hits.length ? M : N, node.target, { matched: hits });
+}
+
 const blockedLeaf = (code, operandOf) => (node, path) => leafResult(U, node.target, {
     blocked: [{ leafPath: path, operand: operandOf(node), reasonCode: code }], reasonCode: code
 });
@@ -91,6 +167,9 @@ function evaluateLeaf(node, chartData, assignment, path) {
         case 'stars_in_zone': return starsInZoneLeaf(node, chartData, assignment, path);
         case 'no_major': return noMajorLeaf(node, chartData, path);
         case 'flank_split': return flankSplitLeaf(node, chartData, path);
+        case 'flank_any': return flankAnyLeaf(node, chartData, path);
+        case 'cluster': return clusterLeaf(node, chartData, assignment, path);
+        case 'marker': return markerLeaf(node, chartData, path);
         default:
             if (blockedLeaves[node.op]) return blockedLeaves[node.op](node, path);
             return leafResult(U, null, { blocked: [{ leafPath: path, operand: String(node.op), reasonCode: 'INVALID_LEAF' }], reasonCode: 'INVALID_LEAF' });
