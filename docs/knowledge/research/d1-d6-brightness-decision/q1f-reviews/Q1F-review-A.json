@@ -1,0 +1,177 @@
+{
+  "schema": "b3.d1d6-q1f-review/1",
+  "reviewer": "A",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "reviewedAt": "2026-11-15T03:12:11Z",
+  "session": "8790cfec-8b1d-421f-ba87-40639a727cd0",
+  "provenanceEvidence": "Independent Claude Code subagent review; model identity self-reported; no API request id",
+  "scope": {
+    "worktree": "D:/Project/.d1d6",
+    "branch": "research/d1-d6-brightness-decision",
+    "head": "ab131e4b24657877d67402105794ce6384b194ef",
+    "mergeBaseOriginMain": "9c85cdc37ec267e92b21949a04abdbf3c27f02fd",
+    "decision": "docs/planning/adoption/OD-D1D6-P2-01.decision.md (Q1f)",
+    "profile": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json (file sha256 854d53a4...; contentSha256 recomputed with profileContentSha256() = f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555, equal to the stored value and to D1_PROFILE_PIN in contracts.js)",
+    "transcription": "docs/knowledge/research/juan2-palace/*/derived-juan2.txt (5 copies, all sha256 b824c61e...a4d7, equal to the profile provenance pin). Position lines J2:56-60 (閑 list), 128-134, 148-153, 165-170, 184-189, 202-207, 220-225, 238-243, 255-258, 273-278, 294-299, 314-319, 334-338, 351-356, 370-375",
+    "foldDefinition": "profile normalisation.gradeFolds + inferences[INF-W2-FOLD-01]; docs/engineering/BRIGHTNESS_ADJUDICATION.md L27/L60; docs/planning/M3_DECISION_CONTRACT_D1_D6.md section 4; docs/planning/m3-domain-decisions.v1.json L1467/L1711; backend/src/knowledge/semantics/domainContracts/{contracts.js,d1Brightness.js,delegatedDecision.js}"
+  },
+  "cellsChecked": 168,
+  "cellsSummary": {
+    "documented": 159,
+    "unresolved": 9,
+    "unresolvedReasons": {
+      "UNMARKED_IN_SOURCE": 7,
+      "OVERLAY_ONLY": 1,
+      "NOT_LISTED": 1
+    },
+    "unresolvedCells": [
+      "tu_vi 子 (+閑)",
+      "tu_vi 卯",
+      "tu_vi 酉",
+      "thien_phu 子",
+      "thien_phu 午",
+      "thien_luong 巳 (OVERLAY_ONLY, 閑)",
+      "thien_luong 亥 (NOT_LISTED)",
+      "pha_quan 巳 (+閑)",
+      "pha_quan 亥"
+    ],
+    "overlays閑": 15,
+    "overlaysOnDocumentedCells": 12,
+    "overlayCellsMatchJ2_56_60": true,
+    "foldedCells": 111,
+    "rawLabelEqualsGradeEverywhere": true
+  },
+  "mismatches": [],
+  "foldAssessment": [
+    {
+      "from": "入廟",
+      "to": "廟",
+      "verdict": "accept: label normalisation within J2",
+      "notes": "J2 prints the short 廟 itself (太陽 L166 卯宮廟; prose L164 第一廟所). Merges long/short forms of one J2 grade; no second J2 grade is absorbed. Internal usage supports it but no witness glosses it (owner Q1e: software fold, not proven equivalence)."
+    },
+    {
+      "from": "庙",
+      "to": "廟",
+      "verdict": "accept: script fold",
+      "notes": "Simplified/traditional only; no J2 cell uses 庙."
+    },
+    {
+      "from": "旺地",
+      "to": "旺",
+      "verdict": "accept: label normalisation within J2",
+      "notes": "J2 prints short 旺 (太陽 L165-169, 天同 L204 申宮旺) and mixes 旺地 with 陷 in the same line (天同 L202), consistent with stylistic variation."
+    },
+    {
+      "from": "旺宮",
+      "to": "旺",
+      "verdict": "accept, text-critical",
+      "notes": "Only 巨門 巳亥 (L297 '巳亥旺宮單守'), irregular phrasing (branch pair without 宮; possible transposition of 宮). Either reading gives 旺, so the fold is not lossy, but the seat is listed for image check."
+    },
+    {
+      "from": "陷地",
+      "to": "陷",
+      "verdict": "accept: label normalisation within J2",
+      "notes": "J2 prints short 陷 (太陽, 天同 午, 太陰 午). J2 prose refers to the short-form 陷 seats as 陷地 (太陽 L164, 天同 L217 verse), supporting internal identity. 落陷 is not folded (correctly disallowed)."
+    },
+    {
+      "from": "陷宮",
+      "to": "陷",
+      "verdict": "accept (clause-side only)",
+      "notes": "No W2 cell prints 陷宮; the entry only normalises clause words. J2 prose uses 陷宮 for seats its table prints as 陷地 (廉貞 L219 vs L223; 貪狼 L272 vs L276). Clauses like 巨門 陷宮 still find no 陷-class seat (NO_REFERENT, owner Q1c)."
+    },
+    {
+      "from": "和平",
+      "to": "平和",
+      "verdict": "accept with LOW note",
+      "notes": "Bijective rename within W2: J2 position lines print only 和平 (no J2 grade cell prints 平和; the sole 平和 in J2 is non-grade prose for 鈴星 at L814). Not lossy. But the target token 平和 is WQC's printed column label, so the key name can be misread as a cross-school equivalence; BR-BIND/PROFILE_NOT_BOUND prevents any actual crosswalk."
+    },
+    {
+      "from": "得地",
+      "to": "(not folded)",
+      "verdict": "correct",
+      "notes": "J2 has no short 得; kept as printed. No 得地→得 fold exists."
+    },
+    {
+      "from": "利益",
+      "to": "(not folded; 利 kept separate)",
+      "verdict": "correct, non-lossy",
+      "notes": "J2 prints 利 once (天同 寅, L204) and 利益 elsewhere. The profile keeps them distinct and the contract returns LI_LIYI_OPEN; 利 is not treated as 利益."
+    },
+    {
+      "from": "不得地",
+      "to": "(not folded)",
+      "verdict": "correct",
+      "notes": "Kept as printed; not merged with 得地 or 陷."
+    }
+  ],
+  "testsRun": {
+    "command": "NODE_OPTIONS=--import=file:///C:/Users/NCPC/AppData/Local/Temp/claude/e70cc25443e21f70/8790cfec-8b1d-421f-ba87-40639a727cd0/scratchpad/nm-register.mjs node --test --test-concurrency=6 docs/knowledge/research/d1-d6-brightness-decision/validate.test.mjs (cwd D:/Project/.d1d6)",
+    "result": "PASS: 15 tests, 15 pass, 0 fail at ab131e4b (test 9 git guard now ok). Profile contentSha256 recomputed = f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555 (equals stored value); file sha256 still 854d53a4..., unchanged. git diff b0e4e55a8..ab131e4b touches only validate.mjs; the only guarded path changed against merge-base 9c85cdc3 is A docs/planning/adoption/OD-D1D6-P2-01.decision.md."
+  },
+  "imageCheckNeeded": [
+    "天梁 申: J2 L338 申宮陷地 vs verse L341 子午寅申為入廟 (BR-CONTEST FX-1; owner Q1a keeps it CONTESTED pending image)",
+    "太陰 酉/戌/亥: L258 入廟 vs verse L260 酉戌亥垣為得地 (BR-CONTEST)",
+    "貪狼 辰/戌/丑/未: table 入廟 vs verse L282 四墓貪狼廟旺宮 (BR-CONTEST)",
+    "巨門 巳/亥: L297 '巳亥旺宮單守' irregular phrasing (旺宮 label)",
+    "閑 list J2 L56-60, especially 閑 on 入廟 seats (貪狼 辰, 七殺 辰) and on 旺地 (紫微 亥): internally tense, verify list is not a transcription slip",
+    "Unlabelled seats: 紫微 子 (L128) and 卯酉 (L130), 天府 子午 (L238), 破軍 巳亥 (L375), 天梁 巳亥 absent from L334-338: confirm no label dropped in transcription",
+    "天同 寅 利 (L204 寅宮利申宮旺): single short 利 vs 利益 elsewhere; LI_LIYI_OPEN depends on the exact glyph",
+    "太陽 short forms L165-170 and 太陰 午宮陷 (L257): confirm short vs long forms are as printed"
+  ],
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "text": "The requested test command does not pass: the research package's additive guard (validate.mjs checkGit, GUARDED includes docs/planning) fails because the owner-decision record OD-D1D6-P2-01.decision.md was committed on the research branch. The guard is working as designed; remediation is to land the decision record in its own PR (or extend the guard with an explicit, reviewed allowance) and re-run. Not a W2 content defect, but under the B3 rule a failing test cannot yield PASS.",
+      "locator": "docs/knowledge/research/d1-d6-brightness-decision/validate.mjs:271-289; commit 92c595f97",
+      "resolved": "Resolved at ab131e4b: validate.mjs adds ALLOWED_ADDITIONS = frozen [docs/planning/adoption/OD-D1D6-P2-01.decision.md], filtered only when status is A. Reviewed as narrow: exact single path, addition only, a modification (M) or deletion of that file or any other guarded path still fails; no prefix or glob."
+    },
+    {
+      "severity": "LOW",
+      "text": "Fold target 平和 for J2 和平 reuses WQC's printed column label. Within W2 the rename is bijective and not lossy, but the name invites reading it as a cross-school equivalence. Suggest documenting that W2 平和 is a W2-internal key, or folding to a neutral key.",
+      "locator": "w2-iztro-juan2.v1.json normalisation.gradeFolds['和平']"
+    },
+    {
+      "severity": "LOW",
+      "text": "M3_DECISION_CONTRACT_D1_D6.md says 13 DOCUMENTED cells carry 閑 overlays; the profile has 12 (15 overlays, 3 on UNRESOLVED cells: tu_vi 子, thien_luong 巳, pha_quan 巳).",
+      "locator": "docs/planning/M3_DECISION_CONTRACT_D1_D6.md section 4 (line 84)"
+    },
+    {
+      "severity": "LOW",
+      "text": "BRIGHTNESS_ADJUDICATION.md W2 row cites 'contentSha256 438d8a20…', which is not the current profile pin f5bfb1c5…; appears to be a stale or differently scoped hash and should be labelled or updated.",
+      "locator": "docs/engineering/BRIGHTNESS_ADJUDICATION.md:53"
+    },
+    {
+      "severity": "INFO",
+      "text": "All 168 cells match the J2 position lines for star, branch (1=子..12=亥) and printed label; the 15 閑 overlays match J2 L56-60 exactly; the 9 UNRESOLVED cells are exactly the seats J2 leaves unlabelled or unlisted. Contested cells (天梁申, 太陰酉戌亥, 貪狼四墓) are handled by BR_CONTEST in contracts.js, and 閑 cells evaluate OVERLAY_PENDING_QBR01A in d1Brightness.js, consistent with owner Q1a/Q1b.",
+      "locator": "w2-iztro-juan2.v1.json cells; contracts.js:62-66; d1Brightness.js:157"
+    },
+    {
+      "severity": "LOW",
+      "text": "The allowance binds the path and the add status but not the record content (no sha pin), and also admits an untracked file at that path. Acceptable for a research guard; consider pinning the record sha256 so later edits to the verbatim owner text are caught.",
+      "locator": "docs/knowledge/research/d1-d6-brightness-decision/validate.mjs ALLOWED_ADDITIONS / checkGit"
+    }
+  ],
+  "decision": "approved",
+  "decisionNote": "Approved at ab131e4b. The only MEDIUM finding (failing git guard) is resolved with a narrow allowance; no open HIGH or MEDIUM finding. The LOW findings and the image-check list stay open and do not block. Approval covers the W2 table, the INF-W2-FOLD-01 fold, the source cross-check and the tests; it does not authenticate the source, clear rights, release any P2 cell or replace an owner decision.",
+  "limits": "Checked against a pinned text transcription (derived-juan2.txt, sha b824c61e…), not against page images; I cannot confirm the transcription reproduces the printed book. No claim is made about source authenticity, edition identity or rights, which stay UNRESOLVED. The fold is judged only as internal label normalisation consistent with J2's own usage; no witness glosses it, so it remains a software convention (owner Q1e), not a proven equivalence. AI review does not replace any owner decision. Model identity is self-reported; no API request id.",
+  "originalReviewedAt": "2026-11-15 (revision 1, head b0e4e55a8ed800542ea497333fa91719ee9f26e1)",
+  "testsRunOriginal": {
+    "command": "NODE_OPTIONS=--import=file:///C:/Users/NCPC/AppData/Local/Temp/claude/e70cc25443e21f70/8790cfec-8b1d-421f-ba87-40639a727cd0/scratchpad/nm-register.mjs node --test --test-concurrency=6 docs/knowledge/research/d1-d6-brightness-decision/validate.test.mjs (cwd D:/Project/.d1d6)",
+    "result": "FAIL: 15 tests, 14 pass, 1 fail. not ok 9 'git: runtime, adoption and planning paths must be unchanged and the change additive' -> GUARDED_PATH_CHANGED A docs/planning/adoption/OD-D1D6-P2-01.decision.md (commit 92c595f97 added the owner-decision record on the research branch; merge-base 9c85cdc3 with origin/main). All content tests (matrix, P2 re-derivation byte-identical, quoting, Fable escalations, chart witnesses with real engine, W2_FOLD/T1 recompute) pass. Also independently recomputed profileContentSha256 = f5bfb1c5... (match)."
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "head": "b0e4e55a8ed800542ea497333fa91719ee9f26e1",
+      "decision": "rejected",
+      "reason": "MEDIUM: validate.test.mjs test 9 GUARDED_PATH_CHANGED for the owner decision record"
+    },
+    {
+      "revision": 2,
+      "head": "ab131e4b24657877d67402105794ce6384b194ef",
+      "decision": "approved",
+      "reason": "Guard fixed with exact-path add-only allowance; 15/15 tests pass; profile content sha unchanged (f5bfb1c5...)"
+    }
+  ]
+}
