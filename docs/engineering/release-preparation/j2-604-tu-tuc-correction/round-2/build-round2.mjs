@@ -62,6 +62,10 @@ const R4_NOTE={
  'P2:liem_trinh:tu_tuc:1':'exclusionVi no longer quotes the unreleased Thien Phu peer clause (J2:613 止三人).',
  'P2:thien_phu:tu_tuc:1':'exclusionVi glosses this entry\'s own J2:613 止三人 ("chi con ba con").',
  'P2:cu_mon:tu_tuc:1':'detailVi glosses 二入 in J2:617 as a likely copy slip for 二人 (two children).'};
+// Deferred after editorial round 4 (#638): cu_mon was rejected (MEDIUM: J2:617 有吉星同二人 makes the count conditional on an
+// undefined 吉星 set with no UNRESOLVED arm, a definition gap a text revision cannot fix). It is left out of the revision file;
+// its released base stays on main with its J2_604_PENDING_CORRECTION exemption, and its QA report stays committed, unlisted.
+const DEFERRED=new Set(['P2:cu_mon:tu_tuc:1']);
 const GENERIC_PEERS=['P2:thien_tuong:tu_tuc:1','P2:that_sat:tu_tuc:1','P2:that_sat:tu_tuc:2','P2:pha_quan:tu_tuc:1','P2:pha_quan:tu_tuc:2','P2:tu_vi:tu_tuc:1'];
 const fail=m=>{throw Error(m);};
 
@@ -117,9 +121,9 @@ for(const t of TARGETS){
    rightsWordingIn(pc)&&'RIGHTS_WORDING',servedTexts(pc).some(s=>HAN.test(s??''))&&'HAN_IN_PUBLIC_TEXT',
    !sentenceMap.every(m=>m.sourceIds.every(id=>r.definition.lineage.sourceRefs.some(s=>s.id===id)||(hd&&id==='J2-604')))&&'SENTENCE_MAP_REFS'].filter(Boolean);
   if(problems.length)fail(`${t.unitId}: ${problems.join(', ')}`);
-  variants[hd?'hd':'hc'].push(rev);row[hd?'proposedDigestHD':'proposedDigestHC']=next.contentDigest;
+  if(!DEFERRED.has(t.unitId))variants[hd?'hd':'hc'].push(rev);row[hd?'proposedDigestHD':'proposedDigestHC']=next.contentDigest;
  }
- manifest.push(row);
+ manifest.push(DEFERRED.has(t.unitId)?{...row,deferred:'rejected in editorial round 4: definition gap (J2:617 吉星 UNRESOLVED arm); not in the revision file'}:row);
 }
 const file=revs=>`${JSON.stringify({schema:V3_REVISIONS_SCHEMA,libraryId:V3_LIBRARY.libraryId,policy:RELEASE_POLICY,revisions:revs},null,2)}\n`;
 const files={'REVISIONS-NEXT.hc.json':file(variants.hc),'REVISIONS-NEXT.hd.json':file(variants.hd),

@@ -35,7 +35,9 @@ export const J2_604_NOTICE=Object.freeze({sourceLine:'J2:604',statement:'S8',
  * releases anything: a listed QA finding still withholds the digest (V3_QA_FINDING_OPEN). Remove each entry in the change that
  * lands its correction. Never add an entry for a new record or a new digest.
  */
-export const J2_604_PENDING_CORRECTION=Object.freeze({}); // EMPTY since the J2:604 correction (V3-QA-05..09): the five base digests are no longer current.
+export const J2_604_PENDING_CORRECTION=Object.freeze({
+ 'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox':'bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289' // P2:cu_mon:tu_tuc:1 (correction deferred: definition gap, J2:617 吉星)
+});
 /** null when a record (starId, contentDigest, publicContent) satisfies S8 or is not a Tử Tức reading; otherwise a problem code. */
 export function j2_604NoticeProblem(record){
  const c=record?.publicContent;

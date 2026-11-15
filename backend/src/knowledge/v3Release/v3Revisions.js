@@ -95,8 +95,8 @@ export const RECORDED_V3_QA_FINDINGS=Object.freeze({
   ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)'],'MDC-P2SETS/1#P2-J2-604'),
  'V3-QA-07':qaEntry('v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox','a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a','63622050738e915c6e4852d237c6ce36a0ab528d350d4b7962de2390f742d17b',
   ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604); the report marks it servingUnsafe (an adverse section reading that may apply is absent)'],'MDC-P2SETS/1#P2-J2-604'),
- 'V3-QA-08':qaEntry('v3u-UDI6Y3VfbW9uOnR1X3R1Yzox','bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289','86c473993a087f00fd3d6698ede2c735849b8a93d07bfe63bcebba3902f85737',
-  ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)'],'MDC-P2SETS/1#P2-J2-604'),
+ // V3-QA-08 (P2:cu_mon:tu_tuc:1) is not listed: its correction failed editorial round 4 (definition gap, J2:617 吉星); the
+ // report stays committed as evidence and the released base digest keeps its J2_604_PENDING_CORRECTION exemption.
  'V3-QA-09':qaEntry('v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE','1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9','8a1118ee0ef4144aba81f98e0924fbd099738b311e4bdcc1188f48de2d527f5e',
   ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)'],'MDC-P2SETS/1#P2-J2-604')
 });

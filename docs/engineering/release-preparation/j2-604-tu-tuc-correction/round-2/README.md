@@ -1,5 +1,11 @@
 # J2:604 Tử Tức correction, round 2
 
+> **cu_mon :1 deferred (editorial round 4, #638).** Both of its corrections were rejected with a MEDIUM finding: J2:617 有吉星同二人 makes the child count depend on an undefined 吉星 set, and the definition has no UNRESOLVED arm for it. A text revision cannot fix a definition gap.
+> - cu_mon is left out of `REVISIONS-25`, and V3-QA-08 is not listed.
+> - Its QA report stays committed in `qa-findings/` as evidence only, unlisted.
+> - Its released base `bca52482…` stays on main, unchanged, with its `J2_604_PENDING_CORRECTION` exemption.
+> - Correcting it needs a governed definition path that adds the 吉星 UNRESOLVED arm and fixes the off-by-two internal labels (J2:621/625/629/630 should read J2:623/627/631/632, per the frozen packet).
+
 > **Update:** the H-D variant has landed as `revisions/REVISIONS-25.json` on branch `release/j2-604-correction-hd` (OD-REL-HD-01 option A). Findings V3-QA-05..09 are recorded with `decisionKey`. The five records are WITHHELD pending fresh editorial review. The digests below are regenerated for round 4. After editorial round 3 the text drops the unsupported Hỏa Tinh / Linh Tinh claim from exclusionVi. It also drops the liem_trinh quote of the unreleased Thiên Phủ peer, glosses thien_phu “chỉ tam nhân”, and glosses cu_mon “nhị nhập”. The “Lời cổ nhân” label is unchanged: it is part of the code-owned J2_604_NOTICE.required.
 
 **Author:** Claude Code (claude-opus-5-5), an AI agent. This folder holds no review, approval, owner decision or authorization.
