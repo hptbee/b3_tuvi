@@ -282,10 +282,16 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const INPUTS = 'backend/src/knowledge/v3Release/v3Inputs.js';
     // p2Encoding.js (palace pending-decision keys) and v3Inputs.js (palace cohort /2 declaration) import only the pure contracts.js data.
     const P2ENC = 'backend/src/knowledge/semantics/interpretationV3/p2Encoding.js';
-    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, P2ENC, RUNTIME].sort());
-    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js']])
+    // palaceSuccessors.js (#530, palace same-ID source successors) reads only P2_REACHABLE_DECISION_KEYS from the pure contracts.js data
+    // to refuse a successor blocked on a non-P2 key (e.g. MDC-D1-D6/1#D1); it activates nothing (domainContractBatch.js decides that).
+    const PSUCC = 'backend/src/knowledge/semantics/interpretationV3/palaceSuccessors.js';
+    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, P2ENC, PSUCC, RUNTIME].sort());
+    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
-    for (const f of [INPUTS, P2ENC]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
+    // Exact named binding for the successor edge, so widening it is a test change, not a silent one.
+    assert.deepEqual([...readFileSync(join(root, PSUCC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
+        ['P2_REACHABLE_DECISION_KEYS'], PSUCC);
+    for (const f of [INPUTS, P2ENC, PSUCC]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
     const code = (f) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
     // The runtime also takes the AUTHORITY_V2 lane (#548, switched on at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE): only the v2 loader and the
     // combiner, never authorityV2.js internals, the trusted-base registry (whose minter only scripts/trust/authority-v2-adapter.mjs claims)
