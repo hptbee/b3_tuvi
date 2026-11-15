@@ -1,0 +1,435 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "wave-g2-br-quan-loc",
+ "about": "Private draft editorial preparation for the wave-G2 quan_loc unit(s) (research packet docs/knowledge/research/v3-p2-wave-g2-br-units/quan-loc-units-g2.json). READY_PENDING_DECISION; a MDC-P2BR/1 key has no adoption record yet, so its adoptionRecordSha256s slot is null and the cohort cannot be built into the release until a record exists and the slot is filled (the editorial digest then changes). No editorial approval, registration or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-wave-g2-br-units/quan-loc-units-g2.json",
+  "sha256": "9a45fe3c2637509ea28371e168082cf1abe847568703284acd1b51c2c7213269"
+ },
+ "sources": [
+  {
+   "id": "J2-746",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 746,
+   "endLine": 746,
+   "sha256": "dfe1a6df1fa7fc6a403ddedda8e9cc2825e9470a3b6623baaf42eb847ef0c5eb",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "太陰入廟多貴，陷地氣高橫破難顯達，會太陽昌曲左右三品之貴，天同同文武皆宜，天機同鬧中進身吏員立腳。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-755",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 755,
+   "endLine": 755,
+   "sha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌入廟太陽同加吉科權祿，文武之材，同天府文曲富貴雙全。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-756",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 756,
+   "endLine": 756,
+   "sha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-757",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 757,
+   "endLine": 757,
+   "sha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-758",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 758,
+   "endLine": 758,
+   "sha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-759",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 759,
+   "endLine": 759,
+   "sha256": "9c78b0d67d8e01a06b956f7dd8fa088370aaa9f2edad0d095cd7eb7f323567d6",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-760",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 760,
+   "endLine": 760,
+   "sha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊入廟最利武職，同吉星權貴，陷地平常，虛名而已。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-761",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 761,
+   "endLine": 761,
+   "sha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅獨守平常，加吉星亦虛名而已。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-762",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 762,
+   "endLine": 762,
+   "sha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-763",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 763,
+   "endLine": 763,
+   "sha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星獨守旺宮吉，陷地不美，加諸吉星權貴。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-wave-g2-br-units/quan-loc-units-g2.json",
+   "sha256": "9a45fe3c2637509ea28371e168082cf1abe847568703284acd1b51c2c7213269",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit packet (research only)"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "BRIGHTNESS-CONTRACT",
+   "path": "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md",
+   "sha256": "8a791d88616bf27dcab89a4f699f157a51cf8d05e737057125cc8e27fe7108a7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "MDC-P2BR/1 contract text (inactive: no adoption record)"
+  },
+  {
+   "id": "BRIGHTNESS-PROFILE",
+   "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+   "sha256": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "J2 own brightness table"
+  },
+  {
+   "id": "BRIGHTNESS-IMPACT",
+   "path": "docs/knowledge/research/d1-d6-brightness-decision/p2-impact.json",
+   "sha256": "13ed8cd60d352bd5bc341a3c96144082cb21ffa1ca49da229b14636ed8216dbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "per-clause W2_FOLD_P2 seat analysis"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thai_am:quan_loc:2",
+   "editorialVersion": "wave-g2-br-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2BR/1#P2-BR"
+    ],
+    "adoptionRecordSha256s": [
+     null
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thái Âm ở cung Quan Lộc: “hãm địa khí cao hoạnh phá nan hiển đạt”, tức ở đất hãm thì khí tính cao ngạo, gặp phá tán bất ngờ, khó hiển đạt về công danh. Đây là lời luận bất lợi theo truyền thống."
+    ],
+    "conditionVi": "Thái Âm phải ở cung Quan Lộc và là chính tinh duy nhất trong cung. Khi Thái Âm đồng cung Thái Dương, mục này không có câu riêng cho cặp sao ấy và sách không nói câu này có áp dụng hay không, nên lời luận chưa được đưa ra. Khi Thái Âm đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Thái Âm phải ở đất hãm. Độ sáng (miếu, vượng, hãm) trong câu này được xét theo bảng miếu hãm riêng của chính quyển 2 trong bản chép iztro, tại cung có sao đứng; bảng ấy không phải bảng Tân Biên dùng để hiển thị độ sáng trên lá số, và hai bảng có chỗ khác nhau. Ở vị trí mà các dòng của sách cho độ sáng khác nhau, hoặc bảng ghi kèm chữ “nhàn”, ứng dụng không chọn một bên nên chưa đưa ra lời luận. Theo bảng của quyển 2, Thái Âm khi là chính tinh duy nhất trong cung chỉ hãm ở Mão, Thìn, Tị; ở Dậu, Tuất, Hợi các dòng của sách ghi nhập miếu hoặc đắc địa, đều không phải hãm, nên lời luận không ứng ở đó. Bảng Tân Biên hiển thị trên lá số cũng ghi Thái Âm hãm ở Mão, Thìn, Tị. Phần vấn đáp về Thái Âm trong Toàn Thư (lời Hy Di tiên sinh) cũng lấy Mão, Thìn, Tị, Ngọ, Mùi làm đất hãm.",
+    "exclusionVi": "Mục Thái Âm trong cung Quan Lộc không có vế “gia” về sát tinh đi kèm; các sao ở đối cung và ở hai cung tam hợp không được xét. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh: khi một trong các sao này ở cung Quan Lộc, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách; cách hiểu khác của từng điểm đã nêu ở trên: (1) việc coi câu này là lời luận dành cho sao khi là chính tinh duy nhất, không chi phối câu riêng của cặp sao; (2) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về công danh thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu này là vế thứ hai của mục Thái Âm, ngay sau câu mở đầu “Thái Âm nhập miếu đa quý” (nhập miếu thì nhiều quý hiển); câu mở đầu ấy là lời cát lợi, theo bảng của quyển 2 chỉ ứng ở các vị trí có chính tinh khác đồng cung hoặc ở các vị trí mà các dòng của sách cho độ sáng khác nhau, nên chưa được xét, nhưng được nêu rõ ở đây. Mục này còn ghi Thái Âm “hội Thái Dương, Xương Khúc Tả Hữu” thì có quý hiển tam phẩm; ứng dụng chưa xác định cách “hội” nên chỉ nêu kèm; khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật ở ngay cung Quan Lộc thì lời luận không được đưa ra, như đã nói ở phần loại trừ. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thái Âm. Mục Thái Âm và mục Thiên Đồng trong cung Quan Lộc có câu riêng cho Thái Âm đồng cung Thiên Đồng, mục Thái Âm có câu riêng cho Thái Âm đồng cung Thiên Cơ; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Quan Lộc.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thai_am",
+    "functionPalaceId": "quan_loc",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "6117b069438994248fe23d6542e3ce5b8ef7d54c9eaf051f9acb733420b447d7",
+     "sourceIds": [
+      "J2-746",
+      "J2-755",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-759",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "801d84a0bb8b3ab3a312bc5a83f68c23df81ec625aacbc777dcc6e949e869d47",
+     "sourceIds": [
+      "J2-746",
+      "J2-755",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-759",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "2460d6bc30f03f2e27d65c9c411b9d9ab6322347c5f8d906da23b40b0c76d485",
+     "sourceIds": [
+      "J2-746",
+      "J2-755",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-759",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "1926dc45c147fbfd2034f52f41ba2a1173ba16570cb51df266e95adb8602f032",
+     "sourceIds": [
+      "J2-746",
+      "J2-755",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-759",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "103f11639eb63398706c3823339a07ade8a473747b61dd5e097d2d52cd319717",
+     "sourceIds": [
+      "J2-746",
+      "J2-755",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-759",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "e7e284e3fb811a8e4a14a4aecf6717001795ba9ecd8f7209688a4c5ea8254ad5",
+     "sourceIds": [
+      "J2-746",
+      "J2-755",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-759",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "78558b6f3e9f52ec53b9cf0a5ec613bfc229fb3eec10a5a9f8bf12155ab75ad5",
+     "sourceIds": [
+      "J2-746",
+      "J2-755",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-759",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "1fab1277a32006a03024caa2fe3a2b1d084ab895dafa00a59d479eb1ad933f8a",
+     "sourceIds": [
+      "J2-746",
+      "J2-755",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-759",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    }
+   ]
+  }
+ ]
+}
