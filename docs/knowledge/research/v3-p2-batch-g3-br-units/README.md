@@ -67,8 +67,9 @@ For the Tài Bạch arm `$.items[4]`: 空劫 is read as 地空 + 地劫, as in t
 `tools/search-witnesses.mjs` casts engine charts. Every non-brightness leaf goes through the same V3 evaluator (`evaluateUnboundV3Condition`). Every brightness leaf goes through the production `createD1Hook`, in its MDC-P2BR/1 palace scope, over the **simulated** in-memory W2 approval from `simulation.js`.
 
 **The simulated approval is test-only and cannot be loaded as a real one.**
-- It is created in memory by `simulatedApprovedProfiles(true)`. Its approval block carries `ref` / `note` `SIMULATED_ADOPTION_TEST_ONLY` and the reviewers `simulated-reviewer-a/b`.
-- It is held only in the module-local constant `SIMULATED_W2_APPROVAL_TEST_ONLY` of `tools/search-witnesses.mjs`. The tool refuses to run if that marker is missing.
+- It is created in memory by `simulatedApprovedProfiles(true)`. Its approval block carries the simulation.js test-only marker in `ref` / `note` and the reviewers `simulated-reviewer-a/b`.
+- It is held only in one module-local constant of `tools/search-witnesses.mjs` (its name ends in `_TEST_ONLY`; it is deliberately not repeated anywhere else). The tool refuses to run if the approval marker is missing.
+- `validate-batch-g3.mjs` fails if that constant name appears in any other file of this packet, the G3 cohorts, `docs/planning/adoption`, `backend/src` or `backend/scripts`, or if a committed G3 output carries the simulated approval marker.
 - It is never serialised. It is never written to `docs/planning/adoption`, a brightness-profile file, an adoption pin or any loader path, and it is never passed to the runtime authority loader.
 - The committed `witness-inputs.json` and packets hold only evaluation results. A grep for the marker finds it only in the tool source.
 - The committed `w2-iztro-juan2` profile stays unapproved. The registered path answers `PROFILE_NOT_APPROVED` / `P2_DECISION_NOT_ACTIVE`.
@@ -124,6 +125,8 @@ For the three NS cells and tai_bach:that_sat, the pair clauses in co-host entrie
 ## Commands
 
 ```
+node docs/knowledge/research/v3-p2-batch-g3-br-units/validate-batch-g3.mjs
+node --test docs/knowledge/research/v3-p2-batch-g3-br-units/validate-batch-g3.test.mjs
 node docs/knowledge/research/v3-p2-batch-g3-br-units/tools/search-witnesses.mjs [--write]
 node docs/knowledge/research/v3-p2-batch-g3-br-units/build-units.mjs --check | --write
 node docs/engineering/release-preparation/<palace>-g3-cohort/build-candidates.mjs --check | --write
