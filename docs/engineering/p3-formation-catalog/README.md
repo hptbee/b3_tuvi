@@ -1,0 +1,88 @@
+# P3 formation catalog V1 (cách cục, structural)
+
+Branch `p3/formation-catalog-v1`, baseline `main` `e267b36a`. Engineering and research state only. **Nothing here is released, reviewed or served.** A structural `APPLIES` is not a meaning (D2-R3), and every result keeps `interpretationAllowed: false`.
+
+## 1. What already existed (inventory)
+
+| Layer | Location | Count | State |
+| --- | --- | --- | --- |
+| Legacy formulas | `backend/src/data/formulaV1.mjs`, `combinations.json`, [COMBINATION_SOURCE_MATRIX](../../tuvi/COMBINATION_SOURCE_MATRIX.md) | 63 | Geometry only; 58 rules v2, 4 disabled; `/api/combinations` |
+| Research table | `docs/knowledge/combination-research.json` | 63 | AI_ACCEPTED 14, PASSAGE_NOT_LOCATED 39, CONFLICT 9, UNRESOLVED 1; `expertVerified: false` |
+| Located passages | `docs/knowledge/passages/*/span.txt` (+ `reviews/nguyet-lang-thien-mon`) | 24 | Tân Biên retypeset `tan-bien-retypeset-277-cover-1956`; passage hash only, no PDF page check |
+| Formation V3 definitions | `backend/src/knowledge/semantics/formationsV3/definitions.js` | 7 | FD-01..FD-06 source-bound, FD-P58 unsourced peer |
+| Legacy P3 runtime | `interpretationV3/p3Runtime.js` ([D1 P3 runtime](../INTERPRETATION_D1_P3_RUNTIME.md)) | 8 records | Every positive forced to UNRESOLVED; zero interpretation grants |
+| D-2 contract | [D2_FORMATION_AUTHORITY_CONTRACT](../../planning/D2_FORMATION_AUTHORITY_CONTRACT.md), `domainContracts/d2FormationAuthority.js` | 1 | `RECOMMENDED_PENDING_OWNER_ADOPTION`, inert |
+
+What D-2 requires before any formation prose can be public: (1) owner adoption of `D2-FORMATION-AUTHORITY/v1`; (2) a definition identity with a `definitionDigest` (D2-R1); (3) a separately reviewed interpretation unit bound to that digest and released under [Release governance V2](../../tuvi/RELEASE_GOVERNANCE_V2.md); (4) disputed definitions (research CONFLICT, formula CONFLICT, non-null `readingRelation`, open dispute) never positive (D2-R2); (5) qualifier effects (19.5 "chiết giảm") stay `NOT_AUTHORIZED` until a successor qualifier contract (D2-R5); (6) a runtime formula change needs its own reviewed PR (D2-R9). Adoption alone unlocks structural registration, not prose.
+
+## 2. What this branch adds
+
+All additions are inside the existing formation V3 engine; no competing engine, route or API.
+
+| File | Change |
+| --- | --- |
+| `formationsV3/catalogV1.js` (new) | 9 definitions, 2 conventions, `TRUSTED_FORMATION_*` pools (V1 + catalog) |
+| `formationsV3/leaves.js` | New leaves `flank_any` (giáp by a star set), `cluster` (≥ n of an explicit source-bound set in a zone), scoped `marker` (Tuần/Triệt on a named zone). `BRIGHTNESS_LEAF_CONTRACT` records that brightness stays `BLOCKED_OPERAND:brightness` while `MDC-P2BR/1` is not adopted for formations |
+| `formationsV3/definitions.js` | Validator support for the new leaves; `tu_hoa` may record its seat (still blocked); origin `RESEARCH_ENUMERATED`; builders exported for the catalog |
+| `formationsV3/structure.js` (new) | `cachStateOf` (thành cách / phá cách structural labels), `analyzeFormationSet` (geometry-derived mutual exclusion FX-01, FX-02; priority list empty, any priority `NOT_APPLIED`) |
+| `formationsV3/evaluate.js`, `chartFacts.js` | Evaluator trusts V1 + catalog; `markersKnown` fact (engine cast, or synthetic `markersCast: true`). V1 line positions cited by D-2 (`evaluate.js:99-102`) unchanged |
+| `engine/ruleEngine.js` | `zoneIds` exported (reuse, no behaviour change) |
+
+V1 exports and the m5P3 adapter (which reads `FORMATION_DEFINITIONS_V1` only) are unchanged.
+
+## 3. Catalog (new definitions)
+
+All source-bound entries: Tân Biên retypeset, digest pinned in code, every accepted-decision condition accounted for.
+
+| Id | Formation | Locator | Formula (structural) | Evidence state | Blocking operands | 1,152-chart cohort |
+| --- | --- | --- | --- | --- | --- | --- |
+| FD-P3-06 | Minh Châu Xuất Hải (alias Nguyệt Sinh Thương Hải, by 19.2.12 cross-reference) | 19.2.12+19.2.13+19.5 | Mệnh or Quan Lộc at Tý, Thái Âm tọa thủ; Q-19.5 | CONFLICT (formula) | Q-19.5 sets undefined | DNA 1120 / U 32 |
+| FD-P3-18 | Khoa Minh Lộc Ám | 19.2.25+19.5 | Mệnh/Quan Lộc: Khoa tọa + Lộc nhị hợp, or Lộc tọa + Khoa nhị hợp; two readings (Lộc = Lộc Tồn / Hóa Lộc) | INCOMPLETE (NOT_IMPLEMENTED) | Tứ Hóa, Q-19.5 | U 1152 |
+| FD-P3-19 | Lộc Mã Giao Trì | phu-giai/42 | Mệnh: Lộc Tồn xung chiếu, Thiên Mã at Mệnh or with Lộc Tồn (CONV-LOC-MA-SEAT) | COMPLETE | convention | DNA 1132 / U 20 |
+| FD-P3-25 | Lộc Phùng Xung Phá | phu-giai/107 | Mệnh: Lộc tọa thủ, Phá Quân xung chiếu; two readings for Lộc | CONFLICT (formula) | Tứ Hóa (Hóa Lộc reading) | DNA 1048 / U 104 |
+| FD-P3-27 | Cự Hỏa Kình Dương | phu-giai/90 | Mệnh: Cự tọa, Hỏa + Kình + Đà hội hợp (CONV-HOI-HOP-ZONE), plus undefined "nhiều sao xấu" | COMPLETE | undefined set, convention | DNA 1148 / U 4 |
+| FD-P3-28 | Phiếm Thủy Đào Hoa | phu-giai/84 | Mệnh at Hợi/Tý, Tham tọa, Kình or Đà đồng cung | COMPLETE | none | **APPLIES 2** / DNA 1150 |
+| FD-P3-33 | Ám Lộc (Minh Lộc Ám Lộc) | phu-giai/108 | bright Mệnh (undefined), Lộc Tồn and Hóa Lộc reciprocal across nhị hợp | INCOMPLETE (NOT_IMPLEMENTED) | undefined set, Tứ Hóa | DNA 970 / U 182 |
+| FD-P3-54 | Phủ Tướng Triều Viên | 19.2.5+19.5 | Mệnh/Quan Lộc: bright Phủ tọa + Tướng chiếu, or reverse (CONV-CHIEU-ZONE); Q-19.5 | CONFLICT (formula) | brightness, convention, Q-19.5 | DNA 868 / U 284 |
+| FD-P57 | Không Kiếp Giáp Mệnh | none (PASSAGE_NOT_LOCATED) | Địa Không / Địa Kiếp split flanks (formulaV1 geometry) | unsourced peer | never positive | DNA 1058 / U 94 |
+
+Cohort: 1,152 engine casts (years 1960–2007 × months 1/4/7/10 × hours 1/9/17 × both sexes, day 15), run as an ad-hoc smoke script, not a test. V1 results on the same cohort were unchanged in kind (FD-02 APPLIES 196, FD-06 APPLIES 174). `analyzeFormationSet` found 0 exclusion violations. Geometry checked on the cohort: Thiên Tướng is always 4 branches after Thiên Phủ, Cự Môn 1 after Tham Lang, Kình Dương and Đà La 2 apart.
+
+Conventions added (both `UNAPPROVED`): `CONV-CHIEU-ZONE` (aspect | opposite) for unqualified "chiếu"; `CONV-LOC-MA-SEAT` (target | opposite).
+
+## 4. Not encoded
+
+| Group | Count | Why |
+| --- | --- | --- |
+| Research CONFLICT | 9 (combo_05, 07, 11, 12, 26, 34, 38, 48, 55) | Cross-reviewers disagree about the located passage; encoding needs one `variant_of` definition per reviewer reading (D2-C), from the review files. Next step, not done here |
+| Research UNRESOLVED | 1 (combo_41) | Open review outcome |
+| PASSAGE_NOT_LOCATED | 37 (39 minus combo_57, combo_58 encoded as unsourced peers) | No source span; no external source was imported in this branch |
+
+## 5. Counts
+
+| Measure | Value |
+| --- | --- |
+| Definitions existing / added / total | 7 / 9 / 16 |
+| Source-grounded (source-bound, located, AI_ACCEPTED decision) | 14 / 63 research entries (all 14 AI_ACCEPTED are now encoded: 6 V1 + 8 new) |
+| Evidence COMPLETE | 9 (FD-01..06, FD-P3-19, 27, 28) |
+| Executable (evaluate on an engine cast without NOT_EVALUABLE) | 16 / 16 |
+| Can reach structural APPLIES today (cohort) | 3 (FD-02, FD-06, FD-P3-28) |
+| Interpretation-eligible | **0** (D-2 not adopted; no reviewed interpretation unit) |
+| Vietnamese drafts | 6, all WITHHELD, NOT_REVIEWED ([interpretation-candidates.withheld.json](interpretation-candidates.withheld.json)) |
+
+## 6. Escalations
+
+1. **Phủ Tướng "chiếu" (19.2.5).** Thiên Tướng is always in tam hợp with Thiên Phủ. Read as xung chiếu the formation never forms; read as hội chiếu it forms whenever one star is seated bright at Mệnh/Quan Lộc. The decision file names the conditions `star_*_opposite`; formulaV1 uses `tam_hop_partners`. Needs an owner/domain ruling on `CONV-CHIEU-ZONE`.
+2. **"Lộc" identity** in 19.2.25 and phu-giai/107 (Lộc Tồn or Hóa Lộc). Kept as two readings, no winner.
+3. **Lộc Mã Giao Trì span is a fragment** (phu-giai/42): no palace and no Thiên Mã seat. Anchor Mệnh is an encoding scope from the section convention and both reviews.
+4. **Cự Hỏa Kình Dương (phu-giai/90)** carries mortality wording (hanging, drowning). The draft keeps it as a traditional warning, never a certain prediction; editorial review must decide safe presentation, because self-harm-adjacent wording in product UI is a safety question beyond OD-INTERP-02.
+5. **Formation brightness.** `MDC-P2BR/1` binds star brightness for P2 units; formation definitions are not registered with it. Activating formation brightness needs an explicit contract scope decision, not only adoption of P2BR.
+6. **Tứ Hóa operand** stays blocked for formations (`BLOCKED_OPERAND:tu_hoa`), although the chart carries Hóa stars. Unblocking needs the HUA lexical/agreement alternatives decided.
+
+## 7. Proposed shared-file follow-ups (coordinator)
+
+None of these files were edited.
+
+- `docs/tuvi/COMBINATION_SOURCE_MATRIX.md` / `combination-source-matrix.json`: add a column for the V3 definition id (FD-*/FD-P3-*).
+- `docs/planning/CURRENT_STATUS.md` F-14 row: formation V3 definitions 7 → 16 (14 source-bound, 2 unsourced peers); public formation prose still 0.
+- `docs/planning/d2-d4-d5-contracts.v1.json` `FD` source ref: list `catalogV1.js` beside `definitions.js` when D-2 is next revised.

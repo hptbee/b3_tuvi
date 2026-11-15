@@ -12,7 +12,8 @@ const deepFreeze = x => { if (x && typeof x === 'object') { Object.values(x).for
 const FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL));
 const USAGES = ['source_bound', 'unsourced_peer', 'synthetic_test_fixture'];
 const DISPOSITIONS = ['ENCODED', 'QUALIFIER', 'NON_GATING'];
-const ORIGINS = ['SOURCE_STATED', 'REVIEW_A', 'REVIEW_B', 'FORMULA_V1_GEOMETRY', 'SYNTHETIC'];
+// RESEARCH_ENUMERATED: one of several disclosed readings of a source clause the source itself leaves open (never a winner).
+const ORIGINS = ['SOURCE_STATED', 'REVIEW_A', 'REVIEW_B', 'FORMULA_V1_GEOMETRY', 'RESEARCH_ENUMERATED', 'SYNTHETIC'];
 const RELATIONS = ['UNRESOLVED_SOURCE_DISAGREEMENT', 'GENUINE_CONTRADICTION'];
 const FORBIDDEN_KEYS = new Set(['meaning', 'text', 'polarity', 'valence', 'score', 'fortune', 'good', 'bad', 'prose', 'summary', 'advice']);
 const ALLOWED_LEAF_KEYS = {
@@ -20,9 +21,11 @@ const ALLOWED_LEAF_KEYS = {
     stars_in_zone: ['op', 'target', 'starIds', 'at', 'quantifier'],
     no_major: ['op', 'target'],
     flank_split: ['op', 'target', 'starIds'],
+    flank_any: ['op', 'target', 'starIds'],
+    cluster: ['op', 'target', 'starIds', 'at', 'min', 'setRef'],
     brightness: ['op', 'target', 'starId', 'grade'],
-    marker: ['op', 'markers', 'scope'],
-    tu_hoa: ['op', 'starIds'],
+    marker: ['op', 'markers', 'scope', 'target'],
+    tu_hoa: ['op', 'starIds', 'target', 'at'],
     undefined_set: ['op', 'label', 'evidenceRef'],
     unresolved: ['op', 'reasonCode', 'evidenceRef'],
     and: ['op', 'items'],
@@ -42,15 +45,15 @@ export const FORMATION_CONVENTIONS_V1 = deepFreeze([
 ]);
 
 // ---- tree builders (plain data) ----
-const branch = (target, branches) => ({ op: 'branch', target, branches });
-const zone = (target, starIds, at = 'target', quantifier = 'all') => ({ op: 'stars_in_zone', target, starIds, at, quantifier });
-const and = (...items) => ({ op: 'and', items });
-const or = (...items) => ({ op: 'or', items });
-const conv = id => ({ convention: id });
+export const branch = (target, branches) => ({ op: 'branch', target, branches });
+export const zone = (target, starIds, at = 'target', quantifier = 'all') => ({ op: 'stars_in_zone', target, starIds, at, quantifier });
+export const and = (...items) => ({ op: 'and', items });
+export const or = (...items) => ({ op: 'or', items });
+export const conv = id => ({ convention: id });
 
-const EDITION = { sourceId: 'thai-thu-lang-tan-bien', editionId: 'tan-bien-retypeset-277-cover-1956' };
+export const EDITION = { sourceId: 'thai-thu-lang-tan-bien', editionId: 'tan-bien-retypeset-277-cover-1956' };
 const SEC_19_5 = 'docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt 19.5 "chiết giảm" (qualifier effect needs D-2)';
-const markerQualifier = evidenceRef => ({
+export const markerQualifier = evidenceRef => ({
     qualifierId: 'Q-19.5', effect: 'DIMINISHES', evidenceRef,
     tree: or({ op: 'marker', markers: ['tuan', 'triet'], scope: 'UNSPECIFIED' },
         { op: 'undefined_set', label: 'Sát tinh', evidenceRef: '19.5 names Sát tinh without a source-bound set' },
@@ -242,6 +245,14 @@ function validateTree(tree, path, conventions, state, errors, depth = 1) {
             return;
         case 'no_major': target(); return;
         case 'flank_split': target(); starIds(tree.starIds, 2, 2); return;
+        case 'flank_any': target(); starIds(tree.starIds, 1); return;
+        case 'cluster':
+            target(); starIds(tree.starIds, 1);
+            if (typeof tree.at === 'string') { if (!ZONES.includes(tree.at)) errors.push(err(`${path}.at`, 'unknown zone')); }
+            else if (!(tree.at && typeof tree.at === 'object' && Object.keys(tree.at).join() === 'convention' && conventions.has(tree.at.convention))) errors.push(err(`${path}.at`, 'unknown convention id'));
+            if (!Number.isInteger(tree.min) || tree.min < 1 || tree.min > (Array.isArray(tree.starIds) ? tree.starIds.length : 0)) errors.push(err(`${path}.min`, 'min must be 1..starIds.length'));
+            if (!isStr(tree.setRef)) errors.push(err(`${path}.setRef`, 'a cluster names the source of its explicit set'));
+            return;
         case 'brightness':
             target();
             if (!getStarById(tree.starId)) errors.push(err(`${path}.starId`, 'unknown starId'));
@@ -249,8 +260,15 @@ function validateTree(tree, path, conventions, state, errors, depth = 1) {
             return;
         case 'marker':
             if (!Array.isArray(tree.markers) || !tree.markers.length || tree.markers.some(m => !['tuan', 'triet'].includes(m)) || !isStr(tree.scope)) errors.push(err(`${path}.markers`, 'marker'));
+            // A scoped marker names a zone of a function target; an UNSPECIFIED scope has no target and stays blocked.
+            else if (tree.scope === 'UNSPECIFIED' ? tree.target !== undefined : !(ZONES.includes(tree.scope) && FUNCTION_IDS.has(tree.target))) errors.push(err(`${path}.scope`, 'marker scope'));
             return;
-        case 'tu_hoa': starIds(tree.starIds, 1); return;
+        case 'tu_hoa':
+            // target/at only record where the source seats the Hóa; the operand itself stays blocked (BLOCKED_OPERAND:tu_hoa).
+            starIds(tree.starIds, 1);
+            if (tree.target !== undefined) target();
+            if (tree.at !== undefined && !ZONES.includes(tree.at)) errors.push(err(`${path}.at`, 'unknown zone'));
+            return;
         case 'undefined_set':
             if (!isStr(tree.label) || !isStr(tree.evidenceRef)) errors.push(err(path, 'undefined_set needs label and evidenceRef'));
             return;

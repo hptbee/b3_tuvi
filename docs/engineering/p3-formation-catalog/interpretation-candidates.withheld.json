@@ -1,0 +1,90 @@
+{
+  "schema": "b3-p3-formation-interpretation-candidates/1",
+  "publication": "WITHHELD",
+  "notice": "Author drafts only. Not reviewed, not registered, not released, not served by any API. A structural APPLIES never authorises any of these texts (D2-R3). Each draft binds to one catalog definition by id and draft digest; any change to the definition invalidates the draft.",
+  "authoredBy": "AI author (Claude Opus 5.5), workstream P3 formation catalog V1",
+  "reviewStatus": "NOT_REVIEWED",
+  "definitionDigestMethod": "sha256 of JSON.stringify(definition) of the frozen catalogV1.js object (informational draft binding; not the D2-R1 definitionDigest, which has no adopted algorithm)",
+  "sourceId": "thai-thu-lang-tan-bien",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "copyright": "Paraphrase only; locators and digests identify the passage, no passage is reproduced here.",
+  "candidates": [
+    {
+      "candidateId": "P3C-19-01",
+      "definitionId": "FD-P3-19",
+      "formationName": "Lộc Mã Giao Trì",
+      "locator": "phu-giai/42",
+      "passageDigest": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
+      "definitionDigestDraft": "a7eafd456f9309495ebd12e6a34ae59d7626ee3bf5eb2cd54166b41211d266fb",
+      "polarity": "FAVOURABLE",
+      "text": "Theo sách ghi, khi Lộc Tồn xung chiếu và Lộc, Mã gặp nhau (Lộc Mã giao trì), người ta được mô tả là nhanh nhẹn, vui vẻ, việc làm dễ hanh thông, cả tiền tài lẫn công danh đều tốt.",
+      "scope": "Chỉ là lời cổ thư cho cách đã thành về cấu trúc; nguồn không nêu cung an Mã và cung gốc, xem giới hạn của định nghĩa.",
+      "blockers": ["D2_NOT_ADOPTED", "CONVENTION_UNAPPROVED:CONV-LOC-MA-SEAT", "ANCHOR_NOT_SOURCE_STATED", "EDITORIAL_REVIEW_NOT_PERFORMED"]
+    },
+    {
+      "candidateId": "P3C-25-01",
+      "definitionId": "FD-P3-25",
+      "formationName": "Lộc Phùng Xung Phá",
+      "locator": "phu-giai/107",
+      "passageDigest": "dde88f71670dd942f697c658538818d54dbcd4117057e21bc4f963a94f803690",
+      "definitionDigestDraft": "3e3b5fbbdf7d72bb28adaaba447b78afbbff55edd9309d6e1c925d8606ebaaae",
+      "polarity": "ADVERSE",
+      "text": "Theo sách ghi, cung Mệnh có Lộc tọa thủ mà gặp Phá Quân xung chiếu thì cái tốt của Lộc bị đổi thành xấu: tiền tài thiếu thốn, suốt đời phải lo toan sinh kế và hay gặp tai họa.",
+      "scope": "Nguồn không nói rõ Lộc là Lộc Tồn hay Hóa Lộc; hai cách đọc được giữ song song. Đây là lời cổ thư, không phải dự đoán chắc chắn về hoàn cảnh hiện đại.",
+      "blockers": ["D2_NOT_ADOPTED", "FORMULA_COMPARISON_CONFLICT", "LOC_IDENTITY_UNRESOLVED", "BLOCKED_OPERAND:tu_hoa", "EDITORIAL_REVIEW_NOT_PERFORMED"]
+    },
+    {
+      "candidateId": "P3C-27-01",
+      "definitionId": "FD-P3-27",
+      "formationName": "Cự Hỏa Kình Dương",
+      "locator": "phu-giai/90",
+      "passageDigest": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
+      "definitionDigestDraft": "d010a5909b8d3cc138efd588ae31c05b4769aa18256db548a238c7b3fffa59cb",
+      "polarity": "ADVERSE",
+      "text": "Theo sách ghi, cung Mệnh có Cự Môn tọa thủ gặp Hỏa Tinh, Kình Dương, Đà La hội hợp cùng nhiều sao hung ác là cách rất xấu; sách cổ dùng lời cảnh báo nặng về nguy cơ chết thảm (thắt cổ hoặc chết đuối). Đây là lời cảnh báo của cổ thư, không phải dự đoán chắc chắn về tính mạng.",
+      "scope": "Mệnh đề 'nhiều sao hung ác' không có danh sách sao trong nguồn; cách này hiện chưa thể xác định là đã thành.",
+      "blockers": ["D2_NOT_ADOPTED", "UNDEFINED_SOURCE_SET", "CONVENTION_UNAPPROVED:CONV-HOI-HOP-ZONE", "MORTALITY_WORDING_NEEDS_EDITORIAL_SAFETY_HANDLING", "EDITORIAL_REVIEW_NOT_PERFORMED"]
+    },
+    {
+      "candidateId": "P3C-28-01",
+      "definitionId": "FD-P3-28",
+      "formationName": "Phiếm Thủy Đào Hoa",
+      "locator": "phu-giai/84",
+      "passageDigest": "82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d",
+      "definitionDigestDraft": "7de69be0cb80edb3ff79c4b56d171bfa8e22f76a1fbaa2ab8869b9af489903df",
+      "polarity": "ADVERSE",
+      "text": "Theo sách ghi, cung Mệnh an tại Hợi hoặc Tý có Tham Lang tọa thủ, gặp Kình Dương hoặc Đà La đồng cung, gọi là Phiếm Thủy Đào Hoa, ví như hoa đào trôi nổi trên dòng nước: sách cổ cho là người ham chơi, phóng túng, hay phiêu bạt nay đây mai đó.",
+      "scope": "Lời cổ thư về tính cách theo một cách cục, không phải nhận định chắc chắn về một người cụ thể.",
+      "blockers": ["D2_NOT_ADOPTED", "EDITORIAL_REVIEW_NOT_PERFORMED", "NO_RELEASE_PATH_FOR_FORMATION_PROSE"]
+    },
+    {
+      "candidateId": "P3C-33-01",
+      "definitionId": "FD-P3-33",
+      "formationName": "Ám Lộc",
+      "locator": "phu-giai/108",
+      "passageDigest": "36f820279d7749885fea12f70fea6c3db8d6b87da57e66756b2509112eee7917",
+      "definitionDigestDraft": "91f3c1df07ba09498d79e84e3a128c74b7707de410196f1a5fa8d4feed7aa87e",
+      "polarity": "FAVOURABLE",
+      "text": "Theo sách ghi, cung Mệnh sáng sủa tốt đẹp có Lộc Tồn tọa thủ mà cung nhị hợp có Hóa Lộc, hoặc ngược lại, gọi là Minh Lộc Ám Lộc (còn gọi Uyên Ương Lộc Hội), ví như gấm thêu hoa: sách cổ cho là được hưởng giàu sang, có chức vị và uy quyền.",
+      "scope": "Nguồn dùng lời khẳng định mạnh; ở đây chỉ thuật lại như lời cổ thư, không phải dự đoán chắc chắn. Điều kiện 'cung Mệnh sáng sủa' chưa có định nghĩa vận hành được.",
+      "blockers": ["D2_NOT_ADOPTED", "FORMULA_COMPARISON_NOT_IMPLEMENTED", "UNDEFINED_SOURCE_SET", "BLOCKED_OPERAND:tu_hoa", "EDITORIAL_REVIEW_NOT_PERFORMED"]
+    },
+    {
+      "candidateId": "P3C-54-01",
+      "definitionId": "FD-P3-54",
+      "formationName": "Phủ Tướng Triều Viên",
+      "locator": "19.2.5+19.5",
+      "passageDigest": "e4c1cfdead3bfe5a369a50e9a2fd0c61ffd848670b777b038b834ed4b3e1d297",
+      "definitionDigestDraft": "97dbb48afe8585d1ce837ddf7c1931f3ac96913c6e274e8f518b454d4f8492dc",
+      "polarity": "FAVOURABLE_WITH_CAUTION",
+      "text": "Theo sách ghi, Phủ Tướng Triều Viên được xếp vào nhóm phú cục, quý cục: cung Mệnh hay Quan Lộc có Thiên Phủ sáng sủa tọa thủ và Thiên Tướng chiếu, hoặc ngược lại. Sách cũng dặn các cách này rất cần tránh Tuần, Triệt, sát tinh và bại tinh, nếu gặp thì cái tốt bị giảm; cần gặp Khoa, Quyền, Lộc mới trọn vẹn.",
+      "scope": "Nguồn không nói 'chiếu' là xung chiếu hay hội chiếu; mức giảm khi gặp Tuần, Triệt, sát, bại chưa được phép áp dụng.",
+      "blockers": ["D2_NOT_ADOPTED", "FORMULA_COMPARISON_CONFLICT", "CONVENTION_UNAPPROVED:CONV-CHIEU-ZONE", "BLOCKED_OPERAND:brightness", "QUALIFIER_EFFECT_NOT_AUTHORIZED", "EDITORIAL_REVIEW_NOT_PERFORMED"]
+    }
+  ],
+  "notDrafted": [
+    { "definitionId": "FD-P3-06", "reason": "The located span (19.2.12/13 + 19.5) states only the configuration and its listing among quý cục; no outcome clause beyond the shared 19.5 qualifier exists to paraphrase." },
+    { "definitionId": "FD-P3-18", "reason": "As FD-P3-06: 19.2.25 + 19.5 give only the configuration and the shared qualifier." },
+    { "definitionId": "FD-P57", "reason": "Unsourced peer (PASSAGE_NOT_LOCATED): no source, no draft." }
+  ]
+}
