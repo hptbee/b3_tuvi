@@ -21,7 +21,8 @@ All additions are inside the existing formation V3 engine; no competing engine, 
 
 | File | Change |
 | --- | --- |
-| `formationsV3/catalogV1.js` (new) | 9 definitions, 2 conventions, `TRUSTED_FORMATION_*` pools (V1 + catalog) |
+| `formationsV3/catalogV1.js` (new) | 9 definitions, 1 convention, `TRUSTED_FORMATION_*` pools (V1 + catalog) |
+| `formationsV3/sources.js` | Optional `evidenceHolds` on a definition can only lower evidence below COMPLETE (never raise it); holds are listed as `EVIDENCE_HOLD:*` limitations |
 | `formationsV3/leaves.js` | New leaves `flank_any` (giáp by a star set), `cluster` (≥ n of an explicit source-bound set in a zone), scoped `marker` (Tuần/Triệt on a named zone). `BRIGHTNESS_LEAF_CONTRACT` records that brightness stays `BLOCKED_OPERAND:brightness` while `MDC-P2BR/1` is not adopted for formations |
 | `formationsV3/definitions.js` | Validator support for the new leaves; `tu_hoa` may record its seat (still blocked); origin `RESEARCH_ENUMERATED`; builders exported for the catalog |
 | `formationsV3/structure.js` (new) | `cachStateOf` (thành cách / phá cách structural labels), `analyzeFormationSet` (geometry-derived mutual exclusion FX-01, FX-02; priority list empty, any priority `NOT_APPLIED`) |
@@ -38,17 +39,17 @@ All source-bound entries: Tân Biên retypeset, digest pinned in code, every acc
 | --- | --- | --- | --- | --- | --- | --- |
 | FD-P3-06 | Minh Châu Xuất Hải (alias Nguyệt Sinh Thương Hải, by 19.2.12 cross-reference) | 19.2.12+19.2.13+19.5 | Mệnh or Quan Lộc at Tý, Thái Âm tọa thủ; Q-19.5 | CONFLICT (formula) | Q-19.5 sets undefined | DNA 1120 / U 32 |
 | FD-P3-18 | Khoa Minh Lộc Ám | 19.2.25+19.5 | Mệnh/Quan Lộc: Khoa tọa + Lộc nhị hợp, or Lộc tọa + Khoa nhị hợp; two readings (Lộc = Lộc Tồn / Hóa Lộc) | INCOMPLETE (NOT_IMPLEMENTED) | Tứ Hóa, Q-19.5 | U 1152 |
-| FD-P3-19 | Lộc Mã Giao Trì | phu-giai/42 | Mệnh: Lộc Tồn xung chiếu, Thiên Mã at Mệnh or with Lộc Tồn (CONV-LOC-MA-SEAT) | COMPLETE | convention | DNA 1132 / U 20 |
+| FD-P3-19 | Lộc Mã Giao Trì | phu-giai/42 (sub-bullet of T1 3.30 Thiên Mã, p.42) | Thiên Mã seated, Lộc Tồn in the opposite palace; Mệnh anchor is an encoding scope | INCOMPLETE (held: ANCHOR_NOT_SOURCE_STATED, 3.30 context needs fresh review) | evidence hold | DNA 1142 / U 10 |
 | FD-P3-25 | Lộc Phùng Xung Phá | phu-giai/107 | Mệnh: Lộc tọa thủ, Phá Quân xung chiếu; two readings for Lộc | CONFLICT (formula) | Tứ Hóa (Hóa Lộc reading) | DNA 1048 / U 104 |
 | FD-P3-27 | Cự Hỏa Kình Dương | phu-giai/90 | Mệnh: Cự tọa, Hỏa + Kình + Đà hội hợp (CONV-HOI-HOP-ZONE), plus undefined "nhiều sao xấu" | COMPLETE | undefined set, convention | DNA 1148 / U 4 |
 | FD-P3-28 | Phiếm Thủy Đào Hoa | phu-giai/84 | Mệnh at Hợi/Tý, Tham tọa, Kình or Đà đồng cung | COMPLETE | none | **APPLIES 2** / DNA 1150 |
 | FD-P3-33 | Ám Lộc (Minh Lộc Ám Lộc) | phu-giai/108 | bright Mệnh (undefined), Lộc Tồn and Hóa Lộc reciprocal across nhị hợp | INCOMPLETE (NOT_IMPLEMENTED) | undefined set, Tứ Hóa | DNA 970 / U 182 |
-| FD-P3-54 | Phủ Tướng Triều Viên | 19.2.5+19.5 | Mệnh/Quan Lộc: bright Phủ tọa + Tướng chiếu, or reverse (CONV-CHIEU-ZONE); Q-19.5 | CONFLICT (formula) | brightness, convention, Q-19.5 | DNA 868 / U 284 |
+| FD-P3-54 | Phủ Tướng Triều Viên | 19.2.5+19.5 | Mệnh/Quan Lộc: bright Phủ tọa + Tướng chiếu, or reverse (CONV-CHIEU-ZONE); Q-19.5 | CONFLICT (recorded against a superseded rule; flagged for re-review) | brightness, convention, Q-19.5 | DNA 868 / U 284 |
 | FD-P57 | Không Kiếp Giáp Mệnh | none (PASSAGE_NOT_LOCATED) | Địa Không / Địa Kiếp split flanks (formulaV1 geometry) | unsourced peer | never positive | DNA 1058 / U 94 |
 
 Cohort: 1,152 engine casts (years 1960–2007 × months 1/4/7/10 × hours 1/9/17 × both sexes, day 15), run as an ad-hoc smoke script, not a test. V1 results on the same cohort were unchanged in kind (FD-02 APPLIES 196, FD-06 APPLIES 174). `analyzeFormationSet` found 0 exclusion violations. Geometry checked on the cohort: Thiên Tướng is always 4 branches after Thiên Phủ, Cự Môn 1 after Tham Lang, Kình Dương and Đà La 2 apart.
 
-Conventions added (both `UNAPPROVED`): `CONV-CHIEU-ZONE` (aspect | opposite) for unqualified "chiếu"; `CONV-LOC-MA-SEAT` (target | opposite).
+Convention added (`UNAPPROVED`): `CONV-CHIEU-ZONE` (aspect | opposite) for bare "chiếu". The `opposite` alternative is recorded as unsatisfiable and not source-stated. A `CONV-LOC-MA-SEAT` convention from the first revision was dropped: its `opposite` seat contradicted the source.
 
 ## 4. Not encoded
 
@@ -64,7 +65,7 @@ Conventions added (both `UNAPPROVED`): `CONV-CHIEU-ZONE` (aspect | opposite) for
 | --- | --- |
 | Definitions existing / added / total | 7 / 9 / 16 |
 | Source-grounded (source-bound, located, AI_ACCEPTED decision) | 14 / 63 research entries (all 14 AI_ACCEPTED are now encoded: 6 V1 + 8 new) |
-| Evidence COMPLETE | 9 (FD-01..06, FD-P3-19, 27, 28) |
+| Evidence COMPLETE | 8 (FD-01..06, FD-P3-27, 28) |
 | Executable (evaluate on an engine cast without NOT_EVALUABLE) | 16 / 16 |
 | Can reach structural APPLIES today (cohort) | 3 (FD-02, FD-06, FD-P3-28) |
 | Interpretation-eligible | **0** (D-2 not adopted; no reviewed interpretation unit) |
@@ -72,9 +73,11 @@ Conventions added (both `UNAPPROVED`): `CONV-CHIEU-ZONE` (aspect | opposite) for
 
 ## 6. Escalations
 
-1. **Phủ Tướng "chiếu" (19.2.5).** Thiên Tướng is always in tam hợp with Thiên Phủ. Read as xung chiếu the formation never forms; read as hội chiếu it forms whenever one star is seated bright at Mệnh/Quan Lộc. The decision file names the conditions `star_*_opposite`; formulaV1 uses `tam_hop_partners`. Needs an owner/domain ruling on `CONV-CHIEU-ZONE`.
-2. **"Lộc" identity** in 19.2.25 and phu-giai/107 (Lộc Tồn or Hóa Lộc). Kept as two readings, no winner.
-3. **Lộc Mã Giao Trì span is a fragment** (phu-giai/42): no palace and no Thiên Mã seat. Anchor Mệnh is an encoding scope from the section convention and both reviews.
+Escalations 1 and 3 were revised after a Fable escalation review relayed by the coordinator (2026-11-15); escalation 2 was confirmed.
+
+1. **Phủ Tướng "chiếu" (19.2.5), revised.** Bare "chiếu" is generic in this chapter, which writes "xung chiếu" or "hợp chiếu" when it means them. The "opposite" condition ids in `decisions/phu-tuong-trieu-vien.json` are a vocabulary artefact of `reviews/phu-tuong-trieu-vien/prompt-v1.txt`, which offered only `star_*_opposite` ids. The recorded `formulaComparison: CONFLICT` was made against a superseded `tam_hop_partners` rule. Current formulaV1 uses `aspect` (tam hợp + xung) with host brightness M/V/Đ. Thiên Tướng is always tam hợp to Thiên Phủ, so `opposite` is unsatisfiable. Under `aspect` the partner star is always present, which leaves host brightness (blocked) as the only real gate besides Q-19.5. `CONV-CHIEU-ZONE` stays UNAPPROVED. The decision bytes are not rewritten. **Proposed:** re-review `formulaComparison` against current formulaV1 (`reviewFlags: FORMULA_COMPARISON_REREVIEW_AGAINST_CURRENT_FORMULAV1`). No separate "both converge on Mệnh from the tam phương" variant was added, because no located source for it exists in the repository.
+2. **"Lộc" identity** in 19.2.25 and phu-giai/107 (Lộc Tồn or Hóa Lộc): confirmed UNRESOLVED. Both readings are kept with `UNRESOLVED_SOURCE_DISAGREEMENT`, and no winner is chosen.
+3. **phu-giai/42, revised.** The span is a sub-bullet of T1 3.30 Thiên Mã, p.42 (`docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt`), not a Phú giải entry. Its subject is Thiên Mã with Lộc Tồn in the palace opposite Mã. The preceding bullet, Chiết Tiễn Mã (Lộc Tồn đồng cung), is a different pattern. The encoding is now Mã seated plus Lộc Tồn opposite, with the Mệnh anchor as a disclosed encoding scope (`ANCHOR_NOT_SOURCE_STATED`). Evidence is held INCOMPLETE until the 3.30 context gets a fresh review. formulaV1 `loc_ma_tan_bien_xung` (`menh_or_opposite` for Thiên Mã) has the same defect; this is noted only, and formulaV1 is not edited.
 4. **Cự Hỏa Kình Dương (phu-giai/90)** carries mortality wording (hanging, drowning). The draft keeps it as a traditional warning, never a certain prediction; editorial review must decide safe presentation, because self-harm-adjacent wording in product UI is a safety question beyond OD-INTERP-02.
 5. **Formation brightness.** `MDC-P2BR/1` binds star brightness for P2 units; formation definitions are not registered with it. Activating formation brightness needs an explicit contract scope decision, not only adoption of P2BR.
 6. **Tứ Hóa operand** stays blocked for formations (`BLOCKED_OPERAND:tu_hoa`), although the chart carries Hóa stars. Unblocking needs the HUA lexical/agreement alternatives decided.
@@ -86,3 +89,5 @@ None of these files were edited.
 - `docs/tuvi/COMBINATION_SOURCE_MATRIX.md` / `combination-source-matrix.json`: add a column for the V3 definition id (FD-*/FD-P3-*).
 - `docs/planning/CURRENT_STATUS.md` F-14 row: formation V3 definitions 7 → 16 (14 source-bound, 2 unsourced peers); public formation prose still 0.
 - `docs/planning/d2-d4-d5-contracts.v1.json` `FD` source ref: list `catalogV1.js` beside `definitions.js` when D-2 is next revised.
+- Research and review owners: re-review combo_54 `formulaComparison` against current formulaV1 (aspect). Freshly review the T1 3.30 context for combo_19 and correct its research locator label (sub-bullet of 3.30 Thiên Mã, not Phú giải).
+- formulaV1 owner (separate reviewed PR, D2-R9): `loc_ma_tan_bien_xung` seats Thiên Mã at `menh_or_opposite`; the `opposite` seat contradicts the source.

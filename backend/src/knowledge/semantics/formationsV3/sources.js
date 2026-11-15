@@ -61,12 +61,14 @@ export function bindEvidence(definition, research, passage, readSpan) {
     const bindsIdentity = research.evidence?.sourceId === source.sourceId && research.evidence?.editionId === source.editionId && research.evidence?.locator === source.locator;
     const complete = research.sourceStatus === 'SOURCE_LOCATED' && research.decision === 'AI_ACCEPTED'
         && ['MATCH', 'PARTIAL'].includes(research.formulaComparison) && digestVerified && literalFound && bindsIdentity
-        && decisionAccountedFor(definition, readSpan, research);
+        && decisionAccountedFor(definition, readSpan, research)
+        // A definition may hold its own evidence below COMPLETE (never raise it): e.g. an anchor or context the source does not state.
+        && !(Array.isArray(definition.evidenceHolds) && definition.evidenceHolds.length > 0);
     return freeze({
         researchId: source.researchId, sourceId: source.sourceId, editionId: source.editionId, locator: source.locator,
         passageDigest: research.evidence?.passageDigest ?? null, digestVerified, literalFound,
         state: conflict ? 'CONFLICT' : complete ? 'COMPLETE' : 'INCOMPLETE',
-        limitations: [...(research.limitations ?? [])]
+        limitations: [...(research.limitations ?? []), ...(Array.isArray(definition.evidenceHolds) ? definition.evidenceHolds.map(h => `EVIDENCE_HOLD:${h}`) : [])]
     });
 }
 

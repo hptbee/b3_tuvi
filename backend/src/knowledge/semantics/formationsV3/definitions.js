@@ -318,6 +318,7 @@ export function validateFormationDefinition(def, { conventions = FORMATION_CONVE
         }
     }
     if (def.limitations !== undefined && !(Array.isArray(def.limitations) && def.limitations.every(isStr))) errors.push(err('$.limitations', 'limitations'));
+    for (const key of ['evidenceHolds', 'reviewFlags']) if (def[key] !== undefined && !(Array.isArray(def[key]) && def[key].length > 0 && def[key].every(isStr))) errors.push(err(`$.${key}`, 'non-empty string list'));
     if (def.usage === 'unsourced_peer' && !isStr(def.researchRef)) errors.push(err('$.researchRef', 'unsourced_peer needs researchRef'));
     if (def.formulaRef != null) {
         if (!isStr(def.formulaRef.combination) || !isStr(def.formulaRef.profile)) errors.push(err('$.formulaRef', 'formulaRef shape'));

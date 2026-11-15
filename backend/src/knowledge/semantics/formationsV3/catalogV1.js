@@ -18,11 +18,10 @@ const deepFreeze = x => { if (x && typeof x === 'object') { Object.values(x).for
 export const FORMATION_CONVENTIONS_CATALOG_V1 = deepFreeze([
     {
         id: 'CONV-CHIEU-ZONE', status: 'UNAPPROVED', origin: 'RESEARCH_ENUMERATED', alternatives: ['aspect', 'opposite'],
-        evidenceRef: 'Tân Biên 19.2.5 "chiếu" (unqualified); decisions/phu-tuong-trieu-vien.json names the conditions star_phu_opposite / star_tuong_opposite; formulaV1 phu_tuong_trieu_vien uses tam_hop_partners (formulaComparison CONFLICT)'
-    },
-    {
-        id: 'CONV-LOC-MA-SEAT', status: 'UNAPPROVED', origin: 'RESEARCH_ENUMERATED', alternatives: ['target', 'opposite'],
-        evidenceRef: 'Tân Biên phu-giai/42 states Lộc Tồn xung chiếu and "Lộc, Mã gặp nhau" without seating Thiên Mã: with the anchor (target) or with Lộc Tồn across (opposite)'
+        evidenceRef: 'Tân Biên 19.2.5 bare "chiếu" (the chapter writes "xung chiếu" / "hợp chiếu" when it means them, so bare "chiếu" reads as generic aspect). '
+            + 'The alternative `opposite` is NOT source-stated: it comes from the star_*_opposite ids, the only ids offered by reviews/phu-tuong-trieu-vien/prompt-v1.txt, '
+            + 'and it is geometrically unsatisfiable (Thiên Tướng is always tam hợp to Thiên Phủ). Current formulaV1 phu_tuong_trieu_vien uses `aspect` (tam hợp + xung).',
+        unsatisfiableAlternatives: ['opposite']
     }
 ]);
 
@@ -96,16 +95,22 @@ export const FORMATION_DEFINITIONS_CATALOG_V1 = deepFreeze([
         source: { researchId: 'combo_19', ...EDITION, locator: 'phu-giai/42', spanFile: PASSAGE('loc-ma-giao-tri'), decisionFile: DECISION('loc-ma-giao-tri'),
             passageDigest: 'b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044',
             literal: ['Lộc Tồn xung chiếu', 'Lộc, Mã gặp nhau'] },
+        // The research locator "phu-giai/42" is a sub-bullet of T1 3.30 Thiên Mã (p.42), not a Phú giải entry. The 3.30 context
+        // is supplementary and was not part of the accepted review: it needs a fresh review before it can carry evidence.
+        supplementaryLocators: [{ file: 'docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt', locator: 'T1 3.30 Thiên Mã, p.42 (bullet "Lộc Tồn xung chiếu")', status: 'NEEDS_FRESH_REVIEW' }],
+        evidenceHolds: ['ANCHOR_NOT_SOURCE_STATED', 'SUPPLEMENTARY_LOCATOR_NEEDS_FRESH_REVIEW'],
         formulaRef: { combination: 'Lộc Mã Giao Trì', profile: 'tan-bien-xung' },
-        readings: [{ readingId: 'R', origin: 'SOURCE_STATED', evidenceRef: 'phu-giai/42',
-            condition: and(zone('menh', ['loc_ton'], 'opposite'), zone('menh', ['thien_ma'], conv('CONV-LOC-MA-SEAT'))), exclusion: null }],
+        readings: [{ readingId: 'R', origin: 'SOURCE_STATED', evidenceRef: 'T1 3.30 Thiên Mã bullet: Mã seated, Lộc Tồn xung chiếu',
+            condition: and(zone('menh', ['thien_ma']), zone('menh', ['loc_ton'], 'opposite')), exclusion: null }],
         decisionConditions: {
             star_loc_ton_opposite: { disposition: 'ENCODED', ref: 'condition stars_in_zone loc_ton opposite' },
-            star_ma: { disposition: 'ENCODED', ref: 'condition stars_in_zone thien_ma CONV-LOC-MA-SEAT' }
+            star_ma: { disposition: 'ENCODED', ref: 'condition stars_in_zone thien_ma target (Mã seated in the anchor)' }
         },
         limitations: [
-            'The span is a fragment that names no palace. The Mệnh anchor follows the Phú giải convention of the section and both reviews; DOES_NOT_APPLY means only that the Mệnh-anchored geometry is absent.',
-            'The seat of Thiên Mã is not stated (CONV-LOC-MA-SEAT, UNAPPROVED).'
+            'Source context: the span is a sub-bullet of T1 3.30 Thiên Mã (p.42). Its subject is Thiên Mã with Lộc Tồn in the palace opposite Mã; the preceding bullet (Chiết Tiễn Mã, Lộc Tồn đồng cung) is a different pattern.',
+            'ANCHOR_NOT_SOURCE_STATED: the bullet describes Mã wherever it sits; the Mệnh anchor is a disclosed encoding scope, so DOES_NOT_APPLY means only that the Mệnh-anchored geometry is absent.',
+            'Evidence is held INCOMPLETE (evidenceHolds) until the 3.30 context gets a fresh review; no positive structural status is possible.',
+            'formulaV1 loc_ma_tan_bien_xung seats Thiên Mã at menh_or_opposite; the `opposite` seat (Mã together with Lộc Tồn) contradicts the source. Noted only; formulaV1 is not changed here (D2-R9).'
         ],
         readingRelation: null, qualifiers: [], grades: [], anchors: ['menh'], unencodedClauses: []
     },
@@ -210,9 +215,12 @@ export const FORMATION_DEFINITIONS_CATALOG_V1 = deepFreeze([
             strengthened_by_khoa_quyen_loc: KQL_NON_GATING
         },
         limitations: [
-            'D2-CX1: formulaComparison CONFLICT, so the evidence state is CONFLICT and no positive structural status is possible.',
-            'Geometry note: Thiên Tướng always sits four branches after Thiên Phủ (tam hợp), so "chiếu" read as opposite is unsatisfiable and read as aspect is always satisfied once one star is seated; the convention is decisive and UNAPPROVED.'
+            'Bare "chiếu" in 19.2.5 is generic in this chapter (it writes "xung chiếu" / "hợp chiếu" when it means them). The "opposite" condition ids in the decision file are a vocabulary artefact of the review prompt (prompt-v1.txt offered only star_*_opposite ids), not source wording. The decision bytes are not rewritten.',
+            'The recorded formulaComparison CONFLICT was made against a superseded tam_hop_partners rule; current formulaV1 uses aspect (tam hợp + xung) with host brightness. formulaComparison is flagged for re-review against current formulaV1 (reviewFlags). Until then the evidence state stays CONFLICT and no positive structural status is possible (D2-CX1).',
+            'Geometry: Thiên Tướng always sits four branches after Thiên Phủ (tam hợp). CONV-CHIEU-ZONE `opposite` is unsatisfiable and not source-stated; under `aspect` the partner star is always present, so host brightness (blocked while MDC-P2BR/1 is not adopted for formations) is the only real gate besides Q-19.5.',
+            'A "Phủ and Tướng both converge on Mệnh from the tam phương" reading is not in 19.2.5 and has no located source in the repository; it is not encoded.'
         ],
+        reviewFlags: ['FORMULA_COMPARISON_REREVIEW_AGAINST_CURRENT_FORMULAV1'],
         readingRelation: null, qualifiers: [markerQualifier(Q195)], grades: [], anchors: ['menh', 'quan_loc'], unencodedClauses: [KQL_CLAUSE]
     },
     {
