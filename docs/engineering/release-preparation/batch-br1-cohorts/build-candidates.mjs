@@ -14,6 +14,7 @@ import {fileURLToPath} from 'node:url';
 import {canonicalJson} from '../../../../backend/src/knowledge/stars/starContent.js';
 import {releasePredictionFindings} from '../../../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import {PUBLIC_RIGHTS_WORDING} from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import {CONTRACTS} from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 const ROOT=fileURLToPath(new URL('../../../../',import.meta.url));
 const raw=p=>readFileSync(ROOT+p,'utf8');
 const lf=p=>raw(p).replaceAll('\r\n','\n');
@@ -25,6 +26,9 @@ const REC_D3='docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json';
 // Contract -> pinned record at the AUTHORITY_V2 base (null: no record exists; listed as pending).
 const RECORDS={'MDC-P2SETS/1':REC_SETS,'MDC-D3/1':REC_D3,'MDC-P2BR/1':null};
 const contractsOf=keys=>[...new Set(keys.map(k=>k.split('#')[0]))].sort();
+// Registered cohort /2 source id of a decision record: DECISION-RECORD:<contract adoptionName> (contracts.js), as v3Inputs.js
+// derivePreparedPalaceCohort requires (e.g. DECISION-RECORD:M3-D3 for MDC-D3/1).
+const recordSourceId=k=>'DECISION-RECORD:'+CONTRACTS.find(x=>x.id===k).adoptionName;
 const lines=lf(J2).split('\n');
 const span=n=>({id:'J2-'+n,path:J2,startLine:n,endLine:n,sha256:sha(lines[n-1]),fullFileSha256:sha(lf(J2)),hashMethod:'LF_SPAN_NO_TERMINAL_LF',original:lines[n-1],sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'});
 const file=(id,path,role)=>({id,path,sha256:sha(raw(path)),hashMethod:'FULL_FILE_BYTES',role});
@@ -177,16 +181,24 @@ const TB=[
 ];
 // ---- Tật Ách g1: Thiên Đồng entry J2:669 pair clause with Cự Môn; co-host Cự Môn entry J2:674 (tails); Hóa Kỵ under the recorded rule.
 const TG=[
- {unitId:'P2:thien_dong:tat_ach:1',polarity:'unfavourable',editorial:{
-  paragraphs:['Toàn Thư luận Thiên Đồng ở cung Tật Ách: đồng cung Cự Môn thì “tâm khí tật”, tức có bệnh về tim và khí huyết theo cách nói của sách cổ.'],
+ // Version 2: the gloss of the pair clause, the supporting-star and malefic arm (only what J2:678-685 show), the closing sentence (no
+ // approval or status wording) and the detail (no claim about the brightness table, which is not cited) were rewritten after two
+ // independent editorial reviews of version 1 rejected it. The encoding is unchanged.
+ {unitId:'P2:thien_dong:tat_ach:1',polarity:'unfavourable',version:2,editorial:{
+  paragraphs:['Toàn Thư luận Thiên Đồng ở cung Tật Ách: đồng cung Cự Môn thì “tâm khí tật”, tức có bệnh về tim và khí theo cách nói của sách cổ.'],
   conditionVi:'Thiên Đồng và Cự Môn phải cùng ở cung Tật Ách (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về khuynh hướng tai ách theo cách luận của sách cổ và không mở rộng thành lời khẳng định cho toàn bộ lá số.',
   exclusionVi:[OPEN('tat_ach'),
-   'Các vế của mục Cự Môn: mục Cự Môn, sao đồng cung, có câu riêng cho cặp sao này, và ngay sau câu ấy sách ghi “gia Dương Hỏa tửu miễn chi tật”: gặp Kình Dương hoặc Hỏa Tinh thì thêm một chứng bệnh khác mà sách gọi là “tửu miễn” (chữ của sách được giữ nguyên, ứng dụng chưa xác định nghĩa); rồi ở cuối mục ghi “gia Kỵ hữu nhĩ mục chi ưu”: gặp Hóa Kỵ thì có nỗi lo về tai và mắt. Hai vế này là lời bất lợi nặng thêm, không phải điều làm lời luận mất đi. Vì vậy khi Kình Dương hoặc Hỏa Tinh ở ngay cung Tật Ách, hoặc khi một sao trong cung Tật Ách mang Hóa Kỵ của năm sinh, lời luận không được đưa ra, để không đưa ra một lời nhẹ hơn lời của sách. Chữ “Kỵ” ở đây được hiểu là Hóa Kỵ của năm sinh, chỉ khi mọi bảng Tứ Hóa mà ứng dụng lưu đều cho cùng một kết quả; với người sinh năm Canh, các bảng ghi Hóa Kỵ khác nhau (có bảng ghi ở chính Thiên Đồng), nên lời luận không được đưa ra. Theo một cách hiểu ít người theo, chữ “Kỵ” chỉ Đà La; Đà La cũng làm lời luận không được đưa ra qua mục riêng nói dưới đây. Hai vế này đứng ngay sau câu riêng của mục Cự Môn cho cặp sao này, nên theo cả hai cách đọc (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước) chúng đều gắn với cặp sao này.',
-   'Sao chỉ ở cung đối diện hoặc ở hai cung tam hợp: các vế trên dùng chữ “gia”, được hiểu là sao ở ngay cung Tật Ách; sao chỉ ở đối cung hay tam hợp không được tính, và lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả các cung ấy, các lời bất lợi nói trên có thể ứng thêm; điều ấy được nêu ra ở đây, không bị bỏ qua.',
-   TA_SUP,
-   CLOSE([C_TAIL,'việc chỉ xét các sao ở ngay cung Tật Ách',C_CO1,'việc coi câu mở đầu của mục Thiên Đồng là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao'])].join(' '),
+   'Mục Cự Môn, sao đồng cung, có câu riêng cho cặp sao này. Ngay sau câu ấy, sách ghi “gia Dương Hỏa tửu miễn chi tật”: gặp Kình Dương hoặc Hỏa Tinh thì thêm một chứng bệnh khác mà sách gọi là “tửu miễn”. Chữ của sách được giữ nguyên; nghĩa của chữ này chưa được xác định ở đây. Ở cuối mục, sách ghi “gia Kỵ hữu nhĩ mục chi ưu”: gặp Hóa Kỵ thì có nỗi lo về tai và mắt.',
+   'Hai vế này là lời bất lợi nặng thêm, không phải điều làm lời luận mất đi. Vì vậy, khi Kình Dương hoặc Hỏa Tinh ở ngay cung Tật Ách, lời luận không được đưa ra. Khi một sao trong cung Tật Ách mang Hóa Kỵ của năm sinh, lời luận cũng không được đưa ra. Như vậy lời luận không bao giờ được đưa ra nhẹ hơn lời của sách.',
+   'Chữ “Kỵ” ở đây được hiểu là Hóa Kỵ của năm sinh, và chỉ được xét khi mọi bảng Tứ Hóa được dùng ở đây đều cho cùng một kết quả. Với người sinh năm Canh, các bảng ghi Hóa Kỵ khác nhau (có bảng ghi ở chính Thiên Đồng), nên lời luận không được đưa ra. Theo một cách hiểu ít người theo, chữ “Kỵ” chỉ Đà La; Đà La cũng làm lời luận không được đưa ra, như nói ở dưới.',
+   'Hai vế này đứng ngay sau câu riêng của mục Cự Môn cho cặp sao này. Vì vậy, theo cả hai cách đọc (áp dụng cho cả mục, hay chỉ cho vế đứng ngay trước), chúng đều gắn với cặp sao này.',
+   'Sao chỉ ở cung đối diện hoặc ở hai cung tam hợp: các vế trên dùng chữ “gia”, được hiểu là sao ở ngay cung Tật Ách. Sao chỉ ở đối cung hay tam hợp không được tính, và lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả các cung ấy, các lời bất lợi nói trên có thể ứng thêm; điều ấy được nêu ra ở đây, không bị bỏ qua.',
+   'Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Đà La và Kình Dương mỗi sao có một mục riêng trong phần cung Tật Ách. Các mục ấy có câu nói ít tai họa, có câu nói tai họa nhiều hơn, có câu nêu chứng bệnh riêng.',
+   'Hỏa Tinh, Linh Tinh, Địa Không và Địa Kiếp không có mục riêng đứng tên một mình. Chúng được nêu kèm trong các mục ấy, như những sao làm tai họa nhiều hơn; Linh Tinh còn được nêu cùng Kình Dương trong một câu ngắn ở cuối các mục sao.',
+   'Khi một trong mười một sao này ở cung Tật Ách, lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng. Việc không đưa ra lời luận trong trường hợp này là quy ước của dự án; theo cách hiểu khác, các lời luận được nêu cùng nhau, không gộp hay cộng trừ. Lời bất lợi không bao giờ được nói nhẹ đi.',
+   'Các điểm sau là quy ước của dự án, không phải lời của sách; cách hiểu khác của từng điểm đã nêu ở trên: '+[C_TAIL,'việc chỉ xét các sao ở ngay cung Tật Ách',C_CO1,'việc coi câu mở đầu của mục Thiên Đồng là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao'].map((x,i)=>`(${i+1}) ${x}`).join('; ')+'.'].join(' '),
   cautionVi:CAUTION('unfavourable','tat_ach'),
-  detailVi:'Câu “Cự Môn đồng tâm khí tật” là một vế của mục Thiên Đồng trong cung Tật Ách. Câu mở đầu mục Thiên Đồng nói khi Thiên Đồng nhập miếu thì ít tai họa; đó là lời luận cát lợi gắn với độ sáng, chưa được xét ở đây. Theo quy ước của dự án, câu mở đầu ấy không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu ấy cũng áp dụng cho cặp sao này khi Thiên Đồng nhập miếu, nhưng theo bảng độ sáng chép trong chính quyển sách, ở Sửu và Mùi Thiên Đồng không ở đất miếu. Mục Thiên Đồng còn có các vế cho Thiên Đồng đồng cung Thái Âm hoặc Thiên Lương; các vế ấy không ứng khi Thiên Đồng đồng cung Cự Môn. Câu mở đầu phần Tật Ách dặn trước hết xem sao ở cung Mệnh có lạc hãm, có gặp sát tinh hay Hóa Kỵ hay không, rồi mới xem sao ở cung Tật Ách; đó là thứ tự xem của sách, được nêu kèm, không phải điều kiện của lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng.',
+  detailVi:'Câu “Cự Môn đồng tâm khí tật” là một vế của mục Thiên Đồng trong cung Tật Ách. Câu mở đầu mục Thiên Đồng nói khi Thiên Đồng nhập miếu thì ít tai họa; đó là lời luận cát lợi gắn với độ sáng của sao, không được xét ở đây. Theo quy ước của dự án, câu mở đầu ấy không chi phối câu riêng của cặp sao. Theo cách hiểu khác, câu ấy cũng áp dụng cho cặp sao này khi Thiên Đồng nhập miếu; độ sáng của Thiên Đồng không được xét trong lời luận này. Mục Thiên Đồng còn có các vế cho Thiên Đồng đồng cung Thái Âm hoặc Thiên Lương; các vế ấy không ứng khi Thiên Đồng đồng cung Cự Môn. Câu mở đầu phần Tật Ách dặn trước hết xem sao ở cung Mệnh có lạc hãm, có gặp sát tinh hay Hóa Kỵ hay không, rồi mới xem sao ở cung Tật Ách; đó là thứ tự xem của sách, được nêu kèm, không phải điều kiện của lời luận này. Câu riêng của cặp sao không nêu điều kiện về tuổi, giới tính hay độ sáng.',
   relationNoticeVi:'Lời luận này thuộc mục Thiên Đồng. Mục Cự Môn trong cung Tật Ách cũng có câu riêng cho cặp sao này, nêu một chứng bệnh khác, cùng chiều bất lợi; hai câu là lời luận riêng của từng mục, được ghi rõ nguồn và không được gộp hay cộng trừ với nhau.',
   attributionVi:ATTR('tat_ach','Thiên Đồng'),sourceDisclosureVi:DISC('tat_ach')}},
 ];
@@ -221,7 +233,7 @@ export function build(cohortId){
   file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
   file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract'),
   ...(used.includes('MDC-P2BR/1')?P2BR_FILES:[]),
-  ...used.filter(k=>RECORDS[k]).map(k=>file('DECISION-RECORD:'+k,RECORDS[k],'AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base'))];
+  ...used.filter(k=>RECORDS[k]).map(k=>file(recordSourceId(k),RECORDS[k],'AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base'))];
  const ALL=sources.map(s=>s.id),E=EDITORIALS[cohortId];
  if(JSON.stringify(E.map(x=>x.unitId))!==JSON.stringify(packet.units.map(u=>u.unitId)))throw Error('BATCH_BR1_COHORT_IDENTITY '+cohortId);
  for(const e of E){const bad=lint(e.editorial);if(bad.length)throw Error(`BATCH_BR1_TEXT ${e.unitId}: ${bad.join('; ')}`);
@@ -231,8 +243,9 @@ export function build(cohortId){
   author:{kind:'ai-agent',agent:'claude',model:'claude-opus-5-5',role:'editorial-preparation',registeredEditorialReview:false},
   unitsRef:{path:c.packet,sha256:sha(lf(c.packet))},sources,
   candidates:packet.units.map(u=>{const e=E.find(x=>x.unitId===u.unitId);
-   return {unitId:u.unitId,editorialVersion:`${cohortId}-vi/1`,
-    servedUnder:{decisions:[...u.blockers],adoptionRecordSha256s:contractsOf(u.blockers).filter(k=>RECORDS[k]).map(k=>sha(raw(RECORDS[k]))),adoptionRecordsPending:contractsOf(u.blockers).filter(k=>!RECORDS[k])},
+   return {unitId:u.unitId,editorialVersion:`${cohortId}-vi/${e.version??1}`,
+    // adoptionRecordsPending is listed only when a record is missing: the registered servedUnder has exactly {decisions, adoptionRecordSha256s}.
+    servedUnder:(pending=>({decisions:[...u.blockers],adoptionRecordSha256s:contractsOf(u.blockers).filter(k=>RECORDS[k]).map(k=>sha(raw(RECORDS[k]))),...(pending.length?{adoptionRecordsPending:pending}:{})}))(contractsOf(u.blockers).filter(k=>!RECORDS[k])),
     editorial:e.editorial,scope:'STAR_PLACEMENT',
     anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:u.cohostStarId?[u.cohostStarId]:[],cohostMode:u.cohostStarId?'ALL_OF':'NONE'},
     sentenceMap:FIELDS.map(field=>({field,sha256:sha(canonicalJson(e.editorial[field])),sourceIds:ALL}))};})};
