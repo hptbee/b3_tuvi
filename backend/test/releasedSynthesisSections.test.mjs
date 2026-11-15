@@ -28,7 +28,8 @@ test('countervailing keeps both sides with attributions, never nets or picks a w
     assert.deepEqual(g.sides.unfavourable.map((x) => x.unitId), ['b']);
     assert.deepEqual(g.sides.mixed.map((x) => x.unitId), ['c']);
     assert.equal(g.sides.favourable[0].attributionVi, 'nguồn a');
-    assert.deepEqual(g.bySourcePolarity, { favourable: ['unit:a'], unfavourable: ['unit:b'], mixed: ['unit:c'] });
+    assert.deepEqual(g.bySourcePolarity, { favourable: ['unit:a'], unfavourable: ['unit:b'], mixed: ['unit:c'], neutral: ['unit:d'] });
+    assert.deepEqual(g.sides.neutral.map((x) => x.unitId), ['d']);
     assert.equal(g.winner, null);
     assert.equal(g.netting, false);
     assert.equal(g.contradiction, false);
@@ -53,11 +54,12 @@ test('evidence index cites each unit once and records every other mention as a c
 
 test('formation linkage is structure only and fails closed', () => {
     const fake = () => ({ status: 'EVALUATED', reasonCodes: [], results: [
-        { definitionId: 'FD-T1', formationId: 'f1', name: 'n1', status: 'UNRESOLVED', anchors: ['menh', 'quan_loc'], matchedAnchors: ['menh'], reasonCodes: [] },
+        { definitionId: 'FD-T1', formationId: 'f1', name: 'n1', usage: 'unsourced_peer', status: 'UNRESOLVED', anchors: ['menh', 'quan_loc'], matchedAnchors: ['menh'], reasonCodes: [] },
         { definitionId: 'FD-T2', formationId: 'f2', name: 'n2', status: 'DOES_NOT_APPLY', anchors: ['menh'], matchedAnchors: [], reasonCodes: [] }] });
     const out = buildFormationLinkage(chart, fake);
     assert.ok(out.items.every((f) => f.interpretationAllowed === false && f.interpretation === null && f.structureOnly === true));
-    assert.deepEqual(out.palaceLinks.menh.map((l) => [l.definitionId, l.anchorMatched]), [['FD-T1', true]]);
+    assert.deepEqual(out.palaceLinks.menh.map((l) => [l.definitionId, l.anchorMatched, l.usage]), [['FD-T1', true, 'unsourced_peer']]);
+    assert.equal(out.items.find((f) => f.definitionId === 'FD-T2').usage, null);
     assert.deepEqual(out.palaceLinks.quan_loc.map((l) => [l.definitionId, l.anchorMatched]), [['FD-T1', false]]);
     assert.deepEqual(out.palaceLinks.phu_the, []);
     const broken = buildFormationLinkage(chart, () => { throw Error('x'); });

@@ -51,15 +51,18 @@ export function countervailingGroup(evidence, functionId) {
     const side = (p) => evidence.filter((e) => e.sourcePolarity === p).map(attributionOf);
     const favourable = side('favourable'), unfavourable = side('unfavourable');
     if (!favourable.length || !unfavourable.length) return null;
-    const mixed = side('mixed');
-    const bySourcePolarity = Object.fromEntries([['favourable', favourable], ['unfavourable', unfavourable], ['mixed', mixed]]
+    const mixed = side('mixed'), neutral = side('neutral');
+    // Every source polarity present in the palace is listed (neutral included), so the group omits no released unit.
+    // Only favourable + unfavourable coexistence forms the group; mixed and neutral units are listed beside the two sides.
+    const bySourcePolarity = Object.fromEntries([['favourable', favourable], ['unfavourable', unfavourable], ['mixed', mixed], ['neutral', neutral]]
         .filter(([, v]) => v.length).map(([k, v]) => [k, v.map((a) => a.evidenceId)]));
     return {
         groupId: `countervailing:${functionId}`, functionId, basis: 'OPPOSITE_SOURCE_POLARITY',
         labelVi: GROUP_LABELS_VI.countervailing,
         bySourcePolarity,
-        sides: { favourable, unfavourable, ...(mixed.length ? { mixed } : {}) },
-        sideLabelsVi: { favourable: POLARITY_LABELS_VI.favourable, unfavourable: POLARITY_LABELS_VI.unfavourable, ...(mixed.length ? { mixed: POLARITY_LABELS_VI.mixed } : {}) },
+        sides: { favourable, unfavourable, ...(mixed.length ? { mixed } : {}), ...(neutral.length ? { neutral } : {}) },
+        sideLabelsVi: { favourable: POLARITY_LABELS_VI.favourable, unfavourable: POLARITY_LABELS_VI.unfavourable,
+            ...(mixed.length ? { mixed: POLARITY_LABELS_VI.mixed } : {}), ...(neutral.length ? { neutral: POLARITY_LABELS_VI.neutral } : {}) },
         contradiction: false, winner: null, netting: false, bothSidesKept: true,
     };
 }
@@ -150,7 +153,7 @@ export async function defaultFormationEvaluator() {
             status: 'EVALUATED', reasonCodes: [],
             results: batch.results.map((r) => {
                 const def = FORMATION_DEFINITIONS_V1.find((d) => d.definitionId === r.definitionId);
-                return { definitionId: r.definitionId, formationId: r.formationId ?? null, name: def?.name ?? null, status: r.status,
+                return { definitionId: r.definitionId, formationId: r.formationId ?? null, name: def?.name ?? null, usage: r.usage ?? def?.usage ?? null, status: r.status,
                     anchors: [...(def?.anchors ?? [])], matchedAnchors: [...(r.matchedAnchors ?? [])], reasonCodes: [...(r.reasonCodes ?? [])] };
             }),
         };
@@ -167,12 +170,12 @@ export function buildFormationLinkage(chart, evaluator) {
     try { raw = typeof evaluator === 'function' ? evaluator(chart) : null; } catch { raw = null; }
     if (!raw || !Array.isArray(raw.results)) raw = { status: 'NOT_EVALUABLE', reasonCodes: ['FORMATION_EVALUATOR_UNAVAILABLE'], results: [] };
     const items = raw.results.map((r) => ({
-        definitionId: r.definitionId, formationId: r.formationId ?? null, name: r.name ?? null, status: r.status,
+        definitionId: r.definitionId, formationId: r.formationId ?? null, name: r.name ?? null, usage: r.usage ?? null, status: r.status,
         anchors: [...(r.anchors ?? [])], matchedAnchors: [...(r.matchedAnchors ?? [])], reasonCodes: [...(r.reasonCodes ?? [])],
         structureOnly: true, interpretationAllowed: false, interpretation: null,
     }));
     const palaceLinks = Object.fromEntries(chart.palaces.map((p) => [p.functionId, items.filter((f) => LIVE.has(f.status) && f.anchors.includes(p.functionId))
-        .map((f) => ({ definitionId: f.definitionId, status: f.status, anchorMatched: f.matchedAnchors.includes(p.functionId), interpretationAllowed: false }))]));
+        .map((f) => ({ definitionId: f.definitionId, usage: f.usage, status: f.status, anchorMatched: f.matchedAnchors.includes(p.functionId), interpretationAllowed: false }))]));
     return { labelVi: SECTION_LABELS_VI.formationLinkage, status: raw.status, reasonCodes: [...(raw.reasonCodes ?? [])],
         scope: 'REGISTERED_V1_DEFINITIONS_NATAL', items, palaceLinks, interpretationAllowed: false, interpretation: null };
 }

@@ -237,7 +237,8 @@ const DEF = {
   SOURCE_READY_NEEDS_IMPLEMENTATION: 'A clause is computable under adopted decisions (no blocker) but no unit is authored yet.',
   NEEDS_EDITORIAL_REVIEW: 'A unit exists (artifact withheld, or a registered unit with only adopted blockers) and needs a fresh AI editorial review or revision.',
   NO_OPEN_DOMAIN_DECISION: 'Every blocker the remaining-cells packet records is covered by an active decision key (static reading; Mệnh via registered M3 units). Not a source-ready, computability or eligibility claim: a unit must still be authored or revised, compiled, evaluated and pass a fresh editorial review.',
-  BLOCKED_D1: 'Every open item is brightness: MDC-P2BR/1#P2-BR (not adopted), MDC-P2BR/1#P2-BR-DN, or the Thái Dương P2 grade outside Nô Bộc / Tài Bạch (no contract). The Mệnh key MDC-D1-D6/1#D1 is active and is never an open item here.',
+  // Key status is derived from the active authority, never hard-coded (the wording went stale when MDC-P2BR/1 was adopted, #606/#621).
+  BLOCKED_D1: `Every open item is brightness: ${[DK.P2_BR, DK.P2_BR_DN].map((k) => `${k} (${ACTIVE.has(k) ? 'active' : 'not active'})`).join(', ')}, or the Thái Dương P2 grade outside Nô Bộc / Tài Bạch (no contract key). The Mệnh key ${DK.D1} is ${ACTIVE.has(DK.D1) ? 'active and is never an open item here' : 'not active'}.`,
   BLOCKED_D3: 'An open Tứ Hóa key (MDC-D3/1 other than the active L-10) and nothing else except brightness.',
   BLOCKED_H5: 'MDC-P2SETS/1#P2-J2-604 open and nothing else except brightness.',
   BLOCKED_OTHER_DOMAIN: 'Some open item has no single decision key: a leftUnresolved operand of an active record (耗忌, 兇殺, 空亡 lines, 相生 beyond 寅, 三方, J2:833 scope), SOLO-DEF outside Mệnh, a Mệnh set/identity, an editorial gate (R-PP1), an unmapped packet type, or a mix.',
@@ -626,8 +627,18 @@ const OPEN_ALL = [...new Set(rcOpen.flatMap(nonSource))].sort();
 const openLabel = (k) => OPEN_ITEMS[k] ?? (k.startsWith('MDC-') ? 'contract decision key, not active' : k.startsWith('M3-GROUP:') ? 'M3 blocker group uncovered by every READY_PENDING_DECISION unit' : k.startsWith('UNMAPPED:') ? 'packet blocker type no decision maps (fail closed)' : '');
 const OPEN_IMPACT = OPEN_ALL.map((k) => ({ k, touched: rcOpen.filter((c) => nonSource(c).includes(k)), alone: rcOpen.filter((c) => !c.act.open.some((x) => x.startsWith('SOURCE:')) && nonSource(c).length === 1 && nonSource(c)[0] === k) }))
   .sort((x, y) => y.alone.length - x.alone.length || y.touched.length - x.touched.length || x.k.localeCompare(y.k));
-const GAIN_SETS = [['MDC-P2BR/1#P2-BR alone', [DK.P2_BR]], ['MDC-P2BR/1#P2-BR + #P2-BR-DN', [DK.P2_BR, DK.P2_BR_DN]], ['All brightness items (P2-BR, P2-BR-DN, Thái Dương P2 grade outside Nô Bộc / Tài Bạch)', [...BRIGHTNESS]], ['Every open item', OPEN_ALL]]
-  .map(([label, ds]) => { const hit = rcOpen.filter((c) => !c.act.open.some((x) => x.startsWith('SOURCE:')) && nonSource(c).length && nonSource(c).every((k) => ds.includes(k))); return { label, n: hit.length, list: hit.map((c) => `${c.palace}:${c.star}`) }; });
+// Decision sets are built from the keys / items still open (an active key gains nothing and is not listed).
+const BR_OPEN = [...BRIGHTNESS].filter((k) => !ACTIVE.has(k));
+const GAIN_SETS = [
+  ...[DK.P2_BR, DK.P2_BR_DN].filter((k) => !ACTIVE.has(k)).map((k) => [`${k} alone`, [k]]),
+  ...(BR_OPEN.length ? [[`All open brightness items (${BR_OPEN.join(', ')})`, BR_OPEN]] : []),
+  ...(OPEN_ALL.includes(DK.D3_HUA_AGREE) ? [[`${DK.D3_HUA_AGREE} + open brightness items`, [DK.D3_HUA_AGREE, ...BR_OPEN]]] : []),
+  ['Every open item', OPEN_ALL],
+].map(([label, ds]) => { const hit = rcOpen.filter((c) => !c.act.open.some((x) => x.startsWith('SOURCE:')) && nonSource(c).length && nonSource(c).every((k) => ds.includes(k))); return { label, n: hit.length, list: hit.map((c) => `${c.palace}:${c.star}`) }; });
+// NO_OPEN_DOMAIN_DECISION cells and the brightness keys that cleared them (a cell is "cleared by MDC-P2BR/1" when one of its
+// blockers needs an MDC-P2BR/1 key, which is now active). These cells are NOT released and NOT claimed releasable.
+const P2BR_KEYS = [DK.P2_BR, DK.P2_BR_DN, DK.P2_D6_LABELS];
+const NOD_CELLS = rcOpen.filter((c) => c.cls === 'NO_OPEN_DOMAIN_DECISION').map((c) => ({ c, p2br: [...new Set(c.act.perBlocker.flatMap((x) => [...x.needs].filter((k) => P2BR_KEYS.includes(k) && ACTIVE.has(k))))].sort() }));
 // Author reclassification proposals relayed by the integration coordinator (2026-11-15). ANNOTATIONS ONLY: they never change a
 // class; the mechanical class above stands until the packet evidence itself changes. Not verified by this generator.
 const PROPOSED = [
@@ -692,6 +703,10 @@ out.push('### Open items (nothing here is decided or released)', '');
 out.push('"Only open item" counts cells whose single remaining non-source item is this one (no source-shape blocker); deciding it would leave the cell with no open domain decision on this static reading, still to be authored and reviewed.', '');
 out.push('| Open item | Meaning | Cells touched | Only open item | Cells |', '|---|---|--:|--:|---|');
 for (const x of OPEN_IMPACT) out.push(`| \`${x.k}\` | ${esc(openLabel(x.k))} | ${x.touched.length} | ${x.alone.length} | ${x.touched.map((c) => `${c.palace}:${c.star}`).join(', ')} |`);
+out.push('', `### Cells with no open domain decision (${NOD_CELLS.length}; NOT released, NOT claimed releasable)`, '');
+out.push(`These ${NOD_CELLS.length} unreleased cells have no recorded blocker that needs an inactive key on this static reading. They are distinct from the ${countsByClass.RELEASED} RELEASED cells: none has a released unit, and none is releasable on this basis. Each still needs a unit authored (or revised) for a clause the cleared blockers cover, compiled, evaluated on real charts, and a fresh AI editorial review before any release. ${NOD_CELLS.filter((x) => x.p2br.length).length} of them were cleared by a ${'`MDC-P2BR/1`'} key (brightness of J2 palace clauses); the rest by other active keys.`, '');
+out.push('| Cell | Dated label | Cleared by MDC-P2BR/1 | All clearing keys |', '|---|---|---|---|');
+for (const { c, p2br } of NOD_CELLS) out.push(`| ${c.palace}:${c.star} | ${CODE[c.datedCls]} | ${p2br.map((k) => `\`${k}\``).join(', ') || 'no'} | ${clearedBy(c).map((k) => `\`${k}\``).join(', ')} |`);
 out.push('', '### Gain if adopted (static; nothing here is decided or released)', '');
 out.push('| Decision set | Cells with no open item left | Cells |', '|---|--:|---|');
 for (const g of GAIN_SETS) out.push(`| ${g.label} | ${g.n} | ${g.list.join(', ') || '-'} |`);
