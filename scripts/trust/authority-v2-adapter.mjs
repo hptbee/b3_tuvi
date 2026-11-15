@@ -10,7 +10,7 @@ import { SHA_RE, makeGit } from './verify-owner-range.mjs';
 import { makeTrustedBase } from './oa1-adapter.mjs';
 import { parseAdoptionPins } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
 import { __claimTrustedBaseV2Minter } from '../../backend/src/knowledge/semantics/domainContracts/trustedBaseV2Registry.js';
-import { AUTHORITY_V2_LANE, V2_GENESIS_PATH, V2_PINS_PATH, V2_RECORD_PATHS, parseV2Genesis } from '../../backend/src/knowledge/semantics/domainContracts/authorityV2.js';
+import { AUTHORITY_V2_LANE, V2_GENESIS_PATH, V2_PINS_PATH, V2_RECORD_PATHS, V2_SCOPE_EXTENSION_PATH_RE, parseV2Genesis } from '../../backend/src/knowledge/semantics/domainContracts/authorityV2.js';
 
 const hash = text => createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex');
 const paths = new Set(V2_RECORD_PATHS);
@@ -101,6 +101,19 @@ export function makeTrustedBaseV2({ repoRoot, revision, trustedRef = 'refs/remot
         historyCache.set(cacheKey, result);
         return [...result];
     };
+    // A code-pinned scope extension (authorityV2.js V2_SCOPE_EXTENSIONS): one immutable introduction, every touching commit after the
+    // genesis introduction, and the pinned bytes on the trusted base. [] means valid; anything else keeps that extension inactive.
+    const scopeExtensionHistoryProblems = (extensionPath, extensionSha256) => {
+        if (typeof extensionPath !== 'string' || !V2_SCOPE_EXTENSION_PATH_RE.test(extensionPath) || typeof extensionSha256 !== 'string' || !/^[a-f0-9]{64}$/.test(extensionSha256)) return ['INVALID_SCOPE_EXTENSION_IDENTITY'];
+        const { errors: genesisErrors, intro } = genesisState();
+        const errors = [...genesisErrors];
+        const afterGenesis = sha => intro !== null && ancestor(intro, sha);
+        immutableHistory(extensionPath, extensionSha256, errors, 'SCOPE_EXTENSION');
+        for (const sha of touching(extensionPath) ?? []) if (!afterGenesis(sha)) errors.push('SCOPE_EXTENSION_HISTORY_BEFORE_GENESIS');
+        const text = base.readText(extensionPath);
+        if (typeof text !== 'string' || hash(text) !== extensionSha256) errors.push('SCOPE_EXTENSION_NOT_ON_TRUSTED_BASE');
+        return [...new Set(errors)];
+    };
     return mintTrustedBaseV2({ lane: AUTHORITY_V2_LANE, revision: base.revision, evaluatedRevision: base.evaluatedRevision, readText: base.readText,
-        readTextAt: base.readTextAt, isAncestor: base.isAncestor, recordHistoryProblems, genesisIntroduction: () => genesisState().intro });
+        readTextAt: base.readTextAt, isAncestor: base.isAncestor, recordHistoryProblems, scopeExtensionHistoryProblems, genesisIntroduction: () => genesisState().intro });
 }

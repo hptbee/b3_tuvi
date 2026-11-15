@@ -1,0 +1,35 @@
+{
+  "id": "P2-BR.adoption",
+  "schema": "b3.owner-adoption/1",
+  "status": "ADOPTED",
+  "decisionRef": {
+    "spec": "backend/src/knowledge/semantics/domainContracts/p2-brightness-decisions.v1.json",
+    "specSha256": "b4c68771a6a98e7bc85bde7b9bbaaee7ca7c3aa368eb5b4da539829c53adb9f3",
+    "decisionId": "P2-DFR-BR/1",
+    "reviewedContract": "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md"
+  },
+  "decision": "ADOPT",
+  "statementsAdopted": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "owner": {
+    "kind": "owner",
+    "login": "hptbee"
+  },
+  "adoptedAt": "2026-11-15T11:06:37Z",
+  "reviewedCommit": "8149500f627a770724f3b94cca95ebc894fce41d",
+  "ownerStatement": {
+    "kind": "github-issue-comment",
+    "url": "https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379"
+  },
+  "answers": {
+    "recordedBy": "Agent-drafted references to committed files (Claude Code, claude-opus-5-5). They are not owner words; the owner's instruction is the comment at ownerStatement.url.",
+    "scopeExtension": "docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json (one-off, Option B)",
+    "ownerDecision": "docs/planning/adoption/OD-D1D6-P2-01.decision.md sha256 0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1",
+    "clarification": "docs/planning/adoption/OD-D1D6-P2-01a.clarification.md sha256 46df46ec9dde08d519c3792081f96de9c73e67435132e41699cc77842b2419f6",
+    "q1fReviews": "docs/knowledge/research/d1-d6-brightness-decision/q1f-reviews/Q1F-review-A.json sha256 c51f94547ee36970b95b683614a06b5acec66f5ba3c26e0ca5fb053ed1b75b32; Q1F-review-B.json sha256 75640eda96cafe1619db977a029d3f8a44b8554cb599af351f4ff490943aa06a",
+    "notAdopted": "FX-1 (Thien Luong at Than); any verse referent (Q2); any T1, WQC or Ming table for J2 clauses; day/night boundaries other than the Ty/Ngo hours; DN-COMBINED outside No Boc and Tai Bach; the Menh scope of MDC-D1-D6/1#D1"
+  }
+}

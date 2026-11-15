@@ -289,6 +289,20 @@ Owner decision OD-AUTH-HIST-1 selected option B of [FORWARD_OPTIONS](major-remai
 - `scripts/trust/authority-v2-adapter.mjs` `makeTrustedBaseV2` reuses the v1 acceptance checks (origin/main ancestry, base precedes HEAD, full SHAs, no shallow/replaced/Git-less history) and applies immutable-record / append-only-pin history to v2 paths only, starting at the single genesis introduction. v1 paths and `adoptionPins.json` are never consulted, so the v1 edge neither validates nor poisons v2.
 - `resolveDomainContractAuthorityV2` / `loadDomainContractAuthorityV2` mint a capability in mode `OWNER_ADOPTION_V2`, inspected with `inspectAuthorityV2` / `activeDecisionsV2` (the v1 helpers return nothing for it). Unknown operands, a v1 base, retired digests or missing v1 evidence close it. A contract active in both lanes is closed; there is no precedence or fallback.
 
+### Add-only scope extensions (generic mechanism PROPOSED; authorized one-off for MDC-P2BR/1 only)
+
+> **Status.** The generic, reusable mechanism stays PROPOSED and is not settled policy. The owner authorized it **only as a one-off for `MDC-P2BR/1`** in OD-D1D6-P2-02 (https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379): "a one-off authority-model change ... limited to this contract and not a reusable policy ... Any further scope extension needs a new decision." Exactly one extension is pinned: `AUTHORITY_V2.scope-001.json` (LF sha256 `e3ad08e9…89089`). A second extension needs a new owner decision on the mechanism itself, not only on the contract. The extension takes effect at runtime only after a separate reviewed PR moves `V3_DOMAIN_AUTHORITY_V2_BASE` to a main commit that carries it.
+
+The genesis scope cannot grow in place. An edited genesis closes the lane. A contract outside it (today `MDC-P2BR/1`) therefore needs a separate immutable **scope extension** at `docs/planning/adoption/v2/AUTHORITY_V2.scope-NNN.json` (schema `b3.domain-authority-v2-scope-extension/1`).
+
+- **Pinning.** Its LF sha256 is pinned in code: `V2_SCOPE_EXTENSIONS` in `authorityV2.js`, mirrored by `V3_V2_SCOPE_EXTENSIONS` in `v3Inputs.js`. Only a reviewed change that carries an owner instruction may append one.
+- **Content.** It names the genesis sha and an owner-instruction GitHub URL. It may only add contracts that are not already in scope.
+- **When it counts.** `effectiveV2Scope` uses an extension only when its pinned bytes are at head and on the v2 trusted base, with one immutable introduction after the genesis (`scopeExtensionHistoryProblems` in `authority-v2-adapter.mjs`).
+- **Failure.** A failing extension adds no scope and is never a lane-wide problem.
+- **What it grants.** It activates nothing. The added contract still needs its own pinned v2 record on the base.
+
+Both lists hold the single one-off pin (`V2_SCOPE_EXTENSIONS` in `authorityV2.js`, `V3_V2_SCOPE_EXTENSIONS` in `v3Inputs.js`). At the current base `8bb26890` the extension is not on the base, so the effective runtime scope is still exactly the genesis scope. A v2 owner record's citation keys come from `statementsAdopted`; a delegated record's come from `scope.decisionKeys`. The pending MDC-P2BR/1 adoption is described in [P2-BR.ADOPTION_HANDOFF.md](../planning/adoption/P2-BR.ADOPTION_HANDOFF.md). Tests: `backend/test/domainAuthorityV2ScopeExtension.test.mjs`.
+
 ### Runtime wiring (switched on)
 
 `v3Runtime.js` exports `V3_DOMAIN_AUTHORITY_V2_BASE = '8bb26890320da7fd7cf233428b1127339a704995'`: the merge of #530, the earliest main-line owner merge that carries the genesis, the v2 records and `adoptionPins.v2.json`, byte-identical to every file the v2 lane reads on main today. Only a reviewed change may move it, to the full SHA of an accepted origin/main commit carrying the v2 records; no env var, flag, option or request input sets it. With it null (the lane-off control the tests pass explicitly), `loadPublishedDomainAuthority` returns the v1 capability exactly as before and never resolves the v2 lane. The Git-less production image still yields no domain capability at all, so it serves no `servedUnder` record (v1 or v2).

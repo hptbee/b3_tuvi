@@ -1,0 +1,110 @@
+{
+  "id": "P2-BR.adoption.v2.proposed",
+  "schema": "b3.owner-adoption-proposal/1",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "preparedBy": "Claude Code (claude-opus-5-5), Workstream C / Agent 7, 2026-11-15. This file is a DRAFT prepared for the owner. It is not an adoption, approval, review, owner statement or authorization, and it is never edited into one. It contains no owner words beyond the already-recorded OD-D1D6-P2-01 / OD-D1D6-P2-01a references.",
+  "pendingOwnerInstruction": "The owner has decided the domain rule (OD-D1D6-P2-01, OD-D1D6-P2-01a) but has not yet given (a) a decision on the proposed scope-extension mechanism, which is itself an authority-model change (reusable or one-off), (b) an instruction that adds MDC-P2BR/1 to the AUTHORITY_V2 lane scope, or (c) an ADOPT statement in the form the runtime accepts. See docs/planning/adoption/P2-BR.ADOPTION_HANDOFF.md.",
+  "decisionRef": {
+    "spec": "backend/src/knowledge/semantics/domainContracts/p2-brightness-decisions.v1.json",
+    "specSha256AtPreparation": "b4c68771a6a98e7bc85bde7b9bbaaee7ca7c3aa368eb5b4da539829c53adb9f3",
+    "decisionId": "P2-DFR-BR/1",
+    "reviewedContract": "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md",
+    "reviewedContractSha256AtPreparation": "8a791d88616bf27dcab89a4f699f157a51cf8d05e737057125cc8e27fe7108a7",
+    "candidateReviewedCommit": "8149500f627a770724f3b94cca95ebc894fce41d",
+    "candidateReviewedCommitNote": "Merge of #602 on main; carries the contract and spec bytes above (verified LF sha256 at that commit)."
+  },
+  "ownerDecisionRecords": [
+    {
+      "path": "docs/planning/adoption/OD-D1D6-P2-01.decision.md",
+      "sha256": "0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1"
+    },
+    {
+      "path": "docs/planning/adoption/OD-D1D6-P2-01a.clarification.md",
+      "sha256": "46df46ec9dde08d519c3792081f96de9c73e67435132e41699cc77842b2419f6"
+    }
+  ],
+  "q1fReviews": [
+    {
+      "path": "docs/knowledge/research/d1-d6-brightness-decision/q1f-reviews/Q1F-review-A.json",
+      "sha256": "c51f94547ee36970b95b683614a06b5acec66f5ba3c26e0ca5fb053ed1b75b32",
+      "decision": "approved",
+      "model": "claude-opus-5-5 (self-reported)",
+      "reviewedHead": "ab131e4b24657877d67402105794ce6384b194ef"
+    },
+    {
+      "path": "docs/knowledge/research/d1-d6-brightness-decision/q1f-reviews/Q1F-review-B.json",
+      "sha256": "75640eda96cafe1619db977a029d3f8a44b8554cb599af351f4ff490943aa06a",
+      "decision": "approved",
+      "model": "claude-opus-5-5 (self-reported)",
+      "reviewedHead": "ab131e4b24657877d67402105794ce6384b194ef"
+    }
+  ],
+  "w2ProfileApprovalAtRuntime": {
+    "source": "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json (pinned 4f0383b9...; active in the combined capability since #600)",
+    "profile": "w2-iztro-juan2 v1, contentSha256 f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555, covers INF-W2-FOLD-01",
+    "note": "MDC-P2BR/1 approves no profile. The palace hook reads the W2 approval that the active v2 D-1 record carries. If that record ever closes, every P2 brightness leaf returns PROFILE_NOT_APPROVED (fail closed)."
+  },
+  "ownerSection": {
+    "completedBy": "OWNER_ONLY",
+    "suggestedOwnerComment": "AGENT-DRAFTED SUGGESTION, not owner words; the owner may change it, choose another mechanism, or refuse. Post on draft PR #606 so the comment has an #issuecomment-N permalink. Two variants are in P2-BR.ADOPTION_HANDOFF.md section 4. Option A (reusable mechanism) and Option B (one-off for MDC-P2BR/1). Both explicitly authorize the scope-extension mechanism as an authority-model change, add MDC-P2BR/1 (P2-BR, P2-BR-DN, P2-D6-LABELS) to the AUTHORITY_V2 scope, and ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3. Dropping S3 (D-6 labels) is a valid choice; S2 needs S1.",
+    "scopeExtensionPath": "docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json",
+    "scopeExtensionTemplate": {
+      "schema": "b3.domain-authority-v2-scope-extension/1",
+      "lane": "AUTHORITY_V2",
+      "purpose": "Add-only scope extension of the AUTHORITY_V2 lane: adds MDC-P2BR/1 (owner decisions OD-D1D6-P2-01, OD-D1D6-P2-01a). Scope only: this file adopts no decision and activates nothing.",
+      "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+      "ownerInstruction": {
+        "decisionId": "<owner decision id, e.g. OD-D1D6-P2-02>",
+        "url": "<https://github.com/hptbee/b3_tuvi/pull/N#issuecomment-M of the owner's comment; a bare /pull/N is refused>",
+        "verbatim": "<the owner's comment text, copied exactly>",
+        "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+      },
+      "contracts": [
+        {
+          "contractId": "MDC-P2BR/1",
+          "decisions": [
+            "P2-BR",
+            "P2-BR-DN",
+            "P2-D6-LABELS"
+          ]
+        }
+      ]
+    },
+    "recordPath": "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+    "recordTemplate": {
+      "id": "P2-BR.adoption",
+      "schema": "b3.owner-adoption/1",
+      "status": "ADOPTED",
+      "decisionRef": {
+        "spec": "backend/src/knowledge/semantics/domainContracts/p2-brightness-decisions.v1.json",
+        "specSha256": "b4c68771a6a98e7bc85bde7b9bbaaee7ca7c3aa368eb5b4da539829c53adb9f3",
+        "decisionId": "P2-DFR-BR/1",
+        "reviewedContract": "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md"
+      },
+      "decision": "ADOPT",
+      "statementsAdopted": [
+        "<the statement ids the owner names: S1, S2, S3 or a subset; S2 requires S1>"
+      ],
+      "owner": {
+        "kind": "owner",
+        "login": "hptbee"
+      },
+      "adoptedAt": "<ISO-8601 UTC time of the owner's comment, not in the future>",
+      "reviewedCommit": "8149500f627a770724f3b94cca95ebc894fce41d",
+      "ownerStatement": {
+        "kind": "github-issue-comment",
+        "url": "<https://github.com/hptbee/b3_tuvi/pull/N#issuecomment-M of the owner's comment>"
+      },
+      "answers": {
+        "draftingNote": "<AGENT-DRAFTED: every value in answers was drafted by Claude Code (claude-opus-5-5) from the committed records; the owner must confirm or replace each one, and then remove this note, before the record is created>",
+        "ownerDecision": "docs/planning/adoption/OD-D1D6-P2-01.decision.md sha256 0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1",
+        "clarification": "docs/planning/adoption/OD-D1D6-P2-01a.clarification.md sha256 46df46ec9dde08d519c3792081f96de9c73e67435132e41699cc77842b2419f6",
+        "q1fReviews": "Q1F-review-A.json sha256 c51f94547ee36970b95b683614a06b5acec66f5ba3c26e0ca5fb053ed1b75b32; Q1F-review-B.json sha256 75640eda96cafe1619db977a029d3f8a44b8554cb599af351f4ff490943aa06a",
+        "notAdopted": "FX-1 (天梁申); any verse referent (Q2); any T1/WQC/Ming table for J2 clauses; day/night boundaries other than 子/午; DN-COMBINED outside Nô Bộc and Tài Bạch; the Mệnh scope of MDC-D1-D6/1#D1"
+      }
+    },
+    "activation": "Nothing here activates on its own. Activation needs, in order: the owner's comment; a reviewable PR adding the scope extension file, appending {path, sha256} to V2_SCOPE_EXTENSIONS (authorityV2.js) and V3_V2_SCOPE_EXTENSIONS (v3Inputs.js), adding the record and appending its LF sha256 to adoptionPins.v2.json; owner merge to main; then a separate reviewed change moving V3_DOMAIN_AUTHORITY_V2_BASE to that merge. Placeholders (<...>) make both templates fail closed if copied unchanged: ADOPTION_PLACEHOLDER for the record, and a parse refusal for the extension.",
+    "placeholderNote": "Every <...> value is a placeholder. In the record template it is refused as ADOPTION_PLACEHOLDER; in the extension template any '<' or '>' in a text field makes parseV2ScopeExtension refuse it, so neither template can activate if copied unchanged.",
+    "recommendedPath": "Option B (one-off for MDC-P2BR/1). The exact files are staged at docs/planning/adoption/pending/P2-BR/ (AUTHORITY_V2.scope-001.staged.json, P2-BR.adoption.v2.staged.json); only the owner comment URL, verbatim text and comment time are placeholders. scripts/trust/finish-p2br-adoption.mjs fills them after the owner comment exists. The templates below remain for reference; the staged files supersede them."
+  }
+}
