@@ -66,6 +66,30 @@ After the independent editorial reviews, five units were rejected and two approv
 
 The freeze manifest records this as revision 2. The earlier hashes are kept, and the unit packets are unchanged.
 
+## Editorial revision r3 (2026-11-15, second review)
+
+A second independent review found that the public text stated brightness-table grades, Tân Biên grades and other-entry sentences that no cited line carried (MEDIUM). Revision r3 (`wave-g2-br-vi/3`, editorial text only, encodings unchanged) fixes this:
+
+- Each host star's Juan 2 position lines are now cited and mapped per unit in the sentenceMap, and the public text quotes them:
+  - Thái Âm: J2:255-258, plus the verse line J2:260 "酉戌亥垣為得地".
+  - Cự Môn: J2:294-299.
+  - Tham Lang: J2:273, 275-277, the 閑 line J2:57 and the verse line J2:282 "四墓貪狼廟旺宮".
+- The other-entry lines are cited:
+  - J2:639 and J2:641 (Tài Bạch Vũ Khúc and Liêm Trinh with Tham Lang);
+  - J2:770 and J2:772 (Điền Trạch);
+  - J2:609 (Tử Tức Vũ Khúc);
+  - J2:664 and J2:666 (Tật Ách).
+- These statements are dropped, because a cohort cannot cite them:
+  - every Tân Biên grade, and the alternative derived from it;
+  - the Juan 3 comparison;
+  - the research-variant (dị bản) statement;
+  - the single-copy corpus remark;
+  - the false claim that the Tử Vi entry has a Tham Lang Điền Trạch sentence.
+- Each unit maps only the lines its own text rests on, so J2-644 no longer appears under the Tham Lang Tài Bạch unit.
+- The Hỏa Tinh limb wording is now literal: "có thành có bại … hoạnh phát".
+
+The prepared-cohort loader accepts the extra J2 lines once the cohort's `PREPARED_PALACE_SOURCES` `lines` list them, as in the block above. I re-ran the dry-run with that temporary registration: all 7 compile and prepare, with no refusal.
+
 ## Compile and prepare dry-run (done; shared files restored)
 
 [`tools/dry-run.mjs`](tools/dry-run.mjs) ran with the registration patch below applied **in the working tree only**. I restored the shared files with `git checkout --` before committing.
@@ -86,15 +110,15 @@ The freeze manifest records this as revision 2. The earlier hashes are kept, and
 2. `backend/src/knowledge/v3Release/v3Inputs.js` `PREPARED_PALACE_SOURCES`: add these entries. Re-check each sha256 at application time.
 
 ```js
- 'wave-g2-br-huynh-de':{ids:['P2:cu_mon:huynh_de:1','P2:tham_lang:huynh_de:1'],lines:[562,563,568,569,570,571,572,573,574],soloIds:['P2:cu_mon:huynh_de:1','P2:tham_lang:huynh_de:1'],
+ 'wave-g2-br-huynh-de':{ids:['P2:cu_mon:huynh_de:1','P2:tham_lang:huynh_de:1'],lines:[57,273,275,276,277,282,294,295,296,297,298,299,562,563,568,569,570,571,572,573,574],soloIds:['P2:cu_mon:huynh_de:1','P2:tham_lang:huynh_de:1'],
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/huynh-de-units-g2s.json',sha256:'22f23aea3facd4923fccb6b53cf8e320562a62dd611ac3895fcfa21c0dd86c2d'}},
- 'wave-g2-br-tai-bach':{ids:['P2:thai_am:tai_bach:3','P2:tham_lang:tai_bach:2'],lines:[644,645,653,654,655,656,657,658,659,660,661],soloIds:['P2:thai_am:tai_bach:3','P2:tham_lang:tai_bach:2'],
+ 'wave-g2-br-tai-bach':{ids:['P2:thai_am:tai_bach:3','P2:tham_lang:tai_bach:2'],lines:[57,255,256,257,258,260,273,275,276,277,282,639,641,644,645,653,654,655,656,657,658,659,660,661],soloIds:['P2:thai_am:tai_bach:3','P2:tham_lang:tai_bach:2'],
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/tai-bach-units-g2s.json',sha256:'2d381d6e1b03899e807adbe2afb237d38a8a24b99c94e8dc21e34cc18ea6a255'}},
- 'wave-g2-br-tat-ach':{ids:['P2:thai_am:tat_ach:1'],lines:[672,673,678,679,680,681,682,683,684,685],soloIds:['P2:thai_am:tat_ach:1'],
+ 'wave-g2-br-tat-ach':{ids:['P2:thai_am:tat_ach:1'],lines:[255,256,257,258,260,664,666,672,673,678,679,680,681,682,683,684,685],soloIds:['P2:thai_am:tat_ach:1'],
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/tat-ach-units-g2s.json',sha256:'585f4662bdc87b67b36debd9288e1405df92ec208e9a530c3c8462cc9318e991'}},
- 'wave-g2-br-tu-tuc':{ids:['P2:tham_lang:tu_tuc:1'],lines:[601,604,616,623,624,625,626,627,628,629,630],soloIds:['P2:tham_lang:tu_tuc:1'],
+ 'wave-g2-br-tu-tuc':{ids:['P2:tham_lang:tu_tuc:1'],lines:[57,273,275,276,277,282,601,604,609,616,623,624,625,626,627,628,629,630],soloIds:['P2:tham_lang:tu_tuc:1'],
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/tu-tuc-units-g2s.json',sha256:'9af3cd27ad69bd815d637e41febbeee4d3588057ef70f13e78523f23fd40289b'}},
- 'wave-g2-br-dien-trach':{ids:['P2:tham_lang:dien_trach:1'],lines:[775,780,781,782,783,784,785,786,787],soloIds:['P2:tham_lang:dien_trach:1'],
+ 'wave-g2-br-dien-trach':{ids:['P2:tham_lang:dien_trach:1'],lines:[57,273,275,276,277,282,770,772,775,780,781,782,783,784,785,786,787],soloIds:['P2:tham_lang:dien_trach:1'],
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/dien-trach-units-g2s.json',sha256:'c3c6709cfc6dbf4e3a92c28d6b97fe1d4adbcd580b4ad8fa2d5aafbaf1534a60'}},
 ```
 

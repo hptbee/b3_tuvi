@@ -13,7 +13,7 @@ import { SECTION_SCOPE_NOTICES } from '../../../../backend/src/knowledge/v3Relea
 import { CONTRACTS, DECISION_INFO } from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { RUBRIC } from '../../../../scripts/release/prepare-ai-review.mjs';
 import { PACKETS } from '../../../knowledge/research/v3-p2-wave-g2-br-successor/units.src.mjs';
-import { EDITORIALS } from './editorials.mjs';
+import { EDITORIALS, SEAT_LINES, EXTRA_LINES } from './editorials.mjs';
 import { lint } from '../wave-g2-br-cohorts/build-candidates.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -34,12 +34,16 @@ export const cohortIdOf = palace => `wave-g2-br-${palace.replace('_', '-')}`;
 export const CLEAN = Object.entries(PACKETS).filter(([, c]) => c.clean);
 if (new Set(CLEAN.map(([, c]) => c.palace)).size !== CLEAN.length) throw Error('G2S_ONE_CLEAN_PACKET_PER_PALACE');
 
-/** J2 lines a cohort cites: every unit locator and exclusion-arm line (+ J2:601 / J2:604 for Tử Tức). Equals PREPARED_PALACE_SOURCES lines. */
-export function cohortLines(packet, palace) {
-    const s = new Set();
-    for (const u of packet.units) { s.add(u.locator.line); u.exclusionArms.forEach(a => a.lines.forEach(l => s.add(l.line))); }
+/** J2 lines one unit's public text rests on (r3): its locator and exclusion-arm lines, the Juan 2 position (and 閑) lines of its host
+ *  star that state each grade the text names, the other-entry lines the text names, and J2:601 / J2:604 for Tử Tức. */
+export function unitLines(u, palace) {
+    const s = new Set([u.locator.line, ...u.exclusionArms.flatMap(a => a.lines.map(l => l.line)), ...(SEAT_LINES[u.starId] ?? []), ...(EXTRA_LINES[u.unitId] ?? [])]);
     if (palace === 'tu_tuc') { s.add(601); s.add(604); }
     return [...s].sort((a, b) => a - b);
+}
+/** J2 lines a cohort cites: the union of its units' lines. Equals the PREPARED_PALACE_SOURCES lines of the cohort. */
+export function cohortLines(packet, palace) {
+    return [...new Set(packet.units.flatMap(u => unitLines(u, palace)))].sort((a, b) => a - b);
 }
 export function build(fileName) {
     const cfg = PACKETS[fileName], pkt = RD + fileName, packet = JSON.parse(lf(pkt));
@@ -53,7 +57,7 @@ export function build(fileName) {
         file('EDITORIAL-POLICY', 'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md', 'editorial qualifications'),
         file('P6-PRESENTATION', 'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json', 'presentation contract'),
         ...contracts.map(x => file(`DECISION-RECORD:${x.adoptionName}`, RECORDS[x.id], RECORD_ROLE[x.id] ?? 'AI_DELEGATED_DOMAIN_DECISION record (AUTHORITY_V2)'))];
-    const ALL = sources.map(s => s.id);
+    const FILES = sources.filter(x => !x.id.startsWith('J2-')).map(x => x.id);
     return { schema: 'b3.v3-wave-editorial-candidates/2', cohortId: cohortIdOf(cfg.palace),
         about: `Private draft editorial preparation for the wave-G2 successor ${cfg.palace} unit(s) (research packet ${pkt}). READY_PENDING_DECISION; servedUnder cites the decision record of each contract (MDC-P2BR/1: owner adoption record, AUTHORITY_V2). NOT registered by this file. No editorial approval, registration or release decision.`,
         author: { kind: 'ai-agent', agent: 'claude', role: 'editorial-preparation', registeredEditorialReview: false },
@@ -65,11 +69,13 @@ export function build(fileName) {
             if (e.polarity !== u.valence.toLowerCase()) throw Error('G2S_POLARITY ' + u.unitId);
             if (cfg.palace === 'tu_tuc' && !e.editorial.relationNoticeVi.includes(SECTION_SCOPE_NOTICES.tu_tuc.text)) throw Error('G2S_TU_TUC_NOTICE ' + u.unitId);
             const unitContracts = CONTRACTS.filter(x => u.blockers.some(k => DECISION_INFO[k]?.contractId === x.id));
-            return { unitId: u.unitId, editorialVersion: 'wave-g2-br-vi/2',
+            // r3: each unit maps only the J2 lines its text rests on (no cohort-wide citation that supports nothing in this unit).
+            const ids = [...unitLines(u, cfg.palace).map(n => 'J2-' + n), ...FILES.filter(id => !id.startsWith('DECISION-RECORD:') || unitContracts.some(x => id === `DECISION-RECORD:${x.adoptionName}`))];
+            return { unitId: u.unitId, editorialVersion: 'wave-g2-br-vi/3',
                 servedUnder: { decisions: [...u.blockers], adoptionRecordSha256s: unitContracts.map(x => sha(raw(RECORDS[x.id]))) },
                 editorial: e.editorial, scope: 'STAR_PLACEMENT',
                 anchors: { hostStarId: u.starId, functionPalaceId: u.palace, cohostStarIds: [], cohostMode: 'NAMED_IN_CONDITION' },
-                sentenceMap: FIELDS.map(field => ({ field, sha256: sha(canonicalJson(e.editorial[field])), sourceIds: ALL })) };
+                sentenceMap: FIELDS.map(field => ({ field, sha256: sha(canonicalJson(e.editorial[field])), sourceIds: ids })) };
         }) };
 }
 /** Pre-registration review bundle (b3.ai-review-bundle/1 field set; null digests until registration). Not a review. */
@@ -85,7 +91,7 @@ export function bundle(fileName, cand) {
         definition: { unitId: u.unitId, scope: 'STAR_PLACEMENT', clause: u.clause, clauseSha256: sha(u.clause), anchors: cand.anchors, condition: u.condition, exclusion: u.exclusion,
             conventions: u.conventions, alternatives: u.alternatives, attributes: { valence: u.valence, domains: u.domains, sourceTiming: u.timing }, notComputable: u.notComputable, notes: u.notes,
             servedUnder: cand.servedUnder, sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
-        citations: cohortLines(packet, cfg.palace).map(n => ({ ...span(n), sourceId: 'ziwei-quanshu-iztro-transcription', editionId: 'iztro-juan2-2f00e2ab0c80', witnessFamily: 'QING_IZTRO' })),
+        citations: unitLines(u, cfg.palace).map(n => ({ ...span(n), sourceId: 'ziwei-quanshu-iztro-transcription', editionId: 'iztro-juan2-2f00e2ab0c80', witnessFamily: 'QING_IZTRO' })),
         rubric: RUBRIC,
         servingRules: ['Only the exact registered unit and digest may be served, with complete conditions, exclusions, adverse polarity and all disclosures.',
             'Brightness is evaluated only by MDC-P2BR/1#P2-BR at the trusted base.',
