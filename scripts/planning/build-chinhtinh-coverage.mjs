@@ -383,8 +383,10 @@ const LEFT_RULES = {
   'WQC registration (Q-BR-03, INF-WQC-01)': { kind: 'NOT_CLAUSE', why: 'no current claim binds the WQC profile (docs/engineering/BRIGHTNESS_ADJUDICATION.md option 03-B)' },
   'DK.D1 extension to P2 palace units': { kind: 'LEXICAL', open: 'OPEN:D1-NOT-P2', test: (s, b, palace) => palace !== 'menh' },
   'D6 display labels (S3)': { kind: 'NOT_CLAUSE', why: 'display labels only' },
-  'S3 / D3-HUA-AGREE (not selected)': { kind: 'RUNTIME', why: 'disputed Hóa cells evaluate UNRESOLVED per stem (d3TuHoa.js unassignedCellGuard); MDC-D3/1#D3-HUA-AGREE stays an inactive key' },
-  'disputed cells 庚 Khoa, 庚 Kỵ, 辛 Quyền, 壬 Khoa where they decide the result': { kind: 'RUNTIME', why: 'per chart stem (d3TuHoa.js unassignedCellGuard)' },
+  // S3 gates the clause, not the chart: d8Conventions.js refuses a Hóa unit (TU_HOA_HUA_AGREE_NOT_ADOPTED; CONVENTION_NOT_ADOPTED while
+  // MDC-D8/1#D8-L-AGREE/2 is inactive). Any Hóa token therefore keeps the inactive key MDC-D3/1#D3-HUA-AGREE open (broad test).
+  'S3 / D3-HUA-AGREE (not selected)': { kind: 'LEXICAL', open: DK.D3_HUA_AGREE, test: (s) => /化[祿權科忌]|[祿權科忌]|化/.test(s) },
+  'disputed cells 庚 Khoa, 庚 Kỵ, 辛 Quyền, 壬 Khoa where they decide the result': { kind: 'RUNTIME', why: 'per chart stem: the profile merge raises TU_HOA_PROFILE_DEPENDENT (interpretationV3/domainContractBatch.js:219, :345)' },
   '化吉 (not a Hóa operand; J2:147, 183, 308, 638)': { kind: 'LEXICAL', open: 'OPEN:D3-HUAJI', test: (s) => /化吉/.test(s) },
   '限 (decadal / annual) Hóa; natal only': { kind: 'LEXICAL', open: 'OPEN:TEMPORAL', test: (s) => /限|流年/.test(s) },
   'zone of a Hóa operand where the clause names no verb': { kind: 'LEXICAL', open: 'OPEN:D3-HOA-ZONE-NO-VERB', test: (s) => hoaWithoutVerb(s) },
