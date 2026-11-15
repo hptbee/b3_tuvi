@@ -29,12 +29,15 @@ const REASONS = {
   NO_WITNESS_GIVES_YEAR_STEM_RULE: 'Chưa bản nguồn nào nêu quy tắc theo can năm xem', TU_HOA_HAN_NO_APPROVED_FORMULA: 'Chưa có công thức Tứ Hóa hạn được duyệt',
   INTERPRETATION_BLOCKED_BRANCH_PLACEMENT_ONLY: 'Chỉ an vị trí, chưa được diễn giải', NO_SOURCE_BACKED_PLACEMENT_RULE: 'Chưa có quy tắc an sao có nguồn',
   ANNUAL_MA_PROPOSAL_UNAVAILABLE: 'Đề xuất an Thiên Mã lưu chưa sẵn sàng',
+  DIRECTION_REVIEWER_DISAGREEMENT: 'Người thẩm định không thống nhất về chiều an sao; chiều hiện dùng là quy ước kỹ thuật',
+  DECADE_MUTAGEN_PALACE_UNMAPPED: 'Không ánh xạ được Tứ Hóa đại vận vào cung nguyên cục nên không tính',
 };
 const SIGNALS = { PROFILE_DISAGREEMENT: 'Các hồ sơ cho vị trí khác nhau', PROFILE_POSITION_COINCIDENCE: 'Các hồ sơ trùng vị trí',
   POINTER_OVERLAP: 'Nhiều con trỏ cùng rơi vào một cung', MUTAGEN_STACKING: 'Tứ Hóa nguyên cục và Tứ Hóa đại vận cùng một cung',
   TU_HOA_SCHOOL_TABLE_VARIANT: 'Các bảng Tứ Hóa theo trường phái ghi khác nhau', CALENDAR_UNCERTAINTY: 'Lịch chưa chắc chắn', CALENDAR_CONVENTION_DISCLOSURE: 'Công bố quy ước lịch' };
 const DISPOSITIONS = { KEPT_VISIBLE_NO_SELECTION: 'giữ nguyên, không chọn', NO_ALIAS_IDENTITIES_STAY_SEPARATE: 'không gộp định danh',
-  STRUCTURAL_COINCIDENCE_NO_NETTING: 'trùng hợp cấu trúc, không bù trừ', STRUCTURAL_NO_POLARITY_NETTING: 'chỉ là cấu trúc, không bù trừ cát hung',
+  STRUCTURAL_COINCIDENCE_NO_NETTING: 'trùng hợp cấu trúc, không bù trừ',
+  UNRESOLVED_CANDIDATE_COINCIDENCE_NO_NETTING: 'trùng hợp giữa các vị trí ứng viên chưa xác định, không bù trừ', STRUCTURAL_NO_POLARITY_NETTING: 'chỉ là cấu trúc, không bù trừ cát hung',
   KEPT_VISIBLE_NO_TABLE_CHOSEN: 'giữ nguyên, không chọn bảng', AFFECTED_LAYERS_NOT_PLACED: 'các lớp bị ảnh hưởng không được an vị trí', DISCLOSED_POSITIONS_KEPT: 'đã công bố, vẫn giữ vị trí' };
 const TARGETS = { DAI_VAN: 'Đại Vận', TIEU_VAN: 'Tiểu Vận', LUU_THAI_TUE: 'Lưu Thái Tuế', LUU_NIEN: 'Lưu Niên', DAI_VAN_TU_HOA: 'Tứ Hóa đại vận',
   ANNUAL_TU_HOA: 'Tứ Hóa năm', ANNUAL_STARS: 'Sao lưu năm', OVERLAYS: 'Chồng lớp lên nguyên cục', SIGNALS: 'Tín hiệu cấu trúc' };
@@ -74,7 +77,7 @@ export function TemporalEvaluationPanel({ resource, onNavigate }) {
   const [decade, annual] = [e.transformations.find(t => t.transformationId === 'DAI_VAN_TU_HOA'), e.transformations.find(t => t.transformationId === 'ANNUAL_TU_HOA')];
   return <section className="v3-preview private-synthesis" aria-label="Kết quả đánh giá thời hạn nội bộ">
     <p>Năm âm lịch xem: {v.viewingLunarYear ?? 'chưa xác định'}{v.yearStem && v.yearBranch ? ` (${v.yearStem} ${v.yearBranch})` : ''} · tuổi mụ: {v.nominalAge ?? 'chưa xác định'}.</p>
-    <p role="note">Chưa có luận giải thời hạn được phát hành. Các vị trí dưới đây là kết quả tính toán theo từng hồ sơ, không phải dự đoán, và không nêu ngày xảy ra sự việc. Không bù trừ cát hung, không chấm điểm.</p>
+    <p role="note">Mọi vị trí thời hạn hiện là ứng viên chưa xác định (UNRESOLVED) cho tới khi quyết định D-7 chọn hồ sơ. Chưa có luận giải thời hạn được phát hành. Các vị trí dưới đây là kết quả tính toán theo từng hồ sơ, không phải dự đoán, và không nêu ngày xảy ra sự việc. Không bù trừ cát hung, không chấm điểm.</p>
     <h4>Các lớp thời hạn</h4>
     {e.layers.map(layer => <article key={layer.layerId} className="v3-preview-unit" aria-label={layer.nameVi}>
       <h5>{layer.nameVi} <Badge value={layer.resolution} /></h5>
@@ -105,7 +108,7 @@ export function TemporalEvaluationPanel({ resource, onNavigate }) {
         {o.isMenh ? <span className="private-synthesis-badge">Mệnh</span> : null}{o.isThan ? <span className="private-synthesis-badge">Thân</span> : null}
         {' '}· {o.pointers.map(p => sourceLabel(p.source)).filter((x, i, a) => a.indexOf(x) === i).join(', ')}</summary>
       <div className="private-synthesis-body">
-        <ul>{o.pointers.map((p, i) => <li key={i}>{sourceLabel(p.source)} — {p.source === 'DAI_VAN_TU_HOA' ? starName(p.ref) : profileLabel(p.sourceProfileId)} · {ADOPTION[p.profileAdoption] ?? p.profileAdoption}</li>)}</ul>
+        <ul>{o.pointers.map((p, i) => <li key={i}>{sourceLabel(p.source)} — {p.source === 'DAI_VAN_TU_HOA' ? starName(p.ref) : p.source?.startsWith('ANNUAL_STAR:') ? (ANNUAL_STARS[p.source.slice(12)] ?? p.source) : profileLabel(p.sourceProfileId)} · {ADOPTION[p.profileAdoption] ?? p.profileAdoption} <Badge value={p.resolution} /></li>)}</ul>
         {o.natalStars?.length > 0 && <p>Sao nguyên cục: {o.natalStars.map(s => starName(s.starId)).join(', ')}</p>}
         {o.natalMutagens?.length > 0 && <p>Tứ Hóa nguyên cục: {o.natalMutagens.map(m => `${starName(m.mutagenId)}${m.sourceStarId ? ` (${starName(m.sourceStarId)})` : ''}`).join(', ')}</p>}
         {o.natalFormations?.length > 0 && <p>Cách cục nguyên cục liên quan: {o.natalFormations.map(f => `${f.name ?? f.formationId} (${f.status})`).join(', ')} — chưa có luận giải.</p>}
@@ -115,7 +118,9 @@ export function TemporalEvaluationPanel({ resource, onNavigate }) {
     <h4>Tín hiệu cấu trúc</h4>
     {e.signals.length ? <ul>{e.signals.map((s, i) => <li key={i}>{SIGNALS[s.kind] ?? s.kind}{s.layerId ? ` — ${TARGETS[s.layerId] ?? s.layerId}` : ''}
       {Number.isInteger(s.branchIndex) ? ` — cung ${overlayLabel(s)}` : ''}
-      {' '}({DISPOSITIONS[s.disposition] ?? s.disposition})</li>)}</ul> : <p>Không có tín hiệu cấu trúc.</p>}
+      {' '}({DISPOSITIONS[s.disposition] ?? s.disposition}){s.resolution && <> <Badge value={s.resolution} /></>}
+      {Array.isArray(s.provenance) && s.provenance.length > 0 && <ul className="private-synthesis-reasons">{s.provenance.map(x => <li key={x.source}>
+        {sourceLabel(x.source)}: <Badge value={x.resolution} /> · {(x.profileAdoption ?? []).map(a => ADOPTION[a] ?? a).join(', ')}</li>)}</ul>}</li>)}</ul> : <p>Không có tín hiệu cấu trúc.</p>}
     <h4>Khoảng trống luận giải thời hạn</h4>
     <ul>{e.prose.gaps.map(g => <li key={g.target}>{TARGETS[g.target] ?? g.target}: {GAPS[g.gapCode] ?? GAPS.NO_RELEASED_TEMPORAL_CLAUSE}
       {g.candidateClauses?.length > 0 && <> Ứng viên nghiên cứu: {g.candidateClauses.map(c => <Code key={c.candidateId}>{`${c.candidateId} · ${c.publicationReadiness}`}</Code>)}</>}</li>)}</ul>

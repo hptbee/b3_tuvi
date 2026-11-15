@@ -124,7 +124,14 @@ The adapter requires all of the following:
 - the chart digest is bound to the committed chart;
 - `interpretation: null`, `UNAVAILABLE` and `WITHHELD`;
 - `method: NONE`, `polarityNetting: NOT_PERFORMED` and `scoring: NONE`;
-- `prose.items` is empty.
+- `prose.items` is empty;
+- **no `RESOLVED*` value without an OWNER_ADOPTED convention** (`temporalAdoptionViolation`, after the #608 review fixes at 3e1f44ef). The whole response is rejected if:
+  - the convention register marks as OWNER_ADOPTED anything outside the frontend allowlist `OWNER_ADOPTED_TEMPORAL_CONVENTIONS`, which today is only the calendar and timezone conventions (OD-CAL-01). A future adoption needs a reviewed change here too;
+  - a candidate's `profileAdoption` disagrees with the register;
+  - a layer is RESOLVED without an adopted candidate at its `resolvedBranch`;
+  - a transformation or annual star is `RESOLVED*` without an adopted convention;
+  - an overlay pointer is RESOLVED without OWNER_ADOPTED;
+  - a signal is RESOLVED while its `provenance` (or, for `MUTAGEN_STACKING`, its Tứ Hóa pointers) is not entirely RESOLVED and OWNER_ADOPTED; a RESOLVED signal with no provenance is also rejected.
 
 The form asks for a viewing date (the user picks it; none is chosen for them) and an explicit age convention:
 
@@ -137,7 +144,8 @@ The presentation shows:
 
 - **Layers.** Each layer has a resolution badge (UNRESOLVED is marked explicitly). Its candidates appear side by side with the profile label, school, adoption state, calculated branch, natal palace link and reason codes, plus a profile-agreement note.
 - **Đại Vận Tứ Hóa (modern) and annual Tứ Hóa (UNRESOLVED).** School-table variance is listed for attribution only.
-- **Annual stars.**
+- **Annual stars.** Thiên Đức and Nguyệt Đức are now UNRESOLVED placement candidates (D-7, reviewer disagreement on direction) and carry an UNRESOLVED badge.
+- **Overlay pointers and signals with their `resolution` badge and per-source `provenance`.**
 - **Overlays.** They are marked as geometry, not occupancy.
 - **Signals, with their dispositions.**
 - **Per-target gap notices.** Each says "Chưa có luận giải thời hạn được phát hành."

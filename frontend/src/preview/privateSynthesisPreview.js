@@ -113,6 +113,42 @@ export function makeTemporalEvaluationRequest(date, ageConvention, age) {
 export function temporalEvaluationSelection(chartId, evaluation) {
   return id(chartId) && evaluation ? { kind: 'temporal-evaluation', chartId, requestId: crypto.randomUUID(), evaluation } : null;
 }
+/**
+ * Conventions the frontend accepts as owner-adopted (OD-CAL-01). A new adoption needs a reviewed code change here too,
+ * so a server value alone can never make a temporal item RESOLVED in this view.
+ */
+export const OWNER_ADOPTED_TEMPORAL_CONVENTIONS = Object.freeze(['CALENDAR_B3_VIETNAMESE_UTC7_V1', 'TIMEZONE_ASIA_HO_CHI_MINH']);
+const resolvedValue = v => typeof v === 'string' && /^RESOLVED/.test(v);
+/**
+ * Fail closed: true when any RESOLVED* value lacks an OWNER_ADOPTED convention (#608 review contract). Covers layers,
+ * candidates' register entries, transformations, annual stars, overlay pointers and signals (with their provenance).
+ */
+export function temporalAdoptionViolation(e) {
+  const register = new Map(e.conventions.map(c => [c.id, c.adoption]));
+  if ([...register].some(([cid, adoption]) => adoption === 'OWNER_ADOPTED' && !OWNER_ADOPTED_TEMPORAL_CONVENTIONS.includes(cid))) return true;
+  const adopted = (conventionId, profileAdoption) => profileAdoption === 'OWNER_ADOPTED' && register.get(conventionId) === 'OWNER_ADOPTED';
+  for (const layer of e.layers) {
+    if (!Array.isArray(layer.candidates)) return true;
+    for (const c of layer.candidates) if (c.profileAdoption !== (register.get(c.conventionId) ?? 'NOT_ADOPTED')) return true;
+    if (resolvedValue(layer.resolution) && !layer.candidates.some(c => adopted(c.conventionId, c.profileAdoption) && c.physicalBranch?.index === layer.resolvedBranch)) return true;
+  }
+  for (const t of [...e.transformations, ...e.annualStars]) if (resolvedValue(t.resolution) && !adopted(t.conventionId, t.profileAdoption)) return true;
+  const pointers = e.overlays.flatMap(o => Array.isArray(o.pointers) ? o.pointers.map(p => ({ ...p, branchIndex: o.branchIndex })) : [null]);
+  for (const p of pointers) if (!p || !['RESOLVED', 'UNRESOLVED'].includes(p.resolution) || (p.resolution === 'RESOLVED' && p.profileAdoption !== 'OWNER_ADOPTED')) return true;
+  for (const sig of e.signals) {
+    if (sig.resolution === undefined) continue; // signals without a resolution field carry no positional claim
+    if (!['RESOLVED', 'UNRESOLVED'].includes(sig.resolution)) return true;
+    if (sig.resolution !== 'RESOLVED') continue;
+    if (Array.isArray(sig.provenance)) {
+      if (!sig.provenance.length || !sig.provenance.every(x => x.resolution === 'RESOLVED' && Array.isArray(x.profileAdoption) && x.profileAdoption.length
+        && x.profileAdoption.every(a => a === 'OWNER_ADOPTED'))) return true;
+    } else if (sig.kind === 'MUTAGEN_STACKING') {
+      const own = pointers.filter(p => p.branchIndex === sig.branchIndex && p.source === 'DAI_VAN_TU_HOA');
+      if (!own.length || !own.every(p => p.resolution === 'RESOLVED' && p.profileAdoption === 'OWNER_ADOPTED')) return true;
+    } else return true;
+  }
+  return false;
+}
 export async function adaptTemporalEvaluationPreview(raw, selection, committed) {
   const invalid = { state: 'invalid_response' };
   try {
@@ -125,7 +161,7 @@ export async function adaptTemporalEvaluationPreview(raw, selection, committed) 
       || e.interpretation !== null || e.interpretationStatus !== 'UNAVAILABLE' || e.publicRelease !== 'WITHHELD' || e.method !== 'NONE'
       || e.polarityNetting !== 'NOT_PERFORMED' || e.scoring !== 'NONE' || !Array.isArray(e.prose?.items) || e.prose.items.length !== 0
       || !['layers', 'transformations', 'annualStars', 'overlays', 'signals', 'conventions'].every(k => Array.isArray(e[k]))
-      || typeof e.evaluationId !== 'string' || !e.evaluationId.startsWith('temporal-evaluation:')) return invalid;
+      || typeof e.evaluationId !== 'string' || !e.evaluationId.startsWith('temporal-evaluation:') || temporalAdoptionViolation(e)) return invalid;
     return { state: 'ready', selection: wire.selection, evaluation: e };
   } catch { return invalid; }
 }
