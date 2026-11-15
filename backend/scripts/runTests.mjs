@@ -310,6 +310,7 @@ export const unitTests = [
     'test/recordRevisions.test.mjs',
     'test/supportingRecordRevisions.test.mjs',
     'test/supportingReleaseAudit.test.mjs',
+    'test/supportingSourceReproducibility.test.mjs',
     'test/contextualRelease.test.mjs',
     'test/starReleaseRuntime.test.mjs',
     'test/starRuntimePackaging.test.mjs',

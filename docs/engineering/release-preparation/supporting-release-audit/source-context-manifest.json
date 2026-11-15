@@ -1,0 +1,185 @@
+{
+  "schema": "b3.supporting-private-context-reproduction/2",
+  "notice": "Metadata only: a public PDF identity, page locators, section-number headings, transforms and sha256 hashes. It holds no source text. The rebuilt contexts are Git-ignored private review input under .b3/ai-review/source-context/ and are never committed or served. It grants no review, source authentication, rights clearance or publication. Supersedes docs/engineering/supporting-campaign/held-review/context-reproduction.json (kept as history). Owner decision OD-SRC-TB-01 (docs/planning/adoption/OD-SRC-TB-01.decision.md, 2026-11-14): no new Tan Bien source text may be committed; evidence is this locator + hash manifest plus a local rebuild from the PDF. Tan Bien evidence files committed before that decision (supporting-luu-ha-1 section 3.54, supporting-tanbien-pairs-1/evidence, v3-p2-supporting-*/evidence, supporting-campaign/source-audit/*/evidence) are left for a later decision. Reproducibility never relies on those committed texts: the seven records are REPRODUCIBLE_WITH_AUTHORIZED_SOURCE, never CLEAN_CHECKOUT.",
+  "source": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "pdf": {
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pageCount": 277
+    },
+    "acquisition": "Obtain the PDF from the public URL above (the same URL the committed source definitions record); it must match sha256 and pageCount exactly. The PDF and its text layer are not committed (RIGHTS_MATRIX T1-PDF2014). Lawful access to the public download is assumed, not established; rights stay UNRESOLVED."
+  },
+  "extractor": {
+    "name": "pypdf",
+    "pageText": "PdfReader(pdf bytes).pages[page1Based-1].extract_text(), CRLF to LF",
+    "versionPolicy": "No pypdf version is required. Every output must equal its contextSha256 and the committed source definition; a mismatch writes nothing.",
+    "observedReproducing": [
+      "pypdf 6.20.0 (2026-11-14, all 7 contexts byte-exact)"
+    ]
+  },
+  "reviewInput": "reviewInputSha256 = sha256(canonicalJson(bundle without currentEvaluation)) of buildBundle(...) + withCompleteSourceContext(...) at reviewedDigest, as built by scripts/release/prepare-ai-review.mjs --complete-source-context.",
+  "verification": "BYTE_AND_PARSED_TEXT_INTEGRITY_ONLY",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "contexts": [
+    {
+      "contextSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+      "format": "pdfSection",
+      "page1Based": 46,
+      "section": "3.56",
+      "transform": {
+        "kind": "headingSubstring",
+        "start": "3.56.",
+        "endExclusive": null,
+        "trim": "strip"
+      },
+      "records": [
+        {
+          "recordId": "supporting-stars-v1.thien_tai",
+          "reviewedDigest": "60812176966f56b1101b5a804fc31129dd12ebd3bc8df0024367c99bea06ac67",
+          "reviewInputSha256": "acb449394c4ed2e31d3a3c0c8300df25640aa7c7367086b21f1bf5a59e58bd54"
+        }
+      ]
+    },
+    {
+      "contextSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+      "format": "pdfSection",
+      "page1Based": 45,
+      "section": "3.47",
+      "transform": {
+        "kind": "headingSubstring",
+        "start": "3.47.",
+        "endExclusive": "3.48.",
+        "trim": "strip"
+      },
+      "records": [
+        {
+          "recordId": "supporting-stars-v1.giai_than",
+          "reviewedDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
+          "reviewInputSha256": "6ace7ad494b4c8ed1708141977480af072aacca735b4ae5cbeaa4c6d86845692"
+        }
+      ]
+    },
+    {
+      "contextSha256": "3559420875a47988e47a4b9e69e4788391027aa16d5983184c6ef07fb47c3764",
+      "format": "parsedSection",
+      "page1Based": 47,
+      "section": "3.58",
+      "transform": {
+        "kind": "pageLines",
+        "lines": [
+          6,
+          19
+        ],
+        "trim": "rstrip",
+        "joinWithSpace": [
+          16
+        ]
+      },
+      "records": [
+        {
+          "recordId": "supporting-stars-v1.thai_tue",
+          "reviewedDigest": "016389f89bf31e29fad92b16b1589801cb836aa177cb6219de15740609a38588",
+          "reviewInputSha256": "befce18dc3bc01523806a67801981a1088ca96cb8c2792700c363664843e42c0"
+        }
+      ]
+    },
+    {
+      "contextSha256": "4dbd406fe6d45605493af020d80f0ce6dabc83ff159cc1af78083d62e3b37a27",
+      "format": "parsedSection",
+      "page1Based": 47,
+      "section": "3.59 explicit individual OR branch",
+      "transform": {
+        "kind": "pageLines",
+        "lines": [
+          20,
+          27
+        ],
+        "trim": "rstrip",
+        "joinWithSpace": []
+      },
+      "records": [
+        {
+          "recordId": "supporting-stars-v1.thieu_am",
+          "reviewedDigest": "805a502ea216bc7b226e716246712e11f9bcd46deb9662e14f8e307054867982",
+          "reviewInputSha256": "2e7f63c7cfb83db3c24332dde9e632adaf1467e5daa3cafc638aa24a30debd67"
+        }
+      ]
+    },
+    {
+      "contextSha256": "ab71978ba15268134bba46d2878dfd98cab974907a505cee74342bce53b85e6b",
+      "format": "parsedSection",
+      "page1Based": 47,
+      "section": "3.60",
+      "transform": {
+        "kind": "pageLines",
+        "lines": [
+          28,
+          37
+        ],
+        "trim": "rstrip",
+        "joinWithSpace": []
+      },
+      "records": [
+        {
+          "recordId": "supporting-stars-v1.quan_phu_f9",
+          "reviewedDigest": "26162296f8d6b790145c0ce3c8d8a38260388b5a6353f4687f1baf3ffd2da062",
+          "reviewInputSha256": "15e1421d860b7a24f14da5c149e553383c90826e6eadcfe4a1db721ed6303d3d"
+        }
+      ]
+    },
+    {
+      "contextSha256": "f049315b0e8b70e336d8c7a7242d044d34d25a79014f5768df802656a354f499",
+      "format": "parsedSection",
+      "page1Based": 46,
+      "section": "3.51",
+      "transform": {
+        "kind": "pageLines",
+        "lines": [
+          3,
+          9
+        ],
+        "trim": "rstrip",
+        "joinWithSpace": []
+      },
+      "records": [
+        {
+          "recordId": "supporting-stars-v1.dau_quan",
+          "reviewedDigest": "416acc04146428cfe35f95dd783435e8f4a074b09ca2176030643176666e903e",
+          "reviewInputSha256": "1290b227f4b906c426bca670f63680b4dabe8d7a89d4cfa8e6eca8b1ed6ff419"
+        }
+      ]
+    },
+    {
+      "contextSha256": "337f3c953d4f11d5ee99d9af4c94c4ef7ec819f957f3b74c3ed7de784927020c",
+      "format": "parsedSection",
+      "page1Based": 46,
+      "section": "3.55",
+      "transform": {
+        "kind": "pageLines",
+        "lines": [
+          24,
+          28
+        ],
+        "trim": "rstrip",
+        "joinWithSpace": []
+      },
+      "records": [
+        {
+          "recordId": "supporting-stars-v1.pha_toai",
+          "reviewedDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+          "reviewInputSha256": "929430bd365f5a936422f881addbe42ab1761ce6c9c9024ecf5c9585230a5cd1"
+        }
+      ]
+    }
+  ],
+  "notReproducible": [
+    {
+      "recordId": "supporting-stars-v1.tuong_quan",
+      "contextSha256": "a207164e2dd6b892dd3ca75da8767a0fd99eabe3cd5b5a6627fe3c2f093c72d9",
+      "reason": "Record integrity: the registered publicContent carries Han characters (RECORD_MALFORMED), so no review bundle can be built. Source: no documented transform of pypdf page 48 reproduces this section 3.67 hash (four of its five clause hashes reproduce; the last clause does not). The star is served from supporting-stars-v1.tuong_quan.toan_thu."
+    }
+  ]
+}
