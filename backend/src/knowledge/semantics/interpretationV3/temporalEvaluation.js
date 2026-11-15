@@ -409,10 +409,40 @@ export function buildTemporalEvaluation(handle, rawRequest) {
         layers, transformations: [decade, annual], annualStars: stars, overlays: overlayList, signals,
         formations: { status: natal.formations.status, reasonCodes: [...natal.formations.reasonCodes], scope: 'NATAL_ONLY_REGISTERED_V1_DEFINITIONS' },
         prose,
+        presentation: TEMPORAL_PRESENTATION,
         polarityNetting: 'NOT_PERFORMED', scoring: 'NONE',
         interpretation: null, interpretationStatus: 'UNAVAILABLE', publicRelease: 'WITHHELD', method: 'NONE',
     };
+    // A period pointer is a position, never a dated life event: refuse to emit anything that reads like one.
+    if (datedEventProblems(content).length) throw Error('DATED_EVENT_CLAIM_REFUSED');
     return freeze({ ...content, evaluationId: `temporal-evaluation:${hash(content)}` });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Dated-event guard. Period layers are pointers over a span (a decade, a lunar year); no output may present one as a
+// life event on a date. The request echo, the viewing-year identity and the convention register (which names the
+// supported calendar range) are metadata and are not scanned; every claim-bearing subtree is.
+// ---------------------------------------------------------------------------------------------------------------
+export const TEMPORAL_PRESENTATION = freeze({
+    claimKind: 'PERIOD_POSITION_NOT_EVENT', datedEvents: 'FORBIDDEN', noticeCode: 'POSITIONS_ARE_NOT_LIFE_EVENTS',
+    granularity: { DAI_VAN: 'DECADE_POINTER', TIEU_VAN: 'LUNAR_YEAR_POINTER', LUU_THAI_TUE: 'LUNAR_YEAR_POINTER', LUU_NIEN: 'NONE', ANNUAL_STARS: 'LUNAR_YEAR_POINTER' },
+});
+const EVENT_KEYS = new Set(['eventDate', 'eventDates', 'eventDay', 'occursOn', 'occursAt', 'predictedDate', 'predictedEvent', 'datedEvent', 'happensOn', 'when']);
+const DATE_TEXT = [/\b\d{4}-\d{1,2}-\d{1,2}\b/u, /\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/u, /(?:^|[\s,(])ngày\s+\d{1,2}/iu, /(?:^|[\s,(])tháng\s+\d{1,2}(?:\s|$|,)/iu,
+    /(?:^|[\s,(])năm\s+\d{4}/iu, /(?:^|[\s,(])(?:sẽ|chắc chắn)\s/iu];
+const METADATA_KEYS = new Set(['request', 'view', 'conventions', 'presentation']);
+/** Paths of every value that would present a period claim as a dated or certain event. Pure; never throws. */
+export function datedEventProblems(value, path = '$', depth = 0) {
+    if (depth > 24) return [path];
+    if (typeof value === 'string') return DATE_TEXT.some(re => re.test(value)) ? [path] : [];
+    if (!value || typeof value !== 'object') return [];
+    const out = [];
+    for (const [k, v] of Object.entries(value)) {
+        if (depth === 0 && METADATA_KEYS.has(k)) continue;
+        if (EVENT_KEYS.has(k) && v !== null && v !== undefined) out.push(`${path}.${k}`);
+        out.push(...datedEventProblems(v, `${path}.${k}`, depth + 1));
+    }
+    return out;
 }
 
 /** Full rederivation; any modified field, stale chart or request fails. */

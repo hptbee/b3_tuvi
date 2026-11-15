@@ -65,6 +65,34 @@ function validEvidence(e, functionId) {
     && e.content && typeof e.content === 'object' && e.content.applicability === 'APPLIES' && e.content.starId === e.starId
     && Array.isArray(e.content.paragraphs) && e.content.paragraphs.length > 0 && e.content.paragraphs.every(p => typeof p === 'string');
 }
+// Scoped brightness authority (one chính tinh in one function palace). Mệnh is decided only by MDC-D1-D6/1 (D-1); every other
+// function palace only by MDC-P2BR/1#P2-BR; Thái Dương day/night outside Mệnh only by MDC-P2BR/1#P2-BR-DN at Nô Bộc and Tài Bạch.
+// A star-level outcome is never MATCH/NO_MATCH: an active authority only means unit leaves MAY be decided (PER_UNIT_LEAF).
+export const BRIGHTNESS_LEAF_OUTCOMES = Object.freeze(['UNRESOLVED', 'PER_UNIT_LEAF']);
+export const BRIGHTNESS_DECISION_STATUSES = Object.freeze(['ACTIVE', 'INACTIVE', 'UNKNOWN_NO_CAPABILITY', 'NOT_IN_SCOPE']);
+const P2BR_DN_PALACES = Object.freeze(['no_boc', 'tai_bach']);
+const AUTHORITY_SCOPE = Object.freeze({
+  MENH_D1: { menh: true, keys: ['MDC-D1-D6/1#D1'] },
+  MENH_D1_DN: { menh: true, keys: ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED'] },
+  PALACE_P2BR: { menh: false, keys: ['MDC-P2BR/1#P2-BR'] },
+  PALACE_P2BR_DN: { menh: false, keys: ['MDC-P2BR/1#P2-BR', 'MDC-P2BR/1#P2-BR-DN'] },
+  NONE: { menh: false, keys: [] },
+});
+export function validBrightnessAuthority(star, functionId) {
+  if (star?.category !== 'chinh_tinh') return star?.brightnessAuthority === undefined || star.brightnessAuthority === null;
+  const a = star.brightnessAuthority, scope = a && AUTHORITY_SCOPE[a.authority];
+  if (!scope || !Array.isArray(a.decisions) || !BRIGHTNESS_DECISION_STATUSES.includes(a.decisionStatus) || !BRIGHTNESS_LEAF_OUTCOMES.includes(a.leafOutcome)) return false;
+  const menh = functionId === 'menh', dn = star.starId === 'thai_duong';
+  if (scope.menh !== menh || (a.authority === 'NONE' && (menh || !dn || P2BR_DN_PALACES.includes(functionId)))) return false;
+  if (a.decisions.length !== scope.keys.length || !scope.keys.every(k => a.decisions.includes(k))) return false;
+  if (dn !== ['MENH_D1_DN', 'PALACE_P2BR_DN', 'NONE'].includes(a.authority)) return false;
+  if (a.authority === 'PALACE_P2BR_DN' && !P2BR_DN_PALACES.includes(functionId)) return false;
+  // Never attribute a Mệnh decision to MDC-P2BR/1, and never a non-Mệnh one to D-1.
+  if (a.decisions.some(k => (menh ? k.startsWith('MDC-P2BR/') : k.startsWith('MDC-D1-D6/')))) return false;
+  if ((a.leafOutcome === 'PER_UNIT_LEAF') !== (a.decisionStatus === 'ACTIVE')) return false;
+  return star.brightnessInterpretation === (a.leafOutcome === 'PER_UNIT_LEAF' ? 'ONLY_VIA_RELEASED_UNITS' : 'UNRESOLVED') && star.hosted === true;
+}
+
 export async function adaptReleasedSynthesisPreview(raw, selection, committed) {
   const invalid = { state: 'invalid_response' };
   try {
@@ -86,6 +114,7 @@ export async function adaptReleasedSynthesisPreview(raw, selection, committed) {
       if (typeof p.functionId !== 'string' || p.method !== 'NONE' || p.interpretation !== null || p.publication !== 'WITHHELD' || !groups || !Array.isArray(p.evidence) || !Array.isArray(p.gaps)
         || !Array.isArray(p.generalKnowledgeRefs) || !p.structure || !GROUPS.every(g => Array.isArray(groups[g]))) return invalid;
       if (!p.evidence.every(e => validEvidence(e, p.functionId))) return invalid;
+      if (!Array.isArray(p.structure.stars) || !p.structure.stars.every(st => validBrightnessAuthority(st, p.functionId))) return invalid;
       // General knowledge is a reference only and never a contextual reading (OD-UX-01, policy §7).
       if (!p.generalKnowledgeRefs.every(r => r?.scope === 'general' && r.contextual === false && r.presentation === 'COLLAPSED_OPTIONAL')) return invalid;
       palaces.push({ ...p, groups });

@@ -9,6 +9,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
     'test/releasedSynthesis.test.mjs',
+    'test/releasedSynthesisSections.test.mjs',
     'test/privateSynthesisPreview.test.mjs',
     'test/v3PublishedPalacesClosure.test.mjs',
     'test/quanLocPublishedBounded.test.mjs',
@@ -63,6 +64,7 @@ export const unitTests = [
     'test/temporalCanonicalProposal.test.mjs',
     'test/temporalClauseReadiness.test.mjs',
     'test/temporalEvaluation.test.mjs',
+    'test/temporalNatalOverlay.test.mjs',
     'test/temporalReadinessObservations.test.mjs',
     'test/t01ContractVerification.test.mjs',
     'test/interpretationV3NatalDossier.test.mjs',

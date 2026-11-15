@@ -26,8 +26,35 @@ const UNRESOLVED_TEXT = {
   AUTHORIZED_RECORD_UNDETERMINED: 'Có luận giải đã phát hành của sao này nhưng chưa xác định được có áp dụng cho lá số này hay không, nên chưa đưa ra.',
   VO_CHINH_DIEU_BORROWING: 'Cung Vô Chính Diệu: việc mượn chính tinh cung đối diện chưa được quyết định (D-5); không mượn hay chuyển sao.',
   FORMATION_STRUCTURE_ONLY: 'Có cách cục khớp về cấu trúc nhưng chưa có luận giải cách cục được phát hành.',
-  BRIGHTNESS_PROFILE_INACTIVE: 'Độ sáng chính tinh chỉ là dữ kiện tính toán; hồ sơ độ sáng (MDC-P2BR/1) chưa có hiệu lực diễn giải.',
+  BRIGHTNESS_PROFILE_INACTIVE: 'Độ sáng của chính tinh này chỉ là dữ kiện tính toán: quyết định độ sáng áp dụng cho cung này chưa có hiệu lực, nên mọi điều kiện độ sáng được ghi là chưa xác định.',
+  BRIGHTNESS_DN_OUT_OF_SCOPE: 'Độ sáng ngày/đêm của Thái Dương tại cung này nằm ngoài phạm vi quyết định đã có (chỉ Nô Bộc và Tài Bạch), nên được ghi là chưa xác định.',
+  BRIGHTNESS_AUTHORITY_SCOPE_MISMATCH: 'Luận giải được phục vụ theo một quyết định độ sáng không thuộc phạm vi cung này; ghi nhận để kiểm tra, không coi là căn cứ.',
 };
+// Brightness authority per chính tinh per function palace. Mệnh: D-1 only; other palaces: MDC-P2BR/1#P2-BR only.
+const BRIGHTNESS_AUTHORITY_TEXT = {
+  MENH_D1: 'cung Mệnh: quyết định D-1 (MDC-D1-D6/1#D1)',
+  MENH_D1_DN: 'cung Mệnh, Thái Dương ngày/đêm: D-1 cùng DN-COMBINED (MDC-D1-D6/1)',
+  PALACE_P2BR: 'cung chức năng ngoài Mệnh: MDC-P2BR/1#P2-BR',
+  PALACE_P2BR_DN: 'Thái Dương ngày/đêm tại Nô Bộc hoặc Tài Bạch: MDC-P2BR/1#P2-BR và #P2-BR-DN',
+  NONE: 'Thái Dương ngày/đêm ngoài Nô Bộc và Tài Bạch: chưa có quyết định',
+};
+const BRIGHTNESS_STATUS_TEXT = {
+  ACTIVE: 'có hiệu lực — chỉ quyết định từng điều kiện của luận giải đã phát hành trên lá số này, không quyết định độ sáng của sao',
+  INACTIVE: 'chưa có hiệu lực — điều kiện độ sáng chưa xác định',
+  UNKNOWN_NO_CAPABILITY: 'chưa xác định (không nạp được trạng thái quyết định)',
+  NOT_IN_SCOPE: 'ngoài phạm vi — điều kiện độ sáng chưa xác định',
+};
+const READING_STATUS_TEXT = {
+  RELEASED_SERVED: 'có luận giải đã phát hành áp dụng',
+  AUTHORIZED_NOT_APPLICABLE: 'luận giải đã phát hành không áp dụng với lá số này',
+  AUTHORIZED_NOT_EVALUABLE: 'luận giải đã phát hành chưa đánh giá được',
+  NO_AUTHORIZED_RECORD: 'chưa có luận giải được phát hành',
+};
+function brightnessAuthorityLine(star) {
+  const a = star?.brightnessAuthority;
+  if (!a) return null;
+  return `độ sáng: ${BRIGHTNESS_AUTHORITY_TEXT[a.authority] ?? 'chưa xác định'} · ${BRIGHTNESS_STATUS_TEXT[a.decisionStatus] ?? 'chưa xác định'}`;
+}
 const GAP_TEXT = {
   NO_RELEASED_READING_IN_PALACE: 'Cung này chưa có luận giải nào được phát hành cho lá số này.',
   NO_AUTHORIZED_RECORD: 'Chưa có luận giải nào được phát hành cho sao này tại cung này.',
@@ -79,6 +106,7 @@ function PalaceDossier({ palace, evidenceById, starName, onNavigate, open }) {
           {u.starId && <strong>{starName(u.starId)}: </strong>}{UNRESOLVED_TEXT[u.kind] ?? 'Chưa xác định.'}
           {u.unitId && <> Mã đơn vị <Code>{u.unitId}</Code>{u.status && <> · trạng thái <Code>{u.status}</Code></>}</>}
           {u.traceStatus && <> · <Code>{u.traceStatus}</Code></>}
+          {Array.isArray(u.decisions) && u.decisions.length > 0 && <> · quyết định {u.decisions.map(d => <Code key={String(d)}>{String(d)}</Code>)}{u.decisionStatus && <> ({BRIGHTNESS_STATUS_TEXT[u.decisionStatus] ?? u.decisionStatus})</>}</>}
           {u.catalogIds && <> Cách cục: {u.catalogIds.map(id => <Code key={String(id)}>{String(id)}</Code>)}</>}
         </li>)}</ul> : <p>Không có phần chưa xác định được ghi nhận.</p>}</section>
       <section aria-label={`Phụ thuộc thời hạn — ${name}`}><h5>Phụ thuộc thời hạn</h5>
@@ -86,8 +114,11 @@ function PalaceDossier({ palace, evidenceById, starName, onNavigate, open }) {
       {palace.gaps.length > 0 && <section aria-label={`Khoảng trống — ${name}`}><h5>Khoảng trống</h5><ul>{palace.gaps.map((gap, i) =>
         <li key={i}>{gap.starId && <strong>{starName(gap.starId)}: </strong>}{gap.textVi} <span className="private-synthesis-muted">{GAP_TEXT[gap.code] ?? ''}</span></li>)}</ul></section>}
       <details><summary>Dữ kiện cấu trúc của cung (tính toán, không phải lời luận)</summary>
-        <ul>{s.stars.map(star => <li key={star.starId}>{starName(star.starId)}{star.brightness ? ` · độ sáng ${star.brightness}` : ''}
-          {star.brightnessInterpretation === 'UNRESOLVED' ? ' (chưa có hiệu lực diễn giải)' : ''}{star.tuHoaCarried ? ' · mang Tứ Hóa' : ''}</li>)}</ul>
+        <ul>{s.stars.map(star => <li key={star.starId} data-brightness-authority={star.brightnessAuthority?.authority} data-brightness-status={star.brightnessAuthority?.decisionStatus}>
+          {starName(star.starId)}{star.brightness ? ` · độ sáng tính toán ${star.brightness} (chỉ hiển thị)` : ''}
+          {star.brightnessAuthority && <> · {brightnessAuthorityLine(star)}</>}
+          {star.category === 'chinh_tinh' && star.reading && <> · {READING_STATUS_TEXT[star.reading.status] ?? 'chưa xác định'}</>}
+          {star.tuHoaCarried ? ' · mang Tứ Hóa' : ''}</li>)}</ul>
         {s.tuHoa.length > 0 && <p>Tứ Hóa tại cung: {s.tuHoa.map(starName).join(', ')} — chỉ có hiệu lực qua luận giải đã phát hành.</p>}
         {(s.tuan || s.triet) && <p>Tuần/Triệt chỉ có hiệu lực qua luận giải đã phát hành.</p>}
         {Array.isArray(s.satGiai?.tuSat) && s.satGiai.tuSat.length > 0 && <p>Tứ sát tại chính cung: {s.satGiai.tuSat.map(starName).join(', ')}; sự hiện diện ở tam phương chưa xác định.</p>}
@@ -125,7 +156,16 @@ function WholeChart({ whole, byFunction, onNavigate }) {
       <p>Chỉ là tham chiếu; không khẳng định tác động liên cung.</p>
     </details>
     <details><summary>Trạng thái quyết định miền</summary>
-      <p>Phương pháp tổng hợp D-4: {domainText(whole.domain?.d4?.status, 'đã có hiệu lực', 'chưa được thông qua')} · hồ sơ độ sáng MDC-P2BR/1: {domainText(whole.domain?.brightness?.status, 'có hiệu lực', 'chưa có hiệu lực')}.</p>
+      <p>Phương pháp tổng hợp D-4: {domainText(whole.domain?.d4?.status, 'đã có hiệu lực', 'chưa được thông qua')}.</p>
+      <p>Độ sáng — mỗi quyết định chỉ có hiệu lực trong phạm vi của nó; trạng thái từng sao xem ở hồ sơ từng cung:</p>
+      <ul>
+        <li>Cung Mệnh, D-1 <Code>MDC-D1-D6/1#D1</Code>: {domainText(whole.domain?.brightness?.menh?.status, 'có hiệu lực', 'chưa có hiệu lực')}</li>
+        <li>Cung Mệnh, Thái Dương ngày/đêm <Code>MDC-D1-D6/1#DN-COMBINED</Code>: {domainText(whole.domain?.brightness?.menhDayNight?.status, 'có hiệu lực', 'chưa có hiệu lực')}</li>
+        <li>Các cung ngoài Mệnh <Code>MDC-P2BR/1#P2-BR</Code> (không áp dụng cho Mệnh): {domainText(whole.domain?.brightness?.palaces?.status, 'có hiệu lực', 'chưa có hiệu lực')}</li>
+        <li>Thái Dương ngày/đêm chỉ tại Nô Bộc và Tài Bạch <Code>MDC-P2BR/1#P2-BR-DN</Code>: {domainText(whole.domain?.brightness?.palaceDayNight?.status, 'có hiệu lực', 'chưa có hiệu lực')}</li>
+        <li>Nhãn nguồn hiển thị D-6 <Code>MDC-P2BR/1#P2-D6-LABELS</Code>: chỉ là nhãn hiển thị, chưa gắn vào giao diện, không có hiệu lực diễn giải.</li>
+      </ul>
+      <p>Quyết định có hiệu lực không làm điều kiện độ sáng trở thành khớp hay không khớp; kết quả chỉ có trên từng điều kiện của luận giải đã phát hành và áp dụng trên lá số này.</p>
       <p>Quyết định đang có hiệu lực: {(whole.domain?.activeDecisions ?? []).length ? whole.domain.activeDecisions.map(d => <Code key={d}>{d}</Code>) : 'không có'}.</p>
     </details>
   </section>;
