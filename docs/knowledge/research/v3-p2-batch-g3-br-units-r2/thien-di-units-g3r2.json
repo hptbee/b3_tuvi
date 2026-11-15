@@ -1,0 +1,1474 @@
+{
+  "schema": "b3.p2-palace-units/1",
+  "about": "Thiên Di (遷移宮) batch G3: the Phá Quân entry J2:701 grade clause 入廟在外崢嶸 (solo), with the tail 加羊陀火鈴，奔馳巧藝走途中, the second tail 加文昌文曲武曲相會 and the CO-1 arms J2:702-706; the ungraded opening 破軍出外勞心不寧 is disclosed. CLEAN split. Grade leaves read only under MDC-P2BR/1#P2-BR (owner decision OD-D1D6-P2-01 + OD-D1D6-P2-01a, profile W2_FOLD_P2): READY_PENDING_DECISION. AI domain research by Claude (claude-opus-5-5); not a human, expert or owner decision; not a release.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "inputs": {
+    "source": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "witnessInputs": "witness-inputs.json"
+  },
+  "counts": {
+    "units": 1,
+    "witnesses": 9,
+    "notAuthored": 2
+  },
+  "units": [
+    {
+      "unitId": "P2:pha_quan:thien_di:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "pha_quan",
+      "palace": "thien_di",
+      "supporting": false,
+      "kind": "SOLO_OPENING",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 701,
+        "lfLineSha256": "ee0a3453298a03640a8618cfa811ce202979f319628029b7e16e6bea303066f0"
+      },
+      "clause": "入廟在外崢嶸",
+      "gloss": "Phá Quân (alone) at a 廟 (temple) seat: away from home, prominent and outstanding.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "TRAVEL"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "or",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "thien_di",
+            "stars": [
+              "pha_quan"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "same_palace",
+                "target": "thien_di",
+                "starIds": [
+                  "pha_quan",
+                  "tu_vi"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "same_palace",
+                "target": "thien_di",
+                "starIds": [
+                  "pha_quan",
+                  "vu_khuc"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "same_palace",
+                "target": "thien_di",
+                "starIds": [
+                  "pha_quan",
+                  "liem_trinh"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "brightness",
+            "target": "thien_di",
+            "star": "pha_quan",
+            "grades": [
+              "V",
+              "Đ",
+              "B",
+              "H"
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "linh_tinh"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "opposite",
+                    "target": "thien_di",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "thien_di",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "thien_di",
+                    "starIds": [
+                      "hoa_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "thien_di",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [
+        {
+          "id": "SCOPE-1",
+          "side": "condition",
+          "path": "$"
+        },
+        {
+          "id": "SCH.BRIGHTNESS",
+          "side": "exclusion",
+          "path": "$.items[0]"
+        },
+        {
+          "id": "EX-1",
+          "side": "exclusion",
+          "path": "$.items[1]"
+        },
+        {
+          "id": "B3-ADJ-v1-016",
+          "side": "exclusion",
+          "path": "$.items[2]"
+        },
+        {
+          "id": "CO-1",
+          "side": "exclusion",
+          "path": "$.items[3]"
+        },
+        {
+          "id": "RU.UNDEFINED_SET",
+          "side": "exclusion",
+          "path": "$.items[3].items[1]"
+        }
+      ],
+      "alternatives": [
+        {
+          "convention": "SCOPE-1",
+          "alternative": "ADD (SOLO_GATE_REMOVE)",
+          "path": "$",
+          "condition": {
+            "op": "star_present",
+            "target": "thien_di",
+            "starId": "pha_quan"
+          }
+        },
+        {
+          "convention": "EX-1",
+          "alternative": "PAIR_LEVEL (ATTACH_PAIR_LEVEL: the tail 加羊陀火鈴，奔馳巧藝走途中 does not reach this clause)",
+          "path": "$.items[1]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "brightness",
+                "target": "thien_di",
+                "star": "pha_quan",
+                "grades": [
+                  "V",
+                  "Đ",
+                  "B",
+                  "H"
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "opposite",
+                        "target": "thien_di",
+                        "starIds": [
+                          "kinh_duong"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "thien_di",
+                        "starIds": [
+                          "da_la"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "thien_di",
+                        "starIds": [
+                          "hoa_tinh"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "thien_di",
+                        "starIds": [
+                          "linh_tinh"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "van_khuc"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "ta_phu"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "huu_bat"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "loc_ton"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "B3-ADJ-v1-016",
+          "alternative": "HOST_ONLY (the opposite-palace arm removed: a tail star only in the opposite palace is not evaluated)",
+          "path": "$.items[2]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "brightness",
+                "target": "thien_di",
+                "star": "pha_quan",
+                "grades": [
+                  "V",
+                  "Đ",
+                  "B",
+                  "H"
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "van_khuc"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "ta_phu"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "huu_bat"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "loc_ton"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "CO-1",
+          "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: the supporting-star arms)",
+          "path": "$.items[3]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "brightness",
+                "target": "thien_di",
+                "star": "pha_quan",
+                "grades": [
+                  "V",
+                  "Đ",
+                  "B",
+                  "H"
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "opposite",
+                        "target": "thien_di",
+                        "starIds": [
+                          "kinh_duong"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "thien_di",
+                        "starIds": [
+                          "da_la"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "thien_di",
+                        "starIds": [
+                          "hoa_tinh"
+                        ]
+                      },
+                      {
+                        "op": "opposite",
+                        "target": "thien_di",
+                        "starIds": [
+                          "linh_tinh"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notComputable": [
+        "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable)",
+        "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
+        "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
+        "RU.READING_OPEN (ordering: whether 入廟在外崢嶸 replaces or adds to the ungraded opening 破軍出外勞心不寧 at a 廟 seat has no ruling; both are disclosed, never netted)",
+        "RU.UNDEFINED_SET (相會 in 加文昌文曲武曲相會: no decided zone for 武曲; the 昌曲 presence arm is UNRESOLVED)"
+      ],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3].items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "brightness",
+          "origin": "SCHOOL_RULE",
+          "conventions": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[0]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[1]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[2]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[3]",
+          "op": "opposite",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "RU.UNDEFINED_SET"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        }
+      ],
+      "engineObservedBranchIds": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "exclusionArms": [
+        {
+          "path": "$.items[0]",
+          "lines": [
+            {
+              "line": 701,
+              "lfLineSha256": "ee0a3453298a03640a8618cfa811ce202979f319628029b7e16e6bea303066f0"
+            }
+          ],
+          "rule": "Grade gate (MDC-P2BR/1#P2-BR): brightness of Phá Quân in Thiên Di (遷移宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause (no 陷 clause; the ungraded opening 破軍出外勞心不寧 is disclosed) is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
+        },
+        {
+          "path": "$.items[1]",
+          "lines": [
+            {
+              "line": 701,
+              "lfLineSha256": "ee0a3453298a03640a8618cfa811ce202979f319628029b7e16e6bea303066f0"
+            }
+          ],
+          "rule": "EX-1 entry tail 加羊陀火鈴，奔馳巧藝走途中 (J2:701; explicit 加 list, host gate B3-ADJ-v1-016): Kình Dương, Đà La, Hỏa Tinh or Linh Tinh in Thiên Di EXCLUDE (the tail reading governs, shown in full). The tail names no 空劫."
+        },
+        {
+          "path": "$.items[2]",
+          "lines": [
+            {
+              "line": 701,
+              "lfLineSha256": "ee0a3453298a03640a8618cfa811ce202979f319628029b7e16e6bea303066f0"
+            }
+          ],
+          "rule": "Opposite palace (B3-ADJ-v1-016): a tail star only in the opposite palace is never dropped: UNRESOLVED. The two tam hợp palaces are not evaluated (disclosed)."
+        },
+        {
+          "path": "$.items[3]",
+          "lines": [
+            {
+              "line": 701,
+              "lfLineSha256": "ee0a3453298a03640a8618cfa811ce202979f319628029b7e16e6bea303066f0"
+            },
+            {
+              "line": 702,
+              "lfLineSha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c"
+            },
+            {
+              "line": 703,
+              "lfLineSha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714"
+            },
+            {
+              "line": 704,
+              "lfLineSha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e"
+            },
+            {
+              "line": 705,
+              "lfLineSha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe"
+            },
+            {
+              "line": 706,
+              "lfLineSha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088"
+            }
+          ],
+          "rule": "CO-1 supporting-star arms (J2:701-706): the entry's own second tail 加文昌文曲武曲相會優伶之人 (J2:701; 相會 has no decided zone) and J2:702 文昌, J2:703 文曲, J2:704 左輔, J2:705 右弼, J2:706 祿存 give their own travel readings in Thiên Di: UNRESOLVED when present. J2:707-710 擎羊, 陀羅, 火星, 鈴星 are subsumed by the host tail 加羊陀火鈴; J2:711 鬥君 is annual."
+        }
+      ],
+      "notes": "Grade clause of the Phá Quân entry (J2:701). Phá Quân is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1) it is 入廟 only at Tý and Ngọ (MATCH); Dần 得地, Thìn/Tuất 旺地 EXCLUDED; Thân 閑 UNRESOLVED. The entry has no pair clause, so every co-host seat (Tử Vi Sửu/Mùi, Vũ Khúc Tỵ/Hợi, Liêm Trinh Mão/Dậu) is an open SCOPE-1 arm: UNRESOLVED unless the grade gate already EXCLUDES (Sửu/Mùi 旺地, Mão/Dậu 陷地 under W2); the co-host entries read those pairs themselves (J2:688 破軍同貴人見愛, J2:691 七殺破軍同身心不得靜守). The ungraded opening 破軍出外勞心不寧 (an adverse travel reading) is not authored: the entry reverses polarity at 入廟, and whether the 入廟 clause replaces or adds to the opening is an ordering/exception reading with no ruling (P2_IMPACT). It is disclosed beside this reading at full strength. Tail 加羊陀火鈴，奔馳巧藝走途中 is the exclusion; tail 加文昌文曲武曲相會優伶之人 falls under the CO-1 arm (UNRESOLVED). Disclosure (moved from notComputable in the r2 successor, not a registered convention id): Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm).",
+      "witnesses": [
+        {
+          "id": "positive",
+          "kind": "ENGINE_CAST",
+          "role": "positive",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 14,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 1,
+            "stars": [
+              "pha_quan",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "phi_liem",
+              "thien_dieu",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeStars": [
+              "thien_tuong",
+              "liem_trinh",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "dia_kiep",
+              "luu_ha"
+            ],
+            "female": false
+          },
+          "expected": "APPLIES",
+          "why": "Phá Quân is alone in the palace at a W2 入廟 seat, with no tail star in the palace or opposite and no CO-1 star: the grade gate is NO_MATCH and the clause APPLIES (decided semantics; today UNRESOLVED, P2_DECISION_NOT_ACTIVE).",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "UNRESOLVED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "NO_MATCH",
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "id": "tail_excluded",
+          "kind": "ENGINE_CAST",
+          "role": "tail_excluded",
+          "cast": {
+            "year": 1960,
+            "month": 9,
+            "day": 4,
+            "hour": 16,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "pha_quan",
+              "thanh_long",
+              "thien_phuc",
+              "tue_pha",
+              "hoa_tinh",
+              "linh_tinh",
+              "thien_khoc",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "thien_tuong",
+              "liem_trinh",
+              "van_khuc",
+              "thien_quy",
+              "thien_tai",
+              "benh_phu",
+              "thai_tue"
+            ],
+            "female": true
+          },
+          "expected": "EXCLUDED",
+          "why": "Phá Quân is alone at a decided seat and a star of the entry tail is in the palace itself: the tail reading governs, EXCLUDED.",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "EXCLUDED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "NO_MATCH",
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "id": "opposite_only",
+          "kind": "ENGINE_CAST",
+          "role": "opposite_only",
+          "cast": {
+            "year": 1960,
+            "month": 11,
+            "day": 16,
+            "hour": 20,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "pha_quan",
+              "thien_phuc",
+              "phuc_binh",
+              "tue_pha",
+              "thien_khoc",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "thien_tuong",
+              "liem_trinh",
+              "tuong_quan",
+              "ta_phu",
+              "van_xuong",
+              "phong_cao",
+              "thien_quy",
+              "thien_tai",
+              "thai_tue",
+              "hoa_tinh",
+              "linh_tinh"
+            ],
+            "female": false
+          },
+          "expected": "UNRESOLVED",
+          "why": "Phá Quân is alone at a decided seat, no tail or CO-1 star is in the palace, but a tail star sits only in the opposite palace: never dropped, UNRESOLVED.",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "UNRESOLVED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "NO_MATCH",
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "id": "support_star",
+          "kind": "ENGINE_CAST",
+          "role": "support_star",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 13,
+            "hour": 2,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "pha_quan",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "thien_tuong",
+              "liem_trinh",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "phi_liem",
+              "dia_kiep",
+              "thien_dieu",
+              "thien_khong"
+            ],
+            "female": false
+          },
+          "expected": "UNRESOLVED",
+          "why": "Phá Quân is alone at a decided seat with a supporting (or malefic own-entry) star that has its own reading in this section (CO-1): UNRESOLVED.",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "UNRESOLVED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "NO_MATCH",
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "id": "wrong_host",
+          "kind": "ENGINE_CAST",
+          "role": "wrong_host",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 0,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 8,
+            "stars": [
+              "thien_luong",
+              "thien_giai",
+              "hoa_cai",
+              "hoa_khoa",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "bach_ho",
+              "thien_khoc"
+            ],
+            "oppositeBranchId": 2,
+            "oppositeStars": [
+              "thien_co",
+              "tau_thu",
+              "tang_mon"
+            ],
+            "female": false
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Phá Quân is not in the palace: DOES_NOT_APPLY.",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "DOES_NOT_APPLY",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "UNRESOLVED",
+              "reasons": [
+                "STAR_NOT_AT_TARGET"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "undecided_seat",
+          "kind": "ENGINE_CAST",
+          "role": "undecided_seat",
+          "cast": {
+            "year": 1962,
+            "month": 3,
+            "day": 25,
+            "hour": 2,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "pha_quan",
+              "phuong_cac",
+              "thien_ma",
+              "dia_giai",
+              "giai_than",
+              "tieu_hao",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "vu_khuc",
+              "thien_tuong",
+              "thien_y",
+              "bat_toa",
+              "van_tinh",
+              "dai_hao",
+              "thai_tue",
+              "thien_dieu",
+              "dau_quan",
+              "hoa_ky"
+            ],
+            "female": true
+          },
+          "expected": "UNRESOLVED",
+          "why": "Phá Quân is alone at a seat W2 does not decide (strict 閑 OVERLAY_PENDING_QBR01A, OVERLAY_ONLY or UNKNOWN_CELL): the grade gate is UNRESOLVED, so the unit is withheld.",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "UNRESOLVED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "UNRESOLVED",
+              "reasons": [
+                "OVERLAY_PENDING_QBR01A"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "non_mieu_seat",
+          "kind": "ENGINE_CAST",
+          "role": "non_mieu_seat",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 18,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 11,
+            "stars": [
+              "pha_quan",
+              "thien_hy",
+              "benh_phu",
+              "truc_phu",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "oppositeBranchId": 5,
+            "oppositeStars": [
+              "tu_vi",
+              "thien_tuong",
+              "thanh_long",
+              "hong_loan",
+              "nguyet_duc",
+              "tu_phu",
+              "thien_la"
+            ],
+            "female": false
+          },
+          "expected": "EXCLUDED",
+          "why": "Phá Quân is alone at a documented W2 non-廟 seat (得地 or 旺地): the grade gate MATCHes, EXCLUDED (the 入廟 clause does not reach this seat).",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "UNRESOLVED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "MATCH",
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "id": "open_cohost_graded",
+          "kind": "ENGINE_CAST",
+          "role": "open_cohost_graded",
+          "cast": {
+            "year": 1961,
+            "month": 3,
+            "day": 4,
+            "hour": 2,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 8,
+            "stars": [
+              "tu_vi",
+              "pha_quan",
+              "thanh_long",
+              "dia_giai",
+              "thai_phu",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 2,
+            "oppositeStars": [
+              "thien_tuong",
+              "thien_y",
+              "an_quang",
+              "thien_quy",
+              "hoa_cai",
+              "benh_phu",
+              "thai_tue",
+              "thien_dieu",
+              "pha_toai"
+            ],
+            "female": false
+          },
+          "expected": "EXCLUDED",
+          "why": "Phá Quân shares the palace with a main star its entry does not read, at a seat W2 documents as non-廟 (旺地 or 陷地): the grade gate MATCHes, EXCLUDED.",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "UNRESOLVED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "MATCH",
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "id": "open_cohost_unknown",
+          "kind": "ENGINE_CAST",
+          "role": "open_cohost_unknown",
+          "cast": {
+            "year": 1960,
+            "month": 6,
+            "day": 1,
+            "hour": 2,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 12,
+            "stars": [
+              "vu_khuc",
+              "pha_quan",
+              "dia_giai",
+              "thien_quy",
+              "bat_toa",
+              "van_tinh",
+              "thien_quan",
+              "hoa_quyen",
+              "tieu_hao",
+              "truc_phu"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeStars": [
+              "thien_tuong",
+              "van_khuc",
+              "thien_y",
+              "thien_tai",
+              "nguyet_duc",
+              "dai_hao",
+              "tu_phu",
+              "thien_dieu",
+              "kiep_sat",
+              "pha_toai"
+            ],
+            "female": false
+          },
+          "expected": "UNRESOLVED",
+          "why": "Phá Quân shares the palace with a main star its entry does not read, at a seat W2 leaves UNKNOWN: the SCOPE-1 open arm and the grade gate are UNRESOLVED.",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "UNRESOLVED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "UNRESOLVED",
+              "reasons": [
+                "UNKNOWN_CELL",
+                "UNMARKED_IN_SOURCE"
+              ]
+            }
+          ]
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2BR/1#P2-BR"
+      ]
+    }
+  ],
+  "notAuthored": [
+    {
+      "palace": "thien_di",
+      "cell": "thien_di:pha_quan",
+      "line": 701,
+      "clause": "破軍出外勞心不寧",
+      "reason": "Ungraded adverse opening. The entry reverses polarity at 入廟; whether 入廟在外崢嶸 replaces or adds to it at a 廟 seat is an ordering/exception reading with no ruling (P2_IMPACT). A unit for the opening would need \"not 廟\" in its condition, which the solo-cohort anchor rule does not admit. Disclosed beside the 入廟 unit at full strength."
+    },
+    {
+      "palace": "thien_di",
+      "cell": "thien_di:pha_quan",
+      "line": 701,
+      "clause": "加羊陀火鈴，奔馳巧藝走途中",
+      "reason": "Conditional tail (research blocker EX-1_ATTACHMENT) with no registration path for a conditional tail unit; kept as the exclusion of the 入廟 unit."
+    }
+  ]
+}
