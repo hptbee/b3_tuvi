@@ -1,0 +1,1462 @@
+{
+  "schema": "b3.supporting-contextual-wave2-private-proposals/1",
+  "scope": "PRIVATE_SOURCE_READING_PROPOSALS_NOT_RUNTIME",
+  "baseline": "e267b36af831d79fb08649ab2ac0e59b62d01908",
+  "authorRole": "AUTHOR_ONLY_NO_REVIEW_PERFORMED",
+  "sources": {
+    "T1-14.26-27": {
+      "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "pdfPage1Based": 214,
+      "section": "14.26-14.27",
+      "capture": "Complete §14.26 and §14.27, bounded by the §14.28 heading (exclusive); pypdf 6.10.0, outer strip + LF (replayed by phuc-binh-phu-the/verify.py)."
+    },
+    "T1-CH14-INTRO": {
+      "path": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/chapter.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "pdfPage1Based": 208,
+      "section": "14 (chapter introduction)",
+      "capture": "Chapter 14 introduction up to the §14.1 heading (exclusive)."
+    },
+    "T1-3.62": {
+      "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "pdfPage1Based": 48,
+      "section": "3.62",
+      "capture": "WEB_PDF_PARSED_TEXT_LITERAL_LF_NO_TYPO_REPAIR (supporting-cohort-d-1/acquisition.json, parser lines 1465-1467)."
+    },
+    "T1-3.53": {
+      "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "pdfPage1Based": 46,
+      "section": "3.53",
+      "capture": "supporting-y-kiep-1/future-context.authored.json YK1-T1-KIEP, parser lines 1406-1407."
+    },
+    "T1-3.30": {
+      "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "pdfPage1Based": 42,
+      "section": "3.30",
+      "capture": "pdftotext -layout, named section start inclusive, next named heading exclusive (v3-f01-source-closure/q3-sources.json Q3-T1-MA). Layout indentation differs from pypdf captures."
+    },
+    "T1-3.36": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "pdfPage1Based": 44,
+      "section": "3.36",
+      "capture": "COMPLETE_BOUNDED_WORKING_PDF_SECTION (supporting-tanbien-pairs-1/registration.json TB-3-36)."
+    },
+    "T1-3.51": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-51.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "pdfPage1Based": null,
+      "section": "3.51",
+      "capture": "Committed complete §3.51 capture with NO acquisition record in repository metadata (no page, extractor or replay pin found). Provenance gap recorded as a dependency."
+    },
+    "TT-QA-HINH": {
+      "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+      "sourceId": "toan-thu-qing-qa-iztro-digital",
+      "editionId": "iztro-html-blob-a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+      "family": "TOAN_THU_QING_QA_DIGITAL",
+      "pdfPage1Based": null,
+      "section": "Q&A Thiên Hình (Hy Di tiên sinh)",
+      "capture": "Bounded Q&A excerpt reproduced from the same-pin iztro HTML (supporting-five-foundation/evidence/acquisition.json). Han source text is private review material only."
+    },
+    "TT-QA-DIEU": {
+      "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+      "sourceId": "toan-thu-qing-qa-iztro-digital",
+      "editionId": "iztro-html-blob-a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+      "family": "TOAN_THU_QING_QA_DIGITAL",
+      "pdfPage1Based": null,
+      "section": "Q&A Thiên Diêu (Hy Di tiên sinh)",
+      "capture": "Bounded Q&A excerpt reproduced from the same-pin iztro HTML (supporting-five-foundation/evidence/acquisition.json). Han source text is private review material only."
+    }
+  },
+  "unresolvedOperands": {
+    "THAN_SCOPE_MENH_COMMA_THAN": {
+      "convention": "RU.READING_OPEN",
+      "relatedConventions": [],
+      "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+      "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
+    },
+    "T1_PHU_THE_CH14_CONTEXT": {
+      "convention": "RU.READING_OPEN",
+      "relatedConventions": [],
+      "question": "Chapter 14 introduction requires prior assessment of Mệnh, Thân, Phúc Đức, Quan Lộc and Nô Bộc and gives no reconciliation method. The advisory reading is a caution, not a condition, but this is not decided. Same open question as the existing Phục Binh / Thái Tuế Phu Thê and Khốc/Hư Tật Ách proposals; OD-SUP-THAN-01.draft.md Q2 asks whether the OD-H5-SCOPE-01 companion-notice model extends to Tân Biên chapters 11 and 14.",
+      "effect": "SOURCE_CONTEXT_UNRESOLVED: a structural host match is never promoted to APPLIES until decided."
+    },
+    "UNDEFINED_SAT_TINH_SET": {
+      "convention": "RU.UNDEFINED_SET",
+      "relatedConventions": [
+        "DSP-64"
+      ],
+      "question": "'nhiều Sát tinh hội hợp': membership, count threshold ('nhiều') and meeting zone ('hội hợp') are not defined in the section.",
+      "effect": "UNRESOLVED."
+    },
+    "UNDEFINED_BRIGHT_GOOD_SET": {
+      "convention": "RU.UNDEFINED_SET",
+      "relatedConventions": [
+        "DSP-64"
+      ],
+      "question": "'nhiều sao sáng sủa, tốt đẹp hội hợp': membership, brightness test, count and meeting zone undefined; 'nhất là Tử, Phủ' names examples, not a required condition.",
+      "effect": "UNRESOLVED."
+    },
+    "MEETING_RIEU_DA_KY": {
+      "convention": "RU.READING_OPEN",
+      "relatedConventions": [
+        "DSP-64",
+        "EX-2"
+      ],
+      "question": "'hội hợp Riêu, Đà, Kỵ': zone of 'hội hợp' in T1 not ruled (DSP-64 is a J2 convention); whether all three or any are required is not stated; Riêu is a T1 profile correspondence of Thiên Diêu; Kỵ is the natal Hóa Kỵ carrier.",
+      "effect": "UNRESOLVED."
+    },
+    "MEETING_BINH_TUONG_THAI": {
+      "convention": "RU.READING_OPEN",
+      "relatedConventions": [
+        "DSP-64"
+      ],
+      "question": "'Binh, Tướng, Thai' identities are not expanded in §3.36 (Phục Binh / Tướng Quân / Thai of the Tràng Sinh ring are plausible, Thiên Tướng and Thai Phụ are not excluded).",
+      "effect": "UNRESOLVED; second-tier statement only."
+    },
+    "MIEU_REVERSAL_THIEN_HINH": {
+      "convention": "SCH.BRIGHTNESS",
+      "relatedConventions": [
+        "RU.READING_OPEN"
+      ],
+      "question": "'nhập miếu thì cát' closes the same sentence. Whether it replaces or only mitigates the adverse reading is open, and the miếu list differs (Toàn Thư verse Dần/Dậu/Tuất/Mão; Tân Biên has Thân instead of Tuất). No brightness profile is adopted for Thiên Hình.",
+      "effect": "UNRESOLVED."
+    },
+    "DIEU_FOLLOWING_CLAUSE_SCOPE": {
+      "convention": "RU.READING_OPEN",
+      "relatedConventions": [],
+      "question": "Whether the Q&A sentences after 'thủ thân, mệnh' (miếu vượng, Hợi, ác tinh, lục hợp, Tử Vi cát tinh, Hồng Loan, Hình Nhận) remain conditioned on Thân/Mệnh or are general.",
+      "effect": "Only the first sentence is encoded; the rest is disclosed as context, never as a condition or exclusion."
+    }
+  },
+  "records": [
+    {
+      "proposalId": "SUP-CTX2:tuong_quan:phu_the:T1-14.27:male",
+      "proposedUnitId": "P2:tuong_quan:phu_the:1",
+      "starId": "tuong_quan",
+      "palaceId": "phu_the",
+      "cohostStarIds": [],
+      "nativeSex": "male",
+      "clause": {
+        "source": "T1-14.26-27",
+        "startLine": 3,
+        "endLine": 5
+      },
+      "context": [
+        {
+          "source": "T1-14.26-27",
+          "startLine": 1,
+          "endLine": 5
+        },
+        {
+          "source": "T1-CH14-INTRO",
+          "startLine": 1,
+          "endLine": 16
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "tuong_quan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          },
+          {
+            "op": "unresolved",
+            "operand": "T1_PHU_THE_CH14_CONTEXT"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "The inherited 'quen nhau rồi mới cưới' is neutral; the male-specific 'sợ vợ vì vợ hay ghen' is adverse. Overall UNFAVOURABLE proposed; MIXED is a reviewer alternative.",
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Cũng như trên",
+          "reading": "Refers back to §14.26 Phục Binh ('Quen nhau, thường đi lại với nhau rồi mới cưới').",
+          "basis": "Adjacent preceding section in the same capture; no other antecedent on the page."
+        }
+      ],
+      "dependencies": [
+        "T1_PHU_THE_CH14_CONTEXT_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Female reading (separate proposal)",
+        "Thân",
+        "Other palaces",
+        "Tam phương / xung chiếu",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Tướng Quân trong chương Thê Thiếp (Phu Quân) của Tân Biên, khi Tướng Quân ở cung Phu Thê, sách nói cũng như trường hợp Phục Binh ở mục ngay trước: quen nhau, thường đi lại với nhau rồi mới cưới.",
+          "Riêng với đàn ông, sách ghi thêm là sợ vợ vì vợ hay ghen."
+        ],
+        "conditionVi": "Đàn ông có Tướng Quân tọa thủ tại cung Phu Thê (Thê Thiếp).",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Phần mở đầu chương Thê Thiếp yêu cầu xét kỹ cả Mệnh, Thân, Phúc Đức, Quan Lộc và Nô Bộc trước khi luận cung này nhưng không nói cách phối hợp; lời luận chỉ là một yếu tố, không phải kết luận về hôn nhân của một người.",
+        "detailVi": "Cụm “cũng như trên” trong mục 14.27 được hiểu là chỉ lời luận của mục 14.26 về Phục Binh ngay trước đó; phần nói riêng về đàn ông và đàn bà là lời luận của Tướng Quân.",
+        "relationNoticeVi": "Lời luận dành cho đàn bà trong cùng câu được giữ ở một mục riêng; không gộp hai lời luận theo giới tính và không suy ra lời luận cho Phục Binh từ câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 14.27 và 14.26, trang 214 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Tướng Quân tại cung Thê Thiếp ở mục 14.27; giữ mục 14.26 để hiểu cụm “cũng như trên” và giữ phần mở đầu chương 14 làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:tuong_quan:phu_the:T1-14.27:female",
+      "proposedUnitId": "P2:tuong_quan:phu_the:2",
+      "starId": "tuong_quan",
+      "palaceId": "phu_the",
+      "cohostStarIds": [],
+      "nativeSex": "female",
+      "clause": {
+        "source": "T1-14.26-27",
+        "startLine": 3,
+        "endLine": 5
+      },
+      "context": [
+        {
+          "source": "T1-14.26-27",
+          "startLine": 1,
+          "endLine": 5
+        },
+        {
+          "source": "T1-CH14-INTRO",
+          "startLine": 1,
+          "endLine": 16
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "tuong_quan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "T1_PHU_THE_CH14_CONTEXT"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "'tuy nể chồng nhưng vẫn tìm cách để bắt nạt' is adverse for the marriage relation; the inherited 'quen nhau rồi mới cưới' is neutral.",
+      "domains": [
+        "MARRIAGE",
+        "CHARACTER"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Cũng như trên",
+          "reading": "Refers back to §14.26 Phục Binh.",
+          "basis": "Adjacent preceding section in the same capture."
+        }
+      ],
+      "dependencies": [
+        "T1_PHU_THE_CH14_CONTEXT_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Male reading (separate proposal)",
+        "Thân",
+        "Other palaces",
+        "Tam phương / xung chiếu",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Tướng Quân trong chương Thê Thiếp (Phu Quân) của Tân Biên, khi Tướng Quân ở cung Phu Thê, sách nói cũng như trường hợp Phục Binh ở mục ngay trước: quen nhau, thường đi lại với nhau rồi mới cưới.",
+          "Riêng với đàn bà, sách ghi là tuy nể chồng nhưng vẫn tìm cách để bắt nạt."
+        ],
+        "conditionVi": "Đàn bà có Tướng Quân tọa thủ tại cung Phu Thê (Phu Quân).",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Phần mở đầu chương Thê Thiếp yêu cầu xét kỹ cả Mệnh, Thân, Phúc Đức, Quan Lộc và Nô Bộc trước khi luận cung này nhưng không nói cách phối hợp; lời luận chỉ là một yếu tố, không phải kết luận về hôn nhân của một người.",
+        "detailVi": "Cụm “cũng như trên” trong mục 14.27 được hiểu là chỉ lời luận của mục 14.26 về Phục Binh ngay trước đó; phần nói riêng về đàn ông và đàn bà là lời luận của Tướng Quân.",
+        "relationNoticeVi": "Lời luận dành cho đàn ông trong cùng câu được giữ ở một mục riêng; không gộp hai lời luận theo giới tính và không suy ra lời luận cho Phục Binh từ câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 14.27 và 14.26, trang 214 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Tướng Quân tại cung Phu Quân ở mục 14.27; giữ mục 14.26 để hiểu cụm “cũng như trên” và giữ phần mở đầu chương 14 làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:tue_pha:menh:T1-3.62",
+      "proposedUnitId": "P2:tue_pha:menh:1",
+      "starId": "tue_pha",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "T1-3.62",
+        "startLine": 3,
+        "endLine": 3
+      },
+      "context": [
+        {
+          "source": "T1-3.62",
+          "startLine": 1,
+          "endLine": 3
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "tue_pha"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Traditional adverse health reading (teeth, frequent pain/illness); no favourable clause in the section.",
+      "domains": [
+        "HEALTH"
+      ],
+      "scopedTokens": [],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Annual Lưu Tuế Phá",
+        "Other palaces",
+        "Tam phương / xung chiếu",
+        "Medical diagnosis"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Tuế Phá của Tân Biên, cung Mệnh, Thân có Tuế Phá tọa thủ thì răng xấu, hay đau.",
+          "Đây là lời luận truyền thống của sách, không phải chẩn đoán hay lời đoán cho một người cụ thể."
+        ],
+        "conditionVi": "Tuế Phá tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân”.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Tuế Phá ở cung Mệnh.",
+        "detailVi": "Thân ở đây là vị trí an Thân, không phải một cung riêng ngoài mười hai cung. Cụm “hay đau” được giữ nguyên như sách ghi, không suy thành một bệnh cụ thể.",
+        "relationNoticeVi": "Nghĩa chung ngang ngược, phá tán của Tuế Phá thuộc phần kiến thức chung về sao, không được thêm làm điều kiện cho câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.62, trang 48 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Tuế Phá tại Mệnh, Thân ở mục 3.62; giữ trọn mục ngắn này làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:kiep_sat:menh:T1-3.53",
+      "proposedUnitId": "P2:kiep_sat:menh:1",
+      "starId": "kiep_sat",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "T1-3.53",
+        "startLine": 3,
+        "endLine": 4
+      },
+      "context": [
+        {
+          "source": "T1-3.53",
+          "startLine": 1,
+          "endLine": 4
+        }
+      ],
+      "predicateProposal": {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "kiep_sat"
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "The palace clause compares Kiếp Sát with the sát tinh Địa Kiếp inside an entirely adverse section. The comparison does not import Địa Kiếp's brightness-dependent readings; reviewer may prefer NEUTRAL for a pure comparison.",
+      "domains": [
+        "CHARACTER",
+        "MISFORTUNE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Địa Kiếp thứ hai",
+          "reading": "Comparative epithet, not an alias or identity.",
+          "basis": "Released general Kiếp Sát record states the same boundary."
+        }
+      ],
+      "dependencies": [
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Import of Địa Kiếp readings or brightness",
+        "Tật Ách (separate proposal)",
+        "Thân",
+        "Other palaces",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Kiếp Sát của Tân Biên, khi Kiếp Sát tọa thủ cung Mệnh, sách nói sao có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”."
+        ],
+        "conditionVi": "Kiếp Sát tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không nói rõ những đặc tính nào của Địa Kiếp được áp dụng và không cho Kiếp Sát dùng độ sáng của Địa Kiếp; vì vậy không chuyển các lời luận về Địa Kiếp sang đây, và lời luận không phải dự báo chắc chắn cho một cá nhân.",
+        "detailVi": "“Địa Kiếp thứ hai” là cách gọi so sánh về đặc tính trong điều kiện ấy, không có nghĩa Kiếp Sát là Địa Kiếp.",
+        "relationNoticeVi": "Cùng câu nguồn cũng nêu trường hợp Kiếp Sát tọa thủ cung Tật Ách, được giữ ở một mục riêng. Nghĩa chung sát phạt, gây tai họa, đâm chém, mổ cắt của Kiếp Sát thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.53, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Kiếp Sát tọa thủ cung Mệnh ở mục 3.53; giữ trọn mục làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:kiep_sat:tat_ach:T1-3.53",
+      "proposedUnitId": "P2:kiep_sat:tat_ach:1",
+      "starId": "kiep_sat",
+      "palaceId": "tat_ach",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "T1-3.53",
+        "startLine": 3,
+        "endLine": 4
+      },
+      "context": [
+        {
+          "source": "T1-3.53",
+          "startLine": 1,
+          "endLine": 4
+        }
+      ],
+      "predicateProposal": {
+        "op": "star_present",
+        "target": "tat_ach",
+        "starId": "kiep_sat"
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Same comparison clause as the Mệnh proposal, in the Tật Ách palace (health/misfortune domain).",
+      "domains": [
+        "HEALTH",
+        "MISFORTUNE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Địa Kiếp thứ hai",
+          "reading": "Comparative epithet, not an alias or identity.",
+          "basis": "Released general Kiếp Sát record states the same boundary."
+        }
+      ],
+      "dependencies": [
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS",
+        "REVIEW_QUESTION_CH11_CONTEXT_APPLICABILITY"
+      ],
+      "excludedScopes": [
+        "Import of Địa Kiếp readings or brightness",
+        "Mệnh (separate proposal)",
+        "Other palaces",
+        "Medical diagnosis",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Kiếp Sát của Tân Biên, khi Kiếp Sát tọa thủ cung Tật Ách, sách nói sao có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”."
+        ],
+        "conditionVi": "Kiếp Sát tọa thủ tại cung Tật Ách.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không nói rõ những đặc tính nào của Địa Kiếp được áp dụng và không cho Kiếp Sát dùng độ sáng của Địa Kiếp; vì vậy không chuyển các lời luận về Địa Kiếp sang đây. Đây không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Địa Kiếp thứ hai” là cách gọi so sánh về đặc tính trong điều kiện ấy, không có nghĩa Kiếp Sát là Địa Kiếp.",
+        "relationNoticeVi": "Cùng câu nguồn cũng nêu trường hợp Kiếp Sát tọa thủ cung Mệnh, được giữ ở một mục riêng. Nghĩa chung sát phạt, gây tai họa, đâm chém, mổ cắt của Kiếp Sát thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.53, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Kiếp Sát tọa thủ cung Tật Ách ở mục 3.53; giữ trọn mục làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:thien_ma:menh:T1-3.30",
+      "proposedUnitId": "P2:thien_ma:menh:1",
+      "starId": "thien_ma",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "T1-3.30",
+        "startLine": 6,
+        "endLine": 6
+      },
+      "context": [
+        {
+          "source": "T1-3.30",
+          "startLine": 1,
+          "endLine": 27
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_ma"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
+      "valence": "FAVOURABLE",
+      "valenceRationale": "'là người đa tài' is favourable; adverse Mã formations in the same section are separate conditions and are disclosed.",
+      "domains": [
+        "CHARACTER",
+        "TALENT"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Mã",
+          "reading": "Thiên Mã (section heading §3.30).",
+          "basis": "Own section heading; 'Dịch Mã' is the source's name for this placement, not a separate star."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Mã formations with Tử Phủ, Nhật Nguyệt, Lộc Tồn, Hỏa/Linh, Khốc Khách, Hình, Đà, Tuyệt, Tuần/Triệt (P3, not encoded)",
+        "Other palaces",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Thiên Mã của Tân Biên, cung Mệnh, Thân có Thiên Mã tọa thủ (sách gọi là Dịch Mã) là người đa tài."
+        ],
+        "conditionVi": "Thiên Mã tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh Thân”.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn viết liền “Mệnh Thân”, không nói rõ cần cả cung Mệnh và vị trí an Thân hay chỉ một trong hai; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Thiên Mã ở cung Mệnh.",
+        "detailVi": "Dịch Mã là tên sách dùng cho trường hợp Thiên Mã tọa thủ Mệnh, Thân, không phải một sao khác.",
+        "relationNoticeVi": "Cùng mục còn nêu nhiều cách Thiên Mã gặp sao khác, cả tốt lẫn xấu: gặp Tử Vi, Thiên Phủ, Nhật, Nguyệt hoặc Lộc Tồn thì tốt; gặp Thiên Hình, Đà La, Tuyệt, Tuần hoặc Triệt thì sách luận là tai họa, suy bại, có cách nói đến chết chóc. Các cách ấy là điều kiện riêng, không được gộp vào hay dùng để loại trừ câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.30, trang 42 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Thiên Mã tọa thủ Mệnh, Thân ở mục 3.30; giữ trọn mục để thấy các cách Thiên Mã gặp sao khác."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:male",
+      "proposedUnitId": "P2:dao_hoa:menh:1",
+      "starId": "dao_hoa",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": "male",
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 9,
+        "endLine": 10
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Two marriages / a secondary wife is a traditional adverse marriage reading.",
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host (disjunctive pair, cf. DSP-12).",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Đào Hoa meaning",
+        "Female reading (separate proposal)",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn ông hai đời vợ (hay có vợ lẽ)."
+        ],
+        "conditionVi": "Đàn ông có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Đào Hoa ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
+        "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Hồng Loan ở một mục riêng.",
+        "relationNoticeVi": "Cùng câu nguồn có lời luận cho đàn bà (hai đời chồng), được giữ ở mục riêng. Các câu khác của mục 3.36 về gặp nhiều Sát tinh, hoặc về đàn bà gặp Riêu, Đà, Kỵ, cũng là những mục riêng; không gộp vào câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ trọn mục để đối chiếu cách viết tắt Đào, Hồng."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:female",
+      "proposedUnitId": "P2:dao_hoa:menh:2",
+      "starId": "dao_hoa",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": "female",
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 9,
+        "endLine": 10
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Two marriages is a traditional adverse marriage reading.",
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Đào Hoa meaning",
+        "Male reading (separate proposal)",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn bà hai đời chồng."
+        ],
+        "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Đào Hoa ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
+        "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Hồng Loan ở một mục riêng.",
+        "relationNoticeVi": "Cùng câu nguồn có lời luận cho đàn ông (hai đời vợ hay có vợ lẽ), được giữ ở mục riêng. Các câu khác của mục 3.36 về gặp nhiều Sát tinh, hoặc về đàn bà gặp Riêu, Đà, Kỵ, cũng là những mục riêng; không gộp vào câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ trọn mục để đối chiếu cách viết tắt Đào, Hồng."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L11",
+      "proposedUnitId": "P2:dao_hoa:menh:3",
+      "starId": "dao_hoa",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 11,
+        "endLine": 12
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          },
+          {
+            "op": "unresolved",
+            "operand": "UNDEFINED_SAT_TINH_SET"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Traditional adverse longevity reading kept as an attributed quotation with the source certainty word (Fable escalation, OD-INTERP-02); framed as a classical statement, never a personal mortality prediction.",
+      "domains": [
+        "LONGEVITY"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "UNDEFINED_SET_RULING",
+        "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Đào Hoa meaning",
+        "Other §3.36 clauses",
+        "Thân",
+        "Other palaces",
+        "Temporal",
+        "Mortality prediction"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì sách viết “tất không thể sống lâu được”.",
+          "Đây là lời luận cổ về thọ yểu, không phải dự báo cho một cá nhân."
+        ],
+        "conditionVi": "Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không kể tên các sao thuộc nhóm “Sát tinh”, không nói thế nào là “nhiều” và không nói “hội hợp” xét ở những cung nào; vì vậy điều kiện này chưa xác định được trên một lá số.",
+        "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao; lời luận này vì vậy cũng được ghi cho Hồng Loan ở một mục riêng.",
+        "relationNoticeVi": "Các câu khác của mục 3.36 về hai đời vợ chồng, hoặc về đàn bà gặp Riêu, Đà, Kỵ, là những mục riêng; không gộp vào câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh gặp nhiều Sát tinh ở mục 3.36; giữ trọn mục làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:dao_hoa:menh:T1-3.36-L13:female",
+      "proposedUnitId": "P2:dao_hoa:menh:4",
+      "starId": "dao_hoa",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": "female",
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 13,
+        "endLine": 15
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          },
+          {
+            "op": "unresolved",
+            "operand": "MEETING_RIEU_DA_KY"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Traditional adverse morality reading with a second-tier statement on sexual assault and pregnancy outside marriage, kept as an attributed quotation including the source certainty word (Fable escalation, OD-INTERP-02, Rule E symmetry). The second tier operands (MEETING_BINH_TUONG_THAI) are disclosed as a further condition only.",
+      "domains": [
+        "MORALITY",
+        "MARRIAGE",
+        "MISFORTUNE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        },
+        {
+          "token": "Riêu",
+          "reading": "Thiên Diêu (T1 Riêu profile correspondence).",
+          "basis": "supporting-five-foundation README: Riêu remains a T1 profile correspondence."
+        },
+        {
+          "token": "Kỵ",
+          "reading": "Hóa Kỵ.",
+          "basis": "Section-local shorthand; Hóa Kỵ is not a supporting-catalog identity."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "MEETING_ZONE_RULING",
+        "BINH_TUONG_THAI_IDENTITY_RULING",
+        "DAO_HOA_T1_IDENTITY_BOUNDARY_REVIEW",
+        "SENSITIVE_CONTENT_EDITORIAL_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Men (clause is female-only)",
+        "General individual Đào Hoa meaning",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal",
+        "Fertility or assault prediction"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, đàn bà mà cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ, hội hợp Thiên Riêu, Đà La, Hóa Kỵ thì bị sách luận là người bất chính, không giữ được trọn danh tiết.",
+          "Sách ghi thêm: nếu lại hội hợp thêm Binh, Tướng, Thai thì “tất bị hãm hiếp, chửa hoang”. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
+        ],
+        "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn viết “cung Mệnh, Thân” mà không nói rõ cần cả hai vị trí hay chỉ một; sách cũng không nói “hội hợp” xét ở những cung nào, không nói cần đủ ba sao Riêu, Đà, Kỵ hay chỉ một, và không ghi rõ Binh, Tướng, Thai là những sao nào. Vì vậy điều kiện này chưa xác định được trên một lá số.",
+        "detailVi": "Riêu là tên Tân Biên dùng cho Thiên Diêu; Kỵ là Hóa Kỵ. Câu nguồn viết “Đào hay Hồng”, nên lời luận này cũng được ghi cho Hồng Loan ở một mục riêng. Lời luận chỉ nói về đàn bà.",
+        "relationNoticeVi": "Các câu khác của mục 3.36 về hai đời vợ chồng, hoặc về gặp nhiều Sát tinh, là những mục riêng; không gộp vào câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về đàn bà có Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ nguyên cả hai tầng lời luận của sách và trọn mục làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L9:male",
+      "proposedUnitId": "P2:hong_loan:menh:1",
+      "starId": "hong_loan",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": "male",
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 9,
+        "endLine": 10
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Two marriages / a secondary wife is a traditional adverse marriage reading.",
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either Đào Hoa or Hồng Loan alone satisfies the host.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Hồng Loan meaning",
+        "Female reading (separate proposal)",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn ông hai đời vợ (hay có vợ lẽ)."
+        ],
+        "conditionVi": "Đàn ông có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Hồng Loan ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
+        "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Đào Hoa ở một mục riêng.",
+        "relationNoticeVi": "Cùng câu nguồn có lời luận cho đàn bà (hai đời chồng), được giữ ở mục riêng. Các câu khác của mục 3.36 về gặp nhiều Sát tinh, hoặc về đàn bà gặp Riêu, Đà, Kỵ, cũng là những mục riêng; không gộp vào câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ trọn mục để đối chiếu cách viết tắt Đào, Hồng."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L9:female",
+      "proposedUnitId": "P2:hong_loan:menh:2",
+      "starId": "hong_loan",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": "female",
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 9,
+        "endLine": 10
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Two marriages is a traditional adverse marriage reading.",
+      "domains": [
+        "MARRIAGE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Hồng Loan meaning",
+        "Male reading (separate proposal)",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ thì đàn bà hai đời chồng."
+        ],
+        "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh; câu nguồn viết “cung Mệnh, Thân có Đào hay Hồng thủ”.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai vị trí hay chỉ một; khi chưa xác định cách đọc này, lời luận không được coi là áp dụng chỉ vì Hồng Loan ở cung Mệnh. Đây là lời luận cổ về hôn nhân, không phải lời đoán chắc chắn cho một người.",
+        "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao Đào Hoa, Hồng Loan; lời luận này vì vậy cũng được ghi cho Đào Hoa ở một mục riêng.",
+        "relationNoticeVi": "Cùng câu nguồn có lời luận cho đàn ông (hai đời vợ hay có vợ lẽ), được giữ ở mục riêng. Các câu khác của mục 3.36 về gặp nhiều Sát tinh, hoặc về đàn bà gặp Riêu, Đà, Kỵ, cũng là những mục riêng; không gộp vào câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ trọn mục để đối chiếu cách viết tắt Đào, Hồng."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L11",
+      "proposedUnitId": "P2:hong_loan:menh:3",
+      "starId": "hong_loan",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 11,
+        "endLine": 12
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          },
+          {
+            "op": "unresolved",
+            "operand": "UNDEFINED_SAT_TINH_SET"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Traditional adverse longevity reading kept as an attributed quotation with the source certainty word (Fable escalation, OD-INTERP-02); framed as a classical statement, never a personal mortality prediction.",
+      "domains": [
+        "LONGEVITY"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        }
+      ],
+      "dependencies": [
+        "UNDEFINED_SET_RULING",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "General individual Hồng Loan meaning",
+        "Other §3.36 clauses",
+        "Thân",
+        "Other palaces",
+        "Temporal",
+        "Mortality prediction"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, cung Mệnh có Đào Hoa hay Hồng Loan thủ mà gặp nhiều Sát tinh hội hợp thì sách viết “tất không thể sống lâu được”.",
+          "Đây là lời luận cổ về thọ yểu, không phải dự báo cho một cá nhân."
+        ],
+        "conditionVi": "Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh và gặp nhiều Sát tinh hội hợp.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không kể tên các sao thuộc nhóm “Sát tinh”, không nói thế nào là “nhiều” và không nói “hội hợp” xét ở những cung nào; vì vậy điều kiện này chưa xác định được trên một lá số.",
+        "detailVi": "Câu nguồn viết “Đào hay Hồng”, tức chỉ cần một trong hai sao; lời luận này vì vậy cũng được ghi cho Đào Hoa ở một mục riêng.",
+        "relationNoticeVi": "Các câu khác của mục 3.36 về hai đời vợ chồng, hoặc về đàn bà gặp Riêu, Đà, Kỵ, là những mục riêng; không gộp vào câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về Đào, Hồng thủ Mệnh gặp nhiều Sát tinh ở mục 3.36; giữ trọn mục làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:hong_loan:menh:T1-3.36-L13:female",
+      "proposedUnitId": "P2:hong_loan:menh:4",
+      "starId": "hong_loan",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": "female",
+      "clause": {
+        "source": "T1-3.36",
+        "startLine": 13,
+        "endLine": 15
+      },
+      "context": [
+        {
+          "source": "T1-3.36",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          },
+          {
+            "op": "unresolved",
+            "operand": "MEETING_RIEU_DA_KY"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "Traditional adverse morality reading with a second-tier statement on sexual assault and pregnancy outside marriage, kept as an attributed quotation including the source certainty word (Fable escalation, OD-INTERP-02, Rule E symmetry). The second tier operands (MEETING_BINH_TUONG_THAI) are disclosed as a further condition only.",
+      "domains": [
+        "MORALITY",
+        "MARRIAGE",
+        "MISFORTUNE"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đào hay Hồng",
+          "reading": "Either star alone.",
+          "basis": "Explicit hay (or) in the clause; per-star attribution resolved by Fable escalation on PR #610 (precedent: released P2:thien_khong:menh:1 binds §3.36 Đào per star; OD-SUP-PAIR-01 item 3 does not bar it)."
+        },
+        {
+          "token": "Riêu",
+          "reading": "Thiên Diêu (T1 Riêu profile correspondence).",
+          "basis": "supporting-five-foundation README."
+        },
+        {
+          "token": "Kỵ",
+          "reading": "Hóa Kỵ.",
+          "basis": "Section-local shorthand; not a supporting-catalog identity."
+        }
+      ],
+      "dependencies": [
+        "THAN_SCOPE_RULING",
+        "MEETING_ZONE_RULING",
+        "BINH_TUONG_THAI_IDENTITY_RULING",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT",
+        "SENSITIVE_CONTENT_EDITORIAL_REVIEW",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Men (clause is female-only)",
+        "General individual Hồng Loan meaning",
+        "Other §3.36 clauses",
+        "Other palaces",
+        "Temporal",
+        "Fertility or assault prediction"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi trong mục Đào Hoa – Hồng Loan của Tân Biên, đàn bà mà cung Mệnh, Thân có Đào Hoa hay Hồng Loan thủ, hội hợp Thiên Riêu, Đà La, Hóa Kỵ thì bị sách luận là người bất chính, không giữ được trọn danh tiết.",
+          "Sách ghi thêm: nếu lại hội hợp thêm Binh, Tướng, Thai thì “tất bị hãm hiếp, chửa hoang”. Đây là lời luận cổ phản ánh quan niệm của sách, không phải lời đoán cho một người cụ thể."
+        ],
+        "conditionVi": "Đàn bà có Đào Hoa hoặc Hồng Loan tọa thủ tại cung Mệnh, hội hợp Thiên Riêu, Đà La, Hóa Kỵ; câu thứ hai cần thêm Binh, Tướng, Thai hội hợp.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn viết “cung Mệnh, Thân” mà không nói rõ cần cả hai vị trí hay chỉ một; sách cũng không nói “hội hợp” xét ở những cung nào, không nói cần đủ ba sao Riêu, Đà, Kỵ hay chỉ một, và không ghi rõ Binh, Tướng, Thai là những sao nào. Vì vậy điều kiện này chưa xác định được trên một lá số.",
+        "detailVi": "Riêu là tên Tân Biên dùng cho Thiên Diêu; Kỵ là Hóa Kỵ. Câu nguồn viết “Đào hay Hồng”, nên lời luận này cũng được ghi cho Đào Hoa ở một mục riêng. Lời luận chỉ nói về đàn bà.",
+        "relationNoticeVi": "Các câu khác của mục 3.36 về hai đời vợ chồng, hoặc về gặp nhiều Sát tinh, là những mục riêng; không gộp vào câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.36, trang 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về đàn bà có Đào, Hồng thủ Mệnh, Thân ở mục 3.36; giữ nguyên cả hai tầng lời luận của sách và trọn mục làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:dau_quan:quan_loc:T1-3.51",
+      "proposedUnitId": "P2:dau_quan:quan_loc:1",
+      "starId": "dau_quan",
+      "palaceId": "quan_loc",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "T1-3.51",
+        "startLine": 5,
+        "endLine": 7
+      },
+      "context": [
+        {
+          "source": "T1-3.51",
+          "startLine": 1,
+          "endLine": 7
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "dau_quan"
+          },
+          {
+            "op": "unresolved",
+            "operand": "UNDEFINED_BRIGHT_GOOD_SET"
+          }
+        ]
+      },
+      "valence": "FAVOURABLE",
+      "valenceRationale": "Phú quý song toàn, uy quyền, danh tiếng; the adverse 'nhiều Sát tinh' clause of the same section is general (no palace) and disclosed.",
+      "domains": [
+        "CAREER",
+        "WEALTH",
+        "STATUS"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Đẩu",
+          "reading": "Đẩu Quân (section heading §3.51).",
+          "basis": "Own section heading; the released general Đẩu Quân record states the same scoped reading."
+        }
+      ],
+      "dependencies": [
+        "UNDEFINED_SET_RULING",
+        "T1_3_51_ACQUISITION_RECORD",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Other palaces",
+        "Thân",
+        "Temporal",
+        "Tử Vi / Thiên Phủ as required cohosts"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Đẩu Quân của Tân Biên, cung Quan Lộc có Đẩu Quân tọa thủ, gặp nhiều sao sáng sủa, tốt đẹp hội hợp, nhất là Tử Vi, Thiên Phủ, thì được hưởng phú quý song toàn, lại có uy quyền hiển hách, danh tiếng lừng lẫy."
+        ],
+        "conditionVi": "Đẩu Quân tọa thủ tại cung Quan Lộc và gặp nhiều sao sáng sủa, tốt đẹp hội hợp.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không kể tên nhóm “sao sáng sủa, tốt đẹp”, không nói thế nào là “nhiều” và không nói “hội hợp” xét ở những cung nào; Tử Vi, Thiên Phủ chỉ được nêu làm ví dụ nổi bật, không phải điều kiện bắt buộc. Vì vậy điều kiện này chưa xác định được trên một lá số.",
+        "detailVi": "Câu nguồn viết tắt là “Đẩu”; trong mục 3.51 tên này được hiểu là Đẩu Quân theo tiêu đề của mục.",
+        "relationNoticeVi": "Cùng mục ghi khi gặp nhiều Sát tinh hội hợp thì gian giả, quỷ quyệt; lời ấy không gắn với cung nào. Sách không nói cách cân nhắc khi cả hai nhóm sao cùng có mặt.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.51.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Đẩu Quân tọa thủ cung Quan Lộc ở mục 3.51; giữ trọn mục làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:thien_hinh:menh:TT-QA",
+      "proposedUnitId": null,
+      "starId": "thien_hinh",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "TT-QA-HINH",
+        "startLine": 3,
+        "endLine": 3
+      },
+      "context": [
+        {
+          "source": "TT-QA-HINH",
+          "startLine": 1,
+          "endLine": 7
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_hinh"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          },
+          {
+            "op": "unresolved",
+            "operand": "MIEU_REVERSAL_THIEN_HINH"
+          }
+        ]
+      },
+      "valence": "MIXED",
+      "valenceRationale": "Strongly adverse (cô độc, hình khắc, yểu or bần, incomplete parents/siblings) unless the native becomes a monk/priest, and 'nhập miếu thì cát' closes the same sentence. Both polarities and the kin reading are retained (OD-INTERP-02).",
+      "domains": [
+        "CHARACTER",
+        "KIN",
+        "LONGEVITY",
+        "WEALTH",
+        "RELIGION"
+      ],
+      "scopedTokens": [],
+      "dependencies": [
+        "NEW_SUPPORTING_SOURCE_FAMILY_TOAN_THU_QA",
+        "THAN_SCOPE_RULING",
+        "THIEN_HINH_BRIGHTNESS_PROFILE_DECISION",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Hạn clause (二限逢之, temporal)",
+        "Verse lines (general, not palace-specific)",
+        "Other palaces",
+        "Thiên Hỷ (epithet is not an alias)"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo đoạn hỏi–đáp về Thiên Hình trong Toàn Thư (bản đời Thanh), Thiên Hình giữ Mệnh, Thân thì nếu không đi tu (làm tăng hoặc đạo sĩ), sách cho là chủ cô độc, hình khắc, không yểu thì bần; cha mẹ, anh em không được toàn vẹn.",
+          "Cũng câu ấy kết rằng Thiên Hình nhập miếu thì cát."
+        ],
+        "conditionVi": "Thiên Hình tọa thủ tại cung Mệnh; câu nguồn nói Mệnh, Thân.",
+        "exclusionVi": "Câu nguồn chỉ nêu nhập miếu làm lời cát đối lại; không nêu điều kiện loại trừ khác.",
+        "cautionVi": "Sách không nói rõ lời “nhập miếu thì cát” thay thế hay chỉ giảm lời luận bất lợi, và bảng miếu của Thiên Hình khác nhau giữa các nguồn: bài ca trong Toàn Thư kể Dần, Dậu, Tuất, Mão, còn Tân Biên có Thân thay cho Tuất. Câu nguồn cũng không nói rõ cần cả Mệnh và Thân hay chỉ một. Vì vậy lời luận chưa xác định được trên một lá số, và không phải lời đoán chắc chắn cho một người.",
+        "detailVi": "Lời “không yểu thì bần” là cách nói của sách cổ về hai khả năng bất lợi, không phải dự báo về tuổi thọ hay tài sản của một cá nhân.",
+        "relationNoticeVi": "Câu tiếp theo nói về đại, tiểu hạn gặp Thiên Hình thuộc phần vận hạn, không gộp vào lời luận bản mệnh này. Các câu trong bài ca về Thiên Hình gặp Xương, Khúc, văn tinh hoặc Thiên Khốc là những điều kiện riêng.",
+        "attributionVi": "Theo lời Hy Di tiên sinh trong đoạn hỏi–đáp về Thiên Hình, Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, bản số hóa).",
+        "sourceDisclosureVi": "Diễn giải riêng câu Thiên Hình giữ Mệnh, Thân trong đoạn hỏi–đáp; giữ trọn đoạn và bài ca đi kèm làm ngữ cảnh."
+      }
+    },
+    {
+      "proposalId": "SUP-CTX2:thien_dieu:menh:TT-QA",
+      "proposedUnitId": null,
+      "starId": "thien_dieu",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "nativeSex": null,
+      "clause": {
+        "source": "TT-QA-DIEU",
+        "startLine": 3,
+        "endLine": 3
+      },
+      "context": [
+        {
+          "source": "TT-QA-DIEU",
+          "startLine": 1,
+          "endLine": 10
+        }
+      ],
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_dieu"
+          },
+          {
+            "op": "unresolved",
+            "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+          }
+        ]
+      },
+      "valence": "UNFAVOURABLE",
+      "valenceRationale": "The encoded first sentence is adverse (âm độc, đa nghi, phong lưu, chủ dâm). Favourable miếu/vượng and Hợi sentences follow with unresolved scope and are disclosed, not encoded.",
+      "domains": [
+        "CHARACTER",
+        "MORALITY"
+      ],
+      "scopedTokens": [
+        {
+          "token": "Thiên Diêu",
+          "reading": "Engine thien_dieu; T1 calls the same placement Riêu.",
+          "basis": "supporting-five-foundation README identity table."
+        }
+      ],
+      "dependencies": [
+        "NEW_SUPPORTING_SOURCE_FAMILY_TOAN_THU_QA",
+        "THAN_SCOPE_RULING",
+        "DIEU_FOLLOWING_CLAUSE_SCOPE_RULING",
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "V3_PUBLIC_IDENTITY_ENTRY",
+        "ENGINE_CAST_CONTROLS"
+      ],
+      "excludedScopes": [
+        "Hạn clause (臨限, temporal)",
+        "Verse lines (general, not palace-specific)",
+        "Thiên Y meanings",
+        "Other palaces"
+      ],
+      "editorial": {
+        "paragraphs": [
+          "Theo đoạn hỏi–đáp về Thiên Diêu trong Toàn Thư (bản đời Thanh), Thiên Diêu giữ Thân, Mệnh thì tâm tính âm độc, đa nghi, hay sợ, “thiện nhan sắc” (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ và chủ dâm."
+        ],
+        "conditionVi": "Thiên Diêu (Tân Biên gọi là Thiên Riêu) tọa thủ tại cung Mệnh; câu nguồn nói Thân, Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn không nói rõ cần cả Thân và Mệnh hay chỉ một, nên lời luận chưa được coi là áp dụng chỉ vì Thiên Diêu ở cung Mệnh. Đây là lời sách cổ về tính tình, không phải lời đoán chắc chắn cho một người.",
+        "detailVi": "Ngay sau câu này, sách ghi nhập miếu, vượng thì chủ phú quý, nhiều người hầu, ở Hợi thì có học thức; gặp ác tinh thì phá gia bại sản, vì sắc mà phạm hình; cùng các lời về gặp Tử Vi, cát tinh, Hồng Loan, Hình, Nhận, trong đó có lời về yểu chiết. Sách không nói rõ các câu tiếp theo ấy còn gắn với Thân, Mệnh hay là nghĩa chung, nên chúng không được dùng làm điều kiện hay loại trừ cho câu này.",
+        "relationNoticeVi": "Câu về khi vận hạn gặp Thiên Diêu thuộc phần vận hạn, không gộp vào lời luận bản mệnh này. Thiên Y an cùng cung với Thiên Riêu nhưng là sao riêng, không mang nghĩa này.",
+        "attributionVi": "Theo lời Hy Di tiên sinh trong đoạn hỏi–đáp về Thiên Diêu, Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, bản số hóa).",
+        "sourceDisclosureVi": "Diễn giải riêng câu Thiên Diêu giữ Thân, Mệnh trong đoạn hỏi–đáp; giữ trọn đoạn và bài ca đi kèm làm ngữ cảnh."
+      }
+    }
+  ],
+  "newCanonicalRecords": 0,
+  "newEditorialApprovals": 0,
+  "newReleased": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+}
