@@ -1002,145 +1002,8 @@
             ]
           },
           {
-            "op": "or",
-            "items": [
-              {
-                "op": "or",
-                "items": [
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thai_am",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thien_co",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thien_dong",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thien_luong",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thien_phu",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "tu_vi",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "vu_khuc",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "van_xuong",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "van_khuc",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "ta_phu",
-                    "hoa": "hoa_khoa"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "huu_bat",
-                    "hoa": "hoa_khoa"
-                  }
-                ]
-              },
-              {
-                "op": "or",
-                "items": [
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thai_am",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thien_co",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thien_dong",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thien_luong",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "tu_vi",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "vu_khuc",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "thai_duong",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "tham_lang",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "cu_mon",
-                    "hoa": "hoa_quyen"
-                  },
-                  {
-                    "op": "tu_hoa",
-                    "target": "huynh_de",
-                    "star": "pha_quan",
-                    "hoa": "hoa_quyen"
-                  }
-                ]
-              }
-            ]
+            "op": "unresolved",
+            "operand": "formation"
           }
         ]
       },
@@ -1291,121 +1154,6 @@
           "path": "$.items[1]"
         },
         {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[0]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[1]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[2]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[3]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[4]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[5]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[6]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[7]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[8]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[9]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[0].items[10]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[0]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[1]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[2]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[3]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[4]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[5]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[6]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[7]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[8]"
-        },
-        {
-          "id": "SCH.TU_HOA",
-          "side": "condition",
-          "path": "$.items[1].items[1].items[9]"
-        },
-        {
           "id": "EX-1",
           "side": "exclusion",
           "path": "$.items[0]"
@@ -1438,6 +1186,50 @@
                 "op": "star_present",
                 "target": "huynh_de",
                 "starId": "thai_am"
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        },
+        {
+          "convention": "RU.READING_OPEN",
+          "alternative": "KQ-OR-HOST-IN (Q-G2-KQ, J2:561 科權同: Hóa Khoa OR Hóa Quyền on any star in the palace, Thái Âm itself included; not adopted)",
+          "path": "$.items[1]",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "host_stars",
+                    "target": "huynh_de",
+                    "stars": [
+                      "thai_am"
+                    ],
+                    "mode": "exact"
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "same_palace",
+                        "target": "huynh_de",
+                        "starIds": [
+                          "thai_am",
+                          "thien_dong"
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
+                  }
+                ]
               },
               {
                 "op": "or",
@@ -1522,6 +1314,525 @@
                         "star": "thai_am",
                         "hoa": "hoa_quyen"
                       },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_co",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_dong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_luong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tu_vi",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "vu_khuc",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thai_duong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tham_lang",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "cu_mon",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "pha_quan",
+                        "hoa": "hoa_quyen"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "RU.READING_OPEN",
+          "alternative": "KQ-OR-HOST-OUT (Q-G2-KQ, J2:561 科權同: Hóa Khoa OR Hóa Quyền on a star in the palace other than Thái Âm; not adopted)",
+          "path": "$.items[1]",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "host_stars",
+                    "target": "huynh_de",
+                    "stars": [
+                      "thai_am"
+                    ],
+                    "mode": "exact"
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "same_palace",
+                        "target": "huynh_de",
+                        "starIds": [
+                          "thai_am",
+                          "thien_dong"
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_co",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_dong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_luong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_phu",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tu_vi",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "vu_khuc",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "van_xuong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "van_khuc",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "ta_phu",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "huu_bat",
+                        "hoa": "hoa_khoa"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_co",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_dong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_luong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tu_vi",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "vu_khuc",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thai_duong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tham_lang",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "cu_mon",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "pha_quan",
+                        "hoa": "hoa_quyen"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "RU.READING_OPEN",
+          "alternative": "KQ-AND-HOST-IN (Q-G2-KQ, J2:561 科權同: both Hóa Khoa AND Hóa Quyền in the palace, Thái Âm itself counted as a carrier; not adopted)",
+          "path": "$.items[1]",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "host_stars",
+                    "target": "huynh_de",
+                    "stars": [
+                      "thai_am"
+                    ],
+                    "mode": "exact"
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "same_palace",
+                        "target": "huynh_de",
+                        "starIds": [
+                          "thai_am",
+                          "thien_dong"
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thai_am",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_co",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_dong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_luong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_phu",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tu_vi",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "vu_khuc",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "van_xuong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "van_khuc",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "ta_phu",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "huu_bat",
+                        "hoa": "hoa_khoa"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thai_am",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_co",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_dong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_luong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tu_vi",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "vu_khuc",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thai_duong",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tham_lang",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "cu_mon",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "pha_quan",
+                        "hoa": "hoa_quyen"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "RU.READING_OPEN",
+          "alternative": "KQ-AND-HOST-OUT (Q-G2-KQ, J2:561 科權同: both Hóa Khoa AND Hóa Quyền on stars in the palace other than Thái Âm; not adopted)",
+          "path": "$.items[1]",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "host_stars",
+                    "target": "huynh_de",
+                    "stars": [
+                      "thai_am"
+                    ],
+                    "mode": "exact"
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "same_palace",
+                        "target": "huynh_de",
+                        "starIds": [
+                          "thai_am",
+                          "thien_dong"
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_co",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_dong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_luong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "thien_phu",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "tu_vi",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "vu_khuc",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "van_xuong",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "van_khuc",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "ta_phu",
+                        "hoa": "hoa_khoa"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "huynh_de",
+                        "star": "huu_bat",
+                        "hoa": "hoa_khoa"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "or",
+                    "items": [
                       {
                         "op": "tu_hoa",
                         "target": "huynh_de",
@@ -1879,8 +2190,8 @@
         "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable; the grade-keyed host clause is read as not reaching a pair the entry names, and a pair it does not name is UNRESOLVED; alternative disclosed)",
         "RU.UNDEFINED_SET (supporting-star and malefic entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
         "RU.READING_OPEN (tam hợp / 三方: the two trine palaces are not evaluated by any arm; disclosed)",
-        "RU.READING_OPEN (J2:561 科權同: read here as natal Hóa Khoa OR Hóa Quyền on any star in Huynh Đệ (the host included), evaluated by MDC-D3/1#L-10 under the five registered profiles, determinate only when all agree; the conjunctive reading (both Khoa and Quyền) and the reading that counts only a star other than the host are disclosed, not encoded; this is a project convention, not a source statement)",
-        "RU.READING_OPEN (J2:561 order: 科權同四五人 follows the grade-keyed opening 太陰入廟兄弟五人; whether it is bound to 入廟 is not stated; read as not bound (SCOPE-1 style), alternative disclosed)",
+        "RU.READING_OPEN (Q-G2-KQ, J2:561 科權同: the operand is UNRESOLVED ($.items[1], RESEARCH_UNRESOLVED). Neither the source nor an adopted record says whether 科權 means Khoa OR Quyền or both, or whether Thái Âm’s own transformation counts. The four candidate readings KQ-OR-HOST-IN, KQ-OR-HOST-OUT, KQ-AND-HOST-IN and KQ-AND-HOST-OUT are recorded as alternatives, each a full condition with tu_hoa leaves that MDC-D3/1#L-10 could answer once one is chosen. Choosing one would need a decision or a registered reviewed node record (PROJECT_CONVENTION origin); none exists, so the unit never APPLIES. MDC-D3/1#L-10 is not a blocker because the main tree has no Hóa leaf)",
+        "RU.READING_OPEN (Q-G2-KQ part 2, J2:561 order: 科權同四五人 follows the grade-keyed opening 太陰入廟兄弟五人; whether it is bound to 入廟 is not stated; the bound reading would add a MDC-P2BR/1 brightness leaf; not decided)",
         "RU.READING_OPEN (co-host entries J2:554 / J2:556 / J2:558 carry their own grade-keyed clauses; pair seats are not this unit)"
       ],
       "nodes": [
@@ -1943,217 +2254,10 @@
         {
           "side": "condition",
           "path": "$.items[1]",
-          "op": "or",
-          "origin": "PROJECT_CONVENTION",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
           "conventions": [
             "RU.READING_OPEN"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0]",
-          "op": "or",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[0]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[1]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[2]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[3]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[4]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[5]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[6]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[7]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[8]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[9]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[0].items[10]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1]",
-          "op": "or",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[0]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[1]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[2]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[3]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[4]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[5]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[6]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[7]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[8]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
-          ]
-        },
-        {
-          "side": "condition",
-          "path": "$.items[1].items[1].items[9]",
-          "op": "tu_hoa",
-          "origin": "SCHOOL_RULE",
-          "conventions": [
-            "SCH.TU_HOA"
           ]
         },
         {
@@ -2468,11 +2572,10 @@
           "rule": "CO-1 supporting-star and own-entry arms (J2:568-574): J2:568 文昌文曲 (諸宮皆有三人), J2:569 左輔, J2:570 右弼 and J2:571 祿存 give their own sibling counts in Huynh Đệ; J2:572 羊玲, J2:573 火星 and J2:574 鈴星 give their own readings: UNRESOLVED when present. J2:575 鬥君 is annual."
         }
       ],
-      "notes": "Ungraded Hóa-keyed limb of the Thái Âm entry (J2:561), after the pair clauses 太陽同亦五六人 and 天機同二人 and before the end tail. Pair seats: Thái Dương (Sửu/Mùi) and Thiên Cơ (Dần/Thân) are named (DOES_NOT_APPLY); Thiên Đồng (Tý/Ngọ) is not named in this entry: UNRESOLVED. Solo seats Mão, Thìn, Tỵ, Dậu, Tuất, Hợi. Hóa carriers that can stand beside a solo Thái Âm are the host itself and Văn Xương / Văn Khúc / Tả Phù / Hữu Bật; the latter four are CO-1 arms (UNRESOLVED), so in practice the unit can APPLY only when Thái Âm itself carries natal Hóa Khoa or Hóa Quyền and all five profiles agree. The opening 太陰入廟兄弟五人 (D-1; W2 入廟 at solo Dậu/Tuất/Hợi are BR-CONTEST cells) is not authored. Coverage-matrix class BLOCKED_D3 is stale for this clause after AUTHORITY_V2 (L-10 active). Counts are the book’s, never averaged, never certain.",
+      "notes": "Ungraded Hóa-keyed limb of the Thái Âm entry (J2:561), after the pair clauses 太陽同亦五六人 and 天機同二人 and before the end tail. Pair seats: Thái Dương (Sửu/Mùi) and Thiên Cơ (Dần/Thân) are named (DOES_NOT_APPLY); Thiên Đồng (Tý/Ngọ) is not named in this entry: UNRESOLVED. Solo seats Mão, Thìn, Tỵ, Dậu, Tuất, Hợi. Hóa carriers that can stand beside a solo Thái Âm are the host itself and Văn Xương / Văn Khúc / Tả Phù / Hữu Bật; the latter four are CO-1 arms (UNRESOLVED), so even after Q-G2-KQ is decided only a reading that counts Thái Âm’s own natal Hóa (KQ-OR-HOST-IN) could APPLY without hitting a CO-1 arm. Today the 科權同 operand is UNRESOLVED and the unit never APPLIES. The opening 太陰入廟兄弟五人 (D-1; W2 入廟 at solo Dậu/Tuất/Hợi are BR-CONTEST cells) is not authored. Coverage-matrix class BLOCKED_D3 is stale for this clause after AUTHORITY_V2 (L-10 active). Counts are the book’s, never averaged, never certain.",
       "witnesses": [],
       "encodeStatus": "READY_PENDING_DECISION",
       "blockers": [
-        "MDC-D3/1#L-10",
         "MDC-P2SETS/1#P2-KIAN"
       ]
     },

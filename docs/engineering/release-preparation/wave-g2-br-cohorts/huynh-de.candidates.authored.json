@@ -10,7 +10,7 @@
  },
  "unitsRef": {
   "path": "docs/knowledge/research/v3-p2-wave-g2-br-units/huynh-de-units-g2.json",
-  "sha256": "c6a7dbf469f84cf7b59dff061611d51710822462d6c10e222f30ccf3cad41603"
+  "sha256": "87c44b232d45fbae0d4a44b4e9aaa3286e9dfe7db28c3fad650f2c095295f109"
  },
  "sources": [
   {
@@ -136,7 +136,7 @@
   {
    "id": "P2-PACKET",
    "path": "docs/knowledge/research/v3-p2-wave-g2-br-units/huynh-de-units-g2.json",
-   "sha256": "c6a7dbf469f84cf7b59dff061611d51710822462d6c10e222f30ccf3cad41603",
+   "sha256": "87c44b232d45fbae0d4a44b4e9aaa3286e9dfe7db28c3fad650f2c095295f109",
    "hashMethod": "FULL_FILE_BYTES",
    "role": "frozen source unit packet (research only)"
   },
@@ -195,13 +195,6 @@
    "sha256": "13ed8cd60d352bd5bc341a3c96144082cb21ffa1ca49da229b14636ed8216dbe",
    "hashMethod": "FULL_FILE_BYTES",
    "role": "per-clause W2_FOLD_P2 seat analysis"
-  },
-  {
-   "id": "DECISION-RECORD:M3-D3",
-   "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
-   "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
-   "hashMethod": "FULL_FILE_BYTES",
-   "role": "AI_DELEGATED_DOMAIN_DECISION record (AUTHORITY_V2)"
   },
   {
    "id": "DECISION-RECORD:P2-SETS",
@@ -266,7 +259,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -293,7 +285,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -320,7 +311,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -347,7 +337,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -374,7 +363,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -401,7 +389,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -428,7 +415,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -455,7 +441,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     }
@@ -466,11 +451,9 @@
    "editorialVersion": "wave-g2-br-vi/1",
    "servedUnder": {
     "decisions": [
-     "MDC-D3/1#L-10",
      "MDC-P2SETS/1#P2-KIAN"
     ],
     "adoptionRecordSha256s": [
-     "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
      "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
     ]
    },
@@ -478,10 +461,10 @@
     "paragraphs": [
      "Toàn Thư luận Thái Âm ở cung Huynh Đệ: “khoa quyền đồng tứ ngũ nhân”, tức có Khoa, Quyền cùng cung thì có bốn, năm anh chị em. Đây là con số theo cách luận của sách cổ."
     ],
-    "conditionVi": "Thái Âm phải ở cung Huynh Đệ và là chính tinh duy nhất trong cung. Khi Thái Âm đồng cung Thiên Đồng, mục này không có câu riêng cho cặp sao ấy và sách không nói câu này có áp dụng hay không, nên lời luận chưa được đưa ra. Khi Thái Âm đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Trong cung Huynh Đệ phải có một sao mang Hóa Khoa hoặc Hóa Quyền của năm sinh (kể cả chính Thái Âm). Ứng dụng xét Tứ Hóa theo các bảng an Tứ Hóa đã đăng ký, và chỉ đưa ra lời luận khi các bảng ấy cùng cho một kết quả.",
-    "exclusionVi": "Các sao dưới đây được xét khi ở ngay cung Huynh Đệ, trừ khi có nói khác. Cuối mục Thái Âm sách ghi “kiến Dương Đà Hỏa Linh Không Kiếp giảm bán, thả khắc nghi phân cư tương bối”: thấy (theo cách đọc của dự án: có mặt ngay trong cung) Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì số anh em giảm một nửa, lại có hình khắc, nên ở riêng, trái ý nhau. Khi một trong sáu sao này ở cung Huynh Đệ, lời bất lợi ấy chi phối và lời luận trên không được đưa ra. Sách không nói rõ vế ấy áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây vế ấy được hiểu là áp dụng cho cả mục. Sao chỉ ở cung đối diện (đối cung): khi các sao ấy chỉ ở đối cung mà không ở cung Huynh Đệ, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi nói trên sẽ áp dụng; theo cách hiểu chỉ xét ngay cung Huynh Đệ, lời luận vẫn được đưa ra. Hai cung tam hợp không được xét; theo cách hiểu tính cả tam phương tứ chính, lời bất lợi ấy cũng có thể áp dụng, và được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn: khi một trong các sao này ở cung Huynh Đệ, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc chữ “khoa quyền đồng” là có Hóa Khoa hoặc Hóa Quyền trên một sao trong cung, kể cả chính Thái Âm; theo cách hiểu khác phải có cả hai, hoặc chỉ tính sao khác với Thái Âm; (2) việc coi câu này không bị ràng buộc bởi câu mở đầu về nhập miếu; (3) cách đọc chữ “kiến” là có mặt ngay trong cung; (4) việc coi câu này là lời luận dành cho sao khi là chính tinh duy nhất, không chi phối câu riêng của cặp sao; (5) cách đọc vế về sát tinh (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (6) việc xét các sao ở ngay cung và ở đối cung, không xét hai cung tam hợp; (7) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần.",
+    "conditionVi": "Thái Âm phải ở cung Huynh Đệ và là chính tinh duy nhất trong cung. Khi Thái Âm đồng cung Thiên Đồng, mục này không có câu riêng cho cặp sao ấy và sách không nói câu này có áp dụng hay không, nên lời luận chưa được đưa ra. Khi Thái Âm đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Sách chỉ ghi “khoa quyền đồng” mà không nói rõ phải có Hóa Khoa hay Hóa Quyền, hay phải có cả hai; cũng không nói Hóa Khoa, Hóa Quyền của chính Thái Âm có được tính hay chỉ tính sao khác trong cung. Bốn cách hiểu ấy cho kết quả khác nhau và chưa có quyết định nào chọn một cách, nên điều kiện này chưa được xác định và lời luận chưa được đưa ra cho lá số nào. Khi đã có quyết định, Tứ Hóa sẽ được xét theo các bảng an Tứ Hóa đã đăng ký, và chỉ đưa ra lời luận khi các bảng ấy cùng cho một kết quả.",
+    "exclusionVi": "Các sao dưới đây được xét khi ở ngay cung Huynh Đệ, trừ khi có nói khác. Cuối mục Thái Âm sách ghi “kiến Dương Đà Hỏa Linh Không Kiếp giảm bán, thả khắc nghi phân cư tương bối”: thấy (theo cách đọc của dự án: có mặt ngay trong cung) Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì số anh em giảm một nửa, lại có hình khắc, nên ở riêng, trái ý nhau. Khi một trong sáu sao này ở cung Huynh Đệ, lời bất lợi ấy chi phối và lời luận trên không được đưa ra. Sách không nói rõ vế ấy áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây vế ấy được hiểu là áp dụng cho cả mục. Sao chỉ ở cung đối diện (đối cung): khi các sao ấy chỉ ở đối cung mà không ở cung Huynh Đệ, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi nói trên sẽ áp dụng; theo cách hiểu chỉ xét ngay cung Huynh Đệ, lời luận vẫn được đưa ra. Hai cung tam hợp không được xét; theo cách hiểu tính cả tam phương tứ chính, lời bất lợi ấy cũng có thể áp dụng, và được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn: khi một trong các sao này ở cung Huynh Đệ, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc chữ “kiến” là có mặt ngay trong cung; (2) việc coi câu này là lời luận dành cho sao khi là chính tinh duy nhất, không chi phối câu riêng của cặp sao; (3) cách đọc vế về sát tinh (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (4) việc xét các sao ở ngay cung và ở đối cung, không xét hai cung tam hợp; (5) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần.",
     "cautionVi": "Đây là con số theo lời luận của sách cổ, không phải lời đoán chắc chắn về anh chị em thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
-    "detailVi": "Câu này đứng sau các câu về Thái Âm đồng cung Thái Dương và đồng cung Thiên Cơ, trước vế cuối về sát tinh. Câu mở đầu mục, “Thái Âm nhập miếu huynh đệ ngũ nhân” (nhập miếu thì năm anh chị em), gắn với độ sáng; sách không nói câu về Khoa, Quyền có chỉ áp dụng khi Thái Âm nhập miếu hay không; ở đây câu ấy được hiểu là không phụ thuộc độ sáng, và câu mở đầu chưa được xét nhưng được nêu rõ ở đây. Với Thái Âm là chính tinh duy nhất, các sao có thể mang Hóa Khoa hay Hóa Quyền trong cung là chính Thái Âm và Văn Xương, Văn Khúc, Tả Phù, Hữu Bật; khi các sao phụ ấy có mặt thì lời luận không được đưa ra như đã nói ở phần loại trừ. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng.",
+    "detailVi": "Câu này đứng sau các câu về Thái Âm đồng cung Thái Dương và đồng cung Thiên Cơ, trước vế cuối về sát tinh. Câu mở đầu mục, “Thái Âm nhập miếu huynh đệ ngũ nhân” (nhập miếu thì năm anh chị em), gắn với độ sáng; sách cũng không nói câu về Khoa, Quyền có chỉ áp dụng khi Thái Âm nhập miếu hay không, nên đây là một điểm nữa chưa được quyết định; câu mở đầu chưa được xét nhưng được nêu rõ ở đây. Với Thái Âm là chính tinh duy nhất, các sao có thể mang Hóa Khoa hay Hóa Quyền trong cung là chính Thái Âm và Văn Xương, Văn Khúc, Tả Phù, Hữu Bật; khi các sao phụ ấy có mặt thì lời luận không được đưa ra như đã nói ở phần loại trừ. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng.",
     "relationNoticeVi": "Lời luận này thuộc mục Thái Âm. Mục này có câu riêng cho Thái Âm đồng cung Thái Dương và đồng cung Thiên Cơ, và các mục Thái Dương, Thiên Cơ, Thiên Đồng trong cung Huynh Đệ cũng có câu riêng cho các cặp sao ấy; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau. Các con số khác nhau của các câu được nêu nguyên, không lấy trung bình.",
     "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Huynh Đệ.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
@@ -517,13 +500,12 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
     {
      "field": "conditionVi",
-     "sha256": "0a50affb794da741e7268465e9ecfc8aac9162c3c5ade6224014e1e51cc3009c",
+     "sha256": "5c3efe0a73f7de8ae28c3b341d351d6bae8ac25fff7f0cac6ace7889fb1301b7",
      "sourceIds": [
       "J2-561",
       "J2-562",
@@ -544,13 +526,12 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
     {
      "field": "exclusionVi",
-     "sha256": "b8343036cf55f34f7e2a7d474428475d0a11fe51b691edfe01470b09938137f9",
+     "sha256": "569d1cdf8a4dc3743c0108c9ce46a7db9e28e09d263dbe8c7186d44fb747bbbb",
      "sourceIds": [
       "J2-561",
       "J2-562",
@@ -571,7 +552,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -598,13 +578,12 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
     {
      "field": "detailVi",
-     "sha256": "7a830826b9ab686d58ee905c047cc159ff9ead12dd96327e4e301bc087701695",
+     "sha256": "e0c31b9e27d142e5df247ca96f1d95a6c33ababf13a3c950724f9a0f93b4ee0d",
      "sourceIds": [
       "J2-561",
       "J2-562",
@@ -625,7 +604,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -652,7 +630,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -679,7 +656,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -706,7 +682,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     }
@@ -766,7 +741,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -793,7 +767,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -820,7 +793,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -847,7 +819,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -874,7 +845,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -901,7 +871,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -928,7 +897,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     },
@@ -955,7 +923,6 @@
       "BRIGHTNESS-CONTRACT",
       "BRIGHTNESS-PROFILE",
       "BRIGHTNESS-IMPACT",
-      "DECISION-RECORD:M3-D3",
       "DECISION-RECORD:P2-SETS"
      ]
     }

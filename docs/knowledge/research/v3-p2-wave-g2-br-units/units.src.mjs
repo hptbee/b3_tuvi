@@ -60,13 +60,23 @@ export const COHOSTS = {
 export const SOLO_SEATS = { thai_am: [4, 5, 6, 10, 11, 12], cu_mon: [1, 5, 6, 7, 11, 12], tham_lang: [1, 3, 5, 7, 9, 11] };
 const LETTER = { 廟: 'M', 旺: 'V', 陷: 'H' };
 
-function hoaTree(u) {
-    const { or } = trees(u.palace);
-    return or(u.hoa.map(slot => or(HOA_CARRIERS[slot].map(star => m({ op: 'tu_hoa', target: u.palace, star, hoa: slot }, 'SCHOOL_RULE', ['SCH.TU_HOA'])), 'SCHOOL_RULE', ['SCH.TU_HOA'])), 'PROJECT_CONVENTION', ['RU.READING_OPEN']);
+// J2:561 科權同 reading candidates (open question Q-G2-KQ; not decided by the source or by any adopted record): join OR | AND, host IN | OUT.
+export const KQ_OPTIONS = [
+    { id: 'KQ-OR-HOST-IN', join: 'or', host: true, label: 'Hóa Khoa OR Hóa Quyền on any star in the palace, Thái Âm itself included' },
+    { id: 'KQ-OR-HOST-OUT', join: 'or', host: false, label: 'Hóa Khoa OR Hóa Quyền on a star in the palace other than Thái Âm' },
+    { id: 'KQ-AND-HOST-IN', join: 'and', host: true, label: 'both Hóa Khoa AND Hóa Quyền in the palace, Thái Âm itself counted as a carrier' },
+    { id: 'KQ-AND-HOST-OUT', join: 'and', host: false, label: 'both Hóa Khoa AND Hóa Quyền on stars in the palace other than Thái Âm' },
+];
+function hoaOption(u, o) {
+    const { or, and } = trees(u.palace);
+    const slot = h => or(HOA_CARRIERS[h].filter(star => o.host || star !== u.host).map(star => m({ op: 'tu_hoa', target: u.palace, star, hoa: h }, 'SCHOOL_RULE', ['SCH.TU_HOA'])), 'SCHOOL_RULE', ['SCH.TU_HOA']);
+    return (o.join === 'or' ? or : and)(u.hoa.map(slot), 'PROJECT_CONVENTION', ['RU.READING_OPEN']);
 }
+// An open reading is an UNRESOLVED operand (RESEARCH_UNRESOLVED): the unit can never APPLY on any one reading until it is decided.
+const openLeaf = u => trees(u.palace).unresolved(['RU.READING_OPEN']);
 function gradeTree(u) {
     const { or } = trees(u.palace);
-    if (u.hoa) return hoaTree(u);
+    if (u.hoa) return openLeaf(u);
     const leaf = w => m({ op: 'brightness', target: u.palace, star: u.host, grades: [LETTER[w]] }, 'SCHOOL_RULE', BR);
     return u.words.length === 1 ? leaf(u.words[0]) : or(u.words.map(leaf), 'SCHOOL_RULE', BR);
 }
@@ -79,7 +89,20 @@ function gate(u) {
 }
 function condition(u) {
     const { and } = trees(u.palace);
-    return and([gate(u), gradeTree(u)]);
+    return and([gate(u), gradeTree(u), ...(u.orderOpen ? [openLeaf(u)] : [])]);
+}
+// J2:720 clause-order candidates (open question Q-G2-ORDER): 陷地全無 as a host-level clause, or as the continuation of the tail.
+function orderOption(u, id) {
+    const { and, or, sp } = trees(u.palace);
+    return id === 'ORDER-HOST-LEVEL' ? and([gate(u), gradeTree(u)]) : and([gate(u), gradeTree(u), or(SAT6.map(s => sp(s)))]);
+}
+function openAlternatives(u) {
+    if (u.hoa) return KQ_OPTIONS.map(o => ({ convention: 'RU.READING_OPEN', alternative: `${o.id} (Q-G2-KQ, J2:561 科權同: ${o.label}; not adopted)`, path: '$.items[1]',
+        condition: clean(trees(u.palace).and([gate(u), hoaOption(u, o)])) }));
+    if (u.orderOpen) return [
+        { convention: 'RU.READING_OPEN', alternative: 'ORDER-HOST-LEVEL (Q-G2-ORDER, J2:720: 陷地全無 is a host-level grade clause and the preceding 加 tail excludes it; not adopted)', path: '$.items[2]', condition: clean(orderOption(u, 'ORDER-HOST-LEVEL')) },
+        { convention: 'RU.READING_OPEN', alternative: 'ORDER-TAIL-CONTINUATION (Q-G2-ORDER, J2:720: 陷地全無 continues the tail: a fallen seat together with one of the six malefics in the palace; the tail exclusion then does not apply; not adopted)', path: '$.items[2]', condition: clean(orderOption(u, 'ORDER-TAIL-CONTINUATION')), exclusion: null }];
+    return [];
 }
 function exclusion(u, drop = null) {
     const { sp, or, and, unresolved } = trees(u.palace);
@@ -95,7 +118,7 @@ function exclusion(u, drop = null) {
 }
 function alternatives(u) {
     const alts = [{ convention: 'SCOPE-1', alternative: 'ADD (SOLO_GATE_REMOVE: the grade-keyed clause is read as reaching every seat of the host, pair seats included; its grade leaves still decide)', path: '$',
-        condition: clean(trees(u.palace).and([m({ op: 'star_present', target: u.palace, starId: u.host }), gradeTree(u)])) }];
+        condition: clean(trees(u.palace).and([m({ op: 'star_present', target: u.palace, starId: u.host }), gradeTree(u), ...(u.orderOpen ? [openLeaf(u)] : [])])) }, ...openAlternatives(u)];
     if (u.tail) {
         alts.push({ convention: 'EX-1', alternative: `PAIR_LEVEL (ATTACH_PAIR_LEVEL: the tail ${u.tailText} is read as reaching only the clause directly before it)`, path: '$.items[0]', exclusion: clean(exclusion(u, 'tail')) });
         alts.push({ convention: ADJ, alternative: 'HOST_ONLY (the opposite-palace arm removed: a malefic only in the opposite palace is not evaluated and the reading is given)', path: '$.items[1]', exclusion: clean(exclusion(u, 'opp')) });
@@ -136,10 +159,10 @@ const RAW = [
     // ---- Nô Bộc J2:720 太陰廟地得力成行，太陽同多奴多婢，天機同欠力，天同同旺主，加羊陀火鈴空劫，雖有而走，陷地全無。
     { id: 'P2:thai_am:no_boc:1', host: 'thai_am', palace: 'no_boc', line: 720, clause: '陷地全無', words: ['陷'],
         gloss: 'Thái Âm (alone) in Nô Bộc at a fallen seat: none at all (no servants or helpers).', valence: 'UNFAVOURABLE', domains: ['SERVANTS'],
-        listed: ['thai_duong', 'thien_co', 'thien_dong'], tail: S6, keys: [K.BR],
+        listed: ['thai_duong', 'thien_co', 'thien_dong'], tail: S6, keys: [K.BR], orderOpen: true, question: 'Q-G2-ORDER',
         tailText: '加羊陀火鈴空劫，雖有而走 (J2:720, directly before this clause)',
         tailRule: 'EX-1 entry-level tail J2:720 加羊陀火鈴空劫，雖有而走 (explicit 加 list, the limb directly before this clause): any of the six in Nô Bộc EXCLUDES (the tail reading 雖有而走 governs, shown in full).',
-        notComputable: [null, 'RU.READING_OPEN (J2:720 order: 陷地全無 is the last clause, after the tail; read as a host-level grade clause as in remaining-cells.json; the alternative that reads it as continuing the tail (malefics and a fallen seat together) is disclosed, not encoded)',
+        notComputable: [null, 'RU.READING_OPEN (Q-G2-ORDER, J2:720 order: 陷地全無 is the last clause, after the tail 加羊陀火鈴空劫，雖有而走. It is either a host-level clause (ORDER-HOST-LEVEL, the reading of remaining-cells.json and P2_IMPACT, never adopted) or the continuation of the tail (ORDER-TAIL-CONTINUATION). The two readings disagree at every quiet fallen seat, so the condition carries an UNRESOLVED leaf ($.items[2]) and the unit never APPLIES until decided; both readings are recorded as alternatives)',
             'RU.READING_OPEN (J2:720 天同同旺主: 旺 is a verb here (to benefit the master), not a grade; not a brightness leaf)'],
         notes: 'Last clause of the Thái Âm entry (J2:720), after the end tail 加羊陀火鈴空劫，雖有而走. Every same-palace co-host of Thái Âm (Thái Dương, Thiên Cơ, Thiên Đồng) is named by its own pair clause, so the unit is solo-only (Mão, Thìn, Tỵ, Dậu, Tuất, Hợi). Under W2 it APPLIES at solo Mão, Thìn, Tỵ (陷地) and is NO_MATCH at Dậu, Tuất, Hợi (contested 入廟 / 得地 cells agree): decided at every real seat. The favourable opening 太陰廟地得力成行 matches only at pair seats or contested cells and is not authored. Q&A corroboration of the 陷 seats as in the Quan Lộc unit (not a referent).' },
     // ---- Thiên Di J2:695 太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。
@@ -185,14 +208,14 @@ const RAW = [
     // MDC-P2SETS/1#P2-KIAN (AUTHORITY_V2, active).
     { id: 'P2:thai_am:huynh_de:1', host: 'thai_am', palace: 'huynh_de', line: 561, clause: '科權同四五人', words: [], hoa: ['hoa_khoa', 'hoa_quyen'],
         gloss: 'Thái Âm in Huynh Đệ with Khoa or Quyền (Hóa Khoa / Hóa Quyền) in the palace: four or five siblings.', valence: 'NEUTRAL', domains: ['KIN'],
-        listed: ['thai_duong', 'thien_co'], tail: S6, keys: [K.L10, K.KIAN],
+        listed: ['thai_duong', 'thien_co'], tail: S6, keys: [K.KIAN], question: 'Q-G2-KQ',
         tailText: '見羊陀火鈴空劫減半，且克宜分居相背 (J2:561, the last limb of the entry; bare 見 = in-palace presence under P2-KIAN)',
         tailRule: 'EX-1 entry end tail J2:561 見羊陀火鈴空劫減半，且克宜分居相背 (bare 見 read as presence in the palace, MDC-P2SETS/1#P2-KIAN): any of the six in Huynh Đệ EXCLUDES (the tail reading 減半 / 克 / 宜分居相背 governs, shown in full).',
         notComputable: [null,
-            'RU.READING_OPEN (J2:561 科權同: read here as natal Hóa Khoa OR Hóa Quyền on any star in Huynh Đệ (the host included), evaluated by MDC-D3/1#L-10 under the five registered profiles, determinate only when all agree; the conjunctive reading (both Khoa and Quyền) and the reading that counts only a star other than the host are disclosed, not encoded; this is a project convention, not a source statement)',
-            'RU.READING_OPEN (J2:561 order: 科權同四五人 follows the grade-keyed opening 太陰入廟兄弟五人; whether it is bound to 入廟 is not stated; read as not bound (SCOPE-1 style), alternative disclosed)',
+            'RU.READING_OPEN (Q-G2-KQ, J2:561 科權同: the operand is UNRESOLVED ($.items[1], RESEARCH_UNRESOLVED). Neither the source nor an adopted record says whether 科權 means Khoa OR Quyền or both, or whether Thái Âm’s own transformation counts. The four candidate readings KQ-OR-HOST-IN, KQ-OR-HOST-OUT, KQ-AND-HOST-IN and KQ-AND-HOST-OUT are recorded as alternatives, each a full condition with tu_hoa leaves that MDC-D3/1#L-10 could answer once one is chosen. Choosing one would need a decision or a registered reviewed node record (PROJECT_CONVENTION origin); none exists, so the unit never APPLIES. MDC-D3/1#L-10 is not a blocker because the main tree has no Hóa leaf)',
+            'RU.READING_OPEN (Q-G2-KQ part 2, J2:561 order: 科權同四五人 follows the grade-keyed opening 太陰入廟兄弟五人; whether it is bound to 入廟 is not stated; the bound reading would add a MDC-P2BR/1 brightness leaf; not decided)',
             'RU.READING_OPEN (co-host entries J2:554 / J2:556 / J2:558 carry their own grade-keyed clauses; pair seats are not this unit)'],
-        notes: 'Ungraded Hóa-keyed limb of the Thái Âm entry (J2:561), after the pair clauses 太陽同亦五六人 and 天機同二人 and before the end tail. Pair seats: Thái Dương (Sửu/Mùi) and Thiên Cơ (Dần/Thân) are named (DOES_NOT_APPLY); Thiên Đồng (Tý/Ngọ) is not named in this entry: UNRESOLVED. Solo seats Mão, Thìn, Tỵ, Dậu, Tuất, Hợi. Hóa carriers that can stand beside a solo Thái Âm are the host itself and Văn Xương / Văn Khúc / Tả Phù / Hữu Bật; the latter four are CO-1 arms (UNRESOLVED), so in practice the unit can APPLY only when Thái Âm itself carries natal Hóa Khoa or Hóa Quyền and all five profiles agree. The opening 太陰入廟兄弟五人 (D-1; W2 入廟 at solo Dậu/Tuất/Hợi are BR-CONTEST cells) is not authored. Coverage-matrix class BLOCKED_D3 is stale for this clause after AUTHORITY_V2 (L-10 active). Counts are the book’s, never averaged, never certain.' },
+        notes: 'Ungraded Hóa-keyed limb of the Thái Âm entry (J2:561), after the pair clauses 太陽同亦五六人 and 天機同二人 and before the end tail. Pair seats: Thái Dương (Sửu/Mùi) and Thiên Cơ (Dần/Thân) are named (DOES_NOT_APPLY); Thiên Đồng (Tý/Ngọ) is not named in this entry: UNRESOLVED. Solo seats Mão, Thìn, Tỵ, Dậu, Tuất, Hợi. Hóa carriers that can stand beside a solo Thái Âm are the host itself and Văn Xương / Văn Khúc / Tả Phù / Hữu Bật; the latter four are CO-1 arms (UNRESOLVED), so even after Q-G2-KQ is decided only a reading that counts Thái Âm’s own natal Hóa (KQ-OR-HOST-IN) could APPLY without hitting a CO-1 arm. Today the 科權同 operand is UNRESOLVED and the unit never APPLIES. The opening 太陰入廟兄弟五人 (D-1; W2 入廟 at solo Dậu/Tuất/Hợi are BR-CONTEST cells) is not authored. Coverage-matrix class BLOCKED_D3 is stale for this clause after AUTHORITY_V2 (L-10 active). Counts are the book’s, never averaged, never certain.' },
     // ---- Điền Trạch J2:775 貪狼陷宮退祖一世田少，廟旺有祖業，也去中未自有置，廉貞同無分，紫微同有祖業，武曲同晚置，見火鈴星守祖業，有自創，但恐火焚屋宅。
     { id: 'P2:tham_lang:dien_trach:1', host: 'tham_lang', palace: 'dien_trach', line: 775, clause: '廟旺有祖業，也去中未自有置', words: ['廟', '旺'],
         gloss: 'Tham Lang (alone) in Điền Trạch at a temple or flourishing seat: has an ancestral estate, yet it also goes; midway not yet self-acquired (reading uncertain).', valence: 'MIXED', domains: ['PROPERTY'],

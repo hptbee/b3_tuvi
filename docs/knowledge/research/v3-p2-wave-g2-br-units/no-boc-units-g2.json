@@ -56,6 +56,10 @@
             "grades": [
               "H"
             ]
+          },
+          {
+            "op": "unresolved",
+            "operand": "formation"
           }
         ]
       },
@@ -206,6 +210,11 @@
           "path": "$.items[1]"
         },
         {
+          "id": "RU.READING_OPEN",
+          "side": "condition",
+          "path": "$.items[2]"
+        },
+        {
           "id": "EX-1",
           "side": "exclusion",
           "path": "$.items[0]"
@@ -246,9 +255,101 @@
                 "grades": [
                   "H"
                 ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
               }
             ]
           }
+        },
+        {
+          "convention": "RU.READING_OPEN",
+          "alternative": "ORDER-HOST-LEVEL (Q-G2-ORDER, J2:720: 陷地全無 is a host-level grade clause and the preceding 加 tail excludes it; not adopted)",
+          "path": "$.items[2]",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "host_stars",
+                "target": "no_boc",
+                "stars": [
+                  "thai_am"
+                ],
+                "mode": "exact"
+              },
+              {
+                "op": "brightness",
+                "target": "no_boc",
+                "star": "thai_am",
+                "grades": [
+                  "H"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "RU.READING_OPEN",
+          "alternative": "ORDER-TAIL-CONTINUATION (Q-G2-ORDER, J2:720: 陷地全無 continues the tail: a fallen seat together with one of the six malefics in the palace; the tail exclusion then does not apply; not adopted)",
+          "path": "$.items[2]",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "host_stars",
+                "target": "no_boc",
+                "stars": [
+                  "thai_am"
+                ],
+                "mode": "exact"
+              },
+              {
+                "op": "brightness",
+                "target": "no_boc",
+                "star": "thai_am",
+                "grades": [
+                  "H"
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "no_boc",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "no_boc",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "no_boc",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "no_boc",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "no_boc",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "no_boc",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          "exclusion": null
         },
         {
           "convention": "EX-1",
@@ -546,7 +647,7 @@
         "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable; the grade-keyed host clause is read as not reaching a pair the entry names, and a pair it does not name is UNRESOLVED; alternative disclosed)",
         "RU.UNDEFINED_SET (supporting-star and malefic entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
         "RU.READING_OPEN (tam hợp / 三方: the two trine palaces are not evaluated by any arm; disclosed)",
-        "RU.READING_OPEN (J2:720 order: 陷地全無 is the last clause, after the tail; read as a host-level grade clause as in remaining-cells.json; the alternative that reads it as continuing the tail (malefics and a fallen seat together) is disclosed, not encoded)",
+        "RU.READING_OPEN (Q-G2-ORDER, J2:720 order: 陷地全無 is the last clause, after the tail 加羊陀火鈴空劫，雖有而走. It is either a host-level clause (ORDER-HOST-LEVEL, the reading of remaining-cells.json and P2_IMPACT, never adopted) or the continuation of the tail (ORDER-TAIL-CONTINUATION). The two readings disagree at every quiet fallen seat, so the condition carries an UNRESOLVED leaf ($.items[2]) and the unit never APPLIES until decided; both readings are recorded as alternatives)",
         "RU.READING_OPEN (J2:720 天同同旺主: 旺 is a verb here (to benefit the master), not a grade; not a brightness leaf)"
       ],
       "nodes": [
@@ -573,6 +674,15 @@
           "origin": "SCHOOL_RULE",
           "conventions": [
             "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "RU.READING_OPEN"
           ]
         },
         {
