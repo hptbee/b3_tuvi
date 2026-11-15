@@ -56,6 +56,7 @@ export const unitTests = [
     'test/temporalClauseContract.test.mjs',
     'test/temporalCanonicalProposal.test.mjs',
     'test/temporalClauseReadiness.test.mjs',
+    'test/temporalEvaluation.test.mjs',
     'test/temporalReadinessObservations.test.mjs',
     'test/t01ContractVerification.test.mjs',
     'test/interpretationV3NatalDossier.test.mjs',
