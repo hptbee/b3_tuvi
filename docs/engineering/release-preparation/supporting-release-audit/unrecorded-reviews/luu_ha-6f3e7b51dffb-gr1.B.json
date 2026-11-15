@@ -1,0 +1,103 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "luu_ha",
+  "reviewedDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T15:37:34Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The favourable paragraph tells the reader that the source names Phá Toái: 'nguồn nêu riêng trường hợp Lưu Hà tọa Mệnh và Phá Toái đồng cung'. §3.55 line 4 only says 'gặp Phá đồng cung'. Naming Phá Toái is an editorial reading, not the book's wording. Fix: 'Ở mục Phá Toái, sách ghi trường hợp cung Mệnh có Lưu tọa thủ gặp \"Phá\" đồng cung, gọi là toán quân lưỡng phá: ... Sách chỉ ghi tắt \"Phá\"; xem phần Giới hạn về cách hiểu chữ này.'",
+          "locator": "publicContent.sections[1].paragraphs[0]; LH1-T1-EXCEPTION:4-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Câu thuận này giữ đủ hai sao, đồng cung và cung Mệnh' is an editorial note to the reader that also commits to exactly two stars. Under the Phá Quân alternative (see disputes_and_gaps) the clause may involve three stars. Remove it or reword it neutrally.",
+          "locator": "publicContent.sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The co-host condition is pinned to Phá Toái alone ('Lưu Hà tọa Mệnh gặp Phá Toái đồng cung' in the favourable and conditions sections; claims.conditions[2].cohostStarId 'pha_toai'). The source condition is 'gặp Phá đồng cung (toán quân lưỡng phá)'. Elsewhere the same book glosses 'Phá' as both Phá Toái and Phá Quân (Quan Lộc chapter, §8.44), and the label 'lưỡng phá' (two Phá) points the same way. The record has narrowed an ambiguous co-host to one reading and so may state the condition wrongly. Fix: in conditions write 'Lưu Hà tọa Mệnh gặp \"Phá\" đồng cung (sách ghi tắt; có thể hiểu là Phá Toái, hoặc cả Phá Toái lẫn Phá Quân)'. Mark the condition's co-host as unresolved instead of a single pha_toai binding.",
+          "locator": "publicContent.sections[1].paragraphs[0]; publicContent.sections[3].paragraphs[0]; claims.conditions[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Reading 'Lưu' in §3.55 as Lưu Hà is reasonable, because §3.54 uses the same phrase 'Cung Mệnh có Lưu tọa thủ'. It is still an inference from an abbreviation and could be noted as such.",
+          "locator": "LH1-T1-EXCEPTION:4"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every sentence of §3.54 is carried at full strength: character (thâm trầm, gian hiểm, độc ác), violence and calamity, Kiếp Sát 'tác họa khủng khiếp', and the sex-specific death readings for men and women, inside a traditional frame. The favourable Lưu–Phá exception is kept conditional. The adverse first clause of §3.55 belongs to Phá Toái, not to Lưu Hà, so leaving it out is not an omission for this star.",
+          "locator": "LH1-T1-MEANING:1-5"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Không suy thêm diễn giải vận hạn hoặc cách chữa bệnh' brings in 'cách chữa bệnh', which neither section mentions. It reads oddly; consider 'Không suy thêm diễn giải vận hạn.'",
+          "locator": "publicContent.sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'nam chết ở đường xá' slightly condenses 'chết ở giữa nơi đường xá'. It is acceptable; 'chết giữa đường xá' would be closer.",
+          "locator": "publicContent.sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "disputes is empty, and the public text silently takes one side of an unresolved reading. 'Phá' in 'gặp Phá đồng cung (toán quân lưỡng phá)' is presented as Phá Toái, as fact. The alternative the same book supports elsewhere (both Phá Toái and Phá Quân, consistent with 'lưỡng phá') is not disclosed. Fix: add a dispute entry, and add a limitations sentence paraphrasing, not quoting, §8.44, for example: 'Sách chỉ ghi tắt \"Lưu\" và \"Phá\". Ở một mục khác, sách dùng chữ \"Phá\" trong cùng bộ sao để chỉ cả Phá Toái và Phá Quân, và tên \"lưỡng phá\" (hai Phá) cũng gợi cách hiểu này; vì vậy chưa xác định \"Phá\" ở đây chỉ Phá Toái hay gồm cả Phá Quân.'",
+          "locator": "disputes; publicContent.sections[1]; publicContent.sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The death readings carry a traditional frame ('sách nêu lời đoán ... Đây là quy thuộc trong sách Tử Vi truyền thống, không phải kết luận về cái chết hay sinh nở của một người'). There is no 'ắt/sẽ/chắc chắn'. Nothing is inferred from the star's name or placement.",
+          "locator": "publicContent.sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is to Tân Biên. There are no Han characters and no rights, authentication, review or release status in the public text. Quotations are short. Authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked the current text against the complete §3.54 (Lưu Hà) and §3.55 (Phá Toái) sections and the operator-supplied §8.44 context. §3.54 is rendered faithfully and at full adverse strength, with the death readings correctly framed. However, the Lưu–Phá favourable exception presents the source's abbreviated 'Phá' as Phá Toái, as the book's own wording and as a single-star co-host condition. It does not disclose the reading the same book supports elsewhere, Phá Toái together with Phá Quân, which is consistent with 'lưỡng phá'. With no dispute recorded, this fails source_fidelity, conditional_applicability and disputes_and_gaps. Decision: rejected.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

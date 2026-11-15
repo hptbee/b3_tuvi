@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-private-context-reproduction/2",
-  "notice": "Metadata only: a public PDF identity, page locators, section-number headings, transforms and sha256 hashes. It holds no source text. The rebuilt contexts are Git-ignored private review input under .b3/ai-review/source-context/ and are never committed or served. It grants no review, source authentication, rights clearance or publication. Supersedes docs/engineering/supporting-campaign/held-review/context-reproduction.json (kept as history). Owner decision OD-SRC-TB-01 (docs/planning/adoption/OD-SRC-TB-01.decision.md, 2026-11-14): no new Tan Bien source text may be committed; evidence is this locator + hash manifest plus a local rebuild from the PDF. Tan Bien evidence files committed before that decision (supporting-luu-ha-1 section 3.54, supporting-tanbien-pairs-1/evidence, v3-p2-supporting-*/evidence, supporting-campaign/source-audit/*/evidence) are left for a later decision. Reproducibility never relies on those committed texts: the seven records are REPRODUCIBLE_WITH_AUTHORIZED_SOURCE, never CLEAN_CHECKOUT.",
+  "notice": "Metadata only: a public PDF identity, page locators, section-number headings, transforms and sha256 hashes. It holds no source text. The rebuilt contexts are Git-ignored private review input under .b3/ai-review/source-context/ and are never committed or served. It grants no review, source authentication, rights clearance or publication. Supersedes docs/engineering/supporting-campaign/held-review/context-reproduction.json (kept as history). Owner decision OD-SRC-TB-01 (docs/planning/adoption/OD-SRC-TB-01.decision.md, 2026-11-14): no new Tan Bien source text may be committed; evidence is this locator + hash manifest plus a local rebuild from the PDF. Tan Bien evidence files committed before that decision (supporting-luu-ha-1 section 3.54, supporting-tanbien-pairs-1/evidence, v3-p2-supporting-*/evidence, supporting-campaign/source-audit/*/evidence) are left for a later decision. Reproducibility never relies on those committed texts: the six bound records are REPRODUCIBLE_WITH_AUTHORIZED_SOURCE, never CLEAN_CHECKOUT. pha_toai is unbound since its REVISIONS-11 digest (see notReproducible).",
   "source": {
     "sourceId": "thai-thu-lang-tan-bien",
     "editionId": "tan-bien-retypeset-277-cover-1956",
@@ -151,28 +151,6 @@
           "reviewInputSha256": "1290b227f4b906c426bca670f63680b4dabe8d7a89d4cfa8e6eca8b1ed6ff419"
         }
       ]
-    },
-    {
-      "contextSha256": "337f3c953d4f11d5ee99d9af4c94c4ef7ec819f957f3b74c3ed7de784927020c",
-      "format": "parsedSection",
-      "page1Based": 46,
-      "section": "3.55",
-      "transform": {
-        "kind": "pageLines",
-        "lines": [
-          24,
-          28
-        ],
-        "trim": "rstrip",
-        "joinWithSpace": []
-      },
-      "records": [
-        {
-          "recordId": "supporting-stars-v1.pha_toai",
-          "reviewedDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
-          "reviewInputSha256": "929430bd365f5a936422f881addbe42ab1761ce6c9c9024ecf5c9585230a5cd1"
-        }
-      ]
     }
   ],
   "notReproducible": [
@@ -180,6 +158,11 @@
       "recordId": "supporting-stars-v1.tuong_quan",
       "contextSha256": "a207164e2dd6b892dd3ca75da8767a0fd99eabe3cd5b5a6627fe3c2f093c72d9",
       "reason": "Record integrity: the registered publicContent carries Han characters (RECORD_MALFORMED), so no review bundle can be built. Source: no documented transform of pypdf page 48 reproduces this section 3.67 hash (four of its five clause hashes reproduce; the last clause does not). The star is served from supporting-stars-v1.tuong_quan.toan_thu."
+    },
+    {
+      "recordId": "supporting-stars-v1.pha_toai",
+      "contextSha256": "337f3c953d4f11d5ee99d9af4c94c4ef7ec819f957f3b74c3ed7de784927020c",
+      "reason": "Review input not bound at revised digest 4b7e65306095: the recorded gr3 approvals read the complete-context bundle (reviewInputSha256 40a8ab51b474..., recomputed locally) plus an operator-supplied private excerpt of section 8.44 that this manifest does not reproduce. Context: page 46, section 3.55, pageLines 24-28, rstrip. Needs a review on the reproducible input."
     }
   ]
 }

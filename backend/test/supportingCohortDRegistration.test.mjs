@@ -11,7 +11,7 @@ import {readSupportingInputs,deriveSupportingStarRelease,SUPPORTING_PATHS,LIBRAR
 import {SUPPORTING_COHORT_D,SUPPORTING_ADDITION_FILES,SUPPORTING_TANBIEN_PAIRS_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedCohortD} from '../src/knowledge/stars/supportingCohortDAddition.js';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
-import {SUPPORTING_PATCH_KEYS, revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
+import {SUPPORTING_PATCH_KEYS, revisionFileNumber,withoutClaimsDisclosure} from '../src/knowledge/stars/recordRevisions.js';
 import {aiReportPath} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
@@ -31,7 +31,7 @@ const lib=LIBRARIES.supportingStarsV1;
 // The canonical packet before any per-record editorial revision (registrations composed, nothing patched).
 const canonicalText=composeSupportingPacket(inputs.rawPacket,read), canonical=JSON.parse(canonicalText);
 const revisionChain=id=>Object.entries(inputs.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,t])=>JSON.parse(t).revisions).filter(r=>r.starId===id);
-const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return x;};
+const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return withoutClaimsDisclosure(x,Object.values(inputs.revisions));};
 // Effective records differ from the canonical ones only through a committed revision chain of reviewed wording.
 function assertOnlyCommittedRevisions(){
  const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;

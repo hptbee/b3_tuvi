@@ -9,7 +9,7 @@ import {SUPPORTING_TRU_THO_PATH,SUPPORTING_TRU_THO_SOURCES} from '../../backend/
 import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger,servedResultOf} from '../../backend/scripts/buildStarRelease.mjs';
 // Primary records are `supporting-stars-v1.<starId>`; the only secondary record (OD-SUP-TQ-01) is appended last.
 const SECONDARY_ID='supporting-stars-v1.tuong_quan.toan_thu',isPrimary=r=>r.recordId==='supporting-stars-v1.'+r.starId;
-import {SUPPORTING_PATCH_KEYS,revisionFileNumber} from '../../backend/src/knowledge/stars/recordRevisions.js';
+import {SUPPORTING_PATCH_KEYS,revisionFileNumber,withoutClaimsDisclosure} from '../../backend/src/knowledge/stars/recordRevisions.js';
 import {aiReportPath,createAiReleaseEvaluator,supportingServedTexts} from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import {createReleaseEvaluator} from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {SUPPORTING_STAR_PROFILE,supportingPublicContentProblems,CANONICAL_SUPPORTING_STAR_IDS} from '../../backend/src/knowledge/stars/supportingStarContent.js';
@@ -31,7 +31,7 @@ const raw=read;
 const lib=LIBRARIES.supportingStarsV1;
 const canonicalText=composeSupportingPacket(texts.rawPacket,raw),canonical=JSON.parse(canonicalText);
 const revisionChain=id=>Object.entries(texts.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,t])=>JSON.parse(t).revisions).filter(r=>r.starId===id);
-const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return x;};
+const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return withoutClaimsDisclosure(x,Object.values(texts.revisions));};
 // Effective records differ from the canonical ones only through a committed revision chain of reviewed wording.
 function assertOnlyCommittedRevisions(){
  const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;

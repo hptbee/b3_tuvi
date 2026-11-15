@@ -36,6 +36,21 @@ function intakeBundle(id){
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:{reasons:e.reasons,checks:e.checks},publicContent:r.publicContent,
   claims:Object.fromEntries(Object.keys(b.claims).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath(lib.libraryId,id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
+// A revision is motivated by a committed rejection of its base digest: the ledger-recorded rejection it cites, or (only
+// for a post-release correction of an approved digest, e.g. REVISIONS-11) the ledger-recorded approval it cites plus a
+// committed, sha256-pinned rejection of that exact base digest listed as unrecorded (reports are never rewritten, so a
+// post-release rejection of an approved digest is committed beside the ledger and never counts as a ledger decision).
+const UNRECORDED_REVIEWS=JSON.parse(read('docs/engineering/release-preparation/supporting-release-audit/unrecorded-reviews/INDEX.json')).reports;
+function assertRejectionMotivated(rev,entry,id){
+ const m=rev.motivatedBy,text=t.reports[m.reportPath];assert.equal(typeof text,'string',m.reportPath);const rep=JSON.parse(text);
+ assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[id,rev.base.contentDigest,m.decision],id);
+ assert.ok(entry.aiVerification.some(x=>x.reportPath===m.reportPath&&x.reviewedDigest===rev.base.contentDigest&&x.decision===m.decision),id);
+ if(m.decision==='rejected')return;
+ assert.equal(m.decision,'approved',id);
+ const post=UNRECORDED_REVIEWS.filter(u=>u.record===rev.base.recordId&&u.starId===id&&u.reviewedDigest===rev.base.contentDigest&&u.decision==='rejected'&&u.recordedInLedger===false);
+ assert.ok(post.length>0,id+': an approval-motivated revision needs a committed post-release rejection of its base digest');
+ for(const u of post){const t=read(u.file);assert.equal(sha256Hex(t),u.lfSha256,u.file);const r=JSON.parse(t);assert.deepEqual([r.libraryId,r.starId,r.reviewedDigest,r.decision],['supporting-stars-v1',id,rev.base.contentDigest,'rejected'],u.file);}
+}
 // Current lifecycle of one record: wording changes only through a contiguous chain of committed, rejection-motivated
 // revisions; every decision is a committed report; publication follows the evaluator; source/rights stay unresolved.
 // Keyed by record (the star's primary record by default); revisions target primary records only.
@@ -45,8 +60,7 @@ function assertCurrentLifecycle(id,r=p.records.find(x=>x.starId===id&&isPrimary(
  else{
   assert.deepEqual(chain[0].base,identityOf(c),id);for(let i=1;i<chain.length;i++)assert.equal(chain[i].base.editorialVersion,chain[i-1].editorialVersion,id);
   assert.equal(r.editorialVersion,chain.at(-1).editorialVersion,id);
-  for(const rev of chain){const rep=JSON.parse(t.reports[rev.motivatedBy.reportPath]);assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[id,rev.base.contentDigest,'rejected']);
-   assert.ok(e.aiVerification.some(x=>x.reportPath===rev.motivatedBy.reportPath&&x.reviewedDigest===rev.base.contentDigest&&x.decision==='rejected'),id);}
+  for(const rev of chain)assertRejectionMotivated(rev,e,id);
  }
  assert.deepEqual(identityOf(e),identityOf(r),id);
  for(const x of e.aiVerification){const text=t.reports[x.reportPath];assert.equal(typeof text,'string',x.reportPath);assert.equal(sha256Hex(text),x.reportSha256,x.reportPath);

@@ -18,22 +18,26 @@ import {
 } from '../../scripts/release/rebuild-supporting-source-context.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const SEVEN = ['thien_tai', 'giai_than', 'thai_tue', 'quan_phu_f9', 'thieu_am', 'dau_quan', 'pha_toai'];
+// Bound to an approved digest with a reproducible review input. Pha Toai was bound until its REVISIONS-11 digest; the
+// recorded approval of that digest also used a private excerpt the manifest does not reproduce, so it is listed as not
+// reproducible (see its reason) until a review on the reproducible input binds it again.
+const BOUND = ['thien_tai', 'giai_than', 'thai_tue', 'quan_phu_f9', 'thieu_am', 'dau_quan'];
+const SEVEN = [...BOUND, 'pha_toai'];
 const id = star => `supporting-stars-v1.${star}`;
 const manifest = readManifest(ROOT);
 const tmp = t => {const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-src-repro-')); t.after(() => fs.rmSync(dir, {recursive: true, force: true})); return dir;};
 const contextHashesOf = bundle => [...new Set(bundle.citations.map(c => c.sourceDefinition?.originalContext)
     .map(o => o?.sectionLfSha256 ?? o?.parsedSectionLfSha256).filter(Boolean))].sort();
 
-test('the manifest is structurally valid and binds all seven reviewed records to their committed source definitions', () => {
+test('the manifest is structurally valid and binds the six bound records to their committed source definitions', () => {
     assert.deepEqual(manifestProblems(manifest), []);
     assert.equal(manifest.schema, MANIFEST_SCHEMA);
     assert.equal(manifest.sourceAuthentication, 'UNRESOLVED');
     assert.equal(manifest.rights, 'UNRESOLVED');
     const packet = JSON.parse(readSupportingInputs(ROOT).packet), ledger = JSON.parse(readSupportingInputs(ROOT).aiLedger);
     const served = manifest.contexts.flatMap(c => c.records.map(r => r.recordId)).sort();
-    assert.deepEqual(served, SEVEN.map(id).sort());
-    for (const star of SEVEN) {
+    assert.deepEqual(served, BOUND.map(id).sort());
+    for (const star of BOUND) {
         const bundle = buildBundle('supporting', star, {root: ROOT}), record = packet.records.find(r => r.recordId === id(star));
         const contexts = manifest.contexts.filter(c => c.records.some(r => r.recordId === id(star)));
         // Each manifest hash is exactly the hash the committed source definition (sectionLfSha256 / parsedSectionLfSha256) pins.
@@ -55,7 +59,7 @@ test('the manifest is structurally valid and binds all seven reviewed records to
             assert.ok(ledger.entries.find(e => e.recordId === id(star)).aiVerification.some(d => d.decision === 'approved' && d.reviewedDigest === row.reviewedDigest), star);
         }
     }
-    assert.equal(checkManifestAgainstDefinitions({root: ROOT}).length, 7);
+    assert.equal(checkManifestAgainstDefinitions({root: ROOT}).length, 6);
 });
 
 test('every complete-context record is either in the manifest or explicitly not reproducible', () => {
@@ -63,7 +67,10 @@ test('every complete-context record is either in the manifest or explicitly not 
     const required = matrix.records.filter(r => r.source.reproducibility !== 'NOT_REQUIRED').map(r => r.recordId).sort();
     const listed = [...manifest.contexts.flatMap(c => c.records.map(r => r.recordId)), ...manifest.notReproducible.map(r => r.recordId)].sort();
     assert.deepEqual(required, listed);
-    assert.deepEqual(manifest.notReproducible.map(r => r.recordId), [id('tuong_quan')]);
+    assert.deepEqual(manifest.notReproducible.map(r => r.recordId), [id('tuong_quan'), id('pha_toai')]);
+    // The unbound Pha Toai row names exactly the context its committed source definition pins.
+    const pha = manifest.notReproducible.find(r => r.recordId === id('pha_toai'));
+    assert.deepEqual([pha.contextSha256], contextHashesOf(buildBundle('supporting', 'pha_toai', {root: ROOT})));
 });
 
 test('manifest structure refuses prose locators, extra fields, resolved rights and conflicting rows', () => {
@@ -312,9 +319,9 @@ test('--verify matches every reviewInputSha256 when the private contexts were re
     assert.equal(reviewInputSha256({currentEvaluation: {reasons: ['x']}, a: 1}), reviewInputSha256({currentEvaluation: {reasons: []}, a: 1}));
 });
 
-test('audit dimensions: the seven are released and reproducible with the authorized source; Tuong Quan primary is an integrity problem', () => {
+test('audit dimensions: the six bound records are released and reproducible with the authorized source; Pha Toai is released but unbound; Tuong Quan primary is an integrity problem', () => {
     const matrix = auditSupportingRelease({root: ROOT}), row = recordId => matrix.records.find(r => r.recordId === recordId);
-    for (const star of SEVEN) {
+    for (const star of BOUND) {
         const r = row(id(star));
         assert.deepEqual([r.classification, r.release, r.recordIntegrity, r.source.reproducibility, r.source.authentication, r.source.rights],
             ['RELEASED', 'released', 'INTACT', 'REPRODUCIBLE_WITH_AUTHORIZED_SOURCE', 'UNRESOLVED', 'UNRESOLVED'], star);
@@ -327,6 +334,12 @@ test('audit dimensions: the seven are released and reproducible with the authori
         // The matrix never implies CI recomputed reviewInputSha256.
         assert.equal(r.source.reviewInputBinding, 'MANIFEST_CLAIM_VERIFIED_LOCALLY_ONLY', star);
     }
+    // Publication is unchanged; only the reproducibility claim is withdrawn.
+    const pha = row(id('pha_toai'));
+    assert.deepEqual([pha.classification, pha.release, pha.recordIntegrity, pha.source.reproducibility, pha.source.reproducibilityBasis],
+        ['SOURCE_BLOCKED', 'released', 'INTACT', 'NOT_REPRODUCIBLE', 'MANIFEST_NOT_REPRODUCIBLE']);
+    assert.equal(Object.hasOwn(pha.source, 'reviewInputBinding'), false);
+    assert.equal(Object.hasOwn(pha.handoff, 'completeSourceContext'), false);
     const primary = row(id('tuong_quan')), secondary = row(id('tuong_quan.toan_thu'));
     assert.deepEqual([primary.classification, primary.release, primary.recordIntegrity, primary.source.reproducibility, primary.source.reproducibilityBasis],
         ['RECORD_BLOCKED', 'withheld', 'NOT_INTACT', 'NOT_REPRODUCIBLE', 'MANIFEST_NOT_REPRODUCIBLE']);
@@ -335,9 +348,9 @@ test('audit dimensions: the seven are released and reproducible with the authori
     assert.equal(primary.starServedBy, id('tuong_quan.toan_thu'));
     assert.deepEqual([secondary.classification, secondary.release, secondary.source.reproducibility], ['RELEASED', 'released', 'NOT_REQUIRED']);
     assert.equal(Object.hasOwn(secondary, 'starServedBy'), false);
-    assert.equal(matrix.records.filter(r => Object.hasOwn(r.source, 'reviewInputBinding')).length, SEVEN.length);
-    assert.deepEqual(matrix.classifications, {RECORD_BLOCKED: 1, RELEASED: 79});
-    assert.deepEqual(matrix.sourceReproducibility, {NOT_REPRODUCIBLE: 1, NOT_REQUIRED: 72, REPRODUCIBLE_WITH_AUTHORIZED_SOURCE: 7});
+    assert.equal(matrix.records.filter(r => Object.hasOwn(r.source, 'reviewInputBinding')).length, BOUND.length);
+    assert.deepEqual(matrix.classifications, {RECORD_BLOCKED: 1, RELEASED: 78, SOURCE_BLOCKED: 1});
+    assert.deepEqual(matrix.sourceReproducibility, {NOT_REPRODUCIBLE: 2, NOT_REQUIRED: 72, REPRODUCIBLE_WITH_AUTHORIZED_SOURCE: 6});
     // OD-SRC-TB-01: Tân Biên text committed before the decision is never relied on, so nothing is CLEAN_CHECKOUT.
     assert.equal(Object.hasOwn(matrix.sourceReproducibility, 'CLEAN_CHECKOUT'), false);
     assert.match(manifest.notice, /OD-SRC-TB-01/);
@@ -375,7 +388,7 @@ test('no source text in the tracked files this change adds', () => {
         for (const line of citation.lines ?? []) if (line.text.trim().length >= 12) for (const i of [0, 1]) assert.equal(tracked[i].includes(line.text.trim()), false, `${star}: ${files[i]}`);
     // Where the private contexts exist on this host, none of their lines appears in any of these files.
     const directory = path.join(ROOT, '.b3/ai-review/source-context');
-    for (const context of manifest.contexts) {
+    for (const context of [...manifest.contexts, ...manifest.notReproducible]) {
         const file = path.join(directory, `${context.contextSha256}.txt`);
         if (!fs.existsSync(file)) continue;
         for (const line of fs.readFileSync(file, 'utf8').split('\n').map(l => l.trim()).filter(l => l.length >= 12))
