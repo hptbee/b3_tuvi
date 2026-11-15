@@ -12,7 +12,7 @@ Method: a cell takes the BEST class of any non-released clause in it (best-first
 
 | Code | Class | Cells | Definition |
 |---|---|--:|---|
-| REL | RELEASED | 103 | The artifact has at least one released unit in the cell (canonical). |
+| REL | RELEASED | 98 | The artifact has at least one released unit in the cell (canonical). |
 | RTR | READY_TO_RELEASE | 0 | A withheld unit has an AI approval on its current digest and no recorded blocker; only artifact regeneration remains. |
 | SRI | SOURCE_READY_NEEDS_IMPLEMENTATION | 0 | A clause is computable under adopted decisions (no blocker) but no unit is authored yet. |
 | NER | NEEDS_EDITORIAL_REVIEW | 0 | A unit exists (artifact withheld, or a registered unit with only adopted blockers) and needs a fresh AI editorial review or revision. |
@@ -23,10 +23,10 @@ Method: a cell takes the BEST class of any non-released clause in it (best-first
 | BOD | BLOCKED_OTHER_DOMAIN | 19 | Some open item has no single decision key: a leftUnresolved operand of an active record (耗忌, 兇殺, 空亡 lines, 相生 beyond 寅, 三方, J2:833 scope), SOLO-DEF outside Mệnh, a Mệnh set/identity, an editorial gate (R-PP1), an unmapped packet type, or a mix. |
 | SL | SOURCE_LIMITED | 3 | Source located but gives no computable condition for the cell (ledger SOURCE_LIMITED, or a SOURCE-LIMITED configuration). |
 | NS | NO_SOURCE | 4 | No J2 entry or clause for the star in this palace. |
-| NR | NOT_RESEARCHED | 0 | No research input covers the cell. |
+| NR | NOT_RESEARCHED | 5 | No research input covers the cell. |
 | | **Total** | **168** | |
 
-Validation against the artifact: RELEASED class cells 103 = artifact released cells 103; class counts sum to 168; all 167 candidate ids decoded (159 to a major-star cell, 8 to a supporting star and function palace). Research-input drift (information only, the artifact wins): 239 input SHIPPABLE_CANDIDATE clauses sit in cells the artifact now shows released; 0 input ALREADY_RELEASED clauses are not in a released artifact cell.
+Validation against the artifact: RELEASED class cells 98 = artifact released cells 98; class counts sum to 168; all 167 candidate ids decoded (159 to a major-star cell, 8 to a supporting star and function palace). Research-input drift (information only, the artifact wins): 233 input SHIPPABLE_CANDIDATE clauses sit in cells the artifact now shows released; 0 input ALREADY_RELEASED clauses are not in a released artifact cell.
 
 ### Class grid (14 stars x 12 palaces)
 
@@ -43,7 +43,7 @@ Codes: REL RELEASED; RTR READY_TO_RELEASE; SRI SOURCE_READY_NEEDS_IMPLEMENTATION
 | thien_di | REL | SL | REL | REL | REL | BOD | BD1 | BOD | REL | REL | REL | REL | REL | BD1 |
 | tat_ach | REL | REL | BD3 | BD1 | BD3 | BOD | BD1 | NS | REL | REL | BD1 | NS | REL | REL |
 | tai_bach | REL | REL | BD1 | REL | REL | BD1 | BD1 | BD1 | REL | REL | REL | BD1 | SL | BD1 |
-| tu_tuc | REL | REL | BOD | REL | BD1 | REL | BOD | BD1 | REL | REL | REL | REL | REL | REL |
+| tu_tuc | REL | NR | BOD | NR | BD1 | NR | BOD | BD1 | NR | REL | REL | NR | REL | REL |
 | phu_the | REL | BOD | BD1 | BOD | REL | REL | BOD | REL | REL | REL | REL | REL | REL | REL |
 | huynh_de | REL | REL | BD1 | BOD | BD3 | REL | BOD | BD1 | BD1 | REL | BD1 | BD1 | REL | BOD |
 
@@ -236,11 +236,11 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | Metric | Value | Source and caveat |
 |---|---|---|
 | Cells with located source | 167 / 168 | v3-p2-cell-coverage-ledger-v15; research stage only, not approval or release. SOURCE_LIMITED: `tai_bach:that_sat` |
-| Artifact RELEASED units | 147 / 159 candidates | `v3-release.v1.json` |
-| Artifact RELEASED cells | 103 / 168 | distinct star x palace with at least one released unit |
-| Artifact WITHHELD units | 12 | in 8 cells (3 with nothing released) |
-| Runtime-served units | 147 / 147 released | DERIVED (released, and every servedUnder decision is active at the pins: v1 decisions at `V3_DOMAIN_AUTHORITY_BASE`, AUTHORITY_V2-cited decisions only while `V3_DOMAIN_AUTHORITY_V2_BASE` is set); not executed |
-| Runtime-served cells | 103 / 103 artifact-released cells | cells with at least one runtime-served unit (0 partial: none) |
+| Artifact RELEASED units | 142 / 159 candidates | `v3-release.v1.json` |
+| Artifact RELEASED cells | 98 / 168 | distinct star x palace with at least one released unit |
+| Artifact WITHHELD units | 17 | in 13 cells (8 with nothing released) |
+| Runtime-served units | 142 / 142 released | DERIVED (released, and every servedUnder decision is active at the pins: v1 decisions at `V3_DOMAIN_AUTHORITY_BASE`, AUTHORITY_V2-cited decisions only while `V3_DOMAIN_AUTHORITY_V2_BASE` is set); not executed |
+| Runtime-served cells | 98 / 98 artifact-released cells | cells with at least one runtime-served unit (0 partial: none) |
 | Artifact-released, not runtime-served | 0 units; 0 cells with nothing served | none |
 | Menh stars with a released reading | 12 / 14 | artifact |
 | Menh stars runtime-served | 12 / 14 | derived as above |
@@ -265,7 +265,7 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | thien_di | R | . | R | R | R | . | . | . | R | R | R | R | R | . |
 | tat_ach | R | R | c | . | . | . | . | . | R | R | . | . | R | R |
 | tai_bach | R | R | . | R | R | . | . | . | R | R | R | . | SL | . |
-| tu_tuc | R | R | . | R | . | R | . | . | R | R | R | R | R | R |
+| tu_tuc | R | W | . | W | . | W | . | . | W | R | R | W | R | R |
 | phu_the | R | . | . | . | R | R | . | R | R | R | R | R | R | R |
 | huynh_de | R | R | . | . | . | R | . | . | . | R | . | . | R | . |
 
@@ -402,17 +402,17 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | tai_bach | that_sat | SL | OTHER:SOURCE_LIMITED J2:642 七殺同鬧中取…如耗劫天空常在官府中破財; open: SOURCE:OTHER:SOURCE_LIMITED; class from remaining-cells.json blockers re-derived against the active authority (dated packet class SOURCE_LIMITED) | Claude domain owner (source search only) | Source search only; author nothing beyond what a located source supports | 0 | 0 | - |
 | tai_bach | pha_quan | BD1 | D-1 J2:651 辰戌旺宮亦財盛，陷宮破不祖聚; HAO_KHONGVONG_IDENTITY J2:652 加空劫極貧; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | tu_tuc | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| tu_tuc | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
+| tu_tuc | thien_phu | NR | L613 加羊陀火鈴空劫止三人; blockers over 4: SECTION_SCOPE x4; stale research input claims source-ready; not re-verified by remaining-cells.json, so not called SOURCE_READY | palace research agent | Run palace research | 0 | 0 | SECTION_SCOPE |
 | tu_tuc | thai_duong | BOD | H5_J2_604 J2:604 日生最怕太陰臨，夜生最怕太陽照; D-1 J2:608 太陽入廟男三女二晚子貴; open: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT, OPEN:SET-OUTSIDE-PALACE, OPEN:TD-DN-GRADE-P2; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_H5) | project owner: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT, OPEN:SET-OUTSIDE-PALACE, OPEN:TD-DN-GRADE-P2 | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT, OPEN:SET-OUTSIDE-PALACE, OPEN:TD-DN-GRADE-P2; then author and fresh editorial review | 0 | 1 | - |
-| tu_tuc | vu_khuc | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
+| tu_tuc | vu_khuc | NR | L609 破軍同主刑，止有一人 (with pha_quan); blockers over 4: SECTION_SCOPE x3, CO-1/FAIL_CLOSED x1, EX-1_ATTACHMENT x1; stale research input claims source-ready; not re-verified by remaining-cells.json, so not called SOURCE_READY | palace research agent | Run palace research | 0 | 0 | SECTION_SCOPE |
 | tu_tuc | thien_dong | BD1 | D-1 J2:610 天同廟旺五子有貴; UNDEFINED_SET J2:611 在寅宮加吉星有三子; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
-| tu_tuc | liem_trinh | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
+| tu_tuc | liem_trinh | NR | L612 若貪狼破軍七殺同主孤 (with tham_lang+pha_quan+that_sat); blockers over 4: SECTION_SCOPE x3, CO-1/FAIL_CLOSED x1, EX-1_ATTACHMENT x1; stale research input claims source-ready; not re-verified by remaining-cells.json, so not called SOURCE_READY | palace research agent | Run palace research | 0 | 0 | SECTION_SCOPE |
 | tu_tuc | thai_am | BOD | H5_J2_604 J2:604 日生最怕太陰臨; D-1 J2:614 廟旺有貴子，陷地減半; open: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_H5) | project owner: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT; then author and fresh editorial review | 0 | 1 | - |
 | tu_tuc | tham_lang | BD1 | D-1 J2:616 貪狼廟旺二人，早有刑克; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
-| tu_tuc | cu_mon | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
+| tu_tuc | cu_mon | NR | L617 加空劫全無; blockers over 5: SECTION_SCOPE x4, D-1 x1, EX-1_ATTACHMENT x1, UNDEFINED_OPERAND x1; stale research input claims source-ready; not re-verified by remaining-cells.json, so not called SOURCE_READY | palace research agent | Run palace research | 0 | 0 | SECTION_SCOPE |
 | tu_tuc | thien_tuong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tu_tuc | thien_co | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| tu_tuc | thien_luong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
+| tu_tuc | thien_luong | NR | L620 加羊陀火鈴空劫全無; blockers over 4: SECTION_SCOPE x3, D-1 x1, EX-1_ATTACHMENT x1, UNDEFINED_OPERAND x1; stale research input claims source-ready; not re-verified by remaining-cells.json, so not called SOURCE_READY | palace research agent | Run palace research | 0 | 0 | SECTION_SCOPE |
 | tu_tuc | that_sat | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tu_tuc | pha_quan | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | phu_the | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
@@ -575,17 +575,17 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | tai_bach | that_sat | - | NONE | n/a (nothing released) | - | SOURCE_LIMITED | 0 | - | Source search only; author nothing beyond what a located source supports (stays SOURCE_LIMITED until evidence changes) |
 | tai_bach | pha_quan | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Author units (agent chinhtinh/tai-bach) |
 | tu_tuc | tu_vi | `P2:tu_vi:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
-| tu_tuc | thien_phu | `P2:thien_phu:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
+| tu_tuc | thien_phu | `P2:thien_phu:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_phu:tu_tuc:1: withheld, last AI decision approved@a760081b (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | tu_tuc | thai_duong | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
-| tu_tuc | vu_khuc | `P2:vu_khuc:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
+| tu_tuc | vu_khuc | `P2:vu_khuc:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:vu_khuc:tu_tuc:1: withheld, last AI decision approved@272899f6 (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | tu_tuc | thien_dong | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
-| tu_tuc | liem_trinh | `P2:liem_trinh:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
+| tu_tuc | liem_trinh | `P2:liem_trinh:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:liem_trinh:tu_tuc:1: withheld, last AI decision approved@b197e472 (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | tu_tuc | thai_am | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | tu_tuc | tham_lang | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
-| tu_tuc | cu_mon | `P2:cu_mon:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
+| tu_tuc | cu_mon | `P2:cu_mon:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:cu_mon:tu_tuc:1: withheld, last AI decision approved@bca52482 (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | tu_tuc | thien_tuong | `P2:thien_tuong:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tu_tuc | thien_co | `P2:thien_co:tu_tuc:7` | RELEASED | yes | 1/1 | LOCATED (disputed) | 6 (COMPILED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:3 BLOCKED_SOURCE:2) | school/source dispute recorded in ledger | Review 6 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:3 BLOCKED_SOURCE:2); unadopted owner decisions keep them UNRESOLVED |
-| tu_tuc | thien_luong | `P2:thien_luong:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
+| tu_tuc | thien_luong | `P2:thien_luong:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_luong:tu_tuc:1: withheld, last AI decision approved@1fd1fc71 (stale digest) | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | tu_tuc | that_sat | `P2:that_sat:tu_tuc:1`<br>`P2:that_sat:tu_tuc:2` | RELEASED | yes | 2/2 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tu_tuc | pha_quan | `P2:pha_quan:tu_tuc:1`<br>`P2:pha_quan:tu_tuc:2` | RELEASED | yes | 2/2 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | phu_the | tu_vi | `P2:tu_vi:phu_the:1` | RELEASED | yes | 1/1 | LOCATED (disputed) | 9 (COMPILED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:6 BLOCKED_MIGRATION:3) | school/source dispute recorded in ledger | Review 9 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:6 BLOCKED_MIGRATION:3); unadopted owner decisions keep them UNRESOLVED |
@@ -619,7 +619,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 
 ## Remaining-cell evidence (65 cells not released; from `docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json`)
 
-Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision), dated: recomputed against `feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json`, before AUTHORITY_V2; the blocker types below are the packet labels, and the class above re-derives them against the active authority. 44 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: none.
+Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision), dated: recomputed against `feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json`, before AUTHORITY_V2; the blocker types below are the packet labels, and the class above re-derives them against the active authority. 44 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: tu_tuc:thien_phu, tu_tuc:vu_khuc, tu_tuc:liem_trinh, tu_tuc:cu_mon, tu_tuc:thien_luong.
 
 | Blocker type | Cells |
 |---|--:|
