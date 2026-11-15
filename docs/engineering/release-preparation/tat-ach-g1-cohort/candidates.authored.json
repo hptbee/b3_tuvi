@@ -1,0 +1,449 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "tat-ach-g1-cohort",
+ "about": "Private draft editorial preparation for the tat-ach-g1-cohort tat_ach units (research packet docs/knowledge/research/v3-p2-tat-ach-units-g1/tat-ach-units-g1.json); READY_PENDING_DECISION on MDC-D3/1; NOT registered; no editorial review, approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "model": "claude-opus-5-5",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-tat-ach-units-g1/tat-ach-units-g1.json",
+  "sha256": "5306a4c75e780a5a71957f5b1dbb5d24ae02aea479e566f930577982af6df9b0"
+ },
+ "sources": [
+  {
+   "id": "J2-663",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 663,
+   "endLine": 663,
+   "sha256": "3b2f3be3ba4f9264328d42511f64b05890123948d47a7c413ce063bd76c02291",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "疾厄宮 ​",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-664",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 664,
+   "endLine": 664,
+   "sha256": "68f8092ca016f30a51db79b4f1c7b2658b8aa73fcbbe8eaff4bb110d572d2b48",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "先看命宮星曜落陷加羊陀火鈴空劫化忌守照如何，又看疾厄宮星曜善惡廟旺落陷如何斷之。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-669",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 669,
+   "endLine": 669,
+   "sha256": "e6d29ac85400348b9e92a17549bdccc81cea2ab7b8b9db19ff84596a7236f54c",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天同入廟災少，巨門同心氣疾，太陰同加羊火血氣疾，天梁同加四殺心氣疾。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-674",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 674,
+   "endLine": 674,
+   "sha256": "5dcfcbce39610a2a0a35f0536352a93932e79511dd12e68afb35b0f798eae2e1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "巨門少年膿血之厄，太陽同有頭瘋疽，天同同下部主有瘋癥，加羊火酒免之疾，加忌有耳目之憂。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-678",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 678,
+   "endLine": 678,
+   "sha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-679",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 679,
+   "endLine": 679,
+   "sha256": "cc2c5785468900623bf645301ee15e813043009c6cf9edd2c8c99e4c102e2b87",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲災少加吉星一世無災，加羊陀火鈴空劫，坐陷宮災有。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-680",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 680,
+   "endLine": 680,
+   "sha256": "209be4f6dda635472120fbde6c67bf4d74b4a8e4568d496bd4487f478a3359dc",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-681",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 681,
+   "endLine": 681,
+   "sha256": "b9e83d69d898f8f9e3b74b029f042384784749cb0cea1da3d037d72081190ca6",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼獨守逢災有救，見羊陀火鈴空劫災多。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-682",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 682,
+   "endLine": 682,
+   "sha256": "07530b69ff978a732dddbdbbe8f91b9eaf46013ed96253ed4c38122dc002df04",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-683",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 683,
+   "endLine": 683,
+   "sha256": "3df0d82dbdeace5c170a8e1aa6b4558bd4bd6653ad048eede37c39f47fad5dc6",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅幼年災，磨唇齒頭面，有傷破方可延壽。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-684",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 684,
+   "endLine": 684,
+   "sha256": "c0c385b451733b33967ec3fbc2356cb1eed69bc515173a132a802bd907f5eb49",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-685",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 685,
+   "endLine": 685,
+   "sha256": "7ccf37847a4457509d634a3b41a48f84f308a56f2fa88a9dc572986a70572273",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "羊鈴主一生災少，身體健旺伶俐。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-tat-ach-units-g1/tat-ach-units-g1.json",
+   "sha256": "5306a4c75e780a5a71957f5b1dbb5d24ae02aea479e566f930577982af6df9b0",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "DECISION-RECORD:MDC-D3/1",
+   "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+   "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thien_dong:tat_ach:1",
+   "editorialVersion": "tat-ach-g1-cohort-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-D3/1#L-10"
+    ],
+    "adoptionRecordSha256s": [
+     "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc"
+    ],
+    "adoptionRecordsPending": []
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Đồng ở cung Tật Ách: đồng cung Cự Môn thì “tâm khí tật”, tức có bệnh về tim và khí huyết theo cách nói của sách cổ."
+    ],
+    "conditionVi": "Thiên Đồng và Cự Môn phải cùng ở cung Tật Ách (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về khuynh hướng tai ách theo cách luận của sách cổ và không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Tật Ách, trừ khi có nói khác. Các vế của mục Cự Môn: mục Cự Môn, sao đồng cung, có câu riêng cho cặp sao này, và ngay sau câu ấy sách ghi “gia Dương Hỏa tửu miễn chi tật”: gặp Kình Dương hoặc Hỏa Tinh thì thêm một chứng bệnh khác mà sách gọi là “tửu miễn” (chữ của sách được giữ nguyên, ứng dụng chưa xác định nghĩa); rồi ở cuối mục ghi “gia Kỵ hữu nhĩ mục chi ưu”: gặp Hóa Kỵ thì có nỗi lo về tai và mắt. Hai vế này là lời bất lợi nặng thêm, không phải điều làm lời luận mất đi. Vì vậy khi Kình Dương hoặc Hỏa Tinh ở ngay cung Tật Ách, hoặc khi một sao trong cung Tật Ách mang Hóa Kỵ của năm sinh, lời luận không được đưa ra, để không đưa ra một lời nhẹ hơn lời của sách. Chữ “Kỵ” ở đây được hiểu là Hóa Kỵ của năm sinh, chỉ khi mọi bảng Tứ Hóa mà ứng dụng lưu đều cho cùng một kết quả; với người sinh năm Canh, các bảng ghi Hóa Kỵ khác nhau (có bảng ghi ở chính Thiên Đồng), nên lời luận không được đưa ra. Theo một cách hiểu ít người theo, chữ “Kỵ” chỉ Đà La; Đà La cũng làm lời luận không được đưa ra qua mục riêng nói dưới đây. Hai vế này đứng ngay sau câu riêng của mục Cự Môn cho cặp sao này, nên theo cả hai cách đọc (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước) chúng đều gắn với cặp sao này. Sao chỉ ở cung đối diện hoặc ở hai cung tam hợp: các vế trên dùng chữ “gia”, được hiểu là sao ở ngay cung Tật Ách; sao chỉ ở đối cung hay tam hợp không được tính, và lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả các cung ấy, các lời bất lợi nói trên có thể ứng thêm; điều ấy được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn và Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp: khi một trong các sao này ở cung Tật Ách, mục của sao ấy trong cùng phần có lời luận riêng về tai ách, bệnh tật (có câu nói ít tai họa, có câu nói tai họa nhiều hơn khi gặp sát tinh), nên lời luận không được đưa ra. Các mục ấy có câu làm nhẹ đi, có câu làm nặng thêm lời luận; lời bất lợi không bao giờ được nói nhẹ đi. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; việc không đưa ra lời luận trong trường hợp này là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc các vế về sát tinh (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (2) việc chỉ xét các sao ở ngay cung Tật Ách; (3) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; (4) việc coi câu mở đầu của mục Thiên Đồng là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao.",
+    "cautionVi": "Đây là hình ảnh truyền thống của sách cổ về tai ách, bệnh tật, chỉ một khuynh hướng, không phải chẩn đoán y khoa và không dùng để đoán định sức khỏe thực tế của một người; mọi vấn đề sức khỏe cần hỏi ý kiến người có chuyên môn y tế. Câu này không xóa bỏ các lời luận khác trong lá số.",
+    "detailVi": "Câu “Cự Môn đồng tâm khí tật” là một vế của mục Thiên Đồng trong cung Tật Ách. Câu mở đầu mục Thiên Đồng nói khi Thiên Đồng nhập miếu thì ít tai họa; đó là lời luận cát lợi gắn với độ sáng, chưa được xét ở đây. Theo quy ước của dự án, câu mở đầu ấy không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu ấy cũng áp dụng cho cặp sao này khi Thiên Đồng nhập miếu, nhưng theo bảng độ sáng chép trong chính quyển sách, ở Sửu và Mùi Thiên Đồng không ở đất miếu. Mục Thiên Đồng còn có các vế cho Thiên Đồng đồng cung Thái Âm hoặc Thiên Lương; các vế ấy không ứng khi Thiên Đồng đồng cung Cự Môn. Câu mở đầu phần Tật Ách dặn trước hết xem sao ở cung Mệnh có lạc hãm, có gặp sát tinh hay Hóa Kỵ hay không, rồi mới xem sao ở cung Tật Ách; đó là thứ tự xem của sách, được nêu kèm, không phải điều kiện của lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thiên Đồng. Mục Cự Môn trong cung Tật Ách cũng có câu riêng cho cặp sao này, nêu một chứng bệnh khác, cùng chiều bất lợi; hai câu là lời luận riêng của từng mục, được ghi rõ nguồn và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Đồng trong phần cung Tật Ách.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tật Ách), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_dong",
+    "functionPalaceId": "tat_ach",
+    "cohostStarIds": [
+     "cu_mon"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "11bbd2bb715fa8916e174f7f4714bed8051814af295d153539cd7423f64cb645",
+     "sourceIds": [
+      "J2-663",
+      "J2-664",
+      "J2-669",
+      "J2-674",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:MDC-D3/1"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "24a53cd0bbd66d8dce1fc532020d004afd89c4df860cc16f62c4011754c170b1",
+     "sourceIds": [
+      "J2-663",
+      "J2-664",
+      "J2-669",
+      "J2-674",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:MDC-D3/1"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ec059a69b13a17d871e2f74018cb30bd0f5aaeac7e2bf98c3ff4e4f4db40238",
+     "sourceIds": [
+      "J2-663",
+      "J2-664",
+      "J2-669",
+      "J2-674",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:MDC-D3/1"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "ce02e7f458da190b19a210868346b369b1203c92f70925a728eedd60bad057ec",
+     "sourceIds": [
+      "J2-663",
+      "J2-664",
+      "J2-669",
+      "J2-674",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:MDC-D3/1"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "bfc87a59c6229573933d29e39d6f176dee2a48e37190c217a0af2b0a6f0553da",
+     "sourceIds": [
+      "J2-663",
+      "J2-664",
+      "J2-669",
+      "J2-674",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:MDC-D3/1"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "3a1a0cafdee00818c5609b50b0f2e0fe5197462d76fcdedea1e5dcb1002913f9",
+     "sourceIds": [
+      "J2-663",
+      "J2-664",
+      "J2-669",
+      "J2-674",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:MDC-D3/1"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "e8f8028fd1116967c3b1820216cb35376e4369e4ad5debdd062d3eda8642e6bc",
+     "sourceIds": [
+      "J2-663",
+      "J2-664",
+      "J2-669",
+      "J2-674",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:MDC-D3/1"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "bc70aa0ccfbd29941686224da705a89b4e3d5e204867cee7531376ae02c9d761",
+     "sourceIds": [
+      "J2-663",
+      "J2-664",
+      "J2-669",
+      "J2-674",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:MDC-D3/1"
+     ]
+    }
+   ]
+  }
+ ]
+}

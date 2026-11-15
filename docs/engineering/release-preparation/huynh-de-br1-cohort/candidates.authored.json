@@ -1,7 +1,7 @@
 {
  "schema": "b3.v3-wave-editorial-candidates/2",
  "cohortId": "huynh-de-br1-cohort",
- "about": "Private draft editorial preparation for the batch-BR1 huynh_de units (research packet docs/knowledge/research/v3-p2-batch-br1-units/huynh-de-units-br1.json); every unit carries a brightness leaf under MDC-P2BR/1 (implemented, NOT adopted) and is READY_PENDING_DECISION; NOT registered; no editorial review, approval or release decision.",
+ "about": "Private draft editorial preparation for the huynh-de-br1-cohort huynh_de units (research packet docs/knowledge/research/v3-p2-batch-br1-units/huynh-de-units-br1.json); READY_PENDING_DECISION on MDC-P2BR/1, MDC-P2SETS/1 (MDC-P2BR/1 implemented, NOT adopted: brightness leaves); NOT registered; no editorial review, approval or release decision.",
  "author": {
   "kind": "ai-agent",
   "agent": "claude",
@@ -207,11 +207,11 @@
    "role": "W2_FOLD_P2 seat analysis (research)"
   },
   {
-   "id": "DECISION-RECORD:P2-SETS",
+   "id": "DECISION-RECORD:MDC-P2SETS/1",
    "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
    "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
    "hashMethod": "FULL_FILE_BYTES",
-   "role": "AI_DELEGATED_DOMAIN_DECISION record (P2-KIAN)"
+   "role": "AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base"
   }
  ],
  "candidates": [
@@ -275,7 +275,7 @@
       "OD-D1D6-P2-01a",
       "W2-PROFILE",
       "P2-IMPACT",
-      "DECISION-RECORD:P2-SETS"
+      "DECISION-RECORD:MDC-P2SETS/1"
      ]
     },
     {
@@ -303,7 +303,7 @@
       "OD-D1D6-P2-01a",
       "W2-PROFILE",
       "P2-IMPACT",
-      "DECISION-RECORD:P2-SETS"
+      "DECISION-RECORD:MDC-P2SETS/1"
      ]
     },
     {
@@ -331,7 +331,7 @@
       "OD-D1D6-P2-01a",
       "W2-PROFILE",
       "P2-IMPACT",
-      "DECISION-RECORD:P2-SETS"
+      "DECISION-RECORD:MDC-P2SETS/1"
      ]
     },
     {
@@ -359,7 +359,7 @@
       "OD-D1D6-P2-01a",
       "W2-PROFILE",
       "P2-IMPACT",
-      "DECISION-RECORD:P2-SETS"
+      "DECISION-RECORD:MDC-P2SETS/1"
      ]
     },
     {
@@ -387,7 +387,7 @@
       "OD-D1D6-P2-01a",
       "W2-PROFILE",
       "P2-IMPACT",
-      "DECISION-RECORD:P2-SETS"
+      "DECISION-RECORD:MDC-P2SETS/1"
      ]
     },
     {
@@ -415,7 +415,7 @@
       "OD-D1D6-P2-01a",
       "W2-PROFILE",
       "P2-IMPACT",
-      "DECISION-RECORD:P2-SETS"
+      "DECISION-RECORD:MDC-P2SETS/1"
      ]
     },
     {
@@ -443,7 +443,7 @@
       "OD-D1D6-P2-01a",
       "W2-PROFILE",
       "P2-IMPACT",
-      "DECISION-RECORD:P2-SETS"
+      "DECISION-RECORD:MDC-P2SETS/1"
      ]
     },
     {
@@ -471,7 +471,7 @@
       "OD-D1D6-P2-01a",
       "W2-PROFILE",
       "P2-IMPACT",
-      "DECISION-RECORD:P2-SETS"
+      "DECISION-RECORD:MDC-P2SETS/1"
      ]
     }
    ]
