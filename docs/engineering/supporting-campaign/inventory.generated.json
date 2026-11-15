@@ -24,7 +24,7 @@
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 10,
     "contextualCanonicalUnits": 10,
-    "contextualReleasedUnits": 8,
+    "contextualReleasedUnits": 10,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -17423,7 +17423,9 @@
       "canonicalUnitIds": [
         "P2:kiep_sat:menh:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:kiep_sat:menh:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -17541,7 +17543,9 @@
       "canonicalUnitIds": [
         "P2:kiep_sat:tat_ach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:kiep_sat:tat_ach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -20408,7 +20412,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "bf4972991c54a327020de754d371d5c08fc20767ebed12c1753bc4f821095b67"
+        "sha256": "46088f42fcce494a49fd2465487cecc6a345471f0609c4ce1c60a4c9b094658d"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
