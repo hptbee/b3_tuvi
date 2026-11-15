@@ -102,6 +102,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "94af4db58152c67e34a5d5beb2bb2202c48b0eff22c336983e6efc27a4a93a68","f4ba5a58c06855a165511c8efde8a9d4e3a7f6a8eac3957940d01228c5abaeea","f72c7d5c7712024e1ec370e3c87c3ac46a93354f19ddb8176c60202fb2fe556f","bf162d4c5bf267c0f742d32f81533b9392602324e63bda82ed7d9c36f5f96fe2","dd0001f1e51b5f3114967a57e61c78b9797badad4a6af734ab85c8d94cd33d86","5c67fb85acbfbaf62a5d83c687be8d3c84e4d7473f720f7fae69858d653916dc","034a58ce9d9769bf3652bf41a3493c549ca970a385ef8952c5569a77c2f389e7",
  // P2-BR G3 cohorts (*-g3-cohort, r2 packets), in P2BR_G3_UNIT_IDS order.
  "c5fa4f22b7bb67e75ecd1d36edd324ecd9fb795202e5b45fdb50155a20cd1ade","1df8a71acbe97df255ee566c4274ca3a6a9875dbf60eca4b5ec443de5482c946","e43e0e9c77efe640882f8e45f4092844d0ad90195193950babb37a9b6ca70e0e","2787f664221d55f57133d50dcdd6d02a1080ce4067685028d3ae8c572b7a9ee0","d1e5ea5f00991ac796f53d01772c10ec4460cc8ffade3e34370987a91d308848","47bf6e16bfb6d910844e8a424ec275abb6a9fd8723c696a31c2e5de0a0e5250d",
+ // P2-BR BR1 cohorts (*-br1r2-cohort, r2 packets), in P2BR_BR1_UNIT_IDS order.
+ "9c16e3e7f3222891f0e4ca66fb974261ba16367a939b52bdf3e8f4685eaa0d6c","acc67fafaee4e7961d7d91f03aa6242fab074b7aaa61ca46d92e1c4e835c8278","2f13c358c978a91a11889e2a39b971361a038264f11a127ea76c00a2c5636c25",
  // Supporting T1 definitions retain their reviewed source identities.
  // P2:pha_toai:menh:1 is bound to its r2 successor definition (supporting-pha-toai-context-2: both readings of "Phá", applies only with
  // Phá Quân too); the withheld base definition f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d it supersedes is no longer current.

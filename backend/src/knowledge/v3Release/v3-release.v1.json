@@ -4,8 +4,8 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "0aa3b3690555c86950bfad1b89ab036549aba5c0e71489ab9d94f9e26214bf1e",
-    "aiLedgerSha256": "11ed0bc8b32eca57ad2ab96a5dd0fe7e92eadeac455f18186137bf9087ddb9f5",
+    "packetSha256": "b64d2d6dd84b9a18f1ccb7a2dda22773b1d3af81ddad90f998ec65095a67f739",
+    "aiLedgerSha256": "88c20059e65c797ade141ca2a579f91d1de6060db94e15ffe35972d22ffef147",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
     "reportsSha256": "2623fd31d4787ccffc4d6bc3102c5522e68330775274200ba9be868c34dda10c"
@@ -3980,6 +3980,18 @@
     },
     {
       "candidateId": "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6MQ",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286bm9fYm9jOjE",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286dGF0X2FjaDox",
       "publication": "withheld"
     },
     {

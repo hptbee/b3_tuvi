@@ -25,6 +25,9 @@ const REC_SETS='docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json';
 const REC_D3='docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json';
 // Contract -> pinned record at the AUTHORITY_V2 base (null: no record exists; listed as pending).
 const RECORDS={'MDC-P2SETS/1':REC_SETS,'MDC-D3/1':REC_D3,'MDC-P2BR/1':null};
+// r2 cohort successors cite the MDC-P2BR/1 owner adoption record (AUTHORITY_V2, active at V3_DOMAIN_AUTHORITY_V2_BASE d539bf6e); base cohorts are unchanged.
+const RECORDS_R2={...RECORDS,'MDC-P2BR/1':'docs/planning/adoption/v2/P2-BR.adoption.v2.json'};
+const ROLE_R2={'MDC-P2BR/1':'owner adoption record (b3.owner-adoption/1) at the AUTHORITY_V2 base'};
 const contractsOf=keys=>[...new Set(keys.map(k=>k.split('#')[0]))].sort();
 // Registered cohort /2 source id of a decision record: DECISION-RECORD:<contract adoptionName> (contracts.js), as v3Inputs.js
 // derivePreparedPalaceCohort requires (e.g. DECISION-RECORD:M3-D3 for MDC-D3/1).
@@ -40,6 +43,12 @@ export const COHORTS={
  'huynh-de-br1-cohort':{packet:RD+'huynh-de-units-br1.json',palace:'huynh_de',lines:[553,555,...range(568,574)]},
  'tai-bach-br1-cohort':{packet:RD+'tai-bach-units-br1.json',palace:'tai_bach',lines:[164,633,637,...range(653,661)]},
  'tat-ach-g1-cohort':{packet:'docs/knowledge/research/v3-p2-tat-ach-units-g1/tat-ach-units-g1.json',palace:'tat_ach',lines:[663,664,669,674,...range(678,685)]},
+ // Cohort successors of the three clean BR1 units on the r2 packets (PR #630, docs/knowledge/research/v3-p2-batch-br1-units-r2): solo-gate
+ // layout (or([host_stars exact]); the negated brightness sits in the exclusion), anchored NAMED_IN_CONDITION with no cohost, citing the
+ // MDC-P2BR/1 owner adoption record. Same editorial text as the base cohort (editorialOf). The disputed r2 packets are never built here.
+ 'huynh-de-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json',palace:'huynh_de',lines:[553,555,...range(568,574)],r2:true,editorialOf:'huynh-de-br1-cohort'},
+ 'no-boc-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json',palace:'no_boc',lines:[164,712,714,715,...range(727,735)],r2:true,editorialOf:'no-boc-br1-cohort'},
+ 'tat-ach-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/tat-ach-units-br1r2.json',palace:'tat_ach',lines:[663,664,666,...range(678,685)],r2:true,editorialOf:'tat-ach-br1-cohort'},
 };
 // ---- shared house-style sentences
 const PV={quan_loc:'Quan Lộc',no_boc:'Nô Bộc',tat_ach:'Tật Ách',huynh_de:'Huynh Đệ',tai_bach:'Tài Bạch'};
@@ -224,7 +233,7 @@ const P2BR_FILES=[
 ];
 export function build(cohortId){
  const c=COHORTS[cohortId],packet=JSON.parse(lf(c.packet));
- const used=contractsOf(packet.units.flatMap(u=>u.blockers));
+ const used=contractsOf(packet.units.flatMap(u=>u.blockers)),REC=c.r2?RECORDS_R2:RECORDS;
  const sources=[...c.lines.map(span),
   file('P2-PACKET',c.packet,'frozen source unit'),
   file('P1-RELATIONS','docs/knowledge/research/v3-domain-rulings-p1/relations.json','runtime relations and separate cell-dispute signals'),
@@ -232,22 +241,24 @@ export function build(cohortId){
   file('P2-CONVENTIONS','docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json','frozen P2 alternatives'),
   file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
   file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract'),
-  ...(used.includes('MDC-P2BR/1')?P2BR_FILES:[]),
-  ...used.filter(k=>RECORDS[k]).map(k=>file(recordSourceId(k),RECORDS[k],'AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base'))];
- const ALL=sources.map(s=>s.id),E=EDITORIALS[cohortId];
+  ...(used.includes('MDC-P2BR/1')&&!REC['MDC-P2BR/1']?P2BR_FILES:[]),
+  ...used.filter(k=>REC[k]).map(k=>file(recordSourceId(k),REC[k],(c.r2&&ROLE_R2[k])||'AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base'))];
+ const ALL=sources.map(s=>s.id),E=EDITORIALS[c.editorialOf??cohortId].filter(x=>packet.units.some(u=>u.unitId===x.unitId));
  if(JSON.stringify(E.map(x=>x.unitId))!==JSON.stringify(packet.units.map(u=>u.unitId)))throw Error('BATCH_BR1_COHORT_IDENTITY '+cohortId);
  for(const e of E){const bad=lint(e.editorial);if(bad.length)throw Error(`BATCH_BR1_TEXT ${e.unitId}: ${bad.join('; ')}`);
   if(e.polarity!==packet.units.find(u=>u.unitId===e.unitId).valence.toLowerCase())throw Error('BATCH_BR1_POLARITY '+e.unitId);}
  return {schema:'b3.v3-wave-editorial-candidates/2',cohortId,
-  about:`Private draft editorial preparation for the ${cohortId} ${c.palace} units (research packet ${c.packet}); READY_PENDING_DECISION on ${used.join(', ')}${used.includes('MDC-P2BR/1')?' (MDC-P2BR/1 implemented, NOT adopted: brightness leaves)':''}; NOT registered; no editorial review, approval or release decision.`,
+  about:`Private draft editorial preparation for the ${cohortId} ${c.palace} units (research packet ${c.packet}); READY_PENDING_DECISION on ${used.join(', ')}${used.includes('MDC-P2BR/1')?(c.r2?' (cohort successor on the r2 packet; MDC-P2BR/1 owner adoption record cited)':' (MDC-P2BR/1 implemented, NOT adopted: brightness leaves)'):''}; NOT registered; no editorial review, approval or release decision.`,
   author:{kind:'ai-agent',agent:'claude',model:'claude-opus-5-5',role:'editorial-preparation',registeredEditorialReview:false},
   unitsRef:{path:c.packet,sha256:sha(lf(c.packet))},sources,
   candidates:packet.units.map(u=>{const e=E.find(x=>x.unitId===u.unitId);
    return {unitId:u.unitId,editorialVersion:`${cohortId}-vi/${e.version??1}`,
     // adoptionRecordsPending is listed only when a record is missing: the registered servedUnder has exactly {decisions, adoptionRecordSha256s}.
-    servedUnder:(pending=>({decisions:[...u.blockers],adoptionRecordSha256s:contractsOf(u.blockers).filter(k=>RECORDS[k]).map(k=>sha(raw(RECORDS[k]))),...(pending.length?{adoptionRecordsPending:pending}:{})}))(contractsOf(u.blockers).filter(k=>!RECORDS[k])),
+    // r2: adoptionRecordSha256s in CONTRACTS order, as v3Inputs.palaceServedUnder requires.
+    servedUnder:c.r2?{decisions:[...u.blockers].sort(),adoptionRecordSha256s:CONTRACTS.filter(x=>contractsOf(u.blockers).includes(x.id)).map(x=>sha(raw(REC[x.id])))}
+     :(pending=>({decisions:[...u.blockers],adoptionRecordSha256s:contractsOf(u.blockers).filter(k=>RECORDS[k]).map(k=>sha(raw(RECORDS[k]))),...(pending.length?{adoptionRecordsPending:pending}:{})}))(contractsOf(u.blockers).filter(k=>!RECORDS[k])),
     editorial:e.editorial,scope:'STAR_PLACEMENT',
-    anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:u.cohostStarId?[u.cohostStarId]:[],cohostMode:u.cohostStarId?'ALL_OF':'NONE'},
+    anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:u.cohostStarId?[u.cohostStarId]:[],cohostMode:u.cohostStarId?'ALL_OF':c.r2?'NAMED_IN_CONDITION':'NONE'},
     sentenceMap:FIELDS.map(field=>({field,sha256:sha(canonicalJson(e.editorial[field])),sourceIds:ALL}))};})};
 }
 const out=id=>ROOT+`docs/engineering/release-preparation/${id}/candidates.authored.json`;
