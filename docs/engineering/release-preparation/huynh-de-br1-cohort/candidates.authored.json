@@ -1,0 +1,480 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "huynh-de-br1-cohort",
+ "about": "Private draft editorial preparation for the huynh-de-br1-cohort huynh_de units (research packet docs/knowledge/research/v3-p2-batch-br1-units/huynh-de-units-br1.json); READY_PENDING_DECISION on MDC-P2BR/1, MDC-P2SETS/1 (MDC-P2BR/1 implemented, NOT adopted: brightness leaves); NOT registered; no editorial review, approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "model": "claude-opus-5-5",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-batch-br1-units/huynh-de-units-br1.json",
+  "sha256": "9b0e37655b8c06d2fa0d2a2a1631cb0f3c1b31d6db60d42ed2b8231d3f34a149"
+ },
+ "sources": [
+  {
+   "id": "J2-553",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 553,
+   "endLine": 553,
+   "sha256": "3c0dedf5221625dc116ee13fbb35a58802b25084359ceee3792d02c344f345d7",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "兄弟宮 ​",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-555",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 555,
+   "endLine": 555,
+   "sha256": "dd687988d1f0190541c324c81aff34951564045eda9bf96540beaa10d91dec80",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天機廟旺有二人，與巨門同二人，陷地，相背不一心，天梁同二人，太陰同二三人，見羊陀火鈴雖有而克害。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-568",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 568,
+   "endLine": 568,
+   "sha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-569",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 569,
+   "endLine": 569,
+   "sha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-570",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 570,
+   "endLine": 570,
+   "sha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-571",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 571,
+   "endLine": 571,
+   "sha256": "97f5e553accf35972c74ba1e90e13fd27426e909e87305218ac09009b622cc5e",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存相生有兄弟見殺克害招怨。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-572",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 572,
+   "endLine": 572,
+   "sha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-573",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 573,
+   "endLine": 573,
+   "sha256": "ab8e3686985e2ca143f7b62129ef4fcfcb224c066ba72b7b20a6b2a3554d0869",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星入廟逢有吉星有一二人，加廉殺破鈴孤克。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-574",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 574,
+   "endLine": 574,
+   "sha256": "6d6b1f9a233c0e9436caa7d1063e9f53113625d1e7f65e8c21a00f8d5ef886d8",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星入廟相生有兄弟，加羊陀火空劫全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-batch-br1-units/huynh-de-units-br1.json",
+   "sha256": "9b0e37655b8c06d2fa0d2a2a1631cb0f3c1b31d6db60d42ed2b8231d3f34a149",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "P2BR-CONTRACT",
+   "path": "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md",
+   "sha256": "8a791d88616bf27dcab89a4f699f157a51cf8d05e737057125cc8e27fe7108a7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "MDC-P2BR/1 contract text (implemented, not adopted)"
+  },
+  {
+   "id": "P2BR-SPEC",
+   "path": "backend/src/knowledge/semantics/domainContracts/p2-brightness-decisions.v1.json",
+   "sha256": "b4c68771a6a98e7bc85bde7b9bbaaee7ca7c3aa368eb5b4da539829c53adb9f3",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "P2-BR-DFR/1 decision spec (not adopted)"
+  },
+  {
+   "id": "OD-D1D6-P2-01",
+   "path": "docs/planning/adoption/OD-D1D6-P2-01.decision.md",
+   "sha256": "0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner decision the contract implements"
+  },
+  {
+   "id": "OD-D1D6-P2-01a",
+   "path": "docs/planning/adoption/OD-D1D6-P2-01a.clarification.md",
+   "sha256": "46df46ec9dde08d519c3792081f96de9c73e67435132e41699cc77842b2419f6",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner clarification (strict 閑)"
+  },
+  {
+   "id": "W2-PROFILE",
+   "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+   "sha256": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "J2 own brightness table (approval not carried)"
+  },
+  {
+   "id": "P2-IMPACT",
+   "path": "docs/knowledge/research/d1-d6-brightness-decision/p2-impact.json",
+   "sha256": "13ed8cd60d352bd5bc341a3c96144082cb21ffa1ca49da229b14636ed8216dbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "W2_FOLD_P2 seat analysis (research)"
+  },
+  {
+   "id": "DECISION-RECORD:MDC-P2SETS/1",
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+   "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thien_co:huynh_de:1",
+   "editorialVersion": "huynh-de-br1-cohort-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2BR/1#P2-BR",
+     "MDC-P2SETS/1#P2-KIAN"
+    ],
+    "adoptionRecordSha256s": [
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+    ],
+    "adoptionRecordsPending": [
+     "MDC-P2BR/1"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Cơ ở cung Huynh Đệ: “Thiên Cơ miếu vượng hữu nhị nhân”, tức Thiên Cơ ở đất miếu, vượng thì có hai anh chị em."
+    ],
+    "conditionVi": "Thiên Cơ ở cung Huynh Đệ, đứng một mình không có chính tinh khác, và ở đất miếu hoặc vượng. Theo bảng độ sáng chép trong chính quyển 2 của Toàn Thư (bản chép iztro), xét tại cung mà Thiên Cơ đang đóng (cung sao chỉ chiếu tới không được coi là sao đóng): khi Thiên Cơ đứng một mình, sao nhập miếu ở Tý và Ngọ, hãm địa ở Sửu và Mùi, hòa bình ở Hợi; ở Tị bảng ghi Thiên Cơ hòa bình kèm chữ “nhàn”, và ở mọi cung có chữ “nhàn” lời luận về độ sáng đều không được đưa ra. Chữ “nhập miếu” và “hãm địa” của bảng được đọc là “miếu” và “hãm” để so với lời của câu này; đây là cách đọc gộp nhãn của bảng, không phải lời của sách. Khi Thiên Cơ đứng một mình, bảng không ghi Thiên Cơ vượng ở cung nào ngoài các cung đã nói, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ. Độ sáng hiển thị trên lá số được ghi theo Tân Biên và chỉ để tham khảo, không dùng để xét câu này; hai sách xếp độ sáng của sao này khác nhau ở một số cung, đó là khác biệt giữa các sách, được nêu ra ở đây và không quy đổi qua lại. Con số trong câu là cách nói truyền thống của sách, không phải con số chắc chắn.",
+    "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Huynh Đệ, trừ khi có nói khác. Các vế về sát tinh: ở cuối mục Thiên Cơ, sau câu về Thái Âm, sách ghi “kiến Dương Đà Hỏa Linh tuy hữu nhi khắc hại”: gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì tuy có anh em mà có khắc hại. Chữ “kiến” (gặp) ở đây được đọc là sao ấy ở ngay cung Huynh Đệ. Khi một trong bốn sao này ở ngay cung Huynh Đệ, lời bất lợi ấy chi phối và lời luận trên không áp dụng. Sách không nói rõ câu cuối mục áp dụng cho cả mục hay chỉ cho vế đứng ngay trước; ở đây nó được hiểu là áp dụng cho cả mục. Theo cách hiểu khác, câu ấy chỉ gắn với câu về Thái Âm; khi đó bốn sao ấy vẫn làm lời luận không được đưa ra qua mục riêng của chúng (nói dưới đây). Địa Không và Địa Kiếp không được mục Thiên Cơ nhắc tới. Sao chỉ ở cung đối diện (đối cung): sách không nói rõ các sao gặp phải có gồm sao ở đối cung hay không. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Huynh Đệ, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi “khắc hại” nói trên sẽ áp dụng. Theo cách hiểu chỉ xét ngay cung Huynh Đệ, sao ở đối cung không được tính và lời luận vẫn được đưa ra. Sao chỉ ở hai cung tam hợp với cung Huynh Đệ: ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, các vế về sát tinh nói trên cũng có thể ứng; điều ấy được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn: khi một trong các sao này ở cung Huynh Đệ, mục của sao ấy trong cùng phần có lời luận riêng về số anh chị em (có câu nói con số khác, có câu kèm sát tinh hay “tương sinh”), nên lời luận không được đưa ra. Kình Dương, Đà La, Hỏa Tinh và Linh Tinh cũng có mục riêng trong cùng phần Huynh Đệ với con số riêng. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; việc không đưa ra lời luận trong trường hợp này là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc các vế về sát tinh (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (2) việc chỉ xét các sao ở ngay cung và ở đối cung, không xét hai cung tam hợp; (3) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; (4) việc coi câu này là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao; (5) cách đọc gộp nhãn “nhập miếu”, “hãm địa” của bảng độ sáng thành “miếu”, “hãm”.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về anh chị em thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Cơ miếu vượng hữu nhị nhân” là câu mở đầu của mục Thiên Cơ trong cung Huynh Đệ; “miếu vượng” được đọc là miếu hoặc vượng. Câu này được hiểu là lời luận khi Thiên Cơ đứng một mình, không có chính tinh khác, trong cung Huynh Đệ. Mục Thiên Cơ có câu riêng cho các cặp Thiên Cơ, Cự Môn, Thiên Cơ, Thiên Lương và Thiên Cơ, Thái Âm, nên khi Thiên Cơ đồng cung một trong các sao ấy, lời luận này không áp dụng. Theo cách hiểu khác, câu này áp dụng cho Thiên Cơ ở mọi vị trí trong cung Huynh Đệ khi đúng mức độ sáng; ứng dụng chưa xét cách hiểu ấy. Sau câu về Cự Môn, mục có một vế bất lợi cho đất hãm; sách không nói rõ vế ấy là của riêng Thiên Cơ hay của cặp Thiên Cơ, Cự Môn, nên vế ấy chưa được xét và không được gộp hay cộng trừ với lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thiên Cơ. Cùng mục còn có một vế bất lợi cho đất hãm và các câu riêng cho Thiên Cơ đồng cung Cự Môn, Thiên Lương hoặc Thái Âm, mỗi câu với con số riêng; các con số không được gộp hay cộng trừ với nhau. Hai sách xếp độ sáng của Thiên Cơ khác nhau; ở đây chỉ dùng bảng của chính quyển sách.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Cơ trong phần cung Huynh Đệ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_co",
+    "functionPalaceId": "huynh_de",
+    "cohostStarIds": [],
+    "cohostMode": "NONE"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "a4e325041c580b2e38035332e5068727d49a824ace4217331ceb97a138a75c1f",
+     "sourceIds": [
+      "J2-553",
+      "J2-555",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "J2-573",
+      "J2-574",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "P2BR-CONTRACT",
+      "P2BR-SPEC",
+      "OD-D1D6-P2-01",
+      "OD-D1D6-P2-01a",
+      "W2-PROFILE",
+      "P2-IMPACT",
+      "DECISION-RECORD:MDC-P2SETS/1"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "33d28d981c728585a34074f4a8c3e5a9d5c60beb8049df91a317ca332142a785",
+     "sourceIds": [
+      "J2-553",
+      "J2-555",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "J2-573",
+      "J2-574",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "P2BR-CONTRACT",
+      "P2BR-SPEC",
+      "OD-D1D6-P2-01",
+      "OD-D1D6-P2-01a",
+      "W2-PROFILE",
+      "P2-IMPACT",
+      "DECISION-RECORD:MDC-P2SETS/1"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "0bbbd586d007532ee1bd30d606f739a94631c38ca54f0caa8d823474640d21ad",
+     "sourceIds": [
+      "J2-553",
+      "J2-555",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "J2-573",
+      "J2-574",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "P2BR-CONTRACT",
+      "P2BR-SPEC",
+      "OD-D1D6-P2-01",
+      "OD-D1D6-P2-01a",
+      "W2-PROFILE",
+      "P2-IMPACT",
+      "DECISION-RECORD:MDC-P2SETS/1"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "07050505a4df4ee0b11bb8db9919a4d92572a9651f2ca8619a0934e25f56ba08",
+     "sourceIds": [
+      "J2-553",
+      "J2-555",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "J2-573",
+      "J2-574",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "P2BR-CONTRACT",
+      "P2BR-SPEC",
+      "OD-D1D6-P2-01",
+      "OD-D1D6-P2-01a",
+      "W2-PROFILE",
+      "P2-IMPACT",
+      "DECISION-RECORD:MDC-P2SETS/1"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "0b3db37b569bbd1399661743e80d3aaa362b4af88e59d6b5cc9735c0b92137dd",
+     "sourceIds": [
+      "J2-553",
+      "J2-555",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "J2-573",
+      "J2-574",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "P2BR-CONTRACT",
+      "P2BR-SPEC",
+      "OD-D1D6-P2-01",
+      "OD-D1D6-P2-01a",
+      "W2-PROFILE",
+      "P2-IMPACT",
+      "DECISION-RECORD:MDC-P2SETS/1"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "64dbd1b4eb458bf20cc4582db2b5a04b18a3e6ad4a2078aa34cdedb1e688b4ca",
+     "sourceIds": [
+      "J2-553",
+      "J2-555",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "J2-573",
+      "J2-574",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "P2BR-CONTRACT",
+      "P2BR-SPEC",
+      "OD-D1D6-P2-01",
+      "OD-D1D6-P2-01a",
+      "W2-PROFILE",
+      "P2-IMPACT",
+      "DECISION-RECORD:MDC-P2SETS/1"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "f270515f4493e4177cb1053fb75283948ddde3deebf6ac5ae2b81b9a7e6c14c8",
+     "sourceIds": [
+      "J2-553",
+      "J2-555",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "J2-573",
+      "J2-574",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "P2BR-CONTRACT",
+      "P2BR-SPEC",
+      "OD-D1D6-P2-01",
+      "OD-D1D6-P2-01a",
+      "W2-PROFILE",
+      "P2-IMPACT",
+      "DECISION-RECORD:MDC-P2SETS/1"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "88cde041d965b81503c718a949e46d6321b2302180222fbfd072d928d3b9127c",
+     "sourceIds": [
+      "J2-553",
+      "J2-555",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "J2-573",
+      "J2-574",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "P2BR-CONTRACT",
+      "P2BR-SPEC",
+      "OD-D1D6-P2-01",
+      "OD-D1D6-P2-01a",
+      "W2-PROFILE",
+      "P2-IMPACT",
+      "DECISION-RECORD:MDC-P2SETS/1"
+     ]
+    }
+   ]
+  }
+ ]
+}
