@@ -4,7 +4,7 @@
 
 Inputs: `v3-release.v1.json` (159 major-star candidates of 167), `ai-release-ledger.json`, `v3-p2-cell-coverage-ledger-v15` (source status and registered units; a point-in-time snapshot, baseline `e55e0d5b`), `candidates.authored.json` servedUnder declarations, `coverage-research-input.json` (committed AI research input with provenance: clause matrix, shortlist, Tai Bach and Menh blocker evidence; not a decision or approval), runtime pins `V3_DOMAIN_AUTHORITY_BASE=57eee207` and `V3_DOMAIN_AUTHORITY_V2_BASE=8bb26890`. Candidate counts below are major-star (chinh tinh) candidates only.
 
-Supporting-star units, outside the 168 major-star cells: 7 released, 1 withheld (8 of 167 artifact candidates; hosts `giai_than`, `luu_ha`, `pha_toai`, `thai_tue`, `thien_khong`, `tuong_quan`). They are not counted in any cell, class or metric below.
+Supporting-star units, outside the 168 major-star cells: 8 released, 0 withheld (8 of 167 artifact candidates; hosts `giai_than`, `luu_ha`, `pha_toai`, `thai_tue`, `thien_khong`, `tuong_quan`). They are not counted in any cell, class or metric below.
 
 ## Coverage classes (every cell has exactly one)
 
@@ -557,4 +557,4 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 - The registered-units column is the v3-p2-cell-coverage-ledger-v15 snapshot and can lag the artifact (it was built from an earlier artifact); the artifact columns are current.
 - Decisions not adopted (D-1/D-6 brightness, D-3 Tu Hoa, D-5 S3, CO-1, EX-1, source variants) are not listed per cell because the artifacts do not name them per unit; dispositions such as READY_PENDING_DECISION mark where a decision gates a unit.
 - All candidate ids decoded to a known major-star cell or a known supporting star and function palace.
-- Supporting-star (phu tinh) units are classified by host-star category (`starCatalog.js` `getStarById(...).category`), validated separately and kept out of the 168 major-star cells: 7 released, 1 withheld.
+- Supporting-star (phu tinh) units are classified by host-star category (`starCatalog.js` `getStarById(...).category`), validated separately and kept out of the 168 major-star cells: 8 released, 0 withheld.

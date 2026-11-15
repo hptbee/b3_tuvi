@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",
+  "reviewedDigest": "6480518a0c0d5bcf80a9d1b1f991927852ba5f15ae3749db63fdffd13c78d2b3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T10:45:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph reproduces T1 §3.55 lines 4-5 closely (dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy); the clause is a single short line, so this is not copying at length. 'Lưu' = Lưu Hà is supported by §3.54 using the identical phrase 'Cung Mệnh có Lưu tọa thủ' under the Lưu Hà heading, and is disclosed as a contextual reading. The §8.44 span (Phá glossed '(Phá Toái, Phá Quân)'; outcome võ nghiệp hiển đạt, rất dũng mãnh, uy quyền) supports the detailVi paraphrase 'lời luận gần giống về võ nghiệp, sự dũng mãnh và uy quyền'. Page 46 for §3.54/3.55 matches the source descriptor; page 166 matches the §8.44 capture.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; T1-PHA-TOAI-CLAUSE; T1-LUU-HA-CONTEXT; sourceContexts[0] lines 30-32"
+        },
+        {
+          "severity": "LOW",
+          "text": "§8.44's heading pairs Phá with 'Lương', not 'Lưu'. sourceExplanationVi uses §8.44 only for the gloss of the bare 'Phá', which does not depend on the co-star, and it labels the comparison as editorial, so this is acceptable. Saying the outcome is 'gần giống' without naming the different co-star slightly overstates how close the parallel is. Optional fix: after 'mục 8.44 chương Quan Lộc' add '(mục này nói về Lương gặp Phá, không phải Lưu)'. This must not imply a misprint.",
+          "locator": "publicContent.sourceExplanationVi, sentence 'Thứ hai, theo chữ “lưỡng phá” ...'"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Typed predicate and(star_present menh pha_toai, star_present menh luu_ha, or(star_present menh pha_quan, unresolved pha_reading)) evaluates as follows. All three stars in Mệnh: APPLIES. Lưu Hà and Phá Toái without Phá Quân: UNRESOLVED. Either Lưu Hà or Phá Toái missing: NOT_APPLICABLE. This matches conditionVi exactly. Every source condition is kept: function palace Mệnh, co-presence in the same palace (đồng cung), and Lưu as tọa thủ, which star_present covers. The source states no brightness, sex, branch or Tứ Hóa condition and none is invented. Excluding chiếu and Thân matches the source's đồng cung/Mệnh wording. The predicate is conservative: it applies only where every reading agrees, including a disjunctive reading of the §8.44 gloss, so it never applies more widely than the source. The required luuHaTable calculation identity is carried.",
+          "locator": "definition.condition; publicContent.conditionVi; definition.requiredCalculationIdentity"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading keeps its full strength ('uy danh lừng lẫy' is retained). The adverse readings from the same source are shown in relationNoticeVi without softening. These include the §3.54 Lưu Hà character and calamity readings, the Kiếp Sát aggravation, the sex-specific death readings for Lưu at Mệnh (men dying on the road, women dying in childbirth), and the §3.55 Phá Toái opening readings. These are relevant because Lưu in Mệnh is always satisfied whenever this unit applies. No net polarity or cancellation is asserted.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the paragraph, 'sách gọi là “toán quân lưỡng phá”' can be read as presenting the label as a name. cautionVi correctly says it is not treated as the name of a formation (cách cục), so the tension is minor and already disclosed. Optional, more neutral wording: 'kèm chú trong ngoặc “toán quân lưỡng phá”'.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both readings of 'Phá' are shown neutrally and neither is adopted. The Lưu Hà = Lưu reading is disclosed as contextual and unglossed. The meaning of 'toán quân lưỡng phá' is stated as unclear, consistent with D-2 OPEN. The §8.44 linkage is labelled the compiler's comparison. The Lưu Hà + Phá Quân case without Phá Toái is disclosed as out of scope. The relation between co-satisfied clauses is stated as undetermined.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.cautionVi; publicContent.sourceDisclosureVi; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "A third possible reading of the §8.44 gloss is not mentioned: 'Phá' meaning either Phá Toái or Phá Quân. It does not change the outcome, because the predicate's APPLIES case satisfies that reading too and its UNRESOLVED case already covers the disagreement, so no change is required.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The death and childbirth readings are carried as traditional statements attributed to §3.54, with an explicit frame ('lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa'). The text uses no 'ắt/sẽ/chắc chắn' and makes no certain medical, mortality or fertility prediction about the reader.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han characters appear. The text states no rights, authentication, review, release or approval status. Attribution to Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, §3.54/3.55 (p.46) and §8.44 Quan Lộc (p.166) of the 277-page digitised edition is correct. The §8.44 gloss is paraphrased, not quoted verbatim, as required. The only §8.44-related wording quoted is the §3.55 phrase 'toán quân lưỡng phá', which is allowed. The §8.44 Quan Lộc reading itself is explicitly not interpreted. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceExplanationVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit correctly limits the favourable §3.55 reading (Lưu meets Phá in Mệnh) to the case where Lưu Hà, Phá Toái and Phá Quân are all in Mệnh. The pair without Phá Quân evaluates as UNRESOLVED, and the typed predicate matches conditionVi exactly. Both readings of 'Phá' and the contextual reading of 'Lưu' as Lưu Hà are disclosed neutrally. The adverse §3.54/§3.55 readings, including the sex-specific death readings, are preserved with an attributed traditional frame. The §8.44 gloss is paraphrased only, and no Han characters or status claims appear. There are three non-blocking LOW items: the Lương co-star in §8.44 is not named, the wording 'sách gọi là' is slightly name-like, and an unmentioned disjunctive reading that has no effect on the outcome.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6cGhhX3RvYWk6bWVuaDox at digest 6480518a0c0d, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

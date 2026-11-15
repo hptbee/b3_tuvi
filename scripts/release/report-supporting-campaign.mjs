@@ -159,7 +159,7 @@ export function readCampaignInputs(root = ROOT) {
   pin('docs/engineering/supporting-campaign/placement/build.mjs');
   pin('docs/engineering/supporting-campaign/placement/input-pins.json');
   const compiledSourceUnits=[];
-  for(const descriptorPath of ['supporting-context-registry-pins.v1.json','supporting-thien-khong-context-registry-pins.v1.json','supporting-tue-cai-tuong-context-registry-pins.v1.json','supporting-luu-ha-pha-toai-context-registry-pins.v1.json']){
+  for(const descriptorPath of ['supporting-context-registry-pins.v1.json','supporting-thien-khong-context-registry-pins.v1.json','supporting-tue-cai-tuong-context-registry-pins.v1.json','supporting-luu-ha-pha-toai-context-registry-pins.v1.json','supporting-pha-toai-r2-context-registry-pins.v1.json']){
     const file='backend/src/knowledge/semantics/interpretationV3/'+descriptorPath,descriptor=read(file);
     for(const sourceFile of Object.keys(descriptor.files))pin(sourceFile);
   }

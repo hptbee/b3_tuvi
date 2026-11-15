@@ -52,6 +52,11 @@ freeze(supportingTueTuongPins);
 const supportingLuuPhaPins = JSON.parse(readFileSync(new URL('./supporting-luu-ha-pha-toai-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingLuuPhaPins);
 export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+// Supporting successor encodings (supporting-pha-toai-r2-context-registry-pins.v1.json) carry a base id under their own pinned digest:
+// matched by id AND digest, so the unchanged base bytes still resolve to the base registration.
+const supportingPhaToaiR2Pins = JSON.parse(readFileSync(new URL('./supporting-pha-toai-r2-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingPhaToaiR2Pins);
+export function supportingSuccessorFamily(unitId,digest){return supportingPhaToaiR2Pins.families.find(f=>Object.hasOwn(f.units,unitId)&&f.units[unitId]===digest)??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 // interpretation-unit:3 validator: Ajv standalone code generated from schemas/common.v2 + interpretation-unit.v3 with the same
@@ -84,7 +89,7 @@ function checkedContext(input) {
     const familyR2=raw&&!family?quanLocR2Family(raw.unitId,reviewedDigest(raw)):null;
     // A palace-family (wave 5) successor resolves the same way (palace-successor-pins.v1.json, palaceSuccessors.js): id AND digest.
     const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,reviewedDigest(raw))??palaceFamily(raw.unitId)):null;
-    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?supportingContextFamily(raw.unitId):null, registration=family??family3??family4??family5??supportingFamily??{...pins,packetRef};
+    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingSuccessorFamily(raw.unitId,reviewedDigest(raw))??supportingContextFamily(raw.unitId)):null, registration=family??family3??family4??family5??supportingFamily??{...pins,packetRef};
     if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
         || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
     const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;

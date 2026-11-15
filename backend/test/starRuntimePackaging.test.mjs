@@ -20,6 +20,7 @@ const SUPPORTING_CONTEXT_IMAGE_INPUTS = Object.freeze([
     'docs/engineering/release-preparation/supporting-khong-dao-context-1/candidates.authored.json',
     'docs/engineering/release-preparation/supporting-luu-pha-context-1/luu-ha.authored.json',
     'docs/engineering/release-preparation/supporting-luu-pha-context-1/pha-toai.authored.json',
+    'docs/engineering/release-preparation/supporting-pha-toai-context-2/pha-toai.authored.json',
     'docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt',
     'docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/thai-tue.authored.json',
     'docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/tuong-quan.authored.json',
@@ -45,6 +46,8 @@ const SUPPORTING_CONTEXT_IMAGE_INPUTS = Object.freeze([
     'docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json',
     'docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt',
     'docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt',
+    'docs/knowledge/research/v3-p2-supporting-pha-toai-r2/pha-toai-units-r2.json',
+    'docs/knowledge/research/v3-p2-supporting-pha-toai-r2/sources.json',
     'docs/knowledge/research/v3-p2-supporting-thien-khong-dao/units.json',
     'docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt',
     'docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.36.txt',
@@ -462,10 +465,12 @@ test('every registered V3 identity derives from only the image-admitted files', 
 // registration receipts name the derivation inputs. Both sets must be in the image, and the literal inventory must
 // be exactly what they require beyond files the image already carried.
 test('every supporting contextual receipt input and executor-pinned file is image-admitted', () => {
-    const pinned = ['supporting-context', 'supporting-thien-khong-context', 'supporting-tue-cai-tuong-context', 'supporting-luu-ha-pha-toai-context']
+    const pinned = ['supporting-context', 'supporting-thien-khong-context', 'supporting-tue-cai-tuong-context', 'supporting-luu-ha-pha-toai-context', 'supporting-pha-toai-r2-context']
         .flatMap(n => Object.keys(JSON.parse(fs.readFileSync(path.join(root, `backend/src/knowledge/semantics/interpretationV3/${n}-registry-pins.v1.json`), 'utf8')).files));
     const receipts = ['giai', 'khong-dao', 'tue-cai-tuong', 'luu-pha']
-        .flatMap(n => JSON.parse(fs.readFileSync(path.join(root, `docs/engineering/release-preparation/supporting-${n}-context-1/handoff.json`), 'utf8')).sourceInputs);
+        .flatMap(n => JSON.parse(fs.readFileSync(path.join(root, `docs/engineering/release-preparation/supporting-${n}-context-1/handoff.json`), 'utf8')).sourceInputs)
+        // The Phá Toái r2 successor receipt (its base receipt above stays as registered).
+        .concat(JSON.parse(fs.readFileSync(path.join(root, 'docs/engineering/release-preparation/supporting-pha-toai-context-2/handoff.json'), 'utf8')).sourceInputs);
     const required = [...new Set([...pinned, ...receipts])];
     assert.deepEqual(required.filter(target => !sources.some(source => copies(source, target))), []);
     const elsewhere = target => sources.some(source => !SUPPORTING_CONTEXT_IMAGE_INPUTS.includes(source) && copies(source, target));

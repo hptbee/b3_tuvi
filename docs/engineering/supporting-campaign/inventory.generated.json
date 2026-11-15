@@ -24,7 +24,7 @@
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 8,
     "contextualCanonicalUnits": 8,
-    "contextualReleasedUnits": 7,
+    "contextualReleasedUnits": 8,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -17622,7 +17622,9 @@
       "canonicalUnitIds": [
         "P2:pha_toai:menh:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:pha_toai:menh:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -20318,7 +20320,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "758ee1ac1d75249896c1a4cd64b32d5a9aaabed629f39cb6dc6d51f8590b6d2c",
+    "effectiveV3PacketSha256": "806c7aafe47f29f9671a81677f62e903d65d6291caae75cecdbb2a136daf25c8",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20350,11 +20352,11 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "9c1e4d29e837cd46ae0b903d4fac64de8784121287180d8594609ece08c1bb37"
+        "sha256": "c0ccf09152da5b713d57443301fcf86401a1cbdae8f1586e08e5ad60f0e2e6ab"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "bddbaee96d7ab905967aa1d44aaade3250d8ee546eb9bee26fe0a23cde48235a"
+        "sha256": "85576770e3fbda1701e415ec734ee103e8b4cce359a618d4a422819ea46e9022"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
@@ -20363,6 +20365,10 @@
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-luu-ha-pha-toai-context-registry-pins.v1.json",
         "sha256": "3f7fe6eb9134627bbf3ef014e37759dd6f83b431f1a09b8ef8e6281ff526ba95"
+      },
+      {
+        "file": "backend/src/knowledge/semantics/interpretationV3/supporting-pha-toai-r2-context-registry-pins.v1.json",
+        "sha256": "1751a64917a99e5bef5dd343e3fd556a236396909e2791a1c35d50377e1060e5"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-thien-khong-context-registry-pins.v1.json",
@@ -20390,7 +20396,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "18e51b800fc50ad0374802f4940f460443a246e980b895af59b4fcc37b570510"
+        "sha256": "fe1934ee9f2dbb03d190c2f971248b20bc2aef2838c3d8aa66a83e587c30ddc5"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
@@ -20895,6 +20901,14 @@
       {
         "file": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
         "sha256": "864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/pha-toai-units-r2.json",
+        "sha256": "20c381da6466a2206eda677a643ab3d3b23f5b3099157afd82552512fcc5c0d3"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-pha-toai-r2/sources.json",
+        "sha256": "b92cc87dbb87a16c6f946278e2e15d62930b69d856ef70355e56828233a87be9"
       },
       {
         "file": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",

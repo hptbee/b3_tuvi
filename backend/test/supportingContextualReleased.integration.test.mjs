@@ -1,7 +1,9 @@
-// End-to-end behaviour of the seven supporting-star contextual (function-palace) V3 units released after two independent approvals
+// End-to-end behaviour of the eight supporting-star contextual (function-palace) V3 units released after two independent approvals
 // each, through the real public route with the committed release (defaultV3Release) and real engine casts. No synthetic record,
 // approval or ledger write. Matching, non-matching, wrong-sex, cohost-absent, wrong-palace and uncertain-calendar charts come from
-// the units' own ENGINE_CAST controls. Phá Toái × Mệnh :1 has no decision and must never be served.
+// the units' own ENGINE_CAST controls. Phá Toái × Mệnh :1 is released only as its governed r2 successor (supporting-pha-toai-context-2,
+// approvals of the successor digest): served only where Lưu Hà, Phá Toái and Phá Quân all sit in Mệnh, not evaluable on the
+// Lưu–Phá pair alone, and its never-reviewed base digest is never approved or served.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +16,7 @@ import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalC
 import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
 import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND, qaFindingProblem} from '../src/knowledge/v3Release/v3Revisions.js';
 import {V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
-import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED, SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS as WITHHELD, HAN, INTERNALS} from './fixtures/supportingContextualRelease.mjs';
+import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED, SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS as WITHHELD, SUPPORTING_CONTEXTUAL_REPLACED_BASE_DIGESTS as REPLACED, HAN, INTERNALS} from './fixtures/supportingContextualRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const json = p => JSON.parse(fs.readFileSync(root + p, 'utf8'));
@@ -37,7 +39,7 @@ const correctedBases = r => {
 };
 const SENTINEL = 'PRIVATE_BIRTH_SENTINEL';
 const forbidden = new RegExp(`${SENTINEL}|${INTERNALS.source}|reviewer|"year"|"month"|"day"|"hour"|"gender"`, 'u');
-// No text of any withheld unit (including Phá Toái) may be served on any chart.
+// No text of any withheld unit may be served on any chart.
 const withheldTexts = (() => {
     const withheld = new Set(artifact.candidates.filter(c => c.publication !== 'released').map(c => c.candidateId));
     return records.filter(r => withheld.has(r.starId)).flatMap(r => [...r.publicContent.paragraphs, r.publicContent.conditionVi]).filter(s => typeof s === 'string' && s.length > 30);
@@ -71,7 +73,7 @@ async function host(t) {
     };
 }
 
-test('committed state: the seven units are released at their approved digests; Phá Toái stays withheld', () => {
+test('committed state: the eight units are released at their approved digests; Phá Toái only at its successor digest', () => {
     for (const unitId of RELEASED) {
         const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
         assert.equal(c.publication, 'released', unitId); assert.equal(c.contentDigest, r.contentDigest, unitId);
@@ -85,9 +87,13 @@ test('committed state: the seven units are released at their approved digests; P
         assert.deepEqual(c.publicContent, r.publicContent, unitId); assert.deepEqual(c.provenance.noteVi, PROVENANCE_NOTE_VI, unitId);
         assert.doesNotMatch(JSON.stringify(c.publicContent), HAN, unitId);
     }
-    for (const unitId of WITHHELD) {
-        assert.deepEqual(candidate(unitId), {candidateId: tokenOf(unitId), publication: 'withheld'});
-        assert.deepEqual(ledger.entries.find(e => e.starId === tokenOf(unitId)).aiVerification, []);
+    assert.deepEqual(WITHHELD, []);
+    // A base replaced in place by a governed successor before any review: never the released digest and never approved.
+    for (const [unitId, base] of Object.entries(REPLACED)) {
+        const entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
+        assert.notEqual(candidate(unitId).contentDigest, base, unitId);
+        assert.ok(entry.aiVerification.every(v => v.reviewedDigest !== base), unitId);
+        assert.equal(JSON.stringify(artifact).includes(base), false, `${unitId}: the base digest is not in the artifact`);
     }
 });
 
@@ -143,12 +149,34 @@ test('real POST: wrong palace or wrong star on a matching chart serves nothing o
     }
 });
 
-test('real POST: withheld Phá Toái is never served, even on the actual Lưu–Phá pair chart', async t => {
-    const post = await host(t);
-    for (const control of luu) {
-        const {dto} = await post(control.input, {starId: 'pha_toai', palaceId: 'menh'});
-        assert.deepEqual(dto.interpretations, [], control.id); assert.notEqual(dto.availability, 'released', control.id);
+// Real casts of the Phá Toái r2 successor witnesses (all three stars in Mệnh) plus the Lưu–Phá ENGINE_CAST controls. Expected
+// availability follows the source condition on the cast Mệnh content: all three → released; Lưu Hà + Phá Toái without Phá Quân →
+// not evaluable (the reading of "Phá" is UNRESOLVED); otherwise no applicable reading; an uncertain calendar is never evaluated.
+const PHA_ALL_THREE = [{year: 2004, month: 3, day: 15, hour: 12, gender: 1}, {year: 2004, month: 3, day: 15, hour: 12, gender: -1},
+    {year: 1974, month: 5, day: 10, hour: 16, gender: 1}, {year: 2008, month: 9, day: 15, hour: 8, gender: 1}];
+test('real POST: Phá Toái is served only with Lưu Hà and Phá Quân also in Mệnh, not evaluable on the pair alone', async t => {
+    const post = await host(t), c = candidate('P2:pha_toai:menh:1'), seen = new Set();
+    for (const [id, input] of [...PHA_ALL_THREE.map((input, i) => ['all-three-' + i, input]), ...luu.map(control => [control.id, control.input])]) {
+        const cast = castLocalChart(input), menh = new Set(cast.normalizedChart.palaces.find(p => p.functionId === 'menh').stars.map(s => s.starId));
+        const expected = cast.calendar.certainty !== 'COMPUTED' ? 'not_evaluable'
+            : menh.has('pha_toai') && menh.has('luu_ha') ? (menh.has('pha_quan') ? 'released' : 'not_evaluable') : 'no_applicable';
+        seen.add(expected);
+        const {text, dto} = await post(input, {starId: 'pha_toai', palaceId: 'menh'}, '?approved=1&includeDraft=1&source=1');
+        assert.equal(dto.availability, expected, id);
+        if (expected === 'released') {
+            assert.deepEqual(dto.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}], id);
+            assert.equal(text.split(PROVENANCE_NOTE_VI).length - 1, 1, id);
+        } else {
+            assert.deepEqual(dto.interpretations, [], id);
+            for (const p of c.publicContent.paragraphs) assert.ok(!text.includes(p), `${id}: no Phá Toái prose`);
+        }
+        // Never served under another host star on the same chart.
+        for (const starId of ['luu_ha', 'pha_quan']) {
+            const other = await post(input, {starId, palaceId: 'menh'});
+            for (const p of c.publicContent.paragraphs) assert.ok(!other.text.includes(p), `${id}: ${starId}`);
+        }
     }
+    assert.deepEqual([...seen].sort(), ['no_applicable', 'not_evaluable', 'released']);
     // On the pair chart the released Lưu Hà male reading is still served for Lưu Hà itself.
     const pair = luu.find(c => c.id === 'luu-pha-pair-host');
     const {dto} = await post(pair.input, {starId: 'luu_ha', palaceId: 'menh'});

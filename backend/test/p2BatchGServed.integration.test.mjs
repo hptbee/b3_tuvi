@@ -89,5 +89,5 @@ test('batch G: the committed artifact releases all four batch-G units: the two T
     }
     assert.deepEqual([...BATCH_G_DECISION_UNIT_IDS].sort(), ['P2:thien_phu:quan_loc:1', 'P2:tu_vi:tu_tuc:1']);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
-    assert.equal(V3_COMMITTED_RELEASED.length, 147 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus the seven supporting contextual units released on main');
+    assert.equal(V3_COMMITTED_RELEASED.length, 147 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus the eight supporting contextual units released (Pha Toai :1 as its governed r2 successor)');
 });
