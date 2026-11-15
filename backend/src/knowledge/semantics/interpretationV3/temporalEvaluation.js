@@ -61,7 +61,10 @@ export const TEMPORAL_CONVENTIONS = freeze([
     { id: 'DAI_VAN_TU_HOA_MODERN_IZTRO', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'docs/tuvi/INTERPRETATION_TEMPORAL_CONTEXT_V1.md'], school: 'iztro software convention; classical profile defines no decade stem (MODERN_PRACTICE_ONLY)' },
     { id: 'ANNUAL_TU_HOA', adoption: 'BLOCKED', decisionRefs: ['TC-45', 'U-01'], school: 'Tứ Hóa is keyed to the birth-year stem in the witnesses; no witness gives a year-stem rule' },
     { id: 'ANNUAL_THIEN_MA_T1', adoption: 'PROPOSED', decisionRefs: ['P7-T05', 'D-7', 'docs/engineering/ANNUAL_MA_PRIVATE_FOUNDATION.md'], school: 'Tân Biên working edition' },
-    { id: 'ANNUAL_THIEN_DUC_NGUYET_DUC', adoption: 'ENGINE_CONVENTION', decisionRefs: ['docs/engineering/TIME_ANALYSIS_STATUS.md#2-capability-matrix'], scope: 'branch placement only; interpretation blocked' },
+    // Lưu tinh sit under D-7 (CURRENT_STATUS F-12). The forward direction is an engineering convention chosen because
+    // reviewers disagreed (TIME_ANALYSIS_STATUS §3.9, juan2-annual-star-review.json), so the placement is a candidate only.
+    { id: 'ANNUAL_THIEN_DUC_NGUYET_DUC', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'docs/planning/CURRENT_STATUS.md#F-12', 'docs/engineering/TIME_ANALYSIS_STATUS.md#39-thiên-đức--nguyệt-đức-row-9'],
+        school: 'Toàn Thư quyển 2; direction fixed by an engineering convention after reviewer disagreement', scope: 'branch placement only; interpretation blocked' },
     { id: 'LUU_TINH_LOC_KINH_DA', adoption: 'BLOCKED', decisionRefs: ['U-08'] },
     { id: 'LUU_TINH_TANG_MON_GROUP', adoption: 'BLOCKED', decisionRefs: ['U-07', 'HW3-C-04'] },
     { id: 'NGUYET_HAN', adoption: 'BLOCKED', decisionRefs: ['E-A9-04', 'U-06'] },
@@ -200,14 +203,18 @@ function decadeTransformation(natal, r, modernDaiVan) {
     const placed = cap?.status === 'SUPPORTED' && cap.branch && cap.heavenlyStem && cap.mutagens.length === 4;
     // Fail closed if the mutagen-profile branch differs from the admitted modern Đại Vận context for the same inputs.
     const consistent = placed && modernDaiVan?.physicalBranch && DIA_CHI.indexOf(cap.branch) - 1 === modernDaiVan.physicalBranch.index;
-    if (!placed || !consistent) return { ...base, resolution: 'NOT_EVALUABLE', calculationStatus: cap?.status ?? 'NOT_EVALUABLE',
-        reasonCodes: uniq([...(cap?.reason ? [cap.reason] : []), ...(placed && !consistent ? ['DECADE_BRANCH_INCONSISTENT_WITH_MODERN_CONTEXT'] : []), 'D7_OPEN']),
+    // Every mutagen must land on an existing natal palace; a missing palace fails closed instead of throwing.
+    const palaces = placed ? cap.mutagens.map(m => natal.chart.palaces.find(p => p.id === m.palaceId) ?? null) : [];
+    const mapped = placed && palaces.every(p => p && Number.isInteger(p.branchId) && p.branchId >= 1 && p.branchId <= 12);
+    if (!placed || !consistent || !mapped) return { ...base, resolution: 'NOT_EVALUABLE', calculationStatus: cap?.status ?? 'NOT_EVALUABLE',
+        reasonCodes: uniq([...(cap?.reason ? [cap.reason] : []), ...(placed && !consistent ? ['DECADE_BRANCH_INCONSISTENT_WITH_MODERN_CONTEXT'] : []),
+            ...(placed && consistent && !mapped ? ['DECADE_MUTAGEN_PALACE_UNMAPPED'] : []), 'D7_OPEN']),
         heavenlyStem: null, mutagens: [], tableVariance: null };
     return { ...base, resolution: 'UNRESOLVED', calculationStatus: 'SUPPORTED',
         reasonCodes: ['DECADE_TU_HOA_NOT_ADMITTED_BY_TEMPORAL_CONTEXT_V1', 'PROFILE_NOT_ADOPTED', 'D7_OPEN'],
         decadeBranchIndex: modernDaiVan.physicalBranch.index, heavenlyStem: cap.heavenlyStem,
-        mutagens: cap.mutagens.map(m => ({ mutagenId: m.mutagenId, sourceStarId: m.sourceStarId, palaceId: m.palaceId, functionId: m.functionId,
-            branchIndex: natal.chart.palaces.find(p => p.id === m.palaceId).branchId - 1, scope: 'NATAL_PHYSICAL_PALACE_ASSOCIATION' })),
+        mutagens: cap.mutagens.map((m, i) => ({ mutagenId: m.mutagenId, sourceStarId: m.sourceStarId, palaceId: m.palaceId, functionId: m.functionId,
+            branchIndex: palaces[i].branchId - 1, scope: 'NATAL_PHYSICAL_PALACE_ASSOCIATION' })),
         tableVariance: tableVariance(cap.heavenlyStem) };
 }
 function annualTransformation(yearStem) {
@@ -235,9 +242,9 @@ function annualStars(natal, r) {
     for (const id of ['thien_duc', 'nguyet_duc']) {
         const cap = time?.capabilities?.[id];
         const placed = cap?.status === 'SUPPORTED' && cap.branch;
-        out.push({ annualStarId: id, conventionId: dConv.id, profileAdoption: dConv.adoption, school: null,
-            resolution: placed ? 'RESOLVED_PLACEMENT_ONLY' : 'NOT_EVALUABLE', calculationReadiness: placed ? 'READY' : 'BLOCKED', contractReadiness: 'NONE',
-            reasonCodes: uniq([...(cap?.reason ? [cap.reason] : []), 'INTERPRETATION_BLOCKED_BRANCH_PLACEMENT_ONLY']),
+        out.push({ annualStarId: id, conventionId: dConv.id, profileAdoption: dConv.adoption, school: dConv.school,
+            resolution: placed ? 'UNRESOLVED' : 'NOT_EVALUABLE', calculationReadiness: placed ? 'READY' : 'BLOCKED', contractReadiness: 'NONE',
+            reasonCodes: uniq([...(cap?.reason ? [cap.reason] : []), 'INTERPRETATION_BLOCKED_BRANCH_PLACEMENT_ONLY', 'PROFILE_NOT_ADOPTED', 'D7_OPEN', 'DIRECTION_REVIEWER_DISAGREEMENT']),
             branchIndex: placed ? DIA_CHI.indexOf(cap.branch) - 1 : null, natalFunctionId: placed ? cap.functionId : null, contextId: null });
     }
     for (const [annualStarId, conventionId] of [['luu_loc_kinh_da', 'LUU_TINH_LOC_KINH_DA'], ['tang_mon_group', 'LUU_TINH_TANG_MON_GROUP']]) {
@@ -292,13 +299,21 @@ function signalsOf(layers, decade, annual, overlayList, contexts) {
     }
     for (const o of overlayList) {
         const sourcesHere = uniq(o.pointers.map(p => p.source));
-        if (sourcesHere.length > 1) signals.push({ kind: 'POINTER_OVERLAP', branchIndex: o.branchIndex, natalFunctionId: o.natalFunctionId ?? null, sources: sourcesHere, disposition: 'STRUCTURAL_COINCIDENCE_NO_NETTING' });
+        // An overlap is only as resolved as its weakest pointer; UNRESOLVED provenance travels with the signal.
+        const provenance = sourcesHere.map(source => {
+            const own = o.pointers.filter(p => p.source === source);
+            return { source, resolution: own.every(p => p.resolution === 'RESOLVED') ? 'RESOLVED' : 'UNRESOLVED', profileAdoption: uniq(own.map(p => p.profileAdoption)) };
+        });
+        const overlapResolution = provenance.every(p => p.resolution === 'RESOLVED') ? 'RESOLVED' : 'UNRESOLVED';
+        if (sourcesHere.length > 1) signals.push({ kind: 'POINTER_OVERLAP', branchIndex: o.branchIndex, natalFunctionId: o.natalFunctionId ?? null, sources: sourcesHere,
+            provenance, resolution: overlapResolution, disposition: overlapResolution === 'RESOLVED' ? 'STRUCTURAL_COINCIDENCE_NO_NETTING' : 'UNRESOLVED_CANDIDATE_COINCIDENCE_NO_NETTING' });
         const periodMutagens = o.pointers.filter(p => p.source === 'DAI_VAN_TU_HOA').map(p => p.ref);
         if (periodMutagens.length && o.natalMutagens?.length) {
             const kinds = uniq([...periodMutagens, ...o.natalMutagens.map(m => m.mutagenId)]);
             const periodSources = decade.mutagens.filter(m => m.branchIndex === o.branchIndex).map(m => m.sourceStarId);
             signals.push({ kind: 'MUTAGEN_STACKING', branchIndex: o.branchIndex, periodMutagens: uniq(periodMutagens), natalMutagens: uniq(o.natalMutagens.map(m => m.mutagenId)),
                 mixedKinds: kinds.length > 1, sameSourceStarIds: uniq(o.natalMutagens.map(m => m.sourceStarId).filter(id => periodSources.includes(id))),
+                resolution: o.pointers.filter(p => p.source === 'DAI_VAN_TU_HOA').every(p => p.resolution === 'RESOLVED') ? 'RESOLVED' : 'UNRESOLVED',
                 disposition: 'STRUCTURAL_NO_POLARITY_NETTING' });
         }
     }
@@ -363,12 +378,20 @@ export function buildTemporalEvaluation(handle, rawRequest) {
     const annual = annualTransformation(view.yearStem);
     const stars = annualStars(natal, r);
     const layerOf = sourceProfileId => TEMPORAL_LAYERS.find(l => l.periodKind === temporalPreviewProfiles().find(p => p.sourceProfileId === sourceProfileId)?.periodKind)?.layerId;
+    // Each pointer carries the resolution of the item it comes from: RESOLVED only for an owner-adopted candidate of a
+    // RESOLVED layer at that layer's resolved branch; every other pointer is an UNRESOLVED candidate.
+    const layerResolution = c => {
+        const layer = layers.find(l => l.candidates.some(x => x.contextId === c.contextId));
+        return layer?.resolution === 'RESOLVED' && c.profileAdoption === 'OWNER_ADOPTED' && layer.resolvedBranch === c.physicalBranch.index ? 'RESOLVED' : 'UNRESOLVED';
+    };
     const pointers = [
         ...candidates.filter(c => c.calculationStatus === 'SUPPORTED' && c.physicalBranch).map(c => ({ source: layerOf(c.sourceProfileId), ref: c.contextId,
-            sourceProfileId: c.sourceProfileId, profileAdoption: c.profileAdoption, branchIndex: c.physicalBranch.index })),
-        ...decade.mutagens.map(m => ({ source: 'DAI_VAN_TU_HOA', ref: m.mutagenId, sourceProfileId: 'P7-C-IZTRO', profileAdoption: decade.profileAdoption, branchIndex: m.branchIndex })),
+            sourceProfileId: c.sourceProfileId, profileAdoption: c.profileAdoption, resolution: layerResolution(c), branchIndex: c.physicalBranch.index })),
+        ...decade.mutagens.map(m => ({ source: 'DAI_VAN_TU_HOA', ref: m.mutagenId, sourceProfileId: 'P7-C-IZTRO', profileAdoption: decade.profileAdoption,
+            resolution: decade.resolution === 'RESOLVED' && decade.profileAdoption === 'OWNER_ADOPTED' ? 'RESOLVED' : 'UNRESOLVED', branchIndex: m.branchIndex })),
         ...stars.filter(s => Number.isInteger(s.branchIndex)).map(s => ({ source: `ANNUAL_STAR:${s.annualStarId}`, ref: s.contextId ?? s.annualStarId,
-            sourceProfileId: s.conventionId, profileAdoption: s.profileAdoption, branchIndex: s.branchIndex })),
+            sourceProfileId: s.conventionId, profileAdoption: s.profileAdoption,
+            resolution: /^RESOLVED/.test(s.resolution) && s.profileAdoption === 'OWNER_ADOPTED' ? 'RESOLVED' : 'UNRESOLVED', branchIndex: s.branchIndex })),
     ];
     const overlayList = overlays(natal, pointers);
     const signals = signalsOf(layers, decade, annual, overlayList, candidates);
@@ -390,8 +413,9 @@ export function buildTemporalEvaluation(handle, rawRequest) {
 }
 
 /** Full rederivation; any modified field, stale chart or request fails. */
+export const TEMPORAL_EVALUATION_VALIDATION_LIMITS = Object.freeze({ nodes: 16384, depth: 16, keys: 256, string: 4096 });
 export function validateTemporalEvaluation(candidate, handle, request) {
-    const snap = snapshotData(candidate, { nodes: 16384, depth: 16, keys: 256, string: 4096 });
+    const snap = snapshotData(candidate, TEMPORAL_EVALUATION_VALIDATION_LIMITS);
     try { return freeze({ valid: snap.ok && isDeepStrictEqual(snap.value, buildTemporalEvaluation(handle, request)) }); }
     catch { return freeze({ valid: false }); }
 }

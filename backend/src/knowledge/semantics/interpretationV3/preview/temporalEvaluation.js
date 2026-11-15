@@ -17,7 +17,13 @@ export function createTemporalEvaluationPreview(raw) {
     if (!prepared.valid) throw Error('TEMPORAL_EVALUATION_PREVIEW_CHART_MISMATCH');
     const evaluation = buildTemporalEvaluation(prepared.handle, selection.evaluation);
     if (!validateTemporalEvaluation(evaluation, prepared.handle, selection.evaluation).valid) throw Error('TEMPORAL_EVALUATION_PREVIEW_MISMATCH');
-    const dto = { schemaVersion: TEMPORAL_EVALUATION_PREVIEW_VERSION, selection, state: 'ready', evaluation };
-    if (Buffer.byteLength(JSON.stringify(dto)) > TEMPORAL_EVALUATION_PREVIEW_LIMIT) throw Error('TEMPORAL_EVALUATION_PREVIEW_RESPONSE_LIMIT');
+    return boundedTemporalEvaluationDto({ schemaVersion: TEMPORAL_EVALUATION_PREVIEW_VERSION, selection, state: 'ready', evaluation });
+}
+
+/** Response cap: an oversized or unserializable DTO is refused, never truncated. */
+export function boundedTemporalEvaluationDto(dto) {
+    let bytes;
+    try { bytes = Buffer.byteLength(JSON.stringify(dto)); } catch { throw Error('TEMPORAL_EVALUATION_PREVIEW_RESPONSE_LIMIT'); }
+    if (!Number.isInteger(bytes) || bytes > TEMPORAL_EVALUATION_PREVIEW_LIMIT) throw Error('TEMPORAL_EVALUATION_PREVIEW_RESPONSE_LIMIT');
     return dto;
 }
