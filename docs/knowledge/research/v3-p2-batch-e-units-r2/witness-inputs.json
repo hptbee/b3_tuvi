@@ -1,0 +1,1402 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "evaluationState": "expected = INTRINSIC result of the encoded trees on the engine cast (evaluateV3Condition + classifyApplicability); registeredToday = registered path with no domain capability (READY_PENDING_DECISION: UNRESOLVED / P2_DECISION_PENDING for every role by design; READY: the intrinsic result), re-checked with --registered (loadP2Palaces with unitSuccessors)",
+  "cases": [
+    {
+      "id": "P2:vu_khuc:no_boc:1#positive",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "APPLIES",
+      "why": "Base role positive of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#tail_excluded",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 26,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "tuong_quan",
+          "van_xuong",
+          "phong_cao",
+          "hoa_quyen",
+          "thai_tue",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "EXCLUDED",
+      "why": "Base role tail_excluded of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#opposite_only",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "tuong_quan",
+          "thien_quy",
+          "hoa_quyen",
+          "thai_tue",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "dia_kiep",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role opposite_only of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#support_star",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "bat_toa",
+          "hoa_loc",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "that_sat",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_quy",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role support_star of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#wrong_host",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "Base role wrong_host of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#other_seat",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "vu_khuc",
+          "thien_hy",
+          "phong_cao",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "thien_thuong",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tham_lang",
+          "thanh_long",
+          "hong_loan",
+          "thien_tai",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "Base role other_seat of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#positive",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 6,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role positive of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#tail_excluded",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 28,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "van_xuong",
+          "phong_cao",
+          "thien_phuc",
+          "hoa_khoa",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tuong_quan",
+          "thai_tue",
+          "thien_hinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role tail_excluded of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#opposite_only",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 8,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "tuong_quan",
+          "hoa_khoa",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "dia_kiep",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role opposite_only of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#support_star",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 18,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role support_star of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#wrong_host",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role wrong_host of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#other_seat",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "thien_tai",
+          "hoa_khoa",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role other_seat of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#ngo_seat_grade_arm",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "ngo_seat_grade_arm",
+      "input": {
+        "year": 1960,
+        "month": 6,
+        "day": 26,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "thien_y",
+          "thien_phuc",
+          "hoa_khoa",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_dieu",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tuong_quan",
+          "dia_giai",
+          "thai_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Thiên Đồng + Thái Âm at Ngọ, otherwise clear: the co-host Thái Âm 陷地全無 limb may apply (Ngọ is 陷 / 不得地 on every registered profile): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#positive",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 3,
+        "hour": 20,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "thanh_long",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "hoa_khoa",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "benh_phu",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role positive of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#tail_excluded",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 3,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "hoa_khoa",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role tail_excluded of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#opposite_only",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 9,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "thien_ma",
+          "thien_y",
+          "an_quang",
+          "thien_tru",
+          "phi_liem",
+          "tang_mon",
+          "co_than",
+          "thien_dieu",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "dia_giai",
+          "phong_cao",
+          "bach_ho",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role opposite_only of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#support_star",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 8,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "loc_ton",
+          "bac_si",
+          "thien_giai",
+          "bach_ho",
+          "thien_thuong",
+          "luu_ha",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "thien_ma",
+          "thien_tru",
+          "phi_liem",
+          "tang_mon",
+          "co_than"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role support_star of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#wrong_host",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role wrong_host of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#other_seat",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "thien_tai",
+          "hoa_khoa",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role other_seat of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#positive",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 20,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thanh_long",
+          "phong_cao",
+          "an_quang",
+          "thien_quy",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role positive of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#tail_excluded",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 8,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "tau_thu",
+          "hoa_loc",
+          "hoa_quyen",
+          "tang_mon",
+          "linh_tinh"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "van_xuong",
+          "van_khuc",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "hoa_ky"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role tail_excluded of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#opposite_only",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 8,
+        "hour": 6,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "hi_than",
+          "hoa_loc",
+          "hoa_quyen",
+          "tang_mon"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "luc_si",
+          "van_xuong",
+          "van_khuc",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "bach_ho",
+          "linh_tinh",
+          "thien_khoc",
+          "hoa_ky"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role opposite_only of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#support_star",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "support_star",
+      "input": {
+        "year": 1961,
+        "month": 6,
+        "day": 2,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "thanh_long",
+          "ta_phu",
+          "huu_bat",
+          "thai_phu",
+          "thien_tho",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role support_star of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#wrong_host",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role wrong_host of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#other_seat",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "phong_cao",
+          "thien_quy",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_xuong",
+          "long_tri",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role other_seat of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#da_la_own_entry",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "da_la_own_entry",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "hoa_quyen",
+          "da_la",
+          "quan_phu_1ee7"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "duong_phu",
+          "dia_khong",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role da_la_own_entry of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#kinh_duong_own_entry",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "kinh_duong_own_entry",
+      "input": {
+        "year": 1963,
+        "month": 3,
+        "day": 3,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "thien_tai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "dieu_khach",
+          "qua_tu",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tau_thu",
+          "quan_phu_f9",
+          "long_tri",
+          "phuong_cac",
+          "giai_than",
+          "phong_cao",
+          "hoa_cai",
+          "dau_quan"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role kinh_duong_own_entry of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#positive",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "an_quang",
+          "hoa_cai",
+          "benh_phu",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "that_sat",
+          "thanh_long",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "thien_quy",
+          "dieu_khach",
+          "qua_tu",
+          "thien_thuong",
+          "dia_vong"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role positive of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#tail_excluded",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 11,
+        "day": 19,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "thanh_long",
+          "van_xuong",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "dieu_khach",
+          "linh_tinh",
+          "qua_tu",
+          "thien_dieu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "that_sat",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_khuc",
+          "long_tri",
+          "dia_giai",
+          "hoa_cai",
+          "benh_phu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role tail_excluded of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#opposite_only",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 26,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "thanh_long",
+          "van_khuc",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "that_sat",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_xuong",
+          "long_tri",
+          "thien_y",
+          "hoa_cai",
+          "benh_phu",
+          "linh_tinh",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role opposite_only of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#support_star",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "thanh_long",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "bat_toa",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "that_sat",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "hoa_cai",
+          "tam_thai",
+          "benh_phu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role support_star of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#wrong_host",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role wrong_host of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#other_seat",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tham_lang",
+          "liem_trinh",
+          "luc_si",
+          "thien_ma",
+          "an_quang",
+          "thien_tai",
+          "hoa_quyen",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role other_seat of the batch-E unit, re-cast on the successor trees."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#no_list",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "no_list",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 14,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "thien_hy",
+          "an_quang",
+          "thien_tai",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "that_sat",
+          "thanh_long",
+          "hong_loan",
+          "phong_cao",
+          "thien_quy",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Base role no_list of the batch-E unit, re-cast on the successor trees."
+    }
+  ]
+}

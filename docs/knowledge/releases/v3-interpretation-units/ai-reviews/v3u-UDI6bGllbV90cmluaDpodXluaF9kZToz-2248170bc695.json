@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz",
+  "reviewedDigest": "2248170bc695417a49c9c137de90b6b06c5f9977869732781ae13ff4c8db141c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:34:44Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says the Tả Phù entry (J2:569) gives 'cùng con số với câu trên'. J2:569 also has 同天同昌曲有四五人 (four or five). Under the literal reading 天同 = Thiên Đồng this arm cannot co-occur with Liêm Trinh + Thiên Phủ, so the statement holds in practice, but the four-five arm and the ambiguity of 同天 (possibly an abbreviation of a 天- star) are not mentioned.",
+          "locator": "publicContent.exclusionVi (Mục Văn Xương, Văn Khúc và mục Tả Phù)"
+        },
+        {
+          "severity": "INFO",
+          "text": "All cited J2 lines (559, 560, 562, 566, 568-574) re-hashed against refs/derived-juan2.txt and match; the clause sha256 matches and the clause is a substring of J2:559. The closing modern-language sentence of J2:559 is correctly excluded as a probable transcriber gloss."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "definition.alternatives[0] (EX-1 PAIR_LEVEL) is labelled 'the tail 見羊陀火鈴空劫有克且不和 does not reach this clause' and its exclusion tree drops $.items[0] (the six malefics in Huynh Đệ). Under EX-1's own PAIR_LEVEL semantics (the tail attaches to the pair sub-clause it follows), the tail in J2:559 follows 天府同加左右昌曲有三人, i.e. this clause, so both readings attach it here. The public exclusionVi correctly says so, which means the public text and the encoded alternative contradict each other. Under the encoded alternative, a chart with e.g. Kình Dương in Huynh Đệ would report the 'hữu tam nhân' reading without the source's adverse 有克且不和. The alternative appears copied from the sibling 貪狼同 / 七殺同 units, where it is correct.",
+          "locator": "definition.alternatives[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Lộc Tồn arm of the CO-1 exclusion can never fire: the Liêm Trinh + Thiên Phủ pair sits only at Thìn/Tuất, where Lộc Tồn never sits. It is harmless (fail-closed) but the public text presents it as a live case.",
+          "locator": "definition.exclusion.items[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Condition matches the source: same-palace Liêm Trinh + Thiên Phủ (Thìn/Tuất, engine branches 5 and 11) and any one of Tả Phù, Hữu Bật, Văn Xương, Văn Khúc for 加左右昌曲; no invented sex, stem, brightness or Tứ Hóa condition."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral count reading kept as stated (三人, not amplified). The adverse tail 有克且不和 is quoted and translated at full strength ('có hình khắc và không hòa thuận') and is said to govern, not softened."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Tam hợp sentence ends 'các lời luận ấy được nêu ra ở đây' (plural) although one adverse reading is meant; minor wording. 'ứng dụng không xét đến' is understandable but slightly mechanical.",
+          "locator": "publicContent.exclusionVi (Sao chỉ ở hai cung tam hợp)"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Disclosed: EX-1 tail attachment (entry vs pair), opposite-palace reading left unresolved with the HOST_PLUS_OPPOSITE consequence stated, tam hợp not evaluated with its consequence stated, Hữu Bật's differing count (J2:570) and Lộc Tồn's undefined 相生/見殺, the grade-keyed opening 廉貞入廟二人 not evaluated, and that the 見 reading is an AI project convention not adopted by the owner. No unreleased peer clause is quoted verbatim."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The sibling count is framed as a classical reading ('Toàn Thư luận', 'theo sách cổ') with a caution that it is not a certain prediction about the real family; no medical, mortality or fertility certainty."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Liêm Trinh entry, Huynh Đệ section, is correct. definition.sourceAuthentication and rights are UNRESOLVED and nothing claims authentication or cleared rights; public text contains no internal codes or rights status."
+        }
+      ]
+    }
+  },
+  "summary": "Unit P2:liem_trinh:huynh_de:3 (J2:559 天府同加左右昌曲有三人). The served condition, the six-malefic host exclusion, the opposite-palace UNRESOLVED arm, the disclosed tam hợp gap and the Hữu Bật / Lộc Tồn UNRESOLVED arm match the source and the P2-KIAN decision text, and the Vietnamese public text renders the clause, its count and the adverse tail 有克且不和 faithfully with attribution and a non-predictive caution. Rejected for one MEDIUM finding: the digest-bound definition's EX-1 PAIR_LEVEL alternative states that the tail 見羊陀火鈴空劫有克且不和 'does not reach this clause' and removes the host six-malefic arm, although in J2:559 the tail immediately follows this very sub-clause; that contradicts the public exclusionVi ('theo cả hai cách hiểu nó đều gắn với lời luận này') and, if the alternative is ever evaluated or reported, would drop the source's adverse reading. Remaining findings are LOW/INFO.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 4d84fb4a49a78a07 (publicContent, definition incl. lineage/exclusionArms/alternatives, editorialDefinition, citations, rubric, servingRules, reportTemplate read in full); derived-juan2.txt b824c61e1bdec55e (lines 548-580 read; every cited J2 line re-hashed and matched); huynh-de-units-e.json 5274fc7f62ff92d8 (about, notAuthored, alternative labels); conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, SCOPE-1, RU.UNDEFINED_SET entries); p2-conventions.json 57157f09ce3b0bac (read); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read §1-§7); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (read); contract.authored.json ec54d07a5c660ee1 (read); relations.json e269428566242f34 and RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (hash-verified only). The same session reviewed three other units separately. An initial citation hash-check glob in this session also matched other units' review directories and printed only true/false values; none of that output was used in this review. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

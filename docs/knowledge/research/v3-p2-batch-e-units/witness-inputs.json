@@ -1,0 +1,4216 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "evaluationState": "expected = INTRINSIC result of the encoded trees on the engine cast (evaluateV3Condition + classifyApplicability); registeredToday = registered path with no domain capability (READY_PENDING_DECISION: UNRESOLVED / P2_DECISION_PENDING for every role by design; READY: the intrinsic result), re-checked with --registered",
+  "cases": [
+    {
+      "id": "P2:that_sat:tu_tuc:1#positive",
+      "unitId": "P2:that_sat:tu_tuc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 3,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "that_sat",
+          "thien_quy",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_phu",
+          "vu_khuc",
+          "tuong_quan",
+          "thai_phu",
+          "hoa_quyen",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:1#tail_excluded",
+      "unitId": "P2:that_sat:tu_tuc:1",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 4,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "thanh_long",
+          "phuc_duc",
+          "van_xuong",
+          "thien_viet",
+          "thai_phu",
+          "tam_thai",
+          "thien_tru",
+          "thien_duc",
+          "linh_tinh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "quoc_an",
+          "thieu_am",
+          "thien_quy",
+          "thien_tho",
+          "thien_phuc",
+          "benh_phu",
+          "co_than",
+          "dau_quan"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:1#opposite_only",
+      "unitId": "P2:that_sat:tu_tuc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 4,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "that_sat",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "hoa_cai",
+          "benh_phu",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thien_phu",
+          "liem_trinh",
+          "thanh_long",
+          "phuong_cac",
+          "giai_than",
+          "phong_cao",
+          "dieu_khach",
+          "hoa_tinh",
+          "qua_tu",
+          "thien_hinh",
+          "dia_vong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:1#support_star",
+      "unitId": "P2:that_sat:tu_tuc:1",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "van_xuong",
+          "thien_viet",
+          "thai_phu",
+          "tam_thai",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_quy",
+          "thien_tho",
+          "thien_phuc",
+          "co_than",
+          "dau_quan"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:1#wrong_host",
+      "unitId": "P2:that_sat:tu_tuc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:1#listed_cohost",
+      "unitId": "P2:that_sat:tu_tuc:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "hi_than",
+          "huu_bat",
+          "van_xuong",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thien_tho",
+          "thai_tue",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "luc_si",
+          "thien_ma",
+          "thai_phu",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with the main star its entry reads in its own pair clause: the solo opening does not apply (SCOPE-1)."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:1#open_cohost",
+      "unitId": "P2:that_sat:tu_tuc:1",
+      "role": "open_cohost",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 22,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "that_sat",
+          "liem_trinh",
+          "thanh_long",
+          "phong_cao",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_phu",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host shares the palace with a main star its entry does not read: SCOPE-1 leaves that seat UNRESOLVED."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:2#positive",
+      "unitId": "P2:that_sat:tu_tuc:2",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 4,
+        "day": 7,
+        "hour": 2,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "thanh_long",
+          "thien_ma",
+          "dieu_khach"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_khuc",
+          "long_tri",
+          "an_quang",
+          "thien_tho",
+          "thien_phuc",
+          "hoa_khoa",
+          "benh_phu",
+          "thien_khoc"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:2#tail_excluded",
+      "unitId": "P2:that_sat:tu_tuc:2",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "luc_si",
+          "van_xuong",
+          "thien_ma",
+          "thien_quy",
+          "thien_tho",
+          "da_la",
+          "tue_pha",
+          "thien_hu",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_phu",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "thai_phu",
+          "duong_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:2#opposite_only",
+      "unitId": "P2:that_sat:tu_tuc:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1961,
+        "month": 5,
+        "day": 6,
+        "hour": 4,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "thanh_long",
+          "thien_ma",
+          "bat_toa",
+          "dieu_khach",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "thien_phuc",
+          "benh_phu",
+          "hoa_tinh",
+          "thien_khoc"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:2#support_star",
+      "unitId": "P2:that_sat:tu_tuc:2",
+      "role": "support_star",
+      "input": {
+        "year": 1961,
+        "month": 10,
+        "day": 1,
+        "hour": 14,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "thanh_long",
+          "ta_phu",
+          "van_khuc",
+          "thien_ma",
+          "an_quang",
+          "hoa_khoa",
+          "dieu_khach"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "thien_tho",
+          "thien_phuc",
+          "benh_phu",
+          "thien_khoc"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:2#wrong_host",
+      "unitId": "P2:that_sat:tu_tuc:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:2#other_seat",
+      "unitId": "P2:that_sat:tu_tuc:2",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "van_xuong",
+          "thien_viet",
+          "thai_phu",
+          "tam_thai",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_quy",
+          "thien_tho",
+          "thien_phuc",
+          "co_than",
+          "dau_quan"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:2#no_ji",
+      "unitId": "P2:that_sat:tu_tuc:2",
+      "role": "no_ji",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 4,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "dia_khong",
+          "dia_kiep",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_phu",
+          "tam_thai",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with no P2-JI member and no wider-arm star in the palace: the clause's 再吉星 condition fails, DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:that_sat:tu_tuc:2#ji_wider_loc_ton",
+      "unitId": "P2:that_sat:tu_tuc:2",
+      "role": "ji_wider_loc_ton",
+      "input": {
+        "year": 1962,
+        "month": 3,
+        "day": 6,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "phuc_duc",
+          "thien_duc",
+          "hoa_quyen",
+          "luu_ha",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "thieu_am",
+          "ta_phu",
+          "van_khuc",
+          "thien_viet",
+          "tam_thai",
+          "hoa_khoa",
+          "phi_liem",
+          "co_than"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with Lộc Tồn (P2-JI wider arm) as the only candidate 吉星: UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#positive",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "APPLIES",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#tail_excluded",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 26,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "tuong_quan",
+          "van_xuong",
+          "phong_cao",
+          "hoa_quyen",
+          "thai_tue",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "EXCLUDED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#opposite_only",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "tuong_quan",
+          "thien_quy",
+          "hoa_quyen",
+          "thai_tue",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "dia_kiep",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#support_star",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "bat_toa",
+          "hoa_loc",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "that_sat",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_quy",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#wrong_host",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:1#other_seat",
+      "unitId": "P2:vu_khuc:no_boc:1",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "vu_khuc",
+          "thien_hy",
+          "phong_cao",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "thien_thuong",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tham_lang",
+          "thanh_long",
+          "hong_loan",
+          "thien_tai",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:2#positive",
+      "unitId": "P2:vu_khuc:no_boc:2",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "vu_khuc",
+          "pha_quan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "dai_hao",
+          "tu_phu",
+          "thien_thuong",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_tuong",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "APPLIES",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:2#tail_excluded",
+      "unitId": "P2:vu_khuc:no_boc:2",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 14,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "vu_khuc",
+          "pha_quan",
+          "luc_si",
+          "van_khuc",
+          "thien_ma",
+          "hoa_loc",
+          "da_la",
+          "tue_pha",
+          "thien_hu",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_tuong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thien_tai",
+          "thai_tue",
+          "linh_tinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "EXCLUDED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:2#opposite_only",
+      "unitId": "P2:vu_khuc:no_boc:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 3,
+        "hour": 18,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "vu_khuc",
+          "pha_quan",
+          "phong_cao",
+          "van_tinh",
+          "thien_quan",
+          "hoa_quyen",
+          "dai_hao",
+          "truc_phu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_tuong",
+          "ta_phu",
+          "an_quang",
+          "nguyet_duc",
+          "tieu_hao",
+          "tu_phu",
+          "hoa_tinh",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:2#support_star",
+      "unitId": "P2:vu_khuc:no_boc:2",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 26,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "vu_khuc",
+          "pha_quan",
+          "van_xuong",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tieu_hao",
+          "tu_phu",
+          "thien_thuong",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_tuong",
+          "thien_giai",
+          "thai_phu",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:2#wrong_host",
+      "unitId": "P2:vu_khuc:no_boc:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:2#other_seat",
+      "unitId": "P2:vu_khuc:no_boc:2",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:3#positive",
+      "unitId": "P2:vu_khuc:no_boc:3",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 20,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "vu_khuc",
+          "thien_tuong",
+          "thanh_long",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "hoa_loc",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "pha_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "benh_phu",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:3#tail_excluded",
+      "unitId": "P2:vu_khuc:no_boc:3",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "vu_khuc",
+          "thien_tuong",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "hoa_loc",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "pha_quan",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:3#opposite_only",
+      "unitId": "P2:vu_khuc:no_boc:3",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "vu_khuc",
+          "thien_tuong",
+          "thien_ma",
+          "thien_y",
+          "thien_quy",
+          "tam_thai",
+          "thien_tru",
+          "hoa_quyen",
+          "phi_liem",
+          "tang_mon",
+          "co_than",
+          "thien_dieu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "pha_quan",
+          "loc_ton",
+          "bac_si",
+          "dia_giai",
+          "phong_cao",
+          "bach_ho",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:3#support_star",
+      "unitId": "P2:vu_khuc:no_boc:3",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 3,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "vu_khuc",
+          "thien_tuong",
+          "loc_ton",
+          "bac_si",
+          "thien_giai",
+          "hoa_quyen",
+          "bach_ho",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "pha_quan",
+          "thien_ma",
+          "thien_tru",
+          "phi_liem",
+          "tang_mon",
+          "co_than"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:3#wrong_host",
+      "unitId": "P2:vu_khuc:no_boc:3",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:3#other_seat",
+      "unitId": "P2:vu_khuc:no_boc:3",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:4#positive",
+      "unitId": "P2:vu_khuc:no_boc:4",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 26,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "van_tinh",
+          "thien_tho",
+          "thien_quan",
+          "hoa_loc",
+          "dai_hao",
+          "dieu_khach",
+          "dau_quan",
+          "thien_thuong",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thai_phu",
+          "an_quang",
+          "thien_tai",
+          "tieu_hao"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "APPLIES",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:4#tail_excluded",
+      "unitId": "P2:vu_khuc:no_boc:4",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 2,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "hoa_quyen",
+          "dia_kiep",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_phu",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "tam_thai",
+          "thien_duc",
+          "kinh_duong",
+          "thien_hinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "EXCLUDED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:4#opposite_only",
+      "unitId": "P2:vu_khuc:no_boc:4",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 3,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "hoa_quyen",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_phu",
+          "luc_si",
+          "phuc_duc",
+          "huu_bat",
+          "van_khuc",
+          "dao_hoa",
+          "thien_hy",
+          "thien_giai",
+          "an_quang",
+          "thien_duc",
+          "kinh_duong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:4#support_star",
+      "unitId": "P2:vu_khuc:no_boc:4",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 6,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_tho",
+          "hoa_loc",
+          "tieu_hao",
+          "dau_quan",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_phu",
+          "thai_phu",
+          "van_tinh",
+          "thien_tai",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:4#wrong_host",
+      "unitId": "P2:vu_khuc:no_boc:4",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:4#other_seat",
+      "unitId": "P2:vu_khuc:no_boc:4",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:5#positive",
+      "unitId": "P2:vu_khuc:no_boc:5",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 2,
+        "day": 24,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "thien_y",
+          "hoa_cai",
+          "tam_thai",
+          "bat_toa",
+          "benh_phu",
+          "thai_tue",
+          "thien_dieu",
+          "thien_thuong",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thanh_long",
+          "dia_giai",
+          "tue_pha",
+          "thien_hu",
+          "dau_quan"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "APPLIES",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:5#tail_excluded",
+      "unitId": "P2:vu_khuc:no_boc:5",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_loc",
+          "hoa_quyen",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tau_thu",
+          "phong_cao",
+          "thien_tai",
+          "tang_mon"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "EXCLUDED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:5#opposite_only",
+      "unitId": "P2:vu_khuc:no_boc:5",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "tau_thu",
+          "hoa_loc",
+          "hoa_quyen",
+          "tang_mon",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_giai",
+          "phong_cao",
+          "hoa_cai",
+          "thien_tai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:5#support_star",
+      "unitId": "P2:vu_khuc:no_boc:5",
+      "role": "support_star",
+      "input": {
+        "year": 1962,
+        "month": 5,
+        "day": 4,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "quoc_an",
+          "ta_phu",
+          "huu_bat",
+          "van_xuong",
+          "van_khuc",
+          "thien_hy",
+          "tam_thai",
+          "bat_toa",
+          "nguyet_duc",
+          "hoa_khoa",
+          "benh_phu",
+          "tu_phu",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thanh_long",
+          "hong_loan",
+          "truc_phu",
+          "qua_tu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:5#wrong_host",
+      "unitId": "P2:vu_khuc:no_boc:5",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:no_boc:5#other_seat",
+      "unitId": "P2:vu_khuc:no_boc:5",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "DOES_NOT_APPLY",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:1#positive",
+      "unitId": "P2:thien_dong:no_boc:1",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 2,
+        "day": 16,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "thien_y",
+          "hoa_cai",
+          "hoa_loc",
+          "benh_phu",
+          "thai_tue",
+          "thien_dieu",
+          "thien_thuong",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thanh_long",
+          "dia_giai",
+          "tue_pha",
+          "thien_hu",
+          "dau_quan"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:1#tail_excluded",
+      "unitId": "P2:thien_dong:no_boc:1",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tau_thu",
+          "phong_cao",
+          "thien_tai",
+          "tang_mon"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:1#opposite_only",
+      "unitId": "P2:thien_dong:no_boc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 8,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "tau_thu",
+          "an_quang",
+          "thien_quy",
+          "tang_mon",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_giai",
+          "phong_cao",
+          "hoa_cai",
+          "thien_tai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:1#support_star",
+      "unitId": "P2:thien_dong:no_boc:1",
+      "role": "support_star",
+      "input": {
+        "year": 1962,
+        "month": 5,
+        "day": 4,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "thanh_long",
+          "van_xuong",
+          "van_khuc",
+          "hong_loan",
+          "truc_phu",
+          "qua_tu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "quoc_an",
+          "ta_phu",
+          "huu_bat",
+          "thien_hy",
+          "tam_thai",
+          "bat_toa",
+          "nguyet_duc",
+          "hoa_khoa",
+          "benh_phu",
+          "tu_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:1#wrong_host",
+      "unitId": "P2:thien_dong:no_boc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:1#other_seat",
+      "unitId": "P2:thien_dong:no_boc:1",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "thien_tai",
+          "hoa_khoa",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#positive",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 6,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#tail_excluded",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 28,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "van_xuong",
+          "phong_cao",
+          "thien_phuc",
+          "hoa_khoa",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tuong_quan",
+          "thai_tue",
+          "thien_hinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#opposite_only",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 8,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "tuong_quan",
+          "hoa_khoa",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "dia_kiep",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#support_star",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 18,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#wrong_host",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:2#other_seat",
+      "unitId": "P2:thien_dong:no_boc:2",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "thien_tai",
+          "hoa_khoa",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#positive",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 3,
+        "hour": 20,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "thanh_long",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "hoa_khoa",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "benh_phu",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#tail_excluded",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 3,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "hoa_khoa",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#opposite_only",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 9,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "thien_ma",
+          "thien_y",
+          "an_quang",
+          "thien_tru",
+          "phi_liem",
+          "tang_mon",
+          "co_than",
+          "thien_dieu",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "dia_giai",
+          "phong_cao",
+          "bach_ho",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#support_star",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 8,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "loc_ton",
+          "bac_si",
+          "thien_giai",
+          "bach_ho",
+          "thien_thuong",
+          "luu_ha",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "thien_ma",
+          "thien_tru",
+          "phi_liem",
+          "tang_mon",
+          "co_than"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#wrong_host",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:thien_dong:no_boc:3#other_seat",
+      "unitId": "P2:thien_dong:no_boc:3",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "thien_tai",
+          "hoa_khoa",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:1#positive",
+      "unitId": "P2:vu_khuc:dien_trach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "phong_cao",
+          "thien_quy",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_xuong",
+          "long_tri",
+          "tieu_hao"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:1#tail_excluded",
+      "unitId": "P2:vu_khuc:dien_trach:1",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 28,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "dia_giai",
+          "thien_duc",
+          "hoa_quyen",
+          "kinh_duong",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "thien_y",
+          "thien_dieu"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:1#opposite_only",
+      "unitId": "P2:vu_khuc:dien_trach:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "phong_cao",
+          "thien_quy",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "tieu_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_xuong",
+          "long_tri",
+          "dai_hao",
+          "linh_tinh"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:1#support_star",
+      "unitId": "P2:vu_khuc:dien_trach:1",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "phong_cao",
+          "hoa_loc",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_phu",
+          "van_xuong",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:1#wrong_host",
+      "unitId": "P2:vu_khuc:dien_trach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:1#other_seat",
+      "unitId": "P2:vu_khuc:dien_trach:1",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 3,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "vu_khuc",
+          "van_khuc",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tham_lang",
+          "thanh_long",
+          "van_xuong",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "linh_tinh",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:1#kinh_duong_own_entry",
+      "unitId": "P2:vu_khuc:dien_trach:1",
+      "role": "kinh_duong_own_entry",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 28,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "luc_si",
+          "phuc_duc",
+          "huu_bat",
+          "dao_hoa",
+          "thien_hy",
+          "thien_giai",
+          "thien_duc",
+          "hoa_quyen",
+          "kinh_duong"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "thai_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with Kình Dương in Điền Trạch (J2:784, grade-keyed own entry) and no tail star or Đà La: UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:2#positive",
+      "unitId": "P2:vu_khuc:dien_trach:2",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "van_xuong",
+          "dia_giai",
+          "phong_cao",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:2#tail_excluded",
+      "unitId": "P2:vu_khuc:dien_trach:2",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 7,
+        "day": 14,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "van_xuong",
+          "thien_y",
+          "phong_cao",
+          "thien_phuc",
+          "hoa_quyen",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu",
+          "thien_dieu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "that_sat",
+          "tuong_quan",
+          "dia_giai",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:2#opposite_only",
+      "unitId": "P2:vu_khuc:dien_trach:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 8,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "van_xuong",
+          "dia_giai",
+          "phong_cao",
+          "linh_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:2#support_star",
+      "unitId": "P2:vu_khuc:dien_trach:2",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 5,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "hoa_loc",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "that_sat",
+          "thieu_duong",
+          "van_xuong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phong_cao",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:2#wrong_host",
+      "unitId": "P2:vu_khuc:dien_trach:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:2#other_seat",
+      "unitId": "P2:vu_khuc:dien_trach:2",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "phong_cao",
+          "thien_quy",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_xuong",
+          "long_tri",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#positive",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 20,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thanh_long",
+          "phong_cao",
+          "an_quang",
+          "thien_quy",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#tail_excluded",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 8,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "tau_thu",
+          "hoa_loc",
+          "hoa_quyen",
+          "tang_mon",
+          "linh_tinh"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "van_xuong",
+          "van_khuc",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "hoa_ky"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#opposite_only",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 8,
+        "hour": 6,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "hi_than",
+          "hoa_loc",
+          "hoa_quyen",
+          "tang_mon"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "luc_si",
+          "van_xuong",
+          "van_khuc",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "bach_ho",
+          "linh_tinh",
+          "thien_khoc",
+          "hoa_ky"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#support_star",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "support_star",
+      "input": {
+        "year": 1961,
+        "month": 6,
+        "day": 2,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "thanh_long",
+          "ta_phu",
+          "huu_bat",
+          "thai_phu",
+          "thien_tho",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#wrong_host",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#other_seat",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "phong_cao",
+          "thien_quy",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_xuong",
+          "long_tri",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#da_la_own_entry",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "da_la_own_entry",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "hoa_quyen",
+          "da_la",
+          "quan_phu_1ee7"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "duong_phu",
+          "dia_khong",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with Đà La in Điền Trạch (J2:785 陀羅退祖辛勤度日, unconditional adverse) and no host-tail star: EXCLUDED."
+    },
+    {
+      "id": "P2:vu_khuc:dien_trach:3#kinh_duong_own_entry",
+      "unitId": "P2:vu_khuc:dien_trach:3",
+      "role": "kinh_duong_own_entry",
+      "input": {
+        "year": 1963,
+        "month": 3,
+        "day": 3,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tham_lang",
+          "vu_khuc",
+          "thien_tai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "dieu_khach",
+          "qua_tu",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tau_thu",
+          "quan_phu_f9",
+          "long_tri",
+          "phuong_cac",
+          "giai_than",
+          "phong_cao",
+          "hoa_cai",
+          "dau_quan"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with Kình Dương in Điền Trạch (J2:784, grade-keyed own entry) and no tail star or Đà La: UNRESOLVED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:1#positive",
+      "unitId": "P2:liem_trinh:huynh_de:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 4,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tham_lang",
+          "liem_trinh",
+          "tam_thai",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_thuong",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:1#tail_excluded",
+      "unitId": "P2:liem_trinh:huynh_de:1",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tham_lang",
+          "liem_trinh",
+          "luc_si",
+          "thien_ma",
+          "an_quang",
+          "thien_tai",
+          "hoa_quyen",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:1#opposite_only",
+      "unitId": "P2:liem_trinh:huynh_de:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 5,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tham_lang",
+          "liem_trinh",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "ta_phu",
+          "phong_cao",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "hoa_tinh",
+          "thien_thuong",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:1#support_star",
+      "unitId": "P2:liem_trinh:huynh_de:1",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 6,
+        "day": 25,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tham_lang",
+          "liem_trinh",
+          "huu_bat",
+          "van_khuc",
+          "thien_quy",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:1#wrong_host",
+      "unitId": "P2:liem_trinh:huynh_de:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:1#other_seat",
+      "unitId": "P2:liem_trinh:huynh_de:1",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 3,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:2#positive",
+      "unitId": "P2:liem_trinh:huynh_de:2",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 2,
+        "day": 26,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "that_sat",
+          "liem_trinh",
+          "thanh_long",
+          "dia_giai",
+          "tue_pha",
+          "thien_hu",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_phu",
+          "thien_y",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "thien_dieu",
+          "thien_thuong",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:2#tail_excluded",
+      "unitId": "P2:liem_trinh:huynh_de:2",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 6,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "that_sat",
+          "liem_trinh",
+          "thien_giai",
+          "phong_cao",
+          "hoa_cai",
+          "thien_tai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_phu",
+          "tau_thu",
+          "tang_mon",
+          "thien_thuong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:2#opposite_only",
+      "unitId": "P2:liem_trinh:huynh_de:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 18,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "that_sat",
+          "liem_trinh",
+          "tau_thu",
+          "phong_cao",
+          "thien_tai",
+          "tang_mon"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_phu",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:2#support_star",
+      "unitId": "P2:liem_trinh:huynh_de:2",
+      "role": "support_star",
+      "input": {
+        "year": 1962,
+        "month": 5,
+        "day": 13,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "that_sat",
+          "liem_trinh",
+          "quoc_an",
+          "ta_phu",
+          "huu_bat",
+          "thien_hy",
+          "nguyet_duc",
+          "hoa_khoa",
+          "benh_phu",
+          "tu_phu"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_phu",
+          "thanh_long",
+          "van_xuong",
+          "van_khuc",
+          "hong_loan",
+          "truc_phu",
+          "qua_tu",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:2#wrong_host",
+      "unitId": "P2:liem_trinh:huynh_de:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:2#other_seat",
+      "unitId": "P2:liem_trinh:huynh_de:2",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tham_lang",
+          "liem_trinh",
+          "luc_si",
+          "thien_ma",
+          "an_quang",
+          "thien_tai",
+          "hoa_quyen",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#positive",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "an_quang",
+          "hoa_cai",
+          "benh_phu",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "that_sat",
+          "thanh_long",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "thien_quy",
+          "dieu_khach",
+          "qua_tu",
+          "thien_thuong",
+          "dia_vong"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, the clause's own condition is met, none of the six malefics is in the palace or opposite, and no CO-1 star is present: APPLIES."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#tail_excluded",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 11,
+        "day": 19,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "thanh_long",
+          "van_xuong",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "dieu_khach",
+          "linh_tinh",
+          "qua_tu",
+          "thien_dieu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "that_sat",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_khuc",
+          "long_tri",
+          "dia_giai",
+          "hoa_cai",
+          "benh_phu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds and a star of the adverse tail is in the palace itself: the tail reading governs, EXCLUDED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#opposite_only",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 26,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "thanh_long",
+          "van_khuc",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "that_sat",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_xuong",
+          "long_tri",
+          "thien_y",
+          "hoa_cai",
+          "benh_phu",
+          "linh_tinh",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds, no malefic or CO-1 star is in the palace, but one of the six malefics sits only in the opposite palace: never dropped, UNRESOLVED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#support_star",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "support_star",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "thanh_long",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "bat_toa",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "that_sat",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "hoa_cai",
+          "tam_thai",
+          "benh_phu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The seat holds with no malefic in the palace or opposite, but a supporting star with its own reading in this section is present (CO-1): UNRESOLVED."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#wrong_host",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host star is not in the palace: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#other_seat",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 2,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tham_lang",
+          "liem_trinh",
+          "luc_si",
+          "thien_ma",
+          "an_quang",
+          "thien_tai",
+          "hoa_quyen",
+          "da_la",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "hi_than",
+          "huu_bat",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "thien_thuong",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The host is in the palace without the named co-host: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:liem_trinh:huynh_de:3#no_list",
+      "unitId": "P2:liem_trinh:huynh_de:3",
+      "role": "no_list",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 14,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_phu",
+          "liem_trinh",
+          "thien_hy",
+          "an_quang",
+          "thien_tai",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "that_sat",
+          "thanh_long",
+          "hong_loan",
+          "phong_cao",
+          "thien_quy",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_thuong",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with none of Tả Phù, Hữu Bật, Văn Xương, Văn Khúc in the palace: the 加左右昌曲 condition fails, DOES_NOT_APPLY."
+    }
+  ]
+}

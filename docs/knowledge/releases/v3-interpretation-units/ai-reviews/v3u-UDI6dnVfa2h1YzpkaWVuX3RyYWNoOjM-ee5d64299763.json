@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM",
+  "reviewedDigest": "ee5d642997638d67be7f4b2fc8168c979a51f670d5a119f63c75178d4b7668a5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T12:02:59Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "All twelve J2 citations (769, 770, 773, 775, 780-787) match refs/derived-juan2.txt exactly: the LF-span sha256 and the original text both match, and the sha256 of the clause 貪狼同晚置 equals clauseSha256. 'vãn trí, tức muộn mới tạo dựng được điền sản' is a faithful gloss of 晚置. The Hán-Việt renderings of the J2:770 tail (kiến Hỏa Linh tinh đồng cực mỹ, điền sản mậu thịnh, đồng Không Kiếp hữu tiến hữu thoái) and of J2:769 破軍大耗同破蕩家產，有也不耐久 are correct and short. The Kình Dương J2:784 limbs are now described as written (miếu: trước phá sau thành; hãm with Không/Kiếp: rời bỏ tổ nghiệp). Every public field is byte-identical to editorialDefinition.editorial; detailVi is served as sourceExplanationVi."},
+        {"severity": "LOW", "text": "The Đà La peer entry J2:785 is summarised by its first limb only (退祖辛勤度日). Its further limbs 加吉星先無後有 and 加空劫全無 are left out. Gating is unaffected: Đà La present is excluded, and Không/Kiếp present is already excluded by the tail.", "locator": "exclusionVi: Đà La"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The condition (Vũ Khúc and Tham Lang in the same palace in Điền Trạch, possible only at Sửu or Mùi) matches the encoded and(star_present, same_palace) tree. No age, sex, brightness or Tứ Hóa condition is invented, and the text says so. Each encoded exclusion arm is described with its outcome: (1) Hỏa Tinh, Linh Tinh, Địa Không or Địa Kiếp in the palace excludes; (2) any of the six malefics only in the opposite palace gives UNRESOLVED, so the reading is not given; (3) Văn Xương, Văn Khúc, Tả Phù or Lộc Tồn gives UNRESOLVED, Đà La excludes, Kình Dương gives UNRESOLVED; (4) Đại Hao gives UNRESOLVED. Tam hợp is not encoded and is described as not evaluated. The solo-scoped 單居旺地 limb and the grade-keyed 陷地 limb are handled as encoded and disclosed."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "MIXED fits 晚置 (property acquired, but late). The adverse material is stated at full strength: 有進有退 with Không/Kiếp, Đà La 退祖辛勤度日, the Tham Lang tail 恐火焚屋宅, Kình Dương 退祖業, and 破蕩家產，有也不耐久 (stated even though the app's star placement never triggers it). The favourable 極美，田產茂盛 is kept too. Nothing is softened or amplified."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The earlier ambiguities are fixed. The opposite-palace Kình Dương/Đà La sentence now reads 'lời luận vẫn không được đưa ra, chỉ để thận trọng', and the not-evaluated limbs read 'không được xét ở đây, nhưng được nêu ra để người đọc biết'. The Vietnamese is natural, and the classical terms (vãn trí, điền sản, tổ nghiệp, đồng cung, đối cung, tam hợp, đất miếu/hãm) are kept."},
+        {"severity": "LOW", "text": "The closing sentence lists 'cách đọc chữ kiến' as a convention, but the text never says what that reading is (a bare tail 見 means presence in the palace itself). The reader has to infer it from 'Các sao dưới đây được xét khi chúng ở ngay cung Điền Trạch'.", "locator": "exclusionVi: final convention sentence"}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The prior MEDIUM finding (digest 594d7ccd) is resolved. The Đà La precedence is now labelled as a project convention ('Sách không nói ... chi phối. Theo quy ước của dự án ...'). The encoded CO-1 REPORT_BOTH alternative is disclosed, with its outcome (both readings shown) and its extension to Kình Dương and the supporting stars of the same arm, which matches the alternative's removal of the whole $.items[2] arm. The convention is also added to the closing list of AI-proposed, unapproved conventions. The other disclosures are present and neutral: EX-1 attachment (both readings attach, matching the PAIR_LEVEL alternative); the opposite palace as UNRESOLVED (KIAN, never dropped); tam hợp not evaluated, with the corresponding readings stated; the list or compound reading of 破軍大耗同; the agreeing co-host Tham Lang entry, under open SCOPE-1, with no peer quote and no netting; and the grade-keyed limbs not evaluated."},
+        {"severity": "LOW", "text": "The encoded B3-ADJ-v1-016 HOST_ONLY alternative is only implied. Under it, a malefic only in the opposite palace is not evaluated, so the reading would still be given. The text frames the question as open ('sách không nói rõ ... có gồm sao ở đối cung hay không') and lists the zone choice as a project convention, but it never states the host-only outcome outright.", "locator": "exclusionVi: Sao chỉ ở cung đối diện"},
+        {"severity": "LOW", "text": "The own entry of Linh Tinh in this section (J2:787 鈴星退祖) is adverse, while the Vũ Khúc tail calls Hỏa/Linh 極美. The text says the tail reading governs (EX-1, labelled as a convention) but does not mention this tension. Hỏa Tinh's J2:786 is 獨守-scoped and is not met with main stars present. Gating is unaffected, because Hỏa/Linh present excludes this reading.", "locator": "exclusionVi: Câu cuối mục"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "There is no certain prediction: cautionVi frames the text as a classical statement, not a forecast about real assets, and keeps other adverse readings in force. The claim that Đại Hao never meets the pair in Điền Trạch is attributed to the app's star placement. It is consistent with the Bác Sĩ ring: Lộc Tồn is never at a Tứ Mộ branch and Đại Hao sits three palaces from it, so Đại Hao is never at Sửu or Mùi. The statement that the conventions are 'chưa được chủ dự án chấp thuận' agrees with the decision records (MDC-P2SETS/1 records no owner decision)."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The attribution to Tử Vi Đẩu Số Toàn Thư (iztro transcription, quyển 2, mục Vũ Khúc, phần Điền Trạch) is correct. The public text contains no internal codes, rights status or authentication claim. Quotations are short. Peer entries are paraphrased, and the co-host clause 武曲同晚置 is not quoted. Source authentication and rights stay UNRESOLVED."}
+      ]
+    }
+  },
+  "summary": "Approved. Unit P2:vu_khuc:dien_trach:3 (貪狼同晚置, J2:770; revision 1 of the rejected digest 594d7ccd) is faithful to its source. The 'muộn mới tạo dựng được điền sản' gloss, the Sửu/Mùi pair condition, the MIXED polarity and every encoded exclusion arm with its outcome are rendered correctly, and the public fields are identical to the editorial definition. Adverse readings are kept at full strength: Không/Kiếp 有進有退, Đà La 退祖辛勤度日, the Tham Lang fire risk, Kình Dương 退祖業, and 破蕩家產. The prior MEDIUM finding is fixed. The Đà La precedence is now labelled a project convention, the encoded CO-1 REPORT_BOTH alternative is disclosed with its outcome and reach, and the convention is added to the closing list of AI-proposed conventions. The prior LOW wording findings are fixed too. The remaining findings are LOW and none affects gating: (1) the Đà La peer entry is summarised by its first limb only; (2) the 'kiến' reading is listed as a convention but never spelled out; (3) the HOST_ONLY opposite-palace outcome is implied, not stated; (4) the tension between the Linh Tinh own entry J2:787 and the tail's 極美 is not mentioned.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 0731ccb0df58295d (read in full), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read), P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read), derived-juan2.txt b824c61e1bdec55e (J2:760-792 read, cited lines hash-checked), dien-trach-units-e-r2.json 8dacbcb51bed99ac (unit fields read), conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, SCOPE-1, R-GRADE, RU.* read), p2-conventions.json 57157f09ce3b0bac (read), contract.authored.json ec54d07a5c660ee1 (read), P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (read), prior review 594d7ccdf4f6 json e071f131b3e51f05 (read); RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a and relations.json e269428566242f34 checksum-verified, not read. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

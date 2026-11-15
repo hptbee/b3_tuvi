@@ -135,12 +135,54 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // REVISIONS-16 successors, fresh reviews 2026-11-12 (Thien Tuong / Huynh De :1 rejected again, withheld); AUTHORITY_V2-cited, not served until V3_DOMAIN_AUTHORITY_V2_BASE is set.
     'v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE': '4eb4ea9231f8e34f4e40439f736b20fd6c61aab37afeccf11fa0f34bcf4db4e5',
     'v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ': 'b84ceef3545250fbb531e892df32ba7c73554085e20aa9d96a35ceac29f51523', // REVISIONS-18 successor (2026-11-13 review), AUTHORITY_V2-cited, unserved while the lane is off
+    'v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE': '4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece', // REVISIONS-20 palace source successor (2026-11-13 review), AUTHORITY_V2-cited, unserved while the lane is off
     'v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox': 'f9503ab09fde4552bcccf1564c85f3ad46a921b71f7bff304e85e1acbbb8bf26',
     'v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE': '43b5956e19665b1ae574f467b4a1e07eb8986e903e0460f7e79fc2426b75e12a',
     'v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg': 'bcb78003d7e9e176dcf9c1b6ca089f3678d8736e71e2f716f6eebe269223d405',
     'v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw': '8ba57ec3f5f92bbb3441fbddde10d6d30729db12149f72890bf0435948177653',
     'v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ': '5b5488145ea279dced32d9ebc2f74ecf7d2531cf238411df880021b8a17bb005',
     'v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE': 'a3c373280323d125721c1a797cb64801df0b1dad58f6e4f2609268bf2c194562', // REVISIONS-18 successor (2026-11-13 review), AUTHORITY_V2-cited, unserved while the lane is off
+    // Batch E palace cohorts (*-e-cohort, independent AI reviews 2026-11-13): decision-gated units cite AUTHORITY_V2 and stay unserved while
+    // V3_DOMAIN_AUTHORITY_V2_BASE is null; the presence-only Vu Khuc / No Boc pairs :2/:4/:5 (READY, no servedUnder) are served.
+    'v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE': 'e83bba9fd628e364bda95ee58438c0ce1094b7b7194e7600726f4a334d13fe56', // P2:that_sat:tu_tuc:1
+    'v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI': '7e9978271998a77b8ba08cfe48be139aebf3ef1ef0f0f0dea4f1ae0a891e134b', // P2:that_sat:tu_tuc:2
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6MQ': 'f748eed60407e192be01eafcdd6ed5eac407373cba2692a3d5d4a2b2ff31b726', // P2:vu_khuc:no_boc:1 (batch-E r2 same-ID source successor, approved 2026-11-13)
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6Mg': 'f91d00eb6acd058a8bb0f07beffada55d650ffd6452d27c8508f3972c18bcde6', // P2:vu_khuc:no_boc:2
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw': 'b94698fe52f091b559a6e82a11e4a546c9d97df43243dffa971221069e7d2183', // P2:vu_khuc:no_boc:3
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6NA': '0099e8d4230c69c71d7abbe8e1ef7e46019f095783c620a5ea12fda817be30f8', // P2:vu_khuc:no_boc:4
+    'v3u-UDI6dnVfa2h1Yzpub19ib2M6NQ': '6f68423eadf21a1c97c5d344910ab03967fe78f4494c4c1d1ce09d8f16b4bec3', // P2:vu_khuc:no_boc:5
+    'v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ': '6b40f334f5e94422136136c71e85d9137f2d3dced9802fbf102456c36ee7e0bb', // P2:thien_dong:no_boc:1
+    'v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw': '3b91bcdc589054551f52341f5d3ca6211dedb22108d05cfc27ce061832f26f25', // P2:thien_dong:no_boc:3 (batch-E r2 same-ID source successor, approved 2026-11-13)
+    'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE': 'f3d3bdd03aacfbcbc2a40653c8709dd3086e764493c14648225653bc8d0da42b', // P2:vu_khuc:dien_trach:1
+    'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI': '33ecf90a6c673826d8b51a28368e42837fdd9e7fa7bcb37261ace8e2b8484350', // P2:vu_khuc:dien_trach:2
+    'v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM': 'ee5d642997638d67be7f4b2fc8168c979a51f670d5a119f63c75178d4b7668a5', // P2:vu_khuc:dien_trach:3 (REVISIONS-21 text successor, approved 2026-11-13; cites P2-KIAN, unserved while the v2 lane is off)
+    'v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox': '424e09c5f581c56ba86ddccd37f91958c33d02684a99cf92594a68b5a4e7d91d', // P2:liem_trinh:huynh_de:1
+    'v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy': '4e2df7ad136affa97a433157002612e936c442a1eb16c4e5145e86e67eeef9a9', // P2:liem_trinh:huynh_de:2
+    'v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz': '5a6cfa2140ba38bd68ec91b9801be6a0d34db26af647f63f44f5456be3ac9a39', // P2:liem_trinh:huynh_de:3 (REVISIONS-21 text successor, approved 2026-11-13; cites P2-KIAN, unserved while the v2 lane is off)
+    // Batch F palace cohorts (*-f-cohort, independent AI reviews 2026-11-13): six approved, all AUTHORITY_V2-cited (P2-SISHA / P2-KIAN /
+    // P2-KONG), unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null; the four rejected Phu The / Tu Tuc units are withheld (AI_REJECTED).
+    'v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjE': '922a0586da33e07dff2a15459bec552149e359798ce3cd97b471240a9d154905', // P2:thien_dong:phu_mau:1
+    'v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjI': '6cf01d586af6f9b879fa9b78bc80bce1c44e777a459f5655d8a3122a28175ea4', // P2:thien_dong:phu_mau:2
+    'v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox': '57df168c057d9a22f8f09f0f19c7b40526a8f1cc66d13e82c7fc13828c54ea21', // P2:vu_khuc:phuc_duc:1
+    'v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy': 'd4ccafb1ec3c915a16dbd40bb0e3870f95948c08d3b7e906ef68cb691786e200', // P2:vu_khuc:phuc_duc:2
+    'v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDox': '47a8c44195a0f072ff6f5c6b3ed4c21460e456b85e58773eeaeaae342989130b', // P2:vu_khuc:tai_bach:1
+    'v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoy': 'c776e3aaeb17ba2a5e814ae3a78d759c8ee950ae02a084e00d91616e37d779b4', // P2:vu_khuc:tai_bach:2
+    // REVISIONS-22 text successors of the four rejected batch-F units (independent AI reviews 2026-11-13): the Tham Lang / Phu The pair
+    // is presence-only (no servedUnder, served); the Pha Quan / Tu Tuc pair cites P2-J2-604 / P2-KIAN (AUTHORITY_V2, unserved while the v2 lane is off).
+    'v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6MQ': '9397aa059cf41ab8141cf8b5c2e25917582cb66cec3f20cccab645c9d1ae3123', // P2:tham_lang:phu_the:1
+    'v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6Mg': 'cd320f82b0ff78095c927ad3387b086f39f35764394a942e14c64a6a9e213813', // P2:tham_lang:phu_the:2
+    'v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE': '10bbba4bb9871bb594b82344b1b5112b6689f983a7c8a9d955f98f41a30c2225', // P2:pha_quan:tu_tuc:1
+    'v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI': '3942eaf712c035c4b50cae0a5219a0b7bcebfff9b902eec17424c5af33106a78', // P2:pha_quan:tu_tuc:2
+    // Batch G palace cohorts (*-g-cohort, independent AI reviews): the two Thien Luong / Quan Loc units approved (READY, presence-only,
+    // served); the Thien Phu / Quan Loc and Tu Vi / Tu Tuc units, rejected at their first digests, are released on their approved
+    // REVISIONS-23 text successors (P2-KONG / P2-J2-604 / P2-KIAN cited, AUTHORITY_V2, unserved while the v2 lane is off).
+    'v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6MQ': '3bb2d2a4008a483457a6cb8fa5222e53db2d08dd13dae0f361a02afab72baf53', // P2:thien_luong:quan_loc:1
+    'v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6Mg': '6678d105ed5ab05923fbd55096094f9c480fe9c0a271a4ced5e4fdfc26415838', // P2:thien_luong:quan_loc:2
+    'v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE': '8a97324a18652f42725541259fc25184f03101e3737cb0d1c4b078eee56aa330', // P2:thien_phu:quan_loc:1 (REVISIONS-23)
+    'v3u-UDI6dHVfdmk6dHVfdHVjOjE': '17f128c9106b288acf018e292cdac8a1adcc208b4881c6a9196669c5667e925e', // P2:tu_vi:tu_tuc:1 (REVISIONS-23)
+    // Batch H (P2-SISHA cited, AUTHORITY_V2, unserved while the v2 lane is off).
+    'v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjY': '877ae5bbaf529b31148857de9a0c5c7cef786aff81356bc46f65cf064cdb0607', // P2:thai_am:phu_mau:6
+    'v3u-UDI6dGhpZW5fY286dHVfdHVjOjc': 'ff0480aaf86345d6788222fa04a54feaf9ab7a60e2cbe0ddd8023b408f765b8d', // P2:thien_co:tu_tuc:7 (REVISIONS-24; P2-J2-604 cited, AUTHORITY_V2)
     // Supporting-star contextual (function-palace) units, two independent approvals each: Giải Thần × Điền Trạch :1 and
     // × Tài Bạch :1, Thiên Không × Mệnh :1 (Đào Hoa), Thái Tuế × Mệnh :1 (Hoa Cái), Tướng Quân × Mệnh :1 (female),
     // Lưu Hà × Mệnh :1 (male) and :2 (female). Phá Toái × Mệnh :1 stays withheld.
@@ -153,11 +195,14 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6bHV1X2hhOm1lbmg6Mg': 'a336f9406270f4f41657db066c96b2af6cbe0f590a0a4645731944614c784402',
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
-// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
-// The v1 base (#430 merge, D-8a and D-8 S1/S2) serves every v1-declared release, Thien Co 03a included; the listed records cite
-// AUTHORITY_V2 decisions and stay unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null. The real runtime serves
+// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
+// base (#430 merge, D-8a and D-8 S1/S2) serves every v1-declared release, Thien Co 03a included; the AUTHORITY_V2 base (#530 merge
+// 8bb26890) carries every decision the V3_COMMITTED_V2_CITED records cite, so none is unserved. The real runtime serves
 // V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
-export const V3_COMMITTED_UNSERVED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE"]);
+export const V3_COMMITTED_UNSERVED = Object.freeze([]);
+// Released records whose servedUnder cites AUTHORITY_V2 decisions: served only through the v2 lane, so they are unserved when the lane
+// is off (an explicit null V3_DOMAIN_AUTHORITY_V2_BASE, used by the lane-off controls) and served at the reviewed base.
+export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI", "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjE", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjI", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDox", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoy", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI", "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE", "v3u-UDI6dHVfdmk6dHVfdHVjOjE", "v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjY", "v3u-UDI6dGhpZW5fY286dHVfdHVjOjc"]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

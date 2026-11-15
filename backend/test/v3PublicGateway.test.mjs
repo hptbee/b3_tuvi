@@ -32,6 +32,23 @@ test('default public endpoint serves only the committed release under every clie
  for(const body of [{input,selection,unitId:'H-MC-03'},{input,selection,sourceProfile:'T1_TANBIEN'},{input,selection,boxes:[]},{input:{...input,boxes:[]},selection},{input,selection:{...selection,unitId:PILOT_UNIT_ID}},{input,selection:{starId:'tu_vi',palaceId:'made_up'}},{input:{...input,year:null},selection}]){const r=await h.post(body);assert.equal(r.status,400);assert.doesNotMatch(await r.text(),privatePattern);}
  for(const p of ['/api/released-interpretations/v3/H-MC-03','/docs/knowledge/research/v3-p5-domain-completeness/units.authored.json','/__internal/v3-preview','/api/v3-preview','/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json','/api/released-interpretations/v3/unknown']){const r=await fetch(h.url+p);assert.equal(r.status,404);assert.doesNotMatch(await r.text(),privatePattern);}
 });
+test('default public endpoint serves AUTHORITY_V2-cited released records on their engine-cast APPLIES witnesses and not on their negatives',async t=>{
+ // Formerly unserved while V3_DOMAIN_AUTHORITY_V2_BASE was null; served now that it is the reviewed main merge (8bb26890, #530).
+ const h=await host(t,defaultV3Release),artifact=JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
+ const samples=[['P2:pha_quan:dien_trach:1','v3-p2-dien-trach-units-d2'],['P2:thien_tuong:tai_bach:2','v3-p2-tai-bach-units-d2'],['P2:thai_am:phu_mau:6','v3-p2-batch-h-units'],['P2:thien_co:tu_tuc:7','v3-p2-batch-h-units']];
+ for(const [id,packet] of samples){
+  const row=artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(id).toString('base64url'));assert.equal(row?.publication,'released',id);
+  const [,starId,palaceId]=id.split(':'),cases=JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${packet}/witness-inputs.json`,import.meta.url),'utf8')).cases.filter(c=>c.unitId===id&&c.input);
+  const positives=cases.filter(c=>c.expected==='APPLIES'&&c.id!=='P2:thien_tuong:tai_bach:2#opposite_only_tail_star'),negatives=cases.filter(c=>c.expected==='DOES_NOT_APPLY'||c.expected==='EXCLUDED');
+  assert.ok(positives.length&&negatives.length,id);
+  for(const c of [...positives,...negatives]){
+   const res=await h.post({input:{...c.input,name:''},selection:{starId,palaceId}});assert.equal(res.status,200);const d=await res.json();assert.doesNotMatch(JSON.stringify(d),privatePattern);
+   const mine=d.interpretations.filter(i=>i.paragraphs[0]===row.publicContent.paragraphs[0]);
+   if(c.expected==='APPLIES'){assert.equal(d.availability,'released',c.id);assert.equal(mine.length,1,c.id);assert.equal(mine[0].applicability,'APPLIES');assert.equal(mine[0].starId,starId);assert.equal(mine[0].palace,palaceId);}
+   else assert.equal(mine.length,0,`${c.id} (${c.expected}) not served`);
+  }
+ }
+});
 test('explicit released fixture serves only selected pilot on an authoritative real chart; all adverse conditions/disclosures remain',async t=>{
  const runtime=runtimeOf(approved()),h=await host(t,runtime);assert.equal(runtime.releasedCount(),1);
  const res=await h.post();assert.equal(res.status,200);const dto=await res.json();assert.equal(dto.availability,'released');assert.equal(dto.interpretations.length,1);
@@ -129,9 +146,46 @@ test('declared production image data supports canonical checks and real released
         'docs/knowledge/research/v3-p2-tat-ach-units-d2/tat-ach-units.json',
         'docs/engineering/release-preparation/tu-tuc-d2-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json',
+        'docs/engineering/release-preparation/tu-tuc-e-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-e-units/tu-tuc-units-e.json',
+        'docs/engineering/release-preparation/no-boc-e-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-e-units/no-boc-units-e.json',
+        'docs/engineering/release-preparation/dien-trach-e-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-e-units/dien-trach-units-e.json',
+        'docs/engineering/release-preparation/huynh-de-e-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-e-units/huynh-de-units-e.json',
+        // Same-ID palace source successors (palace-successor-pins.v1.json): r2 cohorts and units packets.
+        'docs/engineering/release-preparation/phu-the-d2-r2-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/no-boc-e-r2-vk1-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/no-boc-e-r2-td2-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/no-boc-e-r2-td3-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/dien-trach-e-r2-vk3-cohort/candidates.authored.json',
+        'docs/engineering/release-preparation/huynh-de-e-r2-lt3-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json',
+        'docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json',
+        'docs/knowledge/research/v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json',
+        'docs/knowledge/research/v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json',
+        'docs/engineering/release-preparation/phu-mau-f-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-f-units/phu-mau-units-f.json',
+        'docs/engineering/release-preparation/phuc-duc-f-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-f-units/phuc-duc-units-f.json',
+        'docs/engineering/release-preparation/tai-bach-f-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-f-units/tai-bach-units-f.json',
+        'docs/engineering/release-preparation/phu-the-f-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-f-units/phu-the-units-f.json',
+        'docs/engineering/release-preparation/tu-tuc-f-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-f-units/tu-tuc-units-f.json',
+        'docs/engineering/release-preparation/quan-loc-g-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-g-units/quan-loc-units-g.json',
+        'docs/engineering/release-preparation/tu-tuc-g-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json',
+        'docs/engineering/release-preparation/phu-mau-h-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json',
+        'docs/engineering/release-preparation/tu-tuc-h-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-batch-h-units/tu-tuc-units-h.json',
         'docs/planning/adoption/M3-D3.ai-delegated.json',
         'docs/planning/adoption/P2-SETS.ai-delegated.json',
-        // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (the v2 lane stays off; V3_DOMAIN_AUTHORITY_V2_BASE=null).
+        // AUTHORITY_V2 records cited by the D-2 servedUnder source refs (source refs only: the Git-less image never opens the v2 lane).
         'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json',
         'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',
         'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',
@@ -145,6 +199,7 @@ test('declared production image data supports canonical checks and real released
   'backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json',
+  'backend/src/knowledge/semantics/interpretationV3/palace-successor-pins.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-remaining-menh-relations.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-witness-successors.v1.json',
   'docs/knowledge/research/v3-m3-menh-liem-trinh-09-editorial/candidates.authored.json',
@@ -226,11 +281,17 @@ test('declared production image data supports canonical checks and real released
   'M3:menh:thien_co:03a',
   'M3:menh:thien_luong:02','M3:menh:thien_luong:07a','M3:menh:thien_tuong:02',
   'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02',
-  // Decisions-2 palace units released on main under AUTHORITY_V2 citations (unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null).
+  // Decisions-2 palace units released on main under AUTHORITY_V2 citations (served on a Git runtime at V3_DOMAIN_AUTHORITY_V2_BASE, never by the Git-less image).
   'P2:cu_mon:tat_ach:1','P2:pha_quan:dien_trach:1','P2:thai_duong:phuc_duc:1','P2:thien_dong:dien_trach:1','P2:thien_phu:phuc_duc:1',
-  'P2:thien_tuong:huynh_de:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:thien_tuong:tu_tuc:1'
+  'P2:thien_tuong:huynh_de:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:thien_tuong:tu_tuc:1',
+  // Later D-2 / batch E-F-G palace units released under the same AUTHORITY_V2 citations (including the same-ID source successor P2:thien_dong:phu_the:1).
+  'P2:liem_trinh:huynh_de:1','P2:liem_trinh:huynh_de:2','P2:liem_trinh:huynh_de:3','P2:pha_quan:tu_tuc:1','P2:pha_quan:tu_tuc:2','P2:that_sat:tu_tuc:1','P2:that_sat:tu_tuc:2',
+  'P2:thien_dong:no_boc:1','P2:thien_dong:no_boc:3','P2:thien_dong:phu_mau:1','P2:thien_dong:phu_mau:2','P2:thien_dong:phu_the:1',
+  'P2:thai_am:phu_mau:6','P2:thien_co:tu_tuc:7', // batch H (Tử Tức :7 on its REVISIONS-24 text successor)
+  'P2:thien_phu:quan_loc:1','P2:tu_vi:tu_tuc:1', // REVISIONS-23 batch-G text successors
+  'P2:vu_khuc:dien_trach:1','P2:vu_khuc:dien_trach:2','P2:vu_khuc:dien_trach:3','P2:vu_khuc:no_boc:3','P2:vu_khuc:phuc_duc:1','P2:vu_khuc:phuc_duc:2','P2:vu_khuc:tai_bach:1','P2:vu_khuc:tai_bach:2'
  ].sort());
- assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority
+ assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority (v1 or AUTHORITY_V2)
  assert.equal(fs.existsSync(path.join(dir,'.git')),false);
  assert.equal(image.interpret({day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}).availability,'released');
  // A released supporting contextual unit executes from the image-admitted pinned sources alone.

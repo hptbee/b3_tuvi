@@ -7,14 +7,14 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readV3Inputs, readV3Text, deriveV3Release, V3_LIBRARY} from '../scripts/buildV3Release.mjs';
 import {servedUnderOf} from '../src/knowledge/v3Release/v3Inputs.js';
-import {createV3ReleaseRuntime, createV3Interpreter, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
+import {createV3ReleaseRuntime, createV3Interpreter, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
-import {tokenOf, DECISIONS2_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
-import {inspectAuthority, activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
+import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {inspectAuthority, activeDecisions, COMBINED_AUTHORITY_MODE} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {createSimulatedAdoption} from '../src/knowledge/semantics/domainContracts/simulation.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
-import {V3_COMMITTED_UNSERVED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_UNSERVED, V3_COMMITTED_V2_CITED} from './fixtures/v3CommittedRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const D8A = 'MDC-D8A/1#D8A-SOLO';
@@ -38,7 +38,12 @@ const UNITS = {'M3:menh:tham_lang:05a': 'v3-m3-menh-wave2c-units/wave2c-units.js
 const witnesses = id => wave(UNITS[id]).units.find(u => u.unitId === id).witnesses.filter(w => w.kind === 'ENGINE_CAST');
 // Unit ids are P2M3:<star>:menh:<n> or M3:menh:<star>:<n>.
 const starOf = id => id.startsWith('P2M3:') ? id.split(':')[1] : id.split(':')[2];
+// The production capability (v1 at V3_DOMAIN_AUTHORITY_BASE combined with the AUTHORITY_V2 lane at V3_DOMAIN_AUTHORITY_V2_BASE), and the
+// v1 lane alone (explicit null v2 base) as the lane-off control.
 const capability = loadPublishedDomainAuthority(root);
+const v1Capability = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
+const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
+    ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`)];
 const inputs = readV3Inputs();
 const packet = JSON.parse(inputs.packet);
 const synthetic = () => {
@@ -47,12 +52,16 @@ const synthetic = () => {
     return {texts, artifactText: JSON.stringify(artifact)};
 };
 
-test('authority: the pinned accepted base yields exactly the owner D-8a and D-8 (D8-REG) decisions; every failure is a null capability', () => {
-    const report = inspectAuthority(capability);
+test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 12 AUTHORITY_V2 ones; every failure is a null capability', () => {
+    const report = inspectAuthority(v1Capability);
     assert.equal(report.mode, 'OWNER_ADOPTION');
     assert.equal(report.adopted, true);
     assert.equal(report.trustedBaseRevision, V3_DOMAIN_AUTHORITY_BASE);
-    assert.deepEqual([...activeDecisions(capability)].sort(), [D8REG, D8A].sort());
+    assert.deepEqual([...activeDecisions(v1Capability)].sort(), [D8REG, D8A].sort());
+    const combined = inspectAuthority(capability);
+    assert.equal(combined.mode, COMBINED_AUTHORITY_MODE); assert.equal(combined.adopted, true); assert.equal(combined.simulated, false);
+    assert.equal(combined.trustedBaseRevision, V3_DOMAIN_AUTHORITY_BASE); assert.equal(combined.trustedBaseRevisionV2, V3_DOMAIN_AUTHORITY_V2_BASE);
+    assert.deepEqual([...activeDecisions(capability)].sort(), [D8REG, D8A, ...V2_DECISIONS].sort());
     const outside = fs.mkdtempSync(fileURLToPath(new URL('../../.b3/', import.meta.url)) + 'no-repo-');
     try {
         assert.equal(loadPublishedDomainAuthority(outside), null, 'not a repository');
@@ -62,7 +71,7 @@ test('authority: the pinned accepted base yields exactly the owner D-8a and D-8 
     // An earlier accepted base that does not carry the adoption record: no decision, so no capability.
     assert.equal(loadPublishedDomainAuthority(root, Date.now(), '7957930652239e5a18b902e44f3afea771c46c8d'), null);
     // The previous pin (D-8a only, before #430) still yields D-8a alone: D8-REG is honoured only from a base that carries its record.
-    assert.deepEqual([...activeDecisions(loadPublishedDomainAuthority(root, Date.now(), 'b2fe16ff473ddc32d0e680a6d1e5101077cd2efb'))], [D8A]);
+    assert.deepEqual([...activeDecisions(loadPublishedDomainAuthority(root, Date.now(), 'b2fe16ff473ddc32d0e680a6d1e5101077cd2efb', null))], [D8A]);
 });
 
 test('declaration: each declared record carries exactly its own cohort decision in its digest-bound editorial definition', () => {
@@ -74,7 +83,7 @@ test('declaration: each declared record carries exactly its own cohort decision 
     assert.equal(cohortOf('M3:menh:thien_co:03a').decision, D8REG, 'Thien Co 03a is declared under D-8 (D8-REG), not D8A-SOLO');
     assert.equal(pins[1], '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3');
     // No other record declares anything.
-    assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder && !DECISIONS2_UNIT_IDS.includes(r.definition.unitId)).map(r => r.definition.unitId).sort(), [...DECLARED].sort()); // decisions-2 palace units: p2Decisions2Served.integration.test.mjs
+    assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder && !DECISIONS2_UNIT_IDS.includes(r.definition.unitId) && !BATCH_E_DECISION_UNIT_IDS.includes(r.definition.unitId) && !BATCH_F_DECISION_UNIT_IDS.includes(r.definition.unitId) && !BATCH_G_DECISION_UNIT_IDS.includes(r.definition.unitId) && !BATCH_H_DECISION_UNIT_IDS.includes(r.definition.unitId)).map(r => r.definition.unitId).sort(), [...DECLARED].sort()); // decisions-2 palace units: p2Decisions2Served.integration.test.mjs; batch E: p2BatchEServed.integration.test.mjs; batch F: p2BatchFServed.integration.test.mjs
 });
 
 test('declaration: the cohort pin and the declaration rules refuse every missing, extra, wrong or uncited declaration', () => {
@@ -103,21 +112,27 @@ test('declaration: the cohort pin and the declaration rules refuse every missing
 test('committed runtime: declared records are authorized only with an owner capability carrying their own decision', () => {
     const artifactText = fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
     const on = createV3ReleaseRuntime(inputs, artifactText, {root}), off = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => null});
+    const laneOff = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => v1Capability});
     const releasedRows = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released'), released = releasedRows.length;
     // Eleven of the twelve declared records are released; M3:menh:that_sat:19 is withheld by its OD-PP-1 commissioned rejection.
     const releasedDeclared = DECLARED.filter(id => releasedRows.some(c => c.candidateId === tokenOf(id)));
     assert.deepEqual(DECLARED.filter(id => !releasedDeclared.includes(id)), ['M3:menh:that_sat:19']);
     // The real pinned base (merge of #430) carries D-8a and D-8 S1/S2: every released declared record, Thien Co 03a (D8-REG) included, is authorized.
-    assert.deepEqual([...activeDecisions(capability)].sort(), [D8REG, D8A].sort());
-    // Released records citing AUTHORITY_V2 decisions are never served while V3_DOMAIN_AUTHORITY_V2_BASE is null.
-    const unservedV2 = V3_COMMITTED_UNSERVED.filter(id => releasedRows.some(c => c.candidateId === id));
-    assert.deepEqual(unservedV2, [...V3_COMMITTED_UNSERVED], 'every listed unserved record is released in the artifact');
-    assert.equal(on.releasedCount(), released - unservedV2.length);
-    // The previous pin (D-8a only) still drops the D8-REG record: it is honoured only from a base that carries its adoption record.
-    const prior = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: (r, n) => loadPublishedDomainAuthority(r, n, 'b2fe16ff473ddc32d0e680a6d1e5101077cd2efb')});
-    assert.equal(prior.releasedCount(), released - unservedV2.length - 1);
+    assert.deepEqual([...activeDecisions(v1Capability)].sort(), [D8REG, D8A].sort());
+    // Released records citing AUTHORITY_V2 decisions are served at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE: nothing released is unserved.
+    assert.deepEqual([...V3_COMMITTED_UNSERVED], []);
+    const v2Cited = V3_COMMITTED_V2_CITED.filter(id => releasedRows.some(c => c.candidateId === id));
+    assert.deepEqual(v2Cited, [...V3_COMMITTED_V2_CITED], 'every listed AUTHORITY_V2-cited record is released in the artifact');
+    assert.deepEqual(releasedRows.filter(c => packet.records.find(r => r.starId === c.candidateId)?.editorialDefinition.servedUnder?.decisions.some(d => V2_DECISIONS.includes(d))).map(c => c.candidateId).sort(),
+        [...V3_COMMITTED_V2_CITED].sort(), 'the AUTHORITY_V2-cited list is exactly the released records citing v2 records');
+    assert.equal(on.releasedCount(), released);
+    // Lane-off control: with the v1 lane alone the AUTHORITY_V2-cited records are dropped again.
+    assert.equal(laneOff.releasedCount(), released - v2Cited.length);
+    // The previous v1 pin (D-8a only) still drops the D8-REG record: it is honoured only from a base that carries its adoption record.
+    const prior = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: (r, n) => loadPublishedDomainAuthority(r, n, 'b2fe16ff473ddc32d0e680a6d1e5101077cd2efb', null)});
+    assert.equal(prior.releasedCount(), released - v2Cited.length - 1);
     // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
-    assert.equal(off.releasedCount(), released - unservedV2.length - releasedDeclared.length);
+    assert.equal(off.releasedCount(), released - v2Cited.length - releasedDeclared.length);
     // Thien Co 03a (D8-REG) is served on the real base exactly on its literal APPLIES witness; its UNRESOLVED and negative witnesses never serve it.
     const co = releasedRows.find(c => c.candidateId === tokenOf('M3:menh:thien_co:03a'));
     assert.ok(co);
@@ -169,7 +184,7 @@ test('gateway clauses: only an exact owner lift is served; every other row on a 
     const selection = {starId: 'tham_lang', palaceId: 'menh'};
     const meta = {authorityMode: 'OWNER_ADOPTION', adopted: true, simulated: false, lifted: true, flags: [], reasons: [], decisions: [D8A]};
     const good = {unitId: DECLARED[0], result: 'APPLIES_UNDER_CONVENTION', conventions: [], domainContracts: meta};
-    const run = (row, cap = capability) => createV3Interpreter([declared], {root, capability: cap, executorFactory: () => (chart, unitId, cert, opts) => {
+    const run = (row, cap = v1Capability) => createV3Interpreter([declared], {root, capability: cap, executorFactory: () => (chart, unitId, cert, opts) => {
         assert.equal(opts.underDecision, true, 'a declared record is evaluated under its decision');
         return typeof row === 'function' ? row() : row;
     }}).interpret(input, selection);
@@ -188,6 +203,10 @@ test('gateway clauses: only an exact owner lift is served; every other row on a 
         ['CONTESTED', {...good, result: 'CONTESTED', domainContracts: {...meta, lifted: false}}],
         ['null', null], ['throws', () => { throw Error('x'); }]
     ]) assert.equal(run(row).availability, 'not_evaluable', label);
+    // Under the production combined capability a lift is accepted only when its authorityMode is the combined mode.
+    assert.equal(run(good, capability).availability, 'not_evaluable', 'v1-mode lift under the combined capability');
+    assert.equal(run({...good, domainContracts: {...meta, authorityMode: COMBINED_AUTHORITY_MODE}}, capability).availability, 'released', 'combined-mode lift');
+    assert.equal(run({...good, domainContracts: {...meta, authorityMode: COMBINED_AUTHORITY_MODE}}).availability, 'not_evaluable', 'combined-mode lift under v1 alone');
     assert.equal(run(good, null).availability, 'not_evaluable', 'no capability');
     assert.equal(run(good, createSimulatedAdoption()).availability, 'not_evaluable', 'simulated capability');
     assert.equal(run({...good, result: 'DOES_NOT_APPLY', domainContracts: {...meta, lifted: false}}).availability, 'no_applicable');
@@ -208,4 +227,51 @@ test('identity: undeclared released records give byte-identical rows with and wi
         assert.equal(plain(chart, id, 'COMPUTED', {underDecision: true}), null);
     }
     assert.ok(compared > 400);
+});
+
+test('committed runtime: every AUTHORITY_V2-cited released record is served exactly on its APPLIES engine-cast witnesses at the reviewed v2 base, never with the lane off', () => {
+    const artifactText = fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
+    // The default runtime (both production pins) and the lane-off control on the same committed inputs and artifact.
+    const on = createV3ReleaseRuntime(inputs, artifactText, {root});
+    const laneOff = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => v1Capability});
+    const releasedRows = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released');
+    const ids = V3_COMMITTED_V2_CITED.map(t => Buffer.from(t.slice(4), 'base64url').toString());
+    const CONVENTION_DECIDED = new Set(['P2:thien_tuong:tai_bach:2#opposite_only_tail_star', 'P2:thien_tuong:tai_bach:3#opposite_only_tail_star']);
+    // Witnesses from each unit's research packet; a same-ID source successor packet (*-r2) replaces its base packet's cases for that unit.
+    const research = fileURLToPath(new URL('../../docs/knowledge/research/', import.meta.url));
+    const byUnit = new Map(ids.map(id => [id, new Map()]));
+    for (const d of fs.readdirSync(research).sort()) {
+        const f = `${research}${d}/witness-inputs.json`;
+        if (!fs.existsSync(f)) continue;
+        for (const c of JSON.parse(fs.readFileSync(f, 'utf8')).cases ?? []) {
+            if (!byUnit.has(c.unitId) || !c.input) continue;
+            const packets = byUnit.get(c.unitId);
+            if (!packets.has(d)) packets.set(d, []);
+            packets.get(d).push(c);
+        }
+    }
+    let positives = 0, negatives = 0;
+    for (const id of ids) {
+        const packets = byUnit.get(id), names = [...packets.keys()];
+        const chosen = names.find(n => /-r\d+$/.test(n)) ?? (names.length === 1 ? names[0] : null);
+        assert.ok(chosen, `${id}: one witness packet (${names.join(', ')})`);
+        const row = releasedRows.find(c => c.candidateId === tokenOf(id));
+        assert.ok(row, `${id} released`);
+        const [, starId, palaceId] = id.split(':'), selection = {starId, palaceId};
+        const mine = dto => dto.interpretations.filter(i => i.paragraphs[0] === row.publicContent.paragraphs[0]);
+        let unitPositives = 0;
+        for (const c of packets.get(chosen)) {
+            const input = {...c.input, name: ''};
+            // The two Thien Tuong / Tai Bach positives that hold only under the opposite-palace convention are a decisive convention:
+            // never served (fail closed), as in p2Decisions2Served.integration.test.mjs CONVENTION_DECIDED.
+            const expectServed = c.expected === 'APPLIES' && !CONVENTION_DECIDED.has(c.id);
+            const got = mine(on.interpret(input, selection));
+            assert.equal(got.length, expectServed ? 1 : 0, `${c.id} (${c.expected}) on the committed runtime`);
+            if (expectServed) { assert.equal(got[0].applicability, 'APPLIES'); unitPositives++; positives++; } else negatives++;
+            assert.equal(mine(laneOff.interpret(input, selection)).length, 0, `${c.id} not served with the v2 lane off`);
+        }
+        assert.ok(unitPositives >= 1, `${id} served on at least one APPLIES witness`);
+    }
+    assert.ok(positives >= ids.length && negatives > positives, `${positives} positives, ${negatives} negatives`);
+    console.log(`AUTHORITY_V2-cited records served on the committed runtime: ${ids.length} units, ${positives} APPLIES witnesses served, ${negatives} non-APPLIES witnesses not served`);
 });

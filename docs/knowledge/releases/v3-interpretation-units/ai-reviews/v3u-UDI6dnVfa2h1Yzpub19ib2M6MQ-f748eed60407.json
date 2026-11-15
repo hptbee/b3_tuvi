@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6MQ",
+  "reviewedDigest": "f748eed60407e192be01eafcdd6ed5eac407373cba2692a3d5d4a2b2ff31b726",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T09:44:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All 19 cited J2 lines (716-717, 719-735) match refs/derived-juan2.txt byte-for-byte and by LF-span sha256; clauseSha256 of 天府同多奴多婢 verifies. The paragraph renders 多奴多婢 as nhiều người giúp việc, cả nam lẫn nữ (奴 male, 婢 female), which is faithful. Only the four-character clause is quoted; everything else is paraphrase.",
+          "locator": "paragraphs[0]; J2:716"
+        },
+        {
+          "severity": "INFO",
+          "text": "The J2:719 tail 加陀羊火鈴空劫多背主，逃走 is paraphrased accurately as kẻ dưới phần nhiều phản chủ, bỏ trốn, with all six stars listed. The statement that the Vũ Khúc entry has no malefic tail of its own is correct for J2:716. The statement that the J2:732-735 Kình Dương/Đà La/Hỏa Tinh/Linh Tinh entries are covered by the six-malefic arm is correct, because their presence already excludes.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition (Vũ Khúc in Nô Bộc AND same_palace with Thiên Phủ) matches conditionVi. Stating that the pair only shares a palace at Tý or Ngọ is correct and consistent with engineObservedBranchIds [1,7]. The source adds no age, sex, stem or Tứ Hóa condition, and none is invented. The six-malefic host arm, the opposite-palace UNRESOLVED arm and the supporting-star UNRESOLVED arm (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn) all match exclusionVi. The grade-keyed opening 旺宮 is disclosed as not evaluated rather than encoded.",
+          "locator": "definition.condition / exclusion"
+        },
+        {
+          "severity": "LOW",
+          "text": "The CO-1 alternative REPORT_BOTH is encoded but not spelled out. Under it, the supporting-star arm is removed and both readings are shown. The public text gives only the chosen withholding, and the closing sentence that lists the AI-proposed project conventions names the EX-1 reading and the zone scope but not the supporting-star withholding. The effect is conservative (the reading is withheld), so this is not misleading, but the alternative is less fully disclosed than EX-1's.",
+          "locator": "exclusionVi, Văn Xương ... Lộc Tồn sentence; alternatives[CO-1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable polarity is kept at source strength: 多奴多婢 is neither amplified nor softened. The adverse co-host tail (phản chủ, bỏ trốn) is disclosed with its full force for the host, opposite-palace and tam hợp scenarios. The caution says plainly that other readings, including adverse ones, are not erased. Nothing is netted.",
+          "locator": "paragraphs, exclusionVi, cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The phrase không được xét ở đây và không bị bỏ qua (sourceExplanationVi), and the similar các sao ấy không bị bỏ qua: lời luận không được đưa ra, can read as contradictory to a lay reader. The intended meaning is that the item is not evaluated but is disclosed, or that it blocks the reading. A wording such as chưa được xét nhưng được nêu rõ ở đây would be clearer. The meaning is recoverable, and the classical terms (đồng cung, đối cung, tam hợp, sát tinh) are used correctly.",
+          "locator": "sourceExplanationVi; exclusionVi opposite-palace sentence"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The EX-1 attachment dispute is shown neutrally: both readings and their consequences are given, the text says it is undecided, and the app's choice is stated as the more cautious one. The opposite-palace gap (the source is silent; the reading is withheld; the adverse consequence under the opposite-inclusive reading is named) and the tam hợp gap (not evaluated; the reading may still be given; the adverse consequence under tam phương tứ chính is named) follow KIAN-A modified. Brightness of the 旺宮 opening and the undefined 耗/忌 operands are disclosed. The closing sentence marks these as AI-proposed project conventions, not adopted by the owner.",
+          "locator": "exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The PAIR_LEVEL alternative argues that, because the J2:719 tail attaches only to Thiên Phủ's own 武曲同 sub-clause, it does not govern the Vũ Khúc entry. That sub-clause covers the same Vũ-Phủ configuration, so the two readings really differ on whether a co-host entry's tail reaches across entries, more than on entry-level versus pair-level attachment. The text is not self-contradictory: it is disclosed as undecided and the conservative reading is applied. It is flagged so the owner can consider it when deciding.",
+          "locator": "exclusionVi, Có cách hiểu khác ... sentence; alternatives[EX-1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The B3-ADJ-v1-016 HOST_ONLY alternative (a malefic only in the opposite palace is not evaluated, so the reading would be given) is implied by sách không nói rõ but not stated as an explicit outcome. Its opposite, the opposite-inclusive adverse reading, is stated. This satisfies KIAN-A modified (UNRESOLVED, never dropped). It is noted for completeness.",
+          "locator": "exclusionVi, Sao chỉ ở cung đối diện sentence"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction: the caution frames this as a classical favourable reading, not a guarantee about real people. conditionVi limits the scope to servants and subordinates. There is no scientific claim, no score and no netting. No internal codes, convention ids, line numbers, rights status or UNRESOLVED tokens appear in the public text.",
+          "locator": "cautionVi, conditionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Vũ Khúc entry of the Nô Bộc section is correct. sourceAuthentication and rights are UNRESOLVED in every citation and in the definition, and nothing claims otherwise. The canonical unverified-source sentence is added by the server per servingRules. The relation notice mentions that the Thiên Phủ entry has its own agreeing clause without quoting it. The two-character term hao kỵ is the only peer wording echoed, and it is not a clause quote. The public content and editorial fields are identical, and every sentenceMap sha256 verifies over the JSON-encoded field value.",
+          "locator": "attributionVi, sourceDisclosureVi, relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit P2:vu_khuc:no_boc:1 (天府同多奴多婢, J2:716) renders the favourable Vũ Khúc + Thiên Phủ in Nô Bộc reading faithfully at source strength. The condition (the pair shares the palace, only at Tý or Ngọ) and all three exclusion arms match the encoded definition: the six malefics in the palace exclude under EX-1; a malefic only in the opposite palace leaves the reading UNRESOLVED and withheld; Văn Xương, Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in the palace leaves it UNRESOLVED. The EX-1 attachment dispute is disclosed with both readings and their consequences. The opposite-palace and tam hợp gaps follow KIAN-A modified, with the adverse alternatives named. The brightness-keyed entry opening is disclosed as not evaluated, and the conventions are marked as AI proposals not adopted by the owner. There is no certain prediction, no internal code, no rights claim and no quote of an unreleased peer clause. Cited lines and hashes verify. Findings are LOW only: the CO-1 REPORT_BOTH and HOST_ONLY alternatives are implied rather than spelled out, the PAIR_LEVEL rationale is thin, and the not-evaluated-but-not-ignored wording is slightly awkward.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json bc26d6f70ab25d32 (read in full), INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read in full), RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read in full), P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read in full), derived-juan2.txt b824c61e1bdec55e (lines 711-738 read, cited lines hash-checked), no-boc-units-e-r2.json 3424dfddb51aae3e (this unit compared), relations.json e269428566242f34 (searched for this cell and SCOPE-1), conventions.json 87c7cae61c1ce108 (EX-1, B3-ADJ-v1-016, CO-1, RU.UNDEFINED_SET, SCOPE-1 read), p2-conventions.json 57157f09ce3b0bac (read in full), contract.authored.json ec54d07a5c660ee1 (read in full); RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a hash-checked only, not read. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
