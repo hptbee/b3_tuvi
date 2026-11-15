@@ -104,6 +104,7 @@
       }
     },
     "activation": "Nothing here activates on its own. Activation needs, in order: the owner's comment; a reviewable PR adding the scope extension file, appending {path, sha256} to V2_SCOPE_EXTENSIONS (authorityV2.js) and V3_V2_SCOPE_EXTENSIONS (v3Inputs.js), adding the record and appending its LF sha256 to adoptionPins.v2.json; owner merge to main; then a separate reviewed change moving V3_DOMAIN_AUTHORITY_V2_BASE to that merge. Placeholders (<...>) make both templates fail closed if copied unchanged: ADOPTION_PLACEHOLDER for the record, and a parse refusal for the extension.",
-    "placeholderNote": "Every <...> value is a placeholder. In the record template it is refused as ADOPTION_PLACEHOLDER; in the extension template any '<' or '>' in a text field makes parseV2ScopeExtension refuse it, so neither template can activate if copied unchanged."
+    "placeholderNote": "Every <...> value is a placeholder. In the record template it is refused as ADOPTION_PLACEHOLDER; in the extension template any '<' or '>' in a text field makes parseV2ScopeExtension refuse it, so neither template can activate if copied unchanged.",
+    "recommendedPath": "Option B (one-off for MDC-P2BR/1). The exact files are staged at docs/planning/adoption/pending/P2-BR/ (AUTHORITY_V2.scope-001.staged.json, P2-BR.adoption.v2.staged.json); only the owner comment URL, verbatim text and comment time are placeholders. scripts/trust/finish-p2br-adoption.mjs fills them after the owner comment exists. The templates below remain for reference; the staged files supersede them."
   }
 }

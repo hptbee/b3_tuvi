@@ -1,0 +1,22 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off scope extension of the AUTHORITY_V2 lane (Option B of docs/planning/adoption/P2-BR.ADOPTION_HANDOFF.md): adds contract MDC-P2BR/1 only, for owner decisions OD-D1D6-P2-01 and OD-D1D6-P2-01a. It is not a reusable policy; any further scope extension needs a new owner decision on the mechanism. Scope only: this file adopts no decision and activates nothing.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-D1D6-P2-02",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>",
+    "verbatim": "<OWNER_VERBATIM: the owner's comment text, copied exactly>",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-P2BR/1",
+      "decisions": [
+        "P2-BR",
+        "P2-BR-DN",
+        "P2-D6-LABELS"
+      ]
+    }
+  ]
+}
