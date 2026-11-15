@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg",
+  "reviewedDigest": "8b8a776854f3195ba2f5180259854da8127bc3548dd806a24e271ea22753b8a9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T09:44:36Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All 19 cited J2 lines (716-735 except 718) match refs/derived-juan2.txt verbatim and by LF sha256. The paragraph renders 太陰同得力 (J2:717) faithfully as Thái Âm đồng cung thì đắc lực (servants give real help). The Hán-Việt quotes of the tails (gia Dương Đà Hỏa Linh hữu bối chủ chi nô, nhược kiến Không Kiếp oán chủ hội tẩu) and their glosses are accurate. The co-host Thái Âm limbs 陷地全無 and 廟地得力成行, the opening 天同得力旺相 and the supporting-star entries J2:727-735 are described correctly. Nothing is copied at length.",
+          "locator": "publicContent.paragraphs, exclusionVi, sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The encoded EX-1 alternative (PAIR_LEVEL, definition.alternatives[0]) removes the whole host-palace six-malefic arm $.items[0]. That arm is also the only encoding of the co-host Thái Âm tail 加羊陀火鈴空劫，雖有而走 (J2:720). The public text and exclusionArms[0] say that tail is subsumed in that arm. But the Thái Âm tail directly follows 天同同旺主, so it binds the Đồng-Âm pair under either attachment reading. Under CO-1 (chosen and unchanged in this alternative), an adverse co-host clause whose trigger is met withholds the candidate. Under PAIR_LEVEL, then, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không or Địa Kiếp sitting in Nô Bộc with Đồng Âm at Tý would make this favourable reading APPLY, and the co-host adverse limb would be silently dropped. The batch-E r2 notes for the sibling units show that each unit's PAIR_LEVEL alternative was tailored separately: thien_dong:3 keeps the host-malefic exclusion. This unit's alternative also needs to keep a host-presence arm for the six stars, attributed to CO-1 / J2:720. Without it, the public sentence 'Mục Thái Âm ... chúng đã nằm trong trường hợp trên' is false under an encoded alternative, which breaks Rule E and the KIAN never-dropped requirement for that alternative.",
+          "locator": "definition.alternatives[0] (EX-1 PAIR_LEVEL) vs exclusionVi; lineage.exclusionArms[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The chosen form matches the public text. The conditions are Thiên Đồng and Thái Âm in Nô Bộc (only at Tý or Ngọ). Six malefics in the palace EXCLUDE. Opposite-palace-only presence is UNRESOLVED (withheld). Tam hợp is not evaluated, with the adverse reading disclosed. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn present gives UNRESOLVED. Thái Âm at Ngọ (branch 7) gives UNRESOLVED, keyed by branch with no brightness leaf. No age, sex, brightness or Tứ Hóa condition is invented, and the reading is scoped to servants.",
+          "locator": "definition.condition/exclusion; conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable 得力 keeps its strength without amplification. The adverse readings are shown at full strength: there are servants who betray the master; servants resent the master and leave; at Ngọ, the 陷 limb 全無 means no servants at all. The opposite-palace and tam hợp disclosures restate the adverse reading instead of dropping it. The caution says the favourable reading does not erase adverse readings. The polarity defect that exists only under the EX-1 alternative is recorded under conditional_applicability.",
+          "locator": "exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Vietnamese is accurate and natural, and the classical terms (đắc lực, vượng tướng, đất hãm, đối cung, tam hợp, tam phương tứ chính, hao kỵ) are kept. exclusionVi is very long and dense; splitting it into shorter items would read better. This is a style note only.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Most disputes are disclosed neutrally: the EX-1 attachment dispute, with its alternative named; the opposite-palace dispute (KIAN, with the HOST_PLUS_OPPOSITE reading); tam hợp not evaluated; grade-keyed limbs not evaluated (the opening 旺相 and Thái Âm's 廟地得力成行); and the undefined 耗/忌 members. Two encoded alternatives are not described explicitly. One is B3-ADJ-v1-016 HOST_ONLY, under which a malefic only in the opposite palace is not evaluated. The other is CO-1 REPORT_BOTH, under which the supporting-star entries do not withhold. The text states the supporting-star withholding as a plain rule, not as a project convention. The closing convention sentence partly covers this. SCOPE-1 is not engaged in a way that changes this pair clause, because the base opening is disclosed as not evaluated, and no unreleased peer clause is quoted.",
+          "locator": "exclusionVi final sentence; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction about the reader. The caution frames the text as a classical favourable reading, not a guarantee. The brightness statement about the registered profiles is presented as a project convention, not as an evaluation of brightness. No scientific claims, internal codes or rights status appear in the public text.",
+          "locator": "cautionVi; exclusionVi (Thái Âm ở đất hãm)"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is to Tử Vi Đẩu Số Toàn Thư, iztro transcription, juan 2, the Thiên Đồng entry of Nô Bộc, which matches the cited lines. Source authentication and rights stay UNRESOLVED in the definition and citations and are not claimed in public text. The conventions are disclosed as AI-proposed and not owner-approved, which fits the P2-SETS record (effective only after the owner merges to main).",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of unit P2:thien_dong:no_boc:2 (太陰同得力, J2:717), digest 8b8a7768. The served (chosen) definition matches the public Vietnamese text. That text is faithful to the source and preserves both polarities: favourable 得力, and the adverse tails 有背主之奴 / 怨主會走 plus the co-host 陷地全無 at Ngọ. It discloses the opposite-palace and tam hợp gaps, the EX-1 attachment dispute and the grade-keyed limbs it does not evaluate. It contains no internal codes, rights claims, certain predictions or quotes of unreleased peer clauses. The record is rejected on one MEDIUM finding. The encoded EX-1 PAIR_LEVEL alternative drops the only host-presence arm for the six malefics. That arm is also the sole encoding of the co-host Thái Âm tail 加羊陀火鈴空劫，雖有而走 (J2:720), which binds this pair under any attachment reading and withholds the reading under CO-1. Under that alternative the favourable reading would therefore apply with a malefic in Nô Bộc, contradicting the public statement that the Thái Âm adverse limb is covered. Fix: keep a host-presence six-malefic arm attributed to CO-1 / J2:720 in the EX-1 alternative. Optionally, also disclose the HOST_ONLY and REPORT_BOTH alternatives explicitly.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 8bd4fd86e0884518 (read in full); refs INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (full); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (full); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (full); derived-juan2.txt b824c61e1bdec55e (lines 706-740, cited spans hash-checked); no-boc-units-e-r2.json 3424dfddb51aae3e (three units, notes, witnesses); relations.json e269428566242f34 (entries for thien_dong-no_boc); conventions.json 87c7cae61c1ce108 (EX-1, B3-ADJ-v1-016, CO-1, R-GRADE, RU.UNDEFINED_SET, SCOPE-1); p2-conventions.json 57157f09ce3b0bac (full); contract.authored.json ec54d07a5c660ee1 (full); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (full). RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a was checksum-verified but not read. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

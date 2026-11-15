@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "pha_toai",
+  "reviewedDigest": "0c7db9ba7cb4d591b9fb8e6a4c85f5834f8395c828ce86f6180497b8a4e7a2c9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T15:45:23Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All public statements match the complete §3.55 context (lines 1413-1417): Hỏa đới Kim; táo bạo, chóng chán, phá ngang, hao tán; gây trở ngại trong mọi công việc; Mệnh có Lưu tọa thủ gặp Phá đồng cung (toán quân lưỡng phá): dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. Nothing invented; no uncited sentence of the section is omitted. The cited anchors are minimal, but the full section is supplied in sourceContexts.",
+          "locator": "sourceContexts[0]:1413-1417"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Structured-field mismatch: claims.conditions[0] (luu_pha_menh) encodes cohostStarId \"pha_toai\" (the record's own star) and sourceSubject \"Lưu Hà\" as settled values, while the public text (sections[4].paragraphs[1]) states that \"Lưu\" = Lưu Hà is only a contextual inference and that \"Phá\" may mean Phá Toái alone or both Phá Toái and Phá Quân. Under the second reading the encoded pair condition (scope PAIR_ONLY) over-generalises. Fix (structured claim): represent the Phá operand as unresolved alternatives ([pha_toai] vs [pha_toai, pha_quan]) and mark sourceSubject Lưu Hà as an inference, or bind the whole operand as UNRESOLVED. Not executable today (LUU_HA_PROFILE_UNRESOLVED_NOT_EXECUTABLE), hence MEDIUM rather than HIGH.",
+          "locator": "claims.conditions[0].cohostStarId; claims.conditions[0].sourceSubject"
+        },
+        {
+          "severity": "LOW",
+          "text": "sections[3] says the favourable reading applies \"khi cung Mệnh có sao Lưu tọa thủ và gặp Phá đồng cung\" without repeating that the Phá operand is undetermined; the limitation is disclosed in sections[4], so this is a clarity point only. Optional: add \"(chữ Phá chưa xác định, xem phần Giới hạn)\".",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable reading kept at full strength including \"gây trở ngại trong mọi công việc\"; favourable reading kept without amplification and explicitly scoped as a co-location case, not Phá Toái's own favourable meaning. No period- or sex-specific statement exists in §3.55.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Repetitive phrasing: \"Theo sách, cung Mệnh có Lưu tọa thủ gặp Phá đồng cung, sách ghi kèm chữ ...\". Suggested: \"Sách ghi: cung Mệnh có Lưu tọa thủ gặp Phá đồng cung (kèm chữ “toán quân lưỡng phá”) thì dũng mãnh, ...\".",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public facts contradict public prose: publicContent.facts.themes[1] (luu_pha_menh_pair) has disputed:false while its own labelVi says \"cách hiểu chưa xác định\", and the disputes list is empty although sections[4].paragraphs[1] discloses two unresolved readings of \"Phá\" and an inferred \"Lưu\". Fix (structured claim): set themes[1] disputed:true and add a disputes entry for the two readings of \"Phá\" in §3.55 (Phá Toái only vs Phá Toái and Phá Quân) and for the contextual \"Lưu\" = Lưu Hà inference.",
+          "locator": "publicContent.facts.themes[1].disputed; disputes"
+        },
+        {
+          "severity": "INFO",
+          "text": "Prose disclosure is good: both readings presented neutrally, \"lưỡng phá\" noted, §8.44 paraphrased rather than quoted (OD-SRC-TB-01), cross-reference attributed to the compiler; the unexplained \"toán quân lưỡng phá\" is acknowledged.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claims beyond the section; app-behaviour statements (no brightness, no automatic interaction rules) are permitted app facts; no inference from name or placement; no certain prediction.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to §3.55 Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang); no Han characters; no rights, authentication, review or release status in public text; only short source phrases reused; §8.44 not quoted. Authentication and rights remain UNRESOLVED.",
+          "locator": "sections[4].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the revised public wording against the complete §3.55 source context and the operator-supplied §8.44 note. The public text is faithful, polarity-preserving, conditional and discloses neutrally that \"Lưu\" is a contextual inference and that \"Phá\" may mean Phá Toái alone or both Phá Toái and Phá Quân. Rejected solely because structured fields contradict that disclosure: the condition encodes cohostStarId pha_toai and sourceSubject Lưu Hà as settled, the public facts theme is disputed:false while its label says the reading is undetermined, and the disputes list is empty. These require a structured-claim revision, outside the wording-revision mechanism.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

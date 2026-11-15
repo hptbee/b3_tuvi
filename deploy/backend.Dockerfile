@@ -156,6 +156,32 @@ COPY docs/engineering/release-preparation/tat-ach-d2-cohort/candidates.authored.
 COPY docs/knowledge/research/v3-p2-tat-ach-units-d2/tat-ach-units.json /app/docs/knowledge/research/v3-p2-tat-ach-units-d2/
 COPY docs/engineering/release-preparation/tu-tuc-d2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-d2-cohort/
 COPY docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json /app/docs/knowledge/research/v3-p2-tu-tuc-units-d2/
+COPY docs/engineering/release-preparation/tu-tuc-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-e-cohort/
+COPY docs/knowledge/research/v3-p2-batch-e-units/tu-tuc-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
+COPY docs/engineering/release-preparation/no-boc-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-e-cohort/
+COPY docs/knowledge/research/v3-p2-batch-e-units/no-boc-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
+COPY docs/engineering/release-preparation/dien-trach-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/dien-trach-e-cohort/
+COPY docs/knowledge/research/v3-p2-batch-e-units/dien-trach-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
+COPY docs/engineering/release-preparation/huynh-de-e-cohort/candidates.authored.json /app/docs/engineering/release-preparation/huynh-de-e-cohort/
+COPY docs/knowledge/research/v3-p2-batch-e-units/huynh-de-units-e.json /app/docs/knowledge/research/v3-p2-batch-e-units/
+COPY docs/engineering/release-preparation/phu-mau-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-mau-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/phu-mau-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/phuc-duc-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phuc-duc-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/phuc-duc-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/tai-bach-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tai-bach-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/tai-bach-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/phu-the-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-the-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/phu-the-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/tu-tuc-f-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-f-cohort/
+COPY docs/knowledge/research/v3-p2-batch-f-units/tu-tuc-units-f.json /app/docs/knowledge/research/v3-p2-batch-f-units/
+COPY docs/engineering/release-preparation/quan-loc-g-cohort/candidates.authored.json /app/docs/engineering/release-preparation/quan-loc-g-cohort/
+COPY docs/knowledge/research/v3-p2-batch-g-units/quan-loc-units-g.json /app/docs/knowledge/research/v3-p2-batch-g-units/
+COPY docs/engineering/release-preparation/tu-tuc-g-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-g-cohort/
+COPY docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json /app/docs/knowledge/research/v3-p2-batch-g-units/
+COPY docs/engineering/release-preparation/phu-mau-h-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-mau-h-cohort/
+COPY docs/knowledge/research/v3-p2-batch-h-units/phu-mau-units-h.json /app/docs/knowledge/research/v3-p2-batch-h-units/
+COPY docs/engineering/release-preparation/tu-tuc-h-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-h-cohort/
+COPY docs/knowledge/research/v3-p2-batch-h-units/tu-tuc-units-h.json /app/docs/knowledge/research/v3-p2-batch-h-units/
 COPY docs/planning/adoption/M3-D3.ai-delegated.json /app/docs/planning/adoption/
 COPY docs/planning/adoption/P2-SETS.ai-delegated.json /app/docs/planning/adoption/
 # AUTHORITY_V2 records cited by the D-2 servedUnder declarations (source refs of the registered records; the v2 lane stays off).
@@ -166,6 +192,18 @@ COPY docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.autho
 COPY docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json /app/docs/knowledge/research/v3-p2-phu-the-units-2/
 COPY docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-batch2-cohort/
 COPY docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json /app/docs/knowledge/research/v3-p2-no-boc-units-2/
+# Same-ID palace source successors (palace-successor-pins.v1.json, unitSuccessors:true): the r2 cohorts and units packets the palace registry
+# reads and hash-checks. Without them the registry falls back to null and the palace units are not served.
+COPY docs/engineering/release-preparation/phu-the-d2-r2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-the-d2-r2-cohort/
+COPY docs/engineering/release-preparation/no-boc-e-r2-vk1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-e-r2-vk1-cohort/
+COPY docs/engineering/release-preparation/no-boc-e-r2-td2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-e-r2-td2-cohort/
+COPY docs/engineering/release-preparation/no-boc-e-r2-td3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-e-r2-td3-cohort/
+COPY docs/engineering/release-preparation/dien-trach-e-r2-vk3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/dien-trach-e-r2-vk3-cohort/
+COPY docs/engineering/release-preparation/huynh-de-e-r2-lt3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/huynh-de-e-r2-lt3-cohort/
+COPY docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json /app/docs/knowledge/research/v3-p2-phu-the-units-d2-r2/
+COPY docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json /app/docs/knowledge/research/v3-p2-batch-e-units-r2/
+COPY docs/knowledge/research/v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json /app/docs/knowledge/research/v3-p2-batch-e-units-r2/
+COPY docs/knowledge/research/v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json /app/docs/knowledge/research/v3-p2-batch-e-units-r2/
 
 # Supporting-star contextual V3 units (Giải Thần, Thiên Không/Đào Hoa, Thái Tuế/Hoa Cái/Tướng Quân, Lưu Hà/Phá Toái): exactly the
 # registration receipts' sourceInputs plus the files pinned by the five supporting-*-context-registry-pins.v1.json descriptors (Phá Toái r2 successor included) that

@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6NA",
+  "reviewedDigest": "0099e8d4230c69c71d7abbe8e1ef7e46019f095783c620a5ea12fda817be30f8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:36:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The co-host tail reads 加羊陀火鈴空劫全，難招. The public text renders it as 'gặp … thì khó chiêu mộ được người' and leaves 全 unexplained. 全 may be a fragment of 全無 (none at all, stronger) or mean 'all of them'. The any-one reading follows the explicit-list convention and the parallel J2:726, but the ambiguity is not mentioned.",
+          "locator": "publicContent.exclusionVi (Câu cuối mục Thất Sát)"
+        },
+        {
+          "severity": "INFO",
+          "text": "All cited J2 lines (716-735) re-hashed against refs/derived-juan2.txt and match; clause sha256 matches. 背主 = 'kẻ dưới phản chủ' is accurate. 'Mục Vũ Khúc không có câu riêng về sát tinh' is true of J2:716."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionArms[1] cites P2-KIAN for the opposite-palace arm while the unit is READY with no blockers. The tail uses an explicit 加 list (B3-ADJ-v1-016), and the arm only adds UNRESOLVED (fail-closed), so no unadopted decision turns a result positive or negative. The public text correctly omits any reference to the 見 reading.",
+          "locator": "definition.lineage.unit.exclusionArms[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Condition: Vũ Khúc + Thất Sát same palace in Nô Bộc (Mão/Dậu, engine branches 4 and 10); no invented sex, stem, brightness or Tứ Hóa condition. EX-1 PAIR_LEVEL alternative label ('does not reach this clause') is correct here, since the tail follows 廉貞欠力, and it matches the public statement of the alternative."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse 背主 is stated plainly and the caution says it is given 'đúng mức của sách'. When a malefic is present, the reading is withheld in favour of the also-adverse 難招 tail. That fails closed and inverts nothing, and it is disclosed."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'các lời luận ấy được nêu ra ở đây' (plural for one reading) and 'ứng dụng không xét đến' are slightly mechanical.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi renders the host opening 武曲旺宮不少，一呼百諾 almost literally ('gọi một tiếng có trăm người dạ'). It is a translation, not a Chinese quote, and serves to disclose a favourable grade-keyed arm, but it comes close to quoting an unreleased peer clause.",
+          "locator": "publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Disclosed: tail attachment (entry-level vs Liêm Trinh only), opposite-palace reading with its consequence, tam hợp not evaluated with its consequence, the 耗/忌 gap in supporting-star entries, the grade-keyed host opening, and that these readings are AI project conventions not adopted by the owner."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Framed as a classical unfavourable reading, not a certain prediction about real people; no medical, mortality or fertility content."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Vũ Khúc entry, Nô Bộc section, is correct. sourceAuthentication and rights remain UNRESOLVED; no internal codes or rights status in public text."
+        }
+      ]
+    }
+  },
+  "summary": "Unit P2:vu_khuc:no_boc:4 (J2:716 七殺同，背主). Approved. The unfavourable reading ('bối chủ', servants turning against the master) is kept at source strength and attributed. The condition (Vũ Khúc + Thất Sát at Mão/Dậu) matches the source. The exclusion matches the encoded definition and the source: the co-host Thất Sát entry tail 加羊陀火鈴空劫全，難招 in the host palace, applied entry-level with the Liêm Trinh-only alternative disclosed; the opposite-palace UNRESOLVED arm; tam hợp not evaluated, disclosed; and the supporting-star UNRESOLVED arm. The EX-1 PAIR_LEVEL alternative is correctly described for this clause, since the tail follows 廉貞欠力. The host opening is disclosed as grade-keyed and not evaluated. The co-host Thất Sát entry has no grade-keyed arm. The caution is non-predictive, and no rights or authentication claim is made. Only LOW/INFO findings remain: 全 in the tail is unexplained, the host opening is paraphrased closely, and the opposite-arm rule text cites P2-KIAN although the unit lists no blocker.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json d13041d4d20959fd (publicContent, definition incl. lineage/exclusionArms/alternatives, editorialDefinition, citations, rubric, servingRules, reportTemplate read in full); derived-juan2.txt b824c61e1bdec55e (cited lines 716-735 re-hashed and matched); no-boc-units-e.json 4614927be4649338 (about, notAuthored); conventions.json 87c7cae61c1ce108 (EX-1, CO-1, B3-ADJ-v1-016, SCOPE-1, RU.UNDEFINED_SET, R-GRADE entries); p2-conventions.json 57157f09ce3b0bac (read); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read §1-§7); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (read); contract.authored.json ec54d07a5c660ee1 (read); relations.json e269428566242f34 and RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (hash-verified only). The same session reviewed three other units separately. An initial citation hash-check glob in this session also matched other units' review directories and printed only true/false values; none of that output was used in this review. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

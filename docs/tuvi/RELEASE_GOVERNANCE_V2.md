@@ -81,13 +81,18 @@ A rejected record is revised without reassembling its frozen packet. The packet 
     - nothing but `REVISIONS-<n>.json` may sit in the directory;
     - a symlinked directory is refused.
   - **Both libraries.** The main and supporting libraries follow the same convention. None ships a revision file yet.
-- **What one revision does.** It patches one record's Vietnamese wording: for main stars, `summaryVi`, `explainerVi`, `limitationsVi`; for supporting stars, the existing `overviewVi`, `favourableVi`, `unfavourableVi`, `conditionsVi`, `disputesVi`, `limitationsVi` section fields. Both allow labels of existing theme keys. Structured source claims, conditions, polarity, evidence and decisions are never patched. Supporting sections use the existing supporting content derivation and schema; no approval or prediction-detector exemption is supplied by a revision.
+- **What one revision does.** It patches one record's Vietnamese wording: for main stars, `summaryVi`, `explainerVi`, `limitationsVi`; for supporting stars, the existing `overviewVi`, `favourableVi`, `unfavourableVi`, `conditionsVi`, `disputesVi`, `limitationsVi` section fields. Both allow labels of existing theme keys. Structured source claims, conditions, polarity, evidence and decisions are never patched, except the add-only disclosure below. Supporting sections use the existing supporting content derivation and schema; no approval or prediction-detector exemption is supplied by a revision.
+  - **Add-only disclosure (OD-REV-CLAIMS-01).** Owner decision [OD-REV-CLAIMS-01](../planning/adoption/OD-REV-CLAIMS-01.decision.md) lets a **supporting** revision also carry `patch.claimsPatch`: `{ addDisputedReadings?, markThemesDisputed?, markCohostUnresolved? }`, at least one, no other key. Each operation only discloses a reading the source leaves unresolved.
+    - `addDisputedReadings` appends entries with exactly `key`, `affects`, `editorialKind`, `note` and `evidence`. Keys are new. `affects` names only `classification`, an attribute the record has, or `theme:<existing key>`. Every evidence locator is one the record already cites, with the same `lfSha256`, and is listed in `citationsUsed`. A record that had no dispute needs `disputesVi` in the same patch.
+    - `markThemesDisputed` lists existing theme keys whose public `disputed` is false. Each theme gets `disputed: true`; the supporting content builder lets that flag add a dispute, never remove one.
+    - `markCohostUnresolved` lists `{ conditionKey, cohostAlternatives }` for a non-executable condition that names one `cohostStarId`. The condition gets `cohostStarId: null`, the 2-4 alternative star-id lists (one contains the former co-host) and `cohostBinding: UNRESOLVED_SOURCE_ABBREVIATION`. Its other fields stay, so it stays non-executable.
+    - Nothing else: no dispute is removed or edited, no flag goes back to false, no citation is added, no evidence, polarity, gap or status changes, nothing becomes executable, and no secondary record is touched. The main library has no `claimsPatch`. Every changed digest still needs its own genuine review; the decision clears no rights and authenticates no source.
   - **Base.** `base` must equal the record as it stands, and a later revision chains to the previous one.
   - **Motivation.** `motivatedBy` names the committed AI review report and decision that prompted it. The decision must be recorded in the AI ledger, or the revision is an orphan and the check fails.
   - **Citations.** `citationsUsed` may list only locators the record already cites.
   - **Author.** `author` is the AI agent that wrote it.
 - **Effect.** `backend/src/knowledge/stars/recordRevisions.js` (`effectiveLibraryText`) gives every consumer the same effective packet: the build, ledger sync, `check-star-ledger`, the review tools and the workbench. The revised record gets `editorialVersion` `<base>+<revisionId>`, a chained `sourceRevision`, and a re-derived `publicContent` and `contentDigest`. Every other record is unchanged.
-  - **Fail closed.** Any revision problem withholds the whole library and fails `--check` and `--write`, with one of these reasons: `REVISIONS_MALFORMED`, `REVISION_MALFORMED`, `REVISION_DUPLICATE`, `REVISION_UNKNOWN_STAR`, `REVISION_BASE_STALE`, `REVISION_VERSION_INVALID`, `REVISION_PATCH_NOT_ALLOWED`, `REVISION_PATCH_INVALID`, `REVISION_CITATION_UNKNOWN`, `REVISION_REPORT_MISSING`, `REVISION_REPORT_MISMATCH` or `REVISION_CONTENT_INVALID`.
+  - **Fail closed.** Any revision problem withholds the whole library and fails `--check` and `--write`, with one of these reasons: `REVISIONS_MALFORMED`, `REVISION_MALFORMED`, `REVISION_DUPLICATE`, `REVISION_UNKNOWN_STAR`, `REVISION_BASE_STALE`, `REVISION_VERSION_INVALID`, `REVISION_PATCH_NOT_ALLOWED`, `REVISION_PATCH_INVALID`, `REVISION_CITATION_UNKNOWN`, `REVISION_REPORT_MISSING`, `REVISION_REPORT_MISMATCH`, `REVISION_CONTENT_INVALID`, or (OD-REV-CLAIMS-01) `REVISION_CLAIMS_NOT_ALLOWED` or `REVISION_CLAIMS_INVALID`.
   - **Provenance.** Artifacts record `derivedFrom.revisionsSha256`; `packetSha256` hashes the effective packet. The runtime is unchanged.
 - **After a revision.** `--sync-ledger` moves the record's AI ledger identity to the new digest and keeps every earlier decision as history.
   - **Earlier decisions stop counting.** A rejection of an earlier digest is no longer counted: the record is withheld with `AI_NO_DECISION` until a review of the new digest is recorded. A stale approval still gives `AI_DIGEST_MISMATCH`.
@@ -103,6 +108,28 @@ V3 text revisions (`b3.v3-editorial-revisions/1`, `backend/src/knowledge/v3Relea
 - **Status of this entry.** `V3-CORR-01` is an engineering reading of the M2 directive by an AI agent, not an owner decision; the Owner's review and merge of the change that adds it is the act that accepts it. It settles nothing else: the owner questions OD-3 (correction path) and OD-5 (record as is or polish first) of [OD_M1_GOVERNANCE_CLOSURE](../planning/OD_M1_GOVERNANCE_CLOSURE.md) stay open for every other unit, and no further entry may be added without its own reviewed change.
 - **Trade-off (stated plainly).** This is the K1b shape of that document: the genuine earlier approval is cited only by sha256 and stays outside the append-only ledger. That weakens the review-shopping control (§7 "Known limits") for this one unit; the K1a shape would have kept it in the ledger as non-publishing history, but needs checker changes for a chained approval.
 - **Unchanged.** The corrected digest is withheld until its own independent review is recorded. One review per digest, the rubric, digest binding, regression validation and automatic publication (OD-REL-02) apply as before. The correction carries no review and grants nothing.
+
+#### V3 same-ID source successor (palace families, 2026-11-13)
+
+A V3 text revision never changes a unit's encoded definition or `servedUnder`. A **source successor** can: a new encoding of the same unit id replaces a frozen unit in place. It generalises the Quan Lộc r2 successor (`quanLocSuccessors.js`, unchanged in behaviour) through `sameIdSuccessors.js`.
+
+- **Encoding registry.** `palace-successor-pins.v1.json` (`palaceSuccessors.js`) is written only by `backend/scripts/registerPalaceSuccessors.mjs`.
+  - It is append-only: an existing entry is never rewritten or removed.
+  - Each entry pins the successor packet file, the frozen base packet file (sha256), and names the base family and base unit digest. Editing the frozen base packet bytes refuses the successor, and so does a base registration (`palace-registry-pins.v1.json`) that no longer names that family and digest. The registration file itself and the frozen generators are not hashed by this registry; they stay protected by their own pins and the research freeze manifest.
+  - Append-only is enforced by the registrar's `--write`; `palaceSourceSuccessors.test.mjs` checks the committed registry against the merge base with the parent branch.
+  - One successor per unit id.
+  - The encode status is `READY`, or `READY_PENDING_DECISION` on `P2_REACHABLE_DECISION_KEYS` only (`MDC-D1-D6/1#D1` is refused).
+  - The compiler matches id **and** digest, so the frozen bytes still resolve to the frozen registration.
+- **Release record.** `V3_PALACE_SOURCE_SUCCESSORS` (`v3Inputs.js`) pins the successor cohort, the base record digest, both unit digests and the new content digest.
+  - The base cohort is still derived and verified.
+  - The record's lineage carries `supersedes`.
+  - Its decision-record citations must pass the existing `citationLane` (v1 or AUTHORITY_V2, never mixed).
+  - The published executor loads the same successor.
+- **Released units.** No source-successor path exists for a released or once-approved record.
+  - The registrar refuses a new successor of a record released in the committed artifact.
+  - Each entry declares `baseDecisions`, the record's exact ledger history at registration (rejections only). The build withholds the library (`V3_SOURCE_SUCCESSOR_BASE_APPROVED` / `_BASE_HISTORY`) unless the ledger starts with exactly that history, holds no approval of any digest other than the successor's own, and binds every later decision to a successor digest (the registered one or its verified text-revision chain).
+  - The only governed change of a released digest remains the post-release QA-finding text revision, which cannot change the definition.
+- **Unchanged.** A successor carries no review. Its new digest is WITHHELD (`AI_NO_DECISION`) until its own independent review is recorded, and no decision on the base transfers. The first entry is `P2:thien_dong:phu_the:1`: rejected `145e7882…` becomes `a30ebd31…`. A successor digest then follows the ordinary text-revision path (that digest was rejected and revised by REVISIONS-20).
 
 #### V3 post-publication rejection (OD-PP-1)
 

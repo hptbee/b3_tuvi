@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6dHVfdHVjOjE",
+  "reviewedDigest": "ec395acd3661caf08639271049cfef6f0aeeb6386a79ed8925a7b6f05c4dc038",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T17:49:33Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All 13 cited J2 lines (601, 604, 605, 606, 622-630) match refs/derived-juan2.txt verbatim and by LF span sha256. The released clause 破軍同三人 (last clause of J2:605) is rendered as “tam nhân”, ba người con, attributed to Toàn Thư. The host limb 加羊陀火鈴空劫只一雙, its continuation 不然偏室生者多，或招祀子居長 and the co-host tail 見羊陀相生有製，無製見空劫火陀少子 are rendered accurately, with clause positions described exactly as in J2:605 and J2:622.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "S8 / H5-A asks for 必然絕祀 to be shown verbatim. The notice renders it as “tất yếu tuyệt tự” (unquoted) and separately quotes “tất nhiên” and “e”, so the strength and the 必然 / 恐 contrast are preserved, but the clause itself is not given verbatim (Hán-Việt “tất nhiên tuyệt tự”).",
+          "locator": "relationNoticeVi: Lời cổ nhân của cung Tử Tức ..."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The co-host Phá Quân tail's adverse reading “ít con” (少子) is conditioned on 無製. Under S4 (P2-XIANGSHENG-ZHI, selected in the P2-SETS record) 有製 at J2:622 means Tử Vi, Thiên Phủ or Thiên Lương present, so with Tử Vi in the palace the 無製 branch is not met; sourceExplanationVi itself says this limb may not reach this reading. Yet exclusionVi says that when one of the six malefics is in Tử Tức “lời bất lợi ấy chi phối”, and the opposite-palace and tam phương alternatives state that “(chỉ được một đôi con; ít con) sẽ áp dụng”, dropping the 無製 condition. An adverse reading not sourced for this pair is presented as applying, contradicting the detail section. The gate outcome is unaffected (the Tử Vi limb 加羊陀火鈴空劫只一雙 covers the same six stars), so the fix is wording: attribute the governing adverse reading to the Tử Vi limb and keep “ít con” with its 無製 condition and the 有製 caveat.",
+          "locator": "exclusionVi: Khi một trong sáu sao này ... chi phối; Theo cách hiểu tính cả đối cung / tam phương tứ chính ..."
+        },
+        {
+          "severity": "INFO",
+          "text": "Condition (Tử Vi + Phá Quân same palace in Tử Tức, Sửu/Mùi) matches definition.condition and engineObservedBranchIds [2,8]. Exclusion arms items[0] (six malefics), items[1] (opposite palace UNRESOLVED) and items[2] (CO-1 own-entry stars UNRESOLVED) and their EX-1, B3-ADJ-v1-016 and CO-1 alternatives are all described in exclusionVi. J2:606 若獨守再加空劫孤君 is not met (Tử Vi is not alone) and is not mentioned; no effect.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral count polarity kept; the adverse readings 只一雙, 偏室生者多 / 招祀子居長 and the J2:601 刑克 and J2:604 絕祀 / 恐無兒 notices are stated at source strength, attributed, not softened and not turned into certain predictions. The amplification of the 無製 … 少子 limb is recorded under conditional_applicability.",
+          "locator": "relationNoticeVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; Hán-Việt terms (tam nhân, chỉ nhất song, tương sinh, có chế, thiên thất, tự tử cư trưởng, tuyệt tự, xung hình) are kept and glossed. The Hỏa Đà reading and its Hỏa Linh alternative are clearly explained.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Convention (6) (relying on unadopted brightness tables to treat the Phá Quân opening as not met at Sửu/Mùi) is listed among points whose alternative “đã nêu ở trên”, but its alternative outcome (if a grading placed Phá Quân 廟 there, the same-count opening would be shown alongside) is not stated explicitly.",
+          "locator": "exclusionVi (6); sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "SCOPE-1 for both openings, EX-1 attachment, the J2:601-based opposite-palace convention, tam hợp not evaluated, CO-1 REPORT_BOTH, the unattached continuation limb and the undefined “sát” / “kỵ” and “hình sát” / “chế hóa tương sinh” operands are disclosed neutrally and labelled as AI-proposed conventions not adopted by the owner.",
+          "locator": "exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The claim that two of the three stored brightness tables grade Tử Vi 廟 at Sửu/Mùi is not supported by any material in this bundle (the unit notes give only the Phá Quân grades V / 旺 / 旺).",
+          "locator": "sourceExplanationVi: Tử Vi ở Sửu, Mùi được hai trong ba bảng độ sáng ..."
+        },
+        {
+          "severity": "INFO",
+          "text": "The child count is framed as the book's traditional count and cautionVi rules out a certain prediction; no internal codes, rights or authentication status appear in public text.",
+          "locator": "conditionVi; cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "servingRules require the relation disclosure to keep SCOPE-1 open without quoting an unreleased peer. sourceExplanationVi quotes the Phá Quân entry's own opening reading (破軍入廟三人，剛強之子) as “cương cường chi tử” and gives its count; nothing in the bundle shows that peer reading is released. The Tử Vi opening is correctly only described (“với con số khác câu này”), so a paraphrase would suffice here too. The co-host pair clause 紫微同三人 is correctly not quoted.",
+          "locator": "sourceExplanationVi: Câu mở đầu mục Phá Quân ... (“cương cường chi tử”)"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Tử Vi entry of Tử Tức matches locator J2:605; J2:601 and J2:604 notices are attributed. Citations keep sourceAuthentication and rights UNRESOLVED; nothing claims authentication or cleared rights.",
+          "locator": "attributionVi; relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The unit renders J2:605 破軍同三人 faithfully as the book's count for Tử Vi with Phá Quân in Tử Tức (Sửu/Mùi); the encoded condition, three exclusion arms and EX-1/B3-ADJ-v1-016/CO-1 alternatives match the public text, clause positions are exact, and the J2:601 and J2:604 notices are present, attributed, non-excluding and at source strength. Two MEDIUM findings: (1) the Phá Quân tail's “ít con” is stated as governing and as applying under the opposite-palace and tam phương alternatives without its 無製 condition, although under S4 Tử Vi present counts as 有製 and the detail section itself says the limb may not reach this pair; (2) the Phá Quân opening, an unreleased peer reading, is quoted (“cương cường chi tử”) contrary to the serving rule. LOW: 必然絕祀 not given verbatim; the alternative for convention (6) is not spelled out; the Tử Vi brightness-table claim is unverifiable from the bundle.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Apart from one exception stated here, only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json f627bc9cf0cc04e4; tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2; tuvi__RELEASE_GOVERNANCE_V2.md b506a33b50ee5a6a; knowledge__research__chinhtinh-decisions-2__RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f; src__knowledge__semantics__domainContracts__P2_DECISION_CONTRACT_SETS.md d417c5a13670de28; knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55e; knowledge__research__v3-p2-batch-g-units__tu-tuc-units-g.json 9015b4643d115793; knowledge__research__v3-domain-rulings-p1__relations.json e269428566242f34; knowledge__research__v3-domain-rulings-p1__conventions.json 87c7cae61c1ce108; knowledge__research__v3-p2-ref001-star-specs__p2-conventions.json 57157f09ce3b0bac; knowledge__research__v3-p6-editorial-presentation__contract.authored.json ec54d07a5c660ee1; planning__adoption__v2__P2-SETS.ai-delegated.v2.json 557dbe290c9ce055. Read: bundle.json in full (rubric, servingRules, reportTemplate); J2 lines 598-632; tu-tuc packet unit P2:tu_vi:tu_tuc:1. Exception: one comparison loaded the other unit's bundle.json to compare rubrics. Decision texts, conventions and policy refs here are sha-identical (per MANIFEST) to those read during the other unit's review and were relied on, not re-read. The same session reviewed one other unit separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

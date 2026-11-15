@@ -1,4 +1,5 @@
 // Real source/bundle/API boundary; no review or approval fixtures are written.
+import {withoutClaimsDisclosure} from '../src/knowledge/stars/recordRevisions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ const record=packet.records.find(r=>r.starId==='quoc_an');
 const rawPacket=JSON.parse(composeSupportingPacket(read(frozenPath),read)),rawRecord=rawPacket.records.find(r=>r.starId==='quoc_an');
 const revisionChain=id=>Object.values(inputs.revisions).flatMap(t=>JSON.parse(t).revisions).filter(r=>r.starId===id);
 const identityOf=r=>({recordId:r.recordId,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion});
-const wordingFree=r=>{const c=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete c[k];for(const f of Object.values(SECTION_FIELDS))delete c.editorial[f];c.themes=c.themes.map(({labelVi,...t})=>t);return c;};
+const wordingFree=r=>{const c=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete c[k];for(const f of Object.values(SECTION_FIELDS))delete c.editorial[f];c.themes=c.themes.map(({labelVi,...t})=>t);return withoutClaimsDisclosure(c,Object.values(inputs.revisions));}; // OD-REV-CLAIMS-01 add-only disclosure excluded on both sides
 function assertOnlyRevised(effective,raw){
  const chain=revisionChain(raw.starId);
  if(!chain.length)return assert.deepEqual(effective,raw,raw.starId);

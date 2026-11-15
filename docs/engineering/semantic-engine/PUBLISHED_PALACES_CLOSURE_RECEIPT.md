@@ -40,3 +40,40 @@ After focused parity completed, two separate Node 22.23.4 processes imported the
 | Bounded `loadPublishedP2Palaces` | 651.0 ms | 2,128.6 ms | 2,883.8 ms | 55 |
 
 These measurements support the narrow removal of unrelated legacy preparation. They do not certify a 30-second frontend helper, a fully cold HTTP startup, or a hosted CI result. The parent separately owns the executor-construction lifetime fix and paired HTTP validation.
+
+## Update at the chinhtinh catch-up merge (PR #582)
+
+Engineering regression evidence only; no source authentication, editorial decision or publication authorization.
+
+The palace pins grew after this receipt (batch E, F and G units on `feature/chinhtinh-remaining`). The fixed published closure now covers **85 units in 32 pinned packets**, **37 hash-checked files** (previously 26), **33 READY_PENDING_DECISION units** (previously 11) and **30 touching cell disputes** (previously 26). The allowed dispute kinds are now **eight** (the six above plus `suspected_modern_gloss` and `structural_parse_note`). The whole P1 relation snapshot is still retained and no relation edge touches a family unit.
+
+The closure allowlist (`publishedDisputeIds` in `p2Palaces.js`) gained exactly four disputes, each touching newly pinned units; every other shape, peer-closure and unit-scope check is unchanged, and an unlisted touching dispute, an unknown field or a unit reference inside a dispute still fails closed:
+
+| Dispute | Kind | Severity | Cells | Newly pinned units touched |
+| --- | --- | --- | --- | --- |
+| CSI-D-025 | `suspected_modern_gloss` (new) | textual | liem_trinh:huynh_de | Liêm Trinh / Huynh Đệ :1-:3 (batch E) |
+| CSI-D-036 | `cross_juan_divergence` (existing kind) | soft | vu_khuc:tai_bach, tham_lang:tai_bach | Vũ Khúc / Tài Bạch :1-:2 (batch F) |
+| CSI-D-037 | `structural_parse_note` (new) | soft | tu_vi:tai_bach, thien_phu:tai_bach, vu_khuc:tai_bach | Vũ Khúc / Tài Bạch :1-:2 (batch F) |
+| CSI-D-048 | `reciprocal_contradiction` (existing kind) | hard | vu_khuc:no_boc, thien_tuong:no_boc | Vũ Khúc / Nô Bộc :1-:5 (batch E) |
+
+The two new kinds are disclosure-only annotations: the loader copies the whole dispute object as disclosure and never uses it as an operand or peer lookup, the same as the six earlier kinds. The existing disclosure shape checks (exact keys, string fields, cells pattern, locator keys and integers, no unit-id reference) apply to them unchanged.
+
+`loadPublishedP2Palaces(root,{unitSuccessors})` additionally accepts the opt-in same-ID source successors (`palace-successor-pins.v1.json`); the default keeps the frozen encodings, and the published executor requests the successors. Focused test: `backend/test/v3PublishedPalacesClosure.test.mjs` (3/3).
+
+## Update at the batch-H Tử Tức registration (CSI-D-032)
+
+Engineering regression evidence only; no source authentication, editorial decision or publication authorization.
+
+Registering `P2:thien_co:tu_tuc:7` (family `tutuch`, J2:607 太陰同二三人, WITHHELD with no AI decision) adds cell `thien_co:tu_tuc` to the published palace family. That cell carries one registered cell dispute, so the fixed closure previously failed closed (`PALACE_PUBLISHED_DISPUTE_CLOSURE_REQUIRED`) and the unit was withdrawn from registration (commit `d9ec7c50`). The closure now covers **87 units in 34 pinned packets**, **39 hash-checked files**, **35 READY_PENDING_DECISION units** and **31 touching cell disputes**. (The counts recorded at PR #582 had already moved to 86 / 33 / 38 / 34 / 30 with the batch-H Phụ Mẫu unit; this update records the true values.) The allowed dispute kinds are now **nine**.
+
+`publishedDisputeIds` gained exactly one dispute, in relations-file order (between CSI-D-031 and CSI-D-034); the allowed kinds gained exactly one kind. Every other shape, peer-closure and unit-scope check is unchanged; an unlisted touching dispute, an unknown field or a unit reference inside a dispute still fails closed.
+
+| Dispute | Kind | Severity | Cells | Newly pinned unit touched |
+| --- | --- | --- | --- | --- |
+| CSI-D-032 | `structural_impossible_branch` (new) | structural | thien_co:tu_tuc | Thiên Cơ / Tử Tức :7 (batch H) |
+
+Why it is admitted: CSI-D-032 is a disclosure-only evidence note. Its `proposedHandling` is `EVIDENCE_NOTE: not a unit relation`; it has exactly the seven allowed keys, one J2 locator (J2:607) and no unit identifier anywhere, and the P1 relation snapshot has no edge to the family units. It concerns a different clause of the same line (天梁同在寅宮 / 在申宮: Thiên Cơ and Thiên Lương share a palace only at Thìn / Tuất, so those branch clauses can never fire as transcribed), not the encoded Thái Âm pair clause; the research packet lists that clause as not authored for this reason. No code path branches on a dispute kind: `p2Preparation.js` copies a cell's disputes whole as disclosure, `applicability.js` returns them unchanged as `cellDisputes`, and they are never peer lookups, intrinsic operands or Rule E polarity. `structural_impossible_branch` is the same kind of disclosure-only structural annotation as the admitted `structural_impossible_cohost`.
+
+The unit's public text discloses the point without quoting the peer clause: `detailVi` states that the Thiên Lương limb of the Thiên Cơ entry places the pair at Dần and at Thân although the two stars share a palace only at Thìn or Tuất, so that limb cannot apply as transcribed and may be mixed up with another pair's limb; the point is shown, not dropped, and does not change the reading. This text was added before registration (new digest `e1a4c906…`, no review recorded against either digest).
+
+Focused test: `backend/test/v3PublishedPalacesClosure.test.mjs` (counts above and an explicit CSI-D-032 membership check).

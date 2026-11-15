@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "luu_ha",
+  "reviewedDigest": "8f703d3dd63376c2f830ed42ae512aa5a227160335e5a4333fc269afc44eef5b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-14T16:53:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement maps to §3.54 lines 1-5 (element Thủy; thâm trầm, gian hiểm, độc ác, sát phạt, giết chóc, gây tai họa; Kiếp Sát đồng cung tác họa khủng khiếp; Mệnh có Lưu: men die on roads, women die in childbirth) or §3.55 lines 4-5 (Lưu at Mệnh with Phá same palace: dũng mãnh, hiển đạt về võ nghiệp, uy danh lừng lẫy). The cited witnesses are complete bounded sections and no uncited sentence of §3.54 is left out. Nothing is invented. Short trait lists are near-verbatim but not copied at length.",
+          "locator": "LH1-T1-MEANING:1-5; LH1-T1-EXCEPTION:4-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Three conditions are kept exactly: Kiếp Sát same palace; Lưu Hà at Mệnh with male and female alternatives; Lưu at Mệnh with 'Phá' same palace, where the co-host stays an unresolved abbreviation (cohostAlternatives [[pha_toai],[pha_toai,pha_quan]]). The favourable reading is explicitly limited to the same-palace case at Mệnh and is not generalised. All conditions are marked non-executable.",
+          "locator": "claims.conditions; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The phrase 'các lời luận bất lợi vẫn giữ nguyên' can be read as an editorial ruling that the §3.55 favourable clause and the §3.54 Mệnh death reading both apply at once. The source does not say whether the §3.55 clause is an exception to the death reading. Optional clarification: 'Sách không nói lời luận thuận này có thay thế các lời luận bất lợi hay không; các lời luận bất lợi được giữ nguyên như sách ghi.'",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings keep full strength: character (gian hiểm, độc ác), violence (sát phạt, giết chóc), 'tác họa một cách khủng khiếp', and the sex-specific death reading (nam chết ở đường xá, nữ chết khi lâm bồn) are all present and not euphemised. The favourable §3.55 reading keeps its strength without amplification. The source has no period (hạn / lưu niên) readings to disclose.",
+          "locator": "sections[1]-sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chết ở đường xá' slightly compresses the source's 'chết ở giữa nơi đường xá'. The meaning is kept, so this is acceptable; restoring 'giữa nơi đường xá' is optional.",
+          "locator": "sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'Phá' abbreviation is shown neutrally with both readings and no side is chosen. Reading 'Lưu' as Lưu Hà is disclosed as a contextual inference. The cross-reference to the other section and the 'lưỡng phá' hint are attributed to the compiler, not the book. The record also says no independent tradition was available to compare against.",
+          "locator": "sections[4].paragraphs[0]; disputes[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The death reading is framed as the book's attribution ('sách nêu lời đoán ...; Đây là quy thuộc trong sách Tử Vi truyền thống, không phải kết luận về cái chết hay sinh nở của một người'). No 'ắt/sẽ/chắc chắn' appears, there is no certain prediction about the reader, and there is no medical claim.",
+          "locator": "sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Tân Biên (Thái Thứ Lang). The public text contains no Han characters and no rights, authentication, review or release status. The §8.44 cross-reference is paraphrased only, never quoted (OD-SRC-TB-01). Source authentication and rights remain UNRESOLVED in the claims.",
+          "locator": "sections[*]; citations[*].sourceDefinition"
+        }
+      ]
+    }
+  },
+  "summary": "I checked all public sections, the facts and the structured claims against the complete bounded §3.54 (Lưu Hà) and §3.55 (Phá Toái) sections. The supporting operator context on §8.44 was used to judge the 'Phá' dispute. Every statement is supported. All adverse readings appear at full strength, including the sex-specific death reading, which carries a traditional frame and no certainty wording. The favourable same-palace clause is limited to Mệnh. The 'Phá' and 'Lưu' abbreviations are disclosed neutrally as unresolved, with no reading chosen, and §8.44 is paraphrased only. There are no Han characters or status claims. Only LOW and INFO findings remain, so every dimension passes and the record is approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

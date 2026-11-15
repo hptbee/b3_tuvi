@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy",
+  "reviewedDigest": "4e2df7ad136affa97a433157002612e936c442a1eb16c4e5145e86e67eeef9a9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-13T02:32:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "J2:559 七殺同一人 is rendered faithfully as 'đồng cung Thất Sát thì nhất nhân, tức có một người anh chị em'. The tail 見羊陀火鈴空劫有克且不和 is transliterated and glossed correctly (hình khắc, không hòa thuận). The J2:566 Thất Sát entry is correctly described as having no Liêm Trinh clause and a 子午寅申 limb that does not reach Sửu/Mùi. All cited line hashes and full-file hashes match refs/.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes exactly Liêm Trinh + Thất Sát in Huynh Đệ (same_palace), matching the clause; the Sửu/Mùi note is correct for this pair. No sex, age, stem, brightness or Tứ Hóa condition is invented. The grade-keyed opening 廉貞入廟二人 is disclosed as not evaluated rather than encoded or dropped.",
+          "locator": "definition.condition; conditionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral valence for a bare sibling count is defensible; the adverse tail (有克且不和) is stated at full strength and governs in-palace, and its application under the opposite-palace and tam phương readings is disclosed rather than dropped. The adverse Thất Sát opening (cô khắc) is mentioned, not softened.",
+          "locator": "exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the tam hợp sentence, 'các lời luận ấy được nêu ra ở đây' uses a plural after a single adverse reading ('lời bất lợi ... của câu cuối mục'); a singular would read more naturally. Meaning is unaffected.",
+          "locator": "exclusionVi (tam hợp sentence)"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Lộc Tồn arm is described as having a 'kiến sát' limb 'mà không rõ sao nào'. P2-SHA (S3) defines bare 殺 after 見 as the 四殺 members, so 'không rõ' is imprecise; the arm is still correctly UNRESOLVED because 相生 and the own-entry relation (RU.UNDEFINED_SET) remain open. No effect on serving.",
+          "locator": "exclusionVi (Văn Xương ... Lộc Tồn sentence)"
+        },
+        {
+          "severity": "INFO",
+          "text": "EX-1 tail-attachment dispute (whole entry vs Thiên Phủ limb), opposite-palace and tam hợp gaps, the grade-keyed opening, the suspected modern gloss (兄弟感情融洽，但兄弟不多) and SCOPE-1 non-netting of the Thất Sát entry are all disclosed neutrally. No contested reciprocal pair applies to Liêm Trinh + Thất Sát in Huynh Đệ.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The sibling count is framed as a Toàn Thư reading; cautionVi states it is not a certain prediction about the actual family. Project conventions are labelled as AI-proposed and not owner-adopted. No internal codes, rights status or unreleased peer quotation appear in public text.",
+          "locator": "cautionVi; exclusionVi closing sentence"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Liêm Trinh entry in Huynh Đệ is correct. Citations record sourceAuthentication and rights as UNRESOLVED; public text claims neither. Quotation is limited to short clause transliterations.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Unit P2:liem_trinh:huynh_de:2 (J2:559 七殺同一人) faithfully renders the one-sibling pair clause under exactly the source condition (Liêm Trinh with Thất Sát in Huynh Đệ). The entry-end adverse tail excludes in-palace, opposite-palace presence is UNRESOLVED and disclosed, tam hợp is disclosed as not evaluated with the adverse alternative named, supporting-star own-entry arms are UNRESOLVED, the grade-keyed opening and the suspected modern gloss are disclosed, and the co-host entry is kept separate without netting. Public text matches the encoded definition and the editorial definition field-for-field; all citation hashes match. Two LOW wording/precision findings only.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in this unit's review directory were read for this review; sha256sum -c MANIFEST.txt all OK: bundle.json 3407e685ef379cfc (read in full); tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (read); tuvi__RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (hash-checked only); knowledge__research__chinhtinh-decisions-2__RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (read); src__knowledge__semantics__domainContracts__P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (read); knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55e (cited lines read and hash-checked); knowledge__research__v3-p2-batch-e-units__huynh-de-units-e.json 5274fc7f62ff92d8 (hash-checked, grepped); knowledge__research__v3-domain-rulings-p1__relations.json e269428566242f34 (hash-checked, grepped); knowledge__research__v3-domain-rulings-p1__conventions.json 87c7cae61c1ce108 (hash-checked, grepped); knowledge__research__v3-p2-ref001-star-specs__p2-conventions.json 57157f09ce3b0bac (read); knowledge__research__v3-p6-editorial-presentation__contract.authored.json ec54d07a5c660ee1 (read); planning__adoption__v2__P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (read). A hash-check script also ran over sibling ROOT dirs; only OK/BAD lines were seen. The same session reviewed three other units separately. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

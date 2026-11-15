@@ -23,7 +23,7 @@ async function host(t,release=defaultV3Release){
  const url=`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`;
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
-test('actual artifact returns only the released Tham Lang at Phuc Duc, Vu Khuc at Thien Di and Tu Vi at Phu The across twelve palace groups',async t=>{
+test('actual artifact returns only the released Tham Lang at Phuc Duc, Thien Dong at No Boc, Vu Khuc at Thien Di and Tu Vi at Phu The across twelve palace groups',async t=>{
  // Thien Co 03a (declared under D-8, not yet on the pinned base) is released in the artifact but not authorized at runtime.
  assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RUNTIME_RELEASED_COUNT);
  const h=await host(t),r=await h.post({input}),body=await r.json();
@@ -31,9 +31,10 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Vu Khuc a
  assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
  const readings=body.palaces.flatMap(p=>p.readings);
   // P2:tu_vi:phu_the:1 was RELEASED by the chinh tinh campaign (Phu The cohort), so it now applies on this fixture too.
- assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'vu_khuc',palaceId:'thien_di'},{starId:'tu_vi',palaceId:'phu_the'}]);
+  // P2:thien_dong:no_boc:3 (AUTHORITY_V2-cited, batch-E r2 successor) is served since V3_DOMAIN_AUTHORITY_V2_BASE carries its decision; it applies here too.
+ assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'thien_dong',palaceId:'no_boc'},{starId:'vu_khuc',palaceId:'thien_di'},{starId:'tu_vi',palaceId:'phu_the'}]);
  for(const reading of readings)assert.deepEqual(reading,defaultV3Release.interpret(input,reading.selection));
- assert.ok(body.palaces.filter(p=>!['phuc_duc','thien_di','phu_the'].includes(p.palaceId)).every(p=>!p.readings.length));
+ assert.ok(body.palaces.filter(p=>!['phuc_duc','no_boc','thien_di','phu_the'].includes(p.palaceId)).every(p=>!p.readings.length));
  assert.equal(normalizeChartReadings(body).status,'available');
  assert.equal(body.synthesis.interpretation,null);assert.equal(body.formations.interpretation,null);
  assert.doesNotMatch(JSON.stringify(body),/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|1993|interpretationAllowed|semanticSupport/);
@@ -48,11 +49,11 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Vu Khuc a
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,22); // 12 M3 + 10 decisions-2 palace units
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,46); // 12 M3 + 10 decisions-2 palace units + 12 batch-E + 8 batch-F + 2 batch-G + 2 batch-H palace units
  // Every synthetic approval is honoured except M3:menh:thien_dong:04a, whose candidate text states a rights status in sourceDisclosureVi:
  // the release policy refuses it (V3_PUBLIC_RIGHTS_WORDING). That text belongs to the Mệnh session and is not fixed here, so it is the one expected exception.
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
- assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:thien_tuong:tu_tuc:1',['REGRESSION_PREDICTION']]]); // the d2 Tu Tuc unit: J2:604 notice wording (regression gate)
+ assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[]); // no record is policy-blocked: the d2 Tu Tuc unit's REVISIONS-18 text (released) no longer trips the regression gate
  assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared-policyBlocked.filter(r=>unitIdOf(r.starId)!=='P2:thien_tuong:tu_tuc:1').length);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');

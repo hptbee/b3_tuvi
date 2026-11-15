@@ -5,11 +5,13 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,readV3Inputs} from '../../../../backend/scripts/buildV3Release.mjs';
+import {readRevisions} from '../../../../backend/scripts/buildStarRelease.mjs';
 import {V3_LIBRARY_ID,EDITORIAL_FIELDS,digestOf} from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import {aiReportPath} from '../../../../backend/src/knowledge/stars/aiReleasePolicy.js';
 const ROOT=fileURLToPath(new URL('../../../../',import.meta.url));
 const OUT=ROOT+'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-14.json';
-const base=JSON.parse(readV3Inputs(V3_LIBRARY,ROOT,{revisions:{}}).packet);
+// gateRevisions (builder-only): the ledger gate evaluates the chain of the full committed revision set.
+const base=JSON.parse(readV3Inputs(V3_LIBRARY,ROOT,{revisions:{},gateRevisions:readRevisions(V3_LIBRARY,ROOT)}).packet);
 const rec=id=>base.records.find(r=>r.starId===id);
 const corr=id=>({kind:'pre_publication_correction',correctionId:id});
 const SOLO_END='Các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.';

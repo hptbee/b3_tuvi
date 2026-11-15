@@ -73,15 +73,15 @@ test('this branch: the real records at the pinned accepted base keep D8-REG and 
     for (const k of P2_REACHABLE_DECISION_KEYS) assert.equal(active.has(k), false, k);
 });
 
-test('registered palace units wait only in the decisions-2 (*-d2) packets, each on P2-reachable keys; every other packet waits on none', () => {
+test('registered palace units wait only in the decisions-2 (*-d2) and batch-E (*-units-e) packets, each on P2-reachable keys; every other packet waits on none', () => {
     const pins = JSON.parse(readRepo('backend/src/knowledge/semantics/interpretationV3/palace-registry-pins.v1.json'));
     let n = 0; const waiting = [];
     for (const f of pins.families) for (const u of JSON.parse(readRepo(f.packetRef)).units) {
         const keys = palacePendingDecisions(u); n++;
-        if (keys.length) { assert.match(f.packetRef, /-units-d2[/]/, u.unitId); waiting.push(u.unitId); }
+        if (keys.length) { assert.match(f.packetRef, /-units-d2[/]|v3-p2-batch-[efgh]-units[/]/, u.unitId); waiting.push(u.unitId); }
     }
     assert.ok(n > 0);
-    assert.equal(waiting.length, 11); // 10 in release cohorts; P2:thai_duong:phuc_duc:2 registered but not in a cohort
+    assert.equal(waiting.length, 35); // d2: 10 in release cohorts, P2:thai_duong:phuc_duc:2 registered but not in a cohort; batch E: 12; batch F: 8; batch G: 2; batch H: 2
 });
 
 test('palacePendingDecisions: only READY_PENDING_DECISION with known, unique P2-reachable keys; everything else fails closed', () => {

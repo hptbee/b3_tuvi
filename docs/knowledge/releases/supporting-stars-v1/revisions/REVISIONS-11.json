@@ -1,0 +1,178 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Eleventh append-only supporting-star revisions (2026-11-14): disclose the unresolved reading of \"Phá\" in Tân Biên §3.55 in the general Lưu Hà and Phá Toái records, motivated by committed post-release rejections; the motivating ledger reports are the recorded approvals of the base digests. Wording plus the add-only structural disclosure authorized by OD-REV-CLAIMS-01 (one added dispute, one theme marked disputed, one non-executable co-host operand marked unresolved); source evidence, citations, polarity, gaps and status unchanged and nothing made executable. New digests require a fresh eligible editorial review.",
+  "revisions": [
+    {
+      "revisionId": "luu_ha.r1",
+      "starId": "luu_ha",
+      "base": {
+        "recordId": "supporting-stars-v1.luu_ha",
+        "contentDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
+        "sourceRevision": "21f3f04b330f25588e9a207fc26274a6c8db19a0fb79504847b0bed12695cd86",
+        "editorialVersion": "supporting-luu-ha.1"
+      },
+      "editorialVersion": "supporting-luu-ha.1+luu_ha.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/luu_ha-6f3e7b51dffb.json",
+        "reviewedDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
+        "decision": "approved"
+      },
+      "patch": {
+        "favourableVi": "Ở mục Phá Toái, sách ghi trường hợp cung Mệnh có Lưu tọa thủ gặp “Phá” đồng cung, kèm chữ “toán quân lưỡng phá”: dũng mãnh, hiển đạt về võ nghiệp, uy danh lừng lẫy. Lời luận thuận này chỉ dành cho trường hợp đồng cung ở cung Mệnh. Sách chỉ ghi tắt chữ “Phá”; xem phần Khác biệt nguồn.",
+        "conditionsVi": "Sách nêu ba trường hợp có điều kiện riêng: Kiếp Sát đồng cung; Lưu Hà tọa Mệnh với lời đoán phân biệt nam, nữ; và Lưu Hà tọa Mệnh gặp “Phá” đồng cung (sách ghi tắt; có thể hiểu là Phá Toái, hoặc cả Phá Toái lẫn Phá Quân). Lời luận thuận chỉ dành cho trường hợp đồng cung ở Mệnh, không phải nghĩa chung ở mọi cung; các lời luận bất lợi vẫn giữ nguyên.",
+        "disputesVi": "Ở câu “cung Mệnh có Lưu tọa thủ gặp Phá đồng cung” trong mục Phá Toái (mục 3.55), sách chỉ ghi tắt “Lưu” và “Phá”. “Lưu” được hiểu là Lưu Hà, vì mục Lưu Hà dùng cùng cách viết “cung Mệnh có Lưu tọa thủ”; đây là cách hiểu theo văn cảnh, không phải chữ của sách. Chữ “Phá” chưa xác định và có hai cách hiểu: chỉ Phá Toái, vì câu nằm trong mục Phá Toái; hoặc cả Phá Toái lẫn Phá Quân, vì ở một mục khác sách dùng chữ “Phá” để chỉ cả hai sao này. Việc đối chiếu với mục kia là của người biên soạn, không phải lời sách; người biên soạn cũng cho rằng tên “lưỡng phá” (hai Phá) có thể gợi cách hiểu thứ hai, và đó cũng là suy luận của người biên soạn. Phần này nêu cả hai cách hiểu và không chọn bên nào.",
+        "limitationsVi": [
+          "Đây là nghĩa chung và các trường hợp có điều kiện trong Tân Biên của Thái Thứ Lang; không phải kết luận áp dụng riêng cho lá số đang xem.",
+          "Cách hiểu chữ “Lưu” và “Phá” trong lời luận đồng cung ở mục Phá Toái được nêu ở phần Khác biệt nguồn.",
+          "Bản trích không cung cấp một truyền thống độc lập để đối chiếu. Không suy thêm diễn giải vận hạn."
+        ],
+        "themeLabelsVi": {
+          "pha_toai_menh_exception": "Lưu tại Mệnh gặp Phá đồng cung (chữ Phá chưa xác định): võ nghiệp, uy danh"
+        },
+        "claimsPatch": {
+          "addDisputedReadings": [
+            {
+              "key": "pha_abbreviation_reading",
+              "affects": [
+                "theme:pha_toai_menh_exception"
+              ],
+              "editorialKind": "source_reading_uncertainty",
+              "note": "Lưu Hà at Mệnh with \"Phá\" same palace: §3.55 abbreviates the co-host as \"Phá\" (and the subject as \"Lưu\"). Reading 1: Phá Toái only (the clause sits in the Phá Toái section). Reading 2: both Phá Toái and Phá Quân (the book elsewhere uses \"Phá\" for both stars; compiler's cross-reference, paraphrased only per OD-SRC-TB-01; the hint from the label \"lưỡng phá\" is the compiler's inference). \"Lưu\" = Lưu Hà is a contextual inference, not the book's words. Unresolved; no reading chosen; the condition stays non-executable.",
+              "evidence": [
+                {
+                  "source": "LH1-T1-EXCEPTION",
+                  "startLine": 1,
+                  "endLine": 5,
+                  "lfSha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1"
+                }
+              ]
+            }
+          ],
+          "markThemesDisputed": [
+            "pha_toai_menh_exception"
+          ],
+          "markCohostUnresolved": [
+            {
+              "conditionKey": "pha_toai_menh_exception",
+              "cohostAlternatives": [
+                [
+                  "pha_toai"
+                ],
+                [
+                  "pha_toai",
+                  "pha_quan"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "citationsUsed": [
+        "LH1-T1-EXCEPTION:1-5"
+      ],
+      "rationale": [
+        {
+          "finding": "Post-release reviews A and B (unrecorded-reviews/luu_ha-6f3e7b51dffb-gr1.A/B) rejected the text: §3.55 writes only \"Phá\", the record stated Phá Toái as the book's words and as the co-host, and the alternative reading (the book's §8.44 gloss of \"Phá\" as both Phá Toái and Phá Quân; the label \"lưỡng phá\") was not disclosed.",
+          "change": "Favourable and conditions now quote the book's abbreviation \"Phá\"; a limitations paragraph presents both readings without choosing (paraphrase only, OD-SRC-TB-01); theme label marks the reading unresolved; removed the unsupported 'giữ đủ hai sao' and the stray 'cách chữa bệnh'."
+        },
+        {
+          "finding": "Reviews A and B of the r1 digest def27a5d8615 (unrecorded-reviews/luu_ha-def27a5d8615-gr2.A, unrecorded-reviews/luu_ha-def27a5d8615-gr2.B) found the wording faithful but rejected the structured claims: conditions[2] fixed cohostStarId pha_toai, facts theme pha_toai_menh_exception disputed:false and no dispute entry, contradicting the disclosed unresolved reading; LOW: the conditions paragraph read as an editor's instruction and the \"lưỡng phá\" inference was not attributed to the compiler.",
+          "change": "Under OD-REV-CLAIMS-01: added dispute pha_abbreviation_reading (existing LH1-T1-EXCEPTION citation), marked theme pha_toai_menh_exception disputed, marked condition pha_toai_menh_exception co-host unresolved with alternatives [pha_toai] / [pha_toai, pha_quan] (still non-executable); moved the both-readings paragraph from limitations into disputesVi with a pointer left in limitations; reworded conditions as reader text; attributed the \"lưỡng phá\" inference to the compiler. §8.44 paraphrased only (OD-SRC-TB-01)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "Revision applying committed post-release rejections (unrecorded-reviews gr1.A/B, then gr2.A/B of the superseded r-digest) after the Fable 5.2 Low advisory escalation on the reading of \"Phá\": wording, plus the add-only structural disclosure of OD-REV-CLAIMS-01; source evidence, citations and polarity unchanged."
+      }
+    },
+    {
+      "revisionId": "pha_toai.r2",
+      "starId": "pha_toai",
+      "base": {
+        "recordId": "supporting-stars-v1.pha_toai",
+        "contentDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+        "sourceRevision": "a7d9f5c7ec28b3f1c57a4c235a3d1ae841de0d88fdf1cf5e5237096244e85bb9",
+        "editorialVersion": "supporting-individual-successors.1+pha_toai.r1"
+      },
+      "editorialVersion": "supporting-individual-successors.1+pha_toai.r1+pha_toai.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/pha_toai-681f6e1a418e.json",
+        "reviewedDigest": "681f6e1a418e500a686cb1df42f29f0b86e189f4c7cc6e4be8cd558d8533764b",
+        "decision": "approved"
+      },
+      "patch": {
+        "favourableVi": "Theo sách, cung Mệnh có Lưu (sách ghi tắt) tọa thủ gặp Phá đồng cung (sách ghi kèm chữ “toán quân lưỡng phá”) thì dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. Lời luận này dành cho trường hợp đồng cung ở Mệnh, không phải nghĩa cát riêng của Phá Toái.",
+        "conditionsVi": "Lời luận thuận chỉ áp dụng khi cung Mệnh có Lưu (sách ghi tắt) tọa thủ và gặp Phá đồng cung (chữ “Phá” chưa xác định, xem phần Khác biệt nguồn); không áp dụng cho Phá Toái đứng một mình hay ở cung khác. Ứng dụng không tự áp dụng điều kiện đồng cung này vào lá số.",
+        "disputesVi": "Ở câu “cung Mệnh có Lưu tọa thủ gặp Phá đồng cung” của mục 3.55, sách chỉ ghi tắt “Lưu” và “Phá”. “Lưu” được hiểu là Lưu Hà, vì mục Lưu Hà dùng cùng cách viết “cung Mệnh có Lưu tọa thủ”; đây là cách hiểu theo văn cảnh, không phải chữ của sách. Chữ “Phá” chưa xác định và có hai cách hiểu: chỉ Phá Toái, vì câu nằm trong mục Phá Toái; hoặc cả Phá Toái lẫn Phá Quân, vì ở một mục khác sách dùng chữ “Phá” để chỉ cả hai sao này. Việc đối chiếu với mục kia là của người biên soạn, không phải lời sách; người biên soạn cũng cho rằng tên “lưỡng phá” (hai Phá) có thể gợi cách hiểu thứ hai, và đó cũng là suy luận của người biên soạn. Phần này nêu cả hai cách hiểu và không chọn bên nào.",
+        "limitationsVi": [
+          "Nội dung chủ yếu theo mục 3.55 của Tân Biên, không phải kết luận về lá số cá nhân và không đánh giá tổng cát hung.",
+          "Trong mục 3.55 sách không giải thích thêm tên “toán quân lưỡng phá”. Cách hiểu chữ “Lưu” và “Phá” được nêu ở phần Khác biệt nguồn.",
+          "Ứng dụng không dùng độ sáng của sao (đắc địa, hãm địa) để chọn lời luận và không tự áp dụng các điều kiện phối hợp sao nêu trên vào lá số.",
+          "Nội dung tóm lược theo mục 3.55, Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang)."
+        ],
+        "themeLabelsVi": {
+          "luu_pha_menh_pair": "Võ nghiệp khi Mệnh có Lưu gặp Phá đồng cung (cách hiểu chưa xác định)"
+        },
+        "claimsPatch": {
+          "addDisputedReadings": [
+            {
+              "key": "pha_abbreviation_reading",
+              "affects": [
+                "theme:luu_pha_menh_pair"
+              ],
+              "editorialKind": "source_reading_uncertainty",
+              "note": "Lưu at Mệnh with Phá same palace: §3.55 abbreviates the co-host as \"Phá\" (and the subject as \"Lưu\"). Reading 1: Phá Toái only (the clause sits in the Phá Toái section). Reading 2: both Phá Toái and Phá Quân (the book elsewhere uses \"Phá\" for both stars; compiler's cross-reference, paraphrased only per OD-SRC-TB-01; the hint from the label \"lưỡng phá\" is the compiler's inference). \"Lưu\" = Lưu Hà is a contextual inference, not the book's words. Unresolved; no reading chosen; the condition stays non-executable.",
+              "evidence": [
+                {
+                  "source": "IS-PHA-2",
+                  "startLine": 3,
+                  "endLine": 3,
+                  "lfSha256": "e91f26c04ae902feb4349638f8054d4465d77fe968d87aeacdcbb19193f83a31"
+                }
+              ]
+            }
+          ],
+          "markThemesDisputed": [
+            "luu_pha_menh_pair"
+          ],
+          "markCohostUnresolved": [
+            {
+              "conditionKey": "luu_pha_menh",
+              "cohostAlternatives": [
+                [
+                  "pha_toai"
+                ],
+                [
+                  "pha_toai",
+                  "pha_quan"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "citationsUsed": [
+        "IS-PHA-2:3-3"
+      ],
+      "rationale": [
+        {
+          "finding": "Post-release reviews A and B (unrecorded-reviews/pha_toai-681f6e1a418e-gr1.A/B) rejected the text: it offered only the Lưu Hà + Phá Toái reading as 'cách hiểu thường gặp/thông thường' (unsupported), omitted the both-Phá reading supported by the book's §8.44 gloss and the label \"lưỡng phá\", and the theme label stated the identification as fact.",
+          "change": "Removed 'thường gặp/thông thường'; added a limitations paragraph with both readings, choosing none (paraphrase only, OD-SRC-TB-01); theme label marks the reading unresolved."
+        },
+        {
+          "finding": "Reviews A and B of the r2 digest 0c7db9ba7cb4 (unrecorded-reviews/pha_toai-0c7db9ba7cb4-gr2.A, unrecorded-reviews/pha_toai-0c7db9ba7cb4-gr2.B) found the wording faithful but rejected the structured claims: conditions[0] fixed cohostStarId pha_toai, facts theme luu_pha_menh_pair disputed:false and no dispute entry, contradicting the disclosed unresolved reading; LOW: repetitive favourable wording, \"sao Lưu\" in conditions, \"chỉ theo một mục\" inaccurate, the \"lưỡng phá\" inference not attributed to the compiler.",
+          "change": "Under OD-REV-CLAIMS-01: added dispute pha_abbreviation_reading (existing IS-PHA-2 citation, also disclosing \"Lưu\" = Lưu Hà as a contextual inference), marked theme luu_pha_menh_pair disputed, marked condition luu_pha_menh co-host unresolved with alternatives [pha_toai] / [pha_toai, pha_quan] (still non-executable); moved the both-readings paragraph into disputesVi; applied the LOW wording fixes. §8.44 paraphrased only (OD-SRC-TB-01)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "Revision applying committed post-release rejections (unrecorded-reviews gr1.A/B, then gr2.A/B of the superseded r-digest) after the Fable 5.2 Low advisory escalation on the reading of \"Phá\": wording, plus the add-only structural disclosure of OD-REV-CLAIMS-01; source evidence, citations and polarity unchanged."
+      }
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "tu-tuc-g-cohort",
+ "about": "Private draft editorial preparation for the batch-G tu_tuc units (research packet docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json); units naming MDC-P2SETS/1 keys are READY_PENDING_DECISION and cite the AUTHORITY_V2 P2-SETS record; no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json",
+  "sha256": "9015b4643d11579332218c9b78675a515b50ac0c59c5893a788e4b42c1b141f9"
+ },
+ "sources": [
+  {
+   "id": "J2-601",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 601,
+   "endLine": 601,
+   "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "凡看子女先看本宮星宿主有幾子。若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-604",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 604,
+   "endLine": 604,
+   "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-605",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 605,
+   "endLine": 605,
+   "sha256": "8ae0fcc47adf3ae25b2d7e2f4d05194d17a557e97764fd8cccdfde0dfc5b7ff1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "紫微廟旺男三女二，加左右昌曲有五人，加羊陀火鈴空劫只一雙，不然偏室生者多，或招祀子居長，破軍同三人，",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-606",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 606,
+   "endLine": 606,
+   "sha256": "49744a507aaec6f71d7fb953632b9693536916be71557a555a16f16af1ed7462",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天府同加吉星四五人，加昌曲左右有貴子，若獨守再加空劫孤君。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-622",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 622,
+   "endLine": 622,
+   "sha256": "f6ff3920aa2072fa49848931a338b9de9689d890663e90bfc14e7ea22614675d",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "破軍入廟三人，剛強之子，紫微同三人，武曲同加昌曲左右有三人，廉貞同一人，見羊陀相生有製，無製見空劫火陀少子。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-623",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 623,
+   "endLine": 623,
+   "sha256": "031ea0c2e41bc701ceba1b57cf2076fd7070a4652c658347306a977549a92176",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔單居男三女一，見紫微天府諸吉星主貴子，見破殺羊陀火鈴空劫止二人，有也不成器。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-624",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 624,
+   "endLine": 624,
+   "sha256": "baff0d7fc0df5f3bff3471d7f98aacfd04c1b4349b6502717ed587c14fc65f92",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-625",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 625,
+   "endLine": 625,
+   "sha256": "0fe9099e5a67cf2afe061c308880a5ca6100794d5f173ee3b8038480dd9f31d4",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌三人，加吉星更多，有擎陀火鈴空劫只可一子之分。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-626",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 626,
+   "endLine": 626,
+   "sha256": "89705bd2f7e380262109baf10693906386305ca54b23af0440596393752b8e76",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-627",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 627,
+   "endLine": 627,
+   "sha256": "0aed4b9c2aca0347bd6206b709838415350c346c4fa4caf2ccd5d2879f5c0e16",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存主孤宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-628",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 628,
+   "endLine": 628,
+   "sha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-629",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 629,
+   "endLine": 629,
+   "sha256": "94a28ceae6924ef92ec77341594b484e8a913491147c567db64230387a2903bc",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星逢吉同不孤，陷宮加殺刑傷。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-630",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 630,
+   "endLine": 630,
+   "sha256": "0342972269f7a78d761f79cfc59abe3520bc89c15778dfae93246f6112c1bfdf",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星獨守孤單，加吉星入廟可許庶出，看對宮吉多二三人。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-batch-g-units/tu-tuc-units-g.json",
+   "sha256": "9015b4643d11579332218c9b78675a515b50ac0c59c5893a788e4b42c1b141f9",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "DECISION-RECORD:P2-SETS",
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+   "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "AI_DELEGATED_DOMAIN_DECISION record (pinned; inactive until on origin/main)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:tu_vi:tu_tuc:1",
+   "editorialVersion": "tu-tuc-g-cohort-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2SETS/1#P2-J2-604",
+     "MDC-P2SETS/1#P2-KIAN"
+    ],
+    "adoptionRecordSha256s": [
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tử Vi ở cung Tử Tức: đồng cung Phá Quân thì “tam nhân”, tức có ba người con."
+    ],
+    "conditionVi": "Tử Vi và Phá Quân phải cùng ở cung Tử Tức (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về đường con cái theo cách luận của sách cổ; con số trong câu là cách nói truyền thống của sách.",
+    "exclusionVi": "Các sao dưới đây được xét khi chúng ở ngay cung Tử Tức, trừ khi có nói khác. Các vế về sát tinh: trong mục Tử Vi, sau vế Tả Phù, Hữu Bật, Văn Xương, Văn Khúc và trước câu trên, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp chỉ nhất song”: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì chỉ được một đôi con (giữa vế ấy và câu trên còn một vế về con vợ lẽ, con nuôi, nói ở phần chi tiết). Mục Phá Quân, sao đồng cung, ở cuối mục, sau vế Liêm Trinh, ghi “kiến Dương Đà tương sinh hữu chế, vô chế kiến Không Kiếp Hỏa Đà thiểu tử”: gặp Kình Dương, Đà La mà có “tương sinh”, “có chế” (được chế ngự); không có chế mà gặp Địa Không, Địa Kiếp, Hỏa Tinh, Đà La thì ít con. “Hỏa Đà” ở đây được đọc là Hỏa Tinh và Đà La (cách đọc của dự án; cách đọc khác coi đó là chữ chép nhầm của “Hỏa Linh”, và kết quả không đổi vì sáu sát tinh đều được xét); “kiến” được hiểu là ở ngay cung Tử Tức; ứng dụng chưa xét các điều kiện “tương sinh”, “có chế” của câu này. Khi một trong sáu sao này ở ngay cung Tử Tức, lời bất lợi ấy chi phối và lời luận trên không áp dụng. Sách không nói rõ các vế ấy áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây chúng được hiểu là áp dụng cho cả mục. Theo cách hiểu khác, vế của mục Tử Vi chỉ gắn với vế Tả Phù, Hữu Bật, Văn Xương, Văn Khúc và câu cuối mục Phá Quân chỉ gắn với vế Liêm Trinh, nên không gắn với lời luận này; khi đó Kình Dương, Đà La, Hỏa Tinh, Linh Tinh chỉ làm lời luận không được đưa ra qua mục riêng của chúng (nói dưới đây), còn Địa Không, Địa Kiếp không làm lời luận thay đổi. Sao chỉ ở cung đối diện (đối cung): câu mở đầu cung Tử Tức dặn xem cả cung đối diện có xung hình hay không, nhưng không nói các sao ở đối cung có làm các vế về sát tinh áp dụng hay không. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp chỉ ở đối cung mà không ở cung Tử Tức, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi của các vế về sát tinh nói trên (chỉ được một đôi con; ít con) sẽ áp dụng. Theo cách hiểu chỉ xét ngay cung Tử Tức, sao ở đối cung không được tính và lời luận vẫn được đưa ra. Sao chỉ ở hai cung tam hợp: khi các sao này chỉ ở hai cung tam hợp với cung Tử Tức, ứng dụng không xét đến; lời luận vẫn có thể được đưa ra. Theo cách hiểu tính cả tam phương tứ chính, lời bất lợi của các vế về sát tinh nói trên (chỉ được một đôi con; ít con) sẽ áp dụng; các lời luận ấy được nêu ra ở đây, không bị bỏ qua. Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Lộc Tồn: khi một trong các sao này ở cung Tử Tức, mục của sao ấy trong cùng phần có lời luận riêng về số con (có câu tùy độ sáng, có câu nói “phá sát” hay “chư sát” mà chưa xác định rõ), nên lời luận không được đưa ra. Kình Dương, Đà La, Hỏa Tinh và Linh Tinh cũng có mục riêng trong cùng phần Tử Tức với lời luận tùy độ sáng; theo cách đọc các vế về sát tinh ở trên, chúng đã làm lời luận này không áp dụng. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; việc không đưa ra lời luận trong trường hợp này là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Mục Tử Vi còn có hai vế khi gặp Tả Phù, Hữu Bật, Văn Xương, Văn Khúc (một vế với con số khác câu trên, một vế về con cái sang quý); các trường hợp ấy đã nằm trong điều kiện trên. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: (1) cách đọc chữ “kiến” và cách đọc tên sao viết tắt “Hỏa Đà”; (2) cách đọc các vế về sát tinh (áp dụng cho cả mục hay chỉ cho vế đứng ngay trước); (3) việc xét cả cung đối diện theo câu mở đầu cung Tử Tức và không xét hai cung tam hợp; (4) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; (5) việc coi câu mở đầu của mục là lời luận dành cho sao đứng một mình, không chi phối câu riêng của cặp sao; (6) việc dựa vào các bảng độ sáng mà dự án đang lưu để coi câu mở đầu mục Phá Quân không ứng ở Sửu, Mùi.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về con cái thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Phá Quân đồng tam nhân” là một vế của mục Tử Vi trong cung Tử Tức; “tam nhân” là ba người. Câu mở đầu mục Tử Vi nói về số con khi Tử Vi miếu vượng, với con số khác câu này; theo quy ước của dự án, câu ấy không chi phối cặp sao mà mục Tử Vi có câu riêng, và vế độ sáng của nó chưa được xét, nhưng được nêu rõ ở đây. Theo cách hiểu khác, câu ấy cũng áp dụng cho cặp sao này; Tử Vi ở Sửu, Mùi được hai trong ba bảng độ sáng mà dự án đang lưu xếp vào bậc miếu, nên con số ấy có thể được nêu cùng câu này, và các con số không được gộp hay cộng trừ với nhau. Câu mở đầu mục Phá Quân nói về số con khi Phá Quân nhập miếu và gọi đó là những người con cương cường (“cương cường chi tử”), cùng con số với câu này; Phá Quân đồng cung Tử Vi chỉ ở Sửu hoặc Mùi, và không bảng độ sáng nào mà dự án đang lưu xếp Phá Quân ở hai cung này vào bậc miếu, nên vế ấy không làm lời luận này thay đổi; việc dựa vào các bảng độ sáng chưa được chấp nhận ấy là quy ước của dự án. Theo khuyến nghị về chữ “có chế” ở câu cuối mục Phá Quân, có Tử Vi, Thiên Phủ hoặc Thiên Lương trong cung là có chế, nên với cặp sao này vế “không có chế … ít con” có thể không chạm tới lời luận này; lời bất lợi ấy vẫn được nêu ở phần loại trừ, và vế của mục Tử Vi đã loại trừ cùng sáu sao. Sau vế “chỉ nhất song”, mục Tử Vi còn ghi “bất nhiên thiên thất sinh giả đa, hoặc chiêu tự tử cư trưởng”, tức nếu không thì con do vợ lẽ sinh ra nhiều, hoặc nhận con nuôi làm con trưởng; sách không nói rõ vế này gắn với vế nào, nên vế này chưa được xét, nhưng được nêu rõ ở đây. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Tử Vi. Mục Phá Quân trong cung Tử Tức cũng có câu riêng về cặp sao này, cùng con số; mỗi câu là lời luận riêng của mục ấy và không được gộp hay cộng trừ với nhau. Sách không nói rõ câu mở đầu mục Tử Vi, một câu tùy độ sáng với con số khác, có còn áp dụng khi Tử Vi đồng cung Phá Quân hay không; theo cách hiểu khác với quy ước của dự án, câu ấy cũng áp dụng cho cặp sao này. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tử Vi trong phần cung Tử Tức.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tu_vi",
+    "functionPalaceId": "tu_tuc",
+    "cohostStarIds": [
+     "pha_quan"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "290793dad48ad4ad3a92529263108bb7f69a9b4e5a26fb11c2a6cce58cedcedb",
+     "sourceIds": [
+      "J2-601",
+      "J2-604",
+      "J2-605",
+      "J2-606",
+      "J2-622",
+      "J2-623",
+      "J2-624",
+      "J2-625",
+      "J2-626",
+      "J2-627",
+      "J2-628",
+      "J2-629",
+      "J2-630",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "93e41c237761080b0ba64891d16a1affbab055011513052051eeb743799f7a3e",
+     "sourceIds": [
+      "J2-601",
+      "J2-604",
+      "J2-605",
+      "J2-606",
+      "J2-622",
+      "J2-623",
+      "J2-624",
+      "J2-625",
+      "J2-626",
+      "J2-627",
+      "J2-628",
+      "J2-629",
+      "J2-630",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "5f448c4ff33b47f2348f8da173d487971b6695d0da44427302fad086d0da4d5e",
+     "sourceIds": [
+      "J2-601",
+      "J2-604",
+      "J2-605",
+      "J2-606",
+      "J2-622",
+      "J2-623",
+      "J2-624",
+      "J2-625",
+      "J2-626",
+      "J2-627",
+      "J2-628",
+      "J2-629",
+      "J2-630",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "4c4b46141eb82f0db36a498e6b7ee1cc499cd7afbe9bf66f74d6cae211a9926b",
+     "sourceIds": [
+      "J2-601",
+      "J2-604",
+      "J2-605",
+      "J2-606",
+      "J2-622",
+      "J2-623",
+      "J2-624",
+      "J2-625",
+      "J2-626",
+      "J2-627",
+      "J2-628",
+      "J2-629",
+      "J2-630",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "bf4dad9c57c4fbbf3bf6a934986472d1602e003621f6314497c5cf21e2cceb0e",
+     "sourceIds": [
+      "J2-601",
+      "J2-604",
+      "J2-605",
+      "J2-606",
+      "J2-622",
+      "J2-623",
+      "J2-624",
+      "J2-625",
+      "J2-626",
+      "J2-627",
+      "J2-628",
+      "J2-629",
+      "J2-630",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "ad83a1d12aefb4a4b6ddc02e2c65df51e978469f0967f7c3f944934bc1f0b909",
+     "sourceIds": [
+      "J2-601",
+      "J2-604",
+      "J2-605",
+      "J2-606",
+      "J2-622",
+      "J2-623",
+      "J2-624",
+      "J2-625",
+      "J2-626",
+      "J2-627",
+      "J2-628",
+      "J2-629",
+      "J2-630",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "c02dbc5ad1543c6310c78d1f1e1e79568c062e05302c51b2dec047a5f9852555",
+     "sourceIds": [
+      "J2-601",
+      "J2-604",
+      "J2-605",
+      "J2-606",
+      "J2-622",
+      "J2-623",
+      "J2-624",
+      "J2-625",
+      "J2-626",
+      "J2-627",
+      "J2-628",
+      "J2-629",
+      "J2-630",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "c24d0b8f27b87b33c998b229d9b784e1bc6a399d882847a08f31ff1063afd822",
+     "sourceIds": [
+      "J2-601",
+      "J2-604",
+      "J2-605",
+      "J2-606",
+      "J2-622",
+      "J2-623",
+      "J2-624",
+      "J2-625",
+      "J2-626",
+      "J2-627",
+      "J2-628",
+      "J2-629",
+      "J2-630",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    }
+   ]
+  }
+ ]
+}

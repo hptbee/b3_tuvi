@@ -21,8 +21,26 @@
  *   - editorialVersion is `<base.editorialVersion>+<revisionId>`;
  *   - motivatedBy names a committed AI review report of that record at base.contentDigest, with its decision;
  *   - main patches carry summaryVi, explainerVi, limitationsVi and themeLabelsVi; supporting patches carry only
- *     the existing Vietnamese section fields and themeLabelsVi. Structured claims, evidence, polarity, gaps and
- *     status are never patched. Every changed digest needs its own genuine editorial review before publication;
+ *     the existing Vietnamese section fields, themeLabelsVi and, optionally, claimsPatch (below). Structured claims,
+ *     evidence, polarity, gaps and status are otherwise never patched. Every changed digest needs its own genuine
+ *     editorial review before publication;
+ *   - claimsPatch (supporting library only; owner decision OD-REV-CLAIMS-01,
+ *     docs/planning/adoption/OD-REV-CLAIMS-01.decision.md) is an ADD-ONLY disclosure of a reading the source leaves
+ *     unresolved: { addDisputedReadings?, markThemesDisputed?, markCohostUnresolved? } (at least one, no other key).
+ *       . addDisputedReadings: new entries { key, affects, editorialKind, note, evidence } whose keys the record does not
+ *         have; `affects` names only `classification`, an attribute the record has, or `theme:<existing key>`; every
+ *         evidence locator is one the record already cites (same lfSha256) and is listed in citationsUsed. When the
+ *         record had no dispute, the same patch must carry disputesVi (buildSupportingPublicContent's disputes section);
+ *       . markThemesDisputed: existing theme keys whose public `disputed` is false; each theme gets `disputed: true`
+ *         (false -> true only; the content builder lets the flag add a dispute, never remove one);
+ *       . markCohostUnresolved: [{ conditionKey, cohostAlternatives }] for a NON-EXECUTABLE condition that names one
+ *         cohostStarId: the condition gets cohostStarId null, cohostAlternatives (2-4 distinct lists of distinct star ids, one
+ *         containing the former co-host) and cohostBinding UNRESOLVED_SOURCE_ABBREVIATION; every other field of the
+ *         condition (evidence, binding, palace, geometry) is kept, so it stays non-executable.
+ *     It never removes or edits a dispute, never sets a flag back to false, never adds a citation, never changes
+ *     evidence, polarity, gaps or status, never makes a condition executable and never touches a secondary record
+ *     (revisions target a star's primary record only). Anything else fails closed (REVISION_CLAIMS_NOT_ALLOWED,
+ *     REVISION_CLAIMS_INVALID, REVISION_CITATION_UNKNOWN). The main library has no claimsPatch;
  *   - citationsUsed are locator ids (<source>:<startLine>-<endLine>) already cited by the record: no new citation;
  *   - the patched publicContent passes the shape checks.
  * The revised record gets editorialVersion as above, sourceRevision = sha256(base.sourceRevision + '\n' +
@@ -32,19 +50,26 @@
 import { buildPublicContent, canonicalJson, contentDigestOf, publicContentProblems, sha256Hex } from './starContent.js';
 import { aiReportPath, readReport } from './aiReleasePolicy.js';
 import { parseStrictJson } from './starReleaseGates.js';
-import { SUPPORTING_LIBRARY_ID, SECTION_FIELDS, buildSupportingPublicContent, supportingPublicContentProblems } from './supportingStarContent.js';
+import { ATTRIBUTE_KEYS, SUPPORTING_LIBRARY_ID, SECTION_FIELDS, buildSupportingPublicContent, supportingDisputedMarkers, supportingPublicContentProblems } from './supportingStarContent.js';
 
 export const RECORD_REVISIONS_SCHEMA = 'b3.star-record-revisions/1';
 export const REVISION_KEYS = Object.freeze(['revisionId', 'starId', 'base', 'editorialVersion', 'motivatedBy', 'patch', 'citationsUsed', 'rationale', 'author']);
 export const REVISION_BASE_KEYS = Object.freeze(['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion']);
 export const PATCH_KEYS = Object.freeze(['summaryVi', 'explainerVi', 'limitationsVi', 'themeLabelsVi']);
-export const SUPPORTING_PATCH_KEYS = Object.freeze([...Object.values(SECTION_FIELDS), 'themeLabelsVi']);
+export const SUPPORTING_PATCH_KEYS = Object.freeze([...Object.values(SECTION_FIELDS), 'themeLabelsVi', 'claimsPatch']);
+/** OD-REV-CLAIMS-01: the add-only structural operations a supporting revision's claimsPatch may carry. */
+export const CLAIMS_PATCH_KEYS = Object.freeze(['addDisputedReadings', 'markThemesDisputed', 'markCohostUnresolved']);
+export const CLAIMS_DISPUTE_KEYS = Object.freeze(['key', 'affects', 'editorialKind', 'note', 'evidence']);
+export const CLAIMS_DISPUTE_KINDS = Object.freeze(['source_reading_uncertainty', 'source_identity_scope', 'textual_variant', 'conditional_exception']);
+export const CLAIMS_COHOST_KEYS = Object.freeze(['conditionKey', 'cohostAlternatives']);
+export const COHOST_UNRESOLVED_BINDING = 'UNRESOLVED_SOURCE_ABBREVIATION';
 export const REVISION_REASONS = Object.freeze({
     REVISIONS_MALFORMED: 'REVISIONS_MALFORMED', REVISION_MALFORMED: 'REVISION_MALFORMED', REVISION_DUPLICATE: 'REVISION_DUPLICATE',
     REVISION_UNKNOWN_STAR: 'REVISION_UNKNOWN_STAR', REVISION_BASE_STALE: 'REVISION_BASE_STALE', REVISION_VERSION_INVALID: 'REVISION_VERSION_INVALID',
     REVISION_PATCH_NOT_ALLOWED: 'REVISION_PATCH_NOT_ALLOWED', REVISION_PATCH_INVALID: 'REVISION_PATCH_INVALID',
     REVISION_CITATION_UNKNOWN: 'REVISION_CITATION_UNKNOWN', REVISION_REPORT_MISSING: 'REVISION_REPORT_MISSING',
-    REVISION_REPORT_MISMATCH: 'REVISION_REPORT_MISMATCH', REVISION_CONTENT_INVALID: 'REVISION_CONTENT_INVALID'
+    REVISION_REPORT_MISMATCH: 'REVISION_REPORT_MISMATCH', REVISION_CONTENT_INVALID: 'REVISION_CONTENT_INVALID',
+    REVISION_CLAIMS_NOT_ALLOWED: 'REVISION_CLAIMS_NOT_ALLOWED', REVISION_CLAIMS_INVALID: 'REVISION_CLAIMS_INVALID'
 });
 const R = REVISION_REASONS;
 
@@ -149,7 +174,7 @@ function applyOne(record, rev, { libraryId, reports }) {
         && (patch.themeLabelsVi === undefined || (isObject(patch.themeLabelsVi) && Object.keys(patch.themeLabelsVi).length > 0
             && Object.entries(patch.themeLabelsVi).every(([k, v]) => themeKeys.includes(k) && text(v, 200))));
     if (!patchOk) fail(R.REVISION_PATCH_INVALID, `${rev.revisionId}: patch values invalid, or a theme key the record does not have`);
-    if (supporting && keys.some(key => key !== 'themeLabelsVi' && !(text(patch[key], 4000) || textList(patch[key], 4000, 8)))) {
+    if (supporting && keys.some(key => key !== 'themeLabelsVi' && key !== 'claimsPatch' && !(text(patch[key], 4000) || textList(patch[key], 4000, 8)))) {
         fail(R.REVISION_PATCH_INVALID, `${rev.revisionId}: supporting sections must be text or bounded paragraph arrays`);
     }
     const cited = recordLocatorIds(record);
@@ -157,6 +182,7 @@ function applyOne(record, rev, { libraryId, reports }) {
     if (unknown.length) fail(R.REVISION_CITATION_UNKNOWN, `${rev.revisionId}: ${unknown.join(', ')} not cited by the record`);
     // Apply to a clone.
     const next = JSON.parse(JSON.stringify(record));
+    if (Object.hasOwn(patch, 'claimsPatch')) applyClaimsPatch(next, record, rev);
     if (patch.summaryVi !== undefined) { next.editorial.summaryVi = patch.summaryVi; next.editorial.wordingSha256 = sha256Hex(patch.summaryVi); }
     if (patch.explainerVi !== undefined) next.editorial.explainerVi = [...patch.explainerVi];
     if (supporting) {
@@ -175,6 +201,121 @@ function applyOne(record, rev, { libraryId, reports }) {
     next.publicContent = content;
     next.contentDigest = contentDigestOf(content);
     return next;
+}
+
+const STAR_ID = /^[a-z_][a-z0-9_]{0,31}$/;
+const locatorId = (l) => `${l.source}:${l.startLine}-${l.endLine}`;
+/** lfSha256 of every evidence locator the record cites, by locator id (null when one id carries two hashes). */
+function citedHashes(record) {
+    const out = new Map();
+    const walk = (value) => {
+        if (Array.isArray(value)) value.forEach(walk);
+        else if (isObject(value)) {
+            if (typeof value.source === 'string' && Number.isInteger(value.startLine) && Number.isInteger(value.endLine)) {
+                const id = locatorId(value);
+                out.set(id, out.has(id) && out.get(id) !== value.lfSha256 ? null : value.lfSha256);
+            }
+            Object.values(value).forEach(walk);
+        }
+    };
+    walk(record);
+    return out;
+}
+/** Not executable: a SOURCE_PROSE_ONLY condition, or one with a `*Binding` ending in NOT_EXECUTABLE; never `executable: true`. */
+const nonExecutable = (c) => isObject(c) && c.executable !== true
+    && (c.kind === 'SOURCE_PROSE_ONLY' || Object.entries(c).some(([k, v]) => /binding$/i.test(k) && typeof v === 'string' && /NOT_EXECUTABLE$/.test(v)));
+
+/**
+ * OD-REV-CLAIMS-01 add-only structural patch (supporting library only). Mutates `next` (a clone of `record`, the
+ * record as it stands) and validates against `record`. Throws a RevisionError for anything that is not one of the
+ * three add-only disclosures.
+ */
+function applyClaimsPatch(next, record, rev) {
+    const c = rev.patch.claimsPatch;
+    const id = rev.revisionId;
+    const invalid = (detail) => fail(R.REVISION_CLAIMS_INVALID, `${id}: ${detail}`);
+    if (!isObject(c) || Object.keys(c).length === 0 || !keysWithin(c, CLAIMS_PATCH_KEYS)) fail(R.REVISION_CLAIMS_NOT_ALLOWED, `${id}: claimsPatch keys must be among ${CLAIMS_PATCH_KEYS.join(', ')}`);
+    const themeKeys = record.themes.map((t) => t.key);
+    const baseMarkers = supportingDisputedMarkers(record);
+    const baseDisputes = Array.isArray(record.disputedReadings) ? record.disputedReadings : [];
+    if (c.addDisputedReadings !== undefined) {
+        const list = c.addDisputedReadings;
+        if (!Array.isArray(list) || list.length === 0 || list.length > 8) invalid('addDisputedReadings must list 1-8 entries');
+        const existing = new Set(baseDisputes.map((d) => d?.key));
+        const added = new Set();
+        const hashes = citedHashes(record);
+        const allowedMarkers = new Set(['classification', ...ATTRIBUTE_KEYS.filter((k) => Object.hasOwn(record.attributes ?? {}, k)), ...themeKeys.map((k) => `theme:${k}`)]);
+        for (const d of list) {
+            if (!exactKeys(d, CLAIMS_DISPUTE_KEYS)) fail(R.REVISION_CLAIMS_NOT_ALLOWED, `${id}: a dispute has exactly ${CLAIMS_DISPUTE_KEYS.join(', ')}`);
+            if (typeof d.key !== 'string' || !/^[a-z][a-z0-9_]{2,63}$/.test(d.key)) invalid('dispute key invalid');
+            if (existing.has(d.key) || added.has(d.key)) invalid(`dispute ${d.key} already exists (disputes are added, never edited)`);
+            added.add(d.key);
+            if (!Array.isArray(d.affects) || d.affects.length > 8 || new Set(d.affects).size !== d.affects.length || !d.affects.every((m) => allowedMarkers.has(m))) invalid(`dispute ${d.key}: affects names a marker the record does not have`);
+            if (!CLAIMS_DISPUTE_KINDS.includes(d.editorialKind)) invalid(`dispute ${d.key}: editorialKind must be one of ${CLAIMS_DISPUTE_KINDS.join(', ')}`);
+            if (!text(d.note, 2000)) invalid(`dispute ${d.key}: note required`);
+            if (!Array.isArray(d.evidence) || d.evidence.length === 0 || d.evidence.length > 8) invalid(`dispute ${d.key}: 1-8 evidence locators`);
+            for (const e of d.evidence) {
+                if (!exactKeys(e, ['source', 'startLine', 'endLine', 'lfSha256']) || typeof e.source !== 'string' || !Number.isInteger(e.startLine) || !Number.isInteger(e.endLine)) invalid(`dispute ${d.key}: evidence locator shape`);
+                const lid = locatorId(e);
+                if (!hashes.has(lid) || !rev.citationsUsed.includes(lid)) fail(R.REVISION_CITATION_UNKNOWN, `${id}: dispute ${d.key} cites ${lid}, which the record does not cite or citationsUsed does not list`);
+                if (hashes.get(lid) !== e.lfSha256) fail(R.REVISION_CITATION_UNKNOWN, `${id}: dispute ${d.key} evidence ${lid} differs from the record's locator`);
+            }
+        }
+        if (baseDisputes.length === 0 && !Object.hasOwn(rev.patch, 'disputesVi')) invalid('a record without disputes that gains one needs disputesVi in the same patch');
+        next.disputedReadings = [...baseDisputes.map((d) => structuredClone(d)), ...list.map((d) => structuredClone(d))];
+    }
+    if (c.markThemesDisputed !== undefined) {
+        const list = c.markThemesDisputed;
+        if (!Array.isArray(list) || list.length === 0 || new Set(list).size !== list.length || !list.every((k) => themeKeys.includes(k))) invalid('markThemesDisputed must list distinct existing theme keys');
+        for (const key of list) {
+            const theme = record.themes.find((t) => t.key === key);
+            if (theme.disputed === true || baseMarkers.has(`theme:${key}`)) invalid(`theme ${key} is already disputed (false -> true only)`);
+            next.themes.find((t) => t.key === key).disputed = true;
+        }
+    }
+    if (c.markCohostUnresolved !== undefined) {
+        const list = c.markCohostUnresolved;
+        if (!Array.isArray(list) || list.length === 0) invalid('markCohostUnresolved must list 1 or more conditions');
+        const seen = new Set();
+        for (const op of list) {
+            if (!exactKeys(op, CLAIMS_COHOST_KEYS)) fail(R.REVISION_CLAIMS_NOT_ALLOWED, `${id}: a cohost operation has exactly ${CLAIMS_COHOST_KEYS.join(', ')}`);
+            const matches = (record.conditions ?? []).filter((x) => x?.key === op.conditionKey);
+            if (typeof op.conditionKey !== 'string' || matches.length !== 1 || seen.has(op.conditionKey)) invalid(`condition ${op.conditionKey} must name exactly one existing condition, once`);
+            seen.add(op.conditionKey);
+            const base = matches[0];
+            if (typeof base.cohostStarId !== 'string' || Object.hasOwn(base, 'cohostAlternatives') || Object.hasOwn(base, 'cohostBinding')) invalid(`condition ${op.conditionKey} must name one resolved cohostStarId`);
+            if (!nonExecutable(base)) invalid(`condition ${op.conditionKey} is executable; only a non-executable condition may be marked unresolved`);
+            const alts = op.cohostAlternatives;
+            const okAlt = (a) => Array.isArray(a) && a.length >= 1 && a.length <= 4 && a.every((s) => typeof s === 'string' && STAR_ID.test(s))
+                && new Set(a).size === a.length;
+            if (!Array.isArray(alts) || alts.length < 2 || alts.length > 4 || !alts.every(okAlt) || new Set(alts.map((a) => a.join(','))).size !== alts.length
+                || !alts.some((a) => a.includes(base.cohostStarId))) invalid(`condition ${op.conditionKey}: cohostAlternatives must be 2-4 distinct lists of distinct star ids, one containing ${base.cohostStarId}`);
+            const target = next.conditions.find((x) => x.key === op.conditionKey);
+            target.cohostStarId = null;
+            target.cohostAlternatives = alts.map((a) => [...a]);
+            target.cohostBinding = COHOST_UNRESOLVED_BINDING;
+        }
+    }
+}
+
+/**
+ * Audit helper (tests comparing an effective record with its registered one): `record` with the structured fields that
+ * the OD-REV-CLAIMS-01 claimsPatches of its star's revisions may have added removed: the added disputes (by key), the
+ * `disputed` flag of the marked themes, and cohostStarId / cohostAlternatives / cohostBinding of the marked conditions.
+ * Applied to both sides, every other structured field must still be equal. `revisions` are revision file texts or
+ * parsed revisions. Pure; returns a clone.
+ */
+export function withoutClaimsDisclosure(record, revisions) {
+    const list = [...(revisions ?? [])].flatMap((x) => (typeof x === 'string' ? parseStrictJson(x.replace(/\r\n/g, '\n')).revisions : [x]));
+    const patches = list.filter((rev) => rev?.starId === record.starId && record.recordId === `${SUPPORTING_LIBRARY_ID}.${rev.starId}` && isObject(rev.patch?.claimsPatch)).map((rev) => rev.patch.claimsPatch);
+    const x = structuredClone(record);
+    const disputeKeys = new Set(patches.flatMap((c) => (c.addDisputedReadings ?? []).map((d) => d.key)));
+    const themeKeys = new Set(patches.flatMap((c) => c.markThemesDisputed ?? []));
+    const conditionKeys = new Set(patches.flatMap((c) => (c.markCohostUnresolved ?? []).map((op) => op.conditionKey)));
+    if (Array.isArray(x.disputedReadings)) x.disputedReadings = x.disputedReadings.filter((d) => !disputeKeys.has(d?.key));
+    for (const theme of x.themes ?? []) if (themeKeys.has(theme.key)) delete theme.disputed;
+    for (const c of x.conditions ?? []) if (conditionKeys.has(c.key)) { delete c.cohostStarId; delete c.cohostAlternatives; delete c.cohostBinding; }
+    return x;
 }
 
 /**

@@ -2,17 +2,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {execFileSync} from 'node:child_process';
 import {REPO_ROOT, LIBRARIES, readSupportingInputs, deriveSupportingStarRelease} from '../../backend/scripts/buildStarRelease.mjs';
 import {decisionProblem} from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import {listCatalogStars, getStarById} from '../../backend/src/engine/starCatalog.js';
 import {canonicalJson, sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
 import {buildBundle, writeBundle} from './prepare-ai-review.mjs';
+import {MANIFEST_PATH, REPRODUCIBILITY, REVIEW_INPUT_BINDING, checkManifestAgainstDefinitions, definitionCitations, readManifest, sourceReproducibility as reproducibilityOf} from './rebuild-supporting-source-context.mjs';
 
 export const MATRIX_PATH = 'docs/engineering/release-preparation/supporting-release-audit/matrix.generated.json';
-export function classifyReadiness({result, citations, decisions, publication, rejectionValidated = false, supersededByRevision = false, fullSourceContextAvailable = true}) {
-    if (!fullSourceContextAvailable) return 'SOURCE_BLOCKED';
-    if (!result.checks.integrity || citations.some(c => c.unavailable || c.lfSha256Matches !== true)) return 'SOURCE_BLOCKED';
+/** Readiness of one record. Record integrity and source reproducibility are separate dimensions, and publication is never
+ * changed here: a record whose review input is reproducible from the authorized source is classified by its gates. */
+export function classifyReadiness({result, citations, decisions, publication, rejectionValidated = false, supersededByRevision = false, sourceReproducibility = REPRODUCIBILITY.NOT_REQUIRED}) {
+    if (!Object.values(REPRODUCIBILITY).includes(sourceReproducibility)) throw Error(`Unknown source reproducibility: ${sourceReproducibility}`);
+    if (!result.checks.integrity) return 'RECORD_BLOCKED';
+    if (sourceReproducibility === REPRODUCIBILITY.NOT_REPRODUCIBLE) return 'SOURCE_BLOCKED';
+    if (citations.some(c => c.unavailable || c.lfSha256Matches !== true)) return 'SOURCE_BLOCKED';
     if (!result.checks.regression) return 'REGRESSION_BLOCKED';
     if (result.eligible) return publication === 'released' ? 'RELEASED' : 'REVIEWED_RELEASE_ELIGIBLE';
     if (decisions.at(-1)?.decision === 'rejected') {
@@ -35,9 +39,15 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
     const registries = LIBRARIES.supportingStarsV1.evaluator.readRegistries({...inputs, now: Date.now()});
     const committed = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/knowledge/stars/supporting-star-release.v1.json'), 'utf8'));
     if (canonicalJson(committed) !== canonicalJson(artifact)) throw Error('STALE_SUPPORTING_RELEASE');
+    // Tracked metadata only (locators, transforms, hashes): reproducibility never depends on this host's private cache.
+    const manifest = readManifest(root);
+    // Fails closed unless every manifest row matches the committed source definitions and an approved, report-backed
+    // decision at the record's current digest. reviewInputSha256 itself is only recomputed locally (--verify).
+    checkManifestAgainstDefinitions({root, manifest, inputs});
     const records = packet.records.map(record => {
-        // A record that needs the complete original context is never reviewable; if its registered base content is also not
-        // releasable (for example it still carries Han glosses), no review bundle can be built, and it is simply source-blocked.
+        // A record that needs the complete original context is reviewable only from the private context rebuilt from the
+        // authorized source (source-context manifest). If its registered base content is not releasable (for example it still
+        // carries Han glosses), no review bundle can be built: that is a record-integrity problem, reported as such.
         // A declared secondary record (OD-SUP-TQ-01) is audited under its own record key `<starId>.<scope>`.
         const key = LIBRARIES.supportingStarsV1.evaluator.recordKeyOf(record);
         let bundle;
@@ -45,6 +55,8 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
             if (record.sourceEvidence?.fullOriginalReviewRequired !== true || !/not intact/.test(error.message)) throw error;
             bundle = {citations: [], reviewInputReadiness: 'BLOCKED_FULL_ORIGINAL_CONTEXT', blockedByRecordIntegrity: true};
         }
+        const reproducibility = reproducibilityOf({record, manifest, required: bundle.reviewInputReadiness === 'BLOCKED_FULL_ORIGINAL_CONTEXT',
+            citations: bundle.blockedByRecordIntegrity ? definitionCitations(record, packet.sourceFiles) : bundle.citations});
         const entry = ledger.entries.find(e => e.recordId === record.recordId);
         for (const key of ['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion']) if (entry?.[key] !== record[key]) throw Error(`LEDGER_IDENTITY:${record.starId}:${key}`);
         if (getStarById(record.starId)?.displayName !== record.nameVi) throw Error(`CATALOG_IDENTITY:${record.starId}`);
@@ -52,6 +64,7 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
         const item = committed.stars.find(s => s.starId === record.starId);
         // Per record: a star is served from at most one record, so a record is released only when the artifact carries its digest.
         const publication = item?.publication === 'released' && item.contentDigest !== record.contentDigest ? 'withheld' : item?.publication;
+        const servedBy = publication === 'withheld' && item?.publication === 'released' ? packet.records.find(r => r.starId === record.starId && r.contentDigest === item.contentDigest)?.recordId ?? null : null;
         const decisions = entry.aiVerification.filter(d => d.reviewedDigest === record.contentDigest);
         const rejectionValidated = decisions.at(-1)?.decision === 'rejected' && decisionProblem(decisions.at(-1), {
             libraryId: packet.libraryId, starId: record.starId, contentDigest: record.contentDigest,
@@ -60,19 +73,33 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
         const revisionBases = new Set(Object.values(inputs.revisions ?? {}).flatMap(text => (JSON.parse(text).revisions ?? []).filter(r => r.starId === record.starId && r.base?.recordId === record.recordId).map(r => r.base.contentDigest)));
         const latestOlder = entry.aiVerification.at(-1);
         const supersededByRevision = decisions.length === 0 && latestOlder !== undefined && latestOlder.reviewedDigest !== record.contentDigest && revisionBases.has(latestOlder.reviewedDigest);
-        const classification = classifyReadiness({result, citations: bundle.citations, decisions, publication, rejectionValidated, supersededByRevision, fullSourceContextAvailable: bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT'});
+        const classification = classifyReadiness({result, citations: bundle.citations, decisions, publication, rejectionValidated, supersededByRevision, sourceReproducibility: reproducibility.status});
         if (writeBundles && bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT') writeBundle(root, 'supporting', key, bundle);
         return {
             starId: record.starId, recordId: record.recordId, sourceRevision: record.sourceRevision,
             editorialVersion: record.editorialVersion, contentDigest: record.contentDigest,
-            classification, source: {integrity: result.checks.integrity, citationCount: bundle.citations.length,
+            // Separate dimensions: publication = `release` (artifact), recordIntegrity, source.reproducibility (tracked files only),
+            // source.authentication and source.rights (ledger). `classification` is the readiness summary over them.
+            classification, recordIntegrity: result.checks.integrity ? 'INTACT' : 'NOT_INTACT',
+            source: {integrity: result.checks.integrity, reproducibility: reproducibility.status, reproducibilityBasis: reproducibility.basis,
+                contextSha256: reproducibility.contextSha256,
+                ...(reproducibility.status === REPRODUCIBILITY.REPRODUCIBLE_WITH_AUTHORIZED_SOURCE ? {reviewInputBinding: REVIEW_INPUT_BINDING} : {}),
+                citationCount: bundle.citations.length,
                 spans: bundle.citations.map(c => ({key: c.key, path: c.sourceDefinition?.path ?? null, lfSha256: c.lfSha256,
                     checked: c.lfSha256Matches === true && !c.unavailable})),
                 fidelity: 'REQUIRES_INDEPENDENT_EDITORIAL_VERDICT', authentication: entry.sourceAuthentication.status, rights: entry.rights.status},
             regression: result.checks.regression ? 'PASS' : 'FAIL', review: decisions.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED',
-            currentDecisions: decisions, release: publication, blockers: [...result.reasons, ...(bundle.reviewInputReadiness ? [bundle.reviewInputReadiness] : [])],
+            currentDecisions: decisions, release: publication, ...(servedBy ? {starServedBy: servedBy} : {}),
+            // The default bundle of a complete-context record stays BLOCKED_FULL_ORIGINAL_CONTEXT; it blocks only when the
+            // complete context is not reproducible from tracked metadata.
+            blockers: [...result.reasons, ...(reproducibility.status === REPRODUCIBILITY.NOT_REPRODUCIBLE ? ['BLOCKED_FULL_ORIGINAL_CONTEXT'] : [])],
             handoff: {path: `.b3/ai-review/supporting/${key}.json`, canonicalJsonSha256: sha256Hex(canonicalJson(bundle)),
-                command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${key}`}, pr: null
+                command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${key}`,
+                ...(bundle.reviewInputReadiness ? {defaultReviewInputReadiness: bundle.reviewInputReadiness} : {}),
+                ...(reproducibility.status === REPRODUCIBILITY.REPRODUCIBLE_WITH_AUTHORIZED_SOURCE ? {completeSourceContext: {
+                    rebuild: 'node scripts/release/rebuild-supporting-source-context.mjs --pdf <authorized PDF>',
+                    command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${key} --complete-source-context`,
+                    reviewInputSha256: reproducibility.reviewInputSha256}} : {})}, pr: null
         };
     });
     const ready = records.filter(r => r.classification === 'REVIEW_READY');
@@ -86,10 +113,16 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
         batchOffset += size;
         return batch;
     });
-    return {schema: 'b3.supporting-release-readiness/1', acceptedMain: execFileSync('git', ['rev-parse', 'origin/main'], {cwd: root, encoding: 'utf8'}).trim(),
+    const count = values => Object.fromEntries([...new Set(values)].sort().map(k => [k, values.filter(v => v === k).length]));
+    // Provenance is the tracked inputs themselves (the artifact's input hashes plus the manifest), never a moving Git ref,
+    // so --check fails only when an input changes, not whenever origin/main moves.
+    return {schema: 'b3.supporting-release-readiness/2',
+        derivedFrom: {...artifact.derivedFrom, sourceContextManifest: MANIFEST_PATH, sourceContextManifestSha256: sha256Hex(canonicalJson(manifest))},
         policy: artifact.policy, catalogSupporting: listCatalogStars().filter(s => s.category === 'phu_tinh').length,
         canonical: records.length, released: records.filter(r => r.release === 'released').length,
-        classifications: Object.fromEntries([...new Set(records.map(r => r.classification))].sort().map(k => [k, records.filter(r => r.classification === k).length])),
+        classifications: count(records.map(r => r.classification)),
+        sourceReproducibility: count(records.map(r => r.source.reproducibility)),
+        recordIntegrity: count(records.map(r => r.recordIntegrity)),
         registeredReviewers: [...registries.profiles].map(([profileId, profile]) => ({profileId, model: profile.model, tier: profile.tier,
             authorized: profile.authorized, roles: profile.roles})),
         reviewerAccess: {status: 'REVIEW_NOT_PERFORMED', reason: 'This tool only prepares handoffs and never invokes a reviewer. The session capability check and actual review results must be reported separately. GPT agents are not eligible substitutes.'},
