@@ -7,8 +7,11 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { castLocalChart, chartDigest, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
 import { prepareTemporalNatal, buildTemporalContext, temporalPreviewProfiles } from '../src/knowledge/semantics/interpretationV3/temporalContext.js';
-import { prepareTemporalEvaluationNatal, buildTemporalEvaluation, validateTemporalEvaluation, TEMPORAL_CONVENTIONS, TEMPORAL_LAYERS }
+import { prepareTemporalEvaluationNatal, buildTemporalEvaluation, validateTemporalEvaluation, TEMPORAL_CONVENTIONS, TEMPORAL_LAYERS, TEMPORAL_EVALUATION_VALIDATION_LIMITS }
     from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
+import { createTemporalEvaluationPreview, boundedTemporalEvaluationDto, TEMPORAL_EVALUATION_PREVIEW_LIMIT }
+    from '../src/knowledge/semantics/interpretationV3/preview/temporalEvaluation.js';
+import { startLocalPreview } from '../src/knowledge/semantics/interpretationV3/preview/transport.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const committed = input => ({ input, chartDigest: chartDigest(castLocalChart(input).normalizedChart), profile: LOCAL_PROFILE });
@@ -49,6 +52,26 @@ test('no unadopted convention resolves a layer; generic Lưu Niên and annual T�
         assert.equal(annual.resolution, 'UNRESOLVED'); assert.deepEqual(annual.mutagens, []);
         assert.ok(e.transformations.every(t => t.resolution !== 'RESOLVED'));
         for (const s of e.annualStars) if (s.profileAdoption === 'BLOCKED') assert.equal(s.branchIndex, null);
+        // No RESOLVED* value anywhere (layer, transformation, placement, pointer, signal) without an OWNER_ADOPTED convention.
+        const owner = id => TEMPORAL_CONVENTIONS.find(c => c.id === id)?.adoption === 'OWNER_ADOPTED';
+        const walk = (node, at) => {
+            if (!node || typeof node !== 'object') return;
+            if (typeof node.resolution === 'string' && /^RESOLVED/.test(node.resolution))
+                assert.ok(owner(node.conventionId) || node.profileAdoption === 'OWNER_ADOPTED' || node.candidates?.some(c => c.profileAdoption === 'OWNER_ADOPTED'), `${at} resolved without adoption`);
+            for (const [k, v] of Object.entries(node)) walk(v, `${at}.${k}`);
+        };
+        walk(e, '$');
+        // Today only calendar conventions are owner-adopted, so no RESOLVED* value may appear at all.
+        assert.doesNotMatch(JSON.stringify(e), /"RESOLVED/);
+        for (const sig of e.signals.filter(x => x.kind === 'POINTER_OVERLAP')) {
+            assert.equal(sig.resolution, 'UNRESOLVED'); assert.ok(sig.provenance.every(p => p.resolution === 'UNRESOLVED'));
+        }
+        for (const o of e.overlays) assert.ok(o.pointers.every(p => p.resolution === 'UNRESOLVED'));
+        for (const id of ['thien_duc', 'nguyet_duc']) {
+            const s = e.annualStars.find(x => x.annualStarId === id);
+            assert.ok(['UNRESOLVED', 'NOT_EVALUABLE'].includes(s.resolution)); assert.equal(s.profileAdoption, 'NOT_ADOPTED');
+            if (s.resolution === 'UNRESOLVED') assert.ok(Number.isInteger(s.branchIndex), 'placement stays visible as a candidate');
+        }
     }
 });
 
@@ -99,6 +122,55 @@ test('bare civil years, injected fields, stale charts and foreign handles fail c
     assert.throws(() => buildTemporalEvaluation({ kind: 'temporal-evaluation-natal-capability/1' }, request(DATES[0])), /UNTRUSTED/);
     assert.equal(prepareTemporalEvaluationNatal({ ...committed(CHARTS[0]), chartDigest: '0'.repeat(64) }).valid, false);
     assert.equal(prepareTemporalEvaluationNatal({ ...committed(CHARTS[0]), extra: true }).valid, false);
+});
+
+test('the preview adapter rederives, refuses oversized DTOs and over-cap candidates fail validation closed', () => {
+    const c = committed(CHARTS[0]);
+    const selection = { kind: 'temporal-evaluation', chartId: 'chart-1', requestId: 'req-1', evaluation: request(DATES[0]) };
+    const dto = createTemporalEvaluationPreview({ ...c, selection });
+    assert.equal(dto.schemaVersion, 'v3-temporal-evaluation-preview/1'); assert.equal(dto.state, 'ready');
+    assert.ok(Buffer.byteLength(JSON.stringify(dto)) <= TEMPORAL_EVALUATION_PREVIEW_LIMIT);
+    assert.equal(validateTemporalEvaluation(dto.evaluation, prepareTemporalEvaluationNatal(c).handle, selection.evaluation).valid, true);
+    // 64 KiB response cap: refused, never truncated; an unserializable DTO is refused the same way.
+    assert.throws(() => boundedTemporalEvaluationDto({ ...dto, padding: 'x'.repeat(TEMPORAL_EVALUATION_PREVIEW_LIMIT) }), /RESPONSE_LIMIT/);
+    const cyclic = { ...dto }; cyclic.self = cyclic;
+    assert.throws(() => boundedTemporalEvaluationDto(cyclic), /RESPONSE_LIMIT/);
+    for (const bad of [{ ...c, selection: { ...selection, kind: 'temporal' } }, { ...c, selection: { ...selection, extra: 1 } }, { ...c, selection: { ...selection, chartId: '' } },
+        { ...c, selection, extra: 1 }, { ...c, chartDigest: '0'.repeat(64), selection },
+        { ...c, selection: { ...selection, evaluation: { ...selection.evaluation, view: { year: 2026 } } } },
+        { ...c, selection: { ...selection, evaluation: { ...selection.evaluation, padding: Array.from({ length: 300 }, () => 0) } } }])
+        assert.throws(() => createTemporalEvaluationPreview(bad));
+    // 16384-node validation cap: an over-cap or over-deep candidate is invalid, never partially compared.
+    const prepared = prepareTemporalEvaluationNatal(c);
+    const e = buildTemporalEvaluation(prepared.handle, selection.evaluation);
+    const over = structuredClone(e); over.prose.items = Array.from({ length: TEMPORAL_EVALUATION_VALIDATION_LIMITS.nodes + 1 }, () => 0);
+    assert.equal(validateTemporalEvaluation(over, prepared.handle, selection.evaluation).valid, false);
+    const deep = structuredClone(e); let node = deep;
+    for (let i = 0; i < TEMPORAL_EVALUATION_VALIDATION_LIMITS.depth + 2; i++) node = node.nested = {};
+    assert.equal(validateTemporalEvaluation(deep, prepared.handle, selection.evaluation).valid, false);
+});
+
+test('worker dispatch: the authenticated loopback serves temporal-evaluation; inherited or unknown kinds never reach it', async () => {
+    const service = await startLocalPreview(root);
+    const post = (body, headers = { authorization: `Bearer ${service.token}` }) =>
+        fetch(service.url, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    try {
+        const c = committed(CHARTS[0]);
+        const selection = { kind: 'temporal-evaluation', chartId: 'chart-1', requestId: 'req-1', evaluation: request(DATES[0]) };
+        const ok = await post({ ...c, selection });
+        assert.equal(ok.status, 200);
+        const dto = await ok.json();
+        assert.equal(dto.schemaVersion, 'v3-temporal-evaluation-preview/1'); assert.equal(dto.evaluation.publicRelease, 'WITHHELD');
+        for (const kind of ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'temporal-evaluation ']) {
+            const res = await post({ ...c, selection: { ...selection, kind } });
+            assert.notEqual(res.status, 200, kind);
+            assert.doesNotMatch(await res.text(), /b3\.temporal-evaluation\/1/, kind);
+        }
+        assert.notEqual((await post({ ...c, selection }, {})).status, 200, 'bearer token required');
+    } finally { await service.close(); }
+    const worker = readFileSync(join(root, 'backend/src/knowledge/semantics/interpretationV3/preview/worker.js'), 'utf8');
+    assert.match(worker, /Object\.hasOwn\(kinds, kind\)/);
+    assert.match(worker, /'temporal-evaluation': createTemporalEvaluationPreview/);
 });
 
 test('only the authenticated private preview adapter imports the evaluation module', () => {
