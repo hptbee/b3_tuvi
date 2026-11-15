@@ -1,0 +1,44 @@
+// Builds the six batch-BR1 r2 packets (three CLEAN, three DISPUTED) from units.src.mjs, witness-inputs.json (frozen casts, results re-derived) and the pinned J2
+// text (../v3-p2-palace-units-lib/lib.mjs buildPacket). The decision gate is the frozen builder's: every unit READY_PENDING_DECISION.
+//   node docs/knowledge/research/v3-p2-batch-br1-units-r2/build-units.mjs --check | --write
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { buildPacket } from '../v3-p2-palace-units-lib/lib.mjs';
+import { closeBlockers } from '../v3-p2-batch-br1-units/build-units.mjs';
+import { UNITS, NOT_AUTHORED, PACKETS, DISPUTED, FROZEN_DIR } from './units.src.mjs';
+const here = p => fileURLToPath(new URL(p, import.meta.url));
+const ROOT = here('../../../../');
+const ABOUT = c => `Batch BR1 r2 ${c.palace} packet (${c.clean ? 'CLEAN: no cell dispute outside the published closure' : `DISPUTED (${[...new Set(c.ids.map(i => DISPUTED[i]))].join(', ')} outside the published closure): research only, not for registration`}). Successor of the frozen ${FROZEN_DIR} packet, with notComputable re-keyed to registered conventions; trees, keys and witnesses are unchanged. Brightness leaves under MDC-P2BR/1; every unit READY_PENDING_DECISION. AI domain research by Claude (claude-opus-5-5); not a human, expert or owner decision; not a review; not a release.`;
+export function build() {
+    // r2b witness inputs (tools/equivalence.mjs --write): the frozen casts with the results re-derived for the restructured clean units.
+    // Before they exist, the frozen inputs are used (bootstrap only).
+    const inputs = JSON.parse(readFileSync(existsSync(here('witness-inputs.json')) ? here('witness-inputs.json') : ROOT + FROZEN_DIR + 'witness-inputs.json', 'utf8'));
+    return Object.fromEntries(Object.entries(PACKETS).map(([file, c]) => {
+        const units = UNITS.filter(u => c.ids.includes(u.id));
+        if (units.length !== c.ids.length || units.some(u => u.palace !== c.palace) || units.some(u => c.clean === Object.hasOwn(DISPUTED, u.id))) throw Error('BR1R2_PACKET_SPLIT ' + file);
+        const packet = buildPacket({ root: ROOT, schema: 'b3.p2-palace-units/1', palace: c.palace, about: ABOUT(c), units,
+            notAuthored: NOT_AUTHORED.filter(n => units.some(u => n.cell === `${u.palace}:${u.host}`)), witnessCases: inputs.cases });
+        for (const u of packet.units) {
+            const src = UNITS.find(x => x.id === u.unitId);
+            u.encodeStatus = 'READY_PENDING_DECISION'; u.blockers = closeBlockers(src.keys);
+            u.listedCohostStarIds = src.listed; u.openCohostStarIds = src.open;
+            for (const w of u.witnesses) {
+                const k = inputs.cases.find(x => x.unitId === u.unitId && x.role === w.role);
+                w.hourBranch = k.hourBranch; w.expectedUnderSimulatedContract = k.expectedUnderSimulatedContract; w.registeredToday = k.registeredToday; if (k.frozenExpected !== undefined) w.frozenExpected = k.frozenExpected;
+            }
+        }
+        return [file, packet];
+    }));
+}
+const texts = () => Object.fromEntries(Object.entries(build()).map(([f, p]) => [f, JSON.stringify(p, null, 2) + '\n']));
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+    const mode = process.argv[2];
+    if (!['--check', '--write'].includes(mode)) { console.error('Use --check or --write'); process.exit(2); }
+    let stale = 0;
+    for (const [f, t] of Object.entries(texts())) {
+        if (mode === '--write') writeFileSync(here(f), t);
+        else if (!existsSync(here(f)) || readFileSync(here(f), 'utf8').replaceAll('\r\n', '\n') !== t) { console.error(`BATCH_BR1R2_UNITS_STALE ${f}`); stale++; }
+        console.log(`${f} ${mode === '--write' ? 'written' : 'checked'}: ${JSON.parse(t).counts.units} units, ${JSON.parse(t).counts.witnesses} witnesses`);
+    }
+    if (stale) process.exit(1);
+}
