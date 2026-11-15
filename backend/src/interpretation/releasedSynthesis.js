@@ -19,6 +19,7 @@ import { validateChartInput } from '../engine/chartInput.js';
 import { convertB3 } from '../calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../routes/contextualRoutes.js';
 import { requiredPairPeerOf } from '../knowledge/v3Release/v3Content.js';
+import { DK, P2BR_DN_PALACES } from '../knowledge/semantics/domainContracts/contracts.js';
 import { interpretChart } from './pipeline.js';
 import { publicAnalysis } from './publicAnalysis.js';
 
@@ -71,17 +72,64 @@ function relationsOf(chart, palace) {
     };
 }
 
+/**
+ * Brightness authority of ONE chính tinh in ONE function palace (scoped, evidence-aware; never a global flag).
+ * Separate concepts, never merged:
+ *  - display provenance (D-6 labels, MDC-P2BR/1#P2-D6-LABELS): display only, no interpretive authority (brightnessDisplay);
+ *  - Mệnh: only MDC-D1-D6/1#D1 (Thái Dương also MDC-D1-D6/1#DN-COMBINED). MDC-P2BR/1 never decides a Mệnh leaf (MENH_NOT_IN_P2_SCOPE);
+ *  - other function palaces: only MDC-P2BR/1#P2-BR; Thái Dương also MDC-P2BR/1#P2-BR-DN, and only at P2BR_DN_PALACES;
+ *    elsewhere its day/night leaves stay UNRESOLVED (DN_GRADE_OPEN) whatever is active;
+ *  - the leaf outcome (MATCH / NO_MATCH / UNRESOLVED) is per released-unit leaf on this chart. An ACTIVE authority only means the
+ *    leaves of authorized units MAY be decided (PER_UNIT_LEAF); it never decides a star-level brightness here.
+ *  - hosting: only stars that occupy this palace are listed (governs is never occupies).
+ */
+export const BRIGHTNESS_AUTHORITY = Object.freeze({ MENH_D1: 'MENH_D1', MENH_D1_DN: 'MENH_D1_DN', PALACE_P2BR: 'PALACE_P2BR', PALACE_P2BR_DN: 'PALACE_P2BR_DN', NONE: 'NONE' });
+export const LEAF_OUTCOME = Object.freeze({ UNRESOLVED: 'UNRESOLVED', PER_UNIT_LEAF: 'PER_UNIT_LEAF' });
+export function brightnessAuthorityOf(functionId, starId, active) {
+    const known = Array.isArray(active), keys = known ? new Set(active) : new Set();
+    const menh = functionId === 'menh', dn = starId === 'thai_duong';
+    let authority, decisions, scopeReason = null;
+    if (menh) {
+        authority = dn ? BRIGHTNESS_AUTHORITY.MENH_D1_DN : BRIGHTNESS_AUTHORITY.MENH_D1;
+        decisions = dn ? [DK.D1, DK.DN_COMBINED] : [DK.D1];
+    } else if (dn && !P2BR_DN_PALACES.includes(functionId)) {
+        authority = BRIGHTNESS_AUTHORITY.NONE; decisions = []; scopeReason = 'DN_GRADE_OPEN';
+    } else {
+        authority = dn ? BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN : BRIGHTNESS_AUTHORITY.PALACE_P2BR;
+        decisions = dn ? [DK.P2_BR, DK.P2_BR_DN] : [DK.P2_BR];
+    }
+    const decisionStatus = !decisions.length ? 'NOT_IN_SCOPE' : !known ? 'UNKNOWN_NO_CAPABILITY' : decisions.every((k) => keys.has(k)) ? 'ACTIVE' : 'INACTIVE';
+    const leafOutcome = decisionStatus === 'ACTIVE' ? LEAF_OUTCOME.PER_UNIT_LEAF : LEAF_OUTCOME.UNRESOLVED;
+    return {
+        authority, decisions, decisionStatus, scopeReason,
+        // Recorded so a consumer can check it: a Mệnh brightness decision is never attributed to MDC-P2BR/1.
+        p2brScope: menh ? 'MENH_NOT_IN_P2_SCOPE' : 'NON_MENH_FUNCTION_PALACE',
+        leafOutcome,
+        leafOutcomeReason: leafOutcome === LEAF_OUTCOME.PER_UNIT_LEAF ? 'DECIDED_ONLY_ON_AUTHORIZED_UNIT_LEAVES'
+            : scopeReason ?? (decisionStatus === 'UNKNOWN_NO_CAPABILITY' ? 'UNKNOWN_NO_CAPABILITY' : 'AUTHORITY_NOT_ACTIVE'),
+    };
+}
+
 /** Calculated facts only. Brightness and Tứ Hóa are copied as engine facts; their interpretive effect is never inferred. */
-function structureOf(chart, palace, statement, active) {
+function structureOf(chart, palace, statement, active, readings = new Map()) {
     // active === null: the runtime loaded no capability, so decision state is UNKNOWN; nothing is treated as active.
     const known = Array.isArray(active), keys = known ? active : [];
-    const brightnessActive = keys.some((k) => k.startsWith('MDC-P2BR/'));
-    const stars = palace.stars.map((s) => ({
-        starId: s.starId, category: s.category, list: s.list ?? null,
-        brightness: s.brightness ?? null, brightnessStatus: s.brightnessStatus ?? null,
-        brightnessInterpretation: s.category === 'chinh_tinh' && !brightnessActive ? 'UNRESOLVED' : null,
-        tuHoaCarried: s.association?.type === 'tu_hoa' ? copy(s.association) : null,
-    }));
+    const stars = palace.stars.map((s) => {
+        const major = s.category === 'chinh_tinh';
+        const authority = major ? brightnessAuthorityOf(palace.functionId, s.starId, active) : null;
+        return {
+            starId: s.starId, category: s.category, list: s.list ?? null,
+            hosted: true, // listed from this palace's own stars: occupies, never merely governs
+            brightness: s.brightness ?? null, brightnessStatus: s.brightnessStatus ?? null,
+            // D-6 provenance labels are display only and stay unwired (frontend D6_LABELS_ACTIVE = false); never an interpretive authority.
+            brightnessDisplay: s.brightness ? 'ENGINE_FACT_DISPLAY_ONLY' : null,
+            brightnessAuthority: authority,
+            // Back-compatible summary: never null for a chính tinh and never a decided grade.
+            brightnessInterpretation: major ? (authority.leafOutcome === LEAF_OUTCOME.PER_UNIT_LEAF ? 'ONLY_VIA_RELEASED_UNITS' : 'UNRESOLVED') : null,
+            reading: readings.get(s.starId) ?? { status: 'NO_AUTHORIZED_RECORD', servedUnitIds: [], undeterminedUnitIds: [] },
+            tuHoaCarried: s.association?.type === 'tu_hoa' ? copy(s.association) : null,
+        };
+    });
     const present = new Set(palace.stars.map((s) => s.starId));
     const sisha = keys.includes(SISHA_KEY);
     return {
@@ -152,8 +200,12 @@ export function groupPalaceEvidence(evidence, unresolved) {
     };
 }
 
+/** A brightness decision key a served unit may legitimately rest on in this function palace (Mệnh: D-1 only; elsewhere: P2-BR only). */
+const brightnessKeyOutOfScope = (functionId, key) => (functionId === 'menh' ? key.startsWith('MDC-P2BR/')
+    : key === DK.D1 || key === DK.DN_COMBINED);
+
 function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen) {
-    const evidence = [], unresolved = [], gaps = [];
+    const evidence = [], unresolved = [], gaps = [], readings = new Map();
     for (const star of palace.stars) {
         const selection = { starId: star.starId, palaceId: palace.functionId };
         if (!authorized.has(`${star.starId}|${palace.functionId}`)) {
@@ -162,10 +214,15 @@ function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen) {
         }
         const { response, served, undetermined, traceStatus } = v3Runtime.interpretIdentified(input, selection);
         if (traceStatus && traceStatus !== 'COMPLETE') unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId: star.starId, traceStatus });
+        const servedUnitIds = [];
         if (response.availability === 'released') {
             response.interpretations.forEach((content, i) => {
                 const id = served[i];
-                if (!id || seen.has(id.unitId)) return; // dedup: one item per unit across the chart
+                if (!id) return;
+                servedUnitIds.push(id.unitId);
+                const outOfScope = (id.servedUnder ?? []).filter((k) => brightnessKeyOutOfScope(palace.functionId, k));
+                if (outOfScope.length) unresolved.push({ kind: 'BRIGHTNESS_AUTHORITY_SCOPE_MISMATCH', starId: star.starId, unitId: id.unitId, decisions: outOfScope });
+                if (seen.has(id.unitId)) return; // dedup: one item per unit across the chart
                 seen.add(id.unitId);
                 evidence.push(evidenceItem(id, content, star.category, palace.functionId));
             });
@@ -175,8 +232,13 @@ function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen) {
             gaps.push({ starId: star.starId, code: 'NO_APPLICABLE_RELEASED_READING', textVi: GAP_TEXT_VI });
         }
         for (const u of undetermined) unresolved.push({ kind: 'AUTHORIZED_RECORD_UNDETERMINED', starId: star.starId, unitId: u.unitId, contentDigest: u.contentDigest });
+        // RELEASED and runtime-authorized: only identities the runtime's own served/undetermined side channel reports (no WITHHELD record).
+        readings.set(star.starId, {
+            status: servedUnitIds.length ? 'RELEASED_SERVED' : response.availability === 'not_evaluable' ? 'AUTHORIZED_NOT_EVALUABLE' : 'AUTHORIZED_NOT_APPLICABLE',
+            servedUnitIds, undeterminedUnitIds: undetermined.map((u) => u.unitId),
+        });
     }
-    return { evidence, unresolved, gaps };
+    return { evidence, unresolved, gaps, readings };
 }
 
 function generalKnowledgeRefs(palace, supportingRuntime) {
@@ -213,6 +275,7 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const reported = typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null;
         const active = Array.isArray(reported) ? [...reported] : null;
         const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
+        const keyStatus = (key) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.includes(key) ? 'ACTIVE' : 'INACTIVE');
         const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
         const seen = new Set();
         const evidenceIndex = new Map();
@@ -220,11 +283,16 @@ export async function buildReleasedSynthesis(input, options = {}) {
             const palace = chart.palaces.find((p) => p.functionId === functionId);
             if (!palace) throw Error('MISSING_PALACE');
             const statement = structure.statements.find((s) => s.statementId === `palace:${functionId}`);
-            const { evidence, unresolved, gaps } = evaluatePalace(chart, palace, birth, v3Runtime, authorized, seen);
-            const facts = structureOf(chart, palace, statement, active);
+            const { evidence, unresolved, gaps, readings } = evaluatePalace(chart, palace, birth, v3Runtime, authorized, seen);
+            const facts = structureOf(chart, palace, statement, active, readings);
             if (facts.voChinhDieu) unresolved.push({ kind: 'VO_CHINH_DIEU_BORROWING', status: 'UNRESOLVED_D5' });
             if (facts.formations.length) unresolved.push({ kind: 'FORMATION_STRUCTURE_ONLY', catalogIds: facts.formations.map((f) => f.catalogId) });
-            if (facts.stars.some((s) => s.brightnessInterpretation === 'UNRESOLVED')) unresolved.push({ kind: 'BRIGHTNESS_PROFILE_INACTIVE', contract: 'MDC-P2BR/1', contractStatus: status('MDC-P2BR/', 'ACTIVE', 'INACTIVE') });
+            // One disclosure per chính tinh whose applicable brightness authority leaves its leaves UNRESOLVED, naming that authority.
+            for (const st of facts.stars.filter((x) => x.brightnessAuthority?.leafOutcome === LEAF_OUTCOME.UNRESOLVED)) {
+                const a = st.brightnessAuthority;
+                unresolved.push({ kind: a.scopeReason === 'DN_GRADE_OPEN' ? 'BRIGHTNESS_DN_OUT_OF_SCOPE' : 'BRIGHTNESS_PROFILE_INACTIVE',
+                    starId: st.starId, authority: a.authority, decisions: [...a.decisions], decisionStatus: a.decisionStatus, leafOutcome: a.leafOutcome });
+            }
             for (const e of evidence) evidenceIndex.set(e.evidenceId, functionId);
             return {
                 functionId, structure: facts, evidence,
@@ -270,7 +338,15 @@ export async function buildReleasedSynthesis(input, options = {}) {
             domain: {
                 activeDecisions: active,
                 d4: { contract: 'D4-SYNTHESIS-METHOD/v1', status: status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED') },
-                brightness: { contract: 'MDC-P2BR/1', status: status('MDC-P2BR/', 'ACTIVE', 'INACTIVE') },
+                // Scoped: each authority has its own key and scope. A key being active never decides a chart-dependent leaf (leafOutcome).
+                brightness: {
+                    menh: { authority: BRIGHTNESS_AUTHORITY.MENH_D1, decision: DK.D1, scope: ['menh'], status: keyStatus(DK.D1) },
+                    menhDayNight: { authority: BRIGHTNESS_AUTHORITY.MENH_D1_DN, decision: DK.DN_COMBINED, requires: [DK.D1], scope: ['menh'], stars: ['thai_duong'], status: keyStatus(DK.DN_COMBINED) },
+                    palaces: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR, decision: DK.P2_BR, scope: 'NON_MENH_FUNCTION_PALACES', excludes: ['menh'], status: keyStatus(DK.P2_BR) },
+                    palaceDayNight: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN, decision: DK.P2_BR_DN, requires: [DK.P2_BR], scope: [...P2BR_DN_PALACES], stars: ['thai_duong'], status: keyStatus(DK.P2_BR_DN) },
+                    displayLabels: { decision: DK.P2_D6_LABELS, status: keyStatus(DK.P2_D6_LABELS), displayWired: false, interpretiveEffect: 'NONE' },
+                    leafOutcome: 'PER_PALACE_STAR_UNIT_LEAF',
+                },
             },
             method: 'NONE', interpretation: null, publication: PUBLICATION,
         };
