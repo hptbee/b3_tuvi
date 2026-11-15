@@ -75,6 +75,8 @@ export function validate({ equivalence = true } = {}) {
         }
         const pkt = Object.entries(PACKETS).find(([f]) => j.unitsRef.path === RD + f);
         if (!pkt || !pkt[1].clean) problems.push(`${p}: cohort for a non-clean packet`);
+        // r2 review lessons: no convention-status wording; no uncitable Toàn Thư Q&A quotation (the cohort may cite J2 lines only).
+        for (const c of j.candidates) if (/do AI đề xuất|chủ dự án chấp thuận|chưa được chấp thuận|vấn đáp|Hy Di|không có anh em/u.test(JSON.stringify(c.editorial))) problems.push(`${c.unitId}: public text carries status wording or an uncited Q&A quotation`);
         for (const c of j.candidates) if (!c.servedUnder.adoptionRecordSha256s.includes(P2BR_RECORD_SHA256) || c.servedUnder.adoptionRecordSha256s.some(h => typeof h !== 'string')) problems.push(`${c.unitId}: servedUnder must cite the P2-BR owner record`);
     }
     if (existsSync(ROOT + BUNDLES)) for (const f of readdirSync(ROOT + BUNDLES)) if (!Object.hasOwn(files, BUNDLES + f)) problems.push(`${BUNDLES + f}: unexpected bundle`);
