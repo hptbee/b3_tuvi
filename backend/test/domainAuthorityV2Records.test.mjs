@@ -1,6 +1,7 @@
 // Real AUTHORITY_V2 records against the real repository history. The candidate base is this checkout's own HEAD, accepted only
 // inside a private shared clone whose refs/remotes/origin/main is set to HEAD for the test. The records are on actual origin/main
-// (merge 8bb26890, #530) and v3Runtime.js loads the v2 lane at that reviewed base (V3_DOMAIN_AUTHORITY_V2_BASE).
+// (first at merge 8bb26890, #530; the one-off MDC-P2BR/1 record and extension at merge d539bf6e, #606). v3Runtime.js loads the v2 lane
+// at d539bf6e (V3_DOMAIN_AUTHORITY_V2_BASE).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -59,6 +60,8 @@ test('the real repository activates the v2 records on actual origin/main (main s
     // Actual origin/main and the reviewed merge that first carried the records on the main line both activate exactly the v2 decisions.
     assert.deepEqual(at(accepted), carriesP2BR(accepted) ? WITH_P2BR : EXPECTED);
     assert.deepEqual(at(merge), EXPECTED);
+    // The #606 merge (the production v2 base) adds exactly the three MDC-P2BR/1 decisions.
+    assert.deepEqual(at('d539bf6e1f1c0464b448273265ad5457e93b8864'), WITH_P2BR);
     // The main-line commit before that merge (its first parent) has no genesis or v2 records: nothing is active.
     const before = execFileSync('git', ['-C', root, 'rev-parse', `${merge}^1`], { encoding: 'utf8' }).trim();
     assert.deepEqual(at(before), []);
