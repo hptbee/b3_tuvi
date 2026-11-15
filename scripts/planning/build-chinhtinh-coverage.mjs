@@ -338,14 +338,20 @@ const rcTypes = (c) => [...new Set((c.blockers || []).map((b) => b.type))];
 // Open items that no contract key covers (named after the record's scope.leftUnresolved entry, or the packet type). Fail closed.
 const OPEN_ITEMS = {
   'OPEN:TD-DN-GRADE-P2': 'Thái Dương P2 grade outside Nô Bộc / Tài Bạch (P2-BR-DN covers only those two palaces; DN_GRADE_OPEN)',
-  'OPEN:HAOJI-COMPOUND': '耗忌 / 家忌 compound (MDC-D3/1 leftUnresolved "耗忌 and 家忌 compounds")',
-  'OPEN:SHA-UNDEFINED': '兇 / 兇殺 / 惡殺 / 諸殺 / 耗殺 / 劫殺 / 刑殺 (MDC-P2SETS/1 leftUnresolved SHA and J2-604)',
-  'OPEN:JI-WIDER': '諸吉星 wider arm (MDC-P2SETS/1 leftUnresolved JI)',
-  'OPEN:XIANGSHENG-NON-YIN': '相生 at every branch except 寅 (MDC-P2SETS/1 leftUnresolved XIANGSHENG-ZHI)',
+  'OPEN:HAOJI-COMPOUND': '耗忌 / 家忌 compound (MDC-D3/1 leftUnresolved)',
+  'OPEN:D3-HUAJI': '化吉 is not a Hóa operand (MDC-D3/1 leftUnresolved)',
+  'OPEN:D3-HOA-ZONE-NO-VERB': 'Hóa operand in a clause segment that names no zone verb (加/見/會/逢/遇/臨/照/夾/拱/沖/坐/守) (MDC-D3/1 leftUnresolved "zone of a Hóa operand where the clause names no verb")',
+  'OPEN:TEMPORAL': '限 / 流年 clause in a natal entry (MDC-D3/1 leftUnresolved "natal only"; temporal layer owner-deferred)',
+  'OPEN:SHA-UNDEFINED': '兇 / 兇殺 / 惡殺 / 諸殺 / 耗殺 / 劫殺 / 刑殺 operand (no member set)',
+  'OPEN:SHA-LEFT': 'SHA arm left open: 七殺, 地空, 地劫, 劫殺, the J2:601 殺 item, 兇殺 / 惡殺 / 諸殺 / 耗殺, or a bare 殺 not after 加/見/無/有/逢 (MDC-P2SETS/1 leftUnresolved SHA)',
+  'OPEN:SET-OUTSIDE-PALACE': 'member reaching the palace only from the opposite palace or 三方 (三方 / 對 / 照 / 拱 / 沖) (MDC-P2SETS/1 leftUnresolved SISHA / SHA and KIAN)',
+  'OPEN:JI-WIDER': '祿存 / 諸吉星 wider arm (MDC-P2SETS/1 leftUnresolved JI)',
+  'OPEN:GUI': '貴 / 貴人 operand (MDC-P2SETS/1 leftUnresolved GUI, not adopted)',
+  'OPEN:XIANGSHENG-LEFT': '相生 at every branch except 寅, two-element stars, 無製 (MDC-P2SETS/1 leftUnresolved XIANGSHENG-ZHI)',
   'OPEN:KONG-LISTED': '落空亡 J2:349, 劫殺空亡 J2:671, 陷空 J2:714, 截路空亡 / 旬空 (MDC-P2SETS/1 leftUnresolved KONG)',
-  'OPEN:KIAN-SANFANG': 'adverse listed star in 三方 (MDC-P2SETS/1 leftUnresolved KIAN: disclosed or UNRESOLVED)',
-  'OPEN:RECIPROCAL-SCOPE': 'scope of 加四殺空劫亦克早 at J2:833 and conditional 加殺 clauses (MDC-P2SETS/1 leftUnresolved RECIPROCAL)',
-  'OPEN:TEMPORAL': '流年 / 限 clause in a natal entry (MDC-D3/1 leftUnresolved "natal only"; temporal layer owner-deferred)',
+  'OPEN:J2-604-LEFT': 'J2:604 conditions: 刑殺 membership, 無製化相生, day/night birth boundary (日生 / 夜生), 照 zone, antecedent of 此星 (MDC-P2SETS/1 leftUnresolved J2-604)',
+  'OPEN:RECIPROCAL-SCOPE': 'scope of 加四殺空劫亦克早 at J2:833 and every conditional 加殺 clause (MDC-P2SETS/1 leftUnresolved RECIPROCAL)',
+  'OPEN:D1-NOT-P2': 'MDC-D1-D6/1#D1 used outside Mệnh (MDC-D1-D6/1 leftUnresolved "DK.D1 extension to P2 palace units")',
   'OPEN:SOLO-DEF-P2': '單居 / 獨守 outside Mệnh (MDC-D8A/1#D8A-SOLO is Mệnh SCOPE-1 only)',
   'OPEN:MENH-SET-IDENTITY': 'set or identity operand in a Mệnh cell (MDC-P2SETS/1 keys reach P2 palaces only)',
   'EDITORIAL:R-PP1': 'OD-PP-1 co-live contrary-clause test and a REVISIONS-n successor (editorial, not a domain decision)',
@@ -355,9 +361,50 @@ const SOURCE_SHAPE_TYPES = new Set([...SOURCE_SHAPE].filter((t) => t !== 'RECIPR
 const BRIGHTNESS = new Set([DK.P2_BR, DK.P2_BR_DN, 'OPEN:TD-DN-GRADE-P2']);
 const isD3Family = (k) => k.startsWith('MDC-D3/');
 const isH5Family = (k) => k === DK.P2_J2_604;
-// Lexical operand scan of one P2 verbatim (J2 text) -> decision keys / open items it needs. Compounds and leftUnresolved
-// tokens are matched first and removed, so a compound is never read as its parts alone.
-function operandNeeds(verbatim, j2Line) {
+const HOA = /化[祿權科忌]|科權|權祿|科祿|祿權|忌/;
+const ZONE_VERB = /[加見會逢遇臨照夾拱沖坐守]/;
+// True when some clause segment of the verbatim carries a Hóa operand but no zone verb (compounds and 化吉 removed first).
+const hoaWithoutVerb = (s) => s.replace(/耗忌|家忌|化吉/g, '').split(/[，,。；;：:]/).some((seg) => HOA.test(seg) && !ZONE_VERB.test(seg));
+// A bare 殺 (after removing 四殺 / 七殺 / named compounds) not preceded by 加/見/無/有/逢: outside the adopted SHA-A reading.
+const bareShaOutsideVerbs = (s) => [...s.replace(/四殺|七殺|生殺|兇殺|惡殺|諸殺|耗殺|劫殺|刑殺/g, '')].some((ch, i, a) => ch === '殺' && !'加見無有逢'.includes(a[i - 1] ?? ''));
+// Every recorded scope.leftUnresolved item, keyed by its exact recorded text, and how a packet blocker is checked against it.
+//   LEXICAL    -> test(verbatim, blocker, palace) true adds `open`: the blocker is not cleared by that record;
+//   RUNTIME    -> an evaluator reason code that makes the affected CHART evaluate UNRESOLVED; it gates no clause (evidence cited);
+//   NOT_CLAUSE -> binds no clause condition (display labels, an unbound profile);
+//   OWN_KEYS   -> names operands that need their own keys, which blockerNeeds adds (grade words -> brightness, Hóa -> L-10).
+// A recorded item with no rule here matches every blocker its record would clear (OPEN:LEFT-UNMAPPED, fail closed), and the build
+// fails (problems list) while a counted record carries one. Ambiguous items are LEXICAL with a broad test, so they stay open.
+const LEFT_RULES = {
+  'Q-BR-01a overlay (OVERLAY_PENDING_QBR01A)': { kind: 'RUNTIME', why: 'd1Brightness.js reason OVERLAY_PENDING_QBR01A (per seat)' },
+  'cross-line contest preference (BR-CONTEST cells stay CONTESTED on disagreement)': { kind: 'RUNTIME', why: 'd1Brightness.js CONTESTED cells (per seat)' },
+  NO_REFERENT: { kind: 'RUNTIME', why: 'd1Brightness.js reason NO_REFERENT' },
+  UNKNOWN_CELL: { kind: 'RUNTIME', why: 'd1Brightness.js reason UNKNOWN_CELL' },
+  'LI_LIYI_OPEN (li vs li-yi)': { kind: 'RUNTIME', why: 'd1Brightness.js reason LI_LIYI_OPEN (LABEL_EQUIVALENCE_PENDING)' },
+  'WQC registration (Q-BR-03, INF-WQC-01)': { kind: 'NOT_CLAUSE', why: 'no current claim binds the WQC profile (docs/engineering/BRIGHTNESS_ADJUDICATION.md option 03-B)' },
+  'DK.D1 extension to P2 palace units': { kind: 'LEXICAL', open: 'OPEN:D1-NOT-P2', test: (s, b, palace) => palace !== 'menh' },
+  'D6 display labels (S3)': { kind: 'NOT_CLAUSE', why: 'display labels only' },
+  'S3 / D3-HUA-AGREE (not selected)': { kind: 'RUNTIME', why: 'disputed Hóa cells evaluate UNRESOLVED per stem (d3TuHoa.js unassignedCellGuard); MDC-D3/1#D3-HUA-AGREE stays an inactive key' },
+  'disputed cells 庚 Khoa, 庚 Kỵ, 辛 Quyền, 壬 Khoa where they decide the result': { kind: 'RUNTIME', why: 'per chart stem (d3TuHoa.js unassignedCellGuard)' },
+  '化吉 (not a Hóa operand; J2:147, 183, 308, 638)': { kind: 'LEXICAL', open: 'OPEN:D3-HUAJI', test: (s) => /化吉/.test(s) },
+  '限 (decadal / annual) Hóa; natal only': { kind: 'LEXICAL', open: 'OPEN:TEMPORAL', test: (s) => /限|流年/.test(s) },
+  'zone of a Hóa operand where the clause names no verb': { kind: 'LEXICAL', open: 'OPEN:D3-HOA-ZONE-NO-VERB', test: (s) => hoaWithoutVerb(s) },
+  '耗忌 and 家忌 compounds (also need the 耗 identity)': { kind: 'LEXICAL', open: 'OPEN:HAOJI-COMPOUND', test: (s) => /耗忌|家忌/.test(s) },
+  'unknown stem, non-COMPUTED calendar, profile hash mismatch, unassigned cells': { kind: 'RUNTIME', why: 'chart / profile conditions (d3TuHoa.js profilePinsProblem, unassignedCellGuard)' },
+  'GUI (貴): not adopted (GUI-B, deferred)': { kind: 'LEXICAL', open: 'OPEN:GUI', test: (s) => /貴人|貴星|[遇加見會逢]貴/.test(s) },
+  'JI wider arm: 祿存 and main stars named in a 諸吉星 list': { kind: 'LEXICAL', open: 'OPEN:JI-WIDER', test: (s) => /諸吉|祿存/.test(s) },
+  'SISHA / SHA: members reaching the palace only from the opposite palace or 三方': { kind: 'LEXICAL', open: 'OPEN:SET-OUTSIDE-PALACE', test: (s) => /三方|對|照|拱|沖/.test(s) },
+  'SHA: 七殺, 地空, 地劫, 劫殺 arm; J2:601 殺 item; 兇殺, 惡殺, 諸殺, 耗殺': { kind: 'LEXICAL', open: 'OPEN:SHA-LEFT', test: (s, b) => /七殺|地空|地劫|劫殺|兇殺|惡殺|諸殺|耗殺/.test(s) || b.j2Line === 601 || bareShaOutsideVerbs(s) },
+  'XIANGSHENG-ZHI: 相生 at every branch except 寅; two-element stars; 無製': { kind: 'LEXICAL', open: 'OPEN:XIANGSHENG-LEFT', test: (s) => /相生|無製/.test(s) },
+  'KONG: J2:349 落空亡, J2:671 劫殺空亡, J2:714 陷空; 截路空亡 and 旬空 (refused markers)': { kind: 'LEXICAL', open: 'OPEN:KONG-LISTED', test: (s, b) => /空亡|陷空|截路|旬空/.test(s) || [349, 671, 714].includes(b.j2Line) },
+  'KIAN: an adverse listed star only in the opposite palace or 三方 (disclosed or UNRESOLVED, never dropped)': { kind: 'LEXICAL', open: 'OPEN:SET-OUTSIDE-PALACE', test: (s) => /三方|對|照|拱|沖/.test(s) },
+  'J2-604: 刑殺 membership, 無製化相生, day/night birth boundary, 照 zone and the antecedent of 此星': { kind: 'LEXICAL', open: 'OPEN:J2-604-LEFT', test: (s, b) => /刑殺|無製|化相生|日生|夜生|照|此星/.test(s) || b.j2Line === 604 },
+  'RECIPROCAL: the scope of 加四殺空劫亦克早 at J2:833 and every conditional 加殺 clause': { kind: 'LEXICAL', open: 'OPEN:RECIPROCAL-SCOPE', test: (s) => /加四殺空劫亦克早|加殺/.test(s) },
+  'Tứ Hóa operands (MDC-D3/1#L-10) and brightness (MDC-D1-D6/1#D1) are outside this contract': { kind: 'OWN_KEYS', why: 'Hóa operands add MDC-D3/1#L-10 and grade words add the brightness key in blockerNeeds' },
+};
+const LEFT_UNMAPPED = AUTH_RECORDS.filter((r) => r.on).flatMap((r) => r.leftUnresolved.filter((x) => !LEFT_RULES[x]).map((x) => `${r.path}: ${x}`));
+// Lexical operand scan of one verbatim (J2 text) -> decision keys / open items it needs. Compounds are matched first and removed,
+// so a compound is never read as its parts alone. 七殺 adds no key here (a star name); LEFT_RULES keeps the SHA 七殺 arm open.
+function operandNeeds(verbatim) {
   let s = String(verbatim ?? '');
   const need = new Set();
   const take = (re, ...items) => { if (re.test(s)) { items.forEach((x) => need.add(x)); s = s.replace(new RegExp(re.source, 'g'), ''); } };
@@ -366,11 +413,11 @@ function operandNeeds(verbatim, j2Line) {
   take(/劫殺空亡/, 'OPEN:SHA-UNDEFINED', 'OPEN:KONG-LISTED');
   take(/兇殺|惡殺|諸殺|耗殺|劫殺|刑殺|兇/, 'OPEN:SHA-UNDEFINED');
   take(/截路|旬空|空亡/, 'OPEN:KONG-LISTED');
-  if (j2Line === 714 && /陷空/.test(s)) take(/陷空/, 'OPEN:KONG-LISTED');
   take(/諸吉/, 'OPEN:JI-WIDER');
-  take(/相生/, DK.P2_XIANGSHENG_ZHI, 'OPEN:XIANGSHENG-NON-YIN');
+  take(/相生/, DK.P2_XIANGSHENG_ZHI);
   take(/單居|獨守/, 'OPEN:SOLO-DEF-P2');
-  take(/三方/, DK.P2_KIAN, 'OPEN:KIAN-SANFANG');
+  take(/三方/, DK.P2_KIAN, 'OPEN:SET-OUTSIDE-PALACE');
+  take(/化吉/, 'OPEN:D3-HUAJI');
   take(/化[祿權科忌]|科權|權祿|科祿|祿權|忌/, DK.L10);
   take(/四殺/, DK.P2_SISHA);
   take(/七殺|生殺/);
@@ -381,39 +428,57 @@ function operandNeeds(verbatim, j2Line) {
   take(/見/, DK.P2_KIAN);
   return need;
 }
-// One packet blocker -> { needs: Set, base: what the type itself needs }.
+const GRADE = /廟|旺|陷|閑|閒|得地|平和|利益/;
+// One packet blocker -> the decision keys and open items it needs (before the leftUnresolved check).
 function blockerNeeds(b, palace, star) {
-  const t = b.type, needs = new Set();
+  const t = b.type, needs = new Set(), v = b.verbatim ?? '';
   const isMenh = palace === 'menh';
   if (t === 'NO_ENTRY') { needs.add('SOURCE:NO_ENTRY'); return needs; }
   if (SOURCE_SHAPE_TYPES.has(t)) { needs.add(`SOURCE:${t}`); return needs; }
   if (t === 'OTHER:R-PP1_RELATION') { needs.add('EDITORIAL:R-PP1'); return needs; }
-  if (t === 'D-1') {
-    if (isMenh) { needs.add(DK.D1); if (star === 'thai_duong') needs.add(DK.DN_COMBINED); }
-    else {
-      needs.add(DK.P2_BR);
-      if (star === 'thai_duong' || /太陽/.test(b.verbatim ?? '')) needs.add(palace === 'no_boc' || palace === 'tai_bach' ? DK.P2_BR_DN : 'OPEN:TD-DN-GRADE-P2');
-    }
-  } else if (t === 'D-3') needs.add(DK.L10);
+  const brightness = () => {
+    if (isMenh) { needs.add(DK.D1); if (star === 'thai_duong') needs.add(DK.DN_COMBINED); return; }
+    needs.add(DK.P2_BR);
+    if (star === 'thai_duong' || /太陽/.test(v)) needs.add(palace === 'no_boc' || palace === 'tai_bach' ? DK.P2_BR_DN : 'OPEN:TD-DN-GRADE-P2');
+  };
+  if (t === 'D-1') brightness();
+  else if (t === 'D-3') needs.add(DK.L10);
   else if (t === 'H5_J2_604') needs.add(DK.P2_J2_604);
   else if (t === 'KIEN_ZONE') needs.add(DK.P2_KIAN);
-  else if (t === 'RECIPROCAL_CONTRADICTION') { needs.add(DK.P2_RECIPROCAL); if (/加殺/.test(b.verbatim ?? '') || (b.j2Line === 833 && /加四殺空劫/.test(b.verbatim ?? ''))) needs.add('OPEN:RECIPROCAL-SCOPE'); }
+  else if (t === 'RECIPROCAL_CONTRADICTION') needs.add(DK.P2_RECIPROCAL);
   else if (t === 'OTHER:SOLO-DEF') needs.add(isMenh ? DK.D8A : 'OPEN:SOLO-DEF-P2');
   else if (t === 'UNDEFINED_SET' || t === 'HAO_KHONGVONG_IDENTITY') { /* operands come from the verbatim scan below */ }
   else needs.add(`UNMAPPED:${t}`);
-  if (b.j2Line === 833 && /加四殺空劫亦克早/.test(b.verbatim ?? '')) needs.add('OPEN:RECIPROCAL-SCOPE');
-  if (b.j2Line === 349) needs.add('OPEN:KONG-LISTED');
-  const ops = operandNeeds(b.verbatim, b.j2Line);
+  // Grade words in any blocker need the brightness key (P2-SETS leaves brightness outside its contract).
+  if (t !== 'D-1' && GRADE.test(v)) brightness();
+  const ops = operandNeeds(v);
   if (isMenh) {
     // Mệnh: P2-SETS keys do not reach; any set / identity operand stays open. Tứ Hóa (L-10) and brightness keys are M3 keys.
     for (const k of ops) needs.add(k.startsWith('MDC-P2SETS/') ? 'OPEN:MENH-SET-IDENTITY' : k === 'OPEN:SOLO-DEF-P2' ? DK.D8A : k);
   } else ops.forEach((k) => needs.add(k));
   // An identity / set blocker whose verbatim names no recognised operand cannot be cleared.
-  if ((t === 'UNDEFINED_SET' || t === 'HAO_KHONGVONG_IDENTITY') && !ops.size && b.j2Line !== 349) needs.add(`UNMAPPED:${t}`);
-  needs.delete(undefined);
+  if ((t === 'UNDEFINED_SET' || t === 'HAO_KHONGVONG_IDENTITY') && !ops.size) needs.add(`UNMAPPED:${t}`);
+  if ([349, 671, 714].includes(b.j2Line) && t === 'HAO_KHONGVONG_IDENTITY') needs.add('OPEN:KONG-LISTED');
   return needs;
 }
 const openOf = (needs) => [...needs].filter((k) => !ACTIVE.has(k)).sort();
+// Records that would clear a blocker: counted records whose decision keys include an active key the blocker needs.
+const clearingRecords = (needs) => AUTH_RECORDS.filter((r) => r.on && r.keys.some((k) => needs.has(k) && ACTIVE.has(k)));
+// A blocker clears only if no recorded leftUnresolved item of a clearing record matches its verbatim (unmapped items always match).
+function leftUnresolvedHits(b, needs, palace) {
+  const s = b.verbatim ?? '', hits = new Set();
+  for (const r of clearingRecords(needs)) for (const item of r.leftUnresolved) {
+    const rule = LEFT_RULES[item];
+    if (!rule) hits.add(`OPEN:LEFT-UNMAPPED:${r.path.split('/').pop()}`);
+    else if (rule.kind === 'LEXICAL' && rule.test(s, b, palace)) hits.add(rule.open);
+  }
+  return hits;
+}
+function blockerOpen(b, palace, star) {
+  const needs = blockerNeeds(b, palace, star);
+  for (const h of leftUnresolvedHits(b, needs, palace)) needs.add(h);
+  return { needs, open: openOf(needs) };
+}
 // Mệnh: registered M3 units (engineering dispositions) checked by blockerGroups.unitBlockerCoverage under ACTIVE. A cell has no open
 // unit-level decision when one READY_PENDING_DECISION unit is fully covered; otherwise the fewest uncovered groups of any such unit.
 const MENH_DISP_PATH = 'docs/engineering/release-preparation/remaining-menh-five/source-dispositions.json';
@@ -428,14 +493,16 @@ function menhUnitOpen(star) {
   return { units: us.length, covered, open: best.c.uncovered.map((g) => `M3-GROUP:${g}`).sort() };
 }
 // Cell open set: union over the cell's packet blockers (fail closed: a clause free of one blocker is not credited separately).
+// Mệnh: the decision keys of D-1 / D-3 rows come from the registered-unit check, but every other open item those rows raise
+// (leftUnresolved hits, undefined operands) still applies.
 function activeOpen(rcRow, palace, star) {
-  const perBlocker = (rcRow.blockers || []).map((b) => ({ b, open: openOf(blockerNeeds(b, palace, star)) }));
+  const perBlocker = (rcRow.blockers || []).map((b) => ({ b, ...blockerOpen(b, palace, star) }));
   let open = new Set(perBlocker.flatMap((x) => x.open));
   let menh = null;
   if (palace === 'menh') {
     menh = menhUnitOpen(star);
-    // D-1 / D-3 packet rows describe the registered units; the unit check replaces them. Other rows still apply.
-    open = new Set(perBlocker.filter((x) => x.b.type !== 'D-1' && x.b.type !== 'D-3').flatMap((x) => x.open).concat(menh.open));
+    const unitKeys = new Set([DK.D1, DK.DN_COMBINED, DK.L10]);
+    open = new Set(perBlocker.flatMap((x) => (x.b.type === 'D-1' || x.b.type === 'D-3' ? x.open.filter((k) => !unitKeys.has(k)) : x.open)).concat(menh.open));
   }
   return { open: [...open].sort(), perBlocker, menh };
 }
@@ -533,6 +600,7 @@ const countsByClass = Object.fromEntries(CLASSES.map((k) => [k, [...cellInfo.val
 // validation against the artifact
 const problems = [];
 if (cellInfo.size !== 168) problems.push(`expected 168 cells, got ${cellInfo.size}`);
+if (LEFT_UNMAPPED.length) problems.push(`recorded scope.leftUnresolved items with no LEFT_RULES entry (they block every blocker their record would clear; add a rule): ${LEFT_UNMAPPED.join('; ')}`);
 if (Object.values(countsByClass).reduce((a, b) => a + b, 0) !== 168) problems.push('class counts do not sum to 168');
 if (countsByClass.RELEASED !== M.releasedCells) problems.push(`RELEASED class ${countsByClass.RELEASED} != artifact released cells ${M.releasedCells}`);
 if (!decoded) problems.push(`some artifact candidate ids did not decode to a known major-star cell or a known supporting star and function palace: ${undecoded.map((u) => u.unitId).join(', ')}`);
@@ -551,7 +619,7 @@ if (problems.length) { console.error(`COVERAGE CLASS VALIDATION FAILED:\n- ${pro
 // Active-authority view of the unreleased cells classified from remaining-cells.json (nothing here is decided or released).
 const rcOpen = [...cellInfo.values()].filter((c) => c.act);
 const nonSource = (c) => c.act.open.filter((k) => !k.startsWith('SOURCE:'));
-const clearedBy = (c) => [...new Set(c.act.perBlocker.flatMap((x) => [...blockerNeeds(x.b, c.palace, c.star)].filter((k) => ACTIVE.has(k))).concat(c.palace === 'menh' && c.act.menh.covered.length ? ['(M3 units covered)'] : []))].sort();
+const clearedBy = (c) => [...new Set(c.act.perBlocker.flatMap((x) => [...x.needs].filter((k) => ACTIVE.has(k))).concat(c.palace === 'menh' && c.act.menh.covered.length ? ['(M3 units covered)'] : []))].sort();
 const OPEN_ALL = [...new Set(rcOpen.flatMap(nonSource))].sort();
 const openLabel = (k) => OPEN_ITEMS[k] ?? (k.startsWith('MDC-') ? 'contract decision key, not active' : k.startsWith('M3-GROUP:') ? 'M3 blocker group uncovered by every READY_PENDING_DECISION unit' : k.startsWith('UNMAPPED:') ? 'packet blocker type no decision maps (fail closed)' : '');
 const OPEN_IMPACT = OPEN_ALL.map((k) => ({ k, touched: rcOpen.filter((c) => nonSource(c).includes(k)), alone: rcOpen.filter((c) => !c.act.open.some((x) => x.startsWith('SOURCE:')) && nonSource(c).length === 1 && nonSource(c)[0] === k) }))
@@ -609,8 +677,12 @@ out.push(`Decision keys counted active: the pinned records below (LF sha256 in \
 out.push('| Record | Lane | sha256 | Counted | Decision keys |', '|---|---|---|---|---|');
 for (const r of AUTH_RECORDS) out.push(`| \`${r.path}\` | ${r.lane} | \`${r.sha.slice(0, 12)}\` | ${r.on ? 'yes' : 'no (lane off)'} | ${r.keys.map((k) => `\`${k}\``).join(', ') || '-'} |`);
 out.push('', `Active (${ACTIVE.size}): ${[...ACTIVE].sort().map((k) => `\`${k}\``).join(', ')}. Not active (${INACTIVE.length}): ${INACTIVE.map((k) => `\`${k}\``).join(', ') || 'none'}.`, '');
+out.push('Recorded `scope.leftUnresolved` items of the counted records and how each is checked. A blocker is cleared by a record only when none of the LEXICAL items of that record matches the blocker verbatim; an item without a rule would match every blocker (and fails the build). RUNTIME items are evaluator reason codes that make the affected chart UNRESOLVED; NOT_CLAUSE items bind no clause condition; OWN_KEYS items are handled by requiring the named key.', '');
+out.push('| Record | Item (as recorded) | Check | Open item / reason |', '|---|---|---|---|');
+for (const r of AUTH_RECORDS.filter((x) => x.on && x.lane === 'V2')) for (const item of r.leftUnresolved) { const rule = LEFT_RULES[item]; out.push(`| \`${r.path.split('/').pop()}\` | ${esc(item)} | ${rule?.kind ?? 'UNMAPPED (blocks)'} | ${esc(rule ? (rule.open ? `\`${rule.open}\`` : rule.why) : 'OPEN:LEFT-UNMAPPED')} |`); }
+out.push('', 'The v1-lane copies of these records carry identical items and are checked the same way.', '');
 out.push(`### Dated packet labels vs active authority (${rcOpen.length} unreleased cells of ${ciList.length})`, '');
-out.push(`\`remaining-cells.json\` was recomputed against \`${rcData.recomputedAgainst}\`, before AUTHORITY_V2 was activated. Its blocker rows are kept as dated evidence; each is re-derived here. A blocker clears only when every key it needs is active and its verbatim names no leftUnresolved item of the active records; unmapped types stay open. Blockers of one cell are unioned (a clause free of one blocker is not credited separately). Mệnh cells use the registered M3 units of \`${MENH_DISP_PATH}\` (READY_PENDING_DECISION only) via \`unitBlockerCoverage\`, plus the packet rows that are not D-1 / D-3.`, '');
+out.push(`\`remaining-cells.json\` was recomputed against \`${rcData.recomputedAgainst}\`, before AUTHORITY_V2 was activated. Its blocker rows are kept as dated evidence; each is re-derived here. A blocker clears only when every key it needs is active and no recorded leftUnresolved item of a record that would clear it matches its verbatim (table above); unmapped types and unmapped items stay open. Blockers of one cell are unioned (a clause free of one blocker is not credited separately). Mệnh cells use the registered M3 units of \`${MENH_DISP_PATH}\` (READY_PENDING_DECISION only) via \`unitBlockerCoverage\` for the decision keys of their D-1 / D-3 rows; every other open item those rows raise (leftUnresolved hits, undefined operands) still applies, as do the other rows.`, '');
 out.push('| Class | Dated packet label | Active authority |', '|---|--:|--:|');
 for (const x of DATED_CMP) out.push(`| ${x.k} | ${x.dated} | ${x.now} |`);
 out.push(`| **Total** | **${rcOpen.length}** | **${rcOpen.length}** |`, '');

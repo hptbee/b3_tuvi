@@ -16,11 +16,11 @@ Method: a cell takes the BEST class of any non-released clause in it (best-first
 | RTR | READY_TO_RELEASE | 0 | A withheld unit has an AI approval on its current digest and no recorded blocker; only artifact regeneration remains. |
 | SRI | SOURCE_READY_NEEDS_IMPLEMENTATION | 0 | A clause is computable under adopted decisions (no blocker) but no unit is authored yet. |
 | NER | NEEDS_EDITORIAL_REVIEW | 0 | A unit exists (artifact withheld, or a registered unit with only adopted blockers) and needs a fresh AI editorial review or revision. |
-| NOD | NO_OPEN_DOMAIN_DECISION | 1 | Every blocker the remaining-cells packet records is covered by an active decision key (static reading; Mệnh via registered M3 units). Not a source-ready, computability or eligibility claim: a unit must still be authored or revised, compiled, evaluated and pass a fresh editorial review. |
-| BD1 | BLOCKED_D1 | 46 | Every open item is brightness: MDC-P2BR/1#P2-BR (not adopted), MDC-P2BR/1#P2-BR-DN, or the Thái Dương P2 grade outside Nô Bộc / Tài Bạch (no contract). The Mệnh key MDC-D1-D6/1#D1 is active and is never an open item here. |
+| NOD | NO_OPEN_DOMAIN_DECISION | 0 | Every blocker the remaining-cells packet records is covered by an active decision key (static reading; Mệnh via registered M3 units). Not a source-ready, computability or eligibility claim: a unit must still be authored or revised, compiled, evaluated and pass a fresh editorial review. |
+| BD1 | BLOCKED_D1 | 39 | Every open item is brightness: MDC-P2BR/1#P2-BR (not adopted), MDC-P2BR/1#P2-BR-DN, or the Thái Dương P2 grade outside Nô Bộc / Tài Bạch (no contract). The Mệnh key MDC-D1-D6/1#D1 is active and is never an open item here. |
 | BD3 | BLOCKED_D3 | 0 | An open Tứ Hóa key (MDC-D3/1 other than the active L-10) and nothing else except brightness. |
 | BH5 | BLOCKED_H5 | 0 | MDC-P2SETS/1#P2-J2-604 open and nothing else except brightness. |
-| BOD | BLOCKED_OTHER_DOMAIN | 11 | Some open item has no single decision key: a leftUnresolved operand of an active record (耗忌, 兇殺, 空亡 lines, 相生 beyond 寅, 三方, J2:833 scope), SOLO-DEF outside Mệnh, a Mệnh set/identity, an editorial gate (R-PP1), an unmapped packet type, or a mix. |
+| BOD | BLOCKED_OTHER_DOMAIN | 19 | Some open item has no single decision key: a leftUnresolved operand of an active record (耗忌, 兇殺, 空亡 lines, 相生 beyond 寅, 三方, J2:833 scope), SOLO-DEF outside Mệnh, a Mệnh set/identity, an editorial gate (R-PP1), an unmapped packet type, or a mix. |
 | SL | SOURCE_LIMITED | 3 | Source located but gives no computable condition for the cell (ledger SOURCE_LIMITED, or a SOURCE-LIMITED configuration). |
 | NS | NO_SOURCE | 4 | No J2 entry or clause for the star in this palace. |
 | NR | NOT_RESEARCHED | 0 | No research input covers the cell. |
@@ -34,18 +34,18 @@ Codes: REL RELEASED; RTR READY_TO_RELEASE; SRI SOURCE_READY_NEEDS_IMPLEMENTATION
 
 | Palace \ Star | tu_vi | thien_phu | thai_duong | vu_khuc | thien_dong | liem_trinh | thai_am | tham_lang | cu_mon | thien_tuong | thien_co | thien_luong | that_sat | pha_quan |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| menh | REL | REL | NOD | REL | REL | REL | REL | REL | REL | REL | REL | REL | BOD | REL |
+| menh | REL | REL | BOD | REL | REL | REL | REL | REL | REL | REL | REL | REL | BOD | REL |
 | phu_mau | REL | REL | BD1 | REL | REL | REL | REL | BD1 | BD1 | REL | BD1 | BOD | REL | REL |
 | phuc_duc | REL | REL | REL | REL | REL | REL | REL | REL | REL | REL | REL | NS | BOD | REL |
 | dien_trach | REL | REL | BD1 | REL | REL | REL | BD1 | BD1 | BD1 | REL | REL | REL | NS | REL |
-| quan_loc | REL | REL | BD1 | BD1 | SL | REL | BD1 | BD1 | BD1 | REL | BD1 | REL | REL | REL |
+| quan_loc | REL | REL | BOD | BOD | SL | REL | BD1 | BD1 | BD1 | REL | BD1 | REL | REL | REL |
 | no_boc | REL | REL | BD1 | REL | REL | BOD | BD1 | BD1 | BD1 | REL | BOD | REL | REL | BD1 |
 | thien_di | REL | SL | REL | REL | REL | BOD | BD1 | BOD | REL | REL | REL | REL | REL | BD1 |
 | tat_ach | REL | REL | BD1 | BD1 | BD1 | BOD | BD1 | NS | REL | REL | BD1 | NS | REL | REL |
 | tai_bach | REL | REL | BD1 | REL | REL | BD1 | BD1 | BD1 | REL | REL | REL | BD1 | SL | BD1 |
-| tu_tuc | REL | REL | BD1 | REL | BD1 | REL | BD1 | BD1 | REL | REL | REL | REL | REL | REL |
+| tu_tuc | REL | REL | BOD | REL | BD1 | REL | BOD | BD1 | REL | REL | REL | REL | REL | REL |
 | phu_the | REL | BOD | BD1 | BOD | REL | REL | BOD | REL | REL | REL | REL | REL | REL | REL |
-| huynh_de | REL | REL | BD1 | BD1 | BD1 | REL | BD1 | BD1 | BD1 | REL | BD1 | BD1 | REL | BD1 |
+| huynh_de | REL | REL | BD1 | BOD | BD1 | REL | BOD | BD1 | BD1 | REL | BD1 | BD1 | REL | BOD |
 
 ### Next new cells (0 cells could be newly covered without a new owner decision)
 
@@ -71,17 +71,48 @@ Decision keys counted active: the pinned records below (LF sha256 in `adoptionPi
 
 Active (14): `MDC-D1-D6/1#D1`, `MDC-D1-D6/1#DN-COMBINED`, `MDC-D3/1#L-10`, `MDC-D8/1#D8-REG`, `MDC-D8A/1#D8A-SOLO`, `MDC-P2SETS/1#P2-HAO`, `MDC-P2SETS/1#P2-J2-604`, `MDC-P2SETS/1#P2-JI`, `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-RECIPROCAL`, `MDC-P2SETS/1#P2-SHA`, `MDC-P2SETS/1#P2-SISHA`, `MDC-P2SETS/1#P2-XIANGSHENG-ZHI`. Not active (6): `MDC-D8/1#D8-L-AGREE/2`, `MDC-D1-D6/1#D6`, `MDC-D3/1#D3-HUA-AGREE`, `MDC-P2BR/1#P2-BR`, `MDC-P2BR/1#P2-BR-DN`, `MDC-P2BR/1#P2-D6-LABELS`.
 
+Recorded `scope.leftUnresolved` items of the counted records and how each is checked. A blocker is cleared by a record only when none of the LEXICAL items of that record matches the blocker verbatim; an item without a rule would match every blocker (and fails the build). RUNTIME items are evaluator reason codes that make the affected chart UNRESOLVED; NOT_CLAUSE items bind no clause condition; OWN_KEYS items are handled by requiring the named key.
+
+| Record | Item (as recorded) | Check | Open item / reason |
+|---|---|---|---|
+| `M3-D1-D6.ai-delegated.v2.json` | Q-BR-01a overlay (OVERLAY_PENDING_QBR01A) | RUNTIME | d1Brightness.js reason OVERLAY_PENDING_QBR01A (per seat) |
+| `M3-D1-D6.ai-delegated.v2.json` | cross-line contest preference (BR-CONTEST cells stay CONTESTED on disagreement) | RUNTIME | d1Brightness.js CONTESTED cells (per seat) |
+| `M3-D1-D6.ai-delegated.v2.json` | NO_REFERENT | RUNTIME | d1Brightness.js reason NO_REFERENT |
+| `M3-D1-D6.ai-delegated.v2.json` | UNKNOWN_CELL | RUNTIME | d1Brightness.js reason UNKNOWN_CELL |
+| `M3-D1-D6.ai-delegated.v2.json` | LI_LIYI_OPEN (li vs li-yi) | RUNTIME | d1Brightness.js reason LI_LIYI_OPEN (LABEL_EQUIVALENCE_PENDING) |
+| `M3-D1-D6.ai-delegated.v2.json` | WQC registration (Q-BR-03, INF-WQC-01) | NOT_CLAUSE | no current claim binds the WQC profile (docs/engineering/BRIGHTNESS_ADJUDICATION.md option 03-B) |
+| `M3-D1-D6.ai-delegated.v2.json` | DK.D1 extension to P2 palace units | LEXICAL | `OPEN:D1-NOT-P2` |
+| `M3-D1-D6.ai-delegated.v2.json` | D6 display labels (S3) | NOT_CLAUSE | display labels only |
+| `M3-D3.ai-delegated.v2.json` | S3 / D3-HUA-AGREE (not selected) | RUNTIME | disputed Hóa cells evaluate UNRESOLVED per stem (d3TuHoa.js unassignedCellGuard); MDC-D3/1#D3-HUA-AGREE stays an inactive key |
+| `M3-D3.ai-delegated.v2.json` | disputed cells 庚 Khoa, 庚 Kỵ, 辛 Quyền, 壬 Khoa where they decide the result | RUNTIME | per chart stem (d3TuHoa.js unassignedCellGuard) |
+| `M3-D3.ai-delegated.v2.json` | 化吉 (not a Hóa operand; J2:147, 183, 308, 638) | LEXICAL | `OPEN:D3-HUAJI` |
+| `M3-D3.ai-delegated.v2.json` | 限 (decadal / annual) Hóa; natal only | LEXICAL | `OPEN:TEMPORAL` |
+| `M3-D3.ai-delegated.v2.json` | zone of a Hóa operand where the clause names no verb | LEXICAL | `OPEN:D3-HOA-ZONE-NO-VERB` |
+| `M3-D3.ai-delegated.v2.json` | 耗忌 and 家忌 compounds (also need the 耗 identity) | LEXICAL | `OPEN:HAOJI-COMPOUND` |
+| `M3-D3.ai-delegated.v2.json` | unknown stem, non-COMPUTED calendar, profile hash mismatch, unassigned cells | RUNTIME | chart / profile conditions (d3TuHoa.js profilePinsProblem, unassignedCellGuard) |
+| `P2-SETS.ai-delegated.v2.json` | GUI (貴): not adopted (GUI-B, deferred) | LEXICAL | `OPEN:GUI` |
+| `P2-SETS.ai-delegated.v2.json` | JI wider arm: 祿存 and main stars named in a 諸吉星 list | LEXICAL | `OPEN:JI-WIDER` |
+| `P2-SETS.ai-delegated.v2.json` | SISHA / SHA: members reaching the palace only from the opposite palace or 三方 | LEXICAL | `OPEN:SET-OUTSIDE-PALACE` |
+| `P2-SETS.ai-delegated.v2.json` | SHA: 七殺, 地空, 地劫, 劫殺 arm; J2:601 殺 item; 兇殺, 惡殺, 諸殺, 耗殺 | LEXICAL | `OPEN:SHA-LEFT` |
+| `P2-SETS.ai-delegated.v2.json` | XIANGSHENG-ZHI: 相生 at every branch except 寅; two-element stars; 無製 | LEXICAL | `OPEN:XIANGSHENG-LEFT` |
+| `P2-SETS.ai-delegated.v2.json` | KONG: J2:349 落空亡, J2:671 劫殺空亡, J2:714 陷空; 截路空亡 and 旬空 (refused markers) | LEXICAL | `OPEN:KONG-LISTED` |
+| `P2-SETS.ai-delegated.v2.json` | KIAN: an adverse listed star only in the opposite palace or 三方 (disclosed or UNRESOLVED, never dropped) | LEXICAL | `OPEN:SET-OUTSIDE-PALACE` |
+| `P2-SETS.ai-delegated.v2.json` | J2-604: 刑殺 membership, 無製化相生, day/night birth boundary, 照 zone and the antecedent of 此星 | LEXICAL | `OPEN:J2-604-LEFT` |
+| `P2-SETS.ai-delegated.v2.json` | RECIPROCAL: the scope of 加四殺空劫亦克早 at J2:833 and every conditional 加殺 clause | LEXICAL | `OPEN:RECIPROCAL-SCOPE` |
+| `P2-SETS.ai-delegated.v2.json` | Tứ Hóa operands (MDC-D3/1#L-10) and brightness (MDC-D1-D6/1#D1) are outside this contract | OWN_KEYS | Hóa operands add MDC-D3/1#L-10 and grade words add the brightness key in blockerNeeds |
+
+The v1-lane copies of these records carry identical items and are checked the same way.
+
 ### Dated packet labels vs active authority (65 unreleased cells of 168)
 
-`remaining-cells.json` was recomputed against `feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json`, before AUTHORITY_V2 was activated. Its blocker rows are kept as dated evidence; each is re-derived here. A blocker clears only when every key it needs is active and its verbatim names no leftUnresolved item of the active records; unmapped types stay open. Blockers of one cell are unioned (a clause free of one blocker is not credited separately). Mệnh cells use the registered M3 units of `docs/engineering/release-preparation/remaining-menh-five/source-dispositions.json` (READY_PENDING_DECISION only) via `unitBlockerCoverage`, plus the packet rows that are not D-1 / D-3.
+`remaining-cells.json` was recomputed against `feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json`, before AUTHORITY_V2 was activated. Its blocker rows are kept as dated evidence; each is re-derived here. A blocker clears only when every key it needs is active and no recorded leftUnresolved item of a record that would clear it matches its verbatim (table above); unmapped types and unmapped items stay open. Blockers of one cell are unioned (a clause free of one blocker is not credited separately). Mệnh cells use the registered M3 units of `docs/engineering/release-preparation/remaining-menh-five/source-dispositions.json` (READY_PENDING_DECISION only) via `unitBlockerCoverage` for the decision keys of their D-1 / D-3 rows; every other open item those rows raise (leftUnresolved hits, undefined operands) still applies, as do the other rows.
 
 | Class | Dated packet label | Active authority |
 |---|--:|--:|
-| NO_OPEN_DOMAIN_DECISION | 0 | 1 |
-| BLOCKED_D1 | 27 | 46 |
+| BLOCKED_D1 | 27 | 39 |
 | BLOCKED_D3 | 7 | 0 |
 | BLOCKED_H5 | 2 | 0 |
-| BLOCKED_OTHER_DOMAIN | 21 | 11 |
+| BLOCKED_OTHER_DOMAIN | 21 | 19 |
 | SOURCE_LIMITED | 4 | 3 |
 | NO_SOURCE | 4 | 4 |
 | **Total** | **65** | **65** |
@@ -92,29 +123,32 @@ Active (14): `MDC-D1-D6/1#D1`, `MDC-D1-D6/1#DN-COMBINED`, `MDC-D3/1#L-10`, `MDC-
 
 | Open item | Meaning | Cells touched | Only open item | Cells |
 |---|---|--:|--:|---|
-| `MDC-P2BR/1#P2-BR` | contract decision key, not active | 53 | 37 | phu_mau:thai_duong, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, phu_mau:thien_luong, phuc_duc:that_sat, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:vu_khuc, quan_loc:thien_dong, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:liem_trinh, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:liem_trinh, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, phu_the:thai_duong, phu_the:thai_am, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong, huynh_de:pha_quan |
-| `OPEN:SHA-UNDEFINED` | 兇 / 兇殺 / 惡殺 / 諸殺 / 耗殺 / 劫殺 / 刑殺 (MDC-P2SETS/1 leftUnresolved SHA and J2-604) | 4 | 1 | thien_di:liem_trinh, thien_di:tham_lang, tat_ach:liem_trinh, phu_the:vu_khuc |
-| `OPEN:XIANGSHENG-NON-YIN` | 相生 at every branch except 寅 (MDC-P2SETS/1 leftUnresolved XIANGSHENG-ZHI) | 1 | 1 | phu_the:thien_phu |
+| `MDC-P2BR/1#P2-BR` | contract decision key, not active | 53 | 32 | phu_mau:thai_duong, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, phu_mau:thien_luong, phuc_duc:that_sat, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:vu_khuc, quan_loc:thien_dong, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:liem_trinh, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:liem_trinh, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, phu_the:thai_duong, phu_the:thai_am, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong, huynh_de:pha_quan |
+| `OPEN:SHA-UNDEFINED` | 兇 / 兇殺 / 惡殺 / 諸殺 / 耗殺 / 劫殺 / 刑殺 operand (no member set) | 5 | 1 | menh:thai_duong, thien_di:liem_trinh, thien_di:tham_lang, tat_ach:liem_trinh, phu_the:vu_khuc |
+| `OPEN:XIANGSHENG-LEFT` | 相生 at every branch except 寅, two-element stars, 無製 (MDC-P2SETS/1 leftUnresolved XIANGSHENG-ZHI) | 1 | 1 | phu_the:thien_phu |
 | `OPEN:TD-DN-GRADE-P2` | Thái Dương P2 grade outside Nô Bộc / Tài Bạch (P2-BR-DN covers only those two palaces; DN_GRADE_OPEN) | 7 | 0 | phu_mau:thai_duong, dien_trach:thai_duong, quan_loc:thai_duong, tat_ach:thai_duong, tu_tuc:thai_duong, phu_the:thai_duong, huynh_de:thai_duong |
+| `OPEN:D3-HOA-ZONE-NO-VERB` | Hóa operand in a clause segment that names no zone verb (加/見/會/逢/遇/臨/照/夾/拱/沖/坐/守) (MDC-D3/1 leftUnresolved "zone of a Hóa operand where the clause names no verb") | 4 | 0 | menh:thai_duong, quan_loc:thai_duong, quan_loc:vu_khuc, huynh_de:thai_am |
 | `OPEN:KONG-LISTED` | 落空亡 J2:349, 劫殺空亡 J2:671, 陷空 J2:714, 截路空亡 / 旬空 (MDC-P2SETS/1 leftUnresolved KONG) | 3 | 0 | menh:that_sat, no_boc:thien_co, tat_ach:liem_trinh |
+| `OPEN:RECIPROCAL-SCOPE` | scope of 加四殺空劫亦克早 at J2:833 and every conditional 加殺 clause (MDC-P2SETS/1 leftUnresolved RECIPROCAL) | 3 | 0 | phu_mau:thien_luong, huynh_de:vu_khuc, huynh_de:pha_quan |
+| `OPEN:SHA-LEFT` | SHA arm left open: 七殺, 地空, 地劫, 劫殺, the J2:601 殺 item, 兇殺 / 惡殺 / 諸殺 / 耗殺, or a bare 殺 not after 加/見/無/有/逢 (MDC-P2SETS/1 leftUnresolved SHA) | 3 | 0 | thien_di:liem_trinh, thien_di:tham_lang, huynh_de:pha_quan |
 | `MDC-P2BR/1#P2-BR-DN` | contract decision key, not active | 2 | 0 | no_boc:thai_duong, tai_bach:thai_duong |
+| `OPEN:J2-604-LEFT` | J2:604 conditions: 刑殺 membership, 無製化相生, day/night birth boundary (日生 / 夜生), 照 zone, antecedent of 此星 (MDC-P2SETS/1 leftUnresolved J2-604) | 2 | 0 | tu_tuc:thai_duong, tu_tuc:thai_am |
+| `OPEN:SET-OUTSIDE-PALACE` | member reaching the palace only from the opposite palace or 三方 (三方 / 對 / 照 / 拱 / 沖) (MDC-P2SETS/1 leftUnresolved SISHA / SHA and KIAN) | 2 | 0 | thien_di:liem_trinh, tu_tuc:thai_duong |
 | `OPEN:SOLO-DEF-P2` | 單居 / 獨守 outside Mệnh (MDC-D8A/1#D8A-SOLO is Mệnh SCOPE-1 only) | 2 | 0 | phuc_duc:that_sat, thien_di:tham_lang |
 | `EDITORIAL:R-PP1` | OD-PP-1 co-live contrary-clause test and a REVISIONS-n successor (editorial, not a domain decision) | 1 | 0 | menh:that_sat |
-| `OPEN:HAOJI-COMPOUND` | 耗忌 / 家忌 compound (MDC-D3/1 leftUnresolved "耗忌 and 家忌 compounds") | 1 | 0 | phu_the:thai_am |
-| `OPEN:KIAN-SANFANG` | adverse listed star in 三方 (MDC-P2SETS/1 leftUnresolved KIAN: disclosed or UNRESOLVED) | 1 | 0 | thien_di:liem_trinh |
+| `OPEN:HAOJI-COMPOUND` | 耗忌 / 家忌 compound (MDC-D3/1 leftUnresolved) | 1 | 0 | phu_the:thai_am |
 | `OPEN:MENH-SET-IDENTITY` | set or identity operand in a Mệnh cell (MDC-P2SETS/1 keys reach P2 palaces only) | 1 | 0 | menh:that_sat |
-| `OPEN:RECIPROCAL-SCOPE` | scope of 加四殺空劫亦克早 at J2:833 and conditional 加殺 clauses (MDC-P2SETS/1 leftUnresolved RECIPROCAL) | 1 | 0 | phu_mau:thien_luong |
-| `OPEN:TEMPORAL` | 流年 / 限 clause in a natal entry (MDC-D3/1 leftUnresolved "natal only"; temporal layer owner-deferred) | 1 | 0 | thien_di:tham_lang |
+| `OPEN:TEMPORAL` | 限 / 流年 clause in a natal entry (MDC-D3/1 leftUnresolved "natal only"; temporal layer owner-deferred) | 1 | 0 | thien_di:tham_lang |
 | `UNMAPPED:OTHER:FABRICATED_PAIR` | packet blocker type no decision maps (fail closed) | 1 | 0 | no_boc:liem_trinh |
 
 ### Gain if adopted (static; nothing here is decided or released)
 
 | Decision set | Cells with no open item left | Cells |
 |---|--:|---|
-| MDC-P2BR/1#P2-BR alone | 37 | phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:vu_khuc, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong, huynh_de:pha_quan |
-| MDC-P2BR/1#P2-BR + #P2-BR-DN | 39 | phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:vu_khuc, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong, huynh_de:pha_quan |
-| All brightness items (P2-BR, P2-BR-DN, Thái Dương P2 grade outside Nô Bộc / Tài Bạch) | 46 | phu_mau:thai_duong, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:vu_khuc, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, phu_the:thai_duong, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong, huynh_de:pha_quan |
-| Every open item | 57 | menh:that_sat, phu_mau:thai_duong, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, phu_mau:thien_luong, phuc_duc:that_sat, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:vu_khuc, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:liem_trinh, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:liem_trinh, thien_di:thai_am, thien_di:tham_lang, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:liem_trinh, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, phu_the:thien_phu, phu_the:thai_duong, phu_the:vu_khuc, phu_the:thai_am, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong, huynh_de:pha_quan |
+| MDC-P2BR/1#P2-BR alone | 32 | phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thien_dong, tu_tuc:tham_lang, huynh_de:thien_dong, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
+| MDC-P2BR/1#P2-BR + #P2-BR-DN | 34 | phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thien_dong, tu_tuc:tham_lang, huynh_de:thien_dong, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
+| All brightness items (P2-BR, P2-BR-DN, Thái Dương P2 grade outside Nô Bộc / Tài Bạch) | 39 | phu_mau:thai_duong, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:pha_quan, thien_di:thai_am, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thien_dong, tu_tuc:tham_lang, phu_the:thai_duong, huynh_de:thai_duong, huynh_de:thien_dong, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong |
+| Every open item | 58 | menh:thai_duong, menh:that_sat, phu_mau:thai_duong, phu_mau:tham_lang, phu_mau:cu_mon, phu_mau:thien_co, phu_mau:thien_luong, phuc_duc:that_sat, dien_trach:thai_duong, dien_trach:thai_am, dien_trach:tham_lang, dien_trach:cu_mon, quan_loc:thai_duong, quan_loc:vu_khuc, quan_loc:thai_am, quan_loc:tham_lang, quan_loc:cu_mon, quan_loc:thien_co, no_boc:thai_duong, no_boc:liem_trinh, no_boc:thai_am, no_boc:tham_lang, no_boc:cu_mon, no_boc:thien_co, no_boc:pha_quan, thien_di:liem_trinh, thien_di:thai_am, thien_di:tham_lang, thien_di:pha_quan, tat_ach:thai_duong, tat_ach:vu_khuc, tat_ach:thien_dong, tat_ach:liem_trinh, tat_ach:thai_am, tat_ach:thien_co, tai_bach:thai_duong, tai_bach:liem_trinh, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, tu_tuc:thien_dong, tu_tuc:thai_am, tu_tuc:tham_lang, phu_the:thien_phu, phu_the:thai_duong, phu_the:vu_khuc, phu_the:thai_am, huynh_de:thai_duong, huynh_de:vu_khuc, huynh_de:thien_dong, huynh_de:thai_am, huynh_de:tham_lang, huynh_de:cu_mon, huynh_de:thien_co, huynh_de:thien_luong, huynh_de:pha_quan |
 
 ### Proposed reclassifications (annotations only; not applied)
 
@@ -123,14 +157,14 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | Cell | Proposed | Basis (as proposed) | Mechanical class now | Agrees |
 |---|---|---|---|---|
 | quan_loc:thien_dong | SOURCE_LIMITED -> BLOCKED_D1 | J2:743 locator missed by the packet (MID_ENTRY_TAIL reading) | SOURCE_LIMITED | no (proposal pending evidence) |
-| huynh_de:pha_quan | SOURCE_LIMITED -> BLOCKED_D1 | J2:567 | BLOCKED_D1 | yes (already derived) |
+| huynh_de:pha_quan | SOURCE_LIMITED -> BLOCKED_D1 | J2:567 | BLOCKED_OTHER_DOMAIN | no (proposal pending evidence) |
 | tat_ach:tham_lang | NO_SOURCE -> SOURCE_LIMITED | KRB37 Q&A clause | NO_SOURCE | no (proposal pending evidence) |
 
 ### Per-cell open items (65)
 
 | Cell | Dated label | Class | Cleared by active keys | Still open |
 |---|---|---|---|---|
-| menh:thai_duong | BD3 | NOD | `(M3 units covered)`, `MDC-D1-D6/1#D1`, `MDC-D1-D6/1#DN-COMBINED`, `MDC-D3/1#L-10` | none |
+| menh:thai_duong | BD3 | BOD | `(M3 units covered)`, `MDC-D1-D6/1#D1`, `MDC-D1-D6/1#DN-COMBINED`, `MDC-D3/1#L-10` | `OPEN:D3-HOA-ZONE-NO-VERB`, `OPEN:SHA-UNDEFINED` |
 | menh:that_sat | BOD | BOD | `(M3 units covered)`, `MDC-D1-D6/1#D1` | `EDITORIAL:R-PP1`, `OPEN:KONG-LISTED`, `OPEN:MENH-SET-IDENTITY` |
 | phu_mau:thai_duong | BOD | BD1 | `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-RECIPROCAL`, `MDC-P2SETS/1#P2-SISHA` | `MDC-P2BR/1#P2-BR`, `OPEN:TD-DN-GRADE-P2` |
 | phu_mau:tham_lang | BOD | BD1 | `MDC-P2SETS/1#P2-SHA` | `MDC-P2BR/1#P2-BR` |
@@ -144,8 +178,8 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | dien_trach:tham_lang | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | dien_trach:cu_mon | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | dien_trach:that_sat | NS | NS | - | `SOURCE:NO_ENTRY` |
-| quan_loc:thai_duong | BD3 | BD1 | `MDC-D3/1#L-10` | `MDC-P2BR/1#P2-BR`, `OPEN:TD-DN-GRADE-P2` |
-| quan_loc:vu_khuc | BD3 | BD1 | `MDC-D3/1#L-10` | `MDC-P2BR/1#P2-BR` |
+| quan_loc:thai_duong | BD3 | BOD | `MDC-D3/1#L-10` | `MDC-P2BR/1#P2-BR`, `OPEN:D3-HOA-ZONE-NO-VERB`, `OPEN:TD-DN-GRADE-P2` |
+| quan_loc:vu_khuc | BD3 | BOD | `MDC-D3/1#L-10` | `MDC-P2BR/1#P2-BR`, `OPEN:D3-HOA-ZONE-NO-VERB` |
 | quan_loc:thien_dong | SL | SL | - | `MDC-P2BR/1#P2-BR`, `SOURCE:MID_ENTRY_TAIL` |
 | quan_loc:thai_am | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | quan_loc:tham_lang | BD1 | BD1 | `MDC-P2SETS/1#P2-KONG` | `MDC-P2BR/1#P2-BR` |
@@ -156,12 +190,12 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | no_boc:thai_am | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | no_boc:tham_lang | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | no_boc:cu_mon | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
-| no_boc:thien_co | BD1 | BOD | - | `MDC-P2BR/1#P2-BR`, `OPEN:KONG-LISTED` |
+| no_boc:thien_co | BD1 | BOD | `MDC-P2SETS/1#P2-KONG` | `MDC-P2BR/1#P2-BR`, `OPEN:KONG-LISTED` |
 | no_boc:pha_quan | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | thien_di:thien_phu | SL | SL | - | `SOURCE:OTHER:CLAUSE_BOUNDARY` |
-| thien_di:liem_trinh | BOD | BOD | `MDC-P2SETS/1#P2-KIAN` | `OPEN:KIAN-SANFANG`, `OPEN:SHA-UNDEFINED` |
+| thien_di:liem_trinh | BOD | BOD | `MDC-P2SETS/1#P2-KIAN` | `OPEN:SET-OUTSIDE-PALACE`, `OPEN:SHA-LEFT`, `OPEN:SHA-UNDEFINED` |
 | thien_di:thai_am | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
-| thien_di:tham_lang | BOD | BOD | `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-SISHA` | `OPEN:SHA-UNDEFINED`, `OPEN:SOLO-DEF-P2`, `OPEN:TEMPORAL` |
+| thien_di:tham_lang | BOD | BOD | `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-SISHA` | `OPEN:SHA-LEFT`, `OPEN:SHA-UNDEFINED`, `OPEN:SOLO-DEF-P2`, `OPEN:TEMPORAL` |
 | thien_di:pha_quan | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | tat_ach:thai_duong | BD3 | BD1 | `MDC-D3/1#L-10` | `MDC-P2BR/1#P2-BR`, `OPEN:TD-DN-GRADE-P2` |
 | tat_ach:vu_khuc | BOD | BD1 | `MDC-P2SETS/1#P2-SISHA` | `MDC-P2BR/1#P2-BR` |
@@ -178,23 +212,23 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | tai_bach:thien_luong | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | tai_bach:that_sat | SL | SL | - | `SOURCE:OTHER:SOURCE_LIMITED` |
 | tai_bach:pha_quan | BOD | BD1 | `MDC-P2SETS/1#P2-KONG` | `MDC-P2BR/1#P2-BR` |
-| tu_tuc:thai_duong | BH5 | BD1 | `MDC-P2SETS/1#P2-J2-604` | `MDC-P2BR/1#P2-BR`, `OPEN:TD-DN-GRADE-P2` |
+| tu_tuc:thai_duong | BH5 | BOD | `MDC-P2SETS/1#P2-J2-604` | `MDC-P2BR/1#P2-BR`, `OPEN:J2-604-LEFT`, `OPEN:SET-OUTSIDE-PALACE`, `OPEN:TD-DN-GRADE-P2` |
 | tu_tuc:thien_dong | BOD | BD1 | `MDC-P2SETS/1#P2-JI` | `MDC-P2BR/1#P2-BR` |
-| tu_tuc:thai_am | BH5 | BD1 | `MDC-P2SETS/1#P2-J2-604` | `MDC-P2BR/1#P2-BR` |
+| tu_tuc:thai_am | BH5 | BOD | `MDC-P2SETS/1#P2-J2-604` | `MDC-P2BR/1#P2-BR`, `OPEN:J2-604-LEFT` |
 | tu_tuc:tham_lang | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
-| phu_the:thien_phu | BOD | BOD | `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-XIANGSHENG-ZHI` | `OPEN:XIANGSHENG-NON-YIN` |
+| phu_the:thien_phu | BOD | BOD | `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-XIANGSHENG-ZHI` | `OPEN:XIANGSHENG-LEFT` |
 | phu_the:thai_duong | BOD | BD1 | `MDC-P2SETS/1#P2-HAO`, `MDC-P2SETS/1#P2-JI` | `MDC-P2BR/1#P2-BR`, `OPEN:TD-DN-GRADE-P2` |
 | phu_the:vu_khuc | BOD | BOD | `MDC-P2SETS/1#P2-JI` | `OPEN:SHA-UNDEFINED` |
 | phu_the:thai_am | BD3 | BOD | `MDC-D3/1#L-10`, `MDC-P2SETS/1#P2-HAO`, `MDC-P2SETS/1#P2-KONG` | `MDC-P2BR/1#P2-BR`, `OPEN:HAOJI-COMPOUND` |
 | huynh_de:thai_duong | BOD | BD1 | `MDC-P2SETS/1#P2-SHA` | `MDC-P2BR/1#P2-BR`, `OPEN:TD-DN-GRADE-P2` |
-| huynh_de:vu_khuc | BOD | BD1 | `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-SHA` | `MDC-P2BR/1#P2-BR` |
+| huynh_de:vu_khuc | BOD | BOD | `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-SHA` | `MDC-P2BR/1#P2-BR`, `OPEN:RECIPROCAL-SCOPE` |
 | huynh_de:thien_dong | BD3 | BD1 | `MDC-D3/1#L-10`, `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-KONG` | `MDC-P2BR/1#P2-BR` |
-| huynh_de:thai_am | BD3 | BD1 | `MDC-D3/1#L-10` | `MDC-P2BR/1#P2-BR` |
+| huynh_de:thai_am | BD3 | BOD | `MDC-D3/1#L-10` | `MDC-P2BR/1#P2-BR`, `OPEN:D3-HOA-ZONE-NO-VERB` |
 | huynh_de:tham_lang | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | huynh_de:cu_mon | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | huynh_de:thien_co | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
 | huynh_de:thien_luong | BD1 | BD1 | - | `MDC-P2BR/1#P2-BR` |
-| huynh_de:pha_quan | SL | BD1 | `MDC-P2SETS/1#P2-RECIPROCAL`, `MDC-P2SETS/1#P2-SHA` | `MDC-P2BR/1#P2-BR` |
+| huynh_de:pha_quan | SL | BOD | `MDC-P2SETS/1#P2-RECIPROCAL`, `MDC-P2SETS/1#P2-SHA` | `MDC-P2BR/1#P2-BR`, `OPEN:RECIPROCAL-SCOPE`, `OPEN:SHA-LEFT` |
 
 ## Metrics (separate; none is a completion percentage)
 
@@ -242,7 +276,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 |---|---|---|---|---|---|--:|--:|---|
 | menh | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | menh | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| menh | thai_duong | NOD | D-1 J2:164 廟旺終身富貴，陷地雖化權祿也兇; D-3 J2:164 化忌目疾; open: none; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | palace / Mệnh author agent (static reading only; verify clause scope before authoring) | Prepare a V3 candidate from a blocker-covered M3 unit (M3:menh:thai_duong:02a, M3:menh:thai_duong:04c, M3:menh:thai_duong:06a, ...); compile, evaluate, fresh editorial review | 0 | 0 | - |
+| menh | thai_duong | BOD | D-1 J2:164 廟旺終身富貴，陷地雖化權祿也兇; D-3 J2:164 化忌目疾; open: OPEN:D3-HOA-ZONE-NO-VERB, OPEN:SHA-UNDEFINED; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: OPEN:D3-HOA-ZONE-NO-VERB, OPEN:SHA-UNDEFINED | Evidence packet only; open: OPEN:D3-HOA-ZONE-NO-VERB, OPEN:SHA-UNDEFINED; then author and fresh editorial review | 0 | 1 | - |
 | menh | vu_khuc | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | menh | thien_dong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | menh | liem_trinh | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
@@ -298,8 +332,8 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | dien_trach | pha_quan | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | quan_loc | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | quan_loc | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| quan_loc | thai_duong | BD1 | D-1 J2:746 太陰入廟多貴，陷地氣高橫破難顯達; D-3 J2:740 左右昌曲魁鉞同更君科祿權，定居一品之貴; D-1 J2:740 太陽入廟文武為良; open: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2 | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2; then author and fresh editorial review | 0 | 1 | - |
-| quan_loc | vu_khuc | BD1 | D-1 J2:742 與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分; D-3 J2:742 陀鈴劫忌; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
+| quan_loc | thai_duong | BOD | D-1 J2:746 太陰入廟多貴，陷地氣高橫破難顯達; D-3 J2:740 左右昌曲魁鉞同更君科祿權，定居一品之貴; D-1 J2:740 太陽入廟文武為良; open: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB, OPEN:TD-DN-GRADE-P2; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB, OPEN:TD-DN-GRADE-P2 | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB, OPEN:TD-DN-GRADE-P2; then author and fresh editorial review | 0 | 1 | - |
+| quan_loc | vu_khuc | BOD | D-1 J2:742 與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分; D-3 J2:742 陀鈴劫忌; open: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB; then author and fresh editorial review | 0 | 1 | - |
 | quan_loc | thien_dong | SL | D-1 J2:743 陷宮胥更論; MID_ENTRY_TAIL J2:743 太陽昌曲科權祿吉美天姿，同權貴太陰同; open: MDC-P2BR/1#P2-BR, SOURCE:MID_ENTRY_TAIL; class from remaining-cells.json blockers re-derived against the active authority (dated packet class SOURCE_LIMITED) | Claude domain owner (source search only) | Source search only; author nothing beyond what a located source supports | 0 | 0 | - |
 | quan_loc | liem_trinh | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | quan_loc | thai_am | BD1 | D-1 J2:746 陷地氣高橫破難顯達; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
@@ -329,9 +363,9 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | thien_di | thai_duong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | thien_di | vu_khuc | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | thien_di | thien_dong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| thien_di | liem_trinh | BOD | UNDEFINED_SET J2:693 加羊陀並三方有兇殺死於外道; open: OPEN:KIAN-SANFANG, OPEN:SHA-UNDEFINED; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: OPEN:KIAN-SANFANG, OPEN:SHA-UNDEFINED | Evidence packet only; open: OPEN:KIAN-SANFANG, OPEN:SHA-UNDEFINED; then author and fresh editorial review | 0 | 1 | - |
+| thien_di | liem_trinh | BOD | UNDEFINED_SET J2:693 加羊陀並三方有兇殺死於外道; open: OPEN:SET-OUTSIDE-PALACE, OPEN:SHA-LEFT, OPEN:SHA-UNDEFINED; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: OPEN:SET-OUTSIDE-PALACE, OPEN:SHA-LEFT, OPEN:SHA-UNDEFINED | Evidence packet only; open: OPEN:SET-OUTSIDE-PALACE, OPEN:SHA-LEFT, OPEN:SHA-UNDEFINED; then author and fresh editorial review | 0 | 1 | - |
 | thien_di | thai_am | BD1 | D-1 J2:695 太陰入廟出外遇貴發財，陷宮招是非; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
-| thien_di | tham_lang | BOD | OTHER:SOLO-DEF J2:696 貪狼獨守在外勞碌; UNDEFINED_SET J2:696 廉貞同加四殺，在外艱難; HAO_KHONGVONG_IDENTITY J2:696 加羊陀火鈴空劫耗殺流年遭兵劫掠; open: OPEN:SHA-UNDEFINED, OPEN:SOLO-DEF-P2, OPEN:TEMPORAL; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: OPEN:SHA-UNDEFINED, OPEN:SOLO-DEF-P2, OPEN:TEMPORAL | Evidence packet only; open: OPEN:SHA-UNDEFINED, OPEN:SOLO-DEF-P2, OPEN:TEMPORAL; then author and fresh editorial review | 0 | 1 | - |
+| thien_di | tham_lang | BOD | OTHER:SOLO-DEF J2:696 貪狼獨守在外勞碌; UNDEFINED_SET J2:696 廉貞同加四殺，在外艱難; HAO_KHONGVONG_IDENTITY J2:696 加羊陀火鈴空劫耗殺流年遭兵劫掠; open: OPEN:SHA-LEFT, OPEN:SHA-UNDEFINED, OPEN:SOLO-DEF-P2, OPEN:TEMPORAL; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: OPEN:SHA-LEFT, OPEN:SHA-UNDEFINED, OPEN:SOLO-DEF-P2, OPEN:TEMPORAL | Evidence packet only; open: OPEN:SHA-LEFT, OPEN:SHA-UNDEFINED, OPEN:SOLO-DEF-P2, OPEN:TEMPORAL; then author and fresh editorial review | 0 | 1 | - |
 | thien_di | cu_mon | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | thien_di | thien_tuong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | thien_di | thien_co | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
@@ -368,11 +402,11 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | tai_bach | pha_quan | BD1 | D-1 J2:651 辰戌旺宮亦財盛，陷宮破不祖聚; HAO_KHONGVONG_IDENTITY J2:652 加空劫極貧; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | tu_tuc | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tu_tuc | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| tu_tuc | thai_duong | BD1 | H5_J2_604 J2:604 日生最怕太陰臨，夜生最怕太陽照; D-1 J2:608 太陽入廟男三女二晚子貴; open: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_H5) | project owner: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2 | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2; then author and fresh editorial review | 0 | 1 | - |
+| tu_tuc | thai_duong | BOD | H5_J2_604 J2:604 日生最怕太陰臨，夜生最怕太陽照; D-1 J2:608 太陽入廟男三女二晚子貴; open: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT, OPEN:SET-OUTSIDE-PALACE, OPEN:TD-DN-GRADE-P2; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_H5) | project owner: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT, OPEN:SET-OUTSIDE-PALACE, OPEN:TD-DN-GRADE-P2 | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT, OPEN:SET-OUTSIDE-PALACE, OPEN:TD-DN-GRADE-P2; then author and fresh editorial review | 0 | 1 | - |
 | tu_tuc | vu_khuc | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tu_tuc | thien_dong | BD1 | D-1 J2:610 天同廟旺五子有貴; UNDEFINED_SET J2:611 在寅宮加吉星有三子; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | tu_tuc | liem_trinh | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| tu_tuc | thai_am | BD1 | H5_J2_604 J2:604 日生最怕太陰臨; D-1 J2:614 廟旺有貴子，陷地減半; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_H5) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
+| tu_tuc | thai_am | BOD | H5_J2_604 J2:604 日生最怕太陰臨; D-1 J2:614 廟旺有貴子，陷地減半; open: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_H5) | project owner: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:J2-604-LEFT; then author and fresh editorial review | 0 | 1 | - |
 | tu_tuc | tham_lang | BD1 | D-1 J2:616 貪狼廟旺二人，早有刑克; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | tu_tuc | cu_mon | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tu_tuc | thien_tuong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
@@ -381,7 +415,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | tu_tuc | that_sat | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tu_tuc | pha_quan | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | phu_the | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| phu_the | thien_phu | BOD | UNDEFINED_SET J2:584 天府相生寵愛夫主貴; KIEN_ZONE J2:584 見羊陀火鈴空劫遲娶免刑; open: OPEN:XIANGSHENG-NON-YIN; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: OPEN:XIANGSHENG-NON-YIN | Evidence packet only; open: OPEN:XIANGSHENG-NON-YIN; then author and fresh editorial review | 0 | 1 | OPEN:XIANGSHENG-NON-YIN |
+| phu_the | thien_phu | BOD | UNDEFINED_SET J2:584 天府相生寵愛夫主貴; KIEN_ZONE J2:584 見羊陀火鈴空劫遲娶免刑; open: OPEN:XIANGSHENG-LEFT; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: OPEN:XIANGSHENG-LEFT | Evidence packet only; open: OPEN:XIANGSHENG-LEFT; then author and fresh editorial review | 0 | 1 | OPEN:XIANGSHENG-LEFT |
 | phu_the | thai_duong | BD1 | D-1 J2:579 太陽廟旺遲娶吉，早娶克; HAO_KHONGVONG_IDENTITY J2:580 遇耗非禮成婚; open: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2 | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2; then author and fresh editorial review | 0 | 1 | - |
 | phu_the | vu_khuc | BOD | UNDEFINED_SET J2:581 加吉星因妻得財，兇娶因妻去產; open: OPEN:SHA-UNDEFINED; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: OPEN:SHA-UNDEFINED | Evidence packet only; open: OPEN:SHA-UNDEFINED; then author and fresh editorial review | 0 | 1 | OPEN:SHA-UNDEFINED |
 | phu_the | thien_dong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
@@ -397,17 +431,17 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | huynh_de | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | huynh_de | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | huynh_de | thai_duong | BD1 | D-1 J2:556 太陽廟旺三人…陷地，不和欠力; UNDEFINED_SET J2:556 與巨門同無殺加有三人; open: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2 | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:TD-DN-GRADE-P2; then author and fresh editorial review | 0 | 1 | - |
-| huynh_de | vu_khuc | BD1 | D-1 J2:557 武曲廟旺有二人，不合，陷宮加殺只一人; UNDEFINED_SET J2:564 見殺全無; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
+| huynh_de | vu_khuc | BOD | D-1 J2:557 武曲廟旺有二人，不合，陷宮加殺只一人; UNDEFINED_SET J2:564 見殺全無; open: MDC-P2BR/1#P2-BR, OPEN:RECIPROCAL-SCOPE; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_OTHER_DOMAIN) | project owner: MDC-P2BR/1#P2-BR, OPEN:RECIPROCAL-SCOPE | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:RECIPROCAL-SCOPE; then author and fresh editorial review | 0 | 1 | - |
 | huynh_de | thien_dong | BD1 | D-1 J2:558 天同入廟四五人…陷地，只二人; D-3 J2:558 見羊陀火鈴空劫忌，少宜分居不和; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | huynh_de | liem_trinh | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| huynh_de | thai_am | BD1 | D-1 J2:561 太陰入廟兄弟五人; D-3 J2:561 科權同四五人; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
+| huynh_de | thai_am | BOD | D-1 J2:561 太陰入廟兄弟五人; D-3 J2:561 科權同四五人; open: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:D3-HOA-ZONE-NO-VERB; then author and fresh editorial review | 0 | 1 | - |
 | huynh_de | tham_lang | BD1 | D-1 J2:562 貪狼廟旺二人，陷地宜各胞; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | huynh_de | cu_mon | BD1 | D-1 J2:563 巨門廟旺二人，陷地，各胞有，宜分居; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | huynh_de | thien_tuong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | huynh_de | thien_co | BD1 | D-1 J2:555 天機廟旺有二人，與巨門同二人，陷地，相背不一心; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | huynh_de | thien_luong | BD1 | D-1 J2:565 天梁廟旺二人和順…陷宮全無; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
 | huynh_de | that_sat | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| huynh_de | pha_quan | BD1 | D-1 J2:567 破軍入廟三人，陷地加殺孤單; RECIPROCAL_CONTRADICTION J2:557 破軍七殺同有一人; open: MDC-P2BR/1#P2-BR; class from remaining-cells.json blockers re-derived against the active authority (dated packet class SOURCE_LIMITED) | project owner: MDC-P2BR/1#P2-BR | Evidence packet only; open: MDC-P2BR/1#P2-BR; then author and fresh editorial review | 0 | 1 | MDC-P2BR/1#P2-BR |
+| huynh_de | pha_quan | BOD | D-1 J2:567 破軍入廟三人，陷地加殺孤單; RECIPROCAL_CONTRADICTION J2:557 破軍七殺同有一人; open: MDC-P2BR/1#P2-BR, OPEN:RECIPROCAL-SCOPE, OPEN:SHA-LEFT; class from remaining-cells.json blockers re-derived against the active authority (dated packet class SOURCE_LIMITED) | project owner: MDC-P2BR/1#P2-BR, OPEN:RECIPROCAL-SCOPE, OPEN:SHA-LEFT | Evidence packet only; open: MDC-P2BR/1#P2-BR, OPEN:RECIPROCAL-SCOPE, OPEN:SHA-LEFT; then author and fresh editorial review | 0 | 1 | - |
 
 ## Artifact detail per cell (168)
 
