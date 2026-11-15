@@ -1,0 +1,853 @@
+{
+  "schema": "b3.p2-witness-equivalence/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "rule": "r2 === frozen per witness under the simulated contract, except a grade_fails DOES_NOT_APPLY may become EXCLUDED (both not served); simulation = production palace hook with a SYNTHETIC in-memory W2 approval (SIMULATED_ADOPTION_TEST_ONLY)",
+  "counts": {
+    "witnesses": 56,
+    "identical": 53,
+    "gradeDoesNotApplyToExcluded": 3,
+    "notEquivalent": 0
+  },
+  "rows": [
+    {
+      "id": "P2:thien_co:quan_loc:1#positive",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "positive",
+      "hourBranch": 7,
+      "simulated": {
+        "frozen": "APPLIES",
+        "r2": "APPLIES"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#grade_fails",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "grade_fails",
+      "hourBranch": 12,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#grade_unresolved",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "grade_unresolved",
+      "hourBranch": 9,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#tail_present",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "tail_present",
+      "hourBranch": 3,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#opposite_only",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "opposite_only",
+      "hourBranch": 6,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#listed_cohost",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "listed_cohost",
+      "hourBranch": 2,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:1#wrong_host",
+      "unitId": "P2:thien_co:quan_loc:1",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#positive",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "positive",
+      "hourBranch": 6,
+      "simulated": {
+        "frozen": "APPLIES",
+        "r2": "APPLIES"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#grade_fails",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "grade_fails",
+      "hourBranch": 6,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#grade_unresolved",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "grade_unresolved",
+      "hourBranch": 9,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#tail_present",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "tail_present",
+      "hourBranch": 12,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#opposite_only",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "opposite_only",
+      "hourBranch": 6,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#listed_cohost",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "listed_cohost",
+      "hourBranch": 2,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:quan_loc:2#wrong_host",
+      "unitId": "P2:thien_co:quan_loc:2",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#positive",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "positive",
+      "hourBranch": 7,
+      "simulated": {
+        "frozen": "APPLIES",
+        "r2": "APPLIES"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#grade_fails",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "grade_fails",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "EXCLUDED"
+      },
+      "today": {
+        "frozen": "EXCLUDED",
+        "r2": "EXCLUDED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#grade_unresolved",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "grade_unresolved",
+      "hourBranch": 5,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#tail_present",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "tail_present",
+      "hourBranch": 6,
+      "simulated": {
+        "frozen": "EXCLUDED",
+        "r2": "EXCLUDED"
+      },
+      "today": {
+        "frozen": "EXCLUDED",
+        "r2": "EXCLUDED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#opposite_only",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "opposite_only",
+      "hourBranch": 2,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#listed_cohost",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "listed_cohost",
+      "hourBranch": 4,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:no_boc:1#wrong_host",
+      "unitId": "P2:thien_co:no_boc:1",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#positive",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "positive",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "APPLIES",
+        "r2": "APPLIES"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#grade_fails",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "grade_fails",
+      "hourBranch": 11,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "EXCLUDED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#grade_unresolved",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "grade_unresolved",
+      "hourBranch": 5,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#tail_present",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "tail_present",
+      "hourBranch": 2,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#opposite_only",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "opposite_only",
+      "hourBranch": 8,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#listed_cohost",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "listed_cohost",
+      "hourBranch": 11,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:tat_ach:1#wrong_host",
+      "unitId": "P2:thien_co:tat_ach:1",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#positive",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "positive",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "APPLIES",
+        "r2": "APPLIES"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#grade_fails",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "grade_fails",
+      "hourBranch": 12,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "EXCLUDED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#grade_unresolved",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "grade_unresolved",
+      "hourBranch": 9,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#tail_present",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "tail_present",
+      "hourBranch": 9,
+      "simulated": {
+        "frozen": "EXCLUDED",
+        "r2": "EXCLUDED"
+      },
+      "today": {
+        "frozen": "EXCLUDED",
+        "r2": "EXCLUDED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#opposite_only",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "opposite_only",
+      "hourBranch": 5,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#listed_cohost",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "listed_cohost",
+      "hourBranch": 3,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#wrong_host",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#positive",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "positive",
+      "hourBranch": 7,
+      "simulated": {
+        "frozen": "APPLIES",
+        "r2": "APPLIES"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#grade_fails",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "grade_fails",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "EXCLUDED",
+        "r2": "EXCLUDED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#grade_unresolved",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "grade_unresolved",
+      "hourBranch": 9,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#tail_present",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "tail_present",
+      "hourBranch": 7,
+      "simulated": {
+        "frozen": "EXCLUDED",
+        "r2": "EXCLUDED"
+      },
+      "today": {
+        "frozen": "EXCLUDED",
+        "r2": "EXCLUDED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#opposite_only",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "opposite_only",
+      "hourBranch": 7,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#listed_cohost",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "listed_cohost",
+      "hourBranch": 11,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:1#wrong_host",
+      "unitId": "P2:thai_duong:no_boc:1",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#positive",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "positive",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "APPLIES",
+        "r2": "APPLIES"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#grade_fails",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "grade_fails",
+      "hourBranch": 7,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#grade_unresolved",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "grade_unresolved",
+      "hourBranch": 9,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#tail_present",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "tail_present",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#opposite_only",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "opposite_only",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#listed_cohost",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "listed_cohost",
+      "hourBranch": 11,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:no_boc:2#wrong_host",
+      "unitId": "P2:thai_duong:no_boc:2",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#positive",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "positive",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "APPLIES",
+        "r2": "APPLIES"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#grade_fails",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "grade_fails",
+      "hourBranch": 7,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#grade_unresolved",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "grade_unresolved",
+      "hourBranch": 2,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#tail_present",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "tail_present",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#opposite_only",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "opposite_only",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "today": {
+        "frozen": "UNRESOLVED",
+        "r2": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#listed_cohost",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "listed_cohost",
+      "hourBranch": 9,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thai_duong:tai_bach:1#wrong_host",
+      "unitId": "P2:thai_duong:tai_bach:1",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "frozen": "DOES_NOT_APPLY",
+        "r2": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    }
+  ]
+}

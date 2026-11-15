@@ -1,0 +1,673 @@
+{
+  "schema": "b3.p2-palace-units/1",
+  "about": "Wave-G2 successor (tat_ach): the units of the frozen packet docs/knowledge/research/v3-p2-wave-g2-br-units with the condition root as the solo host gate and the brightness requirement as the exclusion arm $.items[0] = not(grade), answered by MDC-P2BR/1#P2-BR. Same APPLIES set as the original. AI domain research by Claude (claude-opus-5-5); not a human, expert or owner decision; not reviewed; not registered; not a release.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "inputs": {
+    "source": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "witnessInputs": null,
+    "supersedesPacketDir": "docs/knowledge/research/v3-p2-wave-g2-br-units"
+  },
+  "counts": {
+    "units": 1,
+    "witnesses": 0,
+    "notAuthored": 0
+  },
+  "units": [
+    {
+      "unitId": "P2:thai_am:tat_ach:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "thai_am",
+      "palace": "tat_ach",
+      "supporting": false,
+      "kind": "SOLO_OPENING",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 672,
+        "lfLineSha256": "b5537eac10eeee41305bc21b3309da6e6b33956a0bd507599a110379ed424dd6"
+      },
+      "clause": "陷地災多主勞傷之癥",
+      "gloss": "Thái Âm (alone) in Tật Ách at a fallen seat: many troubles; it rules ailments of overwork and strain.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "HEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "or",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "tat_ach",
+            "stars": [
+              "thai_am"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "same_palace",
+                "target": "tat_ach",
+                "starIds": [
+                  "thai_am",
+                  "thien_co"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "not",
+            "item": {
+              "op": "brightness",
+              "target": "tat_ach",
+              "star": "thai_am",
+              "grades": [
+                "H"
+              ]
+            }
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tat_ach",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [
+        {
+          "id": "SCOPE-1",
+          "side": "condition",
+          "path": "$"
+        },
+        {
+          "id": "SCH.BRIGHTNESS",
+          "side": "exclusion",
+          "path": "$.items[0]"
+        },
+        {
+          "id": "SCH.BRIGHTNESS",
+          "side": "exclusion",
+          "path": "$.items[0].item"
+        },
+        {
+          "id": "RU.READING_OPEN",
+          "side": "exclusion",
+          "path": "$.items[1]"
+        },
+        {
+          "id": "CO-1",
+          "side": "exclusion",
+          "path": "$.items[2]"
+        },
+        {
+          "id": "RU.UNDEFINED_SET",
+          "side": "exclusion",
+          "path": "$.items[2].items[1]"
+        }
+      ],
+      "alternatives": [
+        {
+          "convention": "SCOPE-1",
+          "alternative": "ADD (SOLO_GATE_REMOVE: the grade-keyed clause is read as reaching every seat of the host, pair seats included; its grade leaves still decide)",
+          "path": "$",
+          "condition": {
+            "op": "star_present",
+            "target": "tat_ach",
+            "starId": "thai_am"
+          }
+        },
+        {
+          "convention": "RU.READING_OPEN",
+          "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: the scope-open malefic limb; both readings shown, never netted)",
+          "path": "$.items[1]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "not",
+                "item": {
+                  "op": "brightness",
+                  "target": "tat_ach",
+                  "star": "thai_am",
+                  "grades": [
+                    "H"
+                  ]
+                }
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "van_khuc"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "ta_phu"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "huu_bat"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "loc_ton"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "convention": "CO-1",
+          "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: the supporting-star and own-entry arms; both readings shown, never netted)",
+          "path": "$.items[2]",
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "not",
+                "item": {
+                  "op": "brightness",
+                  "target": "tat_ach",
+                  "star": "thai_am",
+                  "grades": [
+                    "H"
+                  ]
+                }
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "kinh_duong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "da_la"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "hoa_tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "linh_tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "dia_khong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tat_ach",
+                        "starId": "dia_kiep"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notComputable": [
+        "SCH.BRIGHTNESS (MDC-P2BR/1#P2-BR, owner decision OD-D1D6-P2-01 + OD-D1D6-P2-01a: J2 own table w2-iztro-juan2, read at the branch of the function palace holding the star; BR-CONTEST/1 agreement-only; strict 閑; NO_REFERENT / UNKNOWN_CELL UNRESOLVED; displayed Tân Biên grade reported apart (BR-ATTRIBUTION/1). Not adopted on the trusted base: UNRESOLVED (P2_DECISION_NOT_ACTIVE) until it is)",
+        "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable; the grade-keyed host clause is read as not reaching a pair the entry names, and a pair it does not name is UNRESOLVED; alternative disclosed)",
+        "RU.UNDEFINED_SET (supporting-star and malefic entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
+        "RU.READING_OPEN (tam hợp / 三方: the two trine palaces are not evaluated by any arm; disclosed)",
+        "RU.READING_OPEN (J2:672 女人主大傷殘: a sex-qualified limb right after this clause; whether it is bound to 陷地 or entry-level is not stated; shown beside the reading as a source statement, never as a certain prediction)",
+        "RU.READING_OPEN (J2:664 section method: read the Mệnh stars first; a reading order, not encoded, as in the released Tật Ách units)",
+        "SCH.BRIGHTNESS (successor layout: the grade requirement of the original condition is the exclusion arm $.items[0] = not(grade); same APPLIES set (tools/equivalence.mjs); a decided non-matching seat reports EXCLUDED instead of DOES_NOT_APPLY)"
+      ],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "not",
+          "origin": "SCHOOL_RULE",
+          "conventions": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].item",
+          "op": "brightness",
+          "origin": "SCHOOL_RULE",
+          "conventions": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "RU.READING_OPEN"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "RU.UNDEFINED_SET"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        }
+      ],
+      "cohostStarId": null,
+      "engineObservedBranchIds": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "exclusionArms": [
+        {
+          "path": "$.items[0]",
+          "lines": [
+            {
+              "line": 672,
+              "lfLineSha256": "b5537eac10eeee41305bc21b3309da6e6b33956a0bd507599a110379ed424dd6"
+            }
+          ],
+          "rule": "Grade gate (MDC-P2BR/1#P2-BR, moved from the original condition): not(brightness 陷) at the branch of the function palace holding the star (W2 own table, BR-CONTEST/1 agreement-only, strict 閑). A decided non-matching grade EXCLUDES; an undecided grade (閑, contested, unknown, no referent) is UNRESOLVED and withholds."
+        },
+        {
+          "path": "$.items[1]",
+          "lines": [
+            {
+              "line": 673,
+              "lfLineSha256": "66e50c47eb347902aa4b5736bf58a465fac6f7134b5c45dbc4a447edfa1a0aab"
+            }
+          ],
+          "rule": "J2:673 malefic limbs 羊陀火鈴眼目疾，加空劫有瘋疾 (after the Thái Dương pair limb 若太陽同加吉美一生災少; whether they are entry-level or bound to that pair is not stated): any of the six in Tật Ách adds a reading this unit does not encode: UNRESOLVED (withheld, never served as the plain clause, never weakened)."
+        },
+        {
+          "path": "$.items[2]",
+          "lines": [
+            {
+              "line": 678,
+              "lfLineSha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf"
+            },
+            {
+              "line": 679,
+              "lfLineSha256": "cc2c5785468900623bf645301ee15e813043009c6cf9edd2c8c99e4c102e2b87"
+            },
+            {
+              "line": 680,
+              "lfLineSha256": "209be4f6dda635472120fbde6c67bf4d74b4a8e4568d496bd4487f478a3359dc"
+            },
+            {
+              "line": 681,
+              "lfLineSha256": "b9e83d69d898f8f9e3b74b029f042384784749cb0cea1da3d037d72081190ca6"
+            },
+            {
+              "line": 682,
+              "lfLineSha256": "07530b69ff978a732dddbdbbe8f91b9eaf46013ed96253ed4c38122dc002df04"
+            },
+            {
+              "line": 683,
+              "lfLineSha256": "3df0d82dbdeace5c170a8e1aa6b4558bd4bd6653ad048eede37c39f47fad5dc6"
+            },
+            {
+              "line": 684,
+              "lfLineSha256": "c0c385b451733b33967ec3fbc2356cb1eed69bc515173a132a802bd907f5eb49"
+            },
+            {
+              "line": 685,
+              "lfLineSha256": "7ccf37847a4457509d634a3b41a48f84f308a56f2fa88a9dc572986a70572273"
+            }
+          ],
+          "rule": "CO-1 supporting-star and own-entry arms (J2:678-685): J2:678 文昌 (獨守), J2:679 文曲 (陷宮), J2:680 左輔 (獨守), J2:681 右弼 (獨守) and J2:682 祿存 give their own health readings in Tật Ách (災少 / 平和 / 逢災有救 limbs run against this reading); J2:683 陀羅, J2:684 擎羊 and J2:685 羊鈴 give their own readings: UNRESOLVED when present. J2:686 鬥君 is annual."
+        }
+      ],
+      "notes": "Grade-keyed adverse limb of the Thái Âm entry (J2:672). Pair seats: Thái Dương (若太陽同…, J2:673) and Thiên Đồng (天同同加羊陀…) are named (DOES_NOT_APPLY); Thiên Cơ (Dần/Thân) is not named in this entry: UNRESOLVED (the Thiên Cơ entry J2:666 has its own 太陰同瘡災). Under W2 the unit APPLIES at solo Mão, Thìn, Tỵ and is NO_MATCH at Dậu, Tuất, Hợi: decided at every real seat. The favourable opening 太陰廟旺無災 is co-host-only or contested in W2 and is not authored. The Quanshu Q&A (knowledge-first-batch-10/qa-am-excerpt.txt:5) adds Tật Ách limbs 遇陀暗為目疾，遇火鈴為災，值貪殺損目 (other source layer; disclosed, not encoded). Health reading: a traditional tendency, never a medical prediction. Successor of the frozen unit of the same id in ../v3-p2-wave-g2-br-units (unregistered, not edited): the condition root is the solo gate and the grade requirement is the exclusion arm $.items[0].",
+      "witnesses": [],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2BR/1#P2-BR"
+      ]
+    }
+  ],
+  "notAuthored": []
+}

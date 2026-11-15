@@ -24,7 +24,8 @@ const raw = p => readFileSync(ROOT + p, 'utf8');
 const lf = p => raw(p).replaceAll('\r\n', '\n');
 const sha = t => createHash('sha256').update(t, 'utf8').digest('hex');
 export const J2 = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
-export const PACKET_DIR = 'docs/knowledge/research/v3-p2-batch-g3-br-units/';
+// r2 successor packets (PR #629): registered convention ids; the two disputed units are split into *-disputed.json packets, never registered here.
+export const PACKET_DIR = 'docs/knowledge/research/v3-p2-batch-g3-br-units-r2/';
 export const FIELDS = ['paragraphs', 'conditionVi', 'exclusionVi', 'cautionVi', 'detailVi', 'relationNoticeVi', 'attributionVi', 'sourceDisclosureVi'];
 // Candidate record paths per contract (owner adoption or AI-delegated, v1 or v2 lane). The first that exists is cited.
 const RECORD_PATHS = {
@@ -39,6 +40,14 @@ export const token = unitId => 'v3u-' + Buffer.from(unitId, 'utf8').toString('ba
 
 // Shared Vietnamese sentences (no Han characters, no review / rights / activation status text).
 export const BRIGHT_NOTE = 'Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị.';
+// -vi/2 (editorial fix after second reviews): every grade claim is tied to a cited Juan 2 Mệnh-section position line (J2:334-338/341 Thiên
+// Lương, J2:350-355 Thất Sát, J2:369-374 Phá Quân, J2:58-60 the 閑 lines), quoted in Hán-Việt; the tam hợp scope is stated publicly.
+export const TABLE_NOTE = 'Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo các dòng vị trí của sao trong phần cung Mệnh của quyển 2 Toàn Thư (bản chép iztro), xét tại cung mà sao đang đóng, không theo bảng Tân Biên hiển thị trên lá số; hai nguồn có thể khác nhau. Ở cung mà các dòng ấy không ghi độ sáng, ghi là “nhàn cung”, hoặc ghi khác nhau, lời luận không được đưa ra.';
+export const TAMHOP = 'Các sao ở hai cung tam hợp không được xét cho câu này; chỉ cung đang xét và cung xung chiếu được xét.';
+// Phá Quân position lines (J2:369, 371, 373, 60), shared by the Nô Bộc and Thiên Di readings.
+export const PQ_SEATS = 'Các dòng vị trí của Phá Quân trong phần cung Mệnh ghi “Tý Ngọ cung nhập miếu”, nên khi Phá Quân đứng một mình, chỉ cung Tý và Ngọ là nhập miếu.';
+export const PQ_OTHER = 'Các dòng ấy cũng ghi Phá Quân “Thìn Tuất cung vượng địa” và “Dần Thân cung đắc địa”: ở Dần, Thìn và Tuất, Phá Quân không nhập miếu nên câu này không áp dụng. Cung Thân được ghi là đắc địa, nhưng phần cung Mệnh cũng ghi “Phá Quân tại Tỵ Thân vi nhàn cung”, nên độ sáng ở Thân chưa xác định và lời luận không được đưa ra.';
+export const PQ_HAM = 'Các dòng vị trí ấy ghi “Mão Dậu cung hãm địa, dữ Liêm Trinh đồng độ”: Phá Quân hãm ở Mão và Dậu, nơi Phá Quân đồng cung Liêm Trinh.';
 export const CAUTION = 'Đây là lời luận của sách cổ, không phải lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.';
 export const CAUTION_KIN = 'Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về gia đình thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.';
 export const NO_COND = 'Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.';

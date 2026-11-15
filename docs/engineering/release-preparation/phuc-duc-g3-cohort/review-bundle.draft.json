@@ -15,7 +15,7 @@
    "contentDigest": null,
    "sourceRevision": null,
    "editorialVersion": null,
-   "editorialDraftSha256": "75b4f0ae2db929a73d439eef80d68952509e04c4d04073e65bad5661bffbea74",
+   "editorialDraftSha256": "88fca85d8213f375c66e4d75800f7699ec09eec99fa292218c2d0418074a5c95",
    "definitionPreview": {
     "schema": "b3.v3-publication-definition/1",
     "unitId": "P2:that_sat:phuc_duc:1",
@@ -600,9 +600,8 @@
     ],
     "notComputable": [
      "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable)",
-     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR, not active; W2 profile approval Q1f not recorded; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
+     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
      "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
-     "Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm)",
      "SOLO-DEF (單居, J2:804 女人單居福德，則必為娼婢: not adopted; every female chart is UNRESOLVED through the fail-closed arm $.items[4])",
      "EX-1 (attachment of 加羊陀火鈴 in 陷地加羊陀火鈴勞心費力 beyond the 陷 seat: not ruled; UNRESOLVED arm)"
     ],
@@ -615,7 +614,7 @@
         "lfLineSha256": "9ed413986d389288dda3e2508ef7a2598285290532e24109f23cd51f610fce75"
        }
       ],
-      "rule": "Grade gate (MDC-P2BR/1#P2-BR, not active): brightness of Thất Sát in Phúc Đức (福德宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause 陷地加羊陀火鈴勞心費力 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
+      "rule": "Grade gate (MDC-P2BR/1#P2-BR): brightness of Thất Sát in Phúc Đức (福德宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause 陷地加羊陀火鈴勞心費力 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
      },
      {
       "path": "$.items[1]",
@@ -706,42 +705,116 @@
       "rule": "SOLO-DEF fail-closed arm (J2:804 女人單居福德，則必為娼婢): the clause is sex-keyed and adverse; 單居 (living alone in the palace) has no adopted definition (SOLO-DEF), so it may or may not be met by a solo Thất Sát. A female chart gives UNRESOLVED (withheld), never a favourable reading shown beside an undecided adverse one; the adverse clause is never dropped or softened."
      }
     ],
-    "notes": "Opening grade clause of the Thất Sát entry (J2:803). Thất Sát is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1, not active) it is 入廟 at Dần, Thân, Tuất (MATCH); Tý and Ngọ are 旺地 (documented non-廟: EXCLUDED); Thìn is 入廟 with the 閑 overlay (strict 閑: UNRESOLVED). Solo-scoped (SCOPE-1 REPLACE): the entry reads Vũ Khúc (武曲同欠安), Liêm Trinh (廉貞同辛勤) and Tử Vi (J2:804 紫微同先勞後逸，末年方如意遂心) in its own pair clauses. The adverse 陷地加羊陀火鈴勞心費力 never fires on a solo seat under W2 (no 陷 seat for Thất Sát); it is disclosed. The sex-keyed adverse clause 女人單居福德，則必為娼婢 is the book's wording, kept at full strength and never softened; because 單居 (SOLO-DEF) is undefined, every female chart is withheld (UNRESOLVED) rather than shown a favourable reading next to it. It is a classical moral judgement, never a statement about a real person.",
+    "notes": "Opening grade clause of the Thất Sát entry (J2:803). Thất Sát is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1) it is 入廟 at Dần, Thân, Tuất (MATCH); Tý and Ngọ are 旺地 (documented non-廟: EXCLUDED); Thìn is 入廟 with the 閑 overlay (strict 閑: UNRESOLVED). Solo-scoped (SCOPE-1 REPLACE): the entry reads Vũ Khúc (武曲同欠安), Liêm Trinh (廉貞同辛勤) and Tử Vi (J2:804 紫微同先勞後逸，末年方如意遂心) in its own pair clauses. The adverse 陷地加羊陀火鈴勞心費力 never fires on a solo seat under W2 (no 陷 seat for Thất Sát); it is disclosed. The sex-keyed adverse clause 女人單居福德，則必為娼婢 is the book's wording, kept at full strength and never softened; because 單居 (SOLO-DEF) is undefined, every female chart is withheld (UNRESOLVED) rather than shown a favourable reading next to it. It is a classical moral judgement, never a statement about a real person. Disclosure (moved from notComputable in the r2 successor, not a registered convention id): Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm).",
     "sourceAuthentication": "UNRESOLVED",
     "rights": "UNRESOLVED"
    },
    "editorial": {
     "paragraphs": [
-     "Theo sách ghi, Thất Sát ở cung Phúc Đức mà nhập miếu thì “hưởng phúc”, được hưởng phúc. Cùng mục ấy, sách ghi điều ngược lại: Thất Sát ở vị trí hãm mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì “lao tâm phí lực”, nhọc lòng tốn sức. Sách còn ghi một câu bất lợi riêng cho người nữ: “nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. Đây là cách nói khắc nghiệt của sách cổ về người nữ có Thất Sát đơn cư ở cung Phúc Đức; câu này được nêu nguyên văn, không làm nhẹ đi, và là quan niệm đạo đức của sách cổ, không phải nhận định về một người thật."
+     "Theo sách ghi, Thất Sát ở cung Phúc Đức mà nhập miếu thì “hưởng phúc”: được an hưởng phúc. Cùng mục ấy, sách ghi điều ngược lại: Thất Sát ở vị trí hãm mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì “lao tâm phí lực”, nhọc lòng tốn sức. Sách còn ghi một câu bất lợi riêng cho người nữ: “nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. Đây là cách nói khắc nghiệt của sách cổ về người nữ mà cung Phúc Đức “đơn cư”; câu này được nêu nguyên văn, không làm nhẹ đi, và là quan niệm đạo đức của sách cổ, không phải nhận định về một người thật."
     ],
-    "conditionVi": "Thất Sát là chính tinh duy nhất ở cung Phúc Đức, ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Dần, Thân hoặc Tuất), và lá số là của người nam. Khi Thất Sát đồng cung Vũ Khúc, Liêm Trinh hay Tử Vi, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về phúc phận theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
-    "exclusionVi": "Khi Thất Sát không ở vị trí nhập miếu (ở Tý và Ngọ là vượng địa theo bảng của Toàn Thư), câu “nhập miếu hưởng phúc” không áp dụng. Ở cung Thìn, bảng ghi nhập miếu kèm chữ “nhàn”, nên độ sáng chưa xác định và lời luận không được hiển thị. Với lá số của người nữ, chưa xác định chữ “đơn cư” (ở một mình) có ứng với Thất Sát đứng một mình hay không, nên lời luận không được hiển thị; câu bất lợi về người nữ không bị bỏ qua. Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Phúc Đức, hay chỉ ở cung xung chiếu (đối cung), sách không nói rõ câu “gia Dương Đà Hỏa Linh lao tâm phí lực” chỉ dành cho vị trí hãm hay không, và các mục của những sao này có lời luận riêng, nên lời luận không được hiển thị và sao ấy được nêu ra. Khi Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi hoặc Thiên Việt ở cung Phúc Đức, các mục của những sao này có lời luận riêng về phúc phận, nên lời luận không được hiển thị.",
+    "conditionVi": "Thất Sát là chính tinh duy nhất ở cung Phúc Đức và ở vị trí nhập miếu. Các dòng vị trí của Thất Sát trong phần cung Mệnh ghi “Dần Thân cung nhập miếu” và “Thìn Tuất cung nhập miếu”, nên khi Thất Sát đứng một mình, cung Dần, Thân, Thìn và Tuất là nhập miếu. Khi Thất Sát đồng cung Vũ Khúc, Liêm Trinh hay Tử Vi, mục này có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Sách không giới hạn câu nhập miếu cho người nam; lời luận chỉ được đưa ra cho lá số người nam vì câu về người nữ nêu dưới đây chưa được xác định, đó là cách làm của dự án, không phải điều kiện sách ghi. Lời luận nói về phúc phận theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các dòng ấy ghi Thất Sát “Tý Ngọ cung vượng địa”: ở Tý và Ngọ Thất Sát không nhập miếu nên câu “nhập miếu hưởng phúc” không áp dụng. Cung Thìn được ghi là nhập miếu, nhưng phần cung Mệnh cũng ghi “Thất Sát tại Thìn Hợi vi nhàn cung”, nên độ sáng ở Thìn chưa xác định và lời luận không được đưa ra. Với lá số của người nữ, chưa xác định chữ “đơn cư” (ở một mình) có ứng với Thất Sát đứng một mình hay không, nên lời luận không được đưa ra; câu bất lợi về người nữ vẫn được nêu. Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Phúc Đức, hay chỉ ở cung xung chiếu (đối cung), sách không nói rõ câu “gia Dương Đà Hỏa Linh lao tâm phí lực” chỉ dành cho vị trí hãm hay không, và các mục của những sao này có lời luận riêng, nên lời luận không được đưa ra. Các sao ở hai cung tam hợp không được xét cho câu này; chỉ cung đang xét và cung xung chiếu được xét. Khi Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi hoặc Thiên Việt ở cung Phúc Đức, các mục của những sao này có lời luận riêng về phúc phận, nên lời luận không được đưa ra.",
     "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
-    "detailVi": "Câu gốc “Thất Sát nhập miếu hưởng phúc, hãm địa gia Dương Đà Hỏa Linh lao tâm phí lực, Vũ Khúc đồng khiếm an, Liêm Trinh đồng tân cần” và câu tiếp “Tử Vi đồng tiên lao hậu dật, mạt niên phương như ý toại tâm, nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. “Đơn cư” là ở một mình; “xướng tỳ” là kỹ nữ, tỳ nữ, một lời phán xét đạo đức của sách cổ. Chữ “tất” là lời của sách, không phải lời đoán chắc chắn. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị. Theo bảng ấy, Thất Sát không có vị trí hãm, nên câu “hãm địa…” không xảy ra theo bảng này, nhưng vẫn được nêu đầy đủ. Câu gốc không nêu điều kiện về tuổi hay Tứ Hóa.",
-    "relationNoticeVi": "Lời luận này chỉ dành cho Thất Sát đứng một mình ở cung Phúc Đức. Các câu về Thất Sát đồng cung sao khác và về các sao khác trong cung Phúc Đức được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
-    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thất Sát trong phần cung Phúc Đức.",
+    "detailVi": "Câu gốc “Thất Sát nhập miếu hưởng phúc, hãm địa gia Dương Đà Hỏa Linh lao tâm phí lực, Vũ Khúc đồng khiếm an, Liêm Trinh đồng tân cần” và câu tiếp “Tử Vi đồng tiên lao hậu dật, mạt niên phương như ý toại tâm, nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. “Đơn cư” là ở một mình; “xướng tỳ” là kỹ nữ, tỳ nữ, một lời phán xét đạo đức của sách cổ. Chữ “tất” là lời của sách, không phải lời đoán chắc chắn. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo các dòng vị trí của sao trong phần cung Mệnh của quyển 2 Toàn Thư (bản chép iztro), xét tại cung mà sao đang đóng, không theo bảng Tân Biên hiển thị trên lá số; hai nguồn có thể khác nhau. Ở cung mà các dòng ấy không ghi độ sáng, ghi là “nhàn cung”, hoặc ghi khác nhau, lời luận không được đưa ra. Các dòng vị trí của Thất Sát không ghi cung nào là hãm: Tý Ngọ và Mão Dậu vượng địa, Thìn Tuất, Sửu Mùi và Dần Thân nhập miếu, Tỵ Hợi hòa bình. Vì vậy ở các cung Thất Sát đứng một mình, câu “hãm địa…” không xảy ra theo các dòng ấy, nhưng vẫn được nêu. Câu gốc không nêu điều kiện về tuổi hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thất Sát đứng một mình ở cung Phúc Đức. Câu hãm địa và câu về người nữ của cùng mục được nêu ngay trong lời luận này. Các câu về Thất Sát đồng cung sao khác và về các sao khác trong cung Phúc Đức được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thất Sát trong phần cung Phúc Đức; độ sáng theo các dòng vị trí của Thất Sát trong phần cung Mệnh.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
    },
    "servedUnder": {
     "decisions": [
      "MDC-P2BR/1#P2-BR"
     ],
-    "adoptionRecordSha256s": []
+    "adoptionRecordSha256s": [
+     "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da"
+    ]
    },
-   "pendingDecisionRecords": [
-    {
-     "contract": "MDC-P2BR/1",
-     "id": "DECISION-RECORD:P2-BR",
-     "candidatePaths": [
-      "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
-      "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
-      "docs/planning/adoption/P2-BR.adoption.json",
-      "docs/planning/adoption/P2-BR.ai-delegated.json"
-     ],
-     "status": "NOT_PRESENT_ON_THIS_BRANCH"
-    }
-   ],
+   "pendingDecisionRecords": [],
    "citations": [
+    {
+     "id": "J2-58",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 58,
+     "endLine": 58,
+     "sha256": "0d5cbcc1378884679695ecee53d991b02552290a3718a6a1651693ed944abd27",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "天相在辰戌為閑宮，七殺在辰亥為閑宮，",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-350",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 350,
+     "endLine": 350,
+     "sha256": "f38e364cc3129fc6e84d9f653e24291365b40eefe64f0aa88e8618457528e3af",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "子午宮旺地，丁己甲生人財官格。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-351",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 351,
+     "endLine": 351,
+     "sha256": "93647ca553fd97793a321ba8faef271e0339919f66c9c14a0622013b5e85ff2e",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "卯酉宮旺地，與武曲同度，乙辛生人福厚財官格。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-352",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 352,
+     "endLine": 352,
+     "sha256": "5fe8d8e4ba12ec1019637a4112afcd5c6951a4b85ec6b443f48b77713ee739fa",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "辰戌宮入廟，加吉星財官格。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-353",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 353,
+     "endLine": 353,
+     "sha256": "dd4812eebded2b7a7e3f64117e48f60152a24b3de8d0cf03e0ae70ed5500b0b3",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "丑未宮入廟，與廉貞同度，加吉星財官格。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-354",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 354,
+     "endLine": 354,
+     "sha256": "7d03650c79c3d02ef89fb23300a1fdb62216c6dca3260f04195f87238dfb2f45",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "寅申宮入廟，甲庚丁己生人財官格。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-355",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 355,
+     "endLine": 355,
+     "sha256": "296d740c9173e07e080b382b3c7f39bcc79ed4489c62b48afbfb94f08e63ac3e",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "巳亥宮和平，與紫微同度，丙戊壬生人財官格。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
     {
      "id": "J2-803",
      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -876,8 +949,8 @@
     },
     {
      "id": "P2-PACKET",
-     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/phuc-duc-units-g3.json",
-     "sha256": "07c8ba25ea734128e0b809f6122010bbee9053833952102eb467da0807538f1a",
+     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/phuc-duc-units-g3r2.json",
+     "sha256": "99d46fb60cbd4372adb455f541ca6e1a5442deacc62f63f1c8a430c7068f3e54",
      "hashMethod": "FULL_FILE_BYTES",
      "role": "frozen source unit"
     }
@@ -1191,7 +1264,6 @@
    },
    "blockers": [
     "CANONICAL_REGISTRATION_PENDING",
-    "DECISION_RECORD_PENDING:MDC-P2BR/1",
     "W2_PROFILE_APPROVAL_PENDING (Q1f)",
     "REGISTERED_EDITORIAL_REVIEWER_REQUIRED"
    ],

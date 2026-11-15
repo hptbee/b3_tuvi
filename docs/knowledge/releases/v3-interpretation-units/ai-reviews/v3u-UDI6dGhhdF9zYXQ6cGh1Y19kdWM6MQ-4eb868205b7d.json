@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "4eb868205b7db89dcf1ba1ea8e5875024ea90e3c7fc9e36b97b29411d98211e8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T17:59:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 七殺入廟享福 (J2:803) is rendered as 'nhập miếu thì hưởng phúc: được an hưởng phúc', which matches meaning and strength; 'an hưởng' is the ordinary Vietnamese compound for 享 and does not amplify. The same-entry adverse limb 陷地加羊陀火鈴勞心費力 is rendered 'ở vị trí hãm mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì lao tâm phí lực, nhọc lòng tốn sức', faithful to J2:803.",
+          "locator": "publicContent.paragraphs[0]; J2:803"
+        },
+        {
+          "severity": "INFO",
+          "text": "Brightness statements are supported by the cited position lines: Tý Ngọ 旺地 (J2:350), Mão Dậu 旺地 (J2:351), Thìn Tuất 入廟 (J2:352), Sửu Mùi 入廟 (J2:353), Dần Thân 入廟 (J2:354), Tỵ Hợi 和平 (J2:355), and 七殺在辰亥為閑宮 (J2:58). The statement that these lines record no 陷 seat for Thất Sát is correct on the cited lines. The solo seats (Tý, Dần, Thìn, Ngọ, Thân, Tuất) follow from the pair seats named in J2:351, 353 and 355.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; J2:58, J2:350-355"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi quotes the whole of J2:803-804 in Hán-Việt, including the pair clauses (Vũ Khúc đồng khiếm an, Liêm Trinh đồng tân cần, Tử Vi đồng tiên lao hậu dật...). These are the cited source lines themselves, not a peer unit's editorial prose, and they are not interpreted here; the length (two short source lines) is not lengthy copying. Noted for consistency with the serving rule on peer readings.",
+          "locator": "publicContent.sourceExplanationVi; J2:803-804"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Public conditions and exclusions match the encoded definition: solo host (host_stars exact) with the pair clauses of the same entry cited as the reason; non-廟 grades V/Đ/B/H excluded (Tý, Ngọ); Thìn withheld because of the 閑宮 overlay (J2:58); Kình Dương/Đà La/Hỏa Tinh/Linh Tinh in the palace or only in the opposite palace withheld (EX-1, B3-ADJ-v1-016); Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt withheld (J2:806-810); every female chart withheld because 單居 is undefined (J2:804). The tam hợp non-evaluation is disclosed.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.exclusion"
+        },
+        {
+          "severity": "INFO",
+          "text": "The male-only serving scope is a project convention, and the text says explicitly that the book does not limit the 入廟 clause to men ('đó là cách làm của dự án, không phải điều kiện sách ghi'). No source condition is invented.",
+          "locator": "publicContent.conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi first lists Thìn among the 入廟 seats and only exclusionVi then withholds Thìn for the 閑宮 overlay. The two fields together are correct, but a reader of conditionVi alone could take Thìn as a serving seat.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both adverse limbs of the entry are kept: the 陷地 malefic limb (disclosed even though it cannot fire on a solo seat under the cited lines) and the sex-keyed clause 女人單居福德，則必為娼婢, quoted at full strength in Hán-Việt and glossed 'xướng tỳ là kỹ nữ, tỳ nữ'. The female chart is withheld instead of being shown a favourable reading beside an undecided adverse one. No limb is dropped or softened.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; J2:803-804"
+        },
+        {
+          "severity": "LOW",
+          "text": "In paragraphs[0] the female clause is given only in Hán-Việt; its plain gloss sits in sourceExplanationVi. The meaning is present in the public text, so this is not a softening, but a plain gloss beside the quotation would make the adverse meaning clear in the main paragraph.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'vì câu về người nữ nêu dưới đây chưa được xác định' is imprecise: the clause itself is clear; what is undetermined is whether 'đơn cư' covers a solo Thất Sát (as exclusionVi states correctly). Also 'nêu dưới đây' points below, while the clause appears in the paragraph above. Meaning is recoverable from exclusionVi.",
+          "locator": "publicContent.conditionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Terminology (nhập miếu, vượng địa, hòa bình, nhàn cung, xung chiếu, tam hợp, đơn cư, xướng tỳ, lao tâm phí lực) is correct and natural; no Han characters appear in public text.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Gaps are acknowledged openly: undefined 單居, unruled attachment of 加羊陀火鈴 beyond 陷地, the 閑宮 overlay at Thìn, the possible difference between the J2 position lines and the Tân Biên table shown on the chart, and the non-evaluation of tam hợp palaces. Supporting-star entries are kept separate without netting.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No medical, mortality or fertility prediction. 'tất' is attributed to the book and not presented as a certain prediction; the moral judgement is framed as a classical view, not a statement about a real person. cautionVi states the reading is not certain and does not cancel other, including adverse, readings.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi says the pair and supporting-star readings 'được trình bày riêng theo sao được chọn'. It quotes no peer, but phrased as a fact it may imply those readings are available; a conditional wording would avoid implying availability.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thất Sát entry in the Phúc Đức section, with brightness from the Mệnh-section position lines, matches the cited source descriptor. Public text contains no rights, review, release or approval status wording. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The solo Thất Sát at a 廟 seat in Phúc Đức reading (J2:803 七殺入廟享福) is faithful in meaning and strength; both adverse limbs of the entry (陷地加羊陀火鈴勞心費力 and the female 單居 clause) are kept at full strength; conditions and exclusions match the encoded definition and the cited position lines J2:58 and J2:350-355; project conventions (solo scope, male-only serving, fail-closed malefic/opposite/supporting-star arms) are disclosed as such. No Han, no status wording, no certain prediction. Only LOW/INFO findings: Thìn listed as 入廟 in conditionVi before being withheld in exclusionVi, an imprecise 'chưa được xác định'/'nêu dưới đây' phrase, the female clause glossed only in sourceExplanationVi, full Hán-Việt quotation of the pair clauses, and a relation notice phrased as if peer readings are shown.",
+  "provenanceEvidence": "Independent corroborating review in a separate subagent session, model self-reported as claude-opus-5-5 under registered default profile claude-opus-editorial. Inputs were limited to the review bundle for v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ (contentDigest 4eb868205b7db89dcf1ba1ea8e5875024ea90e3c7fc9e36b97b29411d98211e8), the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md read from origin/main, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. The reviewer did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

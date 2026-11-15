@@ -1,0 +1,7 @@
+{"packet":"huynh-de-units-br1r2.json","unitId":"P2:thien_co:huynh_de:1","cohostStarId":null,"gate":"PASS"}
+{"packet":"no-boc-units-br1r2.json","unitId":"P2:thien_co:no_boc:1","cohostStarId":null,"gate":"PASS"}
+{"packet":"tat-ach-units-br1r2.json","unitId":"P2:thien_co:tat_ach:1","cohostStarId":null,"gate":"PASS"}
+{"packet":"frozen/huynh-de-units-br1.json","unitId":"P2:thien_co:huynh_de:1","cohostStarId":null,"gate":"P2_COHORT_EDITORIAL_OR_ANCHOR"}
+{"packet":"frozen/no-boc-units-br1.json","unitId":"P2:thien_co:no_boc:1","cohostStarId":null,"gate":"P2_COHORT_EDITORIAL_OR_ANCHOR"}
+{"packet":"frozen/tat-ach-units-br1.json","unitId":"P2:thien_co:tat_ach:1","cohostStarId":null,"gate":"P2_COHORT_EDITORIAL_OR_ANCHOR"}
+cohort solo gate: r2 clean units PASS; frozen units fail as reported

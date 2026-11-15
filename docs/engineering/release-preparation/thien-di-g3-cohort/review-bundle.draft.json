@@ -15,7 +15,7 @@
    "contentDigest": null,
    "sourceRevision": null,
    "editorialVersion": null,
-   "editorialDraftSha256": "e29a4baf823eed444678abede068e63da8a95d2ad7775483b5dcaed48414bc64",
+   "editorialDraftSha256": "6025cbbc75a7d5dd019c72a573050ef69c76afed7c21f06b97ccf9235b5176b9",
    "definitionPreview": {
     "schema": "b3.v3-publication-definition/1",
     "unitId": "P2:pha_quan:thien_di:1",
@@ -546,9 +546,8 @@
     ],
     "notComputable": [
      "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable)",
-     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR, not active; W2 profile approval Q1f not recorded; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
+     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
      "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
-     "Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm)",
      "RU.READING_OPEN (ordering: whether 入廟在外崢嶸 replaces or adds to the ungraded opening 破軍出外勞心不寧 at a 廟 seat has no ruling; both are disclosed, never netted)",
      "RU.UNDEFINED_SET (相會 in 加文昌文曲武曲相會: no decided zone for 武曲; the 昌曲 presence arm is UNRESOLVED)"
     ],
@@ -561,7 +560,7 @@
         "lfLineSha256": "ee0a3453298a03640a8618cfa811ce202979f319628029b7e16e6bea303066f0"
        }
       ],
-      "rule": "Grade gate (MDC-P2BR/1#P2-BR, not active): brightness of Phá Quân in Thiên Di (遷移宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause (no 陷 clause; the ungraded opening 破軍出外勞心不寧 is disclosed) is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
+      "rule": "Grade gate (MDC-P2BR/1#P2-BR): brightness of Phá Quân in Thiên Di (遷移宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause (no 陷 clause; the ungraded opening 破軍出外勞心不寧 is disclosed) is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
      },
      {
       "path": "$.items[1]",
@@ -614,42 +613,104 @@
       "rule": "CO-1 supporting-star arms (J2:701-706): the entry's own second tail 加文昌文曲武曲相會優伶之人 (J2:701; 相會 has no decided zone) and J2:702 文昌, J2:703 文曲, J2:704 左輔, J2:705 右弼, J2:706 祿存 give their own travel readings in Thiên Di: UNRESOLVED when present. J2:707-710 擎羊, 陀羅, 火星, 鈴星 are subsumed by the host tail 加羊陀火鈴; J2:711 鬥君 is annual."
      }
     ],
-    "notes": "Grade clause of the Phá Quân entry (J2:701). Phá Quân is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1, not active) it is 入廟 only at Tý and Ngọ (MATCH); Dần 得地, Thìn/Tuất 旺地 EXCLUDED; Thân 閑 UNRESOLVED. The entry has no pair clause, so every co-host seat (Tử Vi Sửu/Mùi, Vũ Khúc Tỵ/Hợi, Liêm Trinh Mão/Dậu) is an open SCOPE-1 arm: UNRESOLVED unless the grade gate already EXCLUDES (Sửu/Mùi 旺地, Mão/Dậu 陷地 under W2); the co-host entries read those pairs themselves (J2:688 破軍同貴人見愛, J2:691 七殺破軍同身心不得靜守). The ungraded opening 破軍出外勞心不寧 (an adverse travel reading) is not authored: the entry reverses polarity at 入廟, and whether the 入廟 clause replaces or adds to the opening is an ordering/exception reading with no ruling (P2_IMPACT). It is disclosed beside this reading at full strength. Tail 加羊陀火鈴，奔馳巧藝走途中 is the exclusion; tail 加文昌文曲武曲相會優伶之人 falls under the CO-1 arm (UNRESOLVED).",
+    "notes": "Grade clause of the Phá Quân entry (J2:701). Phá Quân is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1) it is 入廟 only at Tý and Ngọ (MATCH); Dần 得地, Thìn/Tuất 旺地 EXCLUDED; Thân 閑 UNRESOLVED. The entry has no pair clause, so every co-host seat (Tử Vi Sửu/Mùi, Vũ Khúc Tỵ/Hợi, Liêm Trinh Mão/Dậu) is an open SCOPE-1 arm: UNRESOLVED unless the grade gate already EXCLUDES (Sửu/Mùi 旺地, Mão/Dậu 陷地 under W2); the co-host entries read those pairs themselves (J2:688 破軍同貴人見愛, J2:691 七殺破軍同身心不得靜守). The ungraded opening 破軍出外勞心不寧 (an adverse travel reading) is not authored: the entry reverses polarity at 入廟, and whether the 入廟 clause replaces or adds to the opening is an ordering/exception reading with no ruling (P2_IMPACT). It is disclosed beside this reading at full strength. Tail 加羊陀火鈴，奔馳巧藝走途中 is the exclusion; tail 加文昌文曲武曲相會優伶之人 falls under the CO-1 arm (UNRESOLVED). Disclosure (moved from notComputable in the r2 successor, not a registered convention id): Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm).",
     "sourceAuthentication": "UNRESOLVED",
     "rights": "UNRESOLVED"
    },
    "editorial": {
     "paragraphs": [
-     "Theo sách ghi, Phá Quân ở cung Thiên Di mà nhập miếu thì “tại ngoại tranh vanh”: ra ngoài nổi trội, có danh thế. Sách mở đầu mục này bằng câu bất lợi “Phá Quân xuất ngoại lao tâm bất ninh”: ra ngoài nhọc lòng, không yên. Sách không nói rõ ở vị trí nhập miếu câu mở đầu ấy vẫn còn áp dụng hay đã được câu nhập miếu thay thế, nên cả hai câu đều được trình bày."
+     "Theo sách ghi, Phá Quân ở cung Thiên Di mà nhập miếu thì “tại ngoại tranh vanh”: ra ngoài nổi trội. Sách mở đầu mục này bằng câu bất lợi “Phá Quân xuất ngoại lao tâm bất ninh”: ra ngoài nhọc lòng, không yên. Sách không nói rõ ở vị trí nhập miếu câu mở đầu ấy vẫn còn áp dụng hay đã được câu nhập miếu thay thế, nên cả hai câu đều được nêu ở đây."
     ],
-    "conditionVi": "Phá Quân là chính tinh duy nhất ở cung Thiên Di và ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Tý hoặc Ngọ). Mục Phá Quân không có câu riêng cho Phá Quân đồng cung Tử Vi, Vũ Khúc hay Liêm Trinh; các mục của Tử Vi và Vũ Khúc tự luận các cặp ấy. Khi Phá Quân đồng cung một trong ba sao này, lời luận không được hiển thị. Lời luận nói về việc ra ngoài, đi xa theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
-    "exclusionVi": "Khi Phá Quân không ở vị trí nhập miếu (ở Dần là đắc địa, ở Thìn và Tuất là vượng địa theo bảng của Toàn Thư), câu “nhập miếu tại ngoại tranh vanh” không áp dụng. Ở cung Thân, bảng ghi thêm chữ “nhàn”, nên độ sáng chưa xác định và lời luận không được hiển thị. Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở ngay cung Thiên Di, câu “gia Dương Đà Hỏa Linh, bôn trì xảo nghệ tẩu đồ trung” (bôn ba, sống bằng nghề khéo tay trên đường) được áp dụng thay cho lời luận này. Khi một trong bốn sao ấy chỉ ở cung xung chiếu (đối cung), sách không nói rõ có tính hay không, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Văn Xương hoặc Văn Khúc ở cung Thiên Di, sách có câu “gia Văn Xương Văn Khúc Vũ Khúc tương hội ưu linh chi nhân” (người làm nghề ca diễn) nhưng không nói rõ “tương hội” với Vũ Khúc tính theo cung nào; Tả Phù, Hữu Bật và Lộc Tồn cũng có lời luận riêng ở cung này. Khi có các sao ấy, lời luận không được hiển thị.",
+    "conditionVi": "Phá Quân là chính tinh duy nhất ở cung Thiên Di và ở vị trí nhập miếu. Các dòng vị trí của Phá Quân trong phần cung Mệnh ghi “Tý Ngọ cung nhập miếu”, nên khi Phá Quân đứng một mình, chỉ cung Tý và Ngọ là nhập miếu. Mục Phá Quân không có câu riêng cho Phá Quân đồng cung Tử Vi, Vũ Khúc hay Liêm Trinh. Trong cung này, mục Tử Vi có câu “Phá Quân đồng quý nhân kiến ái, tiểu nhân bất túc”, mục Vũ Khúc có câu “Thất Sát Phá Quân đồng thân tâm bất đắc tĩnh thủ”. Khi Phá Quân đồng cung một trong ba sao ấy, lời luận này không được đưa ra. Lời luận nói về việc ra ngoài, đi xa theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các dòng ấy cũng ghi Phá Quân “Thìn Tuất cung vượng địa” và “Dần Thân cung đắc địa”: ở Dần, Thìn và Tuất, Phá Quân không nhập miếu nên câu này không áp dụng. Cung Thân được ghi là đắc địa, nhưng phần cung Mệnh cũng ghi “Phá Quân tại Tỵ Thân vi nhàn cung”, nên độ sáng ở Thân chưa xác định và lời luận không được đưa ra. Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở ngay cung Thiên Di, lời luận này không được đưa ra, vì sách ghi “gia Dương Đà Hỏa Linh, bôn trì xảo nghệ tẩu đồ trung” (bôn ba, sống bằng nghề khéo tay trên đường); theo một cách đọc khác, câu ấy không gắn với câu nhập miếu. Khi một trong bốn sao ấy chỉ ở cung xung chiếu (đối cung), sách không nói rõ có tính hay không, nên lời luận không được đưa ra. Các sao ở hai cung tam hợp không được xét cho câu này; chỉ cung đang xét và cung xung chiếu được xét. Khi Văn Xương hoặc Văn Khúc ở cung Thiên Di, sách có câu “gia Văn Xương Văn Khúc Vũ Khúc tương hội ưu linh chi nhân” (người làm nghề ca diễn) nhưng không nói rõ “tương hội” với Vũ Khúc tính theo cung nào; Tả Phù, Hữu Bật và Lộc Tồn cũng có lời luận riêng ở cung này. Khi có các sao ấy, lời luận không được đưa ra.",
     "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
-    "detailVi": "Câu gốc “Phá Quân xuất ngoại lao tâm bất ninh, nhập miếu tại ngoại tranh vanh, gia Dương Đà Hỏa Linh, bôn trì xảo nghệ tẩu đồ trung, gia Văn Xương Văn Khúc Vũ Khúc tương hội ưu linh chi nhân”. “Tranh vanh” là cao vót, nổi trội; “lao tâm bất ninh” là nhọc lòng không yên; “ưu linh” là người làm nghề ca hát, diễn trò. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
-    "relationNoticeVi": "Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Thiên Di. Câu mở đầu bất lợi của cùng mục và các câu về sao khác trong cung Thiên Di được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
-    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Thiên Di.",
+    "detailVi": "Câu gốc “Phá Quân xuất ngoại lao tâm bất ninh, nhập miếu tại ngoại tranh vanh, gia Dương Đà Hỏa Linh, bôn trì xảo nghệ tẩu đồ trung, gia Văn Xương Văn Khúc Vũ Khúc tương hội ưu linh chi nhân”. “Tranh vanh” là cao vót, nổi trội; “lao tâm bất ninh” là nhọc lòng không yên; “ưu linh” là người làm nghề ca hát, diễn trò. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo các dòng vị trí của sao trong phần cung Mệnh của quyển 2 Toàn Thư (bản chép iztro), xét tại cung mà sao đang đóng, không theo bảng Tân Biên hiển thị trên lá số; hai nguồn có thể khác nhau. Ở cung mà các dòng ấy không ghi độ sáng, ghi là “nhàn cung”, hoặc ghi khác nhau, lời luận không được đưa ra. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Thiên Di. Câu mở đầu bất lợi của cùng mục được nêu ngay trong lời luận này. Các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Thiên Di được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Thiên Di; độ sáng theo các dòng vị trí của Phá Quân trong phần cung Mệnh.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Thiên Di), dựa trên bản chép iztro."
    },
    "servedUnder": {
     "decisions": [
      "MDC-P2BR/1#P2-BR"
     ],
-    "adoptionRecordSha256s": []
+    "adoptionRecordSha256s": [
+     "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da"
+    ]
    },
-   "pendingDecisionRecords": [
-    {
-     "contract": "MDC-P2BR/1",
-     "id": "DECISION-RECORD:P2-BR",
-     "candidatePaths": [
-      "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
-      "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
-      "docs/planning/adoption/P2-BR.adoption.json",
-      "docs/planning/adoption/P2-BR.ai-delegated.json"
-     ],
-     "status": "NOT_PRESENT_ON_THIS_BRANCH"
-    }
-   ],
+   "pendingDecisionRecords": [],
    "citations": [
+    {
+     "id": "J2-60",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 60,
+     "endLine": 60,
+     "sha256": "c2fd4f13adea8ac3916633850e663485c5380afb4a286d1bf964c9ff8499a28e",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "破軍在巳申為閑宮，武曲在申為閑宮。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-369",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 369,
+     "endLine": 369,
+     "sha256": "79faa309ef41ff3f2239bce62bd134e98180febe59dd85cd1c95b2f7ec99d97a",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "子午宮入廟，丁己癸生人福厚，丙戊生人主困。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-371",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 371,
+     "endLine": 371,
+     "sha256": "fd344b2de59e6364a5e94325651c8c9ca919a89fd7cc250d3c7e4fd175fb95ee",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "辰戌宮旺地，甲癸生人為福。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-373",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 373,
+     "endLine": 373,
+     "sha256": "f0ee1ddd1787aa8c6f25ad2f40cfeb671db2d1e58446298134ed0e148514b576",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "寅申宮得地，甲庚丁己生人財官格。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-688",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 688,
+     "endLine": 688,
+     "sha256": "a445dad64be773323f476026fa04392930fc403e091b6e33707dcecfd8a6cf1a",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "紫微同左右出外貴人扶持發福，天府同出入通達，天相同在外發財，破軍同貴人見愛，小人不足，加羊陀火鈴空劫在外不安靜。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-691",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 691,
+     "endLine": 691,
+     "sha256": "9d94b06bf308a28c355df80364948e48a517da1ea8446726a231b409c07fad87",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "武曲鬧忙中進少不宜靜守，貪狼同作巨商，七殺破軍同身心不得靜守，加羊陀火鈴在外招是非。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
     {
      "id": "J2-701",
      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -724,8 +785,8 @@
     },
     {
      "id": "P2-PACKET",
-     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/thien-di-units-g3.json",
-     "sha256": "f0b02a900717ccdc3f34a6bb9393e1e0a05e50c6eeb098abeb52ba5ee9e4e899",
+     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/thien-di-units-g3r2.json",
+     "sha256": "96dc1961a0b3e8a3acac1478855e9aaba27f161f48d02d09f06f59801ae3a871",
      "hashMethod": "FULL_FILE_BYTES",
      "role": "frozen source unit"
     }
@@ -1042,7 +1103,6 @@
    },
    "blockers": [
     "CANONICAL_REGISTRATION_PENDING",
-    "DECISION_RECORD_PENDING:MDC-P2BR/1",
     "W2_PROFILE_APPROVAL_PENDING (Q1f)",
     "REGISTERED_EDITORIAL_REVIEWER_REQUIRED"
    ],

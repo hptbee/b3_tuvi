@@ -1,8 +1,11 @@
 // Builds candidates.authored.json and review-bundle.draft.json for the Tài Bạch batch-G3 unit P2:thien_luong:tai_bach:1
 // (J2:649 天梁富足入廟上等富貴), decision-gated under MDC-P2BR/1#P2-BR (not adopted). Drafting only: no review, approval or release decision.
 //   node docs/engineering/release-preparation/tai-bach-g3-cohort/build-candidates.mjs --write | --check
-import { run, BRIGHT_NOTE, CAUTION, NO_COND, disclosure } from '../g3-br-cohort-lib.mjs';
-export const LINES = [649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660];
+import { run, BRIGHT_NOTE, TABLE_NOTE, TAMHOP, PQ_HAM, CAUTION, NO_COND, disclosure } from '../g3-br-cohort-lib.mjs';
+// tai-bach-g3-vi/2 (the two registered Phá Quân units): grade claims cite J2:369 / 370 / 371; the self-referential closing sentence and the
+// status wording are removed; 極貧 glossed more closely; tam hợp scope stated; relation notice consistent. Encoding unchanged. The disputed
+// Thiên Lương draft (CSI-D-033) is not emitted and keeps its earlier text.
+export const LINES = [369, 370, 371, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660];
 export const SOLO_IDS = ['P2:thien_luong:tai_bach:1', 'P2:pha_quan:tai_bach:1', 'P2:pha_quan:tai_bach:2'];
 const SIX = 'Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp';
 export const CANDIDATES = [
@@ -18,20 +21,20 @@ export const CANDIDATES = [
     ...[
         ['P2:pha_quan:tai_bach:1', 'Tý hoặc Ngọ', 'Dần, Thìn, Thân hoặc Tuất',
             'Theo sách ghi, Phá Quân ở cung Tài Bạch tại Tý hoặc Ngọ thì “đa hữu kim ngân bảo bối súc tích”: có nhiều vàng bạc, của quý tích trữ.',
-            'Theo bảng độ sáng của Toàn Thư, Phá Quân ở Tý và Ngọ là nhập miếu, không phải vị trí hãm.'],
+            'Các dòng vị trí của Phá Quân trong phần cung Mệnh ghi “Tý Ngọ cung nhập miếu”, nên ở Tý và Ngọ Phá Quân không ở vị trí hãm.'],
         ['P2:pha_quan:tai_bach:2', 'Thìn hoặc Tuất', 'Tý, Dần, Ngọ hoặc Thân',
             'Theo sách ghi, Phá Quân ở cung Tài Bạch tại Thìn hoặc Tuất, là vượng cung, thì “diệc tài thịnh”: tiền của cũng thịnh.',
-            'Sách gọi Thìn, Tuất là “vượng cung”; bảng độ sáng của Toàn Thư cũng ghi Phá Quân ở Thìn và Tuất là vượng địa, không phải vị trí hãm.'],
+            'Sách gọi Thìn, Tuất là “vượng cung”; các dòng vị trí của Phá Quân trong phần cung Mệnh cũng ghi “Thìn Tuất cung vượng địa”, nên ở Thìn và Tuất Phá Quân không ở vị trí hãm.'],
     ].map(([unitId, seats, others, lead, seatNote]) => ({ unitId, host: 'pha_quan', editorial: {
-        paragraphs: [`${lead} Cùng mục ấy, sách ghi điều ngược lại: Phá Quân ở cung hãm thì “phá bất tổ tụ”, phá tán, của tổ không tụ lại. Cuối mục, sách ghi gặp Không Kiếp thì “cực bần”, rất nghèo. Các lời luận bất lợi này được trình bày đầy đủ.`],
+        paragraphs: [`${lead} Cùng mục ấy, sách ghi điều ngược lại: Phá Quân ở cung hãm thì “phá bất tổ tụ”, phá tán, của tổ không tụ lại. Cuối mục, sách ghi gặp Không Kiếp thì “cực bần”, nghèo đến cùng cực.`],
         conditionVi: `Phá Quân là chính tinh duy nhất ở cung Tài Bạch và cung này ở ${seats}. Khi Phá Quân đồng cung Vũ Khúc, Tử Vi hay Liêm Trinh, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về tiền của theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.`,
-        exclusionVi: `Khi Phá Quân đứng một mình ở ${others}, câu này không áp dụng. Khi Phá Quân ở vị trí hãm theo bảng độ sáng của Toàn Thư, câu “hãm cung phá bất tổ tụ” áp dụng thay cho lời luận này. Khi Địa Không, Địa Kiếp hoặc Thiên Không ở cung Tài Bạch, hay chỉ ở cung xung chiếu (đối cung), chưa xác định câu cuối mục “gia Không Kiếp cực bần” có áp dụng cho câu này hay không và chữ “Không” gồm những sao nào, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Tài Bạch, các mục của những sao này có lời luận riêng về tiền của, nên lời luận không được hiển thị.`,
+        exclusionVi: `Khi Phá Quân đứng một mình ở ${others}, câu này không áp dụng. Câu “hãm cung phá bất tổ tụ” không ứng với trường hợp này, vì ở ${seats} Phá Quân không ở vị trí hãm; nếu Phá Quân ở vị trí hãm thì lời luận này không được đưa ra. Khi Địa Không, Địa Kiếp hoặc Thiên Không ở cung Tài Bạch, hay chỉ ở cung xung chiếu (đối cung), chưa xác định câu cuối mục “gia Không Kiếp cực bần” có áp dụng cho câu này hay không và chữ “Không” gồm những sao nào, nên lời luận không được đưa ra. ${TAMHOP} Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Tài Bạch, các mục của những sao này có lời luận riêng về tiền của, nên lời luận không được đưa ra.`,
         cautionVi: CAUTION,
-        detailVi: `Câu gốc “Phá Quân tại Tý Ngọ cung, đa hữu kim ngân bảo bối súc tích, Thìn Tuất vượng cung diệc tài thịnh, hãm cung phá bất tổ tụ” và câu tiếp “Vũ Khúc đồng thủ Tỵ Hợi cung, đông lai tây khứ, Tử Vi đồng tiên khứ hậu sinh, Liêm Trinh đồng lao lục sinh tài, tiên nan hậu toại, gia Không Kiếp cực bần”. ${seatNote} ${BRIGHT_NOTE} Theo bảng ấy, Phá Quân hãm ở Mão và Dậu, là nơi Phá Quân luôn đồng cung Liêm Trinh. ${NO_COND}`,
-        relationNoticeVi: 'Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Tài Bạch. Câu khác của cùng mục về Phá Quân đứng một mình, các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Tài Bạch được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.',
-        attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Tài Bạch.',
+        detailVi: `Câu gốc “Phá Quân tại Tý Ngọ cung, đa hữu kim ngân bảo bối súc tích, Thìn Tuất vượng cung diệc tài thịnh, hãm cung phá bất tổ tụ” và câu tiếp “Vũ Khúc đồng thủ Tỵ Hợi cung, đông lai tây khứ, Tử Vi đồng tiên khứ hậu sinh, Liêm Trinh đồng lao lục sinh tài, tiên nan hậu toại, gia Không Kiếp cực bần”. ${seatNote} ${TABLE_NOTE} ${PQ_HAM} ${NO_COND}`,
+        relationNoticeVi: 'Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Tài Bạch. Câu hãm cung và câu cuối mục của cùng mục được nêu ngay trong lời luận này. Câu khác của cùng mục về Phá Quân đứng một mình ở cung khác, các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Tài Bạch được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.',
+        attributionVi: 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Tài Bạch; độ sáng theo các dòng vị trí của Phá Quân trong phần cung Mệnh.',
         sourceDisclosureVi: disclosure('Tài Bạch') } })),
 ];
-export const CONFIG = { cohortId: 'tai-bach-g3-cohort', packetFile: 'tai-bach-units-g3.json', palace: 'tai_bach', lines: LINES, candidates: CANDIDATES, editorialVersion: 'tai-bach-g3-vi/1',
-    about: 'Private draft editorial preparation for three READY_PENDING_DECISION Tài Bạch units (J2:649 Thiên Lương 富足 + 入廟; J2:651 Phá Quân 子午 and 辰戌旺宮; all solo; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.' };
+export const CONFIG = { cohortId: 'tai-bach-g3-cohort', packetFile: 'tai-bach-units-g3r2.json', palace: 'tai_bach', lines: LINES, candidates: CANDIDATES.filter(c => c.unitId !== 'P2:thien_luong:tai_bach:1') /* disputed (CSI-D-033): r2 tai-bach-units-g3r2-disputed.json, not in this cohort */, editorialVersion: 'tai-bach-g3-vi/2',
+    about: 'Private draft editorial preparation for the two registered READY_PENDING_DECISION Tài Bạch units (J2:651 Phá Quân 子午 and 辰戌旺宮; solo; blocker MDC-P2BR/1#P2-BR); editorial version -vi/2 (grade claims tied to cited position lines); no editorial approval or release decision.' };
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').slice(-2).join('/'))) run(new URL('./', import.meta.url), CONFIG);

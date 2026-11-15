@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46bm9fYm9jOjE",
+  "reviewedDigest": "4003adf04d777b97195daae1e153bf6827835d7db12d087fd5c902b638b0d986",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T17:58:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2-726 faithfully: 入廟得力 as nhập miếu thì đắc lực (người giúp việc được việc), 陷宮招怨背主 as chiêu oán bội chủ (người dưới oán hận, phản chủ), and the tail 加羊陀火鈴空劫難招 as nan chiêu (khó tìm người giúp việc). The quoted brightness lines match J2-369, J2-370, J2-371, J2-373 and J2-60. The full source sentence is quoted once in Hán-Việt transliteration in sourceExplanationVi, which is a short clause, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says the 閑宮 line (\"Phá Quân tại Tỵ Thân vi nhàn cung\") belongs to \"phần cung Mệnh\". It is cited as J2-60, far from the Mệnh-section star lines J2-369..373. The bundle does not show which section line 60 sits in, so this section label cannot be checked here. The quoted wording itself matches J2-60.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Phá Quân the only main star in Nô Bộc) and exclusions (non-miếu grades V/Đ/B/H; the six tail malefics in the host palace; an opposite-palace tail star -> unresolved; Văn Xương, Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn present -> unresolved) match the encoded definition and the conditionVi/exclusionVi text. The seat analysis is correct: Phá Quân stands alone only at Tý, Dần, Thìn, Ngọ, Thân and Tuất, so the reading reaches only Tý and Ngọ (miếu); Thân is withheld because of the 閑宮 overlay. Hóa Kỵ/耗忌 is correctly not added, because the tail lists only 羊陀火鈴空劫. No stem, sex or Tứ Hóa condition is invented; the Mệnh-line stem conditions are correctly not carried over.",
+          "locator": "definition.condition; definition.exclusion; publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable limb is not amplified (được việc, not 'giàu có' or 'trung thành tuyệt đối'). The adverse grade limb 陷宮招怨背主 and the adverse tail 難招 are both stated in the main paragraph at full strength. No limb is dropped. The pair limbs 武曲同違背, 廉貞同欠力 and 紫微同得力 appear in the quoted source sentence and are disclosed as separate readings.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"Theo sách ghi\" reads slightly abrupt; \"Theo sách cổ ghi\" would be smoother. Otherwise the text is natural, the classical terms (nhập miếu, đắc lực, hãm cung, chiêu oán bội chủ, nan chiêu, nhàn cung) are kept and glossed correctly, and there are no Han characters in the public text.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text discloses the following gaps: brightness read from the Toàn Thư own position lines rather than the Tân Biên chart table, with a note that the two may differ; Thân left undetermined (đắc địa vs nhàn cung); the scope of the hãm limb over the Liêm Trinh pair at Mão/Dậu left undetermined; the opposite palace left unresolved; the tam hợp palaces not evaluated. Nothing is netted.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The public text does not mention that applying the end tail to this opening clause is a project reading. The P2 alternative (EX-1 PAIR_LEVEL) holds that the tail does not reach it. The adopted choice fails closed (the reading is withheld) and the tail meaning is shown, so this does not mislead the reader.",
+          "locator": "definition.alternatives[EX-1]; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific, medical, mortality or fertility claim. cautionVi says the reading is a classical one, not a certain prediction, and that it does not erase other readings. conditionVi limits the scope to servants/subordinates. Every claim rests on cited lines J2-60, J2-369..373 and J2-726..735.",
+          "locator": "publicContent.cautionVi; publicContent.conditionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text attributes the reading to Tử Vi Đẩu Số Toàn Thư, iztro transcription quyển 2, Phá Quân entry in the Nô Bộc section, and names the brightness lines. The public text contains no review, approval, release or rights status wording. It does not quote any unreleased peer unit's prose. sourceAuthentication and rights remain UNRESOLVED in every citation.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; publicContent.relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Phá Quân × Nô Bộc opening clause (破軍入廟得力, J2-726) is rendered faithfully. The adverse hãm-cung limb and the six-malefic nan chiêu tail are kept at full strength. Conditions and exclusions match the encoded definition: solo, miếu only at Tý/Ngọ, Thân undetermined, malefics in the host palace exclude, opposite palace and supporting-star entries unresolved. Gaps (brightness table choice, scope of the hãm limb over the Liêm Trinh pair, tam hợp not evaluated) are disclosed without netting. Three LOW findings only: the section label for J2-60 cannot be checked from the bundle, slightly abrupt wording in the opening, and the tail-reach convention is not disclosed but fails closed.",
+  "provenanceEvidence": "Independent corroborating review by the default-tier profile claude-opus-editorial, model claude-opus-5-5 (self-reported), in a separate subagent session that did not author the content and saw no other review of this record. Inputs were limited to the review bundle for v3u-UDI6cGhhX3F1YW46bm9fYm9jOjE (contentDigest 4003adf04d777b97195daae1e153bf6827835d7db12d087fd5c902b638b0d986), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, and the bundle's rubric b3-ai-editorial-rubric/1, plus the report format specification. No repository files were edited and no tests were run.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

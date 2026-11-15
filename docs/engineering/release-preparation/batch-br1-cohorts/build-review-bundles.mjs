@@ -20,7 +20,8 @@ const RULES=['Preserve classical meaning and polarity; never drop an entry-level
 const file=id=>OUTDIR+id.replaceAll(':','_')+'.bundle.json';
 export function bundles(){
  const out=[];
- for(const [cohortId,c] of Object.entries(COHORTS)){
+ // r2 cohort successors are registered: their canonical bundles come from scripts/release/prepare-ai-review.mjs, not from here.
+ for(const [cohortId,c] of Object.entries(COHORTS).filter(([,x])=>!x.r2)){
   const path=`docs/engineering/release-preparation/${cohortId}/candidates.authored.json`;
   const cohort=JSON.parse(lf(path)),packet=JSON.parse(lf(c.packet));
   for(const cand of cohort.candidates){
