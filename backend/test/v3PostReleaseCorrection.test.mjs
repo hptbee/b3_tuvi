@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {V3_LIBRARY_ID,EDITORIAL_FIELDS,digestOf} from '../src/knowledge/v3Release/v3Content.js';
-import {applyV3Revisions,RECORDED_V3_QA_FINDINGS,V3_POST_RELEASE_KIND,qaFindingProblem,qaFindingsFor,qaFindingReportPath} from '../src/knowledge/v3Release/v3Revisions.js';
+import {applyV3Revisions,RECORDED_V3_CORRECTIONS,RECORDED_V3_QA_FINDINGS,DECISION_REQUIRED_SOURCE_REFS,reportBindsSourceRef,genesisListsDecision,AUTHORITY_V2_GENESIS_PATH,V3_POST_RELEASE_KIND,qaFindingProblem,qaFindingsFor,qaFindingReportPath} from '../src/knowledge/v3Release/v3Revisions.js';
 import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
 import {QA_FINDING_OPEN} from '../src/knowledge/v3Release/v3Policy.js';
 import {revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
@@ -90,4 +90,87 @@ test('no approval carries to a corrected digest: a committed release of it needs
   const released=evaluation.records.find(x=>x.starId===e.starId).eligible;
   assert.equal(released,decisions.some(d=>d.decision==='approved'&&d.reviewedDigest===cur.contentDigest));
  }
+});
+
+// OD-REL-HD-01 option A: a post-release correction may add a decision-required J2 single-line locator (addedSourceRefs).
+import {createHash} from 'node:crypto';
+const sha=t=>createHash('sha256').update(t,'utf8').digest('hex');
+const J2P='docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
+const readSource=p=>lf(p);
+const j2Ref=(n,over={})=>{const t=lf(J2P),line=t.split('\n')[n-1];
+ return {id:`J2-${n}`,path:J2P,startLine:n,endLine:n,sha256:sha(line),fullFileSha256:sha(t),hashMethod:'LF_SPAN_NO_TERMINAL_LF',original:line,sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',...over};};
+const withAdded=(record,refs,motivatedBy=mot(),cite=refs.map(r=>r.id))=>{const r=revisionOf(record,{motivatedBy});
+ r.sentenceMap=r.sentenceMap.map(m=>m.field==='relationNoticeVi'?{...m,sourceIds:cite}:m);return {...r,addedSourceRefs:refs};};
+const applyAdded=(revs,read=readSource,reps=reports)=>applyV3Revisions(base,[fileOf(revs)],reps,never,never,()=>true,read);
+
+test('the decision-required source map has exactly the J2:604 entry, and that decision is in the AUTHORITY_V2 genesis',()=>{
+ assert.ok(Object.isFrozen(DECISION_REQUIRED_SOURCE_REFS));
+ assert.deepEqual(JSON.parse(JSON.stringify(DECISION_REQUIRED_SOURCE_REFS)),{'MDC-P2SETS/1#P2-J2-604':['J2-604']});
+ const genesis=lf(AUTHORITY_V2_GENESIS_PATH);
+ assert.equal(genesisListsDecision(genesis,'MDC-P2SETS/1#P2-J2-604'),true);
+ for(const k of ['MDC-P2SETS/1#P2-J2-605','MDC-P2SETS/2#P2-J2-604','P2-J2-604','#P2-J2-604',''])assert.equal(genesisListsDecision(genesis,k),false,k);
+ assert.equal(genesisListsDecision('not json','MDC-P2SETS/1#P2-J2-604'),false);
+ assert.equal(j2Ref(604).sha256,'fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d');
+});
+
+test('strict report binding: a structured field or a MEDIUM-or-above defect text only; passing mentions do not count',()=>{
+ const f=(severity,defect,extra={})=>({severity,defect,evidence:'',servingUnsafe:false,...extra});
+ assert.equal(reportBindsSourceRef({requiredSourceRefs:['J2-604'],findings:[]},604),true);
+ for(const s of ['MEDIUM','medium','major','Major','high','critical','blocking'])assert.equal(reportBindsSourceRef({findings:[f(s,'No served field renders J2:604.')]},604),true,s);
+ assert.equal(reportBindsSourceRef({findings:[f('medium','J2-604 is missing')]},604),true);
+ // Lower severities, observations and other fields never bind.
+ for(const s of ['low','LOW','info','observation','none',''])assert.equal(reportBindsSourceRef({findings:[f(s,'No served field renders J2:604.')]},604),false,s);
+ assert.equal(reportBindsSourceRef({findings:[f('medium','x',{evidence:'J2:604'})]},604),false);
+ assert.equal(reportBindsSourceRef({recommendedFix:'add J2-604',allegedDefect:'J2:604',findings:[f('medium','unrelated')]},604),false);
+ // Exact token only: no prefix or suffix digits or letters.
+ for(const d of ['J2:6040','J2:60','XJ2:604','J2604','J2 604'])assert.equal(reportBindsSourceRef({findings:[f('medium',d)]},604),false,d);
+ assert.equal(reportBindsSourceRef({requiredSourceRefs:'J2-604',findings:[]},604),false);
+ assert.equal(reportBindsSourceRef(null,604),false);
+});
+
+test('a revision without addedSourceRefs emits no such field (existing revision digests stay byte-identical)',()=>{
+ const plain=apply([revisionOf(dt)]).packet.records.find(r=>r.starId===DT);
+ assert.equal(Object.hasOwn(plain.editorialDefinition.revision,'addedSourceRefs'),false);
+});
+
+test('a finding that declares a decision key may add exactly the required ref of that decision, stored under the revision only',t=>{
+ // Runs once such a finding is recorded (the J2:604 Tử Tức correction); the findings recorded before it declare no decision key.
+ const cases=Object.entries(RECORDED_V3_QA_FINDINGS).filter(([,e])=>typeof e.decisionKey==='string');
+ if(!cases.length){t.skip('no recorded finding declares a decisionKey yet');return;}
+ for(const [id,e] of cases){
+  const rec=base.records.find(r=>r.starId===e.starId),[refId]=DECISION_REQUIRED_SOURCE_REFS[e.decisionKey],n=Number(refId.slice(3));
+  const next=applyAdded([withAdded(rec,[j2Ref(n)],mot(id))]).packet.records.find(r=>r.starId===rec.starId);
+  assert.deepEqual(next.editorialDefinition.revision.addedSourceRefs,[j2Ref(n)]);
+  assert.deepEqual(next.definition,rec.definition,'the definition (and sourceRevision) is unchanged');
+  assert.ok(next.editorialDefinition.sentenceMap.find(m=>m.field==='relationNoticeVi').sourceIds.includes(refId));
+  assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n+1)],mot(id))]),/V3_REVISION_SOURCE_ADDITION_INVALID/,'not a required ref of the decision');
+  assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n)],mot(id))],undefined),/V3_REVISION_SOURCE_ADDITION_INVALID/,'unverifiable without source bytes');
+  assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n)],mot(id))],p=>p===J2P?`${lf(p)}x`:lf(p)),/V3_REVISION_SOURCE_ADDITION_INVALID/,'source bytes must hash');
+  assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n)],mot(id))],p=>p===AUTHORITY_V2_GENESIS_PATH?'{}':lf(p)),/V3_REVISION_SOURCE_ADDITION_INVALID/,'decision must be in the genesis');
+ }
+});
+
+test('a finding without a decision key cannot add any ref, even one its report names',()=>{
+ assert.equal(RECORDED_V3_QA_FINDINGS['V3-QA-01'].decisionKey,undefined);
+ for(const refs of [[j2Ref(604)],[j2Ref(778)],[j2Ref(766)]])assert.throws(()=>applyAdded([withAdded(dt,refs,mot(),[])]),/V3_REVISION_SOURCE_ADDITION_INVALID/);
+});
+
+test('the sentence map may not cite a locator that neither the definition nor the revision adds',()=>{
+ const r=withAdded(dt,[j2Ref(604)]);delete r.addedSourceRefs;
+ assert.throws(()=>apply([r]),/V3_REVISION_SENTENCE_MAP_INVALID/);
+});
+
+test('addedSourceRefs is refused on any other motivation',()=>{
+ const raw=readV3Inputs(V3_LIBRARY,root).derivation.packet;
+ const rec=raw.records.find(r=>r.starId===RECORDED_V3_CORRECTIONS['V3-CORR-02'].starId);
+ const rev=withAdded(rec,[j2Ref(604)],{kind:'pre_publication_correction',correctionId:'V3-CORR-02'});
+ assert.throws(()=>applyV3Revisions(raw,[fileOf([rev])],{},never,()=>true,()=>true,readSource),/V3_REVISION_SOURCE_ADDITION_NOT_ALLOWED/);
+});
+
+test('malformed added refs are refused',()=>{
+ const bad=[[j2Ref(604,{sha256:'0'.repeat(64)})],[j2Ref(604,{original:'x'})],[j2Ref(604,{id:'J2-605'})],[j2Ref(604,{endLine:605})],
+  [j2Ref(604,{path:'docs/other.txt'})],[j2Ref(604,{hashMethod:'FULL_FILE_BYTES'})],[j2Ref(604,{sourceAuthentication:'VERIFIED'})],[j2Ref(604,{rights:'CLEARED'})],
+  [{...j2Ref(604),extra:1}],[],Array.from({length:9},(_,i)=>j2Ref(600+i))];
+ for(const refs of bad)assert.throws(()=>applyAdded([withAdded(dt,refs,mot(),[])]),/V3_REVISION_SOURCE_ADDITION_INVALID/,JSON.stringify(refs).slice(0,80));
+ assert.throws(()=>applyAdded([{...withAdded(dt,[j2Ref(604)],mot(),[]),addedSourceRefs:'J2-604'}]),/V3_REVISION_SOURCE_ADDITION_INVALID/);
 });

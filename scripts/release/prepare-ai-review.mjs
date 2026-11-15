@@ -244,7 +244,8 @@ export function buildV3Bundle(token,{root=REPO_ROOT}={}){
         policy:RELEASE_POLICY,libraryId:V3_LIBRARY.libraryId,starId:token,recordId:record.recordId,contentDigest:record.contentDigest,
         sourceRevision:record.sourceRevision,editorialVersion:record.editorialVersion,currentEvaluation:{reasons:result.reasons,checks:result.checks},
         publicContent:record.publicContent,definition:record.definition,editorialDefinition:record.editorialDefinition,
-        citations:record.definition.lineage.sourceRefs,rubric:RUBRIC,reportPath:aiReportPath(V3_LIBRARY.libraryId,token,record.contentDigest),
+        // A post-release correction may add decision-mandated J2 locators under editorialDefinition.revision (H-D).
+        citations:[...record.definition.lineage.sourceRefs,...(record.editorialDefinition.revision?.addedSourceRefs??[])],rubric:RUBRIC,reportPath:aiReportPath(V3_LIBRARY.libraryId,token,record.contentDigest),
         servingRules:['Publication and chart applicability are independent; neither general-star nor CSI approval transfers.',
             'Only this exact current unit and digest may be served, with complete conditions, exclusions, adverse polarity and all disclosures.',
             'The relation disclosure preserves open SCOPE-1 without quoting an unreleased peer. No P3 duplicate or private dossier is public.',

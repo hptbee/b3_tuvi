@@ -37,3 +37,15 @@ Tests (`backend/test/v3PostReleaseCorrection.test.mjs`) check that the path refu
 - reuse of a finding.
 
 They also check that a listed finding withholds its digest and that no approval carries over to a corrected digest.
+
+## Note (2026-11-15): decision-required source addition (OD-REL-HD-01, option A)
+
+**Recorded by:** Claude Code (claude-opus-5-5), an AI agent. This note is not an owner record.
+
+Under [OD-REL-HD-01](OD-REL-HD-01.decision.md), option A, a post-release correction may add a single-line J2 locator that its frozen definition does not cite (`addedSourceRefs`). All of the following must hold:
+- The listed finding declares a `decisionKey` in the code-owned `DECISION_REQUIRED_SOURCE_REFS`. Today the only entry is `MDC-P2SETS/1#P2-J2-604 → J2-604`.
+- The key is a decision in the AUTHORITY_V2 genesis.
+- The finding report binds the locator strictly: either in `requiredSourceRefs`, or in the `defect` text of a MEDIUM-or-above finding.
+- The line sha256 and text are recomputed from the committed bytes.
+
+The refs are stored under the revision, never in the definition. They are emitted only when present, so existing digests are unchanged. No other motivation may add a source. A decision record is named only in the rationale. See [RELEASE_GOVERNANCE_V2](../../tuvi/RELEASE_GOVERNANCE_V2.md), "V3 post-release correction: decision-required source addition".
