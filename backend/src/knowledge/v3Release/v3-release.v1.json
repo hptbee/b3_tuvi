@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "917104646fc573f419f90e7b98781a755b514daf8aba0c8f6434c0bb3c98b6c3",
-    "aiLedgerSha256": "275f5489d3a667f8ef00cde2b05dc6ccc7356469d9a4dcf5c913f61bc9ff5e16",
+    "packetSha256": "14bea6ffef6c865d256bf49c37daea56c84d0004e51afe7fff8516ad7ced4b46",
+    "aiLedgerSha256": "1721366fc9c4670ef08c46c34654b5230c2a2d9607d3d88a74d7b30749e36f1f",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "2623fd31d4787ccffc4d6bc3102c5522e68330775274200ba9be868c34dda10c"
+    "reportsSha256": "8499dc16971a7499f7e3ae1d69a7ead221be1ad38a47e38f0ff6b22534b687ba"
   },
   "candidates": [
     {
@@ -4131,6 +4131,56 @@
         "relationNoticeVi": "Lời thuận lợi này không xóa các lời bất lợi của cùng nguồn. Mục 3.54 ghi Lưu Hà thâm trầm, gian hiểm, độc ác, sát phạt, giết chóc, gây tai họa; gặp Kiếp Sát đồng cung thì tác họa một cách khủng khiếp; cung Mệnh có Lưu tọa thủ thì đàn ông chết ở giữa nơi đường xá, đàn bà chết khi lâm bồn. Mục 3.55 mở đầu bằng lời Phá Toái táo bạo, chóng chán, phá ngang, hao tán, gây trở ngại trong mọi công việc. Các câu được xét riêng theo điều kiện của từng câu, không triệt tiêu nhau, và quan hệ giữa các câu khi nhiều điều kiện cùng hội đủ chưa được xác định. Đây là lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa.",
         "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.54 và 3.55 (trang 46) và mục 8.44 chương Quan Lộc (trang 166) của bản số hóa 277 trang.",
         "sourceDisclosureVi": "Diễn giải riêng câu Lưu gặp Phá đồng cung tại cung Mệnh trong mục 3.55; giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi và các lời luận lân cận. Mục 8.44 thuộc chương Quan Lộc và chỉ được dẫn vì lời chú của sách cho chữ “Phá” gồm cả Phá Toái và Phá Quân; lời luận riêng của mục ấy cho cung Quan Lộc không được diễn giải ở đây. Trường hợp cung Mệnh có Lưu Hà gặp Phá Quân mà không có Phá Toái không thuộc lời luận về Phá Toái này và không được xét ở đây."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+      "publication": "released",
+      "contentDigest": "4ac4c79663c99e6f256a46781194f8e3bb5515e580e1fa2fccc2697ab35cf1a8",
+      "publicContent": {
+        "starId": "kiep_sat",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo mục Kiếp Sát của Tân Biên, khi Kiếp Sát tọa thủ cung Mệnh, sách nói sao có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”."
+        ],
+        "conditionVi": "Kiếp Sát tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không nói rõ những đặc tính nào của Địa Kiếp được áp dụng và không cho Kiếp Sát dùng độ sáng của Địa Kiếp; vì vậy không chuyển các lời luận về Địa Kiếp sang đây, và lời luận không phải dự báo chắc chắn cho một cá nhân.",
+        "sourceExplanationVi": "“Địa Kiếp thứ hai” là cách gọi so sánh về đặc tính trong điều kiện ấy, không có nghĩa Kiếp Sát là Địa Kiếp.",
+        "relationNoticeVi": "Cùng câu nguồn cũng nêu trường hợp Kiếp Sát tọa thủ cung Tật Ách, được giữ ở một mục riêng. Nghĩa chung sát phạt, gây tai họa, đâm chém, mổ cắt của Kiếp Sát thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.53, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Kiếp Sát tọa thủ cung Mệnh ở mục 3.53; giữ trọn mục làm ngữ cảnh."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+      "publication": "released",
+      "contentDigest": "11126fa2c397cd6b3cd6358fe6cb9c5d0e3e1254fe29997bd547d70d799001f8",
+      "publicContent": {
+        "starId": "kiep_sat",
+        "palace": "tat_ach",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo mục Kiếp Sát của Tân Biên, khi Kiếp Sát tọa thủ cung Tật Ách, sách nói sao có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”."
+        ],
+        "conditionVi": "Kiếp Sát tọa thủ tại cung Tật Ách.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không nói rõ những đặc tính nào của Địa Kiếp được áp dụng và không cho Kiếp Sát dùng độ sáng của Địa Kiếp; vì vậy không chuyển các lời luận về Địa Kiếp sang đây. Đây không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "sourceExplanationVi": "“Địa Kiếp thứ hai” là cách gọi so sánh về đặc tính trong điều kiện ấy, không có nghĩa Kiếp Sát là Địa Kiếp.",
+        "relationNoticeVi": "Cùng câu nguồn cũng nêu trường hợp Kiếp Sát tọa thủ cung Mệnh, được giữ ở một mục riêng. Nghĩa chung sát phạt, gây tai họa, đâm chém, mổ cắt của Kiếp Sát thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.53, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Kiếp Sát tọa thủ cung Tật Ách ở mục 3.53; giữ trọn mục làm ngữ cảnh."
       },
       "provenance": {
         "sourceAuthentication": "unverified",

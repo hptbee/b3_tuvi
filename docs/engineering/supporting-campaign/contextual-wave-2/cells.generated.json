@@ -11,24 +11,24 @@
  },
  "inputPins": {
   "census": "61bcf5c6bac4a175bc69e09f0c8ae6ea98b34b91d2c4938162dc8ee943a6206f",
-  "v3Release": "c1ea49877cefb22548d45f4f890820300ad17b7fe0b699464bb2dd21a352b0e1",
-  "inventory": "9de84767e2c73ecbf09ccc26fb1c25aa576c663ad87fc175d8e92b87082135cd",
+  "v3Release": "46088f42fcce494a49fd2465487cecc6a345471f0609c4ce1c60a4c9b094658d",
+  "inventory": "2df1504cfc1be6485187a22f2f9a48090df14e3d569bf61628b5d852a540633a",
   "candidates": "27f5aa93dac20761bbb706b53d0b71b5ffe31153ed66e45de3f1b33a27f8d87b"
  },
  "totals": {
   "cells": 948,
-  "RELEASED": 7,
+  "RELEASED": 9,
   "CANONICAL_WITHHELD": 0,
-  "SOURCE_READY": 14,
-  "SOURCE_READY_WAVE2": 10,
+  "SOURCE_READY": 12,
+  "SOURCE_READY_WAVE2": 8,
   "SOURCE_READY_EXISTING_PROPOSAL": 4,
   "SOURCE_LIMITED": 79,
   "SOURCE_LIMITED_INDIVIDUAL_HEADING": 49,
   "SOURCE_LIMITED_GROUP_HEADING": 27,
   "SOURCE_LIMITED_CAPTURED_IDENTITY_OR_DOMAIN": 3,
   "NO_SOURCE": 848,
-  "cellsWithCapturedSourceNoReleasedUnit": 14,
-  "releasedSupportingUnits": 8,
+  "cellsWithCapturedSourceNoReleasedUnit": 12,
+  "releasedSupportingUnits": 10,
   "wave2Proposals": 17,
   "wave2ProposalsCompileReadyT1": 15,
   "wave2ProposalsOtherSourceFamily": 2
@@ -8928,9 +8928,11 @@
   {
    "starId": "kiep_sat",
    "palaceId": "menh",
-   "status": "SOURCE_READY",
-   "reason": "CAPTURED_CLAUSE_AUTHORED_WAVE2_PRIVATE_PROPOSAL",
-   "releasedUnitIds": [],
+   "status": "RELEASED",
+   "reason": "CANONICAL_SUPPORTING_V3_UNIT_RELEASED",
+   "releasedUnitIds": [
+    "P2:kiep_sat:menh:1"
+   ],
    "wave2ProposalIds": [
     "SUP-CTX2:kiep_sat:menh:T1-3.53"
    ],
@@ -9012,9 +9014,11 @@
   {
    "starId": "kiep_sat",
    "palaceId": "tat_ach",
-   "status": "SOURCE_READY",
-   "reason": "CAPTURED_CLAUSE_AUTHORED_WAVE2_PRIVATE_PROPOSAL",
-   "releasedUnitIds": [],
+   "status": "RELEASED",
+   "reason": "CANONICAL_SUPPORTING_V3_UNIT_RELEASED",
+   "releasedUnitIds": [
+    "P2:kiep_sat:tat_ach:1"
+   ],
    "wave2ProposalIds": [
     "SUP-CTX2:kiep_sat:tat_ach:T1-3.53"
    ],

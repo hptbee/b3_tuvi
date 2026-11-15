@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+  "reviewedDigest": "4ac4c79663c99e6f256a46781194f8e3bb5515e580e1fa2fccc2697ab35cf1a8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T17:55:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders the cited clause (T1-3.53 lines 3-4: 'Tọa thủ cung Mệnh hay cung Tật Ách, có đặc tính như Địa Kiếp, thường gọi là Địa Kiếp thứ hai') faithfully for the Mệnh limb: 'có đặc tính như Địa Kiếp, thường được gọi là “Địa Kiếp thứ hai”'. Nothing is added; the four-word epithet is a short meaningful term, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; T1-KIEP-CLAUSE lines 3-4"
+        },
+        {
+          "severity": "INFO",
+          "text": "relationNoticeVi paraphrases the cited general line 2 ('Sát phạt giết chóc, gây tai họa. Chủ sự đâm chém, mổ cắt, châm chích') as 'sát phạt, gây tai họa, đâm chém, mổ cắt' and correctly assigns it to general star knowledge rather than to this placement. It is supported by the cited context span (lines 1-4).",
+          "locator": "publicContent.relationNoticeVi; T1-KIEP-CONTEXT line 2"
+        },
+        {
+          "severity": "LOW",
+          "text": "cautionVi says the book 'không cho Kiếp Sát dùng độ sáng của Địa Kiếp'. The source is simply silent on brightness; 'không cho' can be read as an active prohibition rather than an absence. The intended meaning (no brightness is assigned) is correct and conservative, so this is wording only.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source condition is Kiếp Sát tọa thủ in Mệnh or Tật Ách. The unit encodes only the Mệnh limb (star_present, target menh), conditionVi states it exactly, and relationNoticeVi discloses the Tật Ách limb as a separate entry. No brightness, co-host, gender, branch or exclusion is invented; exclusionVi correctly states that the clause gives none.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable valence of comparing Kiếp Sát to Địa Kiếp is kept at source strength: neither softened nor amplified into specific Địa Kiếp misfortunes the source does not list. The adverse general meanings of line 2 stay visible through relationNoticeVi, so no adverse limb is dropped.",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned, and keeps the classical terms tọa thủ, cung Mệnh, Tật Ách and the epithet “Địa Kiếp thứ hai”. No Han characters appear in the public text.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No competing source is cited, so there is no dispute to disclose. The real evidence gap (the source does not say which Địa Kiếp traits apply) is acknowledged in cautionVi, and the transfer of Địa Kiếp readings is explicitly refused, not netted.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "sourceExplanationVi ('cách gọi so sánh..., không có nghĩa Kiếp Sát là Địa Kiếp') is a reasonable editorial reading of 'có đặc tính như' and 'thứ hai', presented as explanation, not as a source claim. cautionVi states that the reading is not a certain prediction for an individual; the general meanings 'đâm chém, mổ cắt' are given as traditional star meaning, not as a medical prediction. No review, release, approval or rights status wording appears in public text.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "attributionVi names the author, work and section 3.53, which match the cited source ids (thai-thu-lang-tan-bien, tan-bien-retypeset-277) and the section heading. The page number 'trang 46' cannot be confirmed from the cited lines in this bundle. It is a bibliographic locator, not an interpretive claim.",
+          "locator": "publicContent.attributionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Source authentication and rights stay UNRESOLVED in the definition and in this report. No unreleased peer (the Tật Ách unit) is quoted; it is only mentioned.",
+          "locator": "definition.sourceAuthentication; definition.rights; publicContent.relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The single Mệnh reading renders the cited §3.53 clause (Kiếp Sát tọa thủ Mệnh has traits like Địa Kiếp and is called 'Địa Kiếp thứ hai') faithfully, at source strength and polarity. It discloses the Tật Ách limb and the line-2 general meaning separately and refuses to import Địa Kiếp readings or brightness. Two LOW findings only: the 'không cho... độ sáng' wording, and the page locator that cannot be confirmed from the bundle.",
+  "provenanceEvidence": "Independent corroborating review performed in a separate Claude Code subagent session by model claude-opus-5-5 (self-reported) under the default profile claude-opus-editorial, at the parent agent's request (brief edrev3-briefA). Inputs were limited to the review bundle v3u-UDI6a2llcF9zYXQ6bWVuaDox.json (contentDigest 4ac4c79663c99e6f256a46781194f8e3bb5515e580e1fa2fccc2697ab35cf1a8), the policy origin/main:docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric b3-ai-editorial-rubric/1, and the report-format spec with its structure-only example. The reviewer did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

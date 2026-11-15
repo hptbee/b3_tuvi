@@ -9,7 +9,7 @@ import {listFunctionPalaces} from '../../backend/src/engine/palaceCatalog.js';
 import {CANONICAL_SUPPORTING_STAR_IDS, contentDigestOf} from '../../backend/src/knowledge/stars/supportingStarContent.js';
 import {createSupportingStarReleaseRuntime} from '../../backend/src/knowledge/stars/supportingStarRelease.js';
 import {readSupportingInputs, deriveSupportingStarRelease} from '../../backend/scripts/buildStarRelease.mjs';
-import {loadSupportingContextSources,loadSupportingThienKhongDaoSources,loadSupportingTueCaiTuongSources,loadSupportingLuuHaPhaToaiSources} from '../../backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js';
+import {loadSupportingContextSources,loadSupportingThienKhongDaoSources,loadSupportingTueCaiTuongSources,loadSupportingLuuHaPhaToaiSources,loadSupportingKiepSatSources} from '../../backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js';
 import {compileP2Placement} from '../../backend/src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import {readV3Inputs} from '../../backend/scripts/buildV3Release.mjs';
 import {validateContextualSources} from '../../docs/engineering/supporting-campaign/contextual-sources/validate.mjs';
@@ -159,11 +159,11 @@ export function readCampaignInputs(root = ROOT) {
   pin('docs/engineering/supporting-campaign/placement/build.mjs');
   pin('docs/engineering/supporting-campaign/placement/input-pins.json');
   const compiledSourceUnits=[];
-  for(const descriptorPath of ['supporting-context-registry-pins.v1.json','supporting-thien-khong-context-registry-pins.v1.json','supporting-tue-cai-tuong-context-registry-pins.v1.json','supporting-luu-ha-pha-toai-context-registry-pins.v1.json','supporting-pha-toai-r2-context-registry-pins.v1.json']){
+  for(const descriptorPath of ['supporting-context-registry-pins.v1.json','supporting-thien-khong-context-registry-pins.v1.json','supporting-tue-cai-tuong-context-registry-pins.v1.json','supporting-luu-ha-pha-toai-context-registry-pins.v1.json','supporting-pha-toai-r2-context-registry-pins.v1.json','supporting-kiep-sat-context-registry-pins.v1.json']){
     const file='backend/src/knowledge/semantics/interpretationV3/'+descriptorPath,descriptor=read(file);
     for(const sourceFile of Object.keys(descriptor.files))pin(sourceFile);
   }
-  for(const loader of [loadSupportingContextSources,loadSupportingThienKhongDaoSources,loadSupportingTueCaiTuongSources,loadSupportingLuuHaPhaToaiSources])for(const {packet:sourcePacket,context}of loader(root).contexts)for(const raw of sourcePacket.units){
+  for(const loader of [loadSupportingContextSources,loadSupportingThienKhongDaoSources,loadSupportingTueCaiTuongSources,loadSupportingLuuHaPhaToaiSources,loadSupportingKiepSatSources])for(const {packet:sourcePacket,context}of loader(root).contexts)for(const raw of sourcePacket.units){
     const result=compileP2Placement({...context,raw});assert.equal(result.valid,true,'Private source compilation failed');
     assert.equal(result.sourceFamily,'SUPPORTING_T1');assert.equal(result.unit.status.editorialRelease.state,'WITHHELD');
     compiledSourceUnits.push({unitId:raw.unitId,starId:raw.starId,palaceId:raw.palace});
