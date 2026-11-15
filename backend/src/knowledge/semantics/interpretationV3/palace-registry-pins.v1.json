@@ -54,7 +54,10 @@
     "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/thien-di-units-g3r2.json": "96dc1961a0b3e8a3acac1478855e9aaba27f161f48d02d09f06f59801ae3a871",
     "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/tai-bach-units-g3r2.json": "30c92f4acc521abe3b56aff4821f51b24ef7ff4196b1c0c3bd5168427cf0a9c6",
     "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/huynh-de-units-g3r2.json": "f88058009d2ffdf8a07362e954ca3263b67a206ca83803b0816d077938761d5d",
-    "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/phuc-duc-units-g3r2.json": "99d46fb60cbd4372adb455f541ca6e1a5442deacc62f63f1c8a430c7068f3e54"
+    "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/phuc-duc-units-g3r2.json": "99d46fb60cbd4372adb455f541ca6e1a5442deacc62f63f1c8a430c7068f3e54",
+    "docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json": "f7d857223e9c9f74143629c0710c73188b477dac623770f4c83467eb6236be11",
+    "docs/knowledge/research/v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json": "a6c9b2ca7da1c96c5580267d7309ad251a067488ab4cfdf504f7cec5839dd82c",
+    "docs/knowledge/research/v3-p2-batch-br1-units-r2/tat-ach-units-br1r2.json": "0bbde55b9e803b945e1757eb94dbfab6d1001ff3f16b6d6541079d2bb69fee71"
   },
   "families": [
     {
@@ -820,6 +823,51 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:that_sat:phuc_duc:1": "35c71c14176896964bb977476a6b3abdb2313da943a5d195ccc7e4c5f30f98f8"
+      }
+    },
+    {
+      "id": "huynhdebr1r2",
+      "palace": "huynh_de",
+      "packetRef": "docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json",
+      "stars": [
+        "thien_co"
+      ],
+      "packet": "2d09e2e711535d9cda04baf45e98e325d398c0feb2ce7722dbb9044259fd8cd7",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_co:huynh_de:1": "30ea5332ef1838c9bab5207db72100caa2604265e1d382e3eacdd3045ae6aee5"
+      }
+    },
+    {
+      "id": "nobocbr1r2",
+      "palace": "no_boc",
+      "packetRef": "docs/knowledge/research/v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json",
+      "stars": [
+        "thien_co"
+      ],
+      "packet": "0f75a69a75da4811c5a90cd0a93ea71114e635dd3089da996d80e731aa784c96",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_co:no_boc:1": "be5e83cbee67ec8ce61b993f1a23ed5c0d636a83d509e6cc8e230ac1fdd443ec"
+      }
+    },
+    {
+      "id": "tatachbr1r2",
+      "palace": "tat_ach",
+      "packetRef": "docs/knowledge/research/v3-p2-batch-br1-units-r2/tat-ach-units-br1r2.json",
+      "stars": [
+        "thien_co"
+      ],
+      "packet": "0768dd5575236a1f1f923a55c81fc7f8023535740593f6b0126212793b57f03f",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_co:tat_ach:1": "9d209b8c8a415e958bea8b5a88fb28fc8771f8cceae30f7949384522583903f5"
       }
     }
   ]
