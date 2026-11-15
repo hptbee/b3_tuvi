@@ -982,7 +982,8 @@
               "dia_giai",
               "dia_kiep",
               "luu_ha"
-            ]
+            ],
+            "female": false
           },
           "expected": "APPLIES",
           "why": "Phá Quân is alone in the palace at a W2 入廟 seat, with no tail star in the palace or opposite and no CO-1 star: the grade gate is NO_MATCH and the clause APPLIES (decided semantics; today UNRESOLVED, P2_DECISION_NOT_ACTIVE).",
@@ -1000,64 +1001,6 @@
               ],
               "status": "NO_MATCH",
               "reasons": []
-            }
-          ]
-        },
-        {
-          "id": "undecided_seat",
-          "kind": "ENGINE_CAST",
-          "role": "undecided_seat",
-          "cast": {
-            "year": 1962,
-            "month": 3,
-            "day": 25,
-            "hour": 2,
-            "gender": -1
-          },
-          "facts": {
-            "branchId": 9,
-            "stars": [
-              "pha_quan",
-              "phuong_cac",
-              "thien_ma",
-              "dia_giai",
-              "giai_than",
-              "tieu_hao",
-              "tue_pha",
-              "thien_hu"
-            ],
-            "oppositeBranchId": 3,
-            "oppositeStars": [
-              "vu_khuc",
-              "thien_tuong",
-              "thien_y",
-              "bat_toa",
-              "van_tinh",
-              "dai_hao",
-              "thai_tue",
-              "thien_dieu",
-              "dau_quan",
-              "hoa_ky"
-            ]
-          },
-          "expected": "UNRESOLVED",
-          "why": "Phá Quân is alone at a seat W2 does not decide (strict 閑 OVERLAY_PENDING_QBR01A, OVERLAY_ONLY or UNKNOWN_CELL): the grade gate is UNRESOLVED, so the unit is withheld.",
-          "registeredToday": "UNRESOLVED",
-          "todayTree": "UNRESOLVED",
-          "gradeLeaves": [
-            {
-              "side": "exclusion",
-              "path": "$.items[0]",
-              "grades": [
-                "V",
-                "Đ",
-                "B",
-                "H"
-              ],
-              "status": "UNRESOLVED",
-              "reasons": [
-                "OVERLAY_PENDING_QBR01A"
-              ]
             }
           ]
         },
@@ -1093,10 +1036,11 @@
               "thien_tai",
               "benh_phu",
               "thai_tue"
-            ]
+            ],
+            "female": true
           },
           "expected": "EXCLUDED",
-          "why": "Phá Quân is alone at a 入廟 seat and a star of the entry tail is in the palace itself: the tail reading governs, EXCLUDED.",
+          "why": "Phá Quân is alone at a decided seat and a star of the entry tail is in the palace itself: the tail reading governs, EXCLUDED.",
           "registeredToday": "UNRESOLVED",
           "todayTree": "EXCLUDED",
           "gradeLeaves": [
@@ -1148,10 +1092,11 @@
               "thai_tue",
               "hoa_tinh",
               "linh_tinh"
-            ]
+            ],
+            "female": false
           },
           "expected": "UNRESOLVED",
-          "why": "Phá Quân is alone at a 入廟 seat, no tail or CO-1 star is in the palace, but a tail star sits only in the opposite palace: never dropped, UNRESOLVED.",
+          "why": "Phá Quân is alone at a decided seat, no tail or CO-1 star is in the palace, but a tail star sits only in the opposite palace: never dropped, UNRESOLVED.",
           "registeredToday": "UNRESOLVED",
           "todayTree": "UNRESOLVED",
           "gradeLeaves": [
@@ -1202,10 +1147,11 @@
               "dia_kiep",
               "thien_dieu",
               "thien_khong"
-            ]
+            ],
+            "female": false
           },
           "expected": "UNRESOLVED",
-          "why": "Phá Quân is alone at a 入廟 seat with a supporting star that has its own reading in this section (CO-1): UNRESOLVED.",
+          "why": "Phá Quân is alone at a decided seat with a supporting (or malefic own-entry) star that has its own reading in this section (CO-1): UNRESOLVED.",
           "registeredToday": "UNRESOLVED",
           "todayTree": "UNRESOLVED",
           "gradeLeaves": [
@@ -1251,7 +1197,8 @@
               "thien_co",
               "tau_thu",
               "tang_mon"
-            ]
+            ],
+            "female": false
           },
           "expected": "DOES_NOT_APPLY",
           "why": "Phá Quân is not in the palace: DOES_NOT_APPLY.",
@@ -1270,6 +1217,65 @@
               "status": "UNRESOLVED",
               "reasons": [
                 "STAR_NOT_AT_TARGET"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "undecided_seat",
+          "kind": "ENGINE_CAST",
+          "role": "undecided_seat",
+          "cast": {
+            "year": 1962,
+            "month": 3,
+            "day": 25,
+            "hour": 2,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "pha_quan",
+              "phuong_cac",
+              "thien_ma",
+              "dia_giai",
+              "giai_than",
+              "tieu_hao",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "vu_khuc",
+              "thien_tuong",
+              "thien_y",
+              "bat_toa",
+              "van_tinh",
+              "dai_hao",
+              "thai_tue",
+              "thien_dieu",
+              "dau_quan",
+              "hoa_ky"
+            ],
+            "female": true
+          },
+          "expected": "UNRESOLVED",
+          "why": "Phá Quân is alone at a seat W2 does not decide (strict 閑 OVERLAY_PENDING_QBR01A, OVERLAY_ONLY or UNKNOWN_CELL): the grade gate is UNRESOLVED, so the unit is withheld.",
+          "registeredToday": "UNRESOLVED",
+          "todayTree": "UNRESOLVED",
+          "gradeLeaves": [
+            {
+              "side": "exclusion",
+              "path": "$.items[0]",
+              "grades": [
+                "V",
+                "Đ",
+                "B",
+                "H"
+              ],
+              "status": "UNRESOLVED",
+              "reasons": [
+                "OVERLAY_PENDING_QBR01A"
               ]
             }
           ]
@@ -1304,7 +1310,8 @@
               "nguyet_duc",
               "tu_phu",
               "thien_la"
-            ]
+            ],
+            "female": false
           },
           "expected": "EXCLUDED",
           "why": "Phá Quân is alone at a documented W2 non-廟 seat (得地 or 旺地): the grade gate MATCHes, EXCLUDED (the 入廟 clause does not reach this seat).",
@@ -1358,7 +1365,8 @@
               "thai_tue",
               "thien_dieu",
               "pha_toai"
-            ]
+            ],
+            "female": false
           },
           "expected": "EXCLUDED",
           "why": "Phá Quân shares the palace with a main star its entry does not read, at a seat W2 documents as non-廟 (旺地 or 陷地): the grade gate MATCHes, EXCLUDED.",
@@ -1416,7 +1424,8 @@
               "thien_dieu",
               "kiep_sat",
               "pha_toai"
-            ]
+            ],
+            "female": false
           },
           "expected": "UNRESOLVED",
           "why": "Phá Quân shares the palace with a main star its entry does not read, at a seat W2 leaves UNKNOWN: the SCOPE-1 open arm and the grade gate are UNRESOLVED.",

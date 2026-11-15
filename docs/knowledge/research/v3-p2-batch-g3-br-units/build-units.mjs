@@ -18,8 +18,9 @@ export function closeBlockers(keys) {
 const ABOUT = {
     no_boc: 'Nô Bộc (奴仆宮) batch G3: the Phá Quân entry J2:726 grade clause 破軍入廟得力 (solo), with the entry end tail 加羊陀火鈴空劫難招 and the CO-1 arms J2:727-735.',
     thien_di: 'Thiên Di (遷移宮) batch G3: the Phá Quân entry J2:701 grade clause 入廟在外崢嶸 (solo), with the tail 加羊陀火鈴，奔馳巧藝走途中, the second tail 加文昌文曲武曲相會 and the CO-1 arms J2:702-706; the ungraded opening 破軍出外勞心不寧 is disclosed.',
-    tai_bach: 'Tài Bạch (財帛宮) batch G3: the Thiên Lương entry J2:649 opening with its grade clause 天梁富足入廟上等富貴 (solo), with the entry end tail J2:650 加羊陀火鈴空劫，先難後易僅足度日, the D-04 Thiên Không arm and the CO-1 arms J2:653-656.',
-    huynh_de: 'Huynh Đệ (兄弟宮) batch G3: the Thiên Lương entry J2:565 grade clause 天梁廟旺二人和順，或多不同胞且不和 (solo), with the entry end tail 見羊陀火鈴空劫少 (P2-KIAN) and the CO-1 arms J2:568-574.',
+    tai_bach: 'Tài Bạch (財帛宮) batch G3: the Thiên Lương entry J2:649 opening with its grade clause 天梁富足入廟上等富貴 (solo), with the entry end tail J2:650 加羊陀火鈴空劫，先難後易僅足度日, the D-04 Thiên Không arm and the CO-1 arms J2:653-656; and the Phá Quân entry J2:651 positional solo clauses 破軍在子午宮，多有金銀寶貝蓄積 and 辰戌旺宮亦財盛, gated by the entry adverse 陷宮破不祖聚 (brightness leaf), with the fail-closed J2:652 加空劫極貧 arm (UNRESOLVED) and the CO-1 / own-entry arms J2:653-660.',
+    huynh_de: 'Huynh Đệ (兄弟宮) batch G3: the Thiên Lương entry J2:565 grade clause 天梁廟旺二人和順，或多不同胞且不和 (solo), with the entry end tail 見羊陀火鈴空劫少 (P2-KIAN), and the Phá Quân entry J2:567 grade clause 破軍入廟三人 (solo), with the end tail 加，羊陀火鈴空劫孤單; CO-1 arms J2:567-574.',
+    phuc_duc: 'Phúc Đức (福德宮) batch G3: the Thất Sát entry J2:803 grade clause 七殺入廟享福 (solo), with the fail-closed 羊陀火鈴 arm (EX-1 attachment of 陷地加羊陀火鈴勞心費力), the CO-1 arms J2:806-810 and the SOLO-DEF fail-closed female arm for J2:804 女人單居福德，則必為娼婢.',
 };
 const SUFFIX = ' Grade leaves read only under MDC-P2BR/1#P2-BR (owner decision OD-D1D6-P2-01 + OD-D1D6-P2-01a, profile W2_FOLD_P2; contract NOT ADOPTED, inactive): READY_PENDING_DECISION. AI domain research by Claude (claude-opus-5-5); not a human, expert or owner decision; not a release.';
 export function build() {

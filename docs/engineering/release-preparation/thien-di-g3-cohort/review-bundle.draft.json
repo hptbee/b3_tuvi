@@ -725,7 +725,7 @@
     {
      "id": "P2-PACKET",
      "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/thien-di-units-g3.json",
-     "sha256": "8c3fd43bb66b3ae5786f89e37467695f5a2cc6038ae8435534312e6799447b52",
+     "sha256": "f0b02a900717ccdc3f34a6bb9393e1e0a05e50c6eeb098abeb52ba5ee9e4e899",
      "hashMethod": "FULL_FILE_BYTES",
      "role": "frozen source unit"
     }
@@ -808,35 +808,6 @@
        ],
        "status": "NO_MATCH",
        "reasons": []
-      }
-     ]
-    },
-    {
-     "role": "undecided_seat",
-     "cast": {
-      "year": 1962,
-      "month": 3,
-      "day": 25,
-      "hour": 2,
-      "gender": -1
-     },
-     "expectedDecided": "UNRESOLVED",
-     "todayTree": "UNRESOLVED",
-     "registeredToday": "UNRESOLVED",
-     "gradeLeaves": [
-      {
-       "side": "exclusion",
-       "path": "$.items[0]",
-       "grades": [
-        "V",
-        "Đ",
-        "B",
-        "H"
-       ],
-       "status": "UNRESOLVED",
-       "reasons": [
-        "OVERLAY_PENDING_QBR01A"
-       ]
       }
      ]
     },
@@ -946,6 +917,35 @@
        "status": "UNRESOLVED",
        "reasons": [
         "STAR_NOT_AT_TARGET"
+       ]
+      }
+     ]
+    },
+    {
+     "role": "undecided_seat",
+     "cast": {
+      "year": 1962,
+      "month": 3,
+      "day": 25,
+      "hour": 2,
+      "gender": -1
+     },
+     "expectedDecided": "UNRESOLVED",
+     "todayTree": "UNRESOLVED",
+     "registeredToday": "UNRESOLVED",
+     "gradeLeaves": [
+      {
+       "side": "exclusion",
+       "path": "$.items[0]",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ],
+       "status": "UNRESOLVED",
+       "reasons": [
+        "OVERLAY_PENDING_QBR01A"
        ]
       }
      ]

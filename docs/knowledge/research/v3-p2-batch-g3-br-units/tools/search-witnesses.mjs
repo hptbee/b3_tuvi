@@ -1,6 +1,11 @@
 // Witness search for batch G3 (research tooling; no release authority). Same grid and engine cast as
 // ../../v3-p2-batch-e-units/tools/search-witnesses.mjs. The packets are not registered (palace-registry-pins is shared and not touched).
 //
+// SIMULATED APPROVAL — TEST-ONLY, RESEARCH-TOOL-LOCAL. The approved W2 profile set below is built in memory by
+// simulatedApprovedProfiles(true) (backend/src/knowledge/semantics/domainContracts/simulation.js; its approval block carries
+// ref/note 'SIMULATED_ADOPTION_TEST_ONLY' and reviewers 'simulated-reviewer-a/b'). It is held only in the module-local constant
+// SIMULATED_W2_APPROVAL_TEST_ONLY of this tool, is never serialised, never written to docs/planning/adoption or any profile / pin / loader
+// path, and is never passed to the runtime authority loader. The committed witness-inputs.json records only evaluation results.
 // Oracle. Every non-brightness leaf is answered by the SAME V3 evaluator (evaluateUnboundV3Condition, school guard on). Every brightness
 // leaf is answered by the production createD1Hook in its MDC-P2BR/1 palace scope (palace: { dn: false }) over the SIMULATED in-memory
 // W2 approval of domainContracts/simulation.js (simulatedApprovedProfiles(true): test-only, never an approval or adoption record). The
@@ -20,7 +25,9 @@ import { hourBranchIndex } from '../../../../../backend/src/engine/hourBranch.js
 import { MAIN, clean } from '../../v3-p2-palace-units-lib/lib.mjs';
 
 const M = 'MATCH', N = 'NO_MATCH', U = 'UNRESOLVED';
-const DECIDED = createD1Hook({ profiles: simulatedApprovedProfiles(true), palace: { dn: false } });
+const SIMULATED_W2_APPROVAL_TEST_ONLY = simulatedApprovedProfiles(true);
+if (SIMULATED_W2_APPROVAL_TEST_ONLY['w2-iztro-juan2']?.approval?.ref !== 'SIMULATED_ADOPTION_TEST_ONLY') throw Error('SIMULATED_APPROVAL_NOT_MARKED');
+const DECIDED = createD1Hook({ profiles: SIMULATED_W2_APPROVAL_TEST_ONLY, palace: { dn: false } });
 const TODAY = createD1Hook({ palace: { dn: false } });
 const factsOf = (c, palace) => {
     const host = c.palaces.find(p => p.functionId === palace), opp = c.palaces.find(p => p.branchId === (host.branchId + 5) % 12 + 1);
@@ -65,6 +72,7 @@ export async function search(dir) {
             let f = byPalace.get(w.u.palace);
             if (!f) {
                 try { f = factsOf(castLocalChart(input).normalizedChart, w.u.palace); } catch (e) { if (e.message !== 'INVALID_CALENDAR_INPUT') throw e; continue outer; }
+                f.female = gender === -1; // castLocalChart gender -1 = female (as in v3-p2-phuc-duc-units-d2)
                 byPalace.set(w.u.palace, f);
             }
             if (!w.pred(f)) continue;
