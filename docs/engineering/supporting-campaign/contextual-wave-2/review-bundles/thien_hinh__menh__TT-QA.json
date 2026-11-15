@@ -1,0 +1,115 @@
+{
+ "schema": "b3.supporting-contextual-review-bundle/1",
+ "proposalId": "SUP-CTX2:thien_hinh:menh:TT-QA",
+ "proposedUnitId": null,
+ "attributedCertaintyQuotations": [],
+ "sharedDetectorHits": [],
+ "starId": "thien_hinh",
+ "palaceId": "menh",
+ "nativeSex": null,
+ "editorialDigest": "e5898f15b093525dc5fb537029dc1dcf34d46fab66d96f211fffe98f2a21840b",
+ "editorial": {
+  "paragraphs": [
+   "Theo đoạn hỏi–đáp về Thiên Hình trong Toàn Thư (bản đời Thanh), Thiên Hình giữ Mệnh, Thân thì nếu không đi tu (làm tăng hoặc đạo sĩ), sách cho là chủ cô độc, hình khắc, không yểu thì bần; cha mẹ, anh em không được toàn vẹn.",
+   "Cũng câu ấy kết rằng Thiên Hình nhập miếu thì cát."
+  ],
+  "conditionVi": "Thiên Hình tọa thủ tại cung Mệnh; câu nguồn nói Mệnh, Thân.",
+  "exclusionVi": "Câu nguồn chỉ nêu nhập miếu làm lời cát đối lại; không nêu điều kiện loại trừ khác.",
+  "cautionVi": "Sách không nói rõ lời “nhập miếu thì cát” thay thế hay chỉ giảm lời luận bất lợi, và bảng miếu của Thiên Hình khác nhau giữa các nguồn: bài ca trong Toàn Thư kể Dần, Dậu, Tuất, Mão, còn Tân Biên có Thân thay cho Tuất. Câu nguồn cũng không nói rõ cần cả Mệnh và Thân hay chỉ một. Vì vậy lời luận chưa xác định được trên một lá số, và không phải lời đoán chắc chắn cho một người.",
+  "detailVi": "Lời “không yểu thì bần” là cách nói của sách cổ về hai khả năng bất lợi, không phải dự báo về tuổi thọ hay tài sản của một cá nhân.",
+  "relationNoticeVi": "Câu tiếp theo nói về đại, tiểu hạn gặp Thiên Hình thuộc phần vận hạn, không gộp vào lời luận bản mệnh này. Các câu trong bài ca về Thiên Hình gặp Xương, Khúc, văn tinh hoặc Thiên Khốc là những điều kiện riêng.",
+  "attributionVi": "Theo lời Hy Di tiên sinh trong đoạn hỏi–đáp về Thiên Hình, Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, bản số hóa).",
+  "sourceDisclosureVi": "Diễn giải riêng câu Thiên Hình giữ Mệnh, Thân trong đoạn hỏi–đáp; giữ trọn đoạn và bài ca đi kèm làm ngữ cảnh."
+ },
+ "valence": "MIXED",
+ "valenceRationale": "Strongly adverse (cô độc, hình khắc, yểu or bần, incomplete parents/siblings) unless the native becomes a monk/priest, and 'nhập miếu thì cát' closes the same sentence. Both polarities and the kin reading are retained (OD-INTERP-02).",
+ "predicateProposal": {
+  "op": "and",
+  "items": [
+   {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "thien_hinh"
+   },
+   {
+    "op": "unresolved",
+    "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+   },
+   {
+    "op": "unresolved",
+    "operand": "MIEU_REVERSAL_THIEN_HINH"
+   }
+  ]
+ },
+ "unresolvedOperands": {
+  "THAN_SCOPE_MENH_COMMA_THAN": {
+   "convention": "RU.READING_OPEN",
+   "relatedConventions": [],
+   "question": "The clause names 'Mệnh, Thân' (or 'Mệnh Thân'). Whether either position suffices or both are required is not stated. No adopted convention decides it (PVE is NOT_ADOPTED, D8-AM1). Owner decision required: see OD-SUP-THAN-01.draft.md in this folder.",
+   "effect": "UNRESOLVED on a Mệnh host match until the owner decides OD-SUP-THAN-01."
+  },
+  "MIEU_REVERSAL_THIEN_HINH": {
+   "convention": "SCH.BRIGHTNESS",
+   "relatedConventions": [
+    "RU.READING_OPEN"
+   ],
+   "question": "'nhập miếu thì cát' closes the same sentence. Whether it replaces or only mitigates the adverse reading is open, and the miếu list differs (Toàn Thư verse Dần/Dậu/Tuất/Mão; Tân Biên has Thân instead of Tuất). No brightness profile is adopted for Thiên Hình.",
+   "effect": "UNRESOLVED."
+  }
+ },
+ "source": {
+  "clause": {
+   "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+   "sourceId": "toan-thu-qing-qa-iztro-digital",
+   "editionId": "iztro-html-blob-a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+   "family": "TOAN_THU_QING_QA_DIGITAL",
+   "pdfPage1Based": null,
+   "section": "Q&A Thiên Hình (Hy Di tiên sinh)",
+   "capture": "Bounded Q&A excerpt reproduced from the same-pin iztro HTML (supporting-five-foundation/evidence/acquisition.json). Han source text is private review material only.",
+   "startLine": 3,
+   "endLine": 3,
+   "spanLfSha256": "5038ef9cbaa6454ed7c639838fd9dbe71d60ca967cf65009d04de53c5ffc9e69",
+   "text": "天刑守命身，不為僧道定主孤刑，不夭則貧。父母兄弟不得全，二限逢之主出家，官事牢獄失財，入廟則吉。"
+  },
+  "context": [
+   {
+    "source": "TT-QA-HINH",
+    "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+    "startLine": 1,
+    "endLine": 7,
+    "spanLfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36",
+    "text": "問天刑星所主若何？\n希夷先生曰\n天刑守命身，不為僧道定主孤刑，不夭則貧。父母兄弟不得全，二限逢之主出家，官事牢獄失財，入廟則吉。\n歌曰\n天刑未必是兇星，入廟名為天喜神，昌曲吉星來湊合，定然獻策到王庭，\n刑居寅上並酉戌，更臨卯位自光明，必遇文星成大業，掌握邊疆百萬兵，\n三不子兮號天刑，為僧為道是孤身，天哭二星皆同到，終是難逃有疾人。"
+   }
+  ]
+ },
+ "scopedTokens": [],
+ "dependencies": [
+  "NEW_SUPPORTING_SOURCE_FAMILY_TOAN_THU_QA",
+  "THAN_SCOPE_RULING",
+  "THIEN_HINH_BRIGHTNESS_PROFILE_DECISION",
+  "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+  "V3_PUBLIC_IDENTITY_ENTRY",
+  "ENGINE_CAST_CONTROLS"
+ ],
+ "excludedScopes": [
+  "Hạn clause (二限逢之, temporal)",
+  "Verse lines (general, not palace-specific)",
+  "Other palaces",
+  "Thiên Hỷ (epithet is not an alias)"
+ ],
+ "reviewChecklist": [
+  "Fidelity: every public sentence is supported by the clause; nothing added, nothing omitted (both polarities, kin/health/longevity/morality readings).",
+  "Conditions: host anchor, native sex and every unresolved operand match the clause; no unstated condition or exclusion.",
+  "Attribution: source, section and page are correct; scoped abbreviations are justified by the same section.",
+  "Public-text rules: Vietnamese only, no Han characters, no rights/review/authentication status, no certain medical/mortality/fertility prediction.",
+  "Scope: Thân, other palaces, tam phương/xung chiếu and temporal readings are not silently included.",
+  "Valence: proposed value and rationale."
+ ],
+ "status": {
+  "canonicalRegistration": "NOT_REGISTERED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "runtimeAuthority": "NONE",
+  "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+ }
+}

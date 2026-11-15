@@ -1,0 +1,104 @@
+{
+ "schema": "b3.supporting-p2-source-units/1",
+ "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "source": {
+  "sourceId": "thai-thu-lang-tan-bien",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt",
+  "fileLfSha256": "d88ca3e9aa1d519fcd9904c62490678afa4985697664bb53f174e8addbd7ac03",
+  "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfPage1Based": 48,
+  "section": "3.62",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+ },
+ "units": [
+  {
+   "unitId": "P2:tue_pha:menh:1",
+   "source": "SUPPORTING_T1_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "tue_pha",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "T1",
+    "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt",
+    "line": 3,
+    "endLine": 3,
+    "lfSpanSha256": "cd6506cc6099f0c93bb3d35319267b755c1ddbf8f0e66f1134cd522db59d9ea0"
+   },
+   "clause": "- Cung Mệnh, Thân có Tuế Phá tọa thủ: răng xấu, hay đau.",
+   "gloss": "Traditional adverse health reading (teeth, frequent pain/illness); no favourable clause in the section.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "HEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "tue_pha"
+     },
+     {
+      "op": "unresolved",
+      "operand": "than_scope_menh_comma_than"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Wave-2 private proposal SUP-CTX2:tue_pha:menh:T1-3.62; editorial digest 3eda4c967622446bec305c7d022323881df24230433c72a3b52e8e6164416401. Not registered, not reviewed, not released.",
+   "encodeStatus": "READY",
+   "blockers": [
+    "THAN_SCOPE_RULING",
+    "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+    "SUPPORTING_T1_REGISTRY_FAMILY_PIN",
+    "V3_PUBLIC_IDENTITY_ENTRY",
+    "ENGINE_CAST_CONTROLS"
+   ]
+  }
+ ],
+ "sourceScopePacket": "docs/engineering/supporting-campaign/contextual-wave-2/candidates.authored.json"
+}
