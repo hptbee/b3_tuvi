@@ -7,20 +7,32 @@
 // the shared worker keeps its existing 30 s startup and 5 s request limits unchanged.
 import { parentPort } from 'node:worker_threads';
 
-// Fixed engineering warm-up inputs (not user data, never returned). Several charts make it likely that at least one
-// authorized star × palace selection is evaluated, which builds the runtime's executor before the first real request.
-const WARM_UP = Object.freeze([
-    Object.freeze({ day: 1, month: 1, year: 2000, hour: 12, gender: 1 }),
-    Object.freeze({ day: 15, month: 8, year: 1985, hour: 6, gender: -1 }),
-]);
+// Fixed engineering warm-up candidates (not user data, never returned or retained): the 15th of each month of 2000 at
+// 00:00 and 12:00. The first whose cast hosts a runtime-authorized star × palace selection is interpreted once, which
+// builds the runtime's process-wide executor before the first real request (otherwise that request pays ~7 s).
+const WARM_UP = Object.freeze(Array.from({ length: 24 }, (_, i) => Object.freeze({ day: 15, month: (i % 12) + 1, year: 2000, hour: i < 12 ? 0 : 12, gender: 1 })));
 
 try {
     const { createReleasedSynthesisPreview } = await import('./releasedSynthesis.js');
     const { buildReleasedSynthesis } = await import('../../../../interpretation/releasedSynthesis.js');
-    for (const input of WARM_UP) await buildReleasedSynthesis(input);
+    const { defaultV3Release } = await import('../../../v3Release/v3Runtime.js');
+    const { normalizedChartCastOf } = await import('../../../../routes/contextualRoutes.js');
+    const selections = defaultV3Release.authorizedSelections();
+    let executorWarm = false;
+    for (const input of WARM_UP) {
+        if (!selections.length) break;
+        const chart = normalizedChartCastOf({ ...input, name: '' })?.chart;
+        const hit = chart?.ok && selections.find(s => chart.palaces.find(p => p.functionId === s.palaceId)?.stars.some(x => x.starId === s.starId));
+        if (!hit) continue;
+        defaultV3Release.interpret(input, hit); // Result discarded; only the executor build matters.
+        executorWarm = true;
+        break;
+    }
+    // Also warms the supporting-star runtime, formation catalogue and structure path used by every synthesis.
+    await buildReleasedSynthesis(WARM_UP[0]);
     parentPort.on('message', async request => {
         try { parentPort.postMessage({ ok: true, value: await createReleasedSynthesisPreview(request) }); }
         catch { parentPort.postMessage({ ok: false }); } // Never serialize birth input, private diagnostics or stack traces.
     });
-    parentPort.postMessage({ ready: true });
+    parentPort.postMessage({ ready: true, executorWarm });
 } catch { parentPort.postMessage({ ready: false }); }

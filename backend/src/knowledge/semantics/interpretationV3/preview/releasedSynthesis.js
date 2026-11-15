@@ -6,6 +6,8 @@ import { isDeepStrictEqual } from 'node:util';
 import { snapshotData } from '../../plainSnapshot.js';
 import { castLocalChart, chartDigest, LOCAL_PROFILE } from './evaluate.js';
 import { buildReleasedSynthesis } from '../../../../interpretation/releasedSynthesis.js';
+import { normalizedChartCastOf } from '../../../../routes/contextualRoutes.js';
+import { validateChartInput } from '../../../../engine/chartInput.js';
 
 export const RELEASED_SYNTHESIS_PREVIEW_VERSION = 'v3-released-synthesis-preview/1';
 /** Transport caps a worker value at 256 KiB; keep headroom (a typical DTO is about 56 KB). */
@@ -23,7 +25,13 @@ export async function createReleasedSynthesisPreview(raw, build = buildReleasedS
         || !exact(request.input, ['day', 'gender', 'hour', 'month', 'year'])) throw Error('RELEASED_SYNTHESIS_IDENTITY_OR_PROFILE_MISMATCH');
     const chart = castLocalChart(request.input).normalizedChart;
     if (chartDigest(chart) !== request.chartDigest || chart.schoolId !== request.profile.schoolId) throw Error('RELEASED_SYNTHESIS_CHART_MISMATCH');
-    const { day, month, year, hour, gender } = request.input;
+    const parsed = validateChartInput(request.input);
+    if (!parsed.ok) throw Error('RELEASED_SYNTHESIS_INVALID_INPUT');
+    const { day, month, year, hour, gender } = parsed.value;
+    // buildReleasedSynthesis recasts through normalizedChartCastOf (the V3 runtime's own cast). Both casts must give the
+    // committed digest, so the synthesis is about exactly the chart the browser committed; any divergence fails closed.
+    const runtimeChart = normalizedChartCastOf({ name: '', day, month, year, hour, gender })?.chart;
+    if (!runtimeChart?.ok || chartDigest(runtimeChart) !== request.chartDigest) throw Error('RELEASED_SYNTHESIS_CAST_DIVERGENCE');
     // The synthesis reads only runtime-authorized records; it retains no birth input or name.
     const synthesis = await build({ day, month, year, hour, gender });
     const dto = { schemaVersion: RELEASED_SYNTHESIS_PREVIEW_VERSION, selection: { ...selection }, state: 'ready', synthesis };

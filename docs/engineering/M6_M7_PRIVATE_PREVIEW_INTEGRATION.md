@@ -19,11 +19,26 @@
 
 Loading the default V3 release runtime and building its executor is synchronous. The M6 author measured about 17 s for the load and 7 s for the executor build. Run inside the shared worker, that work would block every other preview kind past the transport's 5 s timer, and that timer terminates the shared worker.
 
-So `transport.js` starts the synthesis worker in the background after the shared worker is ready:
+So `transport.js` supervises a separate synthesis worker:
 
 - the shared worker's 30 s startup budget and 5 s request limit are unchanged;
-- the synthesis worker warms up the runtime and executor on two fixed engineering inputs, which are discarded and never returned;
+- the synthesis worker is started **only after the server listens**. If the shared worker or `server.listen` fails, the shared worker is terminated and no synthesis worker exists, so no startup failure path can leave a worker keeping the dev process alive;
+- the synthesis worker loads the runtime, then **builds the executor explicitly**. It casts fixed engineering warm-up inputs (the 15th of each month of 2000, 00:00 and 12:00; discarded, never returned) until one hosts a runtime-authorized star × palace selection, and interprets that selection once. It then runs one synthesis to warm the supporting-star, formation and structure paths. The first real request therefore does not pay the ~7 s executor build. If no warm-up chart hosts an authorized selection, the ready message reports `executorWarm: false` and the first request may exceed 5 s;
 - it then reports ready, under its own `SYNTHESIS_STARTUP_TIMEOUT_MS` (120 s) budget.
+
+### Bounded recovery (fail closed)
+
+The worker is lost after any of these:
+
+- a startup failure or startup timeout;
+- an unexpected exit or error;
+- a request that exceeds 5 s.
+
+A lost worker is terminated. The supervisor replaces it **at most once** (`SYNTHESIS_MAX_RESTARTS = 1`) and reports `RELEASED_SYNTHESIS_WARMING` while the replacement starts. After the cap, synthesis stays `RELEASED_SYNTHESIS_UNAVAILABLE`, and **the internal preview workflow must be restarted**. Events from a replaced worker never change the current state.
+
+### Single cast identity
+
+The request digest is checked against `castLocalChart` (the preview cast). `buildReleasedSynthesis` recasts through `normalizedChartCastOf` (the V3 runtime's cast). The envelope builder casts with `normalizedChartCastOf` too, using the same parsed input, and requires both digests to equal the committed digest. Any divergence fails closed (`RELEASED_SYNTHESIS_CAST_DIVERGENCE`, sent to the browser only as a generic refusal).
 
 ### Honest status codes
 
@@ -33,7 +48,7 @@ A request returns one of these JSON error bodies; it never waits silently:
 | --- | --- | --- |
 | 503 | `RELEASED_SYNTHESIS_WARMING` | The synthesis worker is still warming up |
 | 503 | `RELEASED_SYNTHESIS_UNAVAILABLE` | The warm-up failed, the worker exited, or the preview is closing |
-| 504 | `RELEASED_SYNTHESIS_TIMEOUT` | The 5 s budget was exceeded; the synthesis worker is terminated and stays unavailable until the workflow restarts |
+| 504 | `RELEASED_SYNTHESIS_TIMEOUT` | The 5 s budget was exceeded; the synthesis worker is terminated and replaced at most once (see bounded recovery) |
 
 ### Unchanged boundary
 
@@ -154,6 +169,6 @@ Ordinary dev must return 403 for:
   - `node --check` on the changed backend modules and the security script;
   - an esbuild transform-only syntax check of the new JSX.
 - **Not measured:** warm-up time and heap of the synthesis worker. The 120 s and 1024 MB figures are conservative assumptions.
-- **Synthesis timeout:** after a timeout, the synthesis worker is not restarted automatically.
+- **Synthesis recovery:** the synthesis worker is restarted at most once. After that, the preview workflow must be restarted.
 - **No component tests:** none were added for the new panels, and they should be added before final integration.
 - **Not in scope:** public synthesis or temporal sections. A public synthesis needs D-4 adoption, a versioned public contract and per-claim review (M6 §5). Public temporal readings need D-7 and released temporal clauses.

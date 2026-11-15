@@ -161,7 +161,7 @@ export function usePrivatePreviewRequest(selection, committed, provider, adapt, 
 export const PREVIEW_ERROR_TEXT = Object.freeze({
   RELEASED_SYNTHESIS_WARMING: 'Bộ tổng hợp nội bộ đang khởi động (nạp bộ luận giải đã phát hành mất khoảng nửa phút). Vui lòng thử lại sau ít phút.',
   RELEASED_SYNTHESIS_UNAVAILABLE: 'Bộ tổng hợp nội bộ không khởi động được hoặc đã dừng. Cần khởi động lại quy trình xem trước nội bộ.',
-  RELEASED_SYNTHESIS_TIMEOUT: 'Tổng hợp vượt quá thời gian cho phép (5 giây) nên đã dừng. Cần khởi động lại quy trình xem trước nội bộ.',
+  RELEASED_SYNTHESIS_TIMEOUT: 'Tổng hợp vượt quá thời gian cho phép (5 giây) nên đã dừng. Bộ tổng hợp tự khởi động lại tối đa một lần; nếu vẫn không dùng được, cần khởi động lại quy trình xem trước nội bộ.',
   LOCAL_PREVIEW_UNAVAILABLE: 'Bộ đánh giá nội bộ đang bận với yêu cầu khác hoặc chưa sẵn sàng. Vui lòng thử lại.',
   CLIENT_TIMEOUT: 'Không nhận được phản hồi trong thời gian cho phép. Vui lòng thử lại.',
   INVALID_RESPONSE: 'Phản hồi không đúng hợp đồng dữ liệu nội bộ nên không được hiển thị.',
