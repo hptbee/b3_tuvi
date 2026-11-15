@@ -1,7 +1,7 @@
-// AUTHORITY_V2 wiring into the public V3 runtime (switched OFF: V3_DOMAIN_AUTHORITY_V2_BASE is null).
-// Positive cases use a candidate base injected ONLY through the existing test seam (loadPublishedDomainAuthority's revision
+// AUTHORITY_V2 wiring into the public V3 runtime (switched ON: V3_DOMAIN_AUTHORITY_V2_BASE is the reviewed main merge 8bb26890, #530).
+// Candidate-base cases use a base injected ONLY through the existing test seam (loadPublishedDomainAuthority's revision
 // parameters / createV3ReleaseRuntime's domainAuthority option), inside a private shared clone whose refs/remotes/origin/main is
-// set to this checkout's HEAD. That proves the wiring once the records are on accepted main; it activates nothing in production.
+// set to this checkout's HEAD. The production pin is asserted to be exactly the reviewed SHA; an explicit null base is the lane-off control.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,27 +40,42 @@ function candidate() {
     return shared;
 }
 
-test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is null and the published loader returns a pure v1 capability', () => {
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, null);
+// Reviewed AUTHORITY_V2 base: merge of #530, the earliest main-line owner merge that carries the v2 genesis, records and pins.
+const REVIEWED_V2_BASE = '8bb26890320da7fd7cf233428b1127339a704995';
+
+test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is exactly the reviewed SHA and the published loader returns the combined capability', () => {
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, REVIEWED_V2_BASE);
     const src = fs.readFileSync(path.join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
-    assert.match(src, /^export const V3_DOMAIN_AUTHORITY_V2_BASE=null;$/m);
+    assert.match(src, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='8bb26890320da7fd7cf233428b1127339a704995';$/m);
     assert.doesNotMatch(src, /process\.env|argv/);
+    // The real checkout yields null (Git-less, shallow, base not accepted) or, when v1 opens, the combined capability on the reviewed bases.
     const cap = loadPublishedDomainAuthority(root, Date.now());
-    // Whatever the real checkout yields (v1 capability or null), it is never the combined one.
-    if (cap !== null) { assert.equal(authorityMode(cap), 'OWNER_ADOPTION'); assert.equal(inspectAuthority(cap).mode, 'OWNER_ADOPTION'); assert.equal(inspectAuthority(cap).decisionLanes, undefined); }
-    // v2 lane never consulted with a null base: same result as an explicit null, and the candidate v2 base is never used.
-    const { dir, head } = candidate();
-    const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE);
+    if (cap !== null) {
+        assert.equal(authorityMode(cap), COMBINED_AUTHORITY_MODE);
+        assert.equal(inspectAuthority(cap).trustedBaseRevision, V3_DOMAIN_AUTHORITY_BASE);
+        assert.equal(inspectAuthority(cap).trustedBaseRevisionV2, REVIEWED_V2_BASE);
+    }
+    // In an accepted clone the default loader is the combined capability on the reviewed base: exactly v1 plus the 12 v2 decisions.
+    const { dir } = candidate();
+    const published = loadPublishedDomainAuthority(dir, Date.now());
+    assert.equal(authorityMode(published), COMBINED_AUTHORITY_MODE);
+    assert.equal(inspectAuthority(published).trustedBaseRevisionV2, REVIEWED_V2_BASE);
+    // Lane-off control: an explicit null v2 base never consults the v2 lane and yields the pure v1 capability.
     const v1Explicit = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
-    assert.equal(authorityMode(v1), 'OWNER_ADOPTION');
-    assert.deepEqual([...activeDecisions(v1)].sort(), [...activeDecisions(v1Explicit)].sort());
-    assert.ok([...activeDecisions(v1)].every(V1_ONLY));
-    assert.equal(inspectAuthority(v1).decisionLanes, undefined);
+    assert.equal(authorityMode(v1Explicit), 'OWNER_ADOPTION');
+    assert.ok([...activeDecisions(v1Explicit)].every(V1_ONLY));
+    assert.equal(inspectAuthority(v1Explicit).decisionLanes, undefined);
+    assert.deepEqual([...activeDecisions(published)].sort(), [...activeDecisions(v1Explicit), ...V2_EXPECTED].sort());
+    // The main-line commit before the reviewed merge (its first parent, without the v2 records) is refused as a v2 base: v1 unchanged.
+    const before = execFileSync('git', ['-C', dir, 'rev-parse', `${REVIEWED_V2_BASE}^1`], { encoding: 'utf8' }).trim();
+    const refused = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, before);
+    assert.equal(authorityMode(refused), 'OWNER_ADOPTION');
+    assert.deepEqual([...activeDecisions(refused)].sort(), [...activeDecisions(v1Explicit)].sort());
 });
 
 test('candidate base: the combined capability activates exactly the 12 v2 decisions plus v1 D-8/D-8A, with lane provenance', () => {
     const { dir, head } = candidate();
-    const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE);
+    const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
     const cap = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head);
     const report = inspectAuthority(cap);
     assert.equal(report.mode, COMBINED_AUTHORITY_MODE);
@@ -81,7 +96,7 @@ test('candidate base: the combined capability activates exactly the 12 v2 decisi
 test('candidate base: a D-3 / P2-SETS-dependent palace record is served only under the combined capability', () => {
     const { dir, head } = candidate();
     const combined = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head);
-    const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE);
+    const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
     const inputs = readV3Inputs(), packet = JSON.parse(inputs.packet);
     const texts = aiFixtureTexts(V3_LIBRARY, inputs.packet, { approve: DECISIONS2_UNIT_IDS.map(tokenOf) });
     const artifactText = JSON.stringify(deriveV3Release(texts).artifact);
@@ -130,7 +145,7 @@ test('negative: forged combined capability, raw v2 to v1 helpers, combined as v1
     // ambiguity: a v1 capability already active for a v2 contract closes the v2 lane for it (resolver) and the combiner refuses it too
     const simV1 = createSimulatedAdoption({ decisions: ['MDC-D3/1#L-10'] });
     assert.equal(activeDecisionsV2(loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: head }), v1Capability: simV1 }).capability).size, 0);
-    const v1Base = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE);
+    const v1Base = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
     // v2 errors (refused base, bad SHA) close the whole v2 contribution and leave v1 unchanged
     for (const bad of ['0'.repeat(40), 'HEAD', 'not-a-sha']) {
         const cap = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, bad);
