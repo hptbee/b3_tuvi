@@ -1,0 +1,306 @@
+{
+ "purpose": "Independent post-release QA review of the CURRENT digest of one V3 interpretation record. Confirm or refute the alleged defect against the decision record, the source text and the editorial policy. This is a QA finding, not an editorial approval or rejection. Do not review any proposed fix.",
+ "unitId": "P2:liem_trinh:tu_tuc:1",
+ "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+ "reviewedDigest": "b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c",
+ "servedPublicContent": {
+  "starId": "liem_trinh",
+  "palace": "tu_tuc",
+  "cohostStarIds": [
+   "thien_phu"
+  ],
+  "polarity": "favourable",
+  "paragraphs": [
+   "Toàn Thư luận Liêm Trinh ở cung Tử Tức: đồng cung Thiên Phủ thì “chủ quý tử tam nhân”, tức có ba con, con hiển quý."
+  ],
+  "conditionVi": "Liêm Trinh và Thiên Phủ phải cùng ở cung Tử Tức (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về đường con cái theo cách luận của sách cổ; con số trong câu là cách nói truyền thống của sách.",
+  "exclusionVi": "Mục Liêm Trinh ghi “nhược Tham Lang Phá Quân Thất Sát đồng chủ cô, tái gia Dương Đà Hỏa Linh Không Kiếp toàn vô”; câu về sáu sát tinh ở đây được hiểu là áp dụng cho cả mục: cung Tử Tức gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì sách luận là không có con; khi đó lời luận này không áp dụng. Mục Thiên Phủ cũng ghi gặp các sao này thì “chỉ tam nhân”. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị. Ngoài ra, khi Tả Phù hoặc Lộc Tồn ở cung Tử Tức, lời luận không được hiển thị: mục Tả Phù có câu “kiến phá sát…” mà chữ “phá sát” chưa được xác định, còn mục Lộc Tồn ghi “chủ cô” (đường con hiếm, cô quạnh) cùng “chư sát” chưa được xác định, nên chưa đánh giá được. Các câu bất lợi của Hữu Bật, Văn Xương, Văn Khúc, Kình Dương, Đà La, Hỏa Tinh và Linh Tinh trong cùng phần Tử Tức đều nằm trong trường hợp sáu sát tinh nêu trên.",
+  "cautionVi": "Đây là lời luận của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+  "sourceExplanationVi": "Câu “Thiên Phủ đồng chủ quý tử tam nhân” nói Liêm Trinh gặp Thiên Phủ ở cung Tử Tức thì có ba con, con hiển quý. Câu mở đầu mục Liêm Trinh, “Liêm Trinh nhất nhân” (một con), là lời luận riêng và không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+  "relationNoticeVi": "Mục Thiên Phủ trong phần Tử Tức luận cùng cặp sao này là “Liêm Trinh đồng tam nhân”, cùng số con; mỗi câu được nêu riêng theo sao được chọn, không gộp hay cộng trừ với nhau. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+  "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Liêm Trinh trong phần cung Tử Tức.",
+  "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), dựa trên bản chép iztro."
+ },
+ "allegedDefect": "Alleged: this released Tử Tức reading (Liêm Trinh + Thiên Phủ) does not carry the J2:604 notice required by MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604): \"the J2:604 notice (必然絕祀, verbatim, attributed) on every Tử Tức reading, conditions UNRESOLVED, never excluding or dropped\". servedPublicContent.relationNoticeVi ends with the J2:601 section notice and contains no rendering of J2:604; no other served field renders it either.",
+ "requirement": {
+  "contract": {
+   "path": "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md",
+   "row": "S8",
+   "text": "| S8 | `P2-J2-604` | H5-A modified: the J2:604 notice (必然絕祀, verbatim, attributed) on every Tử Tức reading, conditions UNRESOLVED, never excluding or dropped; luminary arms only for tu_tuc:thai_am and tu_tuc:thai_duong. |"
+  },
+  "recommendation": {
+   "path": "docs/knowledge/research/chinhtinh-decisions-2/RECOMMENDED_DECISIONS.md",
+   "section": "H5: J2:604 (H5-A, modified)"
+  },
+  "adoption": {
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+   "decisionKey": "MDC-P2SETS/1#P2-J2-604",
+   "note": "AI-delegated domain decision listed in the AUTHORITY_V2 genesis contracts (P2-J2-604)."
+  },
+  "publicTextRule": "Public Vietnamese text has no Han characters (STAR_KNOWLEDGE_V2, route leak scan). The released compliant Tử Tức readings render 必然絕祀 in Vietnamese (\"tất yếu tuyệt tự\", with 必然 named as \"tất nhiên, tức tất yếu\") and keep the 必然 / 恐 contrast."
+ },
+ "evidence": {
+  "decisionFileSha256": {
+   "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md": "d417c5a13670de2871cffbb7514790484316fc0870620445297d6874bf750ef5",
+   "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+   "docs/planning/adoption/v2/AUTHORITY_V2.genesis.json": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+   "docs/knowledge/research/chinhtinh-decisions-2/RECOMMENDED_DECISIONS.md": "6a4e68c6e1ff804fc8d292ad1c81dca5de0efabd41a64781699c617aa658fbcb",
+   "docs/planning/adoption/AI-QA-POST-RELEASE-01.decision.md": "46a24946f0d9603b2f9b8a98848a461aa0abdede0290948610df9ef08edeb99a",
+   "backend/src/knowledge/v3Release/sectionScopeNotices.js": "28f8371db4152122d62880917cf7e568dfbb4b2301a528ce7cf73147fe624eb2"
+  },
+  "j2_604": {
+   "locator": "J2:604",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "lfLineSha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+   "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。"
+  },
+  "compliantPeers": [
+   {
+    "unitId": "P2:thien_tuong:tu_tuc:1",
+    "contentDigest": "a3c373280323d125721c1a797cb64801df0b1dad58f6e4f2609268bf2c194562",
+    "carriesGenericForm": true,
+    "carriesPredicate1": true
+   },
+   {
+    "unitId": "P2:that_sat:tu_tuc:1",
+    "contentDigest": "e83bba9fd628e364bda95ee58438c0ce1094b7b7194e7600726f4a334d13fe56",
+    "carriesGenericForm": true,
+    "carriesPredicate1": true
+   },
+   {
+    "unitId": "P2:that_sat:tu_tuc:2",
+    "contentDigest": "7e9978271998a77b8ba08cfe48be139aebf3ef1ef0f0f0dea4f1ae0a891e134b",
+    "carriesGenericForm": true,
+    "carriesPredicate1": true
+   },
+   {
+    "unitId": "P2:pha_quan:tu_tuc:1",
+    "contentDigest": "10bbba4bb9871bb594b82344b1b5112b6689f983a7c8a9d955f98f41a30c2225",
+    "carriesGenericForm": true,
+    "carriesPredicate1": true
+   },
+   {
+    "unitId": "P2:pha_quan:tu_tuc:2",
+    "contentDigest": "3942eaf712c035c4b50cae0a5219a0b7bcebfff9b902eec17424c5af33106a78",
+    "carriesGenericForm": true,
+    "carriesPredicate1": true
+   },
+   {
+    "unitId": "P2:tu_vi:tu_tuc:1",
+    "contentDigest": "17f128c9106b288acf018e292cdac8a1adcc208b4881c6a9196669c5667e925e",
+    "carriesGenericForm": true,
+    "carriesPredicate1": true
+   },
+   {
+    "unitId": "P2:thien_co:tu_tuc:7",
+    "contentDigest": "ff0480aaf86345d6788222fa04a54feaf9ab7a60e2cbe0ddd8023b408f765b8d",
+    "carriesGenericForm": false,
+    "carriesPredicate1": true
+   }
+  ],
+  "genericFormAsReleased": "Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+  "releasedOrigin": "docs/engineering/release-preparation/tu-tuc-batch1-cohort/RELEASE_RECORD.md (pre-adoption batch 1; basis OD-H5-SCOPE-01 T-D, J2:601 only)",
+  "recordLineageSourceIds": [
+   "J2-601",
+   "J2-607",
+   "J2-609",
+   "J2-612",
+   "J2-613",
+   "J2-616",
+   "J2-617",
+   "J2-620",
+   "J2-621",
+   "J2-622",
+   "J2-623",
+   "J2-624",
+   "J2-625",
+   "J2-626",
+   "J2-627",
+   "J2-628",
+   "P2-PACKET",
+   "P1-RELATIONS",
+   "P1-CONVENTIONS",
+   "P2-CONVENTIONS",
+   "EDITORIAL-POLICY",
+   "P6-PRESENTATION"
+  ],
+  "recordedLedgerDecisions": [
+   {
+    "decision": "approved",
+    "reviewedDigest": "b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c",
+    "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ-b197e47257ab.json"
+   }
+  ],
+  "tuTucRecordsInArtifact": [
+   {
+    "unitId": "P2:vu_khuc:tu_tuc:1",
+    "cohostStarIds": [
+     "tham_lang"
+    ],
+    "publication": "released",
+    "carriesJ2_604": false
+   },
+   {
+    "unitId": "P2:liem_trinh:tu_tuc:1",
+    "cohostStarIds": [
+     "thien_phu"
+    ],
+    "publication": "released",
+    "carriesJ2_604": false
+   },
+   {
+    "unitId": "P2:thien_phu:tu_tuc:1",
+    "cohostStarIds": [
+     "vu_khuc"
+    ],
+    "publication": "released",
+    "carriesJ2_604": false
+   },
+   {
+    "unitId": "P2:cu_mon:tu_tuc:1",
+    "cohostStarIds": [
+     "thien_co"
+    ],
+    "publication": "released",
+    "carriesJ2_604": false
+   },
+   {
+    "unitId": "P2:thien_luong:tu_tuc:1",
+    "cohostStarIds": [
+     "thien_co"
+    ],
+    "publication": "released",
+    "carriesJ2_604": false
+   },
+   {
+    "unitId": "P2:thien_tuong:tu_tuc:1",
+    "cohostStarIds": [],
+    "publication": "released",
+    "carriesJ2_604": true
+   },
+   {
+    "unitId": "P2:that_sat:tu_tuc:1",
+    "cohostStarIds": [],
+    "publication": "released",
+    "carriesJ2_604": true
+   },
+   {
+    "unitId": "P2:that_sat:tu_tuc:2",
+    "cohostStarIds": [
+     "tu_vi"
+    ],
+    "publication": "released",
+    "carriesJ2_604": true
+   },
+   {
+    "unitId": "P2:pha_quan:tu_tuc:1",
+    "cohostStarIds": [
+     "tu_vi"
+    ],
+    "publication": "released",
+    "carriesJ2_604": true
+   },
+   {
+    "unitId": "P2:pha_quan:tu_tuc:2",
+    "cohostStarIds": [
+     "liem_trinh"
+    ],
+    "publication": "released",
+    "carriesJ2_604": true
+   },
+   {
+    "unitId": "P2:tu_vi:tu_tuc:1",
+    "cohostStarIds": [
+     "pha_quan"
+    ],
+    "publication": "released",
+    "carriesJ2_604": true
+   },
+   {
+    "unitId": "P2:thien_co:tu_tuc:7",
+    "cohostStarIds": [
+     "thai_am"
+    ],
+    "publication": "released",
+    "carriesJ2_604": true
+   }
+  ]
+ },
+ "sourceSection": {
+  "source": "Tử Vi Đẩu Số Toàn Thư, quyển 2 (J2), iztro transcription, section 子女宮",
+  "lines": {
+   "J2:600": "子女宮 ​",
+   "J2:601": "凡看子女先看本宮星宿主有幾子。若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否。",
+   "J2:602": "如本宮無星曜專看對宮有何星宿主有幾子。若善星貴星守子女宮必主其人生子昌盛貴顯。若惡星又同刑殺守子女宮，不是刑克，主生強橫破蕩之子。",
+   "J2:603": "又看三方四正得南鬥星多主生男，北鬥星多主生女。若太陽星落在陽宮主先生男，太陰星落在陰宮主先生女。",
+   "J2:604": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+   "J2:605": "紫微廟旺男三女二，加左右昌曲有五人，加羊陀火鈴空劫只一雙，不然偏室生者多，或招祀子居長，破軍同三人，",
+   "J2:606": "天府同加吉星四五人，加昌曲左右有貴子，若獨守再加空劫孤君。",
+   "J2:607": "天機廟旺二人，或庶生多，巨門一人，天梁同在寅宮，有二三人，在申宮女多男少，只可一子，太陰同二三人，加羊陀火鈴空劫全無子。",
+   "J2:608": "太陽入廟男三女二晚子貴，巨門同三人，太陰同五人，陷地有三子不成蓋，再加羊陀火鈴空劫止留一子送終。",
+   "J2:609": "武曲主一子或成至生者多，破軍同主刑，止有一人，加羊陀火鈴空劫絕祀，貪狼晚招二子，天相同先招外子，後親生一子，七殺同主孤或傷殘之子。",
+   "J2:610": "天同廟旺五子有貴，巨門同三人，太陰同五人，在午宮陷地減半，天梁同先女後男有二子，守在申宮只可留一子送終，",
+   "J2:611": "在寅宮加吉星有三子，加羊陀火鈴空劫見刑克，子少送終。",
+   "J2:612": "廉貞一人，天府同主貴子三人，若貪狼破軍七殺同主孤，再加羊陀火鈴空劫全無，天相同有二子。",
+   "J2:613": "天府五人，武曲同二人，紫微同四五人，廉貞同三人，加羊陀火鈴空劫止三人。",
+   "J2:614": "太陰女三男二先女後男，廟旺有貴子，陷地減半，招軟弱之子，或虛花不成器，",
+   "J2:615": "太陽同五人，天機同二人，天同同五人，廟地無克，陷宮有克，加羊陀火鈴空劫子少。",
+   "J2:616": "貪狼廟旺二人，早有刑克，紫微同二人，廉貞同子少，如占星二人，武曲同三人，先難後易。",
+   "J2:617": "巨門入廟二入，先難後易，太陽同居一二子易養，加羊陀火鈴子少，天機同一人，有吉星同二人加空劫全無。",
+   "J2:618": "天相無羊陀火鈴同有二子成器，有殺先招祀子居長，親生一二子，",
+   "J2:619": "紫微同如昌曲左右有三四人，武曲同有三人，見羊陀火鈴空劫必克，宜偏室生。",
+   "J2:620": "天梁廟旺二人，加羊陀火鈴空劫早克，天同同加昌曲左右吉星有三人，天機同有二人，加羊陀火鈴空劫全無。",
+   "J2:621": "七殺主孤一人之分，紫微同再吉星有三人，見羊陀火鈴空劫全無，縱有不成器，必強橫敗家之子。",
+   "J2:622": "破軍入廟三人，剛強之子，紫微同三人，武曲同加昌曲左右有三人，廉貞同一人，見羊陀相生有製，無製見空劫火陀少子。",
+   "J2:623": "左輔單居男三女一，見紫微天府諸吉星主貴子，見破殺羊陀火鈴空劫止二人，有也不成器。",
+   "J2:624": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。",
+   "J2:625": "文昌三人，加吉星更多，有擎陀火鈴空劫只可一子之分。",
+   "J2:626": "文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。",
+   "J2:627": "祿存主孤宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。",
+   "J2:628": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+   "J2:629": "火星逢吉同不孤，陷宮加殺刑傷。",
+   "J2:630": "鈴星獨守孤單，加吉星入廟可許庶出，看對宮吉多二三人。",
+   "J2:631": "魁鉞單守主有貴子。",
+   "J2:632": "鬥君在子女宮過度，逢吉子女昌盛，逢兇刑克或子破家。"
+  }
+ },
+ "projectRules": [
+  "Preserve classical meaning and polarity, favourable and adverse; never hide, weaken or drop a kin or fertility reading (OD-INTERP-02).",
+  "Never make a certain fertility prediction; classical statements are framed as the book's words.",
+  "Encode only conditions the source supports; unsupported conditions stay UNRESOLVED.",
+  "A relation disclosure must not quote an unreleased peer clause (policy section 7).",
+  "Internal rights, review, release or authentication status is never served to readers."
+ ],
+ "reportInstructions": {
+  "writeTo": "docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ-b197e47257ab-qa1.json",
+  "schema": "b3.v3-qa-finding/1",
+  "requiredKeys": [
+   "schema",
+   "libraryId",
+   "unitId",
+   "starId",
+   "reviewedDigest",
+   "bundleSha256",
+   "allegedDefect",
+   "verdict",
+   "findings",
+   "recommendedFix",
+   "fixNeedsConditionChange",
+   "reviewer",
+   "reviewedAt"
+  ],
+  "verdicts": [
+   "defect_confirmed",
+   "not_confirmed"
+  ],
+  "findingKeys": [
+   "defect",
+   "evidence",
+   "severity",
+   "servingUnsafe"
+  ],
+  "reviewer": "{kind:\"ai-agent\", provider:\"anthropic\", model:\"claude-opus-5-5\" or \"claude-fable-5-1\", agentId:<your own agent id>}; a fresh agent that did not author this bundle or the correction",
+  "bundleSha256": "sha256 of this bundle file bytes with LF line endings (manifest.json lists it)",
+  "reviewedAt": "actual ISO-8601 UTC time of the review, not a placeholder and not in the future"
+ }
+}
