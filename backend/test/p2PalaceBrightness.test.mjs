@@ -64,16 +64,21 @@ test('P2-reachable keys: P2-BR and P2-BR-DN are; the Menh key MDC-D1-D6/1#D1 and
     for (const b of [[DK.D1], [DK.P2_BR, DK.D1], [DK.P2_D6_LABELS]]) assert.throws(() => palacePendingDecisions({ encodeStatus: 'READY_PENDING_DECISION', blockers: b }), /PALACE_DECISION_BLOCKER_INVALID/);
 });
 
-test('nothing is adopted or pinned for MDC-P2BR/1 on this branch; v1 pins and runtime bases are untouched', () => {
+test('MDC-P2BR/1: only the one-off v2 owner record exists (OD-D1D6-P2-02, #606); v1 pins and runtime bases are untouched', () => {
     assert.deepEqual(JSON.parse(readRepo('backend/src/knowledge/semantics/domainContracts/adoptionPins.json')), [
         'b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3',
         '9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb', 'f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2',
         '77007cff8a4465b34e863a0d296c10d5c60df397e9c4ec803126e5a5bcfdda51']);
     const runtime = readRepo('backend/src/knowledge/v3Release/v3Runtime.js');
     assert.match(runtime, /V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f'/);
-    assert.match(runtime, /V3_DOMAIN_AUTHORITY_V2_BASE=null/);
-    for (const p of ['docs/planning/adoption/P2-BR.adoption.json', 'docs/planning/adoption/P2-BR.ai-delegated.json', 'docs/planning/adoption/v2/P2-BR.adoption.v2.json',
+    // The v2 base is NOT moved by the adoption PR; a separate reviewed PR moves it after merge.
+    assert.match(runtime, /V3_DOMAIN_AUTHORITY_V2_BASE='8bb26890320da7fd7cf233428b1127339a704995'/);
+    for (const p of ['docs/planning/adoption/P2-BR.adoption.json', 'docs/planning/adoption/P2-BR.ai-delegated.json',
         'docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json']) assert.throws(() => readRepo(p), /ENOENT/, p);
+    const record = readRepo('docs/planning/adoption/v2/P2-BR.adoption.v2.json');
+    const pinsV2 = JSON.parse(readRepo('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'));
+    assert.ok(pinsV2.includes(sha(record)), 'the v2 owner record is pinned in adoptionPins.v2.json');
+    assert.deepEqual(JSON.parse(record).statementsAdopted, ['S1', 'S2', 'S3']);
     // The W2 profile file keeps its unapproved state (approval comes only from a record, never from a file edit)
     const w2 = JSON.parse(readRepo('backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json'));
     assert.notEqual(w2.approval?.status, 'approved');

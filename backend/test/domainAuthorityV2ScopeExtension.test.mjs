@@ -27,17 +27,21 @@ const extension = (patch = {}) => JSON.stringify({ schema: V2_SCOPE_EXTENSION_SC
     contracts: [{ contractId: 'MDC-P2BR/1', decisions: ['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'] }], ...patch }, null, 2) + '\n';
 const PRIOR = GENESIS.contracts.map((c) => c.contractId);
 
-test('repository state: no scope extension is pinned; both copies of the pin list agree; no extension file exists', () => {
-    assert.deepEqual([...V2_SCOPE_EXTENSIONS], []);
-    assert.deepEqual([...V3_V2_SCOPE_EXTENSIONS], [...V2_SCOPE_EXTENSIONS]);
-    assert.equal(existsSync(join(root, EXT_PATH)), false);
-    assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/P2-BR.adoption.v2.json')), false);
-    const scoped = effectiveV2Scope({ genesis: GENESIS, readHead: () => null });
+test('repository state: exactly the one-off MDC-P2BR/1 extension is pinned (OD-D1D6-P2-02); both pin lists agree; bytes match', () => {
+    assert.deepEqual(V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), [{ path: EXT_PATH, sha256: 'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089' }]);
+    assert.deepEqual(V3_V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })));
+    const text = readFileSync(join(root, EXT_PATH), 'utf8');
+    assert.equal(hash(text), V2_SCOPE_EXTENSIONS[0].sha256);
+    const ext = parseV2ScopeExtension(text, hash(text), PRIOR);
+    assert.ok(ext);
+    assert.equal(ext.ownerInstruction.url, 'https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379');
+    assert.deepEqual(ext.contracts, [{ contractId: 'MDC-P2BR/1', decisions: ['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'] }]);
+    // Head-only, the extension is never active: it needs the trusted base (moved by a separate PR after merge).
+    const scoped = effectiveV2Scope({ genesis: GENESIS, readHead: (p) => readFileSync(join(root, p), 'utf8'), readBase: () => null, historyProblems: () => [] });
     assert.deepEqual(scoped.scope.map((s) => s.contractId), ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1']);
-    // With nothing pinned the report shape is unchanged (no scopeExtensions key).
     const r = resolveDomainContractAuthorityV2({ readText: (p) => { try { return readFileSync(join(root, p), 'utf8'); } catch { return null; } }, now: Date.now() });
-    assert.equal(Object.hasOwn(r.report, 'scopeExtensions'), false);
     assert.equal(r.report.contracts['MDC-P2BR/1'].adopted, false);
+    assert.equal(r.report.scopeExtensions[0].active, false);
 });
 
 test('parseV2ScopeExtension: exact pinned bytes, genesis link, owner-instruction URL and add-only contracts', () => {

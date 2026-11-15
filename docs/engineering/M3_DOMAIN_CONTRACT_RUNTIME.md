@@ -289,9 +289,9 @@ Owner decision OD-AUTH-HIST-1 selected option B of [FORWARD_OPTIONS](major-remai
 - `scripts/trust/authority-v2-adapter.mjs` `makeTrustedBaseV2` reuses the v1 acceptance checks (origin/main ancestry, base precedes HEAD, full SHAs, no shallow/replaced/Git-less history) and applies immutable-record / append-only-pin history to v2 paths only, starting at the single genesis introduction. v1 paths and `adoptionPins.json` are never consulted, so the v1 edge neither validates nor poisons v2.
 - `resolveDomainContractAuthorityV2` / `loadDomainContractAuthorityV2` mint a capability in mode `OWNER_ADOPTION_V2`, inspected with `inspectAuthorityV2` / `activeDecisionsV2` (the v1 helpers return nothing for it). Unknown operands, a v1 base, retired digests or missing v1 evidence close it. A contract active in both lanes is closed; there is no precedence or fallback.
 
-### Add-only scope extensions (PROPOSED; mechanism only; none pinned)
+### Add-only scope extensions (generic mechanism PROPOSED; authorized one-off for MDC-P2BR/1 only)
 
-> **Status: PROPOSED, not settled policy.** This section describes inert code added by draft PR #606. A reusable scope-extension mechanism is itself an authority-model change. [FORWARD_OPTIONS](major-remaining/authority-history/FORWARD_OPTIONS.md) requires a real decision to name the applicable contracts and any intended authority-model change. The owner has not decided whether to adopt this mechanism, either as reusable policy or as a one-off for `MDC-P2BR/1`. Until the owner decides, nothing below is governance. With nothing pinned, the code changes no behaviour.
+> **Status.** The generic, reusable mechanism stays PROPOSED and is not settled policy. The owner authorized it **only as a one-off for `MDC-P2BR/1`** in OD-D1D6-P2-02 (https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379): "a one-off authority-model change ... limited to this contract and not a reusable policy ... Any further scope extension needs a new decision." Exactly one extension is pinned: `AUTHORITY_V2.scope-001.json` (LF sha256 `e3ad08e9…89089`). A second extension needs a new owner decision on the mechanism itself, not only on the contract. The extension takes effect at runtime only after a separate reviewed PR moves `V3_DOMAIN_AUTHORITY_V2_BASE` to a main commit that carries it.
 
 The genesis scope cannot grow in place. An edited genesis closes the lane. A contract outside it (today `MDC-P2BR/1`) therefore needs a separate immutable **scope extension** at `docs/planning/adoption/v2/AUTHORITY_V2.scope-NNN.json` (schema `b3.domain-authority-v2-scope-extension/1`).
 
@@ -301,7 +301,7 @@ The genesis scope cannot grow in place. An edited genesis closes the lane. A con
 - **Failure.** A failing extension adds no scope and is never a lane-wide problem.
 - **What it grants.** It activates nothing. The added contract still needs its own pinned v2 record on the base.
 
-Both lists are empty, so the effective scope is exactly the genesis scope. A v2 owner record's citation keys come from `statementsAdopted`; a delegated record's come from `scope.decisionKeys`. The pending MDC-P2BR/1 adoption is described in [P2-BR.ADOPTION_HANDOFF.md](../planning/adoption/P2-BR.ADOPTION_HANDOFF.md). Tests: `backend/test/domainAuthorityV2ScopeExtension.test.mjs`.
+Both lists hold the single one-off pin (`V2_SCOPE_EXTENSIONS` in `authorityV2.js`, `V3_V2_SCOPE_EXTENSIONS` in `v3Inputs.js`). At the current base `8bb26890` the extension is not on the base, so the effective runtime scope is still exactly the genesis scope. A v2 owner record's citation keys come from `statementsAdopted`; a delegated record's come from `scope.decisionKeys`. The pending MDC-P2BR/1 adoption is described in [P2-BR.ADOPTION_HANDOFF.md](../planning/adoption/P2-BR.ADOPTION_HANDOFF.md). Tests: `backend/test/domainAuthorityV2ScopeExtension.test.mjs`.
 
 ### Runtime wiring (switched on)
 

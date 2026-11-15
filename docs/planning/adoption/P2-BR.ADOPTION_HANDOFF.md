@@ -1,7 +1,7 @@
 # MDC-P2BR/1 adoption handoff (pending one owner action)
 
 - **Prepared:** 2026-11-15 by Claude Code (claude-opus-5-5), Workstream C / Agent 7, on branch `domain/mdc-p2br1-activation` from `main` `e267b36a`.
-- **Status:** `MDC-P2BR/1` is implemented (#601, #602) and **not adopted**. Every key is inactive. Nothing is released, and no trusted-base pin, adoption pin or ledger has changed. `D6_LABELS_ACTIVE` stays `false`.
+- **Status (2026-11-15):** **adopted at head, not yet active.** The owner posted OD-D1D6-P2-02 (Option B, one-off) at https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379. Author `hptbee` (OWNER); created and last updated at `2026-11-15T11:06:37Z`; body verified byte-identical via the GitHub API. The record, the extension and the pins are on the PR branch only. They activate nothing until the owner merges and a **separate** PR moves `V3_DOMAIN_AUTHORITY_V2_BASE` (section 9). Nothing is released. `D6_LABELS_ACTIVE` stays `false`.
 - **Draft record:** [`P2-BR.adoption.v2.proposed.json`](P2-BR.adoption.v2.proposed.json) (schema `b3.owner-adoption-proposal/1`, status `PROPOSED_NOT_ADOPTED`). It holds the templates and contains no owner statement.
 
 ## 1. Why the owner decision alone does not activate anything
@@ -169,3 +169,44 @@ It does not adopt, activate or release anything. It does not append to `adoption
 **Why the suggested fix is not applied.** The suggestion was to set `binding.school` and `node.schoolRef` in the P2 encoder. That would break the /3 contract: `school` must be null, so every such unit would fail `SCHEMA_VIOLATION`. It would also give a unit a school binding that is decided only in the authority capability. Nothing is changed in `validate.js` or `p2Encoding.js`.
 
 **Condition for candidate PRs #611, #612 and G2.** The finding holds when those units are authored as /3 `STAR_PLACEMENT` packets compiled by `compileP2Placement`. A unit authored as a reviewed /2 unit for `validate.js` would need a real registered `schoolRef`, and that is a different path. A static invariant test was added, written but not run: `backend/test/p2BrightnessCompilePath.test.mjs`.
+
+## 9. Adoption performed on #606 and the remaining base move
+
+**Run.** `scripts/trust/finish-p2br-adoption.mjs` ran after `origin/main` `56856968` was merged into this branch. Its inputs were the URL above, the verbatim comment text (LF, unaltered), `--adopted-at 2026-11-15T11:06:37Z` and `--decision-id OD-D1D6-P2-02`. A `--dry-run` came first, then the real run.
+
+| Item | Value |
+|---|---|
+| Scope extension | `docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json`, LF sha256 `e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089`. One-off purpose text (Option B). Code-pinned in `V2_SCOPE_EXTENSIONS` and `V3_V2_SCOPE_EXTENSIONS` |
+| Owner record | `docs/planning/adoption/v2/P2-BR.adoption.v2.json`, LF sha256 `9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da`. Appended as the 4th entry of `adoptionPins.v2.json`. `ADOPT P2-DFR-BR/1` at `8149500f`, S1, S2, S3; `ownerStatement` is `github-issue-comment` |
+
+**Static integrity checks (no test suite run):**
+- The extension's verbatim text equals the comment body byte for byte.
+- Both code pin lists are equal, and the extension sha matches its bytes.
+- The record pin is present.
+- At the current runtime base `8bb26890`, the v2 lane has **no lane-wide problem** and the same 12 decisions as before (D-1, DN-COMBINED, L-10, the nine P2SETS keys).
+- MDC-P2BR/1 is refused there: `V2_CONTRACT_OUT_OF_SCOPE`, `ADOPTION_NOT_ON_TRUSTED_BASE`, …. The extension is inactive there: `V2_SCOPE_EXTENSION_NOT_ON_TRUSTED_BASE`.
+- `node backend/scripts/buildV3Release.mjs --check` exits 0 with **156 RELEASED / 12 WITHHELD of 168**. `v3-release.v1.json` is unchanged against `origin/main`.
+
+The unrun tests that pinned "nothing adopted" were updated: `p2PalaceBrightness`, `domainAuthorityV2`, `domainAuthorityV2Records` and `domainAuthorityV2ScopeExtension`.
+
+**Separate later PR (after the owner merges #606; never part of #606).** Let `<M>` be the full 40-hex SHA of the main merge commit of #606:
+
+```diff
+--- a/backend/src/knowledge/v3Release/v3Runtime.js
++++ b/backend/src/knowledge/v3Release/v3Runtime.js
+-// origin/main commit that contains the v2 records: merge 8bb26890 (#530) is the earliest main-line owner merge carrying the genesis, the
+-// v2 records and adoptionPins.v2.json, byte-identical to every file the v2 lane reads on main today. null would close the lane (v1 only).
++// origin/main commit that contains the v2 records: merge <M> (#606) carries the genesis, the v2 records, the one-off scope extension
++// AUTHORITY_V2.scope-001 (OD-D1D6-P2-02) and adoptionPins.v2.json. null would close the lane (v1 only).
+ // No environment variable, flag, option or request input sets or overrides it.
+-export const V3_DOMAIN_AUTHORITY_V2_BASE='8bb26890320da7fd7cf233428b1127339a704995';
++export const V3_DOMAIN_AUTHORITY_V2_BASE='<M>';
+```
+
+That PR must also:
+- update `docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md` ("Runtime wiring") and the tests that pin `8bb26890`: `p2PalaceBrightness`, `domainAuthorityV2Wiring` and any other test that matches the literal;
+- check at `<M>` that the genesis and the three existing v2 records are byte-identical, that the scope extension has one immutable introduction after the genesis, and that the pins are append-only;
+- confirm the combined capability then carries the 12 existing decisions plus `MDC-P2BR/1#P2-BR`, `#P2-BR-DN` and `#P2-D6-LABELS`, with the W2 approval still supplied by the v2 D-1 record;
+- run the focused authority tests and get an independent review.
+
+**Even after the base move, 0 cells are released.** The P2 units for the 19/21 eligible cells still need authoring, AI editorial verification, regression and release. The frontend D-6 flag is a separate labels-only change.

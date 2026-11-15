@@ -1,0 +1,22 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off scope extension of the AUTHORITY_V2 lane (Option B of docs/planning/adoption/P2-BR.ADOPTION_HANDOFF.md): adds contract MDC-P2BR/1 only, for owner decisions OD-D1D6-P2-01 and OD-D1D6-P2-01a. It is not a reusable policy; any further scope extension needs a new owner decision on the mechanism. Scope only: this file adopts no decision and activates nothing.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-D1D6-P2-02",
+    "url": "https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379",
+    "verbatim": "OD-D1D6-P2-02: As a one-off authority-model change to the lane set up under OD-AUTH-HIST-1, limited to this contract and not a reusable policy, I authorize the single scope extension AUTHORITY_V2.scope-001 proposed in PR #606, adding contract MDC-P2BR/1 (decisions P2-BR, P2-BR-DN, P2-D6-LABELS) to the AUTHORITY_V2 scope, and ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3. Any further scope extension needs a new decision.",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-P2BR/1",
+      "decisions": [
+        "P2-BR",
+        "P2-BR-DN",
+        "P2-D6-LABELS"
+      ]
+    }
+  ]
+}

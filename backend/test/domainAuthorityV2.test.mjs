@@ -73,6 +73,8 @@ test('positive control: a pinned, accepted, immutable v2 record activates exactl
 
 test('canonical v2 lane ships exactly the three genesis-scope delegated records and their pins; genesis parses only with its pinned bytes', () => {
     const shipped = ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1'].map(id => hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
+    // + the one-off MDC-P2BR/1 owner record (OD-D1D6-P2-02, scope extension AUTHORITY_V2.scope-001), appended last.
+    shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-P2BR/1')), 'utf8')));
     assert.deepEqual(adoptionPinsV2, shipped);
     assert.equal(hash(GENESIS), V2_GENESIS_SHA256);
     const g = parseV2Genesis(GENESIS);
