@@ -31,6 +31,10 @@
               "positive": null,
               "negative": null
             },
+            "W2_FOLD_P2": {
+              "positive": null,
+              "negative": null
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -140,6 +144,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -165,6 +170,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
@@ -190,6 +196,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -293,6 +300,47 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 6,
+                  "year": 1987,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_am",
+                  "thien_dong"
+                ],
+                "solo": false,
+                "hourBranch": 10,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 6,
+                  "year": 1986,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -366,6 +414,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -391,6 +440,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -416,6 +466,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -510,6 +561,46 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 6,
+                  "year": 1986,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 12,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dậu",
+                "branchId": 10,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "M",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -583,6 +674,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -608,6 +700,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -633,6 +726,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -696,6 +790,47 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 5,
+                  "year": 1984,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tị",
+                "branchId": 6,
+                "majors": [
+                  "liem_trinh",
+                  "tham_lang"
+                ],
+                "solo": false,
+                "hourBranch": 4,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 9,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -883,6 +1018,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -908,6 +1044,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -933,6 +1070,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -1022,6 +1160,46 @@
                 ],
                 "solo": true,
                 "hourBranch": 1,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 9,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 8,
+                  "year": 1984,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thân",
+                "branchId": 9,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 4,
                 "displayedT1": "Đ",
                 "result": "NO_MATCH",
                 "why": []
@@ -1154,10 +1332,37 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
+                "month": 11,
+                "year": 1984,
+                "hour": 0,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Dần",
+              "branchId": 3,
+              "majors": [
+                "tham_lang"
+              ],
+              "solo": true,
+              "hourBranch": 1,
+              "displayedT1": "Đ",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
               }
             },
             {
@@ -1179,39 +1384,15 @@
               "results": {
                 "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
+                "W2_FOLD_P2": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
               }
-            },
-            {
-              "input": {
-                "day": 15,
-                "month": 3,
-                "year": 1993,
-                "hour": 0,
-                "gender": -1
-              },
-              "functionPalaceBranch": "Ngọ",
-              "branchId": 7,
-              "majors": [
-                "tham_lang"
-              ],
-              "solo": true,
-              "hourBranch": 1,
-              "displayedT1": "H",
-              "results": {
-                "W2_FOLD": "MATCH",
-                "W2_FOLD_DN": "MATCH",
-                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
-                "T1": "NO_MATCH",
-                "WQC": "MATCH",
-                "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
-              }
             }
           ],
-          "uncertainSeatCount": 6
+          "uncertainSeatCount": 7
         }
       ]
     },
@@ -1266,6 +1447,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 9,
+                  "year": 1991,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "cu_mon"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1989,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thìn",
+                "branchId": 5,
+                "majors": [
+                  "cu_mon"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -1450,6 +1671,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -1475,6 +1697,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -1501,6 +1724,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -1520,6 +1744,10 @@
               "negative": null
             },
             "W2_FOLD_DN": {
+              "positive": null,
+              "negative": null
+            },
+            "W2_FOLD_P2": {
               "positive": null,
               "negative": null
             },
@@ -1632,6 +1860,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -1657,6 +1886,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
@@ -1682,6 +1912,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -1785,6 +2016,47 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 8,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_am",
+                  "thien_dong"
+                ],
+                "solo": false,
+                "hourBranch": 1,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 5,
+                  "year": 1989,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -1858,6 +2130,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -1883,6 +2156,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -1908,6 +2182,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -2002,6 +2277,46 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 5,
+                  "year": 1989,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 11,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dậu",
+                "branchId": 10,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "M",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -2075,6 +2390,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -2100,6 +2416,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -2125,6 +2442,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -2169,6 +2487,28 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": null,
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 11,
+                  "year": 1984,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": null,
               "negative": {
                 "input": {
@@ -2302,6 +2642,32 @@
             {
               "input": {
                 "day": 15,
+                "month": 7,
+                "year": 1986,
+                "hour": 18,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Dần",
+              "branchId": 3,
+              "majors": [
+                "tham_lang"
+              ],
+              "solo": true,
+              "hourBranch": 10,
+              "displayedT1": "Đ",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
                 "month": 6,
                 "year": 1986,
                 "hour": 12,
@@ -2318,6 +2684,7 @@
               "results": {
                 "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
+                "W2_FOLD_P2": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -2343,40 +2710,15 @@
               "results": {
                 "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
+                "W2_FOLD_P2": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
               }
-            },
-            {
-              "input": {
-                "day": 15,
-                "month": 6,
-                "year": 1987,
-                "hour": 18,
-                "gender": -1
-              },
-              "functionPalaceBranch": "Sửu",
-              "branchId": 2,
-              "majors": [
-                "tham_lang",
-                "vu_khuc"
-              ],
-              "solo": false,
-              "hourBranch": 10,
-              "displayedT1": "M",
-              "results": {
-                "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
-                "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
-                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
-                "T1": "MATCH",
-                "WQC": "MATCH",
-                "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
-              }
             }
           ],
-          "uncertainSeatCount": 4
+          "uncertainSeatCount": 5
         },
         {
           "clauseId": "J2:747#2",
@@ -2425,6 +2767,47 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1985,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tị",
+                "branchId": 6,
+                "majors": [
+                  "liem_trinh",
+                  "tham_lang"
+                ],
+                "solo": false,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 11,
+                  "year": 1984,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -2612,6 +2995,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -2637,6 +3021,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -2662,6 +3047,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -2765,6 +3151,47 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 10,
+                  "year": 1986,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dần",
+                "branchId": 3,
+                "majors": [
+                  "cu_mon",
+                  "thai_duong"
+                ],
+                "solo": false,
+                "hourBranch": 1,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 2,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "cu_mon"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "V",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -2914,6 +3341,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -2940,6 +3368,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -2959,6 +3388,10 @@
               "negative": null
             },
             "W2_FOLD_DN": {
+              "positive": null,
+              "negative": null
+            },
+            "W2_FOLD_P2": {
               "positive": null,
               "negative": null
             },
@@ -3071,6 +3504,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -3096,6 +3530,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
@@ -3121,6 +3556,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -3183,6 +3619,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 3,
+                  "year": 1988,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "Đ",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 3,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Sửu",
+                "branchId": 2,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -3350,10 +3826,37 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
+                "month": 10,
+                "year": 1985,
+                "hour": 18,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Tị",
+              "branchId": 6,
+              "majors": [
+                "thien_co"
+              ],
+              "solo": true,
+              "hourBranch": 10,
+              "displayedT1": "V",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
               }
             },
             {
@@ -3375,40 +3878,15 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
               }
-            },
-            {
-              "input": {
-                "day": 15,
-                "month": 11,
-                "year": 1984,
-                "hour": 0,
-                "gender": -1
-              },
-              "functionPalaceBranch": "Mão",
-              "branchId": 4,
-              "majors": [
-                "cu_mon",
-                "thien_co"
-              ],
-              "solo": false,
-              "hourBranch": 1,
-              "displayedT1": "M",
-              "results": {
-                "W2_FOLD": "NO_MATCH",
-                "W2_FOLD_DN": "NO_MATCH",
-                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
-                "T1": "MATCH",
-                "WQC": "NO_MATCH",
-                "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
-              }
             }
           ],
-          "uncertainSeatCount": 6
+          "uncertainSeatCount": 7
         },
         {
           "clauseId": "J2:739#2",
@@ -3456,6 +3934,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 3,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Sửu",
+                "branchId": 2,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "Đ",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 3,
+                  "year": 1988,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -3622,6 +4140,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -3647,6 +4166,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -3672,6 +4192,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -3737,6 +4258,46 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 25,
+                  "month": 5,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thìn",
+                "branchId": 5,
+                "majors": [
+                  "thai_duong"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 3,
+                  "month": 7,
+                  "year": 1992,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_duong"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -3810,6 +4371,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "UNRESOLVED(DN_GRADE_DISAGREE)",
+                "W2_FOLD_P2": "UNRESOLVED(DN_GRADE_DISAGREE)",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -3835,6 +4397,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "UNRESOLVED(DN_BOUNDARY_OPEN)",
+                "W2_FOLD_P2": "UNRESOLVED(DN_BOUNDARY_OPEN)",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -3860,6 +4423,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -3879,6 +4443,46 @@
               "negative": null
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 3,
+                  "month": 7,
+                  "year": 1992,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_duong"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 25,
+                  "month": 5,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thìn",
+                "branchId": 5,
+                "majors": [
+                  "thai_duong"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "V",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 3,
@@ -3991,6 +4595,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "UNRESOLVED(DN_GRADE_DISAGREE)",
+                "W2_FOLD_P2": "UNRESOLVED(DN_GRADE_DISAGREE)",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4016,6 +4621,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "UNRESOLVED(DN_BOUNDARY_OPEN)",
+                "W2_FOLD_P2": "UNRESOLVED(DN_BOUNDARY_OPEN)",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4041,6 +4647,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4144,6 +4751,47 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1987,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_am",
+                  "thien_dong"
+                ],
+                "solo": false,
+                "hourBranch": 7,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 10,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -4217,6 +4865,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4242,6 +4891,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4267,6 +4917,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4361,6 +5012,46 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 10,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 10,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dậu",
+                "branchId": 10,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "M",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -4434,6 +5125,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4459,6 +5151,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4484,6 +5177,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -4587,6 +5281,47 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 9,
+                  "year": 1986,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tị",
+                "branchId": 6,
+                "majors": [
+                  "liem_trinh",
+                  "tham_lang"
+                ],
+                "solo": false,
+                "hourBranch": 10,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -4734,6 +5469,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -4759,6 +5495,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -4784,6 +5521,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -4887,6 +5625,47 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 6,
+                  "year": 1987,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dần",
+                "branchId": 3,
+                "majors": [
+                  "cu_mon",
+                  "thai_duong"
+                ],
+                "solo": false,
+                "hourBranch": 10,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1989,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "cu_mon"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "V",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -5036,6 +5815,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -5062,6 +5842,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -5124,6 +5905,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 10,
+                  "year": 1985,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "Đ",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 2,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Sửu",
+                "branchId": 2,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -5291,10 +6112,37 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
+                "month": 4,
+                "year": 1988,
+                "hour": 6,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Tị",
+              "branchId": 6,
+              "majors": [
+                "thien_co"
+              ],
+              "solo": true,
+              "hourBranch": 4,
+              "displayedT1": "V",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
               }
             },
             {
@@ -5316,40 +6164,15 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
               }
-            },
-            {
-              "input": {
-                "day": 15,
-                "month": 7,
-                "year": 1986,
-                "hour": 18,
-                "gender": -1
-              },
-              "functionPalaceBranch": "Mão",
-              "branchId": 4,
-              "majors": [
-                "cu_mon",
-                "thien_co"
-              ],
-              "solo": false,
-              "hourBranch": 10,
-              "displayedT1": "M",
-              "results": {
-                "W2_FOLD": "NO_MATCH",
-                "W2_FOLD_DN": "NO_MATCH",
-                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
-                "T1": "MATCH",
-                "WQC": "NO_MATCH",
-                "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
-              }
             }
           ],
-          "uncertainSeatCount": 6
+          "uncertainSeatCount": 7
         },
         {
           "clauseId": "J2:714#2",
@@ -5397,6 +6220,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 2,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Sửu",
+                "branchId": 2,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "Đ",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 10,
+                  "year": 1985,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -5563,6 +6426,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -5588,6 +6452,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -5613,6 +6478,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -5675,6 +6541,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 7,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "pha_quan"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "M",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 6,
+                  "year": 1986,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dần",
+                "branchId": 3,
+                "majors": [
+                  "pha_quan"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -5843,6 +6749,32 @@
             {
               "input": {
                 "day": 15,
+                "month": 9,
+                "year": 1985,
+                "hour": 12,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Thân",
+              "branchId": 9,
+              "majors": [
+                "pha_quan"
+              ],
+              "solo": true,
+              "hourBranch": 7,
+              "displayedT1": "H",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
                 "month": 6,
                 "year": 1984,
                 "hour": 12,
@@ -5860,6 +6792,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -5886,6 +6819,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -5893,7 +6827,7 @@
               }
             }
           ],
-          "uncertainSeatCount": 2
+          "uncertainSeatCount": 3
         },
         {
           "clauseId": "J2:726#2",
@@ -5942,6 +6876,47 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 4,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "liem_trinh",
+                  "pha_quan"
+                ],
+                "solo": false,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 7,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "pha_quan"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "M",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -6129,6 +7104,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -6154,6 +7130,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -6180,6 +7157,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -6283,6 +7261,47 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 9,
+                  "year": 1984,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_am",
+                  "thien_dong"
+                ],
+                "solo": false,
+                "hourBranch": 4,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 3,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -6356,6 +7375,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -6381,6 +7401,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -6406,6 +7427,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -6500,6 +7522,46 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 3,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 6,
+                  "year": 1990,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dậu",
+                "branchId": 10,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "M",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -6573,6 +7635,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -6598,6 +7661,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -6623,6 +7687,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -6724,6 +7789,46 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 6,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "pha_quan"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "M",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 5,
+                  "year": 1994,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dần",
+                "branchId": 3,
+                "majors": [
+                  "pha_quan"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -6854,6 +7959,32 @@
               "input": {
                 "day": 15,
                 "month": 2,
+                "year": 1986,
+                "hour": 0,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Thân",
+              "branchId": 9,
+              "majors": [
+                "pha_quan"
+              ],
+              "solo": true,
+              "hourBranch": 1,
+              "displayedT1": "H",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
+                "month": 2,
                 "year": 1995,
                 "hour": 6,
                 "gender": -1
@@ -6870,6 +8001,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -6896,6 +8028,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -6903,7 +8036,7 @@
               }
             }
           ],
-          "uncertainSeatCount": 2
+          "uncertainSeatCount": 3
         }
       ]
     },
@@ -6941,6 +8074,29 @@
               "negative": null
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 2,
+                  "year": 1984,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_am",
+                  "thien_dong"
+                ],
+                "solo": false,
+                "hourBranch": 10,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": null
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -7036,6 +8192,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7061,6 +8218,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7086,6 +8244,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7180,6 +8339,46 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 2,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 2,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dậu",
+                "branchId": 10,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "M",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -7253,6 +8452,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7278,6 +8478,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7303,6 +8504,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7365,6 +8567,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 6,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Sửu",
+                "branchId": 2,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "Đ",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 12,
+                  "year": 1987,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -7531,6 +8773,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -7556,6 +8799,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -7581,6 +8825,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -7607,6 +8852,28 @@
               "negative": null
             },
             "W2_FOLD_DN": {
+              "positive": null,
+              "negative": {
+                "input": {
+                  "day": 3,
+                  "month": 4,
+                  "year": 1990,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_duong"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": null,
               "negative": {
                 "input": {
@@ -7701,6 +8968,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "UNRESOLVED(DN_BOUNDARY_OPEN)",
+                "W2_FOLD_P2": "UNRESOLVED(DN_BOUNDARY_OPEN)",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7726,6 +8994,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "UNRESOLVED(DN_GRADE_DISAGREE)",
+                "W2_FOLD_P2": "UNRESOLVED(DN_GRADE_DISAGREE)",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7751,6 +9020,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7770,6 +9040,46 @@
               "negative": null
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 3,
+                  "month": 4,
+                  "year": 1990,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_duong"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 2,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thìn",
+                "branchId": 5,
+                "majors": [
+                  "thai_duong"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "V",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 3,
@@ -7882,6 +9192,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "UNRESOLVED(DN_BOUNDARY_OPEN)",
+                "W2_FOLD_P2": "UNRESOLVED(DN_BOUNDARY_OPEN)",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7907,6 +9218,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "UNRESOLVED(DN_GRADE_DISAGREE)",
+                "W2_FOLD_P2": "UNRESOLVED(DN_GRADE_DISAGREE)",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -7932,6 +9244,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(DN_GRADE_OPEN)",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(DN_GRADE_OPEN)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -8035,6 +9348,47 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1986,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thai_am",
+                  "thien_dong"
+                ],
+                "solo": false,
+                "hourBranch": 10,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 7,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -8108,6 +9462,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -8133,6 +9488,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -8158,6 +9514,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -8252,6 +9609,46 @@
                 "why": []
               }
             },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 7,
+                  "year": 1984,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Mão",
+                "branchId": 4,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 4,
+                  "year": 1984,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Dậu",
+                "branchId": 10,
+                "majors": [
+                  "thai_am"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "M",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
             "W2_RAW": {
               "positive": null,
               "negative": null
@@ -8325,6 +9722,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -8350,6 +9748,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -8375,6 +9774,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "UNRESOLVED(CELL_INFERRED)",
@@ -8471,6 +9871,46 @@
                 ],
                 "solo": true,
                 "hourBranch": 4,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1984,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 12,
+                  "year": 1989,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thân",
+                "branchId": 9,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 1,
                 "displayedT1": "Đ",
                 "result": "NO_MATCH",
                 "why": []
@@ -8603,10 +10043,37 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
+                "month": 9,
+                "year": 1985,
+                "hour": 6,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Dần",
+              "branchId": 3,
+              "majors": [
+                "tham_lang"
+              ],
+              "solo": true,
+              "hourBranch": 4,
+              "displayedT1": "Đ",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
               }
             },
             {
@@ -8628,39 +10095,15 @@
               "results": {
                 "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
+                "W2_FOLD_P2": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
               }
-            },
-            {
-              "input": {
-                "day": 15,
-                "month": 1,
-                "year": 1990,
-                "hour": 6,
-                "gender": -1
-              },
-              "functionPalaceBranch": "Ngọ",
-              "branchId": 7,
-              "majors": [
-                "tham_lang"
-              ],
-              "solo": true,
-              "hourBranch": 4,
-              "displayedT1": "H",
-              "results": {
-                "W2_FOLD": "MATCH",
-                "W2_FOLD_DN": "MATCH",
-                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
-                "T1": "NO_MATCH",
-                "WQC": "MATCH",
-                "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
-              }
             }
           ],
-          "uncertainSeatCount": 6
+          "uncertainSeatCount": 7
         },
         {
           "clauseId": "J2:645#2",
@@ -8709,6 +10152,47 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 3,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tị",
+                "branchId": 6,
+                "majors": [
+                  "liem_trinh",
+                  "tham_lang"
+                ],
+                "solo": false,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1984,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -8896,6 +10380,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -8921,6 +10406,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -8946,6 +10432,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -9048,6 +10535,28 @@
                 "result": "NO_MATCH",
                 "why": []
               }
+            },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1987,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_luong"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": null
             },
             "W2_RAW": {
               "positive": null,
@@ -9195,6 +10704,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -9220,6 +10730,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -9245,6 +10756,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -9252,7 +10764,7 @@
               }
             }
           ],
-          "uncertainSeatCount": 8
+          "uncertainSeatCount": 9
         },
         {
           "clauseId": "J2:649#2",
@@ -9282,6 +10794,28 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": null,
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1987,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_luong"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "V",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": null,
               "negative": {
                 "input": {
@@ -9430,6 +10964,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
@@ -9455,6 +10990,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
@@ -9481,6 +11017,7 @@
               "results": {
                 "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
+                "W2_FOLD_P2": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -9577,6 +11114,46 @@
                 ],
                 "solo": true,
                 "hourBranch": 10,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 9,
+                  "year": 1985,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 5,
+                  "year": 1990,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thân",
+                "branchId": 9,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 7,
                 "displayedT1": "Đ",
                 "result": "NO_MATCH",
                 "why": []
@@ -9709,10 +11286,37 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
+                "month": 2,
+                "year": 1986,
+                "hour": 18,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Dần",
+              "branchId": 3,
+              "majors": [
+                "tham_lang"
+              ],
+              "solo": true,
+              "hourBranch": 10,
+              "displayedT1": "Đ",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
               }
             },
             {
@@ -9734,39 +11338,15 @@
               "results": {
                 "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
+                "W2_FOLD_P2": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
               }
-            },
-            {
-              "input": {
-                "day": 15,
-                "month": 6,
-                "year": 1986,
-                "hour": 18,
-                "gender": -1
-              },
-              "functionPalaceBranch": "Ngọ",
-              "branchId": 7,
-              "majors": [
-                "tham_lang"
-              ],
-              "solo": true,
-              "hourBranch": 10,
-              "displayedT1": "H",
-              "results": {
-                "W2_FOLD": "MATCH",
-                "W2_FOLD_DN": "MATCH",
-                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
-                "T1": "NO_MATCH",
-                "WQC": "MATCH",
-                "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
-              }
             }
           ],
-          "uncertainSeatCount": 6
+          "uncertainSeatCount": 7
         }
       ]
     },
@@ -9855,6 +11435,46 @@
                 ],
                 "solo": true,
                 "hourBranch": 10,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 10,
+                  "year": 1985,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 4,
+                  "year": 1988,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thân",
+                "branchId": 9,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 7,
                 "displayedT1": "Đ",
                 "result": "NO_MATCH",
                 "why": []
@@ -9987,10 +11607,37 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
+              }
+            },
+            {
+              "input": {
+                "day": 15,
+                "month": 12,
+                "year": 1984,
+                "hour": 18,
+                "gender": -1
+              },
+              "functionPalaceBranch": "Dần",
+              "branchId": 3,
+              "majors": [
+                "tham_lang"
+              ],
+              "solo": true,
+              "hourBranch": 10,
+              "displayedT1": "Đ",
+              "results": {
+                "W2_FOLD": "NO_MATCH",
+                "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
+                "T1": "NO_MATCH",
+                "WQC": "NO_MATCH",
+                "AGREE": "NO_MATCH"
               }
             },
             {
@@ -10012,39 +11659,15 @@
               "results": {
                 "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
+                "W2_FOLD_P2": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
                 "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
               }
-            },
-            {
-              "input": {
-                "day": 15,
-                "month": 8,
-                "year": 1990,
-                "hour": 0,
-                "gender": -1
-              },
-              "functionPalaceBranch": "Ngọ",
-              "branchId": 7,
-              "majors": [
-                "tham_lang"
-              ],
-              "solo": true,
-              "hourBranch": 1,
-              "displayedT1": "H",
-              "results": {
-                "W2_FOLD": "MATCH",
-                "W2_FOLD_DN": "MATCH",
-                "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
-                "T1": "NO_MATCH",
-                "WQC": "MATCH",
-                "AGREE": "UNRESOLVED(OPTIONS_DISAGREE)"
-              }
             }
           ],
-          "uncertainSeatCount": 6
+          "uncertainSeatCount": 7
         },
         {
           "clauseId": "J2:562#2",
@@ -10093,6 +11716,47 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 7,
+                  "year": 1985,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tị",
+                "branchId": 6,
+                "majors": [
+                  "liem_trinh",
+                  "tham_lang"
+                ],
+                "solo": false,
+                "hourBranch": 1,
+                "displayedT1": "H",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 10,
+                  "year": 1985,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "tham_lang"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -10280,6 +11944,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "NO_MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -10305,6 +11970,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -10330,6 +11996,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -10392,6 +12059,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 4,
+                  "year": 1987,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "cu_mon"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 3,
+                  "year": 1991,
+                  "hour": 18,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Thìn",
+                "branchId": 5,
+                "majors": [
+                  "cu_mon"
+                ],
+                "solo": true,
+                "hourBranch": 10,
+                "displayedT1": "H",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -10576,6 +12283,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -10601,6 +12309,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -10627,6 +12336,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -10646,6 +12356,10 @@
               "negative": null
             },
             "W2_FOLD_DN": {
+              "positive": null,
+              "negative": null
+            },
+            "W2_FOLD_P2": {
               "positive": null,
               "negative": null
             },
@@ -10758,6 +12472,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -10783,6 +12498,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
@@ -10808,6 +12524,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -10870,6 +12587,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1985,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "Đ",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 5,
+                  "year": 1989,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Sửu",
+                "branchId": 2,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -11055,6 +12812,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -11080,6 +12838,7 @@
               "results": {
                 "W2_FOLD": "NO_MATCH",
                 "W2_FOLD_DN": "NO_MATCH",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "NO_MATCH",
@@ -11105,6 +12864,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -11160,6 +12920,46 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 5,
+                  "year": 1989,
+                  "hour": 6,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Sửu",
+                "branchId": 2,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 4,
+                "displayedT1": "Đ",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 1,
+                  "year": 1985,
+                  "hour": 0,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_co"
+                ],
+                "solo": true,
+                "hourBranch": 1,
+                "displayedT1": "Đ",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -11326,6 +13126,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -11351,6 +13152,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_FOLD_DN": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
+                "W2_FOLD_P2": "UNRESOLVED(OVERLAY_PENDING_QBR01A)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -11376,6 +13178,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -11420,6 +13223,28 @@
               "negative": null
             },
             "W2_FOLD_DN": {
+              "positive": {
+                "input": {
+                  "day": 15,
+                  "month": 7,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_luong"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "V",
+                "result": "MATCH",
+                "why": []
+              },
+              "negative": null
+            },
+            "W2_FOLD_P2": {
               "positive": {
                 "input": {
                   "day": 15,
@@ -11568,6 +13393,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -11593,6 +13419,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY,NO_REFERENT)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY,NO_REFERENT)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY,NO_REFERENT)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "NO_MATCH",
@@ -11618,6 +13445,7 @@
               "results": {
                 "W2_FOLD": "MATCH",
                 "W2_FOLD_DN": "MATCH",
+                "W2_FOLD_P2": "MATCH",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",
@@ -11655,6 +13483,28 @@
               }
             },
             "W2_FOLD_DN": {
+              "positive": null,
+              "negative": {
+                "input": {
+                  "day": 15,
+                  "month": 7,
+                  "year": 1984,
+                  "hour": 12,
+                  "gender": -1
+                },
+                "functionPalaceBranch": "Tí",
+                "branchId": 1,
+                "majors": [
+                  "thien_luong"
+                ],
+                "solo": true,
+                "hourBranch": 7,
+                "displayedT1": "V",
+                "result": "NO_MATCH",
+                "why": []
+              }
+            },
+            "W2_FOLD_P2": {
               "positive": null,
               "negative": {
                 "input": {
@@ -11803,6 +13653,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
@@ -11828,6 +13679,7 @@
               "results": {
                 "W2_FOLD": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)",
                 "W2_FOLD_DN": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)",
+                "W2_FOLD_P2": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "MATCH",
                 "WQC": "MATCH",
@@ -11854,6 +13706,7 @@
               "results": {
                 "W2_FOLD": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_FOLD_DN": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
+                "W2_FOLD_P2": "CONTESTED(CROSS_LINE_GRADE_CONTEST)",
                 "W2_RAW": "UNRESOLVED(FOLD_NOT_APPROVED)",
                 "T1": "NO_MATCH",
                 "WQC": "MATCH",

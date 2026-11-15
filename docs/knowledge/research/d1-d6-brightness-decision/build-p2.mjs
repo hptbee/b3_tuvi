@@ -24,7 +24,9 @@ export const BASELINE = '9c85cdc37ec267e92b21949a04abdbf3c27f02fd';
 export const OUTPUTS = {p2: 'p2-impact.json', witnesses: 'witnesses.json', p2Md: 'P2_IMPACT.md', witnessesMd: 'CHART_WITNESSES.md'};
 const J2_PATH = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
 const BRN = ['', 'Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
-export const PROFILES = ['W2_FOLD', 'W2_FOLD_DN', 'W2_RAW', 'T1', 'WQC', 'AGREE'];
+export const PROFILES = ['W2_FOLD', 'W2_FOLD_DN', 'W2_FOLD_P2', 'W2_RAW', 'T1', 'WQC', 'AGREE'];
+/** The rule the owner chose for P2 (OD-D1D6-P2-01 option B with Q3, clarified by OD-D1D6-P2-01a: every leaf at a 閑 seat is UNRESOLVED). */
+export const DECIDED_PROFILE = 'W2_FOLD_P2';
 
 // The 27 BLOCKED_D1 cells: [palace, star, J2 entry line, grade-keyed clauses]. A clause is located in its J2 line by a short quote
 // of its grade-keyed opening (first occurrence) and its length in characters; only the quote is stored here, the full clause is
@@ -114,6 +116,7 @@ export const CLASS_LEGEND = {1: 'D-1 only (an executable solo-seat clause with n
 const PROFILE_TEXT = {
     W2_FOLD: 'w2-iztro-juan2 v1, SYNTHETIC approval covering INF-W2-FOLD-01, J2 binding adopted (D1-B), via createD1Hook on a chart copy with the function palace relabelled menh (simulates the unresolved DK.D1 P2 extension); BR-CONTEST/1 agreement, Q-BR-01a overlay held, R13 no-referent held; Thai Duong DN_GRADE_OPEN',
     W2_FOLD_DN: 'W2_FOLD plus DN-COMBINED (S2) extended to the P2 palace (decides Thai Duong only at Tý/Ngọ hours)',
+    W2_FOLD_P2: 'DECIDED P2 RULE (owner decision OD-D1D6-P2-01 option B with Q1a-Q1e and Q3, clarified by OD-D1D6-P2-01a): W2_FOLD_DN with the strict 閑 rule, every brightness leaf at a seat carrying the 閑 overlay is UNRESOLVED (OVERLAY_PENDING_QBR01A); the printed base grade of a 閑 seat is never used. DN-COMBINED for Nô Bộc / Tài Bạch is decided by Q3, so it is not counted as a further ruling',
     W2_RAW: 'w2-iztro-juan2 approved WITHOUT the fold (covers [])',
     T1: 'rt-engine-convention table (= engine display = Tân Biên T1 §3), word map 廟→M 旺→V 陷→H (d1-options D1-C style, cross-profile for J2 clauses)',
     WQC: 'wqc-qing-ws2 comparison table, 陷→落陷; INFERRED cells UNRESOLVED (d1-options rule)',
@@ -208,6 +211,9 @@ export async function buildP2() {
         const c = combinedThaiDuongLeaf({seatGrade: cell.grade, birth: dn.birth, evaluateUnder: (x) => (words.includes(x) ? 'MATCH' : 'NO_MATCH')});
         return c.result === 'UNRESOLVED' ? {r: 'UNRESOLVED', why: [c.reason]} : {r: c.result, why: []};
     };
+    // OD-D1D6-P2-01a: at a seat carrying the 閑 overlay every P2 leaf is UNRESOLVED, whatever the printed base grade (a contest that
+    // disagrees stays CONTESTED: it is undecided either way).
+    const strictIdle = (star, b, r) => ((W2C.cells[star]?.[String(b)]?.overlay ?? []).length && (r.r === 'MATCH' || r.r === 'NO_MATCH') ? {r: 'UNRESOLVED', why: ['OVERLAY_PENDING_QBR01A']} : r);
     const evalAll = (chart, fn, star, words) => {
         const env = {normalized: relabel(chart.normalized, fn), chartRef: {hourBranch: chart.hourBranch}, inputMissing: false};
         const b = chart.normalized.palaces.find((p) => p.functionId === fn).branchId;
@@ -215,6 +221,7 @@ export async function buildP2() {
             TODAY: orWords(words.map((w) => hookWord(hookToday, env, star, w))),
             W2_FOLD: orWords(words.map((w) => hookWord(hookFold, env, star, w))),
             W2_FOLD_DN: star === 'thai_duong' ? dnSet(b, chart.hourBranch, words) : orWords(words.map((w) => hookWord(hookFoldDn, env, star, w))),
+            W2_FOLD_P2: star === 'thai_duong' ? strictIdle(star, b, dnSet(b, chart.hourBranch, words)) : orWords(words.map((w) => strictIdle(star, b, hookWord(hookFoldDn, env, star, w)))),
             W2_RAW: orWords(words.map((w) => hookWord(hookRaw, env, star, w))),
             T1: orWords(words.map((w) => tableWord(RT, RT_MAP, star, b, w))),
             WQC: orWords(words.map((w) => tableWord(WQC, WQC_MAP, star, b, w))),
@@ -275,7 +282,7 @@ export async function buildP2() {
                     undecidedSeats: undecided.length, seatsTotal: evals.length, tally};
                 wper[p] = {positive: w(pick(p, 'MATCH'), p), negative: w(pick(p, 'NO_MATCH'), p)};
             }
-            const unc = evals.filter((e) => new Set(['W2_FOLD', 'W2_FOLD_DN', 'T1', 'WQC'].map((p) => e.results[p].r)).size > 1).sort((a, b) => (b.solo - a.solo) || (a.branchId - b.branchId));
+            const unc = evals.filter((e) => new Set(['W2_FOLD', 'W2_FOLD_DN', 'W2_FOLD_P2', 'T1', 'WQC'].map((p) => e.results[p].r)).size > 1).sort((a, b) => (b.solo - a.solo) || (a.branchId - b.branchId));
             const byBranch = Object.fromEntries([...new Set(evals.map((e) => e.branchId))].sort((a, b) => a - b).map((b) => [BRN[b], Object.fromEntries(PROFILES.map((p) => [p, evals.find((x) => x.branchId === b).results[p].r]))]));
             clauses.push({clauseId, j2Line: s.line, locator: `derived-juan2.txt:${s.line}`, quote: s.quote, start, length: s.length, clauseSha256: sha(clause), words: s.words, polarity: s.polarity, otherOperands: s.other,
                 predicate: {op: 'brightness', star, target: fn, gradeWords: s.words, combination: s.words.length > 1 ? 'ANY_OF' : 'ONE', location: 'branch of the function palace holding the star (host seat)'},
@@ -302,6 +309,8 @@ export async function buildP2() {
         }
         const k = classification.W2_FOLD;
         const full = k.class === 1 && clauses.some((cl) => k.bestClauses.includes(cl.clauseId) && cl.perProfile.W2_FOLD.undecidedSeats === 0);
+        const kd = classification[DECIDED_PROFILE];
+        const fullDecided = kd.class === 1 && clauses.some((cl) => kd.bestClauses.includes(cl.clauseId) && cl.perProfile[DECIDED_PROFILE].undecidedSeats === 0);
         const rel = units.filter((u) => u.id.startsWith(`P2:${star}:${fn}:`));
         const note = notes[`${fn}:${star}`] ?? (() => { throw Error('note ' + fn + star); })();
         cells.push({
@@ -314,6 +323,7 @@ export async function buildP2() {
             bestClauses: Object.fromEntries(PROFILES.map((p) => [p, classification[p].bestClauses])),
             needsByProfile: Object.fromEntries(PROFILES.map((p) => [p, {clauses: classification[p].clauses, profileLevelRulings: classification[p].profileLevelRulings}])),
             w2FoldBestClauseDecidedAtEverySeat: full,
+            decidedRuleBestClauseDecidedAtEverySeat: fullDecided,
             polarityReversals,
             release: {releasedUnits: rel.filter((u) => u.publication === 'released').map((u) => u.id), withheldUnits: rel.filter((u) => u.publication !== 'released').map((u) => `${u.id} (${u.publication})`), runtimeServed: false, countedAsReleased: false},
             decisionNeeded: note.decision,
@@ -335,6 +345,7 @@ export async function buildP2() {
         reversalSeats[k] = m;
     }
     const full10 = cells.filter((c) => c.w2FoldBestClauseDecidedAtEverySeat).map((c) => c.cell);
+    const fullDecided = cells.filter((c) => c.decidedRuleBestClauseDecidedAtEverySeat).map((c) => c.cell);
     const p2 = {
         schema: 'research.d1-d6-brightness-decision.p2-impact/2',
         status: {research: 'RESEARCH_ONLY_SIMULATED', decision: 'NOTHING_ADOPTED', runtimeChange: 'NONE', release: 'NONE_OF_THE_27_COUNTED_AS_RELEASED'},
@@ -349,6 +360,8 @@ export async function buildP2() {
         polarityReversalCellCounts: reversalCells,
         polarityReversalSeats: reversalSeats,
         w2FoldClass1DecidedAtEverySeat: full10,
+        decidedRule: {profile: DECIDED_PROFILE, ownerDecision: 'docs/planning/adoption/OD-D1D6-P2-01.decision.md', clarification: 'docs/planning/adoption/OD-D1D6-P2-01a.clarification.md',
+            classCounts: classCounts[DECIDED_PROFILE], class1DecidedAtEverySeat: fullDecided},
         unlockedByBrightnessAlone: [],
         cells,
     };
@@ -365,7 +378,7 @@ export async function buildP2() {
     return {p2, witnesses, p2Md: renderP2(p2), witnessesMd: renderWitnesses(witnesses)};
 }
 
-const PN = {W2_FOLD: 'W2_FOLD (D1-B, J2 own table)', W2_FOLD_DN: 'W2_FOLD_DN', W2_RAW: 'W2_RAW', T1: 'T1 (Tân Biên, cross-profile)', WQC: 'WQC (Qing chart, cross-profile)', AGREE: 'AGREE'};
+const PN = {W2_FOLD: 'W2_FOLD (D1-B, J2 own table)', W2_FOLD_DN: 'W2_FOLD_DN', W2_FOLD_P2: 'W2_FOLD_P2 (decided P2 rule, strict 閑)', W2_RAW: 'W2_RAW', T1: 'T1 (Tân Biên, cross-profile)', WQC: 'WQC (Qing chart, cross-profile)', AGREE: 'AGREE'};
 const ZH = {thai_am: '太陰', tham_lang: '貪狼', cu_mon: '巨門', thien_luong: '天梁', thien_co: '天機', thai_duong: '太陽', pha_quan: '破軍'};
 const seatName = (k) => { const [s, b] = k.split(':'); return `${ZH[s] ?? s} ${b}`; };
 
@@ -381,6 +394,13 @@ Research only. Nothing here is adopted, approved, registered, released or served
 Generated by \`build-p2.mjs\` from committed repository files only (no Tân Biên text). \`validate.mjs\` rebuilds this file, \`p2-impact.json\`, \`witnesses.json\` and \`CHART_WITNESSES.md\` in memory and requires them to be identical. That re-derives the class counts, the cells decided at every seat and the reversal counts from the ${p2.method.charts}-chart grid.
 
 Toàn Thư entries are cited by \`derived-juan2.txt\` line and the line's sha256 (file sha256 \`${p2.j2Sha256}\`). Each clause is quoted only by the short grade-keyed opening; its full text is identified by offset, length and sha256 in \`p2-impact.json\`.
+
+## Decided P2 rule (owner decision OD-D1D6-P2-01, clarified by OD-D1D6-P2-01a)
+
+- The owner chose option B with Q1a-Q1e and Q3 ([OD-D1D6-P2-01](../../../planning/adoption/OD-D1D6-P2-01.decision.md)). The clarification ([OD-D1D6-P2-01a](../../../planning/adoption/OD-D1D6-P2-01a.clarification.md)) makes Q1b strict for P2: at every seat with the 閑 overlay, **every** brightness leaf is UNRESOLVED, favourable or 陷. The printed base grade of a 閑 seat is never used.
+- Profile \`${p2.decidedRule.profile}\` applies that rule. It is W2_FOLD_DN with the strict 閑 rule. DN-COMBINED for Nô Bộc and Tài Bạch is decided by Q3, so it is not counted as a further ruling. The W2_FOLD and W2_FOLD_DN rows are kept for comparison; they hold the Mệnh R12 reading, which answers a favourable word at a 閑 seat from the printed grade.
+- Under \`${p2.decidedRule.profile}\`: class counts ${[1, 2, 3, 4, 5].map((n) => p2.decidedRule.classCounts[n]).join(' / ')}. **${p2.decidedRule.class1DecidedAtEverySeat.length} of the ${p2.decidedRule.classCounts[1]} class-1 cells** have a best clause decided at every real seat: ${p2.decidedRule.class1DecidedAtEverySeat.join(', ')}.
+- This is still not an adoption. No record, pin or release follows from it.
 
 ## Method
 
@@ -435,9 +455,9 @@ Counts by ruling (a cell counted once per ruling it can use): ${['pair scope', '
 
 ## Summary per cell
 
-| Cell | J2 | W2_FOLD | W2_FOLD_DN | W2_RAW | T1 | WQC | AGREE | All seats decided (W2_FOLD) | Reversal W2/T1 | Release | Brightness alone? |
-|---|---|--:|--:|--:|--:|--:|--:|---|---|---|---|
-${p2.cells.map((c) => `| ${c.cell} | J2:${c.j2EntryLine} | ${PROFILES.map((p) => c.classByProfile[p]).join(' | ')} | ${c.w2FoldBestClauseDecidedAtEverySeat ? 'yes' : 'no'} | ${c.polarityReversals['W2_FOLD~T1'].join(', ') || '—'} | ${c.release.withheldUnits.length ? 'withheld unit' : 'none'} | no (U1, U2) |`).join('\n')}
+| Cell | J2 | W2_FOLD | W2_FOLD_DN | W2_FOLD_P2 | W2_RAW | T1 | WQC | AGREE | All seats decided (W2_FOLD) | All seats decided (W2_FOLD_P2) | Reversal W2/T1 | Release | Brightness alone? |
+|---|---|--:|--:|--:|--:|--:|--:|--:|---|---|---|---|---|
+${p2.cells.map((c) => `| ${c.cell} | J2:${c.j2EntryLine} | ${PROFILES.map((p) => c.classByProfile[p]).join(' | ')} | ${c.w2FoldBestClauseDecidedAtEverySeat ? 'yes' : 'no'} | ${c.decidedRuleBestClauseDecidedAtEverySeat ? 'yes' : 'no'} | ${c.polarityReversals['W2_FOLD~T1'].join(', ') || '—'} | ${c.release.withheldUnits.length ? 'withheld unit' : 'none'} | no (U1, U2) |`).join('\n')}
 
 ## Per cell
 
@@ -487,7 +507,7 @@ Clauses are named by id (\`J2:<line>#<n>\`) and the short quote of their grade-k
    - **W2 options:** call \`createD1Hook\` (\`backend/src/knowledge/semantics/domainContracts/d1Brightness.js:127\`) on a copy of the chart whose function palace is relabelled \`menh\`. The hook gets a SYNTHETIC in-memory approval of \`w2-iztro-juan2\` covering INF-W2-FOLD-01, with the J2 binding set to adopted. This simulates the unresolved P2 extension and is not an approval.
    - **T1 and WQC options:** read \`rt-engine-convention\` and \`wqc-qing-ws2\` directly (廟→M/廟, 旺→V/旺, 陷→H/落陷; WQC INFERRED cells UNRESOLVED).
 
-\`validate.mjs\` rebuilds this file and \`witnesses.json\` exactly. It also recasts every witness chart independently, checks the seat, roster and displayed letter, recomputes the W2_FOLD and T1 results, and checks that the committed hook still answers the unmodified chart \`PALACE_BRIGHTNESS_NOT_DECIDED\` (or \`DN_GRADE_OPEN\`).
+\`validate.mjs\` rebuilds this file and \`witnesses.json\` exactly. It also recasts every witness chart independently, checks the seat, roster and displayed letter, recomputes the W2_FOLD, \`W2_FOLD_P2\` (the decided P2 rule: strict 閑, OD-D1D6-P2-01a) and T1 results, and checks that the committed hook still answers the unmodified chart \`PALACE_BRIGHTNESS_NOT_DECIDED\` (or \`DN_GRADE_OPEN\`).
 
 Format: \`solar date, hour, gender → seat branch, roster (displayed T1 letter)\`.
 

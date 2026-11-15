@@ -9,7 +9,8 @@
 //   5. that runtime, adoption and planning files are unchanged against the base commit (git), and the change is additive;
 //   6. the 27 BLOCKED_D1 cells: rebuilt from committed files by build-p2.mjs (byte-identical), plus the coverage set, J2 line and clause
 //      sha256, release state, class counts, reversal seats, short-quote limit and "not sufficient alone";
-//   7. every chart witness (recast with the real engine; W2_FOLD and T1 results recomputed);
+//   7. every chart witness (recast with the real engine; W2_FOLD, the decided W2_FOLD_P2 (strict 閑, OD-D1D6-P2-01a) and T1 results
+//      recomputed);
 //   8. that no Tân Biên text is in this folder (6-word shingles against the private text, only when TANBIEN_TXT names it).
 // It writes nothing. Run from anywhere:  node docs/knowledge/research/d1-d6-brightness-decision/validate.mjs
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
@@ -269,7 +270,10 @@ export async function checkNoImplicitProfile() {
 export const GUARDED = ['backend', 'docs/planning', 'docs/tuvi', 'docs/engineering/D1_D6_IMPLEMENTATION_SPEC.md', 'docs/knowledge/sources.json', 'scripts'];
 const INVENTORY = 'docs/engineering/meta/DOCUMENTATION_INVENTORY.json';
 // The verbatim owner record is pinned by its LF sha256, so any later edit of the owner text fails the guard.
-export const ALLOWED_ADDITION_SHA256 = Object.freeze({'docs/planning/adoption/OD-D1D6-P2-01.decision.md': '0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1'});
+export const ALLOWED_ADDITION_SHA256 = Object.freeze({
+    'docs/planning/adoption/OD-D1D6-P2-01.decision.md': '0e989d981a73a8379cee43fcccaca824e7836fafc749ca107a60e74622d70fa1',
+    'docs/planning/adoption/OD-D1D6-P2-01a.clarification.md': '46df46ec9dde08d519c3792081f96de9c73e67435132e41699cc77842b2419f6'
+});
 export const ALLOWED_ADDITIONS = Object.freeze(Object.keys(ALLOWED_ADDITION_SHA256));
 const allowedAdditionIntact = (p) => {
     try { return createHash('sha256').update(readFileSync(resolve(ROOT, p), 'utf8').replace(/\r\n/g, '\n')).digest('hex') === ALLOWED_ADDITION_SHA256[p]; } catch { return false; }
@@ -334,7 +338,7 @@ export function validateP2(p2) {
         if (c.profileAloneSufficient !== false || !c.profileAloneReasons.some((x) => x.startsWith('U1')) || !c.profileAloneReasons.some((x) => x.startsWith('U2'))) fail('ALONE ' + c.cell);
     }
     for (const p of PROFILES) for (const n of [1, 2, 3, 4, 5]) if (p2.cells.filter((c) => c.classByProfile[p] === n).length !== p2.classCounts[p][n]) fail(`P2_COUNT ${p} ${n}`);
-    const want = {W2_FOLD: [19, 7, 1, 0, 0], W2_FOLD_DN: [19, 7, 1, 0, 0], W2_RAW: [0, 2, 0, 25, 0], T1: [25, 2, 0, 0, 0], WQC: [16, 3, 0, 8, 0], AGREE: [6, 8, 0, 13, 0]};
+    const want = {W2_FOLD: [19, 7, 1, 0, 0], W2_FOLD_DN: [19, 7, 1, 0, 0], W2_FOLD_P2: [21, 5, 1, 0, 0], W2_RAW: [0, 2, 0, 25, 0], T1: [25, 2, 0, 0, 0], WQC: [16, 3, 0, 8, 0], AGREE: [6, 8, 0, 13, 0]};
     for (const [p, v] of Object.entries(want)) if (JSON.stringify([1, 2, 3, 4, 5].map((n) => p2.classCounts[p][n])) !== JSON.stringify(v)) fail('P2_HEADLINE ' + p);
     const full = p2.cells.filter((c) => c.w2FoldBestClauseDecidedAtEverySeat).map((c) => c.cell);
     if (JSON.stringify(full) !== JSON.stringify(p2.w2FoldClass1DecidedAtEverySeat) || full.length !== 10) fail('FULL10');
@@ -343,6 +347,23 @@ export function validateP2(p2) {
         const best = c.clauses.filter((cl) => c.bestClauses.W2_FOLD.includes(cl.clauseId));
         if (c.w2FoldBestClauseDecidedAtEverySeat !== (c.classByProfile.W2_FOLD === 1 && best.some((cl) => cl.perProfile.W2_FOLD.undecidedSeats === 0))) fail('FULL_FLAG ' + c.cell);
     }
+    // The decided P2 rule (OD-D1D6-P2-01 + OD-D1D6-P2-01a): 7 class-1 cells decided at every seat, and no leaf decided at a 閑 seat.
+    const dr = p2.decidedRule;
+    if (!dr || dr.profile !== 'W2_FOLD_P2' || JSON.stringify(dr.classCounts) !== JSON.stringify(p2.classCounts.W2_FOLD_P2)) fail('DECIDED_RULE');
+    const fullP2 = p2.cells.filter((c) => c.decidedRuleBestClauseDecidedAtEverySeat).map((c) => c.cell);
+    if (JSON.stringify(fullP2) !== JSON.stringify(dr.class1DecidedAtEverySeat) || fullP2.length !== 7) fail('FULL_DECIDED');
+    for (const c of p2.cells) {
+        const best = c.clauses.filter((cl) => c.bestClauses.W2_FOLD_P2.includes(cl.clauseId));
+        if (c.decidedRuleBestClauseDecidedAtEverySeat !== (c.classByProfile.W2_FOLD_P2 === 1 && best.some((cl) => cl.perProfile.W2_FOLD_P2.undecidedSeats === 0))) fail('FULL_FLAG_P2 ' + c.cell);
+    }
+    const w2cells = json(FILES.w2).cells;
+    let idleSeats = 0;
+    for (const c of p2.cells) for (const cl of c.clauses) for (const [br, r] of Object.entries(cl.byBranch)) {
+        if (!(w2cells[c.star]?.[String(VN.indexOf(br) + 1)]?.overlay ?? []).length) continue;
+        idleSeats++;
+        if (r.W2_FOLD_P2 === 'MATCH' || r.W2_FOLD_P2 === 'NO_MATCH') fail('IDLE_SEAT_DECIDED ' + c.cell + ' ' + br);
+    }
+    if (!idleSeats) fail('IDLE_SEATS_NONE');
     const rev = p2.cells.filter((c) => c.polarityReversals['W2_FOLD~T1'].length).length;
     if (rev !== p2.polarityReversalCellCounts['W2_FOLD~T1'] || rev !== 11) fail('REVERSALS');
     // M4: the 11 reversal cells sit on 4 star-branch seats of 3 stars; 6 of them on 太陰 寅.
@@ -350,7 +371,7 @@ export function validateP2(p2) {
     if (Object.keys(seats).length !== 4 || new Set(Object.keys(seats).map((k) => k.split(':')[0])).size !== 3 || seats['thai_am:Dần']?.length !== 6) fail('REVERSAL_SEATS');
     if (p2.unlockedByBrightnessAlone.length !== 0) fail('UNLOCKED_ALONE');
     for (const f of [FILES.p2, FILES.witnesses, FILES.notes, DIR + '/P2_IMPACT.md', DIR + '/CHART_WITNESSES.md']) if (longestHanRun(text(f)) > MAX_HAN_RUN) fail('LONG_HAN_QUOTE ' + f);
-    return {cells: p2.cells.length, classCounts: p2.classCounts, fullyDecidedW2Fold: full.length, reversalCells: rev, reversalSeats: Object.keys(seats), withheld: p2.cells.filter((c) => c.release.withheldUnits.length).map((c) => c.cell)};
+    return {cells: p2.cells.length, classCounts: p2.classCounts, fullyDecidedW2Fold: full.length, fullyDecidedP2: fullP2.length, idleSeatsHeld: idleSeats, reversalCells: rev, reversalSeats: Object.keys(seats), withheld: p2.cells.filter((c) => c.release.withheldUnits.length).map((c) => c.cell)};
 }
 
 /** M3: rebuild the P2 layer from committed files with build-p2.mjs and require byte-identical outputs. */
@@ -400,17 +421,20 @@ export async function validateWitnesses(wj, p2) {
         if (!Object.values(row).some((c) => c.grade === m)) return {r: 'UNRESOLVED', why: ['WORD_HAS_NO_SEAT_IN_OWN_TABLE']};
         return {r: row[String(b)].grade === m ? 'MATCH' : 'NO_MATCH', why: []};
     }));
-    const w2fold = (chart, palace, star, words) => {
+    const w2fold = (chart, palace, star, words, strict = false) => {
         const c = structuredClone(chart.normalized);
         for (const p of c.palaces) if (p.functionId === 'menh') p.functionId = '__real_menh';
         for (const p of c.palaces) if (p.functionId === palace) p.functionId = 'menh';
         const env = {normalized: c, chartRef: {hourBranch: chart.hourBranch}, inputMissing: false};
         return orWords(words.map((w) => {
             const r = simHook({op: 'brightness', star, target: 'menh', grades: [LETTER[w]]}, 'condition', '/condition', env);
-            if (r.status === 'MATCH' || r.status === 'NO_MATCH') return {r: r.status, why: []};
-            return {r: r.detail.state === 'CONTESTED' ? 'CONTESTED' : 'UNRESOLVED', why: r.detail.reasons};
+            const out = r.status === 'MATCH' || r.status === 'NO_MATCH' ? {r: r.status, why: []} : {r: r.detail.state === 'CONTESTED' ? 'CONTESTED' : 'UNRESOLVED', why: r.detail.reasons};
+            // W2_FOLD_P2 (OD-D1D6-P2-01a): every leaf at a 閑 seat is UNRESOLVED, the printed base grade is never used.
+            return strict && (W2CELLS[star]?.[String(hostBranch(c))]?.overlay ?? []).length && (out.r === 'MATCH' || out.r === 'NO_MATCH') ? {r: 'UNRESOLVED', why: ['OVERLAY_PENDING_QBR01A']} : out;
         }));
     };
+    const W2CELLS = json(FILES.w2).cells;
+    const hostBranch = (normalized) => normalized.palaces.find((x) => x.functionId === 'menh').branchId; // the relabelled function palace
     let checked = 0, recomputed = 0;
     for (const cell of wj.cells) {
         const pc = p2.cells.find((x) => x.cell === cell.cell) ?? fail('WITNESS_CELL ' + cell.cell);
@@ -431,12 +455,15 @@ export async function validateWitnesses(wj, p2) {
                 if (today.status !== 'UNRESOLVED' || !['PALACE_BRIGHTNESS_NOT_DECIDED', 'DN_GRADE_OPEN'].includes(today.detail.reasons[0])) fail('STATUS_QUO_DECIDED ' + cell.cell);
                 const t1r = t1(cell.star, pal.branchId, pcl.words);
                 const w2r = cell.star === 'thai_duong' ? null : w2fold(chart, cell.palace, cell.star, pcl.words);
+                const p2r = cell.star === 'thai_duong' ? null : w2fold(chart, cell.palace, cell.star, pcl.words, true);
                 if (s.uncertain) {
                     if (fmt(t1r) !== s.w.results.T1) fail('UNCERTAIN_T1 ' + cell.cell);
                     if (w2r && fmt(w2r) !== s.w.results.W2_FOLD) fail('UNCERTAIN_W2 ' + cell.cell);
+                    if (p2r && fmt(p2r) !== s.w.results.W2_FOLD_P2) fail('UNCERTAIN_W2_P2 ' + cell.cell);
                     recomputed++;
                 } else if (s.p === 'T1') { if (t1r.r !== s.want) fail('WITNESS_T1 ' + cell.cell); recomputed++; }
                 else if (s.p === 'W2_FOLD') { if (!w2r || w2r.r !== s.want) fail('WITNESS_W2 ' + cell.cell); recomputed++; }
+                else if (s.p === 'W2_FOLD_P2' && p2r) { if (p2r.r !== s.want) fail('WITNESS_W2_P2 ' + cell.cell); recomputed++; }
                 checked++;
             }
         }
