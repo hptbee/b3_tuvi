@@ -995,8 +995,8 @@ export const deriveTuTucHRecords=read=>derivePinnedPalaceCohort(read,V3_TU_TUC_H
 export const V3_TAT_ACH_G1_REGISTRATION=Object.freeze({
  cohortId:'tat-ach-g1-cohort',
  cohort:'docs/engineering/release-preparation/tat-ach-g1-cohort/candidates.authored.json',
- cohortSha256:'76d1e342f23341e4640a459dc66c3c712c56112c4163b88267f3ef2d6bb5c9e6',
- contentDigests:Object.freeze({"P2:thien_dong:tat_ach:1":"05debeb3c02a09a45ae57e04a67010611339aec11ef5ccd541d4e94174897125"})
+ cohortSha256:'d720ca3a011618289d1edf74b6f57b23abd358f8055682dc863a1526392c51ba',
+ contentDigests:Object.freeze({"P2:thien_dong:tat_ach:1":"64c5a33a8b2165ca72838f3eab15d3644e515230b5dbaf0436860dad73049fad"})
 });
 export const deriveTatAchG1Records=read=>derivePinnedPalaceCohort(read,V3_TAT_ACH_G1_REGISTRATION,TAT_ACH_G1_UNIT_IDS,'TAT_ACH_G1');
 
