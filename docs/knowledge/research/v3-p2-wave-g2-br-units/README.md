@@ -15,6 +15,8 @@
 | --- | --- |
 | `units.src.mjs` | The source of the 12 units and the 11 clauses left out on purpose (`NOT_AUTHORED`). |
 | `build-units.mjs` | `--write` or `--check`. Builds one packet per function palace: `*-units-g2.json`, 8 packets in all. Every unit is `READY_PENDING_DECISION`, and its blockers are checked against the production `palacePendingDecisions`. |
+| `validate-wave-g2.mjs` | Research CI validator. It checks: exact regeneration of the packets, cohort drafts and bundles; the decision gate; that no brightness leaf is decided while no MDC-P2BR/1 record exists (default hook `PALACE_BRIGHTNESS_NOT_DECIDED`, `p2PendingOutcome` `P2_DECISION_NOT_ACTIVE`, servedUnder slot null); that the Q-G2-KQ and Q-G2-ORDER operands stay UNRESOLVED with their recorded alternatives; that the malefic and CO-1 arms are kept; that the bundles keep null digests; and the public-text lint plus the absence of serving-status wording. |
+| `validate-wave-g2.test.mjs` | node:test for the same properties, plus tamper rejection. |
 | `../../../engineering/release-preparation/wave-g2-br-cohorts/` | Vietnamese editorial drafts (`<palace>.candidates.authored.json`, `editorials.mjs`) and 12 pre-registration review bundles (`review-bundles/*.prebundle.json`). These files are not reviews. |
 
 The brightness leaves take the form `{op:'brightness', star, target:<function palace>, grades:[M|V|H]}`. Only the palace hook of `MDC-P2BR/1#P2-BR` answers them. A 廟旺 word is encoded as `or(M, V)`. While no adoption record for `MDC-P2BR/1` is pinned on the trusted base, every brightness unit evaluates to `UNRESOLVED` (`P2_DECISION_NOT_ACTIVE`).
