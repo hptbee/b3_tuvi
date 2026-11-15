@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 import { ROOT, prepEngine, prepSynthetic, syntheticDefinition, completeEvidence } from './fixtures/formationsV3Charts.mjs';
 import { evaluateFormation, evaluateFormationBatch } from '../src/knowledge/semantics/formationsV3/evaluate.js';
 import { validateFormationDefinition } from '../src/knowledge/semantics/formationsV3/definitions.js';
-import { loadFormationSources } from '../src/knowledge/semantics/formationsV3/sources.js';
+import { loadFormationSources, normalizeEvidence } from '../src/knowledge/semantics/formationsV3/sources.js';
 import { TRUSTED_FORMATION_DEFINITIONS, TRUSTED_FORMATION_CONVENTIONS } from '../src/knowledge/semantics/formationsV3/catalogV1.js';
 import { FORMATION_CONFLICT_VARIANTS_V1, FORMATION_CAPTURES_V1 } from '../src/knowledge/semantics/formationsV3/catalogV2.js';
 
@@ -109,4 +109,28 @@ test('star_on_branch: every star on a listed branch; known absence is decisive',
     assert.equal(run({ menh: 2, stars: { 1: { major: ['Thái Dương'] }, 6: { major: ['Thái Âm'] } } }), 'DOES_NOT_APPLY');
     assert.equal(run({ menh: 2, stars: { 1: { major: ['Thái Dương'] } }, castStarIds: ['thai_duong'] }), 'UNRESOLVED');
     assert.equal(validateFormationDefinition(syntheticDefinition({ definitionId: 'SX-SOB2', condition: { op: 'star_on_branch', starIds: ['thai_duong'], branches: ['X'] } })).valid, false);
+});
+
+test('capture-bound evidence binds to its own capture: FD-C60A and FD-C60B (both combo_60) cannot swap disclosures', () => {
+    const a = FORMATION_CAPTURES_V1.find(d => d.definitionId === 'FD-C60A');
+    const b = FORMATION_CAPTURES_V1.find(d => d.definitionId === 'FD-C60B');
+    assert.equal(a.researchRef, b.researchRef);
+    const evA = SOURCES.get('FD-C60A'), evB = SOURCES.get('FD-C60B');
+    assert.equal(normalizeEvidence(a, evA), evA, 'own evidence is kept');
+    for (const [def, foreign] of [[a, evB], [b, evA]]) {
+        const out = normalizeEvidence(def, foreign);
+        assert.notEqual(out, foreign);
+        assert.equal(out.passageDigest, null);
+        assert.equal(out.digestVerified, false);
+        assert.ok(!out.limitations.includes('CAPTURE_DIGEST_VERIFIED'));
+    }
+    // Same digest and locator but a different passage index is also refused.
+    const moved = structuredClone(a);
+    moved.sourceCapture.passageIndex = b.sourceCapture.passageIndex;
+    assert.notEqual(normalizeEvidence(moved, evA), evA);
+    // Evaluating one sibling with the other's evidence keyed under its id discloses nothing borrowed.
+    const swapped = new Map([['FD-C60A', evB]]);
+    const r = evaluateFormation('FD-C60A', prepEngine(1984, 4, 18, 1).prepared.handle, { sources: swapped });
+    assert.equal(r.evidence.passageDigest, null);
+    assert.equal(r.evidence.locator, null);
 });

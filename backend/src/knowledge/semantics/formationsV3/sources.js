@@ -86,7 +86,7 @@ function bindCapture(definition, research, read) {
         verified = Boolean(passage) && passage.witness === c.witness && passage.locator === c.locator && typeof passage.excerpt === 'string' && sha256Text(passage.excerpt) === c.excerptDigest;
     } catch { verified = false; }
     return incomplete(definition, research, {
-        locator: c.locator, passageDigest: c.excerptDigest, digestVerified: verified, literalFound: verified,
+        locator: c.locator, passageDigest: c.excerptDigest, captureIndex: c.passageIndex, digestVerified: verified, literalFound: verified,
         limitations: [...(research?.limitations ?? []), verified ? 'CAPTURE_DIGEST_VERIFIED' : 'CAPTURE_DIGEST_MISMATCH', 'CAPTURE_NOT_REVIEWED']
     });
 }
@@ -136,9 +136,12 @@ function normalizeRaw(definition, raw) {
         return raw && ['COMPLETE', 'INCOMPLETE', 'CONFLICT'].includes(raw.state)
             ? freeze({ ...BLANK, ...raw, limitations: [...(raw.limitations ?? [])] }) : freeze({ ...BLANK });
     }
-    const s = definition.source;
+    const s = definition.source, c = definition.sourceCapture;
+    // Source-bound evidence binds to the pinned passage; capture-bound evidence binds to its own capture (digest, locator and
+    // passage index), so siblings sharing a research entry (FD-C60A / FD-C60B on combo_60) cannot swap disclosures.
     const matches = raw && trusted.has(raw) && raw.researchId === own.researchId
-        && (definition.usage !== 'source_bound' || (raw.passageDigest === s.passageDigest && raw.sourceId === s.sourceId && raw.editionId === s.editionId && raw.locator === s.locator));
+        && (definition.usage !== 'source_bound' || (raw.passageDigest === s.passageDigest && raw.sourceId === s.sourceId && raw.editionId === s.editionId && raw.locator === s.locator))
+        && (definition.usage !== 'capture_bound' || (raw.passageDigest === c.excerptDigest && raw.locator === c.locator && raw.captureIndex === c.passageIndex));
     return matches ? raw : freeze({ ...BLANK, ...own });
 }
 
