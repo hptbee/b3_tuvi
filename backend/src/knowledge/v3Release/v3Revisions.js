@@ -120,6 +120,8 @@ const REVISION_KEYS=Object.freeze(['starId','baseDigest','revision','motivatedBy
  *     exact token (J2:<n> or J2-<n>) in the `defect` text of a finding of severity MEDIUM or above (case-insensitive medium,
  *     high, major, critical, blocking). A mention anywhere else (evidence, recommendedFix, allegedDefect, an observation or a
  *     lower-severity finding) does not count.
+ *     A negated mention inside a qualifying defect text still binds (negation is not parsed); this is contained by the
+ *     one-entry map and the code-owned decisionKey.
  * The refs are stored under the record's revision (cumulative over its chain), never in its definition, and emitted only when
  * present, so a revision without them keeps its digest byte-identical.
  */

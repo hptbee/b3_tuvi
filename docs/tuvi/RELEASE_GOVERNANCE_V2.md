@@ -149,7 +149,7 @@ A V3 text revision never changes a unit's encoded definition or `servedUnder`. A
   - a structured `requiredSourceRefs` array, or
   - as an exact token (`J2:<n>` or `J2-<n>`) in the `defect` text of a finding of severity MEDIUM or above (case-insensitive `medium`, `high`, `major`, `critical`, `blocking`).
 
-  A mention anywhere else does not count. That includes `evidence`, `recommendedFix`, `allegedDefect`, an observation, a lower-severity finding, and a passing or negated mention outside a qualifying `defect` text.
+  A mention anywhere else does not count. That includes `evidence`, `recommendedFix`, `allegedDefect`, an observation, a lower-severity finding, and a passing or negated mention outside a qualifying `defect` text. A mention inside a qualifying MEDIUM-or-above `defect` text binds even if it is worded as a negation: the code does not parse negation. This is contained by the one-entry `DECISION_REQUIRED_SOURCE_REFS` map and by the code-owned `decisionKey` of the finding entry, since both are reviewed changes.
 - **Failure.** Any failure is `V3_REVISION_SOURCE_ADDITION_INVALID` and withholds the library.
 - **Storage.** The refs are stored under the record's `editorialDefinition.revision`, cumulative over its chain, and never in `definition`. `sourceRevision` and the encoded conditions, exclusions and polarity are unchanged.
   - A revision's sentence map may cite the definition's refs and the added refs.

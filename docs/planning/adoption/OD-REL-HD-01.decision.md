@@ -24,7 +24,7 @@ This is the question in [OD-REL-HD-01 decision package](pending/HD/OD-REL-HD-01.
 
 An adopted decision may require a released V3 record to show a source line that the record's frozen definition does not cite. May a governed `post_release_correction` text revision then add that line to the record's citable sources? If so, under which limits?
 
-## Decision: option A (narrow), exactly as written in the package §3
+## Decision: option A (narrow), as written in the package §3, with the trusted-base activity check left to the runtime authority loader (disclosed below)
 
 `addedSourceRefs` is allowed only when **all** of the following hold:
 1. **Motivation.** `motivatedBy.kind === 'post_release_correction'`, with a listed finding in `RECORDED_V3_QA_FINDINGS`.
@@ -41,7 +41,7 @@ An adopted decision may require a released V3 record to show a source line that 
    - in a structured `requiredSourceRefs` field; **or**
    - as an exact token in the `defect` text of a finding of severity MEDIUM or above. Lowercase `medium` and `major` count as MEDIUM or above.
 
-   A passing or negated mention anywhere else does not count.
+   A passing or negated mention anywhere else does not count. A mention inside a qualifying MEDIUM-or-above `defect` text binds even if it is worded as a negation: the code does not parse negation. This is contained by the one-entry `DECISION_REQUIRED_SOURCE_REFS` map and by the code-owned `decisionKey` of the finding entry, since both are reviewed changes.
 5. **Storage.** The refs are stored under the revision, cumulative over the record's chain, and never in the definition. They are emitted only when present, so other digests stay byte-identical. Decision records stay in the rationale only.
 6. **Unchanged.** One review per digest still holds. A new digest needs its own fresh editorial review, and stays withheld until that review is recorded.
 
@@ -52,6 +52,7 @@ An adopted decision may require a released V3 record to show a source line that 
   - `backend/scripts/buildV3Release.mjs`, which passes the committed source bytes to the check;
   - `scripts/release/prepare-ai-review.mjs`, which adds the added refs to the review citations;
   - [RELEASE_GOVERNANCE_V2](../../tuvi/RELEASE_GOVERNANCE_V2.md), section "V3 post-release correction: decision-required source addition".
-- **The genesis check is static.** It reads the committed `AUTHORITY_V2.genesis.json`. Whether the key is active on the trusted base is still enforced by the runtime authority loader, not by this check.
+- **The genesis check is static (a disclosed difference from package §3.3).** The package asks that the key be active on the trusted AUTHORITY_V2 base. The code checks only that the key is a decision in the committed `AUTHORITY_V2.genesis.json`. Trusted-base activity is still enforced by the runtime authority loader, not by this check.
+- **Negated mentions.** A mention inside a qualifying MEDIUM-or-above `defect` text binds even if it is worded as a negation: the code does not parse negation. This is contained by the one-entry `DECISION_REQUIRED_SOURCE_REFS` map and by the code-owned `decisionKey` of the finding entry, since both are reviewed changes.
 - **This record changes nothing on its own.** It authorizes no revision, review or release, records no QA finding, and changes no published record. Publication is unchanged.
 - **Source and rights.** No source is authenticated and no rights are cleared.
