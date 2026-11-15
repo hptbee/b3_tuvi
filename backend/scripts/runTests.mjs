@@ -8,6 +8,8 @@ import { createExecutionEvidence } from './testExecutionEvidence.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/releasedSynthesis.test.mjs',
+    'test/privateSynthesisPreview.test.mjs',
     'test/v3PublishedPalacesClosure.test.mjs',
     'test/quanLocPublishedBounded.test.mjs',
     'test/v3PalaceRegistryLifetime.test.mjs',
@@ -60,6 +62,7 @@ export const unitTests = [
     'test/temporalClauseContract.test.mjs',
     'test/temporalCanonicalProposal.test.mjs',
     'test/temporalClauseReadiness.test.mjs',
+    'test/temporalEvaluation.test.mjs',
     'test/temporalReadinessObservations.test.mjs',
     'test/t01ContractVerification.test.mjs',
     'test/interpretationV3NatalDossier.test.mjs',
@@ -305,6 +308,7 @@ export const unitTests = [
     'test/formationsV3Definitions.test.mjs',
     'test/formationsV3Peers.test.mjs',
     'test/formationsV3Boundary.test.mjs',
+    'test/formationsV3Catalog.test.mjs',
     'test/sprint9Closure.test.mjs',
     'test/conditionEval.test.mjs',
     'test/qualityEdges.test.mjs',

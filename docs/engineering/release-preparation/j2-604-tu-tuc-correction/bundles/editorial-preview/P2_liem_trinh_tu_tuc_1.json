@@ -1,0 +1,30 @@
+{
+ "purpose": "Planning preview only. NOT a b3.ai-review-bundle/1. After the revision lands, generate the canonical bundle with: node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+ "unitId": "P2:liem_trinh:tu_tuc:1",
+ "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+ "baseDigest": "b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c",
+ "proposedDigest": "4aaac61a975796cb4f56f465e69d03efad58a7ea0648ddc2bc06329ed0187540",
+ "proposedEditorialVersion": "f0185b08dbdc738f909ed16d3c5f08d080671236f8f731f6d5846e7d2820a70c",
+ "changedFields": [
+  "relationNoticeVi"
+ ],
+ "appendedText": "Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+ "proposedPublicContent": {
+  "starId": "liem_trinh",
+  "palace": "tu_tuc",
+  "cohostStarIds": [
+   "thien_phu"
+  ],
+  "polarity": "favourable",
+  "paragraphs": [
+   "Toàn Thư luận Liêm Trinh ở cung Tử Tức: đồng cung Thiên Phủ thì “chủ quý tử tam nhân”, tức có ba con, con hiển quý."
+  ],
+  "conditionVi": "Liêm Trinh và Thiên Phủ phải cùng ở cung Tử Tức (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về đường con cái theo cách luận của sách cổ; con số trong câu là cách nói truyền thống của sách.",
+  "exclusionVi": "Mục Liêm Trinh ghi “nhược Tham Lang Phá Quân Thất Sát đồng chủ cô, tái gia Dương Đà Hỏa Linh Không Kiếp toàn vô”; câu về sáu sát tinh ở đây được hiểu là áp dụng cho cả mục: cung Tử Tức gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì sách luận là không có con; khi đó lời luận này không áp dụng. Mục Thiên Phủ cũng ghi gặp các sao này thì “chỉ tam nhân”. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị. Ngoài ra, khi Tả Phù hoặc Lộc Tồn ở cung Tử Tức, lời luận không được hiển thị: mục Tả Phù có câu “kiến phá sát…” mà chữ “phá sát” chưa được xác định, còn mục Lộc Tồn ghi “chủ cô” (đường con hiếm, cô quạnh) cùng “chư sát” chưa được xác định, nên chưa đánh giá được. Các câu bất lợi của Hữu Bật, Văn Xương, Văn Khúc, Kình Dương, Đà La, Hỏa Tinh và Linh Tinh trong cùng phần Tử Tức đều nằm trong trường hợp sáu sát tinh nêu trên.",
+  "cautionVi": "Đây là lời luận của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+  "sourceExplanationVi": "Câu “Thiên Phủ đồng chủ quý tử tam nhân” nói Liêm Trinh gặp Thiên Phủ ở cung Tử Tức thì có ba con, con hiển quý. Câu mở đầu mục Liêm Trinh, “Liêm Trinh nhất nhân” (một con), là lời luận riêng và không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+  "relationNoticeVi": "Mục Thiên Phủ trong phần Tử Tức luận cùng cặp sao này là “Liêm Trinh đồng tam nhân”, cùng số con; mỗi câu được nêu riêng theo sao được chọn, không gộp hay cộng trừ với nhau. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+  "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Liêm Trinh trong phần cung Tử Tức.",
+  "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), dựa trên bản chép iztro."
+ }
+}

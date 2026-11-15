@@ -3,7 +3,7 @@ import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
 import {qaFindingsFor} from './v3Revisions.js';
-import {sectionNoticeProblem} from './sectionScopeNotices.js';
+import {sectionNoticeProblem,j2_604NoticeProblem} from './sectionScopeNotices.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
 const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
@@ -96,6 +96,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "00093b06a5efa9065e74667c39bc9440c07d3911cf495b8e3fb2ac43c7f2303d","f699f07b9076b928f118033bea0385fae65a1698c76da8ef71ed496c4a6ffc5a","7af6293f8df06b0bf96e42d25b15170d7450e032094b2d303fdf40b2dec07b34","be90438c2178c303b1802c39b78da3a7dc9cac1a8a2ca595c674c066e79e1a8e",
  // Batch H palace cohorts (*-h-cohort), in BATCH_H_UNIT_IDS order.
  "af7e7ce3f0bd8605953f12e5cdbcdf2717a237bc009e717d48b028bd59f4840b","1aee644202c554aaacdc71bf16928cea40f63844e48d9e5648ab6803c25cfb33",
+ // Tật Ách g1 palace cohort (tat-ach-g1-cohort), in TAT_ACH_G1_UNIT_IDS order.
+ "401f6ddb8152033bc10d4da1de35f461e95ca2fa361eb7ddf67d27f7ba91eaed",
  // Supporting T1 definitions retain their reviewed source identities.
  // P2:pha_toai:menh:1 is bound to its r2 successor definition (supporting-pha-toai-context-2: both readings of "Phá", applies only with
  // Phá Quân too); the withheld base definition f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d it supersedes is no longer current.
@@ -119,6 +121,9 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
    if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
    // OD-H5-SCOPE-01: a Tử Tức / Phụ Mẫu record must show its palace's attributed section notice.
    if(sectionNoticeProblem(r.publicContent))return REASONS.RECORD_MALFORMED;
+   // MDC-P2SETS/1 S8 (P2-J2-604): a Tử Tức record must also show the attributed J2:604 notice (digest-bound transitional
+   // exemption for the five pre-adoption batch-1 records, J2_604_PENDING_CORRECTION).
+   if(j2_604NoticeProblem(r))return REASONS.RECORD_MALFORMED;
    return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }

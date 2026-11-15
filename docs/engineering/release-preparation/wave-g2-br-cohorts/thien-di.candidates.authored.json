@@ -1,0 +1,435 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "wave-g2-br-thien-di",
+ "about": "Private draft editorial preparation for the wave-G2 thien_di unit(s) (research packet docs/knowledge/research/v3-p2-wave-g2-br-units/thien-di-units-g2.json). READY_PENDING_DECISION; a MDC-P2BR/1 key has no adoption record yet, so its adoptionRecordSha256s slot is null and the cohort cannot be built into the release until a record exists and the slot is filled (the editorial digest then changes). No editorial approval, registration or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-wave-g2-br-units/thien-di-units-g2.json",
+  "sha256": "81ed35682d5de4b8bd5901ff2e0ed6bd65d408bee471d3c7638395a966f08315"
+ },
+ "sources": [
+  {
+   "id": "J2-695",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 695,
+   "endLine": 695,
+   "sha256": "a25e17bc05dff0490ec7039c8349bf7a6b6c7407d2723f7c99a0cf955d7bae83",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-702",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 702,
+   "endLine": 702,
+   "sha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-703",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 703,
+   "endLine": 703,
+   "sha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-704",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 704,
+   "endLine": 704,
+   "sha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-705",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 705,
+   "endLine": 705,
+   "sha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-706",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 706,
+   "endLine": 706,
+   "sha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-707",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 707,
+   "endLine": 707,
+   "sha256": "db9c9238406c794b69fc216620321c9681f692d7a50fcd6cedca5debcc0429f4",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-708",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 708,
+   "endLine": 708,
+   "sha256": "4d3c7fd6ad126de1e6719185ed4140b0ed11d2d619e43077d3ae0f559c5c7319",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-709",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 709,
+   "endLine": 709,
+   "sha256": "e146e90b2fed53d56102cfead35083294c79170921e064c3bf00877621385cda",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-710",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 710,
+   "endLine": 710,
+   "sha256": "256763de3783376dbcb1e2b2af7bd020b49a9f4965eeb3867102484b1aa4251f",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星有吉星同在外吉，加羊火鈴空劫不足招是非。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-wave-g2-br-units/thien-di-units-g2.json",
+   "sha256": "81ed35682d5de4b8bd5901ff2e0ed6bd65d408bee471d3c7638395a966f08315",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit packet (research only)"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "BRIGHTNESS-CONTRACT",
+   "path": "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md",
+   "sha256": "8a791d88616bf27dcab89a4f699f157a51cf8d05e737057125cc8e27fe7108a7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "MDC-P2BR/1 contract text (inactive: no adoption record)"
+  },
+  {
+   "id": "BRIGHTNESS-PROFILE",
+   "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+   "sha256": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "J2 own brightness table"
+  },
+  {
+   "id": "BRIGHTNESS-IMPACT",
+   "path": "docs/knowledge/research/d1-d6-brightness-decision/p2-impact.json",
+   "sha256": "13ed8cd60d352bd5bc341a3c96144082cb21ffa1ca49da229b14636ed8216dbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "per-clause W2_FOLD_P2 seat analysis"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thai_am:thien_di:1",
+   "editorialVersion": "wave-g2-br-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2BR/1#P2-BR"
+    ],
+    "adoptionRecordSha256s": [
+     null
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thái Âm ở cung Thiên Di: “hãm cung chiêu thị phi”, tức ở cung hãm thì ra ngoài chuốc lấy thị phi. Đây là lời luận bất lợi theo truyền thống."
+    ],
+    "conditionVi": "Thái Âm phải ở cung Thiên Di và là chính tinh duy nhất trong cung. Khi Thái Âm đồng cung Thiên Cơ, mục này không có câu riêng cho cặp sao ấy và sách không nói câu này có áp dụng hay không, nên lời luận chưa được đưa ra. Khi Thái Âm đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Thái Âm phải ở đất hãm. Độ sáng (miếu, vượng, hãm) trong câu này được xét theo bảng miếu hãm riêng của chính quyển 2 trong bản chép iztro, tại cung có sao đứng; bảng ấy không phải bảng Tân Biên dùng để hiển thị độ sáng trên lá số, và hai bảng có chỗ khác nhau. Ở vị trí mà các dòng của sách cho độ sáng khác nhau, hoặc bảng ghi kèm chữ “nhàn”, ứng dụng không chọn một bên nên chưa đưa ra lời luận. Theo bảng của quyển 2, Thái Âm khi là chính tinh duy nhất trong cung chỉ hãm ở Mão, Thìn, Tị; ở Dậu, Tuất, Hợi các dòng của sách ghi nhập miếu hoặc đắc địa, đều không phải hãm, nên lời luận không ứng ở đó. Bảng Tân Biên hiển thị trên lá số cũng ghi Thái Âm hãm ở Mão, Thìn, Tị. Phần vấn đáp về Thái Âm trong Toàn Thư (lời Hy Di tiên sinh) cũng lấy Mão, Thìn, Tị, Ngọ, Mùi làm đất hãm.",
+    "exclusionVi": "Mục Thái Âm trong cung Thiên Di không có vế “gia” về sát tinh đi kèm; các sao ở đối cung và ở hai cung tam hợp không được xét. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh: khi một trong các sao này ở cung Thiên Di, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách; cách hiểu khác của từng điểm đã nêu ở trên: (1) việc coi câu này là lời luận dành cho sao khi là chính tinh duy nhất, không chi phối câu riêng của cặp sao; (2) việc không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về việc ra ngoài thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu này là vế thứ hai của mục Thái Âm, ngay sau câu mở đầu “Thái Âm nhập miếu xuất ngoại ngộ quý phát tài” (nhập miếu thì ra ngoài gặp quý nhân, phát tài); câu mở đầu ấy là lời cát lợi, theo bảng của quyển 2 chỉ ứng ở các vị trí có chính tinh khác đồng cung hoặc các vị trí mà sách cho độ sáng khác nhau, nên chưa được xét, nhưng được nêu rõ ở đây. Trong mục còn có câu “Thái Âm đồng khiếm ninh tĩnh”, nhắc chính Thái Âm như một sao đồng cung; đây có thể là chỗ chép sai, có thể vốn nói về Thiên Cơ, nên không được dựa vào. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thái Âm. Mục này có câu riêng cho Thái Âm đồng cung Thái Dương và đồng cung Thiên Đồng; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Thiên Di.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Thiên Di), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thai_am",
+    "functionPalaceId": "thien_di",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "6d2a813edcc3be6d7ea17f8fe166d3289380c7767c599598d3f54fcae42df529",
+     "sourceIds": [
+      "J2-695",
+      "J2-702",
+      "J2-703",
+      "J2-704",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "J2-709",
+      "J2-710",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "d58f047df384985cbd91ce2c2a6b5d232aac7db3ab7b0498326c923d7834efb9",
+     "sourceIds": [
+      "J2-695",
+      "J2-702",
+      "J2-703",
+      "J2-704",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "J2-709",
+      "J2-710",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "31eaf69fd00a199e5cb426d17c76f914fdefd270c6e0b2ee14a3a0a2af35cfb4",
+     "sourceIds": [
+      "J2-695",
+      "J2-702",
+      "J2-703",
+      "J2-704",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "J2-709",
+      "J2-710",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "c48e029ef4e34aa2446382cbe5c0fc83787e111be361bfc1863f23a4d40f4315",
+     "sourceIds": [
+      "J2-695",
+      "J2-702",
+      "J2-703",
+      "J2-704",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "J2-709",
+      "J2-710",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "3cdf27e8fa35959c6fdd0226dfed1c003d59c7b3d1d44496a729127c7c409470",
+     "sourceIds": [
+      "J2-695",
+      "J2-702",
+      "J2-703",
+      "J2-704",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "J2-709",
+      "J2-710",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "725854ff023ad6e16d5729195c9341199337945528711ce34778050ba81366a6",
+     "sourceIds": [
+      "J2-695",
+      "J2-702",
+      "J2-703",
+      "J2-704",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "J2-709",
+      "J2-710",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "364036b0faefffedea9756306b9648f923bc3d1ca50cc1949255705beb97cfe6",
+     "sourceIds": [
+      "J2-695",
+      "J2-702",
+      "J2-703",
+      "J2-704",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "J2-709",
+      "J2-710",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "15f37152782ed8d86ee2b1dc83ad91ee6e6b872a195b901c246cbfbdbfc2ca70",
+     "sourceIds": [
+      "J2-695",
+      "J2-702",
+      "J2-703",
+      "J2-704",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "J2-709",
+      "J2-710",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "BRIGHTNESS-CONTRACT",
+      "BRIGHTNESS-PROFILE",
+      "BRIGHTNESS-IMPACT"
+     ]
+    }
+   ]
+  }
+ ]
+}

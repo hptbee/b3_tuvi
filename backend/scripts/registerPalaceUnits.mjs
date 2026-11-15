@@ -22,7 +22,9 @@ export const PALACE_REFS={
         // Batch G (v3-p2-batch-g-units): one packet per function palace.
         {id:'quanlocg',palace:'quan_loc',packetRef:`${R}v3-p2-batch-g-units/quan-loc-units-g.json`},{id:'tutucg',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-g-units/tu-tuc-units-g.json`},
         // Batch H (v3-p2-batch-h-units): one packet per function palace.
-        {id:'phumauh',palace:'phu_mau',packetRef:`${R}v3-p2-batch-h-units/phu-mau-units-h.json`},{id:'tutuch',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-h-units/tu-tuc-units-h.json`}],
+        {id:'phumauh',palace:'phu_mau',packetRef:`${R}v3-p2-batch-h-units/phu-mau-units-h.json`},{id:'tutuch',palace:'tu_tuc',packetRef:`${R}v3-p2-batch-h-units/tu-tuc-units-h.json`},
+        // Tật Ách g1 (v3-p2-tat-ach-units-g1): the Thiên Đồng / Cự Môn pair clause, READY_PENDING_DECISION on MDC-D3/1#L-10.
+        {id:'tatachg1',palace:'tat_ach',packetRef:`${R}v3-p2-tat-ach-units-g1/tat-ach-units-g1.json`}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{

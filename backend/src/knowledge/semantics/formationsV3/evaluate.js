@@ -12,7 +12,7 @@ import {
     FORMATION_DEFINITIONS_V1, FORMATION_CONVENTIONS_V1, FORMATION_RELATIONS_V1,
     validateFormationDefinition, validateFormationConvention, validateFormationRelation, conventionIdsOf
 } from './definitions.js';
-import { normalizeEvidence } from './sources.js';
+import { normalizeEvidence } from './sources.js'; import { TRUSTED_FORMATION_DEFINITIONS, TRUSTED_FORMATION_CONVENTIONS, TRUSTED_FORMATION_RELATIONS } from './catalogV1.js';
 
 const freeze = x => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 const uniq = list => [...new Set(list)];
@@ -20,11 +20,11 @@ const dedupe = rows => { const seen = new Set(); return rows.filter(row => { con
 const MAX_ASSIGNMENTS = 16;
 const SYNTHETIC = 'synthetic_test_fixture';
 
-const v1Definitions = new Map(FORMATION_DEFINITIONS_V1.map(def => [def.definitionId, def]));
-const v1Set = new Set([...FORMATION_DEFINITIONS_V1, ...FORMATION_CONVENTIONS_V1, ...FORMATION_RELATIONS_V1]);
+const v1Definitions = new Map(TRUSTED_FORMATION_DEFINITIONS.map(def => [def.definitionId, def])); // V1 plus the P3 catalog
+const v1Set = new Set([...TRUSTED_FORMATION_DEFINITIONS, ...TRUSTED_FORMATION_CONVENTIONS, ...TRUSTED_FORMATION_RELATIONS]);
 const validated = new WeakSet();
-for (const def of FORMATION_DEFINITIONS_V1) {
-    const check = validateFormationDefinition(def, { conventions: FORMATION_CONVENTIONS_V1 });
+for (const def of TRUSTED_FORMATION_DEFINITIONS) {
+    const check = validateFormationDefinition(def, { conventions: TRUSTED_FORMATION_CONVENTIONS });
     if (!check.valid) throw Error(`FORMATION_DEFINITION_V1_INVALID:${def.definitionId}:${JSON.stringify(check.errors)}`);
     validated.add(def);
 }
@@ -37,7 +37,7 @@ function overrideOk(list, allowV1) {
 /** Overrides are test seams for synthetic fixtures only; they can never replace or approve anything in the V1 data. */
 function resolvePools({ definitions, conventions, relations }) {
     if (!overrideOk(definitions, true) || !overrideOk(conventions, true) || !overrideOk(relations, true)) return { error: 'DEFINITION_INVALID' };
-    const defs = new Map(v1Definitions), conv = new Map(FORMATION_CONVENTIONS_V1.map(c => [c.id, c])), rels = new Map(FORMATION_RELATIONS_V1.map(r => [r.relationId, r]));
+    const defs = new Map(v1Definitions), conv = new Map(TRUSTED_FORMATION_CONVENTIONS.map(c => [c.id, c])), rels = new Map(TRUSTED_FORMATION_RELATIONS.map(r => [r.relationId, r]));
     for (const def of definitions ?? []) {
         if (v1Set.has(def)) continue;
         if (defs.has(def.definitionId)) return { error: 'DEFINITION_INVALID' };
@@ -147,7 +147,7 @@ function formulaParity(definition, chart) {
 }
 
 function intrinsic(definition, record, evidenceRaw, conv) {
-    const chartData = { chart: record.chart, known: record.known };
+    const chartData = { chart: record.chart, known: record.known, markersKnown: record.markersKnown === true };
     const evidence = normalizeEvidence(definition, evidenceRaw);
     const parts = definition.readings.map(reading => evaluateReading(definition, reading, chartData, conv));
     if (parts.includes(null)) return notEvaluable(definition.definitionId, definition.formationId, 'CONVENTION_RESOURCE_LIMIT');
