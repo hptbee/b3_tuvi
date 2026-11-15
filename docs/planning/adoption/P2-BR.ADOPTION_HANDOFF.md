@@ -45,30 +45,57 @@ The scope-extension mechanism below is a **proposed** authority-model change, no
   - A v2 **owner** record now yields its keys from `statementsAdopted`. Before this, only a delegated record's `scope.decisionKeys` was read, so a palace unit could never cite an owner v2 record. No owner v2 record exists today.
 - `backend/test/domainAuthorityV2ScopeExtension.test.mjs` is registered in `runTests.mjs` and `TEST_FIXTURES.md`. **It was written, not run.**
 
-## 4. The single owner action
+## 4. The single owner action (recommended: Option B, one-off)
 
-Post one comment on the draft PR of this branch. The texts below are **suggestions drafted by an agent**, not owner words. The owner may change either one, pick a different mechanism, or refuse. Each covers two things: the authority-model change and the adoption.
+Post one comment on the draft PR of this branch. The texts below are **suggestions drafted by an agent**, not owner words. The owner may change either one, pick a different mechanism, or refuse. Each covers two things: the authority-model change and the adoption. The reusable mechanism stays **PROPOSED**. The recommended path is the narrow **Option B**, and the prepared files in section 5 implement exactly that.
 
-**Option A: reusable mechanism.**
-
-> OD-D1D6-P2-02: I approve the add-only AUTHORITY_V2 scope-extension mechanism proposed in PR #606 (code-pinned extension files that may only add contracts, each needing its own owner instruction) as an authority-model change to the lane set up under OD-AUTH-HIST-1. Under it, I add contract MDC-P2BR/1 (decisions P2-BR, P2-BR-DN, P2-D6-LABELS) to the AUTHORITY_V2 scope, and ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3.
-
-**Option B: one-off for MDC-P2BR/1 only.**
+**Option B (recommended): one-off for MDC-P2BR/1 only.**
 
 > OD-D1D6-P2-02: As a one-off authority-model change to the lane set up under OD-AUTH-HIST-1, limited to this contract and not a reusable policy, I authorize the single scope extension AUTHORITY_V2.scope-001 proposed in PR #606, adding contract MDC-P2BR/1 (decisions P2-BR, P2-BR-DN, P2-D6-LABELS) to the AUTHORITY_V2 scope, and ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3. Any further scope extension needs a new decision.
 
-If the owner picks Option B, the follow-up PR should also record in the runtime documentation that the mechanism is one-off. A later extension then needs a fresh decision on the mechanism, not only on the contract.
+Under Option B the adoption PR should also note in the runtime documentation that the extension is one-off. A later extension then needs a fresh decision on the mechanism, not only on the contract.
 
-S3 (D-6 labels) may be left out. S2 requires S1. Adopting S3 only activates the backend key. The frontend flag `D6_LABELS_ACTIVE` is a separate, labels-only change, and it never affects interpretation eligibility.
+**Option A (alternative): reusable mechanism.**
 
-## 5. Mechanical follow-up after the owner comment (maintainer/coordinator, one reviewable PR)
+> OD-D1D6-P2-02: I approve the add-only AUTHORITY_V2 scope-extension mechanism proposed in PR #606 (code-pinned extension files that may only add contracts, each needing its own owner instruction) as an authority-model change to the lane set up under OD-AUTH-HIST-1. Under it, I add contract MDC-P2BR/1 (decisions P2-BR, P2-BR-DN, P2-D6-LABELS) to the AUTHORITY_V2 scope, and ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3.
 
-1. Create `docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json` from `scopeExtensionTemplate`. Fill in the comment URL and the verbatim text.
-2. Append `{ path, sha256 }` (LF sha256) to `V2_SCOPE_EXTENSIONS` in `authorityV2.js` and to `V3_V2_SCOPE_EXTENSIONS` in `v3Inputs.js`. The two lists must stay equal; the test asserts this.
-3. Create `docs/planning/adoption/v2/P2-BR.adoption.v2.json` from `recordTemplate`, with the statements, `adoptedAt` and the comment URL. Append its LF sha256 to `adoptionPins.v2.json` (append-only).
-4. Update `p2PalaceBrightness.test.mjs`. Its "nothing is adopted" assertion is meant to flip. Add positive and negative tests over a synthetic history. Run the focused tests listed in #602 and the new test. Before acceptance, the old base must still refuse the head-only extension, record and pin.
-5. Owner merges to main. Then, in a separate reviewed change, move `V3_DOMAIN_AUTHORITY_V2_BASE` to that merge commit.
-6. Separately: author `READY_PENDING_DECISION` P2 units with `blockers: ["MDC-P2BR/1#P2-BR"]` (plus `P2-BR-DN` for the Thái Dương cells). Each needs AI editorial verification and regression, then release. **Adoption alone releases 0 cells.**
+The staged extension's `purpose` text says "one-off". If the owner picks Option A, that text must be edited before the script runs.
+
+S3 (D-6 labels) may be left out. S2 requires S1. The prepared record and script implement S1, S2, S3 exactly; any other choice needs the staged record edited and re-reviewed first. Adopting S3 only activates the backend key. The frontend flag `D6_LABELS_ACTIVE` is a separate, labels-only change, and it never affects interpretation eligibility.
+
+## 5. Prepared files and the adoption PR (after the owner comment; not #606)
+
+**Staged files.** Both are exact; only the owner fields are placeholders:
+- `docs/planning/adoption/pending/P2-BR/AUTHORITY_V2.scope-001.staged.json`. This is the one-off extension. Its owner-instruction `url` and `verbatim` are `<...>` placeholders, and `parseV2ScopeExtension` refuses it as is.
+- `docs/planning/adoption/pending/P2-BR/P2-BR.adoption.v2.staged.json`. This is the owner record for `P2-DFR-BR/1` at `8149500f`, S1, S2, S3. Its `ownerStatement.url` and `adoptedAt` are placeholders, and `adoptionRecordProblems` refuses it as is (`ADOPTION_MALFORMED`). `adoptedAt` must be the comment's real creation time, so it cannot be pre-filled honestly.
+
+The staged files sit outside every path the runtime reads, so they change nothing.
+
+**Script.** Run it only after the real comment exists. It was **not run** with any URL:
+
+```
+node scripts/trust/finish-p2br-adoption.mjs --url <comment permalink> --verbatim-file <file with the exact comment text> --adopted-at <ISO-8601 UTC> [--dry-run]
+```
+
+1. **It refuses bad input.** It refuses unless the URL is an `#issuecomment-N` or `#pullrequestreview-N` permalink on hptbee/b3_tuvi. The text must contain no `<` or `>`, must name `MDC-P2BR/1`, and must contain the exact line `ADOPT P2-DFR-BR/1 at 8149500f627a770724f3b94cca95ebc894fce41d: S1, S2, S3.` The time must not be in the future.
+2. **It fills only the placeholders** and validates both files in memory with the production validators. Any remaining `<` is refused.
+3. **It writes the files.** It creates `docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json` and `docs/planning/adoption/v2/P2-BR.adoption.v2.json`, and never overwrites. It appends the record's LF sha256 to `adoptionPins.v2.json`. It writes the extension's `{path, sha256}` into `V2_SCOPE_EXTENSIONS` (`authorityV2.js`) and `V3_V2_SCOPE_EXTENSIONS` (`v3Inputs.js`), and only while both lists are exactly empty.
+4. **It prints the later base-move diff.** It does not edit `v3Runtime.js`.
+
+**The adoption PR, a new PR made from the script output:**
+- Inspect the real comment against the verbatim text.
+- Update `p2PalaceBrightness.test.mjs` (its "nothing is adopted" assertion flips) and `domainAuthorityV2ScopeExtension.test.mjs` (the repository now has one pinned extension).
+- Add positive and negative synthetic-history tests. Before acceptance, the old base must still refuse the head-only extension, record and pin.
+- Run the focused authority tests, get an independent review, and have the owner merge.
+
+## 5a. Later, separate PR: AUTHORITY_V2 trusted-base move (never part of #606 or the adoption PR)
+
+This PR can be opened only after the adoption PR is merged into main.
+- Set `V3_DOMAIN_AUTHORITY_V2_BASE` in `backend/src/knowledge/v3Release/v3Runtime.js` to the full SHA of the main merge commit that carries the extension, the record and both pins.
+- Update its comment, the runtime documentation, and the wiring and records tests that pin `8bb26890`.
+- Verify that the genesis and the existing v2 records are byte-identical at the new base, and that the D-1 Mệnh lane still activates.
+
+Only after this PR does the runtime see `MDC-P2BR/1`. Even then, adoption releases **0 cells**. Each P2 unit still needs authoring (`READY_PENDING_DECISION`, `blockers: ["MDC-P2BR/1#P2-BR"]`, plus `P2-BR-DN` for the Thái Dương cells), AI editorial verification, regression and release.
 
 ## 6. Cell lists (27 BLOCKED_D1 cells; source: `docs/knowledge/research/d1-d6-brightness-decision/p2-impact.json`, sha256 `13ed8cd6…`)
 

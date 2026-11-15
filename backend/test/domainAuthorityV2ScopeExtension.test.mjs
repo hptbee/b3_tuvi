@@ -86,6 +86,13 @@ test('parseV2ScopeExtension: template placeholders (any < or >) in a text field 
     const proposal = JSON.parse(readFileSync(join(root, 'docs/planning/adoption/P2-BR.adoption.v2.proposed.json'), 'utf8'));
     const tpl = JSON.stringify(proposal.ownerSection.scopeExtensionTemplate, null, 2) + '\n';
     assert.equal(parseV2ScopeExtension(tpl, hash(tpl), PRIOR), null);
+    // the staged one-off extension (Option B) is exact except its owner placeholders, so it never parses as committed
+    const staged = readFileSync(join(root, 'docs/planning/adoption/pending/P2-BR/AUTHORITY_V2.scope-001.staged.json'), 'utf8');
+    assert.equal(parseV2ScopeExtension(staged, hash(staged), PRIOR), null);
+    const filled = JSON.parse(staged);
+    filled.ownerInstruction.url = 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1'; filled.ownerInstruction.verbatim = 'SYNTHETIC';
+    const ft = JSON.stringify(filled, null, 2) + '\n';
+    assert.ok(parseV2ScopeExtension(ft, hash(ft), PRIOR), 'with only the two owner fields filled, the staged extension parses');
 });
 
 test('effectiveV2Scope: an extension counts only at head AND on the base with valid history; failure adds no scope and stops the chain', () => {
