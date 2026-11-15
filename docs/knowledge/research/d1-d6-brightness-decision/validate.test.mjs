@@ -124,6 +124,10 @@ test('P2: 27 BLOCKED_D1 cells, none released, none sufficient by brightness alon
     assert.equal(r.cells, 27);
     assert.deepEqual(r.classCounts.W2_FOLD, {1: 19, 2: 7, 3: 1, 4: 0, 5: 0});
     assert.equal(r.fullyDecidedW2Fold, 10);
+    // the decided P2 rule (OD-D1D6-P2-01 + clarification OD-D1D6-P2-01a, strict 閑)
+    assert.deepEqual(r.classCounts.W2_FOLD_P2, {1: 21, 2: 5, 3: 1, 4: 0, 5: 0});
+    assert.equal(r.fullyDecidedP2, 7);
+    assert.ok(r.idleSeatsHeld > 0);
     assert.deepEqual(r.withheld, ['quan_loc:thai_am']);
     const a = clone(p2); a.cells[0].profileAloneSufficient = true;
     assert.throws(() => validateP2(a), /ALONE/);
@@ -139,6 +143,10 @@ test('P2: 27 BLOCKED_D1 cells, none released, none sufficient by brightness alon
     assert.throws(() => validateP2(d), /P2_CELL_SET/);
     const e = clone(p2); e.unlockedByBrightnessAlone = ['dien_trach:cu_mon'];
     assert.throws(() => validateP2(e), /UNLOCKED_ALONE/);
+    // a decided-rule leaf answered at a 閑 seat (貪狼 寅, 和平 + 閑) is caught
+    const g = clone(p2); const tl = g.cells.find((x) => x.cell === 'dien_trach:tham_lang').clauses[1];
+    tl.byBranch['Dần'].W2_FOLD_P2 = 'NO_MATCH';
+    assert.throws(() => validateP2(g), /IDLE_SEAT_DECIDED/);
 });
 
 test('P2 layer re-derives: build-p2.mjs rebuilds the four outputs byte-identically from committed files', async () => {
@@ -178,6 +186,12 @@ test('chart witnesses recast with the real engine; W2_FOLD and T1 results recomp
     const w = flip.cells.find((c) => c.cell === 'dien_trach:tham_lang').clauses[1].perProfile.T1;
     [w.positive, w.negative] = [w.negative, w.positive];
     await assert.rejects(() => validateWitnesses(flip, p2), /WITNESS_T1/);
+    // a decided-rule witness that answers a 閑 seat from its printed grade is caught
+    const idle = clone(witnesses);
+    const u = idle.cells.flatMap((c) => c.clauses.flatMap((cl) => cl.uncertain)).find((x) => x.results.W2_FOLD_P2 === 'UNRESOLVED(OVERLAY_PENDING_QBR01A)' && /^(NO_)?MATCH$/.test(x.results.W2_FOLD));
+    assert.ok(u, 'a 閑 seat the Mệnh R12 reading decides');
+    u.results.W2_FOLD_P2 = u.results.W2_FOLD;
+    await assert.rejects(() => validateWitnesses(idle, p2), /UNCERTAIN_W2_P2/);
 });
 
 test('Tân Biên text check: shared 6-word shingles are found; vocabulary-only shingles are ignored; skips without the private file', () => {

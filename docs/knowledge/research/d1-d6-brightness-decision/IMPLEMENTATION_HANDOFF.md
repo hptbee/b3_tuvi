@@ -3,12 +3,13 @@
 **Status: RESEARCH ONLY.**
 - Nothing here may be implemented until the owner has decided Q1-Q4 of [OWNER_DECISION_PACKAGE.md](OWNER_DECISION_PACKAGE.md) and recorded that decision in an owner adoption record.
 - The locators below are at baseline `9c85cdc3`. Re-check them before editing.
+- **Decided (2026-11-15):** [OD-D1D6-P2-01](../../../planning/adoption/OD-D1D6-P2-01.decision.md) (Q1 = B, Q2 no, Q3 limited, Q4 = D6-B). [OD-D1D6-P2-01a](../../../planning/adoption/OD-D1D6-P2-01a.clarification.md) adds one rule for P2 palace units only: at a 閑 seat every brightness leaf is UNRESOLVED (`OVERLAY_PENDING_QBR01A`), never answered from the printed base grade. The Mệnh R12 rule is unchanged. The decided profile is `W2_FOLD_P2` (21 / 5 / 1 / 0 / 0; 7 cells decided at every seat).
 
 ## 1. Where the code must change (Option B, D1-B extended to P2)
 
 | # | Location | Today | Change after the decision |
 |---|---|---|---|
-| 1 | `backend/src/knowledge/semantics/domainContracts/d1Brightness.js:127` (`createD1Hook`), guard at `:132` | Any `node.target !== 'menh'` returns `UNRESOLVED` with `PALACE_BRIGHTNESS_NOT_DECIDED` (or `DN_GRADE_OPEN` for `thai_duong`) | Open the guard only for J2 palace clauses and only when the new palace key is active. Keep the guard for every other case. The lookup must stay "the branch of the function palace holding the star" (`paletteOf(env.normalized, node.target)`, `:136`); a governed palace is never treated as occupied. Keep BR-CONTEST/1, R12 overlay, R13 no-referent, UNKNOWN_CELL and fold checks unchanged |
+| 1 | `backend/src/knowledge/semantics/domainContracts/d1Brightness.js:127` (`createD1Hook`), guard at `:132` | Any `node.target !== 'menh'` returns `UNRESOLVED` with `PALACE_BRIGHTNESS_NOT_DECIDED` (or `DN_GRADE_OPEN` for `thai_duong`) | Open the guard only for J2 palace clauses and only when the new palace key is active. Keep the guard for every other case. The lookup must stay "the branch of the function palace holding the star" (`paletteOf(env.normalized, node.target)`, `:136`); a governed palace is never treated as occupied. Keep BR-CONTEST/1, R13 no-referent, UNKNOWN_CELL and fold checks unchanged. For palace leaves the 閑 overlay is strict (OD-D1D6-P2-01a): any leaf at a 閑 seat is `OVERLAY_PENDING_QBR01A`; the Mệnh R12 path is unchanged |
 | 2 | Same file: DN branch `:149-164` | Thái Dương decided only if `dnCombined`, Mệnh only | Only if Q3 = extend: DN-COMBINED for palace targets, with the same DN-AGREE/1 boundary (子 night, 午 day, else `DN_BOUNDARY_OPEN`) |
 | 3 | Same file: seat-label path (`evaluateSeatLabel` `:239`, hard-coded `'menh'` at `:253`, `:256`); `branchLeaves` `:196-198` | Mệnh-only by design (PR #560) | Leave unchanged unless the decision covers P2 seat-label rows explicitly |
 | 4 | `backend/src/knowledge/semantics/domainContracts/contracts.js:166` (`P2_REACHABLE_DECISION_KEYS`); `DK` `:139`; contracts `:103` | D-1 is excluded (comment `:159-165`) | Add the new palace key (proposed `MDC-P2BR/1`, or the id the owner chooses) as a contract and decision. Add it to `P2_REACHABLE_DECISION_KEYS`. Do **not** add `MDC-D1-D6/1#D1` itself: the Mệnh record does not cover palaces |
@@ -28,10 +29,10 @@ Per [TEST_STRATEGY](../../../engineering/quality/TEST_STRATEGY.md), browser E2E 
 
 **Unit tests:**
 1. `createD1Hook` with the palace key **inactive**: every palace target is still `PALACE_BRIGHTNESS_NOT_DECIDED`. This is the regression guard; the validator here asserts the same at baseline.
-2. With the key **active**, for each of the 19 W2_FOLD class-1 cells, the positive and negative witnesses of `witnesses.json` give MATCH and NO_MATCH. `build-p2.mjs` holds the clause split and evaluation the tests can reuse. Charts are recast exactly as in [CHART_WITNESSES.md](CHART_WITNESSES.md).
+2. With the key **active**, for each of the 21 `W2_FOLD_P2` (decided rule) class-1 cells, the positive and negative witnesses of `witnesses.json` give MATCH and NO_MATCH. `build-p2.mjs` holds the clause split and evaluation the tests can reuse. Charts are recast exactly as in [CHART_WITNESSES.md](CHART_WITNESSES.md).
 3. Fail-closed seats stay UNRESOLVED or CONTESTED, with their own reasons:
    - BR-CONTEST: 貪狼 辰戌丑未, 太陰 酉戌亥, 天梁 申;
-   - 閑: 貪狼 寅, 天機 巳, 破軍 申, 天梁 酉;
+   - 閑 (strict for P2, OD-D1D6-P2-01a: favourable and 陷 leaves alike): 貪狼 寅, 天機 巳, 破軍 申, 天梁 酉;
    - UNKNOWN: 破軍 and 天梁 巳亥;
    - NO_REFERENT: 巨門 陷.
 4. BR-BIND/1: a non-J2 clause on a palace target gives `PROFILE_NOT_BOUND`, and T1 is never consulted.
