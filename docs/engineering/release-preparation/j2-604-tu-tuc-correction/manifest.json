@@ -1,15 +1,21 @@
 {
- "schema": "b3.j2-604-correction-manifest/1",
- "status": "PREPARED_NOT_RECORDED",
- "note": "No QA finding, review or approval is recorded. Proposed digests hold only if proposed/REVISIONS-NEXT.json lands byte-for-byte with these finding ids.",
+ "schema": "b3.j2-604-correction-manifest/3",
+ "path": "H-C",
+ "note": "No editorial review or approval is recorded here. The corrected digests are WITHHELD until their own fresh editorial reviews are recorded.",
+ "j2_604": {
+  "locator": "J2:604",
+  "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+  "lfLineSha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d"
+ },
  "records": [
   {
    "unitId": "P2:vu_khuc:tu_tuc:1",
    "starId": "v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
    "findingId": "V3-QA-05",
    "baseDigest": "272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d",
-   "proposedDigest": "ccc4e53426c9ec5ec4eeb4c1de1afc3708559d809d8d27fcda85dd6cd8d71a40",
+   "proposedDigest": "5454db56c1941837b36467754ad68158a7a641b9e56c61b5ff12c5dd20407062",
    "qaReportPath": "docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ-272899f654a6-qa1.json",
+   "qaReportSha256": "e318ed4e9660f65339aa863988c4f935daffdcbca7123b93acdad95344b13d89",
    "qaBundle": "docs/engineering/release-preparation/j2-604-tu-tuc-correction/bundles/qa/P2_vu_khuc_tu_tuc_1.qa-bundle.json",
    "qaBundleSha256": "ea29e16d6ef1c18e7af5a4e2b30283753eea6306f9e40dc072d6f0e788e6373c"
   },
@@ -18,8 +24,9 @@
    "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
    "findingId": "V3-QA-06",
    "baseDigest": "b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c",
-   "proposedDigest": "4aaac61a975796cb4f56f465e69d03efad58a7ea0648ddc2bc06329ed0187540",
+   "proposedDigest": "5d6c3661213e48727b9ddd77a02a54a3746b7c6057ef53a32df421111f741ec9",
    "qaReportPath": "docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ-b197e47257ab-qa1.json",
+   "qaReportSha256": "4f4b6ddda38fe6dca5a57964d30cb63776ba92df0cedeb1741e49a2c23a1f35a",
    "qaBundle": "docs/engineering/release-preparation/j2-604-tu-tuc-correction/bundles/qa/P2_liem_trinh_tu_tuc_1.qa-bundle.json",
    "qaBundleSha256": "95752ef1f78f88fdae9e895197632890dda18a906fa788f55cac998e7171c4f0"
   },
@@ -28,8 +35,9 @@
    "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
    "findingId": "V3-QA-07",
    "baseDigest": "a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a",
-   "proposedDigest": "2968422eb9a03bb7510dd5f3a83f978b68d7a353bd4bd457b1ac5cb1349ec805",
+   "proposedDigest": "b513adb8b592e19bc2417f370cdd462e9ebc404c8a7a4b3587718ba7bfa2aee7",
    "qaReportPath": "docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox-a760081b9a28-qa1.json",
+   "qaReportSha256": "63622050738e915c6e4852d237c6ce36a0ab528d350d4b7962de2390f742d17b",
    "qaBundle": "docs/engineering/release-preparation/j2-604-tu-tuc-correction/bundles/qa/P2_thien_phu_tu_tuc_1.qa-bundle.json",
    "qaBundleSha256": "bf1d62fd4ea48a93d990c7528994507f1e58d52c061f816499cccf52a0da26f1"
   },
@@ -38,8 +46,9 @@
    "starId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
    "findingId": "V3-QA-08",
    "baseDigest": "bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289",
-   "proposedDigest": "be650c26059b9b4b9889fb729f709eed8f49a60ad890f7fcf819dba0a595706d",
+   "proposedDigest": "c3021e06ff62ef6396aa9e3fa4b580e7935c3d666f2bc6967d8b653fa550931b",
    "qaReportPath": "docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6Y3VfbW9uOnR1X3R1Yzox-bca52482c77c-qa1.json",
+   "qaReportSha256": "86c473993a087f00fd3d6698ede2c735849b8a93d07bfe63bcebba3902f85737",
    "qaBundle": "docs/engineering/release-preparation/j2-604-tu-tuc-correction/bundles/qa/P2_cu_mon_tu_tuc_1.qa-bundle.json",
    "qaBundleSha256": "7d3e96974bef5e6a3135abadf74e9313350a2cecc48b02cc94ca012fa1a126cd"
   },
@@ -48,8 +57,9 @@
    "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
    "findingId": "V3-QA-09",
    "baseDigest": "1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9",
-   "proposedDigest": "3a776fc2997b770f84a2f4fa29ba9c804eac80d60c0c307e67efe1be9b7c8cbf",
+   "proposedDigest": "6049e4573f687d16508b76a8b27bb58996d35dafd6d2acf454cb5a424f6851e7",
    "qaReportPath": "docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE-1fd1fc71bd42-qa1.json",
+   "qaReportSha256": "8a1118ee0ef4144aba81f98e0924fbd099738b311e4bdcc1188f48de2d527f5e",
    "qaBundle": "docs/engineering/release-preparation/j2-604-tu-tuc-correction/bundles/qa/P2_thien_luong_tu_tuc_1.qa-bundle.json",
    "qaBundleSha256": "589115f789b45afc2988f7ed02767e0c528ceba9968b469126bac00b13095f77"
   }

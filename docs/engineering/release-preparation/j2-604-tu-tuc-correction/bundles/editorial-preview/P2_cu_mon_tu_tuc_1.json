@@ -1,13 +1,18 @@
 {
- "purpose": "Planning preview only. NOT a b3.ai-review-bundle/1. After the revision lands, generate the canonical bundle with: node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
+ "purpose": "Planning preview only. NOT a b3.ai-review-bundle/1. The canonical bundle is generated with: node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
  "unitId": "P2:cu_mon:tu_tuc:1",
  "starId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
  "baseDigest": "bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289",
- "proposedDigest": "be650c26059b9b4b9889fb729f709eed8f49a60ad890f7fcf819dba0a595706d",
- "proposedEditorialVersion": "6598bc378577f8cdb4d550074d1e9830a48ef206cd0faa3b258e61e1372aeb2a",
+ "proposedDigest": "c3021e06ff62ef6396aa9e3fa4b580e7935c3d666f2bc6967d8b653fa550931b",
+ "proposedEditorialVersion": "e02d28907569ab63b2d33848f52c5cbd28b961c574210f1266a927d839e8fed9",
  "changedFields": [
   "relationNoticeVi"
  ],
+ "lineageNote": "J2-604 is not in the bound source map (H-C, disclosed in the rationale).",
+ "j2_604": {
+  "line": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+  "lfLineSha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d"
+ },
  "appendedText": "Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
  "proposedPublicContent": {
   "starId": "cu_mon",
