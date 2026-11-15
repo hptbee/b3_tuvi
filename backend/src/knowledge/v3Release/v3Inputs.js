@@ -325,15 +325,15 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
  'wave-g2-br-dien-trach':{ids:DIEN_TRACH_G2_UNIT_IDS,lines:[775,780,781,782,783,784,785,786,787],soloIds:DIEN_TRACH_G2_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/dien-trach-units-g2s.json',sha256:'c3c6709cfc6dbf4e3a92c28d6b97fe1d4adbcd580b4ad8fa2d5aafbaf1534a60'}},
  // P2-BR G3 cohorts (*-g3-cohort, r2 packets) (cohort /2): MDC-P2BR/1-gated solo clauses.
- 'no-boc-g3-cohort':{ids:NO_BOC_G3_UNIT_IDS,lines:[726,727,728,729,730,731,732,733,734,735],soloIds:NO_BOC_G3_UNIT_IDS,
+ 'no-boc-g3-cohort':{ids:NO_BOC_G3_UNIT_IDS,lines:[60,369,370,371,373,726,727,728,729,730,731,732,733,734,735],soloIds:NO_BOC_G3_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-batch-g3-br-units-r2/no-boc-units-g3r2.json',sha256:'2beb1b7421ce8c32e2779bf029c59bb12f4b107b09dd28e277199f943a8295e5'}},
- 'thien-di-g3-cohort':{ids:THIEN_DI_G3_UNIT_IDS,lines:[701,702,703,704,705,706],soloIds:THIEN_DI_G3_UNIT_IDS,
+ 'thien-di-g3-cohort':{ids:THIEN_DI_G3_UNIT_IDS,lines:[60,369,371,373,688,691,701,702,703,704,705,706],soloIds:THIEN_DI_G3_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-batch-g3-br-units-r2/thien-di-units-g3r2.json',sha256:'96dc1961a0b3e8a3acac1478855e9aaba27f161f48d02d09f06f59801ae3a871'}},
- 'tai-bach-g3-cohort':{ids:TAI_BACH_G3_UNIT_IDS,lines:[649,650,651,652,653,654,655,656,657,658,659,660],soloIds:TAI_BACH_G3_UNIT_IDS,
+ 'tai-bach-g3-cohort':{ids:TAI_BACH_G3_UNIT_IDS,lines:[369,370,371,649,650,651,652,653,654,655,656,657,658,659,660],soloIds:TAI_BACH_G3_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-batch-g3-br-units-r2/tai-bach-units-g3r2.json',sha256:'30c92f4acc521abe3b56aff4821f51b24ef7ff4196b1c0c3bd5168427cf0a9c6'}},
- 'huynh-de-g3-cohort':{ids:HUYNH_DE_G3_UNIT_IDS,lines:[565,567,568,569,570,571,572,573,574],soloIds:HUYNH_DE_G3_UNIT_IDS,
+ 'huynh-de-g3-cohort':{ids:HUYNH_DE_G3_UNIT_IDS,lines:[59,334,335,336,337,338,341,565,567,568,569,570,571,572,573,574],soloIds:HUYNH_DE_G3_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-batch-g3-br-units-r2/huynh-de-units-g3r2.json',sha256:'f88058009d2ffdf8a07362e954ca3263b67a206ca83803b0816d077938761d5d'}},
- 'phuc-duc-g3-cohort':{ids:PHUC_DUC_G3_UNIT_IDS,lines:[803,804,806,807,808,809,810,811,812,813,814],soloIds:PHUC_DUC_G3_UNIT_IDS,
+ 'phuc-duc-g3-cohort':{ids:PHUC_DUC_G3_UNIT_IDS,lines:[58,350,351,352,353,354,355,803,804,806,807,808,809,810,811,812,813,814],soloIds:PHUC_DUC_G3_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-batch-g3-br-units-r2/phuc-duc-units-g3r2.json',sha256:'99d46fb60cbd4372adb455f541ca6e1a5442deacc62f63f1c8a430c7068f3e54'}}
 });
 // One independently registerable record. The complete proposal file is pinned; neither its sibling nor arbitrary ids activate.
@@ -1061,36 +1061,36 @@ export const deriveDienTrachG2Records=read=>derivePinnedPalaceCohort(read,V3_DIE
 export const V3_NO_BOC_G3_REGISTRATION=Object.freeze({
  cohortId:'no-boc-g3-cohort',
  cohort:'docs/engineering/release-preparation/no-boc-g3-cohort/candidates.authored.json',
- cohortSha256:'784423169de26b8a58c0850a0eeb92b824a73ba3c0183598805a55ecf6195ca4',
- contentDigests:Object.freeze({"P2:pha_quan:no_boc:1":"32b77f4566454b836f0e356d23a2be4b86ff2d3dd4e0f3247d845977ae7b4ae8"})
+ cohortSha256:'960034bab599eb25ccd71fc3e3362db87b039d20c33de9188365f625f87e45ad',
+ contentDigests:Object.freeze({"P2:pha_quan:no_boc:1":"4003adf04d777b97195daae1e153bf6827835d7db12d087fd5c902b638b0d986"})
 });
 export const deriveNoBocG3Records=read=>derivePinnedPalaceCohort(read,V3_NO_BOC_G3_REGISTRATION,NO_BOC_G3_UNIT_IDS,'NO_BOC_G3');
 export const V3_THIEN_DI_G3_REGISTRATION=Object.freeze({
  cohortId:'thien-di-g3-cohort',
  cohort:'docs/engineering/release-preparation/thien-di-g3-cohort/candidates.authored.json',
- cohortSha256:'4fd57f1f40741193315e3cca12c18cd1fcd651f835e88100c495bf1f82950dde',
- contentDigests:Object.freeze({"P2:pha_quan:thien_di:1":"3a67b005ac55353fe853c88d96e7d379862527a4c02dd0f4ac501940e27b8ade"})
+ cohortSha256:'69ea1a4a8fb0961b09fc85fdf6cd9098c2282cdb03525bff771eb2ad174b876e',
+ contentDigests:Object.freeze({"P2:pha_quan:thien_di:1":"f28a8d3126eb73e7271c47ddd8f0f059914de76ace724861ebd15d96fb8ded24"})
 });
 export const deriveThienDiG3Records=read=>derivePinnedPalaceCohort(read,V3_THIEN_DI_G3_REGISTRATION,THIEN_DI_G3_UNIT_IDS,'THIEN_DI_G3');
 export const V3_TAI_BACH_G3_REGISTRATION=Object.freeze({
  cohortId:'tai-bach-g3-cohort',
  cohort:'docs/engineering/release-preparation/tai-bach-g3-cohort/candidates.authored.json',
- cohortSha256:'999ce85c0c5a78cd4476a8298253ab25d131a218814952a40d4714599dc1d201',
- contentDigests:Object.freeze({"P2:pha_quan:tai_bach:1":"7afe1b606f24b652d4fd60689830f047e427c2e5d207fdf8f8f394150ec5ce17","P2:pha_quan:tai_bach:2":"90e9ff7a2400b5cd57fb848b16ea0614d661cf8aaf0c974a939628a11293d192"})
+ cohortSha256:'a7570f0a8779a44ff126687d52351564480e7b3e6e01f5b6750c372377114237',
+ contentDigests:Object.freeze({"P2:pha_quan:tai_bach:1":"0a7ec4c8ac9f516a7f94bf4e073e9cb6375d13531a656aa697a54a7b3f55e830","P2:pha_quan:tai_bach:2":"fff63841e08c10b397b40d6cb13d31adefaf5e6bfc6b71556ea30afe2917db25"})
 });
 export const deriveTaiBachG3Records=read=>derivePinnedPalaceCohort(read,V3_TAI_BACH_G3_REGISTRATION,TAI_BACH_G3_UNIT_IDS,'TAI_BACH_G3');
 export const V3_HUYNH_DE_G3_REGISTRATION=Object.freeze({
  cohortId:'huynh-de-g3-cohort',
  cohort:'docs/engineering/release-preparation/huynh-de-g3-cohort/candidates.authored.json',
- cohortSha256:'4828810c61544903692a876d26a10b80b5b06ab39f810693e45c93cae9366e75',
- contentDigests:Object.freeze({"P2:thien_luong:huynh_de:1":"97b503e9d6540d11f866e66553c6780f6361525fd5cb47b3d841c232961a89ab"})
+ cohortSha256:'a834151e0ab46d235bdf12b6348bc1f5878da4139e546dbab5c84a51c3fddf93',
+ contentDigests:Object.freeze({"P2:thien_luong:huynh_de:1":"ca451d8b0a1277cf751a14008a22659cf353c126a747b897fcbd19a9fbf57de3"})
 });
 export const deriveHuynhDeG3Records=read=>derivePinnedPalaceCohort(read,V3_HUYNH_DE_G3_REGISTRATION,HUYNH_DE_G3_UNIT_IDS,'HUYNH_DE_G3');
 export const V3_PHUC_DUC_G3_REGISTRATION=Object.freeze({
  cohortId:'phuc-duc-g3-cohort',
  cohort:'docs/engineering/release-preparation/phuc-duc-g3-cohort/candidates.authored.json',
- cohortSha256:'0576518d872086745c1896abdd878d97a91258a95e3f2fd36afdd202e19247a4',
- contentDigests:Object.freeze({"P2:that_sat:phuc_duc:1":"53d73689bd6ee41a33d6c250a145066d7b03aae307bf4c09725e2c56bb51bbf5"})
+ cohortSha256:'6fc207098a23dc8c969895b7042071961e6f0cc7002aec0988656ad560db2bfd',
+ contentDigests:Object.freeze({"P2:that_sat:phuc_duc:1":"4eb868205b7db89dcf1ba1ea8e5875024ea90e3c7fc9e36b97b29411d98211e8"})
 });
 export const derivePhucDucG3Records=read=>derivePinnedPalaceCohort(read,V3_PHUC_DUC_G3_REGISTRATION,PHUC_DUC_G3_UNIT_IDS,'PHUC_DUC_G3');
 
