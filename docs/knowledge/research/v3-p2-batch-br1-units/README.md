@@ -115,6 +115,8 @@ Each check below rebuilds its files in memory and compares them with the committ
 
 ```
 node docs/knowledge/research/v3-p2-batch-br1-units/build-units.mjs --check
+node docs/knowledge/research/v3-p2-batch-br1-units/validate-batch-br1.mjs
+node docs/knowledge/research/v3-p2-tat-ach-units-g1/validate-tat-ach-g1.mjs
 node docs/knowledge/research/v3-p2-tat-ach-units-g1/build-units.mjs --check
 node docs/engineering/release-preparation/batch-br1-cohorts/build-candidates.mjs --check
 node docs/engineering/release-preparation/batch-br1-cohorts/build-review-bundles.mjs --check
