@@ -1,0 +1,2540 @@
+{
+ "schema": "b3.phutinh-sources-wave3.rows/1",
+ "authority": "RESEARCH_LOCATORS_ONLY_NOT_APPLICABILITY_OR_RELEASE",
+ "note": "Hand-authored locators. Each row binds one line of a repository witness to the catalog stars it names as subject and the function palace(s) of its section. Conditions are tagged lexically by build.mjs, not encoded.",
+ "rows": [
+  {
+   "rowId": "W3-J2-L568",
+   "witness": "J2",
+   "line": 568,
+   "expectedPrefix": "文昌文曲",
+   "starIds": [
+    "van_xuong",
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "huynh_de"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L569",
+   "witness": "J2",
+   "line": 569,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "huynh_de"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L570",
+   "witness": "J2",
+   "line": 570,
+   "expectedPrefix": "右弼",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "huynh_de"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L571",
+   "witness": "J2",
+   "line": 571,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "huynh_de"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L572",
+   "witness": "J2",
+   "line": 572,
+   "expectedPrefix": "羊玲",
+   "starIds": [
+    "kinh_duong",
+    "da_la",
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "huynh_de"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "LIMITED_TEXTUAL",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Subject token 羊玲 does not name a catalog pair unambiguously (羊陀? 羊鈴? 火鈴?); no witness in the repo resolves it. Not attributed to any star."
+  },
+  {
+   "rowId": "W3-J2-L573",
+   "witness": "J2",
+   "line": 573,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "huynh_de"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L574",
+   "witness": "J2",
+   "line": 574,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "huynh_de"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L575",
+   "witness": "J2",
+   "line": 575,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "huynh_de"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L592",
+   "witness": "J2",
+   "line": 592,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L593",
+   "witness": "J2",
+   "line": 593,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L594",
+   "witness": "J2",
+   "line": 594,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L595",
+   "witness": "J2",
+   "line": 595,
+   "expectedPrefix": "左輔右弼",
+   "starIds": [
+    "ta_phu",
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L596",
+   "witness": "J2",
+   "line": 596,
+   "expectedPrefix": "羊陀",
+   "starIds": [
+    "kinh_duong",
+    "da_la"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L597",
+   "witness": "J2",
+   "line": 597,
+   "expectedPrefix": "火星鈴星",
+   "starIds": [
+    "hoa_tinh",
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L598",
+   "witness": "J2",
+   "line": 598,
+   "expectedPrefix": "天魁天鉞",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L599",
+   "witness": "J2",
+   "line": 599,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L623",
+   "witness": "J2",
+   "line": 623,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L624",
+   "witness": "J2",
+   "line": 624,
+   "expectedPrefix": "右弼",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L625",
+   "witness": "J2",
+   "line": 625,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L626",
+   "witness": "J2",
+   "line": 626,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L627",
+   "witness": "J2",
+   "line": 627,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L628",
+   "witness": "J2",
+   "line": 628,
+   "expectedPrefix": "羊陀",
+   "starIds": [
+    "kinh_duong",
+    "da_la"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L629",
+   "witness": "J2",
+   "line": 629,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L630",
+   "witness": "J2",
+   "line": 630,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L631",
+   "witness": "J2",
+   "line": 631,
+   "expectedPrefix": "魁鉞",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L632",
+   "witness": "J2",
+   "line": 632,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "tu_tuc"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L653",
+   "witness": "J2",
+   "line": 653,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L654",
+   "witness": "J2",
+   "line": 654,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L655",
+   "witness": "J2",
+   "line": 655,
+   "expectedPrefix": "左輔右弼",
+   "starIds": [
+    "ta_phu",
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L656",
+   "witness": "J2",
+   "line": 656,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L657",
+   "witness": "J2",
+   "line": 657,
+   "expectedPrefix": "擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L658",
+   "witness": "J2",
+   "line": 658,
+   "expectedPrefix": "陀羅",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L659",
+   "witness": "J2",
+   "line": 659,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L660",
+   "witness": "J2",
+   "line": 660,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L661",
+   "witness": "J2",
+   "line": 661,
+   "expectedPrefix": "魁鉞",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L662",
+   "witness": "J2",
+   "line": 662,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L678",
+   "witness": "J2",
+   "line": 678,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L679",
+   "witness": "J2",
+   "line": 679,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L680",
+   "witness": "J2",
+   "line": 680,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L681",
+   "witness": "J2",
+   "line": 681,
+   "expectedPrefix": "右弼",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L682",
+   "witness": "J2",
+   "line": 682,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L683",
+   "witness": "J2",
+   "line": 683,
+   "expectedPrefix": "陀羅",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L684",
+   "witness": "J2",
+   "line": 684,
+   "expectedPrefix": "擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L685",
+   "witness": "J2",
+   "line": 685,
+   "expectedPrefix": "羊鈴",
+   "starIds": [
+    "kinh_duong",
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "LIMITED_TEXTUAL",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Subject token 羊鈴 does not name a catalog pair unambiguously (羊陀? 羊鈴? 火鈴?); no witness in the repo resolves it. Not attributed to any star."
+  },
+  {
+   "rowId": "W3-J2-L686",
+   "witness": "J2",
+   "line": 686,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L702",
+   "witness": "J2",
+   "line": 702,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L703",
+   "witness": "J2",
+   "line": 703,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L704",
+   "witness": "J2",
+   "line": 704,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L705",
+   "witness": "J2",
+   "line": 705,
+   "expectedPrefix": "右弼",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L706",
+   "witness": "J2",
+   "line": 706,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L707",
+   "witness": "J2",
+   "line": 707,
+   "expectedPrefix": "擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L708",
+   "witness": "J2",
+   "line": 708,
+   "expectedPrefix": "陀羅",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L709",
+   "witness": "J2",
+   "line": 709,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L710",
+   "witness": "J2",
+   "line": 710,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L711",
+   "witness": "J2",
+   "line": 711,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L727",
+   "witness": "J2",
+   "line": 727,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L728",
+   "witness": "J2",
+   "line": 728,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L729",
+   "witness": "J2",
+   "line": 729,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L730",
+   "witness": "J2",
+   "line": 730,
+   "expectedPrefix": "右弼",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L731",
+   "witness": "J2",
+   "line": 731,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L732",
+   "witness": "J2",
+   "line": 732,
+   "expectedPrefix": "擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L733",
+   "witness": "J2",
+   "line": 733,
+   "expectedPrefix": "陀羅",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L734",
+   "witness": "J2",
+   "line": 734,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L735",
+   "witness": "J2",
+   "line": 735,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L736",
+   "witness": "J2",
+   "line": 736,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "no_boc"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L755",
+   "witness": "J2",
+   "line": 755,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L756",
+   "witness": "J2",
+   "line": 756,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L757",
+   "witness": "J2",
+   "line": 757,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L758",
+   "witness": "J2",
+   "line": 758,
+   "expectedPrefix": "右弼",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L759",
+   "witness": "J2",
+   "line": 759,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L760",
+   "witness": "J2",
+   "line": 760,
+   "expectedPrefix": "擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L761",
+   "witness": "J2",
+   "line": 761,
+   "expectedPrefix": "陀羅",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L762",
+   "witness": "J2",
+   "line": 762,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L763",
+   "witness": "J2",
+   "line": 763,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L764",
+   "witness": "J2",
+   "line": 764,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L780",
+   "witness": "J2",
+   "line": 780,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L781",
+   "witness": "J2",
+   "line": 781,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L782",
+   "witness": "J2",
+   "line": 782,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L783",
+   "witness": "J2",
+   "line": 783,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L784",
+   "witness": "J2",
+   "line": 784,
+   "expectedPrefix": "擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L785",
+   "witness": "J2",
+   "line": 785,
+   "expectedPrefix": "陀羅",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L786",
+   "witness": "J2",
+   "line": 786,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L787",
+   "witness": "J2",
+   "line": 787,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L788",
+   "witness": "J2",
+   "line": 788,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "dien_trach"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L806",
+   "witness": "J2",
+   "line": 806,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L807",
+   "witness": "J2",
+   "line": 807,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L808",
+   "witness": "J2",
+   "line": 808,
+   "expectedPrefix": "右弼",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L809",
+   "witness": "J2",
+   "line": 809,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L810",
+   "witness": "J2",
+   "line": 810,
+   "expectedPrefix": "魁鉞",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L811",
+   "witness": "J2",
+   "line": 811,
+   "expectedPrefix": "擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L812",
+   "witness": "J2",
+   "line": 812,
+   "expectedPrefix": "陀羅",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L813",
+   "witness": "J2",
+   "line": 813,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L814",
+   "witness": "J2",
+   "line": 814,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L815",
+   "witness": "J2",
+   "line": 815,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L836",
+   "witness": "J2",
+   "line": 836,
+   "expectedPrefix": "文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L837",
+   "witness": "J2",
+   "line": 837,
+   "expectedPrefix": "文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L838",
+   "witness": "J2",
+   "line": 838,
+   "expectedPrefix": "左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L839",
+   "witness": "J2",
+   "line": 839,
+   "expectedPrefix": "右弼",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L840",
+   "witness": "J2",
+   "line": 840,
+   "expectedPrefix": "祿存",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L841",
+   "witness": "J2",
+   "line": 841,
+   "expectedPrefix": "擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L842",
+   "witness": "J2",
+   "line": 842,
+   "expectedPrefix": "陀羅",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L843",
+   "witness": "J2",
+   "line": 843,
+   "expectedPrefix": "火星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L844",
+   "witness": "J2",
+   "line": 844,
+   "expectedPrefix": "鈴星",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L845",
+   "witness": "J2",
+   "line": 845,
+   "expectedPrefix": "魁鉞",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L846",
+   "witness": "J2",
+   "line": 846,
+   "expectedPrefix": "鬥君",
+   "starIds": [
+    "dau_quan"
+   ],
+   "palaceIds": [
+    "phu_mau"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "Đẩu Quân entries speak of a year/month passage (過度, 其年, 其月): temporal domain, not a natal star-in-palace reading."
+  },
+  {
+   "rowId": "W3-J2-L816",
+   "witness": "J2",
+   "line": 816,
+   "expectedPrefix": "歲君",
+   "starIds": [
+    "thai_tue"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "PALACE_ENTRY_TEMPORAL",
+   "disposition": "LIMITED_TEMPORAL",
+   "attribution": "INDIVIDUAL",
+   "note": "歲君 ... 大小限過: temporal (limit/annual) clause; 歲君 = Thái Tuế identity not separately confirmed."
+  },
+  {
+   "rowId": "W3-J2-L388",
+   "witness": "J2",
+   "line": 388,
+   "expectedPrefix": "文昌金",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L394",
+   "witness": "J2",
+   "line": 394,
+   "expectedPrefix": "文昌坐命",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L395",
+   "witness": "J2",
+   "line": 395,
+   "expectedPrefix": "文昌守命",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L397",
+   "witness": "J2",
+   "line": 397,
+   "expectedPrefix": "女人身命值文昌",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L398",
+   "witness": "J2",
+   "line": 398,
+   "expectedPrefix": "文昌女命",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L403",
+   "witness": "J2",
+   "line": 403,
+   "expectedPrefix": "文曲水",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L409",
+   "witness": "J2",
+   "line": 409,
+   "expectedPrefix": "文曲守命",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L410",
+   "witness": "J2",
+   "line": 410,
+   "expectedPrefix": "文曲守垣",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L412",
+   "witness": "J2",
+   "line": 412,
+   "expectedPrefix": "女人命裏逢文曲",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L417",
+   "witness": "J2",
+   "line": 417,
+   "expectedPrefix": "左輔土",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L419",
+   "witness": "J2",
+   "line": 419,
+   "expectedPrefix": "左輔尊星",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L420",
+   "witness": "J2",
+   "line": 420,
+   "expectedPrefix": "羊陀火鈴三方照",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L422",
+   "witness": "J2",
+   "line": 422,
+   "expectedPrefix": "女命左輔",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L423",
+   "witness": "J2",
+   "line": 423,
+   "expectedPrefix": "火陀相會",
+   "starIds": [
+    "ta_phu"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L428",
+   "witness": "J2",
+   "line": 428,
+   "expectedPrefix": "右弼水",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L430",
+   "witness": "J2",
+   "line": 430,
+   "expectedPrefix": "右弼天機",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L431",
+   "witness": "J2",
+   "line": 431,
+   "expectedPrefix": "右弼尊星入命宮",
+   "starIds": [
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L436",
+   "witness": "J2",
+   "line": 436,
+   "expectedPrefix": "祿存土",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L438",
+   "witness": "J2",
+   "line": 438,
+   "expectedPrefix": "人生若遇祿存星",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L439",
+   "witness": "J2",
+   "line": 439,
+   "expectedPrefix": "祿存守命",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L441",
+   "witness": "J2",
+   "line": 441,
+   "expectedPrefix": "女命若遇祿存星",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L442",
+   "witness": "J2",
+   "line": 442,
+   "expectedPrefix": "祿存入命陷宮來",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L453",
+   "witness": "J2",
+   "line": 453,
+   "expectedPrefix": "擎羊火金",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L457",
+   "witness": "J2",
+   "line": 457,
+   "expectedPrefix": "祿前一位安擎羊",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L458",
+   "witness": "J2",
+   "line": 458,
+   "expectedPrefix": "擎羊守命",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L459",
+   "witness": "J2",
+   "line": 459,
+   "expectedPrefix": "擎羊一曜落閑宮",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L461",
+   "witness": "J2",
+   "line": 461,
+   "expectedPrefix": "北鬥浮星女命逢",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L467",
+   "witness": "J2",
+   "line": 467,
+   "expectedPrefix": "陀羅火金",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L471",
+   "witness": "J2",
+   "line": 471,
+   "expectedPrefix": "陀羅命內",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L472",
+   "witness": "J2",
+   "line": 472,
+   "expectedPrefix": "陀羅在陷",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L474",
+   "witness": "J2",
+   "line": 474,
+   "expectedPrefix": "陀羅一曜女命逢",
+   "starIds": [
+    "da_la"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L479",
+   "witness": "J2",
+   "line": 479,
+   "expectedPrefix": "火星，南鬥浮星",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L485",
+   "witness": "J2",
+   "line": 485,
+   "expectedPrefix": "鈴星火",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L499",
+   "witness": "J2",
+   "line": 499,
+   "expectedPrefix": "地劫火",
+   "starIds": [
+    "dia_kiep"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L500",
+   "witness": "J2",
+   "line": 500,
+   "expectedPrefix": "女命只可為偏房",
+   "starIds": [
+    "dia_kiep"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L502",
+   "witness": "J2",
+   "line": 502,
+   "expectedPrefix": "地劫從來",
+   "starIds": [
+    "dia_kiep"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L506",
+   "witness": "J2",
+   "line": 506,
+   "expectedPrefix": "地空乃空亡之神",
+   "starIds": [
+    "dia_khong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L507",
+   "witness": "J2",
+   "line": 507,
+   "expectedPrefix": "女命單守",
+   "starIds": [
+    "dia_khong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Star paragraph inside the 命宮 section; scope words such as 身命 make Thân scope UNRESOLVED where present."
+  },
+  {
+   "rowId": "W3-J2-L509",
+   "witness": "J2",
+   "line": 509,
+   "expectedPrefix": "命坐地空",
+   "starIds": [
+    "dia_khong"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL"
+  },
+  {
+   "rowId": "W3-J2-L449",
+   "witness": "J2",
+   "line": 449,
+   "expectedPrefix": "魁鉞火",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Joint 魁鉞 paragraph; 身命 scope words make Thân scope UNRESOLVED."
+  },
+  {
+   "rowId": "W3-J2-L451",
+   "witness": "J2",
+   "line": 451,
+   "expectedPrefix": "魁鉞命身限遇昌",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Verse names 命身限 together: natal Mệnh/Thân and limit readings are mixed; only the Mệnh part is natal."
+  },
+  {
+   "rowId": "W3-J2-L490",
+   "witness": "J2",
+   "line": 490,
+   "expectedPrefix": "火鈴二曜居廟地",
+   "starIds": [
+    "hoa_tinh",
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L491",
+   "witness": "J2",
+   "line": 491,
+   "expectedPrefix": "火鈴在命落閑宮",
+   "starIds": [
+    "hoa_tinh",
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L493",
+   "witness": "J2",
+   "line": 493,
+   "expectedPrefix": "火鈴之星入命來",
+   "starIds": [
+    "hoa_tinh",
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L494",
+   "witness": "J2",
+   "line": 494,
+   "expectedPrefix": "火鈴二曜最難當",
+   "starIds": [
+    "hoa_tinh",
+    "linh_tinh"
+   ],
+   "palaceIds": [
+    "menh"
+   ],
+   "kind": "MENH_SECTION_VERSE",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP"
+  },
+  {
+   "rowId": "W3-J2-L516",
+   "witness": "J2",
+   "line": 516,
+   "expectedPrefix": "天馬火",
+   "starIds": [
+    "thien_ma"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "MENH_SECTION_STAR_PARAGRAPH",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "explicitPalaceToken": "在夫妻宮",
+   "note": "Names 天馬在夫妻宮 under explicit conditions: Mệnh at Thìn/Tuất/Sửu/Mùi and Mã at Dần/Thân/Tỵ/Hợi."
+  },
+  {
+   "rowId": "W3-J3-L363",
+   "witness": "J3",
+   "line": 363,
+   "expectedPrefix": "昌曲吉星居福德",
+   "starIds": [
+    "van_xuong",
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "phuc_duc"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Named formation 玉袖天香; commentary adds 紫微 at 午 as better."
+  },
+  {
+   "rowId": "W3-J3-L500",
+   "witness": "J3",
+   "line": 500,
+   "expectedPrefix": "右弼左輔終身福厚",
+   "starIds": [
+    "ta_phu",
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "menh",
+    "thien_di"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "READY",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Commentary 在命宮遷移是也，三方次之 names Mệnh or Thiên Di."
+  },
+  {
+   "rowId": "W3-J3-L509",
+   "witness": "J3",
+   "line": 509,
+   "expectedPrefix": "祿存守於財宅",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "tai_bach",
+    "dien_trach"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "LIMITED_COMPOUND",
+   "attribution": "INDIVIDUAL",
+   "note": "Compound token 財宅 (Tài Bạch and/or Điền Trạch) unresolved; commentary 在命方可喜 adds a Mệnh condition. Corroborates J2 L656/L783 only."
+  },
+  {
+   "rowId": "W3-J3-L510",
+   "witness": "J3",
+   "line": 510,
+   "expectedPrefix": "祿存子午位遷移",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "thien_di"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Branch condition Tý/Ngọ for the Thiên Di palace; 身命逢之 also named."
+  },
+  {
+   "rowId": "W3-J3-L518",
+   "witness": "J3",
+   "line": 518,
+   "expectedPrefix": "天馬四生妻宮",
+   "starIds": [
+    "thien_ma"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "READY",
+   "attribution": "INDIVIDUAL",
+   "note": "Branch condition: four 生 branches (Dần/Thân/Tỵ/Hợi)."
+  },
+  {
+   "rowId": "W3-J3-L557",
+   "witness": "J3",
+   "line": 557,
+   "expectedPrefix": "左右財官兼夾拱",
+   "starIds": [
+    "ta_phu",
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "LIMITED_RELATION",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "夾/拱 relation (flanking/meeting), not occupancy; governs ≠ occupies. P3 lead only."
+  },
+  {
+   "rowId": "W3-J3-L563",
+   "witness": "J3",
+   "line": 563,
+   "expectedPrefix": "祿存守於財宅",
+   "starIds": [
+    "loc_ton"
+   ],
+   "palaceIds": [
+    "tai_bach",
+    "dien_trach"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "LIMITED_COMPOUND",
+   "attribution": "INDIVIDUAL",
+   "note": "Repeat of L509 in the 財帛 sub-section; compound 財宅 unresolved."
+  },
+  {
+   "rowId": "W3-J3-L566",
+   "witness": "J3",
+   "line": 566,
+   "expectedPrefix": "劫空臨財福之鄉",
+   "starIds": [
+    "dia_kiep",
+    "dia_khong"
+   ],
+   "palaceIds": [
+    "tai_bach",
+    "phuc_duc"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "LIMITED_COMPOUND",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Compound token 財福 (Tài Bạch and/or Phúc Đức) unresolved; no J2 Không/Kiếp palace entry exists for either palace."
+  },
+  {
+   "rowId": "W3-J3-L321",
+   "witness": "J3",
+   "line": 321,
+   "expectedPrefix": "太陽文昌在官祿",
+   "starIds": [
+    "van_xuong"
+   ],
+   "palaceIds": [
+    "quan_loc"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "CORROBORATING_FORMATION",
+   "attribution": "INDIVIDUAL",
+   "note": "Requires Thái Dương with Văn Xương; formation corroborates J2 L755 only."
+  },
+  {
+   "rowId": "W3-J3-L330",
+   "witness": "J3",
+   "line": 330,
+   "expectedPrefix": "太陰同文曲於妻宮",
+   "starIds": [
+    "van_khuc"
+   ],
+   "palaceIds": [
+    "phu_the"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "CORROBORATING_FORMATION",
+   "attribution": "INDIVIDUAL",
+   "note": "Requires Thái Âm with Văn Khúc; corroborates J2 L593 only."
+  },
+  {
+   "rowId": "W3-J3-L258",
+   "witness": "J3",
+   "line": 258,
+   "expectedPrefix": "紫微輔弼同宮",
+   "starIds": [
+    "ta_phu",
+    "huu_bat"
+   ],
+   "palaceIds": [
+    "tai_bach"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "CORROBORATING_FORMATION",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Tử Vi with Tả/Hữu same palace; commentary 在財帛宮則為財賦之官. Corroborates J2 L655 only."
+  },
+  {
+   "rowId": "W3-J3-L437",
+   "witness": "J3",
+   "line": 437,
+   "expectedPrefix": "巨門羊陀於身命疾厄",
+   "starIds": [
+    "kinh_duong",
+    "da_la"
+   ],
+   "palaceIds": [
+    "tat_ach"
+   ],
+   "kind": "FORMATION_VERSE",
+   "disposition": "CORROBORATING_FORMATION",
+   "attribution": "JOINT_NAMED_GROUP",
+   "note": "Requires Cự Môn with Kình/Đà; names 身命 or 疾厄. Corroborates J2 L683/L684 only."
+  }
+ ]
+}
