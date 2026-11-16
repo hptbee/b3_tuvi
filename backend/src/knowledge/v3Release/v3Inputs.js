@@ -323,6 +323,14 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/tat-ach-units-g2s.json',sha256:'585f4662bdc87b67b36debd9288e1405df92ec208e9a530c3c8462cc9318e991'}},
  'wave-g2-br-tu-tuc':{ids:TU_TUC_G2_UNIT_IDS,lines:[57,273,275,276,277,282,601,604,609,616,623,624,625,626,627,628,629,630],soloIds:TU_TUC_G2_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/tu-tuc-units-g2s.json',sha256:'9af3cd27ad69bd815d637e41febbeee4d3588057ef70f13e78523f23fd40289b'}},
+ // r4 successors of the two cohorts above (docs/engineering/release-preparation/wave-g2-br-r4/build-candidates.mjs; the r3 cohorts are
+ // frozen): same packets and J2 lines, plus the opt-in Toàn Thư Q&A secondary citation (V3_QA_SOURCES) each unit states in its text.
+ 'wave-g2-br-huynh-de-r4':{ids:HUYNH_DE_G2_UNIT_IDS,lines:[57,273,275,276,277,282,294,295,296,297,298,299,562,563,568,569,570,571,572,573,574],soloIds:HUYNH_DE_G2_UNIT_IDS,
+  qaLines:[{star:'cu_mon',line:3},{star:'tham_lang',line:3}],
+  units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/huynh-de-units-g2s.json',sha256:'22f23aea3facd4923fccb6b53cf8e320562a62dd611ac3895fcfa21c0dd86c2d'}},
+ 'wave-g2-br-tu-tuc-r4':{ids:TU_TUC_G2_UNIT_IDS,lines:[57,273,275,276,277,282,601,604,609,616,623,624,625,626,627,628,629,630],soloIds:TU_TUC_G2_UNIT_IDS,
+  qaLines:[{star:'tham_lang',line:3}],
+  units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/tu-tuc-units-g2s.json',sha256:'9af3cd27ad69bd815d637e41febbeee4d3588057ef70f13e78523f23fd40289b'}},
  'wave-g2-br-dien-trach':{ids:DIEN_TRACH_G2_UNIT_IDS,lines:[57,273,275,276,277,282,770,772,775,780,781,782,783,784,785,786,787],soloIds:DIEN_TRACH_G2_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-wave-g2-br-successor/dien-trach-units-g2s.json',sha256:'c3c6709cfc6dbf4e3a92c28d6b97fe1d4adbcd580b4ad8fa2d5aafbaf1534a60'}},
  // P2-BR G3 cohorts (*-g3-cohort, r2 packets) (cohort /2): MDC-P2BR/1-gated solo clauses.
@@ -1043,10 +1051,11 @@ export const V3_TAT_ACH_G1_REGISTRATION=Object.freeze({
 export const deriveTatAchG1Records=read=>derivePinnedPalaceCohort(read,V3_TAT_ACH_G1_REGISTRATION,TAT_ACH_G1_UNIT_IDS,'TAT_ACH_G1');
 // P2-BR wave-G2 cohorts (wave-g2-br-<palace>, successor packets), registered and pinned the same way (WITHHELD until each digest is reviewed).
 export const V3_HUYNH_DE_G2_REGISTRATION=Object.freeze({
- cohortId:'wave-g2-br-huynh-de',
- cohort:'docs/engineering/release-preparation/wave-g2-br-huynh-de/candidates.authored.json',
- cohortSha256:'6e48cf6774e22cdb6413d7d7e8f7e0ca38fd3d03e90d90113bee5de1f8993869',
- contentDigests:Object.freeze({"P2:cu_mon:huynh_de:1":"3aad6a112e8a47886c51a34b53fa64a8b282aae0f1a6223128cbd9cb36e1e3bb","P2:tham_lang:huynh_de:1":"650b06fd3aff123042b9c05364783e034ec5d80c8d2188ca657012f23142886b"})
+ // r4 (wave-g2-br-vi/4): the r4 successor cohort; the frozen r3 cohort wave-g2-br-huynh-de is no longer registered.
+ cohortId:'wave-g2-br-huynh-de-r4',
+ cohort:'docs/engineering/release-preparation/wave-g2-br-huynh-de-r4/candidates.authored.json',
+ cohortSha256:'8a7394bd41603e61e767e508ed92990a6bd90bbdbae6fee86c893346aab0d64a',
+ contentDigests:Object.freeze({"P2:cu_mon:huynh_de:1":"386137f002658e65538192035e4ec3f3efcc5b18ddcdf4a7243ec96d49aede28","P2:tham_lang:huynh_de:1":"6f2ccc6343bc1d8ad35066a7ea4c85fb8bbdfc6fe506f1a598762fd8cfafbf2a"})
 });
 export const deriveHuynhDeG2Records=read=>derivePinnedPalaceCohort(read,V3_HUYNH_DE_G2_REGISTRATION,HUYNH_DE_G2_UNIT_IDS,'HUYNH_DE_G2');
 export const V3_TAI_BACH_G2_REGISTRATION=Object.freeze({
@@ -1064,10 +1073,11 @@ export const V3_TAT_ACH_G2_REGISTRATION=Object.freeze({
 });
 export const deriveTatAchG2Records=read=>derivePinnedPalaceCohort(read,V3_TAT_ACH_G2_REGISTRATION,TAT_ACH_G2_UNIT_IDS,'TAT_ACH_G2');
 export const V3_TU_TUC_G2_REGISTRATION=Object.freeze({
- cohortId:'wave-g2-br-tu-tuc',
- cohort:'docs/engineering/release-preparation/wave-g2-br-tu-tuc/candidates.authored.json',
- cohortSha256:'b0b102f0410c675f3cfe9eec2af0b0aabce6e430dc40c10cf52b0c8485d26529',
- contentDigests:Object.freeze({"P2:tham_lang:tu_tuc:1":"1a02e99e3a699bd51d7f9e61b65143d2d721a1ef175dd3da1796a65ec14ce9fc"})
+ // r4 (wave-g2-br-vi/4): the r4 successor cohort; the frozen r3 cohort wave-g2-br-tu-tuc is no longer registered.
+ cohortId:'wave-g2-br-tu-tuc-r4',
+ cohort:'docs/engineering/release-preparation/wave-g2-br-tu-tuc-r4/candidates.authored.json',
+ cohortSha256:'4cf85aa814956f1695043b6a397e4688a7249f59c87795bd45947878a24c4625',
+ contentDigests:Object.freeze({"P2:tham_lang:tu_tuc:1":"07a45dc2290695e43ea9603d08f9b5622ae0c3113ca11ebb2ae911a56d1e8f04"})
 });
 export const deriveTuTucG2Records=read=>derivePinnedPalaceCohort(read,V3_TU_TUC_G2_REGISTRATION,TU_TUC_G2_UNIT_IDS,'TU_TUC_G2');
 export const V3_DIEN_TRACH_G2_REGISTRATION=Object.freeze({
@@ -1088,8 +1098,8 @@ export const deriveNoBocG3Records=read=>derivePinnedPalaceCohort(read,V3_NO_BOC_
 export const V3_THIEN_DI_G3_REGISTRATION=Object.freeze({
  cohortId:'thien-di-g3-cohort',
  cohort:'docs/engineering/release-preparation/thien-di-g3-cohort/candidates.authored.json',
- cohortSha256:'69ea1a4a8fb0961b09fc85fdf6cd9098c2282cdb03525bff771eb2ad174b876e',
- contentDigests:Object.freeze({"P2:pha_quan:thien_di:1":"f28a8d3126eb73e7271c47ddd8f0f059914de76ace724861ebd15d96fb8ded24"})
+ cohortSha256:'9614d570d89c9fdd3efccaf9948fe798da50f02e7862bf30ce5369ebab81a819',
+ contentDigests:Object.freeze({"P2:pha_quan:thien_di:1":"60b47eb5a6efa933a5618a4ea0d397b664e6a1cd9e79c9e195f4e7e4cc01f476"})
 });
 export const deriveThienDiG3Records=read=>derivePinnedPalaceCohort(read,V3_THIEN_DI_G3_REGISTRATION,THIEN_DI_G3_UNIT_IDS,'THIEN_DI_G3');
 export const V3_TAI_BACH_G3_REGISTRATION=Object.freeze({
@@ -1117,8 +1127,8 @@ export const derivePhucDucG3Records=read=>derivePinnedPalaceCohort(read,V3_PHUC_
 export const V3_HUYNH_DE_BR1_REGISTRATION=Object.freeze({
  cohortId:'huynh-de-br1r2-cohort',
  cohort:'docs/engineering/release-preparation/huynh-de-br1r2-cohort/candidates.authored.json',
- cohortSha256:'025762a42555be67629d90d747c0de3158d67cd89d6bd255bf86ab7b6ac0eaf2',
- contentDigests:Object.freeze({"P2:thien_co:huynh_de:1":"6104da8d82be076a8c357bfbf3064eeb418b9971b99007218639350c3544178c"})
+ cohortSha256:'567a69bb50b37c90d718b93de56630e67207cf0ddf93d400a8908ef6f17a8c7c',
+ contentDigests:Object.freeze({"P2:thien_co:huynh_de:1":"a1a30448d1c3b4ba9440ebb6c56652b72d1ed9549e058d65358f3b2e3d89e251"})
 });
 export const deriveHuynhDeBr1Records=read=>derivePinnedPalaceCohort(read,V3_HUYNH_DE_BR1_REGISTRATION,HUYNH_DE_BR1_UNIT_IDS,'HUYNH_DE_BR1');
 export const V3_NO_BOC_BR1_REGISTRATION=Object.freeze({
@@ -1266,6 +1276,31 @@ function palaceServedUnder(readRaw,candidate,pending,sources){
  if(new Set(lanes).size>1)fail('SERVED_UNDER_MIXED_LANES');
  return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256s:Object.freeze([...d.adoptionRecordSha256s])});
 }
+/**
+ * Pinned Toàn Thư question-and-answer (問答) excerpts that a prepared palace cohort may cite as a SECONDARY source, by opt-in only
+ * (PREPARED_PALACE_SOURCES[cohort].qaLines = [{star,line}], allowlist key `QA-<star>-<line>`). Each file is pinned by the sha256 of its
+ * full LF text; the witness is the iztro zh_TW-derived copy (Qing family B), source authentication and rights UNRESOLVED. A Q&A span
+ * never satisfies the J2 primary-clause requirement: every unit still needs its own J2 locator line among its cited sources.
+ */
+export const V3_QA_SOURCES=Object.freeze({
+ cu_mon:Object.freeze({path:'docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt',fullFileSha256:'4c503875b071325bc67685b88b38bc166796b03c5456542060d4b1bbb0c2716c',
+  witnessFamily:'QING_FAMILY_B_IZTRO_ZH_TW',sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'}),
+ tham_lang:Object.freeze({path:'docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt',fullFileSha256:'cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d',
+  witnessFamily:'QING_FAMILY_B_IZTRO_ZH_TW',sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'})
+});
+/** QA allowlist of one cohort: {`QA-<star>-<line>`: {path,line,fullFileSha256,witnessFamily}}; empty unless the cohort opts in. */
+export const v3QaSpansOf=qaLines=>{
+ if(qaLines===undefined)return {};
+ if(!Array.isArray(qaLines)||!qaLines.length)throw Error('P2_COHORT_SOURCE_SCOPE');
+ const out={};
+ for(const q of qaLines){
+  const pin=exact(q,['star','line'])&&Object.hasOwn(V3_QA_SOURCES,q.star)?V3_QA_SOURCES[q.star]:null;
+  const id=`QA-${q?.star}-${q?.line}`;
+  if(!pin||!Number.isInteger(q.line)||q.line<1||Object.hasOwn(out,id))throw Error('P2_COHORT_SOURCE_SCOPE');
+  out[id]={path:pin.path,line:q.line,fullFileSha256:pin.fullFileSha256,witnessFamily:pin.witnessFamily};
+ }
+ return out;
+};
 export function derivePreparedPalaceCohort(readRaw,cohort){
  const read=p=>{const text=readRaw(p);if(typeof text!=='string')throw Error('P2_COHORT_MISSING_SOURCE');return text.replaceAll('\r\n','\n');};
 
@@ -1274,6 +1309,7 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  const fail=message=>{throw Error('P2_COHORT_'+message);};
  const semantic=semanticUnit;
  const selected=config(cohort);
+ const qaSpans=v3QaSpansOf(selected.qaLines);
  const c=parseStrictJson(read(selected.dir+'/candidates.authored.json'));
  const unitsPin=selected.units??{path:V3_SOURCE_PATHS.units,sha256:V3_REF001_COHORTS[0].unitsSha256};
  const packet=parseStrictJson(read(unitsPin.path));
@@ -1291,16 +1327,23 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
   'P6-PRESENTATION':'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
   ...(selected.relationSuccessors?{'QUAN-LOC-RELATIONS':selected.relationSuccessors.path}:{}),
   ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath])),
+  // Opt-in Q&A secondary citations (V3_QA_SOURCES), only for a cohort that declares qaLines.
+  ...Object.fromEntries(Object.entries(qaSpans).map(([id,q])=>[id,q.path])),
   // Cohort /2 only: the decision record (owner adoption or AI-delegated) of each contract a READY_PENDING_DECISION unit waits on.
   ...(v2?decisionRecordSources(c.sources):{})};
  if(c.sources.length!==Object.keys(allowedSources).length)fail('SOURCE_SCOPE');
  for(const ref of c.sources){
   if(!Object.hasOwn(allowedSources,ref.id)||allowedSources[ref.id]!==ref.path)fail('SOURCE_SCOPE');
   const raw=readRaw(ref.path);
+  // A Q&A key is only ever an exact LF line span, never a whole-file citation.
+  if(Object.hasOwn(qaSpans,ref.id)&&ref.hashMethod!=='LF_SPAN_NO_TERMINAL_LF')fail('SOURCE_METHOD');
   if(ref.hashMethod==='FULL_FILE_BYTES'){if(sha256Hex(raw)!==ref.sha256)fail('SOURCE_PIN');}
   else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){
-   const lf=raw.replaceAll('\r\n','\n'),lines=lf.split('\n');
-   if(ref.path!==sourcePath||ref.startLine!==Number(ref.id.slice(3))||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||sha256Hex(lf)!==ref.fullFileSha256||lines[ref.startLine-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');
+   const lf=raw.replaceAll('\r\n','\n'),lines=lf.split('\n'),qa=Object.hasOwn(qaSpans,ref.id)?qaSpans[ref.id]:null;
+   // A Q&A span: the pinned path and line of its allowlist key, the same LF span hash method, the full LF text equal to the pin.
+   if(qa){if(ref.path!==qa.path||ref.startLine!==qa.line||ref.endLine!==qa.line||sha256Hex(lf)!==qa.fullFileSha256||ref.fullFileSha256!==qa.fullFileSha256||ref.witnessFamily!==qa.witnessFamily
+    ||typeof ref.original!=='string'||!ref.original||lines[qa.line-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');}
+   else if(ref.path!==sourcePath||ref.startLine!==Number(ref.id.slice(3))||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||sha256Hex(lf)!==ref.fullFileSha256||lines[ref.startLine-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');
   }else fail('SOURCE_METHOD');
  }
  const relationRef=c.sources.find(s=>s.id==='P1-RELATIONS');if(relationRef?.path!==relationPath)fail('RELATION_PIN');
@@ -1338,6 +1381,8 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
   for(const map of candidate.sentenceMap)if(!EDITORIAL_FIELDS.includes(map.field)||map.sha256!==digestOf(candidate.editorial[map.field])||!map.sourceIds.length||map.sourceIds.some(id=>!c.sources.some(s=>s.id===id)))fail('SENTENCE_MAP');
   const ids=new Set(candidate.sentenceMap.flatMap(m=>m.sourceIds));
   const refs=c.sources.filter(s=>ids.has(s.id));
+  // A unit cites only its own host star's Q&A answer; the J2 primary clause below stays required.
+  if(refs.some(s=>Object.hasOwn(qaSpans,s.id)&&!s.id.startsWith(`QA-${u.starId}-`)))fail('SOURCE_SCOPE');
   if(!refs.some(s=>s.path===sourcePath&&s.startLine===u.locator.line&&s.sha256===u.locator.lfLineSha256&&s.original.includes(u.clause))||!refs.some(s=>s.id==='P2-PACKET'&&s.path===c.unitsRef.path&&s.sha256===c.unitsRef.sha256))fail('SOURCE_CLAUSE');
   // The only selected reciprocal signal is Cự/Dương; Liêm/Phủ belongs to another, deferred clause.
   const cellDisputes=u.unitId==='P2:cu_mon:dien_trach:3'?relations.cellDisputes.filter(d=>d.id==='CSI-D-061'):[];
