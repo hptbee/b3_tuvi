@@ -44,7 +44,8 @@ export const PALACE_REFS={
         {id:'phumaunod',palace:'phu_mau',packetRef:'docs/engineering/release-preparation/nod-wave-units/phu-mau-units-nod.json'},
         {id:'quanlocnod',palace:'quan_loc',packetRef:'docs/engineering/release-preparation/nod-wave-units/quan-loc-units-nod.json'},
         {id:'nobocnod',palace:'no_boc',packetRef:'docs/engineering/release-preparation/nod-wave-units/no-boc-units-nod.json'},
-        {id:'taibachnod',palace:'tai_bach',packetRef:'docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json'}],
+        {id:'taibachnod',palace:'tai_bach',packetRef:'docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json'},
+        {id:'nobocthaiam',palace:'no_boc',packetRef:'docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json'}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{
