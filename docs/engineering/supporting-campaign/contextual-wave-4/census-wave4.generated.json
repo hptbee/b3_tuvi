@@ -1,14 +1,15 @@
 {
   "schema": "b3.supporting-wave4-census/1",
   "totalCells": 948,
-  "noSourceCells": 723,
+  "noSourceCells": 727,
   "registeredCells": 15,
   "releasedUnits": 12,
   "withheldUnits": 4,
-  "wave4AddedResearched": 17,
+  "wave4AddedResearched": 13,
+  "wave4Retracted": 4,
   "counts": {
-    "SOURCE_RESEARCHED": 225,
-    "SOURCE_READY": 101,
+    "SOURCE_RESEARCHED": 221,
+    "SOURCE_READY": 99,
     "AUTHORED": 52,
     "REGISTERED_WITHHELD": 4,
     "REVIEW_PENDING": 4,
@@ -17,8 +18,8 @@
     "RELEASED": 11,
     "RUNTIME_AUTHORIZED": 11,
     "CHART_WITNESSED": 11,
-    "BLOCKED_WITH_EVIDENCE": 109,
-    "WAVE4_PREPARED": 2
+    "BLOCKED_WITH_EVIDENCE": 107,
+    "WAVE4_PREPARED": 0
   },
   "cells": [
     {
@@ -13941,7 +13942,7 @@
       "v3Units": [],
       "proposalCount": 0,
       "flags": {
-        "SOURCE_RESEARCHED": true,
+        "SOURCE_RESEARCHED": false,
         "SOURCE_READY": false,
         "AUTHORED": false,
         "REGISTERED_WITHHELD": false,
@@ -13951,10 +13952,10 @@
         "RELEASED": false,
         "RUNTIME_AUTHORIZED": false,
         "CHART_WITNESSED": false,
-        "BLOCKED_WITH_EVIDENCE": true,
+        "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false
       },
-      "wave4Status": "BLOCKED_WITH_EVIDENCE"
+      "wave4Status": "RETRACTED_WRONG_STAR_SUBJECT"
     },
     {
       "cell": "co_than:phuc_duc",
@@ -13989,7 +13990,7 @@
       "v3Units": [],
       "proposalCount": 0,
       "flags": {
-        "SOURCE_RESEARCHED": true,
+        "SOURCE_RESEARCHED": false,
         "SOURCE_READY": false,
         "AUTHORED": false,
         "REGISTERED_WITHHELD": false,
@@ -13999,10 +14000,10 @@
         "RELEASED": false,
         "RUNTIME_AUTHORIZED": false,
         "CHART_WITNESSED": false,
-        "BLOCKED_WITH_EVIDENCE": true,
+        "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false
       },
-      "wave4Status": "BLOCKED_WITH_EVIDENCE"
+      "wave4Status": "RETRACTED_WRONG_STAR_SUBJECT"
     },
     {
       "cell": "co_than:quan_loc",
@@ -14133,8 +14134,8 @@
       "v3Units": [],
       "proposalCount": 0,
       "flags": {
-        "SOURCE_RESEARCHED": true,
-        "SOURCE_READY": true,
+        "SOURCE_RESEARCHED": false,
+        "SOURCE_READY": false,
         "AUTHORED": false,
         "REGISTERED_WITHHELD": false,
         "REVIEW_PENDING": false,
@@ -14144,9 +14145,9 @@
         "RUNTIME_AUTHORIZED": false,
         "CHART_WITNESSED": false,
         "BLOCKED_WITH_EVIDENCE": false,
-        "WAVE4_PREPARED": true
+        "WAVE4_PREPARED": false
       },
-      "wave4Status": "SOURCE_READY_WIKISOURCE"
+      "wave4Status": "RETRACTED_WRONG_STAR_SUBJECT"
     },
     {
       "cell": "co_than:phu_the",
@@ -14157,8 +14158,8 @@
       "v3Units": [],
       "proposalCount": 0,
       "flags": {
-        "SOURCE_RESEARCHED": true,
-        "SOURCE_READY": true,
+        "SOURCE_RESEARCHED": false,
+        "SOURCE_READY": false,
         "AUTHORED": false,
         "REGISTERED_WITHHELD": false,
         "REVIEW_PENDING": false,
@@ -14168,9 +14169,9 @@
         "RUNTIME_AUTHORIZED": false,
         "CHART_WITNESSED": false,
         "BLOCKED_WITH_EVIDENCE": false,
-        "WAVE4_PREPARED": true
+        "WAVE4_PREPARED": false
       },
-      "wave4Status": "SOURCE_READY_WIKISOURCE"
+      "wave4Status": "RETRACTED_WRONG_STAR_SUBJECT"
     },
     {
       "cell": "co_than:huynh_de",

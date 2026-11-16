@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Cross-source-family 948-cell operational census for Supporting Stars (Wave 2 + Wave 3 + Wave 4 + V3 release/ledger).
+// Cross-source-family 948-cell operational census for Supporting Stars (Wave 2 + Wave 3 + Wave 4 + P0 Amendment + V3 release/ledger).
 // Read-only reporting tool; grants no publication or runtime authority.
 // Usage: node docs/engineering/supporting-campaign/contextual-wave-4/census.mjs [--write | --check]
 import fs from 'node:fs';
@@ -13,17 +13,19 @@ const json = p => JSON.parse(read(p));
 
 const w3Census = json('docs/engineering/supporting-campaign/contextual-wave-3/census-wave3.generated.json');
 const w4Cells = json('docs/knowledge/research/phutinh-sources-wave4/cells.generated.json');
+const w4Amend = json('docs/knowledge/research/phutinh-sources-wave4-amendment/amendments.authored.json');
 const w4Prepared = json('docs/engineering/release-preparation/supporting-toan-thu-wave4-prepared/wave4-prepared-cohorts.json');
 
-const w4Map = new Map(w4Cells.cells.map(c => [c.cell, c]));
-const w4PrepSet = new Set(w4Prepared.cohorts.map(c => `${c.starId}:${c.palace}`));
+const retractedSet = new Set(w4Amend.retractedRecords.map(r => r.cell));
+const w4Map = new Map(w4Cells.cells.filter(c => !retractedSet.has(c.cell)).map(c => [c.cell, c]));
+const w4PrepSet = new Set((w4Prepared.cohorts || []).map(c => `${c.starId}:${c.palace}`));
 
 const cells = w3Census.cells.map(c => {
   const w4 = w4Map.get(c.cell) ?? null;
   if (!w4) {
     return {
       ...c,
-      wave4Status: null,
+      wave4Status: retractedSet.has(c.cell) ? 'RETRACTED_WRONG_STAR_SUBJECT' : null,
       flags: { ...c.flags, WAVE4_PREPARED: w4PrepSet.has(c.cell) }
     };
   }
@@ -54,20 +56,21 @@ const out = {
   registeredCells: w3Census.registeredCells,
   releasedUnits: w3Census.releasedUnits,
   withheldUnits: w3Census.withheldUnits,
-  wave4AddedResearched: w4Cells.count,
+  wave4AddedResearched: w4Map.size,
+  wave4Retracted: retractedSet.size,
   counts,
   cells
 };
 
-const md = `# Supporting Stars Wave 4 — 948-Cell Operational Census
+const md = `# Supporting Stars Wave 4 — 948-Cell Operational Census (Post-P0 Amendment)
 
 - **Total cells:** ${out.totalCells}
-- **\`SOURCE_RESEARCHED\`:** ${counts.SOURCE_RESEARCHED} (Wave 3: 208 + Wave 4: +${w4Cells.count})
-- **\`NO_SOURCE\`:** ${out.noSourceCells} (down from 740)
-- **\`SOURCE_READY\` (unregistered):** ${counts.SOURCE_READY} (99 Wave 3 + 2 Wave 4 Wikisource \`co_than\`)
+- **\`SOURCE_RESEARCHED\`:** ${counts.SOURCE_RESEARCHED} (Wave 3: 208 + Wave 4 valid: +${w4Map.size}; ${retractedSet.size} \`co_than\` retracted by P0 amendment)
+- **\`NO_SOURCE\`:** ${out.noSourceCells}
+- **\`SOURCE_READY\` (unregistered):** ${counts.SOURCE_READY}
 - **\`BLOCKED_WITH_EVIDENCE\`:** ${counts.BLOCKED_WITH_EVIDENCE}
 - **Registered cells:** ${out.registeredCells}/948 (**${out.releasedUnits} RELEASED** in **${counts.RELEASED}** cells, **${out.withheldUnits} WITHHELD** in **${counts.REGISTERED_WITHHELD}** cells)
-- **Wave 4 prepared cohorts (\`NOT_REGISTERED\`):** ${counts.WAVE4_PREPARED} (\`P2:co_than:tu_tuc:1\`, \`P2:co_than:phu_the:1\`)
+- **Wave 4 prepared cohorts (\`NOT_REGISTERED\`):** ${counts.WAVE4_PREPARED} (2 \`co_than\` quarantined)
 `;
 
 const jsonOut = JSON.stringify(out, null, 2) + '\n';
