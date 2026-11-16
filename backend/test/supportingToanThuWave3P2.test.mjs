@@ -1,6 +1,8 @@
 // SUPPORTING_TOAN_THU (J2) source family: three host-only Toàn Thư quyển 2 supporting clauses (Đà La × Phụ Mẫu, Đà La × Tật Ách,
 // Linh Tinh × Phụ Mẫu). Pins, exact single-line integrity, J2/J3/T1 family separation, tamper closure and ENGINE_CAST controls.
-// No canonical or editorial authority is granted or recorded here.
+// No canonical or editorial authority is granted or recorded here: the private compiler status stays WITHHELD / NOT_REVIEWED even
+// though the committed canonical release now releases the two Phụ Mẫu units (and records a rejection of Đà La × Tật Ách); canonical
+// release state is checked only from the committed artifact and ledger (supportingToanThuWave3V3Registration.test.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -74,7 +76,7 @@ test('three host-only clauses compile as SUPPORTING_TOAN_THU, one exact J2 line 
   assert.equal(result.unit.binding.sources[0].sourceId,TOAN_THU_J2_SOURCE.sourceId);
   assert.equal(result.unit.status.editorialRelease.state,'WITHHELD');
   assert.equal(result.unit.status.sourceFidelity,'NOT_REVIEWED');
-  assert.equal(V3_UNIT_IDS.includes(ids[i]),true,'registered WITHHELD; compilation grants no publication');
+  assert.equal(V3_UNIT_IDS.includes(ids[i]),true,'canonical registration is separate; private compilation grants no publication');
  }
  assert(loaded.inventory.every(r=>r.compiled&&r.publication==='WITHHELD'&&r.interpretationAllowed===false));
  const pub=loadPublishedP2SupportingToanThuWave3Context(root);

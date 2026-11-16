@@ -1,6 +1,7 @@
-// Committed release state of the ten supporting-star contextual (function-palace) V3 units registered by the
-// supporting-giai / khong-dao / tue-cai-tuong / luu-pha / kiep-sat context handoffs. All ten are RELEASED by genuine committed AI
-// approvals bound to their current digest (Kiếp Sát ×2: #641). P2:pha_toai:menh:1 is released as its governed r2 successor (supporting-pha-toai-context-2),
+// Committed release state of the thirteen supporting-star contextual (function-palace) V3 units registered by the
+// supporting-giai / khong-dao / tue-cai-tuong / luu-pha / kiep-sat / toan-thu-wave3 context handoffs. Twelve are RELEASED by genuine
+// committed AI approvals bound to their current digest (Kiếp Sát ×2: #641; Đà La × Phụ Mẫu :1 and Linh Tinh × Phụ Mẫu :1: wave-3
+// Toàn Thư reviews, 873b85e1); Đà La × Tật Ách :1 is WITHHELD on a recorded rejection of its current digest (AI_REJECTED). P2:pha_toai:menh:1 is released as its governed r2 successor (supporting-pha-toai-context-2),
 // which replaced the never-reviewed base in place: no decision on file may bind that base digest. These helpers only read the
 // committed ledger and artifact; they record or fabricate no approval.
 import assert from 'node:assert/strict';
@@ -9,10 +10,12 @@ import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND} from '../../src/knowledge
 
 export const SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS = Object.freeze(['P2:giai_than:dien_trach:1', 'P2:giai_than:tai_bach:1',
     'P2:thien_khong:menh:1', 'P2:thai_tue:menh:1', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2', 'P2:pha_toai:menh:1',
-    'P2:kiep_sat:menh:1', 'P2:kiep_sat:tat_ach:1']);
-// Registered WITHHELD with no decision on file: the three host-only Toàn Thư quyển 2 units of the SUPPORTING_TOAN_THU (J2) family
-// (supporting-toan-thu-wave3-context-1). Registration is not review or release.
-export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze(['P2:da_la:phu_mau:1', 'P2:da_la:tat_ach:1', 'P2:linh_tinh:phu_mau:1']);
+    'P2:kiep_sat:menh:1', 'P2:kiep_sat:tat_ach:1', 'P2:da_la:phu_mau:1', 'P2:linh_tinh:phu_mau:1']);
+// Registered WITHHELD with no decision on file. None at the committed state: registration is not review or release.
+export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze([]);
+// Registered WITHHELD on a recorded AI rejection of the current digest (AI_REJECTED): the host-only Toàn Thư quyển 2 unit Đà La ×
+// Tật Ách :1 (SUPPORTING_TOAN_THU J2 family, supporting-toan-thu-wave3-context-1). A rejection is never a release.
+export const SUPPORTING_CONTEXTUAL_REJECTED_UNIT_IDS = Object.freeze(['P2:da_la:tat_ach:1']);
 // Registered base digests replaced in place by a governed successor registration before any review. They are never approved,
 // released or served; the successor is released only on approvals of its own digest.
 export const SUPPORTING_CONTEXTUAL_REPLACED_BASE_DIGESTS = Object.freeze({
@@ -75,7 +78,7 @@ export function assertGenuinelyReleased({record, evaluation, ledger, artifact, p
     if (record.publicContent) assert.deepEqual(candidate.publicContent, record.publicContent, unitId);
 }
 
-// The withheld unit: no decision on file and a metadata-only candidate.
+// A withheld unit with no decision: no decision on file and a metadata-only candidate.
 export function assertStillWithheld({record, evaluation, ledger, artifact}) {
     const id = record.starId, unitId = unitOf(record);
     assert.ok(SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS.includes(unitId), unitId);
@@ -89,10 +92,33 @@ export function assertStillWithheld({record, evaluation, ledger, artifact}) {
     assert.equal(V3_COMMITTED_RELEASED_DIGESTS[id], undefined, unitId);
 }
 
+// A rejected withheld unit: evaluation fails only on AI_REJECTED, the ledger holds exactly one decision, a rejection binding the
+// current digest (no approval of any digest), and the candidate is metadata only.
+export function assertRejectedWithheld({record, evaluation, ledger, artifact}) {
+    const id = record.starId, unitId = unitOf(record);
+    assert.ok(SUPPORTING_CONTEXTUAL_REJECTED_UNIT_IDS.includes(unitId), unitId);
+    assert.ok(!SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.includes(unitId) && !SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS.includes(unitId), unitId);
+    if (evaluation) {
+        const evaluated = evaluation.records.find(e => e.starId === id);
+        assert.deepEqual(evaluated.reasons, ['AI_REJECTED'], unitId);
+        assert.deepEqual(evaluated.checks, {integrity: true, regression: true, aiVerification: false}, unitId);
+    }
+    const entry = ledger.entries.find(e => e.starId === id);
+    assert.equal(entry.contentDigest, record.contentDigest, unitId);
+    assert.equal(entry.aiVerification.length, 1, `${unitId}: exactly one decision on file`);
+    const [decision] = entry.aiVerification;
+    assert.equal(decision.decision, 'rejected', unitId);
+    assert.equal(decision.reviewedDigest, record.contentDigest, `${unitId}: the rejection binds the current digest`);
+    assert.ok(entry.aiVerification.every(d => d.decision !== 'approved'), `${unitId}: no approval on file`);
+    assert.deepEqual(artifact.candidates.find(c => c.candidateId === id), {candidateId: id, publication: 'withheld'}, unitId);
+    assert.equal(V3_COMMITTED_RELEASED_DIGESTS[id], undefined, unitId);
+}
+
 // postReleaseBases (released units only): the verified map from readV3Inputs; omit it to forbid any historical approval.
 export function assertCommittedState(args) {
     const unitId = unitOf(args.record);
     if (SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.includes(unitId)) assertGenuinelyReleased(args);
+    else if (SUPPORTING_CONTEXTUAL_REJECTED_UNIT_IDS.includes(unitId)) assertRejectedWithheld(args);
     else assertStillWithheld(args);
 }
 

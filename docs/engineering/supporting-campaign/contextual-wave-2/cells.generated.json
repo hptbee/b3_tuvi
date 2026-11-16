@@ -11,13 +11,13 @@
  },
  "inputPins": {
   "census": "61bcf5c6bac4a175bc69e09f0c8ae6ea98b34b91d2c4938162dc8ee943a6206f",
-  "v3Release": "af1f16d04868ba2f7cb218775ff496ebe16fee538d8bfe945de1d1eba1545bb3",
-  "inventory": "24051c132bd98bb9c42fa70c1d7b0a21528e11ab2f8b073b0fcbfd584e5a1773",
+  "v3Release": "0e6ab2b020a48ff35d9c487c6cc453c10b31448cc968602c213600968e2883dd",
+  "inventory": "1ec85a0079d3b8f40eb5de878dfd476814ef7331b6f547ab75d9b24628a86cfa",
   "candidates": "27f5aa93dac20761bbb706b53d0b71b5ffe31153ed66e45de3f1b33a27f8d87b"
  },
  "totals": {
   "cells": 948,
-  "RELEASED": 9,
+  "RELEASED": 11,
   "CANONICAL_WITHHELD": 0,
   "SOURCE_READY": 12,
   "SOURCE_READY_WAVE2": 8,
@@ -26,9 +26,9 @@
   "SOURCE_LIMITED_INDIVIDUAL_HEADING": 49,
   "SOURCE_LIMITED_GROUP_HEADING": 27,
   "SOURCE_LIMITED_CAPTURED_IDENTITY_OR_DOMAIN": 3,
-  "NO_SOURCE": 848,
+  "NO_SOURCE": 846,
   "cellsWithCapturedSourceNoReleasedUnit": 12,
-  "releasedSupportingUnits": 10,
+  "releasedSupportingUnits": 12,
   "wave2Proposals": 17,
   "wave2ProposalsCompileReadyT1": 15,
   "wave2ProposalsOtherSourceFamily": 2
@@ -200,9 +200,11 @@
   {
    "starId": "da_la",
    "palaceId": "phu_mau",
-   "status": "NO_SOURCE",
-   "reason": "NO_LOCATOR_IN_REPO_EVIDENCE_OR_T1_CH4_15_HEADING_CENSUS",
-   "releasedUnitIds": [],
+   "status": "RELEASED",
+   "reason": "CANONICAL_SUPPORTING_V3_UNIT_RELEASED",
+   "releasedUnitIds": [
+    "P2:da_la:phu_mau:1"
+   ],
    "wave2ProposalIds": [],
    "existingPrivateProposals": [],
    "capturedLimited": [],
@@ -474,9 +476,11 @@
   {
    "starId": "linh_tinh",
    "palaceId": "phu_mau",
-   "status": "NO_SOURCE",
-   "reason": "NO_LOCATOR_IN_REPO_EVIDENCE_OR_T1_CH4_15_HEADING_CENSUS",
-   "releasedUnitIds": [],
+   "status": "RELEASED",
+   "reason": "CANONICAL_SUPPORTING_V3_UNIT_RELEASED",
+   "releasedUnitIds": [
+    "P2:linh_tinh:phu_mau:1"
+   ],
    "wave2ProposalIds": [],
    "existingPrivateProposals": [],
    "capturedLimited": [],

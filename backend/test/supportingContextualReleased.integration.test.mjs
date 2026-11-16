@@ -1,5 +1,6 @@
-// End-to-end behaviour of the eight supporting-star contextual (function-palace) V3 units released after two independent approvals
-// each, through the real public route with the committed release (defaultV3Release) and real engine casts. No synthetic record,
+// End-to-end behaviour of the released supporting-star contextual (function-palace) V3 units (Kiếp Sát ×2 are exercised over HTTP in
+// supportingKiepSatV3Registration.test.mjs; the two Toàn Thư Phụ Mẫu units and Đà La × Tật Ách, rejected and withheld, here and in
+// supportingToanThuWave3V3Registration.test.mjs), through the real public route with the committed release (defaultV3Release) and real engine casts. No synthetic record,
 // approval or ledger write. Matching, non-matching, wrong-sex, cohost-absent, wrong-palace and uncertain-calendar charts come from
 // the units' own ENGINE_CAST controls. Phá Toái × Mệnh :1 is released only as its governed r2 successor (supporting-pha-toai-context-2,
 // approvals of the successor digest): served only where Lưu Hà, Phá Toái and Phá Quân all sit in Mệnh, not evaluable on the
@@ -16,7 +17,7 @@ import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalC
 import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
 import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND, qaFindingProblem} from '../src/knowledge/v3Release/v3Revisions.js';
 import {V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
-import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED, SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS as WITHHELD, SUPPORTING_CONTEXTUAL_REPLACED_BASE_DIGESTS as REPLACED, HAN, INTERNALS} from './fixtures/supportingContextualRelease.mjs';
+import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED, SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS as WITHHELD, SUPPORTING_CONTEXTUAL_REJECTED_UNIT_IDS as REJECTED, SUPPORTING_CONTEXTUAL_REPLACED_BASE_DIGESTS as REPLACED, HAN, INTERNALS} from './fixtures/supportingContextualRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const json = p => JSON.parse(fs.readFileSync(root + p, 'utf8'));
@@ -54,11 +55,20 @@ const tue = json('docs/engineering/supporting-campaign/tue-cai-tuong-menh/engine
     'P2:thai_tue:menh:1': c.expectedNominalConjunction.tue_cai, 'P2:tuong_quan:menh:1': c.expectedNominalConjunction.tuong_female}}));
 const luu = json('docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json').observations.map(c => ({id: c.id, input: c.input, expect: {
     'P2:luu_ha:menh:1': c.expectedNominalConjunction.luu_male, 'P2:luu_ha:menh:2': c.expectedNominalConjunction.luu_female}}));
+// Toàn Thư quyển 2 host-only units: the family's own ENGINE_CAST controls (supportingToanThuWave3P2.test.mjs).
+const toan = [
+    {id: 'da-la-phu-mau-positive', input: {year: 1984, month: 3, day: 10, hour: 6, gender: 1}, expect: {'P2:da_la:phu_mau:1': true, 'P2:linh_tinh:phu_mau:1': false}},
+    {id: 'da-la-tat-ach-positive', input: {year: 1984, month: 3, day: 10, hour: 18, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:linh_tinh:phu_mau:1': false}},
+    {id: 'linh-tinh-phu-mau-positive', input: {year: 1985, month: 3, day: 10, hour: 6, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:linh_tinh:phu_mau:1': true}},
+    {id: 'hosts-absent', input: {year: 1984, month: 3, day: 10, hour: 12, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:linh_tinh:phu_mau:1': false}},
+    {id: 'uncertain-calendar', input: {year: 1967, month: 7, day: 20, hour: 12, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:linh_tinh:phu_mau:1': false}},
+];
 const FAMILIES = [
     ['Giải Thần', giai, [['P2:giai_than:dien_trach:1', 'giai_than', 'dien_trach'], ['P2:giai_than:tai_bach:1', 'giai_than', 'tai_bach']]],
     ['Thiên Không', khong, [['P2:thien_khong:menh:1', 'thien_khong', 'menh']]],
     ['Thái Tuế / Tướng Quân', tue, [['P2:thai_tue:menh:1', 'thai_tue', 'menh'], ['P2:tuong_quan:menh:1', 'tuong_quan', 'menh']]],
     ['Lưu Hà', luu, [['P2:luu_ha:menh:1', 'luu_ha', 'menh'], ['P2:luu_ha:menh:2', 'luu_ha', 'menh']]],
+    ['Toàn Thư Phụ Mẫu', toan, [['P2:da_la:phu_mau:1', 'da_la', 'phu_mau'], ['P2:linh_tinh:phu_mau:1', 'linh_tinh', 'phu_mau']]],
 ];
 
 async function host(t) {
@@ -73,7 +83,8 @@ async function host(t) {
     };
 }
 
-test('committed state: the ten units are released at their approved digests; Phá Toái only at its successor digest', () => {
+test('committed state: the twelve units are released at their approved digests; Phá Toái only at its successor digest; Đà La × Tật Ách is rejected and withheld', () => {
+    assert.equal(RELEASED.length, 12);
     for (const unitId of RELEASED) {
         const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
         assert.equal(c.publication, 'released', unitId); assert.equal(c.contentDigest, r.contentDigest, unitId);
@@ -87,13 +98,27 @@ test('committed state: the ten units are released at their approved digests; Ph�
         assert.deepEqual(c.publicContent, r.publicContent, unitId); assert.deepEqual(c.provenance.noteVi, PROVENANCE_NOTE_VI, unitId);
         assert.doesNotMatch(JSON.stringify(c.publicContent), HAN, unitId);
     }
-    // Exactly the three registered SUPPORTING_TOAN_THU (J2) units are withheld: no decision on file, metadata-only candidate.
-    assert.deepEqual(WITHHELD, ['P2:da_la:phu_mau:1', 'P2:da_la:tat_ach:1', 'P2:linh_tinh:phu_mau:1']);
+    // No registered supporting contextual unit is withheld without a decision at the committed state.
+    assert.deepEqual(WITHHELD, []);
     for (const unitId of WITHHELD) {
         assert.deepEqual(candidate(unitId), {candidateId: tokenOf(unitId), publication: 'withheld'}, unitId);
         assert.deepEqual(ledger.entries.find(e => e.starId === tokenOf(unitId)).aiVerification, [], unitId);
         assert.equal(V3_COMMITTED_RELEASED_DIGESTS[tokenOf(unitId)], undefined, unitId);
         assert.ok(record(unitId), unitId);
+    }
+    // Exactly one unit is withheld on a recorded rejection: one decision, a rejection binding its current digest, no approval,
+    // metadata-only candidate, and none of its text or its digest in the artifact.
+    assert.deepEqual(REJECTED, ['P2:da_la:tat_ach:1']);
+    for (const unitId of REJECTED) {
+        const r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
+        assert.ok(r, unitId); assert.ok(!RELEASED.includes(unitId), unitId);
+        assert.deepEqual(candidate(unitId), {candidateId: tokenOf(unitId), publication: 'withheld'}, unitId);
+        assert.equal(entry.contentDigest, r.contentDigest, unitId);
+        assert.deepEqual(entry.aiVerification.map(v => [v.decision, v.reviewedDigest]), [['rejected', r.contentDigest]], unitId);
+        assert.equal(V3_COMMITTED_RELEASED_DIGESTS[tokenOf(unitId)], undefined, unitId);
+        const text = JSON.stringify(artifact);
+        assert.equal(text.includes(r.contentDigest), false, unitId);
+        for (const p of [...r.publicContent.paragraphs, r.publicContent.conditionVi]) assert.equal(text.includes(p), false, unitId);
     }
     // A base replaced in place by a governed successor before any review: never the released digest and never approved.
     for (const [unitId, base] of Object.entries(REPLACED)) {
@@ -148,6 +173,9 @@ test('real POST: wrong palace or wrong star on a matching chart serves nothing o
         ['Đào Hoa (cohost) selection on dao-positive', khong.find(c => c.id === 'dao-positive').input, {starId: 'dao_hoa', palaceId: 'menh'}, 'P2:thien_khong:menh:1'],
         ['Hoa Cái (cohost) selection on tue-cai-positive', tue.find(c => c.id === 'tue-cai-positive').input, {starId: 'hoa_cai', palaceId: 'menh'}, 'P2:thai_tue:menh:1'],
         ['Lưu Hà luu-male-host at Phúc Đức', luu.find(c => c.id === 'luu-male-host').input, {starId: 'luu_ha', palaceId: 'phuc_duc'}, 'P2:luu_ha:menh:1'],
+        ['Đà La da-la-phu-mau-positive at Tật Ách', toan.find(c => c.id === 'da-la-phu-mau-positive').input, {starId: 'da_la', palaceId: 'tat_ach'}, 'P2:da_la:phu_mau:1'],
+        ['Linh Tinh (other host) selection on da-la-phu-mau-positive', toan.find(c => c.id === 'da-la-phu-mau-positive').input, {starId: 'linh_tinh', palaceId: 'phu_mau'}, 'P2:da_la:phu_mau:1'],
+        ['Đà La (other host) selection on linh-tinh-phu-mau-positive', toan.find(c => c.id === 'linh-tinh-phu-mau-positive').input, {starId: 'da_la', palaceId: 'phu_mau'}, 'P2:linh_tinh:phu_mau:1'],
     ];
     for (const [label, input, selection, unitId] of cases) {
         const {text, dto} = await post(input, selection);
