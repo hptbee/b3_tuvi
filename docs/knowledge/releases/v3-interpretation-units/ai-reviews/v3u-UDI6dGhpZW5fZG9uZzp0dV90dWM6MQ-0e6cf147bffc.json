@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6MQ",
+  "reviewedDigest": "0e6cf147bffc92f5024e7eef41fa14caf36db62aca0fbe1ef24676b345235e7e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:12:57Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi labels the J2:604 passage \"Lời cổ nhân của cung Tử Tức\" (words of the ancients). No cited line supports that attribution: J2:604 contains no 古人 or equivalent marker, and any heading that might carry it is not among the cited lines. The claim rests on an uncited line or is unsupported."
+        },
+        {
+          "severity": "INFO",
+          "text": "The served clause J2:610 天同廟旺五子有貴 (five children, among them a noble one), the J2:611 tail 加羊陀火鈴空劫見刑克，子少送終 and the J2:601/J2:604 notices are otherwise paraphrased accurately."
+        },
+        {
+          "severity": "LOW",
+          "text": "The J2:601 paraphrase drops 主有幾子 (the palace stars indicate how many children); meaning is only slightly thinned."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Solo seats Mão, Dậu, Thìn, Tuất, Tị, Hợi; miếu/vượng gate per J2:202-207 (Tị/Hợi apply, Mão/Dậu/Thìn/Tuất hòa bình excluded); six-malefic tail excludes in palace and withholds from the opposite palace; supporting-star arms withhold. All match the encoding."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable count reading kept at source strength; the adverse tail (hình khắc, ít con tống chung) and the J2:604 tất nhiên/e distinction are preserved."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate, natural Vietnamese; no Han characters."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Entry-level versus pair-level reach of the tail, opposite-palace scope, precedence and solo-only reading are each disclosed with the alternative, without netting."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The five-child count is framed as the book's count and explicitly not a prediction of the actual number of children (Rule G); the tuyệt tự notice is stated as not a certain prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Same issue as source_fidelity: the attribution label \"Lời cổ nhân\" for J2:604 is not supported by any cited line, so the internal attribution (book author versus quoted ancients) is not verifiable from the record (Rule D)."
+        },
+        {
+          "severity": "INFO",
+          "text": "Section attribution, no status/rights/review wording in public text, no peer reading quoted, statuses left UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected on one MEDIUM finding. The Thiên Đồng × Tử Tức solo reading (J2:610) and its conditions, exclusions, adverse tail and disclosures are otherwise faithful, but the public relation notice attributes the J2:604 passage as \"Lời cổ nhân\" without any cited line supporting that attribution. Cite the line that carries the attribution, or remove the label.",
+  "provenanceEvidence": "Independent corroborating editorial review performed in a separate subagent session (edrev8/A) under the registered default-tier profile claude-opus-editorial; model identity self-reported as claude-opus-5-5. Inputs were limited to this bundle file (bundles-r6/waveh/v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6MQ.json), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the bundle's rubric b3-ai-editorial-rubric/1 and the report format spec (with its structure-only example). The reviewer did not author the content and saw no other review of it. Source authentication and rights were not assessed and remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

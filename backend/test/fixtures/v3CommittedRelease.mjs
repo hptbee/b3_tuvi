@@ -199,6 +199,8 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ': '4eb868205b7db89dcf1ba1ea8e5875024ea90e3c7fc9e36b97b29411d98211e8', // P2:that_sat:phuc_duc:1
     'v3u-UDI6dGhpZW5fY286bm9fYm9jOjE': 'd37e504e65a61fa0e81cf61019a143c3cfc29720210bbead85bd47b294def1d3', // P2:thien_co:no_boc:1
     'v3u-UDI6dGhpZW5fY286dGF0X2FjaDox': 'cf4ea40c2bde82ac5c93c3ee864bf27ab7ec3c4b9c9162d2d4a9f63863d22f30', // P2:thien_co:tat_ach:1
+    'v3u-UDI6dGhpZW5fY286cGh1X21hdTox': 'a8f526fb6b33ceff6c4ad9bf51f6e519740390f12a5fe5289a76142febac2ffc', // P2
+    'v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE': 'cfef2a45e4c61caa208d18d4d4ec327e25b7ac75628f593925230e3256822e46', // P2
     // Supporting-star contextual (function-palace) units, two independent approvals each: Giải Thần × Điền Trạch :1 and
     // × Tài Bạch :1, Thiên Không × Mệnh :1 (Đào Hoa), Thái Tuế × Mệnh :1 (Hoa Cái), Tướng Quân × Mệnh :1 (female),
     // Lưu Hà × Mệnh :1 (male) and :2 (female), and Phá Toái × Mệnh :1 as its governed r2 successor (supporting-pha-toai-context-2;
@@ -227,7 +229,7 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl9
     // Tat Ach g1 (MDC-D3/1#L-10) and the eleven P2-BR units (MDC-P2BR/1#P2-BR), artifact order.
     "v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE", "v3u-UDI6Y3VfbW9uOmh1eW5oX2RlOjE", "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz", "v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI", "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjE",
     "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6MQ", "v3u-UDI6cGhhX3F1YW46bm9fYm9jOjE", "v3u-UDI6cGhhX3F1YW46dGhpZW5fZGk6MQ", "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6MQ", "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg",
-    "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ", "v3u-UDI6dGhpZW5fY286bm9fYm9jOjE", "v3u-UDI6dGhpZW5fY286dGF0X2FjaDox"]);
+    "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ", "v3u-UDI6dGhpZW5fY286bm9fYm9jOjE", "v3u-UDI6dGhpZW5fY286dGF0X2FjaDox", "v3u-UDI6dGhpZW5fY286cGh1X21hdTox", "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE"]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];
