@@ -3,7 +3,7 @@
 // evaluator's own unit tests plus the V2 build's handling of the legacy ledger. Every approval below is an ISOLATED,
 // IN-MEMORY TEST FIXTURE with fixture reviewer ids; nothing here writes a decision to the committed ledger, and the
 // committed V1 ledger is asserted to hold no decision at all. Under policy V2 the committed artifact releases exactly
-// the six stars with a committed AI approval (fixtures/aiReleaseFixtures.mjs RELEASED_STAR_IDS); a "nothing released"
+// the eleven stars with a committed AI approval (fixtures/aiReleaseFixtures.mjs RELEASED_STAR_IDS); a "nothing released"
 // premise is built from the committed inputs with those approvals removed in memory (withoutApprovals), never asserted
 // of the repository.
 import test from 'node:test';
@@ -87,7 +87,8 @@ test('with a per-record revision applied, the legacy ledger is unchanged, still 
     const revised = { ...committed, packet: effective.packet, revisions };
     assert.notEqual(JSON.parse(revised.packet).records.find((r) => r.starId === 'tu_vi').contentDigest, tuVi.contentDigest, 'premise: the revision changed tu_vi');
     assert.equal(revised.ledger, committed.ledger, 'the V1 ledger is not touched');
-    // The fixture revision file replaces every committed revision (tu_vi.r1/r2 and the r1 of the other stars): no
+    // The fixture revision file replaces every committed revision (tu_vi.r1/r2, the r1 of the other stars and the r2
+    // of REVISIONS-4.json): no
     // record is at an approved digest any more, so V2 releases nothing.
     assertLegacyState(revised, []);
     // Against the effective packet the V1 ledger drifts for tu_vi only: expected, because it is history and not synced.
