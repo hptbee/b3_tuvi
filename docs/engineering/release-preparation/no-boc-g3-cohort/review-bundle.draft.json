@@ -15,7 +15,7 @@
    "contentDigest": null,
    "sourceRevision": null,
    "editorialVersion": null,
-   "editorialDraftSha256": "8021d95d9377cc20ae54ce4abb461d272588bd69f08661e1b8dae4cb39412820",
+   "editorialDraftSha256": "f823be8ef6af9782c1867199bb26ede7e572a66c72ec9ef33dea334082a183cb",
    "definitionPreview": {
     "schema": "b3.v3-publication-definition/1",
     "unitId": "P2:pha_quan:no_boc:1",
@@ -567,9 +567,8 @@
     ],
     "notComputable": [
      "SCOPE-1 (DIRECTIONAL, owner D-8a: not computable)",
-     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR, not active; W2 profile approval Q1f not recorded; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
-     "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)",
-     "Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm)"
+     "SCH.BRIGHTNESS (J2 grade read by W2 only under MDC-P2BR/1#P2-BR; T1 Tân Biên, WQC and Ming tables never read for a J2 clause)",
+     "RU.UNDEFINED_SET (supporting-star entries of the same section state their own reading for this palace; not netted, UNRESOLVED when present)"
     ],
     "exclusionArms": [
      {
@@ -580,7 +579,7 @@
         "lfLineSha256": "91b0da6da3483edb12bf6511b3c34f7c37110dcd8a255b4ec879a0c39a554b7e"
        }
       ],
-      "rule": "Grade gate (MDC-P2BR/1#P2-BR, not active): brightness of Phá Quân in Nô Bộc (奴仆宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause 陷宮招怨背主 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
+      "rule": "Grade gate (MDC-P2BR/1#P2-BR): brightness of Phá Quân in Nô Bộc (奴仆宮) by the J2 own table (W2) at the branch of the function palace holding it, letters V/Đ/B/H = \"not 廟\". MATCH (EXCLUDED) at a documented non-廟 seat: the clause 入廟 does not reach it, and the entry's own adverse grade clause 陷宮招怨背主 is never contradicted. 閑 (strict, OD-D1D6-P2-01a), BR-CONTEST/1, UNKNOWN_CELL and NO_REFERENT seats stay UNRESOLVED."
      },
      {
       "path": "$.items[1]",
@@ -645,42 +644,92 @@
       "rule": "CO-1 supporting-star arms (J2:727-735): J2:727 文昌, J2:728 文曲 (grade-keyed), J2:729 左輔 and J2:730 右弼 (獨守 limbs, 耗忌 limbs) and J2:731 祿存 (奴仆多 / 見…耗忌欠力) give their own servant readings in Nô Bộc: UNRESOLVED when present. J2:732-735 擎羊, 陀羅, 火星, 鈴星 are subsumed by the six-malefic tail; J2:736 鬥君 is annual."
      }
     ],
-    "notes": "Opening grade clause of the Phá Quân entry (J2:726). Phá Quân is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1, not active) it is 入廟 only at Tý and Ngọ (MATCH there); Dần 得地, Thìn and Tuất 旺地 are documented non-廟 seats (EXCLUDED: the clause does not reach them); Thân is 得地 with the 閑 overlay (strict 閑: UNRESOLVED). Solo-scoped (SCOPE-1 REPLACE): the entry reads all three possible co-hosts in its own pair clauses 武曲同違背, 紫微同得力, 廉貞同欠力, so those seats do not apply. The adverse grade clause 陷宮招怨背主 is not authored as its own unit: under W2 it fires only at Mão/Dậu, where Phá Quân always shares the palace with Liêm Trinh, and whether the host opening governs a co-host seat (pair scope) has no ruling (P2_IMPACT class 2). It is disclosed beside this reading. The three pair clauses are not authored here (pair scope against 陷宮招怨背主; W2 Tỵ/Hợi UNKNOWN). The end tail 加羊陀火鈴空劫難招 is the exclusion, shown in full.",
+    "notes": "Opening grade clause of the Phá Quân entry (J2:726). Phá Quân is alone among main stars at Tý, Dần, Thìn, Ngọ, Thân, Tuất. Under W2 (MDC-P2BR/1) it is 入廟 only at Tý and Ngọ (MATCH there); Dần 得地, Thìn and Tuất 旺地 are documented non-廟 seats (EXCLUDED: the clause does not reach them); Thân is 得地 with the 閑 overlay (strict 閑: UNRESOLVED). Solo-scoped (SCOPE-1 REPLACE): the entry reads all three possible co-hosts in its own pair clauses 武曲同違背, 紫微同得力, 廉貞同欠力, so those seats do not apply. The adverse grade clause 陷宮招怨背主 is not authored as its own unit: under W2 it fires only at Mão/Dậu, where Phá Quân always shares the palace with Liêm Trinh, and whether the host opening governs a co-host seat (pair scope) has no ruling (P2_IMPACT class 2). It is disclosed beside this reading. The three pair clauses are not authored here (pair scope against 陷宮招怨背主; W2 Tỵ/Hợi UNKNOWN). The end tail 加羊陀火鈴空劫難招 is the exclusion, shown in full. Disclosure (moved from notComputable in the r2 successor, not a registered convention id): Tam hợp / tam phương palaces are not evaluated for any tail star (no source zone for 加 / 見 beyond the host palace; opposite only via the fail-closed arm).",
     "sourceAuthentication": "UNRESOLVED",
     "rights": "UNRESOLVED"
    },
    "editorial": {
     "paragraphs": [
-     "Theo sách ghi, Phá Quân ở cung Nô Bộc mà nhập miếu thì “đắc lực”: người giúp việc, cấp dưới thật sự được việc. Cùng câu ấy, sách ghi điều ngược lại: Phá Quân ở cung hãm thì “chiêu oán bội chủ”, tức người dưới oán hận và phản chủ. Cuối mục, sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì “nan chiêu”, khó tìm được người giúp việc."
+     "Theo sách ghi, Phá Quân ở cung Nô Bộc mà nhập miếu thì “đắc lực”: người giúp việc, cấp dưới được việc. Cùng câu ấy, sách ghi điều ngược lại: Phá Quân ở cung hãm thì “chiêu oán bội chủ”, tức người dưới oán hận và phản chủ. Cuối mục, sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì “nan chiêu”, khó tìm được người giúp việc."
     ],
-    "conditionVi": "Phá Quân là chính tinh duy nhất ở cung Nô Bộc và ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Tý hoặc Ngọ). Khi Phá Quân đồng cung Vũ Khúc, Tử Vi hay Liêm Trinh, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về người giúp việc, cấp dưới theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
-    "exclusionVi": "Khi Phá Quân không ở vị trí nhập miếu (ở Dần là đắc địa, ở Thìn và Tuất là vượng địa theo bảng của Toàn Thư), câu “nhập miếu đắc lực” không áp dụng. Ở cung Thân, bảng của Toàn Thư ghi thêm chữ “nhàn”, nên độ sáng chưa xác định và lời luận không được hiển thị. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay cung Nô Bộc, câu cuối mục “gia Dương Đà Hỏa Linh Không Kiếp nan chiêu” (khó tìm người giúp việc) được áp dụng thay cho lời luận đắc lực. Khi một trong các sao ấy chỉ ở cung xung chiếu (đối cung), sách không nói rõ có tính hay không, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Nô Bộc, các mục của những sao này có lời luận riêng về người giúp việc, nên lời luận không được hiển thị.",
+    "conditionVi": "Phá Quân là chính tinh duy nhất ở cung Nô Bộc và ở vị trí nhập miếu. Các dòng vị trí của Phá Quân trong phần cung Mệnh ghi “Tý Ngọ cung nhập miếu”, nên khi Phá Quân đứng một mình, chỉ cung Tý và Ngọ là nhập miếu. Khi Phá Quân đồng cung Vũ Khúc, Tử Vi hay Liêm Trinh, mục này có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về người giúp việc, cấp dưới theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các dòng ấy cũng ghi Phá Quân “Thìn Tuất cung vượng địa” và “Dần Thân cung đắc địa”: ở Dần, Thìn và Tuất, Phá Quân không nhập miếu nên câu này không áp dụng. Cung Thân được ghi là đắc địa, nhưng phần cung Mệnh cũng ghi “Phá Quân tại Tỵ Thân vi nhàn cung”, nên độ sáng ở Thân chưa xác định và lời luận không được đưa ra. Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay cung Nô Bộc, lời luận đắc lực không được đưa ra, vì cuối mục sách ghi “gia Dương Đà Hỏa Linh Không Kiếp nan chiêu” (khó tìm người giúp việc). Khi một trong các sao ấy chỉ ở cung xung chiếu (đối cung), sách không nói rõ có tính hay không, nên lời luận không được đưa ra. Các sao ở hai cung tam hợp không được xét cho câu này; chỉ cung đang xét và cung xung chiếu được xét. Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Nô Bộc, các mục của những sao này có lời luận riêng về người giúp việc, nên lời luận không được đưa ra.",
     "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
-    "detailVi": "Câu gốc “Phá Quân nhập miếu đắc lực, hãm cung chiêu oán bội chủ, Vũ Khúc đồng vi bội, Tử Vi đồng đắc lực, Liêm Trinh đồng khiếm lực, gia Dương Đà Hỏa Linh Không Kiếp nan chiêu”. “Nhập miếu” là sao ở vị trí sáng nhất; “đắc lực” là được sức, được việc; “hãm cung” là vị trí tối; “chiêu oán bội chủ” là chuốc oán, người dưới phản chủ. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị. Theo bảng ấy, Phá Quân hãm ở Mão và Dậu, là nơi Phá Quân luôn đồng cung Liêm Trinh; sách có câu riêng “Liêm Trinh đồng khiếm lực” (thiếu sức) cho cặp này, và chưa xác định câu “hãm cung chiêu oán bội chủ” có áp dụng cho cặp ấy hay không. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
-    "relationNoticeVi": "Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Nô Bộc. Các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Nô Bộc được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
-    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Nô Bộc.",
+    "detailVi": "Câu gốc “Phá Quân nhập miếu đắc lực, hãm cung chiêu oán bội chủ, Vũ Khúc đồng vi bội, Tử Vi đồng đắc lực, Liêm Trinh đồng khiếm lực, gia Dương Đà Hỏa Linh Không Kiếp nan chiêu”. “Nhập miếu” là sao ở vị trí sáng nhất; “đắc lực” là được sức, được việc; “hãm cung” là vị trí tối; “chiêu oán bội chủ” là chuốc oán, người dưới phản chủ. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo các dòng vị trí của sao trong phần cung Mệnh của quyển 2 Toàn Thư (bản chép iztro), xét tại cung mà sao đang đóng, không theo bảng Tân Biên hiển thị trên lá số; hai nguồn có thể khác nhau. Ở cung mà các dòng ấy không ghi độ sáng, ghi là “nhàn cung”, hoặc ghi khác nhau, lời luận không được đưa ra. Các dòng vị trí ấy ghi “Mão Dậu cung hãm địa, dữ Liêm Trinh đồng độ”: Phá Quân hãm ở Mão và Dậu, nơi Phá Quân đồng cung Liêm Trinh. Sách có câu riêng “Liêm Trinh đồng khiếm lực” (thiếu sức) cho cặp này, và chưa xác định câu “hãm cung chiêu oán bội chủ” có áp dụng cho cặp ấy hay không. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Phá Quân đứng một mình ở cung Nô Bộc. Câu hãm cung và câu cuối mục của cùng mục được nêu ngay trong lời luận này. Các câu về Phá Quân đồng cung sao khác và về các sao khác trong cung Nô Bộc được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Nô Bộc; độ sáng theo các dòng vị trí của Phá Quân trong phần cung Mệnh.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), dựa trên bản chép iztro."
    },
    "servedUnder": {
     "decisions": [
      "MDC-P2BR/1#P2-BR"
     ],
-    "adoptionRecordSha256s": []
+    "adoptionRecordSha256s": [
+     "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da"
+    ]
    },
-   "pendingDecisionRecords": [
-    {
-     "contract": "MDC-P2BR/1",
-     "id": "DECISION-RECORD:P2-BR",
-     "candidatePaths": [
-      "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
-      "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
-      "docs/planning/adoption/P2-BR.adoption.json",
-      "docs/planning/adoption/P2-BR.ai-delegated.json"
-     ],
-     "status": "NOT_PRESENT_ON_THIS_BRANCH"
-    }
-   ],
+   "pendingDecisionRecords": [],
    "citations": [
+    {
+     "id": "J2-60",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 60,
+     "endLine": 60,
+     "sha256": "c2fd4f13adea8ac3916633850e663485c5380afb4a286d1bf964c9ff8499a28e",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "破軍在巳申為閑宮，武曲在申為閑宮。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-369",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 369,
+     "endLine": 369,
+     "sha256": "79faa309ef41ff3f2239bce62bd134e98180febe59dd85cd1c95b2f7ec99d97a",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "子午宮入廟，丁己癸生人福厚，丙戊生人主困。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-370",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 370,
+     "endLine": 370,
+     "sha256": "678595162fca497b8d46a6013dfa74bc18b6caaee5b0bfbed3226922ae73cb2b",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "卯酉宮陷地與廉貞同度，乙辛癸生人利，甲庚丙生人不耐久。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-371",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 371,
+     "endLine": 371,
+     "sha256": "fd344b2de59e6364a5e94325651c8c9ca919a89fd7cc250d3c7e4fd175fb95ee",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "辰戌宮旺地，甲癸生人為福。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
+    {
+     "id": "J2-373",
+     "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "startLine": 373,
+     "endLine": 373,
+     "sha256": "f0ee1ddd1787aa8c6f25ad2f40cfeb671db2d1e58446298134ed0e148514b576",
+     "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+     "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+     "original": "寅申宮得地，甲庚丁己生人財官格。",
+     "sourceAuthentication": "UNRESOLVED",
+     "rights": "UNRESOLVED"
+    },
     {
      "id": "J2-726",
      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -803,8 +852,8 @@
     },
     {
      "id": "P2-PACKET",
-     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/no-boc-units-g3.json",
-     "sha256": "522765e07272a342870d9d025dfac62240e5f9c966b4235070cafface671e717",
+     "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/no-boc-units-g3r2.json",
+     "sha256": "2beb1b7421ce8c32e2779bf029c59bb12f4b107b09dd28e277199f943a8295e5",
      "hashMethod": "FULL_FILE_BYTES",
      "role": "frozen source unit"
     }
@@ -1091,7 +1140,6 @@
    },
    "blockers": [
     "CANONICAL_REGISTRATION_PENDING",
-    "DECISION_RECORD_PENDING:MDC-P2BR/1",
     "W2_PROFILE_APPROVAL_PENDING (Q1f)",
     "REGISTERED_EDITORIAL_REVIEWER_REQUIRED"
    ],

@@ -1,7 +1,7 @@
 {
  "schema": "b3.v3-wave-editorial-candidates/2",
  "cohortId": "phuc-duc-g3-cohort",
- "about": "Private draft editorial preparation for one READY_PENDING_DECISION Phúc Đức unit (J2:803 Thất Sát 入廟, solo, male charts only via the SOLO-DEF fail-closed female arm; blocker MDC-P2BR/1#P2-BR, not adopted); no editorial approval or release decision.",
+ "about": "Private draft editorial preparation for one READY_PENDING_DECISION Phúc Đức unit (J2:803 Thất Sát 入廟, solo, male charts only via the SOLO-DEF fail-closed female arm; blocker MDC-P2BR/1#P2-BR); editorial version -vi/2 (grade claims tied to cited position lines); no editorial approval or release decision.",
  "author": {
   "kind": "ai-agent",
   "agent": "claude",
@@ -9,10 +9,94 @@
   "registeredEditorialReview": false
  },
  "unitsRef": {
-  "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/phuc-duc-units-g3.json",
-  "sha256": "07c8ba25ea734128e0b809f6122010bbee9053833952102eb467da0807538f1a"
+  "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/phuc-duc-units-g3r2.json",
+  "sha256": "99d46fb60cbd4372adb455f541ca6e1a5442deacc62f63f1c8a430c7068f3e54"
  },
  "sources": [
+  {
+   "id": "J2-58",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 58,
+   "endLine": 58,
+   "sha256": "0d5cbcc1378884679695ecee53d991b02552290a3718a6a1651693ed944abd27",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天相在辰戌為閑宮，七殺在辰亥為閑宮，",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-350",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 350,
+   "endLine": 350,
+   "sha256": "f38e364cc3129fc6e84d9f653e24291365b40eefe64f0aa88e8618457528e3af",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "子午宮旺地，丁己甲生人財官格。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-351",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 351,
+   "endLine": 351,
+   "sha256": "93647ca553fd97793a321ba8faef271e0339919f66c9c14a0622013b5e85ff2e",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "卯酉宮旺地，與武曲同度，乙辛生人福厚財官格。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-352",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 352,
+   "endLine": 352,
+   "sha256": "5fe8d8e4ba12ec1019637a4112afcd5c6951a4b85ec6b443f48b77713ee739fa",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "辰戌宮入廟，加吉星財官格。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-353",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 353,
+   "endLine": 353,
+   "sha256": "dd4812eebded2b7a7e3f64117e48f60152a24b3de8d0cf03e0ae70ed5500b0b3",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "丑未宮入廟，與廉貞同度，加吉星財官格。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-354",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 354,
+   "endLine": 354,
+   "sha256": "7d03650c79c3d02ef89fb23300a1fdb62216c6dca3260f04195f87238dfb2f45",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "寅申宮入廟，甲庚丁己生人財官格。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-355",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 355,
+   "endLine": 355,
+   "sha256": "296d740c9173e07e080b382b3c7f39bcc79ed4489c62b48afbfb94f08e63ac3e",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "巳亥宮和平，與紫微同度，丙戊壬生人財官格。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
   {
    "id": "J2-803",
    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -147,8 +231,8 @@
   },
   {
    "id": "P2-PACKET",
-   "path": "docs/knowledge/research/v3-p2-batch-g3-br-units/phuc-duc-units-g3.json",
-   "sha256": "07c8ba25ea734128e0b809f6122010bbee9053833952102eb467da0807538f1a",
+   "path": "docs/knowledge/research/v3-p2-batch-g3-br-units-r2/phuc-duc-units-g3r2.json",
+   "sha256": "99d46fb60cbd4372adb455f541ca6e1a5442deacc62f63f1c8a430c7068f3e54",
    "hashMethod": "FULL_FILE_BYTES",
    "role": "frozen source unit"
   },
@@ -186,35 +270,30 @@
    "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
    "hashMethod": "FULL_FILE_BYTES",
    "role": "presentation contract"
-  }
- ],
- "pendingDecisionRecords": [
+  },
   {
-   "contract": "MDC-P2BR/1",
    "id": "DECISION-RECORD:P2-BR",
-   "candidatePaths": [
-    "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
-    "docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json",
-    "docs/planning/adoption/P2-BR.adoption.json",
-    "docs/planning/adoption/P2-BR.ai-delegated.json"
-   ],
-   "status": "NOT_PRESENT_ON_THIS_BRANCH"
+   "path": "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+   "sha256": "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "Decision record for MDC-P2BR/1 (pinned; active only on the trusted base)"
   }
  ],
+ "pendingDecisionRecords": [],
  "candidates": [
   {
    "unitId": "P2:that_sat:phuc_duc:1",
-   "editorialVersion": "phuc-duc-g3-vi/1",
+   "editorialVersion": "phuc-duc-g3-vi/2",
    "editorial": {
     "paragraphs": [
-     "Theo sách ghi, Thất Sát ở cung Phúc Đức mà nhập miếu thì “hưởng phúc”, được hưởng phúc. Cùng mục ấy, sách ghi điều ngược lại: Thất Sát ở vị trí hãm mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì “lao tâm phí lực”, nhọc lòng tốn sức. Sách còn ghi một câu bất lợi riêng cho người nữ: “nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. Đây là cách nói khắc nghiệt của sách cổ về người nữ có Thất Sát đơn cư ở cung Phúc Đức; câu này được nêu nguyên văn, không làm nhẹ đi, và là quan niệm đạo đức của sách cổ, không phải nhận định về một người thật."
+     "Theo sách ghi, Thất Sát ở cung Phúc Đức mà nhập miếu thì “hưởng phúc”: được an hưởng phúc. Cùng mục ấy, sách ghi điều ngược lại: Thất Sát ở vị trí hãm mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì “lao tâm phí lực”, nhọc lòng tốn sức. Sách còn ghi một câu bất lợi riêng cho người nữ: “nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. Đây là cách nói khắc nghiệt của sách cổ về người nữ mà cung Phúc Đức “đơn cư”; câu này được nêu nguyên văn, không làm nhẹ đi, và là quan niệm đạo đức của sách cổ, không phải nhận định về một người thật."
     ],
-    "conditionVi": "Thất Sát là chính tinh duy nhất ở cung Phúc Đức, ở vị trí nhập miếu theo bảng độ sáng của Toàn Thư (cung Dần, Thân hoặc Tuất), và lá số là của người nam. Khi Thất Sát đồng cung Vũ Khúc, Liêm Trinh hay Tử Vi, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về phúc phận theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
-    "exclusionVi": "Khi Thất Sát không ở vị trí nhập miếu (ở Tý và Ngọ là vượng địa theo bảng của Toàn Thư), câu “nhập miếu hưởng phúc” không áp dụng. Ở cung Thìn, bảng ghi nhập miếu kèm chữ “nhàn”, nên độ sáng chưa xác định và lời luận không được hiển thị. Với lá số của người nữ, chưa xác định chữ “đơn cư” (ở một mình) có ứng với Thất Sát đứng một mình hay không, nên lời luận không được hiển thị; câu bất lợi về người nữ không bị bỏ qua. Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Phúc Đức, hay chỉ ở cung xung chiếu (đối cung), sách không nói rõ câu “gia Dương Đà Hỏa Linh lao tâm phí lực” chỉ dành cho vị trí hãm hay không, và các mục của những sao này có lời luận riêng, nên lời luận không được hiển thị và sao ấy được nêu ra. Khi Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi hoặc Thiên Việt ở cung Phúc Đức, các mục của những sao này có lời luận riêng về phúc phận, nên lời luận không được hiển thị.",
+    "conditionVi": "Thất Sát là chính tinh duy nhất ở cung Phúc Đức và ở vị trí nhập miếu. Các dòng vị trí của Thất Sát trong phần cung Mệnh ghi “Dần Thân cung nhập miếu” và “Thìn Tuất cung nhập miếu”, nên khi Thất Sát đứng một mình, cung Dần, Thân, Thìn và Tuất là nhập miếu. Khi Thất Sát đồng cung Vũ Khúc, Liêm Trinh hay Tử Vi, mục này có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Sách không giới hạn câu nhập miếu cho người nam; lời luận chỉ được đưa ra cho lá số người nam vì câu về người nữ nêu dưới đây chưa được xác định, đó là cách làm của dự án, không phải điều kiện sách ghi. Lời luận nói về phúc phận theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Các dòng ấy ghi Thất Sát “Tý Ngọ cung vượng địa”: ở Tý và Ngọ Thất Sát không nhập miếu nên câu “nhập miếu hưởng phúc” không áp dụng. Cung Thìn được ghi là nhập miếu, nhưng phần cung Mệnh cũng ghi “Thất Sát tại Thìn Hợi vi nhàn cung”, nên độ sáng ở Thìn chưa xác định và lời luận không được đưa ra. Với lá số của người nữ, chưa xác định chữ “đơn cư” (ở một mình) có ứng với Thất Sát đứng một mình hay không, nên lời luận không được đưa ra; câu bất lợi về người nữ vẫn được nêu. Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Phúc Đức, hay chỉ ở cung xung chiếu (đối cung), sách không nói rõ câu “gia Dương Đà Hỏa Linh lao tâm phí lực” chỉ dành cho vị trí hãm hay không, và các mục của những sao này có lời luận riêng, nên lời luận không được đưa ra. Các sao ở hai cung tam hợp không được xét cho câu này; chỉ cung đang xét và cung xung chiếu được xét. Khi Văn Xương, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi hoặc Thiên Việt ở cung Phúc Đức, các mục của những sao này có lời luận riêng về phúc phận, nên lời luận không được đưa ra.",
     "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
-    "detailVi": "Câu gốc “Thất Sát nhập miếu hưởng phúc, hãm địa gia Dương Đà Hỏa Linh lao tâm phí lực, Vũ Khúc đồng khiếm an, Liêm Trinh đồng tân cần” và câu tiếp “Tử Vi đồng tiên lao hậu dật, mạt niên phương như ý toại tâm, nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. “Đơn cư” là ở một mình; “xướng tỳ” là kỹ nữ, tỳ nữ, một lời phán xét đạo đức của sách cổ. Chữ “tất” là lời của sách, không phải lời đoán chắc chắn. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo bảng độ sáng riêng của Toàn Thư tại cung chứa sao, không theo bảng Tân Biên hiển thị trên lá số; hai bảng có thể khác nhau. Ở những cung mà bảng của Toàn Thư không ghi rõ, chỉ ghi chữ “nhàn”, hoặc có ghi chép mâu thuẫn, lời luận không được hiển thị. Theo bảng ấy, Thất Sát không có vị trí hãm, nên câu “hãm địa…” không xảy ra theo bảng này, nhưng vẫn được nêu đầy đủ. Câu gốc không nêu điều kiện về tuổi hay Tứ Hóa.",
-    "relationNoticeVi": "Lời luận này chỉ dành cho Thất Sát đứng một mình ở cung Phúc Đức. Các câu về Thất Sát đồng cung sao khác và về các sao khác trong cung Phúc Đức được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
-    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thất Sát trong phần cung Phúc Đức.",
+    "detailVi": "Câu gốc “Thất Sát nhập miếu hưởng phúc, hãm địa gia Dương Đà Hỏa Linh lao tâm phí lực, Vũ Khúc đồng khiếm an, Liêm Trinh đồng tân cần” và câu tiếp “Tử Vi đồng tiên lao hậu dật, mạt niên phương như ý toại tâm, nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. “Đơn cư” là ở một mình; “xướng tỳ” là kỹ nữ, tỳ nữ, một lời phán xét đạo đức của sách cổ. Chữ “tất” là lời của sách, không phải lời đoán chắc chắn. Độ sáng (miếu, vượng, đắc, hãm) ở đây được đọc theo các dòng vị trí của sao trong phần cung Mệnh của quyển 2 Toàn Thư (bản chép iztro), xét tại cung mà sao đang đóng, không theo bảng Tân Biên hiển thị trên lá số; hai nguồn có thể khác nhau. Ở cung mà các dòng ấy không ghi độ sáng, ghi là “nhàn cung”, hoặc ghi khác nhau, lời luận không được đưa ra. Các dòng vị trí của Thất Sát không ghi cung nào là hãm: Tý Ngọ và Mão Dậu vượng địa, Thìn Tuất, Sửu Mùi và Dần Thân nhập miếu, Tỵ Hợi hòa bình. Vì vậy ở các cung Thất Sát đứng một mình, câu “hãm địa…” không xảy ra theo các dòng ấy, nhưng vẫn được nêu. Câu gốc không nêu điều kiện về tuổi hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thất Sát đứng một mình ở cung Phúc Đức. Câu hãm địa và câu về người nữ của cùng mục được nêu ngay trong lời luận này. Các câu về Thất Sát đồng cung sao khác và về các sao khác trong cung Phúc Đức được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thất Sát trong phần cung Phúc Đức; độ sáng theo các dòng vị trí của Thất Sát trong phần cung Mệnh.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
    },
    "scope": "STAR_PLACEMENT",
@@ -222,7 +301,9 @@
     "decisions": [
      "MDC-P2BR/1#P2-BR"
     ],
-    "adoptionRecordSha256s": []
+    "adoptionRecordSha256s": [
+     "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da"
+    ]
    },
    "anchors": {
     "hostStarId": "that_sat",
@@ -233,8 +314,15 @@
    "sentenceMap": [
     {
      "field": "paragraphs",
-     "sha256": "debdefb1cf97eab67fd0fb936da6024751d9bd6052157d5c2e9fd606df71b4ec",
+     "sha256": "4c899871f1c6c5d76386ca4934b1c750816960af84042b1e15c1b781e3e02e7a",
      "sourceIds": [
+      "J2-58",
+      "J2-350",
+      "J2-351",
+      "J2-352",
+      "J2-353",
+      "J2-354",
+      "J2-355",
       "J2-803",
       "J2-804",
       "J2-806",
@@ -251,13 +339,21 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
      "field": "conditionVi",
-     "sha256": "d6ecdcbd14b55ab7077143023b129a55b634a7a94d8e87af9476cc82bafa5f31",
+     "sha256": "bcf28dcf4233de1928c90edd047569df04ddab6bfc79d561d12ef80b445efe96",
      "sourceIds": [
+      "J2-58",
+      "J2-350",
+      "J2-351",
+      "J2-352",
+      "J2-353",
+      "J2-354",
+      "J2-355",
       "J2-803",
       "J2-804",
       "J2-806",
@@ -274,13 +370,21 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
      "field": "exclusionVi",
-     "sha256": "ac93c4ae4f991b7eb302774e65bdfde14588a65a4389e095ada8c8ccc9a14685",
+     "sha256": "8862e98421ad74b1cc5d6cb39e0b68c845950fdf237420d583ead66b8b41621a",
      "sourceIds": [
+      "J2-58",
+      "J2-350",
+      "J2-351",
+      "J2-352",
+      "J2-353",
+      "J2-354",
+      "J2-355",
       "J2-803",
       "J2-804",
       "J2-806",
@@ -297,13 +401,21 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
      "field": "cautionVi",
      "sha256": "b4f856f47f4b269c2f2ddbceddf5760df0cf3371d6bed236423a10a7bb28929e",
      "sourceIds": [
+      "J2-58",
+      "J2-350",
+      "J2-351",
+      "J2-352",
+      "J2-353",
+      "J2-354",
+      "J2-355",
       "J2-803",
       "J2-804",
       "J2-806",
@@ -320,13 +432,21 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
      "field": "detailVi",
-     "sha256": "12a31660e959c1f6c1e55488f16aa34eb6390f53baa080ecc7d1e7f778f224d7",
+     "sha256": "34f1c5eb246a9aef0360c91d836a35dc40ac5484987b148aa8b28378e5bd39ea",
      "sourceIds": [
+      "J2-58",
+      "J2-350",
+      "J2-351",
+      "J2-352",
+      "J2-353",
+      "J2-354",
+      "J2-355",
       "J2-803",
       "J2-804",
       "J2-806",
@@ -343,13 +463,21 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
      "field": "relationNoticeVi",
-     "sha256": "953972847bd615806af14ce5103d55f69ad411fe6979bad3b4f1ab5169374196",
+     "sha256": "c90d78d19882753e7bdbf4ce914fc333bd56d26b91903b7c783c076a36ef447b",
      "sourceIds": [
+      "J2-58",
+      "J2-350",
+      "J2-351",
+      "J2-352",
+      "J2-353",
+      "J2-354",
+      "J2-355",
       "J2-803",
       "J2-804",
       "J2-806",
@@ -366,13 +494,21 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
      "field": "attributionVi",
-     "sha256": "20603b61914cdec87daf4d137d27a6a5e26e53a6404fdc717872758f00140784",
+     "sha256": "834288881367b82fd8d61f499fbc0db5468353c2a6091a12a6f9bf24d8625418",
      "sourceIds": [
+      "J2-58",
+      "J2-350",
+      "J2-351",
+      "J2-352",
+      "J2-353",
+      "J2-354",
+      "J2-355",
       "J2-803",
       "J2-804",
       "J2-806",
@@ -389,13 +525,21 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     },
     {
      "field": "sourceDisclosureVi",
      "sha256": "e55cadfece8c1a64c85dffd1decaeb841f28810163d4ef6bf1374cada9fc07dc",
      "sourceIds": [
+      "J2-58",
+      "J2-350",
+      "J2-351",
+      "J2-352",
+      "J2-353",
+      "J2-354",
+      "J2-355",
       "J2-803",
       "J2-804",
       "J2-806",
@@ -412,7 +556,8 @@
       "P1-CONVENTIONS",
       "P2-CONVENTIONS",
       "EDITORIAL-POLICY",
-      "P6-PRESENTATION"
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR"
      ]
     }
    ]

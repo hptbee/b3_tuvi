@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6MQ",
+  "reviewedDigest": "a5607774293dfb7d43d1b62a3460dc49fab30909d31c77ad6249f952036df78b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T05:22:34Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 天機廟旺有二人 (J2:555) is rendered correctly as 'Thiên Cơ miếu vượng hữu nhị nhân', i.e. two siblings at a temple or flourishing seat. The tail 見羊陀火鈴雖有而克害 is paraphrased faithfully: 'tuy có anh em mà có khắc hại'. The quoted solo-seat grades match the cited lines: Tý Ngọ 入廟 (J2:148), Tị Hợi 和平 (J2:151), Sửu Mùi 陷地 (J2:153), and Thiên Cơ at Tị 閑宮 (J2:59).",
+          "locator": "publicContent.paragraphs[0]; publicContent.conditionVi; publicContent.exclusionVi; J2:59, J2:148, J2:151, J2:153, J2:555"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The solo gate (pair clauses for Cự Môn, Thiên Lương and Thái Âm are named, so DOES_NOT_APPLY) and the or(廟, 旺) brightness gate admit only solo Tý / Ngọ. The reading is excluded at Sửu, Mùi and Hợi and withheld at Tị (strict 閑). The direct exclusion by Kình Dương, Đà La, Hỏa Tinh and Linh Tinh in the palace matches the tail. The 入廟 / 陷地 fold reading is disclosed, and the SCOPE-1, EX-1, opposite-palace and CO-1 alternatives are each stated.",
+          "locator": "definition.condition; definition.exclusion; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Địa Không or Địa Kiếp only in the opposite palace withholds the reading, while Địa Không or Địa Kiếp inside Huynh Đệ does not. This asymmetry is internally odd, but it is conservative, disclosed in plain words, and never yields a false or unsupported reading. The source names neither star for Thiên Cơ.",
+          "locator": "definition.exclusion.items[1]; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The neutral count is kept at source strength. The adverse 雖有而克害 tail governs and is shown in full when the malefics are present.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The hãm limb after the Cự Môn clause (陷地，相背不一心) is disclosed only as 'một vế bất lợi cho đất hãm', without its content. Because this reading applies only at solo 入廟 seats, the limb can never co-apply, so no adverse reading relevant to this placement is dropped.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural, if long, and classical terms are kept (miếu, vượng, hãm, nhàn, khắc hại).",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text discloses the scope of the tail (whole entry or the Thái Âm clause only), the opposite-palace and tam hợp readings, the Đà La conservative grouping (no own entry for Đà La in this section), the alternative reading that reaches pair seats, and the ambiguous attachment of the hãm limb. None of these is netted.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every substantive claim rests on a cited line. The count is framed as traditional and not certain, so there is no certain prediction about the reader.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư (iztro transcription, quyển 2, Thiên Cơ entry in Huynh Đệ) is correct. There are no Han characters and no rights, review, approval or release status wording. The pair clauses are referenced without quoting their counts. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Thiên Cơ × Huynh Đệ reading (J2:555 天機廟旺有二人) is faithful, correctly limited to solo Tý / Ngọ under the book's own placement lines, keeps the adverse 雖有而克害 tail as an exclusion shown in full, and discloses all open readings without netting or certain prediction. Only LOW and INFO findings were recorded.",
+  "provenanceEvidence": "Independent corroborating review by the registered default profile claude-opus-editorial; model identity claude-opus-5-5 is self-reported. Inputs were limited to the review bundle (contentDigest a5607774293dfb7d43d1b62a3460dc49fab30909d31c77ad6249f952036df78b, including its cited source lines and rubric b3-ai-editorial-rubric/1), the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, and the report format specification. This session did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

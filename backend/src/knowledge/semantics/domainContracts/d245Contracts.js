@@ -1,8 +1,9 @@
-// D-2 / D-4 / D-5 contract readiness (D2-D4-D5-CONTRACTS/v1). INERT: there is no adoption mechanism for these contracts, so nothing here
-// is active. Pure: no fs, no environment, no clock, no network. Nothing in backend/src imports this module except the three sibling d2/d4/d5
-// modules, and domainContracts/index.js deliberately does not re-export it. Every output carries NOT_ADOPTED holds.
+// D-2 / D-4 / D-5 contract readiness (D2-D4-D5-CONTRACTS/v1). INERT: D-2 and D-4 have staged AUTHORITY_V2 contracts (MDC-D2/1, MDC-D4/1)
+// with no record, pin or scope extension, and D-5 has none, so nothing here is active. Pure: no fs, no environment, no clock, no network.
+// Nothing in backend/src imports this module except the three sibling d2/d4/d5 modules, and domainContracts/index.js deliberately does not re-export it. Every output carries NOT_ADOPTED holds.
 import { createHash } from 'node:crypto';
-import { activeDecisions } from './authority.js';
+import { activeDecisions, decisionLanes, DECISION_LANES } from './authority.js';
+import { DK } from './contracts.js';
 
 export const D245_STATUS = 'RECOMMENDED_PENDING_OWNER_ADOPTION';
 
@@ -35,16 +36,36 @@ export function d245PinProblems(readText) {
 }
 
 const CLOSED = deepFreeze({ adopted: false, mechanism: 'NONE', holds: ['D2_NOT_ADOPTED', 'D4_NOT_ADOPTED', 'D5_NOT_ADOPTED'], reason: 'NO_ADOPTION_MECHANISM' });
-const D245_KEY_PREFIXES = D245_CONTRACTS.map((c) => `${c.contractId}#`);
 
 /**
- * Authority of D-2/D-4/D-5. authority.js knows and can mint only MDC-* contract keys, so a key starting with
- * 'D2-FORMATION-AUTHORITY/v1#' (etc.) can never be present in activeDecisions(): the answer is ALWAYS not adopted, for a real,
- * simulated, forged or null capability alike. The lookup exists so that a future adoption mechanism has one place to change.
+ * Decision keys of the minimal D-2 / D-4 / D-7 adoptions (contracts MDC-D2/1, MDC-D4/1, MDC-D7/1; docs/planning/adoption/pending/<D>/).
+ * INERT wiring (#606 pattern): no record, record pin or AUTHORITY_V2 scope extension exists for these contracts, so no genuine capability
+ * can carry these keys. Adoption = a pinned scope extension (authorityV2.js V2_SCOPE_EXTENSIONS) + a pinned v2 owner record + a base move.
+ */
+export const D2D4D7_KEYS = deepFreeze({ D2: [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT], D4: [DK.D4_A], D7: [DK.D7_LN1] });
+const STAGED_KEYS = Object.freeze(Object.values(D2D4D7_KEYS).flat());
+
+/**
+ * The staged keys active through the AUTHORITY_V2 lane of a genuine owner or combined capability. A simulated, forged or null capability,
+ * or a key carried by the v1 lane (which cannot take new records), yields nothing.
+ */
+export function v2ActiveStagedKeys(capability) {
+    let lanes = null, keys = new Set();
+    try { lanes = decisionLanes(capability); } catch { lanes = null; }
+    if (!lanes) return new Set();
+    try { keys = activeDecisions(capability); } catch { keys = new Set(); }
+    return new Set(STAGED_KEYS.filter((k) => keys.has(k) && lanes[k] === DECISION_LANES.V2));
+}
+
+/**
+ * Authority of D-2/D-4/D-5. The legacy 'D2-FORMATION-AUTHORITY/v1#' style keys are never minted, so they never count. The only way to
+ * open is a staged MDC-D2/1 or MDC-D4/1 key active in the AUTHORITY_V2 lane. While none is active (today, and for every simulated,
+ * forged or null capability) the answer is exactly CLOSED. D-5 has no staged contract and its hold always stays.
  */
 export function d245Authority(capability) {
-    let keys;
-    try { keys = activeDecisions(capability); } catch { keys = new Set(); }
-    void [...keys].some((k) => D245_KEY_PREFIXES.some((p) => typeof k === 'string' && k.startsWith(p)));
-    return CLOSED;
+    const on = v2ActiveStagedKeys(capability);
+    const d2 = on.has(DK.D2_STRUCT), d4 = on.has(DK.D4_A);
+    if (!d2 && !d4) return CLOSED;
+    return deepFreeze({ adopted: true, mechanism: 'AUTHORITY_V2', holds: [...(d2 ? [] : ['D2_NOT_ADOPTED']), ...(d4 ? [] : ['D4_NOT_ADOPTED']), 'D5_NOT_ADOPTED'],
+        reason: null, decisions: [...on].filter((k) => !k.startsWith('MDC-D7/')).sort() });
 }

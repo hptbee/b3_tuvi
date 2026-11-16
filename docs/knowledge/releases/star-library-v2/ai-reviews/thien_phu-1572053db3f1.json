@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_phu",
+  "reviewedDigest": "1572053db3f113557a654e13c57de1b0d2ac3266baccb4f0f4d618c0ff302d66",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:33:41Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Thổ and Nam đẩu are unanimous. The three transformation readings (化令 + 星; 令星 as a title, cf. 佐帝令星 for Tả Phụ/Hữu Bật at W1_K:141; IZQA 主令第一星 with no 化 term) and the governance split (財帛田宅主 in the table W2:73/W1_K:129 and the commentary QA_thien_phu:5 vs 為財帛主 in W2:237 and 財帛之主宰 in QA_thien_phu:3) are rendered accurately.",
+          "locator": "paragraphs[1]; W2:73-73; W2:237-237; QA_thien_phu:3-3; QA_thien_phu:5-5; W1_K:129-129; W1_K:141-141"
+        },
+        {
+          "severity": "INFO",
+          "text": "Traits match: ôn hòa (心性溫和 / 稟性溫良), học rộng, biết thích nghi (博學機變), phụ tá của Tử Vi (為帝之佐貳), thọ (延壽解厄之星), kho lộc (祿庫, 萬傾置田莊).",
+          "locator": "paragraphs[0]; paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'sự khéo léo của Thiên Phủ được cho là có thể chuyển thành mưu mẹo' adds a mechanism not in the source; W2:237 says only 羊陀火鈴會合好詐 (with these malefics: fond of deceit). The following sentence ('dễ thành gian xảo') states it correctly.",
+          "locator": "paragraphs[3]; W2:237-237"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'thuận lợi ở nhiều cung' sits between 此星不論諸宮皆吉 and 大抵此星多主吉 / 以奴仆相貌為陷弱 (QA_thien_phu:5); stem-, palace-, formation-, gender- and period-scoped clauses are excluded and the Mệnh/Thân scope is disclosed.",
+          "locator": "paragraphs[2]; paragraphs[5]; QA_thien_phu:5-5"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "A traditional wealth claim is reduced to symbolism: the sources say 天府為祿庫，命逢終是富 and 入命終是富，萬傾置田莊，家資無論數 (QA_thien_phu:5, :7), a direct traditional claim of wealth for Thiên Phủ in Mệnh. The public text presents only the 'kho lộc' image and then states 'Những mô tả về của cải ở đây là biểu tượng'. OD-INTERP-02 and policy §5 (first example) require wealth readings at their traditional strength, attributed (e.g. 'sách cổ cho rằng ...'); a no-prediction disclaimer is fine, recasting the claim as mere symbol is not.",
+          "locator": "paragraphs[2]; QA_thien_phu:5-5; QA_thien_phu:7-7"
+        },
+        {
+          "severity": "LOW",
+          "text": "'có thể hóa giải tai ương' is milder than 能解一切災厄 (can resolve all calamities).",
+          "locator": "paragraphs[2]; W2:237-237"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'một chủ đề được xếp là trung tính' exposes internal theme classification in reader-facing prose and leaves unclear whether the source or B3 made the classification.",
+          "locator": "paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The malefic-interaction dispute is shown incompletely, dropping a favourable limb. QA_thien_phu:5 says both 能製羊陀為從 and 能化火鈴為福 (transforms Hỏa Tinh and Linh Tinh into fortune). The text keeps the adverse side for all four malefics (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh → gian xảo, W2:237) but gives the favourable side only for Kình Dương and Đà La, and paragraphs[9] limits the dispute to Kình Dương, Đà La. The Hỏa/Linh conflict goes undisclosed (Rule E).",
+          "locator": "paragraphs[3]; paragraphs[9]; QA_thien_phu:5-5; W2:237-237"
+        },
+        {
+          "severity": "INFO",
+          "text": "The transformation and governance disputes are shown neutrally, attributed, without netting, with LOW confidence disclosed.",
+          "locator": "paragraphs[1]; paragraphs[9]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific claim, diagnosis or certain prediction; the no-financial-prediction disclaimer is appropriate.",
+          "locator": "paragraphs[2]; paragraphs[7]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text carries review/release status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.' This states the content's review status and possible revision, not the OD-REL-04 source-authentication disclosure (already given in the first sentence of the paragraph). Remove it.",
+          "locator": "paragraphs[8]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all ten public paragraphs and the facts block against W2:73, W2:237, QA_thien_phu:3/5/7/8, W1_K:129, W1_K:141 and W1_I:37. Attributes, the transformation and governance disputes, and the traits are faithful, attributed and Han-free. Rejected for three MEDIUM findings: the traditional wealth claim (命逢終是富) is recast as 'biểu tượng'; the malefic dispute omits 能化火鈴為福 while keeping the adverse Hỏa/Linh reading; and paragraphs[8] contains review-status wording.",
+  "provenanceEvidence": "Self-reported model identity claude-opus-5-5 under profile claude-opus-editorial, acting as an independent corroborating reviewer in a subagent session separate from authoring. Inputs limited to the bundle thien_phu.json (contentDigest 1572053d...2d66), the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric b3-ai-editorial-rubric/1, the report format spec, and a structure-only view of an unrelated report. No API request id is available to this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

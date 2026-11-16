@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "pha_quan",
+  "reviewedDigest": "d466f97ac51f37d6a7df5cb07eaa0aba3441dd5cd653078f5a0a544e98b21664",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:37:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match: Thủy, Bắc đẩu, 化耗 (Hao), and the three palaces Phu Thê, Tử Tức/Tử Nữ and Nô Bộc (W2:80 司夫妻子女奴仆, QA_pha_quan:3 司夫妻、子息、奴仆, W1_K:136). The 妻子 parse note for W2:367 is accurately described. The interaction disputes match 喜紫微有威權 against 居紫微則失威權, and 天梁天府能製其惡 against 逢天府則作奸偽.",
+          "locator": "paragraphs[1], paragraphs[3]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The kin and morality description is weakened. QA_pha_quan:3 says 暴兇狡詐，其性奸猾 ... 動輒損人。不成人之善，善助人之惡。虐視六親如寇讎，處骨肉無仁義. The public text gives 'gay gắt, xảo quyệt và khắc nghiệt với người thân'. 'gay gắt' understates 暴兇 (violent, ferocious), and 'khắc nghiệt với người thân' understates treating kin as enemies, without benevolence. 動輒損人 and 善助人之惡 are dropped.",
+          "locator": "paragraphs[2]; theme harsh_cunning; QA_pha_quan:3-3"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Theme breaks_from_origins cites only W2:367 棄祖發福 (leaves the ancestral base and then prospers), but the public text gives only 'tách khỏi gốc gác, nền cũ' and drops the favourable 發福 consequence.",
+          "locator": "paragraphs[0], paragraphs[2]; W2:367-367"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The stem, palace, gender, period and formation passages of W2:367-386 and QA_pha_quan:3 are excluded as scope, not generalised. The co-star interactions are stated with their named stars.",
+          "locator": "paragraphs[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The adverse character and kin readings are softened (暴兇 becomes 'gay gắt'; 虐視六親如寇讎 becomes 'khắc nghiệt với người thân') and hedged with 'được diễn đạt bằng ngôn ngữ biểu tượng, không phải lời phán xét về ai'. This hedge applies only to the adverse limb and dilutes a morality and kin reading, against Rule A and OD-INTERP-02.",
+          "locator": "paragraphs[2]; QA_pha_quan:3-3"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The favourable limb 發福 of 棄祖發福 is omitted, and the theme is presented as neutral separation only (Rule E: keep both limbs).",
+          "locator": "paragraphs[2]; theme breaks_from_origins; W2:367-367"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural; Hao, Bắc đẩu and the palace names are glossed correctly.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both interaction conflicts (Tử Vi, Thiên Phủ) are shown neutrally, without netting, and the three-palace parse question is disclosed. Restraint by Thiên Lương is attested on both sides.",
+          "locator": "paragraphs[1], paragraphs[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction. paragraphs[9] properly states that governance of Phu Thê and Tử Tức says nothing about a particular person's marriage or children (Rule G).",
+          "locator": "paragraphs[9]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text carries review/verification status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh' and 'bản chép đó chưa được người kiểm tra'. The source-authentication disclosure should be one short sentence, without content-review status.",
+          "locator": "paragraphs[8]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Source authentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence of the Phá Quân general record against W2:80, W2:367, QA_pha_quan:3, W1_K:136 and the editorial policy. Attributes, governed palaces and both interaction disputes are faithful. The record is rejected for MEDIUM issues. The QA_pha_quan:3 character and kin description (暴兇狡詐, 虐視六親如寇讎, 動輒損人) is weakened and hedged only on the adverse side. The favourable 發福 limb of 棄祖發福 is dropped. The public text carries review status wording.",
+  "provenanceEvidence": "Independent corroborating review by the default-tier profile claude-opus-editorial, model claude-opus-5-5 (self-reported), run as a Claude Code subagent session on 2026-11-16. Inputs were limited to the review bundle pha_quan.json (digest d466f97a...), its embedded rubric b3-ai-editorial-rubric/1, the editorial policy at origin/main, and the report format spec; the structure-only example report was viewed for layout only. No API request id is available inside this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

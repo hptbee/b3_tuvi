@@ -88,6 +88,8 @@ for (const [dir, lane, pins] of [['docs/planning/adoption/', 'V1', V1_PINS], [V2
     AUTH_RECORDS.push({ path: `${dir}${n}`, lane, sha, on, keys, leftUnresolved: r.scope?.leftUnresolved ?? [] });
   }
 }
+// A pinned AUTHORITY_V2 owner adoption (no scope.decisionKeys) scopes the decisions its adopted statements give, as derived above.
+for (const r of AUTH_RECORDS) if (r.lane === 'V2' && !V2_SCOPE.has(r.sha) && r.keys.length) V2_SCOPE.set(r.sha, r.keys);
 const UNMATCHED_PINS = [...V1_PINS].filter((s) => !AUTH_RECORDS.some((r) => r.lane === 'V1' && r.sha === s)).concat([...V2_PINS].filter((s) => !AUTH_RECORDS.some((r) => r.lane === 'V2' && r.sha === s)));
 const ACTIVE = closeDecisions(AUTH_RECORDS.filter((r) => r.on).flatMap((r) => r.keys));
 const KNOWN_KEYS = CONTRACTS.flatMap((c) => c.decisions.map((d) => `${c.id}#${d.id}`));

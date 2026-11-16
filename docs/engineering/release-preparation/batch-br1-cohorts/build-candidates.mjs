@@ -25,6 +25,9 @@ const REC_SETS='docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json';
 const REC_D3='docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json';
 // Contract -> pinned record at the AUTHORITY_V2 base (null: no record exists; listed as pending).
 const RECORDS={'MDC-P2SETS/1':REC_SETS,'MDC-D3/1':REC_D3,'MDC-P2BR/1':null};
+// r2 cohort successors cite the MDC-P2BR/1 owner adoption record (AUTHORITY_V2, active at V3_DOMAIN_AUTHORITY_V2_BASE d539bf6e); base cohorts are unchanged.
+const RECORDS_R2={...RECORDS,'MDC-P2BR/1':'docs/planning/adoption/v2/P2-BR.adoption.v2.json'};
+const ROLE_R2={'MDC-P2BR/1':'owner adoption record (b3.owner-adoption/1) at the AUTHORITY_V2 base'};
 const contractsOf=keys=>[...new Set(keys.map(k=>k.split('#')[0]))].sort();
 // Registered cohort /2 source id of a decision record: DECISION-RECORD:<contract adoptionName> (contracts.js), as v3Inputs.js
 // derivePreparedPalaceCohort requires (e.g. DECISION-RECORD:M3-D3 for MDC-D3/1).
@@ -40,6 +43,16 @@ export const COHORTS={
  'huynh-de-br1-cohort':{packet:RD+'huynh-de-units-br1.json',palace:'huynh_de',lines:[553,555,...range(568,574)]},
  'tai-bach-br1-cohort':{packet:RD+'tai-bach-units-br1.json',palace:'tai_bach',lines:[164,633,637,...range(653,661)]},
  'tat-ach-g1-cohort':{packet:'docs/knowledge/research/v3-p2-tat-ach-units-g1/tat-ach-units-g1.json',palace:'tat_ach',lines:[663,664,669,674,...range(678,685)]},
+ // Cohort successors of the three clean BR1 units on the r2 packets (PR #630, docs/knowledge/research/v3-p2-batch-br1-units-r2): solo-gate
+ // layout (or([host_stars exact]); the negated brightness sits in the exclusion), anchored NAMED_IN_CONDITION with no cohost, citing the
+ // MDC-P2BR/1 owner adoption record. Editorial /2 of their own (r2Of below), after the independent reviews of /1; cited lines add the Thiên Cơ brightness lines J2:59/148/151/153 and drop the Thái Dương lines. The disputed r2 packets are never built here.
+ 'huynh-de-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json',palace:'huynh_de',lines:[59,148,151,153,553,555,...range(568,574)],r2:true},
+ 'no-boc-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json',palace:'no_boc',lines:[59,148,151,153,712,714,...range(727,735)],r2:true},
+ 'tat-ach-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/tat-ach-units-br1r2.json',palace:'tat_ach',lines:[59,148,151,153,663,664,666,...range(678,685)],r2:true},
+ // Same-ID SOURCE successor of P2:thien_co:huynh_de:1 (docs/knowledge/research/v3-p2-batch-br1-units-r3, registered in
+ // palace-successor-pins.v1.json; substituted in place by v3Inputs.js V3_PALACE_SOURCE_SUCCESSORS). Same cited lines as the r2 cohort.
+ 'huynh-de-br1r3-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json',palace:'huynh_de',lines:[59,148,151,153,553,555,...range(568,574)],r2:true,
+  packetRole:'same-ID source successor unit (batch BR1 r3)'},
 };
 // ---- shared house-style sentences
 const PV={quan_loc:'Quan Lộc',no_boc:'Nô Bộc',tat_ach:'Tật Ách',huynh_de:'Huynh Đệ',tai_bach:'Tài Bạch'};
@@ -202,7 +215,76 @@ const TG=[
   relationNoticeVi:'Lời luận này thuộc mục Thiên Đồng. Mục Cự Môn trong cung Tật Ách cũng có câu riêng cho cặp sao này, nêu một chứng bệnh khác, cùng chiều bất lợi; hai câu là lời luận riêng của từng mục, được ghi rõ nguồn và không được gộp hay cộng trừ với nhau.',
   attributionVi:ATTR('tat_ach','Thiên Đồng'),sourceDisclosureVi:DISC('tat_ach')}},
 ];
-export const EDITORIALS={'quan-loc-br1-cohort':QL,'no-boc-br1-cohort':NB,'tat-ach-br1-cohort':TA,'huynh-de-br1-cohort':HD,'tai-bach-br1-cohort':TB,'tat-ach-g1-cohort':TG};
+// ---- r2 cohort successors, editorial /2: revision after the independent editorial reviews rejected /1 (reports held by the coordinator).
+// The base cohorts' text above is unchanged. Changes, applied by exact replacement (each must hit once):
+//  - MEDIUM: the closing sentence says only that the listed points are project conventions, not the book's words, with their
+//    alternatives. All status / approval / authorship wording is removed. The fold of the table labels is no longer listed as a project
+//    convention: it is part of the adopted brightness rule.
+//  - r2 layout: exclusionVi names the brightness exclusion. A seat whose grade does not meet the clause is excluded; an undecided grade
+//    (a "nhàn" seat) withholds the reading.
+//  - LOW: the brightness table is attributed to its lines in the Thiên Cơ entry of the Mệnh section (J2:148 / 151 / 153, and J2:59 for the
+//    "nhàn" seat), and those lines are cited. 和平 is rendered "bình hòa". Pair lists use dashes. The Nô Bộc limb 陷空怨主 is named by its
+//    sense. The own-entry claims are limited to the cited lines: Huynh Đệ has 羊玲 / 火星 / 鈴星 entries and no Đà La entry; Tật Ách has
+//    no Hỏa Tinh, Địa Không or Địa Kiếp entry.
+const CLOSE_OLD='Các điểm sau là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận; cách hiểu khác của từng điểm đã nêu ở trên: ';
+const CLOSE_NEW='Các điểm sau là quy ước của dự án, không phải lời của sách; cách hiểu khác của từng điểm đã nêu ở trên: ';
+const TC_TABLE2=`Theo ${TABLE}, ở các dòng về vị trí của Thiên Cơ trong mục Thiên Cơ phần cung Mệnh, xét tại cung mà Thiên Cơ đang đóng (cung sao chỉ chiếu tới không được coi là sao đóng): khi Thiên Cơ đứng một mình, sao nhập miếu ở Tý và Ngọ, hãm địa ở Sửu và Mùi, bình hòa ở Hợi; ở Tị sách ghi Thiên Cơ bình hòa, và ở một dòng khác ghi Thiên Cơ ở Tị là “nhàn cung”; ở mọi cung có chữ “nhàn” lời luận về độ sáng đều không được đưa ra. Chữ “nhập miếu” và “hãm địa” của bảng được đọc là “miếu” và “hãm” để so với lời của câu này.`;
+const BR_EX=(p,word)=>`Độ sáng: khi bảng độ sáng nói ở phần điều kiện ghi Thiên Cơ ở mức khác ${word} tại cung ${PV[p]}, lời luận không áp dụng; khi độ sáng chưa xác định được (như ở cung có chữ “nhàn”), lời luận không được đưa ra.`;
+const DASH=[['các cặp Thiên Cơ, Thiên Lương, Thiên Cơ, Thái Âm và Thiên Cơ, Cự Môn','các cặp Thiên Cơ – Thiên Lương, Thiên Cơ – Thái Âm và Thiên Cơ – Cự Môn'],
+ ['các cặp Thiên Cơ, Cự Môn, Thiên Cơ, Thiên Lương và Thiên Cơ, Thái Âm','các cặp Thiên Cơ – Cự Môn, Thiên Cơ – Thiên Lương và Thiên Cơ – Thái Âm']];
+const HD_SUP2=CO1('huynh_de','Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn','số anh chị em (có câu nói con số khác, có câu kèm sát tinh hay “tương sinh”)','Trong cùng phần Huynh Đệ còn có một mục ghi “Dương Linh” (Kình Dương với Linh Tinh), một mục Hỏa Tinh và một mục Linh Tinh, mỗi mục với con số riêng; phần này không có mục riêng cho Đà La, và Đà La được xếp chung vào nhóm này như một cách làm thận trọng của dự án. Địa Không và Địa Kiếp không được mục Thiên Cơ nhắc tới và không có mục riêng ở đây; chúng chỉ được xét trong đoạn về sao ở đối cung.');
+const TA_SUP2=CO1('tat_ach','Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Đà La và Kình Dương','tai ách, bệnh tật (có câu nói ít tai họa, có câu nói tai họa nhiều hơn khi gặp sát tinh)',`Phần Tật Ách còn có một dòng “Dương Linh” nói chung về Kình Dương với Linh Tinh. Hỏa Tinh, Địa Không và Địa Kiếp không có mục riêng trong phần này, nhưng được các mục Văn Xương, Văn Khúc, Tả Phù, Hữu Bật và Lộc Tồn nhắc tới trong vế gặp sát tinh; khi một trong ${SIX} ở cung Tật Ách, lời luận cũng không được đưa ra. Các mục ấy có câu làm nhẹ đi, có câu làm nặng thêm lời luận; lời bất lợi không bao giờ được nói nhẹ đi.`);
+const NB_LIMB=['Ngay sau câu mở đầu, mục có một vế bất lợi cho Thiên Cơ ở đất hãm, kèm một chữ mà ứng dụng chưa xác định được nghĩa; vế ấy chưa được xét',
+ 'Ngay sau câu mở đầu, mục có một vế bất lợi cho Thiên Cơ ở đất hãm lại gặp “không”: người dưới oán chủ; chữ “không” ở đây chỉ sao nào thì ứng dụng chưa xác định được, nên vế ấy chưa được xét'];
+function r2Of(base, { word, sup, extra = [] }) {
+ const rep = (t, a, b) => { if (t.split(a).length !== 2) throw Error('BATCH_BR1_R2_REPLACE ' + base.unitId + ': ' + a.slice(0, 40)); return t.replace(a, b); };
+ const e = structuredClone(base.editorial);
+ e.conditionVi = rep(e.conditionVi, TC_TABLE, TC_TABLE2);
+ e.exclusionVi = rep(e.exclusionVi, OPEN(base.palace), `${OPEN(base.palace)} ${BR_EX(base.palace, word)}`);
+ e.exclusionVi = rep(e.exclusionVi, CLOSE_OLD, CLOSE_NEW);
+ e.exclusionVi = rep(e.exclusionVi, `; (5) ${C_TC_BRIGHT}.`, '.');
+ if (sup) e.exclusionVi = rep(e.exclusionVi, sup[0], sup[1]);
+ for (const [f, a, b] of extra) e[f] = rep(e[f], a, b);
+ for (const f of ['detailVi', 'relationNoticeVi']) for (const [a, b] of DASH) if (e[f].includes(a)) e[f] = e[f].replace(a, b);
+ return { ...base, version: 2, editorial: e };
+}
+const pick = (arr, id) => ({ ...arr.find(x => x.unitId === id), palace: id.split(':')[2] });
+const HD2 = [r2Of(pick(HD, 'P2:thien_co:huynh_de:1'), { word: 'miếu, vượng', sup: [HD_SUP, HD_SUP2], extra: [['exclusionVi', 'khi đó bốn sao ấy vẫn làm lời luận không được đưa ra qua mục riêng của chúng (nói dưới đây)', 'khi đó bốn sao ấy vẫn làm lời luận không được đưa ra theo đoạn về các mục riêng nói dưới đây']] })];
+const NB2 = [r2Of(pick(NB, 'P2:thien_co:no_boc:1'), { word: 'miếu', extra: [['detailVi', NB_LIMB[0], NB_LIMB[1]],
+ ['relationNoticeVi', 'Cùng mục còn có một vế bất lợi cho Thiên Cơ ở đất hãm', 'Cùng mục còn có một vế bất lợi cho Thiên Cơ ở đất hãm gặp “không” (người dưới oán chủ)']] })];
+const TA2 = [r2Of(pick(TA, 'P2:thien_co:tat_ach:1'), { word: 'hãm', sup: [TA_SUP, TA_SUP2] })];
+for (const x of [...HD2, ...NB2, ...TA2]) delete x.palace;
+// ---- huynh-de-br1r2-cohort editorial /3: revision after the 2026-11-15 independent review rejected /2 (MEDIUM unsupported_assertions).
+// Only this unit changes; the no-boc / tat-ach r2 text (shared DISPLAY sentence) is unchanged. Changes, by exact replacement:
+//  - MEDIUM: the claim that the Tân Biên grades of Thiên Cơ differ from the book's lines is dropped (conditionVi DISPLAY sentence and
+//    relationNoticeVi): no Tân Biên line is cited. The display sentence now says only that the displayed brightness is not used here.
+//  - LOW: the solo-seat sentence is restated over the cited position lines; the opposite-palace alternative names only the four stars of
+//    the "khắc hại" tail, not Địa Không / Địa Kiếp.
+const HD3_REPL = [
+ ['conditionVi', 'Khi Thiên Cơ đứng một mình, bảng không ghi Thiên Cơ vượng ở cung nào ngoài các cung đã nói, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ.',
+  'Trong các dòng vị trí nói trên, chỉ Tý và Ngọ được ghi là nhập miếu và không dòng nào ghi Thiên Cơ vượng, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ.'],
+ ['conditionVi', DISPLAY, 'Độ sáng hiển thị trên lá số không dùng để xét câu này; lời luận này chỉ xét theo các dòng vị trí của Thiên Cơ trong quyển 2 nói trên.'],
+ ['exclusionVi', 'Theo cách hiểu tính cả đối cung, lời bất lợi “khắc hại” nói trên sẽ áp dụng.',
+  'Theo cách hiểu tính cả đối cung, lời bất lợi “khắc hại” nói trên sẽ áp dụng khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở đối cung; Địa Không và Địa Kiếp không được câu ấy nêu tên.'],
+ ['relationNoticeVi', 'Hai sách xếp độ sáng của Thiên Cơ khác nhau; ở đây chỉ dùng bảng của chính quyển sách.', 'Độ sáng ở đây chỉ xét theo các dòng vị trí của Thiên Cơ trong chính quyển sách.'],
+];
+const HD3 = HD2.map(x => { const e = structuredClone(x.editorial);
+ for (const [f, a, b] of HD3_REPL) { if (e[f].split(a).length !== 2) throw Error('BATCH_BR1_R3_REPLACE ' + x.unitId + ': ' + a.slice(0, 40)); e[f] = e[f].replace(a, b); }
+ return { ...x, version: 3, editorial: e }; });
+// ---- huynh-de-br1r3-cohort editorial /1: the same-ID source successor (r3 packet) of P2:thien_co:huynh_de:1, after the 2026-11-16
+// independent review rejected the r2 record a1a30448 (MEDIUM conditional_applicability: the encoded negated grade arm was [V, Đ, B, H],
+// which excludes vượng; r3 encodes not(miếu or vượng)). The public text already stated that the reading applies at miếu or vượng and is
+// excluded at any other grade, so the exclusion text is unchanged. LOW of the same report: the solo-seat sentence of conditionVi could be
+// read as "the book never grades Thiên Cơ vượng"; it is limited to the cited solo-seat position lines. Everything else is HD3 verbatim.
+const HD4_REPL = [
+ ['conditionVi', 'Trong các dòng vị trí nói trên, chỉ Tý và Ngọ được ghi là nhập miếu và không dòng nào ghi Thiên Cơ vượng, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ.',
+  'Các dòng vị trí nói trên là các dòng về Thiên Cơ đứng một mình; trong các dòng ấy, chỉ Tý và Ngọ được ghi là nhập miếu, và không dòng nào trong số ấy ghi Thiên Cơ đứng một mình ở đất vượng, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ. Độ sáng của Thiên Cơ khi đồng cung với một chính tinh khác không được xét ở đây, vì lời luận này chỉ dành cho Thiên Cơ đứng một mình.'],
+];
+const HD4 = HD3.map(x => { const e = structuredClone(x.editorial);
+ for (const [f, a, b] of HD4_REPL) { if (e[f].split(a).length !== 2) throw Error('BATCH_BR1_R3_SUCCESSOR_REPLACE ' + x.unitId + ': ' + a.slice(0, 40)); e[f] = e[f].replace(a, b); }
+ return { ...x, version: 1, editorial: e }; });
+export const EDITORIALS={'quan-loc-br1-cohort':QL,'no-boc-br1-cohort':NB,'tat-ach-br1-cohort':TA,'huynh-de-br1-cohort':HD,'tai-bach-br1-cohort':TB,'tat-ach-g1-cohort':TG,
+ 'huynh-de-br1r2-cohort':HD3,'no-boc-br1r2-cohort':NB2,'tat-ach-br1r2-cohort':TA2,'huynh-de-br1r3-cohort':HD4};
 const FIELDS=['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','relationNoticeVi','attributionVi','sourceDisclosureVi'];
 const HAN=/[㐀-鿿豈-﫿]/u, CODES=/\b(?:J2|MDC|P2|CO-1|EX-1|SCOPE-1|R-GRADE|KIAN|SISHA|KONG|HAO|B3-ADJ|D-1|D-6|D-8a?|L-10|W2|T1|DN)\b/u;
 export function lint(e){
@@ -224,30 +306,32 @@ const P2BR_FILES=[
 ];
 export function build(cohortId){
  const c=COHORTS[cohortId],packet=JSON.parse(lf(c.packet));
- const used=contractsOf(packet.units.flatMap(u=>u.blockers));
+ const used=contractsOf(packet.units.flatMap(u=>u.blockers)),REC=c.r2?RECORDS_R2:RECORDS;
  const sources=[...c.lines.map(span),
-  file('P2-PACKET',c.packet,'frozen source unit'),
+  file('P2-PACKET',c.packet,c.packetRole??'frozen source unit'),
   file('P1-RELATIONS','docs/knowledge/research/v3-domain-rulings-p1/relations.json','runtime relations and separate cell-dispute signals'),
   file('P1-CONVENTIONS','docs/knowledge/research/v3-domain-rulings-p1/conventions.json','source convention registry'),
   file('P2-CONVENTIONS','docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json','frozen P2 alternatives'),
   file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
   file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract'),
-  ...(used.includes('MDC-P2BR/1')?P2BR_FILES:[]),
-  ...used.filter(k=>RECORDS[k]).map(k=>file(recordSourceId(k),RECORDS[k],'AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base'))];
- const ALL=sources.map(s=>s.id),E=EDITORIALS[cohortId];
+  ...(used.includes('MDC-P2BR/1')&&!REC['MDC-P2BR/1']?P2BR_FILES:[]),
+  ...used.filter(k=>REC[k]).map(k=>file(recordSourceId(k),REC[k],(c.r2&&ROLE_R2[k])||'AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base'))];
+ const ALL=sources.map(s=>s.id),E=EDITORIALS[c.editorialOf??cohortId].filter(x=>packet.units.some(u=>u.unitId===x.unitId));
  if(JSON.stringify(E.map(x=>x.unitId))!==JSON.stringify(packet.units.map(u=>u.unitId)))throw Error('BATCH_BR1_COHORT_IDENTITY '+cohortId);
  for(const e of E){const bad=lint(e.editorial);if(bad.length)throw Error(`BATCH_BR1_TEXT ${e.unitId}: ${bad.join('; ')}`);
   if(e.polarity!==packet.units.find(u=>u.unitId===e.unitId).valence.toLowerCase())throw Error('BATCH_BR1_POLARITY '+e.unitId);}
  return {schema:'b3.v3-wave-editorial-candidates/2',cohortId,
-  about:`Private draft editorial preparation for the ${cohortId} ${c.palace} units (research packet ${c.packet}); READY_PENDING_DECISION on ${used.join(', ')}${used.includes('MDC-P2BR/1')?' (MDC-P2BR/1 implemented, NOT adopted: brightness leaves)':''}; NOT registered; no editorial review, approval or release decision.`,
+  about:`Private draft editorial preparation for the ${cohortId} ${c.palace} units (research packet ${c.packet}); READY_PENDING_DECISION on ${used.join(', ')}${used.includes('MDC-P2BR/1')?(c.r2?' (cohort successor on the r2 packet; MDC-P2BR/1 owner adoption record cited)':' (MDC-P2BR/1 implemented, NOT adopted: brightness leaves)'):''}; NOT registered; no editorial review, approval or release decision.`,
   author:{kind:'ai-agent',agent:'claude',model:'claude-opus-5-5',role:'editorial-preparation',registeredEditorialReview:false},
   unitsRef:{path:c.packet,sha256:sha(lf(c.packet))},sources,
   candidates:packet.units.map(u=>{const e=E.find(x=>x.unitId===u.unitId);
    return {unitId:u.unitId,editorialVersion:`${cohortId}-vi/${e.version??1}`,
     // adoptionRecordsPending is listed only when a record is missing: the registered servedUnder has exactly {decisions, adoptionRecordSha256s}.
-    servedUnder:(pending=>({decisions:[...u.blockers],adoptionRecordSha256s:contractsOf(u.blockers).filter(k=>RECORDS[k]).map(k=>sha(raw(RECORDS[k]))),...(pending.length?{adoptionRecordsPending:pending}:{})}))(contractsOf(u.blockers).filter(k=>!RECORDS[k])),
+    // r2: adoptionRecordSha256s in CONTRACTS order, as v3Inputs.palaceServedUnder requires.
+    servedUnder:c.r2?{decisions:[...u.blockers].sort(),adoptionRecordSha256s:CONTRACTS.filter(x=>contractsOf(u.blockers).includes(x.id)).map(x=>sha(raw(REC[x.id])))}
+     :(pending=>({decisions:[...u.blockers],adoptionRecordSha256s:contractsOf(u.blockers).filter(k=>RECORDS[k]).map(k=>sha(raw(RECORDS[k]))),...(pending.length?{adoptionRecordsPending:pending}:{})}))(contractsOf(u.blockers).filter(k=>!RECORDS[k])),
     editorial:e.editorial,scope:'STAR_PLACEMENT',
-    anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:u.cohostStarId?[u.cohostStarId]:[],cohostMode:u.cohostStarId?'ALL_OF':'NONE'},
+    anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:u.cohostStarId?[u.cohostStarId]:[],cohostMode:u.cohostStarId?'ALL_OF':c.r2?'NAMED_IN_CONDITION':'NONE'},
     sentenceMap:FIELDS.map(field=>({field,sha256:sha(canonicalJson(e.editorial[field])),sourceIds:ALL}))};})};
 }
 const out=id=>ROOT+`docs/engineering/release-preparation/${id}/candidates.authored.json`;

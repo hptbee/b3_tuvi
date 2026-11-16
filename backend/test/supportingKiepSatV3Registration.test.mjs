@@ -1,5 +1,7 @@
 // Canonical V3 registration, tamper closure, review-bundle binding, and SYNTHETIC HTTP execution for Kiếp Sát ×2 (§3.53).
-// No AI review or approval is fabricated here; committed Kiếp Sát records stay WITHHELD (AI_NO_DECISION).
+// No AI review or approval is fabricated here; committed Kiếp Sát records are RELEASED on their committed approvals (#641),
+// which this test only reads.
+import {V3_COMMITTED_RELEASED,V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -31,21 +33,34 @@ const CONTROLS=[
 const internalsPattern=/contentDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|aiVerification|sourceScopeEvidence|lineage|docs\/|P2:|v3u-/u;
 const privatePattern=/contentDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|aiVerification|sourceScopeEvidence|lineage|docs\/|P2:|v3u-|Địa Kiếp thứ hai|Tử Vi Đẩu Số Tân Biên/u;
 
-test('Kiếp Sát ×2 preserve all 168 predecessor identities/digests and stay WITHHELD (AI_NO_DECISION)',()=>{
+test('Kiếp Sát ×2 preserve all 168 predecessor identities/digests and are RELEASED on approvals of their digests (#641)',()=>{
  const packet=JSON.parse(raw.packet),ledger=JSON.parse(raw.aiLedger);
- assert.equal(packet.records.length,baseline.records.length+records.length);
- assert.equal(packet.records.length,170);
- assert.equal(V3_RECORD_IDS.length,170);
- for(const [i,b]of baseline.records.entries()){
-  const r=packet.records[i];
+ // Later registrations (Tat Ach g1, P2-BR #640) are inserted before the supporting records, so the predecessors are checked by
+ // identity and relative order rather than by absolute position; the Kiếp Sát pair stays the last two packet records.
+ assert.equal(packet.records.length,V3_RECORD_IDS.length);
+ assert.deepEqual(packet.records.map(r=>r.starId),[...V3_RECORD_IDS]);
+ assert.deepEqual(packet.records.slice(-records.length).map(r=>r.starId),ids.map(tokenOf));
+ const position=new Map(packet.records.map((r,i)=>[r.starId,i]));
+ let previous=-1;
+ for(const b of baseline.records){
+  assert.ok(position.has(b.starId),b.starId);
+  const r=packet.records[position.get(b.starId)];
   assert.equal(equal({starId:r.starId,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,contentDigest:r.contentDigest},b),true,b.starId);
+  assert.ok(position.get(b.starId)>previous,`${b.starId}: predecessor order preserved`);previous=position.get(b.starId);
  }
+ assert.equal(baseline.records.length,168);
  assert.deepEqual(evaluation.fileReasons,[]);
  const baseArtifact=JSON.parse(execFileSync('git',['show','1ad9754b:backend/src/knowledge/v3Release/v3-release.v1.json'],{cwd:root,encoding:'utf8'}));
  assert.equal(baseArtifact.candidates.length,168);
- assert.deepEqual(artifact.candidates.slice(0,168),baseArtifact.candidates);
- assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,156);
- assert.equal(artifact.candidates.filter(c=>c.publication==='withheld').length,14);
+ // Every predecessor candidate is byte-identical by identity and keeps its relative order.
+ const byId=new Map(artifact.candidates.map((c,i)=>[c.candidateId,i]));previous=-1;
+ for(const c of baseArtifact.candidates){
+  assert.ok(byId.has(c.candidateId),c.candidateId);
+  assert.deepEqual(artifact.candidates[byId.get(c.candidateId)],c,c.candidateId);
+  assert.ok(byId.get(c.candidateId)>previous,`${c.candidateId}: candidate order preserved`);previous=byId.get(c.candidateId);
+ }
+ assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,V3_COMMITTED_RELEASED.length);
+ assert.equal(artifact.candidates.filter(c=>c.publication==='withheld').length,artifact.candidates.length-V3_COMMITTED_RELEASED.length);
  for(const [i,r]of records.entries()){
   const token=tokenOf(ids[i]);
   assert.equal(r.starId,token);
@@ -58,15 +73,20 @@ test('Kiếp Sát ×2 preserve all 168 predecessor identities/digests and stay W
   assert.deepEqual(r.definition.conventions,[]);
   assert.deepEqual(r.definition.alternatives,[]);
   assert.equal(rightsWordingIn(r.publicContent),false);
-  assert.equal(artifact.candidates.find(c=>c.candidateId===token)?.publication,'withheld');
+  const candidate=artifact.candidates.find(c=>c.candidateId===token);
+  assert.equal(candidate?.publication,'released');
+  assert.equal(candidate.contentDigest,r.contentDigest);
+  assert.equal(V3_COMMITTED_RELEASED_DIGESTS[token],r.contentDigest);
+  assert.deepEqual(candidate.publicContent,r.publicContent);
   const ledgerEntry=ledger.entries.find(e=>e.starId===token);
   assert.equal(ledgerEntry?.contentDigest,r.contentDigest);
-  assert.deepEqual(ledgerEntry?.aiVerification,[]);
+  // Exactly one committed decision: an approval bound to the current digest.
+  assert.deepEqual(ledgerEntry.aiVerification.map(d=>[d.decision,d.reviewedDigest]),[['approved',r.contentDigest]]);
   const res=evaluation.records.find(e=>e.starId===token);
   assert.equal(res?.checks.integrity,true);
   assert.equal(res?.checks.regression,true);
-  assert.equal(res?.checks.aiVerification,false);
-  assert.deepEqual(res?.reasons,['AI_NO_DECISION']);
+  assert.equal(res?.checks.aiVerification,true);
+  assert.deepEqual(res?.reasons,[]);
  }
 });
 
@@ -79,7 +99,7 @@ test('source contexts, editorial digests, and exact review bundles remain bound 
   assert.deepEqual(bundle.publicContent,r.publicContent);
   assert.deepEqual(bundle.definition,r.definition);
   assert.deepEqual(bundle.citations,r.definition.lineage.sourceRefs);
-  assert.deepEqual(bundle.currentEvaluation.reasons,['AI_NO_DECISION']);
+  assert.deepEqual(bundle.currentEvaluation.reasons,[]);
   assert.deepEqual(bundle.citations.filter(c=>c.id==='T1-KIEP-CONTEXT').map(c=>[c.startLine,c.endLine]),[[1,4]]);
   for(const m of r.editorialDefinition.sentenceMap)assert.deepEqual(m.sourceIds,cohort.sources.map(s=>s.id));
  }
@@ -90,7 +110,7 @@ test('source contexts, editorial digests, and exact review bundles remain bound 
  assert.deepEqual(deriveSupportingKiepSatRecords(p=>p.endsWith('.txt')?read(p).replaceAll('\n','\r\n'):read(p)),records);
 });
 
-test('committed runtime keeps WITHHELD Kiếp Sát unserved, skips execution, and hides source/review artifacts',async t=>{
+test('committed runtime serves RELEASED Kiếp Sát only where it applies, ignores client flags, and hides source/review artifacts',async t=>{
  const execute=createPublishedP2Executor(root),executed=[];
  const runtime=createV3ReleaseRuntime(raw,read(V3_LIBRARY.paths.artifact),{root,executorFactory:()=>(chart,unitId,...rest)=>{executed.push(unitId);return execute(chart,unitId,...rest);}});
  const server=createApp({v3Release:runtime,publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');
@@ -101,12 +121,27 @@ test('committed runtime keeps WITHHELD Kiếp Sát unserved, skips execution, an
   const res=await fetch(url+'/api/released-interpretations/v3?approved=1&includeDraft=1&source=1',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:fixture.input,selection:{starId:'kiep_sat',palaceId}})});
   assert.equal(res.status,200);
   const body=await res.json(),text=JSON.stringify(body);
-  assert.equal(body.availability,fixture.certainty!=='COMPUTED'?'not_evaluable':'no_applicable',fixture.id+':'+palaceId);
-  assert.deepEqual(body.interpretations,[]);
-  assert.doesNotMatch(text,privatePattern);
-  for(const r of records)for(const p of r.publicContent.paragraphs)assert.equal(text.includes(p),false,fixture.id);
+  const i=palaceId==='menh'?0:1;
+  const expected=fixture.certainty!=='COMPUTED'?'not_evaluable':fixture.expected[palaceId]==='APPLIES'?'released':'no_applicable';
+  assert.equal(body.availability,expected,fixture.id+':'+palaceId);
+  // The approved/includeDraft/source query flags never widen the payload: no internals on any response.
+  assert.doesNotMatch(text,internalsPattern);
+  if(expected==='released'){
+   assert.equal(body.interpretations.length,1,fixture.id);
+   const [item]=body.interpretations;
+   assert.equal(item.starId,'kiep_sat');assert.equal(item.palace,palaceId);assert.equal(item.polarity,'unfavourable');assert.equal(item.applicability,'APPLIES');
+   assert.deepEqual(item.paragraphs,records[i].publicContent.paragraphs);
+   assert.doesNotMatch(item.paragraphs.join(' '),HAN);
+   assert.equal(text.split(PROVENANCE_NOTE_VI).length-1,1);
+   // Only the selected palace's unit is served.
+   for(const p of records[1-i].publicContent.paragraphs)assert.equal(text.includes(p),false,fixture.id);
+  }else{
+   assert.deepEqual(body.interpretations,[]);
+   assert.doesNotMatch(text,privatePattern);
+   for(const r of records)for(const p of r.publicContent.paragraphs)assert.equal(text.includes(p),false,fixture.id);
+  }
  }
- assert.equal(executed.some(u=>ids.includes(u)),false,'WITHHELD Kiếp Sát units are never executed');
+ for(const id of ids)assert.ok(executed.includes(id),`${id}: RELEASED Kiếp Sát unit is executed on computed casts`);
  for(const p of [pins[0].cohort,pins[0].units,...JSON.parse(read(pins[0].cohort)).sources.map(s=>s.path),'.b3/ai-review/v3/'+tokenOf(ids[0])+'.json','.b3/ai-review/v3/'+tokenOf(ids[1])+'.json']){
   assert.equal((await fetch(url+'/'+p)).status,404);
  }

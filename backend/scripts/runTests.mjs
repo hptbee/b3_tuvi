@@ -39,6 +39,8 @@ export const unitTests = [
     'test/domainAuthorityV2Wiring.test.mjs',
     // AUTHORITY_V2 add-only scope extensions: the one-off scope-001 for MDC-P2BR/1 (OD-D1D6-P2-02, #606); the generic mechanism stays PROPOSED.
     'test/domainAuthorityV2ScopeExtension.test.mjs',
+    // Minimal D-2 / D-4 / D-7 adoption readiness (MDC-D2/1, MDC-D4/1, MDC-D7/1): staged and inert, no record, pin or scope extension.
+    'test/d2d4d7AdoptionReadiness.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
     'test/p2UnitValidator.test.mjs',
     'test/taiBachRegistration.test.mjs',
@@ -71,6 +73,7 @@ export const unitTests = [
     'test/interpretationV3NatalRelations.test.mjs',
     'test/v3Publication.test.mjs',
     'test/v3ServedUnderV2Citation.test.mjs',
+    'test/v3PalaceCohortQaCitation.test.mjs',
     'test/v3PublicRightsWording.test.mjs',
     'test/v3TrineDisclosure.test.mjs',
     'test/v3RevisionsSuperseded.test.mjs',

@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 104,
+    "totalCells": 168,
+    "registeredRecords": 184,
+    "releasedRecords": 156,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "a6c9b2ca7da1c96c5580267d7309ad251a067488ab4cfdf504f7cec5839dd82c",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:thien_co:no_boc:1",
+      "token": "v3u-UDI6dGhpZW5fY286bm9fYm9jOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fY286bm9fYm9jOjE",
+      "contentDigest": "d37e504e65a61fa0e81cf61019a143c3cfc29720210bbead85bd47b294def1d3",
+      "sourceRevision": "cdf142eab32461b9d3e73a8cdd0a2501ad2dfc38ec69c12081d0def2ed5bba07",
+      "editorialVersion": "8a619ff78683d26d98006bba033c66ef28a13752a74618bdb7b304e02001e27d",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
+}

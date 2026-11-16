@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_dong",
+  "reviewedDigest": "58fb32306049570056c4067901eea98465bb8f7ab49526fd2d33294bc3ca3b68",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:33:41Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match the cited lines: dual Thủy/Kim in the table (屬水金, W2:70 and W1_K:124), Thủy only in the per-star block (天同水, W2:201) and the Q&A (屬水, QA_thien_dong:3); Nam đẩu, hóa khí Phúc (化福) and chủ cung Phúc Đức (福德主 / 福德宮之主宰) are unanimous.",
+          "locator": "paragraphs[1]; W2:70-70; W2:201-201; QA_thien_dong:3-3; W1_K:124-124"
+        },
+        {
+          "severity": "INFO",
+          "text": "Character traits render the sources faithfully: nhân từ, ngay thẳng (仁慈耿直 / 必慈鯁直), hiền lành, mềm mỏng (稟性溫和), khiêm tốn (謙遜), không hiếu thắng (無兇激 / 無亢激), liêm khiết (廉潔), thanh nhã (貌稟清奇). The longevity image renders 益算保生之星. No Han in public text; paraphrase throughout.",
+          "locator": "paragraphs[2]; QA_thien_dong:3-3; QA_thien_dong:5-5; W2:201-201"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The conditional harm is summarised as tied to 'vị trí cung hoặc can năm sinh'. The cited conditions also require meeting the malefics (更遇羊陀火鈴忌沖合, W2:201; 會四殺居巳亥為陷, QA_thien_dong:5). The paragraph's topic (tác động của sát tinh) implies this, so the scope is not misstated, but the co-star condition is not named.",
+          "locator": "paragraphs[3]; W2:201-201; QA_thien_dong:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "'thuận lợi ở nhiều cung' is milder than 十二宮中皆為福論 / 十二宮中皆曰福 (all twelve palaces), a defensible hedge given the conditioned exceptions in the same passages; the Mệnh/Thân scope (身命值之) is disclosed in paragraphs[5].",
+          "locator": "paragraphs[2]; paragraphs[5]; QA_thien_dong:3-3; QA_thien_dong:5-5"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'ít bị Thất Sát hay các sát tinh làm xáo trộn' is slightly weaker than 不忌七殺相侵，不畏諸兇同度 / 不怕七殺相侵，不怕諸殺同纏 (does not fear). Acceptable given the conditional exceptions, but the source wording is categorical.",
+          "locator": "paragraphs[3]; QA_thien_dong:3-3; QA_thien_dong:5-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "The adverse conditional readings (孤單破相目疾; 殘疾孤克; 終身不守) are reduced to 'có thể bị tổn hại' and placed out of scope. The exclusion is scope-based and symmetric (the favourable stem/palace grades such as 財官雙美 are equally excluded) and the existence of the adverse exceptions is disclosed, so no limb is silently dropped.",
+          "locator": "paragraphs[3]; W2:201-201; QA_thien_dong:5-5"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, correctly toned Vietnamese; classical terms phúc tinh, Nam đẩu, hóa khí, sát tinh, cung Phúc Đức are kept.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The element dispute is shown neutrally with both sides attributed (table vs block and Q&A), without netting, and its LOW confidence is disclosed.",
+          "locator": "paragraphs[1]; paragraphs[9]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The text asserts the malefic counter-statements are 'không phải một cách hiểu chung đối lập', while the dispute record keeps state UNRESOLVED_CONFLICT. The conditional-exception framing is well grounded (QA_thien_dong:5 itself carries both 不畏諸兇同度 and 會四殺居巳亥為陷), but the public wording is more conclusive than the recorded state.",
+          "locator": "paragraphs[3]; disputes[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'một sao được mô tả tích cực cũng không có nghĩa là mọi việc đều suôn sẻ' is an unattributed B3 caveat, not a source claim. Harmless and not a prediction.",
+          "locator": "paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The longevity image is explicitly framed as a symbol, not a health statement; no certain medical, mortality or fertility prediction.",
+          "locator": "paragraphs[2]; paragraphs[7]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text carries review/release status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.' This states the content's review status and that it may be revised, which is status wording not permitted in public text (it is distinct from the one-sentence source-authentication disclosure of OD-REL-04, which the first sentence of the same paragraph already gives). Remove the second sentence.",
+          "locator": "paragraphs[8]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The parenthetical '(chưa được người kiểm tra)' on the second copy in paragraphs[1] repeats the transcription-check disclosure already in paragraphs[8]; acceptable as source-authentication disclosure but redundant.",
+          "locator": "paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all ten public paragraphs and the facts block against the cited W2, W1-K and IZQA lines. Attributes, traits, longevity symbolism and the element dispute are faithful, attributed and Han-free; the resilience-to-malefics framing as a general statement with palace/stem-conditioned exceptions is source-grounded, with only LOW softening and wording notes. Rejected because paragraphs[8] contains review-status wording ('chưa qua thẩm định của chuyên gia ... có thể còn được điều chỉnh') in public text (MEDIUM).",
+  "provenanceEvidence": "Self-reported model identity claude-opus-5-5 under profile claude-opus-editorial, acting as an independent corroborating reviewer in a subagent session separate from authoring. Inputs limited to the bundle thien_dong.json (contentDigest 58fb3230...3b68), the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric b3-ai-editorial-rubric/1, the report format spec, and a structure-only view of an unrelated report. No API request id is available to this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

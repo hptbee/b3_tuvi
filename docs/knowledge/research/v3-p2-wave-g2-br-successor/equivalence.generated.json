@@ -1,0 +1,242 @@
+[
+ {
+  "unitId": "P2:cu_mon:huynh_de:1",
+  "charts": 270,
+  "successor": {
+   "APPLIES": 18,
+   "UNRESOLVED": 46,
+   "DOES_NOT_APPLY": 126,
+   "EXCLUDED": 80
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 50
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 1,
+    "year": 1985,
+    "hour": 0,
+    "gender": -1
+   },
+   "branchId": 1
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:tham_lang:huynh_de:1",
+  "charts": 286,
+  "successor": {
+   "APPLIES": 10,
+   "UNRESOLVED": 90,
+   "DOES_NOT_APPLY": 88,
+   "EXCLUDED": 98
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 14
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 2,
+    "year": 1986,
+    "hour": 12,
+    "gender": -1
+   },
+   "branchId": 7
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:thai_am:tai_bach:3",
+  "charts": 290,
+  "successor": {
+   "APPLIES": 18,
+   "UNRESOLVED": 40,
+   "DOES_NOT_APPLY": 156,
+   "EXCLUDED": 76
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 76
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 5,
+    "year": 1984,
+    "hour": 18,
+    "gender": -1
+   },
+   "branchId": 5
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:tham_lang:tai_bach:2",
+  "charts": 308,
+  "successor": {
+   "APPLIES": 22,
+   "UNRESOLVED": 162,
+   "DOES_NOT_APPLY": 56,
+   "EXCLUDED": 68
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 68
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 10,
+    "year": 1984,
+    "hour": 0,
+    "gender": -1
+   },
+   "branchId": 7
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:thai_am:tat_ach:1",
+  "charts": 308,
+  "successor": {
+   "APPLIES": 26,
+   "UNRESOLVED": 40,
+   "DOES_NOT_APPLY": 88,
+   "EXCLUDED": 154
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 154
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 10,
+    "year": 1984,
+    "hour": 0,
+    "gender": -1
+   },
+   "branchId": 6
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:tham_lang:tu_tuc:1",
+  "charts": 290,
+  "successor": {
+   "APPLIES": 20,
+   "UNRESOLVED": 106,
+   "DOES_NOT_APPLY": 152,
+   "EXCLUDED": 12
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 12
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 1,
+    "year": 1986,
+    "hour": 6,
+    "gender": 1
+   },
+   "branchId": 7
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:tham_lang:dien_trach:1",
+  "charts": 298,
+  "successor": {
+   "APPLIES": 38,
+   "UNRESOLVED": 102,
+   "DOES_NOT_APPLY": 146,
+   "EXCLUDED": 12
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 12
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 10,
+    "year": 1986,
+    "hour": 0,
+    "gender": -1
+   },
+   "branchId": 1
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:cu_mon:dien_trach:5",
+  "charts": 292,
+  "successor": {
+   "APPLIES": 28,
+   "UNRESOLVED": 66,
+   "DOES_NOT_APPLY": 54,
+   "EXCLUDED": 144
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 98
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 6,
+    "year": 1984,
+    "hour": 6,
+    "gender": -1
+   },
+   "branchId": 7
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:thai_am:quan_loc:2",
+  "charts": 282,
+  "successor": {
+   "APPLIES": 21,
+   "UNRESOLVED": 39,
+   "DOES_NOT_APPLY": 108,
+   "EXCLUDED": 114
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 114
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 3,
+    "year": 1984,
+    "hour": 6,
+    "gender": -1
+   },
+   "branchId": 5
+  },
+  "mismatches": []
+ },
+ {
+  "unitId": "P2:thai_am:thien_di:1",
+  "charts": 296,
+  "successor": {
+   "APPLIES": 29,
+   "UNRESOLVED": 49,
+   "DOES_NOT_APPLY": 102,
+   "EXCLUDED": 116
+  },
+  "moved": {
+   "DOES_NOT_APPLY_TO_EXCLUDED": 116
+  },
+  "positive": {
+   "input": {
+    "day": 3,
+    "month": 1,
+    "year": 1984,
+    "hour": 6,
+    "gender": -1
+   },
+   "branchId": 5
+  },
+  "mismatches": []
+ }
+]

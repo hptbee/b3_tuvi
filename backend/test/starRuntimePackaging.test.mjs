@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deriveStarRelease, readInputs } from '../scripts/buildStarRelease.mjs';
 import { V3_WAVE_COHORTS } from '../src/knowledge/v3Release/v3Inputs.js';
-import { RELEASED_STAR_IDS, unreleasedTextIn } from './fixtures/aiReleaseFixtures.mjs';
+import { RELEASED_DIGESTS, RELEASED_STAR_IDS, unreleasedTextIn } from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 // Exact supporting-star contextual image inputs (literal, so any new file needs an explicit contract change).
@@ -423,10 +423,10 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
     assert(!included('docs/knowledge/releases/v3-interpretation-units/qa-findings/README.md'), 'unexpected build-context input: qa-findings README');
 });
 
-test('the runtime artifact contains paragraph text only for the released record (tu_vi); no other runtime file carries any', () => {
+test('the runtime artifact contains paragraph text only for the released records (RELEASED_STAR_IDS); no other runtime file carries any', () => {
     const inputs = readInputs();
     const eligible = new Set(deriveStarRelease(inputs).evaluation.eligibleStarIds);
-    assert.deepEqual([...eligible], RELEASED_STAR_IDS, 'policy V2 releases exactly tu_vi');
+    assert.deepEqual([...eligible], RELEASED_STAR_IDS, 'policy V2 releases exactly RELEASED_STAR_IDS');
     const artifactPath = path.join(root, 'backend/src/knowledge/stars/star-release.v2.json');
     const artifactText = fs.readFileSync(artifactPath, 'utf8');
     const artifact = JSON.parse(artifactText);
@@ -435,12 +435,13 @@ test('the runtime artifact contains paragraph text only for the released record 
         if (eligible.has(item.starId)) {
             assert.deepEqual(Object.keys(item), ['starId', 'publication', 'contentDigest', 'publicContent', 'provenance'], item.starId);
             assert.equal(item.publication, 'released', item.starId);
+            assert.equal(item.contentDigest, RELEASED_DIGESTS[item.starId], item.starId);
             continue;
         }
         assert.deepEqual(Object.keys(item), ['starId', 'publication'], item.starId);
         assert.equal(item.publication, 'withheld', item.starId);
     }
-    // No paragraph, theme label or digest of a withheld record, no superseded tu_vi text (fixtures/aiReleaseFixtures.mjs).
+    // No paragraph, theme label or digest of a withheld record, no superseded text of a released record (fixtures/aiReleaseFixtures.mjs).
     assert.deepEqual(unreleasedTextIn(artifactText, inputs), []);
     assert(!/summaryVi|explainerVi/.test(artifactText), 'no editorial source keys');
     // Every other file of the runtime tree carries no paragraph text of any record (effective or raw).

@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz",
+  "reviewedDigest": "1a901b24d735ef569f5f055cb3e8a9daba4c098575c1a59c13d6ce60b498c977",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T17:58:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 陷宮成敗不聚 (J2:644) is rendered correctly as 'hãm cung thành bại bất tụ' and glossed faithfully as alternating success and failure with wealth not gathering. The quotation is six characters, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; J2:644"
+        },
+        {
+          "severity": "INFO",
+          "text": "The brightness quotations match J2:255 (子丑寅宮入廟), J2:256 (卯辰巳宮陷地), J2:257 (午宮陷未申宮利益), J2:258 (酉戌亥宮入廟) and J2:260 (酉戌亥垣為得地). The opening limb 'Thái Âm nhập miếu phú túc thương tương' (太陰入廟富足倉箱) and the closing limb Lộc Tồn with Tả Phù/Hữu Bật 'chủ đại phú' (祿存兼左右同主大富) are rendered accurately in sourceExplanationVi.",
+          "locator": "publicContent.conditionVi; publicContent.sourceExplanationVi; J2:255-260; J2:644"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says each listed supporting or malefic star's own entry gives its own reading for this palace whenever present, but several of those entries are themselves conditioned (J2:657 擎羊 by 辰戌丑未 or 陷地, J2:659 火星 by 獨守 or 陷宮, J2:660 鈴星 by 入廟獨守 or 陷地). The arm withholds conservatively (UNRESOLVED), so no wrong reading is served; the wording is slightly broader than the cited lines.",
+          "locator": "publicContent.exclusionVi; J2:657-660"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition host_stars tai_bach exact [thai_am] plus the exclusion arm not(brightness H) keeps the source's 陷宮 condition and invents nothing. Under the quyển 2 table the solo seats are Mão, Thìn, Tị (陷地: applies) and Dậu, Tuất, Hợi (入廟 / 得地: not 陷, does not apply), which is exactly what conditionVi states. Ngọ is also 陷 (J2:257), but Thái Âm at Ngọ always shares the palace with Thiên Đồng, so the solo requirement handles it. The source states no stem, sex, Tứ Hóa or 加 condition for this clause, and the text says so.",
+          "locator": "definition.condition; definition.exclusion.items[0]; publicContent.conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi states as fact that a named pair clause 'chi phối' and that this reading then does not apply. That is project convention SCOPE-1, not source text. exclusionVi labels it as the app's reading and gives the alternative, so it is disclosed, but the condition sentence alone does not mark it as a convention.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi (1)"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse limb is served at its source strength (成敗不聚: neither amplified to ruin nor softened). The favourable limbs of the same entry (入廟富足倉箱; 祿存兼左右同主大富) are disclosed with the reasons they are not served here, and cautionVi says this reading does not cancel favourable readings elsewhere in the chart. Rule E is kept.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Hán-Việt readings are correct ('hãm cung thành bại bất tụ', 'phú túc thương tương', 'Dậu Tuất Hợi viên vi đắc địa'), and the classical terms (nhập miếu, hãm địa, lợi ích, đắc địa) are kept. The prose is natural and neutral in tone, though the conventions passage is long.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The internal grade disagreement for Dậu/Tuất/Hợi (入廟 at J2:258 against 得地 at J2:260) is shown neutrally and does not affect this hãm reading. The possible difference from the Tân Biên chart display is disclosed. Both project conventions (SCOPE-1 for the pair seats, CO-1 for the supporting-star entries) state that they are not the book's words, each gives its alternative, and none nets the readings. It is also stated that the opposite and trine palaces are not evaluated.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "J2:256 also carries a stem-conditioned general placement clause (乙壬戊生人孤寡不耐久). It is a general Thái Âm placement line, not part of the Tài Bạch entry, and it is cited here only for brightness. Leaving it out of this palace reading is not a dropped limb.",
+          "locator": "J2:256"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the cited lines. cautionVi frames the text as a classical reading, not a certain prediction about actual money. There is no medical, mortality or fertility content.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thái Âm entry in the Tài Bạch section is correct and consistent across attributionVi and sourceDisclosureVi. Public text has no Han characters and no rights, review, release or approval status wording. relationNoticeVi names the Thái Dương, Thiên Cơ and Thiên Đồng pair clauses without quoting them, so no unreleased peer is quoted. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; publicContent.relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully serves the adverse J2:644 limb 陷宮成敗不聚 for solo Thái Âm in Tài Bạch at the hãm seats Mão, Thìn and Tị under the quyển 2 placement lines. Conditions, the contested Dậu/Tuất/Hợi grade, both project conventions with their alternatives, and the entry's favourable limbs are all disclosed without netting. Attribution is correct, and there is no Han, no status wording and no peer quotation. Two LOW findings: the supporting-star exclusion wording is slightly broader than its conditioned entries, and the SCOPE-1 convention is labelled in exclusionVi but not in the conditionVi sentence.",
+  "provenanceEvidence": "Independent corroborating review by the default-tier profile claude-opus-editorial; the model identity claude-opus-5-5 is self-reported. The review ran in a separate subagent session that did not author the content and saw no other review of it. Inputs were limited to the bundle v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz.json (contentDigest 1a901b24d735ef569f5f055cb3e8a9daba4c098575c1a59c13d6ce60b498c977), the bundle's rubric b3-ai-editorial-rubric/1, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the report format spec, and one prior report's field layout used for structure only.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ",
+  "reviewedDigest": "ca451d8b0a1277cf751a14008a22659cf353c126a747b897fcbd19a9fbf57de3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T18:00:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:565 faithfully: 天梁廟旺二人和順 as 'anh chị em hai người, hòa thuận', 或多不同胞且不和 as 'nếu nhiều hơn thì không cùng mẹ sinh ra và không hòa thuận', 陷宮全無 as 'không có anh chị em', and the tail 見羊陀火鈴空劫少 as 'anh chị em ít'. The Hán-Việt quotation in sourceExplanationVi is the single source sentence, transliterated, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; J2:565"
+        },
+        {
+          "severity": "INFO",
+          "text": "The brightness statements match the cited placement lines: Tý/Ngọ 入廟 (J2:334), Sửu/Mùi 入廟 (J2:337), Dần 入廟 / Thân 陷地 with Thiên Đồng (J2:338), Tỵ/Dậu 閑宮 (J2:59) and the verse 子午寅申為入廟 (J2:341). No line grades any Thiên Lương seat 旺, and Thân is the only 陷 seat in J2:334-338, as stated.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; J2:59; J2:334-338; J2:341"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The solo scope (host_stars exact) agrees with conditionVi: the pairs with Thiên Đồng and Thiên Cơ have their own clauses in J2:565 and are not covered, and the Thái Dương pair, for which the entry has no clause, is left UNRESOLVED and not served. The text discloses the encoded exclusions: the six malefics in the host palace exclude, the opposite palace stays unresolved, tam hợp is not evaluated, and the Xương/Khúc/Phụ/Bật/Lộc Tồn arms (J2:568-571) stay unresolved.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        },
+        {
+          "severity": "LOW",
+          "text": "The exclusion gate excludes grades V/Đ/B/H, but exclusionVi spells out only the hãm case. The other grades are covered implicitly by 'chỉ được xét qua vị trí nhập miếu' and by conditionVi, and they never occur at a solo seat under the cited lines, so no user-visible condition is misrepresented.",
+          "locator": "publicContent.exclusionVi; definition.exclusion.items[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The mixed polarity is kept at full strength. The favourable limb (two siblings, harmonious) and every adverse limb (more siblings who are not of the same mother and are not harmonious; none at a hãm seat; few with the six malefics) appear in the same paragraph. Nothing is softened or amplified, and the disclosure that 陷宮全無 does not fire at solo seats under these lines is neutral.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'lời luận hai người không được đưa ra' is slightly compressed phrasing but stays clear in context. The glosses of the classical terms (bất đồng bào, toàn vô, thiểu, nhàn cung, nhập miếu) are accurate and the tone is natural.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The gaps and disagreements are disclosed neutrally, without netting: the Tân Biên chart table may differ from the J2 placement lines, Tỵ is 閑 and Hợi is unlisted (unresolved), 'miếu vượng' has no 旺 referent, the Thân brightness conflict (J2:338 陷 vs J2:341 入廟), the undefined scope of 見 for the opposite palace, and the supporting-star entries with their own sibling readings.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The sibling counts are explicitly framed as the book's words and not a certain number of real siblings (cautionVi; sourceExplanationVi). There is no certain prediction, diagnosis or scientific claim.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says the Lộc Tồn entry gives its own reading 'về số anh chị em'. J2:571 (祿存相生有兄弟見殺克害招怨) states the presence of siblings and harm with malefics rather than a count. The exclusion it justifies is still correct, since an own reading exists.",
+          "locator": "publicContent.exclusionVi; J2:571"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription quyển 2, Huynh Đệ section, is correct and consistent across attributionVi and sourceDisclosureVi. The public text has no Han characters, no rights, review, release or approval status wording, and no quotation of an unreleased peer reading. Authentication and rights stay UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; publicContent.relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of P2:thien_luong:huynh_de:1 at digest ca451d8b. The public reading faithfully renders J2:565 for a solo Thiên Lương at a 入廟 seat in Huynh Đệ, with the favourable limb and all adverse limbs (more siblings not of the same mother and not harmonious, none at a hãm seat, few with the six malefics) at full strength. Conditions, exclusions, the unresolved arms and the brightness disputes are disclosed accurately against the cited lines. The sibling counts are framed as traditional and not certain. There are only LOW and INFO findings, so it is approved.",
+  "provenanceEvidence": "Performed by a separate subagent session, self-reported as model claude-opus-5-5 under the registered default profile claude-opus-editorial. The session did not author the content and had no access to any other review of it. Its inputs were limited to the review bundle v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ.json (bundles-r3/p2br), origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. The request was the parent orchestrator's edrev3 brief A.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

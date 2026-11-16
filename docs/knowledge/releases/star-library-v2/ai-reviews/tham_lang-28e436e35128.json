@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "tham_lang",
+  "reviewedDigest": "28e436e35128ed6484542a4766d77b7c30ed99ed4614cd89257b82d0c0e05ab0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:32:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attributes match the cited lines. The element dispute (水木 in the W2:75 and W1_K:131 tables, 木 in the W2:272 block, 水 in QA:3, qi 木 / body 水 in QA:5), Bắc đẩu, the 化桃花殺 parse options, 主禍福 and 解厄之神 are all rendered correctly. The traits 'mạnh mẽ, có uy thế và mưu lược sâu' (性剛猛威，機深謀遠), 'hay thay đổi, tính toán, khó yên' (性格不常/愛憎難定, 心多計較, 不耐靜) and 'mưu khéo ... kết quả ngược' (作巧成拙/作巧反拙) are supported.",
+          "locator": "paragraphs[1]-[4]; W2:75-75; W2:272-272; QA_tham_lang:3-3; QA_tham_lang:5-5; W1_K:131-131"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Tham Lang là một Chính tinh' is stated as fact, but no cited line contains the Chính tinh classification. It is standard taxonomy, but it is unsourced in this bundle.",
+          "locator": "paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Nothing is copied at length, and the public text contains no Han characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The cited block W2:272 and QA:3 separate miếu from hãm: 入廟 ... 陷宮 ..., 陷地加羊陀化忌 ... and 入廟樂之宮，可為祥可為禍. The public text gives no brightness distinction for Tham Lang and relies only on the generic limitation in paragraphs[7]. No condition is invented, however, and the trait material is not bound to a single brightness.",
+          "locator": "paragraphs[3], paragraphs[4], paragraphs[7]; W2:272-272; QA_tham_lang:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "Formation-, gender-, stem- and period-specific clauses (with Phá Quân, Thất Sát, Vũ Khúc, Liêm Trinh and so on; the 女命 verses; the 入限 verses) are excluded as scoped content and not generalised.",
+          "locator": "excludedScopes"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "A cited adverse limb is dropped without disclosure. W2:272 is cited for themes 0-2, and its non-gender, non-stem clause 陷地加羊陀化忌，則孤貧破相殘疾，斑痕疤痣 says that at hãm địa with Kình/Đà and Hóa Kỵ the result is loneliness, poverty, disfigurement and disability, with scars and marks. This clause is not among the excluded scopes recorded for W2:272, which list only stem_condition and gender_verse. It appears nowhere in the public text, and no limitation discloses the omission. That violates Rules E and A and OD-INTERP-02. The clause can be rendered as traditional symbolism under Rule G without a medical prediction.",
+          "locator": "paragraphs[3], paragraphs[4]; W2:272-272"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The strength of the cát/hung split is softened. QA:5 says 遇吉則主富貴，遇兇則主虛浮 (with auspicious stars, wealth and rank; with malefics, emptiness and instability). The public text renders this as 'gặp cát tinh thì thuận, gặp sát tinh thì kém', which loses both the favourable 富貴 and the specific hung 虛浮. Also dropped are the favourable 居廟旺遇火星武職權貴 (QA:5) and 入廟多居武藝之中 (W2:272); in the second, the attached stem condition can be kept as a condition.",
+          "locator": "paragraphs[3]; QA_tham_lang:5-5; W2:272-272"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The moral-character readings are euphemised. QA:3 has 定奸詐瞞人 (treacherous, deceiving others), 諸吉壓不能為福，眾兇聚愈藏其奸, 以事藏機，虛花無實 and 與人交厚者薄. W2:272 has 好賭博花酒 (fond of gambling, women and wine). The public text gives only 'ý định giấu kín và vẻ ngoài nhiều hơn thực chất' and a generic 'ham muốn và hưởng thụ'. This drops the explicit 奸詐 judgement, the gambling vice and the clause saying that even auspicious stars cannot make it a blessing. QA:3's overall verdict 總而言之，男女非得地之星，不見尤妙 is also absent. Under Rule A and OD-INTERP-02, morality readings keep their traditional strength. Paragraph 4 says cautions dominate, which is not a substitute.",
+          "locator": "paragraphs[4], facts.themes[0], facts.themes[5]; QA_tham_lang:3-3; W2:272-272"
+        },
+        {
+          "severity": "LOW",
+          "text": "'mưu khéo đôi khi đem lại kết quả ngược' adds 'đôi khi' (sometimes) to 作巧成拙 / 作巧反拙, which the source states without hedging.",
+          "locator": "paragraphs[4]; W2:272-272; QA_tham_lang:3-3"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Vietnamese is natural, and the key terms (Chính tinh, Bắc đẩu, Đào hoa, hóa khí, họa phúc, giải trừ tai ách) are kept. The repeated '(chưa được người kiểm tra)' reads awkwardly.",
+          "locator": "paragraphs[1], paragraphs[9]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The element dispute (four positions) and the 化桃花殺 parse dispute, with its effect on 主禍福, are both shown neutrally and without netting. disputed:true is set on element, transformation and governs, and paragraphs[10] discloses the low confidence.",
+          "locator": "paragraphs[1], paragraphs[2], paragraphs[10]; disputes[0], disputes[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain medical, mortality, fertility or financial prediction. paragraphs[4] frames the cautions as symbolic language of the classical texts, not a judgement on a person.",
+          "locator": "paragraphs[4], paragraphs[8]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public text carries review-status wording. paragraphs[9] says 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh', and paragraphs[1] and [9] say a witness is 'chưa được người kiểm tra'. These are review and verification status statements, not attribution or the one-sentence disclosure of unresolved source authentication (OD-REL-04).",
+          "locator": "paragraphs[1], paragraphs[9]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to the main edition table, the per-star description and the vấn đáp layer is correct. No authentication or rights status is claimed, and both stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "The tham_lang public content (digest 28e436e35128) was checked paragraph by paragraph and fact by fact against W2:75, W2:272, W2:57, W2:273-290, QA_tham_lang:3 and 5, and W1_K:131, under INTERPRETATION_EDITORIAL_POLICY and rubric b3-ai-editorial-rubric/1. The attributes and the element and transformation-parse disputes are faithful and neutrally disclosed. The record is rejected for three reasons. First, the cited W2:272 limb 陷地加羊陀化忌，則孤貧破相殘疾 is silently dropped (HIGH). Second, 遇吉則主富貴，遇兇則主虛浮 is softened to 'thuận/kém', and the favourable 武職權貴 readings are dropped. Third, the moral readings 奸詐瞞人, 好賭博花酒 and 總而言之…不見尤妙 are euphemised or omitted, and the public text carries review-status wording ('chưa qua thẩm định của chuyên gia', 'chưa được người kiểm tra').",
+  "provenanceEvidence": "Claude Code subagent session; reviewer self-reports model claude-opus-5-5 under the default profile claude-opus-editorial. It did not author the content and saw no other review. Inputs were limited to the review bundle, the editorial policy (origin/main), the bundle's rubric and the report format spec, plus a different record's report consulted for structure only. The API request id is not exposed to the session. Review time 2026-11-16T00:32Z.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

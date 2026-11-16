@@ -198,7 +198,8 @@ export function buildProposedAnnualMa(handle, rawRequest) {
     const request = requestOf(rawRequest);
     const tuple = request.periodKind === 'annual_star' && request.sourceProfileId === 'tan-bien-annual-ma-working-edition-v1'
         && request.calculationProfileId === 'P7-C-T1-ANNUAL';
-    const verified = annualPins.every(pin => { try { return createHash('sha256').update(readFileSync(new URL(`../../../../../${pin.path}`, import.meta.url))).digest('hex') === pin.sha256; } catch { return false; } });
+    // LF-normalized like the source-pin check above, so a Windows autocrlf checkout verifies the same committed text.
+    const verified = annualPins.every(pin => { try { return createHash('sha256').update(readFileSync(new URL(`../../../../../${pin.path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')).digest('hex') === pin.sha256; } catch { return false; } });
     const profileEvidenceDigest = hash({ annualPins, verified });
     const natalConventionDigest = hash(natal.profile);
     const schemaVersion = 'b3.annual-ma-proposal/1';
