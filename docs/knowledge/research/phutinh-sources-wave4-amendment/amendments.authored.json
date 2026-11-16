@@ -1,0 +1,71 @@
+{
+  "schema": "b3.phutinh-wave4-amendment/1",
+  "amendsPacket": "docs/knowledge/research/phutinh-sources-wave4/sources.authored.json",
+  "preserveFrozenHistory": true,
+  "auditSummary": {
+    "totalAudited": 17,
+    "retractedCount": 4,
+    "verifiedValidCount": 13
+  },
+  "retractedRecords": [
+    {
+      "cell": "co_than:tu_tuc",
+      "starId": "co_than",
+      "palaceId": "tu_tuc",
+      "actualSubjectStarId": "that_sat",
+      "actualSection": "卷一〈諸星問答論·問七殺星所主若何〉",
+      "reason": "WRONG_STAR_SUBJECT:THAT_SAT_SECTION_MISATTRIBUTED",
+      "detail": "The phrase 實成敗之孤辰 ... 在子息，而子息孤單 describes Thất Sát (that_sat), not the supporting star Cô Thần (co_than).",
+      "revertedStatus": "NO_SOURCE",
+      "transferredToChinhTinh": false
+    },
+    {
+      "cell": "co_than:phu_the",
+      "starId": "co_than",
+      "palaceId": "phu_the",
+      "actualSubjectStarId": "that_sat",
+      "actualSection": "卷一〈諸星問答論·問七殺星所主若何〉",
+      "reason": "WRONG_STAR_SUBJECT:THAT_SAT_SECTION_MISATTRIBUTED",
+      "detail": "The phrase 居夫婦而鴛衾半冷 describes Thất Sát (that_sat), not Cô Thần (co_than).",
+      "revertedStatus": "NO_SOURCE",
+      "transferredToChinhTinh": false
+    },
+    {
+      "cell": "co_than:phu_mau",
+      "starId": "co_than",
+      "palaceId": "phu_mau",
+      "actualSubjectStarId": "that_sat",
+      "actualSection": "卷一〈諸星問答論·問七殺星所主若何〉",
+      "reason": "WRONG_STAR_SUBJECT:THAT_SAT_SECTION_MISATTRIBUTED",
+      "detail": "The phrase 會刑囚於田宅、父母，刑傷父母 describes Thất Sát (that_sat), not Cô Thần (co_than).",
+      "revertedStatus": "NO_SOURCE",
+      "transferredToChinhTinh": false
+    },
+    {
+      "cell": "co_than:dien_trach",
+      "starId": "co_than",
+      "palaceId": "dien_trach",
+      "actualSubjectStarId": "that_sat",
+      "actualSection": "卷一〈諸星問答論·問七殺星所主若何〉",
+      "reason": "WRONG_STAR_SUBJECT:THAT_SAT_SECTION_MISATTRIBUTED",
+      "detail": "The phrase 會刑囚於田宅、父母 describes Thất Sát (that_sat), not Cô Thần (co_than).",
+      "revertedStatus": "NO_SOURCE",
+      "transferredToChinhTinh": false
+    }
+  ],
+  "verifiedValidRecords": [
+    { "cell": "thien_hinh:phu_mau", "verifiedSection": "問天刑星所主若何", "subjectStarIds": ["thien_hinh"], "palaceKeywords": ["父母"] },
+    { "cell": "thien_hinh:huynh_de", "verifiedSection": "問天刑星所主若何", "subjectStarIds": ["thien_hinh"], "palaceKeywords": ["兄弟"] },
+    { "cell": "thien_khoc:menh", "verifiedSection": "問天哭天虛二星所主若何", "subjectStarIds": ["thien_khoc", "thien_hu"], "palaceKeywords": ["臨命"] },
+    { "cell": "thien_hu:menh", "verifiedSection": "問天哭天虛二星所主若何", "subjectStarIds": ["thien_khoc", "thien_hu"], "palaceKeywords": ["臨命"] },
+    { "cell": "thien_khoc:phu_mau", "verifiedSection": "問天哭天虛二星所主若何", "subjectStarIds": ["thien_khoc", "thien_hu"], "palaceKeywords": ["父母"] },
+    { "cell": "thien_hu:phu_mau", "verifiedSection": "問天哭天虛二星所主若何", "subjectStarIds": ["thien_khoc", "thien_hu"], "palaceKeywords": ["父母"] },
+    { "cell": "thien_thuong:menh", "verifiedSection": "問天傷天使所主若何", "subjectStarIds": ["thien_thuong"], "palaceKeywords": ["限至"] },
+    { "cell": "thien_su:menh", "verifiedSection": "問天傷天使所主若何", "subjectStarIds": ["thien_su"], "palaceKeywords": ["限臨"] },
+    { "cell": "quan_phu_1ee7:thien_di", "verifiedSection": "w1_gusui_G.txt:226", "subjectStarIds": ["quan_phu_1ee7"], "palaceKeywords": ["遷移"] },
+    { "cell": "dai_hao:dien_trach", "verifiedSection": "derived-juan2.txt:769 (田宅宮)", "subjectStarIds": ["vu_khuc", "pha_quan", "dai_hao"], "palaceKeywords": ["田宅宮"] },
+    { "cell": "huu_bat:dien_trach", "verifiedSection": "derived-juan3.txt:257", "subjectStarIds": ["tu_vi", "thien_phu", "vu_khuc", "ta_phu", "huu_bat", "loc_ton"], "palaceKeywords": ["財宅"] },
+    { "cell": "kiep_sat:tu_tuc", "verifiedSection": "derived-juan2.txt:601 (子女宮)", "subjectStarIds": ["kiep_sat"], "palaceKeywords": ["子女"] },
+    { "cell": "thai_tue:thien_di", "verifiedSection": "derived-juan3.txt:433", "subjectStarIds": ["thai_tue"], "palaceKeywords": ["遷移宮"] }
+  ]
+}
