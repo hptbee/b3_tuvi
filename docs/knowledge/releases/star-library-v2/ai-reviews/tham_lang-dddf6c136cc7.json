@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "tham_lang",
+  "reviewedDigest": "dddf6c136cc7364a81cd472247d6e9f7f771b36d56dae7528da3c343dad7884e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:08:03Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match the cited lines: element 水木 in the W2 table L75 and W1-K L131, 木 only in block L272, 水 only in IZQA L3, qi 木 / body 水 in IZQA L5; Bắc Đẩu in every witness that states it; 化桃花 / 主禍福 / 北鬥解厄之神 rendered correctly.",
+          "locator": "paragraphs[1], paragraphs[2]; W2:75-75; W1_K:131-131; QA_tham_lang:3-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "Character and appearance clauses check out: 長聳肥胖 / 形小聲高而量大, 性格不常，心多計較，作事急速不耐靜，作巧反拙，好賭博花酒 (L272); 性剛猛威，機深謀遠，隨波逐浪，愛憎難定, 矮小 (L5); 受善惡定奸詐瞞人, 好高吟浮蕩, 以事藏機，虛花無實, 與人交厚者薄 (L3).",
+          "locator": "paragraphs[4], paragraphs[5]; W2:272-272; QA_tham_lang:3-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "'ở cung miếu, vượng thì có thể thành điều lành mà cũng có thể thành họa' renders 入廟樂之宮 (miếu, lạc) as 'miếu, vượng'. Close but not exact.",
+          "locator": "paragraphs[3]; QA_tham_lang:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The attribution of IZQA L5 to 'lời bình Hi Di tiên sinh' is not supported by any cited line; recorded as a MEDIUM finding under provenance_and_rights_constraints.",
+          "locator": "paragraphs[0], [1], [2], [3], [4], [5]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept where stated: 居廟旺遇火星 + 戊己生人合局 (L5); 入廟 + 遇火鈴 + 喜戊己 / 不喜六癸 (L272); 陷地加羊陀化忌 (L272); 陷地逢生 and 惟會火鈴能富貴 (L3); 破殺相沖 (L5). The L272 nhập miếu / hãm appearance split is preserved.",
+          "locator": "paragraphs[3], paragraphs[4], paragraphs[6]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'dù các sao tốt đè lên cũng không thành phúc, còn nhiều sao hung tụ lại thì càng giấu cái gian' is presented as a general trait, but in IZQA L3 諸吉壓不能為福，眾兇聚愈藏其奸 follows directly after 與七殺同守身命 and may be scoped to that co-host case.",
+          "locator": "paragraphs[5]; QA_tham_lang:3-3"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Co-star readings are selected with a favourable skew. For the same co-stars the text keeps the IZQA L5 readings (會廉武巧藝 -> 'có tài nghề khéo'; 破殺相沖，飄蓬度日 -> 'sống phiêu bạt qua ngày') and the favourable L3 conditional clauses (陷地逢生又生祥瑞…發一時之財; 惟會火鈴能富貴), but drops the adverse L3 clauses on those same stars: 會破軍迷花戀酒而喪命, 遇廉貞也不潔, 見七殺或配以遭刑, 與武曲同度 為人諂佞奸貪, 與貞同 公庭必定遭刑, 四殺同 定為屠宰, 遇羊陀主痔疾, 逢刑忌有斑痕. Liêm Trinh / Vũ Khúc thus appear only as 'tài nghề khéo' and Phá Quân only as 'phiêu bạt', although L3 gives them opposite or much heavier readings. Rule E: unfavourable clauses removed while favourable ones on the same conditions are kept.",
+          "locator": "paragraphs[3]; QA_tham_lang:3-3; QA_tham_lang:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "The heaviest L272 reading (陷地加羊陀化忌 -> cô bần, phá tướng, tàn tật, sẹo/vết/nốt ruồi) and the L3 summary 男女非得地之星，不見尤妙 are kept at full strength.",
+          "locator": "paragraphs[5], paragraphs[6]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'hay theo dòng đẩy sóng' for 隨波逐浪 is understandable but slightly unidiomatic; 'trôi theo dòng, theo sóng' would read more naturally.",
+          "locator": "paragraphs[4]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The element dispute (水木 / 木 / 水 / qi 木 body 水) and the four-way parse of 化桃花殺主禍福 are disclosed neutrally, and the facts mark element, transformation and governs as disputed.",
+          "locator": "paragraphs[1], paragraphs[2], paragraphs[14]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The omission disclosure is inaccurate. It says the record does not present predictions 'khi Tham Lang đi cùng những sao cụ thể như Phá Quân, Thất Sát, Vũ Khúc, Liêm Trinh', yet paragraphs[3] does present Liêm Trinh/Vũ Khúc and Phá Quân/Thất Sát readings (from IZQA L5). What is actually withheld is the conflicting and heavier IZQA L3 readings for those same stars, so the reader is not told that the sources disagree on them.",
+          "locator": "paragraphs[10] vs paragraphs[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tàn tật / phá tướng / thêm thọ are framed as traditional symbolism of a star combination, with explicit statements that they are not predictions for any person (Rule G). No scientific or diagnostic claim.",
+          "locator": "paragraphs[6], paragraphs[11]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Eight statements are attributed to 'lời bình Hi Di tiên sinh', a named author, but no cited line names 希夷 or any commentator. The bundle defines both QA_tham_lang L3 and L5 only as 'IZQA (Chư tinh vấn đáp luận excerpt)' from the same file. The named attribution, and the split of one excerpt into 'lớp vấn đáp' (L3) and 'lời bình Hi Di tiên sinh' (L5), rest on uncited material (Rule D).",
+          "locator": "paragraphs[0]-[5], paragraphs[13]; QA_tham_lang:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han characters in the public text; paraphrase only. The unverified-copy disclosure is a short provenance sentence, not review, approval or release status wording. Rights and authentication remain UNRESOLVED.",
+          "locator": "paragraphs[12], paragraphs[13]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all 15 public paragraphs, facts and themes of Tham Lang against W2 L75, L272, W1-K L131 and IZQA L3, L5, plus the excluded scope lines. The attributes, the element and parse disputes, the character clauses and the Rule G framing are faithful. Rejected on three MEDIUM findings: co-star readings are selected with a favourable skew (the adverse IZQA L3 readings for Phá Quân, Liêm Trinh, Vũ Khúc and Thất Sát are dropped while L5's favourable or milder readings for the same stars are kept); the omission disclosure misstates which co-star readings are withheld; and the attribution to 'Hi Di tiên sinh' rests on no cited line.",
+  "provenanceEvidence": "Model identity self-reported as claude-opus-5-5 under the default profile claude-opus-editorial. This was an independent corroborating review in a subagent session separate from authoring. Inputs were limited to the bundle file tham_lang.json, the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's embedded rubric, the report format spec, and the structure-only example. No API request id is available to the reviewer from inside the session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

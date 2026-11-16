@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "cu_mon",
+  "reviewedDigest": "b7e258c44a45625a5ba68ba155f41f0776df7c7e704afcf464aa7225925c63e2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:08:03Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attributes match the cited lines: 水 in W2 L76, block L292 and W1-K L132, and 水、金 in IZQA L3. Bắc Đẩu, 化暗, 主是非, 北鬥第二星 and 陰精之星 are all rendered correctly. The L292 nhập miếu / không nhập miếu appearance and character split is faithful, as is the Thạch trung ẩn ngọc formation with both limbs (科權祿 → phúc dày; 羊陀火鈴化忌 → nếu không yểu chiết thì nam đạo nữ xướng).",
+          "locator": "paragraphs[1], paragraphs[2], paragraphs[5]; W2:76-76; W2:292-292; W1_K:132-132; QA_cu_mon:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "Every co-star clause of IZQA L5 is rendered in source order: 太陽, 七殺, 貪耗, 帝座, 祿存, 羊陀, 對宮火鈴白虎無帝壓製, 三合殺湊. The same holds for the brightness/position clauses (無廟樂照臨; 亥寅巳申雖富貴不耐久) and the conclusion 孤獨之數，刻剝之神 / 除為僧道九流.",
+          "locator": "paragraphs[3], paragraphs[4]; QA_cu_mon:5-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "'nếu không có miếu, vượng chiếu đến' renders 廟樂 as 'miếu, vượng'. The meaning is close, but the wording differs from the source.",
+          "locator": "paragraphs[3]; QA_cu_mon:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "The named attribution 'Hi Di tiên sinh' is not supported by any cited line. It is recorded as MEDIUM under provenance_and_rights_constraints.",
+          "locator": "paragraphs[0]-[4], paragraphs[12]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The conditions are kept: 在身命 for khẩu thiệt; Tý/Ngọ Thân-Mệnh for Thạch trung ẩn ngọc; Hợi/Dần/Tỵ/Thân for the không bền lâu clause; and the opposite-palace and tam hợp conditions. The text also notes that the L292 trait list follows the 不入廟 clause and may be scoped to it, which is good practice.",
+          "locator": "paragraphs[2], paragraphs[3], paragraphs[5]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings are kept at source strength: 欺瞞天地, 面是背非, 交人初善終惡, 到處為災, 決配千裏, 必遭火厄, 男盜女娼 and 若不夭折. The favourable limbs (入廟 đôn hậu thanh tú, 遇帝座製其強, 逢祿存解其厄, 科權祿 終身福厚, 會太陽吉兇相半) are kept alongside them. Omissions from the stem lines and the L292 stem clauses cut both ways (favourable 喜左右祿存六癸六辛 and adverse 丙戊生人孤寡夭折) and are disclosed.",
+          "locator": "paragraphs[0]-[5], paragraphs[9]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and the classical terms are kept with short glosses: Ám, thị phi, lục thân, nam đạo nữ xướng, chín dòng, khắc bạc, Thạch trung ẩn ngọc.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The element difference (水 in table, block and Ming table; 水、金 in IZQA L3) is stated neutrally, and facts.element.disputed is true. The omission of the 12-palace list, stem, gender and period readings is disclosed with the topics named. The disclosure also says that the vấn đáp layer is not independent confirmation.",
+          "locator": "paragraphs[1], paragraphs[9], paragraphs[12]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Sát thương, tai họa về lửa and chết yểu are framed as traditional statements about star combinations, with an explicit not-a-prediction sentence (Rule G).",
+          "locator": "paragraphs[4], paragraphs[10]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Seven statements are attributed to 'lời bình Hi Di tiên sinh', a named author. No cited line names 希夷 or any commentator, and the bundle defines QA_cu_mon L3 and L5 alike only as 'IZQA (Chư tinh vấn đáp luận excerpt)' from one file. The named attribution rests on uncited material, and so does the split of this excerpt into 'lớp vấn đáp' (L3) and 'lời bình Hi Di tiên sinh' (L5) (Rule D). Either cite a line carrying the attribution or attribute L5 to the vấn đáp excerpt generically.",
+          "locator": "paragraphs[0], [1], [2], [3], [4], [12]; QA_cu_mon:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "The public text has no Han and is paraphrase only. The unverified-copy note is a provenance disclosure, not review or release status wording.",
+          "locator": "paragraphs[11]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked all 13 public paragraphs, the facts and the themes of Cự Môn against W2 L76 and L292, W1-K L132 and IZQA L3 and L5, plus the excluded scope lines. The content is faithful and complete for the IZQA L5 co-star sequence. Conditions and polarity are preserved, and the element difference and omissions are disclosed. The record is rejected on one MEDIUM finding: statements are attributed to a named commentator, 'Hi Di tiên sinh', whom no cited line supports.",
+  "provenanceEvidence": "Model identity self-reported as claude-opus-5-5 under the default profile claude-opus-editorial, in an independent corroborating review session separate from authoring. Inputs were limited to the bundle file cu_mon.json, the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's embedded rubric, the report format spec and the structure-only example. No API request id is available to the reviewer from inside the session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

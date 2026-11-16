@@ -2,7 +2,8 @@
 // client (createStarKnowledgeClient with a real fetch) and by normalizeStarKnowledge directly. Released stars exist
 // only as IN-MEMORY fixtures (fixture AI approvals under release policy V2, fixtures/aiReleaseFixtures.mjs) through
 // createApp({ starRelease }); nothing is written to disk. The default app serves the committed artifact, in which
-// exactly tu_vi is released (its committed AI approval at the r2 digest). Complements starRoutes.integration.test.mjs (contract, headers, 404 matrix) without repeating it.
+// exactly the six RELEASED_STAR_IDS are released (each by its committed AI approval at its effective digest; tu_vi at
+// its r2 digest). Complements starRoutes.integration.test.mjs (contract, headers, 404 matrix) without repeating it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -65,8 +66,8 @@ function assertNoLeak(raw, label, releasedIds = []) {
 }
 const rawFetch = async (url) => { const r = await fetch(url); return { status: r.status, raw: Buffer.from(await r.arrayBuffer()).toString('utf8') }; };
 
-// ---- 1. the committed artifact through the client: tu_vi available, 13 withheld
-test('1. the actual client returns available for tu_vi (with the disclosure) and withheld for the other 13 star ids (committed artifact)', async () => {
+// ---- 1. the committed artifact through the client: six released stars available, eight withheld
+test('1. the actual client returns available for each released star (with the disclosure) and withheld for the other 8 star ids (committed artifact)', async () => {
     const client = clientFor(await appOrigin());
     for (const starId of STAR_IDS) {
         const loaded = await client.load(starId);
@@ -75,7 +76,8 @@ test('1. the actual client returns available for tu_vi (with the disclosure) and
         assert.deepEqual([...loaded.record.paragraphs], recordOf(starId).publicContent.paragraphs);
         assert.deepEqual({ ...loaded.record.provenance }, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI }, `${starId}: disclosure surfaced`);
     }
-    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)).length, 13);
+    assert.deepEqual(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)), RELEASED_STAR_IDS, 'non-vacuous: every released id is a catalog star');
+    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)).length, 8);
 });
 
 // ---- 2. per-star independent release
