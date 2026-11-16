@@ -1,0 +1,372 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "star-library-v2",
+  "policy": "Per-record editorial revisions of the frozen star-library-v2 packet (docs/tuvi/RELEASE_GOVERNANCE_V2.md, Per-record editorial revisions; README.md here). Each revision patches the Vietnamese wording of ONE record (summaryVi, explainerVi, limitationsVi, theme labels of existing theme keys only) after a committed AI review report motivated it; attributes, theme keys and polarity, disputes, gaps and status are never patched, and only locators the record already cites may be used. A revision's base must equal the record as it stands; a later revision of the same star chains to the previous one. Revisions are append-only: this file is frozen once on main, and later revisions go into REVISIONS-2.json, REVISIONS-3.json, ... A revision is content, never a review decision or an approval: the revised record has a new contentDigest and stays withheld until it is reviewed again at that digest.",
+  "revisions": [
+    {
+      "revisionId": "liem_trinh.r2",
+      "starId": "liem_trinh",
+      "base": {
+        "recordId": "star-library-v2.liem_trinh",
+        "contentDigest": "363a63fecb7008743e68196c11b334903d75174628aa1acf82736b4142f8507f",
+        "sourceRevision": "7e245130534cab4219b91d566a348e469e0285d504249d0c64186054e92a4bcf",
+        "editorialVersion": "skv2-editorial-3+liem_trinh.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+liem_trinh.r1+liem_trinh.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/liem_trinh-363a63fecb70.json",
+        "reviewedDigest": "363a63fecb7008743e68196c11b334903d75174628aa1acf82736b4142f8507f",
+        "decision": "rejected"
+      },
+      "patch": {
+        "summaryVi": "Liêm Trinh là sao hành Hỏa, thuộc Bắc Đẩu. Sách cổ gắn sao với phẩm trật và quyền lệnh, nhưng phần lớn mô tả về tính khí rất nặng: phần mô tả riêng ghi tính cứng, phù đãng, hay giận dữ tranh chấp; lớp vấn đáp ghi lòng dạ tàn nhẫn, tính ngông cuồng, không theo lễ nghĩa, và nói gặp phải sao này thì tai họa không giải được, mà điều lành cũng không lường được. Ở mặt thuận lợi, phần mô tả riêng ghi sao nhập miếu thì quý hiển về võ chức, và đồng cung với Thiên Tướng thì hóa giải được cái hung ác của sao. Hóa khí của Liêm Trinh và cách sao chủ cung Quan Lộc được các nguồn ghi và hiểu khác nhau.",
+        "explainerVi": [
+          "Theo sách cổ, Liêm Trinh hành Hỏa và thuộc Bắc Đẩu. Hóa khí của sao được các nguồn ghi và hiểu khác nhau. Có cách đọc là hai chữ Sát và Tù, tức sát phạt và giam hãm. Có cách đọc gắn chữ Sát với tính chất thứ đào hoa, còn tù tinh là một danh xưng riêng của sao. Lại có cách đọc theo lớp vấn đáp: khi sao không ở miếu, vượng mà lại phạm Quan Phù thì gọi là hóa Tù thành Sát. Chưa có cách đọc nào được xem là duy nhất.",
+          "Về cung chủ, Liêm Trinh được ghi là chủ cung Quan Lộc, cung nói về công danh, sự nghiệp, nhưng các nguồn ghi khác nhau ở điểm này: bảng tra ở bản chép chính chỉ nói như vậy khi sao đóng tại cung Quan Lộc, và bảng tra ở một bản chép khác cũng ghi như vậy; còn phần mô tả riêng của sao ghi không kèm điều kiện. Lớp vấn đáp còn gán cho sao những vai trò không gắn với cung nào: trên trời giữ phẩm trật, trong số mệnh giữ quyền lệnh; và ghi rằng ở cung Quan Lộc thì có uy quyền.",
+          "Ở mặt thuận lợi, phần mô tả riêng ghi Liêm Trinh nhập miếu thì quý hiển về võ chức; gặp Thiên Phủ, Thiên Tướng, Tả Phụ, Hữu Bật, có Hóa Khoa, Hóa Quyền, Lộc Tồn đồng cung thì giàu sang; gặp Văn Xương, Văn Khúc, Thất Sát thì lập võ công. Lớp vấn đáp ghi: gặp Tử Vi thì nắm uy quyền, gặp Lộc Tồn thì chủ giàu sang, gặp Văn Xương thì ưa lễ nhạc, gặp sát tinh thì hiển đạt về võ chức. Phần mô tả riêng cũng ghi sao rất mừng khi đồng cung với Thiên Tướng, vì Thiên Tướng hóa giải được cái hung ác của Liêm Trinh; phần mô tả riêng và lớp vấn đáp của sao Thiên Tướng cũng ghi Thiên Tướng hóa giải được cái ác của Liêm Trinh.",
+          "Điểm cần lưu ý chiếm phần lớn mô tả về Liêm Trinh, và lời lẽ của sách cổ ở đây rất nặng. Phần mô tả riêng tả người có sao là thân hình cao lớn, mắt lộ thần quang, xương mày nhô, tính cứng, phù đãng, hay giận dữ tranh chấp. Lớp vấn đáp ghi sao chủ người lòng dạ tàn nhẫn, tính ngông cuồng, không theo lễ nghĩa; gặp phải thì tai họa không giải được, gặp được thì điều lành cũng không lường được; sao chỉ hợp ở cung Quan Lộc và Thân, Mệnh, gặp sao tốt thì phúc sáng, gặp sao xấu thì không còn nhân từ; ở các cung khác thì họa phúc phải xét kỹ. Sao được gọi là tù tinh, mang tính giam hãm, và được xếp vào hàng thứ đào hoa; các nguồn ghi khác nhau về việc nét này chỉ được tính khi sao ở cung Mệnh hoặc cung có Thân cư, hay được áp dụng chung. Lớp vấn đáp ghi tiếp: nếu ở cung vượng thì mê cờ bạc, sắc dục mà sinh kiện tụng.",
+          "Sách cổ còn nêu những lời đoán xấu có điều kiện. Phần mô tả riêng ghi: cùng Kình Dương thì ngày nào cũng có thị phi; cùng Phá Quân, Hỏa Tinh, Linh Tinh thì lòng lang dạ chó; ở Tỵ, Hợi là cung hãm thì bỏ tổ nghiệp, cô đơn, theo nghề khéo tay, tu hành hay quân ngũ; ở các cung mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung phá thì chủ tàn tật. Lớp vấn đáp, khi bàn về vận hạn, ghi: gặp Cự Môn ở đất hãm thì thị phi đến từ quan tụng; gặp sao tài, sao hao hợp lại thì tổ nghiệp ắt phá; gặp Thiên Hình, Hóa Kỵ thì khó tránh mủ máu; gặp Bạch Hổ thì khó thoát hình trượng; gặp Vũ Khúc ở đất bị chế thì e bị cây đè, rắn cắn; cùng Hỏa Tinh ở đất hãm, đất không thì chủ gieo mình xuống sông hoặc thắt cổ; Phá Quân cùng Thái Dương, Thái Âm thì khó tránh tật ở mắt; vận hạn đến đây thì tai họa không đẩy lui được. Một câu phú trong lớp vấn đáp ghi Liêm Trinh, Tham Lang ở Tỵ, Hợi gặp sao tốt thì phúc đầy đủ, nhưng sau ba mươi tuổi phải đề phòng không được chết lành. Đây là lời ghi của sách cổ trong những điều kiện sách đặt ra.",
+          "Với nữ mệnh, phần mô tả riêng ghi: tam hợp có sao tốt chiếu thì được phong tặng, dù sát tinh xung phá cũng không thành cách thấp; nhập miếu gặp Hóa Lộc thì cương liệt, khéo léo, thanh tú, vượng chồng, lợi con. Người tu hành có sao tốt chiếu thì có danh hiệu sư."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Liêm Trinh theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Sách cổ còn nhiều lời đoán kèm điều kiện cụ thể, cả tốt lẫn xấu, về giàu sang, công danh, tính nết, tật bệnh, tuổi thọ, hôn nhân và con cái: theo từng cung và độ sáng, theo can năm sinh, theo nam nữ và theo vận hạn. Ngoài những lời đoán đã nêu ở trên, mục giới thiệu chung này không trình bày các lời đoán đó.",
+          "Các lời đoán về tật bệnh, tai nạn và cái chết nêu trên là lời ghi của sách cổ trong những điều kiện sách đặt ra, không phải là dự đoán về những điều đó cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; bản chép dùng ở đây chưa được đối chiếu với bản in gốc. Lớp vấn đáp thuộc cùng dòng bản chép với phần mô tả riêng, nên không phải là xác nhận độc lập.",
+          "Hóa khí và cung chủ của Liêm Trinh được ghi với mức tin cậy thấp, và có ba điểm tranh luận chưa được giải quyết: hóa khí, điều kiện chủ cung Quan Lộc, và phạm vi của tính chất thứ đào hoa."
+        ],
+        "themeLabelsVi": {
+          "hard_volatile_temperament": "Tính cứng, phù đãng, hay giận dữ tranh chấp; lớp vấn đáp: lòng dạ tàn nhẫn, tính ngông cuồng",
+          "prisoner_killing_nature": "Tù tinh: tính giam hãm; không ở miếu, vượng lại phạm Quan Phù thì hóa Tù thành Sát",
+          "rank_and_command": "Giữ phẩm trật, nắm quyền lệnh",
+          "secondary_peach_blossom": "Thứ đào hoa; lớp vấn đáp: ở cung vượng thì mê cờ bạc, sắc dục mà sinh kiện tụng",
+          "moderated_by_tian_xiang": "Đồng cung với Thiên Tướng thì hóa giải được cái hung ác của sao",
+          "martial_distinction": "Nhập miếu thì quý hiển về võ chức; gặp sát tinh thì hiển đạt võ chức"
+        }
+      },
+      "citationsUsed": [
+        "W2:71-71",
+        "W1_K:125-125",
+        "W2:219-219",
+        "QA_liem_trinh:3-3",
+        "QA_liem_trinh:5-5",
+        "W2:312-312",
+        "QA_thien_tuong:3-3",
+        "W2:220-225",
+        "W2:226-229",
+        "W2:230-232",
+        "W2:233-235"
+      ],
+      "rationale": [
+        {
+          "finding": "conditional_applicability MEDIUM (recorded report): \"The favourable example states the condition as ... 'Hóa Khoa, Hóa Quyền, Hóa Lộc, Lộc Tồn đồng cung'. The cited line W2:219 has only the four characters 科權祿存 at that point, which plainly read as Khoa, Quyền and Lộc Tồn (three operands) ... Fix: state Hóa Khoa, Hóa Quyền, Lộc Tồn, or disclose the two readings.\"",
+          "change": "explainerVi[2] (paragraphs[3]) now reads 'có Hóa Khoa, Hóa Quyền, Lộc Tồn đồng cung thì giàu sang' (W2:219 遇府相左右有科權祿存同宮富貴): three operands, as the line is written; Hóa Lộc is no longer added. The second unrecorded review noted the same point as LOW (祿 counted twice). Nothing else in the record changes."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded editorial revision addressing the recorded rejection of the r1 digest (and corroborating findings of a second unrecorded review), from the record, its cited source lines, the editorial policy and the review reports"
+      }
+    },
+    {
+      "revisionId": "pha_quan.r2",
+      "starId": "pha_quan",
+      "base": {
+        "recordId": "star-library-v2.pha_quan",
+        "contentDigest": "5b62b3a07dac68c75d4511e0e947f96dbaed99211c1cb9c248fd6ed8c82856f1",
+        "sourceRevision": "8505e0f6a8de17f2df2f71b86c168c5f7eca92bf80957fe51d05a4ab144200ed",
+        "editorialVersion": "skv2-editorial-3+pha_quan.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+pha_quan.r1+pha_quan.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/pha_quan-5b62b3a07dac.json",
+        "reviewedDigest": "5b62b3a07dac68c75d4511e0e947f96dbaed99211c1cb9c248fd6ed8c82856f1",
+        "decision": "rejected"
+      },
+      "patch": {
+        "summaryVi": "Phá Quân được sách cổ xếp vào Bắc Đẩu, hành Thủy, hóa khí là Hao, tức hao tán, tiêu hao; lớp vấn đáp gọi sao là sát khí trên trời, là hao tinh trong số. Phần mô tả riêng tả người có sao này tính cứng, ít hợp với người, ưa tranh hơn thua, và ghi rằng sao bỏ tổ nghiệp mà phát phúc. Lớp vấn đáp tả nặng hơn: hung bạo, gian xảo, động một chút là làm hại người, đối xử với lục thân như kẻ thù. Về tương tác, Thiên Lương chế được cái ác của sao, còn với Tử Vi và Thiên Phủ thì các nguồn ghi trái ngược nhau; cả hai lớp còn ghi nhiều lời đoán xấu khi sao đi cùng các sao khác, như cùng Văn Khúc thì suốt đời là học trò nghèo.",
+        "explainerVi": [
+          "Theo sách cổ, Phá Quân hành Thủy, thuộc Bắc Đẩu, hóa khí là Hao, tức hao tán, tiêu hao. Sao được ghi là chủ ba cung: Phu Thê, cung nói về vợ chồng; Tử Tức, cung nói về con cái (có bản gọi là Tử Nữ); và Nô Bộc, cung nói về bạn bè, người dưới. Một đoạn ghi khác có thể đọc thành ba cung như trên hoặc chỉ hai cung, tùy cách hiểu một từ có thể nghĩa là vợ con hoặc chỉ là vợ; một đoạn ghi thứ ba ủng hộ cách đọc ba cung. Lớp vấn đáp giải thích tên hóa khí: trên trời sao là sát khí, trong số là hao tinh, nên hóa khí gọi là Hao; lớp này cũng ghi sao nhập miếu ở Tý, Ngọ.",
+          "Chủ đề trung tâm là hao tán: mất mát, tiêu tốn. Về tính nết, phần mô tả riêng tả người có sao này tính cứng, ít hợp với người, ưa tranh hơn thua, thích bắt chim, săn thú (chữ đầu của cụm này cũng có thể hiểu là cờ bạc, đánh cược). Lớp vấn đáp tả nặng hơn: người có sao này hung bạo, dữ tợn, gian xảo, tính nết gian hoạt, ít hòa hợp với người, động một chút là làm hại người; không giúp người thành việc tốt mà lại giỏi giúp người làm điều ác; đối xử tàn tệ với lục thân như với kẻ thù, với ruột thịt thì không có nhân nghĩa. Ngay sau đó, lớp này nói chỉ người sinh năm Giáp, năm Quý hợp cách thì chủ giàu sang; ở một câu sau, lớp này lại ghi người sinh năm Giáp, năm Quý dù vào cách thì đến già cũng không trọn vẹn tốt đẹp. Lớp vấn đáp ghi tiếp: sao ở đất hãm lại thêm sát tinh xung phá thì sống bằng nghề khéo tay, tàn tật, không giữ được tổ nghiệp, hợp với người tu hành.",
+          "Về gốc gác, phần mô tả riêng ghi Phá Quân bỏ tổ nghiệp mà phát phúc, tức rời nền cũ rồi lại phát đạt. Lớp vấn đáp nêu điều này với điều kiện khác và không kèm ý phát phúc: sao ở Thân, Mệnh nơi hãm địa thì bỏ tổ, lìa tông.",
+          "Về tương tác với các sao khác, cả phần mô tả riêng lẫn lớp vấn đáp đều ghi Thiên Lương chế được cái ác của Phá Quân; lớp vấn đáp ghi thêm Thiên Lộc giải được tính ngông cuồng của sao, nhưng không nói rõ Thiên Lộc ở đây là sao nào. Với Thiên Phủ, các nguồn ghi trái ngược: phần mô tả riêng cho rằng Thiên Phủ cũng chế được cái ác của sao, còn lớp vấn đáp cho rằng gặp Thiên Phủ thì sao làm điều gian dối. Với Tử Vi cũng vậy: phần mô tả riêng cho rằng sao ưa gặp Tử Vi để có uy quyền, còn lớp vấn đáp cho rằng ở cùng Tử Vi thì sao mất uy quyền. Mục này nêu cả hai cách ghi, không chọn bên nào.",
+          "Cả hai lớp còn ghi những lời đoán xấu khi Phá Quân đi cùng các sao khác. Phần mô tả riêng, ngay trong câu nói về Tử Vi, Thiên Lương và Thiên Phủ, ghi tiếp: cùng Văn Khúc đồng cung thì suốt đời là học trò nghèo; lại vào đất thủy thì tàn tật, dù giàu cũng không lâu, chết yểu. Lớp vấn đáp, ngay sau hai câu về Tử Vi và Thiên Phủ, ghi: hội Tử Vi và Tham Lang thì trộm cắp vặt; cùng Liêm Trinh, Hỏa Tinh, Linh Tinh đồng cung thì ắt nổi chuyện quan sự, kiện tụng; cùng Cự Môn đồng cung thì khẩu thiệt, tranh đấu; cùng sao hình, sao kỵ đồng cung thì suốt đời tàn tật; cùng Vũ Khúc vào cung tài thì nghiêng đông đổ tây, hao bại; cùng văn tinh thủ Mệnh thì một đời là học trò nghèo; gặp các sao hung kết bè thì phá bại, gặp đất hãm thì tai họa không nhẹ; gặp lưu sát giao nhau thì gia nghiệp sạch không; cùng Văn Khúc vào đất thủy thì tàn tật, xa quê. Ở chiều ngược lại, lớp này ghi gặp Văn Xương ở cung Chấn mà có sao tốt thì có thể quý hiển. Đây là lời ghi của sách cổ trong những điều kiện sách đặt ra."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Phá Quân theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Sách cổ còn nhiều lời đoán kèm điều kiện cụ thể, cả tốt lẫn xấu, về giàu sang, công danh, tuổi thọ, bệnh tật, hôn nhân, con cái và tính nết: khi Phá Quân ở từng cung, đi cùng những sao cụ thể, theo năm sinh, theo nam nữ hay theo vận hạn. Ngoài những lời đoán đã nêu ở trên, mục giới thiệu chung này không trình bày các lời đoán đó.",
+          "Các lời đoán về tàn tật, chết yểu, hao bại và kiện tụng nêu trên là lời ghi của sách cổ trong những điều kiện sách đặt ra, không phải là dự đoán về những điều đó cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; phần bảng tra được so thêm với một bản chép khác, và các bản chép dùng ở đây chưa được đối chiếu với bản in gốc.",
+          "Việc Phá Quân được ghi là chủ cung Phu Thê hay Tử Tức là một thuộc tính của sao; tự nó không nói lên điều gì về hôn nhân hay con cái của một người cụ thể."
+        ],
+        "themeLabelsVi": {
+          "depletion_consumption": "Hóa khí Hao: hao tán, tiêu hao",
+          "combative_hard_nature": "Sách cổ tả: tính cứng, ít hợp với người, ưa tranh hơn thua",
+          "harsh_cunning": "Lớp vấn đáp tả: hung bạo, gian xảo, hay làm hại người, coi lục thân như kẻ thù",
+          "breaks_from_origins": "Bỏ tổ nghiệp mà phát phúc (theo phần mô tả riêng)",
+          "restrained_by_tian_liang": "Thiên Lương chế được cái ác của sao"
+        }
+      },
+      "citationsUsed": [
+        "W2:80-80",
+        "W2:367-367",
+        "QA_pha_quan:3-3",
+        "W1_K:136-136"
+      ],
+      "rationale": [
+        {
+          "finding": "polarity_preservation MEDIUM (recorded report): \"Paragraph 4 ... renders only the first half of the block sentence ... The same sentence of W2:367 continues with adverse limbs that are dropped: with Văn Khúc in the same palace, a poor scholar for life; further, in a water zone, disability, wealth that does not last, early death.\"",
+          "change": "A new paragraph (explainerVi[4], paragraphs[5]) gives the rest of that W2:367 sentence at source strength with its conditions: 與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折 -> 'cùng Văn Khúc đồng cung thì suốt đời là học trò nghèo; lại vào đất thủy thì tàn tật, dù giàu cũng không lâu, chết yểu', framed as the book's statement under its conditions. The summary now says both layers carry adverse companion-star readings, with the Văn Khúc example."
+        },
+        {
+          "finding": "polarity_preservation MEDIUM (recorded report): \"From the Q&A line the paragraph takes ... the first two of three parallel clauses, and drops the third (with Tử Vi and Tham Lang: petty thieving) together with the run that follows directly: with Liêm Trinh, Hỏa Tinh, Linh Tinh, lawsuits; with Cự Môn, quarrels; with hình and kỵ, lifelong disability; with Vũ Khúc in the wealth position, ruin. It also takes 'Thiên Lương chế được cái ác' from a two-part clause and drops its pair ... Paragraph 9 gives the reason by subject ...\"",
+          "change": "The QA_pha_quan:3 companion-star run is given whole in the same new paragraph: 會紫貪則鼠竊狗盜; 與廉貞火鈴同度則決起官非; 與巨門同度則口舌爭鬥; 與刑忌同度則終身殘疾; 與武曲入財位則東傾西敗; 與文星守命一生貧士; 遇諸兇結黨破敗，遇陷地其禍不輕; 若逢流殺交並，家業蕩空; 與文曲入於水域，殘疾、離鄉; and its one favourable limb 遇文昌於震宮，遇吉可貴. 刑忌 is kept as 'sao hình, sao kỵ' without choosing a star. The pair of the Thiên Lương clause, 天祿可解其狂, is added to paragraphs[4] with the disclosure that the text does not say which star Thiên Lộc is. The topic-based sentence of paragraphs[9] ('Vì vậy, mục này không trình bày các lời đoán của sách cổ về sức khỏe, tuổi thọ, con cái hay tiền bạc ...') is removed and replaced by a plain non-prediction limitation for the disability, early-death, ruin and lawsuit readings now given; the scope limitation now says 'Ngoài những lời đoán đã nêu ở trên'."
+        },
+        {
+          "finding": "LOW findings (recorded report and second review): the Giáp/Quý wealth clause is shown without the same line's reservation (甲癸生人入格，到老亦不全美也); the hãm địa sentence after it (陷地加殺沖破，巧藝殘疾，不守祖業，僧道宜之) is not presented; 好博禽捕獵 may also be read as gaming; paragraph 9 contradicted paragraph 2 on money.",
+          "change": "paragraphs[2] now adds the reservation ('dù vào cách thì đến già cũng không trọn vẹn tốt đẹp') and the hãm địa sentence ('sao ở đất hãm lại thêm sát tinh xung phá thì sống bằng nghề khéo tay, tàn tật, không giữ được tổ nghiệp, hợp với người tu hành'), and discloses the alternative reading of the first character of 博禽. The contradictory paragraph 9 is gone."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded editorial revision addressing the recorded rejection of the r1 digest (and corroborating findings of a second unrecorded review), from the record, its cited source lines, the editorial policy and the review reports"
+      }
+    },
+    {
+      "revisionId": "tham_lang.r2",
+      "starId": "tham_lang",
+      "base": {
+        "recordId": "star-library-v2.tham_lang",
+        "contentDigest": "dddf6c136cc7364a81cd472247d6e9f7f771b36d56dae7528da3c343dad7884e",
+        "sourceRevision": "9827340176ee84e09dfe6a9bb0452e0d4db1f99d68bd9ceb8b83ecd122322af0",
+        "editorialVersion": "skv2-editorial-3+tham_lang.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+tham_lang.r1+tham_lang.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/tham_lang-dddf6c136cc7.json",
+        "reviewedDigest": "dddf6c136cc7364a81cd472247d6e9f7f771b36d56dae7528da3c343dad7884e",
+        "decision": "rejected"
+      },
+      "patch": {
+        "summaryVi": "Sách cổ ghi Tham Lang là sao thuộc Bắc Đẩu, hóa khí là Đào hoa, và gọi sao là thần chủ về họa phúc. Theo một đoạn của lớp vấn đáp, Tham Lang gặp sao tốt thì chủ giàu sang, gặp sao xấu thì chủ hư phù, và người có sao này được tả là cương mãnh, có uy, mưu sâu tính xa nhưng yêu ghét khó định. Phần lớn lời mô tả là lời cảnh báo: sách cổ cho là ưa phóng đãng, thích cờ bạc, hoa rượu, tính khí không thường, làm khéo hóa vụng, gian trá lừa người, hư hoa không thực; lớp vấn đáp còn ghi nhiều lời đoán xấu khi sao đi cùng Phá Quân, Liêm Trinh, Thất Sát, Vũ Khúc, Kình Dương, Đà La. Phần mô tả riêng còn ghi rằng ở hãm địa mà thêm Kình Dương, Đà La và Hóa Kỵ thì cô bần, phá tướng, tàn tật. Hành của Tham Lang được các nguồn ghi khác nhau, còn câu ghi hóa khí có thể hiểu theo nhiều cách.",
+        "explainerVi": [
+          "Về hành, các nguồn ghi khác nhau: bảng tra ở bản chép chính, và một bản chép từ một ấn bản khác, ghi cả Thủy và Mộc; phần mô tả riêng của sao chỉ ghi Mộc. Lớp vấn đáp có hai đoạn nói về Tham Lang: đoạn thứ nhất chỉ ghi Thủy, còn đoạn thứ hai phân biệt khí thuộc Mộc, thể thuộc Thủy. Về nhóm sao, các nguồn có nêu đều ghi Tham Lang thuộc Bắc Đẩu.",
+          "Hóa khí của Tham Lang thường được hiểu là Đào hoa, nhưng câu ghi hóa khí trong bảng tra và phần mô tả riêng có thể tách câu theo nhiều cách: đọc thành một cụm đào hoa mang ý sát; đọc Đào hoa và Sát thành hai danh xưng riêng; hoặc đọc chữ Sát thuộc về vế sau, nói rằng sao chủ về họa phúc. Cả hai đoạn của lớp vấn đáp chỉ ghi Đào hoa, không kèm ý sát. Tham Lang không được ghi là chủ một cung cụ thể mà được biết đến qua vai trò chủ họa phúc; cả hai đoạn của lớp vấn đáp còn gọi sao là vị thần giải trừ tai ách của Bắc Đẩu.",
+          "Về họa phúc, đoạn thứ nhất của lớp vấn đáp ghi rằng Tham Lang ở cung miếu, cung lạc thì có thể thành điều lành mà cũng có thể thành họa. Đoạn thứ hai ghi gặp sao tốt thì chủ giàu sang, gặp sao xấu thì chủ hư phù, tức trống rỗng, không vững. Ở mặt thuận lợi, đoạn thứ hai ghi: ở miếu, vượng mà gặp Hỏa Tinh thì được võ chức, quyền quý, người sinh năm Mậu, Kỷ hợp cách; gặp Thiên Tướng thì sách cổ cho là thêm thọ; gặp Liêm Trinh, Vũ Khúc thì có tài nghề khéo; được Lộc Tồn thì hợp với tăng sĩ, đạo sĩ. Phần mô tả riêng ghi Tham Lang nhập miếu thì phần nhiều ở trong nghề võ; gặp Hỏa Tinh, Linh Tinh thì người sinh năm Mậu, Kỷ hợp cách, còn người sinh năm Quý thì không hợp, không bền lâu. Ở mặt bất lợi, đoạn thứ hai ghi gặp Phá Quân, Thất Sát xung chiếu thì sống phiêu bạt qua ngày, và với nữ mệnh thì hình khắc, không trong sạch, gặp Thái Âm thì chủ dâm dật.",
+          "Đoạn thứ nhất của lớp vấn đáp ghi một loạt lời đoán khi Tham Lang đi cùng các sao khác, phần lớn là xấu, với lời lẽ rất nặng. Hội Phá Quân thì mê hoa luyến rượu mà mất mạng; cùng Lộc Tồn thì có thể tốt; gặp sao Hao thì vì thế mà hư hoa; gặp Liêm Trinh thì cũng không trong sạch; thấy Thất Sát thì có khi bị lưu đày, chịu hình; gặp Kình Dương, Đà La thì chủ bệnh trĩ; gặp sao hình, sao kỵ thì có vết sẹo, và hai hạn gặp thì tai họa không nhẹ. Cùng Thất Sát thủ Thân, Mệnh thì nam có dáng kẻ trộm khoét vách, nữ có thái độ vụng trộm chuyện tình; câu liền sau đó ghi dù các sao tốt đè lên cũng không thành phúc, còn nhiều sao hung tụ lại thì càng giấu cái gian, và câu này có thể được hiểu là nói riêng về trường hợp đi cùng Thất Sát hoặc nói chung về sao. Đoạn này dẫn một câu cổ gồm hai vế: Thất Sát thủ Thân thì sách cho là rốt cuộc chết yểu; Tham Lang nhập miếu thì ắt làm kỹ nữ. Thân, Mệnh có Tham Lang cùng Phá Quân, lại ở đất tam hợp sinh vượng, thì nam ham rượu, cờ bạc, du đãng, nữ không mai mối mà tự gả, bỏ theo trai, lén lút; nhẹ thì theo khách bôn ba, nặng thì sa vào chốn ca kỹ; nhưng sao thích gặp Không Vong, gặp thì lại chủ đoan chính.",
+          "Đoạn ấy ghi tiếp: cùng Vũ Khúc đồng độ thì người nịnh bợ, gian tham, luôn có lòng vun vén cho mình, không có ý giúp người; cùng Liêm Trinh thì ắt bị hình phạt nơi công đường; cùng bốn sát tinh thì làm nghề đồ tể; Kình Dương, Đà La giao nhau thì ắt thành con ma phong lưu; cùng Văn Xương, Văn Khúc đồng độ thì ắt nhiều hư mà ít thực; cùng Thất Sát quấn nhau thì nam nữ đều dâm tà, hư hoa; giao chiến với Cự Môn thì khẩu thiệt thị phi thường có; nếu phạm Tử Vi mà không có sao chế thì là người vô ích, nhưng được Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc kẹp chế thì không luận như vậy. Ở chiều thuận lợi, đoạn này ghi ở hãm địa mà gặp thế sinh thì lại sinh điều tốt lành, dù nhà sa sút cũng phát được tài một thời; chỉ khi hội Hỏa Tinh, Linh Tinh mới có thể giàu sang. Với Liêm Trinh, Vũ Khúc, Phá Quân và Thất Sát, hai đoạn của lớp vấn đáp ghi khác nhau: đoạn thứ hai ghi gặp Liêm Trinh, Vũ Khúc thì có tài nghề khéo, gặp Phá Quân, Thất Sát xung chiếu thì phiêu bạt, còn đoạn thứ nhất ghi các lời nặng hơn như trên; mục này nêu cả hai, không chọn bên nào. Đây là lời ghi của sách cổ trong những điều kiện sách đặt ra.",
+          "Về hình dáng và tính cách, phần mô tả riêng ghi Tham Lang nhập miếu thì người cao lớn, đầy đặn; ở hãm thì người nhỏ, tiếng cao mà lượng lớn. Đoạn thứ hai của lớp vấn đáp tả người thấp nhỏ, tính cương mãnh, có uy, mưu sâu tính xa, nhưng hay trôi theo dòng, theo sóng, yêu ghét khó định. Đoạn thứ nhất ghi sao được truyền dạy thuật thần tiên.",
+          "Phần lớn lời mô tả về Tham Lang là lời cảnh báo, ở đây nêu đúng như sách. Phần mô tả riêng ghi tính khí không thường, lòng nhiều tính toán, làm việc gấp gáp, không chịu được yên tĩnh, làm khéo hóa vụng, thích cờ bạc, hoa rượu. Đoạn thứ hai của lớp vấn đáp ghi sao ở trong số mệnh thì ưa việc phóng đãng. Đoạn thứ nhất ghi: chịu cả thiện lẫn ác, định là gian trá lừa người; thích ngâm vịnh cao xa, phù phiếm, phóng đãng; làm khéo hóa vụng; làm việc giấu mưu, hư hoa không thực; với người thân thiết thì lại bạc, với người bạc thì lại thân. Lời tổng kết của đoạn thứ nhất là: dù nam hay nữ, Tham Lang không phải là sao đắc địa, không gặp thì càng tốt.",
+          "Về nữ mệnh, phần mô tả riêng ghi nữ mệnh có Tham Lang thì bình thường; nếu ở hãm địa thì hại chồng, khắc con và không đoan chính, phần nhiều làm kỹ nữ, tì thiếp; người tu hành có sao này cũng không trong sạch.",
+          "Lời cảnh báo nặng nhất của phần mô tả riêng là: Tham Lang ở hãm địa mà thêm Kình Dương, Đà La và Hóa Kỵ thì cô độc, nghèo khó, phá tướng, tàn tật, có sẹo, vết và nốt ruồi. Sách cổ xem đây là dấu hiệu tổn hại thân thể theo quan niệm truyền thống; đây là lời của sách cổ về một tổ hợp sao, không phải dự đoán cho một người nào."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Tham Lang theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Sách cổ còn nhiều lời đoán kèm điều kiện cụ thể, cả tốt lẫn xấu, về giàu sang, công danh, nghèo khó, tính nết, hôn nhân, con cái, bệnh tật và tuổi thọ: khi Tham Lang ở từng cung, theo năm sinh, theo nam nữ hay theo vận hạn. Ngoài những lời đoán đã nêu ở trên, kể cả các lời đoán khi sao đi cùng những sao khác, mục giới thiệu chung này không trình bày các lời đoán đó.",
+          "Các lời của sách cổ về bệnh tật, tàn tật, phá tướng, mất mạng, chết yểu hay thêm thọ nêu ở trên là quan niệm truyền thống được dẫn lại, không phải là dự đoán về sức khỏe hay tuổi thọ cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; bản chép dùng ở đây chưa được đối chiếu với bản in gốc. Riêng phần bảng tra được so thêm với một bản chép từ một ấn bản khác.",
+          "Hai đoạn của lớp vấn đáp thuộc cùng dòng bản chép với phần mô tả riêng, nên không phải là xác nhận độc lập.",
+          "Hành, hóa khí và vai trò của Tham Lang được các nguồn ghi khác nhau và vẫn chưa có cách đọc duy nhất."
+        ],
+        "themeLabelsVi": {
+          "desire_and_indulgence": "Hóa khí Đào hoa: ưa phóng đãng, thích cờ bạc, hoa rượu (theo sách cổ)",
+          "changeable_calculating": "Tính khí không thường, nhiều tính toán, không chịu yên",
+          "contrivance_backfires": "Làm khéo hóa vụng",
+          "fortune_and_misfortune": "Chủ họa phúc: gặp sao tốt thì giàu sang, gặp sao xấu thì hư phù",
+          "forceful_strategist": "Được tả cương mãnh, có uy, mưu sâu tính xa",
+          "concealment_superficiality": "Sách cổ cho là gian trá, giấu mưu, hư hoa không thực"
+        }
+      },
+      "citationsUsed": [
+        "W2:75-75",
+        "W1_K:131-131",
+        "QA_tham_lang:3-3",
+        "QA_tham_lang:5-5",
+        "W2:272-272",
+        "W2:273-278",
+        "W2:279-282",
+        "W2:283-285",
+        "W2:286-290"
+      ],
+      "rationale": [
+        {
+          "finding": "polarity_preservation MEDIUM (recorded report): \"Co-star readings are selected with a favourable skew. For the same co-stars the text keeps the IZQA L5 readings ... but drops the adverse L3 clauses on those same stars: 會破軍迷花戀酒而喪命, 遇廉貞也不潔, 見七殺或配以遭刑, 與武曲同度 為人諂佞奸貪, 與貞同 公庭必定遭刑, 四殺同 定為屠宰, 遇羊陀主痔疾, 逢刑忌有斑痕.\"",
+          "change": "Two new paragraphs (explainerVi[3], [4]) give the QA_tham_lang:3 companion-star run whole and in order, at source strength, from 會破軍迷花戀酒而喪命 to 惟會火鈴能富貴: 同祿存可吉, 遇耗因以虛花, 遇廉貞也不潔, 見七殺或配以遭刑, 遇羊陀主痔疾, 逢刑忌有斑痕，二限為禍非輕, the Thất Sát co-host clause, the quoted saying 七殺守身終是夭，貪狼入廟必為娼, the Phá Quân co-host clause with 喜見空亡，返主端正, 與武曲同度為人諂佞奸貪..., 與貞同公庭必定遭刑, 四殺同定為屠宰, 羊陀交並必作風流之鬼, 昌曲同度必多虛而少實, 與七殺同纏男女淫邪虛花, 巨門交戰口舌是非常有, 若犯帝座無製便為無益之人，得輔弼昌曲夾製則無此論, and its favourable 陷地逢生 / 惟會火鈴 clauses (moved here from paragraphs[3]). The disagreement with L5 on Liêm Trinh, Vũ Khúc, Phá Quân and Thất Sát is stated, with neither chosen. The palace-by-palace tail of L3 stays out, disclosed as palace-conditioned. The summary now mentions these adverse companion-star readings."
+        },
+        {
+          "finding": "disputes_and_gaps MEDIUM (recorded report): \"The omission disclosure is inaccurate. It says the record does not present predictions 'khi Tham Lang đi cùng những sao cụ thể như Phá Quân, Thất Sát, Vũ Khúc, Liêm Trinh', yet paragraphs[3] does present Liêm Trinh/Vũ Khúc and Phá Quân/Thất Sát readings ...\"",
+          "change": "The scope limitation no longer says companion-star readings are withheld; it names only what is actually left out (palace-by-palace, birth-year, sex-specific and period readings beyond those given) and says 'Ngoài những lời đoán đã nêu ở trên, kể cả các lời đoán khi sao đi cùng những sao khác'. For uniformity, the female clause of QA_tham_lang:5 (女人刑克不潔，遇太陰則主淫佚) and the female and monastic clauses of W2:272 (女命平常，若居陷地傷夫克子且不正，大多為娼婢，僧道亦不清潔) are now given, so every cited claim line is rendered except its palace-conditioned tail. The non-prediction limitation now covers the illness, disability and death readings added."
+        },
+        {
+          "finding": "provenance_and_rights_constraints MEDIUM (recorded report): \"Eight statements are attributed to 'lời bình Hi Di tiên sinh', a named author, but no cited line names 希夷 or any commentator ... The named attribution, and the split of one excerpt into 'lớp vấn đáp' (L3) and 'lời bình Hi Di tiên sinh' (L5), rest on uncited material (Rule D).\"",
+          "change": "Every 'lời bình Hi Di tiên sinh' is gone. The two excerpt paragraphs are attributed generically to the vấn đáp layer, as 'đoạn thứ nhất' (QA_tham_lang:3) and 'đoạn thứ hai' (QA_tham_lang:5) of the same excerpt; no commentator is named and the same-family disclosure now reads 'Hai đoạn của lớp vấn đáp thuộc cùng dòng bản chép với phần mô tả riêng'."
+        },
+        {
+          "finding": "LOW findings (recorded report and second review): 入廟樂之宮 rendered 'miếu, vượng'; 諸吉壓不能為福，眾兇聚愈藏其奸 presented as general though it follows the Thất Sát co-host clause; 'theo dòng đẩy sóng' unidiomatic; 授學神仙之術 flattened.",
+          "change": "'ở cung miếu, cung lạc'; the 諸吉壓 clause is moved beside the Thất Sát co-host clause with both scopes disclosed; 'trôi theo dòng, theo sóng'; 'được truyền dạy thuật thần tiên'."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded editorial revision addressing the recorded rejection of the r1 digest (and corroborating findings of a second unrecorded review), from the record, its cited source lines, the editorial policy and the review reports"
+      }
+    },
+    {
+      "revisionId": "cu_mon.r2",
+      "starId": "cu_mon",
+      "base": {
+        "recordId": "star-library-v2.cu_mon",
+        "contentDigest": "b7e258c44a45625a5ba68ba155f41f0776df7c7e704afcf464aa7225925c63e2",
+        "sourceRevision": "c28a6a95ff3765d78e6be6bf98d34910e834338b864b4bcfbc1b98aa290fcb8f",
+        "editorialVersion": "skv2-editorial-3+cu_mon.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+cu_mon.r1+cu_mon.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/cu_mon-b7e258c44a45.json",
+        "reviewedDigest": "b7e258c44a45625a5ba68ba155f41f0776df7c7e704afcf464aa7225925c63e2",
+        "decision": "rejected"
+      },
+      "patch": {
+        "summaryVi": "Sách cổ ghi Cự Môn là sao thuộc Bắc Đẩu, hóa khí là Ám, tức mờ tối, và gọi sao là sao chủ thị phi. Lời mô tả của sách cổ về Cự Môn phần lớn là lời cảnh báo: thị phi, khẩu thiệt, đa nghi, tiến lui khó, dối trá, mặt phải sau trái, ít hợp với lục thân, giao người trước tốt sau xấu, bôn ba vất vả. Một đoạn của lớp vấn đáp gọi đây là số cô độc, là vị thần khắc bạc. Sách cổ cũng nêu các sao đi kèm làm đổi ý nghĩa theo cả hai chiều: gặp Tử Vi thì cái mạnh của sao bị chế ngự, gặp Lộc Tồn thì giải được ách; còn gặp Thất Sát thì chủ sát thương, gặp Kình Dương, Đà La thì nam đạo nữ xướng.",
+        "explainerVi": [
+          "Về hành, bảng tra ở bản chép chính, phần mô tả riêng của sao và một bản chép từ một ấn bản khác đều chỉ ghi Thủy. Lớp vấn đáp có hai đoạn nói về Cự Môn; đoạn thứ nhất ghi cả Thủy và Kim, và gọi Cự Môn là sao thứ hai của Bắc Đẩu, là sao thuộc âm tinh. Cự Môn không được ghi là chủ một cung cụ thể; vai trò được nêu là chủ thị phi, tức chuyện phải trái, tranh cãi giữa người với người. Đoạn thứ hai của lớp vấn đáp nói Cự Môn trên trời giữ việc phân định muôn vật, còn trong số mệnh thì nắm giữ thị phi và chủ về sự mờ tối.",
+          "Về tính cách và cuộc đời, đoạn thứ nhất của lớp vấn đáp ghi Cự Môn ở Thân, Mệnh thì một đời chuốc lấy khẩu thiệt thị phi. Đoạn thứ hai ghi: chủ mờ tối, đa nghi, nhiều thị phi, dối trá cả trời đất, tiến lui đều khó; tính người mặt phải mà sau lưng trái, ít hợp với lục thân, giao du với người thì lúc đầu tốt mà về sau xấu. Phần mô tả riêng ghi: nhập miếu thì người cao, đầy đặn, đôn hậu, thanh tú; không nhập miếu thì người thấp nhỏ, gầy, làm việc tiến lùi, đa nghi, học nhiều mà ít tinh, ít hợp với người, nhiều thị phi, bôn ba vất vả. Các nét này đứng sau câu nói về sao không nhập miếu, nên cũng có thể được hiểu trong ngữ cảnh đó; đoạn thứ hai của lớp vấn đáp thì nêu các nét tương tự mà không kèm điều kiện này.",
+          "Về độ sáng và vị trí, đoạn thứ hai của lớp vấn đáp ghi: trong mười hai cung, nếu không có cung miếu, cung lạc chiếu đến thì đi đâu cũng thành tai họa, bôn ba vất vả; ở Hợi, Dần, Tỵ, Thân thì dù giàu sang cũng không bền lâu. Đoạn này kết luận đây là số cô độc, là vị thần khắc bạc; chỉ khi làm tăng sĩ, đạo sĩ hay theo nghề thuộc chín dòng mới tránh được cảnh nhọc lòng, lận đận; vận hạn gặp hung tinh thì tai nạn không nhẹ.",
+          "Về các sao đi kèm, đoạn thứ hai của lớp vấn đáp ghi liền một mạch: hội Thái Dương thì tốt xấu mỗi bên một nửa; gặp Thất Sát thì chủ sát thương; cùng Tham Lang và sao Hao thì vì ham mê mà bị tội đồ, lưu đày; gặp Tử Vi thì cái mạnh của sao bị chế ngự; gặp Lộc Tồn thì giải được ách; gặp Kình Dương, Đà La thì nam đạo nữ xướng, tức nam làm trộm, nữ làm kỹ nữ; cung đối diện gặp Hỏa Tinh, Linh Tinh, Bạch Hổ mà không có Tử Vi đè chế thì ắt bị đày đi nghìn dặm; tam hợp có sát tinh tụ lại thì ắt gặp tai họa về lửa. Đây là lời của sách cổ về các tổ hợp sao, không phải dự đoán cho một người nào.",
+          "Phần mô tả riêng cũng ghi các lời theo năm sinh: sao thích Tả Phụ, Hữu Bật, Lộc Tồn; người sinh năm Quý, năm Tân mà Mệnh ở Tý, Mão thì hợp cách; người sinh năm Canh, năm Đinh an Mệnh ở Thìn, Tuất thì lại không giàu sang; an Mệnh ở Tý, Ngọ mà sinh năm Bính, Mậu thì cô quả, chết yểu; người sinh năm Giáp có Mệnh ở Mão, dù sao nhập miếu, nhưng cùng Kình Dương thì phá cách, chỉ luận bình thường. Phần này còn ghi cách Thạch trung ẩn ngọc, tức ngọc ẩn trong đá: Cự Môn ở Thân, Mệnh tại cung Tý hoặc Ngọ; nếu lại hội Hóa Khoa, Hóa Quyền, Hóa Lộc thì suốt đời phúc dày; nếu hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ thì sách cổ cho là nếu không chết yểu thì nam làm trộm, nữ làm kỹ nữ."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Cự Môn theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Sách cổ còn nhiều lời đoán kèm điều kiện cụ thể, cả tốt lẫn xấu, về anh em, vợ chồng, con cái, cha mẹ, tiền bạc, công danh, kiện tụng, bệnh tật và tuổi thọ: khi Cự Môn ở từng cung trong mười hai cung, theo năm sinh, theo nam nữ hay theo vận hạn. Ngoài những lời đoán đã nêu ở trên, mục giới thiệu chung này không trình bày các lời đoán đó.",
+          "Các lời của sách cổ về sát thương, tai họa về lửa, tai nạn hay chết yểu nêu ở trên là quan niệm truyền thống được dẫn lại, không phải là dự đoán về sức khỏe hay tuổi thọ cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; bản chép dùng ở đây chưa được đối chiếu với bản in gốc. Riêng phần bảng tra được so thêm với một bản chép từ một ấn bản khác.",
+          "Hai đoạn của lớp vấn đáp thuộc cùng dòng bản chép với phần mô tả riêng, nên không phải là xác nhận độc lập."
+        ],
+        "themeLabelsVi": {
+          "disputes_and_gossip": "Chủ thị phi: ở Thân, Mệnh thì một đời chuốc khẩu thiệt",
+          "obscurity_concealment": "Hóa khí Ám: chủ mờ tối; sách cổ cho là dối trá, mặt phải sau trái",
+          "suspicious_hesitant": "Đa nghi, tiến lui đều khó",
+          "broad_but_shallow_learning": "Học nhiều mà ít tinh",
+          "few_harmonious_ties": "Ít hợp với lục thân, giao người trước tốt sau xấu",
+          "restrainable_by_ziwei_lucun": "Gặp Tử Vi thì bị chế ngự, gặp Lộc Tồn thì giải ách (cùng đoạn ghi gặp Kình, Đà thì nam đạo nữ xướng)"
+        }
+      },
+      "citationsUsed": [
+        "W2:76-76",
+        "W2:292-292",
+        "W1_K:132-132",
+        "QA_cu_mon:3-3",
+        "QA_cu_mon:5-5",
+        "W2:293-293",
+        "W2:294-299",
+        "W2:300-303",
+        "W2:304-306",
+        "W2:307-310"
+      ],
+      "rationale": [
+        {
+          "finding": "provenance_and_rights_constraints MEDIUM (recorded report): \"Seven statements are attributed to 'lời bình Hi Di tiên sinh', a named author. No cited line names 希夷 or any commentator ... Either cite a line carrying the attribution or attribute L5 to the vấn đáp excerpt generically.\"",
+          "change": "Every 'lời bình Hi Di tiên sinh' is gone. QA_cu_mon:3 and QA_cu_mon:5 are attributed generically to the vấn đáp layer as its 'đoạn thứ nhất' and 'đoạn thứ hai'; no commentator is named, and the same-family disclosure reads 'Hai đoạn của lớp vấn đáp thuộc cùng dòng bản chép với phần mô tả riêng'."
+        },
+        {
+          "finding": "LOW findings (recorded report and second review): 廟樂 rendered 'miếu, vượng'; 男盜 widened to 'trộm cướp'; 必遭火厄 lost its certainty marker; the W2:292 stem clauses (including 子午宮安命，丙戊生人孤寡夭折) are not shown beside the Thạch trung ẩn ngọc formation.",
+          "change": "'cung miếu, cung lạc'; 'nam làm trộm' (both places); 'ắt gặp tai họa về lửa'. All stem clauses of W2:292 are now given in order, favourable and adverse (喜左右祿存六癸六辛生人，命坐子卯合局; 六庚六丁生人，辰戌安命卻不富貴; 子午宮安命，丙戊生人孤寡夭折; 六甲生人居卯宮雖入廟，與擎羊同度破局平常論), and the closing period clause of QA_cu_mon:5 (限逢兇曜災難不輕) is added. The scope limitation now says 'Ngoài những lời đoán đã nêu ở trên'; the non-prediction limitation covers the added accident reading."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded editorial revision addressing the recorded rejection of the r1 digest (and corroborating findings of a second unrecorded review), from the record, its cited source lines, the editorial policy and the review reports"
+      }
+    },
+    {
+      "revisionId": "thien_tuong.r2",
+      "starId": "thien_tuong",
+      "base": {
+        "recordId": "star-library-v2.thien_tuong",
+        "contentDigest": "4c131fc3b56429bea829147f65c3e88faa7802071b45e11269da7fa3dd7bc9e6",
+        "sourceRevision": "ad05b84ea270d9dddf16856f18cc6f3134df986f8343f35b1d8d83442c38b095",
+        "editorialVersion": "skv2-editorial-3+thien_tuong.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+thien_tuong.r1+thien_tuong.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/thien_tuong-4c131fc3b564.json",
+        "reviewedDigest": "4c131fc3b56429bea829147f65c3e88faa7802071b45e11269da7fa3dd7bc9e6",
+        "decision": "rejected"
+      },
+      "patch": {
+        "summaryVi": "Thiên Tướng thuộc Nam Đẩu, hóa khí là Ấn, tức con dấu của người giữ chức vụ, và được sách cổ ghi là chủ cung Quan Lộc. Lớp vấn đáp của sách cổ tả người có Thiên Tướng ở Mệnh là nói năng thành thật, làm việc không giả dối, thấy người gặp nạn thì động lòng thương, thấy người làm ác thì bất bình; phần mô tả riêng tả tướng mạo đôn hậu, chững chạc, tính trong sạch, ưa rượu và ăn uống, cơm áo đủ đầy. Cả hai lớp đều ghi sao hóa giải được cái ác của Liêm Trinh. Các lớp văn bản ghi khác nhau về sức bền của sao trước sao xấu: lớp vấn đáp nói sao không vì sát tinh mà đổi tính, còn phần mô tả riêng ghi rằng đi cùng Vũ Khúc, Phá Quân, Kình Dương, Đà La thì sống bằng nghề khéo tay, nếu thêm Hỏa Tinh, Linh Tinh, Cự Môn, Thiên Cơ thì sách cho là bị thương tổn, hình phạt, không được chết lành.",
+        "explainerVi": [
+          "Về thuộc tính, sách cổ ghi Thiên Tướng hành Thủy, thuộc Nam Đẩu; lớp vấn đáp gọi đây là sao thứ năm của Nam Đẩu. Hóa khí của sao là Ấn, tức con dấu của người giữ chức vụ. Bảng tra và phần mô tả riêng ghi sao là chủ cung Quan Lộc, cung nói về công danh, sự nghiệp. Lớp vấn đáp gọi sao là văn tinh của quan lộc, ở ngôi phò tá bậc đế vương, là sao làm điều phúc thiện, và còn gọi sao là ngôi sao giữ tước vị, một vai trò không gắn với cung nào.",
+          "Về tính tình và dáng vẻ, phần mô tả riêng tả người có sao này là tướng mạo đôn hậu, chững chạc, tính trong sạch, ưa rượu và ăn uống, cơm áo đủ đầy. Lớp vấn đáp, khi bàn về người có Thiên Tướng ở Mệnh, tả người nói năng thành thật, làm việc không giả dối; thấy người gặp nạn thì có lòng trắc ẩn, thấy người làm ác thì mang khí bất bình. Cũng lớp vấn đáp ghi sao chủ cơm áo đủ đầy, và phần thơ trong đó ghi người có sao ở hai cung Thân, Mệnh thì ắt chủ nhiều tiền của, phúc lộc, thân hình lại đẫy đà, nói năng không khinh suất.",
+          "Về quan hệ với các sao khác, cả phần mô tả riêng lẫn lớp vấn đáp đều ghi Thiên Tướng hóa giải được cái ác của Liêm Trinh; lớp vấn đáp thêm rằng sao giúp ánh sáng của Thái Dương, Thái Âm, và khi hợp với Tử Vi (đế tọa) thì tranh quyền. Các câu này chỉ nói về những sao được nêu tên, không phải về mọi sao.",
+          "Điểm các lớp văn bản ghi khác nhau là sức bền của Thiên Tướng trước sao xấu. Lớp vấn đáp nói sao không theo cái ác mà đổi chí, không vì sát tinh mà thay đổi; ở mười hai cung đều là điềm lành, phúc lộc, và dù ở nơi nhàn, yếu cũng là cát lợi. Ngược lại, phần mô tả riêng ghi rằng Thiên Tướng đi cùng Vũ Khúc, Phá Quân, Kình Dương, Đà La thì làm nghề khéo tay; nếu thêm Hỏa Tinh, Linh Tinh, Cự Môn, Thiên Cơ thì sách cho là bị thương tổn, hình phạt, không được chết lành. Chính lớp vấn đáp, ở một đoạn khác, cũng ghi rằng sao ở hãm địa mà gặp Tham Lang, Liêm Trinh, Vũ Khúc, Phá Quân, Kình Dương, Đà La và sát tinh hội lại (chữ cuối có thể hiểu là Thất Sát hoặc các sát tinh nói chung) thì sống nhờ tay nghề, còn bị Hỏa Tinh, Linh Tinh xung phá thì sách cho là chủ tàn tật. Hai cách ghi này được nêu song song, không cách nào thay cho cách nào.",
+          "Sách cổ cũng nêu những lời đoán tốt kèm điều kiện. Phần mô tả riêng ghi Thiên Tướng gặp Tử Vi, Thiên Phủ, Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc, Thái Dương, Thái Âm hội tốt thì tài và quan đều đẹp, địa vị lên tới hàng Tam công; lớp vấn đáp ghi gặp Văn Xương, Văn Khúc, Tả Phụ, Hữu Bật thì địa vị tới hàng công khanh. Lớp vấn đáp còn ghi: cung Quan Lộc có sao thì hiển vinh, Thân, Mệnh có sao thì vinh hiển, cung Tử Tức có sao thì con cháu nối dõi thịnh vượng; sao ở nơi sinh vượng, dù không gặp Tử Vi mà được Tả Phụ, Hữu Bật thì nắm uy quyền; vận hạn gặp sao thì giàu không kể xiết, hai hạn gặp thì chủ giàu sang; ra làm quan thì thăng tiến nhanh, ở nhà thì có tiền của, thóc lúa. Phần thơ cho nam mệnh ghi làm quan thì ắt giữ ngôi đứng đầu hàng quan, nhưng cũng ghi Thiên Tướng gặp Vũ Khúc, Phá Quân, lại thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì càng hung, hoặc làm nghề kỹ thuật, buôn bán, còn ở cửa chùa thì được hưởng phúc.",
+          "Ở phần riêng cho nữ mệnh, sách ghi người nữ có Thiên Tướng ở miếu thì tính ôn hòa, cơm áo vừa lòng; phần vấn đáp tả người nữ thông minh, đoan trang, chí hơn đàn ông, và ghi tam phương có sao tốt củng chiếu thì luận là được phong tặng, còn nếu Văn Xương, Văn Khúc xung phá thì làm thiếp; phần thơ ghi thông minh, mọi việc yên ổn, giúp chồng vượng, sinh con quý, nhưng cũng ghi nếu gặp Phá Quân, Thất Sát, lại kỵ nhất Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, thì cô độc, hình khắc, khắc hại lục thân, chỉ làm vợ lẽ hay tì thiếp. Phần thơ về vận hạn ghi hai hạn gặp Thiên Tướng thì không tai họa, mưu việc đều thuận, hưởng phúc thong thả; nhưng gặp Kình Dương, Đà La, Địa Không, Địa Kiếp hội lại thì có khẩu thiệt, tai họa quan sự liên tiếp, và hạn gặp Thiên Tướng với Kình Dương, thêm Hỏa Tinh, Linh Tinh và các sát tinh thì sách cổ cho là tai họa khó đương, đến mức mất mạng. Người tu hành có sao này thì sách ghi là thanh cao."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Thiên Tướng theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả tính tình trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Ngoài những lời ghi nêu trên, sách cổ còn có các lời đoán khác kèm điều kiện, cả tốt lẫn xấu, theo từng cung, theo độ sáng miếu, hãm của sao và theo năm sinh; mục giới thiệu chung này không trình bày hết các lời đoán đó.",
+          "Các lời ghi của sách cổ về tiền tài, địa vị, chồng con, bệnh tật và tuổi thọ nêu ở đây là lời của sách, không phải dự đoán cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một bản chép đời Minh, trong đó chữ chỉ hóa khí Ấn đọc chưa rõ. Các bản chép dùng ở đây chưa được đối chiếu với bản in gốc.",
+          "Lớp vấn đáp và phần mô tả riêng thuộc cùng một dòng bản chép, nên chỗ hai lớp ghi giống nhau không phải là xác nhận độc lập."
+        ],
+        "themeLabelsVi": {
+          "seal_of_office": "Hình ảnh ấn tín: chức vụ, quyền hành",
+          "sincere_truthful": "Nói năng thành thật, làm việc không giả dối (người có sao ở Mệnh)",
+          "compassion_and_justice": "Thấy người gặp nạn thì thương, thấy người làm ác thì bất bình",
+          "steady_dignified": "Tướng mạo đôn hậu, chững chạc",
+          "ample_food_and_clothing": "Cơm áo đủ đầy",
+          "steadfast_moderating": "Không vì sát tinh mà đổi tính, hóa giải cái ác của Liêm Trinh (lớp vấn đáp; phần mô tả riêng ghi khác)"
+        }
+      },
+      "citationsUsed": [
+        "W2:77-77",
+        "W2:312-312",
+        "QA_thien_tuong:3-3",
+        "QA_thien_tuong:5-5",
+        "QA_thien_tuong:7-7",
+        "QA_thien_tuong:8-8",
+        "W1_K:133-133",
+        "W2:313-313",
+        "W2:314-319",
+        "W2:320-323",
+        "W2:324-326",
+        "W2:327-330"
+      ],
+      "rationale": [
+        {
+          "finding": "polarity_preservation MEDIUM (recorded report): \"The text drops a favourable limb but keeps the adverse limb beside it. IZQA L5 reads 女人主聰明端莊，誌過丈夫。三方吉拱封贈論，若昌曲沖破侍妾 ... Paragraphs[6] keeps 'nếu gặp Văn Xương, Văn Khúc xung phá thì làm thiếp' but omits 三方吉拱封贈論, so the female reading is more adverse than the source (Rule E).\"",
+          "change": "paragraphs[6] now gives the QA_thien_tuong:5 female clauses in order: 'tam phương có sao tốt củng chiếu thì luận là được phong tặng, còn nếu Văn Xương, Văn Khúc xung phá thì làm thiếp'. The adverse Phá Quân / Thất Sát verse is now attributed to the verse section only (W2:326), which is where it stands."
+        },
+        {
+          "finding": "LOW findings (recorded report and second review): the last character of 陷地貪廉武破羊陀殺湊 rendered as Thất Sát although it may mean sát tinh in general; certainty markers dropped in QA_thien_tuong:7 (定主多財福) and W2:321 (為官必主居元宰).",
+          "change": "paragraphs[4] now reads 'Kình Dương, Đà La và sát tinh hội lại (chữ cuối có thể hiểu là Thất Sát hoặc các sát tinh nói chung)'; 'thì ắt chủ nhiều tiền của, phúc lộc'; 'làm quan thì ắt giữ ngôi đứng đầu hàng quan'."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded editorial revision addressing the recorded rejection of the r1 digest (and corroborating findings of a second unrecorded review), from the record, its cited source lines, the editorial policy and the review reports"
+      }
+    }
+  ]
+}
