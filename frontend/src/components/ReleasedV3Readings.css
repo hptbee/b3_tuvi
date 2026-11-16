@@ -1,0 +1,33 @@
+/* Released V3 star-in-function-palace readings. Reuses the design tokens and the contextual polarity badge. */
+@media screen {
+  .released-v3-readings { min-width: 0; line-height: 1.7; overflow-wrap: anywhere; }
+  .released-v3-readings > h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+  .released-v3-context { margin: 0 0 .5rem; color: var(--muted, #5b6660); font-size: var(--text-meta, .875rem); }
+  .released-v3-reading { border-top: 1px solid var(--line, #e0d8c7); padding-top: var(--space-4, 1rem); margin-top: var(--space-4, 1rem); }
+  .released-v3-reading-title { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin: 0 0 .75rem; font-size: 1rem; font-weight: 400; }
+  .released-v3-position { color: var(--muted, #5b6660); font-size: var(--text-label, .8125rem); font-weight: 600; }
+  .released-v3-reading .contextual-polarity { display: inline-block; border: 1px solid var(--line-strong, #958870); border-radius: var(--radius-sm, 6px); padding: .1rem .45rem; font-size: .85rem; font-weight: 600; }
+  .released-v3-kind { color: var(--ink-soft, #3f4c45); font-size: var(--text-meta, .875rem); }
+  .released-v3-cohosts { margin: 0 0 .5rem; font-size: var(--text-meta, .875rem); color: var(--ink-soft, #3f4c45); }
+  .released-v3-text p { margin: .5rem 0; }
+  .released-v3-qualifiers { display: grid; gap: .6rem; margin: 1rem 0; }
+  .released-v3-qualifiers > div { border-left: 3px solid var(--accent, #2c5a46); padding-left: .75rem; }
+  .released-v3-qualifiers > .released-v3-caution { border-left-color: var(--ink, #243e43); }
+  .released-v3-qualifiers dt { font-weight: 600; }
+  .released-v3-qualifiers dd { margin: .15rem 0 0; }
+  .released-v3-source { margin: 1rem 0 .5rem; border-radius: var(--radius-md, 10px); padding: .75rem .9rem; background: var(--surface-sunken, #f3efe4); color: var(--ink-soft, #3f4c45); font-size: var(--text-meta, .875rem); }
+  .released-v3-source h5 { margin: 0 0 .35rem; font: inherit; font-weight: 600; color: var(--ink, #243e43); }
+  .released-v3-source p { margin: .35rem 0; }
+  .released-v3-source .public-provenance-note { margin: .35rem 0; font-size: inherit; }
+  .released-v3-details { margin-top: .5rem; }
+  .released-v3-details > summary { display: flex; align-items: center; min-height: var(--target-min, 44px); cursor: pointer; font-weight: 600; }
+  .released-v3-details > summary::after { content: '+'; margin-left: auto; padding-left: .75rem; }
+  .released-v3-details[open] > summary::after { content: '−'; }
+  .released-v3-details > summary:focus-visible { outline: 3px solid var(--focus, #1f4535); outline-offset: 3px; }
+  .released-v3-details p { margin: .5rem 0; }
+  .released-v3-undetermined { margin: 1rem 0 0; border: 1px dashed var(--line-strong, #958870); border-radius: var(--radius-sm, 6px); padding: .6rem .75rem; color: var(--ink-soft, #3f4c45); font-size: var(--text-meta, .875rem); }
+}
+@media screen and (max-width: 480px) {
+  .released-v3-source { padding: .65rem .7rem; }
+  .released-v3-qualifiers > div { padding-left: .6rem; }
+}
