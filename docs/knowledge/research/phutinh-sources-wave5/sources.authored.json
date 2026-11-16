@@ -1,0 +1,30 @@
+{
+  "schema": "b3.phutinh-wave5-sources/1",
+  "scope": "RESEARCH_ONLY_NO_PUBLICATION",
+  "records": [
+    {
+      "cell": "quan_phu_f9:thien_di",
+      "starId": "quan_phu_f9",
+      "palaceId": "thien_di",
+      "sourceFamily": "W1_NAJ_MING_PRINT",
+      "repoPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "line": 77,
+      "quote": "七殺羊刄二官符離鄉遭配〔當生及流年官符是也又行 / 歲限在遷移宮〕",
+      "attribution": "GROUP",
+      "wave5Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": ["SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED", "COSTAR_RELATION_SCOPE", "LIMITED_TEMPORAL"]
+    },
+    {
+      "cell": "bach_ho:menh",
+      "starId": "bach_ho",
+      "palaceId": "menh",
+      "sourceFamily": "W1_NAJ_MING_PRINT",
+      "repoPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "line": 228,
+      "quote": "殺臨於身命加惡殺必定死亡羊鈴合於命宮遇白虎須當",
+      "attribution": "GROUP",
+      "wave5Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": ["SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED", "COSTAR_RELATION_SCOPE", "UNDEFINED_STAR_GROUP"]
+    }
+  ]
+}
