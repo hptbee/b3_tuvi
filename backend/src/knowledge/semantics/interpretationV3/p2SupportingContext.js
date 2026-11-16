@@ -21,8 +21,20 @@ const phaToaiR2Pins=JSON.parse(readFileSync(new URL('./supporting-pha-toai-r2-co
 freeze(phaToaiR2Pins);
 const kiepSatPins=JSON.parse(readFileSync(new URL('./supporting-kiep-sat-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(kiepSatPins);
+// SUPPORTING_TOAN_THU (J2) family: host-only Toàn Thư quyển 2 clauses (sourceKind TOAN_THU_J2; compiled family SUPPORTING_TOAN_THU only).
+const toanThu3Pins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-context-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(toanThu3Pins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
+// The compiled source family a descriptor must yield: T1 descriptors never accept a Toàn Thư unit, and the reverse.
+const expectedFamily=descriptor=>{
+ const kinds=new Set(descriptor.families.map(f=>f.sourceKind??'T1'));
+ if(kinds.size!==1)fail('SUPPORTING_CONTEXT_MIXED_SOURCE_FAMILY');
+ const kind=[...kinds][0];
+ if(kind==='T1'&&descriptor!==toanThu3Pins)return 'SUPPORTING_T1';
+ if(kind==='TOAN_THU_J2'&&descriptor===toanThu3Pins)return 'SUPPORTING_TOAN_THU';
+ return fail('SUPPORTING_CONTEXT_SOURCE_FAMILY');
+};
 
 const MAX_SOURCE_BYTES=8<<20;
 // Hash checks never turn a redirected or unbounded file into a trusted source.
@@ -76,12 +88,14 @@ export const loadP2SupportingContext=root=>loadPrepared(root,pins);
 export const loadP2SupportingThienKhongDaoContext=root=>loadPrepared(root,khongPins);
 export const loadSupportingKiepSatSources=root=>loadSources(root,kiepSatPins);
 export const loadP2SupportingKiepSatContext=root=>loadPrepared(root,kiepSatPins);
-function prepareSources(sources,relations,known){
+export const loadSupportingToanThuWave3Sources=root=>loadSources(root,toanThu3Pins);
+export const loadP2SupportingToanThuWave3Context=root=>loadPrepared(root,toanThu3Pins);
+function prepareSources(sources,relations,known,family){
  const handles=[],inventory=[];
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
   if(known.has(raw.unitId))fail('SUPPORTING_CONTEXT_DUPLICATE_ID');known.add(raw.unitId);
   const input={...context,raw},compiled=compileP2Placement(input);
-  if(!compiled.valid||compiled.sourceFamily!=='SUPPORTING_T1')fail(`SUPPORTING_CONTEXT_ENCODING_FAILED:${raw.unitId}:${compiled.errors.map(e=>e.code).join(',')}`);
+  if(!compiled.valid||compiled.sourceFamily!==family)fail(`SUPPORTING_CONTEXT_ENCODING_FAILED:${raw.unitId}:${compiled.errors.map(e=>e.code).join(',')}`);
   const prepared=prepareV3P2Unit(compiled.unit,input,relations);
   if(!prepared.valid)fail(`SUPPORTING_CONTEXT_PREPARATION_FAILED:${raw.unitId}:${prepared.errors.map(e=>e.code).join(',')}`);
   handles.push(prepared.handle);
@@ -92,7 +106,7 @@ function prepareSources(sources,relations,known){
 function loadPrepared(root,descriptor){
  const sources=loadSources(root,descriptor),corpus=loadP2ExecutionCorpus(root);
  const relations=corpus.legacy.inputs.documents.relations;
- const {handles,inventory}=prepareSources(sources,relations,new Set(corpus.entries.map(e=>e.id)));
+ const {handles,inventory}=prepareSources(sources,relations,new Set(corpus.entries.map(e=>e.id)),expectedFamily(descriptor));
  return freeze({sources,corpus,relations,handles,inventory,registry:createP2IntegrationFromCorpus(corpus,handles)});
 }
 
@@ -100,7 +114,7 @@ function loadPrepared(root,descriptor){
  * have no peer edges or touching cell disputes. Any new dependency needs a reviewed closure adapter. */
 export function verifySupportingPublishedClosure(relations,rawUnits){
  const ids=new Set(rawUnits.map(u=>u.unitId));
- const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins].find(d=>{
+ const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins].find(d=>{
   const expected=d.families.flatMap(f=>Object.keys(f.units));
   return ids.size===rawUnits.length&&expected.length===ids.size&&expected.every(id=>ids.has(id));
  });
@@ -113,7 +127,7 @@ export function verifySupportingPublishedClosure(relations,rawUnits){
 }
 function loadPublishedPrepared(root,descriptor){
  const {sources,relations}=loadPinnedSources(root,descriptor),raw=sources.contexts.flatMap(c=>c.packet.units);
- const closure=verifySupportingPublishedClosure(relations,raw),{handles,inventory}=prepareSources(sources,relations,new Set());
+ const closure=verifySupportingPublishedClosure(relations,raw),{handles,inventory}=prepareSources(sources,relations,new Set(),expectedFamily(descriptor));
  return freeze({sources,relations,handles,inventory,closure,registry:createP2Integration(handles)});
 }
 // Fixed public-executor loaders retain all pins and complete preparation without unrelated legacy migration.
@@ -123,3 +137,4 @@ export const loadPublishedP2SupportingTueCaiTuongContext=root=>loadPublishedPrep
 export const loadPublishedP2SupportingLuuHaPhaToaiContext=root=>loadPublishedPrepared(root,luuPhaPins);
 export const loadPublishedP2SupportingPhaToaiR2Context=root=>loadPublishedPrepared(root,phaToaiR2Pins);
 export const loadPublishedP2SupportingKiepSatContext=root=>loadPublishedPrepared(root,kiepSatPins);
+export const loadPublishedP2SupportingToanThuWave3Context=root=>loadPublishedPrepared(root,toanThu3Pins);

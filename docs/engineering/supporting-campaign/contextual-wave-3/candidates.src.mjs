@@ -1,0 +1,695 @@
+// Supporting contextual wave 3: hand-authored private proposals (AUTHOR ONLY; nothing here is registered, reviewed or released).
+// Input: docs/knowledge/research/phutinh-sources-wave3 (merged #645): the 46 upgraded SOURCE_READY cells with no
+// supporting-star brightness leaf. Every proposal is WITHHELD with REVIEW_NOT_PERFORMED.
+//
+// A limb is one exact segment of a witness line (Han text stays private here; public Vietnamese has none).
+//   role BASE              host-only statement (the star occupies the function palace)
+//   role BASE_COND         statement that the source itself conditions (獨守, 會吉, 相生 ...): its operands join the condition
+//   role EXCLUDES          own-entry tail whose verdict runs against or softens the base: it is the proposal's exclusion
+//   role VARIANT           own-entry tail with its own condition; disclosed in the text, never a condition of the base
+//   role TEMPORAL_EXCLUDED temporal sentence (限 / 太歲): disclosed, not a natal reading
+// Each operand named in a limb is an UNRESOLVED leaf (see OPERANDS). Nothing is inferred beyond the source.
+
+export const OPERANDS = {
+  AUSPICIOUS_SET_UNDEFINED: {
+    convention: 'RU.UNDEFINED_SET', relatedConventions: ['DSP-64'],
+    question: 'Unnamed auspicious set (吉星, 諸吉, 吉星眾, 會吉, 吉會, 吉美, 有吉): membership, count and zone of 加/會/見/同/有 are not defined in the entry. No adopted ruling defines it for supporting-star entries.',
+    effect: 'UNRESOLVED.'
+  },
+  SHA_SET_UNDEFINED: {
+    convention: 'RU.UNDEFINED_SET', relatedConventions: ['DSP-64'],
+    question: 'Unnamed malefic set (殺, 諸殺): membership, count and zone are not defined in the entry.',
+    effect: 'UNRESOLVED.'
+  },
+  NAMED_TAIL_SCOPE: {
+    convention: 'RU.READING_OPEN', relatedConventions: ['EX-1', 'DSP-64'],
+    question: 'Named tail stars (羊陀火鈴空劫, 四殺, 羊火, 空劫, 擎陀): the zone of 加/見/會/湊/有 (same palace, opposite or tam phương tứ chính) and whether one or all named stars are required are not stated. EX-1 and DSP-64 are project conventions for major-star J2 entries and are not adopted for supporting-star entries.',
+    effect: 'UNRESOLVED.'
+  },
+  HAO_KY_IDENTITY: {
+    convention: 'RU.READING_OPEN', relatedConventions: ['DSP-64'],
+    question: '耗忌 / 忌星: whether 耗 is Đại Hao, Tiểu Hao or both, whether 忌 is the natal Hóa Kỵ carrier, and the zone, are not stated.',
+    effect: 'UNRESOLVED.'
+  },
+  SOLITARY_UNDEFINED: {
+    convention: 'RU.READING_OPEN', relatedConventions: ['SOLO-DEF', 'CO-1'],
+    question: '獨守 / 單守 / 單居 for a supporting star: no main star in the palace, or no other star at all. SOLO-DEF is a project convention pending the H-P2-1 solo_host definition and is not adopted for supporting-star entries.',
+    effect: 'UNRESOLVED.'
+  },
+  COSTAR_RELATION_SCOPE: {
+    convention: 'RU.READING_OPEN', relatedConventions: ['DSP-64', 'CO-1'],
+    question: 'A named co-star joined by 同 / 會 / 見 (日月, 廉貞, 天同, 昌曲, 太陰, 紫微天府, 府相紫微, 文昌, 破殺, 文昌天相): same palace or meeting zone is not stated; 破殺 may name Phá Quân and Thất Sát or a malefic group.',
+    effect: 'UNRESOLVED.'
+  },
+  XIANG_SHENG_OPERAND: {
+    convention: 'RU.READING_OPEN', relatedConventions: [],
+    question: '相生 has no stated operand (star and palace element, star and branch, or a description of harmony). RU.READING_OPEN names this case explicitly.',
+    effect: 'UNRESOLVED.'
+  },
+  TRIET_LO_MARKER: {
+    convention: 'RU.MARKER', relatedConventions: [],
+    question: '截路空亡 (Triệt Lộ Không Vong) is a marker outside the 79-star catalog; no marker evaluator is adopted.',
+    effect: 'UNRESOLVED.'
+  },
+  QUANTITY_THRESHOLD: {
+    convention: 'RU.READING_OPEN', relatedConventions: [],
+    question: 'Counts 多 / 少 / 眾 (四殺加少者 / 多者, 空多, 殺多) have no stated threshold; 空多 does not name which Không stars count.',
+    effect: 'UNRESOLVED.'
+  },
+  QUYEN_LOC_IDENTITY: {
+    convention: 'RU.READING_OPEN', relatedConventions: ['DSP-64'],
+    question: '權祿照臨: whether 權祿 means Hóa Quyền and Hóa Lộc or includes Lộc Tồn, and the zone of 照臨, are not stated.',
+    effect: 'UNRESOLVED.'
+  },
+  THAN_SCOPE_MENH_COMMA_THAN: {
+    convention: 'RU.READING_OPEN', relatedConventions: [],
+    question: 'The clause names 身命 (Thân, Mệnh). Whether either position suffices or both are required is not stated (same open question as contextual wave 2, OD-SUP-THAN-01 draft Q1b).',
+    effect: 'UNRESOLVED.'
+  }
+};
+
+const P = { menh: 'Mệnh', huynh_de: 'Huynh Đệ', phu_the: 'Phu Thê', tu_tuc: 'Tử Tức', tai_bach: 'Tài Bạch', tat_ach: 'Tật Ách', thien_di: 'Thiên Di', no_boc: 'Nô Bộc', quan_loc: 'Quan Lộc', dien_trach: 'Điền Trạch', phuc_duc: 'Phúc Đức', phu_mau: 'Phụ Mẫu' };
+const S = { kinh_duong: 'Kình Dương', da_la: 'Đà La', hoa_tinh: 'Hỏa Tinh', linh_tinh: 'Linh Tinh', dia_khong: 'Địa Không', dia_kiep: 'Địa Kiếp', loc_ton: 'Lộc Tồn', van_xuong: 'Văn Xương', van_khuc: 'Văn Khúc', ta_phu: 'Tả Phù', huu_bat: 'Hữu Bật', thien_ma: 'Thiên Mã' };
+export const NAMES = { P, S };
+
+const NO_EXCL = 'Câu nguồn này không nêu điều kiện loại trừ.';
+const UNDEF = 'Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số.';
+const NOTPRED = 'Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.';
+const NOTDIAG = 'Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.';
+const attribution = (s, p) => `Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung ${P[p]}, câu về ${S[s]}.`;
+const disclosure = (s, p) => `Diễn giải riêng câu ${S[s]} ở cung ${P[p]} trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu.`;
+const occupy = (s, p) => `Lời luận chỉ dành cho trường hợp ${S[s]} nằm ngay trong cung ${P[p]}; ${S[s]} chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của ${S[s]} thuộc phần kiến thức chung về sao.`;
+
+/** limb helper: [id, segment, role, operands, gloss, {line, source}] */
+const L = (id, seg, role, operands, gloss, at = {}) => ({ limbId: id, segment: seg, role, operands, gloss, ...at });
+
+/**
+ * One record per cell (plus a female-native record where the source has a separate 女命 line).
+ * Fields: star, palace, line (primary J2 line), extraLines, limbs, valence, valenceRationale, domains, editorial (without
+ * attribution/disclosure defaults), cite (field -> limb ids), nativeSex, suffix, skipDefaults.
+ */
+export const CELLS = [
+  // ---------------------------------------------------------------- Kình Dương
+  { star: 'kinh_duong', palace: 'phu_mau', line: 841, valence: 'MIXED', domains: ['KIN'],
+    valenceRationale: 'Adverse base (early hình khắc, repeated thoái tổ with Nhật Nguyệt); the many-auspicious tail removes the hình. Both kept.',
+    limbs: [L('a', '擎羊刑克早', 'BASE', [], 'Kình Dương: early hình khắc.'),
+      L('b', '會日月重重退祖', 'VARIANT', ['COSTAR_RELATION_SCOPE'], 'Meeting Nhật and Nguyệt: repeatedly leaving the ancestral home/estate.'),
+      L('c', '加吉星眾免刑', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED', 'QUANTITY_THRESHOLD'], 'With many auspicious stars: spared the hình.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Kình Dương ở cung Phụ Mẫu chủ hình khắc sớm.', 'Sách ghi gặp Thái Dương, Thái Âm thì “trùng trùng thoái tổ”, tức nhiều lần rời xa nhà tổ hoặc không giữ được cơ nghiệp tổ; còn thêm nhiều cát tinh thì khỏi hình khắc.'],
+      conditionVi: 'Kình Dương tọa thủ tại cung Phụ Mẫu.',
+      exclusionVi: 'Câu nguồn nêu: thêm nhiều cát tinh thì khỏi hình khắc. Sách không kể tên các cát tinh và không nói bao nhiêu là nhiều, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không nói gặp Thái Dương, Thái Âm là cùng cung hay hội chiếu. ${NOTPRED}`,
+      detailVi: '“Hình khắc” là cách nói cổ về sự xung khắc, tổn thương trong quan hệ với người thân; ở cung Phụ Mẫu là với cha mẹ.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['b'], detailVi: ['a'] } },
+  { star: 'kinh_duong', palace: 'tat_ach', line: 684, valence: 'UNFAVOURABLE', domains: ['HEALTH', 'LONGEVITY'],
+    valenceRationale: 'Head ailment, weak limbs, facial scarring; the auspicious tail only lessens misfortune. Kept at source strength.',
+    limbs: [L('a', '擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽', 'BASE', [], 'Head-wind ailment or weak limbs; a scarred head or face prolongs life.'),
+      L('b', '加吉星災少', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: fewer misfortunes.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Kình Dương ở cung Tật Ách có chứng “đầu phong” (bệnh vùng đầu), hoặc tứ chi kém sức; đầu, mặt bị phá tướng thì được kéo dài tuổi thọ.', 'Sách ghi thêm cát tinh thì tai ách ít.'],
+      conditionVi: 'Kình Dương tọa thủ tại cung Tật Ách.',
+      exclusionVi: 'Câu nguồn nêu: thêm cát tinh thì tai ách ít. Sách không kể tên các cát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${NOTDIAG} Lời “phá tướng thì kéo dài tuổi thọ” là cách nói giải hạn của sách cổ.`,
+      detailVi: '“Phá tướng” là có vết thương, vết sẹo làm thay đổi tướng mạo.' ,
+      relationExtra: 'Câu ngay sau trong sách nói về “Dương, Linh” chung, chưa xác định là sao nào, nên không gộp vào đây.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['a'], relationNoticeVi: ['a'] } },
+
+  // ---------------------------------------------------------------- Đà La
+  { star: 'da_la', palace: 'phu_mau', line: 842, valence: 'UNFAVOURABLE', domains: ['KIN', 'LONGEVITY'],
+    valenceRationale: 'Childhood hình thương, repeated thoái tổ, living under another surname; the auspicious tail is a remedy framing (adoption, re-worship), not a reversal.',
+    limbs: [L('a', '陀羅幼年刑傷', 'BASE', [], 'Đà La: harm in childhood.'),
+      L('b', '會日月重重退祖，二姓安居', 'VARIANT', ['COSTAR_RELATION_SCOPE'], 'Meeting Nhật and Nguyệt: repeated thoái tổ; settles under two surnames.'),
+      L('c', '加吉星入贅過房，或重拜二姓延生', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: marries into the wife’s family or is adopted out, or re-worships parents of another surname to prolong life.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Đà La ở cung Phụ Mẫu chủ thuở nhỏ có hình thương.', 'Sách ghi gặp Thái Dương, Thái Âm thì nhiều lần thoái tổ, sống yên dưới hai họ; thêm cát tinh thì ở rể hoặc làm con nuôi nhà khác, hoặc bái lại cha mẹ họ khác để được kéo dài sự sống.'],
+      conditionVi: 'Đà La tọa thủ tại cung Phụ Mẫu.',
+      exclusionVi: NO_EXCL,
+      cautionVi: `Sách không nói gặp Thái Dương, Thái Âm là cùng cung hay hội chiếu, không kể tên các cát tinh, và không tách rõ vế “hai họ” thuộc vế nào. ${NOTPRED}`,
+      detailVi: '“Nhị tính” (hai họ) là cách nói cổ về việc sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi; “thoái tổ” là rời xa nhà tổ hoặc không giữ được cơ nghiệp tổ.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['a'], cautionVi: ['b', 'c'], detailVi: ['b', 'c'] } },
+  { star: 'da_la', palace: 'dien_trach', line: 785, valence: 'UNFAVOURABLE', domains: ['PROPERTY', 'WEALTH'],
+    valenceRationale: 'Thoái tổ and hard living; auspicious tail: nothing first, something later; Không Kiếp tail: nothing at all.',
+    limbs: [L('a', '陀羅退祖辛勤度日', 'BASE', [], 'Đà La: leaves the ancestral estate, lives by hard toil.'),
+      L('b', '加吉星先無後有', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: nothing first, possessions later.'),
+      L('c', '加空劫全無', 'VARIANT', ['NAMED_TAIL_SCOPE'], 'With Địa Không / Địa Kiếp: nothing at all.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Đà La ở cung Điền Trạch chủ thoái tổ, sống ngày tháng vất vả.', 'Sách ghi thêm cát tinh thì trước không sau có; thêm Địa Không, Địa Kiếp thì hoàn toàn không có.'],
+      conditionVi: 'Đà La tọa thủ tại cung Điền Trạch.',
+      exclusionVi: 'Câu nguồn nêu: thêm cát tinh thì trước không sau có. Sách không kể tên các cát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${UNDEF} ${NOTPRED}`,
+      detailVi: '“Thoái tổ” là rời xa nhà tổ hoặc không giữ được ruộng đất, nhà cửa của tổ tiên.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['b', 'c'], detailVi: ['a'] } },
+  { star: 'da_la', palace: 'quan_loc', line: 761, valence: 'UNFAVOURABLE', domains: ['CAREER', 'STATUS'],
+    valenceRationale: 'Solitary: ordinary; even with auspicious stars only empty fame. Both limbs are modest-to-adverse.',
+    limbs: [L('a', '陀羅獨守平常', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Đà La alone: ordinary.'),
+      L('b', '加吉星亦虛名而已', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: still only empty fame.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Đà La độc thủ ở cung Quan Lộc thì bình thường.', 'Sách ghi dù thêm cát tinh cũng chỉ là hư danh mà thôi.'],
+      conditionVi: 'Đà La tọa thủ tại cung Quan Lộc; câu nguồn nói Đà La độc thủ.',
+      exclusionVi: NO_EXCL,
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ (không có chính tinh, hay không có sao nào khác), và không kể tên các cát tinh, nên lời luận chưa xác định được trên lá số. ${NOTPRED}`,
+      detailVi: '“Hư danh” là có tiếng mà không có thực quyền, thực lợi.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['a'], cautionVi: ['a', 'b'], detailVi: ['b'] } },
+  { star: 'da_la', palace: 'tat_ach', line: 683, valence: 'UNFAVOURABLE', domains: ['HEALTH', 'LONGEVITY'],
+    valenceRationale: 'Childhood misfortune, injury to lips, teeth, head and face; only with injury or scarring is life prolonged. Kept at source strength.',
+    limbs: [L('a', '陀羅幼年災，磨唇齒頭面，有傷破方可延壽', 'BASE', [], 'Đà La: childhood misfortune; lips, teeth, head and face worn or hurt; only with injury or scarring can life be prolonged.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Đà La ở cung Tật Ách chủ thuở nhỏ gặp tai ách, môi, răng, đầu, mặt bị tổn thương; sách cho rằng có thương tích, phá tướng thì mới kéo dài được tuổi thọ.'],
+      conditionVi: 'Đà La tọa thủ tại cung Tật Ách.',
+      exclusionVi: NO_EXCL,
+      cautionVi: `${NOTDIAG} Lời “có thương tích thì mới kéo dài tuổi thọ” là cách nói giải hạn của sách cổ.`,
+      detailVi: '“Phá tướng” là có vết thương, vết sẹo làm thay đổi tướng mạo.',
+      relationExtra: 'Một câu phú ở quyển 3 nói chung về Cự Môn cùng Kình Dương, Đà La ở Tật Ách; câu ấy có chủ thể ghép nên không gộp vào đây.' },
+    cite: { paragraphs: ['a'], conditionVi: ['a'], exclusionVi: ['a'], cautionVi: ['a'], detailVi: ['a'], relationNoticeVi: ['a'] } },
+
+  // ---------------------------------------------------------------- Hỏa Tinh
+  { star: 'hoa_tinh', palace: 'phu_mau', line: 843, valence: 'UNFAVOURABLE', domains: ['KIN', 'LONGEVITY'],
+    valenceRationale: 'Solitary: cô khắc, life prolonged under two surnames; auspicious tail: peaceful.',
+    limbs: [L('a', '火星獨守孤克，二姓延生', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Hỏa Tinh alone: isolation and hình khắc; life prolonged under two surnames.'),
+      L('b', '加吉星平和', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: peaceful.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hỏa Tinh độc thủ ở cung Phụ Mẫu chủ cô khắc; sống dưới hai họ thì được kéo dài sự sống.', 'Sách ghi thêm cát tinh thì bình hòa.'],
+      conditionVi: 'Hỏa Tinh tọa thủ tại cung Phụ Mẫu; câu nguồn nói Hỏa Tinh độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: thêm cát tinh thì bình hòa. Sách không kể tên các cát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ. ${NOTPRED}`,
+      detailVi: '“Cô khắc” là lẻ loi và xung khắc với người thân; “nhị tính” là sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['a'] } },
+  { star: 'hoa_tinh', palace: 'phuc_duc', line: 813, valence: 'UNFAVOURABLE', domains: ['FORTUNE'],
+    valenceRationale: 'Unease and hard toil; the auspicious tail adds late-life fulfilment without removing the toil.',
+    limbs: [L('a', '火星欠安勞力辛勤', 'BASE', [], 'Hỏa Tinh: unease, toil and hardship.'),
+      L('b', '加吉星晚年遂誌', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: fulfilment in late years.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hỏa Tinh ở cung Phúc Đức chủ kém yên ổn, lao lực, vất vả.', 'Sách ghi thêm cát tinh thì về già được toại chí.'],
+      conditionVi: 'Hỏa Tinh tọa thủ tại cung Phúc Đức.',
+      exclusionVi: NO_EXCL,
+      cautionVi: `Sách không kể tên các cát tinh, nên vế về già toại chí chưa xác định được trên lá số. ${NOTPRED}`,
+      detailVi: '“Toại chí” là đạt được điều mình mong muốn.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['a'], cautionVi: ['b'], detailVi: ['b'] } },
+  { star: 'hoa_tinh', palace: 'dien_trach', line: 786, valence: 'UNFAVOURABLE', domains: ['PROPERTY', 'WEALTH'],
+    valenceRationale: 'Solitary: thoái tổ nghiệp; auspicious tail: nothing first, something later; Không Kiếp tail: nothing at all.',
+    limbs: [L('a', '火星獨守，退祖業', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Hỏa Tinh alone: loses the ancestral estate.'),
+      L('b', '會吉星先無後有', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'Meeting auspicious stars: nothing first, possessions later.'),
+      L('c', '加空劫全無', 'VARIANT', ['NAMED_TAIL_SCOPE'], 'With Địa Không / Địa Kiếp: nothing at all.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hỏa Tinh độc thủ ở cung Điền Trạch chủ thoái tổ nghiệp.', 'Sách ghi gặp cát tinh thì trước không sau có; thêm Địa Không, Địa Kiếp thì hoàn toàn không có.'],
+      conditionVi: 'Hỏa Tinh tọa thủ tại cung Điền Trạch; câu nguồn nói Hỏa Tinh độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: gặp cát tinh thì trước không sau có. Sách không kể tên các cát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ. ${UNDEF} ${NOTPRED}`,
+      detailVi: '“Thoái tổ nghiệp” là không giữ được ruộng đất, nhà cửa của tổ tiên.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a', 'b', 'c'], detailVi: ['a'] } },
+  { star: 'hoa_tinh', palace: 'thien_di', line: 709, valence: 'UNFAVOURABLE', domains: ['TRAVEL', 'WEALTH'],
+    valenceRationale: 'Solitary: unease away from home; auspicious tail: gain amid turmoil; Dương Đà Không Kiếp tail: disputes, little fulfilment.',
+    limbs: [L('a', '火星獨守出外不安', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Hỏa Tinh alone: no peace when going out.'),
+      L('b', '加吉星鬧中進財', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: gains money amid bustle.'),
+      L('c', '加羊陀空劫招是非在外少遂誌', 'VARIANT', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Không, Kiếp: invites disputes; little fulfilment abroad.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hỏa Tinh độc thủ ở cung Thiên Di chủ ra ngoài không yên.', 'Sách ghi thêm cát tinh thì giữa chỗ ồn ào mà kiếm được tiền; thêm Kình Dương, Đà La, Địa Không, Địa Kiếp thì chuốc thị phi, ở ngoài ít được toại chí.'],
+      conditionVi: 'Hỏa Tinh tọa thủ tại cung Thiên Di; câu nguồn nói Hỏa Tinh độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: thêm cát tinh thì giữa chỗ ồn ào mà kiếm được tiền. Sách không kể tên các cát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ. ${UNDEF} ${NOTPRED}`,
+      detailVi: '“Thị phi” là chuyện tranh cãi, điều tiếng.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a', 'b', 'c'], detailVi: ['c'] } },
+
+  // ---------------------------------------------------------------- Linh Tinh
+  { star: 'linh_tinh', palace: 'phu_mau', line: 844, valence: 'UNFAVOURABLE', domains: ['KIN'],
+    valenceRationale: 'Hình khắc and solitude; living under two surnames, re-worshipping parents, marrying in or adoption. No conditional limb.',
+    limbs: [L('a', '鈴星刑克孤單，二姓安居，重拜父母，入贅過房', 'BASE', [], 'Linh Tinh: hình khắc and solitude; settles under two surnames, re-worships parents, marries into the wife’s family or is adopted out.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Linh Tinh ở cung Phụ Mẫu chủ hình khắc, cô đơn; sống yên dưới hai họ, bái lại cha mẹ, ở rể hoặc làm con nuôi nhà khác.'],
+      conditionVi: 'Linh Tinh tọa thủ tại cung Phụ Mẫu.',
+      exclusionVi: NO_EXCL,
+      cautionVi: `Sách không nói các cách “hai họ”, ở rể, làm con nuôi là lời giải hay là hệ quả. ${NOTPRED}`,
+      detailVi: '“Nhị tính” là sống với họ khác; “trùng bái phụ mẫu” là nhận thêm cha mẹ nuôi; “quá phòng” là làm con nuôi nhà khác.' },
+    cite: { paragraphs: ['a'], conditionVi: ['a'], exclusionVi: ['a'], cautionVi: ['a'], detailVi: ['a'] } },
+  { star: 'linh_tinh', palace: 'phuc_duc', line: 814, valence: 'UNFAVOURABLE', domains: ['FORTUNE'],
+    valenceRationale: 'Toil; auspicious tail: peaceful; solitary tail: hardship.',
+    limbs: [L('a', '鈴星勞苦', 'BASE', [], 'Linh Tinh: toil and hardship.'),
+      L('b', '加吉星平和', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: peaceful.'),
+      L('c', '獨守辛勤', 'VARIANT', ['SOLITARY_UNDEFINED'], 'Alone: hard toil.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Linh Tinh ở cung Phúc Đức chủ lao khổ.', 'Sách ghi thêm cát tinh thì bình hòa; độc thủ thì vất vả.'],
+      conditionVi: 'Linh Tinh tọa thủ tại cung Phúc Đức.',
+      exclusionVi: 'Câu nguồn nêu: thêm cát tinh thì bình hòa. Sách không kể tên các cát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ. ${NOTPRED}`,
+      detailVi: '“Lao khổ” là vất vả, nhọc nhằn.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['c'], detailVi: ['a'] } },
+  { star: 'linh_tinh', palace: 'thien_di', line: 710, valence: 'MIXED', domains: ['TRAVEL'],
+    valenceRationale: 'With auspicious stars: good abroad; with Dương, Hỏa, Linh, Không, Kiếp: insufficient, invites disputes.',
+    limbs: [L('a', '鈴星有吉星同在外吉', 'BASE_COND', ['AUSPICIOUS_SET_UNDEFINED'], 'Linh Tinh with auspicious stars: good away from home.'),
+      L('b', '加羊火鈴空劫不足招是非', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Hỏa, Linh, Không, Kiếp: insufficient, invites disputes.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Linh Tinh ở cung Thiên Di có cát tinh cùng thì ra ngoài tốt.', 'Sách ghi thêm Kình Dương, Hỏa Tinh, Linh, Địa Không, Địa Kiếp thì không đủ đầy, chuốc thị phi.'],
+      conditionVi: 'Linh Tinh tọa thủ tại cung Thiên Di; câu nguồn nói có cát tinh cùng.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Hỏa Tinh, Linh, Địa Không, Địa Kiếp thì không đủ đầy, chuốc thị phi. Sách không nói gặp ở cùng cung hay hội chiếu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không kể tên các cát tinh. Vế sau tự nhắc lại chữ “Linh” trong nhóm sát tinh; sách không giải thích. ${NOTPRED}`,
+      detailVi: '“Thị phi” là chuyện tranh cãi, điều tiếng.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a', 'b'], detailVi: ['b'] } },
+
+  // ---------------------------------------------------------------- Địa Không / Địa Kiếp (Mệnh)
+  { star: 'dia_khong', palace: 'menh', line: 506, extraLines: [509], valence: 'MIXED', domains: ['CHARACTER', 'WEALTH', 'STATUS', 'RELIGION'],
+    valenceRationale: 'Strongly adverse paragraph (bad nature, empty undertakings, no gathering of wealth, “Đoạn Kiều”, lowly with many sát); the verse adds monastic life and praise with Xương/Tướng and a favourable reading with tứ sát at Thân Mệnh. Both polarities kept.',
+    limbs: [
+      L('a', '地空乃空亡之神，性惡作事虛空，不行正道，成敗多端不聚財，退祖榮昌', 'BASE', [], 'Địa Không is the spirit of emptiness: bad nature, empty undertakings, not on the right path, many rises and falls, wealth does not gather; thoái tổ vinh xương.'),
+      L('b', '空多不吉，名曰斷橋', 'VARIANT', ['QUANTITY_THRESHOLD'], 'With many Không: not good, called Đoạn Kiều (broken bridge).'),
+      L('c', '有吉禍輕', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: misfortune is light.'),
+      L('d', '四殺加少者平常論', 'EXCLUDES', ['NAMED_TAIL_SCOPE', 'QUANTITY_THRESHOLD'], 'With few of the four sát: judged ordinary.'),
+      L('e', '多者下賤', 'VARIANT', ['NAMED_TAIL_SCOPE', 'QUANTITY_THRESHOLD'], 'With many: lowly.'),
+      L('f', '太歲二限遇逢，有正曜星加吉者平安，經雲：項羽英雄，限到天空而喪國', 'TEMPORAL_EXCLUDED', [], 'Thái Tuế and the two hạn: temporal, not a natal reading.'),
+      L('g', '命坐地空定出家', 'BASE', [], 'Verse: Địa Không seated in Mệnh, certainly leaves home for religious life.', { line: 509 }),
+      L('h', '文昌天相實堪誇', 'VARIANT', ['COSTAR_RELATION_SCOPE'], 'Verse: with Văn Xương, Thiên Tướng truly praiseworthy.', { line: 509 }),
+      L('i', '若逢四殺同身命，受蔭承恩福可佳', 'EXCLUDES', ['NAMED_TAIL_SCOPE', 'THAN_SCOPE_MENH_COMMA_THAN'], 'Verse: meeting the four sát together at Thân/Mệnh: receives protection and favour, fortune good.', { line: 509 })],
+    editorial: {
+      paragraphs: [
+        'Theo Toàn Thư, Địa Không ở cung Mệnh là thần không vong: tính xấu, làm việc hư không, không theo chính đạo, thành bại nhiều phen, không tụ được tiền của; sách ghi “thoái tổ vinh xương”.',
+        'Sách ghi nhiều sao Không thì không tốt, gọi là “Đoạn Kiều” (cầu gãy); có cát tinh thì họa nhẹ; thêm ít trong tứ sát thì luận bình thường, thêm nhiều thì hạ tiện.',
+        'Bài phú về Địa Không nhập Mệnh viết “định xuất gia”, tức đi tu; gặp Văn Xương, Thiên Tướng thì thật đáng khen; nếu gặp tứ sát cùng ở Thân, Mệnh thì được hưởng phúc ấm, ơn trên, phúc tốt.'],
+      conditionVi: 'Địa Không tọa thủ tại cung Mệnh.',
+      exclusionVi: 'Câu nguồn nêu ba vế làm nhẹ hoặc đổi lời luận: có cát tinh thì họa nhẹ; thêm ít trong tứ sát thì luận bình thường; gặp tứ sát cùng ở Thân, Mệnh thì phúc tốt. Sách không định nghĩa các nhóm sao, ngưỡng ít hay nhiều, và không nói cần cả Thân lẫn Mệnh hay chỉ một, nên các vế này chưa xác định được trên lá số.',
+      cautionVi: `Câu “thoái tổ vinh xương” có thể hiểu là rời tổ mà sau được vinh hiển, hoặc làm suy cơ nghiệp tổ vốn thịnh; sách không nói rõ. Lời “định xuất gia” là chữ của bài phú, không phải lời đoán chắc chắn cho một người cụ thể. ${NOTPRED}`,
+      detailVi: '“Tứ sát” theo cách gọi truyền thống là Kình Dương, Đà La, Hỏa Tinh, Linh Tinh; “hạ tiện” là thấp kém.',
+      relationExtra: 'Câu về Thái Tuế và đại, tiểu hạn gặp Địa Không thuộc phần vận hạn, không gộp vào lời luận bản mệnh này. Câu riêng về nữ mệnh có Địa Không đơn thủ được giữ ở một mục riêng.' },
+    cite: { paragraphs: ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i'], conditionVi: ['a'], exclusionVi: ['c', 'd', 'i'], cautionVi: ['a', 'g'], detailVi: ['d', 'e'], relationNoticeVi: ['f'] } },
+  { star: 'dia_khong', palace: 'menh', line: 507, suffix: 'female', nativeSex: 'female', valence: 'UNFAVOURABLE', domains: ['MARRIAGE', 'STATUS', 'MORALITY'],
+    valenceRationale: 'Female native with Địa Không alone: only a concubine, courtesan or servant. Adverse social-status reading kept at source strength (OD-INTERP-02).',
+    limbs: [L('a', '女命單守只可為偏房妓婢', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Female native, Địa Không alone: can only be a concubine, courtesan or maidservant.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, nữ mệnh có Địa Không đơn thủ ở cung Mệnh thì sách cho là chỉ có thể làm vợ lẽ, kỹ nữ hay tì nữ.'],
+      conditionVi: 'Địa Không tọa thủ tại cung Mệnh của nữ mệnh; câu nguồn nói Địa Không đơn thủ.',
+      exclusionVi: NO_EXCL,
+      cautionVi: `Sách không định nghĩa “đơn thủ” cho sao phụ, nên lời luận chưa xác định được trên lá số. Lời này phản ánh cách nhìn về thân phận người nữ trong sách cổ. ${NOTPRED}`,
+      detailVi: '“Thiên phòng” là vợ lẽ; “kỹ” là kỹ nữ; “tì” là người hầu gái.',
+      relationExtra: 'Đoạn chung về Địa Không ở cung Mệnh được giữ ở một mục riêng.' },
+    cite: { paragraphs: ['a'], conditionVi: ['a'], exclusionVi: ['a'], cautionVi: ['a'], detailVi: ['a'], relationNoticeVi: ['a'] } },
+  { star: 'dia_kiep', palace: 'menh', line: 499, extraLines: [502], valence: 'UNFAVOURABLE', domains: ['CHARACTER', 'MORALITY', 'LONGEVITY', 'HEALTH'],
+    valenceRationale: 'Spirit of robbery and killing: bad nature, reckless, deviant; with many sát in tam phương tứ chính judged short-lived; verse: illness or haste, many troubles, with Dương and Hỏa hard household toil. Auspicious stars only lighten the misfortune.',
+    limbs: [
+      L('a', '地劫火，乃劫殺之神，性惡作事疏狂，動靜增惡，不行正道，為邪僻之事', 'BASE', [], 'Địa Kiếp (fire) is the spirit of robbery and killing: bad nature, reckless, worsening in motion and rest, not on the right path, does deviant things.'),
+      L('b', '有吉禍輕', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: misfortune is light.'),
+      L('c', '三方四正加殺多者夭壽論', 'VARIANT', ['SHA_SET_UNDEFINED', 'QUANTITY_THRESHOLD'], 'With many sát in tam phương tứ chính: judged as short-lived.'),
+      L('d', '地劫從來生發疾', 'BASE', [], 'Verse: Địa Kiếp has always brought fa ji (sudden ailment, or swift action; reading open).', { line: 502 }),
+      L('e', '命中相遇多啾唧', 'BASE', [], 'Verse: met in Mệnh, many petty troubles and complaints.', { line: 502 }),
+      L('f', '若遇羊火在其中，辛苦持家防內室', 'VARIANT', ['NAMED_TAIL_SCOPE'], 'Verse: if Dương and Hỏa are among them, toil to keep the household; guard the inner chamber.', { line: 502 })],
+    editorial: {
+      paragraphs: [
+        'Theo Toàn Thư, Địa Kiếp (hành Hỏa) ở cung Mệnh là thần kiếp sát: tính xấu, làm việc ngông cuồng, động hay tĩnh đều thêm điều xấu, không theo chính đạo, làm những việc tà lệch.',
+        'Sách ghi có cát tinh thì họa nhẹ; tam phương tứ chính thêm nhiều sát tinh thì luận là “yểu thọ”.',
+        'Bài phú về Địa Kiếp nhập Mệnh viết Địa Kiếp xưa nay “sinh phát tật”, gặp ở Mệnh thì nhiều chuyện lôi thôi, phiền muộn; nếu gặp Kình Dương, Hỏa Tinh trong đó thì vất vả giữ nhà, phải phòng việc trong nhà.'],
+      conditionVi: 'Địa Kiếp tọa thủ tại cung Mệnh.',
+      exclusionVi: 'Câu nguồn nêu: có cát tinh thì họa nhẹ. Sách không kể tên các cát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Chữ “phát tật” trong bài phú có thể hiểu là sinh bệnh, hoặc là nhanh, gấp; sách không nói rõ. Lời “yểu thọ” là cách luận của sách cổ khi có nhiều sát tinh, không phải lời đoán về tuổi thọ của một người cụ thể; sách cũng không kể tên các sát tinh và không nói bao nhiêu là nhiều. ${NOTPRED}`,
+      detailVi: '“Tam phương tứ chính” là cung Mệnh cùng hai cung tam hợp và cung xung chiếu; “phòng nội thất” là phải giữ gìn việc trong nhà, người trong nhà.',
+      relationExtra: 'Câu riêng về nữ mệnh có Địa Kiếp được giữ ở một mục riêng; bài phú về Địa Kiếp gặp đại, tiểu hạn thuộc phần vận hạn.' },
+    cite: { paragraphs: ['a', 'b', 'c', 'd', 'e', 'f'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['c', 'd'], detailVi: ['c', 'f'], relationNoticeVi: ['a'] } },
+  { star: 'dia_kiep', palace: 'menh', line: 500, suffix: 'female', nativeSex: 'female', valence: 'UNFAVOURABLE', domains: ['MARRIAGE', 'STATUS', 'MORALITY'],
+    valenceRationale: 'Female native with Địa Kiếp in Mệnh: only a concubine, courtesan or servant. Adverse social-status reading kept at source strength (OD-INTERP-02).',
+    limbs: [L('a', '女命只可為偏房妓婢而已', 'BASE', [], 'Female native: can only be a concubine, courtesan or maidservant.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, nữ mệnh có Địa Kiếp ở cung Mệnh thì sách cho là chỉ có thể làm vợ lẽ, kỹ nữ hay tì nữ mà thôi.'],
+      conditionVi: 'Địa Kiếp tọa thủ tại cung Mệnh của nữ mệnh.',
+      exclusionVi: NO_EXCL,
+      cautionVi: `Lời này phản ánh cách nhìn về thân phận người nữ trong sách cổ. ${NOTPRED}`,
+      detailVi: '“Thiên phòng” là vợ lẽ; “kỹ” là kỹ nữ; “tì” là người hầu gái.',
+      relationExtra: 'Đoạn chung về Địa Kiếp ở cung Mệnh được giữ ở một mục riêng.' },
+    cite: { paragraphs: ['a'], conditionVi: ['a'], exclusionVi: ['a'], cautionVi: ['a'], detailVi: ['a'], relationNoticeVi: ['a'] } },
+
+  // ---------------------------------------------------------------- Lộc Tồn
+  { star: 'loc_ton', palace: 'phu_mau', line: 840, valence: 'MIXED', domains: ['KIN', 'WEALTH'],
+    valenceRationale: 'No hình khắc; with Không, Kiếp, Dương, Đà, Hỏa, Linh: early loss of the father’s wealth, hình thương, cannot build a household.',
+    limbs: [L('a', '祿存無克', 'BASE', [], 'Lộc Tồn: no hình khắc.'),
+      L('b', '加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Không, Kiếp, Dương, Đà, Hỏa, Linh: early loss of the father’s wealth, harm, cannot establish own household.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Phụ Mẫu thì không hình khắc.', 'Sách ghi thêm Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sớm phá tài sản của cha, lại có hình thương, không tự lập được gia kế.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Phụ Mẫu.',
+      exclusionVi: 'Câu nguồn nêu: thêm Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sớm phá tài của cha, có hình thương. Sách không nói gặp ở cùng cung hay hội chiếu và cần đủ hay chỉ một sao, nên vế này chưa xác định được trên lá số.',
+      cautionVi: NOTPRED,
+      detailVi: '“Gia kế” là cơ nghiệp, kế sinh nhai của gia đình.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['b'], detailVi: ['b'] } },
+  { star: 'loc_ton', palace: 'phuc_duc', line: 809, valence: 'MIXED', domains: ['FORTUNE'],
+    valenceRationale: 'Lifelong deep fortune and calm; auspicious tail adds joy; malefic tail: no peace of body and mind.',
+    limbs: [L('a', '祿存終身福厚安靜處世', 'BASE', [], 'Lộc Tồn: lifelong deep fortune, lives calmly.'),
+      L('b', '加吉星有喜有福', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: joy and fortune.'),
+      L('c', '見羊陀火鈴空劫，心身不得寧靜', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'Seeing Dương, Đà, Hỏa, Linh, Không, Kiếp: body and mind find no peace.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Phúc Đức chủ suốt đời phúc dày, sống yên tĩnh.', 'Sách ghi thêm cát tinh thì có vui, có phúc; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thân và tâm không được yên.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Phúc Đức.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thân tâm không yên. Sách không nói gặp ở cùng cung hay hội chiếu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${UNDEF} ${NOTPRED}`,
+      detailVi: '“Phúc hậu” là phúc dày, được hưởng nhiều điều tốt.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['b', 'c'], detailVi: ['a'] } },
+  { star: 'loc_ton', palace: 'quan_loc', line: 759, valence: 'FAVOURABLE', domains: ['CAREER', 'WEALTH', 'STATUS'],
+    valenceRationale: 'Meeting auspicious stars: good in civil and military paths, wealth and office both fine, descendants with rank.',
+    limbs: [L('a', '祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美', 'BASE_COND', ['AUSPICIOUS_SET_UNDEFINED'], 'Lộc Tồn meeting auspicious stars: civil and military both good; wealth and office both fine; descendants with rank; fine in all palaces.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Quan Lộc gặp cát tinh thì văn võ đều tốt, tài và quan đều đẹp, con cháu có tước lộc; sách nói ở các cung đều đẹp.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Quan Lộc; câu nguồn nói gặp cát tinh.',
+      exclusionVi: NO_EXCL,
+      cautionVi: `Sách không kể tên các cát tinh và không nói gặp ở cùng cung hay hội chiếu, nên lời luận chưa xác định được trên lá số. ${NOTPRED}`,
+      detailVi: '“Tước trật” là phẩm hàm, chức tước.' },
+    cite: { paragraphs: ['a'], conditionVi: ['a'], exclusionVi: ['a'], cautionVi: ['a'], detailVi: ['a'] } },
+  { star: 'loc_ton', palace: 'no_boc', line: 731, valence: 'MIXED', domains: ['SERVANTS'],
+    valenceRationale: 'Many servants; auspicious tail: they guard the master and help build the house; malefic and Hao Kỵ tail: lacking strength.',
+    limbs: [L('a', '祿存奴仆多', 'BASE', [], 'Lộc Tồn: many servants.'),
+      L('b', '加吉星衛主起家', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: they guard the master and help build the household.'),
+      L('c', '見羊陀火鈴耗忌欠力', 'EXCLUDES', ['NAMED_TAIL_SCOPE', 'HAO_KY_IDENTITY'], 'Seeing Dương, Đà, Hỏa, Linh, Hao, Kỵ: lacking strength.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Nô Bộc chủ có nhiều người dưới, người giúp việc.', 'Sách ghi thêm cát tinh thì người dưới bảo vệ chủ, giúp dựng nhà; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hao, Kỵ thì kém sức.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Nô Bộc.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hao, Kỵ thì kém sức. Sách không nói Hao là Đại Hao hay Tiểu Hao, Kỵ là sao nào, và gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${UNDEF} ${NOTPRED}`,
+      detailVi: '“Nô bộc” theo sách cổ là tôi tớ; nay thường hiểu là người dưới quyền, người giúp việc.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['b', 'c'], detailVi: ['a'] } },
+  { star: 'loc_ton', palace: 'thien_di', line: 706, extraLines: [{ source: 'J3', line: 510 }], valence: 'MIXED', domains: ['TRAVEL', 'WEALTH'],
+    valenceRationale: 'Abroad food and income as wished; with malefics, dissatisfaction with others. J3 verse: at Tý/Ngọ in Thiên Di, met by Thân/Mệnh, favourable for income.',
+    limbs: [L('a', '祿存出外衣祿遂心', 'BASE', [], 'Lộc Tồn: away from home, clothing and income as wished.'),
+      L('b', '會羊陀火鈴空劫與人多不足意', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'Meeting Dương, Đà, Hỏa, Linh, Không, Kiếp: much dissatisfaction with others.'),
+      L('c', '祿存子午位遷移身命逢之利祿宜', 'VARIANT', ['THAN_SCOPE_MENH_COMMA_THAN'], 'J3 verse: Lộc Tồn at Tý or Ngọ in Thiên Di, met by Thân and Mệnh: income is favoured.', { source: 'J3', line: 510 })],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Thiên Di chủ ra ngoài cơm áo, lộc ăn được vừa lòng.', 'Sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì với người ngoài nhiều điều không vừa ý.', 'Một câu phú ở quyển 3 viết Lộc Tồn ở Tý hoặc Ngọ tại cung Thiên Di, Thân Mệnh gặp thì lợi về lộc.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Thiên Di.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều điều không vừa ý. Sách không nói gặp ở cùng cung hay hội chiếu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Câu phú không nói cần cả Thân lẫn Mệnh hay chỉ một. ${NOTPRED}`,
+      detailVi: '“Y lộc” là cơm áo, bổng lộc.',
+      attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Lộc Tồn; và một câu phú về Lộc Tồn ở quyển 3.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['c'], detailVi: ['a'], attributionVi: ['a', 'c'] } },
+  { star: 'loc_ton', palace: 'tai_bach', line: 656, valence: 'MIXED', domains: ['WEALTH'],
+    valenceRationale: 'Rich, granaries full; auspicious tail: wealth comes without toil; malefic, Hao Kỵ tail: nothing first, something later.',
+    limbs: [L('a', '祿存富足倉箱堆金積玉', 'BASE', [], 'Lộc Tồn: rich and sufficient; granaries and chests full, gold and jade piled up.'),
+      L('b', '加吉美不待勞而財自加', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: wealth increases without waiting for toil.'),
+      L('c', '羊陀火鈴空劫耗忌先無後有', 'EXCLUDES', ['NAMED_TAIL_SCOPE', 'HAO_KY_IDENTITY'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp, Hao, Kỵ: nothing first, possessions later.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Tài Bạch chủ giàu đủ, kho lẫm đầy, vàng ngọc chất chồng.', 'Sách ghi thêm cát tinh thì không đợi vất vả mà tiền của tự tăng; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao, Kỵ thì trước không sau có.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Tài Bạch.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao, Kỵ thì trước không sau có. Sách không nói Hao, Kỵ là sao nào và gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${UNDEF} ${NOTPRED}`,
+      detailVi: '“Trước không sau có” là lúc đầu chưa có của, về sau mới có.',
+      relationExtra: 'Câu phú ở quyển 3 về Lộc Tồn giữ cung tài, trạch là câu ghép hai cung, chỉ dùng để đối chiếu.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['b', 'c'], detailVi: ['c'], relationNoticeVi: ['a'] } },
+  { star: 'loc_ton', palace: 'tu_tuc', line: 627, valence: 'UNFAVOURABLE', domains: ['FERTILITY', 'KIN'],
+    valenceRationale: 'Few children: suits a child of a concubine or one adopted child; auspicious tail: one; fire and malefic tail: solitude and harm.',
+    limbs: [L('a', '祿存主孤宜庶出一螟蛉之子', 'BASE', [], 'Lộc Tồn: solitary (few offspring); suits a child by a secondary wife, or one adopted child.'),
+      L('b', '加吉星有一人', 'EXCLUDES', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: one.'),
+      L('c', '加火星諸殺孤刑', 'VARIANT', ['NAMED_TAIL_SCOPE', 'SHA_SET_UNDEFINED'], 'With Hỏa Tinh and the malefics: solitude and harm.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Tử Tức chủ cô, nên có con thứ xuất hoặc một người con nuôi.', 'Sách ghi thêm cát tinh thì “có một người”; thêm Hỏa Tinh và các sát tinh thì cô độc, hình khắc.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Tử Tức.',
+      exclusionVi: 'Câu nguồn nêu: thêm cát tinh thì có một người. Sách không kể tên các cát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Sách không kể tên các sát tinh. ${NOTPRED}`,
+      detailVi: '“Thứ xuất” là con của vợ lẽ; “minh linh” là con nuôi.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a', 'c'], detailVi: ['a'] } },
+  { star: 'loc_ton', palace: 'phu_the', line: 594, valence: 'MIXED', domains: ['MARRIAGE'],
+    valenceRationale: 'With tương sinh no hình khắc; spouse advice; malefic and Triệt Lộ tail: solitude.',
+    limbs: [L('a', '祿存相生無克，妻宜年少並頭遲娶者', 'BASE_COND', ['XIANG_SHENG_OPERAND'], 'Lộc Tồn in tương sinh: no hình khắc; the wife should be young, bing tou (same age?); suits one who marries late.'),
+      L('b', '加羊陀火鈴空劫見截路空亡孤單', 'EXCLUDES', ['NAMED_TAIL_SCOPE', 'TRIET_LO_MARKER'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp, or seeing Triệt Lộ Không Vong: solitude.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Phu Thê mà tương sinh thì không hình khắc; sách ghi “thê nghi niên thiếu tịnh đầu, trì thú giả”, tức vợ nên ít tuổi, hợp với người lấy vợ muộn.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, hoặc gặp Triệt Lộ Không Vong thì cô đơn.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Phu Thê; câu nguồn nói tương sinh.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, hoặc gặp Triệt Lộ Không Vong thì cô đơn. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không nói “tương sinh” là giữa sao với cung hay với điều gì, và chữ “tịnh đầu” có thể hiểu là ngang tuổi; sách không giải thích. ${NOTPRED}`,
+      detailVi: '“Triệt Lộ Không Vong” là một ký hiệu cổ về sự cản trở, nằm ngoài danh mục sao của lá số này.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['b'] } },
+  { star: 'loc_ton', palace: 'huynh_de', line: 571, valence: 'MIXED', domains: ['KIN'],
+    valenceRationale: 'With tương sinh there are siblings; seeing malefics: harm and resentment.',
+    limbs: [L('a', '祿存相生有兄弟', 'BASE_COND', ['XIANG_SHENG_OPERAND'], 'Lộc Tồn in tương sinh: has siblings.'),
+      L('b', '見殺克害招怨', 'EXCLUDES', ['SHA_SET_UNDEFINED'], 'Seeing malefics: harm and resentment.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Lộc Tồn ở cung Huynh Đệ mà tương sinh thì có anh chị em.', 'Sách ghi gặp sát tinh thì khắc hại, chuốc oán.'],
+      conditionVi: 'Lộc Tồn tọa thủ tại cung Huynh Đệ; câu nguồn nói tương sinh.',
+      exclusionVi: 'Câu nguồn nêu: gặp sát tinh thì khắc hại, chuốc oán. Sách không kể tên các sát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không nói “tương sinh” là giữa sao với cung hay với điều gì. ${NOTPRED}`,
+      detailVi: '“Khắc hại” là xung khắc, làm hại nhau.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['b'] } },
+
+  // ---------------------------------------------------------------- Văn Xương
+  { star: 'van_xuong', palace: 'dien_trach', line: 780, valence: 'MIXED', domains: ['PROPERTY'],
+    valenceRationale: 'Meeting auspicious stars: wide fields and gardens; malefic tail: ruins the ancestral estate.',
+    limbs: [L('a', '文昌會諸吉田園廣置', 'BASE_COND', ['AUSPICIOUS_SET_UNDEFINED'], 'Văn Xương meeting the auspicious stars: acquires wide fields and gardens.'),
+      L('b', '加羊陀火鈴空劫敗祖', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp: ruins the ancestral estate.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Văn Xương ở cung Điền Trạch gặp các cát tinh thì tậu được nhiều ruộng vườn.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì bại tổ nghiệp.'],
+      conditionVi: 'Văn Xương tọa thủ tại cung Điền Trạch; câu nguồn nói gặp các cát tinh.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì bại tổ nghiệp. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${UNDEF} ${NOTPRED}`,
+      detailVi: '“Bại tổ” là làm tiêu tán cơ nghiệp tổ tiên.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a', 'b'], detailVi: ['b'] } },
+  { star: 'van_xuong', palace: 'thien_di', line: 702, valence: 'MIXED', domains: ['TRAVEL', 'CAREER'],
+    valenceRationale: 'Abroad meets nobles and prospers, 小人不足; malefic tail: no peace abroad.',
+    limbs: [L('a', '文昌出外遇貴發達，小人不足', 'BASE', [], 'Văn Xương: away from home meets nobles and prospers; xiao ren bu zu (petty people insufficient, or bring dissatisfaction).'),
+      L('b', '加羊陀火鈴空劫在外欠安寧', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp: lacking peace abroad.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Văn Xương ở cung Thiên Di chủ ra ngoài gặp quý nhân mà phát đạt; sách ghi thêm “tiểu nhân bất túc”.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài kém yên ổn.'],
+      conditionVi: 'Văn Xương tọa thủ tại cung Thiên Di.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài kém yên ổn. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Chữ “tiểu nhân bất túc” có thể hiểu là kẻ tiểu nhân không làm hại được, hoặc là có điều không vừa ý từ kẻ tiểu nhân; sách không nói rõ. ${NOTPRED}`,
+      detailVi: '“Quý nhân” là người có địa vị, giúp đỡ mình.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['a'] } },
+  { star: 'van_xuong', palace: 'tat_ach', line: 678, valence: 'MIXED', domains: ['HEALTH'],
+    valenceRationale: 'Alone: few misfortunes; malefic tail: many; with the auspicious stars: none in a lifetime.',
+    limbs: [L('a', '文昌獨守災少', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Văn Xương alone: few misfortunes.'),
+      L('b', '加羊陀火鈴空劫災多', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp: many misfortunes.'),
+      L('c', '同諸吉星一生無災', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With the auspicious stars: no misfortune all life.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Văn Xương độc thủ ở cung Tật Ách thì ít tai ách.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách; cùng các cát tinh thì một đời không tai ách.'],
+      conditionVi: 'Văn Xương tọa thủ tại cung Tật Ách; câu nguồn nói Văn Xương độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ. ${NOTDIAG}`,
+      detailVi: '“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['a'] } },
+  { star: 'van_xuong', palace: 'tu_tuc', line: 625, valence: 'MIXED', domains: ['FERTILITY', 'KIN'],
+    valenceRationale: 'Three; auspicious tail: more; malefic tail (odd token qing tuo kept): only one child.',
+    limbs: [L('a', '文昌三人', 'BASE', [], 'Văn Xương: three.'),
+      L('b', '加吉星更多', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: more.'),
+      L('c', '有擎陀火鈴空劫只可一子之分', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With qing tuo (odd token, kept), Hỏa, Linh, Không, Kiếp: only the share of one child.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Văn Xương ở cung Tử Tức thì sách ghi “ba người”.', 'Sách ghi thêm cát tinh thì nhiều hơn; có Kình, Đà, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì “chỉ có phần một con”.'],
+      conditionVi: 'Văn Xương tọa thủ tại cung Tử Tức.',
+      exclusionVi: 'Câu nguồn nêu: có Kình, Đà, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì chỉ có phần một con. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Chữ ghi nhóm sát tinh ở vế sau trong bản chép là “Kình Đà”, sách không viết đủ tên. ${NOTPRED}`,
+      detailVi: '“Phần một con” là cách nói cổ về số con được hưởng.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['a', 'c'], detailVi: ['c'] } },
+
+  // ---------------------------------------------------------------- Văn Khúc
+  { star: 'van_khuc', palace: 'thien_di', line: 703, valence: 'MIXED', domains: ['TRAVEL', 'WEALTH'],
+    valenceRationale: 'Abroad near nobles; auspicious tail: gains wealth; malefic tail: little fulfilment.',
+    limbs: [L('a', '文曲在外近貴', 'BASE', [], 'Văn Khúc: away from home, close to nobles.'),
+      L('b', '加吉星得財', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: gains wealth.'),
+      L('c', '加羊陀火鈴少遂誌', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh: little fulfilment.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Văn Khúc ở cung Thiên Di chủ ở ngoài gần quý nhân.', 'Sách ghi thêm cát tinh thì được tiền của; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí.'],
+      conditionVi: 'Văn Khúc tọa thủ tại cung Thiên Di.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${UNDEF} ${NOTPRED}`,
+      detailVi: '“Toại chí” là đạt được điều mình mong muốn.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['b', 'c'], detailVi: ['c'] } },
+  { star: 'van_khuc', palace: 'phu_the', line: 593, valence: 'MIXED', domains: ['MARRIAGE'],
+    valenceRationale: 'With tương sinh, Thái Âm and the auspicious stars: grow old together; with Xương Khúc: many wives and concubines; malefic and Kỵ tail: hình khắc.',
+    limbs: [L('a', '文曲相生會太陰諸吉星諧老', 'BASE_COND', ['XIANG_SHENG_OPERAND', 'COSTAR_RELATION_SCOPE', 'AUSPICIOUS_SET_UNDEFINED'], 'Văn Khúc in tương sinh meeting Thái Âm and the auspicious stars: husband and wife grow old together.'),
+      L('b', '同昌曲妻妾多', 'VARIANT', ['COSTAR_RELATION_SCOPE'], 'With Xương and Khúc together: many wives and concubines.'),
+      L('c', '加羊陀火鈴空劫忌星有克', 'EXCLUDES', ['NAMED_TAIL_SCOPE', 'HAO_KY_IDENTITY'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp and the Kỵ star: hình khắc.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Văn Khúc ở cung Phu Thê mà tương sinh, gặp Thái Âm và các cát tinh thì vợ chồng sống với nhau đến già.', 'Sách ghi cùng Văn Xương, Văn Khúc thì nhiều thê thiếp; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp và sao Kỵ thì có hình khắc.'],
+      conditionVi: 'Văn Khúc tọa thủ tại cung Phu Thê; câu nguồn nói tương sinh, gặp Thái Âm và các cát tinh.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp và sao Kỵ thì có hình khắc. Sách không nói Kỵ là sao nào và gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không nói “tương sinh” là giữa sao với cung hay với điều gì, không nói gặp Thái Âm là cùng cung hay hội chiếu, và không kể tên các cát tinh. ${NOTPRED}`,
+      detailVi: '“Giai lão” là vợ chồng sống với nhau đến già; “thê thiếp” là vợ cả, vợ lẽ.',
+      relationExtra: 'Một câu phú ở quyển 3 về Thái Âm cùng Văn Khúc ở cung Thê là cách cục có chính tinh, chỉ dùng để đối chiếu.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['a'], detailVi: ['a', 'b'], relationNoticeVi: ['a'] } },
+
+  // ---------------------------------------------------------------- Tả Phù
+  { star: 'ta_phu', palace: 'phu_mau', line: 838, valence: 'MIXED', domains: ['KIN', 'LONGEVITY'],
+    valenceRationale: 'Alone: no hình; with Liêm Trinh: early hình; with Văn Xương in tương sinh: no hình; malefic tail: hình thương, thoái tổ, two surnames.',
+    limbs: [L('a', '左輔獨守無刑', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Tả Phù alone: no hình.'),
+      L('b', '廉貞同早刑', 'VARIANT', ['COSTAR_RELATION_SCOPE'], 'With Liêm Trinh: early hình.'),
+      L('c', '加文昌相生無刑', 'VARIANT', ['COSTAR_RELATION_SCOPE', 'XIANG_SHENG_OPERAND'], 'With Văn Xương in tương sinh: no hình.'),
+      L('d', '加羊陀火鈴刑傷，退祖二姓延生', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh: hình thương; thoái tổ; life prolonged under two surnames.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Tả Phù độc thủ ở cung Phụ Mẫu thì không hình khắc.', 'Sách ghi cùng Liêm Trinh thì sớm hình khắc; thêm Văn Xương mà tương sinh thì không hình khắc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ, sống dưới hai họ thì được kéo dài sự sống.'],
+      conditionVi: 'Tả Phù tọa thủ tại cung Phụ Mẫu; câu nguồn nói Tả Phù độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ, không nói cùng Liêm Trinh hay thêm Văn Xương là cùng cung hay hội chiếu, và không nói “tương sinh” là giữa những gì. ${NOTPRED}`,
+      detailVi: '“Nhị tính” là sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi.' },
+    cite: { paragraphs: ['a', 'b', 'c', 'd'], conditionVi: ['a'], exclusionVi: ['d'], cautionVi: ['a', 'b', 'c'], detailVi: ['d'] } },
+  { star: 'ta_phu', palace: 'phuc_duc', line: 807, valence: 'MIXED', domains: ['FORTUNE'],
+    valenceRationale: 'With auspicious stars: enjoys fortune; alone: peaceful late years; malefic tail: toil. Punctuation leaves the attachment of 獨守 open.',
+    limbs: [L('a', '左輔加吉星享福', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'Tả Phù with auspicious stars: enjoys fortune.'),
+      L('b', '獨守，晚年安寧', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Alone: peaceful in late years.'),
+      L('c', '加羊陀火鈴空劫辛勤', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp: toil.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Tả Phù ở cung Phúc Đức thêm cát tinh thì hưởng phúc; độc thủ thì tuổi già yên ổn.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì vất vả.'],
+      conditionVi: 'Tả Phù tọa thủ tại cung Phúc Đức; câu nguồn nói Tả Phù độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì vất vả. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Cách ngắt câu trong bản chép không cho biết rõ chữ “độc thủ” đi với vế hưởng phúc hay vế tuổi già yên ổn; sách cũng không định nghĩa “độc thủ” cho sao phụ và không kể tên các cát tinh. ${NOTPRED}`,
+      detailVi: '“Hưởng phúc” là được hưởng điều tốt lành.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['b'], exclusionVi: ['c'], cautionVi: ['a', 'b'], detailVi: ['a'] } },
+  { star: 'ta_phu', palace: 'dien_trach', line: 782, valence: 'MIXED', domains: ['PROPERTY'],
+    valenceRationale: 'Has ancestral property; malefic tail: thoái tổ, little land; meeting auspicious stars: much.',
+    limbs: [L('a', '左輔有祖業', 'BASE', [], 'Tả Phù: has ancestral property.'),
+      L('b', '加羊陀火鈴空劫退祖，田地少', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp: thoái tổ, little land.'),
+      L('c', '會吉星多', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'Meeting auspicious stars: much.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Tả Phù ở cung Điền Trạch chủ có tổ nghiệp.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít; gặp cát tinh thì nhiều.'],
+      conditionVi: 'Tả Phù tọa thủ tại cung Điền Trạch.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${UNDEF} ${NOTPRED}`,
+      detailVi: '“Tổ nghiệp” là ruộng đất, nhà cửa do tổ tiên để lại.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['b', 'c'], detailVi: ['a'] } },
+  { star: 'ta_phu', palace: 'thien_di', line: 704, valence: 'MIXED', domains: ['TRAVEL'],
+    valenceRationale: 'In movement nobles support, fortune rises; malefic tail: subordinates insufficient, many disputes.',
+    limbs: [L('a', '左輔動中貴人扶持發福', 'BASE', [], 'Tả Phù: in movement nobles support; fortune rises.'),
+      L('b', '加羊陀火鈴下人不足多招是非', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh: subordinates insufficient; many disputes.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Tả Phù ở cung Thiên Di chủ trong lúc đi lại, bôn ba có quý nhân phù trì, phát phúc.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người dưới không đủ, nhiều thị phi.'],
+      conditionVi: 'Tả Phù tọa thủ tại cung Thiên Di.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người dưới không đủ, nhiều thị phi. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: NOTPRED,
+      detailVi: '“Phù trì” là nâng đỡ, giúp sức.',
+      relationExtra: 'Câu phú ở quyển 3 nói chung về Hữu Bật, Tả Phù ở Mệnh, Thiên Di có chủ thể ghép nên không gộp vào đây.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['a'], relationNoticeVi: ['a'] } },
+  { star: 'ta_phu', palace: 'tat_ach', line: 680, valence: 'MIXED', domains: ['HEALTH'],
+    valenceRationale: 'Alone: peaceful; auspicious tail: fewer misfortunes; malefic tail: frequent misfortune.',
+    limbs: [L('a', '左輔獨守平和', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Tả Phù alone: peaceful.'),
+      L('b', '加吉星災少', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: fewer misfortunes.'),
+      L('c', '見羊陀火鈴空劫常有災', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'Seeing Dương, Đà, Hỏa, Linh, Không, Kiếp: often misfortune.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Tả Phù độc thủ ở cung Tật Ách thì bình hòa.', 'Sách ghi thêm cát tinh thì ít tai ách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thường có tai ách.'],
+      conditionVi: 'Tả Phù tọa thủ tại cung Tật Ách; câu nguồn nói Tả Phù độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thường có tai ách. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ. ${NOTDIAG}`,
+      detailVi: '“Bình hòa” là yên ổn, không có gì nặng nề.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['a'], detailVi: ['a'] } },
+  { star: 'ta_phu', palace: 'tu_tuc', line: 623, valence: 'MIXED', domains: ['FERTILITY', 'KIN'],
+    valenceRationale: 'Alone: three sons, one daughter; with Tử Vi, Thiên Phủ and auspicious stars: a noble child; with Phá, Sát and malefics: only two, and even those not accomplished.',
+    limbs: [L('a', '左輔單居男三女一', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Tả Phù alone: three sons, one daughter.'),
+      L('b', '見紫微天府諸吉星主貴子', 'VARIANT', ['COSTAR_RELATION_SCOPE', 'AUSPICIOUS_SET_UNDEFINED'], 'Seeing Tử Vi, Thiên Phủ and the auspicious stars: a noble child.'),
+      L('c', '見破殺羊陀火鈴空劫止二人，有也不成器', 'EXCLUDES', ['COSTAR_RELATION_SCOPE', 'NAMED_TAIL_SCOPE'], 'Seeing Phá, Sát, Dương, Đà, Hỏa, Linh, Không, Kiếp: only two, and even then not accomplished.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Tả Phù đơn cư ở cung Tử Tức thì sách ghi “ba trai một gái”.', 'Sách ghi gặp Tử Vi, Thiên Phủ và các cát tinh thì có con quý; gặp Phá, Sát, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì “chỉ hai người”, có cũng không nên người.'],
+      conditionVi: 'Tả Phù tọa thủ tại cung Tử Tức; câu nguồn nói Tả Phù đơn cư.',
+      exclusionVi: 'Câu nguồn nêu: gặp Phá, Sát, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì chỉ hai người, có cũng không nên người. Sách không nói Phá, Sát là sao nào và gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Sách không định nghĩa “đơn cư” cho sao phụ. ${NOTPRED}`,
+      detailVi: '“Thành khí” là nên người, thành đạt.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['a'], detailVi: ['c'] } },
+  { star: 'ta_phu', palace: 'huynh_de', line: 569, valence: 'MIXED', domains: ['KIN'],
+    valenceRationale: 'Three; with Thiên Đồng and Xương Khúc: four or five; with Dương, Đà, Hỏa, Linh: two; with Không Kiếp: weak and discordant.',
+    limbs: [L('a', '左輔有三人', 'BASE', [], 'Tả Phù: three.'),
+      L('b', '同天同昌曲有四五人', 'VARIANT', ['COSTAR_RELATION_SCOPE'], 'With Thiên Đồng and Xương Khúc: four or five.'),
+      L('c', '加羊陀火鈴二人', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh: two.'),
+      L('d', '有空劫欠力不和', 'VARIANT', ['NAMED_TAIL_SCOPE'], 'With Không and Kiếp: lacking strength, discord.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Tả Phù ở cung Huynh Đệ thì sách ghi “có ba người”.', 'Sách ghi cùng Thiên Đồng, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, bất hòa.'],
+      conditionVi: 'Tả Phù tọa thủ tại cung Huynh Đệ.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Sách không nói cùng Thiên Đồng là cùng cung hay hội chiếu. ${UNDEF}`,
+      detailVi: '“Bất hòa” là không hòa thuận.' },
+    cite: { paragraphs: ['a', 'b', 'c', 'd'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['a', 'b'], detailVi: ['d'] } },
+
+  // ---------------------------------------------------------------- Hữu Bật
+  { star: 'huu_bat', palace: 'phu_mau', line: 839, valence: 'MIXED', domains: ['KIN'],
+    valenceRationale: 'Alone: no hình; auspicious tail: parental protection; malefic tail: leaves the ancestors, settles under two surnames.',
+    limbs: [L('a', '右弼獨守無刑', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Hữu Bật alone: no hình.'),
+      L('b', '加吉星得父母庇蔭', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: receives the parents’ protection.'),
+      L('c', '見羊陀火鈴湊，離祖二姓安居', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'Seeing Dương, Đà, Hỏa, Linh gathered: leaves the ancestors, settles under two surnames.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hữu Bật độc thủ ở cung Phụ Mẫu thì không hình khắc.', 'Sách ghi thêm cát tinh thì được cha mẹ che chở; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội lại thì rời tổ, sống yên dưới hai họ.'],
+      conditionVi: 'Hữu Bật tọa thủ tại cung Phụ Mẫu; câu nguồn nói Hữu Bật độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội lại thì rời tổ, sống dưới hai họ. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ và không kể tên các cát tinh. ${NOTPRED}`,
+      detailVi: '“Tý ấm” là được che chở, nhờ phúc của cha mẹ.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['a', 'b'], detailVi: ['b'] } },
+  { star: 'huu_bat', palace: 'phuc_duc', line: 808, valence: 'MIXED', domains: ['FORTUNE'],
+    valenceRationale: 'Fortune and income complete; auspicious tail: little worry; malefic tail: troubled mind, unease.',
+    limbs: [L('a', '右弼生平福祿全美', 'BASE', [], 'Hữu Bật: fortune and income complete all life.'),
+      L('b', '加吉星一生少憂', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: little worry all life.'),
+      L('c', '見羊陀火鈴空劫，湊勞心欠安', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'Seeing Dương, Đà, Hỏa, Linh, Không, Kiếp gathered: troubled mind, unease.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hữu Bật ở cung Phúc Đức chủ suốt đời phúc lộc vẹn toàn.', 'Sách ghi thêm cát tinh thì một đời ít lo; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hội lại thì nhọc lòng, kém yên.'],
+      conditionVi: 'Hữu Bật tọa thủ tại cung Phúc Đức.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hội lại thì nhọc lòng, kém yên. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `${UNDEF} ${NOTPRED}`,
+      detailVi: '“Phúc lộc toàn mỹ” là phúc và lộc đều đầy đủ, tốt đẹp.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['b', 'c'], detailVi: ['a'] } },
+  { star: 'huu_bat', palace: 'no_boc', line: 730, valence: 'MIXED', domains: ['SERVANTS'],
+    valenceRationale: 'Alone: servants in ranks; malefic and Hao Kỵ tail: they betray the master, steal and flee.',
+    limbs: [L('a', '右弼獨守成行', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Hữu Bật alone: (servants) in ranks.'),
+      L('b', '加羊陀火鈴空劫耗忌，背主盜財而走', 'EXCLUDES', ['NAMED_TAIL_SCOPE', 'HAO_KY_IDENTITY'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp, Hao, Kỵ: they betray the master, steal money and flee.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hữu Bật độc thủ ở cung Nô Bộc thì sách ghi “thành hàng”, tức người dưới đông.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao, Kỵ thì người dưới phản chủ, trộm của rồi bỏ đi.'],
+      conditionVi: 'Hữu Bật tọa thủ tại cung Nô Bộc; câu nguồn nói Hữu Bật độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao, Kỵ thì người dưới phản chủ, trộm của rồi bỏ đi. Sách không nói Hao, Kỵ là sao nào và gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ, và chữ “thành hàng” có thể hiểu là đông người hoặc là có nề nếp; sách không giải thích. ${NOTPRED}`,
+      detailVi: '“Nô bộc” theo sách cổ là tôi tớ; nay thường hiểu là người dưới quyền, người giúp việc.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['a'] } },
+  { star: 'huu_bat', palace: 'thien_di', line: 705, valence: 'MIXED', domains: ['TRAVEL'],
+    valenceRationale: 'Abroad nobles support and prosper, unsuited to staying still; malefic tail: contention with others abroad.',
+    limbs: [L('a', '右弼出外遇貴人扶持發達，不宜靜守', 'BASE', [], 'Hữu Bật: away from home meets nobles who support; prospers; not suited to staying still.'),
+      L('b', '加羊陀火鈴空劫，在外與人有爭競', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh, Không, Kiếp: contention with others abroad.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hữu Bật ở cung Thiên Di chủ ra ngoài gặp quý nhân phù trì mà phát đạt, không nên ở yên một chỗ.', 'Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài có tranh giành với người.'],
+      conditionVi: 'Hữu Bật tọa thủ tại cung Thiên Di.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài có tranh giành với người. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: NOTPRED,
+      detailVi: '“Phù trì” là nâng đỡ, giúp sức.',
+      relationExtra: 'Câu phú ở quyển 3 nói chung về Hữu Bật, Tả Phù ở Mệnh, Thiên Di có chủ thể ghép nên không gộp vào đây.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['a'], relationNoticeVi: ['a'] } },
+  { star: 'huu_bat', palace: 'tat_ach', line: 681, valence: 'MIXED', domains: ['HEALTH'],
+    valenceRationale: 'Alone: rescued when misfortune comes; malefic tail: many misfortunes.',
+    limbs: [L('a', '右弼獨守逢災有救', 'BASE_COND', ['SOLITARY_UNDEFINED'], 'Hữu Bật alone: meeting misfortune, there is rescue.'),
+      L('b', '見羊陀火鈴空劫災多', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'Seeing Dương, Đà, Hỏa, Linh, Không, Kiếp: many misfortunes.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hữu Bật độc thủ ở cung Tật Ách thì gặp tai ách có người cứu giúp.', 'Sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách.'],
+      conditionVi: 'Hữu Bật tọa thủ tại cung Tật Ách; câu nguồn nói Hữu Bật độc thủ.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không định nghĩa “độc thủ” cho sao phụ. ${NOTDIAG}`,
+      detailVi: '“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.' },
+    cite: { paragraphs: ['a', 'b'], conditionVi: ['a'], exclusionVi: ['b'], cautionVi: ['a'], detailVi: ['a'] } },
+  { star: 'huu_bat', palace: 'tu_tuc', line: 624, valence: 'MIXED', domains: ['FERTILITY', 'KIN'],
+    valenceRationale: 'Three; auspicious tail: a noble child; malefic tail: halved.',
+    limbs: [L('a', '右弼三人', 'BASE', [], 'Hữu Bật: three.'),
+      L('b', '加吉星有貴子', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars: a noble child.'),
+      L('c', '見羊陀火鈴空劫減半', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'Seeing Dương, Đà, Hỏa, Linh, Không, Kiếp: halved.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hữu Bật ở cung Tử Tức thì sách ghi “ba người”.', 'Sách ghi thêm cát tinh thì có con quý; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa.'],
+      conditionVi: 'Hữu Bật tọa thủ tại cung Tử Tức.',
+      exclusionVi: 'Câu nguồn nêu: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. ${UNDEF}`,
+      detailVi: '“Quý tử” là con hiển đạt.' },
+    cite: { paragraphs: ['a', 'b', 'c'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['a', 'b'], detailVi: ['b'] } },
+  { star: 'huu_bat', palace: 'huynh_de', line: 570, valence: 'MIXED', domains: ['KIN'],
+    valenceRationale: 'Three; with Phủ, Tướng, Tử Vi, Xương Khúc: four or five; with Dương, Đà, Hỏa, Linh: two; with Không Kiếp: weak and discordant.',
+    limbs: [L('a', '右弼三人', 'BASE', [], 'Hữu Bật: three.'),
+      L('b', '同府相紫微昌曲有四五人', 'VARIANT', ['COSTAR_RELATION_SCOPE'], 'With Thiên Phủ, Thiên Tướng, Tử Vi, Xương Khúc: four or five.'),
+      L('c', '加羊陀火鈴二人', 'EXCLUDES', ['NAMED_TAIL_SCOPE'], 'With Dương, Đà, Hỏa, Linh: two.'),
+      L('d', '有空劫欠力不和睦', 'VARIANT', ['NAMED_TAIL_SCOPE'], 'With Không and Kiếp: lacking strength, not harmonious.')],
+    editorial: {
+      paragraphs: ['Theo Toàn Thư, Hữu Bật ở cung Huynh Đệ thì sách ghi “ba người”.', 'Sách ghi cùng Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, không hòa thuận.'],
+      conditionVi: 'Hữu Bật tọa thủ tại cung Huynh Đệ.',
+      exclusionVi: 'Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người. Sách không nói gặp ở đâu, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Sách không nói cùng các chính tinh là cùng cung hay hội chiếu. ${UNDEF}`,
+      detailVi: '“Hòa mục” là hòa thuận, êm ấm.' },
+    cite: { paragraphs: ['a', 'b', 'c', 'd'], conditionVi: ['a'], exclusionVi: ['c'], cautionVi: ['a', 'b'], detailVi: ['d'] } },
+
+  // ---------------------------------------------------------------- Thiên Mã (J3 verse primary, J2 Mệnh paragraph limbs)
+  { star: 'thien_ma', palace: 'phu_the', primary: { source: 'J3', line: 518 }, line: 516, valence: 'MIXED', domains: ['MARRIAGE', 'WEALTH', 'STATUS'],
+    valenceRationale: 'J3 verse: Thiên Mã at the four sinh positions in the spouse palace, wealth and honours conferred. J2: with auspicious stars wealth and rank; with sát not fine; with Quyền Lộc shining, man an official, woman honoured.',
+    limbs: [L('a', '天馬四生妻宮富貴還當封贈', 'BASE', [], 'J3 verse: Thiên Mã at the four sinh positions in the spouse palace: wealth and rank, also honours conferred.', { source: 'J3', line: 518 }),
+      L('b', '天馬火，最喜會祿存，極忌截路空亡', 'VARIANT', ['NAMED_TAIL_SCOPE', 'TRIET_LO_MARKER'], 'J2 Mệnh paragraph (general): Thiên Mã (fire) most likes meeting Lộc Tồn, most fears Triệt Lộ Không Vong.'),
+      L('c', '如命在辰戌丑未，遇寅申巳亥有天馬在夫妻宮', 'BASE', [], 'If Mệnh is at Thìn, Tuất, Sửu, Mùi and Thiên Mã is at Dần, Thân, Tỵ, Hợi in the spouse palace.'),
+      L('d', '加吉會者富貴', 'VARIANT', ['AUSPICIOUS_SET_UNDEFINED'], 'With auspicious stars meeting: wealth and rank.'),
+      L('e', '加殺不美', 'EXCLUDES', ['SHA_SET_UNDEFINED'], 'With sát: not fine.'),
+      L('f', '加權祿照臨，必主男為官，女封贈', 'VARIANT', ['QUYEN_LOC_IDENTITY'], 'With Quyền and Lộc shining on it: a man certainly becomes an official, a woman receives honours.')],
+    editorial: {
+      paragraphs: ['Theo một câu phú ở quyển 3 Toàn Thư, Thiên Mã ở tứ sinh tại cung Phu Thê thì phú quý, lại được phong tặng.', 'Đoạn Thiên Mã ở quyển 2 viết: Mệnh ở Thìn, Tuất, Sửu, Mùi mà Thiên Mã ở Dần, Thân, Tỵ, Hợi tại cung Phu Thê, thêm cát tinh hội thì phú quý, thêm sát tinh thì không đẹp; thêm Quyền, Lộc chiếu đến thì sách viết “tất chủ” nam làm quan, nữ được phong tặng.'],
+      conditionVi: 'Thiên Mã tọa thủ tại cung Phu Thê.',
+      exclusionVi: 'Câu nguồn nêu: thêm sát tinh thì không đẹp. Sách không kể tên các sát tinh, nên vế này chưa xác định được trên lá số.',
+      cautionVi: `Sách không kể tên các cát tinh và sát tinh, không nói Quyền, Lộc là Hóa Quyền, Hóa Lộc hay gồm cả Lộc Tồn, và không nói chiếu từ đâu. ${NOTPRED}`,
+      detailVi: '“Tứ sinh” là bốn cung Dần, Thân, Tỵ, Hợi, nơi Thiên Mã luôn đóng; “phong tặng” là được triều đình ban tước hiệu.',
+      relationExtra: 'Đoạn quyển 2 cũng nói chung Thiên Mã thích gặp Lộc Tồn, kỵ Triệt Lộ Không Vong; đó là lời chung, không phải điều kiện riêng của cung này.',
+      attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, câu phú về Thiên Mã ở quyển 3 và đoạn Thiên Mã trong phần cung Mệnh ở quyển 2.' },
+    cite: { paragraphs: ['a', 'c', 'd', 'e', 'f'], conditionVi: ['a', 'c'], exclusionVi: ['e'], cautionVi: ['d', 'e', 'f'], detailVi: ['a'], relationNoticeVi: ['b'], attributionVi: ['a', 'c'] } }
+];
+
+/** Upgraded, brightness-free cells NOT authored here, with the reason (reason codes carry no topic token). */
+export const SKIPPED = [
+  { starId: 'loc_ton', palaceId: 'tat_ach', rowId: 'W3-J2-L682', reason: 'LIMB_MEANING_DEPENDS_ON_UNEXPLAINED_TOKEN',
+    note: 'The 空劫 limb reads 加空劫玫暗疾延生. 玫 is a recorded odd token (wave 3 knownOddTokens) that the packet never corrects; the limb’s sense depends on what 玫 stands for. Authoring the cell without that adverse limb would drop a reading (OD-INTERP-02), so the whole cell is held. Needs a second witness or an explicit textual ruling.' }
+];

@@ -1,0 +1,74 @@
+{
+  "schema": "b3.v3-supporting-source-handoff/1",
+  "scope": "EXACT_SOURCE_AND_CONTENT_BINDING_NOT_REVIEW",
+  "canonicalPrerequisite": "Registered WITHHELD in shared V3 release inputs and published-executor routing; no editorial review or release is granted here.",
+  "sourceFamilies": 1,
+  "sourceFamily": "SUPPORTING_TOAN_THU",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "cohortPin": {
+    "cohort": "docs/engineering/release-preparation/supporting-toan-thu-wave3-context-1/toan-thu-wave3.authored.json",
+    "cohortSha256": "90011d403b32ba490fb734ab624fc1c3b71d4bea12f32318aa96ef77a1f6f7e9",
+    "units": "docs/knowledge/research/v3-p2-supporting-toan-thu-wave3/toan-thu-wave3-units.json",
+    "unitsSha256": "95a473542cba366e6991b1d15a84a484820f8c078d07904fbd1f2ab809896541"
+  },
+  "records": [
+    {
+      "unitId": "P2:da_la:phu_mau:1",
+      "starId": "v3u-UDI6ZGFfbGE6cGh1X21hdTox",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6cGh1X21hdTox",
+      "sourceRevision": "d1553e47278fbce77100caea539d132e8146516203d82d5813ea4f22a7e02922",
+      "editorialVersion": "de841e9a15cd6324e603001ffb26de35a691559c852a7cd03001e3672119f2b3",
+      "contentDigest": "b35090623eee80342491ccd2ee13a31a774f94b575e9693c28da57710796d104",
+      "editorialDigest": "0f195b4fcdbf3f3f01539ca6a05d9d0ecedb7f1dfe8063f021fe4ed1ec5d7b18",
+      "anchors": {
+        "hostStarId": "da_la",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6ZGFfbGE6cGh1X21hdTox"
+    },
+    {
+      "unitId": "P2:da_la:tat_ach:1",
+      "starId": "v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
+      "sourceRevision": "d2b6306653ebab6aef3eb10e4154958a4b695089b4935a027efda24f34c0bf95",
+      "editorialVersion": "d6e3dcb4778bc6c5222237be3f9b2a2e27a00027d674896549f157b2a043f4cb",
+      "contentDigest": "36904ccc6d14c6a6ffcc83a8d429c79fb0d39d3f6209bb4ea9a8a282a1ad9470",
+      "editorialDigest": "9d43dbcdf32522041e030c50abcd13518873090b4f5083835bbd783e5db1aee2",
+      "anchors": {
+        "hostStarId": "da_la",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6ZGFfbGE6dGF0X2FjaDox"
+    },
+    {
+      "unitId": "P2:linh_tinh:phu_mau:1",
+      "starId": "v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ",
+      "sourceRevision": "bfa8ce15dec0ec7141bdddf93847b5c932aa8c6a158fc626e2d88e572da657c9",
+      "editorialVersion": "3d475b35e8042caa7490b0df2f7e36366b540b03b2de829ee5a18d4e50ce9293",
+      "contentDigest": "f0b64a36270bf3f0c0ed9a2b5a2f3575ef33c277ebebc4e61fe838edb5e2146f",
+      "editorialDigest": "a7d9d6c4e33da2a9ecc7755aeb45ff9e2b13d03da4c1a435f324e4ecb507b6c0",
+      "anchors": {
+        "hostStarId": "linh_tinh",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ"
+    }
+  ],
+  "sourceInputs": [
+    "docs/engineering/release-preparation/supporting-toan-thu-wave3-context-1/toan-thu-wave3.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-toan-thu-wave3/toan-thu-wave3-units.json",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "docs/engineering/supporting-campaign/contextual-wave-3/candidates.generated.json",
+    "docs/knowledge/research/phutinh-sources-wave3/sources.generated.json"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
+  "reviewedDigest": "189101be16e0352927056cdb9bf44b2cbcd2e030b422fd483c59f95696aa4684",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T18:11:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders the J2:620 sub-clause 天機同有二人 faithfully: Hán-Việt 'Thiên Cơ đồng hữu nhị nhân' and the gloss 'đồng cung Thiên Cơ thì có hai con' match the clause read inside the Thiên Lương entry of the Tử Tức section. The quoted phrases are short; nothing is copied at length.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; J2:620"
+        },
+        {
+          "severity": "INFO",
+          "text": "The J2:601 notice (若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否) and the J2:604 notice (專看刑殺守本宮無製化相生，必然絕祀；日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒) are paraphrased accurately, including the 必然 / 恐 contrast. The exclusion quotations of the Tả Phù entry (見破殺…, J2:623) and the Lộc Tồn entry (主孤…諸殺, J2:627) match their lines; the public text names those entries by star, so the internal J2:621/J2:625 labelling in the frozen rule text does not reach users.",
+          "locator": "publicContent.relationNoticeVi; publicContent.exclusionVi; J2:601; J2:604; J2:623; J2:627"
+        },
+        {
+          "severity": "LOW",
+          "text": "The J2:601 paraphrase 'xem con cái trước xem sao ở bản cung' leaves the clause 主有幾子 (to judge how many children) implicit, and the label 'Lời cổ nhân' for J2:604 and 'câu mở đầu cung Tử Tức' for J2:601 rest on section structure not shown in the cited lines. Neither affects meaning, polarity or strength.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition (Thiên Lương and Thiên Cơ in the same Tử Tức palace) is exactly the 同 of J2:620; the note that the pair co-occupies only Thìn or Tuất is astronomically correct. The clause states no age, sex, brightness or Tứ Hóa condition and none is invented; the grade-keyed opening 天梁廟旺二人 is correctly kept separate.",
+          "locator": "publicContent.conditionVi; definition.condition; J2:620"
+        },
+        {
+          "severity": "INFO",
+          "text": "The exclusion matches the encoding: the six malefics in the palace exclude the reading (the 加羊陀火鈴空劫全無 tail directly follows the pair clause); opposite-palace malefics and Tả Phù / Lộc Tồn presence evaluate UNRESOLVED and the text says the reading is not shown. The claim that the adverse lines of Hữu Bật (J2:624), Văn Xương (J2:625), Văn Khúc (J2:626) and Kình Dương / Đà La (J2:628) fall within the six-malefic case is supported by those lines.",
+          "locator": "publicContent.exclusionVi; definition.exclusion; J2:620-628"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse limbs are kept: 早克 and 全無 of the Thiên Lương entry, Lộc Tồn 主孤, the J2:601 刑克 warning and the J2:604 絕祀 / 恐無兒 statements are all disclosed at their source strength, without softening or amplification. The neutral valence of the two-children clause is appropriate.",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned; classical terms (hữu nhị nhân, tảo khắc, toàn vô, chủ cô, chư sát, phá sát, tuyệt tự, chế hóa tương sinh) are kept with accurate glosses. No Han characters appear in public text.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Thiên Cơ entry's own 天梁同 clause placed at Dần / Thân (J2:607) is disclosed as not mappable to this pair and explicitly not reconciled, without quoting or glossing the unreleased peer content. Undefined sets (破殺, 諸殺, 殺, 忌, 刑殺, 製化相生) are acknowledged as unresolved, and the opposite-palace convention dependence is stated.",
+          "locator": "publicContent.relationNoticeVi; publicContent.exclusionVi; J2:607"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The number of children is framed as the book's traditional expression and cautionVi states it is not a guarantee or certain prediction; the J2:601 and J2:604 notices each state they are not certain predictions. No medical, fertility or mortality certainty is asserted about the reader, and no rights, review, release or approval status wording appears in public text ('chưa xác định' refers only to undefined source terms).",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription quyển 2, Thiên Lương entry of the Tử Tức section, is correct. Source authentication and rights stay UNRESOLVED and are not claimed; only short phrases are quoted in transliteration.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The reading faithfully renders J2:620 天機同有二人 for Thiên Lương with Thiên Cơ in Tử Tức, with the exact co-host condition, the source-stated malefic exclusion, unresolved Tả Phù / Lộc Tồn and opposite-palace arms, the attributed J2:601 and J2:604 section notices at source strength, and the non-reconciled J2:607 Dần/Thân disclosure without quoting the unreleased peer. No HIGH or MEDIUM finding; one LOW note on the J2:601 paraphrase and section labels.",
+  "provenanceEvidence": "Independent corroborating review run in a separate subagent session (self-reported model claude-opus-5-5, profile claude-opus-editorial), on request from the parent session via brief edrev3-briefA for bundle bundles-r4/j2604/v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE.json. Inputs were limited to that bundle (contentDigest 189101be16e0352927056cdb9bf44b2cbcd2e030b422fd483c59f95696aa4684), the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. The reviewer did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

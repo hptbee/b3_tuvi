@@ -1,4 +1,12 @@
-# J2:604 Tử Tức correction, round 2 (DRAFT; nothing recorded)
+# J2:604 Tử Tức correction, round 2
+
+> **cu_mon :1 deferred (editorial round 4, #638).** Both of its corrections were rejected with a MEDIUM finding: J2:617 有吉星同二人 makes the child count depend on an undefined 吉星 set, and the definition has no UNRESOLVED arm for it. A text revision cannot fix a definition gap.
+> - cu_mon is left out of `REVISIONS-25`, and V3-QA-08 is not listed.
+> - Its QA report stays committed in `qa-findings/` as evidence only, unlisted.
+> - Its released base `bca52482…` stays on main, unchanged, with its `J2_604_PENDING_CORRECTION` exemption.
+> - Correcting it needs a governed definition path that adds the 吉星 UNRESOLVED arm and fixes the off-by-two internal labels (J2:621/625/629/630 should read J2:623/627/631/632, per the frozen packet).
+
+> **Update:** the H-D variant has landed as `revisions/REVISIONS-25.json` on branch `release/j2-604-correction-hd` (OD-REL-HD-01 option A). Findings V3-QA-05..09 are recorded with `decisionKey`. The five records are WITHHELD pending fresh editorial review. The digests below are regenerated for round 4. After editorial round 3 the text drops the unsupported Hỏa Tinh / Linh Tinh claim from exclusionVi. It also drops the liem_trinh quote of the unreleased Thiên Phủ peer, glosses thien_phu “chỉ tam nhân”, and glosses cu_mon “nhị nhập”. The “Lời cổ nhân” label is unchanged: it is part of the code-owned J2_604_NOTICE.required.
 
 **Author:** Claude Code (claude-opus-5-5), an AI agent. This folder holds no review, approval, owner decision or authorization.
 
@@ -18,11 +26,11 @@ The digests hold only with finding ids V3-QA-05..09, which are recorded (on PR #
 
 | Record | Base (released) | Round-2 H-C | Round-2 H-D |
 |---|---|---|---|
-| vu_khuc :1 | `272899f6…` | `2d9f1c0c59d4ba057a80a8300498dc504b7e669e8c4373b68245098aafa619eb` | `36b0b74d44832d8c358e76c59fb1b5f8ed70ce660586075549f306eda6d5c3fa` |
-| liem_trinh :1 | `b197e472…` | `7e264b23690b76bbc4e2c63480a5fc88d4dd4c8607e9ac88383fa7539710ae69` | `de83496bc2f862c9fa69a43cefc04e2165c6c43f4b0b010c61e5300dab09e6bc` |
-| thien_phu :1 | `a760081b…` | `8dac918701db0494e5459337dbcced01caa42f200b48573714d865969f07af04` | `1df3de8f8fb3b701e2faaa73700095e453e45ed8542e973745e86d565842ba63` |
-| cu_mon :1 | `bca52482…` | `e779d3a31b4f32502a75ff52df19453dd837dd8a46f80cf07f9ed069451cb9af` | `36e1744c4254852d759aa282f71cf68630c8df9d953fd839c8e3d10d5d603693` |
-| thien_luong :1 | `1fd1fc71…` | `f0737b578810e381124637e23b4170b3d65a8e656dad3910c9bf32edb6d0813a` | `d394f9fecde1c3dc5704c54d07e73b6e5de82d211b304920ed713491af5712e4` |
+| vu_khuc :1 | `272899f6…` | `dccbc51ee6fa0adbe454f4e6c21ad42cac5745e802e3f39f576b1f2bcc2cca5c` | `d5e99f3195b03738d77c9d0d0deb7221a591a0f490ffc4ec1436cd454a3838c4` |
+| liem_trinh :1 | `b197e472…` | `d8d0130c864b4796e73d61b0ea1f4f33976118aecf5259986af119a925f9b8ce` | `c62cde61d9685ad5de9ac373c8da928f287bacac5711badaba91e82a084d2a6d` |
+| thien_phu :1 | `a760081b…` | `f4da6c019ca04ce550135dad9e48581b5fb830cfb2c76616528a720654a3262d` | `b369e5b12b822a3b76a5d02021b98c7bfab0e5a243d49b757f0342a0389f032e` |
+| cu_mon :1 | `bca52482…` | `073f4e2590e09ffd05a28d72a2622a52fef1ee4751609e80331039a7fb4ab90f` | `ce71d57e192b1a91c371e1e01c5c9fa243902de76e0d07e407b90b7ab7f83be8` |
+| thien_luong :1 | `1fd1fc71…` | `2482c86bcce46351bde05f8287be0683e038ace6d642e3c41e6cb4ec05489b64` | `189101be16e0352927056cdb9bf44b2cbcd2e030b422fd483c59f95696aa4684` |
 
 ## Round-1 findings that do not depend on H-D
 

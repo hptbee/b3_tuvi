@@ -1,0 +1,173 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PRIVATE_COMPILED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "witnessFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:da_la:phu_mau:1",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "da_la",
+      "palace": "phu_mau",
+      "supporting": true,
+      "kind": "SOURCE_STATED_HOST",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 842,
+        "endLine": 842,
+        "lfSpanSha256": "0e37a6447f6555e9661c64f282446934f65b1c89d2be343948217ef1183651bf"
+      },
+      "clause": "陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。",
+      "baseSegments": [
+        "陀羅幼年刑傷"
+      ],
+      "gloss": "Đà La: harm in childhood.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN",
+        "LONGEVITY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "phu_mau",
+        "starId": "da_la"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Author proposal SUP-CTX3:da_la:phu_mau:J2-L842. Registered under the SUPPORTING_TOAN_THU J2 family (one exact LF line of the pinned J2 file); the condition is host occupation only, with no exclusion and no unresolved operand. Limbs b (會日月…二姓安居) and c (加吉星…延生) of the same line are VARIANT limbs with unresolved operands: they are rendered in the editorial with their ambiguity disclosed and never condition this unit. Registration is not editorial review, source authentication or publication.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:da_la:tat_ach:1",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "da_la",
+      "palace": "tat_ach",
+      "supporting": true,
+      "kind": "SOURCE_STATED_HOST",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 683,
+        "endLine": 683,
+        "lfSpanSha256": "3df0d82dbdeace5c170a8e1aa6b4558bd4bd6653ad048eede37c39f47fad5dc6"
+      },
+      "clause": "陀羅幼年災，磨唇齒頭面，有傷破方可延壽。",
+      "baseSegments": [
+        "陀羅幼年災，磨唇齒頭面，有傷破方可延壽"
+      ],
+      "gloss": "Đà La: childhood misfortune; lips, teeth, head and face worn or hurt; only with injury or scarring can life be prolonged.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "HEALTH",
+        "LONGEVITY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "tat_ach",
+        "starId": "da_la"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Author proposal SUP-CTX3:da_la:tat_ach:J2-L683. Registered under the SUPPORTING_TOAN_THU J2 family (one exact LF line of the pinned J2 file); the condition is host occupation only, with no exclusion and no unresolved operand. The whole line is one BASE limb. Registration is not editorial review, source authentication or publication.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:linh_tinh:phu_mau:1",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "phu_mau",
+      "supporting": true,
+      "kind": "SOURCE_STATED_HOST",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 844,
+        "endLine": 844,
+        "lfSpanSha256": "7d419175bb91a753baa9d9b99d7f7b4a06cec65d2f54774a93ee927b672be527"
+      },
+      "clause": "鈴星刑克孤單，二姓安居，重拜父母，入贅過房。",
+      "baseSegments": [
+        "鈴星刑克孤單，二姓安居，重拜父母，入贅過房"
+      ],
+      "gloss": "Linh Tinh: hình khắc and solitude; settles under two surnames, re-worships parents, marries into the wife’s family or is adopted out.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "phu_mau",
+        "starId": "linh_tinh"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Author proposal SUP-CTX3:linh_tinh:phu_mau:J2-L844. Registered under the SUPPORTING_TOAN_THU J2 family (one exact LF line of the pinned J2 file); the condition is host occupation only, with no exclusion and no unresolved operand. The whole line is one BASE limb. Registration is not editorial review, source authentication or publication.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY",
+      "blockers": []
+    }
+  ]
+}

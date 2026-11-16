@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6cGh1X21hdTox",
+  "reviewedDigest": "b35090623eee80342491ccd2ee13a31a774f94b575e9693c28da57710796d104",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T05:59:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraphs render every limb of J2:842 (陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生): 幼年刑傷 as 'thuở nhỏ có hình thương'; 會日月重重退祖 as 'gặp Thái Dương, Thái Âm thì nhiều lần thoái tổ'; 二姓安居 as 'sống yên dưới hai họ'; 加吉星入贅過房 as 'thêm cát tinh thì ở rể hoặc làm con nuôi nhà khác'; 或重拜二姓延生 as 'hoặc bái lại cha mẹ họ khác để được kéo dài sự sống'. No limb invented; no lengthy copying.",
+          "locator": "publicContent.paragraphs; J2:842"
+        },
+        {
+          "severity": "INFO",
+          "text": "The relationNoticeVi summary of the Phụ Mẫu opening (J2:818) matches the cited context: Thái Dương = father, Thái Âm = mother, hãm = khắc first, both hãm decided by day/night birth, 反背 variants. The gloss of 'thoái tổ' as also 'không giữ được cơ nghiệp tổ' is supported by 退祖業 in the cited context (J2:823, J2:824).",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi; J2:817-850"
+        },
+        {
+          "severity": "LOW",
+          "text": "The opening-passage summary omits its closing methodological sentence 先有本宮某星主刑克，又加惡殺的以刑克斷之 (if a palace star already governs hình khắc and malefics are added, judge hình khắc). It would only reinforce the adverse reading already given and does not change this unit's polarity.",
+          "locator": "publicContent.relationNoticeVi; J2:818"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition star_present(phu_mau, da_la) with null exclusion matches the base limb 陀羅幼年刑傷; conditionVi and exclusionVi state this exactly. The 會日月 and 加吉星 limbs are rendered as explicitly conditional ('Sách ghi gặp ... thì', 'thêm cát tinh thì') and are not encoded as matching conditions, so nothing is generalised; the ambiguity of 會 (same palace vs hội chiếu) and the unnamed cát tinh are disclosed in cautionVi.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity is kept at source strength: hình thương in childhood, repeated thoái tổ, living under another surname, adoption/ở rể and the life-extension remedy are all present. The kin-harm (khắc cha/mẹ) wording of the palace note is not euphemised. Nothing is amplified.",
+          "locator": "publicContent.paragraphs; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'sống yên dưới hai họ' is a slightly literal rendering of 二姓安居, but it is explained in sourceExplanationVi and remains understandable. Classical terms hình thương, thoái tổ, cát tinh, nhị tính are kept.",
+          "locator": "publicContent.paragraphs[1]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Gaps are acknowledged: the meaning of 會 (cùng cung or hội chiếu), the unnamed cát tinh, the attachment of the 二姓 limb, and the engine's inability to evaluate miếu hãm/day-night for the palace note. No school dispute is present in the cited lines.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The text does not state whose harm 刑傷 denotes (the native or the parents); the source is equally silent, so this is not a misstatement, but the caution could have named it.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public claim rests on the cited J2:842 clause or the cited J2:817-850 context. The longevity limb (延生) is attributed as a book statement and cautionVi says it is not a certain prediction; no diagnosis, age or mortality claim is made about the reader. The sentence that the application does not yet evaluate miếu hãm/day-night is an operand-gap disclosure, not release, review, rights or approval status wording.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Đà La' matches the cited J2 locator. Public text contains no Han characters, no rights/review/release/approval wording and no quotation of an unreleased peer unit. sourceAuthentication and rights remain UNRESOLVED in the definition and are not claimed.",
+          "locator": "publicContent.attributionVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Vietnamese reading faithfully renders every limb of Toàn Thư J2:842 for Đà La tọa thủ Phụ Mẫu with unfavourable polarity intact, encodes only host occupation, discloses the ambiguous 會日月/cát tinh limbs and the unevaluated palace-opening caution, and makes no certain kin or longevity prediction. Only LOW findings: an omitted methodological sentence of the palace opening, a slightly literal phrase, and unstated subject of 刑傷.",
+  "provenanceEvidence": "Independent default-tier review by model claude-opus-5-5 (self-reported identity) under profile claude-opus-editorial, in a subagent session separate from authoring. Inputs limited to the bundle file bundles-r8/phutinh/v3u-UDI6ZGFfbGE6cGh1X21hdTox.json (contentDigest b35090623eee80342491ccd2ee13a31a774f94b575e9693c28da57710796d104), origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's embedded rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. No other review of this content was seen.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
