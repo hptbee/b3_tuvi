@@ -36,7 +36,9 @@ export const WAVE_UNIT_IDS=Object.freeze([...['04a','05','07','10a','12','14'].m
  // Served only under the owner-adopted D-8 decision MDC-D8/1#D8-REG (cohort schema /2, servedUnder).
  'M3:menh:thien_co:03a',
  // Served only under the owner-adopted D-8a decision (cohort schema /2, servedUnder).
- 'M3:menh:that_sat:02']);
+ 'M3:menh:that_sat:02',
+ // Served under dual adoption records (MDC-D1-D6/1#D1 + MDC-D8A/1#D8A-SOLO).
+ 'M3:menh:thai_duong:02a']);
 // Convention-free Ref001 co-host units released through a wave-style editorial cohort (v3Inputs.js V3_REF001_COHORTS).
 export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:tham_lang:phuc_duc:3','P2:liem_trinh:phuc_duc:5']);
 // Bounded data-first registration. All newly registered records remain subject to the existing editorial gate.
@@ -331,6 +333,7 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:thien_co:quan_loc:1':['thien_co','quan_loc',[],'favourable'],'P2:thien_co:quan_loc:2':['thien_co','quan_loc',[],'unfavourable'],
  'P2:thai_duong:no_boc:1':['thai_duong','no_boc',[],'favourable'],'P2:thai_duong:no_boc:2':['thai_duong','no_boc',[],'unfavourable'],'P2:thai_duong:tai_bach:1':['thai_duong','tai_bach',[],'unfavourable'],
  'M3:menh:that_sat:02':['that_sat','menh',[],'unfavourable'],
+ 'M3:menh:thai_duong:02a':['thai_duong','menh',[],'favourable'],
  'P2:tham_lang:phu_mau:1':['tham_lang','phu_mau',['liem_trinh'],'unfavourable'],'P2:cu_mon:phu_mau:1':['cu_mon','phu_mau',['thai_duong'],'unfavourable'],
  'P2:tham_lang:quan_loc:1':['tham_lang','quan_loc',['tu_vi'],'favourable'],'P2:cu_mon:quan_loc:1':['cu_mon','quan_loc',['thien_co'],'favourable'],
  'P2:liem_trinh:no_boc:1':['liem_trinh','no_boc',['tham_lang'],'unfavourable'],
