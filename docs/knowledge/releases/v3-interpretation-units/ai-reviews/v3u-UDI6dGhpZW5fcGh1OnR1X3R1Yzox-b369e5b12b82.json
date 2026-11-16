@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
+  "reviewedDigest": "b369e5b12b822a3b76a5d02021b98c7bfab0e5a243d49b757f0342a0389f032e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T18:11:53Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders the clause 武曲同二人 of the Thiên Phủ entry (J2:613 天府五人，武曲同二人…) faithfully: with Vũ Khúc in the same palace, 'nhị nhân', two children. The quotation is three syllables, not lengthy copying. detailVi correctly keeps the entry's opening 天府五人 ('Thiên Phủ ngũ nhân') as a separate reading that is not merged into this one, and correctly states that the clause gives no age, sex, brightness or Tứ Hóa condition.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; J2:613"
+        },
+        {
+          "severity": "INFO",
+          "text": "exclusionVi glosses the cited tails accurately: J2:613 加羊陀火鈴空劫止三人 as 'chỉ tam nhân' (only three) and J2:609, the Vũ Khúc entry, 加羊陀火鈴空劫絕祀 as 'tuyệt tự'. The Tả Phù entry (J2:623 見破殺羊陀火鈴空劫止二人) and the Lộc Tồn entry (J2:627 祿存主孤…加火星諸殺孤刑) are paraphrased correctly ('kiến phá sát…', 'chủ cô', 'chư sát'). The statement that the adverse sentences of Hữu Bật (J2:624), Văn Xương (J2:625), Văn Khúc (J2:626) and Kình Dương/Đà La (J2:628) all fall within the six-malefic case is correct: each of their adverse limbs requires one of the six stars to be present in the palace.",
+          "locator": "publicContent.exclusionVi; J2:609, J2:613, J2:623-628"
+        },
+        {
+          "severity": "INFO",
+          "text": "relationNoticeVi renders J2:601 (凡看子女先看本宮星宿…若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否) and J2:604 (專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒) accurately, including the 必然 ('tất nhiên', tất yếu) versus 恐 ('e') contrast. The statement that the Vũ Khúc entry (J2:609) has no Thiên Phủ clause is correct on the cited text.",
+          "locator": "publicContent.relationNoticeVi; J2:601, J2:604, J2:609"
+        },
+        {
+          "severity": "LOW",
+          "text": "Two framing labels in relationNoticeVi, 'câu mở đầu cung Tử Tức' for J2:601 and 'Lời cổ nhân của cung Tử Tức' for J2:604, describe the position or heading of those lines. The cited line texts do not themselves contain a heading, so these descriptors cannot be confirmed from the bundle alone. They are attribution framing, not interpretive claims, and they do not change meaning or polarity.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The definition's internal rule text labels the Tả Phù arm J2:621 and the Lộc Tồn arm J2:625, whereas the citations show those entries at J2:623 and J2:627. The revision rationale discloses this. The public text names the entries by star, not by line, so the served content is unaffected.",
+          "locator": "definition.lineage.unit.exclusionArms[1].rule"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition (Thiên Phủ present in Tử Tức and Vũ Khúc in the same palace) matches the source pair clause. The note that the two stars share a palace only at Tý or Ngọ is a chart-structure fact, not a reading, and adds no condition. The exclusion encodes the six malefics present in Tử Tức, from both the Thiên Phủ tail (J2:613) and the co-host Vũ Khúc tail (J2:609). It also covers Tả Phù and Lộc Tồn with an unresolved formation operand, because 破殺 and 諸殺 are undefined sets. All of this is disclosed in exclusionVi.",
+          "locator": "definition.condition; definition.exclusion; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The alternative conventions are handled transparently. B3-ADJ-v1-016 HOST_PLUS_OPPOSITE (malefics only in the opposite palace) is disclosed as convention-dependent and not displayed. The EX-1 PAIR_LEVEL question, whether the entry-end tail reaches the pair clause, is not spelled out, but the Vũ Khúc tail 絕祀 independently supplies the same six-malefic exclusion, so the served behaviour and disclosure are unaffected.",
+          "locator": "definition.alternatives"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral valence matches a plain count statement (二人). The adverse limbs that govern exclusion (止三人, 絕祀, Tả Phù's 見破殺…止二人, Lộc Tồn's 主孤 and 孤刑) are quoted at their traditional strength rather than softened. The J2:601 刑克 warning and the J2:604 絕祀/無兒 statements are kept with their 必然/恐 strength difference. cautionVi states that this reading does not cancel other readings, including adverse ones. Favourable limbs of the Tả Phù and Hữu Bật entries are not added to this reading, so there is no amplification.",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned, and it keeps the classical terms (nhị nhân, tam nhân, tuyệt tự, hình khắc, xung hình, chế hóa tương sinh, chủ cô). The public text contains no Han characters; quoted forms are Hán-Việt transliterations with Vietnamese glosses.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Gaps are acknowledged plainly. The app has not determined 'phá sát', 'chư sát', 'sát'/'kỵ' (J2:601), 'hình sát' or 'chế hóa tương sinh' (J2:604), and the treatment of opposite-palace malefics is convention-dependent. The section notices are shown as companions that neither exclude nor alter the reading. No polarity netting or scoring occurs, and no unreleased peer reading is quoted.",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The paragraph ends 'tức có hai con', which states a number of children. Under Rule G this is acceptable only as attributed traditional symbolism. Here it is attributed to Toàn Thư, conditionVi calls the number the book's traditional manner of speaking, and cautionVi says it is not a guarantee or certain prediction. It is therefore not a certain fertility prediction about the reader.",
+          "locator": "publicContent.paragraphs[0]; publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thiên Phủ entry of the Tử Tức section, matches the cited source descriptor. The public text contains no rights, review, release or approval status wording. Source authentication and rights stay UNRESOLVED, and the server adds the canonical unverified-source disclosure.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of digest b369e5b12b82 (Thiên Phủ with Vũ Khúc in Tử Tức, 武曲同二人, J2:613). The reading, conditions, six-malefic and Tả Phù/Lộc Tồn exclusions, and the J2:601 and J2:604 companion notices are faithful to the cited lines. Polarity and strength are preserved, gaps and convention dependence are disclosed, there is no Han and no status wording, and the child count is framed as attributed traditional symbolism with a caution. Only LOW findings remain: the unverifiable section-position labels and the child-count phrasing. Approved.",
+  "provenanceEvidence": "Review performed by Claude Opus (self-reported model claude-opus-5-5) acting under registered default profile claude-opus-editorial, in a separate subagent session that did not author this content and saw no other review of it. Inputs were limited to the review bundle v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox.json (bundles-r4/j2604), its embedded rubric b3-ai-editorial-rubric/1 and citations, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the report-format specification, and a structure-only look at one unrelated report's field layout. No repository file was edited, nothing was committed and no tests were run.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

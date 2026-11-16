@@ -31,7 +31,9 @@ export const PALACE_SUCCESSOR_REFS={
     p1Ref:`${R}v3-domain-rulings-p1/conventions.json`,p2Ref:`${R}v3-p2-ref001-star-specs/p2-conventions.json`,specsRef:`${R}contextual-stars-v2/SPECS.json`,
     families:[{id:'phuthed2r2',palace:'phu_the',packetRef:`${R}v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json`},
         // Batch E r2 successors (v3-p2-batch-e-units-r2), one packet per function palace.
-        {id:'noboce2',palace:'no_boc',packetRef:`${R}v3-p2-batch-e-units-r2/no-boc-units-e-r2.json`},{id:'dientrache2',palace:'dien_trach',packetRef:`${R}v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json`},{id:'huynhdee2',palace:'huynh_de',packetRef:`${R}v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json`}],
+        {id:'noboce2',palace:'no_boc',packetRef:`${R}v3-p2-batch-e-units-r2/no-boc-units-e-r2.json`},{id:'dientrache2',palace:'dien_trach',packetRef:`${R}v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json`},{id:'huynhdee2',palace:'huynh_de',packetRef:`${R}v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json`},
+        // Batch BR1 r3 successor (v3-p2-batch-br1-units-r3): P2:thien_co:huynh_de:1, negated 廟旺 arm corrected.
+        {id:'huynhdebr1r3',palace:'huynh_de',packetRef:`${R}v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json`}],
 };
 const statusOk=u=>Array.isArray(u.blockers)&&(u.encodeStatus==='READY'?u.blockers.length===0:u.encodeStatus==='READY_PENDING_DECISION'
     &&u.blockers.length>0&&new Set(u.blockers).size===u.blockers.length&&u.blockers.every(k=>P2_REACHABLE_DECISION_KEYS.includes(k)));

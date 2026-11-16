@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "that_sat",
+  "reviewedDigest": "133283a84395ee96513931d2ad7bf8dd5d91d2300722f69e6a41a53a096abc80",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:08:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attributes match the cited lines. 火金 and 南鬥/南斗 appear in W2 L79, L349, W1-K L135 and IZQA L3. 遇帝為權，其余諸宮皆殺 is from L349. 鬥中之上將, 成敗之孤辰, 司鬥柄 and 主於風憲 are from IZQA L3, as are 其威作金之靈 and 其性若清涼之狀. 乃數中之惡曜，實非善星也 is also from L3. 遇紫微則化權降福 and 遇火鈴則長其殺威 are from IZQA L5, and so is the 秘經 quotation 七殺居陷地，沈吟福不生.",
+          "locator": "paragraphs[0]-[4]; W2:79-79; W2:349-349; W1_K:135-135; QA_that_sat:3-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "'tượng trưng cho uy lực và quyền chỉ huy' is an editorial gloss on 上將 and 其威. It is reasonable, but no cited line uses the wording 'quyền chỉ huy'.",
+          "locator": "paragraphs[0]; facts.themes[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text keeps the source conditions. The favourable readings carry their conditions: 遇紫微/遇帝 for quyền and phúc, 廟旺 for mưu lược, and 遇紫微 for quyền sinh sát and võ chức. The 陷地 condition on 沈吟福不生 is kept, and so is the 守身命 scope of the temperament clauses. 落空亡無威力 is kept as stated.",
+          "locator": "paragraphs[3], paragraphs[4]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse framing keeps its source strength: 惡曜，實非善星, 其余諸宮皆殺, 長其殺威, 定歷艱辛 and 孤辰. The favourable limbs it is set against are kept with their conditions.",
+          "locator": "paragraphs[0], paragraphs[3], paragraphs[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Some co-star and health readings are left out on both sides. The favourable ones are 加左右昌曲魁鉞會合，位至極品 and 左右昌曲入廟拱照…富貴出眾. The adverse ones are 遇兇曜於生鄉定為屠宰, 四殺忌星沖破…陷地殘疾, and the L3 夭折 and 陣亡 clauses. The omission is balanced and disclosed in paragraphs[8] and [9], but the record would be fuller with the L349 and L5 co-star pairs.",
+          "locator": "paragraphs[8], paragraphs[9]; W2:349-349; QA_that_sat:3-5"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural. Classical terms are kept with glosses: ác diệu, cô thần của thành bại, phong hiến, thanh lương, Bí Kinh, giáng tinh / hàng tinh / tướng tinh.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text reports the 降星 vs 將星 textual variant neutrally, shows both readings and labels the preference as a B3 note. It says plainly that no 化 term is recorded. It also discloses the omitted condition-bound readings and the copy limitations.",
+          "locator": "paragraphs[2], paragraphs[8]-[11]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no medical, mortality or fertility prediction and no scientific claim. Paragraphs[9] states explicitly that the text is not a prediction.",
+          "locator": "paragraphs[9]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution uses only the layers the bundle defines: bảng tra, phần mô tả riêng and lớp vấn đáp (with the in-text 秘經 citation). The B3 editorial note is labelled as such. The text contains no Han, is paraphrase only, and has no review or release status wording. Rights and authentication are recorded as UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all 12 public paragraphs, facts and themes of Thất Sát against W2 L79, L349 and the excluded L350-365, W1-K L135, and IZQA L3, L5 and L7-8. Attributes, the textual variant of the star's designation, the conditional favourable readings and the strongly adverse framing are faithful to the cited lines and correctly attributed. Omissions are balanced and disclosed. The Rule G framing is correct. There are only LOW findings (an editorial gloss and a suggestion to add the co-star pairs), so the record is approved.",
+  "provenanceEvidence": "Model identity is self-reported as claude-opus-5-5 under the default profile claude-opus-editorial, in an independent corroborating review session separate from authoring. Inputs were limited to the bundle file that_sat.json, the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's embedded rubric, the report format spec and the structure-only example. No API request id is available to the reviewer from inside the session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

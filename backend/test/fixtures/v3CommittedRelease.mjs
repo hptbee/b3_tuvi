@@ -84,12 +84,13 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // Điền Trạch batch 1 (palace family): Liêm Trinh :1, :2.
     'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjE': 'e0e5f749806e6e5b8760e412a1da7ef86c640f43acfce54a7c1a8082ea041f68',
     'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjI': 'a914c2c057bcf43ee42e3570698efb5d9081badc4131b5bc8635d402c463af98',
-    // Tử Tức batch 1 then Phụ Mẫu batch 1 (OD-H5-SCOPE-01 section notice).
-    'v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ': '272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d',
-    'v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ': 'b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c',
-    'v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox': 'a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a',
+    // Tử Tức batch 1 then Phụ Mẫu batch 1 (OD-H5-SCOPE-01 section notice). The five Tử Tức digests are their J2:604
+    // post-release corrections (V3-QA-05..07, 09, REVISIONS-25, OD-REL-HD-01); cu_mon :1 stays at its released base (correction deferred).
+    'v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ': 'd5e99f3195b03738d77c9d0d0deb7221a591a0f490ffc4ec1436cd454a3838c4',
+    'v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ': 'c62cde61d9685ad5de9ac373c8da928f287bacac5711badaba91e82a084d2a6d',
+    'v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox': 'b369e5b12b822a3b76a5d02021b98c7bfab0e5a243d49b757f0342a0389f032e',
     'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox': 'bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289',
-    'v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE': '1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9',
+    'v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE': '189101be16e0352927056cdb9bf44b2cbcd2e030b422fd483c59f95696aa4684',
     'v3u-UDI6dHVfdmk6cGh1X21hdTox': 'e01e73893b4658fb5e2646942095d76bc26d453b2fb95bc81da3bc185056ddce',
     'v3u-UDI6bGllbV90cmluaDpwaHVfbWF1OjE': '93baf0811bb8760977d4ec708cc31732bad3933902562de47ce6ddd13f086a9e',
     'v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6MQ': '8612976d939be7a5578d5f4b88954f77c2ffae4c33ecd93f787e4db6650707e5',
@@ -187,9 +188,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // *-br1r2-cohort; MDC-P2BR/1#P2-BR, AUTHORITY_V2, #640). Digests copied from the committed v3-release.v1.json in artifact order.
     'v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE': '64c5a33a8b2165ca72838f3eab15d3644e515230b5dbaf0436860dad73049fad', // P2:thien_dong:tat_ach:1
     'v3u-UDI6Y3VfbW9uOmh1eW5oX2RlOjE': '386137f002658e65538192035e4ec3f3efcc5b18ddcdf4a7243ec96d49aede28', // P2:cu_mon:huynh_de:1
+    'v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjE': '368ae4a4db805f34ed305fe1397ff8ebb46b53223a13e2cdf31c701ba6963634', // P2
     'v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz': '1a901b24d735ef569f5f055cb3e8a9daba4c098575c1a59c13d6ce60b498c977', // P2:thai_am:tai_bach:3
     'v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI': 'cb7d12bc1809cb44f414a124275a469284173ca0546a276074cbb529b3ed3d34', // P2:tham_lang:tai_bach:2
     'v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjE': 'e2c24061e9bdfabbd48dbb02dac2b179b6b3750347b6faae513a9f652e53660a', // P2:thai_am:tat_ach:1
+    'v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzox': 'f21b0d0d1913bbfb89d32f6372f51246d7817b24a73ce6361ae1d8f308b0c7fd', // P2
     'v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6MQ': 'e512aa262e4da0db94bdd71e35ef4a41a81dc29cf62d39a06359cbac96e565c3', // P2:tham_lang:dien_trach:1
     'v3u-UDI6cGhhX3F1YW46bm9fYm9jOjE': '4003adf04d777b97195daae1e153bf6827835d7db12d087fd5c902b638b0d986', // P2:pha_quan:no_boc:1
     'v3u-UDI6cGhhX3F1YW46dGhpZW5fZGk6MQ': '60b47eb5a6efa933a5618a4ea0d397b664e6a1cd9e79c9e195f4e7e4cc01f476', // P2:pha_quan:thien_di:1
@@ -197,8 +200,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg': 'fff63841e08c10b397b40d6cb13d31adefaf5e6bfc6b71556ea30afe2917db25', // P2:pha_quan:tai_bach:2
     'v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ': 'ca451d8b0a1277cf751a14008a22659cf353c126a747b897fcbd19a9fbf57de3', // P2:thien_luong:huynh_de:1
     'v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ': '4eb868205b7db89dcf1ba1ea8e5875024ea90e3c7fc9e36b97b29411d98211e8', // P2:that_sat:phuc_duc:1
+    'v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6MQ': 'a5607774293dfb7d43d1b62a3460dc49fab30909d31c77ad6249f952036df78b', // P2
     'v3u-UDI6dGhpZW5fY286bm9fYm9jOjE': 'd37e504e65a61fa0e81cf61019a143c3cfc29720210bbead85bd47b294def1d3', // P2:thien_co:no_boc:1
     'v3u-UDI6dGhpZW5fY286dGF0X2FjaDox': 'cf4ea40c2bde82ac5c93c3ee864bf27ab7ec3c4b9c9162d2d4a9f63863d22f30', // P2:thien_co:tat_ach:1
+    'v3u-UDI6dGhpZW5fY286cGh1X21hdTox': 'a8f526fb6b33ceff6c4ad9bf51f6e519740390f12a5fe5289a76142febac2ffc', // P2
+    'v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE': 'cfef2a45e4c61caa208d18d4d4ec327e25b7ac75628f593925230e3256822e46', // P2
     // Supporting-star contextual (function-palace) units, two independent approvals each: Giải Thần × Điền Trạch :1 and
     // × Tài Bạch :1, Thiên Không × Mệnh :1 (Đào Hoa), Thái Tuế × Mệnh :1 (Hoa Cái), Tướng Quân × Mệnh :1 (female),
     // Lưu Hà × Mệnh :1 (male) and :2 (female), and Phá Toái × Mệnh :1 as its governed r2 successor (supporting-pha-toai-context-2;
@@ -225,9 +231,9 @@ export const V3_COMMITTED_UNSERVED = Object.freeze([]);
 // is off (an explicit null V3_DOMAIN_AUTHORITY_V2_BASE, used by the lane-off controls) and served at the reviewed base.
 export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI", "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjE", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjI", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDox", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoy", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI", "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE", "v3u-UDI6dHVfdmk6dHVfdHVjOjE", "v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjY", "v3u-UDI6dGhpZW5fY286dHVfdHVjOjc",
     // Tat Ach g1 (MDC-D3/1#L-10) and the eleven P2-BR units (MDC-P2BR/1#P2-BR), artifact order.
-    "v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE", "v3u-UDI6Y3VfbW9uOmh1eW5oX2RlOjE", "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz", "v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI", "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjE",
+    "v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE", "v3u-UDI6Y3VfbW9uOmh1eW5oX2RlOjE", "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjE", "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz", "v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI", "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjE", "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzox",
     "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6MQ", "v3u-UDI6cGhhX3F1YW46bm9fYm9jOjE", "v3u-UDI6cGhhX3F1YW46dGhpZW5fZGk6MQ", "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6MQ", "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg",
-    "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ", "v3u-UDI6dGhpZW5fY286bm9fYm9jOjE", "v3u-UDI6dGhpZW5fY286dGF0X2FjaDox"]);
+    "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ", "v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fY286bm9fYm9jOjE", "v3u-UDI6dGhpZW5fY286dGF0X2FjaDox", "v3u-UDI6dGhpZW5fY286cGh1X21hdTox", "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE"]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

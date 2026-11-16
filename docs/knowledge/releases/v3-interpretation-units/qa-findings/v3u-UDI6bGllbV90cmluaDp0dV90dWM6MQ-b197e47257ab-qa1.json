@@ -1,0 +1,28 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:liem_trinh:tu_tuc:1",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+  "reviewedDigest": "b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c",
+  "bundleSha256": "95752ef1f78f88fdae9e895197632890dda18a906fa788f55cac998e7171c4f0",
+  "allegedDefect": "Alleged: this released Tử Tức reading (Liêm Trinh + Thiên Phủ) does not carry the J2:604 notice required by MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604): \"the J2:604 notice (必然絕祀, verbatim, attributed) on every Tử Tức reading, conditions UNRESOLVED, never excluding or dropped\". servedPublicContent.relationNoticeVi ends with the J2:601 section notice and contains no rendering of J2:604; no other served field renders it either.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "The served public content at digest b197e472… contains no rendering of J2:604 (專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒). relationNoticeVi carries only the Thiên Phủ peer relation and the J2:601 section notice ('xem con cái trước xem sao ở bản cung… chủ sinh con cái có hình khắc'). No served field renders the 'tất yếu tuyệt tự' clause, the 'hình sát / chế hóa tương sinh' condition, the day/night Thái Âm / Thái Dương 'e không có con' clause, or the 必然 vs 恐 certainty contrast. This conflicts with the adopted contract row S8 (P2-J2-604) as quoted in the bundle, which requires the notice on every Tử Tức reading and forbids dropping it.",
+      "evidence": "Checked every string field of servedPublicContent (paragraphs, conditionVi, exclusionVi, cautionVi, sourceExplanationVi, relationNoticeVi, attributionVi, sourceDisclosureVi) for 'tuyệt tự', 'tuyệt', 'tất yếu', 'tất nhiên', 'e không', 'chế hóa', 'hình sát', 'Thái Âm', 'Thái Dương': none present. Those terms occur in the bundle only inside evidence.genericFormAsReleased (the form carried by compliant peers). The exclusionVi 'không có con' wording renders J2:612 ('再加羊陀火鈴空劫全無'), a different clause with a defined six-malefic operand; it is not J2:604, whose '刑殺' and '製化相生' operands are undefined. The record's lineage sourceIds list J2-601 and J2-607…J2-628 but not J2-604, and its release origin is recorded as pre-adoption batch 1 on a 'J2:601 only' basis, consistent with the omission. Six peer Tử Tức records (Thiên Tướng, Thất Sát ×2, Phá Quân ×2, Tử Vi) carry the generic J2:604 form; this one does not. Independently of the contract, editorial policy Rule E and OD-INTERP-02 (§ 'What it supersedes', §2) require that an unfavourable kin/fertility statement of the same palace section not be dropped while a favourable one ('chủ quý tử tam nhân') is served; J2:604 is a section-level adverse fertility statement whose conditions are UNRESOLVED (Rule C), so the correct treatment is a disclosed, attributed notice, not silent omission. Limitation: I did not independently read the contract, adoption record or source file; the S8 text, J2:604 original and peer data are as quoted in the bundle.",
+      "severity": "medium",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Add the J2:604 section notice to relationNoticeVi (after the J2:601 notice), using the generic form already released for compliant Tử Tức peers: attributed to Tử Vi Đẩu Số Toàn Thư quyển 2, rendering 必然絕祀 in Vietnamese without Han characters ('tất yếu tuyệt tự', with 必然 named as 'tất nhiên, tức tất yếu'), including the day-birth/Thái Âm and night-birth/Thái Dương 'e không có con' clause, preserving the 必然 / 恐 contrast, stating that 'hình sát' and 'chế hóa tương sinh' are UNRESOLVED, and stating the notice does not exclude or change the reading and is not a certain prediction. Do not add a luminary arm (S8 restricts those to tu_tuc:thai_am and tu_tuc:thai_duong). Add J2-604 to the record's lineage sourceIds. The changed digest requires a fresh eligible AI editorial review before re-release; this QA finding is not that review.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "agentId": "qa2-fresh-subagent-f6d73a3f (agent id not exposed to the agent; label self-assigned)"
+  },
+  "reviewedAt": "2026-11-15T10:27:57Z",
+  "provenanceEvidence": "Model identity claude-opus-5-5 is self-reported by the reviewing agent and is not independently attested. The reviewer is a fresh subagent that did not author this bundle or any correction. It was given, and read, only two files from origin/main: docs/engineering/release-preparation/j2-604-tu-tuc-correction/bundles/qa/P2_liem_trinh_tu_tuc_1.qa-bundle.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md. No other repository file, git history, contract, adoption record, source file, peer bundle or proposed fix was read. bundleSha256 was computed over the git blob bytes, which contain no CR characters (LF-only; hash identical after CR stripping). This is a QA finding, not an editorial approval or rejection."
+}

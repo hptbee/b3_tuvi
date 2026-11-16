@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjE",
+  "reviewedDigest": "368ae4a4db805f34ed305fe1397ff8ebb46b53223a13e2cdf31c701ba6963634",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T05:22:34Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 貪狼廟旺二人 (J2:562) is rendered correctly as 'Tham Lang miếu vượng nhị nhân', i.e. two siblings at a temple or flourishing seat. The Q&A counter-statement 在兄弟子息，俱為陷地 (QA-tham_lang-3) is quoted accurately in Hán-Việt and glossed as both palaces counting as fallen. The adjacent limb 陷地宜各胞 is paraphrased reasonably as half-siblings from different mothers. The quotations are short; there is no copying at length.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi; J2:562; QA-tham_lang-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The placement grades quoted in conditionVi match the cited lines: Tý Ngọ 旺地 (J2:273), Dần Thân 和平 (J2:275), Tị Hợi 陷地 with Liêm Trinh (J2:276), Thìn Tuất 入廟 (J2:277), the 閑宮 list of Dần and Thìn (J2:57) and the verse 四墓貪狼廟旺宮 (J2:282).",
+          "locator": "publicContent.conditionVi; J2:57, J2:273-277, J2:282"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Applicability follows the encoding. The reading applies only to Tham Lang solo at Tý or Ngọ and not at Thân (和平). It is withheld at Dần and Thìn (閑) and at Tuất, where 入廟 and the verse's 廟旺 do not agree. The pair seats the entry names (Liêm Trinh, Tử Vi) do not apply, the unnamed Vũ Khúc pair is UNRESOLVED, and the 加 tail exclusion is in place. Each convention is disclosed together with its alternative.",
+          "locator": "definition.condition; definition.exclusion; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Withholding at Tuất is conservative: both grades the text gives there (入廟, and 廟旺 in the verse) would satisfy 'miếu hoặc vượng'. This follows the agreement-only rule, is disclosed, and asserts nothing false.",
+          "locator": "publicContent.conditionVi (Tuất)"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The neutral count is kept at source strength. The adverse 加羊陀火鈴空劫孤單 tail is stated in full and governs when it applies. The adverse 陷地宜各胞 limb and the contrary Q&A statement are both disclosed and not netted. Nothing is softened or amplified.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Câu ấy không phân biệt cung mà Tham Lang đứng' uses 'cung' for the branch position, while the same text also uses 'cung' for the function palace, so the sentence reads slightly ambiguously. The meaning remains recoverable from context.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The intra-book conflict between J2:562 and the Q&A is shown neutrally and not resolved. Open readings are disclosed: tail scope, opposite palace, tam hợp, supporting-star entries, and the unauthored hãm limb.",
+          "locator": "publicContent.paragraphs[1]; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The hedged remark that the Tân Biên grade shown on the chart may differ at some seats has no cited line. It is a disclosure about display convention, not a claim about the source's meaning.",
+          "locator": "publicContent.conditionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "cautionVi states that the count is the book's traditional figure, not a certain prediction about real siblings. Rule G is respected.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư (iztro transcription, quyển 2, Tham Lang entry in Huynh Đệ) and to the Q&A section is correct. There are no Han characters, no rights, review, approval or release status wording, and no unreleased peer is quoted: the relation notice names the pair clauses without their content. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.relationNoticeVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Tham Lang × Huynh Đệ reading (J2:562 貪狼廟旺二人) is faithful, keeps the brightness and solo-seat conditions and the full adverse 加 tail, discloses the Q&A counter-statement and the hãm limb without netting, and makes no certain prediction. Only LOW and INFO findings were recorded.",
+  "provenanceEvidence": "Independent corroborating review by the registered default profile claude-opus-editorial; model identity claude-opus-5-5 is self-reported. Inputs were limited to the review bundle (contentDigest 368ae4a4db805f34ed305fe1397ff8ebb46b53223a13e2cdf31c701ba6963634, including its cited source lines and rubric b3-ai-editorial-rubric/1), the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, and the report format specification. This session did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

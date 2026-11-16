@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+  "reviewedDigest": "c62cde61d9685ad5de9ac373c8da928f287bacac5711badaba91e82a084d2a6d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T18:12:20Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders the J2:612 sub-clause 天府同主貴子三人 faithfully: Hán-Việt 'Thiên Phủ đồng chủ quý tử tam nhân' is correct and the gloss 'có ba con, con hiển quý' matches 貴子三人. The quotation is a short clause, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; J2:612"
+        },
+        {
+          "severity": "INFO",
+          "text": "The exclusion's quoted Liêm Trinh tail (若貪狼破軍七殺同主孤，再加羊陀火鈴空劫全無) is transliterated correctly. The Tả Phù (見破殺…, J2:623), Lộc Tồn (主孤 … 諸殺, J2:627), Hữu Bật (J2:624), Văn Xương (J2:625), Văn Khúc (J2:626) and Kình Dương/Đà La (J2:628) characterisations match the cited lines; each adverse limb of the latter five requires one of the six named malefics in Tử Tức, so the subsumption statement is accurate.",
+          "locator": "publicContent.exclusionVi; J2:612; J2:623-628"
+        },
+        {
+          "severity": "INFO",
+          "text": "The J2:601 and J2:604 companion notices paraphrase the cited lines accurately, including the 必然 / 恐 contrast. J2:601's 主有幾子 (to judge how many children) is compressed to 'xem sao ở bản cung', a minor omission that does not change meaning.",
+          "locator": "publicContent.relationNoticeVi; J2:601; J2:604"
+        },
+        {
+          "severity": "INFO",
+          "text": "Internal only, not served: the definition's exclusion-arm rule text labels the Tả Phù arm J2:621 and the Lộc Tồn arm J2:625, while the cited lines show these entries at J2:623 and J2:627 (J2:621 is 七殺, J2:625 is 文昌). The revision rationale already discloses this; the public text names the entries by star and is correct.",
+          "locator": "definition.lineage.unit.exclusionArms[1].rule"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Liêm Trinh with Thiên Phủ in the same palace, Tử Tức) matches the source clause; no age, sex, brightness or Tứ Hóa condition is invented, and detailVi states the source gives none. The Thìn/Tuất note is a structural fact of chart placement, consistent with the engine-observed branches.",
+          "locator": "publicContent.conditionVi; definition.condition"
+        },
+        {
+          "severity": "INFO",
+          "text": "Exclusions are described consistently with the encoding: six malefics in Tử Tức exclude (EX-1 entry-level reading); opposite-palace-only malefics and Tả Phù / Lộc Tồn presence leave the outcome undetermined because of the HOST_PLUS_OPPOSITE alternative and the RU.UNDEFINED_SET operands, and the text says the reading is then not shown.",
+          "locator": "publicContent.exclusionVi; definition.exclusion; definition.alternatives"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading is kept at source strength (貴子三人, not amplified). Adverse limbs are retained: the 主孤 / 全無 tail, the Lộc Tồn 主孤, the J2:601 刑克 warning and the J2:604 絕祀 / 恐無兒 verse are all disclosed at their stated strength without euphemism.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The engine/display phrasing ('Ứng dụng chưa xác định được', 'lời luận cũng không được hiển thị') is meta-language about app behaviour rather than reading content; it is clear and not a rights/review/release status claim, but reads slightly technical.",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The text says the six-malefic tail 'được hiểu là áp dụng cho cả mục', marking it as an interpretation, but does not mention that the narrower pair-level scope (PAIR_LEVEL alternative) is also possible. Since the reading is withheld under either scope when malefics are in Tử Tức, the served outcome is unaffected.",
+          "locator": "publicContent.exclusionVi; definition.alternatives[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Thiên Phủ peer entry is acknowledged as a separate clause, not netted, and not quoted or counted, consistent with the serving rule for an unreleased peer. The same-entry clause 廉貞一人 is kept separate rather than merged. Undefined terms (破殺, 諸殺, 殺, 忌, 刑殺, 製化相生) are explicitly acknowledged.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The child count is attributed to the book ('Toàn Thư luận', 'cách nói truyền thống của sách') and cautionVi and the notices state it is not a certain prediction; no number of children, infertility or lineage outcome is asserted as fact about the reader.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Toàn Thư, iztro transcription, quyển 2, Liêm Trinh entry in Tử Tức) matches the source descriptor. Public text has no Han characters and no rights, review, release or approval status wording. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The favourable Liêm Trinh + Thiên Phủ clause in Tử Tức (J2:612 天府同主貴子三人) is rendered faithfully with its source condition, the six-malefic and undefined-set exclusions described consistently with the encoding, adverse limbs and the J2:601/J2:604 companion notices disclosed at source strength, the unreleased Thiên Phủ peer acknowledged without quotation, and no certain prediction, Han text or status wording. Only LOW/INFO findings: an undisclosed pair-level scope alternative with no effect on serving, slightly technical meta-language, and an internal-only line-number mislabel in the frozen definition.",
+  "provenanceEvidence": "Independent corroborating review by the registered default-tier profile claude-opus-editorial, model self-reported as claude-opus-5-5, in a separate subagent session that did not author the content and saw no other review of it. Inputs limited to the review bundle for v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ (contentDigest c62cde61d968...), the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. No repository edits, commits or tests.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
