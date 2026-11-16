@@ -1,7 +1,7 @@
 # Tử Vi master roadmap
 
 <!-- BEGIN LIVE ROADMAP 2026-11-16 -->
-## Active execution roadmap — verified 2026-11-16 (baseline `main 4107646d`, after #669–#685)
+## Active execution roadmap — verified 2026-11-17 (baseline `main 8f150c82`, Wave 4 after #688)
 
 **This is the current prioritized plan.** It supersedes the dated 07–15 November milestones and numeric tables further down this document. [CURRENT_STATUS](CURRENT_STATUS.md) owns the current denominator/evidence dashboard; [generated 168-cell matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) owns cell classifications; [interpretation-first V3](TUVI_INTERPRETATION_ROADMAP_V3.md) owns immutable phase scope. Read the latest committed artifacts before carrying out a task.
 
@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | **CT-168-NOD** | Implement the **16/47 unreleased NOD cells** under active domain decisions where sources and reachable predicates genuinely permit. | NOD ≠ automatic source-ready: independently verify source line, host condition/exclusion, ENGINE_CAST, reviewer and runtime. |
 | **CT-168-BLOCKED** | Resolve **4 brightness-only**, **3 D-3**, **17 other-domain**, **3 SOURCE_LIMITED** and **4 NO_SOURCE** cells. | Preserve source-school variants; independent evidence and applicable decision adoption for each blocker. Do not fill empty cells with generic prose. |
-| **SUP-W3** | Progress **41 remaining Wave-3 proposals** (`11` `MDC-SUPCTX/1` cohorts prepared in #679; `loc_ton:dien_trach` registered `WITHHELD` in #679) and **20 `MDC-SUPBR/1` cells** (**3** `SUPBR`-only ready, **4** dual-gated, **13** blocked). Current public coverage **11/948** (**15/948** registered). | Keep `supporting-toan-thu-wave3-supctx-prepared/` and `supporting-toan-thu-wave3-supbr-prepared/` unregistered until respective contract adoption; verify operands, `ENGINE_CAST` controls, and independent review. |
+| **SUP-W4** | Wave 4 expanded `SOURCE_RESEARCHED` **208 → 225** (`723 NO_SOURCE`), prepared `P2:co_than:tu_tuc:1` and `P2:co_than:phu_the:1` (`NOT_REGISTERED`), and proved `J2`/`J3` exhausted for `dia_khong`/`dia_kiep`/minor stars. | Next Wave 5: local Tân Biên PDF capture for **33** individual + **22** group `T1` cells under `OD-SRC-TB-01`, plus human verification of `W1` (`quan_phu_1ee7:thien_di`) and Wikisource `co_than` witnesses. |
 | **SUPCTX/1 & SUPBR/1** | Complete lead selection, Owner permalinks, and `adoptionPins.v2.json` pins per [SUPCTX DECISION_MEMO](adoption/pending/MDC-SUPCTX/DECISION_MEMO.md) (#677) and [SUPBR DECISION_MEMO](adoption/pending/MDC-SUPBR/DECISION_MEMO.md) (#682). | Both remain `DRAFT_PENDING_LEAD_SELECTION` / `INERT` and strictly independent; units needing both fail closed until both are adopted. |
 | **SRC-EXPAND** | Source-authenticated, rights-aware research for the 79 SOURCE_LIMITED cells and the still-NO_SOURCE area (Wave-2 census is dated); evaluate classical originals, Tân Biên sections, Nghê Hải Hạ/天紀 and school differences when relevant. | Exact edition/line/reference; no copy-paste of rights-restricted transcripts, synthetic source consensus or false independent corroboration. |
 
