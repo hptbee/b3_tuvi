@@ -12,11 +12,11 @@ Method: a cell takes the BEST class of any non-released clause in it (best-first
 
 | Code | Class | Cells | Definition |
 |---|---|--:|---|
-| REL | RELEASED | 114 | The artifact has at least one released unit in the cell (canonical). |
+| REL | RELEASED | 116 | The artifact has at least one released unit in the cell (canonical). |
 | RTR | READY_TO_RELEASE | 0 | A withheld unit has an AI approval on its current digest and no recorded blocker; only artifact regeneration remains. |
 | SRI | SOURCE_READY_NEEDS_IMPLEMENTATION | 0 | A clause is computable under adopted decisions (no blocker) but no unit is authored yet. |
 | NER | NEEDS_EDITORIAL_REVIEW | 0 | A unit exists (artifact withheld, or a registered unit with only adopted blockers) and needs a fresh AI editorial review or revision. |
-| NOD | NO_OPEN_DOMAIN_DECISION | 23 | Every blocker the remaining-cells packet records is covered by an active decision key (static reading; Mệnh via registered M3 units). Not a source-ready, computability or eligibility claim: a unit must still be authored or revised, compiled, evaluated and pass a fresh editorial review. |
+| NOD | NO_OPEN_DOMAIN_DECISION | 21 | Every blocker the remaining-cells packet records is covered by an active decision key (static reading; Mệnh via registered M3 units). Not a source-ready, computability or eligibility claim: a unit must still be authored or revised, compiled, evaluated and pass a fresh editorial review. |
 | BD1 | BLOCKED_D1 | 4 | Every open item is brightness: MDC-P2BR/1#P2-BR (active), MDC-P2BR/1#P2-BR-DN (active), or the Thái Dương P2 grade outside Nô Bộc / Tài Bạch (no contract key). The Mệnh key MDC-D1-D6/1#D1 is active and is never an open item here. |
 | BD3 | BLOCKED_D3 | 3 | An open Tứ Hóa key (MDC-D3/1 other than the active L-10) and nothing else except brightness. |
 | BH5 | BLOCKED_H5 | 0 | MDC-P2SETS/1#P2-J2-604 open and nothing else except brightness. |
@@ -26,7 +26,7 @@ Method: a cell takes the BEST class of any non-released clause in it (best-first
 | NR | NOT_RESEARCHED | 0 | No research input covers the cell. |
 | | **Total** | **168** | |
 
-Validation against the artifact: RELEASED class cells 114 = artifact released cells 114; class counts sum to 168; all 186 candidate ids decoded (176 to a major-star cell, 10 to a supporting star and function palace). Research-input drift (information only, the artifact wins): 262 input SHIPPABLE_CANDIDATE clauses sit in cells the artifact now shows released; 0 input ALREADY_RELEASED clauses are not in a released artifact cell.
+Validation against the artifact: RELEASED class cells 116 = artifact released cells 116; class counts sum to 168; all 186 candidate ids decoded (176 to a major-star cell, 10 to a supporting star and function palace). Research-input drift (information only, the artifact wins): 266 input SHIPPABLE_CANDIDATE clauses sit in cells the artifact now shows released; 0 input ALREADY_RELEASED clauses are not in a released artifact cell.
 
 ### Class grid (14 stars x 12 palaces)
 
@@ -40,12 +40,12 @@ Codes: REL RELEASED; RTR READY_TO_RELEASE; SRI SOURCE_READY_NEEDS_IMPLEMENTATION
 | dien_trach | REL | REL | BD1 | REL | REL | REL | BD3 | REL | NOD | REL | REL | REL | NS | REL |
 | quan_loc | REL | REL | BOD | BOD | SL | REL | NOD | NOD | NOD | REL | NOD | REL | REL | REL |
 | no_boc | REL | REL | NOD | REL | REL | BOD | NOD | NOD | NOD | REL | REL | REL | REL | REL |
-| thien_di | REL | SL | REL | REL | REL | BOD | NOD | BOD | REL | REL | REL | REL | REL | NOD |
+| thien_di | REL | SL | REL | REL | REL | BOD | NOD | BOD | REL | REL | REL | REL | REL | REL |
 | tat_ach | REL | REL | BD3 | NOD | REL | BOD | REL | NS | REL | REL | REL | NS | REL | REL |
 | tai_bach | REL | REL | NOD | REL | REL | NOD | REL | REL | REL | REL | REL | NOD | SL | REL |
 | tu_tuc | REL | REL | BOD | REL | NOD | REL | BOD | NOD | REL | REL | REL | REL | REL | REL |
 | phu_the | REL | BOD | BD1 | BOD | REL | REL | BOD | REL | REL | REL | REL | REL | REL | REL |
-| huynh_de | REL | REL | BD1 | BOD | BD3 | REL | BOD | NOD | NOD | REL | NOD | REL | REL | BOD |
+| huynh_de | REL | REL | BD1 | BOD | BD3 | REL | BOD | NOD | REL | REL | NOD | REL | REL | BOD |
 
 ### Next new cells (0 cells could be newly covered without a new owner decision)
 
@@ -70,7 +70,7 @@ Decision keys counted active: the pinned records below (LF sha256 in `adoptionPi
 | `docs/planning/adoption/v2/P2-BR.adoption.v2.json` | V2 | `9311d01e01c1` | yes | `MDC-P2BR/1#P2-BR`, `MDC-P2BR/1#P2-BR-DN`, `MDC-P2BR/1#P2-D6-LABELS` |
 | `docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json` | V2 | `557dbe290c9c` | yes | `MDC-P2SETS/1#P2-HAO`, `MDC-P2SETS/1#P2-J2-604`, `MDC-P2SETS/1#P2-JI`, `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-RECIPROCAL`, `MDC-P2SETS/1#P2-SHA`, `MDC-P2SETS/1#P2-SISHA`, `MDC-P2SETS/1#P2-XIANGSHENG-ZHI` |
 
-Active (17): `MDC-D1-D6/1#D1`, `MDC-D1-D6/1#DN-COMBINED`, `MDC-D3/1#L-10`, `MDC-D8/1#D8-REG`, `MDC-D8A/1#D8A-SOLO`, `MDC-P2BR/1#P2-BR`, `MDC-P2BR/1#P2-BR-DN`, `MDC-P2BR/1#P2-D6-LABELS`, `MDC-P2SETS/1#P2-HAO`, `MDC-P2SETS/1#P2-J2-604`, `MDC-P2SETS/1#P2-JI`, `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-RECIPROCAL`, `MDC-P2SETS/1#P2-SHA`, `MDC-P2SETS/1#P2-SISHA`, `MDC-P2SETS/1#P2-XIANGSHENG-ZHI`. Not active (3): `MDC-D8/1#D8-L-AGREE/2`, `MDC-D1-D6/1#D6`, `MDC-D3/1#D3-HUA-AGREE`.
+Active (17): `MDC-D1-D6/1#D1`, `MDC-D1-D6/1#DN-COMBINED`, `MDC-D3/1#L-10`, `MDC-D8/1#D8-REG`, `MDC-D8A/1#D8A-SOLO`, `MDC-P2BR/1#P2-BR`, `MDC-P2BR/1#P2-BR-DN`, `MDC-P2BR/1#P2-D6-LABELS`, `MDC-P2SETS/1#P2-HAO`, `MDC-P2SETS/1#P2-J2-604`, `MDC-P2SETS/1#P2-JI`, `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-RECIPROCAL`, `MDC-P2SETS/1#P2-SHA`, `MDC-P2SETS/1#P2-SISHA`, `MDC-P2SETS/1#P2-XIANGSHENG-ZHI`. Not active (8): `MDC-D8/1#D8-L-AGREE/2`, `MDC-D1-D6/1#D6`, `MDC-D3/1#D3-HUA-AGREE`, `MDC-D2/1#D2-STRUCT`, `MDC-D2/1#D2-DIGEST`, `MDC-D2/1#D2-UNIT`, `MDC-D4/1#D4-A`, `MDC-D7/1#D7-LN1`.
 
 Recorded `scope.leftUnresolved` items of the counted records and how each is checked. A blocker is cleared by a record only when none of the LEXICAL items of that record matches the blocker verbatim; an item without a rule would match every blocker (and fails the build). RUNTIME items are evaluator reason codes that make the affected chart UNRESOLVED; NOT_CLAUSE items bind no clause condition; OWN_KEYS items are handled by requiring the named key.
 
@@ -104,20 +104,20 @@ Recorded `scope.leftUnresolved` items of the counted records and how each is che
 
 The v1-lane copies of these records carry identical items and are checked the same way.
 
-### Dated packet labels vs active authority (54 unreleased cells of 168)
+### Dated packet labels vs active authority (52 unreleased cells of 168)
 
 `remaining-cells.json` was recomputed against `feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json`, before AUTHORITY_V2 was activated. Its blocker rows are kept as dated evidence; each is re-derived here. A blocker clears only when every key it needs is active and no recorded leftUnresolved item of a record that would clear it matches its verbatim (table above); unmapped types and unmapped items stay open. Blockers of one cell are unioned (a clause free of one blocker is not credited separately). Mệnh cells use the registered M3 units of `docs/engineering/release-preparation/remaining-menh-five/source-dispositions.json` (READY_PENDING_DECISION only) via `unitBlockerCoverage` for the decision keys of their D-1 / D-3 rows; every other open item those rows raise (leftUnresolved hits, undefined operands) still applies, as do the other rows.
 
 | Class | Dated packet label | Active authority |
 |---|--:|--:|
-| NO_OPEN_DOMAIN_DECISION | 0 | 23 |
-| BLOCKED_D1 | 19 | 4 |
+| NO_OPEN_DOMAIN_DECISION | 0 | 21 |
+| BLOCKED_D1 | 17 | 4 |
 | BLOCKED_D3 | 7 | 3 |
 | BLOCKED_H5 | 2 | 0 |
 | BLOCKED_OTHER_DOMAIN | 18 | 17 |
 | SOURCE_LIMITED | 4 | 3 |
 | NO_SOURCE | 4 | 4 |
-| **Total** | **54** | **54** |
+| **Total** | **52** | **52** |
 
 ### Open items (nothing here is decided or released)
 
@@ -142,9 +142,9 @@ The v1-lane copies of these records carry identical items and are checked the sa
 | `OPEN:SOLO-DEF-P2` | 單居 / 獨守 outside Mệnh (MDC-D8A/1#D8A-SOLO is Mệnh SCOPE-1 only) | 1 | 0 | thien_di:tham_lang |
 | `OPEN:TEMPORAL` | 限 / 流年 clause in a natal entry (MDC-D3/1 leftUnresolved "natal only"; temporal layer owner-deferred) | 1 | 0 | thien_di:tham_lang |
 
-### Cells with no open domain decision (23; NOT released, NOT claimed releasable)
+### Cells with no open domain decision (21; NOT released, NOT claimed releasable)
 
-These 23 unreleased cells have no recorded blocker that needs an inactive key on this static reading. They are distinct from the 114 RELEASED cells: none has a released unit, and none is releasable on this basis. Each still needs a unit authored (or revised) for a clause the cleared blockers cover, compiled, evaluated on real charts, and a fresh AI editorial review before any release. 23 of them were cleared by a `MDC-P2BR/1` key (brightness of J2 palace clauses); the rest by other active keys.
+These 21 unreleased cells have no recorded blocker that needs an inactive key on this static reading. They are distinct from the 116 RELEASED cells: none has a released unit, and none is releasable on this basis. Each still needs a unit authored (or revised) for a clause the cleared blockers cover, compiled, evaluated on real charts, and a fresh AI editorial review before any release. 21 of them were cleared by a `MDC-P2BR/1` key (brightness of J2 palace clauses); the rest by other active keys.
 
 | Cell | Dated label | Cleared by MDC-P2BR/1 | All clearing keys |
 |---|---|---|---|
@@ -161,7 +161,6 @@ These 23 unreleased cells have no recorded blocker that needs an inactive key on
 | no_boc:tham_lang | BD1 | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR` |
 | no_boc:cu_mon | BD1 | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR` |
 | thien_di:thai_am | BD1 | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR` |
-| thien_di:pha_quan | BD1 | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR` |
 | tat_ach:vu_khuc | BOD | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR`, `MDC-P2SETS/1#P2-SISHA` |
 | tai_bach:thai_duong | BD1 | `MDC-P2BR/1#P2-BR`, `MDC-P2BR/1#P2-BR-DN` | `MDC-P2BR/1#P2-BR`, `MDC-P2BR/1#P2-BR-DN` |
 | tai_bach:liem_trinh | BOD | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR`, `MDC-P2SETS/1#P2-HAO`, `MDC-P2SETS/1#P2-KONG` |
@@ -169,7 +168,6 @@ These 23 unreleased cells have no recorded blocker that needs an inactive key on
 | tu_tuc:thien_dong | BOD | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR`, `MDC-P2SETS/1#P2-JI` |
 | tu_tuc:tham_lang | BD1 | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR` |
 | huynh_de:tham_lang | BD1 | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR` |
-| huynh_de:cu_mon | BD1 | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR` |
 | huynh_de:thien_co | BD1 | `MDC-P2BR/1#P2-BR` | `MDC-P2BR/1#P2-BR` |
 
 ### Gain if adopted (static; nothing here is decided or released)
@@ -190,7 +188,7 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | huynh_de:pha_quan | SOURCE_LIMITED -> BLOCKED_D1 | J2:567 | BLOCKED_OTHER_DOMAIN | no (proposal pending evidence) |
 | tat_ach:tham_lang | NO_SOURCE -> SOURCE_LIMITED | KRB37 Q&A clause | NO_SOURCE | no (proposal pending evidence) |
 
-### Per-cell open items (54)
+### Per-cell open items (52)
 
 | Cell | Dated label | Class | Cleared by active keys | Still open |
 |---|---|---|---|---|
@@ -222,7 +220,6 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | thien_di:liem_trinh | BOD | BOD | `MDC-P2SETS/1#P2-KIAN` | `OPEN:SET-OUTSIDE-PALACE`, `OPEN:SHA-LEFT`, `OPEN:SHA-UNDEFINED` |
 | thien_di:thai_am | BD1 | NOD | `MDC-P2BR/1#P2-BR` | none |
 | thien_di:tham_lang | BOD | BOD | `MDC-P2SETS/1#P2-KONG`, `MDC-P2SETS/1#P2-SISHA` | `OPEN:SHA-LEFT`, `OPEN:SHA-UNDEFINED`, `OPEN:SOLO-DEF-P2`, `OPEN:TEMPORAL` |
-| thien_di:pha_quan | BD1 | NOD | `MDC-P2BR/1#P2-BR` | none |
 | tat_ach:thai_duong | BD3 | BD3 | `MDC-D3/1#L-10`, `MDC-P2BR/1#P2-BR` | `MDC-D3/1#D3-HUA-AGREE`, `OPEN:TD-DN-GRADE-P2` |
 | tat_ach:vu_khuc | BOD | NOD | `MDC-P2BR/1#P2-BR`, `MDC-P2SETS/1#P2-SISHA` | none |
 | tat_ach:liem_trinh | BOD | BOD | `MDC-P2BR/1#P2-BR`, `MDC-P2SETS/1#P2-JI`, `MDC-P2SETS/1#P2-RECIPROCAL` | `OPEN:KONG-LISTED`, `OPEN:SHA-UNDEFINED` |
@@ -245,7 +242,6 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | huynh_de:thien_dong | BD3 | BD3 | `MDC-D3/1#L-10`, `MDC-P2BR/1#P2-BR`, `MDC-P2SETS/1#P2-KIAN`, `MDC-P2SETS/1#P2-KONG` | `MDC-D3/1#D3-HUA-AGREE` |
 | huynh_de:thai_am | BD3 | BOD | `MDC-D3/1#L-10`, `MDC-P2BR/1#P2-BR` | `MDC-D3/1#D3-HUA-AGREE`, `OPEN:D3-HOA-ZONE-NO-VERB` |
 | huynh_de:tham_lang | BD1 | NOD | `MDC-P2BR/1#P2-BR` | none |
-| huynh_de:cu_mon | BD1 | NOD | `MDC-P2BR/1#P2-BR` | none |
 | huynh_de:thien_co | BD1 | NOD | `MDC-P2BR/1#P2-BR` | none |
 | huynh_de:pha_quan | SL | BOD | `MDC-P2BR/1#P2-BR`, `MDC-P2SETS/1#P2-RECIPROCAL`, `MDC-P2SETS/1#P2-SHA` | `OPEN:RECIPROCAL-SCOPE`, `OPEN:SHA-LEFT` |
 
@@ -254,11 +250,11 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | Metric | Value | Source and caveat |
 |---|---|---|
 | Cells with located source | 167 / 168 | v3-p2-cell-coverage-ledger-v15; research stage only, not approval or release. SOURCE_LIMITED: `tai_bach:that_sat` |
-| Artifact RELEASED units | 159 / 176 candidates | `v3-release.v1.json` |
-| Artifact RELEASED cells | 114 / 168 | distinct star x palace with at least one released unit |
-| Artifact WITHHELD units | 17 | in 13 cells (8 with nothing released) |
-| Runtime-served units | 159 / 159 released | DERIVED (released, and every servedUnder decision is active at the pins: v1 decisions at `V3_DOMAIN_AUTHORITY_BASE`, AUTHORITY_V2-cited decisions only while `V3_DOMAIN_AUTHORITY_V2_BASE` is set); not executed |
-| Runtime-served cells | 114 / 114 artifact-released cells | cells with at least one runtime-served unit (0 partial: none) |
+| Artifact RELEASED units | 161 / 176 candidates | `v3-release.v1.json` |
+| Artifact RELEASED cells | 116 / 168 | distinct star x palace with at least one released unit |
+| Artifact WITHHELD units | 15 | in 11 cells (6 with nothing released) |
+| Runtime-served units | 161 / 161 released | DERIVED (released, and every servedUnder decision is active at the pins: v1 decisions at `V3_DOMAIN_AUTHORITY_BASE`, AUTHORITY_V2-cited decisions only while `V3_DOMAIN_AUTHORITY_V2_BASE` is set); not executed |
+| Runtime-served cells | 116 / 116 artifact-released cells | cells with at least one runtime-served unit (0 partial: none) |
 | Artifact-released, not runtime-served | 0 units; 0 cells with nothing served | none |
 | Menh stars with a released reading | 12 / 14 | artifact |
 | Menh stars runtime-served | 12 / 14 | derived as above |
@@ -280,12 +276,12 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | dien_trach | R | R | . | R | R | R | . | R | c | R | R | R | . | R |
 | quan_loc | R+W | R | W | . | . | R+W | W | . | . | R | . | R | R+W | R |
 | no_boc | R | R | . | R | R+W | . | . | . | . | R | R | R | R | R |
-| thien_di | R | . | R | R | R | . | . | . | R | R | R | R | R | W |
+| thien_di | R | . | R | R | R | . | . | . | R | R | R | R | R | R |
 | tat_ach | R | R | c | . | R | . | R | . | R | R | R | . | R | R |
 | tai_bach | R | R | . | R | R | . | R | R | R | R | R | . | SL | R |
 | tu_tuc | R | R | . | R | . | R | . | W | R | R | R | R | R | R |
 | phu_the | R | . | . | . | R | R | . | R | R | R | R | R | R | R |
-| huynh_de | R | R | . | . | . | R | . | W | W | R | W | R | R | . |
+| huynh_de | R | R | . | . | . | R | . | W | R | R | W | R | R | . |
 
 ## Cell classes (168)
 
@@ -390,7 +386,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | thien_di | thien_co | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | thien_di | thien_luong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | thien_di | that_sat | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| thien_di | pha_quan | NOD | D-1 J2:701 破軍出外勞心不寧，入廟在外崢嶸; open: none; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | palace / Mệnh author agent (static reading only; verify clause scope before authoring) | Author a unit for a clause the cleared blockers cover; verify clause scope, compile, evaluate, fresh editorial review | 0 | 0 | - |
+| thien_di | pha_quan | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tat_ach | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tat_ach | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tat_ach | thai_duong | BD3 | D-1 J2:667 陷宮亦主目疾欠光明; D-3 J2:667 太陰同加化忌; open: MDC-D3/1#D3-HUA-AGREE, OPEN:TD-DN-GRADE-P2; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-D3/1#D3-HUA-AGREE, OPEN:TD-DN-GRADE-P2 | Evidence packet only; open: MDC-D3/1#D3-HUA-AGREE, OPEN:TD-DN-GRADE-P2; then author and fresh editorial review | 0 | 1 | - |
@@ -455,7 +451,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | huynh_de | liem_trinh | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | huynh_de | thai_am | BOD | D-1 J2:561 太陰入廟兄弟五人; D-3 J2:561 科權同四五人; open: MDC-D3/1#D3-HUA-AGREE, OPEN:D3-HOA-ZONE-NO-VERB; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D3) | project owner: MDC-D3/1#D3-HUA-AGREE, OPEN:D3-HOA-ZONE-NO-VERB | Evidence packet only; open: MDC-D3/1#D3-HUA-AGREE, OPEN:D3-HOA-ZONE-NO-VERB; then author and fresh editorial review | 0 | 1 | - |
 | huynh_de | tham_lang | NOD | D-1 J2:562 貪狼廟旺二人，陷地宜各胞; open: none; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | palace / Mệnh author agent (static reading only; verify clause scope before authoring) | Author a unit for a clause the cleared blockers cover; verify clause scope, compile, evaluate, fresh editorial review | 0 | 0 | - |
-| huynh_de | cu_mon | NOD | D-1 J2:563 巨門廟旺二人，陷地，各胞有，宜分居; open: none; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | palace / Mệnh author agent (static reading only; verify clause scope before authoring) | Author a unit for a clause the cleared blockers cover; verify clause scope, compile, evaluate, fresh editorial review | 0 | 0 | - |
+| huynh_de | cu_mon | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | huynh_de | thien_tuong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | huynh_de | thien_co | NOD | D-1 J2:555 天機廟旺有二人，與巨門同二人，陷地，相背不一心; open: none; class from remaining-cells.json blockers re-derived against the active authority (dated packet class BLOCKED_D1) | palace / Mệnh author agent (static reading only; verify clause scope before authoring) | Author a unit for a clause the cleared blockers cover; verify clause scope, compile, evaluate, fresh editorial review | 0 | 0 | - |
 | huynh_de | thien_luong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
@@ -563,7 +559,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | thien_di | thien_co | `P2:thien_co:thien_di:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | thien_di | thien_luong | `P2:thien_luong:thien_di:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | thien_di | that_sat | `P2:that_sat:thien_di:5` | RELEASED | yes | 1/1 | LOCATED (disputed) | 5 (RELEASED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:4) | school/source dispute recorded in ledger | Review 4 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:4); unadopted owner decisions keep them UNRESOLVED |
-| thien_di | pha_quan | `P2:pha_quan:thien_di:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:pha_quan:thien_di:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| thien_di | pha_quan | `P2:pha_quan:thien_di:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tat_ach | tu_vi | `P2:tu_vi:tat_ach:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tat_ach | thien_phu | `P2:thien_phu:tat_ach:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tat_ach | thai_duong | - | NONE | n/a (nothing released) | - | LOCATED (disputed) | 3 (COMPILED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:3) | school/source dispute recorded in ledger | Registered, not released (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:3); needs predicate/decision/research per disposition, then editorial review |
@@ -599,7 +595,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | tu_tuc | thien_dong | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | tu_tuc | liem_trinh | `P2:liem_trinh:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tu_tuc | thai_am | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
-| tu_tuc | tham_lang | `P2:tham_lang:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:tham_lang:tu_tuc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| tu_tuc | tham_lang | `P2:tham_lang:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:tham_lang:tu_tuc:1: withheld, last AI decision rejected@07a45dc2 | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | tu_tuc | cu_mon | `P2:cu_mon:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tu_tuc | thien_tuong | `P2:thien_tuong:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tu_tuc | thien_co | `P2:thien_co:tu_tuc:7` | RELEASED | yes | 1/1 | LOCATED (disputed) | 6 (COMPILED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:3 BLOCKED_SOURCE:2) | school/source dispute recorded in ledger | Review 6 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:3 BLOCKED_SOURCE:2); unadopted owner decisions keep them UNRESOLVED |
@@ -627,21 +623,21 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | huynh_de | thien_dong | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | liem_trinh | `P2:liem_trinh:huynh_de:1`<br>`P2:liem_trinh:huynh_de:2`<br>`P2:liem_trinh:huynh_de:3` | RELEASED | yes | 3/3 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | huynh_de | thai_am | - | NONE | n/a (nothing released) | - | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
-| huynh_de | tham_lang | `P2:tham_lang:huynh_de:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:tham_lang:huynh_de:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
-| huynh_de | cu_mon | `P2:cu_mon:huynh_de:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:cu_mon:huynh_de:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| huynh_de | tham_lang | `P2:tham_lang:huynh_de:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:tham_lang:huynh_de:1: withheld, last AI decision rejected@6f2ccc63 | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| huynh_de | cu_mon | `P2:cu_mon:huynh_de:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | huynh_de | thien_tuong | `P2:thien_tuong:huynh_de:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
-| huynh_de | thien_co | `P2:thien_co:huynh_de:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_co:huynh_de:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| huynh_de | thien_co | `P2:thien_co:huynh_de:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_co:huynh_de:1: withheld, last AI decision rejected@a1a30448 | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | huynh_de | thien_luong | `P2:thien_luong:huynh_de:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | huynh_de | that_sat | `P2:that_sat:huynh_de:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | huynh_de | pha_quan | - | NONE | n/a (nothing released) | - | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
 
-## Remaining-cell evidence (54 cells not released; from `docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json`)
+## Remaining-cell evidence (52 cells not released; from `docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json`)
 
-Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision), dated: recomputed against `feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json`, before AUTHORITY_V2; the blocker types below are the packet labels, and the class above re-derives them against the active authority. 55 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: none.
+Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision), dated: recomputed against `feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json`, before AUTHORITY_V2; the blocker types below are the packet labels, and the class above re-derives them against the active authority. 57 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: none.
 
 | Blocker type | Cells |
 |---|--:|
-| D-1 | 44 |
+| D-1 | 42 |
 | UNDEFINED_SET | 13 |
 | D-3 | 7 |
 | HAO_KHONGVONG_IDENTITY | 5 |
@@ -662,7 +658,6 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 | dien_trach:thai_am | BLOCKED | D-1 J2:774 太陰入廟田多，陷地加忌及羊陀火鈴空劫田全無 |
 | dien_trach:thai_duong | BLOCKED | D-1 J2:768 太陽入廟得祖業; D-1 J2:776 陷地無分; UNDEFINED_SET J2:768 太陰同加吉星田多 |
 | dien_trach:that_sat | BLOCKED | NO_ENTRY  |
-| huynh_de:cu_mon | BLOCKED | D-1 J2:563 巨門廟旺二人，陷地，各胞有，宜分居 |
 | huynh_de:pha_quan | BLOCKED | D-1 J2:567 破軍入廟三人，陷地加殺孤單; RECIPROCAL_CONTRADICTION J2:557 破軍七殺同有一人 |
 | huynh_de:thai_am | BLOCKED | D-1 J2:561 太陰入廟兄弟五人; D-3 J2:561 科權同四五人 |
 | huynh_de:thai_duong | BLOCKED | D-1 J2:556 太陽廟旺三人…陷地，不和欠力; UNDEFINED_SET J2:556 與巨門同無殺加有三人 |
@@ -704,7 +699,6 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 | tat_ach:thien_luong | BLOCKED | NO_ENTRY  |
 | tat_ach:vu_khuc | BLOCKED | D-1 J2:668 貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡; UNDEFINED_SET J2:668 陷地加四殺 |
 | thien_di:liem_trinh | BLOCKED | UNDEFINED_SET J2:693 加羊陀並三方有兇殺死於外道 |
-| thien_di:pha_quan | BLOCKED | D-1 J2:701 破軍出外勞心不寧，入廟在外崢嶸 |
 | thien_di:thai_am | BLOCKED | D-1 J2:695 太陰入廟出外遇貴發財，陷宮招是非 |
 | thien_di:tham_lang | BLOCKED | OTHER:SOLO-DEF J2:696 貪狼獨守在外勞碌; UNDEFINED_SET J2:696 廉貞同加四殺，在外艱難; HAO_KHONGVONG_IDENTITY J2:696 加羊陀火鈴空劫耗殺流年遭兵劫掠 |
 | thien_di:thien_phu | BLOCKED | OTHER:CLAUSE_BOUNDARY J2:694 天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商 |
@@ -717,6 +711,6 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 
 - UNKNOWN or derived values are labelled; nothing here is an owner decision, editorial verification or authentication of a source.
 - The registered-units column is the v3-p2-cell-coverage-ledger-v15 snapshot and can lag the artifact (it was built from an earlier artifact); the artifact columns are current.
-- Open decision keys per unreleased cell come from the active-authority derivation (pinned records, static upper bound) applied to the dated `remaining-cells.json` blockers; inactive keys: MDC-D8/1#D8-L-AGREE/2, MDC-D1-D6/1#D6, MDC-D3/1#D3-HUA-AGREE. Decisions outside the contract registry (D-5 S3, CO-1, EX-1, source variants) are not keys and appear only as packet types or OPEN items. A cleared blocker is not a computed clause: nothing here compiles or evaluates a unit.
+- Open decision keys per unreleased cell come from the active-authority derivation (pinned records, static upper bound) applied to the dated `remaining-cells.json` blockers; inactive keys: MDC-D8/1#D8-L-AGREE/2, MDC-D1-D6/1#D6, MDC-D3/1#D3-HUA-AGREE, MDC-D2/1#D2-STRUCT, MDC-D2/1#D2-DIGEST, MDC-D2/1#D2-UNIT, MDC-D4/1#D4-A, MDC-D7/1#D7-LN1. Decisions outside the contract registry (D-5 S3, CO-1, EX-1, source variants) are not keys and appear only as packet types or OPEN items. A cleared blocker is not a computed clause: nothing here compiles or evaluates a unit.
 - All candidate ids decoded to a known major-star cell or a known supporting star and function palace.
 - Supporting-star (phu tinh) units are classified by host-star category (`starCatalog.js` `getStarById(...).category`), validated separately and kept out of the 168 major-star cells: 10 released, 0 withheld.

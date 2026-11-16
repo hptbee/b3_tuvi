@@ -1,0 +1,91 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjE",
+  "reviewedDigest": "6f2ccc6343bc1d8ad35066a7ea4c85fb8bbdfc6fe506f1a598762fd8cfafbf2a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:50:06Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "paragraphs",
+          "text": "J2-562 貪狼廟旺二人 (two siblings at a miếu/vượng seat) and QA-tham_lang-3 在兄弟子息，俱為陷地 (in the Huynh Đệ and Tử Tức palaces, Tham Lang counts as fallen ground) are both rendered faithfully. The 陷地宜各胞 and 加羊陀火鈴空劫孤單 limbs are also rendered accurately."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "conditionVi",
+          "text": "The seat grading matches the cited lines: J2-273 子午旺地, J2-275 寅申和平, J2-276 巳亥陷地 shared with Liêm Trinh, J2-277 辰戌入廟, J2-282 四墓廟旺 and J2-57 寅辰閑宮. The unit applies at solo Tý/Ngọ and does not apply at Thân. Dần and Thìn (閑) and Tuất (conflicting grades) are left unresolved. The Vũ Khúc pair is correctly unresolved because J2-562 does not name it, and the named Liêm Trinh and Tử Vi pairs are excluded."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.polarity",
+          "text": "The label is 'neutral' while the served text includes the contrary Q&A grading of Tham Lang in Huynh Đệ as 陷地. The prose keeps that statement at full strength and does not net it, but it calls it only 'lời riêng'. It does not say that a 陷地 grading is unfavourable."
+        },
+        {
+          "severity": "INFO",
+          "locator": "paragraphs[1]",
+          "text": "Rule E determination: under Rule E and §4 of the editorial policy, an unconditional contrary or adverse statement from the same book may accompany the reading when it is shown whole, cited, attributed and not netted. That is done here, so it is acceptable."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The conflict between the 廟旺 clause and the Q&A 俱為陷地 is shown neutrally ('ứng dụng không chọn câu nào chi phối'). The conventions SCOPE-1, EX-1, the opposite and trine palaces and CO-1 are disclosed with their alternatives."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceExplanationVi (last sentence)",
+          "text": "The public text says the Q&A transcription has a character difference 'so với các bản khác' in the Thiên Di sentence of the same answer. No other witness or edition is cited in the bundle. The only Q&A citation is the single iztro witness QA-tham_lang-3, and that line carries no variant marker. The claim therefore rests on uncited material. Either cite the collated witnesses or remove the sentence."
+        },
+        {
+          "severity": "INFO",
+          "locator": "cautionVi",
+          "text": "The sibling count is framed as a classical reading, not a certain prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both sources are attributed: J2 quyển 2 for the Huynh Đệ section, and the iztro transcription for the Q&A. The public text contains no Han characters and no rights, review or release status wording, and no unreleased peer is quoted. Source authentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for one MEDIUM finding. sourceExplanationVi asserts a textual variant against 'other editions' in the Q&A Thiên Di sentence, but no such witness is cited in the bundle. Everything else is faithful and well disclosed: the conditions, the contrary Q&A 陷地 statement and the adverse 孤單 limb. Under Rule E, the cited disclosure of the same-book contrary statement is acceptable.",
+  "provenanceEvidence": "Self-reported model identity: claude-opus-5-5, under profile claude-opus-editorial (default tier). Inputs were limited to the bundle file v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjE.json (contentDigest 6f2ccc63...afbf2a), its embedded rubric b3-ai-editorial-rubric/1, the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md read from origin/main, and the report format spec. I did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
