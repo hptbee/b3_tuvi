@@ -114,7 +114,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Kiếp Sát contextual Mệnh & Tật Ách (supporting-kiep-sat-context-1, registration only; unreviewed WITHHELD).
  "8d0e52b57baa568072169dd7bfa882bebb7dfbe487f95dfaaba50838edb84f7e","e6c47eedff33fbe4c0e72a08fdf6f2e0cb133da14ecc2d673c6ffaa336c0aeed",
  // Toàn Thư wave 3 supporting contextual (supporting-toan-thu-wave3-context-1, registration only; unreviewed WITHHELD), in SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS order.
- "d1553e47278fbce77100caea539d132e8146516203d82d5813ea4f22a7e02922","d2b6306653ebab6aef3eb10e4154958a4b695089b4935a027efda24f34c0bf95","bfa8ce15dec0ec7141bdddf93847b5c932aa8c6a158fc626e2d88e572da657c9"]);
+ "d1553e47278fbce77100caea539d132e8146516203d82d5813ea4f22a7e02922","d2b6306653ebab6aef3eb10e4154958a4b695089b4935a027efda24f34c0bf95","bfa8ce15dec0ec7141bdddf93847b5c932aa8c6a158fc626e2d88e572da657c9",
+ // Pre-authored P2-BR disputed cohorts (in P2BR_DISPUTED_COHORTS_UNIT_IDS order).
+ "b0d5fa11e53a3b5342bbb94165fbe8ae0ba447d6c49e5cef119b01aa62174b9c","eb0efa533c750c067a57bf7ad7162086b9b9df03c26297985284af9cb469b393","451dc41fb6f7e5d8a501af5b92b346e165cf0acebcca10ddab7adf49cb140b26","e39ffd0cbeb44df6098128545a317b3adaa71db50a1e104517ae5e2531d2249d","01a507c9c4656f6ef9342b423e4de4a79baae07dfc9cbd7c088242ecbf92a5c1","44562f41ff892244c9ab9f1051086ce921e9f4932e2cdddb849f8144f9d51f14","99fc01b59823347e7d47727e253fd522c5f2006aae70ea647e5ff991f634e176","f263ba2aaec0b32b50e014b1f3dae1ca1733af715ca9810865efc70bc2eac9f8"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

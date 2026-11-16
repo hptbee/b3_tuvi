@@ -32,7 +32,14 @@ export const PALACE_REFS={
         // P2-BR BR1 r2 (v3-p2-batch-br1-units-r2, PR #630): the clean packets only; the *-disputed.json packets are never registered.
         {id:'huynhdebr1r2',palace:'huynh_de',packetRef:`${R}v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json`},{id:'nobocbr1r2',palace:'no_boc',packetRef:`${R}v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json`},{id:'tatachbr1r2',palace:'tat_ach',packetRef:`${R}v3-p2-batch-br1-units-r2/tat-ach-units-br1r2.json`},
         // Wave H (v3-p2-wave-h-br-units, PR #650): new solo units in the cohort-registrable layout (MDC-P2BR/1; P2-SETS keys as listed per unit).
-        {id:'phumauwhb',palace:'phu_mau',packetRef:`${R}v3-p2-wave-h-br-units/phu-mau-units-whb.json`},{id:'tutucwhb',palace:'tu_tuc',packetRef:`${R}v3-p2-wave-h-br-units/tu-tuc-units-whb.json`},{id:'tatachwhb',palace:'tat_ach',packetRef:`${R}v3-p2-wave-h-br-units/tat-ach-units-whb.json`}],
+        {id:'phumauwhb',palace:'phu_mau',packetRef:`${R}v3-p2-wave-h-br-units/phu-mau-units-whb.json`},{id:'tutucwhb',palace:'tu_tuc',packetRef:`${R}v3-p2-wave-h-br-units/tu-tuc-units-whb.json`},{id:'tatachwhb',palace:'tat_ach',packetRef:`${R}v3-p2-wave-h-br-units/tat-ach-units-whb.json`},
+        // Pre-authored G2/BR1 disputed packets (CSI-D-035, 043, 045, 047, 052, 061 added to p2Palaces.js publishedDisputeIds).
+        {id:'dientrachcmg2s',palace:'dien_trach',packetRef:`${R}v3-p2-wave-g2-br-successor/dien-trach-cu-mon-units-g2s.research.json`},
+        {id:'quanlocg2s',palace:'quan_loc',packetRef:`${R}v3-p2-wave-g2-br-successor/quan-loc-units-g2s.research.json`},
+        {id:'thiendig2s',palace:'thien_di',packetRef:`${R}v3-p2-wave-g2-br-successor/thien-di-units-g2s.research.json`},
+        {id:'quanlocbr1r2d',palace:'quan_loc',packetRef:`${R}v3-p2-batch-br1-units-r2/quan-loc-units-br1r2-disputed.json`},
+        {id:'nobocbr1r2d',palace:'no_boc',packetRef:`${R}v3-p2-batch-br1-units-r2/no-boc-units-br1r2-disputed.json`},
+        {id:'taibachbr1r2d',palace:'tai_bach',packetRef:`${R}v3-p2-batch-br1-units-r2/tai-bach-units-br1r2-disputed.json`}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{
