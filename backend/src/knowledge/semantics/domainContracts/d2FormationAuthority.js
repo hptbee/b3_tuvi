@@ -1,8 +1,11 @@
 // D2-FORMATION-AUTHORITY/v1 (option D2-C/v1). INERT and structural only: no meaning, polarity, strength, grade, score or sentence exists
-// in any output, D2_NOT_ADOPTED is on every result, and no module in backend/src imports this file. Pure (no fs/env/clock/network).
+// in any output, and no module in backend/src imports this file. D2_NOT_ADOPTED is on every result unless MDC-D2/1#D2-STRUCT is active in
+// the AUTHORITY_V2 lane of a genuine capability, which no record, pin or scope extension allows today. Pure (no fs/env/clock/network).
 import { classifyApplicability } from '../interpretationV3/applicability.js';
 import { mergeReadings, capBySource, isPositive, kleeneOr } from '../formationsV3/status.js';
-import { INTERPRETATION_HOLD, PUBLICATION } from './d245Contracts.js';
+import { createHash } from 'node:crypto';
+import { INTERPRETATION_HOLD, PUBLICATION, v2ActiveStagedKeys } from './d245Contracts.js';
+import { DK } from './contracts.js';
 
 const deepFreeze = (v) => { if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
 const isStr = (v) => typeof v === 'string' && v.length > 0;
@@ -16,6 +19,12 @@ export function definitionIdentity(def) {
     const missing = DEFINITION_IDENTITY_FIELDS.filter((f) => !isStr(def?.[f]));
     return deepFreeze({ ok: missing.length === 0, key: missing.length === 0 ? DEFINITION_IDENTITY_FIELDS.map((f) => def[f]).join('|') : null, missing });
 }
+// ---- D2P-2 (MDC-D2/1 S2, NOT adopted) definition digest ------------------------------------------------------------
+const canonical = (v) => (Array.isArray(v) ? v.map(canonical) : v !== null && typeof v === 'object'
+    ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])])) : v);
+/** Proposed D2-R1 definitionDigest: sha256 of the UTF-8 JSON of the frozen definition with every object key sorted, recursively. */
+export const definitionDigestV1 = (def) => createHash('sha256').update(JSON.stringify(canonical(def)), 'utf8').digest('hex');
+
 /** Same definition only when all seven identity fields are equal. Never by name, alias or text. */
 export function sameDefinition(a, b) {
     const ia = definitionIdentity(a), ib = definitionIdentity(b);
@@ -58,8 +67,10 @@ export function d2ReadingStatus({ conditionStatus, exclusions = [], qualifiers =
 }
 
 // ---- D2-R2 / R4 / R8 policy -------------------------------------------------------------------------------------
-export function applyD2Policy({ definition, readings = [], readingRelation = null, conventions = [], evidenceState, usage = 'source_bound' } = {}) {
-    const reasonCodes = ['D2_NOT_ADOPTED'];
+export function applyD2Policy({ definition, readings = [], readingRelation = null, conventions = [], evidenceState, usage = 'source_bound', authority = null } = {}) {
+    // Inert until MDC-D2/1#D2-STRUCT is active in the AUTHORITY_V2 lane of a genuine capability (no record or scope exists today).
+    const structAdopted = v2ActiveStagedKeys(authority).has(DK.D2_STRUCT);
+    const reasonCodes = structAdopted ? [] : ['D2_NOT_ADOPTED'];
     const identity = definitionIdentity(definition);
     let status;
     // (a) merge readings exactly like formationsV3 mergeReadings: no winner.
@@ -84,15 +95,53 @@ export function applyD2Policy({ definition, readings = [], readingRelation = nul
     // (d) D2-R2: a disputed definition is never positive; negatives keep their status.
     if (definitionDisputed(definition) && isPositive(status)) { status = 'UNRESOLVED'; reasonCodes.push('DEFINITION_DISPUTE'); }
     if (!identity.ok) { status = 'UNRESOLVED'; reasonCodes.push('DEFINITION_IDENTITY_INCOMPLETE'); }
-    // (e) gate: D-2 is not adopted, so no positive status is ever released.
+    // (e) gate: while D-2 is not adopted, no positive status is ever released. Adoption keeps it, as a structural status only.
     const prospectiveStatus = status;
-    if (isPositive(status)) status = 'UNRESOLVED';
+    if (isPositive(status) && !structAdopted) status = 'UNRESOLVED';
     return deepFreeze({
         status, prospectiveStatus, reasonCodes: uniq(reasonCodes), disclosedConventions, identity, structuralOnly: true,
         meaning: null, polarity: null, strength: null, grade: null, score: null, sentence: null,
         qualifierEffect: 'NOT_AUTHORIZED', interpretation: INTERPRETATION_HOLD, publication: PUBLICATION,
         breakingEffect: 'STRUCTURAL_ONLY', runtimeFormulaChange: 'NOT_AUTHORIZED',
     });
+}
+
+// ---- MDC-D2/1 S3 unit eligibility (inert) ------------------------------------------------------------------------
+// Whether a definition may ever carry a reviewed interpretation unit. Eligibility is NOT permission: interpretationAllowed is always
+// false here, because a unit still needs an independent editorial review, a release under governance V2 and HTTP/UI integration.
+const BLOCKED_OPS = Object.freeze(['brightness', 'tu_hoa', 'marker']);
+function opsOf(tree, out = new Set()) {
+    if (!tree || typeof tree !== 'object') return out;
+    if (Array.isArray(tree)) { tree.forEach((t) => opsOf(t, out)); return out; }
+    if (isStr(tree.op)) out.add(tree.op);
+    if (isStr(tree.convention)) out.add(`convention:${tree.convention}`);
+    Object.values(tree).forEach((v) => { if (v && typeof v === 'object') opsOf(v, out); });
+    return out;
+}
+/** definition: a frozen formationsV3 definition; evidenceState: from formationsV3 bindEvidence. Pure. */
+export function d2UnitEligibility({ definition, evidenceState, authority = null } = {}) {
+    const on = v2ActiveStagedKeys(authority);
+    const reasons = [];
+    for (const [key, code] of [[DK.D2_STRUCT, 'D2_STRUCT_NOT_ADOPTED'], [DK.D2_DIGEST, 'D2_DIGEST_NOT_ADOPTED'], [DK.D2_UNIT, 'D2_UNIT_NOT_ADOPTED']]) if (!on.has(key)) reasons.push(code);
+    if (definition?.usage !== 'source_bound') reasons.push('USAGE_NOT_SOURCE_BOUND');
+    if (evidenceState !== 'COMPLETE') reasons.push('EVIDENCE_NOT_COMPLETE');
+    const ops = opsOf([definition?.readings ?? [], definition?.exclusions ?? []]);
+    for (const op of BLOCKED_OPS) if (ops.has(op)) reasons.push(`BLOCKED_OPERAND:${op}`);
+    if (ops.has('undefined_set')) reasons.push('UNDEFINED_SOURCE_SET');
+    if (ops.has('unresolved')) reasons.push('UNRESOLVED_OPERAND');
+    // D2P-5 not adopted: every referenced zone convention is unapproved.
+    for (const op of [...ops].filter((o) => o.startsWith('convention:')).sort()) reasons.push(`CONVENTION_UNAPPROVED:${op.slice('convention:'.length)}`);
+    if (Array.isArray(definition?.qualifiers) && definition.qualifiers.length) reasons.push('QUALIFIER_EFFECT_NOT_AUTHORIZED');
+    if (definition?.conflictHold) reasons.push('CONFLICT_HOLD');
+    if (Array.isArray(definition?.evidenceHolds) && definition.evidenceHolds.length) reasons.push('EVIDENCE_HOLD');
+    if (definitionDisputed(definition)) reasons.push('DEFINITION_DISPUTE');
+    // A vô chính diệu formation's meaning is the D-5 subject (D4-R7): never unit-eligible under D-2 alone.
+    if (ops.has('no_major')) reasons.push('DEPENDS_ON_D5');
+    const digestAdopted = on.has(DK.D2_DIGEST);
+    return deepFreeze({ definitionId: isStr(definition?.definitionId) ? definition.definitionId : null, eligibleForUnit: reasons.length === 0, reasons,
+        definitionDigest: digestAdopted && definition ? definitionDigestV1(definition) : null,
+        prospectiveDefinitionDigest: definition ? definitionDigestV1(definition) : null,
+        interpretationAllowed: false, interpretation: INTERPRETATION_HOLD, publication: PUBLICATION });
 }
 
 // ---- D2-R7 anchoring --------------------------------------------------------------------------------------------
