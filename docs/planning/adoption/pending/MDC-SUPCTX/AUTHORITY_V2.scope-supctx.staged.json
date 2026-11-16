@@ -1,0 +1,22 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "Staged (INERT) scope extension template for MDC-SUPCTX/1 (supporting contextual conventions in J2:553-847). Note: pending/D2-D4-D7 already drafts scope-002; assign the next free scope-NNN filename and pin in V2_SCOPE_EXTENSIONS only on Owner instruction.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "<OWNER_DECISION_ID: e.g. OD-SUPCTX-01>",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>",
+    "verbatim": "<OWNER_VERBATIM: the owner's comment text, copied exactly>",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-SUPCTX/1",
+      "decisions": [
+        "SUP-EX1",
+        "SUP-ZONE",
+        "SUP-SOLO"
+      ]
+    }
+  ]
+}

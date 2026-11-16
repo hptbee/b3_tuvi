@@ -1,0 +1,33 @@
+{
+  "id": "SUPCTX.adoption",
+  "schema": "b3.owner-adoption/1",
+  "status": "ADOPTED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json",
+    "specSha256": "7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4",
+    "decisionId": "SUP-CTX-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md"
+  },
+  "decision": "ADOPT",
+  "statementsAdopted": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "owner": {
+    "kind": "owner",
+    "login": "hptbee"
+  },
+  "adoptedAt": "<OWNER_COMMENT_CREATED_AT: ISO-8601 UTC creation time of the owner's comment>",
+  "reviewedCommit": "<REVIEWED_COMMIT: the 40-hex merge commit, on main, of the PR that added this contract>",
+  "ownerStatement": {
+    "kind": "github-issue-comment",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>"
+  },
+  "answers": {
+    "recordedBy": "Agent-staged Option B template (INERT). S4 (SUP-XIANGSHENG) may be added or deferred per owner/lead selection; yields 0 positive Wave-3 results either way.",
+    "scopeExtension": "Stage as next free slot in V2_SCOPE_EXTENSIONS (note: pending/D2-D4-D7 already drafts scope-002).",
+    "decisionRecord": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md",
+    "notAdopted": "S4 (optional/deferred), 吉星/殺 sets, 獨守 J2:807, 截路空亡, J3 verses"
+  }
+}
