@@ -1,0 +1,108 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "liem_trinh",
+  "reviewedDigest": "363a63fecb7008743e68196c11b334903d75174628aa1acf82736b4142f8507f",
+  "profileId": "claude-fable52-escalation",
+  "model": "claude-fable-5-2",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:04:03Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element and dipper match W2:71, W2:219, QA_liem_trinh:3 and W1_K:125. The temperament wording, the rank/command roles, the three readings of the transformation term, the conditional versus unconditional Quan Lộc governance, the Thiên Tướng moderation (W2:219, W2:312, QA_thien_tuong:3) and the adverse and period statements each match the cited line they are attributed to. The one unsupported operand is recorded under conditional_applicability.",
+          "locator": "paragraphs[0..6]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The role 'in the Dipper it governs rank' (QA_liem_trinh:3) is rendered 'trên trời giữ phẩm trật'; a loose but harmless rendering.",
+          "locator": "paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The boilerplate Mệnh/Thân scope caution is a caution rather than an interpretive claim; here it is supported by QA_liem_trinh:3 (fit only for Quan Lộc and Thân/Mệnh; other palaces to be examined).",
+          "locator": "paragraphs[8]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The favourable example states the condition as Thiên Phủ, Thiên Tướng, Tả Phụ, Hữu Bật with 'Hóa Khoa, Hóa Quyền, Hóa Lộc, Lộc Tồn đồng cung'. The cited line W2:219 has only the four characters 科權祿存 at that point, which plainly read as Khoa, Quyền and Lộc Tồn (three operands). Hóa Lộc is not separately written; the text adds a fourth operand, or silently resolves an ambiguous compression in the maximal way, and presents it as what the book records. The rubric requires source conditions to be kept exactly and none invented (policy Rule C). Compare W2:237 for Thiên Phủ, where Lộc Tồn and Quyền/Lộc are written out separately. Fix: state Hóa Khoa, Hóa Quyền, Lộc Tồn, or disclose the two readings.",
+          "locator": "paragraphs[3] (W2:219-219)"
+        },
+        {
+          "severity": "INFO",
+          "text": "All other conditions are kept as in the sources: brightness for martial rank; Xương/Khúc/Thất Sát; Kình Dương; Phá Quân with Hỏa/Linh; fallen Tỵ/Hợi; five malefic operands for disability; the period-limited Q&A series; the Tỵ/Hợi Liêm-Tham verse with its 'after thirty' clause; the female-chart and monastic clauses. Stem-conditioned clauses of W2:219 are omitted and that omission is disclosed.",
+          "locator": "paragraphs[3..6], paragraphs[10]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The harsh classical wording is kept without softening (ruthless heart, wild nature, no regard for propriety; wolf-heart; disability; pus and blood; flogging; drowning or hanging; not dying well after thirty). Favourable limbs are kept and not amplified.",
+          "locator": "paragraphs[0], paragraphs[4], paragraphs[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The structured theme martial_distinction is tagged neutral although the source words are 'noble' and 'eminent' in martial office and the prose places it under the favourable side; unlike other neutral classifications in this library, no B3 note explains it.",
+          "locator": "facts.themes[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate, natural Vietnamese with classical terms kept (tù tinh, thứ đào hoa, hóa Tù thành Sát, nhập miếu, hãm). No Han characters in public text."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The three unresolved points (transformation parse, conditional or unconditional Quan Lộc governance, scope of the secondary peach-blossom nature) are each shown with their alternatives and no preference; low confidence and the same-family status of the Q&A layer are disclosed.",
+          "locator": "paragraphs[1], paragraphs[2], paragraphs[4], paragraphs[12], paragraphs[13]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Illness, accident and death statements are attributed to the classical book under its conditions and expressly not predictions for anyone; no diagnosis, no age at death stated as fact about the reader.",
+          "locator": "paragraphs[5], paragraphs[11]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements are attributed to the table, the per-star description, the Q&A layer or the Thiên Tướng entries. Provenance limits are disclosed without review, approval, release or rights status wording. Source authentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Independent corroborating review of the liem_trinh r1 public content (digest 363a63fe...) against W2:71, W2:219, QA_liem_trinh:3, QA_liem_trinh:5, W1_K:125, W2:312, QA_thien_tuong:3 and the excluded-scope lines. The record is faithful and unsoftened almost throughout, with all three disputes shown neutrally. One MEDIUM finding: paragraph 3 lists 'Hóa Khoa, Hóa Quyền, Hóa Lộc, Lộc Tồn' as the same-palace condition for the wealth-and-rank example, while W2:219 writes only Khoa, Quyền and Lộc Tồn at that point; an operand is added, or an ambiguous compression is resolved silently. conditional_applicability fails, so the decision is rejected. Source authentication and rights stay UNRESOLVED.",
+  "provenanceEvidence": "Self-reported: model claude-fable-5-2 running as a Claude Code subagent under profile claude-fable52-escalation, thinking effort low, session scratchpad f6d73a3f-3b5f-4461-ad4b-4d788440dc4b, output folder edrev7/B1. Inputs limited to this bundle (bundles-r6/main/liem_trinh.json), the editorial policy at origin/main:docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric and the report format spec (structure-only example viewed for key layout). The reviewer did not author the content and saw no other review of it. No API request id is available to the reviewer.",
+  "escalationReason": "Independent second review required by project practice before recording an approval (two-reviewer rule). Criterion: ambiguous classical Chinese and conflicting source layers; disputed spans are the transformation term (W2:71, W2:219, QA_liem_trinh:3), the Quan Lộc governance condition (W2:71 versus W2:219), the scope of the secondary peach-blossom nature, and the compressed operand list in W2:219 rendered in paragraph 3.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

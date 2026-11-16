@@ -11,6 +11,9 @@ import { evaluateNormalizedFormulas } from '../../../engine/combinationMatch.js'
 const pins = JSON.parse(readFileSync(new URL('./p3-runtime-pins.v1.json', import.meta.url)));
 const directory = 'docs/knowledge/research/v3-p3-ref001-interactions/';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+// Pins are SHA-256 of the LF form (the repo-wide lfDigest convention): CRLF is normalized before hashing so a Windows autocrlf
+// checkout verifies the same committed text. Every other byte still has to match the pin exactly.
+const lfBytes = bytes => Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
 const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 const prepared = new WeakMap();
 export function validateP3Documents(input) {
@@ -25,8 +28,10 @@ export function validateP3Documents(input) {
 export function loadP3Runtime(root, corpus) {
     const read = (path, expected) => {
         if (!/^(docs|backend)\/[A-Za-z0-9_./-]+$/.test(path) || path.split('/').includes('..')) throw Error('P3_INVALID_INPUT_PATH');
-        const bytes = readFileSync(resolve(root,path));
-        if (bytes.length > 4*1024*1024 || hash(bytes) !== expected) throw Error('P3_INPUT_PIN_MISMATCH');
+        const raw = readFileSync(resolve(root,path));
+        if (raw.length > 4*1024*1024) throw Error('P3_INPUT_PIN_MISMATCH');
+        const bytes = lfBytes(raw);
+        if (hash(bytes) !== expected) throw Error('P3_INPUT_PIN_MISMATCH');
         return bytes;
     };
     const index = JSON.parse(read(directory+'research-index.json',pins['research-index.json']));

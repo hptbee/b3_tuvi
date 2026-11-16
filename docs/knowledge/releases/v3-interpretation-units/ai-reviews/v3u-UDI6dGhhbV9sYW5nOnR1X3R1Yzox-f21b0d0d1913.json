@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzox",
+  "reviewedDigest": "f21b0d0d1913bbfb89d32f6372f51246d7817b24a73ce6361ae1d8f308b0c7fd",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T05:22:34Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 貪狼廟旺二人，早有刑克 (J2:616) is rendered faithfully as 'Tham Lang miếu vượng nhị nhân, tảo hữu hình khắc', i.e. two children but early hình khắc. The general Tử Tức notices are paraphrased accurately and keep their source modality: J2:601 (先看本宮星宿 … 加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否) and J2:604 (必然絕祀 rendered as 'tất yếu tuyệt tự'; 恐無兒 rendered as 'e không có con'). The unclear 如占星二人 is disclosed and not relied on.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi; publicContent.sourceExplanationVi; J2:601, J2:604, J2:616"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The solo gate, the W2 brightness gate and the conservative supporting-star and own-entry arms (J2:623-630: Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Lộc Tồn, Kình Dương / Đà La, Hỏa Tinh, Linh Tinh) match the encoding. The applicable seats (Tý, Ngọ; not Thân; withheld at Dần, Thìn, Tuất) agree with J2:57, J2:273-277 and J2:282. The text states correctly that this entry has no 加 tail. Every convention is disclosed with its alternative.",
+          "locator": "definition.condition; definition.exclusion; publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The mixed polarity is kept: the count and the adverse 早有刑克 are both present at source strength. The severe J2:604 tuyệt tự wording and the J2:601 hình khắc notice are kept verbatim in meaning and not softened, as OD-INTERP-02 requires.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "As in the sibling cohort, 'không phân biệt cung mà Tham Lang đứng' uses 'cung' for the branch position, which is slightly ambiguous. Otherwise the Vietnamese is natural, and classical terms (hình khắc, tuyệt tự, miếu, vượng, nhàn) are kept.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conflicts are shown without netting: the Q&A counter-statement 在兄弟子息，俱為陷地, and the Vũ Khúc entry (J2:609 貪狼晚招二子) differing from 武曲同三人 for the Vũ Tham pair (disclosed as 'con số khác'). The undetermined 殺 and 忌 sets of J2:601 and the 刑殺 and 製化相生 conditions of J2:604 are acknowledged.",
+          "locator": "publicContent.paragraphs[1]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The hedged remark about the Tân Biên display grade has no cited line. It is a disclosure about display convention, not a claim about the source.",
+          "locator": "publicContent.conditionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The child count and the infertility wording are framed as the book's traditional statements, explicitly not certain predictions. Rule G is respected.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư (iztro transcription, quyển 2, Tham Lang entry in Tử Tức), to the Q&A, and to the opening and 古人 lines of the Tử Tức section is correct. There are no Han characters and no rights, review, approval or release status wording. The peer pair clauses are referenced without quotation. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Tham Lang × Tử Tức reading (J2:616 貪狼廟旺二人，早有刑克) keeps its mixed polarity, the brightness and solo-seat conditions, and the conservative own-entry arms. It shows the severe J2:601 and J2:604 notices and the Q&A and Vũ Khúc conflicts at source strength without netting or certain prediction. Only LOW and INFO findings were recorded.",
+  "provenanceEvidence": "Independent corroborating review by the registered default profile claude-opus-editorial; model identity claude-opus-5-5 is self-reported. Inputs were limited to the review bundle (contentDigest f21b0d0d1913bbfb89d32f6372f51246d7817b24a73ce6361ae1d8f308b0c7fd, including its cited source lines and rubric b3-ai-editorial-rubric/1), the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, and the report format specification. This session did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

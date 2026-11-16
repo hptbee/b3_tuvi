@@ -19,8 +19,11 @@ const kinds=['favourable','unfavourable','mixed','context','contested','unresolv
 const same=(a,b)=>isDeepStrictEqual(a,b);
 const pick=(v,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]]));
 export function loadPalaceDossierRuntime(root,corpus=loadP2ExecutionCorpus(root)){
-    const bytes=readFileSync(resolve(root,sourcePath));
-    if(bytes.length>4*1024*1024||createHash('sha256').update(bytes).digest('hex')!==pins.artifactSha256)throw Error('P4_ARTIFACT_PIN_MISMATCH');
+    const fileBytes=readFileSync(resolve(root,sourcePath));
+    if(fileBytes.length>4*1024*1024)throw Error('P4_ARTIFACT_PIN_MISMATCH');
+    // The pin is the SHA-256 of the LF form (repo lfDigest convention), so a Windows autocrlf checkout verifies the same text.
+    const bytes=fileBytes.toString('utf8').replace(/\r\n/g,'\n');
+    if(createHash('sha256').update(bytes).digest('hex')!==pins.artifactSha256)throw Error('P4_ARTIFACT_PIN_MISMATCH');
     const research=materialize(snapshotP2Data(JSON.parse(bytes)),root),p3=loadP3Runtime(root,corpus);
     const raw=new Map(registeredP2Units(corpus).map(u=>[u.unitId,u])),registered=research.dossiers.flatMap(d=>d.unitIds);
     if(registered.length!==raw.size||new Set(registered).size!==raw.size||registered.some(id=>!raw.has(id))||Object.keys(research.sourceUnits).length!==raw.size)throw Error('P4_UNIT_REGISTRY_MISMATCH');

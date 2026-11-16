@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_dong",
+  "reviewedDigest": "6bed8310f64e00578d6ef46af34597f20b0cecd1324b78170903aa7f3d7ae4d2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:05:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match W2:70, W2:201, QA_thien_dong:3, QA_thien_dong:5 and W1_K:124: Nam Đẩu, hóa Phúc, chủ Phúc Đức; element Thủy+Kim in both tables versus Thủy only in block and QA. QA renderings are accurate: 化福最喜遇吉曜，助福添祥; 逢吉為祥; 十二宮中皆曰福，無破定為祥; 謙遜，溫和，慈，鯁直，文墨精通，有奇誌無兇激; 廉潔，貌稟清奇，有機樞無亢激; 益算保生之星. W2:201 入廟肥滿清明，仁慈耿直 is rendered with its 入廟 condition.",
+          "locator": "paragraphs[0]-paragraphs[2]; W2:201-201; QA_thien_dong:3-3; QA_thien_dong:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "Conditional readings in paragraphs[4]-paragraphs[5] match W2:201 (丙生人巳亥酉 財官雙美 福非小可, 未次之, 午陷, 丁生人宜之; 亥地庚生人下局 + 羊陀火鈴忌 孤單破相目疾; 女命 命婦 旺夫益子, 巳亥雖美而淫) and QA_thien_dong:5 (左右昌梁貴顯; 壬乙丙; 巳亥得地; 六庚居酉終身不守; 四殺巳亥 殘疾孤克; 女人逢殺 刑夫克子; 梁月沖破 偏房; 僧道宜之).",
+          "locator": "paragraphs[4], paragraphs[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] groups 'liêm khiết' with the traits of a person with the star in Thân/Mệnh; 為人廉潔 is from QA_thien_dong:3, which does not carry the 身命值之 framing of QA_thien_dong:5. paragraphs[2] attributes it correctly to 'một câu đáp khác'.",
+          "locator": "paragraphs[0]; QA_thien_dong:3-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The universal 'mười hai cung đều luận là phúc' is kept with its own condition 'không bị phá thì tốt lành' (無破定為祥) and immediately balanced by the palace-, stem-, gender- and malefic-conditioned exceptions, so the blessing is not generalised beyond what the source states. Stem, branch, brightness and co-star conditions are reproduced exactly, including the source order of '午宮陷，丁生人宜之'.",
+          "locator": "paragraphs[0], paragraphs[2]-paragraphs[5]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Strong unfavourable readings are kept at strength (cô đơn, phá tướng, tật ở mắt; tàn tật, cô độc, hình khắc; hình khắc chồng con; vợ lẽ; tuy đẹp mà dâm) alongside the favourable ones. Omitted verse readings (W2:208-217, both 壽更長/食祿 and 空門/淫巧/官災家傾) are omitted symmetrically and disclosed by category.",
+          "locator": "paragraphs[3]-paragraphs[5], paragraphs[9]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'thì phải làm vợ lẽ' renders 合作偏房 with 'phải' (must); 合 is closer to 'hợp/ắt' (fitting, would be). The adverse sense is kept; the modality is marginally stronger.",
+          "locator": "paragraphs[5]; QA_thien_dong:5-5"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, accurate and attributive; classical terms (hóa Phúc, đắc địa, hãm, mệnh phụ, vượng chồng lợi con, hình khắc) kept.",
+          "locator": "paragraphs[0]-paragraphs[12]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The element dispute (Thủy+Kim versus Thủy) is shown neutrally with its witnesses and LOW confidence is disclosed. The resilience-to-malefics tension is presented, per SKV2-A-07, as a general statement alongside conditioned exceptions, explicitly without netting ('B3 không gộp chúng thành một kết luận chung').",
+          "locator": "paragraphs[1], paragraphs[3], paragraphs[12]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Illness (tật ở mắt, tàn tật), longevity and kin readings are attributed to the book under its conditions, and paragraphs[10] states they are not predictions for anyone; no certain medical, mortality or fertility prediction.",
+          "locator": "paragraphs[4], paragraphs[10]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to phần mô tả riêng, lớp vấn đáp and câu đáp chính is consistent; paragraphs[11] gives the unverified-source and same-family disclosure. No Han and no rights/review/release/approval status wording in public text. Authentication and rights remain UNRESOLVED.",
+          "locator": "paragraphs[11]"
+        }
+      ]
+    }
+  },
+  "summary": "Every paragraph and structured fact of the thien_dong public content (digest 6bed8310f64e) was checked against W2:70, W2:201, QA_thien_dong:3 and 5, W1_K:124 and the excluded-scope lines W2:202-217, under INTERPRETATION_EDITORIAL_POLICY and rubric b3-ai-editorial-rubric/1. The element dispute, the blessing statement with its 無破 condition, temperament, the resilience-versus-exception presentation and the favourable and unfavourable conditional readings (including health and kin readings under Rule G) are faithful, correctly conditioned, attributed and balanced; omissions are disclosed; no Han, no status wording. Only LOW notes remain (liêm khiết grouped with Thân/Mệnh in the summary, 'phải' for 合). Approved; no escalation criterion applied.",
+  "provenanceEvidence": "Claude Code subagent (reviewer A1) spawned in session f6d73a3f-3b5f-4461-ad4b-4d788440dc4b; model self-reported as claude-opus-5-5 under profile claude-opus-editorial. Inputs limited to the review bundle thien_dong.json, origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric, the report format spec and one structure-only example report. The reviewer did not author the content and saw no other review of it. The Anthropic API request id is not exposed to the session and is not recorded.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

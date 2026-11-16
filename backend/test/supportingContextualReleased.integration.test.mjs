@@ -73,7 +73,7 @@ async function host(t) {
     };
 }
 
-test('committed state: the eight units are released at their approved digests; Phá Toái only at its successor digest', () => {
+test('committed state: the ten units are released at their approved digests; Phá Toái only at its successor digest', () => {
     for (const unitId of RELEASED) {
         const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
         assert.equal(c.publication, 'released', unitId); assert.equal(c.contentDigest, r.contentDigest, unitId);

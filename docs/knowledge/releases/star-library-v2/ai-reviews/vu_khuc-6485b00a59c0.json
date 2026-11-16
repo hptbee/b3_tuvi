@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "vu_khuc",
+  "reviewedDigest": "6485b00a59c05ce5bf130e57a7f250cfa8ff2794ac26bb048a2ca70c050953cd",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:05:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match W2:72, W2:183, QA_vu_khuc:3, QA_vu_khuc:5 and W1_K:128: Kim, Bắc Đẩu, hóa Tài (化財), chủ Tài Bạch. QA renderings are accurate: 在天司壽，在數司財; 有喜有怒，可福可災; 諸兇聚而作禍，吉集以成祥; 怕受製入陷，喜祿存而同政; 與天府同宮有壽; 武曲守命福非輕; 剛強果斷.",
+          "locator": "paragraphs[0]-paragraphs[4]; QA_vu_khuc:3-3; QA_vu_khuc:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "The conditional examples in paragraphs[8] match W2:183 (甲己生人福厚; 入廟與昌曲同行則出將入相，武職最旺; 陷地巧藝之人及僧道，更遇廉貞破軍羊忌空劫沖破下局，破家敗祖; 女命入廟權貴，陷地值殺孤單，刑夫克子兼且不正) and QA_vu_khuc:5 (遇羊陀則孤克).",
+          "locator": "paragraphs[8]; W2:183-183; QA_vu_khuc:5-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "'độ lượng rộng' reads 量大 in 形小聲高而量大 as magnanimity; this is the usual reading, but in a physique clause it could be read otherwise. The record keeps the conventional sense.",
+          "locator": "paragraphs[0], paragraphs[3]; W2:183-183"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: stems Giáp/Kỷ, nhập miếu with Xương Khúc, hãm with the listed malefics, female nhập miếu versus hãm with sát. The QA 'Vũ Khúc cùng cung với Thiên Phủ thì có thọ' is explicitly marked as a conditional classical statement.",
+          "locator": "paragraphs[4], paragraphs[8]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Riêng lớp vấn đáp nêu thêm cung Điền Trạch' is slightly imprecise: the main QA answer (QA_vu_khuc:3) names only Tài Bạch; the Điền Trạch extension is in the 希夷 commentary (QA_vu_khuc:5). facts.governs.otherVi ('một lớp bình chú') states this correctly.",
+          "locator": "paragraphs[1]; QA_vu_khuc:3-3; QA_vu_khuc:5-5"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both favourable and severe unfavourable readings appear at source strength (hạ cục, phá nhà, bại tổ nghiệp; cô đơn, khắc chồng hại con, không đoan chính; cô khắc). Omitted readings, favourable and unfavourable (QA 木壓雷震, 投河溺水, 貪狼同度慳吝, 破軍財到手而成空; verses 福壽全, 壽夭或兇亡, 官非刑杖), are disclosed by category including tai nạn and tuổi thọ.",
+          "locator": "paragraphs[8]; QA_vu_khuc:3-3; QA_vu_khuc:5-5; W2:190-199"
+        },
+        {
+          "severity": "LOW",
+          "text": "facts.themes[4] labels the heavenly 司壽 role 'favourable'; it is a role designation rather than an explicit cát reading. Strength 'implied' and LOW confidence limit the effect.",
+          "locator": "facts.themes[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural and accurate; 'ra làm tướng vào làm tướng quốc' for 出將入相 and 'có vui có giận' (SKV2-A-05 correction applied) are good renderings.",
+          "locator": "paragraphs[0]-paragraphs[10]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Tài Bạch versus Tài Bạch + Điền Trạch governance dispute is shown neutrally ('Cả hai cách ghi đều được ghi nhận'); paragraphs[10] discloses that the 司壽 role, the Thiên Phủ clause and Điền Trạch rest on the same-family QA layer only.",
+          "locator": "paragraphs[1], paragraphs[10]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; paragraphs[4], paragraphs[5] and paragraphs[8] say the readings are classical statements, not predictions for anyone. B3 notes are labelled. The concluding 'không thể đọc Vũ Khúc tách rời phần còn lại của lá số' is a hedge supported by 諸兇聚而作禍，吉集以成祥.",
+          "locator": "paragraphs[0], paragraphs[4], paragraphs[8]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to phần mô tả riêng versus lớp vấn đáp is consistent; paragraphs[9] gives the unverified-source disclosure; no Han and no rights/review/release/approval status wording in public text. Authentication and rights remain UNRESOLVED.",
+          "locator": "paragraphs[9], paragraphs[10]"
+        }
+      ]
+    }
+  },
+  "summary": "Every paragraph and structured fact of the vu_khuc public content (digest 6485b00a59c0) was checked against W2:72, W2:183, QA_vu_khuc:3 and 5, W1_K:128 and the excluded-scope lines W2:60, W2:63, W2:122, W2:184-199, under INTERPRETATION_EDITORIAL_POLICY and rubric b3-ai-editorial-rubric/1. Attributes, the governance dispute, temperament, the mixed-fortune QA statements and the favourable and unfavourable conditional examples are faithful, correctly conditioned, attributed and balanced; omissions are disclosed by category; no Han, no status wording, no certain prediction. Only LOW notes remain (量大 reading, 'riêng lớp vấn đáp' imprecision, polarity label on 司壽). Approved; no escalation criterion applied.",
+  "provenanceEvidence": "Claude Code subagent (reviewer A1) spawned in session f6d73a3f-3b5f-4461-ad4b-4d788440dc4b; model self-reported as claude-opus-5-5 under profile claude-opus-editorial. Inputs limited to the review bundle vu_khuc.json, origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric, the report format spec and one structure-only example report. The reviewer did not author the content and saw no other review of it. The Anthropic API request id is not exposed to the session and is not recorded.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

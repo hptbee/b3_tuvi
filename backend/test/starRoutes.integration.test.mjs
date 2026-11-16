@@ -1,8 +1,9 @@
 // GET /api/stars and GET /api/stars/:starId over real HTTP (createApp): contract, status codes, headers,
 // bounded bodies, a leak scan on every response, and the merged frontend adapter's client against the server.
 // The "released" app uses an ISOLATED, IN-MEMORY test artifact with fixture AI approvals under release policy V2
-// (createApp's starRelease seam); it is never written to disk. The default app serves the committed artifact: tu_vi
-// released (its committed AI approval at the r2 digest), the other 13 stars withheld. A released entry carries the
+// (createApp's starRelease seam); it is never written to disk. The default app serves the committed artifact: the six
+// RELEASED_STAR_IDS released (each by its committed AI approval at its effective digest; tu_vi at its r2 digest), the
+// other 8 stars withheld. A released entry carries the
 // additive `provenance` field; the internal rights status never appears.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -119,7 +120,7 @@ const committedEnvelope = (starId) => (RELEASED_STAR_IDS.includes(starId)
     ? { ...identity(starId), publication: { state: 'released', audience: 'public' }, content: packet.records.find((r) => r.starId === starId).publicContent, contentVersion: 'star-library-v2', provenance: PROVENANCE }
     : { ...identity(starId), publication: { state: 'withheld', audience: 'public' } });
 
-test('GET /api/stars: index of 14 envelopes in canonical order, tu_vi released and 13 withheld', async () => {
+test('GET /api/stars: index of 14 envelopes in canonical order, the six RELEASED_STAR_IDS released and 8 withheld', async () => {
     const response = await call('/api/stars');
     assert.equal(response.status, 200);
     assertHeaders(response, 'index');
@@ -134,7 +135,7 @@ test('GET /api/stars: index of 14 envelopes in canonical order, tu_vi released a
     assert.equal((await call('/api/stars/')).text, response.text, 'trailing slash');
 });
 
-test('GET /api/stars/:starId: 200 for each of the 14 ids, identity from the catalog; tu_vi released (adapter AVAILABLE with the disclosure), 13 WITHHELD', async () => {
+test('GET /api/stars/:starId: 200 for each of the 14 ids, identity from the catalog; RELEASED_STAR_IDS released (adapter AVAILABLE with the disclosure), 8 WITHHELD', async () => {
     for (const starId of STAR_IDS) {
         const response = await call(`/api/stars/${starId}`);
         assert.equal(response.status, 200, starId);
@@ -241,7 +242,7 @@ test('released (isolated fixture): content only for approved stars, adapter acce
     assert.deepEqual((await call('/api/stars/thien_phu')).json, committedRuntime.entry('thien_phu'));
 });
 
-test("adapter client against the server: available for tu_vi with the disclosure, withheld for 13, not_found, and the 403/404 mapping", async () => {
+test("adapter client against the server: available for each released star with the disclosure, withheld for 8, not_found, and the 403/404 mapping", async () => {
     const client = (origin, endpointFor = (id) => `${origin}/api/stars/${id}`) => createStarKnowledgeClient({ fetcher: fetch, endpointForStar: endpointFor });
     const live = client(base);
     for (const starId of STAR_IDS) {
@@ -253,7 +254,8 @@ test("adapter client against the server: available for tu_vi with the disclosure
         assert.deepEqual([...loaded.record.paragraphs], record.publicContent.paragraphs);
         assert.deepEqual({ ...loaded.record.provenance }, PROVENANCE, `${starId}: the client surfaces the disclosure`);
     }
-    assert.equal(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)).length, 13);
+    assert.equal(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)).length, 6, 'non-vacuous: six released catalog stars');
+    assert.equal(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)).length, 8);
     assert.deepEqual(await live.load('loc_ton'), { status: 'unsupported' });
     // A real 404 from the route maps to not_found.
     assert.deepEqual(await client(base, () => `${base}/api/stars/not_a_star`).load('tu_vi'), { status: 'not_found' });
