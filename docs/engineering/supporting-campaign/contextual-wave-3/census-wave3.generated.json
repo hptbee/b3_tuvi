@@ -3,10 +3,10 @@
   "totalCells": 948,
   "counts": {
     "SOURCE_RESEARCHED": 208,
-    "SOURCE_READY": 100,
+    "SOURCE_READY": 99,
     "AUTHORED": 52,
-    "REGISTERED_WITHHELD": 3,
-    "REVIEW_PENDING": 3,
+    "REGISTERED_WITHHELD": 4,
+    "REVIEW_PENDING": 4,
     "REVIEW_REJECTED": 0,
     "REVIEW_APPROVED": 0,
     "RELEASED": 11,
@@ -15,10 +15,10 @@
     "BLOCKED_WITH_EVIDENCE": 94
   },
   "noSourceCells": 740,
-  "registeredCells": 14,
-  "registeredUnits": 15,
+  "registeredCells": 15,
+  "registeredUnits": 16,
   "releasedUnits": 12,
-  "withheldUnits": 3,
+  "withheldUnits": 4,
   "cells": [
     {
       "cell": "kinh_duong:menh",
@@ -5683,16 +5683,23 @@
       "cell": "loc_ton:dien_trach",
       "starId": "loc_ton",
       "palaceId": "dien_trach",
-      "wave2Status": "SOURCE_LIMITED",
+      "wave2Status": "CANONICAL_WITHHELD",
       "wave3Status": "SOURCE_READY",
-      "v3Units": [],
+      "v3Units": [
+        {
+          "unitId": "P2:loc_ton:dien_trach:1",
+          "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
+          "publication": "withheld",
+          "currentDecision": "none"
+        }
+      ],
       "proposalCount": 0,
       "flags": {
         "SOURCE_RESEARCHED": true,
-        "SOURCE_READY": true,
+        "SOURCE_READY": false,
         "AUTHORED": false,
-        "REGISTERED_WITHHELD": false,
-        "REVIEW_PENDING": false,
+        "REGISTERED_WITHHELD": true,
+        "REVIEW_PENDING": true,
         "REVIEW_REJECTED": false,
         "REVIEW_APPROVED": false,
         "RELEASED": false,
