@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6MQ",
+  "reviewedDigest": "a1a30448d1c3b4ba9440ebb6c56652b72d1ed9549e058d65358f3b2e3d89e251",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:50:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause 天機廟旺有二人 (J2:555) is rendered 'Thiên Cơ miếu vượng hữu nhị nhân ... ở đất miếu, vượng thì có hai anh chị em', faithful in meaning. The malefic tail 見羊陀火鈴雖有而克害 is rendered 'tuy có anh em mà có khắc hại', faithful. Brightness statements match J2:148 (子午宮入廟), J2:151 (巳亥宮和平), J2:153 (丑未宮陷地) and J2:59 (天機在巳為閑宮). Peer-entry descriptions match J2:568-574.",
+          "locator": "publicContent.paragraphs[0]; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "'không dòng nào ghi Thiên Cơ vượng' is scoped by 'Trong các dòng vị trí nói trên' (the solo-seat lines), so it is accurate, but a reader could take it as saying the book never grades Thiên Cơ vượng; the unit's own notes record W2 旺地 at Mão/Dậu (Cự Môn pair seats). Clearer scoping would avoid the misreading.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The clause is 廟旺 (miếu or vượng) and the public text states the reading applies at miếu or vượng and is excluded only 'ở mức khác miếu, vượng'. The exclusion arm itself is described as excluding grades other than M or V. But the encoded brightness exclusion definition.exclusion.items[3] lists grades [V, Đ, B, H], so a vượng-graded Thiên Cơ is EXCLUDED. That contradicts the source condition and the public text. Under the current W2 solo-seat grades no solo vượng seat exists, so served output today happens to match the text (Tý/Ngọ only). The mismatch is still a wrong encoding of a source-stated condition. It also makes the SCOPE-1 alternative (which keeps this negated arm) exclude the W2 旺地 seats Mão/Dậu that 廟旺 would cover. The grades should be [Đ, B, H] (not miếu or vượng), or the text and encoding must otherwise be reconciled.",
+          "locator": "definition.exclusion.items[3]; definition.lineage.unit.exclusionArms[3]; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Other conditions match the encoding: solo host only (pair seats with Cự Môn, Thiên Lương, Thái Âm do not apply); host-palace Kình Dương/Đà La/Hỏa Tinh/Linh Tinh exclude; opposite-palace malefics including Địa Không/Địa Kiếp unresolved (disclosed as a project precaution); supporting stars and own-entry malefics in the palace unresolved; tam hợp not evaluated and disclosed.",
+          "locator": "definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral count reading kept at source strength; the adverse 克害 tail is stated in full. The adverse 陷地，相背不一心 limb is disclosed by existence only. It applies to hãm seats or to the Cự Môn pair, neither of which can coincide with a served miếu seat, so no concurrently applicable adverse limb is dropped.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi is accurate but very long and dense (multiple nested alternatives in one block). This hurts readability for users, though not correctness. No Han characters in public text.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "J2:572 羊玲 is presented as 'Dương Linh (Kình Dương với Linh Tinh)' without noting that, with a separate 鈴星 entry at J2:574, it may be a transcription variant of 羊陀. The outcome is unchanged because Đà La is excluded anyway as a precaution. The statement that the section has no Đà La entry rests on the full section, not only on the cited lines.",
+          "locator": "publicContent.exclusionVi; J2:572-574"
+        },
+        {
+          "severity": "INFO",
+          "text": "Disclosed neutrally: scope of the end tail (whole entry vs Thái Âm limb), opposite-palace and tam hợp zones, the ownership of the 陷地 limb, overlap with supporting-star entries, and the solo-host reading of the opening (SCOPE-1 alternative). The project conventions are listed as such.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The sibling count is framed as the book's traditional expression and not a certain number (conditionVi and cautionVi), consistent with Rule G. No scientific or certain personal claim.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription quyển 2, Huynh Đệ section, is correct. No rights, authentication, review, release or approval status wording; phrases like 'chưa được xét' describe evaluation scope, not approval status. Peer pair counts are referenced without quotation. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.relationNoticeVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected on one MEDIUM finding. The Vietnamese faithfully renders J2:555 天機廟旺有二人 and its 克害 tail, with disputes disclosed and the count framed as traditional. However, the encoded brightness exclusion lists [V, Đ, B, H] and so excludes vượng, contradicting the source condition 廟旺 and the public text ('khác miếu, vượng'). It is latent for today's solo seats but a wrong encoding of a source-stated condition, and it also affects the SCOPE-1 alternative. Fix the grade list (or reconcile text and encoding) and re-review under the new digest. Other notes are LOW/INFO.",
+  "provenanceEvidence": "Independent default-tier review by model claude-opus-5-5 (self-reported) under profile claude-opus-editorial, in a review session separate from authoring. Inputs were limited to the bundle v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6MQ.json (contentDigest a1a30448d1c3b4ba9440ebb6c56652b72d1ed9549e058d65358f3b2e3d89e251) with its embedded citations and rubric b3-ai-editorial-rubric/1, the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, and the report format specification with its structure-only example. No other review of this content was consulted.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

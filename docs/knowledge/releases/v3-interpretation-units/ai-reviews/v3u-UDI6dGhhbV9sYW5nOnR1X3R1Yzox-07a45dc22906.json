@@ -1,0 +1,97 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzox",
+  "reviewedDigest": "07a45dc2290695e43ea9603d08f9b5622ae0c3113ca11ebb2ae911a56d1e8f04",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:50:06Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "paragraphs[0]",
+          "text": "J2-616 貪狼廟旺二人，早有刑克 is rendered as two children but early hình khắc. Both limbs are kept at source strength."
+        },
+        {
+          "severity": "INFO",
+          "locator": "relationNoticeVi",
+          "text": "The J2-601 and J2-604 notices are rendered accurately, including the distinction the source draws between 必然 (tất nhiên) and 恐 (e)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "conditionVi",
+          "text": "The seat grading matches J2-273/275/276/277/282 and J2-57, and the unit is solo-only because all three co-hosts are named in J2-616. The exclusion list matches the own-entry stars of the Tử Tức section (J2-623..630). The absence of a 加 tail in the Tham Lang entry is correctly stated."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "paragraphs, relationNoticeVi",
+          "text": "The polarity is mixed and preserved. The adverse children readings (早有刑克, J2-601 刑克 and J2-604 絕祀 / 恐無兒) are kept at their stated strength, attributed and not netted. Rule E determination: an unconditional contrary statement from the same book (Q&A 俱為陷地) that is disclosed in cited, attributed and un-netted form is acceptable under Rule E and §4."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi",
+          "text": "The relation notice is long and combines the pair disclosure with two section-level notices. It is accurate, but it would read more easily if split."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Several gaps and disputes are disclosed neutrally: the unclear 如占星二人, the Vũ Tham count difference between the Tham Lang and Vũ Khúc entries (shown without quoting), the undetermined 殺/忌 and 刑殺/制化 operands, and the Q&A contradiction."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceExplanationVi (last sentence)",
+          "text": "The public text says the Q&A transcription differs 'so với các bản khác' in the Thiên Di sentence of the same answer. No other edition or witness is cited in the bundle. QA-tham_lang-3 is the single iztro witness and carries no variant marker. The claim therefore rests on uncited material. Either cite the collated witnesses or remove the sentence."
+        },
+        {
+          "severity": "INFO",
+          "locator": "cautionVi, relationNoticeVi",
+          "text": "The child count, 刑克 and 絕祀 are framed as classical readings with explicit 'không phải là dự đoán chắc chắn' qualifiers. Rule G is respected."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both sources are attributed: J2 quyển 2 for the Tử Tức section, and the iztro Q&A. The public text contains no Han characters and no rights, review or release status wording, and no unreleased peer text is quoted. Source authentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for one MEDIUM finding. sourceExplanationVi asserts a variant against 'other editions' in the Q&A Thiên Di sentence, but no such witness is cited. The rest is faithful: the mixed reading 二人 / 早有刑克, the J2-601/J2-604 children notices (with 必然 and 恐 kept distinct), the solo and seat conditions, and the disclosed disputes. Under Rule E, the cited disclosure of the same-book contrary statement is acceptable.",
+  "provenanceEvidence": "Self-reported model identity: claude-opus-5-5, under profile claude-opus-editorial (default tier). Inputs were limited to the bundle file v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzox.json (contentDigest 07a45dc2...a8f04), its embedded rubric b3-ai-editorial-rubric/1, the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md read from origin/main, and the report format spec. I did not author the content and saw no other review of it.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
