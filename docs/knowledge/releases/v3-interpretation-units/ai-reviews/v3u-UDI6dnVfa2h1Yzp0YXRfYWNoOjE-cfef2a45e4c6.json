@@ -1,0 +1,90 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE",
+  "reviewedDigest": "cfef2a45e4c61caa208d18d4d4ec327e25b7ac75628f593925230e3256822e46",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:12:57Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause J2:668 武曲繈褓災迍手足頭面有傷 is rendered faithfully (calamity in infancy, injuries to hands, feet, head and face); the 羊陀同一生常有災 and 陷地加四殺，眼手足疾痔疾瘋瘡 limbs, the J2:664 method and the J2:184-189 position lines are paraphrased from cited lines."
+        },
+        {
+          "severity": "LOW",
+          "text": "\"có nhiều tai ách\" adds \"nhiều\" (many) to 災迍, and \"lời luận riêng nặng hơn\" is an editorial characterisation of the 羊陀同 limb; both are mild and do not change the reading."
+        },
+        {
+          "severity": "LOW",
+          "text": "The J2:664 summary reduces the Mệnh-first instruction to a reading order and omits its listed malefics; the line states a method, not an outcome, so no reading limb is lost."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Solo seat only Thìn/Tuất; Thiên Phủ and Phá Quân pairs withheld as unnamed; named pairs excluded; ungraded clause; 羊陀 and 四殺 (no Juan 2 hãm seat, so no referent) withhold in palace or opposite palace; supporting stars and Linh Tinh's own entry withhold. Matches the encoding."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity kept at full strength; heavier adverse limbs are disclosed, not dropped; the caution keeps favourable readings elsewhere in the chart intact."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese with classical terms (cưỡng bảo, tai truân, tứ sát, phong sang) kept and glossed; no Han characters."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unnamed pairs, open scope of the 羊陀 limb, entry-level versus pair-level reach of 陷地加四殺, missing hãm referent, palace scope and precedence are each disclosed with alternatives, without netting."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health content is framed as traditional symbolism, explicitly not a medical diagnosis or personal prediction (Rule G); the referral to a physician is a safety disclaimer, not a source claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư, iztro Juan 2, Tật Ách section is correct; no status, rights, review or approval wording; pair readings are named but not quoted; statuses left UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Vũ Khúc × Tật Ách solo reading (J2:668 opening) is faithful, keeps the solo Thìn/Tuất seat and withholding arms as encoded, discloses the heavier adverse limbs and every convention with alternatives, and frames health symbolism without any medical or certain prediction. Only LOW/INFO notes.",
+  "provenanceEvidence": "Independent corroborating editorial review performed in a separate subagent session (edrev8/A) under the registered default-tier profile claude-opus-editorial; model identity self-reported as claude-opus-5-5. Inputs were limited to this bundle file (bundles-r6/waveh/v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE.json), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the bundle's rubric b3-ai-editorial-rubric/1 and the report format spec (with its structure-only example). The reviewer did not author the content and saw no other review of it. Source authentication and rights were not assessed and remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

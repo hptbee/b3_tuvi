@@ -11,18 +11,19 @@ import { STAR_IDS, buildPublicContent, contentDigestOf } from '../../backend/src
 import { GATES } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import { readReviewInputs, buildReviewPackets, writeReviewPackets, runCli } from './generate-star-review.mjs';
 import { LIBRARIES, deriveRelease, serialize } from '../../backend/scripts/buildStarRelease.mjs';
-import { withoutApprovals } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
+import { RELEASED_STAR_IDS, withoutApprovals } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 
 // Repository-data presentation regressions, not independent source authentication or human approvals.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-// After every committed AI decision (the latest, the approval of tu_vi at its r2 digest, is dated 2026-10-24T18:44:41Z),
+// After every committed AI decision (the latest, the r6 decisions of the main library, are dated 2026-11-16T01:08:03Z),
 // so the evaluation at NOW derives exactly the committed artifact.
-const NOW = Date.parse('2026-10-24T19:00:00Z');
+const NOW = Date.parse('2026-11-16T02:00:00Z');
 const INPUTS = readReviewInputs(ROOT);
 const LIBRARY = JSON.parse(INPUTS.packet);
 const packets = (inputs = INPUTS) => buildReviewPackets(inputs, { now: NOW });
-// The "nothing released" premise, built in memory from the committed inputs: the committed AI approval (tu_vi at its r2
-// digest) removed and the artifact re-derived from the result. The committed inputs themselves release exactly tu_vi.
+// The "nothing released" premise, built in memory from the committed inputs: the committed AI approvals (one per
+// released star; tu_vi at its r2 digest) removed and the artifact re-derived from the result. The committed inputs
+// themselves release exactly RELEASED_STAR_IDS (fixtures/aiReleaseFixtures.mjs).
 const UNAPPROVED = (() => {
     const inputs = withoutApprovals(INPUTS);
     return { ...inputs, artifact: serialize(deriveRelease(LIBRARIES.starLibraryV2, inputs, { now: NOW }).artifact) };
@@ -102,16 +103,17 @@ test('digest matches canonical content helper and editorial projection, without 
     }
 });
 
-test('current publication: exactly tu_vi RELEASED (consistent with the canonical inputs), 13 WITHHELD, all four empty legacy human-review gates visible', () => {
+test('current publication: exactly RELEASED_STAR_IDS RELEASED (consistent with the canonical inputs), 8 WITHHELD, all four empty legacy human-review gates visible', () => {
     const output = packets();
-    assert.deepEqual(JSON.parse(INPUTS.artifact).stars.filter((star) => star.publication === 'released').map((star) => star.starId), ['tu_vi']);
+    assert.deepEqual(JSON.parse(INPUTS.artifact).stars.filter((star) => star.publication === 'released').map((star) => star.starId), RELEASED_STAR_IDS);
+    assert.equal(EXPECTED_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)).length, 8);
     for (const starId of EXPECTED_IDS) {
         const markdown = output.get(`${starId}.md`);
         const header = jsonBlocks(markdown).find((value) => value?.starId === starId && Object.hasOwn(value, 'committedArtifactPublication'));
         assert.equal(header.artifactConsistentWithCanonicalInputs, true, starId);
-        if (starId === 'tu_vi') {
-            assert.equal(header.committedArtifactPublication, 'RELEASED');
-            assert.equal(header.evaluatedReleaseEligibility, 'ELIGIBLE');
+        if (RELEASED_STAR_IDS.includes(starId)) {
+            assert.equal(header.committedArtifactPublication, 'RELEASED', starId);
+            assert.equal(header.evaluatedReleaseEligibility, 'ELIGIBLE', starId);
         } else {
             assert.equal(header.committedArtifactPublication, 'WITHHELD', starId);
             assert.equal(header.evaluatedReleaseEligibility, 'WITHHELD', starId);
@@ -160,9 +162,9 @@ test('missing ledger, missing entry and malformed/duplicate-key decisions cannot
             assert.equal(headerOf(output.get(`${starId}.md`), starId).evaluatedReleaseEligibility, 'WITHHELD', starId);
         }
         assert.match(output.get('tu_vi.md'), /LEDGER|DECISION/);
-        // From the committed inputs, a broken V1 ledger (history) changes nothing: only tu_vi, by its AI approval.
+        // From the committed inputs, a broken V1 ledger (history) changes nothing: only RELEASED_STAR_IDS, by their AI approvals.
         const committed = packets({ ...INPUTS, ledger });
-        for (const starId of EXPECTED_IDS) assert.equal(headerOf(committed.get(`${starId}.md`), starId).evaluatedReleaseEligibility, starId === 'tu_vi' ? 'ELIGIBLE' : 'WITHHELD', starId);
+        for (const starId of EXPECTED_IDS) assert.equal(headerOf(committed.get(`${starId}.md`), starId).evaluatedReleaseEligibility, RELEASED_STAR_IDS.includes(starId) ? 'ELIGIBLE' : 'WITHHELD', starId);
     }
 });
 

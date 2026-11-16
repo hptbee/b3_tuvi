@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
 import {DECISIONS2_UNIT_IDS,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
-import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_PALACE_SOURCE_SUCCESSORS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_PALACE_SOURCE_SUCCESSORS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS,V3_SUPPORTING_KIEP_SAT_REGISTRATIONS,V3_V2_SCOPE_EXTENSIONS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -105,8 +105,8 @@ const unrevised=readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]})
   // The digest-bound lineage of a wave record also binds the reviewed relation successors that touch it.
  // A /2 cohort declaration is checked against the owner adoption pins.
  for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json','backend/src/knowledge/semantics/domainContracts/adoptionPins.json',
-  // A v2 citation is checked against the v2 pins and the hash-pinned AUTHORITY_V2 genesis.
-  'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json','docs/planning/adoption/v2/AUTHORITY_V2.genesis.json'])put(p,read(p));
+  // A v2 citation is checked against the v2 pins, the hash-pinned AUTHORITY_V2 genesis and its pinned scope extensions (MDC-P2BR/1).
+  'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json','docs/planning/adoption/v2/AUTHORITY_V2.genesis.json',...V3_V2_SCOPE_EXTENSIONS.map(x=>x.path)])put(p,read(p));
  const preparedCohort=V3_PREPARED_PALACE_REGISTRATION.cohort;put(preparedCohort,read(preparedCohort));
  for(const ref of JSON.parse(read(preparedCohort)).sources)put(ref.path,read(ref.path));
  // Tài Bạch batch 1: its own pinned cohort file and units packet.
@@ -149,6 +149,8 @@ const unrevised=readV3Inputs(V3_LIBRARY,root,{revisions:{},sourceSuccessors:[]})
  for(const pin of V3_PALACE_SOURCE_SUCCESSORS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
  for(const c of ["dien-trach","huynh-de","phu-the","phuc-duc","tai-bach","tat-ach","tu-tuc"]){const p=`docs/engineering/release-preparation/${c}-d2-cohort/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
  for(const c of ["tu-tuc","no-boc","dien-trach","huynh-de"].map(x=>x+"-e").concat(["phu-mau","phuc-duc","tai-bach","phu-the","tu-tuc"].map(x=>x+"-f"),["quan-loc","tu-tuc"].map(x=>x+"-g"),["phu-mau","tu-tuc"].map(x=>x+"-h"))){const p=`docs/engineering/release-preparation/${c}-cohort/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
+ // Tat Ach g1 and the P2-BR palace cohorts (wave-g2-br-*, *-g3-cohort, *-br1r2-cohort): each pinned cohort, its cited sources and units packet.
+ for(const c of ['tat-ach-g1-cohort',...['huynh-de','tai-bach','tat-ach','tu-tuc','dien-trach'].map(x=>'wave-g2-br-'+x),...['no-boc','thien-di','tai-bach','huynh-de','phuc-duc'].map(x=>x+'-g3-cohort'),...['huynh-de','no-boc','tat-ach'].map(x=>x+'-br1r2-cohort')]){const p=`docs/engineering/release-preparation/${c}/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
 const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json';put(hd1Cohort,read(hd1Cohort));
  for(const ref of JSON.parse(read(hd1Cohort)).sources)put(ref.path,read(ref.path));
  {const f='docs/engineering/release-preparation/huynh-de-batch2-cohort/candidates.authored.json';put(f,read(f));for(const ref of JSON.parse(read(f)).sources)put(ref.path,read(ref.path));}
@@ -167,7 +169,7 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  const taiBach2Cohort='docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json';put(taiBach2Cohort,read(taiBach2Cohort));
  for(const ref of JSON.parse(read(taiBach2Cohort)).sources)put(ref.path,read(ref.path));
  // Registered supporting records are mandatory inputs even when their publication is WITHHELD.
- const supportingPins=[V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,...V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS];
+ const supportingPins=[V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,...V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS,...V3_SUPPORTING_KIEP_SAT_REGISTRATIONS];
  for(const pin of supportingPins){
   put(pin.cohort,read(pin.cohort));put(pin.units,read(pin.units));
   // A hash-only external citation (OD-SRC-TB-01) has no file to read.
