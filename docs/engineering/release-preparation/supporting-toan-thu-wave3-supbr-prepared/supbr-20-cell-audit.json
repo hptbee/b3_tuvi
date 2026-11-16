@@ -1,0 +1,467 @@
+{
+  "schema": "b3.supporting-supbr-20-cell-audit/1",
+  "status": "PENDING_SUPBR_ADOPTION",
+  "counts": {
+    "totalTargetCells": 20,
+    "supbrOnlyReady": 3,
+    "dualSupbrSupctx": 4,
+    "blockedOtherOperands": 13
+  },
+  "cells": [
+    {
+      "cell": "kinh_duong:tai_bach",
+      "starId": "kinh_duong",
+      "palace": "tai_bach",
+      "line": 657,
+      "tier": "SUPBR_ONLY_READY",
+      "gate": "PENDING_SUPBR_ADOPTION",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "辰戌丑未宮",
+        "陷地"
+      ],
+      "remainingBlockers": [],
+      "rowId": "W3-J2-L657",
+      "j2LineSha256": "e2df468e7618cbc4d04f6ccbee45fbfb15cba2401364bdf7f484c9a70b597d45",
+      "clause": "擎羊辰戌丑未宮鬧中生財，陷地破祖不聚終不能發達，只魚鹽汙垢中生財。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "kinh_duong:no_boc",
+      "starId": "kinh_duong",
+      "palace": "no_boc",
+      "line": 732,
+      "tier": "SUPBR_ONLY_READY",
+      "gate": "PENDING_SUPBR_ADOPTION",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟"
+      ],
+      "remainingBlockers": [],
+      "rowId": "W3-J2-L732",
+      "j2LineSha256": "f2d8f3db1b3af4346ec96c4e880f36e8d51cba5ed69bc906b7bd5a7b492f7fa0",
+      "clause": "擎羊背主招怨不得力，有也不長久入廟晚年方可招。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "da_la:menh",
+      "starId": "da_la",
+      "palace": "menh",
+      "line": 472,
+      "tier": "SUPBR_ONLY_READY",
+      "gate": "PENDING_SUPBR_ADOPTION",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "在陷"
+      ],
+      "remainingBlockers": [],
+      "note": "J2:472 standalone verse only; J2:467 paragraph remains blocked by 獨守/加吉/女命/生人.",
+      "rowId": "W3-J2-L472",
+      "j2LineSha256": "dbe4e5b312d6bb246329a1b1cdb0b79154b3ad8e7ce331cfff8116c27a60860b",
+      "clause": "陀羅在陷不堪聞，口舌官非一世侵，財散人離人孤獨，所為所作不如心。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "kinh_duong:dien_trach",
+      "starId": "kinh_duong",
+      "palace": "dien_trach",
+      "line": 784,
+      "tier": "DUAL_SUPBR_SUPCTX",
+      "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "brightnessTokens": [
+        "入廟",
+        "陷地"
+      ],
+      "remainingBlockers": [
+        "MDC-SUPCTX/1"
+      ],
+      "rowId": "W3-J2-L784",
+      "j2LineSha256": "d6070a1c0f87834ae1c5c5de92fbd9a4c4ef89cd1d52c62f4c2e2b24e0672e43",
+      "clause": "擎羊入廟先破後成陷地加空劫退祖業。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "da_la:tai_bach",
+      "starId": "da_la",
+      "palace": "tai_bach",
+      "line": 658,
+      "tier": "DUAL_SUPBR_SUPCTX",
+      "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "brightnessTokens": [
+        "陷宮"
+      ],
+      "remainingBlockers": [
+        "MDC-SUPCTX/1"
+      ],
+      "rowId": "W3-J2-L658",
+      "j2LineSha256": "36d60b6171b65c7af2492afaed0ec7837e12c1ff8af67cfdc0cd79ce0999e5f8",
+      "clause": "陀羅鬧中生財，陷宮辛勤求財度日，加空劫東來西去。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "van_khuc:no_boc",
+      "starId": "van_khuc",
+      "palace": "no_boc",
+      "line": 728,
+      "tier": "DUAL_SUPBR_SUPCTX",
+      "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "brightnessTokens": [
+        "入廟",
+        "陷宮"
+      ],
+      "remainingBlockers": [
+        "MDC-SUPCTX/1"
+      ],
+      "rowId": "W3-J2-L728",
+      "j2LineSha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+      "clause": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "van_khuc:quan_loc",
+      "starId": "van_khuc",
+      "palace": "quan_loc",
+      "line": 756,
+      "tier": "DUAL_SUPBR_SUPCTX",
+      "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "brightnessTokens": [
+        "廟旺",
+        "陷宮"
+      ],
+      "remainingBlockers": [
+        "MDC-SUPCTX/1",
+        "COSTAR_RELATION_SCOPE"
+      ],
+      "rowId": "W3-J2-L756",
+      "j2LineSha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
+      "clause": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "van_khuc:tai_bach",
+      "starId": "van_khuc",
+      "palace": "tai_bach",
+      "line": 654,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟"
+      ],
+      "remainingBlockers": [
+        "AUSPICIOUS_SET_UNDEFINED",
+        "HAO_KY_IDENTITY",
+        "NAMED_TAIL_SCOPE"
+      ],
+      "rowId": "W3-J2-L654",
+      "j2LineSha256": "998ac7b2d1de8005c14be9e85c7ea8f4b853e9fa4614e2ad4ad56f57109820e0",
+      "clause": "文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫家忌，東來西去成敗不遂。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "van_khuc:tat_ach",
+      "starId": "van_khuc",
+      "palace": "tat_ach",
+      "line": 679,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "陷宮"
+      ],
+      "remainingBlockers": [
+        "AUSPICIOUS_SET_UNDEFINED",
+        "NAMED_TAIL_SCOPE"
+      ],
+      "rowId": "W3-J2-L679",
+      "j2LineSha256": "cc2c5785468900623bf645301ee15e813043009c6cf9edd2c8c99e4c102e2b87",
+      "clause": "文曲災少加吉星一世無災，加羊陀火鈴空劫，坐陷宮災有。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "van_khuc:dien_trach",
+      "starId": "van_khuc",
+      "palace": "dien_trach",
+      "line": 781,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "旺地"
+      ],
+      "remainingBlockers": [
+        "AUSPICIOUS_SET_UNDEFINED",
+        "NAMED_TAIL_SCOPE"
+      ],
+      "rowId": "W3-J2-L781",
+      "j2LineSha256": "a24612606d4fbb19b28749ace96eb197cac82187d97a8d31a5c725272fc264c5",
+      "clause": "文曲旺地有分，守祖業，加吉星自置，同羊陀火鈴空劫湊有進有退。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "kinh_duong:thien_di",
+      "starId": "kinh_duong",
+      "palace": "thien_di",
+      "line": 707,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟",
+        "陷地"
+      ],
+      "remainingBlockers": [
+        "AUSPICIOUS_SET_UNDEFINED"
+      ],
+      "rowId": "W3-J2-L707",
+      "j2LineSha256": "db9c9238406c794b69fc216620321c9681f692d7a50fcd6cedca5debcc0429f4",
+      "clause": "擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "kinh_duong:quan_loc",
+      "starId": "kinh_duong",
+      "palace": "quan_loc",
+      "line": 760,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟",
+        "陷地"
+      ],
+      "remainingBlockers": [
+        "AUSPICIOUS_SET_UNDEFINED"
+      ],
+      "rowId": "W3-J2-L760",
+      "j2LineSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075",
+      "clause": "擎羊入廟最利武職，同吉星權貴，陷地平常，虛名而已。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "da_la:thien_di",
+      "starId": "da_la",
+      "palace": "thien_di",
+      "line": 708,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "陷地"
+      ],
+      "remainingBlockers": [
+        "AUSPICIOUS_SET_UNDEFINED",
+        "NAMED_TAIL_SCOPE"
+      ],
+      "rowId": "W3-J2-L708",
+      "j2LineSha256": "4d3c7fd6ad126de1e6719185ed4140b0ed11d2d619e43077d3ae0f559c5c7319",
+      "clause": "陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "da_la:no_boc",
+      "starId": "da_la",
+      "palace": "no_boc",
+      "line": 733,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟"
+      ],
+      "remainingBlockers": [
+        "AUSPICIOUS_SET_UNDEFINED"
+      ],
+      "rowId": "W3-J2-L733",
+      "j2LineSha256": "c05261ef3553ca815022b274a3fa71ac100eb6ab04dec0aa03115de594fd830a",
+      "clause": "陀羅奴仆欠力怨主，入廟加吉星有分。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "van_khuc:phu_mau",
+      "starId": "van_khuc",
+      "palace": "phu_mau",
+      "line": 837,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟"
+      ],
+      "remainingBlockers": [
+        "SOLITARY_UNDEFINED",
+        "NAMED_TAIL_SCOPE"
+      ],
+      "rowId": "W3-J2-L837",
+      "j2LineSha256": "b9ecfcadd2eb48dc8a41c1518896bd5ce84aba60a1f2d361a3064c617c31357f",
+      "clause": "文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "kinh_duong:phuc_duc",
+      "starId": "kinh_duong",
+      "palace": "phuc_duc",
+      "line": 811,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟",
+        "陷宮"
+      ],
+      "remainingBlockers": [
+        "SOLITARY_UNDEFINED",
+        "AUSPICIOUS_SET_UNDEFINED"
+      ],
+      "rowId": "W3-J2-L811",
+      "j2LineSha256": "923c37c4349c60c146781893d3a2591e173566a34ef744798904cc160a9c2277",
+      "clause": "擎羊入廟動中有福，陷宮勞心欠力，得吉星，同減憂獨守身心不安。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "da_la:phuc_duc",
+      "starId": "da_la",
+      "palace": "phuc_duc",
+      "line": 812,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟",
+        "陷地"
+      ],
+      "remainingBlockers": [
+        "SOLITARY_UNDEFINED",
+        "AUSPICIOUS_SET_UNDEFINED"
+      ],
+      "rowId": "W3-J2-L812",
+      "j2LineSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+      "clause": "陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "van_khuc:tu_tuc",
+      "starId": "van_khuc",
+      "palace": "tu_tuc",
+      "line": 626,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "廟旺",
+        "陷地"
+      ],
+      "remainingBlockers": [
+        "ODD_TOKEN:羅陀",
+        "NAMED_TAIL_SCOPE"
+      ],
+      "rowId": "W3-J2-L626",
+      "j2LineSha256": "89705bd2f7e380262109baf10693906386305ca54b23af0440596393752b8e76",
+      "clause": "文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "kinh_duong:menh",
+      "starId": "kinh_duong",
+      "palace": "menh",
+      "line": 453,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟",
+        "廟地",
+        "陷宮",
+        "陷地",
+        "閑宮(J2:459)"
+      ],
+      "remainingBlockers": [
+        "MISSING_REFERENT:閑宮(L459)",
+        "SEX_TERM",
+        "BIRTH_YEAR_TERM",
+        "THAN_SCOPE"
+      ],
+      "rowId": "W3-J2-L453",
+      "j2LineSha256": "e383f3939aec663c07402b2abcb2bae9c61248d88f69fad0e3b0e945f3aa6c33",
+      "clause": "擎羊火金，北鬥浮星，化氣為刑。入廟權貴，身旺形粗破相，剛強果決，好勇鬥狠，機謀狡詐，橫立功名，能奪君子之權， 喜西北生人為福，宜命在四墓宮廟地，亦喜四墓生人，會日月男克妻而女克夫，會昌曲左右有暗痣斑痕， 居卯酉陷宮作禍興殃，傷殘帶疾目眇，六甲六戊寅申生人守命，主其人孤單，不守祖業，二姓延生，巧藝為活， 廉貞火巨忌星陷地同宮，則帶暗疾，或面手足有傷殘，且不善終，一生多招刑禍，否則為僧道。 女命入廟權貴，陷地傷夫克子，孤刑破相淫蕩。",
+      "registrationStatus": "NOT_REGISTERED"
+    },
+    {
+      "cell": "van_khuc:menh",
+      "starId": "van_khuc",
+      "palace": "menh",
+      "line": 403,
+      "tier": "BLOCKED_OTHER_OPERANDS",
+      "gate": "BLOCKED_BEYOND_SUPBR_SUPCTX",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "brightnessTokens": [
+        "入廟",
+        "旺宮",
+        "陷地"
+      ],
+      "remainingBlockers": [
+        "SOLITARY_UNDEFINED",
+        "THAN_SCOPE",
+        "AUSPICIOUS_SET_UNDEFINED",
+        "COSTAR_RELATION_SCOPE",
+        "SEX_TERM",
+        "BIRTH_YEAR_TERM"
+      ],
+      "rowId": "W3-J2-L403",
+      "j2LineSha256": "fcc6c4d3b8641d61a56d7bb5a65f8d0e8b4b6d8113dba5cee4a42e053bfe4a13",
+      "clause": "文曲水，北鬥，司科甲星。與文昌逢吉主科第， 單居身命更逢惡殺湊合，無名便佞之人，喜六甲生人居巳酉丑宮，侯伯官貴。 與貪狼火星同垣三合者，將相之命。武貞羊殺破狼，居陷地則喪命夭折， 若與同梁武曲會旺宮，聰明果決，如羊陀火鈴沖破，只宜空門。 旺有暗痣，陷有斑痕。 女命入廟清秀，陷地與巨火忌機會，及貪狼破軍同垣沖破，則孤寒下賤淫欲論。",
+      "registrationStatus": "NOT_REGISTERED"
+    }
+  ]
+}
