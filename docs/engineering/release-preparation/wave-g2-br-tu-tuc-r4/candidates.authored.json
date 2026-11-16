@@ -1,7 +1,7 @@
 {
  "schema": "b3.v3-wave-editorial-candidates/2",
  "cohortId": "wave-g2-br-tu-tuc-r4",
- "about": "Private draft editorial preparation for the wave-G2 successor tu_tuc unit(s) (research packet docs/knowledge/research/v3-p2-wave-g2-br-successor/tu-tuc-units-g2s.json). READY_PENDING_DECISION; servedUnder cites the decision record of each contract (MDC-P2BR/1: owner adoption record, AUTHORITY_V2). NOT registered by this file. No editorial approval, registration or release decision. Revision r4 (wave-g2-br-vi/4, ../wave-g2-br-r4/build-candidates.mjs): each unit also cites one pinned Toàn Thư Q&A line as a secondary source and states it in its public text; the r3 cohort wave-g2-br-tu-tuc is frozen and unchanged.",
+ "about": "Private draft editorial preparation for the wave-G2 successor tu_tuc unit(s) (research packet docs/knowledge/research/v3-p2-wave-g2-br-successor/tu-tuc-units-g2s.json). READY_PENDING_DECISION; servedUnder cites the decision record of each contract (MDC-P2BR/1: owner adoption record, AUTHORITY_V2). NOT registered by this file. No editorial approval, registration or release decision. Revision r4 (wave-g2-br-vi/4, ../wave-g2-br-r4/build-candidates.mjs): each unit also cites one pinned Toàn Thư Q&A line as a secondary source and states it in its public text; the r3 cohort wave-g2-br-tu-tuc is frozen and unchanged. Revision r5 (wave-g2-br-vi/5, Tham Lang units only): the uncited copy-variant sentence is removed.",
  "author": {
   "kind": "ai-agent",
   "agent": "claude",
@@ -302,7 +302,7 @@
  "candidates": [
   {
    "unitId": "P2:tham_lang:tu_tuc:1",
-   "editorialVersion": "wave-g2-br-vi/4",
+   "editorialVersion": "wave-g2-br-vi/5",
    "servedUnder": {
     "decisions": [
      "MDC-P2BR/1#P2-BR",
@@ -321,7 +321,7 @@
     "conditionVi": "Tham Lang phải ở cung Tử Tức và là chính tinh duy nhất trong cung. Khi Tham Lang đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Tham Lang phải ở đất miếu hoặc vượng. Độ sáng (miếu, vượng, hãm) trong câu này được xét theo các câu về vị trí của sao trong chính quyển 2 của bản chép iztro, tại cung có sao đứng, như dẫn dưới đây. Độ sáng hiển thị trên lá số theo Tân Biên có thể khác ở một số vị trí; lời luận này theo các câu của quyển 2. Quyển 2 ghi về vị trí của Tham Lang: “Tý Ngọ cung vượng địa”, “Dần Thân cung hòa bình”, “Tị Hợi cung hãm địa, dữ Liêm Trinh đồng độ”, “Thìn Tuất cung nhập miếu”; phần các cung nhàn ghi “Tham Lang tại Dần Thìn vi nhàn cung”; một câu phú trong cùng quyển ghi bốn cung mộ là “miếu vượng cung”. Vì vậy, khi Tham Lang là chính tinh duy nhất trong cung, lời luận ứng ở Tý, Ngọ; ở Thân thì không ứng; ở Dần và Thìn (cung nhàn) và ở Tuất (câu “nhập miếu” và câu phú “miếu vượng” không cho cùng một độ sáng) lời luận không được nêu.",
     "exclusionVi": "Mục Tham Lang trong cung Tử Tức không có vế “gia” về sát tinh đi kèm; các sao ở đối cung và ở hai cung tam hợp không được xét. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh: khi một trong các sao này ở cung Tử Tức, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là cách đọc mà ứng dụng dùng, không phải lời của sách, mỗi điểm kèm cách hiểu khác: (1) coi câu này là lời luận cho sao khi là chính tinh duy nhất trong cung, không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu này cũng áp dụng khi sao đồng cung một chính tinh khác, ở những vị trí mà điều kiện về độ sáng cũng thỏa, và khi đó câu này được nêu cùng câu riêng của cặp sao, không gộp hay cộng trừ; (2) không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; theo cách hiểu khác, cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ.",
     "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về con cái thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
-    "detailVi": "Mục Tham Lang còn có câu “như chiêm tinh nhị nhân”, nghĩa chưa rõ (có thể là chỗ chép sai), nên không được dựa vào. Con số hai con là cách luận của sách cổ, không phải lời đoán về số con thực tế; lời “sớm có hình khắc” được giữ nguyên mức độ của sách. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa. Bản chép phần hỏi đáp này có một chỗ khác chữ so với các bản khác ở một câu khác trong cùng đoạn trả lời (câu về cung Thiên Di); chỗ ấy không nằm trong câu “hãm địa” dẫn ở trên.",
+    "detailVi": "Mục Tham Lang còn có câu “như chiêm tinh nhị nhân”, nghĩa chưa rõ (có thể là chỗ chép sai), nên không được dựa vào. Con số hai con là cách luận của sách cổ, không phải lời đoán về số con thực tế; lời “sớm có hình khắc” được giữ nguyên mức độ của sách. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
     "relationNoticeVi": "Lời luận này thuộc mục Tham Lang. Mục này có câu riêng cho Tham Lang đồng cung Tử Vi, Liêm Trinh hoặc Vũ Khúc; mục Vũ Khúc trong cung Tử Tức cũng có câu riêng cho Tham Lang đồng cung Vũ Khúc, với con số khác; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
     "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tham Lang trong phần cung Tử Tức. Câu về phần hỏi đáp: Tử Vi Đẩu Số Toàn Thư, bản chép iztro, phần hỏi đáp về Tham Lang.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), dựa trên bản chép iztro."
@@ -468,7 +468,7 @@
     },
     {
      "field": "detailVi",
-     "sha256": "f79ea41b4c2313e5d1c491e5781fe01a169cbb9c9eb0318763ff7e0ef41028bf",
+     "sha256": "913779b9e88cca2ee064fb76c923a16969235cb059ab27a09a46a66bbbbb045c",
      "sourceIds": [
       "J2-57",
       "J2-273",

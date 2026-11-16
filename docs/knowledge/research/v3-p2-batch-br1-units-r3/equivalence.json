@@ -1,0 +1,219 @@
+{
+  "schema": "b3.p2-witness-equivalence/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "rule": "r3 === r2 per witness under the simulated contract and on the default path today; the negated grade arm is MATCH exactly where the W2 grade of Thiên Cơ is neither 廟 nor 旺 (UNRESOLVED at a 閑 seat); simulation = production palace hook with a SYNTHETIC in-memory W2 approval (SIMULATED_ADOPTION_TEST_ONLY)",
+  "counts": {
+    "witnesses": 7,
+    "identical": 7,
+    "notEquivalent": 0,
+    "seats": 12,
+    "seatsNotExact": 0
+  },
+  "rows": [
+    {
+      "id": "P2:thien_co:huynh_de:1#positive",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "positive",
+      "hourBranch": 1,
+      "simulated": {
+        "r2": "APPLIES",
+        "r3": "APPLIES"
+      },
+      "today": {
+        "r2": "UNRESOLVED",
+        "r3": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#grade_fails",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "grade_fails",
+      "hourBranch": 12,
+      "simulated": {
+        "r2": "EXCLUDED",
+        "r3": "EXCLUDED"
+      },
+      "today": {
+        "r2": "UNRESOLVED",
+        "r3": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#grade_unresolved",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "grade_unresolved",
+      "hourBranch": 9,
+      "simulated": {
+        "r2": "UNRESOLVED",
+        "r3": "UNRESOLVED"
+      },
+      "today": {
+        "r2": "UNRESOLVED",
+        "r3": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#tail_present",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "tail_present",
+      "hourBranch": 9,
+      "simulated": {
+        "r2": "EXCLUDED",
+        "r3": "EXCLUDED"
+      },
+      "today": {
+        "r2": "EXCLUDED",
+        "r3": "EXCLUDED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#opposite_only",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "opposite_only",
+      "hourBranch": 5,
+      "simulated": {
+        "r2": "UNRESOLVED",
+        "r3": "UNRESOLVED"
+      },
+      "today": {
+        "r2": "UNRESOLVED",
+        "r3": "UNRESOLVED"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#listed_cohost",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "listed_cohost",
+      "hourBranch": 3,
+      "simulated": {
+        "r2": "DOES_NOT_APPLY",
+        "r3": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "r2": "DOES_NOT_APPLY",
+        "r3": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    },
+    {
+      "id": "P2:thien_co:huynh_de:1#wrong_host",
+      "unitId": "P2:thien_co:huynh_de:1",
+      "role": "wrong_host",
+      "hourBranch": 1,
+      "simulated": {
+        "r2": "DOES_NOT_APPLY",
+        "r3": "DOES_NOT_APPLY"
+      },
+      "today": {
+        "r2": "DOES_NOT_APPLY",
+        "r3": "DOES_NOT_APPLY"
+      },
+      "equivalent": true
+    }
+  ],
+  "seats": [
+    {
+      "branch": 1,
+      "grade": "入廟",
+      "overlay": [],
+      "negatedArm": "NO_MATCH",
+      "expected": "NO_MATCH",
+      "exact": true
+    },
+    {
+      "branch": 2,
+      "grade": "陷地",
+      "overlay": [],
+      "negatedArm": "MATCH",
+      "expected": "MATCH",
+      "exact": true
+    },
+    {
+      "branch": 3,
+      "grade": "得地",
+      "overlay": [],
+      "negatedArm": "MATCH",
+      "expected": "MATCH",
+      "exact": true
+    },
+    {
+      "branch": 4,
+      "grade": "旺地",
+      "overlay": [],
+      "negatedArm": "NO_MATCH",
+      "expected": "NO_MATCH",
+      "exact": true
+    },
+    {
+      "branch": 5,
+      "grade": "利益",
+      "overlay": [],
+      "negatedArm": "MATCH",
+      "expected": "MATCH",
+      "exact": true
+    },
+    {
+      "branch": 6,
+      "grade": "和平",
+      "overlay": [
+        "閑"
+      ],
+      "negatedArm": "UNRESOLVED",
+      "expected": "UNRESOLVED",
+      "exact": true
+    },
+    {
+      "branch": 7,
+      "grade": "入廟",
+      "overlay": [],
+      "negatedArm": "NO_MATCH",
+      "expected": "NO_MATCH",
+      "exact": true
+    },
+    {
+      "branch": 8,
+      "grade": "陷地",
+      "overlay": [],
+      "negatedArm": "MATCH",
+      "expected": "MATCH",
+      "exact": true
+    },
+    {
+      "branch": 9,
+      "grade": "得地",
+      "overlay": [],
+      "negatedArm": "MATCH",
+      "expected": "MATCH",
+      "exact": true
+    },
+    {
+      "branch": 10,
+      "grade": "旺地",
+      "overlay": [],
+      "negatedArm": "NO_MATCH",
+      "expected": "NO_MATCH",
+      "exact": true
+    },
+    {
+      "branch": 11,
+      "grade": "利益",
+      "overlay": [],
+      "negatedArm": "MATCH",
+      "expected": "MATCH",
+      "exact": true
+    },
+    {
+      "branch": 12,
+      "grade": "和平",
+      "overlay": [],
+      "negatedArm": "MATCH",
+      "expected": "MATCH",
+      "exact": true
+    }
+  ]
+}

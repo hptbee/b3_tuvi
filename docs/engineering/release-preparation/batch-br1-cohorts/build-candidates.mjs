@@ -49,6 +49,10 @@ export const COHORTS={
  'huynh-de-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json',palace:'huynh_de',lines:[59,148,151,153,553,555,...range(568,574)],r2:true},
  'no-boc-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json',palace:'no_boc',lines:[59,148,151,153,712,714,...range(727,735)],r2:true},
  'tat-ach-br1r2-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r2/tat-ach-units-br1r2.json',palace:'tat_ach',lines:[59,148,151,153,663,664,666,...range(678,685)],r2:true},
+ // Same-ID SOURCE successor of P2:thien_co:huynh_de:1 (docs/knowledge/research/v3-p2-batch-br1-units-r3, registered in
+ // palace-successor-pins.v1.json; substituted in place by v3Inputs.js V3_PALACE_SOURCE_SUCCESSORS). Same cited lines as the r2 cohort.
+ 'huynh-de-br1r3-cohort':{packet:'docs/knowledge/research/v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json',palace:'huynh_de',lines:[59,148,151,153,553,555,...range(568,574)],r2:true,
+  packetRole:'same-ID source successor unit (batch BR1 r3)'},
 };
 // ---- shared house-style sentences
 const PV={quan_loc:'Quan Lộc',no_boc:'Nô Bộc',tat_ach:'Tật Ách',huynh_de:'Huynh Đệ',tai_bach:'Tài Bạch'};
@@ -267,8 +271,20 @@ const HD3_REPL = [
 const HD3 = HD2.map(x => { const e = structuredClone(x.editorial);
  for (const [f, a, b] of HD3_REPL) { if (e[f].split(a).length !== 2) throw Error('BATCH_BR1_R3_REPLACE ' + x.unitId + ': ' + a.slice(0, 40)); e[f] = e[f].replace(a, b); }
  return { ...x, version: 3, editorial: e }; });
+// ---- huynh-de-br1r3-cohort editorial /1: the same-ID source successor (r3 packet) of P2:thien_co:huynh_de:1, after the 2026-11-16
+// independent review rejected the r2 record a1a30448 (MEDIUM conditional_applicability: the encoded negated grade arm was [V, Đ, B, H],
+// which excludes vượng; r3 encodes not(miếu or vượng)). The public text already stated that the reading applies at miếu or vượng and is
+// excluded at any other grade, so the exclusion text is unchanged. LOW of the same report: the solo-seat sentence of conditionVi could be
+// read as "the book never grades Thiên Cơ vượng"; it is limited to the cited solo-seat position lines. Everything else is HD3 verbatim.
+const HD4_REPL = [
+ ['conditionVi', 'Trong các dòng vị trí nói trên, chỉ Tý và Ngọ được ghi là nhập miếu và không dòng nào ghi Thiên Cơ vượng, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ.',
+  'Các dòng vị trí nói trên là các dòng về Thiên Cơ đứng một mình; trong các dòng ấy, chỉ Tý và Ngọ được ghi là nhập miếu, và không dòng nào trong số ấy ghi Thiên Cơ đứng một mình ở đất vượng, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ. Độ sáng của Thiên Cơ khi đồng cung với một chính tinh khác không được xét ở đây, vì lời luận này chỉ dành cho Thiên Cơ đứng một mình.'],
+];
+const HD4 = HD3.map(x => { const e = structuredClone(x.editorial);
+ for (const [f, a, b] of HD4_REPL) { if (e[f].split(a).length !== 2) throw Error('BATCH_BR1_R3_SUCCESSOR_REPLACE ' + x.unitId + ': ' + a.slice(0, 40)); e[f] = e[f].replace(a, b); }
+ return { ...x, version: 1, editorial: e }; });
 export const EDITORIALS={'quan-loc-br1-cohort':QL,'no-boc-br1-cohort':NB,'tat-ach-br1-cohort':TA,'huynh-de-br1-cohort':HD,'tai-bach-br1-cohort':TB,'tat-ach-g1-cohort':TG,
- 'huynh-de-br1r2-cohort':HD3,'no-boc-br1r2-cohort':NB2,'tat-ach-br1r2-cohort':TA2};
+ 'huynh-de-br1r2-cohort':HD3,'no-boc-br1r2-cohort':NB2,'tat-ach-br1r2-cohort':TA2,'huynh-de-br1r3-cohort':HD4};
 const FIELDS=['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','relationNoticeVi','attributionVi','sourceDisclosureVi'];
 const HAN=/[㐀-鿿豈-﫿]/u, CODES=/\b(?:J2|MDC|P2|CO-1|EX-1|SCOPE-1|R-GRADE|KIAN|SISHA|KONG|HAO|B3-ADJ|D-1|D-6|D-8a?|L-10|W2|T1|DN)\b/u;
 export function lint(e){
@@ -292,7 +308,7 @@ export function build(cohortId){
  const c=COHORTS[cohortId],packet=JSON.parse(lf(c.packet));
  const used=contractsOf(packet.units.flatMap(u=>u.blockers)),REC=c.r2?RECORDS_R2:RECORDS;
  const sources=[...c.lines.map(span),
-  file('P2-PACKET',c.packet,'frozen source unit'),
+  file('P2-PACKET',c.packet,c.packetRole??'frozen source unit'),
   file('P1-RELATIONS','docs/knowledge/research/v3-domain-rulings-p1/relations.json','runtime relations and separate cell-dispute signals'),
   file('P1-CONVENTIONS','docs/knowledge/research/v3-domain-rulings-p1/conventions.json','source convention registry'),
   file('P2-CONVENTIONS','docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json','frozen P2 alternatives'),
