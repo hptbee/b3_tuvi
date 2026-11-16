@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
+  "reviewedDigest": "36904ccc6d14c6a6ffcc83a8d429c79fb0d39d3f6209bb4ea9a8a282a1ad9470",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T05:59:19Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:683 (陀羅幼年災，磨唇齒頭面，有傷破方可延壽) faithfully: childhood tai ách, lips/teeth/head/face afflicted, and only with injury/scarring can life be prolonged. 'phá tướng' for 傷破 is consistent with 頭面破相 in the cited context (J2:666, J2:684).",
+          "locator": "publicContent.paragraphs[0]; J2:683"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi asserts that 'Một câu phú ở quyển 3 nói chung về Cự Môn cùng Kình Dương, Đà La ở Tật Ách'. No cited source line supports this: the citations are J2:683 and J2:663-686 (quyển 2 Tật Ách) plus full-file mapping/descriptor/units records with no quoted quyển 3 text. A public claim about the content of a quyển 3 verse rests on an uncited line.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition star_present(tat_ach, da_la) with null exclusion matches the single BASE limb; conditionVi/exclusionVi state it exactly; tọa thủ vs chiếu/hội is distinguished. No condition is invented or dropped.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable health/longevity polarity is kept at source strength, including the implication that longevity is extended only through injury.",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "cautionVi labels 有傷破方可延壽 'cách nói giải hạn của sách cổ'. This framing is an editorial characterisation not stated in the clause; it does not soften the reading but is a B3 interpretation.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, correctly toned Vietnamese; tai ách, phá tướng, tuổi thọ kept and explained.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceDisclosureVi says the reading keeps 'cả vế tốt lẫn vế xấu', but the clause has no clearly favourable limb; the formula is generic rather than inaccurate. The palace-opening method line J2:664 (first examine Mệnh-palace stars) is not mentioned; not required for this unit.",
+          "locator": "publicContent.sourceDisclosureVi; J2:664"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Same issue viewed as an assertion: the existence and subject of a quyển 3 Cự Môn + Kình Dương/Đà La Tật Ách verse is stated in public text without a cited source line. Either cite the exact quyển 3 line (paraphrase only, no peer quotation) or remove the sentence.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "No diagnosis or certain mortality/longevity prediction: cautionVi explicitly says it is not a diagnosis or a prediction for a specific person.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư quyển 2, Tật Ách, câu về Đà La matches the J2 locator. No Han characters, no rights/review/release/approval status wording, no quotation of an unreleased peer. sourceAuthentication and rights recorded UNRESOLVED, not claimed.",
+          "locator": "publicContent.attributionVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The core reading of Toàn Thư J2:683 for Đà La tọa thủ Tật Ách is faithful, correctly conditioned, keeps its adverse health/longevity polarity and avoids any certain prediction. However relationNoticeVi makes a public claim about a quyển 3 verse (Cự Môn with Kình Dương/Đà La in Tật Ách) that no cited source line supports (MEDIUM, source_fidelity and unsupported_assertions). Cite that line or remove the sentence, then re-review the new digest.",
+  "provenanceEvidence": "Independent default-tier review by model claude-opus-5-5 (self-reported identity) under profile claude-opus-editorial, in a subagent session separate from authoring. Inputs limited to the bundle file bundles-r8/phutinh/v3u-UDI6ZGFfbGE6dGF0X2FjaDox.json (contentDigest 36904ccc6d14c6a6ffcc83a8d429c79fb0d39d3f6209bb4ea9a8a282a1ad9470), origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's embedded rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. No other review of this content was seen.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
