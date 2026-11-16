@@ -187,9 +187,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // *-br1r2-cohort; MDC-P2BR/1#P2-BR, AUTHORITY_V2, #640). Digests copied from the committed v3-release.v1.json in artifact order.
     'v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE': '64c5a33a8b2165ca72838f3eab15d3644e515230b5dbaf0436860dad73049fad', // P2:thien_dong:tat_ach:1
     'v3u-UDI6Y3VfbW9uOmh1eW5oX2RlOjE': '386137f002658e65538192035e4ec3f3efcc5b18ddcdf4a7243ec96d49aede28', // P2:cu_mon:huynh_de:1
+    'v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjE': '368ae4a4db805f34ed305fe1397ff8ebb46b53223a13e2cdf31c701ba6963634', // P2
     'v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz': '1a901b24d735ef569f5f055cb3e8a9daba4c098575c1a59c13d6ce60b498c977', // P2:thai_am:tai_bach:3
     'v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI': 'cb7d12bc1809cb44f414a124275a469284173ca0546a276074cbb529b3ed3d34', // P2:tham_lang:tai_bach:2
     'v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjE': 'e2c24061e9bdfabbd48dbb02dac2b179b6b3750347b6faae513a9f652e53660a', // P2:thai_am:tat_ach:1
+    'v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzox': 'f21b0d0d1913bbfb89d32f6372f51246d7817b24a73ce6361ae1d8f308b0c7fd', // P2
     'v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6MQ': 'e512aa262e4da0db94bdd71e35ef4a41a81dc29cf62d39a06359cbac96e565c3', // P2:tham_lang:dien_trach:1
     'v3u-UDI6cGhhX3F1YW46bm9fYm9jOjE': '4003adf04d777b97195daae1e153bf6827835d7db12d087fd5c902b638b0d986', // P2:pha_quan:no_boc:1
     'v3u-UDI6cGhhX3F1YW46dGhpZW5fZGk6MQ': '60b47eb5a6efa933a5618a4ea0d397b664e6a1cd9e79c9e195f4e7e4cc01f476', // P2:pha_quan:thien_di:1
@@ -197,6 +199,7 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg': 'fff63841e08c10b397b40d6cb13d31adefaf5e6bfc6b71556ea30afe2917db25', // P2:pha_quan:tai_bach:2
     'v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ': 'ca451d8b0a1277cf751a14008a22659cf353c126a747b897fcbd19a9fbf57de3', // P2:thien_luong:huynh_de:1
     'v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ': '4eb868205b7db89dcf1ba1ea8e5875024ea90e3c7fc9e36b97b29411d98211e8', // P2:that_sat:phuc_duc:1
+    'v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6MQ': 'a5607774293dfb7d43d1b62a3460dc49fab30909d31c77ad6249f952036df78b', // P2
     'v3u-UDI6dGhpZW5fY286bm9fYm9jOjE': 'd37e504e65a61fa0e81cf61019a143c3cfc29720210bbead85bd47b294def1d3', // P2:thien_co:no_boc:1
     'v3u-UDI6dGhpZW5fY286dGF0X2FjaDox': 'cf4ea40c2bde82ac5c93c3ee864bf27ab7ec3c4b9c9162d2d4a9f63863d22f30', // P2:thien_co:tat_ach:1
     'v3u-UDI6dGhpZW5fY286cGh1X21hdTox': 'a8f526fb6b33ceff6c4ad9bf51f6e519740390f12a5fe5289a76142febac2ffc', // P2
@@ -227,9 +230,9 @@ export const V3_COMMITTED_UNSERVED = Object.freeze([]);
 // is off (an explicit null V3_DOMAIN_AUTHORITY_V2_BASE, used by the lane-off controls) and served at the reviewed base.
 export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE", "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI", "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjE", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjI", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE", "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw", "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjM", "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjE", "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjI", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox", "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDox", "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoy", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjE", "v3u-UDI6cGhhX3F1YW46dHVfdHVjOjI", "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjE", "v3u-UDI6dHVfdmk6dHVfdHVjOjE", "v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjY", "v3u-UDI6dGhpZW5fY286dHVfdHVjOjc",
     // Tat Ach g1 (MDC-D3/1#L-10) and the eleven P2-BR units (MDC-P2BR/1#P2-BR), artifact order.
-    "v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE", "v3u-UDI6Y3VfbW9uOmh1eW5oX2RlOjE", "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz", "v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI", "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjE",
+    "v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjE", "v3u-UDI6Y3VfbW9uOmh1eW5oX2RlOjE", "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjE", "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz", "v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI", "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjE", "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzox",
     "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6MQ", "v3u-UDI6cGhhX3F1YW46bm9fYm9jOjE", "v3u-UDI6cGhhX3F1YW46dGhpZW5fZGk6MQ", "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6MQ", "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg",
-    "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ", "v3u-UDI6dGhpZW5fY286bm9fYm9jOjE", "v3u-UDI6dGhpZW5fY286dGF0X2FjaDox", "v3u-UDI6dGhpZW5fY286cGh1X21hdTox", "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE"]);
+    "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6MQ", "v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fY286bm9fYm9jOjE", "v3u-UDI6dGhpZW5fY286dGF0X2FjaDox", "v3u-UDI6dGhpZW5fY286cGh1X21hdTox", "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE"]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];
