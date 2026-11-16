@@ -1,5 +1,34 @@
 # Tử Vi current status
 
+<!-- BEGIN VERIFIED STATUS 2026-11-16 -->
+## Live consolidated status — 2026-11-16 (main `9c332612`)
+
+**Authority:** this section supersedes older dated status paragraphs, feature tables and PR checkpoints below. Recount on the latest `main` after every new merge. The baseline SHA here is the **pre-documentation-update** commit, not a permanent HEAD.
+
+| Workstream / denominator | Verified committed artifact or evidence | Completion boundary / outstanding work |
+| --- | --- | --- |
+| General Chính Tinh, 14 identities | **11/14 RELEASED (78.57%)** | **3 WITHHELD:** `thai_duong`, `thai_am`, `thien_luong`; current `.r1` prose revisions cannot reconcile structured `facts.governs.otherVi`, `polarity`, `disputeNotes`. A governed structured-field successor, new digests and eligible independent editorial reviews are required. |
+| General Phụ Tinh, 79 identities | **79/79 RELEASED (100%)** | Maintain source/rights caveats; 100% library publication does not imply 948 palace readings. |
+| V3 contextual registered records | **178/192 RELEASED (92.71%)**, 14 WITHHELD | **179 major records (13 WITHHELD)** + **13 supporting records (1 WITHHELD)**. Ratio is of registered records only, not project completion. |
+| Chính Tinh × functional palace | **121/168 distinct cells RELEASED (72.02%)** | **47 remaining:** 16 NOD, 4 BD1, 3 BD3, 17 BOD, 3 SL, 4 NS. NOD is *not* release-ready, only free of a recorded inactive domain-decision key. |
+| Phụ Tinh × functional palace | **11/948 distinct cells RELEASED (1.16%)** from 12 released V3 units | 1 contextual WITHHELD unit (Đà La × Tật Ách). This 948-cell denominator is a research space, not 948 guaranteed publishable interpretations. |
+| Phụ Tinh research, Wave 3 | **93 newly upgraded SOURCE_READY cells; 47 private draft proposals across 45 cells** | Wave-3 packet/source classification is separate from older Wave-2 census. Wave-2 generated table counts 11 RELEASED, 12 SOURCE_READY, 79 SOURCE_LIMITED, 846 NO_SOURCE; do not sum classes from different snapshots. Wave-3 registration: 3 units, 2 RELEASED, 1 WITHHELD. |
+| P3 formations | **36/63 researched formations structurally encoded; 46 executable definitions** | 0 public formation interpretations; D-2 not adopted, source/witness/review gates remain. |
+| M6 synthesis | **12 private palace sections + 5 private synthesis blocks** | 0 public synthesis prose; D-4 not adopted, public interpretation contract not yet eligible. |
+| M7 temporal | **4 private structural layers** | 0 public temporal prose; D-7/T01 unresolved. Period calculation does not establish event predictions. |
+| QA / deployment | PR #661 integrity, syntax and independent engineering audit reported PASS | **Full backend/frontend/E2E NOT_RUN at this exact main** under owner-directed development mode. No current hosted-CI PASS or production deployment is claimed; Docker/deployment and hosted CI remain owner-deferred, not completed. |
+| Numerology (separate product module) | Historical V1 feature-complete / profile 1.2.0, 154-item catalog (per its 2026-10-14 roadmap) | Source/formula/expert verification, advanced readings, 33/Challenge 0, deeper synthesis, staging/rollback remain separately open; **not re-audited on this SHA**. |
+
+**API milestone (#661, merged 2026-11-16):** `GET /api/stars` now returns a 14-entry compact metadata index; full detail remains at `GET /api/stars/:starId`. Reported `indexBytes=2305` and largest detail `11809` are local verification results, **not a complete integration-test PASS**. External clients depending on index-embedded `content` require compatibility review.
+
+**Repository integration:** #661 has merged; there were **0 open PRs at this snapshot**. Empty PR backlog is not equivalent to an empty project backlog. #638 (J2:604), #640–#641, #653, #656, #657, #659 and #662 are already merged; do not reschedule their completed changes.
+
+**Publication semantics:** `RESEARCHED` ≠ `AUTHORED` ≠ `REGISTERED` ≠ `REVIEWED` ≠ `RELEASED` ≠ `runtime-authorized` ≠ `served on a matching server-cast chart` ≠ `deployed`. A PR merge, an AI recommendation or a private preview grants none of the later states by itself. Source authentication, edition rights and expert validation are separate from digest-bound AI review.
+
+See [MASTER_ROADMAP](MASTER_ROADMAP.md) for the prioritized active backlog and [Chính Tinh coverage matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) for per-cell classifications. Earlier dated sections below are retained solely as history.
+<!-- END VERIFIED STATUS 2026-11-16 -->
+
+
 > **Current-state note — 2026-11-15 (documentation refresh against `main` `8149500f`).** The status banners and tables below are dated snapshots and are kept as written. Where they conflict with this note, this note and the committed artifacts win. On `main`:
 > - **General supporting-star library:** 79 canonical records, **79 RELEASED**, 0 WITHHELD, 0 unregistered ([`supporting-star-release.v1.json`](../../backend/src/knowledge/stars/supporting-star-release.v1.json); [campaign checkpoints](../../docs/engineering/supporting-campaign/README.md)). The last registrations were decided in [OD-SUP-TQ-01](../../docs/planning/adoption/OD-SUP-TQ-01.decision.md), [OD-SUP-NHH-01](../../docs/planning/adoption/OD-SUP-NHH-01.decision.md), [OD-SUP-KV-01](../../docs/planning/adoption/OD-SUP-KV-01.decision.md), [OD-SUP-PAIR-01](../../docs/planning/adoption/OD-SUP-PAIR-01.decision.md) and [OD-SUP-QPHU-01](../../docs/planning/adoption/OD-SUP-QPHU-01.decision.md) (Quan Phủ `quan_phu_1ee7`, two sources, released). Source authentication and rights stay UNRESOLVED.
 > - **Other libraries:** main stars 1 RELEASED / 13 WITHHELD; contextual 0 RELEASED / 161 WITHHELD; V3 artifact 155 RELEASED / 12 WITHHELD of 167 (from `buildStarRelease.mjs`, `buildContextualRelease.mjs` and `buildV3Release.mjs --check`). All 8 supporting contextual units are RELEASED, including the Phá Toái × Mệnh successor (#595). **Runtime (derived, needs a Git-capable trusted runtime):** the AUTHORITY_V2 lane is on at `V3_DOMAIN_AUTHORITY_V2_BASE` `8bb26890` (the #530 merge; switched on by #600), the combined capability is `OWNER_ADOPTION_V1_V2`, and all 155 released V3 records are served (`V3_COMMITTED_UNSERVED` is empty). The `MDC-P2BR/1` palace-brightness contract (#601/#602) is implemented but not adopted, so it is inactive.
