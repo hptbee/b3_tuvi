@@ -1,0 +1,90 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286cGh1X21hdTox",
+  "reviewedDigest": "a8f526fb6b33ceff6c4ad9bf51f6e519740390f12a5fe5289a76142febac2ffc",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:12:57Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause J2:820 天機廟旺無刑 is rendered faithfully as Thiên Cơ at miếu or vượng having no hình khắc with parents; the adjacent adverse 陷地 limb of J2:820, the 俱要無殺 limb of J2:821, the J2:818 section notice and the position lines J2:148-153 and J2:59 are paraphrased accurately from cited lines."
+        },
+        {
+          "severity": "LOW",
+          "text": "The J2:818 section notice omits its closing method sentence (a palace star governing hình khắc plus malefics is judged as hình khắc); it is a reading method, not a limb of this clause, and the omission does not change this reading."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Solo-host gate, miếu/vượng grade gate per the Juan 2 position lines (Tý/Ngọ apply; Sửu/Mùi hãm and Hợi hòa bình excluded; Tị nhàn withheld) and the in-palace/opposite-palace malefic and supporting-star withholding match the encoded condition and exclusion arms."
+        },
+        {
+          "severity": "LOW",
+          "text": "The exclusion's opening sentence says all listed stars are considered in the palace or only in the opposite palace, while the supporting-star arm is encoded and stated as in-palace only; the specific sentence is correct, the general lead-in is slightly broader."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity is kept at source strength; the adverse hãm-seat limb (nhị tính ký cư, trùng bái phụ mẫu, quá phòng nhập chuế) and the hình thương limb are disclosed, not dropped or softened."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese with meaningful terms (miếu, vượng, hãm, hình khắc, hình thương) kept; Hán-Việt quotations only, no Han characters."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Open scope of 俱, undecided status of Địa Không/Địa Kiếp as 殺, entry precedence, solo-only reading and palace scope are each disclosed as project readings with the alternative, without netting."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction about real parents; the caution frames the reading as traditional, and the section notice is stated as not a certain prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư, iztro transcription Juan 2, Phụ Mẫu section is correct; no status, rights, review or approval wording in public text; no peer reading quoted; rights and authentication left UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Thiên Cơ × Phụ Mẫu solo reading (J2:820 天機廟旺無刑) is faithful to cited lines, keeps its grade and solo conditions as encoded, discloses the adverse hãm-seat and malefic limbs and all project conventions with alternatives, and makes no certain prediction. Only LOW/INFO notes.",
+  "provenanceEvidence": "Independent corroborating editorial review performed in a separate subagent session (edrev8/A) under the registered default-tier profile claude-opus-editorial; model identity self-reported as claude-opus-5-5. Inputs were limited to this bundle file (bundles-r6/waveh/v3u-UDI6dGhpZW5fY286cGh1X21hdTox.json), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the bundle's rubric b3-ai-editorial-rubric/1 and the report format spec (with its structure-only example). The reviewer did not author the content and saw no other review of it. Source authentication and rights were not assessed and remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
