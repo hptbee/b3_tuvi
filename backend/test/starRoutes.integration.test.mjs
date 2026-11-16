@@ -115,19 +115,25 @@ const committedOnly = (starId) => !RELEASED_STAR_IDS.includes(starId);
 const releasedOnly = (starId) => !RELEASED.includes(starId);
 const PROVENANCE = { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI };
 const identity = (starId) => ({ schema: 'b3.public-star-knowledge/1', starId, displayName: getStarById(starId).displayName, scope: 'general' });
-/** The envelope the default app serves for `starId` from the committed artifact. */
+/** Compact metadata-only index entry served by GET /api/stars. */
+const committedIndexEntry = (starId) => ({
+    ...identity(starId),
+    publication: { state: RELEASED_STAR_IDS.includes(starId) ? 'released' : 'withheld', audience: 'public' }
+});
+/** The per-star envelope the default app serves for `starId` from GET /api/stars/:starId. */
 const committedEnvelope = (starId) => (RELEASED_STAR_IDS.includes(starId)
     ? { ...identity(starId), publication: { state: 'released', audience: 'public' }, content: packet.records.find((r) => r.starId === starId).publicContent, contentVersion: 'star-library-v2', provenance: PROVENANCE }
     : { ...identity(starId), publication: { state: 'withheld', audience: 'public' } });
 
-test('GET /api/stars: index of 14 envelopes in canonical order, the eleven RELEASED_STAR_IDS released and 3 withheld', async () => {
+test('GET /api/stars: compact metadata index of 14 stars in canonical order, the eleven RELEASED_STAR_IDS released and 3 withheld', async () => {
     const response = await call('/api/stars');
     assert.equal(response.status, 200);
     assertHeaders(response, 'index');
     assert.deepEqual(Object.keys(response.json), ['schema', 'stars']);
     assert.equal(response.json.schema, 'b3.public-star-index/1');
-    assert.deepEqual(response.json.stars, STAR_IDS.map(committedEnvelope));
+    assert.deepEqual(response.json.stars, STAR_IDS.map(committedIndexEntry));
     assert(response.bytes < 65536, `index is bounded (${response.bytes} bytes)`);
+    assert(response.bytes < 8192, `compact index stays under 8 KiB (${response.bytes} bytes)`);
     const withheldBytes = Buffer.byteLength(JSON.stringify(response.json.stars.filter((e) => e.publication.state === 'withheld')));
     assert(withheldBytes < 8192, `the withheld envelopes stay small (${withheldBytes} bytes)`);
     assertNoLeak(response.json, 'index', { withheld: committedOnly });
@@ -213,7 +219,9 @@ test('no query parameter is honoured; other methods follow the /api JSON 404 con
 test('released (isolated fixture): content only for approved stars, adapter accepts it, no review metadata leaks', async () => {
     const index = await call('/api/stars', { origin: releasedBase });
     assert.equal(index.status, 200);
+    assert(index.bytes < 8192, `compact released index stays under 8 KiB (${index.bytes} bytes)`);
     assertNoLeak(index.json, 'released index', { withheld: releasedOnly });
+    assert.deepEqual(index.json.stars, STAR_IDS.map((starId) => ({ ...identity(starId), publication: { state: RELEASED.includes(starId) ? 'released' : 'withheld', audience: 'public' } })));
     assert.deepEqual(index.json.stars.filter((e) => e.publication.state === 'released').map((e) => e.starId), RELEASED);
     for (const starId of STAR_IDS) {
         const response = await call(`/api/stars/${starId}`, { origin: releasedBase });

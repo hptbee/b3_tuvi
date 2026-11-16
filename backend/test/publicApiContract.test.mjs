@@ -866,21 +866,24 @@ test('GET /api/stars and /api/stars/:starId: per-star envelopes, STAR_NOT_FOUND,
     assert.equal(index.json.stars.length, 14);
     for (const entry of index.json.stars) {
         const released = entry.publication.state === 'released';
-        sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion', 'provenance'] : [])], `star ${entry.starId}`);
+        sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication'], `star index ${entry.starId}`);
         assert.equal(entry.schema, 'b3.public-star-knowledge/1');
         assert.equal(entry.scope, 'general');
         assert(['withheld', 'released'].includes(entry.publication.state));
         sameKeys(entry.publication, ['state', 'audience'], 'publication');
         assert.equal(entry.publication.audience, 'public');
-        if (released) {
-            sameKeys(entry.content, ['paragraphs', 'facts'], 'content');
-            assert.equal(entry.contentVersion, 'star-library-v2');
-            assertPublicProvenance(entry.provenance, `star ${entry.starId}`);
-        }
         const one = await get(`/api/stars/${entry.starId}`);
         assert.equal(one.status, 200);
         assertNoStoreJson(one, entry.starId);
-        assert.deepEqual(one.json, entry);
+        sameKeys(one.json, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion', 'provenance'] : [])], `star ${entry.starId}`);
+        assert.deepEqual({ schema: one.json.schema, starId: one.json.starId, displayName: one.json.displayName, scope: one.json.scope, publication: one.json.publication }, entry);
+        if (released) {
+            sameKeys(one.json.content, ['paragraphs', 'facts'], 'content');
+            assert.equal(one.json.contentVersion, 'star-library-v2');
+            assertPublicProvenance(one.json.provenance, `star ${entry.starId}`);
+        } else {
+            assert.deepEqual(one.json, entry);
+        }
     }
     assertNoPrivateMetadata(index.json, 'stars index');
     for (const route of ['/api/stars/loc_ton', '/api/stars/TU_VI', `/api/stars/${'x'.repeat(200)}`, '/api/stars/tu_vi/extra']) {

@@ -66,7 +66,13 @@ test('default runtime serves the committed artifact: catalog identity, eleven re
     assert.deepEqual(defaultStarRelease.releasedStarIds(), RELEASED_STAR_IDS);
     const index = defaultStarRelease.index();
     assert.equal(index.schema, STAR_INDEX_SCHEMA);
-    assert.deepEqual(index.stars.map((e) => e.starId), STAR_IDS);
+    assert.deepEqual(index.stars, STAR_IDS.map((starId) => ({
+        schema: STAR_ENTRY_SCHEMA,
+        starId,
+        displayName: getStarById(starId).displayName,
+        scope: 'general',
+        publication: { state: RELEASED_STAR_IDS.includes(starId) ? 'released' : 'withheld', audience: 'public' }
+    })));
     for (const starId of STAR_IDS) {
         const entry = defaultStarRelease.entry(starId);
         const record = packet.records.find((r) => r.starId === starId);
@@ -219,7 +225,11 @@ test('mutants R09 R10 C02 C03 C04: deep freeze, runtime libraryId, control chara
     assert.throws(() => { entry.provenance.noteVi = 'x'; }, TypeError);
     assert.throws(() => { entry.content.paragraphs[0] = 'x'; }, TypeError);
     assert.throws(() => { entry.content.facts.themes[0].disputed = true; }, TypeError);
-    assert(Object.isFrozen(released.index().stars));
+    assert(Object.isFrozen(released.index()) && Object.isFrozen(released.index().stars));
+    for (const summary of released.index().stars) {
+        assert(Object.isFrozen(summary) && Object.isFrozen(summary.publication));
+        assert.equal(Object.hasOwn(summary, 'content'), false);
+    }
     // R10: an artifact for another library is not trusted.
     assert.deepEqual(createStarReleaseRuntime({ ...clone(fixtureArtifact(['tu_vi'])), libraryId: 'star-library-v1' }).releasedStarIds(), []);
     const content = clone(packet.records[0].publicContent);
