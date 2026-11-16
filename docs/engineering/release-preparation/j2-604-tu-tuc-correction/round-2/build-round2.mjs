@@ -52,6 +52,20 @@ const TARGETS=Object.freeze([
  {unitId:'P2:thien_luong:tu_tuc:1',findingId:'V3-QA-09',pair:'Thien Luong + Thien Co',peer:'P2:thien_co:tu_tuc (with thien_luong)',base:'1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9',
   old:'Mục Thiên Cơ trong phần Tử Tức có câu “Thiên Lương đồng tại Dần cung… tại Thân cung…”, nhưng Thiên Cơ và Thiên Lương chỉ đồng cung ở Thìn hoặc Tuất, nên câu ấy không đối ứng được với cặp sao này; điểm này được nêu để minh bạch, không được hòa giải.',
   next:'Mục Thiên Cơ trong phần Tử Tức có câu riêng về Thiên Lương đồng cung ở Dần và ở Thân, nhưng Thiên Cơ và Thiên Lương chỉ đồng cung ở Thìn hoặc Tuất, nên câu ấy không đối ứng được với cặp sao này; điểm này được nêu để minh bạch, không được hòa giải.'}]);
+// Round 4 (after editorial round 3 on #638): exact substring replacements, each must match once.
+const HOA_LINH={old:'Văn Khúc, Kình Dương, Đà La, Hỏa Tinh và Linh Tinh trong cùng phần Tử Tức',next:'Văn Khúc, Kình Dương và Đà La trong cùng phần Tử Tức'};
+const R4={
+ 'P2:liem_trinh:tu_tuc:1':[['exclusionVi',' Mục Thiên Phủ cũng ghi gặp các sao này thì “chỉ tam nhân”.','']],
+ 'P2:thien_phu:tu_tuc:1':[['exclusionVi','“gia Dương Đà Hỏa Linh Không Kiếp chỉ tam nhân”;','“gia Dương Đà Hỏa Linh Không Kiếp chỉ tam nhân” (chỉ còn ba con);']],
+ 'P2:cu_mon:tu_tuc:1':[['detailVi','“nhập miếu nhị nhập, tiên nan hậu dị”','“nhập miếu nhị nhập, tiên nan hậu dị” (bản chép ghi “nhị nhập”, nhiều khả năng là “nhị nhân”, tức hai con; trước khó sau dễ)']]};
+const R4_NOTE={
+ 'P2:liem_trinh:tu_tuc:1':'exclusionVi no longer quotes the unreleased Thien Phu peer clause (J2:613 止三人).',
+ 'P2:thien_phu:tu_tuc:1':'exclusionVi glosses this entry\'s own J2:613 止三人 ("chi con ba con").',
+ 'P2:cu_mon:tu_tuc:1':'detailVi glosses 二入 in J2:617 as a likely copy slip for 二人 (two children).'};
+// Deferred after editorial round 4 (#638): cu_mon was rejected (MEDIUM: J2:617 有吉星同二人 makes the count conditional on an
+// undefined 吉星 set with no UNRESOLVED arm, a definition gap a text revision cannot fix). It is left out of the revision file;
+// its released base stays on main with its J2_604_PENDING_CORRECTION exemption, and its QA report stays committed, unlisted.
+const DEFERRED=new Set(['P2:cu_mon:tu_tuc:1']);
 const GENERIC_PEERS=['P2:thien_tuong:tu_tuc:1','P2:that_sat:tu_tuc:1','P2:that_sat:tu_tuc:2','P2:pha_quan:tu_tuc:1','P2:pha_quan:tu_tuc:2','P2:tu_vi:tu_tuc:1'];
 const fail=m=>{throw Error(m);};
 
@@ -72,26 +86,30 @@ if(!lines[616].includes('有吉星同二人'))fail('J2:617 changed');
 const ref604={id:'J2-604',path:J2,startLine:604,endLine:604,sha256:sha604,fullFileSha256:sha(j2),hashMethod:'LF_SPAN_NO_TERMINAL_LF',original:line604,sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'};
 
 const rationale=(t,b,hd)=>[
- `Post-release correction (AI-QA-POST-RELEASE-01), finding ${t.findingId}: a fresh independent QA review of the approved base digest ${b.slice(0,12)} (report ${qaFindingReportPath(tokenOf(t.unitId),b)}, committed on PR #620) confirmed that no served field renders J2:604.`,
+ `Post-release correction (AI-QA-POST-RELEASE-01), finding ${t.findingId}: a fresh independent QA review of the approved base digest ${b.slice(0,12)} (report ${qaFindingReportPath(tokenOf(t.unitId),b)}, committed with this correction; first proposed on PR #620) confirmed that no served field renders J2:604.`,
  `DECISION-RECORD:P2-SETS statement S8 (${J2_604_DECISION}, H5-A modified; AI-delegated decision record P2-SETS.ai-delegated.v2, listed in the AUTHORITY_V2 genesis) requires the attributed J2:604 notice on every Tu Tuc reading, conditions UNRESOLVED, never excluding or dropped.`,
  `(1) relationNoticeVi: the generic J2:604 notice (sectionScopeNotices.js J2_604_NOTICE.text, byte-identical to the released Thien Tuong :1, That Sat :1 and :2, Pha Quan :1 and :2 and Tu Vi :1 Tu Tuc texts, no Han characters, the 必然 / 恐 contrast kept) is appended after the J2:601 notice. Its luminary sentence reports the book's words only; S8 attaches the arms only to tu_tuc:thai_am and tu_tuc:thai_duong, and neither luminary is host or co-host of ${t.pair}.`,
  t.peer?`(2) Editorial round 1 (PR #620, branch release/j2-604-correction-hc @ b2863036, evidence only): the peer pair reading ${t.peer} is not released, so relationNoticeVi no longer quotes, glosses or counts the peer clause and no longer says it is presented by the selected star (policy section 7); it states only that the peer entry has its own clause and that the two are never netted.${t.peerNote?' '+t.peerNote:''}`:'(2) relationNoticeVi otherwise unchanged.',
  t.detail?'(3) detailVi now discloses J2:617 有吉星同二人, which follows the Thien Co pair clause in the Cu Mon entry and is not encoded by the definition: its scope (the pair or the entry) is not stated by the book and it is not evaluated; under the pair reading the book gives two children when auspicious stars are present. A text revision cannot encode it.':'',
  hd?`Source: J2:604 is added as a revision-level source (addedSourceRefs, H-D, under OD-REL-HD-01) and cited for relationNoticeVi; LF line sha256 ${sha604}.`
    :`Source: J2:604 (${J2}, line 604), LF line sha256 ${sha604}. Disclosed weaker lineage: J2-604 is not in this record's bound source map (definition.lineage.sourceRefs) and a text revision may cite only bound refs, so the sentence maps keep their existing sourceIds; the J2:604 sentence is traced only through its public attribution and this rationale.`,
+ `(4) Editorial round 3 (PR #638): exclusionVi no longer says that the adverse sentences of Hoa Tinh and Linh Tinh in the Tu Tuc section fall under the six-malefic case; their entries (J2:629 火星, J2:630 鈴星) are not among this record's bound or added sources.${R4_NOTE[t.unitId]?' '+R4_NOTE[t.unitId]:''}`,
  'Known, not fixable here: the frozen definition labels the Ta Phu arm J2:621 and the Loc Ton arm J2:625 in its internal rule text; the correct lines are J2:623 and J2:627. No governed path changes the definition of a released record, and the public text names those entries by star, not by line.',
- 'Paragraphs, conditionVi, exclusionVi, cautionVi, attributionVi and sourceDisclosureVi are unchanged'+(t.detail?'':', and so is detailVi')+'. Encoded conditions, exclusions and polarity are unchanged.'].filter(Boolean).join(' ');
+ 'Paragraphs, conditionVi, cautionVi, attributionVi and sourceDisclosureVi are unchanged'+(t.detail?'':', and so is detailVi')+'. Encoded conditions, exclusions and polarity are unchanged.'].filter(Boolean).join(' ');
 
 const variants={hc:[],hd:[]},manifest=[];
 for(const t of TARGETS){
  const starId=tokenOf(t.unitId),r=base.get(starId)??fail(`${t.unitId} missing`);
  if(r.contentDigest!==t.base)fail(`${t.unitId}: base digest changed`);
- const cur=current.find(x=>x.starId===starId);if(cur.contentDigest!==t.base)fail(`${t.unitId}: main already revised this record`);
+ const cur=current.find(x=>x.starId===starId);if(cur.contentDigest!==t.base&&cur.editorialDefinition.revision?.motivatedBy?.findingId!==t.findingId)fail(`${t.unitId}: revised by something other than this correction`);
  if(r.definition.lineage.sourceRefs.some(s=>s.id==='J2-604'))fail(`${t.unitId} cites J2-604`);
  const ed=r.editorialDefinition;
  if(ed.editorial.relationNoticeVi!==`${t.old} ${L601}`)fail(`${t.unitId}: released relationNoticeVi is not "<old> <J2:601 notice>"`);
  const editorial={...ed.editorial,relationNoticeVi:`${t.next} ${L601} ${L604}`};
  if(t.detail){if(!ed.editorial.detailVi.endsWith(t.detail.old))fail(`${t.unitId}: detailVi tail changed`);editorial.detailVi=ed.editorial.detailVi.slice(0,-t.detail.old.length)+t.detail.next;}
+ const once=(f,a,b)=>{if(editorial[f].split(a).length!==2)fail(`${t.unitId}: ${f} does not contain the round-4 text exactly once`);editorial[f]=editorial[f].replace(a,b);};
+ once('exclusionVi',HOA_LINH.old,HOA_LINH.next);
+ for(const [f,a,b] of R4[t.unitId]??[])once(f,a,b);
  const row={unitId:t.unitId,starId,findingId:t.findingId,baseDigest:t.base};
  for(const hd of [false,true]){
   const sentenceMap=ed.sentenceMap.map(m=>({field:m.field,sha256:digestOf(editorial[m.field]),sourceIds:hd&&m.field==='relationNoticeVi'?[...m.sourceIds,'J2-604']:[...m.sourceIds]}));
@@ -103,9 +121,9 @@ for(const t of TARGETS){
    rightsWordingIn(pc)&&'RIGHTS_WORDING',servedTexts(pc).some(s=>HAN.test(s??''))&&'HAN_IN_PUBLIC_TEXT',
    !sentenceMap.every(m=>m.sourceIds.every(id=>r.definition.lineage.sourceRefs.some(s=>s.id===id)||(hd&&id==='J2-604')))&&'SENTENCE_MAP_REFS'].filter(Boolean);
   if(problems.length)fail(`${t.unitId}: ${problems.join(', ')}`);
-  variants[hd?'hd':'hc'].push(rev);row[hd?'proposedDigestHD':'proposedDigestHC']=next.contentDigest;
+  if(!DEFERRED.has(t.unitId))variants[hd?'hd':'hc'].push(rev);row[hd?'proposedDigestHD':'proposedDigestHC']=next.contentDigest;
  }
- manifest.push(row);
+ manifest.push(DEFERRED.has(t.unitId)?{...row,deferred:'rejected in editorial round 4: definition gap (J2:617 吉星 UNRESOLVED arm); not in the revision file'}:row);
 }
 const file=revs=>`${JSON.stringify({schema:V3_REVISIONS_SCHEMA,libraryId:V3_LIBRARY.libraryId,policy:RELEASE_POLICY,revisions:revs},null,2)}\n`;
 const files={'REVISIONS-NEXT.hc.json':file(variants.hc),'REVISIONS-NEXT.hd.json':file(variants.hd),

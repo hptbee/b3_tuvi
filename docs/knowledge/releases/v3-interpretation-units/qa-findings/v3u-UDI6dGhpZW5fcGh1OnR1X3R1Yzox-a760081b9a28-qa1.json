@@ -1,0 +1,40 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_phu:tu_tuc:1",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
+  "reviewedDigest": "a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a",
+  "bundleSha256": "bf1d62fd4ea48a93d990c7528994507f1e58d52c061f816499cccf52a0da26f1",
+  "allegedDefect": "Alleged: this released Tử Tức reading (Thiên Phủ + Vũ Khúc) does not carry the J2:604 notice required by MDC-P2SETS/1 S8 (MDC-P2SETS/1#P2-J2-604): \"the J2:604 notice (必然絕祀, verbatim, attributed) on every Tử Tức reading, conditions UNRESOLVED, never excluding or dropped\". servedPublicContent.relationNoticeVi ends with the J2:601 section notice and contains no rendering of J2:604; no other served field renders it either.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "The served public content of this digest contains no rendering of J2:604 (專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒). The generic first clause (hình sát thủ bản cung, vô chế hóa tương sinh, tất nhiên/tất yếu tuyệt tự) is absent, and no attribution to the J2:604 sentence appears. The quoted S8 contract row requires this notice on every Tử Tức reading, with conditions UNRESOLVED and never excluding or dropped. This record is a Tử Tức reading (palace tu_tuc), so it falls inside that requirement. The luminary arm is only required for tu_tuc:thai_am and tu_tuc:thai_duong, so only the generic form is missing here; the luminary arm is not required for this record.",
+      "evidence": "Field-by-field check of servedPublicContent. paragraphs: only J2:613 (Vũ Khúc đồng nhị nhân). conditionVi: co-location in Tý/Ngọ and traditional-number framing. exclusionVi: J2:613 tail (gia Dương Đà Hỏa Linh Không Kiếp chỉ tam nhân), the Vũ Khúc tuyệt tự from J2:609 (加羊陀火鈴空劫絕祀, a star-specific clause, not J2:604), plus Tả Phù (J2:623) and Lộc Tồn (J2:627) blocking. cautionVi: generic certainty caution. sourceExplanationVi: J2:613 opening clause handling. relationNoticeVi: Vũ Khúc relation note and the J2:601 section notice (Kình Dương, Đà La, Hỏa, Linh, Không, Kiếp, sát, kỵ → hình khắc; xem cung đối). attributionVi and sourceDisclosureVi: source naming only. No field contains 'tất yếu', 'tất nhiên', 'chế hóa tương sinh', 'hình sát thủ bản cung' or the day/night Thái Âm/Thái Dương clause. The bundle's recordLineageSourceIds list J2-601, J2-607, J2-609, J2-612, J2-613, J2-616..J2-628 but not J2-604, and releasedOrigin states the release basis was 'J2:601 only' (pre-adoption batch 1). This is consistent with the notice never having been added. The bundle lists seven other released Tử Tức records carrying the generic form, quoted as genericFormAsReleased, so a compliant rendering exists in the same artifact. I did not read those peer records or the contract, recommendation or adoption files. Their text and SHA-256 values are taken from the bundle as stated.",
+      "severity": "major",
+      "servingUnsafe": true
+    },
+    {
+      "defect": "The omission is also a fidelity problem under the editorial policy, not only a contract-compliance gap. J2:604 is a section-wide adverse fertility statement for the Tử Tức palace, with the strong modal 必然 (tất nhiên, tất yếu). Its operands ('刑殺' and '製化相生') are not determinable by the engine and stay UNRESOLVED. The record's own exclusions cover only the six named sát tinh (Kình, Đà, Hỏa, Linh, Không, Kiếp) in the palace or opposite. A chart can therefore satisfy the reading's MATCH conditions while a broader 'hình sát' reading (for example Thiên Hình or Hóa Kỵ) might apply. In that case the favourable-leaning 'nhị nhân' statement is served while the adverse 必然絕祀 clause that may apply is silently absent.",
+      "evidence": "Editorial policy Rule E: never remove unfavourable clauses while keeping favourable ones. OD-INTERP-02: kin and fertility readings are never hidden, weakened or dropped. Rule C: an unevaluable operand is UNRESOLVED, not grounds for exclusion. §4: a contextual candidate 'is not served when a related reading of the same palace and star applies, or may apply (Rule E)'. Because J2:604 applies to whatever star occupies the Tử Tức palace, it is a related reading that may apply for this placement. Serving the record without it disagrees with Rule E and OD-INTERP-02. The required form is a notice that excludes nothing (per S8), so presenting it as the book's attributed words also satisfies Rule G, with no certain fertility prediction.",
+      "severity": "major",
+      "servingUnsafe": true
+    },
+    {
+      "defect": "No other defect found within the scope of this check. The parts of the served content I examined do not show the other listed project-rule problems.",
+      "evidence": "No Han characters appear in the served Vietnamese fields; classical phrases are transliterated ('nhị nhân', 'chỉ tam nhân', 'tuyệt tự', 'chủ cô'). The J2:613 paraphrase keeps the source: 天府五人 is kept separate, 武曲同二人 is rendered as 'nhị nhân', and the J2:613 tail 加羊陀火鈴空劫止三人 is disclosed. The Vũ Phủ co-location at Tý/Ngọ is correctly stated. The child count is framed as the book's traditional wording, and cautionVi denies certainty, consistent with Rule G. The J2:601 notice is attributed and its undefined 'sát'/'kỵ' operands are declared unresolved. No internal rights, review, release or authentication status is served. I did not check whether the relation notice quotes an unreleased peer clause (policy §7): the bundle does not give the release status of the J2:609, J2:623 and J2:627 peer records it alludes to. That point is UNKNOWN, not confirmed clean.",
+      "severity": "none",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Add the J2:604 generic notice to this record's served content, for example appended to relationNoticeVi. Render it in Vietnamese without Han characters and attribute it to Tử Vi Đẩu Số Toàn Thư quyển 2, cung Tử Tức. Keep the 必然 (tất nhiên, tức tất yếu) versus 恐 (e) modal contrast, state that its conditions ('hình sát', 'chế hóa tương sinh') are not determined by the application, and say that it is attached without excluding or changing the reading and is not a certain prediction. The luminary arm is not required for this Thiên Phủ record. Add J2-604 to the record lineage. The changed digest needs a fresh, digest-bound AI editorial verification and regression validation before it is served again. This finding is not that review. The same omission is recorded in the bundle for P2:vu_khuc:tu_tuc:1, P2:liem_trinh:tu_tuc:1, P2:cu_mon:tu_tuc:1 and P2:thien_luong:tu_tuc:1. Those records were not reviewed here.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "agentId": "qa2-subagent/parent-session-f6d73a3f-3b5f-4461-ad4b-4d788440dc4b",
+    "provenanceEvidence": "Model identity is self-reported: the runtime states it is claude-opus-5-5, and there is no external attestation. The agentId is self-assigned. No per-subagent identifier was exposed to this agent; CLAUDE_CODE_SESSION_ID is the parent session id shown, and CLAUDE_CODE_CHILD_SESSION=1. The reviewer is a fresh subagent that did not author this bundle or any correction. It was given only two inputs, both read via git show from origin/main: the QA bundle docs/engineering/release-preparation/j2-604-tu-tuc-correction/bundles/qa/P2_thien_phu_tu_tuc_1.qa-bundle.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md. No other repository file, git history, contract, adoption record, peer record or source packet was read. Contract text, decision-file hashes, source lines and peer data are taken from the bundle as stated, not independently verified. bundleSha256 was computed over the git blob bytes, which contain no CR characters, so they are already LF. No tests were run and the repository was not modified. This is a QA finding, not an editorial approval or rejection."
+  },
+  "reviewedAt": "2026-11-15T10:28:09Z"
+}

@@ -144,7 +144,7 @@ test('a finding that declares a decision key may add exactly the required ref of
   assert.deepEqual(next.definition,rec.definition,'the definition (and sourceRevision) is unchanged');
   assert.ok(next.editorialDefinition.sentenceMap.find(m=>m.field==='relationNoticeVi').sourceIds.includes(refId));
   assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n+1)],mot(id))]),/V3_REVISION_SOURCE_ADDITION_INVALID/,'not a required ref of the decision');
-  assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n)],mot(id))],undefined),/V3_REVISION_SOURCE_ADDITION_INVALID/,'unverifiable without source bytes');
+  assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n)],mot(id))],null),/V3_REVISION_SOURCE_ADDITION_INVALID/,'unverifiable without source bytes');
   assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n)],mot(id))],p=>p===J2P?`${lf(p)}x`:lf(p)),/V3_REVISION_SOURCE_ADDITION_INVALID/,'source bytes must hash');
   assert.throws(()=>applyAdded([withAdded(rec,[j2Ref(n)],mot(id))],p=>p===AUTHORITY_V2_GENESIS_PATH?'{}':lf(p)),/V3_REVISION_SOURCE_ADDITION_INVALID/,'decision must be in the genesis');
  }
