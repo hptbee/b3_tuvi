@@ -1,7 +1,7 @@
 # Tử Vi master roadmap
 
 <!-- BEGIN LIVE ROADMAP 2026-11-16 -->
-## Active execution roadmap — verified 2026-11-16 (baseline `main e0eb34cb`, after #669–#682)
+## Active execution roadmap — verified 2026-11-16 (baseline `main 4107646d`, after #669–#685)
 
 **This is the current prioritized plan.** It supersedes the dated 07–15 November milestones and numeric tables further down this document. [CURRENT_STATUS](CURRENT_STATUS.md) owns the current denominator/evidence dashboard; [generated 168-cell matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) owns cell classifications; [interpretation-first V3](TUVI_INTERPRETATION_ROADMAP_V3.md) owns immutable phase scope. Read the latest committed artifacts before carrying out a task.
 
