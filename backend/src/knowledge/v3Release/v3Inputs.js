@@ -53,7 +53,9 @@ export const V3_WAVE_COHORTS=Object.freeze([
  cohortOf(`${R}v3-m3-menh-thien-co-d8-editorial/candidates.authored.json`,'d9ba63d72fdf3e193d8a9b9b854ad7ba6070b30020bac1536c1eae8db2a1bbb8',
   `${R}v3-m3-menh-wave2a-units/wave2a-units.json`,'ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee',WAVE_UNIT_IDS.slice(33,34)),
  cohortOf('docs/engineering/release-preparation/menh-that-sat-02-d8a-cohort/candidates.authored.json','94a0a3392e5fd624ada87c925e1236d5750231c840314d2eda7e4394f6cf60ca',
-  `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(34,35))]);
+  `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(34,35)),
+ cohortOf('docs/engineering/release-preparation/menh-thai-duong-02a-cohort/candidates.authored.json','97ebf4704a09e883f21d443c9467fe8d65c209f23d5ab2e41255d23083762f75',
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(35,36))]);
 // Reviewed relation successors (wave2-relation-successors.v1.json) that touch a unit are part of its digest-bound lineage.
 const SUCCESSOR_FILE='backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json';
 const successorLineage=(read,id)=>{const t=lfRead(read,SUCCESSOR_FILE);if(t===null)throw Error();const s=parseStrictJson(t).successors.filter(r=>r.left===id||r.right===id);return s.length?{relationSuccessors:s,relationSuccessorsFileSha256:sha256Hex(t)}:{};};
@@ -104,22 +106,34 @@ export function deriveRef001CohortRecords(read){
 // owner adoption record. A declaration grants nothing by itself: the runtime still needs the decision to be
 // active from the accepted base, the evaluated result lifted by exactly those decisions and no decisive convention left.
 const COHORT_SCHEMAS=Object.freeze(['b3.v3-wave-editorial-candidates/1','b3.v3-wave-editorial-candidates/2']);
+const ADOPTION_PINS='backend/src/knowledge/semantics/domainContracts/adoptionPins.json';
+const ADOPTION_PINS_V2='backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json';
 // Wave 1a writes the same SCOPE-1 blocker without its parenthetical ('D-8a'); both spellings name exactly D-8a.
-const D8A_SOLO=Object.freeze({decision:'MDC-D8A/1#D8A-SOLO',adoptionRecord:'docs/planning/adoption/M3-D8A.adoption.json'});
+const D8A_SOLO=Object.freeze({decision:'MDC-D8A/1#D8A-SOLO',adoptionRecord:'docs/planning/adoption/M3-D8A.adoption.json',pinsPath:ADOPTION_PINS});
 // D-8 (M3-DFR-D8/1, statements S1, S2) adopts D8-REG for its named p1 registry entries (contracts.js D8_REG_IDS); a unit blocker that is
 // exactly one of those ids is classified D8_REG (blockerGroups.js). Only the ids a declared unit carries are listed here.
-const D8_REG=Object.freeze({decision:'MDC-D8/1#D8-REG',adoptionRecord:'docs/planning/adoption/M3-D8.adoption.json'});
-export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG});
-const ADOPTION_PINS='backend/src/knowledge/semantics/domainContracts/adoptionPins.json';
+const D8_REG=Object.freeze({decision:'MDC-D8/1#D8-REG',adoptionRecord:'docs/planning/adoption/M3-D8.adoption.json',pinsPath:ADOPTION_PINS});
+// D-1 (SCH.BRIGHTNESS) is active on the AUTHORITY_V2 lane via M3-D1-D6.ai-delegated.v2.json (pinned in adoptionPins.v2.json).
+const D1_BRIGHTNESS=Object.freeze({decision:'MDC-D1-D6/1#D1',adoptionRecord:'docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS});
 export function servedUnderOf(read,c,u,sources){
- if(!exact(c.servedUnder,['decisions','adoptionRecordSha256']))throw Error();
  const d=c.servedUnder,map=u.blockers.map(b=>V3_DECISION_FOR_BLOCKER[b]);
- if(u.encodeStatus!=='READY_PENDING_DECISION'||!u.blockers.length||map.some(m=>!m)||new Set(map.map(m=>m.adoptionRecord)).size!==1)throw Error();
+ if(u.encodeStatus!=='READY_PENDING_DECISION'||!u.blockers.length||map.some(m=>!m))throw Error();
  const keys=[...new Set(map.map(m=>m.decision))].sort();
- if(!Array.isArray(d.decisions)||d.decisions.length!==keys.length||d.decisions.some((x,i)=>x!==keys[i]))throw Error();
- const pins=lfRead(read,ADOPTION_PINS);if(pins===null||!parseStrictJson(pins).includes(d.adoptionRecordSha256))throw Error();
- if(![...sources.values()].some(r=>r.path===map[0].adoptionRecord&&r.hashMethod==='FULL_FILE_BYTES'&&r.sha256===d.adoptionRecordSha256))throw Error();
- return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256:d.adoptionRecordSha256});
+ if(!d||!Array.isArray(d.decisions)||d.decisions.length!==keys.length||d.decisions.some((x,i)=>x!==keys[i]))throw Error();
+ const records=[...new Map(map.map(m=>[m.adoptionRecord,m])).values()].sort((a,b)=>a.adoptionRecord.localeCompare(b.adoptionRecord));
+ const verifyPinned=(rec,sha)=>{
+  const pins=lfRead(read,rec.pinsPath);if(pins===null||!parseStrictJson(pins).includes(sha))throw Error();
+  if(![...sources.values()].some(r=>r.path===rec.adoptionRecord&&r.hashMethod==='FULL_FILE_BYTES'&&r.sha256===sha))throw Error();
+ };
+ if(records.length===1){
+  if(!exact(d,['decisions','adoptionRecordSha256']))throw Error();
+  verifyPinned(records[0],d.adoptionRecordSha256);
+  return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256:d.adoptionRecordSha256});
+ }
+ if(!exact(d,['decisions','adoptionRecordSha256s'])||!Array.isArray(d.adoptionRecordSha256s)||d.adoptionRecordSha256s.length!==records.length)throw Error();
+ records.forEach((rec,i)=>verifyPinned(rec,d.adoptionRecordSha256s[i]));
+ return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256s:Object.freeze([...d.adoptionRecordSha256s])});
 }
 function cohortRecords(read,pin){
  const cohortText=lfRead(read,pin.cohort),unitsText=lfRead(read,pin.units);

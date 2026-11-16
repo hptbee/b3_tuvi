@@ -1,0 +1,224 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-thai-duong-02a",
+ "about": "Authored Vietnamese editorial content for M3:menh:thai_duong:02a under dual adoption records (MDC-D1-D6/1#D1 + MDC-D8A/1#D8A-SOLO). WITHHELD until registered AI editorial review.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+  "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194"
+ },
+ "sources": [
+  {
+   "id": "J2-163",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 163,
+   "endLine": 163,
+   "sha256": "c11aab85ea0369c2b58cce757c3dd96e28ba3286f5ca2e5a8435ffd8b1af9a10",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "太陽",
+   "role": "star-section heading (Thái Dương)",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-164",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 164,
+   "endLine": 164,
+   "sha256": "0f273aed82bde6120ea5f705d4471857df0807f63858e595deb8d3694a06fbb5",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "太陽火，南北鬥化貴，為官祿主。太陽入廟形貌堂堂，雄壯面方圓滿，夜生陷日生廟旺，心慈面紫色，好濟施。 若會左右昌曲魁鉞太陰祿存守照官祿，財官昭著，極品之論，文武皆宜之。 身逢吉聚貴人門下客，否則公卿走卒，六庚生人命坐卯宮，第一廟所，六壬次之。 命在亥，申生人下局，否則夭壽貧窮，雖發不耐久。 廟旺終身富貴，陷地雖化權祿也兇，官祿亦不顯，先勤終懶，成敗不一，出外離祖可吉。 與羊陀沖破又陷下局，橫發橫破不耐久，若經商巧藝，辛苦勞力而禍輕延生矣，加兇殺帶疾，化忌目疾。 女命入廟旺夫益子，若陷地又見羊陀火鈴忌劫，貧賤殘疾，亦為貞潔之婦，僧道亦清潔。",
+   "role": "opening prose of the Thái Dương section",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-166",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 166,
+   "endLine": 166,
+   "sha256": "7b1a17ddd75b7e402837c93a0c735cfa26d57fe8539323ebff44d445fb9fd285",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "卯宮廟酉宮和平，乙辛生人財官格，甲庚生人困。",
+   "role": "seat-table line for Mão (Thái Dương nhập miếu)",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "W2C-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+   "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (SCOPE-1), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D1-ADOPTION",
+   "path": "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json",
+   "sha256": "4f0383b9fe88bd7421481ad05194e74fe24f74c6d8a996354f20bd9900d492fc",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "AI-delegated adoption record of D-1 (SCH.BRIGHTNESS), pinned in adoptionPins.v2.json"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:thai_duong:02a",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thai_duong",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-thai-duong-02a-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-D1-D6/1#D1",
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256s": [
+     "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+     "4f0383b9fe88bd7421481ad05194e74fe24f74c6d8a996354f20bd9900d492fc"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong phần mở đầu mục sao Thái Dương ở cung Mệnh: “Thái Dương nhập miếu hình mạo đường đường, hùng tráng diện phương viên mãn”. Nghĩa là khi Thái Dương nhập miếu ở Mệnh thì dáng vẻ đường hoàng, hùng tráng, khuôn mặt vuông vức đầy đặn."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Thái Dương ở cung Mệnh; Thái Dương là chính tinh duy nhất trong cung Mệnh; và Thái Dương ở đất miếu theo quy tắc độ sáng được áp dụng. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng riêng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, giới tính hay Tứ Hóa.",
+    "cautionVi": "Đây là lời mô tả dung mạo theo cách nói truyền thống của sách cổ, không phải lời khẳng định chắc chắn cho mọi người có lá số. Việc chỉ đưa ra lời này khi Thái Dương đứng một mình ở Mệnh là cách đọc thống nhất của trang.",
+    "detailVi": "Câu này nằm ở dòng mở đầu mục sao Thái Dương trong quyển 2. Các vế tiếp theo trong cùng dòng nói về sinh ngày/đêm, tính tình, cách cục hay các sao sát kỵ được xét thành những đơn vị riêng, không gộp vào lời mô tả dung mạo này.",
+    "relationNoticeVi": "Trong mục sao Thái Dương, sách còn nhiều lời luận khác về ngày đêm, tính cách, phú quý và tai ách tùy theo cung vị, năm sinh, giới tính và các sao hội hợp; mỗi lời có điều kiện riêng và không được gộp hay cộng trừ với lời này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thái Dương, phần mở đầu.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "da0e704e52aabb6a51af5b2a3b44393e16ca2de43112e25fa3ad4d5ac35ba742",
+     "sourceIds": [
+      "J2-163",
+      "J2-164",
+      "J2-166",
+      "W2C-UNITS",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D1-ADOPTION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "5c50e10d44497ded8112e9d8d55abb8d7df0bcdf061bc9d04c7c24023d5f5ee1",
+     "sourceIds": [
+      "J2-163",
+      "J2-164",
+      "J2-166",
+      "W2C-UNITS",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D1-ADOPTION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "26212d0e3ac97713264b0c227f4edeb151cb25687b3fcc531a16e37a32936724",
+     "sourceIds": [
+      "J2-163",
+      "J2-164",
+      "J2-166",
+      "W2C-UNITS",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D1-ADOPTION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "0e068af961c3973e8a60c13ae929cf1b20aebb9f0a0fcc33ca46d85b1ec5e59a",
+     "sourceIds": [
+      "J2-163",
+      "J2-164",
+      "J2-166",
+      "W2C-UNITS",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D1-ADOPTION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "22c427b5236b7d62f593ac726130a5aa4f052a8f4bc974859ad347336a773ef2",
+     "sourceIds": [
+      "J2-163",
+      "J2-164",
+      "J2-166",
+      "W2C-UNITS",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D1-ADOPTION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "24196df89d9f48194abb9b921c40314a8d57aa39b2019d7765d1c4341680abed",
+     "sourceIds": [
+      "J2-163",
+      "J2-164",
+      "J2-166",
+      "W2C-UNITS",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D1-ADOPTION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "5673915cb2667a15e7fa549a07297e3fe8c36d19f92d8a9a04867bc4c3af85fe",
+     "sourceIds": [
+      "J2-163",
+      "J2-164",
+      "J2-166",
+      "W2C-UNITS",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D1-ADOPTION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-163",
+      "J2-164",
+      "J2-166",
+      "W2C-UNITS",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D1-ADOPTION"
+     ]
+    }
+   ]
+  }
+ ]
+}
