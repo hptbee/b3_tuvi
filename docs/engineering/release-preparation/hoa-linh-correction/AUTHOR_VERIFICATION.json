@@ -1,0 +1,721 @@
+{
+ "schema": "b3.hoa-linh-citation-check/1",
+ "status": "AUTHOR_CHECK_NOT_A_QA_FINDING",
+ "note": "Author-side mechanical check of bound citations. Not a QA finding, review or approval. Do not hand this file to a QA reviewer.",
+ "inputs": {
+  "artifact": {
+   "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+   "lfSha256": "f4664317357a5e3ab6816fc856be4f6ff5cc8be70651a024794887dd0c74f7b3"
+  },
+  "j2": {
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  }
+ },
+ "sectionLines": {
+  "tu_tuc": {
+   "head": "J2:600",
+   "hoa": {
+    "line": "J2:629",
+    "original": "火星逢吉同不孤，陷宮加殺刑傷。",
+    "lfLineSha256": "94a28ceae6924ef92ec77341594b484e8a913491147c567db64230387a2903bc"
+   },
+   "linh": {
+    "line": "J2:630",
+    "original": "鈴星獨守孤單，加吉星入廟可許庶出，看對宮吉多二三人。",
+    "lfLineSha256": "0342972269f7a78d761f79cfc59abe3520bc89c15778dfae93246f6112c1bfdf"
+   }
+  },
+  "no_boc": {
+   "head": "J2:712",
+   "hoa": {
+    "line": "J2:734",
+    "original": "火星獨守怨主不得力，加吉星入廟可招一二。",
+    "lfLineSha256": "bd8d4d5c1726a2f2193866a0e8571eb082e52fd1579263df528b5e138a4be9e2"
+   },
+   "linh": {
+    "line": "J2:735",
+    "original": "鈴星獨守不得力，恨主，會吉星入廟，助主衛家，加空劫耗忌全欠力。",
+    "lfLineSha256": "a360bc62523dffa9afc4787d60bfd001fb152cf58da58da4ea519e99ddd7f46e"
+   }
+  }
+ },
+ "records": [
+  {
+   "unitId": "P2:vu_khuc:tu_tuc:1",
+   "starId": "v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
+   "listed": false,
+   "publication": "released",
+   "contentDigest": "272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d",
+   "candidateVersion": "tu-tuc-batch1-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:629",
+   "linhLine": "J2:630",
+   "hoaBound": null,
+   "linhBound": null,
+   "claimSentenceMapCites": {
+    "hoa": false,
+    "linh": false
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-601",
+    "J2-607",
+    "J2-609",
+    "J2-612",
+    "J2-613",
+    "J2-616",
+    "J2-617",
+    "J2-620",
+    "J2-621",
+    "J2-622",
+    "J2-623",
+    "J2-624",
+    "J2-625",
+    "J2-626",
+    "J2-627",
+    "J2-628"
+   ]
+  },
+  {
+   "unitId": "P2:liem_trinh:tu_tuc:1",
+   "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+   "listed": false,
+   "publication": "released",
+   "contentDigest": "b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c",
+   "candidateVersion": "tu-tuc-batch1-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:629",
+   "linhLine": "J2:630",
+   "hoaBound": null,
+   "linhBound": null,
+   "claimSentenceMapCites": {
+    "hoa": false,
+    "linh": false
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-601",
+    "J2-607",
+    "J2-609",
+    "J2-612",
+    "J2-613",
+    "J2-616",
+    "J2-617",
+    "J2-620",
+    "J2-621",
+    "J2-622",
+    "J2-623",
+    "J2-624",
+    "J2-625",
+    "J2-626",
+    "J2-627",
+    "J2-628"
+   ]
+  },
+  {
+   "unitId": "P2:thien_phu:tu_tuc:1",
+   "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
+   "listed": false,
+   "publication": "released",
+   "contentDigest": "a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a",
+   "candidateVersion": "tu-tuc-batch1-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:629",
+   "linhLine": "J2:630",
+   "hoaBound": null,
+   "linhBound": null,
+   "claimSentenceMapCites": {
+    "hoa": false,
+    "linh": false
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-601",
+    "J2-607",
+    "J2-609",
+    "J2-612",
+    "J2-613",
+    "J2-616",
+    "J2-617",
+    "J2-620",
+    "J2-621",
+    "J2-622",
+    "J2-623",
+    "J2-624",
+    "J2-625",
+    "J2-626",
+    "J2-627",
+    "J2-628"
+   ]
+  },
+  {
+   "unitId": "P2:cu_mon:tu_tuc:1",
+   "starId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
+   "listed": false,
+   "publication": "released",
+   "contentDigest": "bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289",
+   "candidateVersion": "tu-tuc-batch1-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:629",
+   "linhLine": "J2:630",
+   "hoaBound": null,
+   "linhBound": null,
+   "claimSentenceMapCites": {
+    "hoa": false,
+    "linh": false
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-601",
+    "J2-607",
+    "J2-609",
+    "J2-612",
+    "J2-613",
+    "J2-616",
+    "J2-617",
+    "J2-620",
+    "J2-621",
+    "J2-622",
+    "J2-623",
+    "J2-624",
+    "J2-625",
+    "J2-626",
+    "J2-627",
+    "J2-628"
+   ]
+  },
+  {
+   "unitId": "P2:thien_luong:tu_tuc:1",
+   "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
+   "listed": false,
+   "publication": "released",
+   "contentDigest": "1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9",
+   "candidateVersion": "tu-tuc-batch1-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:629",
+   "linhLine": "J2:630",
+   "hoaBound": null,
+   "linhBound": null,
+   "claimSentenceMapCites": {
+    "hoa": false,
+    "linh": false
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-601",
+    "J2-607",
+    "J2-609",
+    "J2-612",
+    "J2-613",
+    "J2-616",
+    "J2-617",
+    "J2-620",
+    "J2-621",
+    "J2-622",
+    "J2-623",
+    "J2-624",
+    "J2-625",
+    "J2-626",
+    "J2-627",
+    "J2-628"
+   ]
+  },
+  {
+   "unitId": "P2:thien_tuong:tu_tuc:1",
+   "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "a3c373280323d125721c1a797cb64801df0b1dad58f6e4f2609268bf2c194562",
+   "candidateVersion": "tu-tuc-d2-vi/1+r1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:629",
+   "linhLine": "J2:630",
+   "hoaBound": {
+    "id": "J2-629",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-630",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-601",
+    "J2-604",
+    "J2-618",
+    "J2-619",
+    "J2-623",
+    "J2-624",
+    "J2-625",
+    "J2-626",
+    "J2-627",
+    "J2-628",
+    "J2-629",
+    "J2-630"
+   ]
+  },
+  {
+   "unitId": "P2:that_sat:tu_tuc:1",
+   "starId": "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "e83bba9fd628e364bda95ee58438c0ce1094b7b7194e7600726f4a334d13fe56",
+   "candidateVersion": "tu-tuc-e-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:629",
+   "linhLine": "J2:630",
+   "hoaBound": {
+    "id": "J2-629",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-630",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-601",
+    "J2-604",
+    "J2-605",
+    "J2-621",
+    "J2-623",
+    "J2-624",
+    "J2-625",
+    "J2-626",
+    "J2-627",
+    "J2-628",
+    "J2-629",
+    "J2-630"
+   ]
+  },
+  {
+   "unitId": "P2:that_sat:tu_tuc:2",
+   "starId": "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjI",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "7e9978271998a77b8ba08cfe48be139aebf3ef1ef0f0f0dea4f1ae0a891e134b",
+   "candidateVersion": "tu-tuc-e-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:629",
+   "linhLine": "J2:630",
+   "hoaBound": {
+    "id": "J2-629",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-630",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-601",
+    "J2-604",
+    "J2-605",
+    "J2-621",
+    "J2-623",
+    "J2-624",
+    "J2-625",
+    "J2-626",
+    "J2-627",
+    "J2-628",
+    "J2-629",
+    "J2-630"
+   ]
+  },
+  {
+   "unitId": "P2:vu_khuc:no_boc:1",
+   "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6MQ",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "f748eed60407e192be01eafcdd6ed5eac407373cba2692a3d5d4a2b2ff31b726",
+   "candidateVersion": "no-boc-e-r2-vk1-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:734",
+   "linhLine": "J2:735",
+   "hoaBound": {
+    "id": "J2-734",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-735",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-716",
+    "J2-717",
+    "J2-719",
+    "J2-720",
+    "J2-721",
+    "J2-722",
+    "J2-723",
+    "J2-724",
+    "J2-725",
+    "J2-726",
+    "J2-727",
+    "J2-728",
+    "J2-729",
+    "J2-730",
+    "J2-731",
+    "J2-732",
+    "J2-733",
+    "J2-734",
+    "J2-735"
+   ]
+  },
+  {
+   "unitId": "P2:vu_khuc:no_boc:2",
+   "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mg",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "f91d00eb6acd058a8bb0f07beffada55d650ffd6452d27c8508f3972c18bcde6",
+   "candidateVersion": "no-boc-e-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:734",
+   "linhLine": "J2:735",
+   "hoaBound": {
+    "id": "J2-734",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-735",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-716",
+    "J2-717",
+    "J2-719",
+    "J2-720",
+    "J2-721",
+    "J2-722",
+    "J2-723",
+    "J2-724",
+    "J2-725",
+    "J2-726",
+    "J2-727",
+    "J2-728",
+    "J2-729",
+    "J2-730",
+    "J2-731",
+    "J2-732",
+    "J2-733",
+    "J2-734",
+    "J2-735"
+   ]
+  },
+  {
+   "unitId": "P2:vu_khuc:no_boc:3",
+   "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6Mw",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "b94698fe52f091b559a6e82a11e4a546c9d97df43243dffa971221069e7d2183",
+   "candidateVersion": "no-boc-e-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:734",
+   "linhLine": "J2:735",
+   "hoaBound": {
+    "id": "J2-734",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-735",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-716",
+    "J2-717",
+    "J2-719",
+    "J2-720",
+    "J2-721",
+    "J2-722",
+    "J2-723",
+    "J2-724",
+    "J2-725",
+    "J2-726",
+    "J2-727",
+    "J2-728",
+    "J2-729",
+    "J2-730",
+    "J2-731",
+    "J2-732",
+    "J2-733",
+    "J2-734",
+    "J2-735"
+   ]
+  },
+  {
+   "unitId": "P2:vu_khuc:no_boc:4",
+   "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6NA",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "0099e8d4230c69c71d7abbe8e1ef7e46019f095783c620a5ea12fda817be30f8",
+   "candidateVersion": "no-boc-e-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:734",
+   "linhLine": "J2:735",
+   "hoaBound": {
+    "id": "J2-734",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-735",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-716",
+    "J2-717",
+    "J2-719",
+    "J2-720",
+    "J2-721",
+    "J2-722",
+    "J2-723",
+    "J2-724",
+    "J2-725",
+    "J2-726",
+    "J2-727",
+    "J2-728",
+    "J2-729",
+    "J2-730",
+    "J2-731",
+    "J2-732",
+    "J2-733",
+    "J2-734",
+    "J2-735"
+   ]
+  },
+  {
+   "unitId": "P2:vu_khuc:no_boc:5",
+   "starId": "v3u-UDI6dnVfa2h1Yzpub19ib2M6NQ",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "6f68423eadf21a1c97c5d344910ab03967fe78f4494c4c1d1ce09d8f16b4bec3",
+   "candidateVersion": "no-boc-e-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:734",
+   "linhLine": "J2:735",
+   "hoaBound": {
+    "id": "J2-734",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-735",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-716",
+    "J2-717",
+    "J2-719",
+    "J2-720",
+    "J2-721",
+    "J2-722",
+    "J2-723",
+    "J2-724",
+    "J2-725",
+    "J2-726",
+    "J2-727",
+    "J2-728",
+    "J2-729",
+    "J2-730",
+    "J2-731",
+    "J2-732",
+    "J2-733",
+    "J2-734",
+    "J2-735"
+   ]
+  },
+  {
+   "unitId": "P2:thien_dong:no_boc:1",
+   "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "6b40f334f5e94422136136c71e85d9137f2d3dced9802fbf102456c36ee7e0bb",
+   "candidateVersion": "no-boc-e-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:734",
+   "linhLine": "J2:735",
+   "hoaBound": {
+    "id": "J2-734",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-735",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-716",
+    "J2-717",
+    "J2-719",
+    "J2-720",
+    "J2-721",
+    "J2-722",
+    "J2-723",
+    "J2-724",
+    "J2-725",
+    "J2-726",
+    "J2-727",
+    "J2-728",
+    "J2-729",
+    "J2-730",
+    "J2-731",
+    "J2-732",
+    "J2-733",
+    "J2-734",
+    "J2-735"
+   ]
+  },
+  {
+   "unitId": "P2:thien_dong:no_boc:2",
+   "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg",
+   "listed": false,
+   "publication": "withheld",
+   "contentDigest": "8b8a776854f3195ba2f5180259854da8127bc3548dd806a24e271ea22753b8a9",
+   "candidateVersion": "no-boc-e-r2-td2-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:734",
+   "linhLine": "J2:735",
+   "hoaBound": {
+    "id": "J2-734",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-735",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-716",
+    "J2-717",
+    "J2-719",
+    "J2-720",
+    "J2-721",
+    "J2-722",
+    "J2-723",
+    "J2-724",
+    "J2-725",
+    "J2-726",
+    "J2-727",
+    "J2-728",
+    "J2-729",
+    "J2-730",
+    "J2-731",
+    "J2-732",
+    "J2-733",
+    "J2-734",
+    "J2-735"
+   ]
+  },
+  {
+   "unitId": "P2:thien_dong:no_boc:3",
+   "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mw",
+   "listed": true,
+   "publication": "released",
+   "contentDigest": "3b91bcdc589054551f52341f5d3ca6211dedb22108d05cfc27ce061832f26f25",
+   "candidateVersion": "no-boc-e-r2-td3-cohort-vi/1",
+   "claimField": "exclusionVi",
+   "hoaLine": "J2:734",
+   "linhLine": "J2:735",
+   "hoaBound": {
+    "id": "J2-734",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "linhBound": {
+    "id": "J2-735",
+    "originalMatches": true,
+    "sha256Matches": true
+   },
+   "claimSentenceMapCites": {
+    "hoa": true,
+    "linh": true
+   },
+   "exclusionPredicateHasHoaLinh": true,
+   "j2LineRefsInLineage": [
+    "J2-716",
+    "J2-717",
+    "J2-719",
+    "J2-720",
+    "J2-721",
+    "J2-722",
+    "J2-723",
+    "J2-724",
+    "J2-725",
+    "J2-726",
+    "J2-727",
+    "J2-728",
+    "J2-729",
+    "J2-730",
+    "J2-731",
+    "J2-732",
+    "J2-733",
+    "J2-734",
+    "J2-735"
+   ]
+  }
+ ]
+}
