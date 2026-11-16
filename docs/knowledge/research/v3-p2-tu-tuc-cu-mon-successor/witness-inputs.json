@@ -1,0 +1,350 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "evaluationState": "expected = INTRINSIC result of the encoded trees on the engine cast (evaluateV3Condition + classifyApplicability); registeredToday = registered path with no domain capability (READY_PENDING_DECISION: UNRESOLVED / P2_DECISION_PENDING for every role by design)",
+  "cases": [
+    {
+      "id": "P2:cu_mon:tu_tuc:2#positive",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 18,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "thai_phu",
+          "hoa_loc",
+          "phi_liem",
+          "tang_mon",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "huu_bat",
+          "phuong_cac",
+          "thien_giai",
+          "giai_than",
+          "thien_quan",
+          "bach_ho",
+          "dau_quan"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "Cự Môn and Thiên Cơ share Tử Tức; no P2-JI member, no Lộc Tồn and none of the six malefics in the palace, none of the six opposite: APPLIES (一人)."
+    },
+    {
+      "id": "P2:cu_mon:tu_tuc:2#tail_excluded",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "tail_excluded",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 3,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "kinh_duong",
+          "dia_khong",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "hi_than",
+          "thieu_am",
+          "hong_loan"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds and Kình Dương, Đà La, Hỏa Tinh or Linh Tinh is in Tử Tức: the tail 加羊陀火鈴子少 governs, EXCLUDED."
+    },
+    {
+      "id": "P2:cu_mon:tu_tuc:2#kong_kiep_excluded",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "kong_kiep_excluded",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "dia_khong"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "kinh_duong",
+          "thien_hinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds and Địa Không or Địa Kiếp is in Tử Tức (no other malefic, no core 吉星): the tail 加空劫全無 governs (P2-KONG), EXCLUDED."
+    },
+    {
+      "id": "P2:cu_mon:tu_tuc:2#opposite_only",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 27,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "thai_phu"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "luc_si",
+          "phuc_duc",
+          "huu_bat",
+          "dao_hoa",
+          "thien_hy",
+          "thien_giai",
+          "bat_toa",
+          "thien_duc",
+          "kinh_duong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds, nothing of the exclusion is in the palace, but one of the six sits only in the opposite palace: never dropped (P2-KIAN), UNRESOLVED."
+    },
+    {
+      "id": "P2:cu_mon:tu_tuc:2#ji_core_two_children",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "ji_core_two_children",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_xuong",
+          "long_tri",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "phong_cao",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with a P2-JI core member in Tử Tức and no malefic in the palace or opposite: the limb 有吉星同二人 governs, EXCLUDED."
+    },
+    {
+      "id": "P2:cu_mon:tu_tuc:2#ji_core_without_ta_phu",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "ji_core_without_ta_phu",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "van_xuong",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "phong_cao",
+          "tieu_hao"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with a P2-JI core member other than Tả Phù (Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt or Thiên Mã) in Tử Tức and no malefic in the palace or opposite: the limb 有吉星同二人 governs, EXCLUDED (the released :1 tree APPLIES here)."
+    },
+    {
+      "id": "P2:cu_mon:tu_tuc:2#ji_wider_loc_ton",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "ji_wider_loc_ton",
+      "input": {
+        "year": 1961,
+        "month": 11,
+        "day": 28,
+        "hour": 22,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "giai_than",
+          "tam_thai",
+          "thien_quan",
+          "hoa_loc",
+          "bach_ho"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "van_khuc",
+          "hoa_khoa",
+          "phi_liem",
+          "tang_mon",
+          "dau_quan",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "The pair holds with Lộc Tồn (P2-JI wider arm; own entry J2:627) as the only candidate 吉星 and no malefic: UNRESOLVED."
+    },
+    {
+      "id": "P2:cu_mon:tu_tuc:2#wrong_host",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Cự Môn is not in Tử Tức: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:cu_mon:tu_tuc:2#other_seat",
+      "unitId": "P2:cu_mon:tu_tuc:2",
+      "role": "other_seat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "phuc_duc",
+          "van_xuong",
+          "thien_viet",
+          "thai_phu",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_tho",
+          "thien_phuc",
+          "co_than",
+          "dau_quan"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Cự Môn is in Tử Tức without Thiên Cơ: DOES_NOT_APPLY."
+    }
+  ]
+}
