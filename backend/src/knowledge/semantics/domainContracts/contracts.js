@@ -127,6 +127,18 @@ export const D2_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3']);
 export const D4_STATEMENT_IDS = Object.freeze(['S1']);
 export const D7_STATEMENT_IDS = Object.freeze(['S1']);
 
+/**
+ * Draft supporting-context decision spec (SUP-CTX-DFR/1): contract MDC-SUPCTX/1.
+ * INERT: DRAFT_PENDING_LEAD_SELECTION — not in AUTHORITY_V2.genesis.json or V2_SCOPE_EXTENSIONS, and no adoption record exists,
+ * so V2_CONTRACT_OUT_OF_SCOPE closes any forged record until an explicit Owner adoption + scope-002 extension merges to main.
+ */
+export const SUPCTX_DECISION_SPEC = deepFreeze({
+    id: 'SUP-CTX-DFR/1',
+    path: 'docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json',
+    sha256: '7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4',
+});
+export const SUPCTX_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -175,6 +187,14 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-D7', 1, 'D7-DFR/1', 'D7', 'docs/planning/adoption/pending/D7/D7.decision-record.md', '7f1d2009bf3b559d94a30fef495abc0a9822fe0dcadeaf6ae0759228ccfa7d49', [
         { id: 'D7-LN1', statements: ['S1'], requires: [], title: 'LN-1 calculation only: LUU_THAI_TUE_QUANSHU_YEAR_BRANCH (Thai Tue year-branch pointer); no Luu Nien, no meaning' },
     ], { spec: D2D4D7_DECISION_SPEC, statementIds: D7_STATEMENT_IDS }),
+    // Supporting-star contextual conventions (docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md).
+    // INERT (DRAFT_PENDING_LEAD_SELECTION): not in any AUTHORITY_V2 scope; requires Lead selection + Owner scope-002 merge to activate.
+    contract('MDC-SUPCTX', 1, 'SUP-CTX-DFR/1', 'SUPCTX', 'docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md', 'bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c', [
+        { id: 'SUP-EX1', statements: ['S1'], requires: ['SUP-ZONE'], title: 'Supporting own-entry contrary tail exclusion on favourable/neutral base in J2:553-847 (adverse bases untouched)' },
+        { id: 'SUP-ZONE', statements: ['S2'], requires: [], title: 'Supporting tail zone: 加/見 host-presence (opposite UNRESOLVED, 三方 disclosed); bare 會 3-way; 見 governs 湊' },
+        { id: 'SUP-SOLO', statements: ['S3'], requires: [], title: 'Supporting 獨守/單居 in J2:553-847: 3-way across 14 main + 14 named minor stars (J2:807 & essays excluded)' },
+        { id: 'SUP-XIANGSHENG', statements: ['S4'], requires: [], title: 'Supporting 相生 at 寅 only for single-element stars where SZ-A and SZ-B agree' },
+    ], { spec: SUPCTX_DECISION_SPEC, statementIds: SUPCTX_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -208,7 +228,15 @@ export const DK = Object.freeze({
     D2_UNIT: 'MDC-D2/1#D2-UNIT',
     D4_A: 'MDC-D4/1#D4-A',
     D7_LN1: 'MDC-D7/1#D7-LN1',
+    SUP_EX1: 'MDC-SUPCTX/1#SUP-EX1',
+    SUP_ZONE: 'MDC-SUPCTX/1#SUP-ZONE',
+    SUP_SOLO: 'MDC-SUPCTX/1#SUP-SOLO',
+    SUP_XIANGSHENG: 'MDC-SUPCTX/1#SUP-XIANGSHENG',
 });
+
+export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([
+    DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG,
+].sort());
 
 /**
  * Decision keys a P2 palace-family (wave 5) unit may list in `blockers` (with encodeStatus READY_PENDING_DECISION). The D-3 (L-10) key

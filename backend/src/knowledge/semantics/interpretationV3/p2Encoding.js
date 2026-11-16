@@ -10,7 +10,7 @@ import { getStarById } from '../../../engine/starCatalog.js';
 import {calculationDependencies} from './calculationDependencies.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
 import { palaceSuccessorFamily } from './palaceSuccessors.js';
-import { P2_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
+import { P2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -148,6 +148,13 @@ export function palacePendingDecisions(raw){
     if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!P2_REACHABLE_DECISION_KEYS.includes(k)))fail('PALACE_DECISION_BLOCKER_INVALID');
     return [...b].sort();
 }
+export function supportingPendingDecisions(raw){
+    const b=raw?.blockers??[];
+    if(!Array.isArray(b))fail('SUPPORTING_BLOCKERS_INVALID');
+    if(raw.encodeStatus!=='READY_PENDING_DECISION')return [];
+    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!SUPPORTING_REACHABLE_DECISION_KEYS.includes(k)))fail('SUPPORTING_DECISION_BLOCKER_INVALID');
+    return [...b].sort();
+}
 export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
     catch(e){return freeze({valid:false,raw:null,wave1:false,errors:[{path:'/',code:e.message}]});}
@@ -206,7 +213,7 @@ function compile(c) {
     }
     inspect(r.condition, 'condition'); inspect(r.exclusion, 'exclusion');
     r.alternatives.forEach((alternative, i) => { if (Object.hasOwn(alternative, 'condition')) inspect(alternative.condition, 'condition', '$', i); if (Object.hasOwn(alternative, 'exclusion')) inspect(alternative.exclusion, 'exclusion', '$', i); });
-    const pendingDecisions = c.wave===5 ? palacePendingDecisions(r) : [];
+    const pendingDecisions = c.wave===5 ? palacePendingDecisions(r) : c.supportingContext ? supportingPendingDecisions(r) : [];
     const unit = { schemaVersion: 'b3.interpretation-v3/3', unitId: r.unitId, scope: 'STAR_PLACEMENT', executionStatus: 'STAGED_NOT_EXECUTABLE', calculationLayer: 'NATAL',
         anchors: { stars: [{ starId: r.starId, role: 'host' }], palace: { functionPalaceId: r.palace } },
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },
