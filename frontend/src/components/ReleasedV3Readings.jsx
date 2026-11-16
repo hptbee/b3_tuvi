@@ -1,25 +1,52 @@
+import {useId} from 'react';
 import {CONTEXT_POLARITIES} from '../tuvi/contextualInterpretations.js';
 import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities.js';
 import PublicProvenanceNote from './PublicProvenanceNote';
+import './ReleasedV3Readings.css';
 // All text here comes from the strict released-only public DTO. No private payload/fallback rendering.
 export const UNDETERMINED_NOTE='Sách cổ còn có diễn giải khác cho sao này tại cung này, nhưng với lá số này chưa xác định được có áp dụng hay không, nên chưa đưa ra ở đây.';
+export const SCOPE_NOTE='Đây là diễn giải cho sao tại cung này; không phải kết luận cho toàn cung hay toàn lá số.';
+// Some released attributions already begin with “Nguồn:”; never print the label twice.
+const hasSourceLabel=text=>/^\s*Nguồn\s*:/u.test(text);
+function Reading({c,index,total}){
+ const id=useId();
+ const position=total>1?`Mục ${index+1}/${total}`:null;
+ const cohosts=c.cohostStarIds.map(starId=>CONTEXT_STAR_NAMES[starId]);
+ const ownDisclosure=c.sourceDisclosureVi!==c.provenance.noteVi;
+ return <article className="released-v3-reading" aria-labelledby={`${id}-title`}>
+  <h4 id={`${id}-title`} className="released-v3-reading-title">
+   {position&&<><span className="released-v3-position">{position}</span>{' '}</>}
+   <strong className="contextual-polarity">{CONTEXT_POLARITIES[c.polarity]}</strong>
+   <span className="released-v3-kind"> · Diễn giải theo sách cổ tại cung đang xem</span>
+  </h4>
+  {cohosts.length>0&&<p className="released-v3-cohosts">Sao nêu trong điều kiện: {cohosts.join(', ')}.</p>}
+  <div className="released-v3-text">{c.paragraphs.map((text,i)=><p key={i}>{text}</p>)}</div>
+  <dl className="released-v3-qualifiers">
+   <div className="released-v3-condition"><dt>Điều kiện:</dt><dd>{c.conditionVi}</dd></div>
+   <div className="released-v3-exclusion"><dt>Loại trừ:</dt><dd>{c.exclusionVi}</dd></div>
+   <div className="released-v3-caution"><dt>Lưu ý:</dt><dd>{c.cautionVi}</dd></div>
+  </dl>
+  <div className="released-v3-source">
+   <h5>Nguồn và phạm vi</h5>
+   <p className="released-v3-attribution">{hasSourceLabel(c.attributionVi)?c.attributionVi:<><strong>Nguồn: </strong>{c.attributionVi}</>}</p>
+   <PublicProvenanceNote provenance={c.provenance}/>
+   {ownDisclosure&&<p className="released-v3-disclosure">{c.sourceDisclosureVi}</p>}
+   <p className="released-v3-relation"><strong>Phạm vi và điểm chưa thống nhất: </strong>{c.relationNoticeVi}</p>
+  </div>
+  <details className="released-v3-details">
+   <summary>Chi tiết và nguồn</summary>
+   <p>{c.sourceExplanationVi}</p>
+   <p>{c.attributionVi}</p>
+   <p>{SCOPE_NOTE}</p>
+  </details>
+ </article>;
+}
 export default function ReleasedV3Readings({interpretations,starName,palaceName,undetermined=false}){
  if(!interpretations?.length)return null;
- return <section aria-label={`${starName} tại cung ${palaceName} — diễn giải đã phát hành`}>
+ return <section className="released-v3-readings" aria-label={`${starName} tại cung ${palaceName} — diễn giải đã phát hành`}>
   <h3>{starName} tại cung {palaceName}</h3>
-  {interpretations.map((c,index)=><article key={index}>
-   <p><strong>{CONTEXT_POLARITIES[c.polarity]}</strong> · Diễn giải theo sách cổ tại cung đang xem</p>
-   {c.cohostStarIds.length>0&&<p>Sao nêu trong điều kiện: {c.cohostStarIds.map(id=>CONTEXT_STAR_NAMES[id]).join(', ')}.</p>}
-   {c.paragraphs.map((text,i)=><p key={i}>{text}</p>)}
-   <p><strong>Điều kiện: </strong>{c.conditionVi}</p>
-   <p><strong>Loại trừ: </strong>{c.exclusionVi}</p>
-   <p><strong>Lưu ý: </strong>{c.cautionVi}</p>
-   <p><strong>Nguồn: </strong>{c.attributionVi}</p>
-   <p><strong>Phạm vi và điểm chưa thống nhất: </strong>{c.relationNoticeVi}</p>
-   <PublicProvenanceNote provenance={c.provenance}/>
-   {c.sourceDisclosureVi!==c.provenance.noteVi&&<p>{c.sourceDisclosureVi}</p>}
-   <details><summary>Chi tiết và nguồn</summary><p>{c.sourceExplanationVi}</p><p>{c.attributionVi}</p><p>Đây là diễn giải cho sao tại cung này; không phải kết luận cho toàn cung hay toàn lá số.</p></details>
-  </article>)}
-  {undetermined&&<p role="note">{UNDETERMINED_NOTE}</p>}
+  <p className="released-v3-context">Diễn giải riêng cho sao này tại cung này, kèm điều kiện, loại trừ và nguồn.</p>
+  {interpretations.map((c,index)=><Reading key={index} c={c} index={index} total={interpretations.length}/>)}
+  {undetermined&&<p role="note" className="released-v3-undetermined">{UNDETERMINED_NOTE}</p>}
  </section>;
 }

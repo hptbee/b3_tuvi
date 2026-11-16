@@ -353,7 +353,8 @@ export async function buildReleasedSynthesis(input, options = {}) {
             periodDependent: [], periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
             domain: {
                 activeDecisions: active,
-                d4: { contract: 'D4-SYNTHESIS-METHOD/v1', status: status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED') },
+                // MDC-D4/1#D4-A is the staged AUTHORITY_V2 key for D4-SYNTHESIS-METHOD/v1 (no record or scope exists, so INACTIVE today). Metadata only.
+                d4: { contract: 'D4-SYNTHESIS-METHOD/v1', decision: DK.D4_A, status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED') },
                 // Scoped: each authority has its own key and scope. A key being active never decides a chart-dependent leaf (leafOutcome).
                 brightness: {
                     menh: { authority: BRIGHTNESS_AUTHORITY.MENH_D1, decision: DK.D1, scope: ['menh'], status: keyStatus(DK.D1) },
