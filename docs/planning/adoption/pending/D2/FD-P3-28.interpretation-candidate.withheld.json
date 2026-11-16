@@ -1,0 +1,59 @@
+{
+  "schema": "b3-p3-formation-interpretation-candidates/1",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "notice": "Author draft only. Not reviewed, not registered, not released, not served by any API. A structural APPLIES never authorises this text (D2-R3). It is bound to one definition by id and by the proposed D2P-2 digest. Any change to the definition, span or digest algorithm invalidates it. The author does not review it; an independent registered AI editorial reviewer must.",
+  "authoredBy": "AI author (Claude Opus 5.5), branch domain/d2-d4-d7-adoption-readiness from main 1120e1f4",
+  "supersedesDraft": {
+    "candidateId": "P3C-28-01",
+    "file": "docs/engineering/p3-formation-catalog/interpretation-candidates.withheld.json",
+    "why": "P3C-28-01 omits the source's adverse evaluation of the configuration ('nên rất mờ ám xấu xa') and the limb 'hoang đàng'. P3C-28-02 keeps every adverse limb at source strength (OD-INTERP-02). P3C-28-01 is left unchanged in its own file."
+  },
+  "candidates": [
+    {
+      "candidateId": "P3C-28-02",
+      "definitionId": "FD-P3-28",
+      "formationId": "combo_28",
+      "formationName": "Phiếm Thủy Đào Hoa",
+      "anchors": ["menh"],
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "locator": "phu-giai/84",
+      "spanFile": "docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt",
+      "decisionFile": "docs/knowledge/decisions/phiem-thuy-dao-hoa.json",
+      "sourceDecision": "AI_ACCEPTED (dual AI review, both PARTIAL; expertVerified false)",
+      "passageDigest": "82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d",
+      "definitionDigestDraft": "7de69be0cb80edb3ff79c4b56d171bfa8e22f76a1fbaa2ab8869b9af489903df",
+      "definitionDigestV1": "3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd",
+      "definitionDigestV1Method": "sha256 of JSON.stringify of the frozen catalogV1.js definition with object keys sorted recursively (proposed D2P-2 / MDC-D2/1 S2; not adopted)",
+      "polarity": "ADVERSE",
+      "text": "Theo sách ghi, cung Mệnh an tại Hợi hoặc Tý có Tham Lang tọa thủ, gặp Kình Dương hoặc Đà La đồng cung, gọi là cách Phiếm Thủy Đào Hoa; sách chê cách này là rất mờ ám, xấu xa. Sách ví Tham Lang ở đây như hoa đào trôi nổi trên dòng nước, và ghi rằng người có cách này là người chơi bời, hoang đàng, thường lang thang nay đây mai đó.",
+      "scope": "Đây là lời cổ thư về một cách cục theo một nguồn, không phải nhận định chắc chắn về một người cụ thể.",
+      "clauses": [
+        { "clauseId": "C1", "role": "CONDITION", "polarity": "NEUTRAL", "spanLine": 2, "encodedAs": "readings[R].condition: branch menh in Hợi/Tý AND tham_lang target AND (kinh_duong OR da_la) target any" },
+        { "clauseId": "C2", "role": "EVALUATION", "polarity": "ADVERSE", "spanLine": 2, "sourceStrength": "rất (very) mờ ám xấu xa; kept unsoftened" },
+        { "clauseId": "C3", "role": "IMAGE", "polarity": "ADVERSE", "spanLine": 2, "note": "simile of a peach blossom adrift on water; the heading line 1 names the formation" },
+        { "clauseId": "C4", "role": "CHARACTER", "polarity": "ADVERSE", "spanLine": 2, "sourceStrength": "chơi bời, hoang đàng, thường lang thang nay đây mai đó; all three limbs kept" }
+      ],
+      "favourableLimbs": [],
+      "omittedSourceContent": [],
+      "safety": {
+        "medical": "none in source",
+        "mortality": "none in source",
+        "fertility": "none in source",
+        "moralCharacter": "present and adverse; OD-INTERP-02 forbids softening; traditional framing and one-source attribution kept"
+      },
+      "encodingNotes": [
+        "The heading says 'ngộ Dương, Đà' and the gloss says 'gặp Kình đồng cung, hay gặp Đà đồng cung'. Kình Dương and Đà La always sit two branches apart, so both are never in the same palace and only the 'either' reading can be satisfied. The encoding uses target any, which matches the gloss.",
+        "Structural cohort (1,152 engine casts, local oracle run, not a test): APPLIES 2, DOES_NOT_APPLY 1,150 (docs/engineering/p3-formation-catalog/README.md section 3).",
+        "FX-02: FD-P3-27 (Cự Hỏa Kình Dương) is structurally exclusive with FD-P3-28, so the two never co-occur at Mệnh."
+      ],
+      "blockers": [
+        "D2_NOT_ADOPTED (MDC-D2/1 S1, S2, S3 not adopted)",
+        "EDITORIAL_REVIEW_NOT_PERFORMED",
+        "NO_RELEASE_PATH_FOR_FORMATION_PROSE (no formation unit type in the V3 release artifact; coordinator-owned)",
+        "HTTP_UI_INTEGRATION_NOT_BUILT"
+      ]
+    }
+  ]
+}

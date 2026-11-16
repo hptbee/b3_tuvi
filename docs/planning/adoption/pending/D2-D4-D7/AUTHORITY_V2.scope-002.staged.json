@@ -1,0 +1,34 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off scope extension of the AUTHORITY_V2 lane: adds contracts MDC-D2/1, MDC-D4/1 and MDC-D7/1 only (minimal D-2, D-4 and D-7 adoptions, docs/planning/adoption/pending/D2|D4|D7/*.decision-record.md). It is not a reusable policy; any further scope extension needs a new owner decision on the mechanism. Scope only: this file adopts no decision and activates nothing; each contract still needs its own pinned owner record.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-D2-MIN-01",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>",
+    "verbatim": "<OWNER_VERBATIM: the owner's comment text, copied exactly>",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-D2/1",
+      "decisions": [
+        "D2-STRUCT",
+        "D2-DIGEST",
+        "D2-UNIT"
+      ]
+    },
+    {
+      "contractId": "MDC-D4/1",
+      "decisions": [
+        "D4-A"
+      ]
+    },
+    {
+      "contractId": "MDC-D7/1",
+      "decisions": [
+        "D7-LN1"
+      ]
+    }
+  ]
+}
