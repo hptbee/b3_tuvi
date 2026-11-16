@@ -1,16 +1,16 @@
 # Tử Vi current status
 
 <!-- BEGIN VERIFIED STATUS 2026-11-16 -->
-## Live consolidated status — 2026-11-16 (main `987e9017`, after #663)
+## Live consolidated status — 2026-11-16 (main `3cdc1383`, after #665–#667)
 
 **Authority:** this section supersedes older dated status paragraphs, feature tables and PR checkpoints below. Recount on the latest `main` after every new merge. The baseline SHA here is the **pre-documentation-update** commit, not a permanent HEAD.
 
 | Workstream / denominator | Verified committed artifact or evidence | Completion boundary / outstanding work |
 | --- | --- | --- |
-| General Chính Tinh, 14 identities | **13/14 RELEASED (92.86%)** | **1 WITHHELD (`thien_luong`):** PR #663 implemented [OD-REV-CLAIMS-02](adoption/OD-REV-CLAIMS-02.decision.md) (`claimsPatch` on `star-library-v2`) and released `thai_duong` (`.r2` `54bcdd958d93`) and `thai_am` (`.r2` `0943e4fb8582`). `thien_luong.r2` (`740f0f2c78fc`) was rejected in independent review; `thien_luong.r3` (`REVISIONS-6.json`, `39e597895d6b`) fixes all findings and stays `WITHHELD` (`AI_NO_DECISION`), awaiting 1 fresh `claude-opus-5-5` review once quota resets (`2026-11-22T14:45:23Z`). |
+| General Chính Tinh, 14 identities | **13/14 RELEASED (92.86%)** | **1 WITHHELD (`thien_luong`):** `thien_luong.r3` (`REVISIONS-6.json`, `39e597895d6b`) stays `WITHHELD` (`AI_NO_DECISION`), awaiting 1 fresh `claude-opus-5-5` review once Anthropic Claude quota resets (`2026-11-22T14:45:23Z`; verified 0% quota at `2026-11-16T17:54+07:00`). |
 | General Phụ Tinh, 79 identities | **79/79 RELEASED (100%)** | Maintain source/rights caveats; 100% library publication does not imply 948 palace readings. |
-| V3 contextual registered records | **178/192 RELEASED (92.71%)**, 14 WITHHELD | **179 major records (13 WITHHELD)** + **13 supporting records (1 WITHHELD)**. Ratio is of registered records only, not project completion. |
-| Chính Tinh × functional palace | **121/168 distinct cells RELEASED (72.02%)** | **47 remaining:** 16 NOD, 4 BD1, 3 BD3, 17 BOD, 3 SL, 4 NS. NOD is *not* release-ready, only free of a recorded inactive domain-decision key. |
+| V3 contextual registered records | **178/208 RELEASED (85.58%)**, 30 WITHHELD | **195 major records (29 WITHHELD)** + **13 supporting records (1 WITHHELD)**. #665 fixed `tu_tuc:thien_dong:1` & `tat_ach:da_la:1` (`REVISIONS-26.json`, now `AI_NO_DECISION`); #666 registered 8 pre-authored NOD units across 6 cells; #667 authored/registered `M3:menh:that_sat:02` + 7 new NOD P2 units across 7 cells. All **18** new/revised records are clean `AI_NO_DECISION` awaiting `claude-opus-5-5` review. |
+| Chính Tinh × functional palace | **121/168 distinct cells RELEASED (72.02%); 137/168 cells (81.55%) have registered units** | **47 unreleased cells:** 16 already have registered `WITHHELD` units (including 14 newly registered in #666/#667 + `quan_loc:thai_am` + `tu_tuc:thien_dong`), 4 BD1 (`TD-DN-GRADE-P2`), 3 BD3 (`D3-HUA-AGREE`), 17 BOD (remaining non-delegable domain terms / `menh:thai_duong` awaiting M3-D1+D8a dual-record wiring), 3 SL, 4 NS. |
 | Phụ Tinh × functional palace | **11/948 distinct cells RELEASED (1.16%)** from 12 released V3 units | 1 contextual WITHHELD unit (Đà La × Tật Ách). This 948-cell denominator is a research space, not 948 guaranteed publishable interpretations. |
 | Phụ Tinh research, Wave 3 | **93 newly upgraded SOURCE_READY cells; 47 private draft proposals across 45 cells** | Wave-3 packet/source classification is separate from older Wave-2 census. Wave-2 generated table counts 11 RELEASED, 12 SOURCE_READY, 79 SOURCE_LIMITED, 846 NO_SOURCE; do not sum classes from different snapshots. Wave-3 registration: 3 units, 2 RELEASED, 1 WITHHELD. |
 | P3 formations | **36/63 researched formations structurally encoded; 46 executable definitions** | 0 public formation interpretations; D-2 not adopted, source/witness/review gates remain. |
@@ -21,7 +21,7 @@
 
 **API milestone (#661, #663):** `GET /api/stars` returns a 14-entry compact metadata index (`2,305` bytes across both 11/14 and 13/14 released states); full detail remains at `GET /api/stars/:starId` (7,035 bytes for `thai_duong`, 8,731 bytes for `thai_am`, 166-byte withheld envelope for `thien_luong`). External clients depending on index-embedded `content` require compatibility review.
 
-**Repository integration:** #663 has merged (`987e9017`); there were **0 open PRs at this snapshot**. Empty PR backlog is not equivalent to an empty project backlog. #638 (J2:604), #640–#641, #653, #656, #657, #659, #661, #662 and #663 are already merged; do not reschedule their completed changes.
+**Repository integration:** #665 (`REVISIONS-26`), #666 (6 pre-authored NOD cohorts / 8 units), and #667 (`M3:menh:that_sat:02` + 7 new NOD P2 units) have merged to `main` (`3cdc1383`); there were **0 open PRs at this snapshot**. Empty PR backlog is not equivalent to an empty project backlog. #638, #640–#641, #653, #656, #657, #659, #661–#667 are already merged; do not reschedule their completed changes.
 
 **Publication semantics:** `RESEARCHED` ≠ `AUTHORED` ≠ `REGISTERED` ≠ `REVIEWED` ≠ `RELEASED` ≠ `runtime-authorized` ≠ `served on a matching server-cast chart` ≠ `deployed`. A PR merge, an AI recommendation or a private preview grants none of the later states by itself. Source authentication, edition rights and expert validation are separate from digest-bound AI review.
 
