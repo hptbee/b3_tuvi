@@ -77,3 +77,18 @@ This is an AI primary analysis for a **draft** AI-delegated domain decision. It 
 - **E2 — 見 … 湊.** J2:839 見羊陀火鈴湊 and J2:808 見羊陀火鈴空劫，湊勞心欠安. Reading A: 見 governs (host presence, opposite/三方 disclosed or UNRESOLVED). Reading B: 湊 widens to tam phương tứ chính (outside host UNRESOLVED). Both give EXCLUDED on host presence and UNRESOLVED when a member sits only outside the host in 三方; the draft counts them as chart-dependent.
 - **E3 — 獨守 and auspicious co-stars.** J2:678, 680, 761, 839 (see S3). Whether the SOLO-DEF supporting arm is acceptable with only a disclosure, or whether NO_OTHER_STAR must become computable first.
 - **E4 — "set membership stays under MDC-P2SETS/1".** If the intent was to extend P2-SETS S1 (吉) and S3 (殺) to supporting units as well, that is a separate statement this draft does not contain. S1 would also need a rule for softening tails (J2:684, 785, 843, 627), which clause (a) leaves out.
+
+## Revision 2: author response to the adversarial review
+
+The independent adversarial review ([SUPCTX.adversarial-review.md](SUPCTX.adversarial-review.md), `claude-fable-5-2`) is ACCEPT-WITH-CHANGES on S1-S4. The author accepts every required change. The contract statements are now the reviewer's exact texts. The analysis above is kept as first written; where it conflicts with this section, this section prevails.
+
+- **S1.** Narrowed in three ways:
+  - Only a tail that contradicts a favourable or neutral base excludes it. An aggravating tail never excludes an adverse base (J2:682, 627, 709).
+  - Only verbs that S2 decides count.
+  - An undecided adverse limb of the same entry is disclosed. This covers the 有空劫 limbs at J2:569 and 570, and the 廉貞同早刑 limb at J2:838.
+- **S2.** 湊 is dropped as a zone verb (J2:781, 808, 823, 839). A listed star found only in the opposite palace now gives UNRESOLVED, not a disclosure. Bare 會 is evaluated so that every DSP-64 reading agrees.
+- **S3.** The draft's flag-only approach is replaced by the reviewer's three-way rule. This answers the J2:678/680/761/811/814/839 counter-evidence. 單守 is dropped because its only cited instance (J2:507) is an essay line. J2:807 stays UNRESOLVED.
+- **S4.** The text is applied rather than deferred. A 水 star at 寅 is now UNRESOLVED, because SZ-A and SZ-B differ there. The 有製 / 無製 clause is dropped, since J2:622 is a major-star line.
+- **Scope.** Section introductions (J2:601, 604) and 鬥君 lines (J2:711, 815, 846) are now excluded explicitly. None of the 47 wave 3 proposals uses one of these lines.
+- **Escalations.** E1 resolves to reading B, E2 to reading A, and E3 to the three-way S3 rule. E4 is not blocking.
+- **Unlock counts.** Recomputed in the README (revision 2): 9 unlocked, 2 unlocked with a disclosed unresolved limb, 7 chart-dependent, 20 still blocked, 4 host-only and 5 out of scope. 20 of the 39 exclusions become computable.

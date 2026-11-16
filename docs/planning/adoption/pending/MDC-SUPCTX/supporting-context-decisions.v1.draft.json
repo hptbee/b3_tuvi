@@ -1,8 +1,8 @@
 {
   "schema": "b3.p2-domain-decisions/1",
   "id": "SUP-CTX-DFR/1",
-  "status": "DRAFT_PENDING_ADVERSARIAL_REVIEW",
-  "statusNote": "DRAFT decision spec for coding conventions of single-star supporting entries in J2 quyen 2 palace sections, separate from M3-DFR/1 (docs/planning/m3-domain-decisions.v1.json) and P2-DFR/1 (backend/src/knowledge/semantics/domainContracts/p2-domain-decisions.v1.json), both unchanged. It activates nothing. It is not registered in contracts.js and has no pin. A decision here could become active only through an owner adoption or AI_DELEGATED_DOMAIN_DECISION record for MDC-SUPCTX/1 that is pinned and present on the trusted base after an owner merge. It names no owner, reviewer or signatory, authenticates no source and clears no rights.",
+  "status": "DRAFT_PENDING_LEAD_SELECTION",
+  "statusNote": "DRAFT revision 2 (adversarial review SUPCTX.adversarial-review.md applied). Decision spec for coding conventions of single-star supporting entries in J2 quyen 2 palace sections, separate from M3-DFR/1 (docs/planning/m3-domain-decisions.v1.json) and P2-DFR/1 (backend/src/knowledge/semantics/domainContracts/p2-domain-decisions.v1.json), both unchanged. It activates nothing. It is not registered in contracts.js and has no pin. A decision here could become active only through an AI_DELEGATED_DOMAIN_DECISION or owner adoption record for MDC-SUPCTX/1 that is pinned and present on the trusted base after an owner merge. It names no owner, reviewer or signatory, authenticates no source and clears no rights.",
   "preparedOn": "2026-11-16",
   "baseline": { "branch": "main", "commit": "747ddbfc631b1c9a3654f3fe66ba1ca051a05be0" },
   "reviewsContracts": ["docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md"],
@@ -12,16 +12,18 @@
       "id": "SUP-CTX-DFR-CONV/1",
       "contract": "MDC-SUPCTX/1",
       "statements": [
-        { "id": "S1", "decision": "SUP-EX1", "recommendation": "EX-1 entry level, adverse own tail, host presence", "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md", "requires": ["SUP-ZONE"] },
-        { "id": "S2", "decision": "SUP-ZONE", "recommendation": "bare 加/見 host presence (B3-ADJ-v1-016, P2-KIAN); unnamed-zone 會/湊 DSP-64 with outside-host members UNRESOLVED", "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md", "requires": [] },
-        { "id": "S3", "decision": "SUP-SOLO", "recommendation": "SOLO-DEF supporting arm; NO_OTHER_STAR disclosed not computable", "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md", "requires": [] },
-        { "id": "S4", "decision": "SUP-XIANGSHENG", "recommendation": "MDC-P2SETS/1 S4 (SZ-A′ + SZ-C′) restated for supporting units", "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md", "requires": [] }
+        { "id": "S1", "decision": "SUP-EX1", "recommendation": "EX-1 entry level: a tail contradicting a favourable or neutral base, host presence, SUP-ZONE verbs only; an adverse base is never excluded", "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md", "requires": ["SUP-ZONE"] },
+        { "id": "S2", "decision": "SUP-ZONE", "recommendation": "bare 加/見 host presence (B3-ADJ-v1-016, P2-KIAN), opposite-palace-only UNRESOLVED, 三方-only disclosed; bare 會 evaluated so every DSP-64 reading agrees; 湊 not a zone verb", "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md", "requires": [] },
+        { "id": "S3", "decision": "SUP-SOLO", "recommendation": "獨守/單居 three-way evaluation agreeing with SOLO-DEF supporting arm and NO_OTHER_STAR; NO_OTHER_STAR flag disclosed", "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md", "requires": [] },
+        { "id": "S4", "decision": "SUP-XIANGSHENG", "recommendation": "MDC-P2SETS/1 S4 (SZ-A′) restated: 相生 only at 寅 where SZ-A and SZ-B agree; 水 star UNRESOLVED; 有製/無製 not decided", "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md", "requires": [] }
       ],
       "notAdopted": [
         "吉 / 吉星 / 諸吉 / 會吉 and bare 殺 set membership for supporting units (MDC-P2SETS/1 S1, S3 do not reach them; no extension proposed)",
+        "softening and aggravating own tails against an adverse base",
+        "tail verbs other than 加, 見, 會 (有, 逢, 同, bare 湊)",
         "耗忌 identity, 多/少/眾 thresholds, 截路空亡, 權祿, 身命 scope, co-star identity (破殺)",
-        "tail verbs other than 加, 見, 會, 湊",
-        "star essays before J2:553 and J3 verses",
+        "有製 / 無製",
+        "major-star entries, joint-subject heads, 鬥君 lines, section introductions (J2:601, 604), star essays before J2:553 and J3 verses",
         "D3 Tứ Hóa operands (MDC-D3/1#L-10) and supporting-star brightness"
       ]
     }
