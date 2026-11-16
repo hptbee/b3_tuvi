@@ -1,0 +1,630 @@
+{
+  "schema": "b3.supporting-brightness-classification/1",
+  "totalFlaggedCells": 47,
+  "trueBrightnessCells": 46,
+  "falsePositiveCells": 1,
+  "narrowContractCandidateCells": 20,
+  "cells": [
+    {
+      "cell": "kinh_duong:menh",
+      "starId": "kinh_duong",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L453",
+        "W3-J2-L459"
+      ],
+      "lines": [
+        453,
+        459
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "kinh_duong:phuc_duc",
+      "starId": "kinh_duong",
+      "palaceId": "phuc_duc",
+      "rowIds": [
+        "W3-J2-L811"
+      ],
+      "lines": [
+        811
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "kinh_duong:dien_trach",
+      "starId": "kinh_duong",
+      "palaceId": "dien_trach",
+      "rowIds": [
+        "W3-J2-L784"
+      ],
+      "lines": [
+        784
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "kinh_duong:quan_loc",
+      "starId": "kinh_duong",
+      "palaceId": "quan_loc",
+      "rowIds": [
+        "W3-J2-L760"
+      ],
+      "lines": [
+        760
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "kinh_duong:no_boc",
+      "starId": "kinh_duong",
+      "palaceId": "no_boc",
+      "rowIds": [
+        "W3-J2-L732"
+      ],
+      "lines": [
+        732
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "kinh_duong:thien_di",
+      "starId": "kinh_duong",
+      "palaceId": "thien_di",
+      "rowIds": [
+        "W3-J2-L707"
+      ],
+      "lines": [
+        707
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "kinh_duong:tai_bach",
+      "starId": "kinh_duong",
+      "palaceId": "tai_bach",
+      "rowIds": [
+        "W3-J2-L657"
+      ],
+      "lines": [
+        657
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "da_la:menh",
+      "starId": "da_la",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L467",
+        "W3-J2-L472"
+      ],
+      "lines": [
+        467,
+        472
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "da_la:phuc_duc",
+      "starId": "da_la",
+      "palaceId": "phuc_duc",
+      "rowIds": [
+        "W3-J2-L812"
+      ],
+      "lines": [
+        812
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "da_la:no_boc",
+      "starId": "da_la",
+      "palaceId": "no_boc",
+      "rowIds": [
+        "W3-J2-L733"
+      ],
+      "lines": [
+        733
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "da_la:thien_di",
+      "starId": "da_la",
+      "palaceId": "thien_di",
+      "rowIds": [
+        "W3-J2-L708"
+      ],
+      "lines": [
+        708
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "da_la:tai_bach",
+      "starId": "da_la",
+      "palaceId": "tai_bach",
+      "rowIds": [
+        "W3-J2-L658"
+      ],
+      "lines": [
+        658
+      ],
+      "falsePositive": false,
+      "classification": "J2_PARTIAL_8BRANCH_JUSTIFIED"
+    },
+    {
+      "cell": "hoa_tinh:menh",
+      "starId": "hoa_tinh",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L479"
+      ],
+      "lines": [
+        479
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "hoa_tinh:quan_loc",
+      "starId": "hoa_tinh",
+      "palaceId": "quan_loc",
+      "rowIds": [
+        "W3-J2-L762"
+      ],
+      "lines": [
+        762
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "hoa_tinh:no_boc",
+      "starId": "hoa_tinh",
+      "palaceId": "no_boc",
+      "rowIds": [
+        "W3-J2-L734"
+      ],
+      "lines": [
+        734
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "hoa_tinh:tai_bach",
+      "starId": "hoa_tinh",
+      "palaceId": "tai_bach",
+      "rowIds": [
+        "W3-J2-L659"
+      ],
+      "lines": [
+        659
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "hoa_tinh:tu_tuc",
+      "starId": "hoa_tinh",
+      "palaceId": "tu_tuc",
+      "rowIds": [
+        "W3-J2-L629"
+      ],
+      "lines": [
+        629
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "hoa_tinh:huynh_de",
+      "starId": "hoa_tinh",
+      "palaceId": "huynh_de",
+      "rowIds": [
+        "W3-J2-L573"
+      ],
+      "lines": [
+        573
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "linh_tinh:menh",
+      "starId": "linh_tinh",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L485"
+      ],
+      "lines": [
+        485
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "linh_tinh:dien_trach",
+      "starId": "linh_tinh",
+      "palaceId": "dien_trach",
+      "rowIds": [
+        "W3-J2-L787"
+      ],
+      "lines": [
+        787
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "linh_tinh:quan_loc",
+      "starId": "linh_tinh",
+      "palaceId": "quan_loc",
+      "rowIds": [
+        "W3-J2-L763"
+      ],
+      "lines": [
+        763
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "linh_tinh:no_boc",
+      "starId": "linh_tinh",
+      "palaceId": "no_boc",
+      "rowIds": [
+        "W3-J2-L735"
+      ],
+      "lines": [
+        735
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "linh_tinh:tai_bach",
+      "starId": "linh_tinh",
+      "palaceId": "tai_bach",
+      "rowIds": [
+        "W3-J2-L660"
+      ],
+      "lines": [
+        660
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "linh_tinh:tu_tuc",
+      "starId": "linh_tinh",
+      "palaceId": "tu_tuc",
+      "rowIds": [
+        "W3-J2-L630"
+      ],
+      "lines": [
+        630
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "linh_tinh:huynh_de",
+      "starId": "linh_tinh",
+      "palaceId": "huynh_de",
+      "rowIds": [
+        "W3-J2-L574"
+      ],
+      "lines": [
+        574
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_PALACE_TABLE"
+    },
+    {
+      "cell": "loc_ton:menh",
+      "starId": "loc_ton",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L436",
+        "W3-J2-L442"
+      ],
+      "lines": [
+        436,
+        442
+      ],
+      "falsePositive": false,
+      "classification": "NO_J2_TABLE_OR_FALSE_POSITIVE"
+    },
+    {
+      "cell": "loc_ton:dien_trach",
+      "starId": "loc_ton",
+      "palaceId": "dien_trach",
+      "rowIds": [
+        "W3-J2-L783"
+      ],
+      "lines": [
+        783
+      ],
+      "falsePositive": true,
+      "classification": "FALSE_POSITIVE_HOST_ONLY"
+    },
+    {
+      "cell": "van_xuong:menh",
+      "starId": "van_xuong",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L388",
+        "W3-J2-L394",
+        "W3-J2-L398"
+      ],
+      "lines": [
+        388,
+        394,
+        398
+      ],
+      "falsePositive": false,
+      "classification": "J2_TABLE_MISSING_XIAN_WANG_LOW_YIELD"
+    },
+    {
+      "cell": "van_xuong:phu_mau",
+      "starId": "van_xuong",
+      "palaceId": "phu_mau",
+      "rowIds": [
+        "W3-J2-L836"
+      ],
+      "lines": [
+        836
+      ],
+      "falsePositive": false,
+      "classification": "J2_TABLE_MISSING_XIAN_WANG_LOW_YIELD"
+    },
+    {
+      "cell": "van_xuong:phuc_duc",
+      "starId": "van_xuong",
+      "palaceId": "phuc_duc",
+      "rowIds": [
+        "W3-J2-L806"
+      ],
+      "lines": [
+        806
+      ],
+      "falsePositive": false,
+      "classification": "J2_TABLE_MISSING_XIAN_WANG_LOW_YIELD"
+    },
+    {
+      "cell": "van_xuong:quan_loc",
+      "starId": "van_xuong",
+      "palaceId": "quan_loc",
+      "rowIds": [
+        "W3-J2-L755"
+      ],
+      "lines": [
+        755
+      ],
+      "falsePositive": false,
+      "classification": "J2_TABLE_MISSING_XIAN_WANG_LOW_YIELD"
+    },
+    {
+      "cell": "van_xuong:no_boc",
+      "starId": "van_xuong",
+      "palaceId": "no_boc",
+      "rowIds": [
+        "W3-J2-L727"
+      ],
+      "lines": [
+        727
+      ],
+      "falsePositive": false,
+      "classification": "J2_TABLE_MISSING_XIAN_WANG_LOW_YIELD"
+    },
+    {
+      "cell": "van_xuong:tai_bach",
+      "starId": "van_xuong",
+      "palaceId": "tai_bach",
+      "rowIds": [
+        "W3-J2-L653"
+      ],
+      "lines": [
+        653
+      ],
+      "falsePositive": false,
+      "classification": "J2_TABLE_MISSING_XIAN_WANG_LOW_YIELD"
+    },
+    {
+      "cell": "van_xuong:phu_the",
+      "starId": "van_xuong",
+      "palaceId": "phu_the",
+      "rowIds": [
+        "W3-J2-L592"
+      ],
+      "lines": [
+        592
+      ],
+      "falsePositive": false,
+      "classification": "J2_TABLE_MISSING_XIAN_WANG_LOW_YIELD"
+    },
+    {
+      "cell": "van_khuc:menh",
+      "starId": "van_khuc",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L403"
+      ],
+      "lines": [
+        403
+      ],
+      "falsePositive": false,
+      "classification": "J2_FULL_TABLE_JUSTIFIED"
+    },
+    {
+      "cell": "van_khuc:phu_mau",
+      "starId": "van_khuc",
+      "palaceId": "phu_mau",
+      "rowIds": [
+        "W3-J2-L837"
+      ],
+      "lines": [
+        837
+      ],
+      "falsePositive": false,
+      "classification": "J2_FULL_TABLE_JUSTIFIED"
+    },
+    {
+      "cell": "van_khuc:dien_trach",
+      "starId": "van_khuc",
+      "palaceId": "dien_trach",
+      "rowIds": [
+        "W3-J2-L781"
+      ],
+      "lines": [
+        781
+      ],
+      "falsePositive": false,
+      "classification": "J2_FULL_TABLE_JUSTIFIED"
+    },
+    {
+      "cell": "van_khuc:quan_loc",
+      "starId": "van_khuc",
+      "palaceId": "quan_loc",
+      "rowIds": [
+        "W3-J2-L756"
+      ],
+      "lines": [
+        756
+      ],
+      "falsePositive": false,
+      "classification": "J2_FULL_TABLE_JUSTIFIED"
+    },
+    {
+      "cell": "van_khuc:no_boc",
+      "starId": "van_khuc",
+      "palaceId": "no_boc",
+      "rowIds": [
+        "W3-J2-L728"
+      ],
+      "lines": [
+        728
+      ],
+      "falsePositive": false,
+      "classification": "J2_FULL_TABLE_JUSTIFIED"
+    },
+    {
+      "cell": "van_khuc:tat_ach",
+      "starId": "van_khuc",
+      "palaceId": "tat_ach",
+      "rowIds": [
+        "W3-J2-L679"
+      ],
+      "lines": [
+        679
+      ],
+      "falsePositive": false,
+      "classification": "J2_FULL_TABLE_JUSTIFIED"
+    },
+    {
+      "cell": "van_khuc:tai_bach",
+      "starId": "van_khuc",
+      "palaceId": "tai_bach",
+      "rowIds": [
+        "W3-J2-L654"
+      ],
+      "lines": [
+        654
+      ],
+      "falsePositive": false,
+      "classification": "J2_FULL_TABLE_JUSTIFIED"
+    },
+    {
+      "cell": "van_khuc:tu_tuc",
+      "starId": "van_khuc",
+      "palaceId": "tu_tuc",
+      "rowIds": [
+        "W3-J2-L626"
+      ],
+      "lines": [
+        626
+      ],
+      "falsePositive": false,
+      "classification": "J2_FULL_TABLE_JUSTIFIED"
+    },
+    {
+      "cell": "ta_phu:menh",
+      "starId": "ta_phu",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L417"
+      ],
+      "lines": [
+        417
+      ],
+      "falsePositive": false,
+      "classification": "NO_REPO_TABLE"
+    },
+    {
+      "cell": "ta_phu:quan_loc",
+      "starId": "ta_phu",
+      "palaceId": "quan_loc",
+      "rowIds": [
+        "W3-J2-L757"
+      ],
+      "lines": [
+        757
+      ],
+      "falsePositive": false,
+      "classification": "NO_REPO_TABLE"
+    },
+    {
+      "cell": "ta_phu:no_boc",
+      "starId": "ta_phu",
+      "palaceId": "no_boc",
+      "rowIds": [
+        "W3-J2-L729"
+      ],
+      "lines": [
+        729
+      ],
+      "falsePositive": false,
+      "classification": "NO_REPO_TABLE"
+    },
+    {
+      "cell": "huu_bat:menh",
+      "starId": "huu_bat",
+      "palaceId": "menh",
+      "rowIds": [
+        "W3-J2-L428"
+      ],
+      "lines": [
+        428
+      ],
+      "falsePositive": false,
+      "classification": "NO_REPO_TABLE"
+    },
+    {
+      "cell": "huu_bat:quan_loc",
+      "starId": "huu_bat",
+      "palaceId": "quan_loc",
+      "rowIds": [
+        "W3-J2-L758"
+      ],
+      "lines": [
+        758
+      ],
+      "falsePositive": false,
+      "classification": "NO_REPO_TABLE"
+    }
+  ]
+}
