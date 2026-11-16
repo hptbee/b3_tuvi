@@ -3,8 +3,9 @@
 // evaluator's own unit tests plus the V2 build's handling of the legacy ledger. Every approval below is an ISOLATED,
 // IN-MEMORY TEST FIXTURE with fixture reviewer ids; nothing here writes a decision to the committed ledger, and the
 // committed V1 ledger is asserted to hold no decision at all. Under policy V2 the committed artifact releases exactly
-// tu_vi (its AI approval, fixtures/aiReleaseFixtures.mjs RELEASED_STAR_IDS); a "nothing released" premise is built
-// from the committed inputs with that approval removed in memory (withoutApprovals), never asserted of the repository.
+// the six stars with a committed AI approval (fixtures/aiReleaseFixtures.mjs RELEASED_STAR_IDS); a "nothing released"
+// premise is built from the committed inputs with those approvals removed in memory (withoutApprovals), never asserted
+// of the repository.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STAR_IDS, buildPublicContent, contentDigestOf, sha256Hex } from '../src/knowledge/stars/starContent.js';
@@ -71,7 +72,7 @@ function assertLegacyState(inputs, releasedV2) {
     assert.deepEqual(deriveStarRelease(withoutApprovals(inputs)).artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
 }
 
-test('committed state: no reviewer, no V1 decision, legacy ledger in sync, every star withheld under V1; under V2 exactly tu_vi', () => {
+test('committed state: no reviewer, no V1 decision, legacy ledger in sync, every star withheld under V1; under V2 exactly RELEASED_STAR_IDS', () => {
     assertLegacyState(committed, RELEASED_STAR_IDS);
 });
 
@@ -86,7 +87,8 @@ test('with a per-record revision applied, the legacy ledger is unchanged, still 
     const revised = { ...committed, packet: effective.packet, revisions };
     assert.notEqual(JSON.parse(revised.packet).records.find((r) => r.starId === 'tu_vi').contentDigest, tuVi.contentDigest, 'premise: the revision changed tu_vi');
     assert.equal(revised.ledger, committed.ledger, 'the V1 ledger is not touched');
-    // The fixture revision replaces tu_vi.r1 and r2: tu_vi's digest is no longer the approved one, so V2 releases nothing.
+    // The fixture revision file replaces every committed revision (tu_vi.r1/r2 and the r1 of the other stars): no
+    // record is at an approved digest any more, so V2 releases nothing.
     assertLegacyState(revised, []);
     // Against the effective packet the V1 ledger drifts for tu_vi only: expected, because it is history and not synced.
     assert.match(ledgerDrift(revised.packet, revised.ledger).join('\n'), /out of sync/);
@@ -214,8 +216,8 @@ test('fail closed: missing, malformed, duplicate-key and duplicate-entry files w
         assert.deepEqual(evaluation.eligibleStarIds, [], reason);
         assert(evaluation.fileReasons.includes(reason), `${reason}: got ${evaluation.fileReasons}`);
         // V2: no V1 file releases anything. A broken packet or reviewer list (both V2 inputs) withholds every star even
-        // with the committed AI approval; a broken V1 ledger changes nothing (exactly tu_vi, by its AI approval); and
-        // over the committed inputs with that approval removed nothing is released.
+        // with the committed AI approvals; a broken V1 ledger changes nothing (exactly RELEASED_STAR_IDS, by their AI
+        // approvals); and over the committed inputs with those approvals removed nothing is released.
         const expected = Object.hasOwn(texts, 'packet') || Object.hasOwn(texts, 'reviewers') ? [] : RELEASED_STAR_IDS;
         assert.deepEqual(released(deriveStarRelease({ ...committed, reviewers: reviewersText(), ...texts }).artifact), expected, reason);
         assert.deepEqual(released(deriveStarRelease({ ...withoutApprovals(committed), reviewers: reviewersText(), ...texts }).artifact), [], reason);
@@ -234,8 +236,9 @@ test('fail closed: missing, malformed, duplicate-key and duplicate-entry files w
 test('build (policy V2): a complete V1 approval no longer releases anything; legacy ledger sync never touches decisions', () => {
     const ledger = ledgerText(committed.packet, approveAll(['thai_am']));
     assert.deepEqual(evaluate({ ledger }).eligibleStarIds, ['thai_am'], 'the V1 evaluator still evaluates its own gates');
-    assert.deepEqual(deriveStarRelease({ ...committed, ledger, reviewers: reviewersText() }).evaluation.eligibleStarIds, RELEASED_STAR_IDS, 'the build consults only the AI ledger: thai_am is not released, tu_vi is by its AI approval');
-    // Over the committed inputs with the AI approval removed (in memory), the complete V1 approval releases nothing.
+    assert.deepEqual(deriveStarRelease({ ...committed, ledger, reviewers: reviewersText() }).evaluation.eligibleStarIds, RELEASED_STAR_IDS, 'the build consults only the AI ledger: thai_am is not released, RELEASED_STAR_IDS are by their AI approvals');
+    assert.equal(RELEASED_STAR_IDS.includes('thai_am'), false, 'premise: thai_am has no committed AI approval');
+    // Over the committed inputs with the AI approvals removed (in memory), the complete V1 approval releases nothing.
     const { artifact, evaluation } = deriveStarRelease({ ...withoutApprovals(committed), ledger, reviewers: reviewersText() });
     assert.deepEqual(evaluation.eligibleStarIds, [], 'the build consults only the AI ledger');
     for (const item of artifact.stars) assert.deepEqual(item, { starId: item.starId, publication: 'withheld' });

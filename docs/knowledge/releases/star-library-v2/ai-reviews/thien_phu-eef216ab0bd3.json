@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_phu",
+  "reviewedDigest": "eef216ab0bd39e8f85a0594f25bae3bdba5ea9561c894b9c2578133fba6c7d5f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:05:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match W2:73, W2:237, QA_thien_phu:3, QA_thien_phu:5, W1_K:129 and W1_I:37 (Thổ, Nam Đẩu). Wealth readings render QA_thien_phu:3, 5, 7 and 8 faithfully (祿庫，命逢終是富; 萬傾置田莊，家資無論數; 職掌財帛、田宅、衣祿; 逢祿存武曲巨萬之富; 會吉皆為富貴之基; 福吉星，四外無不足，男人食天祿). Temperament and appearance render W2:237 and QA_thien_phu:5 faithfully.",
+          "locator": "paragraphs[0]-paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Stem and palace conditions in paragraphs[5] match W2:237 (寅午戌亥卯未 六己 貴格; 巳酉丑 乙丙戊辛 文武財官; 亥卯未辰酉 甲庚 不貴，先大後小，有始無終; 女命 清白機巧 旺夫益子, 紫微左右同垣 命婦) and QA_thien_phu:5 (女命 清正機巧 旺夫益子; 僧道宜之有師號). The 令星 title alternative is correctly tied to the other-edition table (W1_K:141) per SKV2-A-11.",
+          "locator": "paragraphs[1], paragraphs[5]; W1_K:141-141"
+        },
+        {
+          "severity": "LOW",
+          "text": "'gặp Lộc Tồn, Vũ Khúc thì có của cải hàng vạn' drops the certainty marker 必 (必有巨萬之富); the reading is slightly weaker than the source, not inverted.",
+          "locator": "paragraphs[2]; QA_thien_phu:5-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The QA 'không luận cung nào cũng tốt' is presented together with the limits stated in the same answer: Điền Trạch/Tài Bạch miếu lạc, Nô Bộc/Tướng Mạo hãm yếu, Huynh Đệ bình thường, Không Vong cô lập, 不可一例而推斷, and 不喜四殺沖破. The broadly_auspicious label carries the hãm yếu limit. The miếu/vượng condition for 'ắt đỗ cao' and the stem/palace conditions are kept exactly.",
+          "locator": "paragraphs[0], paragraphs[3], paragraphs[4], facts.themes[4]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source is predominantly favourable and the record keeps that, while preserving the adverse readings: gian trá with Kình Đà Hỏa Linh, Giáp/Canh không quý, trước lớn sau nhỏ, có đầu không đuôi, hãm yếu palaces and cô lập with Không Vong. Omitted verses (W2:244-252) are omitted on both sides and disclosed by category.",
+          "locator": "paragraphs[3]-paragraphs[5], paragraphs[9]"
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs[4] gives the QA statement that a female chart 'dù bị xung phá cũng luận là tốt' (雖見沖破，亦以善論); the excluded female verse W2:249 says the opposite for 火鈴羊陀 沖會 (性格庸常多蹇昧，六親相背子難招，只好空門). The general sát-tinh contradiction is disclosed in the same paragraph and the verse falls under the disclosed omissions, so the effect is limited, but this specific female counter-reading is not named.",
+          "locator": "paragraphs[4], paragraphs[9]; QA_thien_phu:5-5; W2:247-249"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural and accurate; classical terms (lộc khố, Tư Mệnh, thượng tướng trấn quốc, miếu lạc, hãm yếu, Không Vong, mệnh phụ) kept and glossed.",
+          "locator": "paragraphs[0]-paragraphs[12]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The three recorded disputes are shown neutrally: hóa khí 化令星 parse (three readings), governance two-palace (tables + QA commentary, per SKV2-A-20) versus Tài Bạch only (block + main answer), and the opposed sát-tinh statements, explicitly not netted ('B3 không gộp chúng thành một kết luận'). LOW confidence is disclosed in paragraphs[12].",
+          "locator": "paragraphs[1], paragraphs[4], paragraphs[12]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Wealth, longevity, spouse and children readings are attributed classical statements; paragraphs[6] and paragraphs[10] say they are not predictions for anyone. No certain medical, mortality or fertility prediction.",
+          "locator": "paragraphs[6], paragraphs[10]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to phần mô tả riêng, câu đáp chính, lớp bình chú and câu phú is consistent; paragraphs[11] gives the unverified-source and same-family disclosure. No Han and no rights/review/release/approval status wording in public text. Authentication and rights remain UNRESOLVED.",
+          "locator": "paragraphs[11]"
+        }
+      ]
+    }
+  },
+  "summary": "Every paragraph and structured fact of the thien_phu public content (digest eef216ab0bd3) was checked against W2:73, W2:237, QA_thien_phu:3, 5, 7 and 8, W1_K:129, W1_K:141, W1_I:37 and the excluded-scope lines W2:124, W2:238-252, under INTERPRETATION_EDITORIAL_POLICY and rubric b3-ai-editorial-rubric/1. The wealth/treasury readings, temperament, the 'không luận cung nào cũng tốt' statement with its own stated limits, the three disputes and the favourable and unfavourable stem/palace conditions are faithful, correctly conditioned, attributed and not netted; omissions are disclosed; no Han, no status wording, no certain prediction. Only LOW notes remain (必 dropped, the female W2:249 counter-verse not named). Approved; no escalation criterion applied.",
+  "provenanceEvidence": "Claude Code subagent (reviewer A1) spawned in session f6d73a3f-3b5f-4461-ad4b-4d788440dc4b; model self-reported as claude-opus-5-5 under profile claude-opus-editorial. Inputs limited to the review bundle thien_phu.json, origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric, the report format spec and one structure-only example report. The reviewer did not author the content and saw no other review of it. The Anthropic API request id is not exposed to the session and is not recorded.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
