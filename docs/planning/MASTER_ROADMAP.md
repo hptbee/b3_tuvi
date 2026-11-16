@@ -1,17 +1,17 @@
 # Tử Vi master roadmap
 
 <!-- BEGIN LIVE ROADMAP 2026-11-16 -->
-## Active execution roadmap — verified 2026-11-16 (baseline `main 9c332612`)
+## Active execution roadmap — verified 2026-11-16 (baseline `main 987e9017`, after #663)
 
 **This is the current prioritized plan.** It supersedes the dated 07–15 November milestones and numeric tables further down this document. [CURRENT_STATUS](CURRENT_STATUS.md) owns the current denominator/evidence dashboard; [generated 168-cell matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) owns cell classifications; [interpretation-first V3](TUVI_INTERPRETATION_ROADMAP_V3.md) owns immutable phase scope. Read the latest committed artifacts before carrying out a task.
 
-**Completed / preserve:** #661 general Chính Tinh r8 + compact API, #638 J2:604 correction, #640/#641 and follow-on P2/Supporting releases, 79/79 general Phụ Tinh, active `MDC-P2BR/1`. Zero open PRs at this baseline. Do not repeat historical proposals or mistake draft contracts for adopted authority.
+**Completed / preserve:** #663 `OD-REV-CLAIMS-02` + `thai_duong` & `thai_am` release (13/14 general Chính Tinh) + `thien_luong.r3` preparation, #661 general Chính Tinh r8 + compact API, #638 J2:604 correction, #640/#641 and follow-on P2/Supporting releases, 79/79 general Phụ Tinh, active `MDC-P2BR/1`. Zero open PRs at this baseline. Do not repeat historical proposals or mistake draft contracts for adopted authority.
 
 ### P0 — close release-ready content and avoid regressions
 
 | Work item | Remaining delivery | Acceptance / non-goal |
 | --- | --- | --- |
-| **CT-GEN-3** General Chính Tinh | Finish **Thái Dương, Thái Âm, Thiên Lương** (11/14 → target 14/14). Review exact negative findings and `.r1` prose; devise a forward-only, policy-authorized way to revise structured fields `facts.governs.otherVi`, `neutral/polarity`, `disputeNotes` alongside prose. | Preserve frozen source, prior approvals/rejections, source/version pins. Fresh digest-specific independent editorial review, release builder and actual public-detail projection. No direct mutation of historical revisions, no forced RELEASED. |
+| **CT-GEN-1** General Chính Tinh (`thien_luong`) | Finish **Thiên Lương** (13/14 → target 14/14). PR #663 already prepared `REVISIONS-6.json` (`thien_luong.r3`, `39e597895d6b`), addressing the `.r2` rejection findings; only 1 independent `claude-opus-editorial` (`claude-opus-5-5`) review and release rebuild remain once Anthropic Claude quota resets (`2026-11-22T14:45:23Z`). | Preserve frozen source, prior approvals/rejections, source/version pins. Fresh digest-specific independent editorial review, release builder and fixture update to 14/14. No direct mutation of historical revisions, no forced RELEASED. |
 | **CT-V3-HOLD** Withheld V3 units | Triage **14 V3 WITHHELD** (13 major, 1 supporting); grouped by source, predicate, post-release correction or editorial defect. | Fix and re-review actionable units only. In particular, investigate remaining Mệnh/Quan Lộc/Thiên Đồng and Đà La × Tật Ách; do not resurrect OD-PP-1 withdrawn claims. |
 | **API/QA debt** | Verify compact `/api/stars` consumer contract and correct stale frontend fixture assumptions (older all-withheld/Tử Vi-only expectations), source/digest integrity and Windows CRLF risks. | `TESTS: NOT_RUN` remains honest until executed. No tests were run as part of the 2026-11-16 roadmap update. Required future integration/privacy/HTTP→React acceptance is not implied by integrity checks. |
 
