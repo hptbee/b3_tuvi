@@ -1,7 +1,8 @@
 // D4-SYNTHESIS-METHOD/v1 (option D4-A/v1). INERT claim-reference index: method NONE, no conclusion, verdict, score, grade, ranking or netting,
-// no text field. D4_NOT_ADOPTED; no module in backend/src imports this file. Pure (crypto sha256 only).
+// no text field. D4_NOT_ADOPTED unless MDC-D4/1#D4-A is active in the AUTHORITY_V2 lane (impossible today); no module in backend/src imports this file. Pure (crypto sha256 only).
 import { createHash } from 'node:crypto';
-import { PUBLICATION } from './d245Contracts.js';
+import { PUBLICATION, v2ActiveStagedKeys } from './d245Contracts.js';
+import { DK } from './contracts.js';
 
 const deepFreeze = (v) => { if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
 const isStr = (v) => typeof v === 'string' && v.length > 0;
@@ -80,7 +81,7 @@ export function declaredContradictions(claims, { relations = [], disputes = [] }
     return deepFreeze(out);
 }
 
-export function synthesize({ scope, palaceId = null, claims = [], presentationOrder = null, relations = [], disputes = [] } = {}) {
+export function synthesize({ scope, palaceId = null, claims = [], presentationOrder = null, relations = [], disputes = [], authority = null } = {}) {
     if (scope !== 'PALACE' && scope !== 'CHART') throw new RangeError('D4_SCOPE_INVALID');
     const kept = claims.map(normaliseClaim);
     const known = new Set(kept.map((c) => c.claimId));
@@ -100,7 +101,8 @@ export function synthesize({ scope, palaceId = null, claims = [], presentationOr
         scope, palaceId: scope === 'PALACE' && isStr(palaceId) ? palaceId : null, method: 'NONE',
         conclusion: null, verdict: null, score: null, grade: null, ranking: null, netting: false, interpretation: null, publication: PUBLICATION,
         claims: ordered, unknowns, contradictions: declaredContradictions(ordered, { relations, disputes }),
-        presentationOrder: order, presentationOrderRefusal: refusal, holds: ['D4_NOT_ADOPTED'],
+        // Inert until MDC-D4/1#D4-A is active in the AUTHORITY_V2 lane. Adoption removes only this hold: method stays NONE, text stays ineligible.
+        presentationOrder: order, presentationOrderRefusal: refusal, holds: v2ActiveStagedKeys(authority).has(DK.D4_A) ? [] : ['D4_NOT_ADOPTED'],
     });
 }
 
