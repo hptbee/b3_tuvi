@@ -1,0 +1,67 @@
+{
+  "schema": "b3.supporting-wave4-prepared-cohorts/1",
+  "status": "PENDING_LOCAL_WITNESS_VERIFICATION_AND_REVIEW",
+  "registeredInV3Release": false,
+  "about": "Wave 4 newly discovered INDIVIDUAL supporting-star cohorts from Wikisource 《紫微斗數全書》 (CC BY-SA 4.0 / GFDL). Prepared only; NOT_REGISTERED and NOT_RELEASED.",
+  "count": 2,
+  "cohorts": [
+    {
+      "unitId": "P2:co_than:tu_tuc:1",
+      "starId": "co_than",
+      "palace": "tu_tuc",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈孤辰〉)",
+      "quote": "在子息，而子息孤單",
+      "condition": { "op": "star_present", "target": "tu_tuc", "starId": "co_than" },
+      "valence": "UNFAVOURABLE",
+      "domains": ["CHILDREN", "FAMILY"],
+      "registrationStatus": "NOT_REGISTERED",
+      "status": "PENDING_LOCAL_WITNESS_VERIFICATION",
+      "engineCastControls": {
+        "positive": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 16, "gender": "nam" },
+        "negative": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 0, "gender": "nam" }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản Wikisource, quyển 1), sao Cô Thần ở cung Tử Tức thì sách cổ luận là đường con cái có xu hướng đơn chiếc, ít ỏi hoặc khó sum vầy."
+        ],
+        "conditionVi": "Cô Thần tọa thủ tại cung Tử Tức.",
+        "exclusionVi": "Đoạn nguồn này không nêu điều kiện loại trừ riêng.",
+        "cautionVi": "Đây là lời sách cổ theo quyển 1 Toàn Thư; phần mềm chỉ ghi nhận khuynh hướng truyền thống, không đưa ra khẳng định chắc chắn về sinh nở hay số lượng con cái.",
+        "detailVi": "“Tại tử tức, nhi tử tức cô đơn” nghĩa là ở cung con cái thì con cái thưa thớt, đơn chiếc.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Cô Thần nằm ngay trong cung Tử Tức; Cô Thần chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, mục Cô Thần (bản Wikisource CC BY-SA 4.0).",
+        "sourceDisclosureVi": "Diễn giải đoạn về Cô Thần ở cung Tử Tức trong quyển 1 Toàn Thư; diễn đạt theo hướng tham khảo cổ thư, không khẳng định chắc chắn về sinh sản."
+      }
+    },
+    {
+      "unitId": "P2:co_than:phu_the:1",
+      "starId": "co_than",
+      "palace": "phu_the",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈孤辰〉)",
+      "quote": "居夫婦而鴛衾半冷",
+      "condition": { "op": "star_present", "target": "phu_the", "starId": "co_than" },
+      "valence": "UNFAVOURABLE",
+      "domains": ["MARRIAGE"],
+      "registrationStatus": "NOT_REGISTERED",
+      "status": "PENDING_LOCAL_WITNESS_VERIFICATION",
+      "engineCastControls": {
+        "positive": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 18, "gender": "nam" },
+        "negative": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 0, "gender": "nam" }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản Wikisource, quyển 1), sao Cô Thần ở cung Phu Thê thì sách cổ ví như chăn uyên ương lạnh một nửa, chủ tình cảm vợ chồng dễ có cảm giác cô đơn, xa cách hoặc lạnh nhạt."
+        ],
+        "conditionVi": "Cô Thần tọa thủ tại cung Phu Thê.",
+        "exclusionVi": "Đoạn nguồn này không nêu điều kiện loại trừ riêng.",
+        "cautionVi": "Đây là lời sách cổ theo quyển 1 Toàn Thư, mang tính tham khảo truyền thống về cảm nhận cô đơn trong hôn nhân, không phải lời đoán định chắc chắn.",
+        "detailVi": "“Cư phu phụ nhi uyên khâm bán lãnh” nghĩa là ở cung vợ chồng thì chăn uyên ương nửa lạnh, hình tượng chỉ sự trống vắng hoặc ít gắn kết.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Cô Thần nằm ngay trong cung Phu Thê; Cô Thần chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, mục Cô Thần (bản Wikisource CC BY-SA 4.0).",
+        "sourceDisclosureVi": "Diễn giải đoạn về Cô Thần ở cung Phu Thê trong quyển 1 Toàn Thư; giữ nguyên sắc thái cảnh báo bất lợi của cổ thư."
+      }
+    }
+  ]
+}
