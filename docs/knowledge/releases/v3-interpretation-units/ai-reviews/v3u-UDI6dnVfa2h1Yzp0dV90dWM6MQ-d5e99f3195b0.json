@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
+  "reviewedDigest": "d5e99f3195b03738d77c9d0d0deb7221a591a0f490ffc4ec1436cd454a3838c4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-15T18:12:24Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders J2:609 clause 貪狼晚招二子 faithfully: Hán-Việt 'vãn chiêu nhị tử' is correct and the gloss 'muộn mới có hai con' keeps both the lateness and the count. The quotation is six characters, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; J2:609"
+        },
+        {
+          "severity": "INFO",
+          "text": "The exclusion's book quotation 'gia Dương Đà Hỏa Linh Không Kiếp tuyệt tự' matches J2:609 加羊陀火鈴空劫絕祀. The Tả Phù ('kiến phá sát…', J2:623) and Lộc Tồn ('chủ cô', 'chư sát', J2:627) descriptions match the cited lines. The claim that the adverse clauses of Hữu Bật (J2:624), Văn Xương (J2:625), Văn Khúc (J2:626) and Kình Dương/Đà La (J2:628) all fall under the six-malefic case is verified against each cited line. The J2:601 and J2:604 notices paraphrase their lines accurately, keeping the 必然 / 恐 contrast.",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi; J2:601; J2:604; J2:623-628"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi cites the Vũ Khúc entry opening only as 'chủ nhất tử' (chủ một con); the line continues 或成至生者多, and the Phá Quân sub-clause continues 止有一人. These are references to separate, non-presented readings, not readings of this card, so the abbreviation does not change the served meaning.",
+          "locator": "publicContent.sourceExplanationVi; J2:609"
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi's statement that Vũ Khúc and Tham Lang are co-located only at Sửu or Mùi is a structural chart-placement fact, not a claim from a cited line. It is correct and is not an interpretive assertion.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition and(star_present tu_tuc vu_khuc, same_palace tu_tuc [vu_khuc, tham_lang]) matches the source pair sub-clause and conditionVi. No age, sex, brightness or Tứ Hóa condition is invented, and sourceExplanationVi correctly says the clause states none. Exclusions (six malefics in Tử Tức; Tả Phù or Lộc Tồn with an unresolved operand) are stated accurately in exclusionVi, including that such cases are not shown rather than evaluated.",
+          "locator": "definition.condition; definition.exclusion; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The six-malefic tail of J2:609 sits after the Phá Quân sub-clause; reading it entry-level (EX-1) rather than pair-level is a project convention with a registered alternative. exclusionVi discloses the opposite-palace convention but not this scope choice. The effect is only to withhold the reading more often (conservative), so it does not over-generalise the served reading.",
+          "locator": "definition.conventions EX-1; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The neutral valence fits 晚招二子 (late, two children). The adverse limbs are kept: the 絕祀 exclusion is stated at full strength ('tuyệt tự, không có con nối dõi'); the Tham Lang entry's own adverse readings are acknowledged without quotation; the J2:601 hình khắc and J2:604 tất yếu tuyệt tự / e không có con notices are given with their strength intact. Nothing is softened or amplified.",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. Classical terms (vãn chiêu nhị tử, tuyệt tự, hình khắc, chủ cô, chế hóa tương sinh, tất nhiên) are kept with accurate glosses. No Han characters appear in public text.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The differently worded Tham Lang-entry clause on the same pair (J2:616) is disclosed neutrally without quotation, gloss or count, and without netting, which complies with the unreleased-peer serving rule. Undefined operands (phá sát, chư sát, sát, kỵ, hình sát, chế hóa tương sinh) are explicitly acknowledged as undetermined. The separate entry-opening 'chủ nhất tử' is named as a separate reading and not merged.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain fertility prediction: the child count is framed as the book's traditional way of speaking (conditionVi), every adverse statement is attributed with 'sách luận' or 'sách viết', and cautionVi plus the notices state that these are not certain predictions. There is no scientific or medical claim. The J2:604 luminary limb is reported as the book's words only, and the card does not claim that it applies to this pair (it cannot, given placement).",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi correctly name Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Tử Tức section, Vũ Khúc entry. No public text claims source authentication, rights clearance, review, approval or release status; the 'chưa được xác định' phrases concern operand definition only. Quotations are short Hán-Việt fragments. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The served Vũ Khúc × Tử Tức reading with Tham Lang (J2:609 貪狼晚招二子) is faithful in meaning, strength and polarity. Conditions and exclusions match the encoding. Adverse readings (絕祀 exclusion, Tham Lang entry's own adverse readings, J2:601 and J2:604 notices) are kept at full strength, attributed and not netted. The unreleased peer clause is disclosed without quotation. There is no certain fertility prediction, no Han text and no status wording. LOW notes only: abbreviated references to separate clauses, a structural Sửu/Mùi placement fact, and the undisclosed but conservative EX-1 entry-level scope.",
+  "provenanceEvidence": "Independent corroborating default-tier editorial review, self-reported model claude-opus-5-5 under profile claude-opus-editorial, run in a separate subagent session that did not author this content and saw no other review of it. Inputs were limited to the review bundle for v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ (contentDigest d5e99f3195b0...), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the bundle's rubric b3-ai-editorial-rubric/1, the report format specification, and the structure-only layout of one unrelated released report. No repository edit, commit or test run was made.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
