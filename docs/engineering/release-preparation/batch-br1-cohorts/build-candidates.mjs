@@ -250,8 +250,25 @@ const NB2 = [r2Of(pick(NB, 'P2:thien_co:no_boc:1'), { word: 'miếu', extra: [['
  ['relationNoticeVi', 'Cùng mục còn có một vế bất lợi cho Thiên Cơ ở đất hãm', 'Cùng mục còn có một vế bất lợi cho Thiên Cơ ở đất hãm gặp “không” (người dưới oán chủ)']] })];
 const TA2 = [r2Of(pick(TA, 'P2:thien_co:tat_ach:1'), { word: 'hãm', sup: [TA_SUP, TA_SUP2] })];
 for (const x of [...HD2, ...NB2, ...TA2]) delete x.palace;
+// ---- huynh-de-br1r2-cohort editorial /3: revision after the 2026-11-15 independent review rejected /2 (MEDIUM unsupported_assertions).
+// Only this unit changes; the no-boc / tat-ach r2 text (shared DISPLAY sentence) is unchanged. Changes, by exact replacement:
+//  - MEDIUM: the claim that the Tân Biên grades of Thiên Cơ differ from the book's lines is dropped (conditionVi DISPLAY sentence and
+//    relationNoticeVi): no Tân Biên line is cited. The display sentence now says only that the displayed brightness is not used here.
+//  - LOW: the solo-seat sentence is restated over the cited position lines; the opposite-palace alternative names only the four stars of
+//    the "khắc hại" tail, not Địa Không / Địa Kiếp.
+const HD3_REPL = [
+ ['conditionVi', 'Khi Thiên Cơ đứng một mình, bảng không ghi Thiên Cơ vượng ở cung nào ngoài các cung đã nói, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ.',
+  'Trong các dòng vị trí nói trên, chỉ Tý và Ngọ được ghi là nhập miếu và không dòng nào ghi Thiên Cơ vượng, nên lời luận chỉ có thể ứng khi Thiên Cơ đứng một mình ở Tý hoặc Ngọ.'],
+ ['conditionVi', DISPLAY, 'Độ sáng hiển thị trên lá số không dùng để xét câu này; lời luận này chỉ xét theo các dòng vị trí của Thiên Cơ trong quyển 2 nói trên.'],
+ ['exclusionVi', 'Theo cách hiểu tính cả đối cung, lời bất lợi “khắc hại” nói trên sẽ áp dụng.',
+  'Theo cách hiểu tính cả đối cung, lời bất lợi “khắc hại” nói trên sẽ áp dụng khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở đối cung; Địa Không và Địa Kiếp không được câu ấy nêu tên.'],
+ ['relationNoticeVi', 'Hai sách xếp độ sáng của Thiên Cơ khác nhau; ở đây chỉ dùng bảng của chính quyển sách.', 'Độ sáng ở đây chỉ xét theo các dòng vị trí của Thiên Cơ trong chính quyển sách.'],
+];
+const HD3 = HD2.map(x => { const e = structuredClone(x.editorial);
+ for (const [f, a, b] of HD3_REPL) { if (e[f].split(a).length !== 2) throw Error('BATCH_BR1_R3_REPLACE ' + x.unitId + ': ' + a.slice(0, 40)); e[f] = e[f].replace(a, b); }
+ return { ...x, version: 3, editorial: e }; });
 export const EDITORIALS={'quan-loc-br1-cohort':QL,'no-boc-br1-cohort':NB,'tat-ach-br1-cohort':TA,'huynh-de-br1-cohort':HD,'tai-bach-br1-cohort':TB,'tat-ach-g1-cohort':TG,
- 'huynh-de-br1r2-cohort':HD2,'no-boc-br1r2-cohort':NB2,'tat-ach-br1r2-cohort':TA2};
+ 'huynh-de-br1r2-cohort':HD3,'no-boc-br1r2-cohort':NB2,'tat-ach-br1r2-cohort':TA2};
 const FIELDS=['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','relationNoticeVi','attributionVi','sourceDisclosureVi'];
 const HAN=/[㐀-鿿豈-﫿]/u, CODES=/\b(?:J2|MDC|P2|CO-1|EX-1|SCOPE-1|R-GRADE|KIAN|SISHA|KONG|HAO|B3-ADJ|D-1|D-6|D-8a?|L-10|W2|T1|DN)\b/u;
 export function lint(e){
