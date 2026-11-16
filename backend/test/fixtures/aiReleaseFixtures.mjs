@@ -56,12 +56,26 @@ export function assertCommittedRegistry(assert, registryText) {
     }
 }
 /**
- * The committed release (00a70d3): exactly tu_vi is released, at the digest of tu_vi.r2, by the one committed approval
- * (profile claude-opus-editorial, report RELEASED_REPORT). Every other record of every library is withheld.
+ * The committed release (cce277a0, review round r6): six main stars are released, each at its effective reviewed
+ * digest, by exactly one committed approval of profile claude-opus-editorial (report RELEASED_REPORTS[starId]):
+ * tu_vi (at the digest of tu_vi.r2), thien_co, vu_khuc, thien_dong, thien_phu and that_sat. The other eight main stars
+ * are withheld. Values are copied from the committed artifact star-release.v2.json and AI ledger; tests re-derive them.
  */
-export const RELEASED_STAR_IDS = Object.freeze(['tu_vi']);
-export const RELEASED_DIGEST = 'bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5';
-export const RELEASED_REPORT = 'docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-bac0934f590e.json';
+export const RELEASED_DIGESTS = Object.freeze({
+    tu_vi: 'bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5',
+    thien_co: '22ae683b90475bf3421920e53f7d218b24e7063c3b7ec155d308eb9ce146c8d6',
+    vu_khuc: '6485b00a59c05ce5bf130e57a7f250cfa8ff2794ac26bb048a2ca70c050953cd',
+    thien_dong: '6bed8310f64e00578d6ef46af34597f20b0cecd1324b78170903aa7f3d7ae4d2',
+    thien_phu: 'eef216ab0bd39e8f85a0594f25bae3bdba5ea9561c894b9c2578133fba6c7d5f',
+    that_sat: '133283a84395ee96513931d2ad7bf8dd5d91d2300722f69e6a41a53a096abc80'
+});
+/** Released main star ids, in catalog (STAR_IDS) order. */
+export const RELEASED_STAR_IDS = Object.freeze(Object.keys(RELEASED_DIGESTS));
+export const RELEASED_REPORTS = Object.freeze(Object.fromEntries(Object.entries(RELEASED_DIGESTS)
+    .map(([starId, digest]) => [starId, `docs/knowledge/releases/star-library-v2/ai-reviews/${starId}-${digest.slice(0, 12)}.json`])));
+/** tu_vi's released digest (tu_vi.r1 + r2) and its approving report: the revision-history example. */
+export const TU_VI_RELEASED_DIGEST = RELEASED_DIGESTS.tu_vi;
+export const TU_VI_RELEASED_REPORT = RELEASED_REPORTS.tu_vi;
 export const RELEASED_PROFILE_ID = 'claude-opus-editorial';
 
 /**
