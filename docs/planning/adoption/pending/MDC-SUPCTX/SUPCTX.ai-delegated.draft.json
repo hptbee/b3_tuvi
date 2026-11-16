@@ -1,0 +1,95 @@
+{
+  "id": "SUPCTX.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DRAFT_PENDING_ADVERSARIAL_REVIEW",
+  "statusNote": "DRAFT. Not a recorded decision. It is not pinned, not registered and inactive on every branch. It may be finalised only after an independent adversarial review and a lead selection, and is effective only after an owner merge to main together with its pin, contract registration and scope wiring.",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json",
+    "specSha256": "fa168e9f80f57b6071ee69932a4fe1e2a0a0ebfb8f28abc02908e66e003b51bf",
+    "decisionId": "SUP-CTX-DFR-CONV/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md",
+    "reviewedContractSha256": "c48ab647e3fb577a3643f4f43f8ed0a7b1397a4f25a4456e8e61defc33931fc5"
+  },
+  "statementsSelected": [],
+  "statementsProposed": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-XIANGSHENG",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ],
+    "reaches": "Registered single-star supporting contextual units whose primary clause is in a J2 quyen 2 palace section (J2:553-847), whose source unit is READY_PENDING_DECISION and lists the key in blockers",
+    "leftUnresolved": [
+      "吉 / 吉星 / 諸吉 / 會吉 / 有吉 and bare 殺 / 諸殺 set membership for supporting units (MDC-P2SETS/1 S1 and S3 reach only wave 5 P2 units)",
+      "Softening own tails against an adverse base (S1 covers only tails adverse to the base)",
+      "Tail verbs other than 加, 見, 會, 湊 (for example 有 at J2:625; ESCALATION E1)",
+      "ZONE: a listed star only outside the host palace under 會 / 湊; an adverse listed star only in the opposite palace or 三方 under 加 / 見 (disclosed or UNRESOLVED, never dropped)",
+      "SOLO: the NO_OTHER_STAR reading (not computable; disclosed on every dependent result)",
+      "XIANGSHENG: 相生 at every branch except 寅; two-element stars; 無製",
+      "耗忌 identity, 多 / 少 / 眾 thresholds, 截路空亡, 權祿, 身命 scope, co-star identity (破殺)",
+      "Star essays before J2:553 and J3 verses (outside scope)",
+      "Tứ Hóa operands (MDC-D3/1#L-10) and supporting-star brightness are outside this contract"
+    ]
+  },
+  "proposalOrigin": {
+    "kind": "AI_ADJUDICATION",
+    "model": "fable",
+    "relayedBy": "campaign coordinator (a Claude agent, not a human reviewer), 2026-11-16",
+    "locator": null,
+    "note": "Adjudication of #653 Escalation 1. Not committed in the repository; the proposed text is quoted verbatim in the contract, section 3. It is not an owner decision."
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-11-09",
+    "date": "2026-11-09",
+    "channel": "chat with Claude Code session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.",
+    "signature": null,
+    "applicability": "Copied from the P2-SETS.ai-delegated precedent. Whether this delegation covers MDC-SUPCTX/1 is for the lead and the owner to confirm; this draft does not assert it."
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "afad46502c2169af3",
+      "model": "claude-opus",
+      "path": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md",
+      "sha256": "37926b7521813e01bedeca9276fcbfa8f13439faf740ac334b7aac6aa243ae4f"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "status": "PENDING",
+      "agentId": null,
+      "model": null,
+      "path": null,
+      "sha256": null
+    }
+  },
+  "unlockEvidence": {
+    "candidates": "docs/engineering/supporting-campaign/contextual-wave-3/candidates.generated.json",
+    "candidatesCommit": "f9a32aaf59675cc234a467d85b364d97988c769f",
+    "candidatesSha256": "8475d851658096c67f08a902e03ed96c090c01d99d472a2dfd9fbb31aae7e78a",
+    "proposals": 47,
+    "unlocked": 16,
+    "unlockedChartDependent": 3,
+    "dependsOnEscalationE1": 1,
+    "stillBlocked": 18,
+    "hostOnlyUnaffected": 4,
+    "outOfScope": 5,
+    "exclusionsComputable": 21,
+    "exclusionsTotal": 39,
+    "table": "docs/planning/adoption/pending/MDC-SUPCTX/README.md"
+  },
+  "leadSelection": null,
+  "profileApproval": null,
+  "reviewedCommit": "747ddbfc631b1c9a3654f3fe66ba1ca051a05be0",
+  "recordedAt": null,
+  "draftedAt": "2026-11-16T00:00:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}
