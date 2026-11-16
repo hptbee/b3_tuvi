@@ -1,0 +1,60 @@
+{
+  "id": "SUPCTX.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DRAFT_PENDING_LEAD_SELECTION",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json",
+    "specSha256": "7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4",
+    "decisionId": "SUP-CTX-DFR-CONV/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md"
+  },
+  "statementsSelected": [],
+  "scope": {
+    "decisionKeys": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-XIANGSHENG",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ],
+    "leftUnresolved": [
+      "吉 / 吉星 / 諸吉 / 會吉 / 有吉 and bare 殺 / 諸殺 set membership for supporting units (MDC-P2SETS/1 S1 and S3 reach only wave 5 P2 units)",
+      "EX1: softening and aggravating own tails against an adverse base; tails whose verb SUP-ZONE does not decide (有, 逢, 同)",
+      "ZONE: an adverse listed star only in the opposite palace under 加 / 見; a listed star only outside the host palace under bare 會; a tail whose only verb is 湊",
+      "SOLO: no main star but another listed minor star present (case iii); open 獨守 attachment (J2:807); the NO_OTHER_STAR reading otherwise not computable",
+      "XIANGSHENG: 相生 at every branch except 寅; a 水 star at 寅; two-element stars; 有製 / 無製",
+      "耗忌 identity, 多 / 少 / 眾 thresholds, 截路空亡, 權祿, 身命 scope, co-star identity (破殺)",
+      "Major-star entries, joint-subject heads, 鬥君 lines, section introductions (J2:601, 604), star essays before J2:553 and J3 verses are outside scope",
+      "Tứ Hóa operands (MDC-D3/1#L-10) and supporting-star brightness are outside this contract"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-11-09",
+    "date": "2026-11-09",
+    "channel": "chat with Claude Code session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "afad46502c2169af3",
+      "model": "claude-opus",
+      "path": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md",
+      "sha256": "dcb9a6b3ada287e51c5ca191e030e8f8a56de9bd1a32a199b936f37b48db41bf"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a61475364a6d9fbfc",
+      "model": "claude-fable-5-2",
+      "path": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.adversarial-review.md",
+      "sha256": "7fc949a6f0271ebf5c1d76746b6d3163c1416e6fccd61cfaf6d51f08b0bd7b04"
+    }
+  },
+  "leadSelection": null,
+  "profileApproval": null,
+  "reviewedCommit": "747ddbfc631b1c9a3654f3fe66ba1ca051a05be0",
+  "recordedAt": null,
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}
