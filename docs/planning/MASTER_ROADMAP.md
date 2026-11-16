@@ -1,7 +1,7 @@
 # Tử Vi master roadmap
 
 <!-- BEGIN LIVE ROADMAP 2026-11-16 -->
-## Active execution roadmap — verified 2026-11-16 (baseline `main 2e033c20`, after #669–#675)
+## Active execution roadmap — verified 2026-11-16 (baseline `main b86d716b`, after #669–#679)
 
 **This is the current prioritized plan.** It supersedes the dated 07–15 November milestones and numeric tables further down this document. [CURRENT_STATUS](CURRENT_STATUS.md) owns the current denominator/evidence dashboard; [generated 168-cell matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) owns cell classifications; [interpretation-first V3](TUVI_INTERPRETATION_ROADMAP_V3.md) owns immutable phase scope. Read the latest committed artifacts before carrying out a task.
 
@@ -21,8 +21,8 @@
 | --- | --- | --- |
 | **CT-168-NOD** | Implement the **16/47 unreleased NOD cells** under active domain decisions where sources and reachable predicates genuinely permit. | NOD ≠ automatic source-ready: independently verify source line, host condition/exclusion, ENGINE_CAST, reviewer and runtime. |
 | **CT-168-BLOCKED** | Resolve **4 brightness-only**, **3 D-3**, **17 other-domain**, **3 SOURCE_LIMITED** and **4 NO_SOURCE** cells. | Preserve source-school variants; independent evidence and applicable decision adoption for each blocker. Do not fill empty cells with generic prose. |
-| **SUP-W3** | Progress **42 remaining Wave-3 proposals** (all 5 host-only units now registered via #662, #674) and source-limited sections. Current public coverage **11/948** (**14/948** registered; reconciled census in #675). | Fix 4 remaining uncited J3 references in downstream cohorts before review; verify operands, `ENGINE_CAST` controls, and independent review. |
-| **SUPCTX/1** | Complete lead selection, `AUTHORITY_V2.scope-002.json` owner instruction permalink, `contracts.js` registration, and `adoptionPins.v2.json` pin per [MDC-SUPCTX/1 checklist](../planning/adoption/pending/MDC-SUPCTX/README.md). | Remains `DRAFT_PENDING_LEAD_SELECTION`; proposed rules for 加/見/會, 獨守 and exclusions do **not** operate until legitimately adopted/pinned. |
+| **SUP-W3** | Progress **41 remaining Wave-3 proposals** (`11` `MDC-SUPCTX/1` cohorts prepared in #679; `loc_ton:dien_trach` registered `WITHHELD` in #679; 20 J2-supported brightness cells classified in #678). Current public coverage **11/948** (**15/948** registered). | Keep `supporting-toan-thu-wave3-supctx-prepared/` unregistered until `MDC-SUPCTX/1` adoption; verify operands, `ENGINE_CAST` controls, and independent review. |
+| **SUPCTX/1** | Complete lead selection, `AUTHORITY_V2.scope-002.json` owner instruction permalink, and `adoptionPins.v2.json` pin per [DECISION_MEMO.md](adoption/pending/MDC-SUPCTX/DECISION_MEMO.md) (inert registration + `supCtx.js` already in #677). | Remains `DRAFT_PENDING_LEAD_SELECTION` / `INERT`; proposed rules for 加/見/會, 獨守 and exclusions do **not** operate until legitimately adopted/pinned. |
 | **SRC-EXPAND** | Source-authenticated, rights-aware research for the 79 SOURCE_LIMITED cells and the still-NO_SOURCE area (Wave-2 census is dated); evaluate classical originals, Tân Biên sections, Nghê Hải Hạ/天紀 and school differences when relevant. | Exact edition/line/reference; no copy-paste of rights-restricted transcripts, synthetic source consensus or false independent corroboration. |
 
 ### P2 — next interpretation layers and product readiness

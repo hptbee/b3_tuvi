@@ -11,19 +11,19 @@
  },
  "inputPins": {
   "census": "61bcf5c6bac4a175bc69e09f0c8ae6ea98b34b91d2c4938162dc8ee943a6206f",
-  "v3Release": "fe5ecbe24d2c8c5af8b3c062f4764d60bf9aed2144cb17ad085ebef4f6e53bfc",
+  "v3Release": "72b5981e584d967af4d55cd4e4298c3787883459e8d874af038c7b82869b9be5",
   "inventory": "1ec85a0079d3b8f40eb5de878dfd476814ef7331b6f547ab75d9b24628a86cfa",
   "candidates": "27f5aa93dac20761bbb706b53d0b71b5ffe31153ed66e45de3f1b33a27f8d87b"
  },
  "totals": {
   "cells": 948,
   "RELEASED": 11,
-  "CANONICAL_WITHHELD": 3,
+  "CANONICAL_WITHHELD": 4,
   "SOURCE_READY": 12,
   "SOURCE_READY_WAVE2": 8,
   "SOURCE_READY_EXISTING_PROPOSAL": 4,
-  "SOURCE_LIMITED": 77,
-  "SOURCE_LIMITED_INDIVIDUAL_HEADING": 48,
+  "SOURCE_LIMITED": 76,
+  "SOURCE_LIMITED_INDIVIDUAL_HEADING": 47,
   "SOURCE_LIMITED_GROUP_HEADING": 27,
   "SOURCE_LIMITED_CAPTURED_IDENTITY_OR_DOMAIN": 2,
   "NO_SOURCE": 845,
@@ -2992,9 +2992,11 @@
   {
    "starId": "loc_ton",
    "palaceId": "dien_trach",
-   "status": "SOURCE_LIMITED",
-   "reason": "INDIVIDUAL_HEADING_LOCATED_BODY_NOT_CAPTURED_IN_REPO",
-   "releasedUnitIds": [],
+   "status": "CANONICAL_WITHHELD",
+   "reason": "CANONICAL_SUPPORTING_V3_UNIT_WITHHELD",
+   "releasedUnitIds": [
+    "P2:loc_ton:dien_trach:1"
+   ],
    "wave2ProposalIds": [],
    "existingPrivateProposals": [],
    "capturedLimited": [],
