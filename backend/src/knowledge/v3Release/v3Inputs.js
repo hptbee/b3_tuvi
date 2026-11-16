@@ -299,6 +299,8 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
   units:{path:'docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json',sha256:'3424dfddb51aae3eaf0413788ef555a7de14fde3a22baea78f2395c2297d40d4'}},
  'no-boc-e-r2-td2-cohort':{ids:['P2:thien_dong:no_boc:2'],lines:[716,717,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735],soloIds:[],
   units:{path:'docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json',sha256:'3424dfddb51aae3eaf0413788ef555a7de14fde3a22baea78f2395c2297d40d4'}},
+ 'no-boc-e-r3-td2-cohort':{ids:['P2:thien_dong:no_boc:2'],lines:[716,717,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735],soloIds:[],
+  units:{path:'docs/engineering/release-preparation/no-boc-e-r3-units/no-boc-units-e-r3.json',sha256:'eb4859fe8b91b30eea18b9f4af2f533c66bebf603d0adeddcfdef463477ed05a'}},
  'no-boc-e-r2-td3-cohort':{ids:['P2:thien_dong:no_boc:3'],lines:[716,717,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735],soloIds:[],
   units:{path:'docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json',sha256:'3424dfddb51aae3eaf0413788ef555a7de14fde3a22baea78f2395c2297d40d4'}},
  'dien-trach-e-r2-vk3-cohort':{ids:['P2:vu_khuc:dien_trach:3'],lines:[769,770,773,775,780,781,782,783,784,785,786,787],soloIds:[],
@@ -948,16 +950,21 @@ Object.freeze({
  contentDigest:'f748eed60407e192be01eafcdd6ed5eac407373cba2692a3d5d4a2b2ff31b726'
 }),
 Object.freeze({
- cohortId:'no-boc-e-r2-td2-cohort',
- cohort:'docs/engineering/release-preparation/no-boc-e-r2-td2-cohort/candidates.authored.json',
- cohortSha256:'de48e676000250e304402466b715caa13519759a15cf185cda15762717e7bddf',
+ cohortId:'no-boc-e-r3-td2-cohort',
+ cohort:'docs/engineering/release-preparation/no-boc-e-r3-td2-cohort/candidates.authored.json',
+ cohortSha256:'38d485020a2d510ed28707303a4524abfd540164f89a3703c0f8b7244da4605e',
  unitId:'P2:thien_dong:no_boc:2',
  baseCohortId:'no-boc-e-cohort',
  baseDigest:'0cfe4cdc526c74a96a4496c59aa21b0fe99f45224a001f29696f08b9d2a3301a',
  baseUnitDigest:'5e3e16452c68b72d6c4a3b3862147f24308ea25bd2c4cecef295e5018a8003ad',
- successorUnitDigest:'2d79ab295a55c8a3df0b97c53a07e5ab5c76fa2f5759bb58029fece14ac95570',
- baseDecisions:Object.freeze([Object.freeze({decision:'rejected',reviewedDigest:'0cfe4cdc526c74a96a4496c59aa21b0fe99f45224a001f29696f08b9d2a3301a',reportSha256:'c3202abd7e74fe2ea3a1fe992e25893597908360dcc6af805fbf2902b5245fc4'})]),
- contentDigest:'8b8a776854f3195ba2f5180259854da8127bc3548dd806a24e271ea22753b8a9'
+ priorCohortId:'no-boc-e-r2-td2-cohort',
+ priorUnitDigest:'2d79ab295a55c8a3df0b97c53a07e5ab5c76fa2f5759bb58029fece14ac95570',
+ successorUnitDigest:'f52be39d49755536a649aa3334bf6a9a2e1c6518abbfd10f0ab96548cc5052a8',
+ baseDecisions:Object.freeze([
+  Object.freeze({decision:'rejected',reviewedDigest:'0cfe4cdc526c74a96a4496c59aa21b0fe99f45224a001f29696f08b9d2a3301a',reportSha256:'c3202abd7e74fe2ea3a1fe992e25893597908360dcc6af805fbf2902b5245fc4'}),
+  Object.freeze({decision:'rejected',reviewedDigest:'8b8a776854f3195ba2f5180259854da8127bc3548dd806a24e271ea22753b8a9',reportSha256:'dd94ce118bcb428203ee79bf9b75df6c32062e62c93d5def7ab8172660fd3dd5'})
+ ]),
+ contentDigest:'f6ccc4791b39bc290c4049ae2e707c729177a09c843caed2f680737069c24e13'
 }),
 Object.freeze({
  cohortId:'no-boc-e-r2-td3-cohort',
@@ -1018,15 +1025,16 @@ export function applyPalaceSourceSuccessors(read,records,registrations=V3_PALACE
   if(seen.has(pin.unitId)||V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.some(q=>q.unitId===pin.unitId))fail('DUPLICATE');seen.add(pin.unitId);
   // The pinned file must be the very file derivePreparedPalaceCohort reads for this cohort id.
   if(pin.cohort!==`docs/engineering/release-preparation/${pin.cohortId}/candidates.authored.json`||sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)fail('COHORT_PIN');
-  const base=unitOf(pin.baseCohortId,pin.unitId),next=unitOf(pin.cohortId,pin.unitId);
-  // The encoding registry names exactly this base and this successor (id AND digest), so the record is the executed definition.
-  const family=(pins?.families??[]).filter(f=>Object.hasOwn(f.units??{},pin.unitId));
-  if(reviewedDigest(base.unit)!==pin.baseUnitDigest||reviewedDigest(next.unit)!==pin.successorUnitDigest||next.unit.supersedes?.unitDigest!==pin.baseUnitDigest
-   ||family.length!==1||family[0].units[pin.unitId]!==pin.successorUnitDigest||family[0].packetRef!==next.path
-   ||family[0].supersedes?.[pin.unitId]?.unitDigest!==pin.baseUnitDigest||family[0].supersedes[pin.unitId].packetRef!==base.path)fail('UNIT_IDENTITY');
+  const base=unitOf(pin.baseCohortId,pin.unitId),prior=pin.priorCohortId?unitOf(pin.priorCohortId,pin.unitId):base,next=unitOf(pin.cohortId,pin.unitId);
+  const priorUnitDigest=pin.priorUnitDigest??pin.baseUnitDigest;
+  // The encoding registry names exactly this base/prior and this successor (id AND digest), so the record is the executed definition.
+  const families=(pins?.families??[]).filter(f=>Object.hasOwn(f.units??{},pin.unitId)),family=families.at(-1);
+  if(reviewedDigest(base.unit)!==pin.baseUnitDigest||reviewedDigest(prior.unit)!==priorUnitDigest||reviewedDigest(next.unit)!==pin.successorUnitDigest||next.unit.supersedes?.unitDigest!==priorUnitDigest
+   ||!family||family.units[pin.unitId]!==pin.successorUnitDigest||family.packetRef!==next.path
+   ||family.supersedes?.[pin.unitId]?.unitDigest!==priorUnitDigest||family.supersedes[pin.unitId].packetRef!==prior.path)fail('UNIT_IDENTITY');
   const i=out.findIndex(r=>r.definition.unitId===pin.unitId),found=derivePreparedPalaceCohort(read,pin.cohortId).records;
   if(i<0||out[i].contentDigest!==pin.baseDigest||found.length!==1||found[0].definition.unitId!==pin.unitId||found[0].contentDigest!==pin.contentDigest
-   ||found[0].definition.lineage.unit.supersedes?.unitDigest!==pin.baseUnitDigest)fail('IDENTITY');
+   ||found[0].definition.lineage.unit.supersedes?.unitDigest!==priorUnitDigest)fail('IDENTITY');
   out[i]=found[0];
  }
  return out;

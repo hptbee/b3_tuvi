@@ -16,11 +16,12 @@
     "docs/knowledge/research/v3-p2-batch-e-units/dien-trach-units-e.json": "13604c7afe8ef140d62909aaca26396c5ed444eda8047eb070a91903fb8fad5f",
     "docs/knowledge/research/v3-p2-batch-e-units/huynh-de-units-e.json": "5274fc7f62ff92d8d07dfe355fdadc890c268e8af71fddc0fba874c56ab77f95",
     "docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json": "f7d857223e9c9f74143629c0710c73188b477dac623770f4c83467eb6236be11",
-    "docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json": "2ce8e86d7cec47ecb98d58b4c74112f89a80a1d95988751db151abeafe3e29d4",
     "docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json": "3424dfddb51aae3eaf0413788ef555a7de14fde3a22baea78f2395c2297d40d4",
+    "docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json": "2ce8e86d7cec47ecb98d58b4c74112f89a80a1d95988751db151abeafe3e29d4",
     "docs/knowledge/research/v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json": "8dacbcb51bed99acd6787b7ce8849a97adc6ac85eb495b801c6c98f8460b6ec7",
     "docs/knowledge/research/v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json": "da9ef130192073e28eb032a0e4eb3a48be4fc5518ea25978c38c3feb72489aa1",
-    "docs/knowledge/research/v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json": "dcb753391d1334a330bdca172ba9be082758ce59fea7a910704193cb6e2edbbe"
+    "docs/knowledge/research/v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json": "dcb753391d1334a330bdca172ba9be082758ce59fea7a910704193cb6e2edbbe",
+    "docs/engineering/release-preparation/no-boc-e-r3-units/no-boc-units-e-r3.json": "eb4859fe8b91b30eea18b9f4af2f533c66bebf603d0adeddcfdef463477ed05a"
   },
   "families": [
     {
@@ -154,6 +155,30 @@
           "packetRef": "docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json",
           "packetFileSha256": "f7d857223e9c9f74143629c0710c73188b477dac623770f4c83467eb6236be11",
           "unitDigest": "30ea5332ef1838c9bab5207db72100caa2604265e1d382e3eacdd3045ae6aee5"
+        }
+      },
+      "notRegistered": []
+    },
+    {
+      "id": "noboce3",
+      "palace": "no_boc",
+      "packetRef": "docs/engineering/release-preparation/no-boc-e-r3-units/no-boc-units-e-r3.json",
+      "stars": [
+        "thien_dong"
+      ],
+      "packet": "c68d000fe87855469c3074f3911af0053fead031ab607dabf03d4381f791ad4e",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_dong:no_boc:2": "f52be39d49755536a649aa3334bf6a9a2e1c6518abbfd10f0ab96548cc5052a8"
+      },
+      "supersedes": {
+        "P2:thien_dong:no_boc:2": {
+          "familyId": "noboce2",
+          "packetRef": "docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json",
+          "packetFileSha256": "3424dfddb51aae3eaf0413788ef555a7de14fde3a22baea78f2395c2297d40d4",
+          "unitDigest": "2d79ab295a55c8a3df0b97c53a07e5ab5c76fa2f5759bb58029fece14ac95570"
         }
       },
       "notRegistered": []

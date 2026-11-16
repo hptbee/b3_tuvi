@@ -45,17 +45,20 @@ const anchorOk=(unit,family)=>unit.palace===family.palace&&family.stars.includes
 export function checkPalaceSuccessorRegistration(registration,basePins){
     if(registration?.schema!==PALACE_SUCCESSOR_SCHEMA||!Array.isArray(registration.families)||registration.base?.path!==PALACE_BASE_PINS_PATH)fail('PALACE_SUCCESSOR_SCHEMA');
     if(new Set(registration.families.map(f=>f.id)).size!==registration.families.length)fail('PALACE_SUCCESSOR_DUPLICATE_FAMILY');
-    const seen=new Set();
+    const prior=new Map(),superseded=new Set();
+    for(const b of basePins.families)for(const [id,digest] of Object.entries(b.units??{}))prior.set(id,{familyId:b.id,packetRef:b.packetRef,palace:b.palace,unitDigest:digest});
     for(const f of registration.families){
         const ids=Object.keys(f.units??{});
         if(!ids.length||ids.length!==Object.keys(f.supersedes??{}).length||ids.some(id=>!Object.hasOwn(f.supersedes,id)))fail('PALACE_SUCCESSOR_SCOPE');
         for(const id of ids){
-            if(seen.has(id))fail('PALACE_SUCCESSOR_DUPLICATE_SUCCESSOR');seen.add(id);
-            const s=f.supersedes[id],base=basePins.families.filter(b=>b.id===s.familyId);
-            if(base.length!==1||base[0].packetRef!==s.packetRef||base[0].palace!==f.palace||base[0].units[id]!==s.unitDigest||!/^[0-9a-f]{64}$/.test(s.packetFileSha256??''))fail('PALACE_SUCCESSOR_BASE_MISMATCH');
+            const s=f.supersedes[id],prev=prior.get(id),targetKey=`${s?.familyId}:${id}:${s?.unitDigest}`;
+            if(superseded.has(targetKey))fail('PALACE_SUCCESSOR_DUPLICATE_SUCCESSOR');
+            if(!prev||prev.familyId!==s.familyId||prev.packetRef!==s.packetRef||prev.palace!==f.palace||prev.unitDigest!==s.unitDigest||!/^[0-9a-f]{64}$/.test(s.packetFileSha256??''))fail('PALACE_SUCCESSOR_BASE_MISMATCH');
             if(!Object.hasOwn(registration.files,s.packetRef)||registration.files[s.packetRef]!==s.packetFileSha256)fail('PALACE_SUCCESSOR_FROZEN_BASE_UNPINNED');
+            superseded.add(targetKey);
         }
         if(!Object.hasOwn(registration.files,f.packetRef))fail('PALACE_SUCCESSOR_UNPINNED_INPUT');
+        for(const id of ids)prior.set(id,{familyId:f.id,packetRef:f.packetRef,palace:f.palace,unitDigest:f.units[id]});
     }
     return registration;
 }
@@ -72,7 +75,7 @@ export function loadPalaceSuccessorPackets(root,basePins,registration=pins){
  */
 export function applyPalaceUnitSuccessors(basePackets,successorPackets,basePins,registration=pins){
     checkPalaceSuccessorRegistration(registration,basePins);
-    const effective=applySameIdSuccessors(basePackets,successorPackets,basePins,registration,{code:'PALACE_SUCCESSOR',anchorOk,blocked:packet=>packet.blocked??[]});
+    const effective=applySameIdSuccessors(basePackets,successorPackets,basePins,registration,{code:'PALACE_SUCCESSOR',anchorOk,blocked:packet=>packet.blocked??[],allowChain:true});
     // Same cell as the superseded unit (the id is never parsed): host star and function palace are unchanged.
     basePackets.forEach((p,i)=>p.units.forEach((u,j)=>{const s=effective[i].units[j];if(s!==u&&(s.starId!==u.starId||s.palace!==u.palace))fail('PALACE_SUCCESSOR_INVALID_ANCHOR');}));
     return effective;
