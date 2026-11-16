@@ -347,6 +347,9 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
  // P2-BR BR1 cohorts (*-br1r2-cohort, r2 packets) (cohort /2): MDC-P2BR/1-gated solo clauses.
  'huynh-de-br1r2-cohort':{ids:HUYNH_DE_BR1_UNIT_IDS,lines:[59,148,151,153,553,555,568,569,570,571,572,573,574],soloIds:HUYNH_DE_BR1_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json',sha256:'f7d857223e9c9f74143629c0710c73188b477dac623770f4c83467eb6236be11'}},
+ // Same-ID source successor of P2:thien_co:huynh_de:1 (r3 packet; V3_PALACE_SOURCE_SUCCESSORS below): same cited lines as the r2 cohort.
+ 'huynh-de-br1r3-cohort':{ids:HUYNH_DE_BR1_UNIT_IDS,lines:[59,148,151,153,553,555,568,569,570,571,572,573,574],soloIds:HUYNH_DE_BR1_UNIT_IDS,
+  units:{path:'docs/knowledge/research/v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json',sha256:'dcb753391d1334a330bdca172ba9be082758ce59fea7a910704193cb6e2edbbe'}},
  'no-boc-br1r2-cohort':{ids:NO_BOC_BR1_UNIT_IDS,lines:[59,148,151,153,712,714,727,728,729,730,731,732,733,734,735],soloIds:NO_BOC_BR1_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-batch-br1-units-r2/no-boc-units-br1r2.json',sha256:'a6c9b2ca7da1c96c5580267d7309ad251a067488ab4cfdf504f7cec5839dd82c'}},
  'tat-ach-br1r2-cohort':{ids:TAT_ACH_BR1_UNIT_IDS,lines:[59,148,151,153,663,664,666,678,679,680,681,682,683,684,685],soloIds:TAT_ACH_BR1_UNIT_IDS,
@@ -897,6 +900,19 @@ Object.freeze({
  successorUnitDigest:'4a5ed98a7d84a232773eef031a24cb78621ff113fd9e247c006e25c7abcd2646',
  baseDecisions:Object.freeze([Object.freeze({decision:'rejected',reviewedDigest:'2248170bc695417a49c9c137de90b6b06c5f9977869732781ae13ff4c8db141c',reportSha256:'7b36d8f3d943941d52e01b93cb86aad435b02201608f2b4ebbf990e7a6409ca2'})]),
  contentDigest:'64ed993e5597331b23d5a6b7e9f43eebdf6215245cb0acee22ea34b0b8070167'
+}),
+ // Batch BR1 r3 (huynh-de-br1r3-cohort): the negated 廟旺 grade arm corrected to not(or(M, V)) (recorded rejection 2026-11-16).
+Object.freeze({
+ cohortId:'huynh-de-br1r3-cohort',
+ cohort:'docs/engineering/release-preparation/huynh-de-br1r3-cohort/candidates.authored.json',
+ cohortSha256:'cbae30c186a0bb2c795e6581ccf5463b5015e672bae094dd802e6dbb458d95ed',
+ unitId:'P2:thien_co:huynh_de:1',
+ baseCohortId:'huynh-de-br1r2-cohort',
+ baseDigest:'a1a30448d1c3b4ba9440ebb6c56652b72d1ed9549e058d65358f3b2e3d89e251',
+ baseUnitDigest:'30ea5332ef1838c9bab5207db72100caa2604265e1d382e3eacdd3045ae6aee5',
+ successorUnitDigest:'f5ad5abf1faa2959227daf62d8468a28ccf5bb048ffac603a3e100649ad947ed',
+ baseDecisions:Object.freeze([Object.freeze({decision:'rejected',reviewedDigest:'a1a30448d1c3b4ba9440ebb6c56652b72d1ed9549e058d65358f3b2e3d89e251',reportSha256:'e0da477e59ab895053e1d7ad393184b0ef5ab051a364de37d4f0f5b889775ac4'})]),
+ contentDigest:'a5607774293dfb7d43d1b62a3460dc49fab30909d31c77ad6249f952036df78b'
 })]);
 /** records: the derived packet records; returns them with each registered source successor substituted in place. Fails closed. */
 export function applyPalaceSourceSuccessors(read,records,registrations=V3_PALACE_SOURCE_SUCCESSORS){
@@ -1058,11 +1074,12 @@ export const V3_TAT_ACH_G1_REGISTRATION=Object.freeze({
 export const deriveTatAchG1Records=read=>derivePinnedPalaceCohort(read,V3_TAT_ACH_G1_REGISTRATION,TAT_ACH_G1_UNIT_IDS,'TAT_ACH_G1');
 // P2-BR wave-G2 cohorts (wave-g2-br-<palace>, successor packets), registered and pinned the same way (WITHHELD until each digest is reviewed).
 export const V3_HUYNH_DE_G2_REGISTRATION=Object.freeze({
- // r4 (wave-g2-br-vi/4): the r4 successor cohort; the frozen r3 cohort wave-g2-br-huynh-de is no longer registered.
+ // r4 (wave-g2-br-vi/4): the r4 successor cohort; the frozen r3 cohort wave-g2-br-huynh-de is no longer registered. Tham Lang at
+ // wave-g2-br-vi/5 (uncited copy-variant sentence removed); Cự Môn unchanged at wave-g2-br-vi/4.
  cohortId:'wave-g2-br-huynh-de-r4',
  cohort:'docs/engineering/release-preparation/wave-g2-br-huynh-de-r4/candidates.authored.json',
- cohortSha256:'8a7394bd41603e61e767e508ed92990a6bd90bbdbae6fee86c893346aab0d64a',
- contentDigests:Object.freeze({"P2:cu_mon:huynh_de:1":"386137f002658e65538192035e4ec3f3efcc5b18ddcdf4a7243ec96d49aede28","P2:tham_lang:huynh_de:1":"6f2ccc6343bc1d8ad35066a7ea4c85fb8bbdfc6fe506f1a598762fd8cfafbf2a"})
+ cohortSha256:'17db8f95a9af345dd99fd6961038a20d4189441dfc23b9e6a75a7c31adf35013',
+ contentDigests:Object.freeze({"P2:cu_mon:huynh_de:1":"386137f002658e65538192035e4ec3f3efcc5b18ddcdf4a7243ec96d49aede28","P2:tham_lang:huynh_de:1":"368ae4a4db805f34ed305fe1397ff8ebb46b53223a13e2cdf31c701ba6963634"})
 });
 export const deriveHuynhDeG2Records=read=>derivePinnedPalaceCohort(read,V3_HUYNH_DE_G2_REGISTRATION,HUYNH_DE_G2_UNIT_IDS,'HUYNH_DE_G2');
 export const V3_TAI_BACH_G2_REGISTRATION=Object.freeze({
@@ -1080,11 +1097,12 @@ export const V3_TAT_ACH_G2_REGISTRATION=Object.freeze({
 });
 export const deriveTatAchG2Records=read=>derivePinnedPalaceCohort(read,V3_TAT_ACH_G2_REGISTRATION,TAT_ACH_G2_UNIT_IDS,'TAT_ACH_G2');
 export const V3_TU_TUC_G2_REGISTRATION=Object.freeze({
- // r4 (wave-g2-br-vi/4): the r4 successor cohort; the frozen r3 cohort wave-g2-br-tu-tuc is no longer registered.
+ // r4 (wave-g2-br-vi/4): the r4 successor cohort; the frozen r3 cohort wave-g2-br-tu-tuc is no longer registered. Tham Lang at
+ // wave-g2-br-vi/5 (uncited copy-variant sentence removed).
  cohortId:'wave-g2-br-tu-tuc-r4',
  cohort:'docs/engineering/release-preparation/wave-g2-br-tu-tuc-r4/candidates.authored.json',
- cohortSha256:'4cf85aa814956f1695043b6a397e4688a7249f59c87795bd45947878a24c4625',
- contentDigests:Object.freeze({"P2:tham_lang:tu_tuc:1":"07a45dc2290695e43ea9603d08f9b5622ae0c3113ca11ebb2ae911a56d1e8f04"})
+ cohortSha256:'ac7037ac4c2d5b7d7cc190ad360e3e32bd131b0dde43fd9a25a57e2e8c7f7816',
+ contentDigests:Object.freeze({"P2:tham_lang:tu_tuc:1":"f21b0d0d1913bbfb89d32f6372f51246d7817b24a73ce6361ae1d8f308b0c7fd"})
 });
 export const deriveTuTucG2Records=read=>derivePinnedPalaceCohort(read,V3_TU_TUC_G2_REGISTRATION,TU_TUC_G2_UNIT_IDS,'TU_TUC_G2');
 export const V3_DIEN_TRACH_G2_REGISTRATION=Object.freeze({
