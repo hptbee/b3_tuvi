@@ -1,0 +1,94 @@
+{
+ "schema": "b3.supporting-p2-source-units/1",
+ "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "source": {
+  "sourceId": "ziwei-quanshu-iztro-transcription",
+  "editionId": "iztro-juan3-2f00e2ab0c80",
+  "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+  "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+  "witnessFamily": "TOAN_THU_J3_IZTRO_TRANSCRIPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "independentOfJ2": false
+ },
+ "units": [
+  {
+   "unitId": "P2:thien_ma:phu_the:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "thien_ma",
+   "palace": "phu_the",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J3",
+    "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+    "line": 518,
+    "endLine": 518,
+    "lfSpanSha256": "ab748e8fcc1a0edd9be4151de66a7ca993333b7145e1c027200aa6bab0096179"
+   },
+   "clause": "天馬四生妻宮富貴還當封贈",
+   "baseSegments": [
+    "天馬四生妻宮富貴還當封贈"
+   ],
+   "gloss": "J3 verse: Thiên Mã at the four sinh positions in the spouse palace: wealth and rank, also honours conferred.",
+   "valence": "MIXED",
+   "domains": [
+    "MARRIAGE",
+    "WEALTH",
+    "STATUS"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phu_the",
+    "starId": "thien_ma"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "SHA_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:thien_ma:phu_the:J3-L518; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "J3_LOCATOR_SUPPORT",
+    "RULING:SHA_SET_UNDEFINED"
+   ]
+  }
+ ]
+}
