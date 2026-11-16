@@ -1,0 +1,23 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SUP-BR-DFR/1",
+  "contract": "MDC-SUPBR/1",
+  "status": "DRAFT_PENDING_LEAD_SELECTION",
+  "about": "Narrow J2-bound supporting-star brightness contract for van_khuc, kinh_duong, and da_la (20-cell Wave 3 scope). Inert until Lead selection and Owner adoption.",
+  "profilePin": {
+    "profileId": "supbr-j2-wave3",
+    "profileVersion": 1,
+    "profileContentSha256": "a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff",
+    "clauseSource": "J2"
+  },
+  "decisions": [
+    {
+      "id": "SUP-BR",
+      "statement": "S1",
+      "title": "Evaluate J2-bound brightness leaves for van_khuc (12 branches, J2:404-407), kinh_duong (8 reachable branches, J2:454-455), and da_la (8 reachable branches, J2:468-469) using supbr-j2-wave3 v1 with INF-SUPBR-FOLD-01; unmapped tokens (e.g. 閑宮) and impossible branches fail closed as UNRESOLVED.",
+      "supportedStars": ["van_khuc", "kinh_duong", "da_la"],
+      "foldInferenceId": "INF-SUPBR-FOLD-01",
+      "excludedTokens": ["閑宮"]
+    }
+  ]
+}

@@ -139,6 +139,24 @@ export const SUPCTX_DECISION_SPEC = deepFreeze({
 });
 export const SUPCTX_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4']);
 
+/**
+ * Draft supporting-star brightness profile pin & decision spec (SUP-BR-DFR/1): contract MDC-SUPBR/1.
+ * INERT: DRAFT_PENDING_LEAD_SELECTION — isolated from MDC-P2BR/1 and MDC-SUPCTX/1, not in AUTHORITY_V2.genesis.json or V2_SCOPE_EXTENSIONS.
+ */
+export const SUPBR_PROFILE_PIN = deepFreeze({
+    profileId: 'supbr-j2-wave3',
+    profileVersion: 1,
+    profileContentSha256: 'a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff',
+    clauseSource: 'J2',
+    foldInferenceId: 'INF-SUPBR-FOLD-01',
+});
+export const SUPBR_DECISION_SPEC = deepFreeze({
+    id: 'SUP-BR-DFR/1',
+    path: 'docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json',
+    sha256: 'c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4',
+});
+export const SUPBR_STATEMENT_IDS = Object.freeze(['S1']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -195,6 +213,11 @@ export const CONTRACTS = deepFreeze([
         { id: 'SUP-SOLO', statements: ['S3'], requires: [], title: 'Supporting 獨守/單居 in J2:553-847: 3-way across 14 main + 14 named minor stars (J2:807 & essays excluded)' },
         { id: 'SUP-XIANGSHENG', statements: ['S4'], requires: [], title: 'Supporting 相生 at 寅 only for single-element stars where SZ-A and SZ-B agree' },
     ], { spec: SUPCTX_DECISION_SPEC, statementIds: SUPCTX_STATEMENT_IDS }),
+    // Supporting-star J2-bound brightness (docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md).
+    // INERT (DRAFT_PENDING_LEAD_SELECTION): isolated from MDC-P2BR/1 and MDC-SUPCTX/1; requires Lead selection + Owner scope extension to activate.
+    contract('MDC-SUPBR', 1, 'SUP-BR-DFR/1', 'SUPBR', 'docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md', '0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0', [
+        { id: 'SUP-BR', statements: ['S1'], requires: [], title: 'J2-bound supporting brightness for van_khuc (12 branches), kinh_duong (8 reachable), da_la (8 reachable); unmapped tokens & impossible branches UNRESOLVED' },
+    ], { spec: SUPBR_DECISION_SPEC, statementIds: SUPBR_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -232,10 +255,11 @@ export const DK = Object.freeze({
     SUP_ZONE: 'MDC-SUPCTX/1#SUP-ZONE',
     SUP_SOLO: 'MDC-SUPCTX/1#SUP-SOLO',
     SUP_XIANGSHENG: 'MDC-SUPCTX/1#SUP-XIANGSHENG',
+    SUP_BR: 'MDC-SUPBR/1#SUP-BR',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([
-    DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG,
+    DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG, DK.SUP_BR,
 ].sort());
 
 /**
