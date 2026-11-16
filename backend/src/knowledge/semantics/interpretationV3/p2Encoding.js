@@ -61,7 +61,10 @@ if(supportingToanThu3Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw E
 const supportingToanThu3BPins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-b-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingToanThu3BPins);
 if(supportingToanThu3BPins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
-export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+const supportingToanThu3CPins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-c-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingToanThu3CPins);
+if(supportingToanThu3CPins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
+export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
 // The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
 export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',
     path:'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',fileLfSha256:'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'});

@@ -26,10 +26,12 @@ const toanThu3Pins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-
 freeze(toanThu3Pins);
 const toanThu3BPins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-b-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(toanThu3BPins);
+const toanThu3CPins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-c-context-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(toanThu3CPins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 // The compiled source family a descriptor must yield: T1 descriptors never accept a Toàn Thư unit, and the reverse.
-const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins;
+const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins||d===toanThu3CPins;
 const expectedFamily=descriptor=>{
  const kinds=new Set(descriptor.families.map(f=>f.sourceKind??'T1'));
  if(kinds.size!==1)fail('SUPPORTING_CONTEXT_MIXED_SOURCE_FAMILY');
@@ -95,6 +97,8 @@ export const loadSupportingToanThuWave3Sources=root=>loadSources(root,toanThu3Pi
 export const loadP2SupportingToanThuWave3Context=root=>loadPrepared(root,toanThu3Pins);
 export const loadSupportingToanThuWave3BSources=root=>loadSources(root,toanThu3BPins);
 export const loadP2SupportingToanThuWave3BContext=root=>loadPrepared(root,toanThu3BPins);
+export const loadSupportingToanThuWave3CSources=root=>loadSources(root,toanThu3CPins);
+export const loadP2SupportingToanThuWave3CContext=root=>loadPrepared(root,toanThu3CPins);
 function prepareSources(sources,relations,known,family){
  const handles=[],inventory=[];
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
@@ -119,7 +123,7 @@ function loadPrepared(root,descriptor){
  * have no peer edges or touching cell disputes. Any new dependency needs a reviewed closure adapter. */
 export function verifySupportingPublishedClosure(relations,rawUnits){
  const ids=new Set(rawUnits.map(u=>u.unitId));
- const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins].find(d=>{
+ const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins].find(d=>{
   const expected=d.families.flatMap(f=>Object.keys(f.units));
   return ids.size===rawUnits.length&&expected.length===ids.size&&expected.every(id=>ids.has(id));
  });
@@ -144,3 +148,4 @@ export const loadPublishedP2SupportingPhaToaiR2Context=root=>loadPublishedPrepar
 export const loadPublishedP2SupportingKiepSatContext=root=>loadPublishedPrepared(root,kiepSatPins);
 export const loadPublishedP2SupportingToanThuWave3Context=root=>loadPublishedPrepared(root,toanThu3Pins);
 export const loadPublishedP2SupportingToanThuWave3BContext=root=>loadPublishedPrepared(root,toanThu3BPins);
+export const loadPublishedP2SupportingToanThuWave3CContext=root=>loadPublishedPrepared(root,toanThu3CPins);

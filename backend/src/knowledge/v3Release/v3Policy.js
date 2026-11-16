@@ -124,7 +124,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // NOD wave P2 cohorts (in NOD_WAVE_UNIT_IDS order).
  "225eecb91cb61f70d30d40ae8237e109a2fd3cef5e5c6d91e755d38d0be01fa7","3446ce795421debbced57fdf7531ce776a969b9cb642d88b8c856bb464900467","80c57ad821317f1195407b2ff0f3915cb4532a5ac615a491e42a16ef90451efc","04b5b020fb5caf6393df12d798a22977816d058f2abdedb05ed302d0d34530ea","1366221f5f2529c21922ad31fa299eb0e708684c4550b1b0a0ce6a8adc2ed088","2c0f559ebb4d8c6950e7a3b4206570a90b8b1fd55a32163f0319de71242fa430","7d6fc0a35c3b06809544f6f890d8e358c5c6dfbe8c7afa3dd04affc049d0ad1b","76c284de171833e163b9cfc4ead3b92d478b56dbfdfb0e543bb3de8b0c2e777c",
  // Toàn Thư wave 3 batch B supporting contextual (hoa_tinh:phuc_duc, dia_kiep:menh female; registration only, unreviewed WITHHELD).
- "88b7f061b9e497be2a71afc0d78d9cfd2e937ab1873901c38932698814cb60aa","d41b3f2e65b9d866529f67b10b2a8b0aae83338f0ca9749f4bc87e2fe78545c8"]);
+ "88b7f061b9e497be2a71afc0d78d9cfd2e937ab1873901c38932698814cb60aa","d41b3f2e65b9d866529f67b10b2a8b0aae83338f0ca9749f4bc87e2fe78545c8",
+ // Toàn Thư wave 3 batch C supporting contextual (loc_ton:dien_trach, W3-J2-L783; registration only, unreviewed WITHHELD).
+ "44406b2c44fc36e4a134c46d88d1604c585315919b2be313b4038d2077cf77c8"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
