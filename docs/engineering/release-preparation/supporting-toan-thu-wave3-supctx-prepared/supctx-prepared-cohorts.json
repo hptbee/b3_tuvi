@@ -1,0 +1,276 @@
+{
+  "schema": "b3.supporting-supctx-prepared-cohorts/1",
+  "status": "PENDING_SUPCTX_ADOPTION",
+  "registeredInV3Release": false,
+  "about": "11 MDC-SUPCTX/1 downstream prepared supporting cohorts (9 clean + 2 disclosed 有空劫) with J3 non-equivalent relationExtra removed cleanly without modifying frozen contextual-wave-3 bytes.",
+  "j3AttributionCleanups": [
+    "P2:loc_ton:tai_bach:1 (J3:509/563 joint 財宅 + 在命方可喜)",
+    "P2:van_khuc:phu_the:1 (J3:330 temporal/different-palace)",
+    "P2:ta_phu:thien_di:1 (J3:500 joint/different-palace)",
+    "P2:huu_bat:thien_di:1 (J3:500 joint/different-palace)"
+  ],
+  "diaKiepMenhDisclosureNote": "P2:dia_kiep:menh:2 uses single-polarity UNFAVOURABLE disclosure; J2:503-504 belongs to separate male/general reading.",
+  "count": 11,
+  "cohorts": [
+    {
+      "unitId": "P2:loc_ton:phu_mau:1",
+      "starId": "loc_ton",
+      "palace": "phu_mau",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1"
+      ],
+      "j2Line": 840,
+      "j2LineSha256": "ac896b012d5ed58bca01342e4320631c4c0e40e71cb4aa21df62e59c015d00ff",
+      "clause": "祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。",
+      "baseSegments": [
+        "祿存無克"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "KIN",
+        "WEALTH"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:van_xuong:thien_di:1",
+      "starId": "van_xuong",
+      "palace": "thien_di",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1"
+      ],
+      "j2Line": 702,
+      "j2LineSha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c",
+      "clause": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。",
+      "baseSegments": [
+        "文昌出外遇貴發達，小人不足"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "TRAVEL",
+        "CAREER"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:van_khuc:thien_di:1",
+      "starId": "van_khuc",
+      "palace": "thien_di",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1"
+      ],
+      "j2Line": 703,
+      "j2LineSha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714",
+      "clause": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。",
+      "baseSegments": [
+        "文曲在外近貴"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "TRAVEL",
+        "WEALTH"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:ta_phu:thien_di:1",
+      "starId": "ta_phu",
+      "palace": "thien_di",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1"
+      ],
+      "j2Line": 704,
+      "j2LineSha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e",
+      "clause": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。",
+      "baseSegments": [
+        "左輔動中貴人扶持發福"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "TRAVEL"
+      ],
+      "j3RelationExtraRemoved": true,
+      "j3Note": "Downstream cohort removes non-equivalent J3 relationExtra (joint/different-palace verse) while preserving frozen Wave-3 research bytes.",
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:huu_bat:thien_di:1",
+      "starId": "huu_bat",
+      "palace": "thien_di",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1"
+      ],
+      "j2Line": 705,
+      "j2LineSha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe",
+      "clause": "右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。",
+      "baseSegments": [
+        "右弼出外遇貴人扶持發達，不宜靜守"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "TRAVEL"
+      ],
+      "j3RelationExtraRemoved": true,
+      "j3Note": "Downstream cohort removes non-equivalent J3 relationExtra (joint/different-palace verse) while preserving frozen Wave-3 research bytes.",
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:loc_ton:phuc_duc:1",
+      "starId": "loc_ton",
+      "palace": "phuc_duc",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2"
+      ],
+      "j2Line": 809,
+      "j2LineSha256": "15a7f7e5d20bae5b63ddcc4d1f3a3dfba9d8fd4a940645275a178a3edf3b5b57",
+      "clause": "祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。",
+      "baseSegments": [
+        "祿存終身福厚安靜處世"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "FORTUNE"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:huu_bat:phuc_duc:1",
+      "starId": "huu_bat",
+      "palace": "phuc_duc",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2"
+      ],
+      "j2Line": 808,
+      "j2LineSha256": "4498813a4e9f833cf42bb382c7ebb89426634c2a13b835df062ee919f6596daf",
+      "clause": "右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。",
+      "baseSegments": [
+        "右弼生平福祿全美"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "FORTUNE"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:ta_phu:tat_ach:1",
+      "starId": "ta_phu",
+      "palace": "tat_ach",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1",
+        "S3"
+      ],
+      "j2Line": 680,
+      "j2LineSha256": "209be4f6dda635472120fbde6c67bf4d74b4a8e4568d496bd4487f478a3359dc",
+      "clause": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。",
+      "baseSegments": [
+        "左輔獨守平和"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "HEALTH"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:huu_bat:tat_ach:1",
+      "starId": "huu_bat",
+      "palace": "tat_ach",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1",
+        "S3"
+      ],
+      "j2Line": 681,
+      "j2LineSha256": "b9e83d69d898f8f9e3b74b029f042384784749cb0cea1da3d037d72081190ca6",
+      "clause": "右弼獨守逢災有救，見羊陀火鈴空劫災多。",
+      "baseSegments": [
+        "右弼獨守逢災有救"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "HEALTH"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:ta_phu:huynh_de:1",
+      "starId": "ta_phu",
+      "palace": "huynh_de",
+      "tier": "DISCLOSED_KHONG_KIEP",
+      "requiredSupCtxRules": [
+        "S1"
+      ],
+      "j2Line": 569,
+      "j2LineSha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5",
+      "clause": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+      "baseSegments": [
+        "左輔有三人"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "KIN"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    },
+    {
+      "unitId": "P2:huu_bat:huynh_de:1",
+      "starId": "huu_bat",
+      "palace": "huynh_de",
+      "tier": "DISCLOSED_KHONG_KIEP",
+      "requiredSupCtxRules": [
+        "S1"
+      ],
+      "j2Line": 570,
+      "j2LineSha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14",
+      "clause": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。",
+      "baseSegments": [
+        "右弼三人"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "KIN"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION"
+    }
+  ]
+}

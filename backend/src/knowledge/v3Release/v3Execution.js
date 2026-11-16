@@ -14,10 +14,10 @@ import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {calculationIdentityFromProducer} from '../../engine/calculationIdentity.js';
 import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
-import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext} from '../semantics/interpretationV3/p2SupportingContext.js';
+import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
 import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS} from './v3Content.js';
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
@@ -141,6 +141,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  let supportingKiepSat; // independent fixed-source T1 Kiếp Sát; cached failure closed independently
  let supportingToanThu3; // independent fixed-source Toàn Thư J2 (SUPPORTING_TOAN_THU) wave 3; cached failure closed independently
  let supportingToanThu3B; // independent fixed-source Toàn Thư J2 wave 3 batch B (hoa_tinh:phuc_duc, dia_kiep:menh:female)
+ let supportingToanThu3C; // independent fixed-source Toàn Thư J2 wave 3 batch C (loc_ton:dien_trach, W3-J2-L783)
  let supportingLuuPha; // actual table identity remains a required source dependency
  let supportingPhaToaiR2; // successor encoding of the withheld base P2:pha_toai:menh:1; cached failure closed independently
  let supportingTueTuong; // independent fixed-source successor; no approval implied
@@ -225,6 +226,13 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    if(supportingToanThu3B===undefined){try{supportingToanThu3B=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3BContext,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS);}catch{supportingToanThu3B=null;}}
    if(!supportingToanThu3B)return null;
    const out=evaluateP2CrossWaveCells(supportingToanThu3B.registries,prepared.handle,[supportingToanThu3B.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS.includes(unitId)){
+   if(supportingToanThu3C===undefined){try{supportingToanThu3C=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3CContext,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS);}catch{supportingToanThu3C=null;}}
+   if(!supportingToanThu3C)return null;
+   const out=evaluateP2CrossWaveCells(supportingToanThu3C.registries,prepared.handle,[supportingToanThu3C.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

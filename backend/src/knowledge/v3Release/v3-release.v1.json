@@ -4,8 +4,8 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "17793c2b2b634cbc4bda3e3e1dc22a62555a29da8fd80f6b276f9d0fa07eac9f",
-    "aiLedgerSha256": "844bcc05b619bcea614b4676ebfed1c7b1a119b28e83aaec42ac51269ed6d325",
+    "packetSha256": "f2c452cc38fc8ec8a369528817c964add4acc6cb6e7f5cdd7dea960c7641b02f",
+    "aiLedgerSha256": "5a74405abb8b285b886ea710112a3aa5c593b68666e25cc6ae87e7de7e147b56",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
     "reportsSha256": "f36b4bbcaab5e0252210dca25c645c04591121283aa8f92d85f3a87873b74d0d"
@@ -4777,6 +4777,10 @@
     },
     {
       "candidateId": "v3u-UDI6ZGlhX2tpZXA6bWVuaDoy",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
       "publication": "withheld"
     }
   ]
