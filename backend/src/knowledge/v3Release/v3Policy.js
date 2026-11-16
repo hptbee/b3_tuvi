@@ -32,6 +32,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "5d2cb67c826811ebac4c6a0e76d07683d91651b52a23017f1c4948286e7b800e",
  // Served only under the owner-adopted D-8 decision (MDC-D8/1#D8-REG, cohort schema /2): Thiên Cơ 03a.
  "1870451185979d35c6d036b336c8f4906d4fa5081c671a593f589b922cc4648e",
+ // Served only under the owner-adopted D-8a decision (cohort schema /2): Thất Sát 02.
+ "fe7b0d3cbb068024c1087a70cfa913a9617c29f98d523c125e4fc92ab2efc837",
  // Ref001 co-host cohort (ref001-cohost-1): pha_quan phu_the 2, tham_lang phuc_duc 3, liem_trinh phuc_duc 5.
  "9c93d4e8e4ce8cbf1004525a68d8f528f8cbb1c0f3cdbcea48c518b13932f790","88e59b8a18dfb790fe404fd8f19dbf4a20118a4fd3a83b9c6db6dc94f51fc392","1d6c63e7a76487e499ae083eaf0316fdc1dd8326bbf35d5a1b2f2f4c48da0c35",
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.
@@ -116,7 +118,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Toàn Thư wave 3 supporting contextual (supporting-toan-thu-wave3-context-1, registration only; unreviewed WITHHELD), in SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS order.
  "d1553e47278fbce77100caea539d132e8146516203d82d5813ea4f22a7e02922","d2b6306653ebab6aef3eb10e4154958a4b695089b4935a027efda24f34c0bf95","bfa8ce15dec0ec7141bdddf93847b5c932aa8c6a158fc626e2d88e572da657c9",
  // Pre-authored P2-BR disputed cohorts (in P2BR_DISPUTED_COHORTS_UNIT_IDS order).
- "b0d5fa11e53a3b5342bbb94165fbe8ae0ba447d6c49e5cef119b01aa62174b9c","eb0efa533c750c067a57bf7ad7162086b9b9df03c26297985284af9cb469b393","451dc41fb6f7e5d8a501af5b92b346e165cf0acebcca10ddab7adf49cb140b26","e39ffd0cbeb44df6098128545a317b3adaa71db50a1e104517ae5e2531d2249d","01a507c9c4656f6ef9342b423e4de4a79baae07dfc9cbd7c088242ecbf92a5c1","44562f41ff892244c9ab9f1051086ce921e9f4932e2cdddb849f8144f9d51f14","99fc01b59823347e7d47727e253fd522c5f2006aae70ea647e5ff991f634e176","f263ba2aaec0b32b50e014b1f3dae1ca1733af715ca9810865efc70bc2eac9f8"]);
+ "b0d5fa11e53a3b5342bbb94165fbe8ae0ba447d6c49e5cef119b01aa62174b9c","eb0efa533c750c067a57bf7ad7162086b9b9df03c26297985284af9cb469b393","451dc41fb6f7e5d8a501af5b92b346e165cf0acebcca10ddab7adf49cb140b26","e39ffd0cbeb44df6098128545a317b3adaa71db50a1e104517ae5e2531d2249d","01a507c9c4656f6ef9342b423e4de4a79baae07dfc9cbd7c088242ecbf92a5c1","44562f41ff892244c9ab9f1051086ce921e9f4932e2cdddb849f8144f9d51f14","99fc01b59823347e7d47727e253fd522c5f2006aae70ea647e5ff991f634e176","f263ba2aaec0b32b50e014b1f3dae1ca1733af715ca9810865efc70bc2eac9f8",
+ // NOD wave P2 cohorts (in NOD_WAVE_UNIT_IDS order).
+ "225eecb91cb61f70d30d40ae8237e109a2fd3cef5e5c6d91e755d38d0be01fa7","3446ce795421debbced57fdf7531ce776a969b9cb642d88b8c856bb464900467","80c57ad821317f1195407b2ff0f3915cb4532a5ac615a491e42a16ef90451efc","04b5b020fb5caf6393df12d798a22977816d058f2abdedb05ed302d0d34530ea","1366221f5f2529c21922ad31fa299eb0e708684c4550b1b0a0ce6a8adc2ed088","2c0f559ebb4d8c6950e7a3b4206570a90b8b1fd55a32163f0319de71242fa430","7d6fc0a35c3b06809544f6f890d8e358c5c6dfbe8c7afa3dd04affc049d0ad1b"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

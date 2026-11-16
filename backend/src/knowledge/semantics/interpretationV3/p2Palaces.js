@@ -59,10 +59,10 @@ export function loadP2Palaces(root,{corpus:shared,unitSuccessors=false}={}){
 }
 
 const publishedDisputeIds=Object.freeze([
-    'CSI-D-022','CSI-D-024','CSI-D-025','CSI-D-027','CSI-D-028','CSI-D-029','CSI-D-030','CSI-D-031','CSI-D-032','CSI-D-034','CSI-D-035','CSI-D-036','CSI-D-037',
-    'CSI-D-038','CSI-D-039','CSI-D-040','CSI-D-041','CSI-D-043','CSI-D-045','CSI-D-047','CSI-D-048','CSI-D-052','CSI-D-053','CSI-D-054','CSI-D-057','CSI-D-058',
+    'CSI-D-022','CSI-D-024','CSI-D-025','CSI-D-027','CSI-D-028','CSI-D-029','CSI-D-030','CSI-D-031','CSI-D-032','CSI-D-033','CSI-D-034','CSI-D-035','CSI-D-036','CSI-D-037',
+    'CSI-D-038','CSI-D-039','CSI-D-040','CSI-D-041','CSI-D-043','CSI-D-045','CSI-D-047','CSI-D-048','CSI-D-049','CSI-D-052','CSI-D-053','CSI-D-054','CSI-D-057','CSI-D-058',
     'CSI-D-059','CSI-D-060','CSI-D-061','CSI-D-063','CSI-D-064','CSI-D-065','CSI-D-066','CSI-D-067','CSI-D-068',
-    'CSI-D-069','CSI-D-070'
+    'CSI-D-069','CSI-D-070','CSI-D-072'
 ]);
 /** Pure closure proof, never a source-registration capability. New dependencies require review. */
 export function verifyPalacesPublishedClosure(relations,rawUnits){

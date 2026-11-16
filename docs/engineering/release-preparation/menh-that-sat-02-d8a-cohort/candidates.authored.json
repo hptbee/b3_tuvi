@@ -1,0 +1,214 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-that-sat-02-d8a",
+ "about": "Authored Vietnamese editorial content for M3:menh:that_sat:02 (D-8a SCOPE-1, owner-adopted in M3-D8A.adoption.json). WITHHELD until registered AI editorial review.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+  "sha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230"
+ },
+ "sources": [
+  {
+   "id": "J2-348",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 348,
+   "endLine": 348,
+   "sha256": "5b25233bad3e5f4854a7f12d274e7bace49cf548f55ff00d80edf0b9b1460742",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "七殺",
+   "role": "star-section heading (Thất Sát)",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-349",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 349,
+   "endLine": 349,
+   "sha256": "3ca08569ca718031c697fe29628d9341bf9cd06f3986d9cf2627f8b453617195",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "七殺火金，南鬥將星，遇帝為權，其余諸宮皆殺。為人目大性急，喜怒無常，作事進退沈吟。 廟旺有謀略，遇紫微掌生殺之權，武職最利。加左右昌曲魁鉞會合，位至極品。落空亡無威力。 遇兇曜於生鄉，定為屠宰，會刑囚傷克。 安命寅亥子午宮，丁己生人合局，不喜壬癸午戌生人，六丙六戊生人中平。 辰宮安命六庚生人吉利，羊陀火鈴沖會，又在陷地殘疾下局，雖富貴不耐久。 女人入廟加權祿，旺夫益子，陷地遇羊火，則以傷克下賤論。",
+   "role": "opening prose of the Thất Sát section",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "W2B-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+   "sha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "W2B-EVIDENCE",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/SOURCE_EVIDENCE.md",
+   "sha256": "25b44f3e3e91ccbb9d2ee076e7d8432a06af5ca07769ed2df5843cc328796b5f",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source evidence"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (statements S1, S2), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D8A-CONTRACT",
+   "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+   "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "reviewed D-8a decision contract (SCOPE-1 on solo-host charts)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:that_sat:02",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "that_sat",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-that-sat-02-d8a-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong phần mở đầu mục sao Thất Sát ở cung Mệnh: “vi nhân mục đại tính cấp, hỉ nộ vô thường, tác sự tiến thoái trầm ngâm”. Nghĩa là người có dáng mắt to, tính nóng nảy, vui giận thất thường, khi làm việc thường hay tiến thoái đắn đo, trầm ngâm cân nhắc."
+    ],
+    "conditionVi": "Lời này áp dụng khi Thất Sát ở cung Mệnh và là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời mở đầu này còn áp dụng riêng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, giới tính, độ sáng hay Tứ Hóa.",
+    "cautionVi": "Đây là lời mô tả tính cách và tác phong theo cách nói truyền thống của sách cổ, không phải lời khẳng định chắc chắn cho mọi người có lá số. Việc chỉ đưa ra lời này khi Thất Sát đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của câu mở đầu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
+    "detailVi": "Câu này nằm ở dòng mở đầu mục sao Thất Sát trong quyển 2. Sách không ghi rõ câu mở đầu tả tướng mạo và tính tình này chỉ áp dụng khi Thất Sát độc thủ hay cả khi đồng cung chính tinh khác; vì vậy ứng dụng chỉ hiển thị khi Thất Sát đứng một mình ở Mệnh.",
+    "relationNoticeVi": "Trong mục sao Thất Sát, sách còn nhiều lời luận khác tùy theo cung vị, năm sinh, giới tính và các sao hội hợp; mỗi lời có điều kiện riêng và không được gộp hay cộng trừ với lời mở đầu này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thất Sát, phần mở đầu.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "c345cca3c3f92325af4ad89f8e9fcf3a90ea18183254069b4015a9d61a87f1f4",
+     "sourceIds": [
+      "J2-348",
+      "J2-349",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "1ef234a76a60157bb5717d03ce36bf75cd6f5814e149c884063eaed87eb8b084",
+     "sourceIds": [
+      "J2-348",
+      "J2-349",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "cbd9c7413d3853eb7bf445b6e9d02d0e6b5daf2d4d7491e117587a2159955aa2",
+     "sourceIds": [
+      "J2-348",
+      "J2-349",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "d19536880eaf28c6c0e7cbf88abb828920a4d6d65eead5c13e7365aa15691974",
+     "sourceIds": [
+      "J2-348",
+      "J2-349",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "37c96f10700431be9dd6d8c16df16f3c9abc82aaf26cec503de7af8f245b2d93",
+     "sourceIds": [
+      "J2-348",
+      "J2-349",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "704b9d7da81e30e9d01519db35c0bfd3c9ea0844d644f4a3bdd838f0fafa6685",
+     "sourceIds": [
+      "J2-348",
+      "J2-349",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "3ee37f6d27f7517c015ec0d00a03858a54fe36fe41302f8075cd6974b6aedd6c",
+     "sourceIds": [
+      "J2-348",
+      "J2-349",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-348",
+      "J2-349",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ]
+  }
+ ]
+}
