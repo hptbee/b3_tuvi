@@ -84,8 +84,9 @@ const ids=new Set();for(const {rec} of records){if(ids.has(rec.proposalId))fail(
 // ---- Released canonical supporting units (from the committed V3 artifact, read only) ---------
 const catalog=census.catalogIdentities.map(([id])=>id),catalogSet=new Set(catalog),palaces=census.palaceOrder;
 const decodeId=c=>Buffer.from(c.replace(/^v3u-/,''),'base64url').toString('utf8');
-const released=v3.candidates.map(c=>({unitId:decodeId(c.candidateId),c})).filter(({unitId,c})=>unitId.startsWith('P2:')&&catalogSet.has(c.publicContent?.starId))
- .map(({unitId,c})=>({unitId,starId:c.publicContent.starId,palaceId:c.publicContent.palace,publication:c.publication}));
+const parseSup=id=>{const m=/^P2:([^:]+):([^:]+):/.exec(id);return m?{starId:m[1],palaceId:m[2]}:null;};
+const released=v3.candidates.map(c=>({unitId:decodeId(c.candidateId),c,p:parseSup(decodeId(c.candidateId))})).filter(({c,p})=>p&&catalogSet.has(c.publicContent?.starId??p.starId)&&palaces.includes(c.publicContent?.palace??p.palaceId))
+ .map(({unitId,c,p})=>({unitId,starId:c.publicContent?.starId??p.starId,palaceId:c.publicContent?.palace??p.palaceId,publication:c.publication}));
 
 // ---- Existing private proposals (not canonical) --------------------------------------------
 const EXISTING=[
