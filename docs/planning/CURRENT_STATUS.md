@@ -1,13 +1,13 @@
 # Tử Vi current status
 
 <!-- BEGIN VERIFIED STATUS 2026-11-16 -->
-## Live consolidated status — 2026-11-16 (main `9c332612`)
+## Live consolidated status — 2026-11-16 (main `987e9017`, after #663)
 
 **Authority:** this section supersedes older dated status paragraphs, feature tables and PR checkpoints below. Recount on the latest `main` after every new merge. The baseline SHA here is the **pre-documentation-update** commit, not a permanent HEAD.
 
 | Workstream / denominator | Verified committed artifact or evidence | Completion boundary / outstanding work |
 | --- | --- | --- |
-| General Chính Tinh, 14 identities | **11/14 RELEASED (78.57%)** | **3 WITHHELD:** `thai_duong`, `thai_am`, `thien_luong`; current `.r1` prose revisions cannot reconcile structured `facts.governs.otherVi`, `polarity`, `disputeNotes`. A governed structured-field successor, new digests and eligible independent editorial reviews are required. |
+| General Chính Tinh, 14 identities | **13/14 RELEASED (92.86%)** | **1 WITHHELD (`thien_luong`):** PR #663 implemented [OD-REV-CLAIMS-02](adoption/OD-REV-CLAIMS-02.decision.md) (`claimsPatch` on `star-library-v2`) and released `thai_duong` (`.r2` `54bcdd958d93`) and `thai_am` (`.r2` `0943e4fb8582`). `thien_luong.r2` (`740f0f2c78fc`) was rejected in independent review; `thien_luong.r3` (`REVISIONS-6.json`, `39e597895d6b`) fixes all findings and stays `WITHHELD` (`AI_NO_DECISION`), awaiting 1 fresh `claude-opus-5-5` review once quota resets (`2026-11-22T14:45:23Z`). |
 | General Phụ Tinh, 79 identities | **79/79 RELEASED (100%)** | Maintain source/rights caveats; 100% library publication does not imply 948 palace readings. |
 | V3 contextual registered records | **178/192 RELEASED (92.71%)**, 14 WITHHELD | **179 major records (13 WITHHELD)** + **13 supporting records (1 WITHHELD)**. Ratio is of registered records only, not project completion. |
 | Chính Tinh × functional palace | **121/168 distinct cells RELEASED (72.02%)** | **47 remaining:** 16 NOD, 4 BD1, 3 BD3, 17 BOD, 3 SL, 4 NS. NOD is *not* release-ready, only free of a recorded inactive domain-decision key. |
@@ -16,12 +16,12 @@
 | P3 formations | **36/63 researched formations structurally encoded; 46 executable definitions** | 0 public formation interpretations; D-2 not adopted, source/witness/review gates remain. |
 | M6 synthesis | **12 private palace sections + 5 private synthesis blocks** | 0 public synthesis prose; D-4 not adopted, public interpretation contract not yet eligible. |
 | M7 temporal | **4 private structural layers** | 0 public temporal prose; D-7/T01 unresolved. Period calculation does not establish event predictions. |
-| QA / deployment | PR #661 integrity, syntax and independent engineering audit reported PASS | **Full backend/frontend/E2E NOT_RUN at this exact main** under owner-directed development mode. No current hosted-CI PASS or production deployment is claimed; Docker/deployment and hosted CI remain owner-deferred, not completed. |
+| QA / deployment | PR #663 integrity, syntax, `check-star-ledger`, `freeze-research`, targeted `recordRevisions.test.mjs` (8/8), `starRoutes.integration.test.mjs` (6/6), and independent engineering audit reported PASS | **Full backend/frontend/E2E NOT_RUN at this exact main** under owner-directed development mode. No current hosted-CI PASS or production deployment is claimed; Docker/deployment and hosted CI remain owner-deferred, not completed. |
 | Numerology (separate product module) | Historical V1 feature-complete / profile 1.2.0, 154-item catalog (per its 2026-10-14 roadmap) | Source/formula/expert verification, advanced readings, 33/Challenge 0, deeper synthesis, staging/rollback remain separately open; **not re-audited on this SHA**. |
 
-**API milestone (#661, merged 2026-11-16):** `GET /api/stars` now returns a 14-entry compact metadata index; full detail remains at `GET /api/stars/:starId`. Reported `indexBytes=2305` and largest detail `11809` are local verification results, **not a complete integration-test PASS**. External clients depending on index-embedded `content` require compatibility review.
+**API milestone (#661, #663):** `GET /api/stars` returns a 14-entry compact metadata index (`2,305` bytes across both 11/14 and 13/14 released states); full detail remains at `GET /api/stars/:starId` (7,035 bytes for `thai_duong`, 8,731 bytes for `thai_am`, 166-byte withheld envelope for `thien_luong`). External clients depending on index-embedded `content` require compatibility review.
 
-**Repository integration:** #661 has merged; there were **0 open PRs at this snapshot**. Empty PR backlog is not equivalent to an empty project backlog. #638 (J2:604), #640–#641, #653, #656, #657, #659 and #662 are already merged; do not reschedule their completed changes.
+**Repository integration:** #663 has merged (`987e9017`); there were **0 open PRs at this snapshot**. Empty PR backlog is not equivalent to an empty project backlog. #638 (J2:604), #640–#641, #653, #656, #657, #659, #661, #662 and #663 are already merged; do not reschedule their completed changes.
 
 **Publication semantics:** `RESEARCHED` ≠ `AUTHORED` ≠ `REGISTERED` ≠ `REVIEWED` ≠ `RELEASED` ≠ `runtime-authorized` ≠ `served on a matching server-cast chart` ≠ `deployed`. A PR merge, an AI recommendation or a private preview grants none of the later states by itself. Source authentication, edition rights and expert validation are separate from digest-bound AI review.
 
