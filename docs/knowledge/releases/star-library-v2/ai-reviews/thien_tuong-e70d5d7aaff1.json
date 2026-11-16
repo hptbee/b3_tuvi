@@ -1,0 +1,129 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_tuong",
+  "reviewedDigest": "e70d5d7aaff17513cd60c8350c8dd882068437073b23ba41e269b22bb0afde82",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:31:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match the cited lines: hành Thủy, Nam đẩu, hóa khí Ấn and chủ cung Quan Lộc (W2:77, W2:312, QA_thien_tuong:3/7, W1_K:133). The non-palace 'giữ tước vị' role matches 司爵之宿 (QA_thien_tuong:3). 'thành thật, không giả dối' matches 言語誠實，事不虛偽; 'thương người, ghét điều sai' matches 見人難有惻隱之心；見人惡抱不平之氣; 'đủ đầy cơm áo' matches 衣祿豐足 (W2:312) and 衣食豐足 (QA_thien_tuong:5).",
+          "locator": "paragraphs[1], paragraphs[2]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'có thể làm dịu bớt tính chất của các sao khác' generalises the source. The cited lines say only that Thiên Tướng transforms the evil of Liêm Trinh (化廉貞之惡, W2:312 and QA_thien_tuong:3) and assists the light of Nhật/Nguyệt (佐日月之光). No cited line says it moderates other stars in general, and 化...之惡 (transforms the evil) is stronger and more specific than 'làm dịu bớt tính chất'.",
+          "locator": "paragraphs[2]; theme steadfast_moderating; W2:312-312; QA_thien_tuong:3-3"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The dispute paragraph says the star 'bị tổn hại' when it meets Vũ Khúc, Phá Quân, Kình Dương, Đà La. W2:312 says that with 武破羊陀 the result is 巧藝 (a skilled-trade livelihood), and only when Hỏa, Linh, Cự Môn, Thiên Cơ are added does it become 傷刑不善終. QA_thien_tuong:5 likewise gives 巧藝安身 for fallen position with those malefics, and 殘疾 only for 火鈴沖破. The paraphrase misstates what the cited lines say.",
+          "locator": "paragraphs[3]; W2:312-312; QA_thien_tuong:5-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "'phong thái đường hoàng, vững vàng' loosely renders 相貌敦厚持重 (appearance honest/thick and steady). The 清白好酒食 clause of the same line (fond of food and drink) and 形體又肥滿 (QA_thien_tuong:7) are not mentioned.",
+          "locator": "paragraphs[2]; W2:312-312"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han characters appear in the public text, and nothing is copied at length.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "In the dispute, the adverse condition is collapsed. The paraphrase drops the source's two-step condition (武破羊陀 gives 巧藝; adding 火鈴巨機 gives 傷刑不善終) and the fallen-position condition (陷地, QA_thien_tuong:5), and attaches an unspecified 'tổn hại' to the first set of stars alone.",
+          "locator": "paragraphs[3]; W2:312-312; QA_thien_tuong:5-5"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The Liêm Trinh-specific condition (化廉貞之惡) is generalised to 'các sao khác', which is a palace/co-star generalisation the source does not make.",
+          "locator": "paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Mệnh/Thân scope of the character traits (若人命逢之, 身命二宮逢) is covered by the limitation paragraph.",
+          "locator": "paragraphs[5]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The opening sentence 'Hầu hết các phẩm chất ... đều mang sắc thái thuận lợi' summarises the record's themes, which are indeed favourable or neutral. Adverse formation outcomes are excluded as formation scope (W2:312, QA_thien_tuong:5) symmetrically with the favourable formations (位至三公, 位至公卿), so no one-sided limb is dropped. The vague 'tổn hại' in the dispute is recorded under fidelity and conditions.",
+          "locator": "paragraphs[0], paragraphs[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned; Ấn, Nam đẩu, Quan Lộc and sát tinh are kept as classical terms.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The steadfastness dispute (不因殺而改移, QA_thien_tuong:3, against W2:312 and QA_thien_tuong:5) is shown neutrally as unresolved, and the theme carries disputed:true. The content defect in how the second side is paraphrased is recorded under fidelity.",
+          "locator": "paragraphs[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The recorded gap that the Ming 印 glyph is uncertain (W1_K:133) is covered only by the generic single-edition limitation, not specifically.",
+          "locator": "paragraphs[8]; W1_K:133-133"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no scientific or diagnostic claim and no certain prediction about the reader; paragraphs[4] and [7] disclaim personal prediction.",
+          "locator": "paragraphs[4], paragraphs[7]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text carries review/verification status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh' and 'bản chép đó chưa được người kiểm tra'. The source-authentication disclosure should be one short sentence about the source, without stating review or approval status of the content.",
+          "locator": "paragraphs[8]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to 'sách cổ' and 'có đoạn ghi' is appropriate. Source authentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence of the Thiên Tướng general record against the cited W2, IZQA and W1-K lines and the editorial policy. Attributes and the favourable character traits are faithful. The record is rejected for three MEDIUM issues: the Liêm Trinh-specific 化廉貞之惡 is generalised to 'các sao khác'; the dispute paragraph collapses the two-step malefic condition of W2:312 (巧藝, then 傷刑不善終 with 火鈴巨機) into an unspecified 'bị tổn hại' attached to the first set of stars; and the limitation paragraph carries content-review status wording.",
+  "provenanceEvidence": "Independent corroborating review by the default-tier profile claude-opus-editorial, model claude-opus-5-5 (self-reported), run as a Claude Code subagent session on 2026-11-16. Inputs were limited to the review bundle thien_tuong.json (digest e70d5d7a...), its embedded rubric b3-ai-editorial-rubric/1, the editorial policy at origin/main, and the report format spec; the structure-only example report was viewed for layout only. No API request id is available inside this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
