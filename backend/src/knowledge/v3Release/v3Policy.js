@@ -104,6 +104,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "ef4ff4def78257cc1a991ddd63b4d35e594eefbbb54297ba4b76f157aa7377ab","2bd4c4765ad4754bbcde301c59b08234600956a006f3029db42008ec341f16d9","e90d46ce8d8b0f32344f6bf334fd319f7a4a11775c2dadcb37898c726fa9c19c","9f4bd8f39995196df054e83cd27d2c9e99c8c2dfba07400f8ea95eec530d8a2f","0007680975651a4f0689a09198a012a7dd77d8ed5d961cda0d78d4311c3bfddd","2a7cd550a09a529d41cf330662214e541b6161565ef1a8add7a1462bbce1ae8f",
  // P2-BR BR1 cohorts (*-br1r2-cohort, r2 packets), in P2BR_BR1_UNIT_IDS order.
  "1ee273c235682739111e5d9340b783da2b9d40c38ca8620434ed27d44bfcf920","cdf142eab32461b9d3e73a8cdd0a2501ad2dfc38ec69c12081d0def2ed5bba07","97510572fb2899379ce6f3f8748ae990d4c29eac6730da5839d4cbe7b8bda466",
+ // Wave H palace cohorts (wave-h-br-<palace>), in P2BR_WHB_UNIT_IDS order.
+ "621018fff2457bce7e3e2af9b3624461f48c1c9fffa7631acfc58d334ab0afc5","48280c8865381315063787c695481826a74ccbf12120d644a7216dd83a47c96f","4b809df9ff042ed39c167939736f81109263e3537e3b3e425b6ca580711d6155",
  // Supporting T1 definitions retain their reviewed source identities.
  // P2:pha_toai:menh:1 is bound to its r2 successor definition (supporting-pha-toai-context-2: both readings of "Phá", applies only with
  // Phá Quân too); the withheld base definition f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d it supersedes is no longer current.
