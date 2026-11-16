@@ -1,0 +1,266 @@
+{
+ "schema": "b3.supporting-contextual-wave3.freeze/1",
+ "policy": "ADD_ONLY",
+ "inputPins": {
+  "J2": {
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  "J3": {
+   "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+   "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+  },
+  "wave3Cells": {
+   "path": "docs/knowledge/research/phutinh-sources-wave3/cells.generated.json",
+   "sha256": "6a9dc6a309c14458dc672d685d6a7053d5ad211f4457b061f31fba3ca50c0a57"
+  },
+  "wave3Sources": {
+   "path": "docs/knowledge/research/phutinh-sources-wave3/sources.generated.json",
+   "sha256": "0a7afcc24d25f83d9c74fc18415c5522ad2279392fc48c0d1b63599e5c3e8d46"
+  },
+  "wave3Freeze": {
+   "path": "docs/knowledge/research/phutinh-sources-wave3/freeze.json",
+   "sha256": "23e7f1e88abbabe81cb9874e49348231bcc4bca47e9215203970cc2a1eeb4ace"
+  }
+ },
+ "records": {
+  "SUP-CTX3:kinh_duong:phu_mau:J2-L841": {
+   "proposedUnitId": "P2:kinh_duong:phu_mau:1",
+   "editorialDigest": "f05b3a06049e7ebfd8efaab68bdcf24e0635b0ce5f3e5354b9cd93d8be291f7c",
+   "recordDigest": "9d6d13decba2cff4f8ecea470e5dbae6b3663d1f1349a5d8813b53b8659a8d2d"
+  },
+  "SUP-CTX3:kinh_duong:tat_ach:J2-L684": {
+   "proposedUnitId": "P2:kinh_duong:tat_ach:1",
+   "editorialDigest": "c5d12d010d414e130c370a57fe3a453de36667c9f050b2566db52faa78709756",
+   "recordDigest": "091c8477ecda66cac0b6f7bc9185e7645121756b39a387c51f9c3153629b7f0d"
+  },
+  "SUP-CTX3:da_la:phu_mau:J2-L842": {
+   "proposedUnitId": "P2:da_la:phu_mau:1",
+   "editorialDigest": "795f85eff4ed5571c5810462b0c54458ad7a105e2d2c7623dd7cfd91100daf46",
+   "recordDigest": "ea76fab5cef01629e1e27307c5ba631d843b62b074845a066c8e258a6a7b0f5a"
+  },
+  "SUP-CTX3:da_la:dien_trach:J2-L785": {
+   "proposedUnitId": "P2:da_la:dien_trach:1",
+   "editorialDigest": "c739d29a532fec09ce2e27108b14ea050a81a8b1c1fd58b16f6a260b0014ff6a",
+   "recordDigest": "635497748f8a3117d59b5e534e66108ce6a10b16a7fe5fa6ffa3d03c45e67585"
+  },
+  "SUP-CTX3:da_la:quan_loc:J2-L761": {
+   "proposedUnitId": "P2:da_la:quan_loc:1",
+   "editorialDigest": "b3999a4731aa27e90a5495a4d59c7d90260db4a7ee7d1d4bc766d768a3975067",
+   "recordDigest": "b739495f38fb6d53c3632b497d7458a76fc253438603f4c2efd203a1cc91aabe"
+  },
+  "SUP-CTX3:da_la:tat_ach:J2-L683": {
+   "proposedUnitId": "P2:da_la:tat_ach:1",
+   "editorialDigest": "9d43dbcdf32522041e030c50abcd13518873090b4f5083835bbd783e5db1aee2",
+   "recordDigest": "d72984e049bb3b2a72ff608b3fcf4dc491e71b87eca4e9c6914c60f5377b2e57"
+  },
+  "SUP-CTX3:hoa_tinh:phu_mau:J2-L843": {
+   "proposedUnitId": "P2:hoa_tinh:phu_mau:1",
+   "editorialDigest": "36d57e09269b9d505ba212f4b5246880d2ec87a82e715f6704c2cf192b17df4f",
+   "recordDigest": "177a2daa4e2bd28671d0a118cbb18beda07d072bea5b078fb52342042e7e5ef0"
+  },
+  "SUP-CTX3:hoa_tinh:phuc_duc:J2-L813": {
+   "proposedUnitId": "P2:hoa_tinh:phuc_duc:1",
+   "editorialDigest": "cab75519e8324398f190879927f6843bb3309ce1e434268a282a50a0c65684ec",
+   "recordDigest": "632a389b7163c0165c90bc8bc6183d07ddf6aed979e0850a0888a3e3b0fe742f"
+  },
+  "SUP-CTX3:hoa_tinh:dien_trach:J2-L786": {
+   "proposedUnitId": "P2:hoa_tinh:dien_trach:1",
+   "editorialDigest": "ca5b574262559969953a683b59165b34d8d457f56eb0db335cfc0981c9ef4ef4",
+   "recordDigest": "8b38740dad7a23209c263c96a7ee0bf862c9890a28275bc6643739da34730faf"
+  },
+  "SUP-CTX3:hoa_tinh:thien_di:J2-L709": {
+   "proposedUnitId": "P2:hoa_tinh:thien_di:1",
+   "editorialDigest": "428c4edda1eb4d9c0725311d7c01753a0d65693a4cd6a41ece0dad13b25d0b1e",
+   "recordDigest": "9a16e7a972462f5b45886d51eca4a75687247467763d12e6e10e77d30d9abbc6"
+  },
+  "SUP-CTX3:linh_tinh:phu_mau:J2-L844": {
+   "proposedUnitId": "P2:linh_tinh:phu_mau:1",
+   "editorialDigest": "53335e2a5a95165227456633d05eede0054aa0c41b30df7bd3b3664b5d872fbe",
+   "recordDigest": "e437030b20b5ced7100e0e3528d1fce21434ee4ee22fd6458d15282bfd6b4c04"
+  },
+  "SUP-CTX3:linh_tinh:phuc_duc:J2-L814": {
+   "proposedUnitId": "P2:linh_tinh:phuc_duc:1",
+   "editorialDigest": "c44c729deeffbc53a510ba2be5dbc67dec3f8adbce752fd1a0eb7be414b6286f",
+   "recordDigest": "677fb4e55bb9cab7aab55913d8bd1000dd01ec6f3fc63e5e1c13730582e69cf0"
+  },
+  "SUP-CTX3:linh_tinh:thien_di:J2-L710": {
+   "proposedUnitId": "P2:linh_tinh:thien_di:1",
+   "editorialDigest": "19bedda5f4b0c0ecf7ade9607f7b5c6620edeba3e70cc04627c5f5409802a386",
+   "recordDigest": "b8ec87ad3d0267ddef796307b8be7944fb34d486bd75c8cd414e6f73f0129137"
+  },
+  "SUP-CTX3:dia_khong:menh:J2-L506": {
+   "proposedUnitId": "P2:dia_khong:menh:1",
+   "editorialDigest": "a8bdc21a3bff11b86259673ab5e6c0b08806b9d77c6bf28ec922c1821ce60013",
+   "recordDigest": "243ae42cf533a91b27a334e1f7ee8da7d39a46470cc06b01e012c495982401d3"
+  },
+  "SUP-CTX3:dia_khong:menh:J2-L507:female": {
+   "proposedUnitId": "P2:dia_khong:menh:2",
+   "editorialDigest": "d77ac96acbf11bff21d87359b120c970548a0861a76fd538768db3e41bf4882b",
+   "recordDigest": "04742333d0115820488806cef601238438c961aed563f34fdb68d2857103eee3"
+  },
+  "SUP-CTX3:dia_kiep:menh:J2-L499": {
+   "proposedUnitId": "P2:dia_kiep:menh:1",
+   "editorialDigest": "db44e937495cdbe46c76de7bd9a2012fac35b385578eed9ac9a25ae0a40183cf",
+   "recordDigest": "b8f1df66f0a2e9e3b724a38f2a4e1e43205b4ca7e1dfb3ef952527c79c60eb68"
+  },
+  "SUP-CTX3:dia_kiep:menh:J2-L500:female": {
+   "proposedUnitId": "P2:dia_kiep:menh:2",
+   "editorialDigest": "a92480464bcbbf53163f03180b25425a157720e573b561301f66dff29f5ebf7d",
+   "recordDigest": "dac1245f7a0f66157bd598329efb9d928396e0b772fd03f3f8ec497190b7a049"
+  },
+  "SUP-CTX3:loc_ton:phu_mau:J2-L840": {
+   "proposedUnitId": "P2:loc_ton:phu_mau:1",
+   "editorialDigest": "3f40609c0458f25decde2126250cb438072b4bf61c5af5b09be0bb9ffbfecace",
+   "recordDigest": "4de84339aed8dae4773b16c564fec0d8d9fe5f58438f9cdc7740124334560983"
+  },
+  "SUP-CTX3:loc_ton:phuc_duc:J2-L809": {
+   "proposedUnitId": "P2:loc_ton:phuc_duc:1",
+   "editorialDigest": "280d7ecf5c3f2e865ec22b516198ef96ec2c1bb81cd76d40282f3e51f7edf37a",
+   "recordDigest": "ff10826d4960f3fb7a416c163bf3847b7ed052c7e90adef5791fed63705f75c9"
+  },
+  "SUP-CTX3:loc_ton:quan_loc:J2-L759": {
+   "proposedUnitId": "P2:loc_ton:quan_loc:1",
+   "editorialDigest": "21df97a8f908618e7bc9517cee3677d1a89d3f75a0f0aad058a6de3748fc4fbd",
+   "recordDigest": "5d1d01488cd5d1deecb14b1f630bf2637705a0fa21250d47b0508808228c3402"
+  },
+  "SUP-CTX3:loc_ton:no_boc:J2-L731": {
+   "proposedUnitId": "P2:loc_ton:no_boc:1",
+   "editorialDigest": "2e3a44f0cbdb967b0d587059c73932e7252c3b850c4701087349b310ab304523",
+   "recordDigest": "b670e2c269ac744f9cc129791ec4daea66ac4729ef003a946d0c62a403c6b040"
+  },
+  "SUP-CTX3:loc_ton:thien_di:J2-L706": {
+   "proposedUnitId": "P2:loc_ton:thien_di:1",
+   "editorialDigest": "d2af17b6ee2bfdcdd2eff9c823d9a4c89b3612ee599b599ba731c7fbf2b5f0a9",
+   "recordDigest": "151535b3275e77ae6c78b9ddf68fd1d9fd875bd9d27c05f708866c0a5f1a33a5"
+  },
+  "SUP-CTX3:loc_ton:tai_bach:J2-L656": {
+   "proposedUnitId": "P2:loc_ton:tai_bach:1",
+   "editorialDigest": "31b6436c6922d292abdf83751ac357f38c0593f66e393eb5debe7ae311ddb73d",
+   "recordDigest": "7effc112c711c2279040820a059f91caae292364ab70891956b7ddb7e474621a"
+  },
+  "SUP-CTX3:loc_ton:tu_tuc:J2-L627": {
+   "proposedUnitId": "P2:loc_ton:tu_tuc:1",
+   "editorialDigest": "0a89fbfa5b9d7f639e07e6483d4b52c34147d5f9f1d3e2f300024b7d9113c06b",
+   "recordDigest": "71f177314b76e133f801a93113e3180992715d1c00fb0f1329a24a689dace8ef"
+  },
+  "SUP-CTX3:loc_ton:phu_the:J2-L594": {
+   "proposedUnitId": "P2:loc_ton:phu_the:1",
+   "editorialDigest": "6a69b55b9ad6596718c882296583f43fd5954df9f94f45561e39251d52d5544a",
+   "recordDigest": "2558d642daf6b5d1ff5aeb1f60aaee5d389ce45a786b722b77da25c6958eb04e"
+  },
+  "SUP-CTX3:loc_ton:huynh_de:J2-L571": {
+   "proposedUnitId": "P2:loc_ton:huynh_de:1",
+   "editorialDigest": "1e6dcdf41662f026d75f5eb367687ef6137524a1e23e26aacf2272dbf107f36f",
+   "recordDigest": "ddc063bdc956c29de51e8c3be4ac6969748717bc54b3e1416b4e98ad10a1c9f5"
+  },
+  "SUP-CTX3:van_xuong:dien_trach:J2-L780": {
+   "proposedUnitId": "P2:van_xuong:dien_trach:1",
+   "editorialDigest": "6932c1fa862c96f4c544b05b81f31dd0eec68a9a724a5f3dcb596264e3e8ee12",
+   "recordDigest": "d8fd8472e6ddb4f87712176f6eaf46e54c6e7319703f498136370a30d4bd5c82"
+  },
+  "SUP-CTX3:van_xuong:thien_di:J2-L702": {
+   "proposedUnitId": "P2:van_xuong:thien_di:1",
+   "editorialDigest": "d5fc40a7592d51a5be6fc2d522301c22514d9ca83c76c46b444c917d9f2879a4",
+   "recordDigest": "41cf87c2092e87b430f646c4ebd7d79aeb3f9e8e8590ee8d142b2c2eb0291c66"
+  },
+  "SUP-CTX3:van_xuong:tat_ach:J2-L678": {
+   "proposedUnitId": "P2:van_xuong:tat_ach:1",
+   "editorialDigest": "b4ef48de1e8cb2f15356e223333e18be9d058cce810837e7d89f00732c7c79e5",
+   "recordDigest": "65ae3aad787fb145c72c8999f7e8f922edd67a1358cc0662835ca9eddfc8a961"
+  },
+  "SUP-CTX3:van_xuong:tu_tuc:J2-L625": {
+   "proposedUnitId": "P2:van_xuong:tu_tuc:1",
+   "editorialDigest": "93d520d708364b90814152d13db3dba7b81d3a226873171e1b717f534a02b453",
+   "recordDigest": "362635234aa43babb78e52b6dfc29aae5bb056ad7c4780777d5c9321f7855fdc"
+  },
+  "SUP-CTX3:van_khuc:thien_di:J2-L703": {
+   "proposedUnitId": "P2:van_khuc:thien_di:1",
+   "editorialDigest": "1721239eb50fdbbc7a02b208c9ac8a6d0ed9c82e607762548f5c03a9272470a6",
+   "recordDigest": "e27599429de741a2915560031f01835b12e306665f9f538d96859b5712f6dd07"
+  },
+  "SUP-CTX3:van_khuc:phu_the:J2-L593": {
+   "proposedUnitId": "P2:van_khuc:phu_the:1",
+   "editorialDigest": "02f6c14e4c2b536724afd79f0f55de31436f2ce8066a38230d9a89e913aed08d",
+   "recordDigest": "0c661342e0bbef472362c46ffa232cfc3c9e13c04cd325817b1fa975739bba50"
+  },
+  "SUP-CTX3:ta_phu:phu_mau:J2-L838": {
+   "proposedUnitId": "P2:ta_phu:phu_mau:1",
+   "editorialDigest": "27046d2f09a3f870a0871abcd26cdff60f2b50b7e760ffd8994469ce436193b8",
+   "recordDigest": "37c3d3f5dc1ac6112e418ceba1dc37bf39e01b67bc1afc21def66e1f976b406e"
+  },
+  "SUP-CTX3:ta_phu:phuc_duc:J2-L807": {
+   "proposedUnitId": "P2:ta_phu:phuc_duc:1",
+   "editorialDigest": "370b1f74ed485b8b77cab8e204bfe5dd1f13cea44d6c5df1c1dd02cc4101b430",
+   "recordDigest": "a93095e267b043ba86c59419bc3affd32a2039325028fee467d8d9802ffa887b"
+  },
+  "SUP-CTX3:ta_phu:dien_trach:J2-L782": {
+   "proposedUnitId": "P2:ta_phu:dien_trach:1",
+   "editorialDigest": "c3ff093f8054cb1f16111b2ba84a77f7f2ab81199a712344c294c439b05fd2fe",
+   "recordDigest": "c76bed45fe18cc4b6618584f7b60378b84c0eec81130f535b8cf46e5203159d8"
+  },
+  "SUP-CTX3:ta_phu:thien_di:J2-L704": {
+   "proposedUnitId": "P2:ta_phu:thien_di:1",
+   "editorialDigest": "8a88473a7cc39d4e67e21962468ef61899be61968123813a0c541d9933bf93ef",
+   "recordDigest": "5dfb81f659d70085680870ee8db7f82d3c38e6573cdbc618470a171925fce9a1"
+  },
+  "SUP-CTX3:ta_phu:tat_ach:J2-L680": {
+   "proposedUnitId": "P2:ta_phu:tat_ach:1",
+   "editorialDigest": "6abaf42ee1dc83cea1993f7ce5c247c64b844714b56edd6c9523bfa7181a7e71",
+   "recordDigest": "18aeefcd0a97afcdc7e70cdeaf9bb48558a30cc1b6a182e9ab70a476467f6c43"
+  },
+  "SUP-CTX3:ta_phu:tu_tuc:J2-L623": {
+   "proposedUnitId": "P2:ta_phu:tu_tuc:1",
+   "editorialDigest": "281efa6498434c83413cb213e3a7095ec7b7400c074af78f50327c874640abd2",
+   "recordDigest": "43268ae8cf6f68fa269c748e28f461304e1d01aacdbc0ff773f317e9176e37d9"
+  },
+  "SUP-CTX3:ta_phu:huynh_de:J2-L569": {
+   "proposedUnitId": "P2:ta_phu:huynh_de:1",
+   "editorialDigest": "84a07b3d7b3fb2b132e968cb1bae62e0a45f60cbd5335cd9932adc15bc422fe6",
+   "recordDigest": "58c030ad22cd05ffc1116181f49499552e5fdb9294a80a00626bd8ac7417aeee"
+  },
+  "SUP-CTX3:huu_bat:phu_mau:J2-L839": {
+   "proposedUnitId": "P2:huu_bat:phu_mau:1",
+   "editorialDigest": "90b0be6eb9c28c4cdf03d99535def3c7988ca846c96563e814c8cecf12f919c4",
+   "recordDigest": "4b12eeb739f47a6d1860a56f4f730f9f076eeb965c226c1b2e1b484f198b3f0c"
+  },
+  "SUP-CTX3:huu_bat:phuc_duc:J2-L808": {
+   "proposedUnitId": "P2:huu_bat:phuc_duc:1",
+   "editorialDigest": "be2fdf004c84d6dc47f2931a41b9b9afe26fe916bdbf50020460960c8ed19ecd",
+   "recordDigest": "ff75d0f5e71889d29e814e2a2a71c4cbaf8fd2d6942f38b104519041298935ab"
+  },
+  "SUP-CTX3:huu_bat:no_boc:J2-L730": {
+   "proposedUnitId": "P2:huu_bat:no_boc:1",
+   "editorialDigest": "628372a518a8d578642e991dcb9cd08d274954ff9a72ecc38eacdbe5e8f7ba0e",
+   "recordDigest": "60b20ae7da5ab6ef49f5bc4a00be55497af941d1914289dad14cd5e787f4c22b"
+  },
+  "SUP-CTX3:huu_bat:thien_di:J2-L705": {
+   "proposedUnitId": "P2:huu_bat:thien_di:1",
+   "editorialDigest": "4f3ed7b46f15f00312552a870c0dc1287571c2e60571ac9112b68a4ac4a9193b",
+   "recordDigest": "951d19e990e1b53bac1239d5913b29e6a50396ce370adafbe25862abfb731fc3"
+  },
+  "SUP-CTX3:huu_bat:tat_ach:J2-L681": {
+   "proposedUnitId": "P2:huu_bat:tat_ach:1",
+   "editorialDigest": "c95fe99c02d1d722784e141a51a8c24a5004a8e80ec1f5485f16347241a0f26f",
+   "recordDigest": "1911a23e4a4319d3d5a67fb3e73764b4a36516523e685f23a99131c37c19aead"
+  },
+  "SUP-CTX3:huu_bat:tu_tuc:J2-L624": {
+   "proposedUnitId": "P2:huu_bat:tu_tuc:1",
+   "editorialDigest": "8d14cc7b7682c369d166865435501fd81e3f50b120dceb6e6e366e3243185481",
+   "recordDigest": "2a3cf7d6d9c645bf06e775472b6dc210aeb92de19484546d0da0dce7397ea5c2"
+  },
+  "SUP-CTX3:huu_bat:huynh_de:J2-L570": {
+   "proposedUnitId": "P2:huu_bat:huynh_de:1",
+   "editorialDigest": "3a44b61b8fe08f4d53b18965d466d0f1975a647e7e07fa3d8394125b4880dfa2",
+   "recordDigest": "6afb6b6d55291f9db1f2c658c8c8966c911f20eaa92c474d66f4226529ad59b4"
+  },
+  "SUP-CTX3:thien_ma:phu_the:J3-L518": {
+   "proposedUnitId": "P2:thien_ma:phu_the:1",
+   "editorialDigest": "5060f4ec1e7749a8eff96b9e088f02d239aad732fd24459f227534c4f702554f",
+   "recordDigest": "64f47dbfb4cac5ec882f81c3f45953cb2e6c09e7ab950b8f01cd61b74be03e51"
+  }
+ },
+ "skipped": [
+  "loc_ton:tat_ach"
+ ]
+}

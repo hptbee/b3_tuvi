@@ -1,0 +1,4270 @@
+{
+ "schema": "b3.supporting-p2-source-units/1",
+ "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "source": {
+  "sourceId": "ziwei-quanshu-iztro-transcription",
+  "editionId": "iztro-juan2-2f00e2ab0c80",
+  "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+  "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+  "witnessFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "independentOfJ2": null
+ },
+ "units": [
+  {
+   "unitId": "P2:kinh_duong:phu_mau:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "kinh_duong",
+   "palace": "phu_mau",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 841,
+    "endLine": 841,
+    "lfSpanSha256": "d23875dd2577edcd195c40b50be4f47087a3856b4a146f8fea76f3edde3fb396"
+   },
+   "clause": "擎羊刑克早會日月重重退祖，加吉星眾免刑。",
+   "baseSegments": [
+    "擎羊刑克早"
+   ],
+   "gloss": "Kình Dương: early hình khắc.",
+   "valence": "MIXED",
+   "domains": [
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phu_mau",
+    "starId": "kinh_duong"
+   },
+   "exclusion": {
+    "op": "and",
+    "items": [
+     {
+      "op": "unresolved",
+      "operand": "AUSPICIOUS_SET_UNDEFINED"
+     },
+     {
+      "op": "unresolved",
+      "operand": "QUANTITY_THRESHOLD"
+     }
+    ]
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$.items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:kinh_duong:phu_mau:J2-L841; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED",
+    "RULING:QUANTITY_THRESHOLD"
+   ]
+  },
+  {
+   "unitId": "P2:kinh_duong:tat_ach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "kinh_duong",
+   "palace": "tat_ach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 684,
+    "endLine": 684,
+    "lfSpanSha256": "c0c385b451733b33967ec3fbc2356cb1eed69bc515173a132a802bd907f5eb49"
+   },
+   "clause": "擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。",
+   "baseSegments": [
+    "擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽"
+   ],
+   "gloss": "Head-wind ailment or weak limbs; a scarred head or face prolongs life.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "HEALTH",
+    "LONGEVITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "tat_ach",
+    "starId": "kinh_duong"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "AUSPICIOUS_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:kinh_duong:tat_ach:J2-L684; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:da_la:phu_mau:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "da_la",
+   "palace": "phu_mau",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 842,
+    "endLine": 842,
+    "lfSpanSha256": "0e37a6447f6555e9661c64f282446934f65b1c89d2be343948217ef1183651bf"
+   },
+   "clause": "陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。",
+   "baseSegments": [
+    "陀羅幼年刑傷"
+   ],
+   "gloss": "Đà La: harm in childhood.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "KIN",
+    "LONGEVITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phu_mau",
+    "starId": "da_la"
+   },
+   "exclusion": null,
+   "conventions": [],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:da_la:phu_mau:J2-L842; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY"
+   ]
+  },
+  {
+   "unitId": "P2:da_la:dien_trach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "da_la",
+   "palace": "dien_trach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 785,
+    "endLine": 785,
+    "lfSpanSha256": "e1c49993be2b533778ebb5a4c2d06cb15a4246f0d9c437fff584b2b751f57966"
+   },
+   "clause": "陀羅退祖辛勤度日，加吉星先無後有，加空劫全無。",
+   "baseSegments": [
+    "陀羅退祖辛勤度日"
+   ],
+   "gloss": "Đà La: leaves the ancestral estate, lives by hard toil.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "PROPERTY",
+    "WEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "dien_trach",
+    "starId": "da_la"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "AUSPICIOUS_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:da_la:dien_trach:J2-L785; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:da_la:quan_loc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "da_la",
+   "palace": "quan_loc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 761,
+    "endLine": 761,
+    "lfSpanSha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24"
+   },
+   "clause": "陀羅獨守平常，加吉星亦虛名而已。",
+   "baseSegments": [
+    "陀羅獨守平常"
+   ],
+   "gloss": "Đà La alone: ordinary.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "CAREER",
+    "STATUS"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "starId": "da_la"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:da_la:quan_loc:J2-L761; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:da_la:tat_ach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "da_la",
+   "palace": "tat_ach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 683,
+    "endLine": 683,
+    "lfSpanSha256": "3df0d82dbdeace5c170a8e1aa6b4558bd4bd6653ad048eede37c39f47fad5dc6"
+   },
+   "clause": "陀羅幼年災，磨唇齒頭面，有傷破方可延壽。",
+   "baseSegments": [
+    "陀羅幼年災，磨唇齒頭面，有傷破方可延壽"
+   ],
+   "gloss": "Đà La: childhood misfortune; lips, teeth, head and face worn or hurt; only with injury or scarring can life be prolonged.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "HEALTH",
+    "LONGEVITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "tat_ach",
+    "starId": "da_la"
+   },
+   "exclusion": null,
+   "conventions": [],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:da_la:tat_ach:J2-L683; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY"
+   ]
+  },
+  {
+   "unitId": "P2:hoa_tinh:phu_mau:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "hoa_tinh",
+   "palace": "phu_mau",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 843,
+    "endLine": 843,
+    "lfSpanSha256": "65dd16a6e8adcb32ced19566a24818580e919d28dc897a646dcd5d706b0c2b13"
+   },
+   "clause": "火星獨守孤克，二姓延生，加吉星平和。",
+   "baseSegments": [
+    "火星獨守孤克，二姓延生"
+   ],
+   "gloss": "Hỏa Tinh alone: isolation and hình khắc; life prolonged under two surnames.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "KIN",
+    "LONGEVITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_mau",
+      "starId": "hoa_tinh"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "AUSPICIOUS_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:hoa_tinh:phu_mau:J2-L843; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:hoa_tinh:phuc_duc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "hoa_tinh",
+   "palace": "phuc_duc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 813,
+    "endLine": 813,
+    "lfSpanSha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a"
+   },
+   "clause": "火星欠安勞力辛勤，加吉星晚年遂誌。",
+   "baseSegments": [
+    "火星欠安勞力辛勤"
+   ],
+   "gloss": "Hỏa Tinh: unease, toil and hardship.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "FORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phuc_duc",
+    "starId": "hoa_tinh"
+   },
+   "exclusion": null,
+   "conventions": [],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:hoa_tinh:phuc_duc:J2-L813; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY"
+   ]
+  },
+  {
+   "unitId": "P2:hoa_tinh:dien_trach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "hoa_tinh",
+   "palace": "dien_trach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 786,
+    "endLine": 786,
+    "lfSpanSha256": "3d1923adf69562cabf23f003904427f12bc9df073eedf8538311cc6c8715115c"
+   },
+   "clause": "火星獨守，退祖業，會吉星先無後有，加空劫全無。",
+   "baseSegments": [
+    "火星獨守，退祖業"
+   ],
+   "gloss": "Hỏa Tinh alone: loses the ancestral estate.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "PROPERTY",
+    "WEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "starId": "hoa_tinh"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "AUSPICIOUS_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:hoa_tinh:dien_trach:J2-L786; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:hoa_tinh:thien_di:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "hoa_tinh",
+   "palace": "thien_di",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 709,
+    "endLine": 709,
+    "lfSpanSha256": "e146e90b2fed53d56102cfead35083294c79170921e064c3bf00877621385cda"
+   },
+   "clause": "火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。",
+   "baseSegments": [
+    "火星獨守出外不安"
+   ],
+   "gloss": "Hỏa Tinh alone: no peace when going out.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "TRAVEL",
+    "WEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "thien_di",
+      "starId": "hoa_tinh"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "AUSPICIOUS_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:hoa_tinh:thien_di:J2-L709; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:linh_tinh:phu_mau:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "linh_tinh",
+   "palace": "phu_mau",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 844,
+    "endLine": 844,
+    "lfSpanSha256": "7d419175bb91a753baa9d9b99d7f7b4a06cec65d2f54774a93ee927b672be527"
+   },
+   "clause": "鈴星刑克孤單，二姓安居，重拜父母，入贅過房。",
+   "baseSegments": [
+    "鈴星刑克孤單，二姓安居，重拜父母，入贅過房"
+   ],
+   "gloss": "Linh Tinh: hình khắc and solitude; settles under two surnames, re-worships parents, marries into the wife’s family or is adopted out.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phu_mau",
+    "starId": "linh_tinh"
+   },
+   "exclusion": null,
+   "conventions": [],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:linh_tinh:phu_mau:J2-L844; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY"
+   ]
+  },
+  {
+   "unitId": "P2:linh_tinh:phuc_duc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "linh_tinh",
+   "palace": "phuc_duc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 814,
+    "endLine": 814,
+    "lfSpanSha256": "ba400f7a982e6552ccde6359a2a157faf6ce13b0c7b899eb4dc016bf16e72486"
+   },
+   "clause": "鈴星勞苦，加吉星平和，獨守辛勤。",
+   "baseSegments": [
+    "鈴星勞苦"
+   ],
+   "gloss": "Linh Tinh: toil and hardship.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "FORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phuc_duc",
+    "starId": "linh_tinh"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "AUSPICIOUS_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:linh_tinh:phuc_duc:J2-L814; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:linh_tinh:thien_di:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "linh_tinh",
+   "palace": "thien_di",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 710,
+    "endLine": 710,
+    "lfSpanSha256": "256763de3783376dbcb1e2b2af7bd020b49a9f4965eeb3867102484b1aa4251f"
+   },
+   "clause": "鈴星有吉星同在外吉，加羊火鈴空劫不足招是非。",
+   "baseSegments": [
+    "鈴星有吉星同在外吉"
+   ],
+   "gloss": "Linh Tinh with auspicious stars: good away from home.",
+   "valence": "MIXED",
+   "domains": [
+    "TRAVEL"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "thien_di",
+      "starId": "linh_tinh"
+     },
+     {
+      "op": "unresolved",
+      "operand": "AUSPICIOUS_SET_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:linh_tinh:thien_di:J2-L710; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:dia_khong:menh:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dia_khong",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 506,
+    "endLine": 506,
+    "lfSpanSha256": "445497f69094bd719106a26f5d53794a34698908b4ae050debb64a2d144e9bb7"
+   },
+   "clause": "地空乃空亡之神，性惡作事虛空，不行正道，成敗多端不聚財，退祖榮昌，空多不吉，名曰斷橋， 有吉禍輕，四殺加少者平常論，多者下賤。 太歲二限遇逢，有正曜星加吉者平安，經雲：項羽英雄，限到天空而喪國。",
+   "baseSegments": [
+    "地空乃空亡之神，性惡作事虛空，不行正道，成敗多端不聚財，退祖榮昌"
+   ],
+   "gloss": "Địa Không is the spirit of emptiness: bad nature, empty undertakings, not on the right path, many rises and falls, wealth does not gather; thoái tổ vinh xương.",
+   "valence": "MIXED",
+   "domains": [
+    "CHARACTER",
+    "WEALTH",
+    "STATUS",
+    "RELIGION"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "dia_khong"
+   },
+   "exclusion": {
+    "op": "or",
+    "items": [
+     {
+      "op": "unresolved",
+      "operand": "AUSPICIOUS_SET_UNDEFINED"
+     },
+     {
+      "op": "and",
+      "items": [
+       {
+        "op": "unresolved",
+        "operand": "NAMED_TAIL_SCOPE"
+       },
+       {
+        "op": "unresolved",
+        "operand": "QUANTITY_THRESHOLD"
+       }
+      ]
+     },
+     {
+      "op": "and",
+      "items": [
+       {
+        "op": "unresolved",
+        "operand": "NAMED_TAIL_SCOPE"
+       },
+       {
+        "op": "unresolved",
+        "operand": "THAN_SCOPE_MENH_COMMA_THAN"
+       }
+      ]
+     }
+    ]
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$.items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[1].items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[2].items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[2].items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "or",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1].items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[2]",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[2].items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[2].items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:dia_khong:menh:J2-L506; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:QUANTITY_THRESHOLD",
+    "RULING:THAN_SCOPE_MENH_COMMA_THAN"
+   ]
+  },
+  {
+   "unitId": "P2:dia_khong:menh:2",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dia_khong",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 507,
+    "endLine": 507,
+    "lfSpanSha256": "9ae625150afab43e287e2a43deaa15c0f3ce70065edb044927552e132536d76f"
+   },
+   "clause": "女命單守只可為偏房妓婢。",
+   "baseSegments": [
+    "女命單守只可為偏房妓婢"
+   ],
+   "gloss": "Female native, Địa Không alone: can only be a concubine, courtesan or maidservant.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MARRIAGE",
+    "STATUS",
+    "MORALITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "dia_khong"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     },
+     {
+      "op": "native_sex",
+      "sex": "female"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:dia_khong:menh:J2-L507:female; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:dia_kiep:menh:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dia_kiep",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 499,
+    "endLine": 499,
+    "lfSpanSha256": "204b956f9ca66e9a70a4a36d9f8928fa635a3572173ab805c6855bcc8bb5e983"
+   },
+   "clause": "地劫火，乃劫殺之神，性惡作事疏狂，動靜增惡，不行正道，為邪僻之事，有吉禍輕，三方四正加殺多者夭壽論。",
+   "baseSegments": [
+    "地劫火，乃劫殺之神，性惡作事疏狂，動靜增惡，不行正道，為邪僻之事"
+   ],
+   "gloss": "Địa Kiếp (fire) is the spirit of robbery and killing: bad nature, reckless, worsening in motion and rest, not on the right path, does deviant things.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "CHARACTER",
+    "MORALITY",
+    "LONGEVITY",
+    "HEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "menh",
+    "starId": "dia_kiep"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "AUSPICIOUS_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:dia_kiep:menh:J2-L499; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:dia_kiep:menh:2",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "dia_kiep",
+   "palace": "menh",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 500,
+    "endLine": 500,
+    "lfSpanSha256": "eef7ff996251f897beb04938a8a2d6e4173bceb2ae39b8e95393ed14eeb8c70c"
+   },
+   "clause": "女命只可為偏房妓婢而已。",
+   "baseSegments": [
+    "女命只可為偏房妓婢而已"
+   ],
+   "gloss": "Female native: can only be a concubine, courtesan or maidservant.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "MARRIAGE",
+    "STATUS",
+    "MORALITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "dia_kiep"
+     },
+     {
+      "op": "native_sex",
+      "sex": "female"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:dia_kiep:menh:J2-L500:female; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:phu_mau:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "phu_mau",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 840,
+    "endLine": 840,
+    "lfSpanSha256": "ac896b012d5ed58bca01342e4320631c4c0e40e71cb4aa21df62e59c015d00ff"
+   },
+   "clause": "祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。",
+   "baseSegments": [
+    "祿存無克"
+   ],
+   "gloss": "Lộc Tồn: no hình khắc.",
+   "valence": "MIXED",
+   "domains": [
+    "KIN",
+    "WEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phu_mau",
+    "starId": "loc_ton"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:phu_mau:J2-L840; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:phuc_duc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "phuc_duc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 809,
+    "endLine": 809,
+    "lfSpanSha256": "15a7f7e5d20bae5b63ddcc4d1f3a3dfba9d8fd4a940645275a178a3edf3b5b57"
+   },
+   "clause": "祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。",
+   "baseSegments": [
+    "祿存終身福厚安靜處世"
+   ],
+   "gloss": "Lộc Tồn: lifelong deep fortune, lives calmly.",
+   "valence": "MIXED",
+   "domains": [
+    "FORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phuc_duc",
+    "starId": "loc_ton"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:phuc_duc:J2-L809; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:quan_loc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "quan_loc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 759,
+    "endLine": 759,
+    "lfSpanSha256": "9c78b0d67d8e01a06b956f7dd8fa088370aaa9f2edad0d095cd7eb7f323567d6"
+   },
+   "clause": "祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美。",
+   "baseSegments": [
+    "祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美"
+   ],
+   "gloss": "Lộc Tồn meeting auspicious stars: civil and military both good; wealth and office both fine; descendants with rank; fine in all palaces.",
+   "valence": "FAVOURABLE",
+   "domains": [
+    "CAREER",
+    "WEALTH",
+    "STATUS"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "starId": "loc_ton"
+     },
+     {
+      "op": "unresolved",
+      "operand": "AUSPICIOUS_SET_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": null,
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:quan_loc:J2-L759; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:no_boc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "no_boc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 731,
+    "endLine": 731,
+    "lfSpanSha256": "f20c80ab8065b177f2d3bd8cb6fc3165faef679e06c0131d5d97c520fe7218f1"
+   },
+   "clause": "祿存奴仆多，加吉星衛主起家，見羊陀火鈴耗忌欠力。",
+   "baseSegments": [
+    "祿存奴仆多"
+   ],
+   "gloss": "Lộc Tồn: many servants.",
+   "valence": "MIXED",
+   "domains": [
+    "SERVANTS"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "no_boc",
+    "starId": "loc_ton"
+   },
+   "exclusion": {
+    "op": "and",
+    "items": [
+     {
+      "op": "unresolved",
+      "operand": "NAMED_TAIL_SCOPE"
+     },
+     {
+      "op": "unresolved",
+      "operand": "HAO_KY_IDENTITY"
+     }
+    ]
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:no_boc:J2-L731; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:HAO_KY_IDENTITY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:thien_di:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "thien_di",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 706,
+    "endLine": 706,
+    "lfSpanSha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088"
+   },
+   "clause": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。",
+   "baseSegments": [
+    "祿存出外衣祿遂心"
+   ],
+   "gloss": "Lộc Tồn: away from home, clothing and income as wished.",
+   "valence": "MIXED",
+   "domains": [
+    "TRAVEL",
+    "WEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "thien_di",
+    "starId": "loc_ton"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:thien_di:J2-L706; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "J3_LOCATOR_SUPPORT",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:tai_bach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "tai_bach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 656,
+    "endLine": 656,
+    "lfSpanSha256": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1"
+   },
+   "clause": "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。",
+   "baseSegments": [
+    "祿存富足倉箱堆金積玉"
+   ],
+   "gloss": "Lộc Tồn: rich and sufficient; granaries and chests full, gold and jade piled up.",
+   "valence": "MIXED",
+   "domains": [
+    "WEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "tai_bach",
+    "starId": "loc_ton"
+   },
+   "exclusion": {
+    "op": "and",
+    "items": [
+     {
+      "op": "unresolved",
+      "operand": "NAMED_TAIL_SCOPE"
+     },
+     {
+      "op": "unresolved",
+      "operand": "HAO_KY_IDENTITY"
+     }
+    ]
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:tai_bach:J2-L656; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:HAO_KY_IDENTITY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:tu_tuc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "tu_tuc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 627,
+    "endLine": 627,
+    "lfSpanSha256": "0aed4b9c2aca0347bd6206b709838415350c346c4fa4caf2ccd5d2879f5c0e16"
+   },
+   "clause": "祿存主孤宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。",
+   "baseSegments": [
+    "祿存主孤宜庶出一螟蛉之子"
+   ],
+   "gloss": "Lộc Tồn: solitary (few offspring); suits a child by a secondary wife, or one adopted child.",
+   "valence": "UNFAVOURABLE",
+   "domains": [
+    "FERTILITY",
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "tu_tuc",
+    "starId": "loc_ton"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "AUSPICIOUS_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:tu_tuc:J2-L627; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:phu_the:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "phu_the",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 594,
+    "endLine": 594,
+    "lfSpanSha256": "3e7c467d076c983fa1346bc2364b8f7a3a5ef76f6423131d88da5c5349f19440"
+   },
+   "clause": "祿存相生無克，妻宜年少並頭遲娶者，加羊陀火鈴空劫見截路空亡孤單。",
+   "baseSegments": [
+    "祿存相生無克，妻宜年少並頭遲娶者"
+   ],
+   "gloss": "Lộc Tồn in tương sinh: no hình khắc; the wife should be young, bing tou (same age?); suits one who marries late.",
+   "valence": "MIXED",
+   "domains": [
+    "MARRIAGE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_the",
+      "starId": "loc_ton"
+     },
+     {
+      "op": "unresolved",
+      "operand": "XIANG_SHENG_OPERAND"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "and",
+    "items": [
+     {
+      "op": "unresolved",
+      "operand": "NAMED_TAIL_SCOPE"
+     },
+     {
+      "op": "unresolved",
+      "operand": "TRIET_LO_MARKER"
+     }
+    ]
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[0]"
+    },
+    {
+     "id": "RU.MARKER",
+     "side": "exclusion",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.MARKER"
+     ],
+     "unresolvedReason": "MARKER"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:phu_the:J2-L594; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:TRIET_LO_MARKER",
+    "RULING:XIANG_SHENG_OPERAND"
+   ]
+  },
+  {
+   "unitId": "P2:loc_ton:huynh_de:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "loc_ton",
+   "palace": "huynh_de",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 571,
+    "endLine": 571,
+    "lfSpanSha256": "97f5e553accf35972c74ba1e90e13fd27426e909e87305218ac09009b622cc5e"
+   },
+   "clause": "祿存相生有兄弟見殺克害招怨。",
+   "baseSegments": [
+    "祿存相生有兄弟"
+   ],
+   "gloss": "Lộc Tồn in tương sinh: has siblings.",
+   "valence": "MIXED",
+   "domains": [
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "huynh_de",
+      "starId": "loc_ton"
+     },
+     {
+      "op": "unresolved",
+      "operand": "XIANG_SHENG_OPERAND"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "SHA_SET_UNDEFINED"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:loc_ton:huynh_de:J2-L571; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:SHA_SET_UNDEFINED",
+    "RULING:XIANG_SHENG_OPERAND"
+   ]
+  },
+  {
+   "unitId": "P2:van_xuong:dien_trach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "van_xuong",
+   "palace": "dien_trach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 780,
+    "endLine": 780,
+    "lfSpanSha256": "7c91da373c43368c091f5237eb66e994f7f99293e9af00e948742ff612385892"
+   },
+   "clause": "文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。",
+   "baseSegments": [
+    "文昌會諸吉田園廣置"
+   ],
+   "gloss": "Văn Xương meeting the auspicious stars: acquires wide fields and gardens.",
+   "valence": "MIXED",
+   "domains": [
+    "PROPERTY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "starId": "van_xuong"
+     },
+     {
+      "op": "unresolved",
+      "operand": "AUSPICIOUS_SET_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:van_xuong:dien_trach:J2-L780; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:van_xuong:thien_di:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "van_xuong",
+   "palace": "thien_di",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 702,
+    "endLine": 702,
+    "lfSpanSha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c"
+   },
+   "clause": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。",
+   "baseSegments": [
+    "文昌出外遇貴發達，小人不足"
+   ],
+   "gloss": "Văn Xương: away from home meets nobles and prospers; xiao ren bu zu (petty people insufficient, or bring dissatisfaction).",
+   "valence": "MIXED",
+   "domains": [
+    "TRAVEL",
+    "CAREER"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "thien_di",
+    "starId": "van_xuong"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:van_xuong:thien_di:J2-L702; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:van_xuong:tat_ach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "van_xuong",
+   "palace": "tat_ach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 678,
+    "endLine": 678,
+    "lfSpanSha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf"
+   },
+   "clause": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。",
+   "baseSegments": [
+    "文昌獨守災少"
+   ],
+   "gloss": "Văn Xương alone: few misfortunes.",
+   "valence": "MIXED",
+   "domains": [
+    "HEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tat_ach",
+      "starId": "van_xuong"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:van_xuong:tat_ach:J2-L678; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:van_xuong:tu_tuc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "van_xuong",
+   "palace": "tu_tuc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 625,
+    "endLine": 625,
+    "lfSpanSha256": "0fe9099e5a67cf2afe061c308880a5ca6100794d5f173ee3b8038480dd9f31d4"
+   },
+   "clause": "文昌三人，加吉星更多，有擎陀火鈴空劫只可一子之分。",
+   "baseSegments": [
+    "文昌三人"
+   ],
+   "gloss": "Văn Xương: three.",
+   "valence": "MIXED",
+   "domains": [
+    "FERTILITY",
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "tu_tuc",
+    "starId": "van_xuong"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:van_xuong:tu_tuc:J2-L625; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:van_khuc:thien_di:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "van_khuc",
+   "palace": "thien_di",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 703,
+    "endLine": 703,
+    "lfSpanSha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714"
+   },
+   "clause": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。",
+   "baseSegments": [
+    "文曲在外近貴"
+   ],
+   "gloss": "Văn Khúc: away from home, close to nobles.",
+   "valence": "MIXED",
+   "domains": [
+    "TRAVEL",
+    "WEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "thien_di",
+    "starId": "van_khuc"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:van_khuc:thien_di:J2-L703; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:van_khuc:phu_the:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "van_khuc",
+   "palace": "phu_the",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 593,
+    "endLine": 593,
+    "lfSpanSha256": "e9971ba18c10863256d413a1e1e0ba966f8a77a8386dba7e66bcebcbf7182100"
+   },
+   "clause": "文曲相生會太陰諸吉星諧老，同昌曲妻妾多，加羊陀火鈴空劫忌星有克。",
+   "baseSegments": [
+    "文曲相生會太陰諸吉星諧老"
+   ],
+   "gloss": "Văn Khúc in tương sinh meeting Thái Âm and the auspicious stars: husband and wife grow old together.",
+   "valence": "MIXED",
+   "domains": [
+    "MARRIAGE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_the",
+      "starId": "van_khuc"
+     },
+     {
+      "op": "unresolved",
+      "operand": "XIANG_SHENG_OPERAND"
+     },
+     {
+      "op": "unresolved",
+      "operand": "COSTAR_RELATION_SCOPE"
+     },
+     {
+      "op": "unresolved",
+      "operand": "AUSPICIOUS_SET_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "and",
+    "items": [
+     {
+      "op": "unresolved",
+      "operand": "NAMED_TAIL_SCOPE"
+     },
+     {
+      "op": "unresolved",
+      "operand": "HAO_KY_IDENTITY"
+     }
+    ]
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[2]"
+    },
+    {
+     "id": "RU.UNDEFINED_SET",
+     "side": "condition",
+     "path": "$.items[3]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[3]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "unresolvedReason": "UNDEFINED_SET"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:van_khuc:phu_the:J2-L593; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:AUSPICIOUS_SET_UNDEFINED",
+    "RULING:COSTAR_RELATION_SCOPE",
+    "RULING:HAO_KY_IDENTITY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:XIANG_SHENG_OPERAND"
+   ]
+  },
+  {
+   "unitId": "P2:ta_phu:phu_mau:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "ta_phu",
+   "palace": "phu_mau",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 838,
+    "endLine": 838,
+    "lfSpanSha256": "1a7dc4f63c216b4e55165df3e5f11374614598abc4ca27dccf8cbdf3b7cc28d4"
+   },
+   "clause": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。",
+   "baseSegments": [
+    "左輔獨守無刑"
+   ],
+   "gloss": "Tả Phù alone: no hình.",
+   "valence": "MIXED",
+   "domains": [
+    "KIN",
+    "LONGEVITY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_mau",
+      "starId": "ta_phu"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:ta_phu:phu_mau:J2-L838; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:ta_phu:phuc_duc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "ta_phu",
+   "palace": "phuc_duc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 807,
+    "endLine": 807,
+    "lfSpanSha256": "89a5e37c54e26002da67427c5f4bfca510e8a1c127e81488cd29a1dbc1365246"
+   },
+   "clause": "左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。",
+   "baseSegments": [
+    "獨守，晚年安寧"
+   ],
+   "gloss": "Alone: peaceful in late years.",
+   "valence": "MIXED",
+   "domains": [
+    "FORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phuc_duc",
+      "starId": "ta_phu"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:ta_phu:phuc_duc:J2-L807; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:ta_phu:dien_trach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "ta_phu",
+   "palace": "dien_trach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 782,
+    "endLine": 782,
+    "lfSpanSha256": "c6e769759dd4939beeeb3d5cd61c8a606be0c6f1561a37be7a8dfc7f381e9b70"
+   },
+   "clause": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。",
+   "baseSegments": [
+    "左輔有祖業"
+   ],
+   "gloss": "Tả Phù: has ancestral property.",
+   "valence": "MIXED",
+   "domains": [
+    "PROPERTY"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "dien_trach",
+    "starId": "ta_phu"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:ta_phu:dien_trach:J2-L782; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:ta_phu:thien_di:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "ta_phu",
+   "palace": "thien_di",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 704,
+    "endLine": 704,
+    "lfSpanSha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e"
+   },
+   "clause": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。",
+   "baseSegments": [
+    "左輔動中貴人扶持發福"
+   ],
+   "gloss": "Tả Phù: in movement nobles support; fortune rises.",
+   "valence": "MIXED",
+   "domains": [
+    "TRAVEL"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "thien_di",
+    "starId": "ta_phu"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:ta_phu:thien_di:J2-L704; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:ta_phu:tat_ach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "ta_phu",
+   "palace": "tat_ach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 680,
+    "endLine": 680,
+    "lfSpanSha256": "209be4f6dda635472120fbde6c67bf4d74b4a8e4568d496bd4487f478a3359dc"
+   },
+   "clause": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。",
+   "baseSegments": [
+    "左輔獨守平和"
+   ],
+   "gloss": "Tả Phù alone: peaceful.",
+   "valence": "MIXED",
+   "domains": [
+    "HEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tat_ach",
+      "starId": "ta_phu"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:ta_phu:tat_ach:J2-L680; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:ta_phu:tu_tuc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "ta_phu",
+   "palace": "tu_tuc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 623,
+    "endLine": 623,
+    "lfSpanSha256": "031ea0c2e41bc701ceba1b57cf2076fd7070a4652c658347306a977549a92176"
+   },
+   "clause": "左輔單居男三女一，見紫微天府諸吉星主貴子，見破殺羊陀火鈴空劫止二人，有也不成器。",
+   "baseSegments": [
+    "左輔單居男三女一"
+   ],
+   "gloss": "Tả Phù alone: three sons, one daughter.",
+   "valence": "MIXED",
+   "domains": [
+    "FERTILITY",
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tu_tuc",
+      "starId": "ta_phu"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "and",
+    "items": [
+     {
+      "op": "unresolved",
+      "operand": "COSTAR_RELATION_SCOPE"
+     },
+     {
+      "op": "unresolved",
+      "operand": "NAMED_TAIL_SCOPE"
+     }
+    ]
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:ta_phu:tu_tuc:J2-L623; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:COSTAR_RELATION_SCOPE",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:ta_phu:huynh_de:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "ta_phu",
+   "palace": "huynh_de",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 569,
+    "endLine": 569,
+    "lfSpanSha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5"
+   },
+   "clause": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+   "baseSegments": [
+    "左輔有三人"
+   ],
+   "gloss": "Tả Phù: three.",
+   "valence": "MIXED",
+   "domains": [
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "huynh_de",
+    "starId": "ta_phu"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:ta_phu:huynh_de:J2-L569; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:huu_bat:phu_mau:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "huu_bat",
+   "palace": "phu_mau",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 839,
+    "endLine": 839,
+    "lfSpanSha256": "c886aacf248088b6df4eea654fac58714d69afed0795830038b028dc7839453d"
+   },
+   "clause": "右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。",
+   "baseSegments": [
+    "右弼獨守無刑"
+   ],
+   "gloss": "Hữu Bật alone: no hình.",
+   "valence": "MIXED",
+   "domains": [
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_mau",
+      "starId": "huu_bat"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:huu_bat:phu_mau:J2-L839; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:huu_bat:phuc_duc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "huu_bat",
+   "palace": "phuc_duc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 808,
+    "endLine": 808,
+    "lfSpanSha256": "4498813a4e9f833cf42bb382c7ebb89426634c2a13b835df062ee919f6596daf"
+   },
+   "clause": "右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。",
+   "baseSegments": [
+    "右弼生平福祿全美"
+   ],
+   "gloss": "Hữu Bật: fortune and income complete all life.",
+   "valence": "MIXED",
+   "domains": [
+    "FORTUNE"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "phuc_duc",
+    "starId": "huu_bat"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:huu_bat:phuc_duc:J2-L808; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:huu_bat:no_boc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "huu_bat",
+   "palace": "no_boc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 730,
+    "endLine": 730,
+    "lfSpanSha256": "7c0e005758fad98243e33dba7164fbbaad8bcd90319a0d9c4e05dba8be338125"
+   },
+   "clause": "右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走。",
+   "baseSegments": [
+    "右弼獨守成行"
+   ],
+   "gloss": "Hữu Bật alone: (servants) in ranks.",
+   "valence": "MIXED",
+   "domains": [
+    "SERVANTS"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "no_boc",
+      "starId": "huu_bat"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "and",
+    "items": [
+     {
+      "op": "unresolved",
+      "operand": "NAMED_TAIL_SCOPE"
+     },
+     {
+      "op": "unresolved",
+      "operand": "HAO_KY_IDENTITY"
+     }
+    ]
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[0]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$.items[1]"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:huu_bat:no_boc:J2-L730; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:HAO_KY_IDENTITY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:huu_bat:thien_di:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "huu_bat",
+   "palace": "thien_di",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 705,
+    "endLine": 705,
+    "lfSpanSha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe"
+   },
+   "clause": "右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。",
+   "baseSegments": [
+    "右弼出外遇貴人扶持發達，不宜靜守"
+   ],
+   "gloss": "Hữu Bật: away from home meets nobles who support; prospers; not suited to staying still.",
+   "valence": "MIXED",
+   "domains": [
+    "TRAVEL"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "thien_di",
+    "starId": "huu_bat"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:huu_bat:thien_di:J2-L705; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:huu_bat:tat_ach:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "huu_bat",
+   "palace": "tat_ach",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 681,
+    "endLine": 681,
+    "lfSpanSha256": "b9e83d69d898f8f9e3b74b029f042384784749cb0cea1da3d037d72081190ca6"
+   },
+   "clause": "右弼獨守逢災有救，見羊陀火鈴空劫災多。",
+   "baseSegments": [
+    "右弼獨守逢災有救"
+   ],
+   "gloss": "Hữu Bật alone: meeting misfortune, there is rescue.",
+   "valence": "MIXED",
+   "domains": [
+    "HEALTH"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tat_ach",
+      "starId": "huu_bat"
+     },
+     {
+      "op": "unresolved",
+      "operand": "SOLITARY_UNDEFINED"
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:huu_bat:tat_ach:J2-L681; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE",
+    "RULING:SOLITARY_UNDEFINED"
+   ]
+  },
+  {
+   "unitId": "P2:huu_bat:tu_tuc:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "huu_bat",
+   "palace": "tu_tuc",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 624,
+    "endLine": 624,
+    "lfSpanSha256": "baff0d7fc0df5f3bff3471d7f98aacfd04c1b4349b6502717ed587c14fc65f92"
+   },
+   "clause": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。",
+   "baseSegments": [
+    "右弼三人"
+   ],
+   "gloss": "Hữu Bật: three.",
+   "valence": "MIXED",
+   "domains": [
+    "FERTILITY",
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "tu_tuc",
+    "starId": "huu_bat"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:huu_bat:tu_tuc:J2-L624; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  },
+  {
+   "unitId": "P2:huu_bat:huynh_de:1",
+   "source": "SUPPORTING_TOAN_THU_AUTHORED",
+   "coverage": "PRIVATE_SOURCE_BOUND",
+   "starId": "huu_bat",
+   "palace": "huynh_de",
+   "supporting": true,
+   "kind": "SOURCE_STATED_HOST",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 570,
+    "endLine": 570,
+    "lfSpanSha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14"
+   },
+   "clause": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。",
+   "baseSegments": [
+    "右弼三人"
+   ],
+   "gloss": "Hữu Bật: three.",
+   "valence": "MIXED",
+   "domains": [
+    "KIN"
+   ],
+   "timing": "NATAL",
+   "condition": {
+    "op": "star_present",
+    "target": "huynh_de",
+    "starId": "huu_bat"
+   },
+   "exclusion": {
+    "op": "unresolved",
+    "operand": "NAMED_TAIL_SCOPE"
+   },
+   "conventions": [
+    {
+     "id": "RU.READING_OPEN",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "alternatives": [],
+   "notComputable": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "notes": "Author proposal SUP-CTX3:huu_bat:huynh_de:J2-L570; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+   "status": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "encodeStatus": "PROPOSED",
+   "blockers": [
+    "SUPPORTING_TOAN_THU_SOURCE_FAMILY",
+    "RULING:NAMED_TAIL_SCOPE"
+   ]
+  }
+ ]
+}
