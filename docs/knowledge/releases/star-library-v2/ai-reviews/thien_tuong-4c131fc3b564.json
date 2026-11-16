@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_tuong",
+  "reviewedDigest": "4c131fc3b56429bea829147f65c3e88faa7802071b45e11269da7fa3dd7bc9e6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:08:03Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attributes match the cited lines. 水 and 南鬥 come from W2 L77, L312, W1-K L133 and IZQA L3. 化印 and 為官祿主 come from L77, L312 and W1-K. 南鬥第五星, 司爵之宿, 為福善, 官祿文星 and 佐帝之位 come from IZQA L3. The character clauses (言語誠實，事不虛偽, 惻隱之心, 抱不平之氣; 相貌敦厚持重，清白好酒食，衣祿豐足) and the verse lines in L7–L8 are rendered faithfully.",
+          "locator": "paragraphs[1], paragraphs[2]; W2:77-77; W2:312-312; QA_thien_tuong:3-8"
+        },
+        {
+          "severity": "LOW",
+          "text": "Paragraphs[4] renders 陷地貪廉武破羊陀殺湊 as including 'Thất Sát'. 殺 here may mean sát tinh in general rather than Thất Sát specifically.",
+          "locator": "paragraphs[4]; QA_thien_tuong:5-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The conditions are kept throughout. These include 紫府左右昌曲日月嘉會 → tam công, 昌曲左右 → công khanh, 生旺之鄉 + 左右 without 帝座, and the male, female and period verse scopes stated as such. The text also says that the 化廉貞之惡 and 佐日月 relations cover only the named stars.",
+          "locator": "paragraphs[3], paragraphs[5], paragraphs[6]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The text drops a favourable limb but keeps the adverse limb beside it. IZQA L5 reads 女人主聰明端莊，誌過丈夫。三方吉拱封贈論，若昌曲沖破侍妾: with auspicious stars converging from the three directions, the woman is judged to receive conferred honours, and only if Xương/Khúc clash does she become a concubine. Paragraphs[6] keeps 'nếu gặp Văn Xương, Văn Khúc xung phá thì làm thiếp' but omits 三方吉拱封贈論, so the female reading is more adverse than the source (Rule E).",
+          "locator": "paragraphs[6]; QA_thien_tuong:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "The other adverse readings are kept at source strength. They include 傷刑不善終, 火鈴沖破殘疾, 孤刑克害六親無 / 偏房侍婢, 口舌官災 and 須教一命入泉鄉. The favourable readings are kept beside them.",
+          "locator": "paragraphs[0], paragraphs[4]-[6]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and terms are glossed appropriately: Ấn as the seal of office, Tam công, công khanh, trắc ẩn, vợ lẽ / tì thiếp.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The steadfastness dispute (IZQA L3 不因殺而改移 vs W2 L312 傷刑不善終 and IZQA L5 巧藝安身 / 殘疾) is presented in parallel without netting, and the theme is flagged as disputed. The uncertain 印 glyph in W1-K L133 is disclosed. The same-family caveat is stated.",
+          "locator": "paragraphs[0], paragraphs[4], paragraphs[12], paragraphs[13]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Không được chết lành, tàn tật and mất mạng are attributed as 'sách cho là' / 'sách cổ cho là'. Paragraphs[11] states that these are not predictions for anyone (Rule G).",
+          "locator": "paragraphs[4], paragraphs[6], paragraphs[11]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution uses only the layers that the bundle defines: bảng tra, phần mô tả riêng, lớp vấn đáp and phần thơ. The text has no Han, it is paraphrase only, and it carries no status wording. Rights and authentication remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked all 14 public paragraphs, the facts and the themes of Thiên Tướng against W2 L77, L312 and L313–330, W1-K L133, and IZQA L3, L5, L7 and L8. Attributes, conditions, the steadfastness dispute and the Rule G framing are faithful. The record is rejected on one MEDIUM finding. In the female reading, the favourable 三方吉拱封贈論 clause from IZQA L5 is dropped, while the adjacent adverse 昌曲沖破侍妾 clause is kept.",
+  "provenanceEvidence": "Model identity is self-reported as claude-opus-5-5 under the default profile claude-opus-editorial, in an independent corroborating review session separate from authoring. Inputs were limited to the bundle file thien_tuong.json, the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's embedded rubric, the report format spec and the structure-only example. No API request id is available to the reviewer from inside the session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

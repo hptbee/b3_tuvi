@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "pha_quan",
+  "reviewedDigest": "5b62b3a07dac68c75d4511e0e947f96dbaed99211c1cb9c248fd6ed8c82856f1",
+  "profileId": "claude-fable52-escalation",
+  "model": "claude-fable-5-2",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T01:05:50Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every statement that is made was traced to a cited line. Attributes: Thủy, Bắc Đẩu, hóa khí Hao in all witnesses (W2:80, W2:367, QA 3, W1_K:136); the three governed palaces in both tables and QA 3, with the block's two-or-three-palace reading explained; the Q&A explanation of the name Hao and nhập miếu at Tý, Ngọ. The character run of the block and the harsher Q&A run, the Giáp/Quý clause, 'bỏ tổ nghiệp mà phát phúc' against 'Thân, Mệnh nơi hãm địa thì bỏ tổ, lìa tông', and the Thiên Lương, Thiên Phủ and Tử Vi statements all match W2:367 and QA 3.",
+          "locator": "paragraphs[0..4]; W2:80; W2:367; QA_pha_quan:3; W1_K:136"
+        },
+        {
+          "severity": "LOW",
+          "text": "'thích săn bắt chim thú' may under-render the block's phrase, whose first verb can also be read as gaming or wagering with birds in addition to hunting. Ambiguous classical wording.",
+          "locator": "paragraphs[2]; W2:367"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han characters in the public text; paraphrase throughout, nothing copied at length.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The conditions of the statements that are presented are kept: the Giáp, Quý stems for the wealth clause; Thân/Mệnh in hãm địa for leaving the ancestral line in the Q&A layer, set against the block's unconditional wording; the named stars for each interaction.",
+          "locator": "paragraphs[2], paragraphs[3], paragraphs[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Giáp/Quý wealth clause is presented, but the same Q&A line later qualifies those stems ('even when they enter the pattern, not wholly good into old age'). That qualifier sits in the Tý/Ngọ formation passage, which is an excluded scope, so its omission is defensible, but a reader of paragraph 2 sees the favourable stem exception without the source's own reservation.",
+          "locator": "paragraphs[2]; QA_pha_quan:3"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Paragraph 4 is presented as the account of the star's interactions with other stars, and it renders only the first half of the block sentence: 'ưa gặp Tử Vi để có uy quyền' and 'Thiên Lương, Thiên Phủ chế được cái ác'. The same sentence of W2:367 continues with adverse limbs that are dropped: with Văn Khúc in the same palace, a poor scholar for life; further, in a water zone, disability, wealth that does not last, early death. The favourable clauses of one source sentence are kept and its unfavourable clauses removed, which editorial policy Rule E forbids. The reading 'with a literary star, a poor scholar for life' is also stated by the Q&A layer, so it is attested by both layers and still absent.",
+          "locator": "paragraphs[4]; W2:367-367"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "From the Q&A line the paragraph takes 'ở cùng Tử Vi thì mất uy quyền' and 'gặp Thiên Phủ thì làm điều gian dối', which are the first two of three parallel clauses, and drops the third (with Tử Vi and Tham Lang: petty thieving) together with the run that follows directly: with Liêm Trinh, Hỏa Tinh, Linh Tinh, lawsuits; with Cự Môn, quarrels; with hình and kỵ, lifelong disability; with Vũ Khúc in the wealth position, ruin. It also takes 'Thiên Lương chế được cái ác' from a two-part clause and drops its pair (Lộc Tồn relieves its wildness). The companion-star conditions omitted are of exactly the same kind as the three that are presented, so the omission is not explained by condition scope. Paragraph 9 gives the reason by subject ('không trình bày các lời đoán của sách cổ về sức khỏe, tuổi thọ, con cái hay tiền bạc'), which policy (OD-INTERP-02, Rule F) does not accept as a ground; and non-health readings (thieving, lawsuits, quarrels) are dropped as well. The generic disclosure in paragraph 8 does not cure a paragraph that reads as the star's interactions while leaving out most of the adverse ones.",
+          "locator": "paragraphs[4], paragraphs[8], paragraphs[9]; QA_pha_quan:3-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Q&A sentence that follows the Giáp/Quý clause (hãm địa with malefic clash: craft trade, disability, not keeping the ancestral estate, suited to religious life) is not presented, although paragraph 3 presents the closely related 'Thân, Mệnh nơi hãm địa thì bỏ tổ, lìa tông'.",
+          "locator": "paragraphs[3]; QA_pha_quan:3"
+        },
+        {
+          "severity": "INFO",
+          "text": "What is presented is kept at source strength: the harsh Q&A character run is rendered in full, and the Thiên Phủ and Tử Vi readings are given in both directions.",
+          "locator": "paragraphs[2], paragraphs[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, accurate Vietnamese; classical terms kept and glossed (hóa khí Hao, hao tinh, sát khí, lục thân, hợp cách, hãm địa, bỏ tổ lìa tông).",
+          "locator": "paragraphs"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The two conflicts (with Tử Vi and with Thiên Phủ) are shown side by side with the explicit statement that neither is chosen. The two-or-three-palace reading of the block is explained in paragraph 1. Limitations acknowledge the few copies, the lack of collation with an original print, and that a governed-palace attribute says nothing about a person's marriage or children.",
+          "locator": "paragraphs[1], paragraphs[4], paragraphs[10], paragraphs[11]; disputes[0..1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the cited lines; no health, mortality or fertility statement about any person; no scientific or diagnostic claim. 'Chủ đề trung tâm là hao tán' is a reasonable editorial summary of the Hao transformation.",
+          "locator": "paragraphs"
+        },
+        {
+          "severity": "LOW",
+          "text": "Paragraph 9 says the entry does not present the books' statements about money, while paragraph 2 presents the Giáp/Quý 'chủ giàu sang' clause. Minor internal inconsistency.",
+          "locator": "paragraphs[9] vs paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements are attributed by text layer. The public text has no rights, review, release or approval status wording and no Han text. Source authentication and rights stay UNRESOLVED and are not claimed.",
+          "locator": "paragraphs[10]"
+        }
+      ]
+    }
+  },
+  "summary": "Independent corroborating review of the general Phá Quân record against the cited lines (W2:80, W2:367, W1_K:136, QA 3 and the excluded-scope lines). What the record states is accurate, attributed and conditioned as in the source, and the Tử Vi and Thiên Phủ conflicts are shown without netting. It is rejected on polarity preservation: the interactions paragraph stops mid-sentence in both layers, keeping the authority and restraint clauses while dropping the adverse companion-star limbs of the same sentences (Văn Khúc: lifelong poverty, with disability and early death in a water zone; Tử Vi with Tham Lang; Liêm Trinh, Hỏa, Linh; Cự Môn; hình and kỵ; Vũ Khúc), and the omission is explained by subject, not by condition scope. To fix: present those companion-star readings, attributed and framed as traditional symbolism, or remove the selective pairing so that no rendered sentence loses its adverse limbs.",
+  "escalationReason": "Independent second review required by project practice before recording an approval (two-reviewer rule). Disputed spans: paragraphs[4] against W2:367 (the sentence from the Tử Vi clause through the Văn Khúc and water-zone clauses) and against QA_pha_quan:3 (the companion-star run from the Tử Vi clause through the Vũ Khúc clause); important adverse conditions are missing there.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
