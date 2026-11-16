@@ -1,0 +1,134 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thai_am",
+  "reviewedDigest": "8ffde51a350a77e0cd01fab5b47d8963f110cd027946a9a4d53627359278ddcc",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:30:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attributes match the cited lines. 'hành Thủy' matches 屬水 / 水之精. 'cả Nam đẩu lẫn Bắc đẩu' matches 南北鬥 / 南北斗. 'Hóa khí ... Phú' matches 化富. 'chủ cả cung Tài Bạch và cung Điền Trạch' matches the table reading 為財帛田宅主 at W2:74 and W1_K:130. The Điền Trạch-only reading matches 為田宅主 at W2:254 and QA:3, and 為田宅宮主 at QA:5.",
+          "locator": "paragraphs[1], paragraphs[2]; W2:74-74; W1_K:130-130; W2:254-254; QA_thai_am:3-3; QA_thai_am:5-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "The trait list 'dịu dàng, thanh nhã, thông minh' renders 心性溫和，清秀耿直聰明 but drops 耿直 (ngay thẳng). It also drops the favourable 博學橫立功名, which sits on the same cited line. The result is a thinner reading, but nothing is invented.",
+          "locator": "paragraphs[0], paragraphs[3]; W2:254-254"
+        },
+        {
+          "severity": "INFO",
+          "text": "Nothing is copied at length, and the public text contains no Han characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In W2:254 the sát-tinh clause 更遇羊陀火鈴 directly follows 陷地化吉科權祿，反以兇論. The particle 更 may continue that hãm-địa context, so the clause may apply only when the star is dim. The public text gives the clause with no brightness scope. The scope is ambiguous, so this finding is LOW. paragraphs[6] keeps the clause within the Mệnh/Thân context.",
+          "locator": "paragraphs[4]; W2:254-254"
+        },
+        {
+          "severity": "INFO",
+          "text": "Stem, gender, period-verse and palace-specific clauses are excluded as scoped content (excludedScopes). paragraphs[6] says that the descriptions concern Mệnh/Thân. No condition is invented.",
+          "locator": "paragraphs[6]; W2:255-270"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The cautionary limb is deliberately weakened and partly hidden. The source reads 更遇羊陀火鈴，酒色邪淫，下賤夭折: with Kình, Đà, Hỏa or Linh, the result is wine, sex and depravity, lowliness and early death (yểu chiết). The public text renders this only as 'dễ dẫn đến sa đà vào thú vui'. It then says 'đoạn này dùng lời lẽ rất nặng và không được nhắc lại ở đây', and the theme label is 'gặp sát tinh dễ sa đà'. This drops 下賤 and 夭折 and euphemises 酒色邪淫. That violates OD-INTERP-02 and Rules A and E, which say never hide, weaken or euphemise longevity or morality readings. Disclosing the omission does not cure it. The short-life symbol should be rendered as traditional symbolism under Rule G, for example 'sách cổ xem là dấu hiệu thọ không dài theo quan niệm truyền thống'. Source correction SKV2-A-13 flagged exactly this.",
+          "locator": "paragraphs[4], facts.themes[4]; W2:254-254"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The brightness polarity is softened. The text says 'sao sáng được xem là tốt, sao tối thì kém hơn'. The cited sources are stronger: QA:5 has 有輝為福，失陷必兇 (when it loses brightness, it is surely hung), and QA:3 has 若居陷地，則落弱之名. W2:254 adds 陷地化吉科權祿，反以兇論: at hãm, even cát transformations are read as hung. 'kém hơn' turns a firm hung verdict into a mild comparison (Rule H, wording stronger or weaker than the source).",
+          "locator": "paragraphs[4]; QA_thai_am:5-5; QA_thai_am:3-3; W2:254-254"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "An adverse limb on a cited line is dropped. QA:3, cited for themes 0, 1 and 3, states 身命若見惡殺交沖，必作傷殘之論 (Thân/Mệnh with malefics clashing is surely judged as injury or disability). QA:5 similarly has 怕羊陀以同度 ... 定作傷殘之論. Neither appears in the public text, while the favourable traits from the same lines are kept (Rule E). The reading can be given as traditional symbolism without a medical prediction.",
+          "locator": "paragraphs[3], paragraphs[4]; QA_thai_am:3-3; QA_thai_am:5-5"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The kinship symbolism is withheld on topic grounds. The gap reads 'withheld from the general entry (gender-specific kinship or health symbolism)', and paragraphs[10] and governs.otherVi exclude it as gender-linked. QA:5, however, says 男女得之，皆為母星，又作妻宿: for both sexes the star is the mother star, so the mother-star role is not gender-conditional. W2:254 also has 為母宿 without a sex condition. Excluding a kin reading because of its topic is not a permitted reason under Rule F and OD-INTERP-02.",
+          "locator": "paragraphs[10], facts.governs.otherVi; QA_thai_am:5-5; W2:254-254"
+        },
+        {
+          "severity": "LOW",
+          "text": "'ưa thú vui phong lưu' is a mild rendering of 花酒 (flowers and wine). It is labelled neutral, which is defensible, but the wording leans toward euphemism.",
+          "locator": "paragraphs[3]; W2:254-254"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The parenthetical '(chưa được người kiểm tra)' is repeated in paragraphs[1] and paragraphs[2] and again in paragraphs[9], which reads awkwardly. Otherwise the Vietnamese is natural, and the key terms (Hóa khí, Nam đẩu/Bắc đẩu, sát tinh, Điền Trạch) are kept.",
+          "locator": "paragraphs[1], paragraphs[2], paragraphs[9]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both disputes are shown neutrally and without netting. For governance, the table reads 財帛+田宅 while the block and IZQA read 田宅 only. For the transformation, the text gives 化富 against IZQA L5 化祿 and notes the uncertainty about whether L5 means the Tứ Hóa Hóa Lộc. The facts carry disputed:true. The low confidence is disclosed in paragraphs[11].",
+          "locator": "paragraphs[2], paragraphs[11]; disputes[0], disputes[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The statement about current Vietnamese practice ('có cách xếp sao vào hàng Trung thiên') rests on no cited line. It is explicitly marked as having no supporting source in the materials and matches the recorded gap, so it is a disclosed gap, not an asserted fact.",
+          "locator": "paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "There is no certain medical, mortality, fertility or financial prediction. paragraphs[4] and paragraphs[8] frame the content as classical wording, not a personal prediction.",
+          "locator": "paragraphs[4], paragraphs[8]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public text carries review-status wording. paragraphs[9] says 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh', and paragraphs[1], [2] and [9] each say a witness is 'chưa được người kiểm tra'. These are review and verification status statements, not attribution. Under OD-REL-04 the public text should carry only the one-sentence disclosure of unresolved source authentication.",
+          "locator": "paragraphs[1], paragraphs[2], paragraphs[9]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to 'sách cổ', the main edition table, the per-star description and the vấn đáp layer is consistent. No authentication or rights status is claimed, and both stay UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "The thai_am public content (digest 8ffde51a350a) was checked paragraph by paragraph and fact by fact against W2:74, W2:254, W2:255-270, QA_thai_am:3 and 5, and W1_K:130, under INTERPRETATION_EDITORIAL_POLICY and rubric b3-ai-editorial-rubric/1. The attributes (Thủy, Nam/Bắc đẩu, Hóa khí Phú, governance) and both disputes are faithful and neutrally disclosed. The record is rejected for four reasons. First, the sát-tinh clause 酒色邪淫，下賤夭折 is softened to 'sa đà vào thú vui', and its lowliness and early-death limbs are explicitly withheld as too harsh (HIGH, OD-INTERP-02). Second, 失陷必兇 is softened to 'kém hơn'. Third, the 傷殘之論 limb on the cited Q&A lines is dropped, and the mother-star kinship symbolism is withheld on topic grounds even though QA:5 makes it apply to both sexes. Fourth, the public text carries review-status wording ('chưa qua thẩm định của chuyên gia', 'chưa được người kiểm tra').",
+  "provenanceEvidence": "Claude Code subagent session; reviewer self-reports model claude-opus-5-5 under the default profile claude-opus-editorial. It did not author the content and saw no other review. Inputs were limited to the review bundle, the editorial policy (origin/main), the bundle's rubric and the report format spec, plus a different record's report consulted for structure only. The API request id is not exposed to the session. Review time 2026-11-16T00:30Z.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

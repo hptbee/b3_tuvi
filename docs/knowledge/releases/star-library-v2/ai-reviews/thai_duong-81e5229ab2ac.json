@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thai_duong",
+  "reviewedDigest": "81e5229ab2ac54ad3eaa21f1cff4b1a4b51f6868197cc3e60408a2896a0418fc",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:31:19Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match the cited lines. 'hành Hỏa', 'Nam đẩu lẫn Bắc đẩu', 'hóa khí là Quý' and 'chủ cung Quan Lộc' match 太陽屬火南北鬥化貴為官祿主 (W2:69), W2:164 and W1_K:123. 'văn lẫn võ' matches 能為文為武 (QA_thai_duong:3). 'nhân hậu, rộng rãi, sẵn lòng giúp người' matches 心慈…好濟施 (W2:164) and 慈愛量寬大 (QA_thai_duong:7). 'thẳng thắn' matches 忠鯁 (QA_thai_duong:5).",
+          "locator": "paragraphs[1], paragraphs[3]; W2:69-69; W2:164-164; QA_thai_duong:3-7; W1_K:123-123"
+        },
+        {
+          "severity": "LOW",
+          "text": "'không chấp nhặt chuyện nhỏ' renders 不較是非 ('does not dispute right and wrong') with an added 'chuyện nhỏ' (small matters), which narrows the meaning slightly. 稟性最聰明 (QA_thai_duong:7) is left out.",
+          "locator": "paragraphs[3]; QA_thai_duong:5-5; QA_thai_duong:7-7"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Trong thực hành Việt Nam hiện nay có cách xếp sao vào hàng Trung thiên' is a claim about modern practice that no cited line supports. It is framed as a gap, but the claim itself is still uncited.",
+          "locator": "paragraphs[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The stem-by-branch grades (W2:165-170), the gender and period verses (W2:171-181) and the palace-specific IZQA material are left out as excluded scopes, not generalised. paragraphs[6] notes that the descriptions mainly concern Mệnh and Thân.",
+          "locator": "paragraphs[6]; W2:165-181"
+        },
+        {
+          "severity": "LOW",
+          "text": "W2:164 ties brightness to day or night birth as well as to position (夜生陷日生廟旺). paragraphs[4] says only that the star's position on the chart must be considered, so the day/night birth operand goes unmentioned.",
+          "locator": "paragraphs[4]; W2:164-164"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The unfavourable side of the brightness theme is softened. paragraphs[0] and paragraphs[4] reduce the dim star to 'vất vả, nhọc nhằn' and say the source 'chủ yếu' speaks of toil. Cited W2:164 states that in hãm the star is hung even with Hóa Quyền or Hóa Lộc (陷地雖化權祿也兇), that the career does not show (官祿亦不顯), and that success and failure alternate (成敗不一; 先勤終懶). Cited QA_thai_duong:14 adds 貴而不顯，秀而不實 for the setting star. The matching favourable strength, lifelong wealth and rank when bright (廟旺終身富貴), is also flattened to 'những nét tốt kể trên được phát huy'. The cát/hung contrast the source draws is therefore weaker than the source (Rules A, E and H).",
+          "locator": "paragraphs[0], paragraphs[4]; W2:164-164; QA_thai_duong:3-3; QA_thai_duong:14-14"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[10] and facts.governs.otherVi withhold readings on topic grounds: 'Một số mô tả cổ về Thái Dương liên quan đến giới tính, quan hệ gia đình hoặc sức khỏe không được đưa vào'. The gaps say the father/husband symbolism and the eye-health caution were withheld as 'kinship or health symbolism'. OD-INTERP-02 forbids hiding kin or health readings because of their subject. The father/husband role (男作父星，女為夫主, cited QA_thai_duong:3) depends only on the reader's sex, which is an encodable condition under Rule C. It is not an ambiguous scope, so leaving it out by topic drops a kin limb of a cited line.",
+          "locator": "paragraphs[10]; facts.governs.otherVi; QA_thai_duong:3-3"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. The mặt trời imagery is a reasonable gloss of 日之精.",
+          "locator": "paragraphs[0], paragraphs[4]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Trung thiên gap is acknowledged neutrally as a gap, not a dispute. The 化貴/化祿 alternative in the claims is flagged and not adopted, which is consistent with no public dispute.",
+          "locator": "paragraphs[2]; claims.attributes.transformation.alternatives"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There are no certain medical, mortality, fertility or financial predictions, and nothing is presented as scientific fact.",
+          "locator": "paragraphs[8]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public text carries review-status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.' Review, approval and release status does not belong in public text; only a short source-authentication disclosure is permitted (OD-REL-04).",
+          "locator": "paragraphs[9]"
+        },
+        {
+          "severity": "INFO",
+          "text": "There is no Han in the public text, attribution to 'sách cổ'/'truyền thống' is used throughout, and the source-authentication and rights statuses are recorded as UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and fact against cited lines W2:69, W2:164, W1_K:123, QA_thai_duong:3/5/7 and the excluded-scope lines. Attributes and the favourable temperament traits are faithful, and conditional scopes are not generalised. The record is rejected for three MEDIUM findings. (1) The adverse dim-star reading (陷地雖化權祿也兇, 官祿亦不顯, 成敗不一) is softened to mere 'vất vả', and the bright-star 終身富貴 is flattened. (2) Kin and health readings, including the sex-conditioned father/husband role, are withheld on topic grounds, contrary to OD-INTERP-02. (3) paragraphs[9] contains review-status wording. The LOW items are the uncited modern Trung thiên claim, 'chuyện nhỏ' added to 不較是非, and the unmentioned day/night birth operand.",
+  "provenanceEvidence": "Independent corroborating review by the default-tier profile claude-opus-editorial; model identity self-reported as claude-opus-5-5. Inputs were limited to the review bundle thai_duong.json (contentDigest 81e5229ab2ac54ad3eaa21f1cff4b1a4b51f6868197cc3e60408a2896a0418fc), the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec plus a structure-only example. No other review of this content was seen. No API request id is available inside this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
