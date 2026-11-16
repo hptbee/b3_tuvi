@@ -1,0 +1,145 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "witnessFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:hoa_tinh:phuc_duc:1",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "phuc_duc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_HOST",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 813,
+        "endLine": 813,
+        "lfSpanSha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a"
+      },
+      "clause": "火星欠安勞力辛勤，加吉星晚年遂誌。",
+      "baseSegments": [
+        "火星欠安勞力辛勤"
+      ],
+      "gloss": "Hỏa Tinh: unease, toil and hardship.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "starId": "hoa_tinh"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Author proposal SUP-CTX3:hoa_tinh:phuc_duc:J2-L813; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:dia_kiep:menh:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "dia_kiep",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_HOST_NATIVE_SEX",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 500,
+        "endLine": 500,
+        "lfSpanSha256": "eef7ff996251f897beb04938a8a2d6e4173bceb2ae39b8e95393ed14eeb8c70c"
+      },
+      "clause": "女命只可為偏房妓婢而已。",
+      "baseSegments": [
+        "女命只可為偏房妓婢而已"
+      ],
+      "gloss": "Female native: can only be a concubine, courtesan or maidservant.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "MARRIAGE",
+        "STATUS",
+        "MORALITY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dia_kiep"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Author proposal SUP-CTX3:dia_kiep:menh:J2-L500:female; every unresolved leaf fails closed. Registration needs a supporting Toàn Thư source family (see PROPOSED_PATCHES.md).",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY",
+      "blockers": []
+    }
+  ]
+}

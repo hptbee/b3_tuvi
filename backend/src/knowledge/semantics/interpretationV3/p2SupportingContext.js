@@ -24,15 +24,18 @@ freeze(kiepSatPins);
 // SUPPORTING_TOAN_THU (J2) family: host-only Toàn Thư quyển 2 clauses (sourceKind TOAN_THU_J2; compiled family SUPPORTING_TOAN_THU only).
 const toanThu3Pins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(toanThu3Pins);
+const toanThu3BPins=JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-b-context-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(toanThu3BPins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 // The compiled source family a descriptor must yield: T1 descriptors never accept a Toàn Thư unit, and the reverse.
+const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins;
 const expectedFamily=descriptor=>{
  const kinds=new Set(descriptor.families.map(f=>f.sourceKind??'T1'));
  if(kinds.size!==1)fail('SUPPORTING_CONTEXT_MIXED_SOURCE_FAMILY');
  const kind=[...kinds][0];
- if(kind==='T1'&&descriptor!==toanThu3Pins)return 'SUPPORTING_T1';
- if(kind==='TOAN_THU_J2'&&descriptor===toanThu3Pins)return 'SUPPORTING_TOAN_THU';
+ if(kind==='T1'&&!isToanThuPin(descriptor))return 'SUPPORTING_T1';
+ if(kind==='TOAN_THU_J2'&&isToanThuPin(descriptor))return 'SUPPORTING_TOAN_THU';
  return fail('SUPPORTING_CONTEXT_SOURCE_FAMILY');
 };
 
@@ -90,6 +93,8 @@ export const loadSupportingKiepSatSources=root=>loadSources(root,kiepSatPins);
 export const loadP2SupportingKiepSatContext=root=>loadPrepared(root,kiepSatPins);
 export const loadSupportingToanThuWave3Sources=root=>loadSources(root,toanThu3Pins);
 export const loadP2SupportingToanThuWave3Context=root=>loadPrepared(root,toanThu3Pins);
+export const loadSupportingToanThuWave3BSources=root=>loadSources(root,toanThu3BPins);
+export const loadP2SupportingToanThuWave3BContext=root=>loadPrepared(root,toanThu3BPins);
 function prepareSources(sources,relations,known,family){
  const handles=[],inventory=[];
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
@@ -114,7 +119,7 @@ function loadPrepared(root,descriptor){
  * have no peer edges or touching cell disputes. Any new dependency needs a reviewed closure adapter. */
 export function verifySupportingPublishedClosure(relations,rawUnits){
  const ids=new Set(rawUnits.map(u=>u.unitId));
- const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins].find(d=>{
+ const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins].find(d=>{
   const expected=d.families.flatMap(f=>Object.keys(f.units));
   return ids.size===rawUnits.length&&expected.length===ids.size&&expected.every(id=>ids.has(id));
  });
@@ -138,3 +143,4 @@ export const loadPublishedP2SupportingLuuHaPhaToaiContext=root=>loadPublishedPre
 export const loadPublishedP2SupportingPhaToaiR2Context=root=>loadPublishedPrepared(root,phaToaiR2Pins);
 export const loadPublishedP2SupportingKiepSatContext=root=>loadPublishedPrepared(root,kiepSatPins);
 export const loadPublishedP2SupportingToanThuWave3Context=root=>loadPublishedPrepared(root,toanThu3Pins);
+export const loadPublishedP2SupportingToanThuWave3BContext=root=>loadPublishedPrepared(root,toanThu3BPins);

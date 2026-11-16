@@ -1,0 +1,43 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-toan-thu-wave3-b/toan-thu-wave3-units-b.json": "e9948798bd0db4b1e44e31a0de884f01856c40292f189464831316358b1da0f2",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/engineering/supporting-campaign/contextual-wave-3/candidates.generated.json": "8475d851658096c67f08a902e03ed96c090c01d99d472a2dfd9fbb31aae7e78a",
+    "docs/engineering/supporting-campaign/contextual-wave-3/freeze.json": "1cc4cda4748eeb3fec1474c235a21e148e8a5a40d2fcfabc0db0c7132287247a",
+    "docs/knowledge/research/phutinh-sources-wave3/sources.generated.json": "0a7afcc24d25f83d9c74fc18415c5522ad2279392fc48c0d1b63599e5c3e8d46",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-toan-thu-j2-wave3-b",
+      "sourceKind": "TOAN_THU_J2",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-toan-thu-wave3-b/toan-thu-wave3-units-b.json",
+      "stars": [
+        "dia_kiep",
+        "hoa_tinh"
+      ],
+      "palaces": [
+        "menh",
+        "phuc_duc"
+      ],
+      "cells": [
+        "hoa_tinh:phuc_duc",
+        "dia_kiep:menh"
+      ],
+      "packet": "38ec3ee60a553faae95552394383e58bae7b6ce8995e09259f4a9668e65af653",
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:hoa_tinh:phuc_duc:1": "66e186fd807580277d164867c01c62644b28fbb7307171d0fe9d429ac4a83707",
+        "P2:dia_kiep:menh:2": "bab12fe7d7dd35ff3e951e09837232306f86394385459bdf4238144b2a0c375b"
+      }
+    }
+  ]
+}
