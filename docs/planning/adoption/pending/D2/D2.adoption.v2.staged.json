@@ -1,0 +1,33 @@
+{
+  "id": "D2.adoption",
+  "schema": "b3.owner-adoption/1",
+  "status": "ADOPTED",
+  "decisionRef": {
+    "spec": "backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json",
+    "specSha256": "ac0df917e80dd1f7b07957c9376755fe6243199098e14f02245be3e415f4bed8",
+    "decisionId": "D2-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/D2/D2.decision-record.md"
+  },
+  "decision": "ADOPT",
+  "statementsAdopted": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "owner": {
+    "kind": "owner",
+    "login": "hptbee"
+  },
+  "adoptedAt": "<OWNER_COMMENT_CREATED_AT: ISO-8601 UTC creation time of the owner's comment>",
+  "reviewedCommit": "<REVIEWED_COMMIT: the 40-hex merge commit, on main, of the PR that added this contract>",
+  "ownerStatement": {
+    "kind": "github-issue-comment",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>"
+  },
+  "answers": {
+    "recordedBy": "Agent-drafted references to committed files (Claude Code, claude-opus-5-5). They are not owner words; the owner's instruction is the comment at ownerStatement.url.",
+    "scopeExtension": "docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json (one-off)",
+    "decisionRecord": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+    "notAdopted": "D2P-3, D2P-5, D2P-6, D2P-7, D2P-8, D2P-11"
+  }
+}

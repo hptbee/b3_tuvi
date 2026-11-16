@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "that_sat",
+  "reviewedDigest": "d5e05db57ab9958b32bbe46d63a00e6affece74abb4f3fd384a4c65dbd3e2353",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:35:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match: 火金 and Nam đẩu in every witness (W2:79, W2:349, QA_that_sat:3, W1_K:135); there is no 化 term and no governed palace; 遇帝為權 is rendered 'hóa thành quyền khi gặp Tử Vi'; 主於風憲 is rendered 'giữ kỷ cương, phép tắc'. The traits render 性急, 喜怒無常, 作事進退沈吟 (nóng vội, thất thường, do dự), 身定歷艱辛 and 孤辰 (vất vả, đơn độc) and 廟旺有謀略 (sáng thì có mưu lược).",
+          "locator": "paragraphs[1]-[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The 將星/降星 textual variant is described accurately, and the lean towards 將星 matches the Ming table, the W2 block and IZQA 上將. No Han appears in the public text.",
+          "locator": "paragraphs[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 遇帝 condition for 化權 and the 廟旺 condition for 謀略 are kept. Palace, stem, gender, period and formation passages are excluded as scope, not generalised.",
+          "locator": "paragraphs[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Đây là ngôn ngữ biểu tượng của sách cổ, không nên hiểu theo nghĩa đen' is attached only to the cautionary limb (sát khí, nóng vội, vất vả, đơn độc). It hedges the adverse readings asymmetrically and dilutes the source's own verdict 乃數中之惡曜，實非善星也 (QA_that_sat:3), against Rules A and E. A neutral 'không phải luận giải cho riêng ai' framing already exists in paragraphs[4] and [7].",
+          "locator": "paragraphs[3]; QA_that_sat:3-3"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Favourable readings are relabelled 'trung tính'. 遇紫微則化權降福 (QA_that_sat:5) explicitly adds 降福 (bestows blessing), and 廟旺有謀略 (W2:349) is a favourable trait, but both are presented 'Ở mặt trung tính' and tagged neutral. This changes the source's polarity.",
+          "locator": "paragraphs[3]; themes authority_with_sovereign, strategic_when_bright; QA_that_sat:5-5; W2:349-349"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'giáng tinh hoặc hàng tinh' for 降星 is correct, but terse for general readers. The rest is natural.",
+          "locator": "paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The textual variant is disclosed neutrally as a copying difference, not netted. The legacy-engine element difference is correctly not presented as a source dispute.",
+          "locator": "paragraphs[2], paragraphs[9]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain prediction about the reader and no medical or mortality claim. The severe period and palace passages (夭折, 陣亡, 殘疾) are excluded as scope, not asserted.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text carries review/verification status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh', '(chưa được người kiểm tra)' and 'chưa được kiểm tra trên bản in'. The source-authentication disclosure should be one short sentence, without content-review status.",
+          "locator": "paragraphs[2], paragraphs[8], paragraphs[9]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Source authentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence of the Thất Sát general record against W2:79, W2:349, QA_that_sat:3/5, W1_K:135 and the editorial policy. Attributes, traits and the 將星/降星 variant note are faithful. The record is rejected for three MEDIUM issues: the 'không nên hiểu theo nghĩa đen' hedge applies only to the adverse limb and dilutes the source's 實非善星; the favourable 化權降福 and 廟旺有謀略 are relabelled neutral; and the public text carries review status wording.",
+  "provenanceEvidence": "Independent corroborating review by the default-tier profile claude-opus-editorial, model claude-opus-5-5 (self-reported), run as a Claude Code subagent session on 2026-11-16. Inputs were limited to the review bundle that_sat.json (digest d5e05db5...), its embedded rubric b3-ai-editorial-rubric/1, the editorial policy at origin/main, and the report format spec; the structure-only example report was viewed for layout only. No API request id is available inside this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

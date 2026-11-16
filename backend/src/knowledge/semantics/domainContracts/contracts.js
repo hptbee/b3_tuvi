@@ -113,6 +113,20 @@ export const P2BR_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3']);
 /** S2 (Q3): DN-COMBINED reaches only the Thai Duong P2 clauses of these function palaces. */
 export const P2BR_DN_PALACES = Object.freeze(['no_boc', 'tai_bach']);
 
+/**
+ * Separate, versioned decision spec for the minimal D-2 / D-4 / D-7 adoptions (D2-D4-D7-DFR/1): contracts MDC-D2/1, MDC-D4/1, MDC-D7/1.
+ * INERT: registered so that an owner adoption becomes a scope-extension pin, a record pin and a base move only (#606 pattern). No record,
+ * pin or scope extension exists for them, so none of their keys can be active. Additive: the other specs are unchanged.
+ */
+export const D2D4D7_DECISION_SPEC = deepFreeze({
+    id: 'D2-D4-D7-DFR/1',
+    path: 'backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json',
+    sha256: 'ac0df917e80dd1f7b07957c9376755fe6243199098e14f02245be3e415f4bed8',
+});
+export const D2_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3']);
+export const D4_STATEMENT_IDS = Object.freeze(['S1']);
+export const D7_STATEMENT_IDS = Object.freeze(['S1']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -148,6 +162,19 @@ export const CONTRACTS = deepFreeze([
         { id: 'P2-BR-DN', statements: ['S2'], requires: ['P2-BR'], title: 'DN-AGREE/1 + COMBINED for Thai Duong P2 clauses at Nô Bộc and Tài Bạch, 子/午 hours only' },
         { id: 'P2-D6-LABELS', statements: ['S3'], requires: [], title: 'D6-B display labels: "theo Tân Biên" for the 14 Chính Tinh, "chưa có nguồn" for the 8 unsourced rows (labels only)' },
     ], { spec: P2BR_DECISION_SPEC, statementIds: P2BR_STATEMENT_IDS }),
+    // Minimal D-2 / D-4 / D-7 adoptions (docs/planning/adoption/pending/<D>/<D>.decision-record.md). Bound to D2D4D7_DECISION_SPEC.
+    // INERT: not in any AUTHORITY_V2 scope (genesis or pinned extension) and no record exists, so V2_CONTRACT_OUT_OF_SCOPE closes a forged record.
+    contract('MDC-D2', 1, 'D2-DFR/1', 'D2', 'docs/planning/adoption/pending/D2/D2.decision-record.md', 'f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97', [
+        { id: 'D2-STRUCT', statements: ['S1'], requires: [], title: 'D2-FORMATION-AUTHORITY/v1 (D2-C/v1) with holds only lowering; source_bound-only prose tier; D2-R6/R7 display (D2P-1, D2P-4, D2P-10)' },
+        { id: 'D2-DIGEST', statements: ['S2'], requires: [], title: 'definitionDigestV1: sha256 of key-sorted canonical JSON of the frozen definition (D2P-2)' },
+        { id: 'D2-UNIT', statements: ['S3'], requires: ['D2-STRUCT', 'D2-DIGEST'], title: 'Formation interpretation unit bound to (definitionId, definitionDigest, passageDigest), released only under governance V2 (D2P-9)' },
+    ], { spec: D2D4D7_DECISION_SPEC, statementIds: D2_STATEMENT_IDS }),
+    contract('MDC-D4', 1, 'D4-DFR/1', 'D4', 'docs/planning/adoption/pending/D4/D4.decision-record.md', '2c63c38a16fe2349ea5152d637b190cfbcfb8ec75fc48fd65d81715d48b4da22', [
+        { id: 'D4-A', statements: ['S1'], requires: [], title: 'D4-SYNTHESIS-METHOD/v1 (D4-A/v1): method NONE, claim references, unknown propagation, presentationOrder metadata; text and publication stay WITHHELD' },
+    ], { spec: D2D4D7_DECISION_SPEC, statementIds: D4_STATEMENT_IDS }),
+    contract('MDC-D7', 1, 'D7-DFR/1', 'D7', 'docs/planning/adoption/pending/D7/D7.decision-record.md', '7f1d2009bf3b559d94a30fef495abc0a9822fe0dcadeaf6ae0759228ccfa7d49', [
+        { id: 'D7-LN1', statements: ['S1'], requires: [], title: 'LN-1 calculation only: LUU_THAI_TUE_QUANSHU_YEAR_BRANCH (Thai Tue year-branch pointer); no Luu Nien, no meaning' },
+    ], { spec: D2D4D7_DECISION_SPEC, statementIds: D7_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -176,6 +203,11 @@ export const DK = Object.freeze({
     P2_BR: 'MDC-P2BR/1#P2-BR',
     P2_BR_DN: 'MDC-P2BR/1#P2-BR-DN',
     P2_D6_LABELS: 'MDC-P2BR/1#P2-D6-LABELS',
+    D2_STRUCT: 'MDC-D2/1#D2-STRUCT',
+    D2_DIGEST: 'MDC-D2/1#D2-DIGEST',
+    D2_UNIT: 'MDC-D2/1#D2-UNIT',
+    D4_A: 'MDC-D4/1#D4-A',
+    D7_LN1: 'MDC-D7/1#D7-LN1',
 });
 
 /**

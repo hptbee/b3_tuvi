@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "vu_khuc",
+  "reviewedDigest": "fbfa832866fb767ade8514a04b1c1d41c63b6e5c5c06d61b378180f617e0c29b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:31:19Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match the cited lines. 'hành Kim', 'Bắc đẩu', 'hóa khí là Tài' and 'chủ cung Tài Bạch' match 武曲屬金北鬥化財為財帛主 (W2:72), W2:183, QA_vu_khuc:3 and W1_K:128. 'cứng cỏi, quyết đoán' matches 性剛果決, 'có vui có giận' matches 有喜有怒, 'phúc hay họa tùy sao đi kèm' matches 可福可災…諸兇聚而作禍，吉集以成祥, and 'coi giữ việc thọ ở trên trời' matches 在天司壽.",
+          "locator": "paragraphs[0], paragraphs[1], paragraphs[3]; W2:72-72; W2:183-183; QA_vu_khuc:3-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "'không để bụng' goes beyond 心直無毒 (straightforward heart, without malice); the source does not say anything about not holding grudges. The favourable 量大 (magnanimous) in W2:183 is left out.",
+          "locator": "paragraphs[2]; W2:183-183"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Vũ Khúc là một Chính tinh' is stated as fact, but no cited line gives the Chính tinh classification.",
+          "locator": "paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The stem, branch, formation, gender and period conditions (W2:183-199, QA_vu_khuc:3/5) are left out as excluded scopes and not generalised. 與天府同宮有壽 is not turned into an unconditional longevity reading.",
+          "locator": "paragraphs[3]; W2:184-199; QA_vu_khuc:3-3"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "W2:183 and QA_vu_khuc:5 contain severe conditional readings (破家敗祖, 孤克, 孤貧, 刑夫克子) as well as strong favourable ones (出將入相). Both sides are excluded symmetrically as conditional scopes. The general 'phúc hay họa tùy sao đi kèm' and 怕受製入陷 (the star fears restraint and the hãm position) are only partly conveyed, and the reader is not told specifically that severe and very favourable formation readings are left out.",
+          "locator": "paragraphs[3], paragraphs[6]; W2:183-183; QA_vu_khuc:5-5"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Riêng một lớp bình chú' describes the 希夷 statement in the IZQA Q&A. Calling it a 'commentary layer' is a loose characterisation of that Q&A layer.",
+          "locator": "paragraphs[1]; QA_vu_khuc:5-5"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The governance-scope dispute (Tài Bạch only, or Tài Bạch plus Điền Trạch) is shown neutrally as MULTIPLE_VALID_PROFILES, both readings are recorded and no side is chosen. The single-source basis of the 司壽 role is disclosed in paragraphs[9].",
+          "locator": "paragraphs[1], paragraphs[9]; disputes[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[2] attributes a B3 disclaimer to the tradition: 'Truyền thống hiểu đây là một biểu tượng về mối quan hệ với của cải, không phải lời dự đoán hay lời khuyên về chuyện làm ăn.' No cited line says this. The cited lines make traditional claims about wealth outcomes (發財遠郡, 財到手而成空, 破家敗祖). Rule D keeps traditional interpretation and B3 paraphrase apart. The same paragraph also recasts 司財/化財 as 'việc quản lý tài chính', which is close to the reframing the policy's §5 example marks unacceptable ('khả năng quản lý tài chính'): the source makes a traditional claim about wealth, not about a skill.",
+          "locator": "paragraphs[2]; facts.themes[2].labelVi; QA_vu_khuc:3-5; W2:183-183"
+        },
+        {
+          "severity": "LOW",
+          "text": "'không nói gì về sức khỏe hay đời sống của ai' is a B3 gloss on 在天司壽. The source's contrast 在天司壽，在數司財 makes it reasonable, but it is not labelled as a B3 note.",
+          "locator": "paragraphs[3]; QA_vu_khuc:5-5"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public text carries review-status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.' Review, approval and release status does not belong in public text; only a short source-authentication disclosure is permitted (OD-REL-04).",
+          "locator": "paragraphs[8]"
+        },
+        {
+          "severity": "INFO",
+          "text": "There is no Han in the public text, attribution is used throughout, and the source-authentication and rights statuses are recorded as UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and fact against cited lines W2:72, W2:183, W1_K:128, QA_vu_khuc:3/5 and the excluded-scope lines. Attributes, the temperament traits, the joy/anger and fortune/calamity theme, the 司壽 role and the governance-scope dispute are faithful and neutrally presented. The record is rejected for two MEDIUM findings. (1) paragraphs[2] attributes to 'truyền thống' a B3 disclaimer that no cited line supports, and recasts 司財 as 'quản lý tài chính'. (2) paragraphs[8] contains review-status wording ('chưa qua thẩm định của chuyên gia'). The LOW items are 'không để bụng' beyond 心直無毒, the omitted 量大, the uncited 'Chính tinh' label, and no specific disclosure of the omitted severe and favourable formation readings.",
+  "provenanceEvidence": "Independent corroborating review by the default-tier profile claude-opus-editorial; model identity self-reported as claude-opus-5-5. Inputs were limited to the review bundle vu_khuc.json (contentDigest fbfa832866fb767ade8514a04b1c1d41c63b6e5c5c06d61b378180f617e0c29b), the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec plus a structure-only example. No other review of this content was seen. No API request id is available inside this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
