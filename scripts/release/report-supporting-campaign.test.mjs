@@ -131,19 +131,26 @@ test('private Thien Khong cohost proposals enrich one existing cell without prom
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='dao_hoa').operandBinding,'SCOPED_SOURCE_READING_NOT_REGISTERED');
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='hong_loan').operandBinding,'SOURCE_PROFILE_AMBIGUOUS');
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.contextualClaims.find(c=>c.cohostStarIds).cohostStarIds=['nonexistent'])),/cohost identity/);
- assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);assert.equal(r.totals.contextualCanonicalUnits,10);
+ assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);assert.equal(r.totals.contextualCanonicalUnits,13);
 });
 
 
 test('private typed-source compilation remains separate from canonical registration and public release',()=>{
- const r=buildSupportingCampaign(input);assert.equal(r.totals.contextualCompiledSourceUnits,10);
+ const r=buildSupportingCampaign(input);assert.equal(r.totals.contextualCompiledSourceUnits,13);
  const tk=r.cells.find(c=>c.starId==='thien_khong'&&c.palaceId==='menh');
  assert.deepEqual(tk.privateCompiledUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.canonicalUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.releasedUnitIds,['P2:thien_khong:menh:1']);
  const ksMenh=r.cells.find(c=>c.starId==='kiep_sat'&&c.palaceId==='menh');
  const ksTat=r.cells.find(c=>c.starId==='kiep_sat'&&c.palaceId==='tat_ach');
  assert.deepEqual(ksMenh.privateCompiledUnitIds,['P2:kiep_sat:menh:1']);assert.deepEqual(ksMenh.canonicalUnitIds,['P2:kiep_sat:menh:1']);assert.deepEqual(ksMenh.releasedUnitIds,[]);
  assert.deepEqual(ksTat.privateCompiledUnitIds,['P2:kiep_sat:tat_ach:1']);assert.deepEqual(ksTat.canonicalUnitIds,['P2:kiep_sat:tat_ach:1']);assert.deepEqual(ksTat.releasedUnitIds,[]);
- assert.equal(r.totals.contextualCanonicalUnits,10);assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
+ // SUPPORTING_TOAN_THU (J2) wave 3: three host-only cells, registered WITHHELD, never released by registration.
+ for(const [star,palace] of [['da_la','phu_mau'],['da_la','tat_ach'],['linh_tinh','phu_mau']]){
+  const cell=r.cells.find(c=>c.starId===star&&c.palaceId===palace),id=`P2:${star}:${palace}:1`;
+  assert.deepEqual(cell.privateCompiledUnitIds,[id]);assert.deepEqual(cell.canonicalUnitIds,[id]);assert.deepEqual(cell.releasedUnitIds,[]);
+  assert.equal(cell.executionStatus,'REGISTERED_UNVERIFIED');
+ }
+ assert.deepEqual(r.cells.find(c=>c.starId==='hoa_tinh'&&c.palaceId==='phuc_duc').canonicalUnitIds,[],'held: CO-1 L795');
+ assert.equal(r.totals.contextualCanonicalUnits,13);assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits.push(x.compiledSourceUnits[0]))),/Duplicate compiled source unit/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits[0].starId='unknown')),/Compiled source identity/);
 });
@@ -153,7 +160,7 @@ test('Tue Cai and female Tuong source successors keep original proposal scope, t
  const r=buildSupportingCampaign(input),cell=star=>r.cells.find(c=>c.starId===star&&c.palaceId==='menh');
  const claims=r.contextualClaims.filter(c=>['SUP-CONTEXT:thai_tue:menh:T1-3.58-14','SUP-CONTEXT:tuong_quan:menh:T1-3.67-9'].includes(c.id));
  assert.equal(claims.length,2);assert.equal(r.totals.contextualAuthoredPrivateProposals,9);
- assert.equal(r.totals.contextualCompiledSourceUnits,10);assert.equal(r.totals.contextualSourceLocatedCells,11);
+ assert.equal(r.totals.contextualCompiledSourceUnits,13);assert.equal(r.totals.contextualSourceLocatedCells,11);
  for(const star of ['thai_tue','tuong_quan']){
   const claim=claims.find(c=>c.starIds.includes(star));
   assert.deepEqual(claim.starIds,[star]);assert.deepEqual(claim.palaceIds,['menh']);
@@ -171,7 +178,7 @@ test('Luu Ha sex clauses and Luu Pha primitive share existing cells without prof
  const r=buildSupportingCampaign(input),cell=star=>r.cells.find(c=>c.starId===star&&c.palaceId==='menh');
  const claims=r.contextualClaims.filter(c=>c.privateProposalPointer?.file.includes('/luu-ha-pha-toai-context/'));
  assert.equal(claims.length,3);assert.equal(r.totals.contextualAuthoredPrivateProposals,9);
- assert.equal(r.totals.contextualCompiledSourceUnits,10);assert.equal(r.totals.contextualSourceLocatedCells,11);
+ assert.equal(r.totals.contextualCompiledSourceUnits,13);assert.equal(r.totals.contextualSourceLocatedCells,11);
  assert.deepEqual(claims.map(c=>c.starIds),[['luu_ha'],['luu_ha'],['pha_toai']]);
  assert.deepEqual(claims.map(c=>c.cohostStarIds),[[],[],['luu_ha']]);
  for(const c of claims){

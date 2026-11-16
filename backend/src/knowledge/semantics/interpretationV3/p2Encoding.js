@@ -53,7 +53,15 @@ const supportingLuuPhaPins = JSON.parse(readFileSync(new URL('./supporting-luu-h
 freeze(supportingLuuPhaPins);
 const supportingKiepSatPins = JSON.parse(readFileSync(new URL('./supporting-kiep-sat-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingKiepSatPins);
-export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+// SUPPORTING_TOAN_THU (J2) family: host-only Toàn Thư quyển 2 supporting clauses (supporting-toan-thu-wave3-context-1). Its families carry
+// sourceKind 'TOAN_THU_J2' and are checked against TOAN_THU_J2_SOURCE below; T1 families (no sourceKind) keep the SUPPORTING_T1 check unchanged.
+const supportingToanThu3Pins = JSON.parse(readFileSync(new URL('./supporting-toan-thu-wave3-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingToanThu3Pins);
+if(supportingToanThu3Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
+export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+// The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
+export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',
+    path:'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',fileLfSha256:'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'});
 // Supporting successor encodings (supporting-pha-toai-r2-context-registry-pins.v1.json) carry a base id under their own pinned digest:
 // matched by id AND digest, so the unchanged base bytes still resolve to the base registration.
 const supportingPhaToaiR2Pins = JSON.parse(readFileSync(new URL('./supporting-pha-toai-r2-context-registry-pins.v1.json', import.meta.url), 'utf8'));
@@ -100,7 +108,16 @@ function checkedContext(input) {
         const {line,endLine,lfSpanSha256}=raw.locator,lines=text.split('\n');
         if(!Number.isInteger(line)||!Number.isInteger(endLine)||line<1||endLine<line||endLine>lines.length||endLine-line>=16)fail('SOURCE_INTEGRITY_FAILURE');
         const span=lines.slice(line-1,endLine).join('\n');
-        if(source.path!==raw.locator.path||raw.locator.source!=='T1'||source.sourceId!=='thai-thu-lang-tan-bien'||hash(span)!==lfSpanSha256||span!==raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
+        if(supportingFamily.sourceKind===undefined){
+            if(source.path!==raw.locator.path||raw.locator.source!=='T1'||source.sourceId!=='thai-thu-lang-tan-bien'||hash(span)!==lfSpanSha256||span!==raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
+        }else if(supportingFamily.sourceKind==='TOAN_THU_J2'){
+            // At least SUPPORTING_T1 strictness, plus: the fixed J2 witness (id, edition, path, full LF hash), a J2 locator only (never T1/J3),
+            // exactly one whole line, and the exact registered star:palace cell.
+            const w=TOAN_THU_J2_SOURCE;
+            if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||hash(text)!==w.fileLfSha256
+                ||raw.locator.source!=='J2'||endLine!==line||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
+            if(!Array.isArray(supportingFamily.cells)||!supportingFamily.cells.includes(`${raw.starId}:${raw.palace}`))fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
+        }else fail('SOURCE_INTEGRITY_FAILURE');
         if(!supportingFamily.stars.includes(raw.starId)||!supportingFamily.palaces.includes(raw.palace)||raw.supporting!==true)fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
     }else{
         const line = text.split('\n')[raw.locator.line - 1];
@@ -112,7 +129,8 @@ function checkedContext(input) {
     if(family4 && (raw.palace!==(family4.palace??'tai_bach') || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
     if(family5 && (raw.palace!==family5.palace || !family5.stars.includes(raw.starId)))fail('PALACE_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
-    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,quanLocR2:!!familyR2};
+    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
+        supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
 }
 /**
  * Decision keys a palace-family (wave 5) source unit waits on. READY with no blockers -> []. READY_PENDING_DECISION -> its blockers, which
@@ -211,7 +229,7 @@ export function compileP2Placement(context) {
         const c = checkedContext(context), output = compile(c);
         if (!schema(output.unit)) fail(`SCHEMA_VIOLATION:${JSON.stringify(schema.errors)}`);
         return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
-            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}),...(c.supportingContext?{sourceFamily:'SUPPORTING_T1'}:{}) });
+            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}),...(c.supportingContext?{sourceFamily:c.supportingSourceFamily}:{}) });
     } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }], unit: null, dependencies: [], sourceArchive: null }); }
 }
 export function loadP2EncodingInputs(root) {

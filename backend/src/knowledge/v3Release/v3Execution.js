@@ -14,10 +14,10 @@ import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {calculationIdentityFromProducer} from '../../engine/calculationIdentity.js';
 import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
-import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext} from '../semantics/interpretationV3/p2SupportingContext.js';
+import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
 import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS} from './v3Content.js';
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
@@ -139,6 +139,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
  // Each optional family is loaded only on its first selected unit. A failed build stays null: fail closed.
  let supportingKiepSat; // independent fixed-source T1 Kiếp Sát; cached failure closed independently
+ let supportingToanThu3; // independent fixed-source Toàn Thư J2 (SUPPORTING_TOAN_THU) wave 3; cached failure closed independently
  let supportingLuuPha; // actual table identity remains a required source dependency
  let supportingPhaToaiR2; // successor encoding of the withheld base P2:pha_toai:menh:1; cached failure closed independently
  let supportingTueTuong; // independent fixed-source successor; no approval implied
@@ -209,6 +210,13 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    if(supportingKiepSat===undefined){try{supportingKiepSat=supportingContextRegistry(root,loadPublishedP2SupportingKiepSatContext,SUPPORTING_KIEP_SAT_UNIT_IDS);}catch{supportingKiepSat=null;}}
    if(!supportingKiepSat)return null;
    const out=evaluateP2CrossWaveCells(supportingKiepSat.registries,prepared.handle,[supportingKiepSat.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS.includes(unitId)){
+   if(supportingToanThu3===undefined){try{supportingToanThu3=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3Context,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS);}catch{supportingToanThu3=null;}}
+   if(!supportingToanThu3)return null;
+   const out=evaluateP2CrossWaveCells(supportingToanThu3.registries,prepared.handle,[supportingToanThu3.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

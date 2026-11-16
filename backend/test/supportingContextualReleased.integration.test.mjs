@@ -87,7 +87,14 @@ test('committed state: the ten units are released at their approved digests; PhÃ
         assert.deepEqual(c.publicContent, r.publicContent, unitId); assert.deepEqual(c.provenance.noteVi, PROVENANCE_NOTE_VI, unitId);
         assert.doesNotMatch(JSON.stringify(c.publicContent), HAN, unitId);
     }
-    assert.deepEqual(WITHHELD, []);
+    // Exactly the three registered SUPPORTING_TOAN_THU (J2) units are withheld: no decision on file, metadata-only candidate.
+    assert.deepEqual(WITHHELD, ['P2:da_la:phu_mau:1', 'P2:da_la:tat_ach:1', 'P2:linh_tinh:phu_mau:1']);
+    for (const unitId of WITHHELD) {
+        assert.deepEqual(candidate(unitId), {candidateId: tokenOf(unitId), publication: 'withheld'}, unitId);
+        assert.deepEqual(ledger.entries.find(e => e.starId === tokenOf(unitId)).aiVerification, [], unitId);
+        assert.equal(V3_COMMITTED_RELEASED_DIGESTS[tokenOf(unitId)], undefined, unitId);
+        assert.ok(record(unitId), unitId);
+    }
     // A base replaced in place by a governed successor before any review: never the released digest and never approved.
     for (const [unitId, base] of Object.entries(REPLACED)) {
         const entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
