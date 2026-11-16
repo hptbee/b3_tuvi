@@ -1,0 +1,470 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "supporting-toan-thu-wave3-context-1",
+ "about": "Host-only Toàn Thư quyển 2 supporting-star clauses (Đà La × Phụ Mẫu, Đà La × Tật Ách, Linh Tinh × Phụ Mẫu), one exact J2 line each with its palace section as context; no registered editorial review or publication.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "phutinh-wave3-registration",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-wave3/toan-thu-wave3-units.json",
+  "sha256": "95a473542cba366e6991b1d15a84a484820f8c078d07904fbd1f2ab809896541"
+ },
+ "sources": [
+  {
+   "id": "TT3-DA_LA-PHU_MAU-CLAUSE",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 842,
+   "endLine": 842,
+   "sha256": "0e37a6447f6555e9661c64f282446934f65b1c89d2be343948217ef1183651bf",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-DA_LA-PHU_MAU-CONTEXT",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 817,
+   "endLine": 850,
+   "sha256": "04f6660fb0855d33e0b37bf33c5a7bbe57246cdfd6cea75160925e130633ca4a",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "父母宮 ​\n凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。\n紫微無克，天府同亦無刑，加羊陀火鈴空劫亦克，天相同無刑，貪狼同無殺加亦無刑，破軍同早克。\n天機廟旺無刑，陷地逢羊陀火鈴空劫，二姓寄居，重拜父母，或過房入贅，\n太陰同免刑，天梁同無刑，俱要無殺，加有殺，加也不免刑傷，巨門早刑。\n太陽入廟無克，陷地克父，加羊陀火鈴空劫克父母早，\n太陰同看無，羊陀湊父母全遲刑，巨門同加四殺空劫早克，天梁同無刑。\n武曲克早，退祖業不刑，貪狼同刑克，七殺同有刑，天相同加羊陀火鈴空劫刑傷。\n天同獨守廟旺無刑，加四殺重拜父母，巨門同欠和太陰同父母雙全，天梁同無刑或退祖業，加羊陀火鈴空劫父母不全。\n廉貞難為父母，祖重拜，貪狼同早刑，七殺孤克，天府同免刑，破軍同早刑，加羊陀火鈴空劫，父母不周全。\n天府父母雙全，紫微同亦無刑，廉貞武曲同，在廟旺無刑，加羊陀火鈴空劫主傷。\n太陰入廟無克，加羊陀火鈴克母，不然過房棄祖，太陽同無四殺父母雙全，天機同無刑天同同極美。\n貪狼狼陷地早棄祖，重拜過房，入贅，廉貞同早刑主孤單，紫微同無殺加雙全。\n巨門陷地傷克棄祖過房，太陽同少和，天機同重，拜天同同或退祖無刑，加羊陀火鈴空劫父母不周全。\n天相廟旺無刑，紫微同無刑克，廉貞同亦刑，加羊陀火鈴空劫早刑。\n天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑，\n天同同加四殺有刑，無殺無刑，天機同無刑，太陽同克遲，加四殺空劫亦克早。\n七殺克早離祖，六親骨肉孤獨，武曲同亦刑，廉貞同刑早，紫微同加吉星無刑，加羊陀火鈴空劫，父母不周全。\n破軍克早離祖，更名寄養免刑，武曲同克早，廉貞同亦早克，紫微同無刑。\n文昌加吉星入廟無刑，加羊陀火鈴有刑，或退祖二姓延生。\n文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。\n左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。\n右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。\n祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。\n擎羊刑克早會日月重重退祖，加吉星眾免刑。\n陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。\n火星獨守孤克，二姓延生，加吉星平和。\n鈴星刑克孤單，二姓安居，重拜父母，入贅過房。\n魁鉞主父母榮貴同吉星雙全。\n鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。遇兇則父母不利。\nPrevious page卷一\nNext page卷三\n© 2025 iztro.com All rights reserved.\n友情链接： 紫微派",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-DA_LA-TAT_ACH-CLAUSE",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 683,
+   "endLine": 683,
+   "sha256": "3df0d82dbdeace5c170a8e1aa6b4558bd4bd6653ad048eede37c39f47fad5dc6",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅幼年災，磨唇齒頭面，有傷破方可延壽。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-DA_LA-TAT_ACH-CONTEXT",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 663,
+   "endLine": 686,
+   "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "疾厄宮 ​\n先看命宮星曜落陷加羊陀火鈴空劫化忌守照如何，又看疾厄宮星曜善惡廟旺落陷如何斷之。\n紫微災少，天府同亦少，天相同皮胎勞，如加破軍血氣不和，同羊鈴主有暗疾，加空劫主疢疾心氣疾。\n天機繈褓多災，陷地頭面破相，巨門同血氣疾，天梁同下部疾，太陰同瘡災，加羊火陷宮有目疾，四肢無力。\n太陽頭風，太陰同加化忌，羊陀主眼目有傷，陷宮亦主目疾欠光明。\n武曲繈褓災迍手足頭面有傷，羊陀同一生常有災，天相同招暗疾，七殺同血疾，貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡。\n天同入廟災少，巨門同心氣疾，太陰同加羊火血氣疾，天梁同加四殺心氣疾。\n廉貞繈褓災瘡腰足之疾，入廟加吉和平，遇貪狼同，陷地眼疾災多，七殺破軍天府同災少。\n天府災少臨災有救，紫微同災少，加羊陀火鈴空劫有瘋疾，廉貞同加劫殺空亡，半途傷殘。\n太陰廟旺無災，陷地災多主勞傷之癥，女人主大傷殘，\n若太陽同加吉美一生災少，羊陀火鈴眼目疾，加空劫有瘋疾，天同同加羊陀，陷宮主加癥同火鈴多災。\n巨門少年膿血之厄，太陽同有頭瘋疽，天同同下部主有瘋癥，加羊火酒免之疾，加忌有耳目之憂。\n天相災少面皮黃腫血氣之疾，紫微同災少，武曲同加四殺破相，廉貞同加空劫手足傷。\n七殺幼年多災，長主痔疾，武曲同加四殺手足傷殘，廉貞同主目疾，加擎羊四肢有傷殘。\n破軍幼年瘡癩濃血羸黃，武曲同目視疾，紫微同災少，廉貞同加羊火四肢有傷殘。\n文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。\n文曲災少加吉星一世無災，加羊陀火鈴空劫，坐陷宮災有。\n左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。\n右弼獨守逢災有救，見羊陀火鈴空劫災多。\n祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。\n陀羅幼年災，磨唇齒頭面，有傷破方可延壽。\n擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。\n羊鈴主一生災少，身體健旺伶俐。\n鬥君遇吉身心安寧其年無災。遇兇殺本生人有畏忌其年多災。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 844,
+   "endLine": 844,
+   "sha256": "7d419175bb91a753baa9d9b99d7f7b4a06cec65d2f54774a93ee927b672be527",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星刑克孤單，二姓安居，重拜父母，入贅過房。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 817,
+   "endLine": 850,
+   "sha256": "04f6660fb0855d33e0b37bf33c5a7bbe57246cdfd6cea75160925e130633ca4a",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "父母宮 ​\n凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。\n紫微無克，天府同亦無刑，加羊陀火鈴空劫亦克，天相同無刑，貪狼同無殺加亦無刑，破軍同早克。\n天機廟旺無刑，陷地逢羊陀火鈴空劫，二姓寄居，重拜父母，或過房入贅，\n太陰同免刑，天梁同無刑，俱要無殺，加有殺，加也不免刑傷，巨門早刑。\n太陽入廟無克，陷地克父，加羊陀火鈴空劫克父母早，\n太陰同看無，羊陀湊父母全遲刑，巨門同加四殺空劫早克，天梁同無刑。\n武曲克早，退祖業不刑，貪狼同刑克，七殺同有刑，天相同加羊陀火鈴空劫刑傷。\n天同獨守廟旺無刑，加四殺重拜父母，巨門同欠和太陰同父母雙全，天梁同無刑或退祖業，加羊陀火鈴空劫父母不全。\n廉貞難為父母，祖重拜，貪狼同早刑，七殺孤克，天府同免刑，破軍同早刑，加羊陀火鈴空劫，父母不周全。\n天府父母雙全，紫微同亦無刑，廉貞武曲同，在廟旺無刑，加羊陀火鈴空劫主傷。\n太陰入廟無克，加羊陀火鈴克母，不然過房棄祖，太陽同無四殺父母雙全，天機同無刑天同同極美。\n貪狼狼陷地早棄祖，重拜過房，入贅，廉貞同早刑主孤單，紫微同無殺加雙全。\n巨門陷地傷克棄祖過房，太陽同少和，天機同重，拜天同同或退祖無刑，加羊陀火鈴空劫父母不周全。\n天相廟旺無刑，紫微同無刑克，廉貞同亦刑，加羊陀火鈴空劫早刑。\n天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑，\n天同同加四殺有刑，無殺無刑，天機同無刑，太陽同克遲，加四殺空劫亦克早。\n七殺克早離祖，六親骨肉孤獨，武曲同亦刑，廉貞同刑早，紫微同加吉星無刑，加羊陀火鈴空劫，父母不周全。\n破軍克早離祖，更名寄養免刑，武曲同克早，廉貞同亦早克，紫微同無刑。\n文昌加吉星入廟無刑，加羊陀火鈴有刑，或退祖二姓延生。\n文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。\n左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。\n右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。\n祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。\n擎羊刑克早會日月重重退祖，加吉星眾免刑。\n陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。\n火星獨守孤克，二姓延生，加吉星平和。\n鈴星刑克孤單，二姓安居，重拜父母，入贅過房。\n魁鉞主父母榮貴同吉星雙全。\n鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。遇兇則父母不利。\nPrevious page卷一\nNext page卷三\n© 2025 iztro.com All rights reserved.\n友情链接： 紫微派",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-MAPPING",
+   "path": "docs/engineering/supporting-campaign/contextual-wave-3/candidates.generated.json",
+   "sha256": "8475d851658096c67f08a902e03ed96c090c01d99d472a2dfd9fbb31aae7e78a",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_mapping"
+  },
+  {
+   "id": "TT3-SOURCE-DESCRIPTOR",
+   "path": "docs/knowledge/research/phutinh-sources-wave3/sources.generated.json",
+   "sha256": "0a7afcc24d25f83d9c74fc18415c5522ad2279392fc48c0d1b63599e5c3e8d46",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_descriptor"
+  },
+  {
+   "id": "TT3-UNITS",
+   "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-wave3/toan-thu-wave3-units.json",
+   "sha256": "95a473542cba366e6991b1d15a84a484820f8c078d07904fbd1f2ab809896541",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_units"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:da_la:phu_mau:1",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "da_la",
+    "functionPalaceId": "phu_mau",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "supporting-toan-thu-wave3-context.1",
+   "editorial": {
+    "paragraphs": [
+     "Theo Toàn Thư, Đà La ở cung Phụ Mẫu chủ thuở nhỏ có hình thương.",
+     "Sách ghi gặp Thái Dương, Thái Âm thì nhiều lần thoái tổ, sống yên dưới hai họ; thêm cát tinh thì ở rể hoặc làm con nuôi nhà khác, hoặc bái lại cha mẹ họ khác để được kéo dài sự sống."
+    ],
+    "conditionVi": "Đà La tọa thủ tại cung Phụ Mẫu.",
+    "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+    "cautionVi": "Sách không nói gặp Thái Dương, Thái Âm là cùng cung hay hội chiếu, không kể tên các cát tinh, và không tách rõ vế “hai họ” thuộc vế nào. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+    "detailVi": "“Nhị tính” (hai họ) là cách nói cổ về việc sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi; “thoái tổ” là rời xa nhà tổ hoặc không giữ được cơ nghiệp tổ.",
+    "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Phụ Mẫu; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+    "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Đà La.",
+    "sourceDisclosureVi": "Diễn giải riêng câu Đà La ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "b24b64fb34c122fef0e80cdde3b597c2813d3f1564739fb154a4dea4bf46581d",
+     "sourceIds": [
+      "TT3-DA_LA-PHU_MAU-CLAUSE",
+      "TT3-DA_LA-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "257236ad809850bbd8f9f835f8a1baf1ed711c36873992cb71848f791844a5a6",
+     "sourceIds": [
+      "TT3-DA_LA-PHU_MAU-CLAUSE",
+      "TT3-DA_LA-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "b0ed5de3542279482f8b45e6c2152a40f276d320484aa0378c1e060a207f2c28",
+     "sourceIds": [
+      "TT3-DA_LA-PHU_MAU-CLAUSE",
+      "TT3-DA_LA-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "49ef295910e007026e8b88b6104670ada06ab04b05e6b67c86eda8ffe232d524",
+     "sourceIds": [
+      "TT3-DA_LA-PHU_MAU-CLAUSE",
+      "TT3-DA_LA-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "aa371976e8b93b70335b87901328eca640597795bb58b8e5f841ffcc7d58d04c",
+     "sourceIds": [
+      "TT3-DA_LA-PHU_MAU-CLAUSE",
+      "TT3-DA_LA-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "0c3140d3b4926164862d1a2ee4ef23dcc7f8426122e1fcecf5b30f88a3047a4c",
+     "sourceIds": [
+      "TT3-DA_LA-PHU_MAU-CLAUSE",
+      "TT3-DA_LA-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "7bc1038dde58b684d5b771b80e3ed0ee429fdc4f83493bd9a0f83a3091bad287",
+     "sourceIds": [
+      "TT3-DA_LA-PHU_MAU-CLAUSE",
+      "TT3-DA_LA-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "6abed4c72394c334d12c25102b27c416aebb309f77be5963180c87c65a9b1fdb",
+     "sourceIds": [
+      "TT3-DA_LA-PHU_MAU-CLAUSE",
+      "TT3-DA_LA-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:da_la:tat_ach:1",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "da_la",
+    "functionPalaceId": "tat_ach",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "supporting-toan-thu-wave3-context.1",
+   "editorial": {
+    "paragraphs": [
+     "Theo Toàn Thư, Đà La ở cung Tật Ách chủ thuở nhỏ gặp tai ách, môi, răng, đầu, mặt bị tổn thương; sách cho rằng có thương tích, phá tướng thì mới kéo dài được tuổi thọ."
+    ],
+    "conditionVi": "Đà La tọa thủ tại cung Tật Ách.",
+    "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+    "cautionVi": "Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể. Lời “có thương tích thì mới kéo dài tuổi thọ” là cách nói giải hạn của sách cổ.",
+    "detailVi": "“Phá tướng” là có vết thương, vết sẹo làm thay đổi tướng mạo.",
+    "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Tật Ách; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao. Một câu phú ở quyển 3 nói chung về Cự Môn cùng Kình Dương, Đà La ở Tật Ách; câu ấy có chủ thể ghép nên không gộp vào đây.",
+    "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Đà La.",
+    "sourceDisclosureVi": "Diễn giải riêng câu Đà La ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "1dfdcbaea09dc383c12c49710952144b3e4e6ee36b4aff4ebe0554a495c223ba",
+     "sourceIds": [
+      "TT3-DA_LA-TAT_ACH-CLAUSE",
+      "TT3-DA_LA-TAT_ACH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "56ef94d733815c01767b5376ced08d23f314e94c0ae023e6c1ec2effb702fd36",
+     "sourceIds": [
+      "TT3-DA_LA-TAT_ACH-CLAUSE",
+      "TT3-DA_LA-TAT_ACH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "b0ed5de3542279482f8b45e6c2152a40f276d320484aa0378c1e060a207f2c28",
+     "sourceIds": [
+      "TT3-DA_LA-TAT_ACH-CLAUSE",
+      "TT3-DA_LA-TAT_ACH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "febe6ac64b402c198e14c55589e71a50d6a5c1360c527f72a60748926aaa0dc2",
+     "sourceIds": [
+      "TT3-DA_LA-TAT_ACH-CLAUSE",
+      "TT3-DA_LA-TAT_ACH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "075eee610a51fce8c60068517babe94221b35fca937be4210f44d9bbdf8d09ca",
+     "sourceIds": [
+      "TT3-DA_LA-TAT_ACH-CLAUSE",
+      "TT3-DA_LA-TAT_ACH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "7b704b9e0c7d5d02fffd56db8534b42c9ae3153ae7fb74eb18db313513efb23b",
+     "sourceIds": [
+      "TT3-DA_LA-TAT_ACH-CLAUSE",
+      "TT3-DA_LA-TAT_ACH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "90c38d2f15ae45dbf3c6609601033c6310c303cddc444cd07fc1d5bdb273594d",
+     "sourceIds": [
+      "TT3-DA_LA-TAT_ACH-CLAUSE",
+      "TT3-DA_LA-TAT_ACH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "a7104265f68ffde6b331f258b88dd7a1865f2bf7fa7486f1b8bf9b99627399ec",
+     "sourceIds": [
+      "TT3-DA_LA-TAT_ACH-CLAUSE",
+      "TT3-DA_LA-TAT_ACH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:linh_tinh:phu_mau:1",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "linh_tinh",
+    "functionPalaceId": "phu_mau",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "supporting-toan-thu-wave3-context.1",
+   "editorial": {
+    "paragraphs": [
+     "Theo Toàn Thư, Linh Tinh ở cung Phụ Mẫu chủ hình khắc, cô đơn; sống yên dưới hai họ, bái lại cha mẹ, ở rể hoặc làm con nuôi nhà khác."
+    ],
+    "conditionVi": "Linh Tinh tọa thủ tại cung Phụ Mẫu.",
+    "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+    "cautionVi": "Sách không nói các cách “hai họ”, ở rể, làm con nuôi là lời giải hay là hệ quả. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+    "detailVi": "“Nhị tính” là sống với họ khác; “trùng bái phụ mẫu” là nhận thêm cha mẹ nuôi; “quá phòng” là làm con nuôi nhà khác.",
+    "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Linh Tinh nằm ngay trong cung Phụ Mẫu; Linh Tinh chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Linh Tinh thuộc phần kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+    "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Linh Tinh.",
+    "sourceDisclosureVi": "Diễn giải riêng câu Linh Tinh ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "8b7890ba281a6cc3d03f68e3818d953677d819239aa716c6747f88ad9a5de744",
+     "sourceIds": [
+      "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+      "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "7183e1e150395152a303ab70a64d62e5f511063223a9500c6303f0aa63137cfc",
+     "sourceIds": [
+      "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+      "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "b0ed5de3542279482f8b45e6c2152a40f276d320484aa0378c1e060a207f2c28",
+     "sourceIds": [
+      "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+      "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "70eacb427d1b7dfe2e0415f7ffdfbc6823099e5ff04dcd958876e807d6ea4533",
+     "sourceIds": [
+      "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+      "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "3de16b6eddeae8b49928425168164dfe91d236331b48cf3f331731446959f9e8",
+     "sourceIds": [
+      "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+      "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "c9279a4aeb4f41054f4ce3d3184da0168aaa05ecd8c717a9545b3a791d917cbb",
+     "sourceIds": [
+      "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+      "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "f033c2f7c5fdeef1dcc17848231e87fdbe665ff8dd05ec904dcb7b4cc2644a1b",
+     "sourceIds": [
+      "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+      "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "5f0cbb44c50eef1d5b9bafbaa27dd84508d1985cb6af1fd260864f53b1039c6c",
+     "sourceIds": [
+      "TT3-LINH_TINH-PHU_MAU-CLAUSE",
+      "TT3-LINH_TINH-PHU_MAU-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    }
+   ]
+  }
+ ]
+}

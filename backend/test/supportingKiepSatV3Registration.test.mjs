@@ -10,7 +10,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {deriveSupportingKiepSatRecords,V3_SUPPORTING_KIEP_SAT_REGISTRATIONS as pins} from '../src/knowledge/v3Release/v3Inputs.js';
-import {SUPPORTING_KIEP_SAT_UNIT_IDS as ids,V3_RECORD_IDS,tokenOf,validPublicContent,rightsWordingIn,equal} from '../src/knowledge/v3Release/v3Content.js';
+import {SUPPORTING_KIEP_SAT_UNIT_IDS as ids,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,V3_RECORD_IDS,tokenOf,validPublicContent,rightsWordingIn,equal} from '../src/knowledge/v3Release/v3Content.js';
 import {createV3ReleaseRuntime} from '../src/knowledge/v3Release/v3Runtime.js';
 import {buildV3Bundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {createApp} from '../src/app.js';
@@ -36,10 +36,12 @@ const privatePattern=/contentDigest|sourceRevision|editorialVersion|profileId|re
 test('Kiếp Sát ×2 preserve all 168 predecessor identities/digests and are RELEASED on approvals of their digests (#641)',()=>{
  const packet=JSON.parse(raw.packet),ledger=JSON.parse(raw.aiLedger);
  // Later registrations (Tat Ach g1, P2-BR #640) are inserted before the supporting records, so the predecessors are checked by
- // identity and relative order rather than by absolute position; the Kiếp Sát pair stays the last two packet records.
+ // identity and relative order rather than by absolute position; the Kiếp Sát pair stays contiguous, followed only by the later supporting registrations.
  assert.equal(packet.records.length,V3_RECORD_IDS.length);
  assert.deepEqual(packet.records.map(r=>r.starId),[...V3_RECORD_IDS]);
- assert.deepEqual(packet.records.slice(-records.length).map(r=>r.starId),ids.map(tokenOf));
+ // The three SUPPORTING_TOAN_THU (J2) units registered later are appended after the pair, which stays contiguous right before them.
+ assert.deepEqual(packet.records.slice(-records.length-SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS.length,-SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS.length).map(r=>r.starId),ids.map(tokenOf));
+ assert.deepEqual(packet.records.slice(-SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS.length).map(r=>r.starId),SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS.map(tokenOf));
  const position=new Map(packet.records.map((r,i)=>[r.starId,i]));
  let previous=-1;
  for(const b of baseline.records){

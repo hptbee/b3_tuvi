@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ",
+  "reviewedDigest": "f0b64a36270bf3f0c0ed9a2b5a2f3575ef33c277ebebc4e61fe838edb5e2146f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T05:59:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders all four parts of J2:844 (鈴星刑克孤單，二姓安居，重拜父母，入贅過房): hình khắc and cô đơn, sống yên dưới hai họ, bái lại cha mẹ, ở rể or làm con nuôi nhà khác. The relationNoticeVi summary of the Phụ Mẫu opening matches J2:818. sourceExplanationVi glosses (nhị tính, trùng bái phụ mẫu, quá phòng) are consistent with parallel usage in the cited context (J2:820, J2:830).",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi; J2:844; J2:817-850"
+        },
+        {
+          "severity": "LOW",
+          "text": "The opening-passage summary omits its closing methodological sentence 先有本宮某星主刑克，又加惡殺的以刑克斷之. It would only reinforce the hình khắc reading already given; no polarity change.",
+          "locator": "publicContent.relationNoticeVi; J2:818"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The whole line is one unconditional BASE limb; condition star_present(phu_mau, linh_tinh) with null exclusion is exact, and conditionVi/exclusionVi state it. Tọa thủ is distinguished from chiếu/hội. No condition invented.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable kin polarity (hình khắc, cô đơn, living under another surname, adoption/ở rể) is kept at source strength, neither softened nor amplified. The khắc cha/mẹ wording of the palace note is not euphemised.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'hoặc' between ở rể and làm con nuôi is an editorial connector (the source lists 入贅過房 without 或); it is a reasonable reading of alternatives. 'sống yên dưới hai họ' is slightly literal but explained.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi discloses that the source does not say whether the hai họ / ở rể / con nuôi items are remedies or consequences, and relationNoticeVi discloses that the miếu hãm/day-night operands of the palace note are not evaluated. No school dispute appears in the cited lines.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceDisclosureVi's generic 'cả vế tốt lẫn vế xấu' fits loosely, as the clause has no clearly favourable limb.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All public claims rest on cited J2:844 and J2:817-850. No certain prediction about the reader or parents; cautionVi and relationNoticeVi state the readings are not certain predictions. The application-operand sentence is a gap disclosure, not release/review/rights/approval status wording.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư quyển 2, Phụ Mẫu, câu về Linh Tinh matches the J2 locator. No Han characters, no status wording, no unreleased peer quotation. sourceAuthentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "publicContent.attributionVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The reading faithfully renders Toàn Thư J2:844 for Linh Tinh tọa thủ Phụ Mẫu (hình khắc, cô đơn, hai họ, bái lại cha mẹ, ở rể/con nuôi) with unfavourable kin polarity intact, encodes only host occupation, discloses the remedy-vs-consequence ambiguity and the unevaluated palace-opening operands, and makes no certain prediction. Only LOW findings remain.",
+  "provenanceEvidence": "Independent default-tier review by model claude-opus-5-5 (self-reported identity) under profile claude-opus-editorial, in a subagent session separate from authoring. Inputs limited to the bundle file bundles-r8/phutinh/v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ.json (contentDigest f0b64a36270bf3f0c0ed9a2b5a2f3575ef33c277ebebc4e61fe838edb5e2146f), origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's embedded rubric b3-ai-editorial-rubric/1, and the report format spec with its structure-only example. No other review of this content was seen.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

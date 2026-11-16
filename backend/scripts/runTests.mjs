@@ -15,6 +15,8 @@ export const unitTests = [
     'test/quanLocPublishedBounded.test.mjs',
     'test/v3PalaceRegistryLifetime.test.mjs',
     'test/supportingLuuPhaV3Registration.test.mjs',
+    'test/supportingToanThuWave3P2.test.mjs',
+    'test/supportingToanThuWave3V3Registration.test.mjs',
     'test/v3PublishedSupportingClosure.test.mjs',
     'test/supportingLuuHaPhaToaiP2.test.mjs',
     'test/supportingPhaToaiSuccessor.test.mjs',

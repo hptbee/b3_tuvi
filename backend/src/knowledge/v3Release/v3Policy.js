@@ -112,7 +112,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Phá Quân too); the withheld base definition f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d it supersedes is no longer current.
  "ee516a62dbbe41a03562d16b7939044d58f0f6bb63e0cedccc8eabe1289b0adf","9ba9b47370f1cd2876f850fbc1067ae277a029530a28c8c994c142bf10023c96","7bba42d9a1d76ea8c6b6a706f8a5d83de9afa7cbcb11870be0f9aac0ab1fd746","39c32bf32d6758d1732025f955f56a59f12bcc9eb5eca0253a7e778a42a23cf6","98c8095a035e07d9f8a5cda85268102bb0fbea704da3ae16e3c6cfc873d8777d","e6ee59ec2c1d713e148d3535d45fb81c8b443e0a102f352a8395955a065710d4","52f996606d81c563222740f28d8bbbd949ac02cc1ff5bf0eb0bbfb040ff55c9c","9204e2b5efc1b0fbae3e2db511858413266937d9600e0cbe8748caee85b7e0bf",
  // Kiếp Sát contextual Mệnh & Tật Ách (supporting-kiep-sat-context-1, registration only; unreviewed WITHHELD).
- "8d0e52b57baa568072169dd7bfa882bebb7dfbe487f95dfaaba50838edb84f7e","e6c47eedff33fbe4c0e72a08fdf6f2e0cb133da14ecc2d673c6ffaa336c0aeed"]);
+ "8d0e52b57baa568072169dd7bfa882bebb7dfbe487f95dfaaba50838edb84f7e","e6c47eedff33fbe4c0e72a08fdf6f2e0cb133da14ecc2d673c6ffaa336c0aeed",
+ // Toàn Thư wave 3 supporting contextual (supporting-toan-thu-wave3-context-1, registration only; unreviewed WITHHELD), in SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS order.
+ "d1553e47278fbce77100caea539d132e8146516203d82d5813ea4f22a7e02922","d2b6306653ebab6aef3eb10e4154958a4b695089b4935a027efda24f34c0bf95","bfa8ce15dec0ec7141bdddf93847b5c932aa8c6a158fc626e2d88e572da657c9"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

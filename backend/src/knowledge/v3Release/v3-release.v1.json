@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "5c1071584aed92176fb8cf5a6a3343986618dfc48ebc427a45334e6680cd9033",
-    "aiLedgerSha256": "ac1abc6383853ca995b55c84c7da9eb96d162adf4e3a1f26c6824517a293fef5",
+    "packetSha256": "a7e03a28ff274b477294248509cb66d2e82bf53680f3158ee595a6eeb0d3b586",
+    "aiLedgerSha256": "76fc2ea252045e94189441a56930bee79b8e522945e6d17bf285359db50a71cf",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "2388ff0e404a0aec3a01f17110983b9789271c319e4595c2dc7b4600a221aa81"
+    "reportsSha256": "f36b4bbcaab5e0252210dca25c645c04591121283aa8f92d85f3a87873b74d0d"
   },
   "candidates": [
     {
@@ -4638,6 +4638,61 @@
         "relationNoticeVi": "Cùng câu nguồn cũng nêu trường hợp Kiếp Sát tọa thủ cung Mệnh, được giữ ở một mục riêng. Nghĩa chung sát phạt, gây tai họa, đâm chém, mổ cắt của Kiếp Sát thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.53, trang 46 của bản số hóa 277 trang.",
         "sourceDisclosureVi": "Diễn giải riêng câu Kiếp Sát tọa thủ cung Tật Ách ở mục 3.53; giữ trọn mục làm ngữ cảnh."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6ZGFfbGE6cGh1X21hdTox",
+      "publication": "released",
+      "contentDigest": "b35090623eee80342491ccd2ee13a31a774f94b575e9693c28da57710796d104",
+      "publicContent": {
+        "starId": "da_la",
+        "palace": "phu_mau",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Toàn Thư, Đà La ở cung Phụ Mẫu chủ thuở nhỏ có hình thương.",
+          "Sách ghi gặp Thái Dương, Thái Âm thì nhiều lần thoái tổ, sống yên dưới hai họ; thêm cát tinh thì ở rể hoặc làm con nuôi nhà khác, hoặc bái lại cha mẹ họ khác để được kéo dài sự sống."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Phụ Mẫu.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không nói gặp Thái Dương, Thái Âm là cùng cung hay hội chiếu, không kể tên các cát tinh, và không tách rõ vế “hai họ” thuộc vế nào. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "sourceExplanationVi": "“Nhị tính” (hai họ) là cách nói cổ về việc sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi; “thoái tổ” là rời xa nhà tổ hoặc không giữ được cơ nghiệp tổ.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Phụ Mẫu; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Đà La.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Đà La ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ",
+      "publication": "released",
+      "contentDigest": "f0b64a36270bf3f0c0ed9a2b5a2f3575ef33c277ebebc4e61fe838edb5e2146f",
+      "publicContent": {
+        "starId": "linh_tinh",
+        "palace": "phu_mau",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Toàn Thư, Linh Tinh ở cung Phụ Mẫu chủ hình khắc, cô đơn; sống yên dưới hai họ, bái lại cha mẹ, ở rể hoặc làm con nuôi nhà khác."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Phụ Mẫu.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không nói các cách “hai họ”, ở rể, làm con nuôi là lời giải hay là hệ quả. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "sourceExplanationVi": "“Nhị tính” là sống với họ khác; “trùng bái phụ mẫu” là nhận thêm cha mẹ nuôi; “quá phòng” là làm con nuôi nhà khác.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Linh Tinh nằm ngay trong cung Phụ Mẫu; Linh Tinh chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Linh Tinh thuộc phần kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Linh Tinh.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Linh Tinh ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
       },
       "provenance": {
         "sourceAuthentication": "unverified",

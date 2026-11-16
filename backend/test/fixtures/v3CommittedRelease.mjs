@@ -220,6 +220,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // Supporting Kiếp Sát contextual units (supporting-kiep-sat-context-1, #641): no servedUnder, served by the v1 lane.
     'v3u-UDI6a2llcF9zYXQ6bWVuaDox': '4ac4c79663c99e6f256a46781194f8e3bb5515e580e1fa2fccc2697ab35cf1a8', // P2:kiep_sat:menh:1
     'v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox': '11126fa2c397cd6b3cd6358fe6cb9c5d0e3e1254fe29997bd547d70d799001f8', // P2:kiep_sat:tat_ach:1
+    // Host-only Toàn Thư quyển 2 supporting units (SUPPORTING_TOAN_THU J2, supporting-toan-thu-wave3-context-1), approved by the wave-3
+    // reviews (873b85e1): no servedUnder, served by the v1 lane. Đà La × Tật Ách :1 is withheld on its recorded rejection (AI_REJECTED).
+    'v3u-UDI6ZGFfbGE6cGh1X21hdTox': 'b35090623eee80342491ccd2ee13a31a774f94b575e9693c28da57710796d104', // P2:da_la:phu_mau:1
+    'v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ': 'f0b64a36270bf3f0c0ed9a2b5a2f3575ef33c277ebebc4e61fe838edb5e2146f', // P2:linh_tinh:phu_mau:1
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
