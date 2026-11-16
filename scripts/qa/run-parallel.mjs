@@ -226,7 +226,8 @@ export function buildJobs({ options, workers, npmCli, dir, registry = [...unitTe
         const steps = [];
         // A registered backend file is executed by the backend job only; running it here too would just repeat it.
         if (!registry.includes(REGISTRY_TEST_IN_RELEASE)) steps.push(node('p2-decisions-served', ['--test', 'backend/test/p2Decisions2Served.integration.test.mjs'], { expect: { kind: 'tap' } }));
-        steps.push(node('v3-release-check', ['backend/scripts/buildV3Release.mjs', '--check']),
+        steps.push(node('chinhtinh-operational-status-test', ['--test', 'scripts/planning/chinhtinh-operational-status.test.mjs'], { expect: { kind: 'tap' } }),
+            node('v3-release-check', ['backend/scripts/buildV3Release.mjs', '--check']),
             node('star-ledger-check', ['scripts/release/check-star-ledger.mjs']),
             node('chinhtinh-coverage-check', ['scripts/planning/build-chinhtinh-coverage.mjs', '--check']));
         jobs.push({ id: 'release', group: 'release', title: 'Release checks', logName: 'release-checks', weight: workers.light, priority: 40, requires: BACKEND_PACKAGES, steps,

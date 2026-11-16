@@ -178,7 +178,7 @@ test('buildJobs: complete command set, serial files only in the exclusive serial
     assert.deepEqual(byId.frontend.steps.map((s) => s.id), ['frontend-test', 'frontend-build']);
     assert.ok(byId.frontend.steps[0].args.includes('--run') && byId.frontend.steps[0].args.some((a) => a.startsWith('--maxWorkers=')));
     const release = byId.release.steps.map((s) => s.id);
-    assert.deepEqual(release, ['p2-decisions-served', 'v3-release-check', 'star-ledger-check', 'chinhtinh-coverage-check']);
+    assert.deepEqual(release, ['p2-decisions-served', 'chinhtinh-operational-status-test', 'v3-release-check', 'star-ledger-check', 'chinhtinh-coverage-check']);
     const covered = buildJobs({ ...base, registry: [...registry, 'test/p2Decisions2Served.integration.test.mjs'], options: opts() }).find((j) => j.id === 'release');
     assert.ok(!covered.steps.some((s) => s.id === 'p2-decisions-served'), 'not repeated when the backend registry already runs it');
     const write = buildJobs({ ...base, options: opts({ audit: 'write' }) });

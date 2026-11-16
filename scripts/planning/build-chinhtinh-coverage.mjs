@@ -37,6 +37,7 @@ import { getStarById } from '../../backend/src/engine/starCatalog.js';
 import { CONTRACTS, DK, closeDecisions } from '../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { decisionsForStatements } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
 import { unitBlockerCoverage } from '../../backend/src/knowledge/semantics/domainContracts/blockerGroups.js';
+import { OP_STATUSES, operationalStatusOf } from './chinhtinh-operational-status.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const rd = (p) => readFileSync(new URL(p, ROOT), 'utf8').replace(/\r\n/g, '\n');
@@ -682,29 +683,11 @@ out.push(`Codes: ${CLASSES.map((k) => `${CODE[k]} ${k}`).join('; ')}.`, '');
 out.push(`| Palace \\ Star | ${STARS.join(' | ')} |`, `|---|${STARS.map(() => ':-:').join('|')}|`);
 for (const p of PALACES) out.push(`| ${p} | ${STARS.map((s) => CODE[cellInfo.get(`${p}:${s}`).cls]).join(' | ')} |`);
 out.push('');
-const OP_STATUSES = ['CHART_SERVED', 'RUNTIME_AUTHORIZED', 'RELEASED', 'REVIEW_APPROVED', 'REVIEW_PENDING', 'REVIEW_REJECTED', 'REGISTERED_WITHHELD', 'AUTHORED', 'BLOCKED_WITH_EVIDENCE', 'SOURCE_RESEARCH'];
-const opStatusOf = (ci) => {
-  const us = units.filter((u) => u.star === ci.star && u.palace === ci.palace);
-  const rel = us.filter((u) => u.publication === 'released');
-  if (rel.length) {
-    if (rel.some((u) => u.runtime.startsWith('yes'))) return 'CHART_SERVED';
-    return 'RELEASED';
-  }
-  const wh = us.filter((u) => u.publication !== 'released');
-  if (wh.length) {
-    if (wh.some((u) => u.aiState?.decision === 'approved' && u.aiState.current)) return 'REVIEW_APPROVED';
-    if (wh.some((u) => !u.aiState || !u.aiState.current || u.aiState.decision === 'none')) return 'REVIEW_PENDING';
-    if (wh.some((u) => u.aiState?.decision === 'rejected' && u.aiState.current)) return 'REVIEW_REJECTED';
-    return 'REGISTERED_WITHHELD';
-  }
-  if (ci.cls === 'SOURCE_READY_NEEDS_IMPLEMENTATION' || ci.cls === 'READY_TO_RELEASE') return 'AUTHORED';
-  if (ci.cls.startsWith('BLOCKED_') || ci.cls === 'SOURCE_LIMITED' || ci.cls === 'NO_SOURCE') return 'BLOCKED_WITH_EVIDENCE';
-  return 'SOURCE_RESEARCH';
-};
+const opStatusOf = (ci) => operationalStatusOf(ci, units);
 const opCounts = Object.fromEntries(OP_STATUSES.map((k) => [k, 0]));
 for (const ci of ciList) opCounts[opStatusOf(ci)] += 1;
 out.push('### Operational execution status (14 stars x 12 palaces, non-authoritative)', '');
-out.push('Maps each of the 168 cells to its highest operational pipeline stage without altering the source/domain classifications above.', '');
+out.push('Maps each of the 168 cells to the highest stage supported by these inputs. Static runtime eligibility is an upper bound and does not prove pinned records exist at the accepted base; chart service, review readiness and authoring are not inferred. Review labels refer to any matching withheld unit’s last current-digest decision, with rejection taking precedence, not agreement among all decisions. Source/domain classifications above are unchanged.', '');
 out.push('| Operational Status | Cells |', '|---|--:|');
 for (const k of OP_STATUSES) out.push(`| ${k} | ${opCounts[k]} |`);
 out.push(`| **Total** | **${ciList.length}** |`, '');
