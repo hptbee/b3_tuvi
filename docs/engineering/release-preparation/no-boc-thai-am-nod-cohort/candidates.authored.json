@@ -1,0 +1,249 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "no-boc-thai-am-nod-cohort",
+ "about": "Editorial preparation for no-boc-thai-am-nod-cohort (P2:thai_am:no_boc:1). WITHHELD until registered AI editorial review.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json",
+  "sha256": "1d24763b5793efb993598e94de0facd42d8c8dd4cfab2e4395f01e9b395e7557"
+ },
+ "sources": [
+  {
+   "id": "J2-714",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 714,
+   "endLine": 714,
+   "sha256": "ec0d012a8e84bceb4ee57dd2c85b32c8dbfaf9e8856e2d0ad4f0c2799a1c6232",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天機入廟得力，陷空怨主，天梁同晚招，太陰同欠力，巨門加吉星有奴婢，加擎陀火鈴空劫全難。",
+   "role": "Thiên Cơ section line in Nô Bộc (concordant: 太陰同欠力)",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-720",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 720,
+   "endLine": 720,
+   "sha256": "551281568e7fef69677e34a4694e7883e3b3cea9dd94803d73e7e10f48694757",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "太陰廟地得力成行，太陽同多奴多婢，天機同欠力，天同同旺主，加羊陀火鈴空劫，雖有而走，陷地全無。",
+   "role": "Thái Âm section line in Nô Bộc (天機同欠力)",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json",
+   "sha256": "1d24763b5793efb993598e94de0facd42d8c8dd4cfab2e4395f01e9b395e7557",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "authored P2 unit encoding"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "palace relations pin"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "P1 conventions"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "P2 conventions"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "P6 presentation contract"
+  },
+  {
+   "id": "DECISION-RECORD:P2-SETS",
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+   "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "active AUTHORITY_V2 delegated decision record (MDC-P2SETS/1#P2-KIAN)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thai_am:no_boc:1",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thai_am",
+    "functionPalaceId": "no_boc",
+    "cohostStarIds": [
+     "thien_co"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "editorialVersion": "no-boc-thai-am-nod-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2SETS/1#P2-KIAN"
+    ],
+    "adoptionRecordSha256s": [
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thái Âm ở cung Nô Bộc: “Thiên Cơ đồng khiếm lực”, tức Thái Âm đồng cung Thiên Cơ tại cung Nô Bộc thì người giúp việc, cấp dưới kém đắc lực."
+    ],
+    "conditionVi": "Thái Âm và Thiên Cơ phải cùng ở cung Nô Bộc (hai sao này chỉ đồng cung ở Dần hoặc Thân).",
+    "exclusionVi": "Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn hoặc sáu sát tinh ở ngay cung Nô Bộc, hoặc sáu sát tinh chỉ ở cung đối diện, lời luận chưa được đưa ra.",
+    "cautionVi": "Đây là lời luận bất lợi của sách cổ, không phải lời khẳng định chắc chắn về người giúp việc hay bạn bè thực tế.",
+    "detailVi": "Câu này nằm trong mục Thái Âm ở phần cung Nô Bộc, quyển 2 (cùng nhận định với mục Thiên Cơ: “Thái Âm đồng khiếm lực”).",
+    "relationNoticeVi": "Mục Thiên Cơ trong phần Nô Bộc cũng có câu cho cặp sao này (đã được công bố riêng); mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Nô Bộc.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), dựa trên bản chép iztro."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "43e240cc732d32a938efb29da5226a8ac20ba577164b65a4beca4a4d44593d94",
+     "sourceIds": [
+      "J2-714",
+      "J2-720",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "314144059a187667d1713f18c5bda31356ae96242ff5e39499e75d483ee9e353",
+     "sourceIds": [
+      "J2-714",
+      "J2-720",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "2e5bd3c69ea36daa64b88aa39d473a95834c50254421c34bae91e2ef51607161",
+     "sourceIds": [
+      "J2-714",
+      "J2-720",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "0309b36e84516953f804ad17e5dddc5f9fe6b3c1c7d0c36080f31f769d8717c6",
+     "sourceIds": [
+      "J2-714",
+      "J2-720",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "b26640880a1946e93c4b36887b7eccb0d7b6507761be293eeb2f308ed0a2e8e4",
+     "sourceIds": [
+      "J2-714",
+      "J2-720",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "52b5232c86b71e52347e56d5c1d777bd82cc9b23919a1bb267eda16ee67d0ad7",
+     "sourceIds": [
+      "J2-714",
+      "J2-720",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "6d2ee05e2e8c668d7864dfa2c37f84789f42d56305478e5b5d6e75dc1f013b71",
+     "sourceIds": [
+      "J2-714",
+      "J2-720",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "953c031b3a5eec47fe4f31bcb684a810de15a27a26edefbad895718160a981ad",
+     "sourceIds": [
+      "J2-714",
+      "J2-720",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -70,7 +70,8 @@
     "docs/engineering/release-preparation/nod-wave-units/phu-mau-units-nod.json": "de85bda6d2b2c254ebec90525bc7186f0750e7dbd93cb1dbe42f8f1a17bdfc41",
     "docs/engineering/release-preparation/nod-wave-units/quan-loc-units-nod.json": "95dff5352a4829bf4c5d8bab1f6fe6bc6412648da8753116b4b1cf1c06279fd1",
     "docs/engineering/release-preparation/nod-wave-units/no-boc-units-nod.json": "4cbee6143fda15c3b673d92b821f36c32d95615101f63005e5a57771115a8916",
-    "docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json": "4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d"
+    "docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json": "4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d",
+    "docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json": "1d24763b5793efb993598e94de0facd42d8c8dd4cfab2e4395f01e9b395e7557"
   },
   "families": [
     {
@@ -1084,6 +1085,21 @@
       "units": {
         "P2:liem_trinh:tai_bach:1": "6e3abfa6fcff720a488687613fb38f75bfe5894c058f7dbd739d6a9cc1347bf2",
         "P2:thien_luong:tai_bach:1": "b22328498b870597f7922924f699fc5d44ddfa9e85c593120efb6d63d39569d3"
+      }
+    },
+    {
+      "id": "nobocthaiam",
+      "palace": "no_boc",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json",
+      "stars": [
+        "thai_am"
+      ],
+      "packet": "39c18e4fde9f00445b0f74c7be6de5bbb1f3786fb40a402c7ee78afad723dd2b",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_am:no_boc:1": "0b9ac82a6937e26917f85e99891371dbe7951ca329b2615823487fd653533ef2"
       }
     }
   ]
