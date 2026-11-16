@@ -12,20 +12,23 @@ const fail=code=>{throw Error(code);};
  * options.code: error-code prefix; options.anchorOk(unit, family): the family's own anchor/encode-status rule (true to accept);
  * options.blocked(packet): the packet's not-registered (blocked) rows, each of which must stay unregistered.
  */
-export function applySameIdSuccessors(basePackets,successorPackets,basePins,pins,{code,anchorOk,blocked}){
+export function applySameIdSuccessors(basePackets,successorPackets,basePins,pins,{code,anchorOk,blocked,allowChain=false}){
     if(successorPackets.length!==pins.families.length)fail(`${code}_FAMILY_SCOPE`);
     const baseDigests=Object.assign({},...basePins.families.map(f=>f.units)),successors=new Map();
     successorPackets.forEach((packet,i)=>{
         const family=pins.families[i];
         if(reviewedDigest(packet)!==family.packet)fail(`${code}_PACKET_MISMATCH`);
         if(packet.units.length!==Object.keys(family.units).length)fail(`${code}_UNIT_SCOPE`);
+        const familySeen=new Set();
         for(const unit of packet.units){
+            if(familySeen.has(unit.unitId))fail(`${code}_DUPLICATE_SUCCESSOR`);
+            familySeen.add(unit.unitId);
             const s=family.supersedes[unit.unitId];
-            // Bound to the exact digest the frozen base registration pins for the unit it supersedes (same id, never another unit).
-            if(!s||reviewedDigest(unit)!==family.units[unit.unitId]||unit.supersedes?.unitDigest!==s.unitDigest||baseDigests[unit.unitId]!==s.unitDigest)fail(`${code}_SUPERSEDES_BASE`);
+            const prev=successors.get(unit.unitId);
+            const expectedPrior=prev?(allowChain?reviewedDigest(prev):null):baseDigests[unit.unitId];
+            // Bound to the exact digest of the frozen base (or immediately preceding successor in an append-only chain).
+            if(!s||reviewedDigest(unit)!==family.units[unit.unitId]||unit.supersedes?.unitDigest!==s.unitDigest||expectedPrior!==s.unitDigest)fail(prev&&!allowChain?`${code}_DUPLICATE_SUCCESSOR`:`${code}_SUPERSEDES_BASE`);
             if(!anchorOk(unit,family))fail(`${code}_INVALID_ANCHOR`);
-            // At most one successor per id across the whole registration (a second one would silently shadow the first).
-            if(successors.has(unit.unitId))fail(`${code}_DUPLICATE_SUCCESSOR`);
             successors.set(unit.unitId,unit);
         }
         if(blocked(packet).some(b=>Object.hasOwn(family.units,b.unitId)||b.registered!==false||b.encodeStatus==='READY'))fail(`${code}_BLOCKED_REGISTERED`);
@@ -33,7 +36,7 @@ export function applySameIdSuccessors(basePackets,successorPackets,basePins,pins
     const used=new Set();
     const packets=basePackets.map(p=>({...p,units:p.units.map(u=>{
         if(!successors.has(u.unitId))return u;
-        if(reviewedDigest(u)!==successors.get(u.unitId).supersedes.unitDigest)fail(`${code}_SUPERSEDES_BASE`);
+        if(reviewedDigest(u)!==baseDigests[u.unitId])fail(`${code}_SUPERSEDES_BASE`);
         used.add(u.unitId);return successors.get(u.unitId);
     })}));
     if(used.size!==successors.size)fail(`${code}_SUCCESSOR_WITHOUT_BASE`);

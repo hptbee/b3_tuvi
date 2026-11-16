@@ -33,26 +33,31 @@ export const PALACE_SUCCESSOR_REFS={
         // Batch E r2 successors (v3-p2-batch-e-units-r2), one packet per function palace.
         {id:'noboce2',palace:'no_boc',packetRef:`${R}v3-p2-batch-e-units-r2/no-boc-units-e-r2.json`},{id:'dientrache2',palace:'dien_trach',packetRef:`${R}v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json`},{id:'huynhdee2',palace:'huynh_de',packetRef:`${R}v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json`},
         // Batch BR1 r3 successor (v3-p2-batch-br1-units-r3): P2:thien_co:huynh_de:1, negated 廟旺 arm corrected.
-        {id:'huynhdebr1r3',palace:'huynh_de',packetRef:`${R}v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json`}],
+        {id:'huynhdebr1r3',palace:'huynh_de',packetRef:`${R}v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json`},
+        // Batch E r3 successor: P2:thien_dong:no_boc:2, retains CO-1 / J2:720 6-malefic host-presence arm under EX-1 PAIR_LEVEL.
+        {id:'noboce3',palace:'no_boc',packetRef:'docs/engineering/release-preparation/no-boc-e-r3-units/no-boc-units-e-r3.json'}],
 };
 const statusOk=u=>Array.isArray(u.blockers)&&(u.encodeStatus==='READY'?u.blockers.length===0:u.encodeStatus==='READY_PENDING_DECISION'
     &&u.blockers.length>0&&new Set(u.blockers).size===u.blockers.length&&u.blockers.every(k=>P2_REACHABLE_DECISION_KEYS.includes(k)));
 /** The registration derived from the committed bytes (pure apart from reads). */
 export function buildPalaceSuccessorRegistration({refs=PALACE_SUCCESSOR_REFS,basePins=json(PALACE_BASE_PINS_PATH)}={}){
-    const source=json(refs.specsRef).sources.J2,seen=new Set();
+    const source=json(refs.specsRef).sources.J2;
+    const prior=new Map();
+    for(const b of basePins.families)for(const [id,digest] of Object.entries(b.units??{}))prior.set(id,{id:b.id,palace:b.palace,packetRef:b.packetRef,unitDigest:digest});
     const families=refs.families.map(f=>{
         const packet=json(f.packetRef);
         if(packet.units.some(u=>u.palace!==f.palace||!statusOk(u)))throw Error('PALACE_SUCCESSOR_PACKET_SCOPE');
         if((packet.blocked??[]).some(b=>b.registered!==false||b.encodeStatus==='READY'))throw Error('PALACE_SUCCESSOR_BLOCKED_SCOPE');
-        const supersedes={};
+        const supersedes={},familySeen=new Set();
         for(const u of packet.units){
-            if(seen.has(u.unitId))throw Error('PALACE_SUCCESSOR_DUPLICATE_SUCCESSOR');seen.add(u.unitId);
-            const base=basePins.families.filter(b=>Object.hasOwn(b.units,u.unitId)),s=u.supersedes;
-            if(base.length!==1||!s||base[0].units[u.unitId]!==s.unitDigest||base[0].palace!==f.palace||(s.unitId!==undefined&&s.unitId!==u.unitId)||(s.packetRef!==undefined&&s.packetRef!==base[0].packetRef))throw Error('PALACE_SUCCESSOR_SUPERSEDES_BASE');
-            const baseUnit=json(base[0].packetRef).units.find(x=>x.unitId===u.unitId);
-            if(!baseUnit||reviewedDigest(baseUnit)!==s.unitDigest||baseUnit.starId!==u.starId||baseUnit.palace!==u.palace)throw Error('PALACE_SUCCESSOR_SUPERSEDES_BASE');
-            supersedes[u.unitId]={familyId:base[0].id,packetRef:base[0].packetRef,packetFileSha256:sha(read(base[0].packetRef)),unitDigest:s.unitDigest};
+            if(familySeen.has(u.unitId))throw Error('PALACE_SUCCESSOR_DUPLICATE_SUCCESSOR');familySeen.add(u.unitId);
+            const prev=prior.get(u.unitId),s=u.supersedes;
+            if(!prev||!s||prev.unitDigest!==s.unitDigest||prev.palace!==f.palace||(s.unitId!==undefined&&s.unitId!==u.unitId)||(s.packetRef!==undefined&&s.packetRef!==prev.packetRef))throw Error('PALACE_SUCCESSOR_SUPERSEDES_BASE');
+            const prevUnit=json(prev.packetRef).units.find(x=>x.unitId===u.unitId);
+            if(!prevUnit||reviewedDigest(prevUnit)!==s.unitDigest||prevUnit.starId!==u.starId||prevUnit.palace!==u.palace)throw Error('PALACE_SUCCESSOR_SUPERSEDES_BASE');
+            supersedes[u.unitId]={familyId:prev.id,packetRef:prev.packetRef,packetFileSha256:sha(read(prev.packetRef)),unitDigest:s.unitDigest};
         }
+        for(const u of packet.units)prior.set(u.unitId,{id:f.id,palace:f.palace,packetRef:f.packetRef,unitDigest:reviewedDigest(u)});
         return {id:f.id,palace:f.palace,packetRef:f.packetRef,stars:[...new Set(packet.units.map(u=>u.starId))].sort(),
             packet:reviewedDigest(packet),source:reviewedDigest(source),p1Conventions:reviewedDigest(json(refs.p1Ref)),p2Conventions:reviewedDigest(json(refs.p2Ref)),
             units:Object.fromEntries(packet.units.map(u=>[u.unitId,reviewedDigest(u)])),supersedes,
