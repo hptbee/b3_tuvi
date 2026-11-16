@@ -1,0 +1,327 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "supporting-toan-thu-wave3-context-2",
+ "about": "Host-only Toàn Thư quyển 2 supporting-star clauses (Hỏa Tinh × Phúc Đức, Địa Kiếp × Mệnh nữ mệnh), one exact J2 line each with its section as context; no registered editorial review or publication.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "phutinh-wave3-registration",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-wave3-b/toan-thu-wave3-units-b.json",
+  "sha256": "e9948798bd0db4b1e44e31a0de884f01856c40292f189464831316358b1da0f2"
+ },
+ "sources": [
+  {
+   "id": "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 813,
+   "endLine": 813,
+   "sha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星欠安勞力辛勤，加吉星晚年遂誌。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 789,
+   "endLine": 816,
+   "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "福德宮 ​\n紫微福厚享福安樂，天府天相同終身獲吉，破軍同勞心費力不安，加羊陀鈴空劫福薄，天機同享福終身。\n天機先勞後逸，巨門同勞力欠安，天梁同享福，太陰同主快樂，加羊陀火鈴空劫奔走不得寧靜。\n太陽忙中發福，太陰同快樂，巨門同費力欠安，天梁同快樂，\n女人會吉星，招賢明之夫，享福，加羊陀火鈴空劫忌耗，終身不美之論。\n武曲勞心費力，入廟安然享福，破軍同東走西行，不寧靜，天相同老境安康，\n七殺同欠安康，貪狼同晚年享福，見火鈴星安逸，加羊陀操心得力。\n天同快樂有福有壽，巨門同多憂少喜，太陰同享福，天梁同清閑快樂。\n廉貞獨守忙中生福，天相同有福有壽，天府同安樂無憂，破軍同不守靜，勞心費力，再加羊陀火鈴勞苦終身，末年如意。\n天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫耗忌勞苦過日。\n太陰入廟享福快樂，太陽同極美，僧道亦清潔享福，天機同心忙，天同同安靜無憂，加羊陀火鈴空劫，有憂有喜，不得安靜。\n貪狼勞心不安，廉貞同福薄，紫微同晚年快樂。\n巨門勞力不安，太陽同有憂有喜，天機同心忙不安，天同同享福，加羊陀火鈴空劫生平多憂。\n天相安逸享福有壽，紫微同快樂，天機同忙中吉，太陽同福壽雙全加羊陀火鈴空劫不得心靜。\n七殺入廟享福，陷地加羊陀火鈴勞心費力，武曲同欠安，廉貞同辛勤，\n紫微同先勞後逸，末年方如意遂心，女人單居福德，則必為娼婢。\n破軍勞心費力，武曲同欠安，廉貞同辛勤，紫微同安樂，加羊陀火鈴空劫操心，不得寧靜。\n文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫，心身俱不得安靜。\n左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。\n右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。\n祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。\n魁鉞有貴人，為伴享福快樂。\n擎羊入廟動中有福，陷宮勞心欠力，得吉星，同減憂獨守身心不安。\n陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。\n火星欠安勞力辛勤，加吉星晚年遂誌。\n鈴星勞苦，加吉星平和，獨守辛勤。\n鬥君遇吉其年安靜，逢殺不寧。\n歲君大小限過，逢吉則享福，逢兇則勞力辛苦。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-DIA_KIEP-MENH-CLAUSE",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 500,
+   "endLine": 500,
+   "sha256": "eef7ff996251f897beb04938a8a2d6e4173bceb2ae39b8e95393ed14eeb8c70c",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "女命只可為偏房妓婢而已。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-DIA_KIEP-MENH-CONTEXT",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 498,
+   "endLine": 502,
+   "sha256": "16c8a1e5b4cfb593e1f316b6780022972827ea981fd4f5baec57cc78b9130722",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "地劫\n地劫火，乃劫殺之神，性惡作事疏狂，動靜增惡，不行正道，為邪僻之事，有吉禍輕，三方四正加殺多者夭壽論。\n女命只可為偏房妓婢而已。\n地劫入命吉兇訣\n地劫從來生發疾，命中相遇多啾唧，若遇羊火在其中，辛苦持家防內室。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+  },
+  {
+   "id": "TT3-MAPPING",
+   "path": "docs/engineering/supporting-campaign/contextual-wave-3/candidates.generated.json",
+   "sha256": "8475d851658096c67f08a902e03ed96c090c01d99d472a2dfd9fbb31aae7e78a",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_mapping"
+  },
+  {
+   "id": "TT3-SOURCE-DESCRIPTOR",
+   "path": "docs/knowledge/research/phutinh-sources-wave3/sources.generated.json",
+   "sha256": "0a7afcc24d25f83d9c74fc18415c5522ad2279392fc48c0d1b63599e5c3e8d46",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_descriptor"
+  },
+  {
+   "id": "TT3-UNITS",
+   "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-wave3-b/toan-thu-wave3-units-b.json",
+   "sha256": "e9948798bd0db4b1e44e31a0de884f01856c40292f189464831316358b1da0f2",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source_units"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:hoa_tinh:phuc_duc:1",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "hoa_tinh",
+    "functionPalaceId": "phuc_duc",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "supporting-toan-thu-wave3-context.2",
+   "editorial": {
+    "paragraphs": [
+     "Theo Toàn Thư, Hỏa Tinh ở cung Phúc Đức chủ kém yên ổn, lao lực, vất vả.",
+     "Sách ghi thêm cát tinh thì về già được toại chí."
+    ],
+    "conditionVi": "Hỏa Tinh tọa thủ tại cung Phúc Đức.",
+    "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+    "cautionVi": "Sách không kể tên các cát tinh, nên vế về già toại chí chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+    "detailVi": "“Toại chí” là đạt được điều mình mong muốn.",
+    "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hỏa Tinh nằm ngay trong cung Phúc Đức; Hỏa Tinh chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hỏa Tinh thuộc phần kiến thức chung về sao.",
+    "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Hỏa Tinh.",
+    "sourceDisclosureVi": "Diễn giải riêng câu Hỏa Tinh ở cung Phúc Đức trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "3fa7fe156dc19a8c8fc058988b86bf3733560b17d8466651500f8a7de46d3b36",
+     "sourceIds": [
+      "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+      "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "b6cb49a4b1e77f5e6c9f7b5ca058db3af8b50d20a44806aaf0c63f6aa1463164",
+     "sourceIds": [
+      "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+      "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "b0ed5de3542279482f8b45e6c2152a40f276d320484aa0378c1e060a207f2c28",
+     "sourceIds": [
+      "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+      "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "899351a7632106350ca01283650f4738bd44f986377a5b99f8d26f4c77062e30",
+     "sourceIds": [
+      "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+      "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "c88deef3a9b09c5342fc48c68f12b6edd3a80b6550fd63c4cd4d79968e640ce0",
+     "sourceIds": [
+      "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+      "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "54df2f48fda4ee16bd3c03197e41fa8da9e7ba5bd284d5f939c0c85b6ad06e2e",
+     "sourceIds": [
+      "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+      "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "d1b1ef61de8d3311f469eb472265ed5fefb10b22c84e32e4c6708a2fa66ef9d4",
+     "sourceIds": [
+      "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+      "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "94d5e45b707a719a6ceb27014388da44f0c07194536b7bcacf29cbd454dc68c3",
+     "sourceIds": [
+      "TT3-HOA_TINH-PHUC_DUC-CLAUSE",
+      "TT3-HOA_TINH-PHUC_DUC-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:dia_kiep:menh:2",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "dia_kiep",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "supporting-toan-thu-wave3-context.2",
+   "editorial": {
+    "paragraphs": [
+     "Theo Toàn Thư, nữ mệnh có Địa Kiếp ở cung Mệnh thì sách cho là chỉ có thể làm vợ lẽ, kỹ nữ hay tì nữ mà thôi."
+    ],
+    "conditionVi": "Địa Kiếp tọa thủ tại cung Mệnh của nữ mệnh.",
+    "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+    "cautionVi": "Lời này phản ánh cách nhìn về thân phận người nữ trong sách cổ. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+    "detailVi": "“Thiên phòng” là vợ lẽ; “kỹ” là kỹ nữ; “tì” là người hầu gái.",
+    "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Kiếp nằm ngay trong cung Mệnh; Địa Kiếp chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Kiếp thuộc phần kiến thức chung về sao. Đoạn chung về Địa Kiếp ở cung Mệnh được giữ ở một mục riêng.",
+    "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Mệnh, câu về Địa Kiếp.",
+    "sourceDisclosureVi": "Diễn giải riêng câu Địa Kiếp ở cung Mệnh trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "f95538e9c9fd2a4cb266c1754e57e5e09c84425f0061dbc97842513302b6c0b9",
+     "sourceIds": [
+      "TT3-DIA_KIEP-MENH-CLAUSE",
+      "TT3-DIA_KIEP-MENH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "50731619bb1419111e6523f021574342ed2570589495ec6fe962717f02bd5f3c",
+     "sourceIds": [
+      "TT3-DIA_KIEP-MENH-CLAUSE",
+      "TT3-DIA_KIEP-MENH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "b0ed5de3542279482f8b45e6c2152a40f276d320484aa0378c1e060a207f2c28",
+     "sourceIds": [
+      "TT3-DIA_KIEP-MENH-CLAUSE",
+      "TT3-DIA_KIEP-MENH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "89e7a7388c6ce4bb9fbeb41802672443f6f28f18d4055b3b522e2e68b2e9c2f3",
+     "sourceIds": [
+      "TT3-DIA_KIEP-MENH-CLAUSE",
+      "TT3-DIA_KIEP-MENH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "a1f06389ab212bae6336a8a0a2bdd887075e0755b48701285470c3da9ee63456",
+     "sourceIds": [
+      "TT3-DIA_KIEP-MENH-CLAUSE",
+      "TT3-DIA_KIEP-MENH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "5ac93e3c532d2d51c322d8c3f81c0dd3ab73133d331e2a85c320a46fea515454",
+     "sourceIds": [
+      "TT3-DIA_KIEP-MENH-CLAUSE",
+      "TT3-DIA_KIEP-MENH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "7a79bf593d02f0372c3d90fd2500ae299cf8ab212d44eb07b86ca3b2514ac675",
+     "sourceIds": [
+      "TT3-DIA_KIEP-MENH-CLAUSE",
+      "TT3-DIA_KIEP-MENH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "f71dcdac34c4bc8aa46e121c6a457eae0f8ae7ff5c70b71e849e881158bcc58c",
+     "sourceIds": [
+      "TT3-DIA_KIEP-MENH-CLAUSE",
+      "TT3-DIA_KIEP-MENH-CONTEXT",
+      "TT3-MAPPING",
+      "TT3-SOURCE-DESCRIPTOR",
+      "TT3-UNITS"
+     ]
+    }
+   ]
+  }
+ ]
+}
