@@ -1,6 +1,6 @@
-// Committed release state of the eight supporting-star contextual (function-palace) V3 units registered by the
-// supporting-giai / khong-dao / tue-cai-tuong / luu-pha context handoffs. All eight are RELEASED by genuine committed AI
-// approvals bound to their current digest. P2:pha_toai:menh:1 is released as its governed r2 successor (supporting-pha-toai-context-2),
+// Committed release state of the ten supporting-star contextual (function-palace) V3 units registered by the
+// supporting-giai / khong-dao / tue-cai-tuong / luu-pha / kiep-sat context handoffs. All ten are RELEASED by genuine committed AI
+// approvals bound to their current digest (Kiếp Sát ×2: #641). P2:pha_toai:menh:1 is released as its governed r2 successor (supporting-pha-toai-context-2),
 // which replaced the never-reviewed base in place: no decision on file may bind that base digest. These helpers only read the
 // committed ledger and artifact; they record or fabricate no approval.
 import assert from 'node:assert/strict';
@@ -8,7 +8,8 @@ import {V3_COMMITTED_RELEASED_DIGESTS} from './v3CommittedRelease.mjs';
 import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND} from '../../src/knowledge/v3Release/v3Revisions.js';
 
 export const SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS = Object.freeze(['P2:giai_than:dien_trach:1', 'P2:giai_than:tai_bach:1',
-    'P2:thien_khong:menh:1', 'P2:thai_tue:menh:1', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2', 'P2:pha_toai:menh:1']);
+    'P2:thien_khong:menh:1', 'P2:thai_tue:menh:1', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2', 'P2:pha_toai:menh:1',
+    'P2:kiep_sat:menh:1', 'P2:kiep_sat:tat_ach:1']);
 export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze([]);
 // Registered base digests replaced in place by a governed successor registration before any review. They are never approved,
 // released or served; the successor is released only on approvals of its own digest.
