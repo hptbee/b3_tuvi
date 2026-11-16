@@ -1,5 +1,53 @@
 # Tử Vi master roadmap
 
+<!-- BEGIN LIVE ROADMAP 2026-11-16 -->
+## Active execution roadmap — verified 2026-11-16 (baseline `main 9c332612`)
+
+**This is the current prioritized plan.** It supersedes the dated 07–15 November milestones and numeric tables further down this document. [CURRENT_STATUS](CURRENT_STATUS.md) owns the current denominator/evidence dashboard; [generated 168-cell matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) owns cell classifications; [interpretation-first V3](TUVI_INTERPRETATION_ROADMAP_V3.md) owns immutable phase scope. Read the latest committed artifacts before carrying out a task.
+
+**Completed / preserve:** #661 general Chính Tinh r8 + compact API, #638 J2:604 correction, #640/#641 and follow-on P2/Supporting releases, 79/79 general Phụ Tinh, active `MDC-P2BR/1`. Zero open PRs at this baseline. Do not repeat historical proposals or mistake draft contracts for adopted authority.
+
+### P0 — close release-ready content and avoid regressions
+
+| Work item | Remaining delivery | Acceptance / non-goal |
+| --- | --- | --- |
+| **CT-GEN-3** General Chính Tinh | Finish **Thái Dương, Thái Âm, Thiên Lương** (11/14 → target 14/14). Review exact negative findings and `.r1` prose; devise a forward-only, policy-authorized way to revise structured fields `facts.governs.otherVi`, `neutral/polarity`, `disputeNotes` alongside prose. | Preserve frozen source, prior approvals/rejections, source/version pins. Fresh digest-specific independent editorial review, release builder and actual public-detail projection. No direct mutation of historical revisions, no forced RELEASED. |
+| **CT-V3-HOLD** Withheld V3 units | Triage **14 V3 WITHHELD** (13 major, 1 supporting); grouped by source, predicate, post-release correction or editorial defect. | Fix and re-review actionable units only. In particular, investigate remaining Mệnh/Quan Lộc/Thiên Đồng and Đà La × Tật Ách; do not resurrect OD-PP-1 withdrawn claims. |
+| **API/QA debt** | Verify compact `/api/stars` consumer contract and correct stale frontend fixture assumptions (older all-withheld/Tử Vi-only expectations), source/digest integrity and Windows CRLF risks. | `TESTS: NOT_RUN` remains honest until executed. No tests were run as part of the 2026-11-16 roadmap update. Required future integration/privacy/HTTP→React acceptance is not implied by integrity checks. |
+
+### P1 — source-supported star-in-palace coverage
+
+| Work item | Remaining delivery | Gate |
+| --- | --- | --- |
+| **CT-168-NOD** | Implement the **16/47 unreleased NOD cells** under active domain decisions where sources and reachable predicates genuinely permit. | NOD ≠ automatic source-ready: independently verify source line, host condition/exclusion, ENGINE_CAST, reviewer and runtime. |
+| **CT-168-BLOCKED** | Resolve **4 brightness-only**, **3 D-3**, **17 other-domain**, **3 SOURCE_LIMITED** and **4 NO_SOURCE** cells. | Preserve source-school variants; independent evidence and applicable decision adoption for each blocker. Do not fill empty cells with generic prose. |
+| **SUP-W3** | Progress **47 private Wave-3 drafts / 45 cells**, plus source-limited palace sections. Current public coverage **11/948**; Wave-3 research added 93 SOURCE_READY cells relative to its cited research baseline. | Verify exact J2/J3 locators, scope, negative limbs, title/identity, source rights and predicate operands. Register in small independently reviewed cohorts; don't confuse research with released coverage. |
+| **SUPCTX/1** | Complete the draft [MDC-SUPCTX/1](../planning/adoption/pending/MDC-SUPCTX/README.md), independent domain review, delegated/owner adoption and exact contract wiring. | Proposed rules for 加/見/會, 獨守 and exclusions do **not** operate until legitimately adopted/pinned. Leave 吉星/殺, 耗忌, 相生 and ambiguity UNRESOLVED as applicable. |
+| **SRC-EXPAND** | Source-authenticated, rights-aware research for the 79 SOURCE_LIMITED cells and the still-NO_SOURCE area (Wave-2 census is dated); evaluate classical originals, Tân Biên sections, Nghê Hải Hạ/天紀 and school differences when relevant. | Exact edition/line/reference; no copy-paste of rights-restricted transcripts, synthetic source consensus or false independent corroboration. |
+
+### P2 — next interpretation layers and product readiness
+
+| Work item | Remaining delivery | Gate |
+| --- | --- | --- |
+| **P3 / D-2** | Expand verifiable formation definitions/witnesses beyond **36/63** researched formations (46 definitions) and prepare a narrow first public interpretation. | D-2 is not adopted. Structural match alone never licenses interpretation. |
+| **M6 / D-4** | Move beyond the 12+5 private synthesis scaffold to source-backed Phúc–Tài–Quan, Mệnh–Thân–Cục and cross-palace prose with reviewed public contracts. | D-4 is not adopted. No fabricated scoring, combined polarity or guaranteed fortune. |
+| **M7 / D-7** | Resolve source/decision profiles for the four structural timing layers, natal overlay and temporal interpretation. | D-7/T01 not adopted. Computed time intervals are not dated-event predictions. |
+| **Product / QA** | Revalidate on an exact final HEAD: focused validators, full backend/frontend acceptance when re-enabled, actual chart→HTTP→React, privacy, uncached client compatibility, accessibility, runtime startup, deployment packaging if owner un-defers. | Do not weaken validators or claim full QA, hosted CI or deployment PASS when NOT_RUN/unknown. |
+| **Numerology (separate)** | Continue its K1–K4 and N5 source, interpretation and production backlog according to [Numerology roadmap](ROADMAP_NUMEROLOGY_A_TO_Z.md). | No cross-counting with Tử Vi. Roadmap evidence is older; re-audit before declaring new completion. |
+
+### Delivery sequence / bookkeeping
+
+1. In independent parallel worktrees: research the three general major stars, triage WITHHELD V3, study NOD cells and Wave-3 proof packets. Serialize ledger/release/pin and source-freeze writes under one integration owner.
+2. Resolve forward-only structured-field revisions for the three general stars, obtain genuinely eligible independent reviews, release individually when justified; separately deliver selected NOD and supporting cohorts.
+3. Prepare evidence-backed decisions for `MDC-SUPCTX/1`, D-2/D-4/D-7 and remaining D-1/D-3 questions; an advisory AI verdict is not owner adoption.
+4. Recompute counts **from each merged main HEAD** with separate columns: source researched, authored, registered, reviewed, artifact released, trusted runtime eligible, witnessed chart served, deployed. Never report a single percent for the entire project.
+
+**Inherited owner priorities:** data-first individual star readings before broad synthesis; M0/M1 signing and mandatory hosted CI, routine Docker/deployment are owner-deferred, not passed; existing source/editorial/privacy/release requirements remain binding.
+
+**Roadmap maintenance:** update this active section and [CURRENT_STATUS](CURRENT_STATUS.md) after every material release; preserve dated reports below for provenance. Do not hand-edit generated [COVERAGE_MATRIX](chinhtinh-campaign/COVERAGE_MATRIX.md).
+<!-- END LIVE ROADMAP 2026-11-16 -->
+
+
 > **Current-state note — 2026-11-15 (documentation refresh against `main` `8149500f`).** The status banners and tables below are dated snapshots and are kept as written. Where they conflict with this note, this note and the committed artifacts win. On `main`:
 > - **General supporting-star library:** 79 canonical records, **79 RELEASED**, 0 WITHHELD, 0 unregistered ([`supporting-star-release.v1.json`](../../backend/src/knowledge/stars/supporting-star-release.v1.json); [campaign checkpoints](../../docs/engineering/supporting-campaign/README.md)). The last registrations were decided in [OD-SUP-TQ-01](../../docs/planning/adoption/OD-SUP-TQ-01.decision.md), [OD-SUP-NHH-01](../../docs/planning/adoption/OD-SUP-NHH-01.decision.md), [OD-SUP-KV-01](../../docs/planning/adoption/OD-SUP-KV-01.decision.md), [OD-SUP-PAIR-01](../../docs/planning/adoption/OD-SUP-PAIR-01.decision.md) and [OD-SUP-QPHU-01](../../docs/planning/adoption/OD-SUP-QPHU-01.decision.md) (Quan Phủ `quan_phu_1ee7`, two sources, released). Source authentication and rights stay UNRESOLVED.
 > - **Other libraries:** main stars 1 RELEASED / 13 WITHHELD; contextual 0 RELEASED / 161 WITHHELD; V3 artifact 155 RELEASED / 12 WITHHELD of 167 (from `buildStarRelease.mjs`, `buildContextualRelease.mjs` and `buildV3Release.mjs --check`). All 8 supporting contextual units are RELEASED, including the Phá Toái × Mệnh successor (#595). **Runtime (derived, needs a Git-capable trusted runtime):** the AUTHORITY_V2 lane is on at `V3_DOMAIN_AUTHORITY_V2_BASE` `8bb26890` (the #530 merge; switched on by #600), the combined capability is `OWNER_ADOPTION_V1_V2`, and all 155 released V3 records are served (`V3_COMMITTED_UNSERVED` is empty). The `MDC-P2BR/1` palace-brightness contract (#601/#602) is implemented but not adopted, so it is inactive.
