@@ -1,0 +1,279 @@
+{
+  "schema": "b3.phutinh-wave4-cells/1",
+  "count": 17,
+  "sourceReadyWikisource": 2,
+  "blockedWithEvidence": 15,
+  "cells": [
+    {
+      "cell": "co_than:tu_tuc",
+      "starId": "co_than",
+      "palaceId": "tu_tuc",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈孤辰〉)",
+      "quote": "在子息，而子息孤單",
+      "attribution": "INDIVIDUAL",
+      "wave4Status": "SOURCE_READY_WIKISOURCE",
+      "blockers": [
+        "NEEDS_LOCAL_WITNESS_VERIFICATION",
+        "SENSITIVE_FERTILITY_WORDING_OD_INTERP_01"
+      ],
+      "quoteSha256": "4ebdf1f4cd4d3eb62fb94c65937a957887d4abe2cff3733cb51917ab87f6babe",
+      "lineSha256": null
+    },
+    {
+      "cell": "co_than:phu_the",
+      "starId": "co_than",
+      "palaceId": "phu_the",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈孤辰〉)",
+      "quote": "居夫婦而鴛衾半冷",
+      "attribution": "INDIVIDUAL",
+      "wave4Status": "SOURCE_READY_WIKISOURCE",
+      "blockers": [
+        "NEEDS_LOCAL_WITNESS_VERIFICATION"
+      ],
+      "quoteSha256": "428986eecfc6b9553c473b63dd8567d1eb76868dbd0f43ecf77ccf568c92c22f",
+      "lineSha256": null
+    },
+    {
+      "cell": "co_than:phu_mau",
+      "starId": "co_than",
+      "palaceId": "phu_mau",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈孤辰〉)",
+      "quote": "會刑囚於田宅、父母，刑傷父母",
+      "attribution": "GROUP",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "COSTAR_RELATION_SCOPE",
+        "LIMITED_COMPOUND"
+      ],
+      "quoteSha256": "5e8803627b3d0906af3b488f9fe894054268a39f2345c1f773558d884f8cebd3",
+      "lineSha256": null
+    },
+    {
+      "cell": "co_than:dien_trach",
+      "starId": "co_than",
+      "palaceId": "dien_trach",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈孤辰〉)",
+      "quote": "會刑囚於田宅、父母",
+      "attribution": "GROUP",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "COSTAR_RELATION_SCOPE",
+        "LIMITED_COMPOUND"
+      ],
+      "quoteSha256": "93f2eeb2dd959045ff6b6bc4894b39b6ffa6120167bdf10b88e69a277d2a21f4",
+      "lineSha256": null
+    },
+    {
+      "cell": "thien_hinh:phu_mau",
+      "starId": "thien_hinh",
+      "palaceId": "phu_mau",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天刑星所主若何〉)",
+      "quote": "天刑守命身宮，不為僧道，則定主孤刑，不是夭折便主貧困，父母兄弟不得全",
+      "attribution": "INDIVIDUAL",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "THAN_SCOPE_MENH_COMMA_THAN",
+        "HOST_PALACE_ATTACHMENT_OPEN"
+      ],
+      "quoteSha256": "29874a9d6b61dab3bd1588473059d93ab9ff7212e17fc9fe79e4e9a9e8c0b7c5",
+      "lineSha256": null
+    },
+    {
+      "cell": "thien_hinh:huynh_de",
+      "starId": "thien_hinh",
+      "palaceId": "huynh_de",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天刑星所主若何〉)",
+      "quote": "天刑守命身宮，不為僧道，則定主孤刑，不是夭折便主貧困，父母兄弟不得全",
+      "attribution": "INDIVIDUAL",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "THAN_SCOPE_MENH_COMMA_THAN",
+        "HOST_PALACE_ATTACHMENT_OPEN"
+      ],
+      "quoteSha256": "29874a9d6b61dab3bd1588473059d93ab9ff7212e17fc9fe79e4e9a9e8c0b7c5",
+      "lineSha256": null
+    },
+    {
+      "cell": "thien_khoc:menh",
+      "starId": "thien_khoc",
+      "palaceId": "menh",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天哭天虛二星所主若何〉)",
+      "quote": "哭虛為惡曜，臨命最非常",
+      "attribution": "JOINT",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "JOINT_SUBJECT_DOMAIN_BLOCKED"
+      ],
+      "quoteSha256": "a0bb46fb59a04455ad80f71f9e4b0125ce5c4dd74245ebcdad120a270d9aed6b",
+      "lineSha256": null
+    },
+    {
+      "cell": "thien_hu:menh",
+      "starId": "thien_hu",
+      "palaceId": "menh",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天哭天虛二星所主若何〉)",
+      "quote": "哭虛為惡曜，臨命最非常",
+      "attribution": "JOINT",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "JOINT_SUBJECT_DOMAIN_BLOCKED"
+      ],
+      "quoteSha256": "a0bb46fb59a04455ad80f71f9e4b0125ce5c4dd74245ebcdad120a270d9aed6b",
+      "lineSha256": null
+    },
+    {
+      "cell": "thien_khoc:phu_mau",
+      "starId": "thien_khoc",
+      "palaceId": "phu_mau",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天哭天虛二星所主若何〉)",
+      "quote": "加臨父母內，破蕩賣田莊",
+      "attribution": "JOINT",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "JOINT_SUBJECT_DOMAIN_BLOCKED"
+      ],
+      "quoteSha256": "adc22dab60063b22324e6d83066de7a61dcc2bd186566e365f613257319f0528",
+      "lineSha256": null
+    },
+    {
+      "cell": "thien_hu:phu_mau",
+      "starId": "thien_hu",
+      "palaceId": "phu_mau",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天哭天虛二星所主若何〉)",
+      "quote": "加臨父母內，破蕩賣田莊",
+      "attribution": "JOINT",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "JOINT_SUBJECT_DOMAIN_BLOCKED"
+      ],
+      "quoteSha256": "adc22dab60063b22324e6d83066de7a61dcc2bd186566e365f613257319f0528",
+      "lineSha256": null
+    },
+    {
+      "cell": "thien_thuong:menh",
+      "starId": "thien_thuong",
+      "palaceId": "menh",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天傷天使所主若何〉)",
+      "quote": "限至大耗號天傷，夫子在陳也絕糧",
+      "attribution": "INDIVIDUAL",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "LIMITED_TEMPORAL"
+      ],
+      "quoteSha256": "e08c23decddeb95fafcf0c1656276207df45d7bd7d04af608311d4365b910c79",
+      "lineSha256": null
+    },
+    {
+      "cell": "thien_su:menh",
+      "starId": "thien_su",
+      "palaceId": "menh",
+      "sourceFamily": "TOAN_THU_WIKISOURCE_CC_BY_SA",
+      "locator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天傷天使所主若何〉)",
+      "quote": "天使限臨人共忌，石崇巨富破家亡",
+      "attribution": "INDIVIDUAL",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "LIMITED_TEMPORAL"
+      ],
+      "quoteSha256": "6fcf88562938539c39b75df040e57779ba2fcfe3016a7f88c9fba1a1ad8947b7",
+      "lineSha256": null
+    },
+    {
+      "cell": "quan_phu_1ee7:thien_di",
+      "starId": "quan_phu_1ee7",
+      "palaceId": "thien_di",
+      "sourceFamily": "W1_NAJ_MING_PRINT",
+      "repoPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "line": 226,
+      "quote": "官府加刑殺於遷移離鄉",
+      "attribution": "GROUP",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+        "COSTAR_RELATION_SCOPE",
+        "SHA_SET_UNDEFINED"
+      ],
+      "quoteSha256": "a7d145e1ed72cd87e085c10de1910150289d228ced0355b1ead36de6c0425848",
+      "lineSha256": "e6d9dfc907728cb4833d61e756dc01ff5d2fd7b4e6beb5aebc7c88c850363b3b"
+    },
+    {
+      "cell": "dai_hao:dien_trach",
+      "starId": "dai_hao",
+      "palaceId": "dien_trach",
+      "sourceFamily": "TOAN_THU_J2",
+      "repoPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 769,
+      "quote": "破軍大耗同破蕩家產，有也不耐久",
+      "attribution": "GROUP",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "NO_INDIVIDUAL_HEADING",
+        "COSTAR_IDENTITY_SCOPE"
+      ],
+      "quoteSha256": "d465cb21cce39be9d799df5c264ef2466d5232349cb7f72fbd54edcf87ae35dc",
+      "lineSha256": "1587a3b6dc2e336721d1a9a8272e534cbce8baf4469d219263eed698012520dd"
+    },
+    {
+      "cell": "huu_bat:dien_trach",
+      "starId": "huu_bat",
+      "palaceId": "dien_trach",
+      "sourceFamily": "TOAN_THU_J3",
+      "repoPath": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "line": 257,
+      "quote": "紫府武曲臨財宅更兼權祿富奢翁 得左右祿存亦同。",
+      "attribution": "GROUP",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "JOINT_SUBJECT_DOMAIN_BLOCKED",
+        "COSTAR_RELATION_SCOPE",
+        "LIMITED_COMPOUND"
+      ],
+      "quoteSha256": "e8a8d8c2da36e986d390cf2a5f0db1303d73fe53afb52528459d0a0bb00d3810",
+      "lineSha256": "e8a8d8c2da36e986d390cf2a5f0db1303d73fe53afb52528459d0a0bb00d3810"
+    },
+    {
+      "cell": "kiep_sat:tu_tuc",
+      "starId": "kiep_sat",
+      "palaceId": "tu_tuc",
+      "sourceFamily": "TOAN_THU_J2",
+      "repoPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 601,
+      "quote": "若加羊陀火玲空劫殺忌主生子女有刑克",
+      "attribution": "GROUP",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "UNDEFINED_STAR_GROUP",
+        "NO_INDIVIDUAL_HEADING"
+      ],
+      "quoteSha256": "53245119f52b1eb07c9b0b022bdb6a53f36d36d4137cf4fdde9c75e97490c322",
+      "lineSha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407"
+    },
+    {
+      "cell": "thai_tue:thien_di",
+      "starId": "thai_tue",
+      "palaceId": "thien_di",
+      "sourceFamily": "TOAN_THU_J3",
+      "repoPath": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "line": 433,
+      "quote": "若太歲在遷移宮財官化祿",
+      "attribution": "INDIVIDUAL",
+      "wave4Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "LIMITED_TEMPORAL"
+      ],
+      "quoteSha256": "4627d218a07a00fc9b20a7074a8aa9e197b99d3391fdba0c9bc76a080a9584e4",
+      "lineSha256": "bca83bc7da37d7b1969218f7ebb88450442315b4ad679e26c9ced7c8efa9ac59"
+    }
+  ]
+}
