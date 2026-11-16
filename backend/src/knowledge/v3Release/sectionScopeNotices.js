@@ -38,11 +38,18 @@ export const J2_604_NOTICE=Object.freeze({sourceLine:'J2:604',statement:'S8',
 export const J2_604_PENDING_CORRECTION=Object.freeze({
  'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox':'bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289' // P2:cu_mon:tu_tuc:1 (correction deferred: definition gap, J2:617 吉星)
 });
+const J2_604_REQUIRED_VARIANTS=Object.freeze([
+ J2_604_NOTICE.required.normalize('NFC'),
+ 'Lưu ý kèm theo trong phần cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi.'.normalize('NFC')
+]);
 /** null when a record (starId, contentDigest, publicContent) satisfies S8 or is not a Tử Tức reading; otherwise a problem code. */
 export function j2_604NoticeProblem(record){
  const c=record?.publicContent;
  if(c?.palace!=='tu_tuc')return null;
- if(typeof c.relationNoticeVi==='string'&&c.relationNoticeVi.normalize('NFC').includes(J2_604_NOTICE.required.normalize('NFC')))return null;
+ if(typeof c.relationNoticeVi==='string'){
+  const norm=c.relationNoticeVi.normalize('NFC');
+  if(J2_604_REQUIRED_VARIANTS.some(v=>norm.includes(v)))return null;
+ }
  const pending=Object.hasOwn(J2_604_PENDING_CORRECTION,record.starId)?J2_604_PENDING_CORRECTION[record.starId]:null;
  return pending!==null&&pending===record.contentDigest?null:'J2_604_NOTICE_MISSING';
 }
