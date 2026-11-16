@@ -1,0 +1,53 @@
+{
+  "id": "SUPBR.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DRAFT_PENDING_LEAD_SELECTION",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json",
+    "specSha256": "c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4",
+    "decisionId": "SUP-BR-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md"
+  },
+  "statementsSelected": [],
+  "scope": {
+    "decisionKeys": [
+      "MDC-SUPBR/1#SUP-BR"
+    ],
+    "leftUnresolved": [
+      "閑宮 (J2:459, absent from J2:56-60)",
+      "All 26 non-J2-table brightness-conditioned supporting cells (van_xuong, hoa_tinh, linh_tinh, ta_phu, huu_bat, loc_ton:menh)",
+      "Cross-school conflicts vs RT (starStatus.json), W1V, W1C, WS3, T1 remain unmerged; evaluation uses supbr-j2-wave3 v1 only",
+      "MDC-SUPCTX/1 contextual operators and 吉星/殺 sets remain outside this contract"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-11-09",
+    "date": "2026-11-09",
+    "channel": "chat with Claude Code session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": null,
+      "model": null,
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.primary-analysis.md",
+      "sha256": null
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": null,
+      "model": null,
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adversarial-review.md",
+      "sha256": null
+    }
+  },
+  "leadSelection": null,
+  "profileApproval": null,
+  "reviewedCommit": null,
+  "recordedAt": null,
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}
