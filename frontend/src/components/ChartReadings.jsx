@@ -8,11 +8,13 @@ function PalaceReadings({resource,palaceId}){
  const readings=resource.palaces?.find(p=>p.palaceId===palaceId)?.readings??[];
  const released=readings.filter(r=>r.availability==='released');
  const unknown=resource.availability==='not_evaluable'||readings.some(r=>r.availability==='not_evaluable');
- return <>
-  {unknown&&<p>Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.</p>}
-  {!released.length&&!unknown&&<p>Chưa có diễn giải đã phát hành phù hợp với cung {PALACE_LABELS[palaceId]} trong lá số này.</p>}
+ // OD-UX-01: an unmatched or uncertain cell shows only a neutral availability message, never general star knowledge.
+ return <div className="chart-readings-palace">
+  {unknown&&<p className="chart-readings-neutral">Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.</p>}
+  {!released.length&&!unknown&&<p className="chart-readings-neutral">Chưa có diễn giải đã phát hành phù hợp với cung {PALACE_LABELS[palaceId]} trong lá số này.</p>}
   {released.map(r=><ReleasedV3Readings key={r.selection.starId} interpretations={r.interpretations} undetermined={r.undetermined===true} starName={CONTEXT_STAR_NAMES[r.selection.starId]} palaceName={PALACE_LABELS[palaceId]}/>)}
- </>;
+  <p className="chart-readings-note">Mục này liệt kê diễn giải của chính tinh. Diễn giải đã phát hành của sao phụ hiện khi chọn sao đó trên lá số.</p>
+ </div>;
 }
 export default function ChartReadings({resource,temporalFocus=null,onClearTimeFocus}){
  const [palaceId,setPalaceId]=useState('menh');
@@ -27,7 +29,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
   {availablePalaces.length>0&&<nav className="released-palace-navigation" aria-label="Cung có diễn giải đã phát hành">
    {availablePalaces.map(p=><button type="button" key={p.palaceId} aria-pressed={palaceId===p.palaceId} onClick={()=>setPalaceId(p.palaceId)}>{PALACE_LABELS[p.palaceId]} · {p.count} mục đã phát hành</button>)}
   </nav>}
-  <label>Cung đang đọc <select value={palaceId} onChange={e=>setPalaceId(e.target.value)}>{Object.entries(PALACE_LABELS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+  <label className="chart-readings-select">Cung đang đọc <select value={palaceId} onChange={e=>setPalaceId(e.target.value)}>{Object.entries(PALACE_LABELS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
   <PalaceReadings resource={resource} palaceId={palaceId}/>
   {resource.retry&&resource.status!=='available'&&<button type="button" disabled={resource.status==='loading'} onClick={resource.retry}>Tải lại diễn giải</button>}
   <p>Các mục trên là diễn giải riêng theo sao và cung, không phải kết luận tổng hợp cho toàn cung hay toàn lá số.</p>

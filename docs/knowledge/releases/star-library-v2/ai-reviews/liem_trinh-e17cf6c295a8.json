@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "liem_trinh",
+  "reviewedDigest": "e17cf6c295a844c48a9ee45fe8bc14dff23ae0e1a6d33240ab3d53d5e6104674",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:33:41Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Hỏa and Bắc đẩu are unanimous (W2:71, W2:219, QA_liem_trinh:3, W1_K:125). The three transformation readings are rendered accurately: 化殺囚 (table), 化次桃花殺、囚星 (block), and 不臨廟旺，更犯官符，故曰化囚為殺 (Q&A). The conditional vs unconditional Quan Lộc governance (在官祿為官祿主 vs 為官祿主) and 司品秩 / 司權令 are correct.",
+          "locator": "paragraphs[1]; paragraphs[2]; W2:71-71; W2:219-219; QA_liem_trinh:3-3; W1_K:125-125"
+        },
+        {
+          "severity": "INFO",
+          "text": "The harsh Q&A temperament is now rendered: 'lòng dạ nhẫn tâm, tính khí ngông cuồng và coi nhẹ lễ nghĩa' = 心狠性狂，不習禮義, resolving the SKV2-A-09 softening flag. The Thiên Tướng moderation matches 此星最喜天相同宮能化其惡 (W2:219) and 化廉貞之惡 (W2:312, QA_thien_tuong:3).",
+          "locator": "paragraphs[3]; paragraphs[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'là một Chính tinh' and 'một trong những sao có hình ảnh phức tạp nhất' are not stated in any cited line (taxonomy and an editorial superlative). 'kỷ cương' and 'ham vui' are glosses beyond 品秩 and 次桃花 respectively. Minor.",
+          "locator": "paragraphs[0]; paragraphs[3]; paragraphs[4]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'khi sáng' broadens the brightness condition of 入廟武職貴 (W2:219), which names temple brightness (miếu) specifically.",
+          "locator": "paragraphs[3]; W2:219-219"
+        },
+        {
+          "severity": "INFO",
+          "text": "The 次桃花 Mệnh/Thân condition is kept as a disclosed dispute; palace-, stem-, formation-, gender- and period-scoped clauses are excluded symmetrically (favourable 富貴/武功 formations and adverse 殘疾/膿血/狗悻狼心 formations alike).",
+          "locator": "paragraphs[4]; claims.excludedScopes"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "An explicit favourable reading is weakened: W2:219 states 入廟武職貴 (in temple brightness: noble through martial office) and QA_liem_trinh:3 states 遇殺曜顯武職. The public text renders this as 'một số đoạn ghi ngụ ý rằng khi sáng, sao có thể chỉ sự nổi bật trong nghiệp võ', i.e. 'implied', hedged with 'có thể', with 貴 (nobility) reduced to 'nổi bật' and classed neutral. Source strength and polarity are not preserved (Rule A/H).",
+          "locator": "paragraphs[3]; facts.themes[martial_distinction]; W2:219-219; QA_liem_trinh:3-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "'khó yên' is mild for 浮蕩 (unsettled, dissolute). The closing sentence 'không phải lời nhận xét hay dự đoán về một người nào' is acceptable Rule D framing, though 主人心狠性狂 is in the source a statement about the native.",
+          "locator": "paragraphs[4]; W2:219-219; QA_liem_trinh:3-3"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, correctly toned Vietnamese; terms tù tinh, thứ đào hoa, hóa khí, Quan Phù, Bắc đẩu kept.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three recorded disputes (transformation parse, conditional Quan Lộc governance, 次桃花 scope) are shown neutrally, attributed to table/block/Q&A, without picking a side ('Chưa có cách đọc nào được xem là duy nhất'), and listed in paragraphs[10] with LOW confidence.",
+          "locator": "paragraphs[1]; paragraphs[2]; paragraphs[4]; paragraphs[10]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific claim, diagnosis or certain prediction; the harsh traits are attributed to the classical text.",
+          "locator": "paragraphs[4]; paragraphs[8]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text carries review/release status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.' This is a statement of the content's review status and possible revision, not the OD-REL-04 source-authentication disclosure (already given in the first sentence). Remove it.",
+          "locator": "paragraphs[9]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The parenthetical '(chưa được người kiểm tra)' in paragraphs[2] repeats the transcription-check disclosure of paragraphs[9]; acceptable but redundant.",
+          "locator": "paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all eleven public paragraphs and the facts block against W2:71, W2:219, W2:312, QA_liem_trinh:3, QA_thien_tuong:3 and W1_K:125. Attributes, the three disputes and the harsh cautionary temperament (now including 心狠性狂，不習禮義) are faithful, attributed and Han-free. Rejected for two MEDIUM findings: the explicit favourable 入廟武職貴 is downgraded to an implied, hedged 'nổi bật trong nghiệp võ' (polarity/strength), and paragraphs[9] contains review-status wording ('chưa qua thẩm định của chuyên gia ... có thể còn được điều chỉnh').",
+  "provenanceEvidence": "Self-reported model identity claude-opus-5-5 under profile claude-opus-editorial, acting as an independent corroborating reviewer in a subagent session separate from authoring. Inputs limited to the bundle liem_trinh.json (contentDigest e17cf6c2...4674), the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle's rubric b3-ai-editorial-rubric/1, the report format spec, and a structure-only view of an unrelated report. No API request id is available to this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

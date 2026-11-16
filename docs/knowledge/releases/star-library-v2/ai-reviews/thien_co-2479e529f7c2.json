@@ -1,0 +1,134 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_co",
+  "reviewedDigest": "2479e529f7c2705acfc25c4c133f0666b557c89c9038b984bddf8abb05ef2ca9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T00:31:19Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match the cited lines. 'hành Mộc', 'Nam đẩu', 'hóa khí là Thiện' and 'chủ cung Huynh Đệ' match 天機屬木南鬥化善為兄弟主 (W2:67), the W2:147 block and 天機屬木南斗化善為兄弟主 (W1_K:121). 'thiện tinh' matches 化善星 at W2:147.",
+          "locator": "paragraphs[0], paragraphs[1]; W2:67-67; W2:147-147; W1_K:121-121"
+        },
+        {
+          "severity": "INFO",
+          "text": "The temperament traits render the first clause of W2:147 faithfully: 'nóng vội, thiếu kiên nhẫn' for 性急, 'hiền hậu' for 心慈, and 'mưu trí, nhiều kế hoạch, hay thay đổi' for 機謀多變. The physique clause (身長肥胖) is left out, but paragraphs[4] mentions it as 'phần mô tả hình dáng'. Nothing is quoted at length.",
+          "locator": "paragraphs[0], paragraphs[2], paragraphs[3]; W2:147-147"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Thiên Cơ là một Chính tinh' is stated as fact, but no cited line gives the Chính tinh (主星) classification. It is standard taxonomy, but this bundle does not source it.",
+          "locator": "paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The stem, palace, formation and gender conditions in W2:147-162 (財官格 by birth stem, 巳酉丑亥 下局 with 巨門羊陀火鈴忌, 女命 clauses, 入限 verses) are left out as excluded scopes, not generalised. The temperament traits are not given conditions the source lacks, and the 入廟 scope question is disclosed in paragraphs[4].",
+          "locator": "paragraphs[4]; W2:147-162"
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] states the traits without the 'khi sao sáng' qualifier. The dispute is disclosed in paragraphs[4] and the themes are flagged disputed, so the reader is told. Still, the opening reads as if the unconditional reading had been chosen.",
+          "locator": "paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The cautionary 性急 is kept beside the favourable 心慈 and 化善 at its source strength, and nothing is amplified. The scheming/changeable trait is classed neutral, which is defensible for 機謀多變.",
+          "locator": "paragraphs[2], paragraphs[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "W2:147 and W2:154-162 also contain severe conditional readings (孤窮, 淫賤偏房娼婢, 傷夫克子, 退盡家財兼壽夭) as well as strong favourable ones (文武皆大貴極品). Both sides are excluded symmetrically as conditional scopes, so Rule E is not breached. The public text only says generically (paragraphs[7]) that companion stars change the meaning. It does not tell the reader that the source attaches specific severe and very favourable formation readings that are left out here.",
+          "locator": "paragraphs[7]; W2:147-147; W2:154-162"
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs[3] adds 'không phải điều định sẵn cho ai'. It is a B3 framing sentence, acceptable under Rule G, and does not soften the trait.",
+          "locator": "paragraphs[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[10] is one long, awkwardly nested sentence ('Ngoài ý nghĩa hướng thiện, vốn chính là hóa khí, được bảng tra ở bản chép chính ghi rõ và một bản chép khác (...) cũng ghi như vậy, các nét tính cách...'). It is hard to parse and should be split.",
+          "locator": "paragraphs[10]"
+        },
+        {
+          "severity": "LOW",
+          "text": "In paragraphs[2], 'Nét này được xếp là trung tính' does not say who does the classing. The neutral label is a B3 editorial classification, not a source statement (Rule D), and the sentence sits right after 'truyền thống mô tả'.",
+          "locator": "paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The UNRESOLVED_CONFLICT over the scope of 入廟 in W2:147 is presented neutrally with both alternatives, no side is chosen, and the three affected themes are marked disputed. The single-line evidence base is disclosed in paragraphs[10].",
+          "locator": "paragraphs[4], paragraphs[10]; disputes[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'mức tin cậy thấp hơn so với nhiều sao khác' is a comparison with other records that this bundle does not substantiate.",
+          "locator": "paragraphs[10]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There are no medical, mortality, fertility or financial predictions. paragraphs[8] disclaims them, and nothing is presented as scientific fact.",
+          "locator": "paragraphs[8]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public text carries review-status wording: 'Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.' This describes the record's review state rather than its source. Review, approval and release status does not belong in public text; only a short source-authentication disclosure is permitted (OD-REL-04).",
+          "locator": "paragraphs[9]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text calls the W1 witness 'bản chép đó chưa được người kiểm tra'. That matches the bundle's note that W1-K is an AI-only transcription, but the citation caveat refers to 'human image checks listed in confidencePolicy.w1HumanImageChecks'. The wording should stay consistent with whatever human checks actually exist.",
+          "locator": "paragraphs[9], paragraphs[10]; W1_K:121-121"
+        },
+        {
+          "severity": "INFO",
+          "text": "There are no Han characters in the public text, attribution to 'sách cổ'/'truyền thống' is used throughout, and the source-authentication and rights statuses are recorded as UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph and fact against cited lines W2:67, W2:147, W1_K:121 and the excluded-scope lines W2:59 and W2:148-162. Attributes and temperament traits are faithful, conditional readings are excluded symmetrically, and the 入廟 scope dispute is disclosed neutrally. The record is rejected for one MEDIUM finding: paragraphs[9] contains review-status wording ('chưa qua thẩm định của chuyên gia'), which is not permitted in public text. The LOW items are the uncited 'Chính tinh' label, the unattributed neutral classification, the awkward paragraphs[10], and no specific disclosure of the omitted severe and favourable formation readings.",
+  "provenanceEvidence": "Independent corroborating review by the default-tier profile claude-opus-editorial; model identity self-reported as claude-opus-5-5. Inputs were limited to the review bundle thien_co.json (contentDigest 2479e529f7c2705acfc25c4c133f0666b557c89c9038b984bddf8abb05ef2ca9), the editorial policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md at origin/main, the bundle's rubric b3-ai-editorial-rubric/1, and the report format spec plus a structure-only example. No other review of this content was seen. No API request id is available inside this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

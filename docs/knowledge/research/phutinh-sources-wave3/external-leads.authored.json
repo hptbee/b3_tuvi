@@ -1,0 +1,1945 @@
+{
+ "schema": "b3.phutinh-sources-wave3.external-leads/1",
+ "authority": "EXTERNAL_LEADS_ONLY_NEVER_SOURCE_READY",
+ "method": "Bounded fetch of named files at a pinned commit (raw.githubusercontent.com). Simplified-Chinese lexical co-mention scan: a supporting-star name and a function-palace name (…宫) in the same entry or line. Co-mention is not a reading: many hits are lecture chart cases, temporal remarks or major-star passages. No quote is stored; only locators and SHA-256 of the UTF-8 entry/line.",
+ "scanAt": "2026-11-16",
+ "repositories": [
+  {
+   "repo": "Renhuai123/nihai-tianji-corpus",
+   "commit": "462faa4c70af40b8b87ad82ffa82a5823a485e94",
+   "files": [
+    {
+     "path": "data/entries.jsonl",
+     "sha256": "f6c49b98084fab7a2d44482dc6fd8ce43b518a439dfcfeba3b2d480d582c8aae",
+     "locatorUnit": "JSONL line (1-based); bvid/part/t locate the lecture video"
+    },
+    {
+     "path": "LICENSE.md",
+     "sha256": "b42a9e9622c914ca7c2b82af9a4de2af63232fee8aff2e7effeaad9268263cb1"
+    }
+   ],
+   "licence": "Corpus CC BY-NC-SA 4.0 (declared); code MIT. Declared: lecture copyright belongs to Ni Haixia and heirs.",
+   "licenceStatus": "NON_COMMERCIAL_SHARE_ALIKE_DECLARED_UNDERLYING_RIGHTS_RESERVED",
+   "school": "Modern lecture school of Ni Haixia (天纪 course), 20th–21st c. Not a classical text.",
+   "witnessClass": "MODERN_SCHOOL_TRANSCRIPT",
+   "leads": {
+    "ta_phu:menh": [
+     {
+      "line": 16,
+      "book": "01-stars",
+      "h2": "紫微（北斗 · 帝星）",
+      "h3": "必需辅弼",
+      "bvid": "BV1KJsLekEfA",
+      "part": 11,
+      "t": "00:07:08",
+      "quoteSha256": "69aa6ebb0d029ed5f41f79dcf69d24e341b0ae477d9487af4a41336ae17c805d"
+     },
+     {
+      "line": 286,
+      "book": "01-stars",
+      "h2": "左辅、右弼（六吉星 · 辅星）",
+      "h3": "孤星独守",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:06:01",
+      "quoteSha256": "1043010bcce96f542bcd97dc6fc6876d85362011133c22771de30227903f05a5"
+     }
+    ],
+    "huu_bat:menh": [
+     {
+      "line": 16,
+      "book": "01-stars",
+      "h2": "紫微（北斗 · 帝星）",
+      "h3": "必需辅弼",
+      "bvid": "BV1KJsLekEfA",
+      "part": 11,
+      "t": "00:07:08",
+      "quoteSha256": "69aa6ebb0d029ed5f41f79dcf69d24e341b0ae477d9487af4a41336ae17c805d"
+     },
+     {
+      "line": 286,
+      "book": "01-stars",
+      "h2": "左辅、右弼（六吉星 · 辅星）",
+      "h3": "孤星独守",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:06:01",
+      "quoteSha256": "1043010bcce96f542bcd97dc6fc6876d85362011133c22771de30227903f05a5"
+     }
+    ],
+    "hong_loan:phuc_duc": [
+     {
+      "line": 65,
+      "book": "01-stars",
+      "h2": "太阳（中天 · 主贵星）",
+      "h3": "入庙落陷",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:03:17",
+      "quoteSha256": "17bd143a4256545e3313b393cb73c8c62b0451feaad7faef688e5a2fe4c857e7"
+     },
+     {
+      "line": 342,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:51:14",
+      "quoteSha256": "928ab781585f055ae9975069b63329ff5dfd7ebac5560e0aaf295f4de60a3b98"
+     },
+     {
+      "line": 361,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "男命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:36:28",
+      "quoteSha256": "4d6db38bc6a94c00453ea6061299440729f89e1e7644c233d1d45e5432dd994c"
+     },
+     {
+      "line": 362,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "男命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:37:11",
+      "quoteSha256": "de351f8707008b75483ca7bc2d883ebfecccbe0ea0602e019632c4bb6ff63f97"
+     },
+     {
+      "line": 481,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:48:49",
+      "quoteSha256": "04da55c2a5c8ce3786262a7454139f8cf748468613a9ab3902813538a67cf1b7"
+     },
+     {
+      "line": 674,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:20:38",
+      "quoteSha256": "0111a099a76568f1ca1e7ea9e28a4ba1b5970224503c694cdb1a8265deb372fd"
+     },
+     {
+      "line": 677,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:20:45",
+      "quoteSha256": "2fe037da0c7f7cd566bb240b81653f31ca85da8e79fb90136ad1aa23152401dd"
+     },
+     {
+      "line": 681,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:40:36",
+      "quoteSha256": "67b5e6f160dc0e9109af3a716871da79109927d169e07ecaaafa75f9764e2fe3"
+     },
+     {
+      "line": 683,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 25,
+      "t": "00:32:56",
+      "quoteSha256": "7b3611300c8262c8cdf6ef744a19d4b571033f61d979d810ad4f2e1223f3b4aa"
+     }
+    ],
+    "thien_viet:tat_ach": [
+     {
+      "line": 94,
+      "book": "01-stars",
+      "h2": "武曲（北斗 · 财星/武官星）",
+      "h3": "武曲在职业",
+      "bvid": "BV1KJsLekEfA",
+      "part": 11,
+      "t": "00:54:52",
+      "quoteSha256": "69045ecb6a64d4fcd50f8218dc2d3d2a725298dbca48b711bdb13fd2ee005ada"
+     }
+    ],
+    "dao_hoa:menh": [
+     {
+      "line": 133,
+      "book": "01-stars",
+      "h2": "廉贞（北斗 · 桃花/官符）",
+      "h3": "与杀破狼",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:02:50",
+      "quoteSha256": "f124a234f04c24e987adc4f41b65386af929f83add98091005b3b2adca8a85ed"
+     },
+     {
+      "line": 186,
+      "book": "01-stars",
+      "h2": "贪狼（北斗 · 桃花/财气）",
+      "h3": "亥子宫为正科桃花",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:46:04",
+      "quoteSha256": "3b4006f2571b7a680cd79786ebcbd7ec79de81e12a056828f686c43143317bae"
+     },
+     {
+      "line": 194,
+      "book": "01-stars",
+      "h2": "贪狼（北斗 · 桃花/财气）",
+      "h3": "泛水桃花",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:43:13",
+      "quoteSha256": "6dd09a8ba5268bca7e222a3d2788b79f354b0e506ade1432b3187c00bbe4f055"
+     },
+     {
+      "line": 195,
+      "book": "01-stars",
+      "h2": "贪狼（北斗 · 桃花/财气）",
+      "h3": "泛水桃花",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:44:00",
+      "quoteSha256": "2b3211bd9091a370ec7b04f998a2e7b104351fdf5d107309af2bcaa919867782"
+     },
+     {
+      "line": 463,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 11,
+      "t": "00:08:31",
+      "quoteSha256": "ca1a65cae62191910d56e0d76d4089025cc243e3e3c7681036c10373d421a9a0"
+     }
+    ],
+    "dia_khong:huynh_de": [
+     {
+      "line": 137,
+      "book": "01-stars",
+      "h2": "廉贞（北斗 · 桃花/官符）",
+      "h3": "与杀破狼",
+      "bvid": "BV1KJsLekEfA",
+      "part": 29,
+      "t": "00:19:51",
+      "quoteSha256": "5c60877cbea10f890f79ed4769a2a5ff42a33b93b281e876ecdbe2d3581298b4"
+     }
+    ],
+    "dia_kiep:huynh_de": [
+     {
+      "line": 137,
+      "book": "01-stars",
+      "h2": "廉贞（北斗 · 桃花/官符）",
+      "h3": "与杀破狼",
+      "bvid": "BV1KJsLekEfA",
+      "part": 29,
+      "t": "00:19:51",
+      "quoteSha256": "5c60877cbea10f890f79ed4769a2a5ff42a33b93b281e876ecdbe2d3581298b4"
+     }
+    ],
+    "dao_hoa:huynh_de": [
+     {
+      "line": 137,
+      "book": "01-stars",
+      "h2": "廉贞（北斗 · 桃花/官符）",
+      "h3": "与杀破狼",
+      "bvid": "BV1KJsLekEfA",
+      "part": 29,
+      "t": "00:19:51",
+      "quoteSha256": "5c60877cbea10f890f79ed4769a2a5ff42a33b93b281e876ecdbe2d3581298b4"
+     }
+    ],
+    "dao_hoa:phu_the": [
+     {
+      "line": 179,
+      "book": "01-stars",
+      "h2": "贪狼（北斗 · 桃花/财气）",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:29:42",
+      "quoteSha256": "a3753b6bb2f235a1f77950dceef9930386bc30751d400fd109ed83ee8c3714e3"
+     },
+     {
+      "line": 463,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 11,
+      "t": "00:08:31",
+      "quoteSha256": "ca1a65cae62191910d56e0d76d4089025cc243e3e3c7681036c10373d421a9a0"
+     },
+     {
+      "line": 505,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:41:55",
+      "quoteSha256": "275df97e6646aeb4e42364587411a636d1f8cf75124b9e31f0237cb1b7c21d88"
+     }
+    ],
+    "dao_hoa:tu_tuc": [
+     {
+      "line": 190,
+      "book": "01-stars",
+      "h2": "贪狼（北斗 · 桃花/财气）",
+      "h3": "午宫为武官星",
+      "bvid": "BV1KJsLekEfA",
+      "part": 15,
+      "t": "00:42:17",
+      "quoteSha256": "8e4de2c784da8ea6a59203a913db43d77e92543f499f91ea906b0bca704c3711"
+     }
+    ],
+    "van_xuong:tai_bach": [
+     {
+      "line": 268,
+      "book": "01-stars",
+      "h2": "文昌、文曲（六吉星 · 文星）",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:06:24",
+      "quoteSha256": "db46cf0c636bdaa62f77dc5aad2d8b2b6708664dcabfba034b1a1acad84075c0"
+     }
+    ],
+    "van_khuc:tai_bach": [
+     {
+      "line": 268,
+      "book": "01-stars",
+      "h2": "文昌、文曲（六吉星 · 文星）",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:06:24",
+      "quoteSha256": "db46cf0c636bdaa62f77dc5aad2d8b2b6708664dcabfba034b1a1acad84075c0"
+     },
+     {
+      "line": 571,
+      "book": "02-palaces",
+      "h2": "财帛宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:14:43",
+      "quoteSha256": "bc72a02c3c729f3c3171333b901640080dc0976c042d228ef5f2cdd55cb4c02b"
+     }
+    ],
+    "ta_phu:phu_mau": [
+     {
+      "line": 287,
+      "book": "01-stars",
+      "h2": "左辅、右弼（六吉星 · 辅星）",
+      "h3": "孤星独守",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:38:04",
+      "quoteSha256": "ed32d13b3dbd8e85bd00fa0daab82c91177500fe609e972952658a15fd333858"
+     }
+    ],
+    "huu_bat:phu_mau": [
+     {
+      "line": 287,
+      "book": "01-stars",
+      "h2": "左辅、右弼（六吉星 · 辅星）",
+      "h3": "孤星独守",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:38:04",
+      "quoteSha256": "ed32d13b3dbd8e85bd00fa0daab82c91177500fe609e972952658a15fd333858"
+     },
+     {
+      "line": 707,
+      "book": "02-palaces",
+      "h2": "父母宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:11:07",
+      "quoteSha256": "8ac998646e8f3db61cde13b0cbaf7117ffcb183cf3a986b63b0a1ee6ca8b4d83"
+     }
+    ],
+    "dia_kiep:menh": [
+     {
+      "line": 299,
+      "book": "01-stars",
+      "h2": "六杀（羊陀火铃空劫）",
+      "h3": "天空地劫",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:01:17",
+      "quoteSha256": "fdcd6adf3562c793cc8c761aae145034914bccebca1ed6a427c1e0d74439f842"
+     }
+    ],
+    "hoa_tinh:phu_the": [
+     {
+      "line": 302,
+      "book": "01-stars",
+      "h2": "六杀（羊陀火铃空劫）",
+      "h3": "火星铃星",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:11:09",
+      "quoteSha256": "3fe5a2c1588c5e3b70dca07a8fc5f956938f1fcee52b0a8749d74a6f291f8c00"
+     }
+    ],
+    "linh_tinh:phu_the": [
+     {
+      "line": 302,
+      "book": "01-stars",
+      "h2": "六杀（羊陀火铃空劫）",
+      "h3": "火星铃星",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:11:09",
+      "quoteSha256": "3fe5a2c1588c5e3b70dca07a8fc5f956938f1fcee52b0a8749d74a6f291f8c00"
+     }
+    ],
+    "hoa_tinh:huynh_de": [
+     {
+      "line": 303,
+      "book": "01-stars",
+      "h2": "六杀（羊陀火铃空劫）",
+      "h3": "火星铃星",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:07:50",
+      "quoteSha256": "3d745882d0904b1138ce4ee407ba41536026a3d57527dd25eeafb49d403f0781"
+     }
+    ],
+    "linh_tinh:huynh_de": [
+     {
+      "line": 303,
+      "book": "01-stars",
+      "h2": "六杀（羊陀火铃空劫）",
+      "h3": "火星铃星",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:07:50",
+      "quoteSha256": "3d745882d0904b1138ce4ee407ba41536026a3d57527dd25eeafb49d403f0781"
+     }
+    ],
+    "thien_khoi:menh": [
+     {
+      "line": 319,
+      "book": "01-stars",
+      "h2": "天魁、天钺",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:18:34",
+      "quoteSha256": "e71295347c55b141873b4c0f2272eaf69258d71ba9eeacfeceeef2efe92ec5bf"
+     },
+     {
+      "line": 603,
+      "book": "02-palaces",
+      "h2": "仆役（交友）宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 11,
+      "t": "00:38:43",
+      "quoteSha256": "40b92f9f33b444f798d45bc05f4b02e1de1cb87c3ae5fceb7a7f2ed997d1b04c"
+     },
+     {
+      "line": 778,
+      "book": "03-patterns",
+      "h2": "一、必定成格（吉格）",
+      "h3": "魁钺夹贵",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:18:34",
+      "quoteSha256": "e71295347c55b141873b4c0f2272eaf69258d71ba9eeacfeceeef2efe92ec5bf"
+     }
+    ],
+    "thien_viet:menh": [
+     {
+      "line": 319,
+      "book": "01-stars",
+      "h2": "天魁、天钺",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:18:34",
+      "quoteSha256": "e71295347c55b141873b4c0f2272eaf69258d71ba9eeacfeceeef2efe92ec5bf"
+     },
+     {
+      "line": 778,
+      "book": "03-patterns",
+      "h2": "一、必定成格（吉格）",
+      "h3": "魁钺夹贵",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:18:34",
+      "quoteSha256": "e71295347c55b141873b4c0f2272eaf69258d71ba9eeacfeceeef2efe92ec5bf"
+     }
+    ],
+    "loc_ton:tai_bach": [
+     {
+      "line": 331,
+      "book": "01-stars",
+      "h2": "禄存",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 15,
+      "t": "00:31:08",
+      "quoteSha256": "a18936227cc10430a615892d6ba6bbbe641d0028a8dffc88d13128029e7967ba"
+     },
+     {
+      "line": 576,
+      "book": "02-palaces",
+      "h2": "财帛宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:03:31",
+      "quoteSha256": "5464fae321b58065c58851ea6071ad5873defc9d9e7f65b95f16648cfb21a32a"
+     },
+     {
+      "line": 580,
+      "book": "02-palaces",
+      "h2": "财帛宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:36:05",
+      "quoteSha256": "9d9c963b980d99e5c53f1c956614d8647c56f67cdb820ca87d1a1487038ed851"
+     },
+     {
+      "line": 943,
+      "book": "04-sihua",
+      "h2": "五、化禄 · 主财禄、家业",
+      "h3": "5.2 化禄 = 后天发展、做事业",
+      "bvid": "BV1KJsLekEfA",
+      "part": 15,
+      "t": "00:19:52",
+      "quoteSha256": "edd35609a327934a537744bdd179bdb03678c0bee5949506f77bb15fa2431812"
+     }
+    ],
+    "hong_loan:phu_mau": [
+     {
+      "line": 338,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:15:44",
+      "quoteSha256": "9000232e5f239e473c3ec14a0ce42e47ab94f977499513d1986ca1c0c03cb868"
+     },
+     {
+      "line": 351,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 25,
+      "t": "00:39:49",
+      "quoteSha256": "46475d8fccafd23e85b7c13bf0908fe25b4aabd906ef6770d01b1fb49fa00741"
+     },
+     {
+      "line": 363,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "男命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:11:56",
+      "quoteSha256": "abec5ac591f4c1f6317814c60af6442cf19ee72617bed7c7321e3a42814f82ae"
+     },
+     {
+      "line": 3491,
+      "book": "09-hexagrams",
+      "h2": "离为火（p28）",
+      "h3": "人间道",
+      "bvid": "BV1KJsLekEfA",
+      "part": 28,
+      "t": "00:24:35",
+      "quoteSha256": "43b2a8da1fcc432893748d5de9257eb9ed8879e65b848769fdf0e25aaceec905"
+     },
+     {
+      "line": 3500,
+      "book": "09-hexagrams",
+      "h2": "离为火（p28）",
+      "h3": "人间道",
+      "bvid": "BV1q7BZYcEZP",
+      "part": 33,
+      "t": "00:10:47",
+      "quoteSha256": "bd0abb7186fbd881a024675c15388deb55032683ed11a3156b8c8b6af5452e2f"
+     }
+    ],
+    "hong_loan:tu_tuc": [
+     {
+      "line": 339,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:15:58",
+      "quoteSha256": "322cbf277f7974f4f8af1b83ac97c73d374577e29e1b98915e77963c5814d3d7"
+     },
+     {
+      "line": 345,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:39:08",
+      "quoteSha256": "395d7f1c2c0886454979cac9f0e90e54277ad960e008a881bed92c613aa7f95a"
+     },
+     {
+      "line": 359,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "男命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:34:07",
+      "quoteSha256": "32c666a4a383859be2c714b1e28b4283bd6669de28b7e304d7dd964f5debb6ca"
+     },
+     {
+      "line": 545,
+      "book": "02-palaces",
+      "h2": "子女宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:38:19",
+      "quoteSha256": "b9fd40d2d64748924a187e489e10cd20c1695c061e0b6b7eb9d3673822e00ecd"
+     }
+    ],
+    "hong_loan:menh": [
+     {
+      "line": 340,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:16:19",
+      "quoteSha256": "27bc0691f88a60c524e585ebf7552da61e02e9e416901976c2e18e652a16d5a6"
+     },
+     {
+      "line": 346,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:32:32",
+      "quoteSha256": "e26b8e448aaf606fad155280f91c850d1dc0784a9d1dd89e8e3713db6b55afde"
+     },
+     {
+      "line": 353,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "男命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:24:22",
+      "quoteSha256": "d166e34f338b967945791f0da78b033fc458c8fbd601125983c4fffba3a6568d"
+     },
+     {
+      "line": 357,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "男命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:02:22",
+      "quoteSha256": "a31718cb47fc44f8894af192ae348af6336db2e677118c151c3ee68635f22f01"
+     },
+     {
+      "line": 369,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "女命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:02:10",
+      "quoteSha256": "10365d5435b4c749ed4f44ba471072c7a5160953e481df33fd61f36fbbc57552"
+     }
+    ],
+    "hong_loan:phu_the": [
+     {
+      "line": 342,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:51:14",
+      "quoteSha256": "928ab781585f055ae9975069b63329ff5dfd7ebac5560e0aaf295f4de60a3b98"
+     },
+     {
+      "line": 346,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "定性",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:32:32",
+      "quoteSha256": "e26b8e448aaf606fad155280f91c850d1dc0784a9d1dd89e8e3713db6b55afde"
+     },
+     {
+      "line": 356,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "男命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:49:50",
+      "quoteSha256": "0a51beb76854da90c7a33ae72e39cb9428a201d7af3cc19da1e931f56b28b588"
+     },
+     {
+      "line": 376,
+      "book": "01-stars",
+      "h2": "红鸾、天喜",
+      "h3": "女命",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:20:17",
+      "quoteSha256": "8cb6434ba69b591ccffe8f57bdeeb8aa796142698e18240367b92b22d438a659"
+     },
+     {
+      "line": 460,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:25:50",
+      "quoteSha256": "afeae209f82a342f2bdb9cc0a070b5f5f16fbbe2787db53013308d5db80d8cce"
+     },
+     {
+      "line": 481,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:48:49",
+      "quoteSha256": "04da55c2a5c8ce3786262a7454139f8cf748468613a9ab3902813538a67cf1b7"
+     },
+     {
+      "line": 487,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:35:15",
+      "quoteSha256": "34ee8d61978795b59f1c5de0450cdbebce56b5d01f08e45c364d155fed5d28db"
+     },
+     {
+      "line": 488,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:35:48",
+      "quoteSha256": "ae804784d4049b3f1c61b955ee301bf8492874376104c7a469d2e40516e3af02"
+     },
+     {
+      "line": 683,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 25,
+      "t": "00:32:56",
+      "quoteSha256": "7b3611300c8262c8cdf6ef744a19d4b571033f61d979d810ad4f2e1223f3b4aa"
+     },
+     {
+      "line": 1533,
+      "book": "07-methodology",
+      "h2": "阳宅化命:八卦方位与家庭角色",
+      "h3": "改阳宅有效时间",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:26:04",
+      "quoteSha256": "a1ca7659f8f24a295051c0028dbe9a9f4dc7a52254115bd343af16701d2828e0"
+     }
+    ],
+    "loc_ton:menh": [
+     {
+      "line": 423,
+      "book": "02-palaces",
+      "h2": "命宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 29,
+      "t": "00:27:29",
+      "quoteSha256": "135e3779d2091d45b02bc9ed245ed4084f03afe1748d26082c72f8bf04578317"
+     },
+     {
+      "line": 755,
+      "book": "03-patterns",
+      "h2": "一、必定成格（吉格）",
+      "h3": "4. 日月反背（反夹命）",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:41:34",
+      "quoteSha256": "09296c2ecdbadf762ef1815acd5cedc2761a947a083476b3ecc389c005637095"
+     }
+    ],
+    "loc_ton:quan_loc": [
+     {
+      "line": 423,
+      "book": "02-palaces",
+      "h2": "命宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 29,
+      "t": "00:27:29",
+      "quoteSha256": "135e3779d2091d45b02bc9ed245ed4084f03afe1748d26082c72f8bf04578317"
+     }
+    ],
+    "dia_khong:menh": [
+     {
+      "line": 424,
+      "book": "02-palaces",
+      "h2": "命宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 29,
+      "t": "00:28:15",
+      "quoteSha256": "909321455b1f997d8d87b6e35e0d03f0c7a4f63d129282b409c82578cd4f7572"
+     }
+    ],
+    "thien_hinh:huynh_de": [
+     {
+      "line": 453,
+      "book": "02-palaces",
+      "h2": "兄弟宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:15:24",
+      "quoteSha256": "d53919e5771e9b669fdc0a554013ca8f791da2f15be6d89afd3f78ef602c2df8"
+     }
+    ],
+    "thien_ma:huynh_de": [
+     {
+      "line": 456,
+      "book": "02-palaces",
+      "h2": "兄弟宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 29,
+      "t": "00:20:04",
+      "quoteSha256": "301304d1e01d9e8298744a3becd43a7b14f1779bb691cd5004c15c3ec6550c6f"
+     }
+    ],
+    "ta_phu:phu_the": [
+     {
+      "line": 474,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:06:37",
+      "quoteSha256": "88293cb44e6474788cec68840e1abd622ac3d751c1fb159b7524e92e200ad993"
+     },
+     {
+      "line": 490,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:00:37",
+      "quoteSha256": "7bf92aa4e5cfa57ca82364a7d4726aa9cb96da839b061aa61e7c460d393f094b"
+     }
+    ],
+    "huu_bat:phu_the": [
+     {
+      "line": 474,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:06:37",
+      "quoteSha256": "88293cb44e6474788cec68840e1abd622ac3d751c1fb159b7524e92e200ad993"
+     },
+     {
+      "line": 490,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:00:37",
+      "quoteSha256": "7bf92aa4e5cfa57ca82364a7d4726aa9cb96da839b061aa61e7c460d393f094b"
+     }
+    ],
+    "thien_viet:phu_the": [
+     {
+      "line": 478,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 15,
+      "t": "00:21:52",
+      "quoteSha256": "1f20ee289e5707a55239b1f6594f932d9d670cd3a991704a4051600b50f6d60a"
+     },
+     {
+      "line": 491,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:08:33",
+      "quoteSha256": "ae9378088474a169a11514eb18fdb653bab6b1b5aaf0f8f3fb72a74ed9bd6b04"
+     },
+     {
+      "line": 505,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:41:55",
+      "quoteSha256": "275df97e6646aeb4e42364587411a636d1f8cf75124b9e31f0237cb1b7c21d88"
+     }
+    ],
+    "thien_khoi:phu_the": [
+     {
+      "line": 491,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:08:33",
+      "quoteSha256": "ae9378088474a169a11514eb18fdb653bab6b1b5aaf0f8f3fb72a74ed9bd6b04"
+     }
+    ],
+    "van_xuong:phu_the": [
+     {
+      "line": 493,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:19:08",
+      "quoteSha256": "e36a61871b10c3596189b0770439ff2a3dccf37207caa2c0d26772ef0945a1ea"
+     }
+    ],
+    "thien_ma:phu_the": [
+     {
+      "line": 493,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:19:08",
+      "quoteSha256": "e36a61871b10c3596189b0770439ff2a3dccf37207caa2c0d26772ef0945a1ea"
+     },
+     {
+      "line": 506,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:03:21",
+      "quoteSha256": "5bf83baaf2934727f3a7486eb1cad9410b41e3c42df7ae5fac61867fc8fe4aec"
+     },
+     {
+      "line": 515,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:37:07",
+      "quoteSha256": "249a8a6c63f03cf369ba46f9473260908d37881b337731472de83d6332dd3e1f"
+     }
+    ],
+    "thien_ma:menh": [
+     {
+      "line": 506,
+      "book": "02-palaces",
+      "h2": "夫妻宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:03:21",
+      "quoteSha256": "5bf83baaf2934727f3a7486eb1cad9410b41e3c42df7ae5fac61867fc8fe4aec"
+     },
+     {
+      "line": 755,
+      "book": "03-patterns",
+      "h2": "一、必定成格（吉格）",
+      "h3": "4. 日月反背（反夹命）",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:41:34",
+      "quoteSha256": "09296c2ecdbadf762ef1815acd5cedc2761a947a083476b3ecc389c005637095"
+     }
+    ],
+    "van_xuong:tu_tuc": [
+     {
+      "line": 543,
+      "book": "02-palaces",
+      "h2": "子女宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 19,
+      "t": "00:27:02",
+      "quoteSha256": "d6302b965d6c994434ad53ac54e46e73d36b404bd5ce67d5e1c3079696b6f5fb"
+     }
+    ],
+    "thien_ma:tu_tuc": [
+     {
+      "line": 552,
+      "book": "02-palaces",
+      "h2": "子女宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:17:48",
+      "quoteSha256": "da42046133f94d3c40d5837cc92532d9424cf5b0ef709ede4cbf0227d504869b"
+     },
+     {
+      "line": 605,
+      "book": "02-palaces",
+      "h2": "仆役（交友）宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:27:52",
+      "quoteSha256": "51d2cdeff6a9768a1b01acfb2b992fb7a22cf5a6930b8f8163893b565d247c9c"
+     }
+    ],
+    "thien_viet:tai_bach": [
+     {
+      "line": 571,
+      "book": "02-palaces",
+      "h2": "财帛宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:14:43",
+      "quoteSha256": "bc72a02c3c729f3c3171333b901640080dc0976c042d228ef5f2cdd55cb4c02b"
+     }
+    ],
+    "dia_kiep:tai_bach": [
+     {
+      "line": 575,
+      "book": "02-palaces",
+      "h2": "财帛宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 15,
+      "t": "00:31:36",
+      "quoteSha256": "b89596a1b2d291a48849f63a1eea84c280748ce41b5a5187e224ef9cee86bbfb"
+     }
+    ],
+    "thien_ma:tai_bach": [
+     {
+      "line": 575,
+      "book": "02-palaces",
+      "h2": "财帛宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 15,
+      "t": "00:31:36",
+      "quoteSha256": "b89596a1b2d291a48849f63a1eea84c280748ce41b5a5187e224ef9cee86bbfb"
+     }
+    ],
+    "thien_ma:thien_di": [
+     {
+      "line": 588,
+      "book": "02-palaces",
+      "h2": "迁移宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 3,
+      "t": "00:20:08",
+      "quoteSha256": "bfd0fc98e3d2eff9a2f422003d5974e8866d9e9292805cd0132df9e433a4a0b2"
+     },
+     {
+      "line": 594,
+      "book": "02-palaces",
+      "h2": "迁移宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:29:14",
+      "quoteSha256": "8a3136ac469f4091db932c6b3c33c17c8a8e4e98230bbff4a3103717f9177709"
+     },
+     {
+      "line": 595,
+      "book": "02-palaces",
+      "h2": "迁移宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:29:53",
+      "quoteSha256": "6ca5349228d72ee6e709b49ba73bf708da51257d623f88245eb1301eeddf3d34"
+     }
+    ],
+    "kinh_duong:thien_di": [
+     {
+      "line": 591,
+      "book": "02-palaces",
+      "h2": "迁移宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:07:17",
+      "quoteSha256": "3ef3a62c4b2a1af5905df807cdcbacd8a107800c13bb85225ad6e9bd7124dad0"
+     },
+     {
+      "line": 596,
+      "book": "02-palaces",
+      "h2": "迁移宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:04:00",
+      "quoteSha256": "96b86dab602c9aa23f56fbbb2e1a28e56063ddc3152ea9ae89534fbf31b97286"
+     }
+    ],
+    "ta_phu:thien_di": [
+     {
+      "line": 596,
+      "book": "02-palaces",
+      "h2": "迁移宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:04:00",
+      "quoteSha256": "96b86dab602c9aa23f56fbbb2e1a28e56063ddc3152ea9ae89534fbf31b97286"
+     }
+    ],
+    "huu_bat:thien_di": [
+     {
+      "line": 596,
+      "book": "02-palaces",
+      "h2": "迁移宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:04:00",
+      "quoteSha256": "96b86dab602c9aa23f56fbbb2e1a28e56063ddc3152ea9ae89534fbf31b97286"
+     }
+    ],
+    "thien_ma:no_boc": [
+     {
+      "line": 604,
+      "book": "02-palaces",
+      "h2": "仆役（交友）宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:27:17",
+      "quoteSha256": "19345616eb961b4bc2125df4c94178754dcc260de933c78550eeed3cbc4deca8"
+     }
+    ],
+    "thien_ma:phu_mau": [
+     {
+      "line": 605,
+      "book": "02-palaces",
+      "h2": "仆役（交友）宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:27:52",
+      "quoteSha256": "51d2cdeff6a9768a1b01acfb2b992fb7a22cf5a6930b8f8163893b565d247c9c"
+     },
+     {
+      "line": 755,
+      "book": "03-patterns",
+      "h2": "一、必定成格（吉格）",
+      "h3": "4. 日月反背（反夹命）",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:41:34",
+      "quoteSha256": "09296c2ecdbadf762ef1815acd5cedc2761a947a083476b3ecc389c005637095"
+     }
+    ],
+    "kinh_duong:quan_loc": [
+     {
+      "line": 626,
+      "book": "02-palaces",
+      "h2": "官禄宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:09:49",
+      "quoteSha256": "0a3bfac9f05b3ac661bcf0c44594a9197b4f1becdb911d6a6c5dfd71673a4471"
+     },
+     {
+      "line": 628,
+      "book": "02-palaces",
+      "h2": "官禄宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:10:34",
+      "quoteSha256": "ddb6db2968b30fefd1d1563a9611733cc99053b6f677ceea4d17b02abc72d9b5"
+     }
+    ],
+    "dia_kiep:quan_loc": [
+     {
+      "line": 641,
+      "book": "02-palaces",
+      "h2": "官禄宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:19:23",
+      "quoteSha256": "c782c0033f056a0ecb9aded429ed73c77db14ab3dc25a6960c2336802db6d2f1"
+     }
+    ],
+    "hoa_tinh:dien_trach": [
+     {
+      "line": 645,
+      "book": "02-palaces",
+      "h2": "田宅宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 3,
+      "t": "01:07:16",
+      "quoteSha256": "15496b333e88fd3ef0c4bf0dd18d5fdd442c3502026f441287188ac063d6b5ce"
+     }
+    ],
+    "huu_bat:phuc_duc": [
+     {
+      "line": 661,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:33:22",
+      "quoteSha256": "0a93f851654901607cef904853227acc4706c561119664f7cd4a7583225be96b"
+     },
+     {
+      "line": 662,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 13,
+      "t": "00:06:58",
+      "quoteSha256": "7f6d9f4932c0a23e548f314abe7e5940850694878e21c70c4da99fbd03a6a769"
+     }
+    ],
+    "da_la:phuc_duc": [
+     {
+      "line": 661,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:33:22",
+      "quoteSha256": "0a93f851654901607cef904853227acc4706c561119664f7cd4a7583225be96b"
+     }
+    ],
+    "linh_tinh:phuc_duc": [
+     {
+      "line": 661,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 9,
+      "t": "00:33:22",
+      "quoteSha256": "0a93f851654901607cef904853227acc4706c561119664f7cd4a7583225be96b"
+     }
+    ],
+    "dao_hoa:phuc_duc": [
+     {
+      "line": 680,
+      "book": "02-palaces",
+      "h2": "福德宫（女命极重要！）",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 23,
+      "t": "00:36:50",
+      "quoteSha256": "f964feb27ed8bc9a36ebcc9e144a6462f3b10bb747e201e67f21a05d8c026f40"
+     }
+    ],
+    "kinh_duong:phu_mau": [
+     {
+      "line": 713,
+      "book": "02-palaces",
+      "h2": "父母宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 27,
+      "t": "00:11:36",
+      "quoteSha256": "790602ebd384307d6ea33f0da96a01fe3fd3a5c43e29b71af16c839847ef77a2"
+     }
+    ],
+    "dia_kiep:phu_mau": [
+     {
+      "line": 716,
+      "book": "02-palaces",
+      "h2": "父母宫",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 25,
+      "t": "00:07:50",
+      "quoteSha256": "c400574f9e355c78444c1d0671ecc3220148570a712f72aa532fd0611f4429e5"
+     }
+    ],
+    "loc_ton:phu_mau": [
+     {
+      "line": 755,
+      "book": "03-patterns",
+      "h2": "一、必定成格（吉格）",
+      "h3": "4. 日月反背（反夹命）",
+      "bvid": "BV1KJsLekEfA",
+      "part": 17,
+      "t": "00:41:34",
+      "quoteSha256": "09296c2ecdbadf762ef1815acd5cedc2761a947a083476b3ecc389c005637095"
+     }
+    ],
+    "kinh_duong:menh": [
+     {
+      "line": 857,
+      "book": "03-patterns",
+      "h2": "二、凶格",
+      "h3": "12. 杀夹杀（七杀破军贪狼遇羊陀火铃）",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:18:58",
+      "quoteSha256": "4b0c384265fceb91a9b762320cbf80990dbc76fa227db7eb80181e448b2d8ebc"
+     }
+    ],
+    "da_la:menh": [
+     {
+      "line": 857,
+      "book": "03-patterns",
+      "h2": "二、凶格",
+      "h3": "12. 杀夹杀（七杀破军贪狼遇羊陀火铃）",
+      "bvid": "BV1KJsLekEfA",
+      "part": 7,
+      "t": "00:18:58",
+      "quoteSha256": "4b0c384265fceb91a9b762320cbf80990dbc76fa227db7eb80181e448b2d8ebc"
+     }
+    ],
+    "da_la:tat_ach": [
+     {
+      "line": 1095,
+      "book": "05-illness",
+      "h2": "煞星入疾厄(开刀、血光、致命伤)",
+      "h3": "总纲",
+      "bvid": "BV1KJsLekEfA",
+      "part": 11,
+      "t": "00:16:45",
+      "quoteSha256": "c7c42c69db43e14c1c0ef7f13f5c4bae99c7924ac8e95dc3041a04b0b14dc9a8"
+     },
+     {
+      "line": 1098,
+      "book": "05-illness",
+      "h2": "煞星入疾厄(开刀、血光、致命伤)",
+      "h3": "总纲",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:31:44",
+      "quoteSha256": "45192e72e4956dcf03014e0ec359f9228302334bd55ce155f0cdc866f8ae04a3"
+     },
+     {
+      "line": 1111,
+      "book": "05-illness",
+      "h2": "疾厄 + 大限/流年 = 判病时点",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:36:54",
+      "quoteSha256": "0c7a53a0e880ac4a408404a04f53ed085ee7e9b8a654f3c2c5339cf04ddfdf8b"
+     }
+    ],
+    "linh_tinh:tat_ach": [
+     {
+      "line": 1095,
+      "book": "05-illness",
+      "h2": "煞星入疾厄(开刀、血光、致命伤)",
+      "h3": "总纲",
+      "bvid": "BV1KJsLekEfA",
+      "part": 11,
+      "t": "00:16:45",
+      "quoteSha256": "c7c42c69db43e14c1c0ef7f13f5c4bae99c7924ac8e95dc3041a04b0b14dc9a8"
+     }
+    ],
+    "hong_loan:tat_ach": [
+     {
+      "line": 1111,
+      "book": "05-illness",
+      "h2": "疾厄 + 大限/流年 = 判病时点",
+      "h3": "",
+      "bvid": "BV1KJsLekEfA",
+      "part": 21,
+      "t": "00:36:54",
+      "quoteSha256": "0c7a53a0e880ac4a408404a04f53ed085ee7e9b8a654f3c2c5339cf04ddfdf8b"
+     }
+    ]
+   }
+  },
+  {
+   "repo": "hoverfu/NiShiSanJi",
+   "commit": "cf8e0b67a4e706f9c670560302cd1bf213f6940a",
+   "files": [
+    {
+     "path": "天纪/2.紫微斗数十二宫.md",
+     "sha256": "da181c4d7e8bf67a3bec349416407619bbc63b688d64b0417393cd0ebe3ba643"
+    },
+    {
+     "path": "天纪/3.星座.md",
+     "sha256": "5000a05f55045433fae91917b2b418352ba2d8b4b73f2fca8af437f06a1e760f"
+    },
+    {
+     "path": "README.md",
+     "sha256": "89ea40e4a149d087fdc4f8163b94283ec54c7f83929ee23f87331c70603e692a"
+    }
+   ],
+   "licence": "No licence file; README states all rights belong to the Ni family and rights holders, personal study only, no commercial use.",
+   "licenceStatus": "ALL_RIGHTS_RESERVED_DECLARED_NO_LICENCE",
+   "school": "Modern lecture notes of the Ni Haixia 天纪 course. Not a classical text.",
+   "witnessClass": "MODERN_SCHOOL_NOTES",
+   "leads": {
+    "hoa_tinh:dien_trach": [
+     {
+      "path": "天纪/2.紫微斗数十二宫.md",
+      "line": 64,
+      "lineSha256": "e64fd5bec1c506a0d2dd89bdd72f8b7651d306766032650989c9add2f23382f8"
+     }
+    ],
+    "ta_phu:menh": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 27,
+      "lineSha256": "e5b4cba78f9e61afbf15324461ece50a995d2ab06eda4848199a94f935f0a56b"
+     }
+    ],
+    "ta_phu:tai_bach": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 27,
+      "lineSha256": "e5b4cba78f9e61afbf15324461ece50a995d2ab06eda4848199a94f935f0a56b"
+     }
+    ],
+    "ta_phu:quan_loc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 27,
+      "lineSha256": "e5b4cba78f9e61afbf15324461ece50a995d2ab06eda4848199a94f935f0a56b"
+     }
+    ],
+    "ta_phu:phuc_duc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 27,
+      "lineSha256": "e5b4cba78f9e61afbf15324461ece50a995d2ab06eda4848199a94f935f0a56b"
+     }
+    ],
+    "huu_bat:menh": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 27,
+      "lineSha256": "e5b4cba78f9e61afbf15324461ece50a995d2ab06eda4848199a94f935f0a56b"
+     }
+    ],
+    "huu_bat:tai_bach": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 27,
+      "lineSha256": "e5b4cba78f9e61afbf15324461ece50a995d2ab06eda4848199a94f935f0a56b"
+     }
+    ],
+    "huu_bat:quan_loc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 27,
+      "lineSha256": "e5b4cba78f9e61afbf15324461ece50a995d2ab06eda4848199a94f935f0a56b"
+     }
+    ],
+    "huu_bat:phuc_duc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 27,
+      "lineSha256": "e5b4cba78f9e61afbf15324461ece50a995d2ab06eda4848199a94f935f0a56b"
+     }
+    ],
+    "kinh_duong:menh": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     },
+     {
+      "path": "天纪/3.星座.md",
+      "line": 161,
+      "lineSha256": "d4aaa21cf8a751e6f79e5694978d5409c71778d0753841dd8e801edcc9812396"
+     }
+    ],
+    "kinh_duong:huynh_de": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "kinh_duong:phu_the": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "kinh_duong:tu_tuc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "kinh_duong:tai_bach": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "kinh_duong:thien_di": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "kinh_duong:quan_loc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "kinh_duong:phu_mau": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "hoa_tinh:menh": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "hoa_tinh:huynh_de": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "hoa_tinh:phu_the": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     },
+     {
+      "path": "天纪/3.星座.md",
+      "line": 111,
+      "lineSha256": "4e932a7a4fffa12558c4dfc43292286da8a0d319cc033b51bce38d22390f106c"
+     }
+    ],
+    "hoa_tinh:tu_tuc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "hoa_tinh:tai_bach": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "hoa_tinh:thien_di": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "hoa_tinh:quan_loc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "hoa_tinh:phu_mau": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "linh_tinh:menh": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "linh_tinh:huynh_de": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "linh_tinh:phu_the": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     },
+     {
+      "path": "天纪/3.星座.md",
+      "line": 111,
+      "lineSha256": "4e932a7a4fffa12558c4dfc43292286da8a0d319cc033b51bce38d22390f106c"
+     }
+    ],
+    "linh_tinh:tu_tuc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "linh_tinh:tai_bach": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "linh_tinh:thien_di": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "linh_tinh:quan_loc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "linh_tinh:phu_mau": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "dia_kiep:menh": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     },
+     {
+      "path": "天纪/3.星座.md",
+      "line": 211,
+      "lineSha256": "40c5361d25dcce06222861d84b8117c52172b08de80ca8ab83a215229462e1c2"
+     }
+    ],
+    "dia_kiep:huynh_de": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     },
+     {
+      "path": "天纪/3.星座.md",
+      "line": 211,
+      "lineSha256": "40c5361d25dcce06222861d84b8117c52172b08de80ca8ab83a215229462e1c2"
+     }
+    ],
+    "dia_kiep:phu_the": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     },
+     {
+      "path": "天纪/3.星座.md",
+      "line": 111,
+      "lineSha256": "4e932a7a4fffa12558c4dfc43292286da8a0d319cc033b51bce38d22390f106c"
+     }
+    ],
+    "dia_kiep:tu_tuc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "dia_kiep:tai_bach": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "dia_kiep:thien_di": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "dia_kiep:quan_loc": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "dia_kiep:phu_mau": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 103,
+      "lineSha256": "c124ffe02abef729f6f8b3f2ed636e6591fe1e9f53f79b0c131f0ebcb496aaed"
+     }
+    ],
+    "da_la:menh": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 161,
+      "lineSha256": "d4aaa21cf8a751e6f79e5694978d5409c71778d0753841dd8e801edcc9812396"
+     }
+    ],
+    "hong_loan:menh": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 171,
+      "lineSha256": "cd5797fb7c1c2985fc398fb2cf82b737a4b689b08ab3a55d5d6f338b8749718e"
+     }
+    ],
+    "hong_loan:phu_the": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 173,
+      "lineSha256": "041078c38e4019613e5b0d513f531b10129fbc61c478a9fdcef3f1a5d581cefd"
+     }
+    ],
+    "hong_loan:tai_bach": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 173,
+      "lineSha256": "041078c38e4019613e5b0d513f531b10129fbc61c478a9fdcef3f1a5d581cefd"
+     }
+    ],
+    "hong_loan:phu_mau": [
+     {
+      "path": "天纪/3.星座.md",
+      "line": 173,
+      "lineSha256": "041078c38e4019613e5b0d513f531b10129fbc61c478a9fdcef3f1a5d581cefd"
+     }
+    ]
+   }
+  },
+  {
+   "repo": "Renhuai123/ziwei-doushu",
+   "commit": "d4ae2ac231a47146d9e2801fc9a017d712cb3289",
+   "files": [
+    {
+     "path": "lib/classics/data/quanshu.ts",
+     "sha256": "7a6aade3d467064a9b3f44dc9a2a8f34f5953bb12e802388664588efb5e3b3bd"
+    },
+    {
+     "path": "lib/classics/data/quanji.ts",
+     "sha256": "1269cdb36dc39a8eca375a1451bc5240c7174f161dfecbec0984a9a5cb0f58ae"
+    },
+    {
+     "path": "lib/classics/data/gusuifu.ts",
+     "sha256": "9e0155d31810c51a43255e0ee13d14f51a0211e9ad66f3f0615b9a93c6e9d675"
+    },
+    {
+     "path": "DATASET-LICENSE",
+     "sha256": "0a932a7cbbeef3304acf598f0fcb04ae3123089252401a282c1022602f9746e3"
+    },
+    {
+     "path": "LICENSE",
+     "sha256": "c0214b387494be5b7a6d3e7bf62897e43dd425c2b77f42e20925029252275be4"
+    }
+   ],
+   "licence": "Code MIT; DATASET-LICENSE claims the 古籍原文 files are public domain.",
+   "licenceStatus": "PUBLIC_DOMAIN_CLAIMED_BY_REPO_UNVERIFIED",
+   "school": "Labelled 紫微斗数全书 / 全集 (Ming) but the paragraphs are short modern summaries in simplified Chinese with modern vocabulary (for example qs-1-2). They do not reproduce the Juan 2 or Juan 3 wording captured in this repository.",
+   "witnessClass": "REJECTED_AS_CLASSICAL_WITNESS_MODERN_PARAPHRASE",
+   "leads": {
+    "ta_phu:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     },
+     {
+      "path": "lib/classics/data/gusuifu.ts",
+      "line": 161,
+      "lineSha256": "4f248e886c8bc12b788977dca8286010156380abb23b39b8eb377c3b4c5a5838"
+     }
+    ],
+    "huu_bat:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     },
+     {
+      "path": "lib/classics/data/gusuifu.ts",
+      "line": 161,
+      "lineSha256": "4f248e886c8bc12b788977dca8286010156380abb23b39b8eb377c3b4c5a5838"
+     }
+    ],
+    "van_xuong:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     }
+    ],
+    "van_khuc:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     }
+    ],
+    "thien_khoi:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     }
+    ],
+    "thien_viet:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     }
+    ],
+    "kinh_duong:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     }
+    ],
+    "da_la:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     }
+    ],
+    "hoa_tinh:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     }
+    ],
+    "linh_tinh:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     }
+    ],
+    "dia_khong:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     },
+     {
+      "path": "lib/classics/data/gusuifu.ts",
+      "line": 187,
+      "lineSha256": "0d0ea67f8ad721372e921d570727a10a10fdc598f58a73ec83f74d3641df3330"
+     }
+    ],
+    "dia_kiep:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 35,
+      "lineSha256": "352603375ac817ff45635f5531e8ba84c3b340fc82b73d33d4a61922ca3bf63b"
+     },
+     {
+      "path": "lib/classics/data/gusuifu.ts",
+      "line": 187,
+      "lineSha256": "0d0ea67f8ad721372e921d570727a10a10fdc598f58a73ec83f74d3641df3330"
+     }
+    ],
+    "loc_ton:tai_bach": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 51,
+      "lineSha256": "66141b1221024f243d97ee76525c444d51ac5ce80c4b810ea309f58d4123b504"
+     }
+    ],
+    "dao_hoa:phu_the": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 78,
+      "lineSha256": "004262b17a7ec0c15221fb3a5133a415bf26ded44a320f0773fb9ff607c36c19"
+     }
+    ],
+    "loc_ton:menh": [
+     {
+      "path": "lib/classics/data/quanshu.ts",
+      "line": 136,
+      "lineSha256": "f397e121e99aba4bdb5ed2d460bd26a9e7dd3c3860ff2b51b55f3bef991d0157"
+     },
+     {
+      "path": "lib/classics/data/quanji.ts",
+      "line": 175,
+      "lineSha256": "3df217d4e832f9f4d8beb2172b6e2cea2a6e7e1258a7d5b361d33c31bccdf4fe"
+     }
+    ]
+   }
+  }
+ ]
+}

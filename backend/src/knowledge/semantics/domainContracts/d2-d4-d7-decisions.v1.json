@@ -1,0 +1,42 @@
+{
+  "schema": "b3.domain-decisions/1",
+  "id": "D2-D4-D7-DFR/1",
+  "status": "AI_DECISION_PENDING_OWNER_ADOPTION",
+  "statusNote": "Versioned decision spec for the minimal D-2, D-4 and D-7 adoptions (contracts MDC-D2/1, MDC-D4/1, MDC-D7/1). It activates nothing. A decision here becomes active only through an owner adoption record that names it, is pinned in adoptionPins.v2.json, is in scope of a pinned AUTHORITY_V2 scope extension and is present on the trusted base. The spec names no owner, reviewer or signatory, authenticates no source and clears no rights. It shares no statement with M3-DFR/1, P2-DFR/1 or P2-BR-DFR/1; those are unchanged.",
+  "preparedOn": "2026-11-16",
+  "baseline": { "branch": "domain/d2-d4-d7-adoption-readiness", "commit": "1120e1f4" },
+  "decisions": [
+    {
+      "id": "D2-DFR/1",
+      "contract": "MDC-D2/1",
+      "record": { "path": "docs/planning/adoption/pending/D2/D2.decision-record.md", "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97" },
+      "underlyingContract": { "path": "docs/planning/D2_FORMATION_AUTHORITY_CONTRACT.md", "sha256": "63dd5abf4f21d5128a254bc7b154378656fd46ccb552d0aaf8dfd9a1415ffd58" },
+      "statements": [
+        { "id": "S1", "decision": "D2-STRUCT", "package": ["D2P-1", "D2P-4", "D2P-10"], "requires": [] },
+        { "id": "S2", "decision": "D2-DIGEST", "package": ["D2P-2"], "requires": [] },
+        { "id": "S3", "decision": "D2-UNIT", "package": ["D2P-9"], "requires": ["D2-STRUCT", "D2-DIGEST"] }
+      ],
+      "notAdopted": ["D2P-3 conflict variant groups", "D2P-5 zone conventions", "D2P-6 qualifier effects", "D2P-7 undefined source sets", "D2P-8 formation operands", "D2P-11 runtime formula changes"]
+    },
+    {
+      "id": "D4-DFR/1",
+      "contract": "MDC-D4/1",
+      "record": { "path": "docs/planning/adoption/pending/D4/D4.decision-record.md", "sha256": "2c63c38a16fe2349ea5152d637b190cfbcfb8ec75fc48fd65d81715d48b4da22" },
+      "underlyingContract": { "path": "docs/planning/D4_SYNTHESIS_METHOD_CONTRACT.md", "sha256": "310fa192de50682e26e5954014099c8b8e2a653dc8279f66da73769112bc7979" },
+      "statements": [
+        { "id": "S1", "decision": "D4-A", "package": ["D4-R1", "D4-R2", "D4-R3", "D4-R4", "D4-R5", "D4-R6", "D4-R7"], "requires": [] }
+      ],
+      "notAdopted": ["Any synthesis text or publication", "An entailment successor contract", "A public synthesis contract", "D4-B as method authority", "D4-C"]
+    },
+    {
+      "id": "D7-DFR/1",
+      "contract": "MDC-D7/1",
+      "record": { "path": "docs/planning/adoption/pending/D7/D7.decision-record.md", "sha256": "7f1d2009bf3b559d94a30fef495abc0a9822fe0dcadeaf6ae0759228ccfa7d49" },
+      "underlyingContract": { "path": "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md", "sha256": "1351d2761be80e50875bf1c159cee32c0659fe64b9078e59129f016f2c363ca7" },
+      "statements": [
+        { "id": "S1", "decision": "D7-LN1", "package": ["LN-1 calculation only: LUU_THAI_TUE_QUANSHU_YEAR_BRANCH"], "requires": [] }
+      ],
+      "notAdopted": ["DV-1..DV-4 (Đại Vận profiles)", "TV-1..TV-3 (Tiểu Vận profiles)", "LN-2, LN-3, LN-4", "TH-1, TH-2 (period Tứ Hóa)", "E-4b year boundary for clause use", "Any period meaning or prose"]
+    }
+  ]
+}
