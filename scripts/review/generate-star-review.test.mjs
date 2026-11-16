@@ -15,9 +15,9 @@ import { RELEASED_STAR_IDS, withoutApprovals } from '../../backend/test/fixtures
 
 // Repository-data presentation regressions, not independent source authentication or human approvals.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-// After every committed AI decision (the latest, the r8 approvals of the main library, are dated 2026-11-16T05:37:04Z),
+// After every committed AI decision (including the REVISIONS-5/6 approvals and rejection on 2026-11-16T08:18:39Z),
 // so the evaluation at NOW derives exactly the committed artifact.
-const NOW = Date.parse('2026-11-16T06:00:00Z');
+const NOW = Date.parse('2026-11-16T09:00:00Z');
 const INPUTS = readReviewInputs(ROOT);
 const LIBRARY = JSON.parse(INPUTS.packet);
 const packets = (inputs = INPUTS) => buildReviewPackets(inputs, { now: NOW });
@@ -103,10 +103,10 @@ test('digest matches canonical content helper and editorial projection, without 
     }
 });
 
-test('current publication: exactly RELEASED_STAR_IDS RELEASED (consistent with the canonical inputs), 3 WITHHELD, all four empty legacy human-review gates visible', () => {
+test('current publication: exactly RELEASED_STAR_IDS RELEASED (consistent with the canonical inputs), 1 WITHHELD, all four empty legacy human-review gates visible', () => {
     const output = packets();
     assert.deepEqual(JSON.parse(INPUTS.artifact).stars.filter((star) => star.publication === 'released').map((star) => star.starId), RELEASED_STAR_IDS);
-    assert.deepEqual(EXPECTED_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), ['thai_duong', 'thai_am', 'thien_luong']);
+    assert.deepEqual(EXPECTED_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), ['thien_luong']);
     for (const starId of EXPECTED_IDS) {
         const markdown = output.get(`${starId}.md`);
         const header = jsonBlocks(markdown).find((value) => value?.starId === starId && Object.hasOwn(value, 'committedArtifactPublication'));

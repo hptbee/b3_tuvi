@@ -1,0 +1,215 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "star-library-v2",
+  "policy": "OD-REV-CLAIMS-02 main-library successor revisions (thai_duong.r2, thai_am.r2, thien_luong.r2): resolve structured-field contradictions left by REVISIONS-3.json .r1 patches alongside final prose cleanups. Every changed record gets a new contentDigest and remains WITHHELD (AI_NO_DECISION) until a genuine independent AI editorial review approves that exact digest.",
+  "revisions": [
+    {
+      "revisionId": "thai_duong.r2",
+      "starId": "thai_duong",
+      "base": {
+        "recordId": "star-library-v2.thai_duong",
+        "contentDigest": "7b921497949e50bd15f0e222f9ad907767f52159060f15560551936b439358c5",
+        "sourceRevision": "391f6f7741b8eee6253ea5e6398be442eaa1348c9cd2aaaeaab015eafa15876a",
+        "editorialVersion": "skv2-editorial-3+thai_duong.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+thai_duong.r1+thai_duong.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/thai_duong-81e5229ab2ac.json",
+        "reviewedDigest": "81e5229ab2ac54ad3eaa21f1cff4b1a4b51f6868197cc3e60408a2896a0418fc",
+        "decision": "rejected"
+      },
+      "patch": {
+        "explainerVi": [
+          "Theo sách cổ, Thái Dương hành Hỏa, hóa khí là Quý, chỉ sự cao sang, danh giá. Sao được ghi là chủ cung Quan Lộc, cung nói về công danh, sự nghiệp.",
+          "Về nhóm sao, mọi nguồn được dẫn đều ghi Thái Dương thuộc cả Nam Đẩu lẫn Bắc Đẩu: bảng tra ở bản chép chính ghi như vậy, và một bản chép từ một bản in khác cũng ghi như vậy.",
+          "Ở mặt thuận lợi, lớp vấn đáp nói Thái Dương làm cho người có quý khí, làm được việc văn lẫn việc võ, và khi các sao tốt tụ lại thì đem đến điềm lành. Về tính cách, phần mô tả riêng tả người có sao nhập miếu là tướng mạo đường hoàng, lòng nhân từ, thích giúp đỡ, chu cấp cho người; lớp vấn đáp tả người có sao ở Thân, Mệnh là rất thông minh, nhân ái, độ lượng rộng rãi, lại trung trực, cương trực, không so đo chuyện phải trái.",
+          "Chủ đề quan trọng nhất của Thái Dương là sự phụ thuộc vào độ sáng, và sách cổ nêu hai phía với sức nặng như nhau. Phần mô tả riêng ghi: sao ở miếu, vượng thì suốt đời giàu sang; ở thế hãm thì dù hóa Quyền, hóa Lộc vẫn là hung, đường quan lộc cũng không hiển đạt, trước siêng sau lười, thành bại không đều, rời quê, xa tổ nghiệp thì có thể tốt. Phần này cũng ghi độ sáng còn tùy giờ sinh: sinh ban đêm thì sao hãm, sinh ban ngày thì sao miếu, vượng. Lớp vấn đáp nói khi sao gặp nơi tối thì lao tâm, tốn sức, và tả theo vị trí: ở Dần, Mão là mặt trời mới mọc, ở Thìn, Tỵ là lên điện, ở Ngọ là mặt trời giữa trời, chủ đại phú quý; ở Mùi, Thân là lệch về tây, làm việc trước siêng sau nhác; ở Dậu là mặt trời lặn, quý mà không hiển, đẹp mà không thực; ở Tuất, Hợi, Tý là mất ánh sáng, lại gặp Cự Môn thì cả đời vất vả, nghèo, bận rộn.",
+          "Về người thân, lớp vấn đáp ghi Thái Dương là sao chỉ cha trong lá số nam và là sao chỉ chồng trong lá số nữ. Khi sao ở cung Phụ Mẫu của người nam, lớp này ghi sao có ánh sáng thì tốt, không có ánh sáng thì khắc cha. Ở cung Phu Thê, người nam có nhiều sao tốt tụ lại thì có thể nhờ vợ mà được quý; sao hãm lại gặp sát tinh thì hại vợ, không tốt. Với lá số nữ, phần mô tả riêng ghi sao nhập miếu, vượng thì giúp chồng, lợi con; còn ở thế hãm lại gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ, Địa Kiếp thì nghèo hèn, tàn tật, dù vẫn là người đàn bà trinh tiết; với người tu hành thì cũng giữ nết trong sạch.",
+          "Về sức khỏe, phần mô tả riêng ghi Thái Dương ở thế hãm, bị Kình Dương, Đà La xung phá mà thêm hung sát thì mang tật, gặp Hóa Kỵ thì có tật ở mắt. Lớp vấn đáp cũng ghi sao ở nơi mất ánh sáng (Tuất, Hợi, Tý, đứng liền sau câu gặp Cự Môn) thì còn chủ mắt có tổn thương. Đây là lời sách cổ theo những điều kiện nêu trên, không phải chẩn đoán cho ai."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Thái Dương theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng, giờ sinh và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Ngoài những gì nêu trên, sách cổ còn nhiều lời đoán kèm điều kiện cụ thể, cả tốt lẫn xấu: theo năm sinh, theo từng cung, theo các sao hội cùng, theo nam nữ và theo vận hạn, về công danh, tiền của, nhà cửa, hôn nhân, con cái, sức khỏe và tuổi thọ. Mục giới thiệu chung này không trình bày hết các lời đoán đó, và không phải là dự đoán về những điều đó cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; bản chép dùng ở đây chưa được đối chiếu với bản in gốc. Riêng phần bảng tra được so thêm với một bản chép từ một ấn bản khác, và hai bản ghi giống nhau.",
+          "Vai trò sao chỉ cha, sao chỉ chồng, các lời về người thân ở cung Phụ Mẫu, Phu Thê và lời về mắt của lớp vấn đáp đều chỉ dựa trên lớp vấn đáp, là lớp văn bản thuộc cùng dòng bản chép với phần mô tả riêng, nên không phải là xác nhận độc lập."
+        ],
+        "claimsPatch": {
+          "governsOtherVi": "Ngoài cung Quan Lộc, lớp vấn đáp còn ghi Thái Dương là sao chỉ cha trong lá số nam và sao chỉ chồng trong lá số nữ.",
+          "disputeNotes": {
+            "dipper": null
+          },
+          "gaps": [
+            "Vietnamese practice commonly classes this star as Trung thiên; no committed witness supports either view beyond W2, which records Nam and Bắc đẩu.",
+            "V1 gap kept: the Trung thiên classification common in Vietnamese practice has no committed witness."
+          ]
+        }
+      },
+      "citationsUsed": [
+        "W2:69-69",
+        "W2:164-164",
+        "QA_thai_duong:3-3",
+        "QA_thai_duong:5-5",
+        "QA_thai_duong:7-7",
+        "W1_K:123-123",
+        "W2:165-170",
+        "W2:171-174",
+        "W2:175-178",
+        "W2:179-181",
+        "QA_thai_duong:12-14",
+        "QA_thai_duong:15-15"
+      ],
+      "rationale": [
+        {
+          "finding": "thai_duong-81e5229ab2ac.json polarity_preservation MEDIUM: facts.governs.otherVi and gaps still state sex-conditioned father/husband role and eye-health reading were withheld, contradicting .r1 prose that restored them.",
+          "change": "Under OD-REV-CLAIMS-02, claimsPatch.governsOtherVi now states the sourced father/husband role from QA_thai_duong:3; obsolete withheld-theme entries are pruned from gaps; dipper internal disputeNote carrying uncited modern practice is removed; limitationsVi[4] removes machine-transcription wording to match approved entries."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "antigravity-orchestrator",
+        "model": "gpt-oss-120b",
+        "method": "governed structured-field and prose alignment under OD-REV-CLAIMS-02 from committed REVISIONS-3.json .r1, original cited lines, and thai_duong-81e5229ab2ac.json"
+      }
+    },
+    {
+      "revisionId": "thai_am.r2",
+      "starId": "thai_am",
+      "base": {
+        "recordId": "star-library-v2.thai_am",
+        "contentDigest": "a171275d099b9a7ac0c576826c04450745a7756bf9bb3d1e4928c43b61e1268f",
+        "sourceRevision": "39e1392f5dc3cbee0c394071270e1ac658a08ee61afb161d2a60ba62f21975ae",
+        "editorialVersion": "skv2-editorial-3+thai_am.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+thai_am.r1+thai_am.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/thai_am-8ffde51a350a.json",
+        "reviewedDigest": "8ffde51a350a77e0cd01fab5b47d8963f110cd027946a9a4d53627359278ddcc",
+        "decision": "rejected"
+      },
+      "patch": {
+        "summaryVi": "Sách cổ gọi Thái Âm là tinh hoa của nước, sánh đôi với mặt trời, và gắn sao với của cải, nhà đất. Phần mô tả riêng của sao tả người có Thái Âm ở cung Mệnh là ôn hòa, thanh tú, ngay thẳng, thông minh, học rộng và lập nên công danh. Sao được xem là mẫu tinh (sao chỉ mẹ) và thê tinh (sao chỉ vợ). Tốt hay xấu của Thái Âm tùy rất nhiều vào độ sáng: theo đoạn thứ hai của lớp vấn đáp, sao có ánh sáng là phúc, mất sáng hãm địa thì ắt là hung. Phần mô tả riêng còn ghi rằng khi gặp thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chủ tửu sắc tà dâm, hạ tiện, yểu chiết.",
+        "explainerVi": [
+          "Theo sách cổ, Thái Âm hành Thủy. Về nhóm sao, mọi nguồn được dẫn đều ghi sao thuộc cả Nam Đẩu lẫn Bắc Đẩu: bảng tra ở bản chép chính, phần mô tả riêng và một bản chép từ ấn bản khác đều ghi như vậy.",
+          "Hóa khí của Thái Âm được ghi là Phú, tức giàu có; tuy vậy, đoạn thứ hai của lớp vấn đáp lại ghi là Lộc, và chưa rõ chữ này nói về hóa khí riêng của sao hay về Hóa Lộc trong Tứ Hóa. Về cung chủ, các nguồn cũng ghi khác nhau: bảng tra ở bản chép chính, và một bản chép từ một ấn bản khác, ghi sao chủ cả cung Tài Bạch và cung Điền Trạch; còn phần mô tả riêng của sao và lớp vấn đáp chỉ nêu cung Điền Trạch, cung nói về nhà cửa, đất đai.",
+          "Ngoài vai trò chủ Điền Trạch, phần mô tả riêng ghi Thái Âm là mẫu tú (sao chỉ mẹ) và cũng là thê tinh (sao chỉ vợ), không kèm điều kiện nam nữ. Đoạn thứ nhất của lớp vấn đáp ghi: với nam, sao là thê tú, lại là mẫu tinh; đoạn thứ hai của lớp vấn đáp thì ghi rằng nam hay nữ có sao này đều lấy làm mẫu tinh, lại là thê tú.",
+          "Về tính cách, phần mô tả riêng tả người có Thái Âm ở cung Mệnh là mặt vuông tròn, tâm tính ôn hòa, thanh tú, ngay thẳng, thông minh, ưa hoa, rượu và văn chương, học rộng và lập nên công danh. Đoạn thứ nhất của lớp vấn đáp tả người là thông minh tuấn tú, bẩm tính đoan nhã, thuần hậu. Đoạn ấy cũng ghi: Thái Âm cùng Văn Khúc ở Thân, Mệnh thì là người thuộc chín dòng, làm nghề thuật số.",
+          "Như mặt trăng có lúc thượng huyền, hạ huyền, đoạn thứ nhất của lớp vấn đáp nói thượng huyền là thời cơ cốt yếu, hạ huyền là thế giảm uy. Ở mặt thuận lợi, đoạn này ghi: Nhật ở Mão, Nguyệt ở Dậu đều là vượng địa, là nền của phú quý; Mệnh ở cung có ánh trăng sáng lại có các sao tốt hội đủ thì là cách hưởng phúc. Đoạn thứ hai của lớp vấn đáp ghi Thái Âm ở Thân, Mệnh nơi miếu, vượng có các sao tốt tụ lại thì chủ giàu sang. Ở mặt bất lợi, đoạn thứ nhất ghi: ở hãm địa thì mang tiếng sa sút, yếu kém, và dù thượng huyền hay hạ huyền vẫn lấy việc không gặp Cự Môn là tốt. Đoạn thứ hai coi Mão, Thìn, Tỵ, Ngọ, Mùi là hãm địa, Dậu, Tuất, Hợi, Tý, Sửu là đắc viên, và ghi: sao có ánh sáng là phúc, mất sáng hãm địa thì ắt là hung; tuy là sao thuần hòa, nhưng mất sáng lại bị chế thì không tốt. Phần mô tả riêng còn ghi: ở hãm địa, dù hóa Khoa, Quyền, Lộc là hóa cát, vẫn phải luận là hung; người như vậy ra ngoài, xa tổ quán thì tốt.",
+          "Về Thân và nữ mệnh, phần mô tả riêng ghi Thái Âm ở Thân thì có việc theo mẹ, làm con kế; đoạn thứ nhất của lớp vấn đáp ghi tương tự: theo mẹ, làm con kế, hoặc xa tổ, làm con nuôi họ khác. Với nữ mệnh, phần mô tả riêng ghi gặp Thái Dương nhập miếu thì được phong tặng phu nhân; nếu ở hãm địa thì hại chồng, khắc con, vào hạng thiếp kỹ.",
+          "Lời cảnh báo nặng nhất nằm ở phần mô tả riêng: tiếp đó, nếu gặp thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chủ tửu sắc tà dâm, hạ tiện, và sách cổ xem là dấu hiệu chết yểu (yểu chiết) theo quan niệm truyền thống. Câu này đứng ngay sau câu nói về Thái Âm ở hãm địa, nên cũng có thể được hiểu trong ngữ cảnh đó; sách chỉ nêu đúng bốn sao này. Đoạn thứ nhất của lớp vấn đáp ghi: Thân, Mệnh có Thái Âm mà gặp sát tinh xung phá thì luận là thương tàn, trừ khi là tăng sĩ, đạo sĩ thì lại được điều tốt lành. Đoạn thứ hai của lớp vấn đáp ghi: ghét Cự Môn đến quấn, sợ Kình Dương, Đà La cùng cung, Liêm Trinh phạm vào, Thất Sát xung chiếu, e không phải nơi đắc ý và bị luận là thương tàn. Đây là lời của sách cổ về các tổ hợp sao, không phải dự đoán cho một người nào."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Thái Âm theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Sách cổ còn nhiều lời đoán kèm điều kiện cụ thể, cả tốt lẫn xấu, về giàu sang, quan lộc, nghèo khó, hôn nhân, cha mẹ, vợ chồng, con cái, bệnh tật và tuổi thọ: theo từng cung miếu, hãm, theo năm sinh, theo nam nữ, khi ở các cung Tật Ách, Phụ Mẫu hay theo vận hạn. Ngoài những lời đã nêu ở trên, mục giới thiệu chung này không trình bày hết các lời đoán đó.",
+          "Các lời của sách cổ về thương tàn hay chết yểu nêu ở trên là quan niệm truyền thống được dẫn lại, không phải là dự đoán về sức khỏe hay tuổi thọ cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; bản chép dùng ở đây chưa được đối chiếu với bản in gốc. Riêng phần bảng tra được so thêm với một bản chép từ một ấn bản khác.",
+          "Hai đoạn của lớp vấn đáp thuộc cùng dòng bản chép với phần mô tả riêng, nên không phải là xác nhận độc lập.",
+          "Hóa khí và cung chủ của Thái Âm được các nguồn ghi khác nhau, nên được xem là chưa chắc chắn."
+        ],
+        "claimsPatch": {
+          "governsOtherVi": "Bảng tra ở bản chép chính và bản chép đời Minh ghi sao chủ cả cung Tài Bạch và cung Điền Trạch; phần mô tả riêng và lớp vấn đáp chỉ nêu cung Điền Trạch, đồng thời ghi sao là mẫu tú (sao chỉ mẹ) và thê tinh (sao chỉ vợ).",
+          "themePolarities": {
+            "wealth_and_property": "favourable"
+          },
+          "disputeNotes": {
+            "dipper": null
+          },
+          "gaps": [
+            "Vietnamese practice commonly classes this star as Trung thiên; no committed witness supports either view beyond W2, which records Nam and Bắc đẩu.",
+            "V1 gap kept: the Trung thiên classification has no committed witness."
+          ]
+        }
+      },
+      "citationsUsed": [
+        "W2:74-74",
+        "W2:254-254",
+        "QA_thai_am:3-3",
+        "QA_thai_am:5-5",
+        "W1_K:130-130",
+        "W2:255-258",
+        "W2:259-263",
+        "W2:264-266",
+        "W2:267-270"
+      ],
+      "rationale": [
+        {
+          "finding": "thai_am-8ffde51a350a.json polarity_preservation MEDIUM + escalation LOW: governs.otherVi and gaps still state gender/kinship roles are excluded; wealth_and_property was neutral despite 化富 / 吉集主富貴; .r1 named uncited commentator 'Hi Di tiên sinh' (line 4 of qa-am-excerpt.txt is uncited) and uncited modern Vietnamese Trung thiên practice in explainerVi[0].",
+          "change": "Under OD-REV-CLAIMS-02, claimsPatch updates governsOtherVi to match the three cited layers, sets wealth_and_property polarity to favourable, removes internal dipper disputeNote, and prunes the obsolete mother_wife_symbol gap. Prose replaces 'lời bình Hi Di tiên sinh' with generic 'đoạn thứ nhất/thứ hai của lớp vấn đáp', removes uncited modern Trung thiên from explainerVi[0], adds W2:254's female clause, and harmonizes limitationsVi[3],[5],[6]."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "antigravity-orchestrator",
+        "model": "gpt-oss-120b",
+        "method": "governed structured-field and prose alignment under OD-REV-CLAIMS-02 from committed REVISIONS-3.json .r1, original cited lines, and thai_am-8ffde51a350a.json"
+      }
+    },
+    {
+      "revisionId": "thien_luong.r2",
+      "starId": "thien_luong",
+      "base": {
+        "recordId": "star-library-v2.thien_luong",
+        "contentDigest": "b3466a8a8d181c9c2c6a1a41ea4205689b2a0e9c8f7f47e73231307eb7e01cb8",
+        "sourceRevision": "bcc2c5f25613450895d87245ed4b9fe23a6e2a4766961af0fe30db7b2ee52936",
+        "editorialVersion": "skv2-editorial-3+thien_luong.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+thien_luong.r1+thien_luong.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/thien_luong-9fcb8e8ac489.json",
+        "reviewedDigest": "9fcb8e8ac489612ced20f2fa73c3bc10048a374476de9904586ec8cd7cc00c6a",
+        "decision": "rejected"
+      },
+      "patch": {
+        "explainerVi": [
+          "Về thuộc tính, bảng tra và phần mô tả riêng ghi Thiên Lương hành Thổ, thuộc Nam Đẩu, hóa khí là Ấm, nghĩa là che chở, bảo bọc như bóng cây; một bản chép đời Minh của bảng tra cũng ghi như vậy. Về cung chủ, bảng tra ở cả hai bản chép và phần mô tả riêng không ghi cung nào mà chỉ có câu nói sao chủ về thọ.",
+          "Câu ấy có hai cách đọc: có cách hiểu là sao chủ về thọ, có cách hiểu là sao chính là Thọ tinh. Cả hai cách đều gắn sao với ý thọ, nhưng chưa có cách đọc duy nhất.",
+          "Phần mô tả riêng tả người có Thiên Lương là đôn hậu, chững chạc, thanh tú; thông minh, cương trực; lòng không thiên tư, không cong vạy, thích cứu giúp, bố thí; và ghi là có thọ. Ghi chú của B3: chữ thọ ở đây là lời ghi của sách cổ, không phải dự đoán cho ai, và chính đoạn này cũng có lời đoán chết yểu với điều kiện nêu dưới đây.",
+          "Cũng trong phần mô tả riêng, sách cổ ghi Thiên Lương đi cùng Thiên Cơ thì ở chốn hàn lâm, giỏi bàn việc binh; được Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc hội tốt thì ra ngoài làm tướng, vào triều làm tể tướng. Sao phải ở vị trí miếu mới giàu sang; ở hãm địa mà gặp Hỏa Tinh và Kình Dương thì phá cách, sách cho là chủ hèn kém, cô độc, góa bụa, chết yểu. Sách còn ghi gặp Thiên Cơ cùng sao Hao và sát tinh thì thanh nhàn, người tu hành được ban sắc phong; người sinh năm Nhâm an Mệnh ở Hợi, Mão, Mùi thì giàu sang đều đủ.",
+          "Ở phần riêng cho nữ mệnh, sách ghi người nữ có Thiên Lương có chí như đàn ông; ở miếu thì giàu sang, ở hãm địa thêm sát tinh thì sách cho là hại chồng, khắc con và còn dâm tiện.",
+          "Phần thơ cho nam mệnh khen sao là mạnh trong số, hình thần vững chãi, tính ôn lương; gặp Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc thì giàu sang, đứng hàng triều đình; gặp Thiên Cơ, Thái Dương, Văn Xương, Tả Phụ, Hữu Bật, ở miếu tại Tý, Ngọ, Dần, Thân thì quan chức thanh hiển tới hàng Tam công. Cũng phần thơ ấy ghi Thiên Lương gặp Hỏa Tinh ở cung nhàn, lại gặp Đà La và sát tinh thì càng hung: cô độc, hình khắc, mang tật, phá tán gia tài, chỉ nên vào cửa chùa hoặc sống bằng tay nghề; Thiên Cơ, Thiên Lương ở Thìn, Tuất thì lợi không nhỏ, còn gặp Phá Quân ở Mão, Dậu thì không tốt, và người nữ gặp cách ấy thì sách cho là cô độc, khắc chồng, hại con, giữ phòng không.",
+          "Phần thơ về vận hạn ghi hai hạn gặp Thiên Lương thì nhiều phúc; thêm sao tốt và ở miếu thì quý tới nhất phẩm; hạn đến Thiên Lương thì thăng quan, tiến chức, người thường cũng đủ lương ăn; sao giữ hạn thì thọ được kéo dài, mưu việc tốt đẹp. Nhưng nếu gặp Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hợp lại thì sách ghi phải phòng một tai ách và cảnh nhà tan."
+        ],
+        "claimsPatch": {
+          "governsOtherVi": "Bảng tra ở cả hai bản chép và phần mô tả riêng không ghi cung chủ nào cho Thiên Lương, chỉ ghi câu chủ về thọ (với hai cách đọc: chủ về thọ hoặc là Thọ tinh).",
+          "themePolarities": {
+            "weighty_refined_bearing": "favourable"
+          },
+          "disputeNotes": {
+            "governs.palace": null
+          },
+          "dropExternalDisputes": true,
+          "gaps": [
+            "no IZQA (諸星問答…) excerpt in repo for 天梁",
+            "all themes rest on W2 L78 and L332 only",
+            "Temperament themes other than shelter and longevity rest on W2 L332 only in committed files."
+          ]
+        }
+      },
+      "citationsUsed": [
+        "W2:78-78",
+        "W2:332-332",
+        "W1_K:134-134",
+        "W2:59-59",
+        "W2:333-333",
+        "W2:334-338",
+        "W2:339-343",
+        "W2:344-347"
+      ],
+      "rationale": [
+        {
+          "finding": "thien_luong-9fcb8e8ac489.json source_fidelity MEDIUM + unsupported_assertions MEDIUM + provenance_and_rights_constraints MEDIUM + .r1 escalation polarity_preservation LOW: facts.governs.otherVi, disputedReadings[1], disputeNotes['governs.palace'], and external WS1 gaps referenced uncommitted external WS1 and verification-status wording; weighty_refined_bearing was neutral despite 厚重清秀.",
+          "change": "Under OD-REV-CLAIMS-02, claimsPatch updates governsOtherVi cleanly without uncommitted external-witness allusions or verification-status wording, sets weighty_refined_bearing polarity to favourable, removes internal governs.palace disputeNote, drops uncommitted external-evidence dispute WS1 (keeping the cited 主壽星 parse dispute), and prunes WS1-specific gaps while keeping honest repo-coverage gaps."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "antigravity-orchestrator",
+        "model": "gpt-oss-120b",
+        "method": "governed structured-field and prose alignment under OD-REV-CLAIMS-02 from committed REVISIONS-3.json .r1, original cited lines, and thien_luong-9fcb8e8ac489.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "star-library-v2",
+  "policy": "OD-REV-CLAIMS-02 successor revision thien_luong.r3 addressing all MEDIUM and actionable LOW findings in docs/knowledge/releases/star-library-v2/ai-reviews/thien_luong-740f0f2c78fc.json.",
+  "revisions": [
+    {
+      "revisionId": "thien_luong.r3",
+      "starId": "thien_luong",
+      "base": {
+        "recordId": "star-library-v2.thien_luong",
+        "contentDigest": "740f0f2c78fc66ae03fa83eb248a2e6f7256deebd5b397aa3e07e5af178dbdc3",
+        "sourceRevision": "924f1dc43ba450710692c6bf08f7c1d059b03fbb47353a0b7b38eefe97a16ba1",
+        "editorialVersion": "skv2-editorial-3+thien_luong.r1+thien_luong.r2"
+      },
+      "editorialVersion": "skv2-editorial-3+thien_luong.r1+thien_luong.r2+thien_luong.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/thien_luong-740f0f2c78fc.json",
+        "reviewedDigest": "740f0f2c78fc66ae03fa83eb248a2e6f7256deebd5b397aa3e07e5af178dbdc3",
+        "decision": "rejected"
+      },
+      "patch": {
+        "explainerVi": [
+          "Về thuộc tính, bảng tra và phần mô tả riêng ghi Thiên Lương hành Thổ, thuộc Nam Đẩu, hóa khí là Ấm, nghĩa là che chở, bảo bọc như bóng cây; một bản chép từ một ấn bản khác của bảng tra cũng ghi như vậy. Về cung chủ, bảng tra ở cả hai bản chép và phần mô tả riêng không ghi cung nào mà chỉ có câu nói sao chủ về thọ.",
+          "Câu ấy có hai cách đọc: có cách hiểu là sao chủ về thọ, có cách hiểu là sao chính là Thọ tinh. Cả hai cách đều gắn sao với ý thọ, nhưng chưa có cách đọc duy nhất.",
+          "Phần mô tả riêng tả người có Thiên Lương là đôn hậu, chững chạc, thanh tú; thông minh, cương trực; lòng không thiên tư, không cong vạy, thích cứu giúp, bố thí; và ghi là có thọ. Ghi chú của B3: chữ thọ ở đây là lời ghi của sách cổ, không phải dự đoán cho ai, và chính đoạn này cũng có lời đoán chết yểu với điều kiện nêu dưới đây.",
+          "Cũng trong phần mô tả riêng, sách cổ ghi Thiên Lương đi cùng Thiên Cơ thì ở chốn hàn lâm, giỏi bàn việc binh; được Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc hội tốt thì ra ngoài làm tướng, vào triều làm tể tướng. Sao phải ở vị trí miếu mới giàu sang; ở hãm địa mà gặp Hỏa Tinh và Kình Dương thì phá cách, sách cho là chủ hèn kém, cô độc, góa bụa, chết yểu. Sách còn ghi gặp Thiên Cơ cùng sao Hao và sát tinh thì thanh nhàn, người tu hành được ban sắc phong; người sinh năm Nhâm an Mệnh ở Hợi, Mão, Mùi thì giàu sang đều đủ.",
+          "Ở phần riêng cho nữ mệnh, sách ghi người nữ có Thiên Lương có chí như đàn ông; ở miếu thì giàu sang, ở hãm địa thêm sát tinh thì sách cho là hại chồng, khắc con và còn dâm tiện.",
+          "Phần thơ cho nam mệnh khen sao là mạnh trong số, hình thần vững chãi, tính ôn lương; gặp Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc thì ắt giàu sang, đứng hàng triều đình; câu thơ kế tiếp nhắc lại danh xưng Thọ tinh cùng Thiên Cơ, Thái Dương, Văn Xương, Tả Phụ, Hữu Bật và ghi nhập miếu tại Tý, Ngọ, Dần, Thân thì quan chức thanh hiển tới hàng Tam công (lưu ý cùng một bản chép ở đoạn liệt kê theo từng cung lại ghi Thiên Lương ở Dần là miếu còn ở Thân là hãm địa, nên độ sáng tại cung Thân còn chưa thống nhất giữa hai đoạn). Cũng phần thơ ấy ghi Thiên Lương gặp Hỏa Tinh rơi vào cung nhàn (bảng tóm tắt cùng quyển ghi cung nhàn của Thiên Lương là Tỵ và Dậu), lại gặp Đà La và sát tinh trùng phùng thì càng hung: cô độc, hình khắc, mang tật, phá tán gia tài, có thể nương cửa chùa hoặc sống bằng tay nghề; Thiên Cơ, Thiên Lương ở Thìn, Tuất thì lợi không nhỏ, còn gặp Phá Quân ở Mão, Dậu thì không tốt, và người nữ gặp cách ấy thì sách cho là cô độc, khắc chồng, hại con, giữ phòng không.",
+          "Phần thơ về vận hạn ghi Thiên Lương hóa Ấm là sao lành, hai hạn gặp thì phúc ắt nhiều; nếu thêm sao tốt và gặp đất miếu thì quý tới nhất phẩm; hạn đến Thiên Lương thì rất tốt lành, thăng quan, tiến chức, người thường gặp cũng đủ lương ăn; sao giữ hạn thì thọ được kéo dài, mưu việc càng tốt đẹp. Nhưng nếu gặp Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hợp lại thì sách ghi phải phòng một tai ách và cảnh nhà tan."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Thiên Lương theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả tính tình trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Ngoài những lời ghi nêu trên, sách cổ còn có các lời đoán khác kèm điều kiện, theo từng cung, theo độ sáng và theo năm sinh; mục giới thiệu chung này không trình bày hết các lời đoán đó.",
+          "Các lời ghi của sách cổ về giàu sang, địa vị, chồng con, bệnh tật và tuổi thọ nêu ở đây là lời của sách, không phải dự đoán cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so thêm với một bản chép từ một ấn bản khác. Các bản chép dùng ở đây chưa được đối chiếu với bản in gốc.",
+          "Ý che chở và ý thọ có trong bảng tra ở cả hai bản chép; các nét tính cách và các lời đoán khác chỉ dựa trên phần mô tả riêng và phần thơ của một bản chép, nên mức tin cậy có hạn."
+        ],
+        "themeLabelsVi": {
+          "longevity": "Chủ về thọ (bảng tra, phần mô tả riêng; với hai cách đọc: chủ về thọ hoặc Thọ tinh)"
+        },
+        "claimsPatch": {
+          "gaps": [
+            "no IZQA (諸星問答…) excerpt in repo for 天梁",
+            "Temperament themes other than shelter and longevity rest on W2 L332 only in committed files."
+          ]
+        }
+      },
+      "citationsUsed": [
+        "W2:78-78",
+        "W2:332-332",
+        "W1_K:134-134",
+        "W2:59-59",
+        "W2:333-333",
+        "W2:334-338",
+        "W2:339-343",
+        "W2:344-347"
+      ],
+      "rationale": [
+        {
+          "finding": "thien_luong-740f0f2c78fc.json polarity_preservation MEDIUM + disputes_and_gaps MEDIUM + LOW findings: longevity theme (polarity favourable) carried 'chết yểu' in labelVi conflicting with brightness_dependence; male verse W2:341 (申 miếu) conflicted with cited W2:338 (申宮陷地) without disclosure; L341 壽星逢, W2:59 cung nhàn (Tỵ/Dậu), L342 可, L345-346 必多/最是良, claims.gaps[1] W1_K omission, and W1_K print wording.",
+          "change": "Updated longevity theme label to match its favourable polarity while keeping full chết yểu strength in brightness_dependence and paragraphs[0],[3],[4]; disclosed W2:341 vs W2:338 Thân brightness disagreement and W2:59 Tỵ/Dậu cung nhàn in explainerVi[5]; added 壽星逢 and source-strength phrasing in explainerVi[5]-[6]; updated W1_K wording in explainerVi[0] and limitationsVi[5]; pruned contradicting claims.gaps[1] under OD-REV-CLAIMS-02."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "antigravity-orchestrator",
+        "model": "gpt-oss-120b",
+        "method": "source-grounded revision addressing thien_luong-740f0f2c78fc.json findings under OD-REV-CLAIMS-02"
+      }
+    }
+  ]
+}

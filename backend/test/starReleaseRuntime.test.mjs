@@ -38,7 +38,7 @@ test('committed artifact: schema and policy V2, eleven stars released at their e
     assert.deepEqual(Object.keys(artifact.derivedFrom), ['packetSha256', 'aiLedgerSha256', 'aiReviewersSha256', 'reviewersSha256', 'reportsSha256', 'revisionsSha256']);
     // Exactly RELEASED_STAR_IDS are released (in catalog order), each with its effective public content at its
     // approved digest and the fixed unverified disclosure; tu_vi carries the effective tu_vi.r1 + r2 content.
-    assert.deepEqual(RELEASED_STAR_IDS, ['tu_vi', 'thien_co', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu', 'tham_lang', 'cu_mon', 'thien_tuong', 'that_sat', 'pha_quan']);
+    assert.deepEqual(RELEASED_STAR_IDS, ['tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu', 'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'that_sat', 'pha_quan']);
     assert.deepEqual(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)), RELEASED_STAR_IDS, 'catalog order');
     assert.deepEqual(evaluation.eligibleStarIds, RELEASED_STAR_IDS);
     const recordOf = (starId) => packet.records.find((r) => r.starId === starId);
@@ -50,7 +50,7 @@ test('committed artifact: schema and policy V2, eleven stars released at their e
     assert.deepEqual(artifact.stars, STAR_IDS.map((starId) => (RELEASED_STAR_IDS.includes(starId)
         ? { starId, publication: 'released', contentDigest: RELEASED_DIGESTS[starId], publicContent: recordOf(starId).publicContent, provenance: { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI } }
         : { starId, publication: 'withheld' })));
-    assert.deepEqual(artifact.stars.filter((s) => s.publication === 'withheld').map((s) => s.starId), ['thai_duong', 'thai_am', 'thien_luong']);
+    assert.deepEqual(artifact.stars.filter((s) => s.publication === 'withheld').map((s) => s.starId), ['thien_luong']);
     // Only the released items carry content keys.
     const withheldText = JSON.stringify(artifact.stars.filter((s) => s.publication === 'withheld'));
     assert.doesNotMatch(withheldText, /publicContent|contentDigest|paragraphs|summaryVi|labelVi|provenance/);

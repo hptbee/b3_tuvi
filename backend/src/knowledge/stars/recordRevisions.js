@@ -24,8 +24,8 @@
  *     the existing Vietnamese section fields, themeLabelsVi and, optionally, claimsPatch (below). Structured claims,
  *     evidence, polarity, gaps and status are otherwise never patched. Every changed digest needs its own genuine
  *     editorial review before publication;
- *   - claimsPatch (supporting library only; owner decision OD-REV-CLAIMS-01,
- *     docs/planning/adoption/OD-REV-CLAIMS-01.decision.md) is an ADD-ONLY disclosure of a reading the source leaves
+ *   - claimsPatch (supporting library under OD-REV-CLAIMS-01; main library under OD-REV-CLAIMS-02):
+ *     On supporting-stars-v1 (OD-REV-CLAIMS-01), claimsPatch is an ADD-ONLY disclosure of a reading the source leaves
  *     unresolved: { addDisputedReadings?, markThemesDisputed?, markCohostUnresolved? } (at least one, no other key).
  *       . addDisputedReadings: new entries { key, affects, editorialKind, note, evidence } whose keys the record does not
  *         have; `affects` names only `classification`, an attribute the record has, or `theme:<existing key>`; every
@@ -37,17 +37,18 @@
  *         cohostStarId: the condition gets cohostStarId null, cohostAlternatives (2-4 distinct lists of distinct star ids, one
  *         containing the former co-host) and cohostBinding UNRESOLVED_SOURCE_ABBREVIATION; every other field of the
  *         condition (evidence, binding, palace, geometry) is kept, so it stays non-executable.
- *     It never removes or edits a dispute, never sets a flag back to false, never adds a citation, never changes
- *     evidence, polarity, gaps or status, never makes a condition executable and never touches a secondary record
- *     (revisions target a star's primary record only). Anything else fails closed (REVISION_CLAIMS_NOT_ALLOWED,
- *     REVISION_CLAIMS_INVALID, REVISION_CITATION_UNKNOWN). The main library has no claimsPatch;
+ *     On star-library-v2 (OD-REV-CLAIMS-02, docs/planning/adoption/OD-REV-CLAIMS-02.decision.md), claimsPatch permits only
+ *     bounded corrections resolving contradictions between revised prose and frozen structured claims:
+ *     { governsOtherVi?, themePolarities?, disputeNotes?, dropExternalDisputes?, gaps? } (at least one, no other key),
+ *     and allows motivatedBy to cite a recorded rejection report of base.contentDigest or an ancestor digest in the star's
+ *     revision chain. Every failure closes with REVISION_CLAIMS_NOT_ALLOWED / REVISION_CLAIMS_INVALID.
  *   - citationsUsed are locator ids (<source>:<startLine>-<endLine>) already cited by the record: no new citation;
  *   - the patched publicContent passes the shape checks.
  * The revised record gets editorialVersion as above, sourceRevision = sha256(base.sourceRevision + '\n' +
  * sha256(canonicalJson(revision))), publicContent = buildPublicContent(record) and its contentDigest. Every other
  * record stays byte-identical in the returned text.
  */
-import { buildPublicContent, canonicalJson, contentDigestOf, publicContentProblems, sha256Hex } from './starContent.js';
+import { buildPublicContent, canonicalJson, contentDigestOf, isSafeText, publicContentProblems, sha256Hex } from './starContent.js';
 import { aiReportPath, readReport } from './aiReleasePolicy.js';
 import { parseStrictJson } from './starReleaseGates.js';
 import { ATTRIBUTE_KEYS, SUPPORTING_LIBRARY_ID, SECTION_FIELDS, buildSupportingPublicContent, supportingDisputedMarkers, supportingPublicContentProblems } from './supportingStarContent.js';
@@ -55,10 +56,13 @@ import { ATTRIBUTE_KEYS, SUPPORTING_LIBRARY_ID, SECTION_FIELDS, buildSupportingP
 export const RECORD_REVISIONS_SCHEMA = 'b3.star-record-revisions/1';
 export const REVISION_KEYS = Object.freeze(['revisionId', 'starId', 'base', 'editorialVersion', 'motivatedBy', 'patch', 'citationsUsed', 'rationale', 'author']);
 export const REVISION_BASE_KEYS = Object.freeze(['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion']);
-export const PATCH_KEYS = Object.freeze(['summaryVi', 'explainerVi', 'limitationsVi', 'themeLabelsVi']);
+export const PATCH_KEYS = Object.freeze(['summaryVi', 'explainerVi', 'limitationsVi', 'themeLabelsVi', 'claimsPatch']);
 export const SUPPORTING_PATCH_KEYS = Object.freeze([...Object.values(SECTION_FIELDS), 'themeLabelsVi', 'claimsPatch']);
 /** OD-REV-CLAIMS-01: the add-only structural operations a supporting revision's claimsPatch may carry. */
 export const CLAIMS_PATCH_KEYS = Object.freeze(['addDisputedReadings', 'markThemesDisputed', 'markCohostUnresolved']);
+/** OD-REV-CLAIMS-02: the bounded structured-claim correction keys a star-library-v2 revision's claimsPatch may carry. */
+export const MAIN_CLAIMS_PATCH_KEYS = Object.freeze(['governsOtherVi', 'themePolarities', 'disputeNotes', 'dropExternalDisputes', 'gaps']);
+export const THEME_POLARITIES = Object.freeze(['neutral', 'favourable', 'cautionary']);
 export const CLAIMS_DISPUTE_KEYS = Object.freeze(['key', 'affects', 'editorialKind', 'note', 'evidence']);
 export const CLAIMS_DISPUTE_KINDS = Object.freeze(['source_reading_uncertainty', 'source_identity_scope', 'textual_variant', 'conditional_exception']);
 export const CLAIMS_COHOST_KEYS = Object.freeze(['conditionKey', 'cohostAlternatives']);
@@ -148,13 +152,17 @@ function revisionShape(rev) {
 }
 
 /** Applies one shape-checked revision to a clone of `record` (the record as it stands). */
-function applyOne(record, rev, { libraryId, reports }) {
+function applyOne(record, rev, { libraryId, reports, ancestorDigests }) {
     const current = { recordId: record.recordId, contentDigest: record.contentDigest, sourceRevision: record.sourceRevision, editorialVersion: record.editorialVersion };
     if (canonicalJson(current) !== canonicalJson(rev.base)) fail(R.REVISION_BASE_STALE, `${rev.revisionId}: base does not equal the record as it stands`);
     if (rev.editorialVersion !== `${rev.base.editorialVersion}+${rev.revisionId}`) fail(R.REVISION_VERSION_INVALID, `${rev.revisionId}: editorialVersion must be ${rev.base.editorialVersion}+${rev.revisionId}`);
-    // The motivating review: a committed report of this record at the base digest, with that decision.
+    const supporting = libraryId === SUPPORTING_LIBRARY_ID;
+    // The motivating review: a committed report of this record at the base digest (or, for main-library claimsPatch under
+    // OD-REV-CLAIMS-02, an ancestor rejection digest of the same star), with that decision.
     const m = rev.motivatedBy;
-    if (m.reviewedDigest !== rev.base.contentDigest || m.reportPath !== aiReportPath(libraryId, rev.starId, m.reviewedDigest)) fail(R.REVISION_REPORT_MISMATCH, `${rev.revisionId}: motivatedBy must name the report of the base digest`);
+    const canCiteAncestor = !supporting && isObject(rev.patch) && Object.hasOwn(rev.patch, 'claimsPatch') && ancestorDigests?.get(rev.starId)?.has(m.reviewedDigest);
+    const digestOk = m.reviewedDigest === rev.base.contentDigest || (canCiteAncestor && m.decision === 'rejected');
+    if (!digestOk || m.reportPath !== aiReportPath(libraryId, rev.starId, m.reviewedDigest)) fail(R.REVISION_REPORT_MISMATCH, `${rev.revisionId}: motivatedBy must name the report of the base digest`);
     const reportText = isObject(reports) && typeof reports[m.reportPath] === 'string' ? reports[m.reportPath] : null;
     if (reportText === null) fail(R.REVISION_REPORT_MISSING, `${rev.revisionId}: ${m.reportPath} is not committed`);
     const report = readReport(reportText);
@@ -164,7 +172,6 @@ function applyOne(record, rev, { libraryId, reports }) {
     // Patch: whitelisted keys only, existing theme keys only.
     const patch = rev.patch;
     const keys = Object.keys(patch);
-    const supporting = libraryId === SUPPORTING_LIBRARY_ID;
     const allowed = supporting ? SUPPORTING_PATCH_KEYS : PATCH_KEYS;
     if (keys.length === 0 || !keys.every((key) => allowed.includes(key))) fail(R.REVISION_PATCH_NOT_ALLOWED, `${rev.revisionId}: patch keys must be among ${allowed.join(', ')}`);
     const themeKeys = record.themes.map((t) => t.key);
@@ -182,7 +189,7 @@ function applyOne(record, rev, { libraryId, reports }) {
     if (unknown.length) fail(R.REVISION_CITATION_UNKNOWN, `${rev.revisionId}: ${unknown.join(', ')} not cited by the record`);
     // Apply to a clone.
     const next = JSON.parse(JSON.stringify(record));
-    if (Object.hasOwn(patch, 'claimsPatch')) applyClaimsPatch(next, record, rev);
+    if (Object.hasOwn(patch, 'claimsPatch')) (supporting ? applyClaimsPatch : applyMainClaimsPatch)(next, record, rev);
     if (patch.summaryVi !== undefined) { next.editorial.summaryVi = patch.summaryVi; next.editorial.wordingSha256 = sha256Hex(patch.summaryVi); }
     if (patch.explainerVi !== undefined) next.editorial.explainerVi = [...patch.explainerVi];
     if (supporting) {
@@ -299,6 +306,78 @@ function applyClaimsPatch(next, record, rev) {
 }
 
 /**
+ * OD-REV-CLAIMS-02 bounded structured-claim corrections (star-library-v2 only). Mutates `next` and validates strictly
+ * against `record` and `rev.citationsUsed`, failing closed on any unauthorized key or unsupported claim.
+ */
+function applyMainClaimsPatch(next, record, rev) {
+    const c = rev.patch.claimsPatch;
+    const id = rev.revisionId;
+    const invalid = (detail) => fail(R.REVISION_CLAIMS_INVALID, `${id}: ${detail}`);
+    if (!isObject(c) || Object.keys(c).length === 0 || !keysWithin(c, MAIN_CLAIMS_PATCH_KEYS)) {
+        fail(R.REVISION_CLAIMS_NOT_ALLOWED, `${id}: claimsPatch keys must be among ${MAIN_CLAIMS_PATCH_KEYS.join(', ')}`);
+    }
+    if (c.governsOtherVi !== undefined) {
+        if (!isSafeText(c.governsOtherVi, 400)) invalid('governsOtherVi must be safe non-empty text (<= 400 chars)');
+        const governs = record.attributes?.governs;
+        if (!isObject(governs) || !Array.isArray(governs.evidence) || governs.evidence.length === 0) invalid('governs attribute lacks cited evidence');
+        if (!governs.evidence.every((e) => rev.citationsUsed.includes(locatorId(e)))) fail(R.REVISION_CITATION_UNKNOWN, `${id}: governsOtherVi requires all governs evidence locators in citationsUsed`);
+        if (c.governsOtherVi === governs.otherVi) invalid('governsOtherVi must differ from existing value');
+        next.attributes.governs.otherVi = c.governsOtherVi;
+    }
+    if (c.themePolarities !== undefined) {
+        if (!isObject(c.themePolarities) || Object.keys(c.themePolarities).length === 0) invalid('themePolarities must be a non-empty object');
+        for (const [k, pol] of Object.entries(c.themePolarities)) {
+            const baseTheme = (record.themes ?? []).find((t) => t.key === k);
+            if (!baseTheme) invalid(`unknown theme key ${k}`);
+            if (!THEME_POLARITIES.includes(pol)) invalid(`invalid polarity ${pol} for theme ${k}`);
+            if (pol === baseTheme.polarity) invalid(`theme ${k} already has polarity ${pol}`);
+            if (!Array.isArray(baseTheme.evidence) || baseTheme.evidence.length === 0 || !baseTheme.evidence.every((e) => rev.citationsUsed.includes(locatorId(e)))) {
+                fail(R.REVISION_CITATION_UNKNOWN, `${id}: theme ${k} polarity change requires all theme evidence locators in citationsUsed`);
+            }
+            next.themes.find((t) => t.key === k).polarity = pol;
+        }
+    }
+    if (c.disputeNotes !== undefined) {
+        const baseNotes = record.editorial?.disputeNotes;
+        if (!isObject(c.disputeNotes) || Object.keys(c.disputeNotes).length === 0 || !isObject(baseNotes)) invalid('disputeNotes requires existing editorial.disputeNotes');
+        for (const [k, val] of Object.entries(c.disputeNotes)) {
+            if (!Object.hasOwn(baseNotes, k)) invalid(`unknown disputeNote key ${k}`);
+            if (val === null) delete next.editorial.disputeNotes[k];
+            else if (isSafeText(val, 600) && val !== baseNotes[k]?.textVi) next.editorial.disputeNotes[k].textVi = val;
+            else invalid(`disputeNotes.${k} must be null or changed safe text (<= 600 chars)`);
+        }
+    }
+    if (c.dropExternalDisputes !== undefined) {
+        if (c.dropExternalDisputes !== true) invalid('dropExternalDisputes must be strictly true');
+        const hasExtDispute = Array.isArray(record.disputedReadings) && record.disputedReadings.some((d) => Array.isArray(d?.externalEvidence) && d.externalEvidence.length > 0);
+        if (!hasExtDispute) invalid('no external-evidence dispute exists on the base record');
+        next.disputedReadings = next.disputedReadings.filter((d) => !(Array.isArray(d?.externalEvidence) && d.externalEvidence.length > 0));
+        for (const item of [...Object.values(next.attributes ?? {}), ...(next.themes ?? [])]) {
+            if (!isObject(item?.sourceCheck)) continue;
+            delete item.sourceCheck.externalWitnesses;
+            if (typeof item.sourceCheck.note === 'string' && /WS1|new dispute/i.test(item.sourceCheck.note)) {
+                item.sourceCheck.note = 'External uncommitted witness note removed under OD-REV-CLAIMS-02.';
+            }
+        }
+        if (Array.isArray(next.sourceCorrections)) {
+            next.sourceCorrections = next.sourceCorrections.filter((sc) => !(sc?.kind === 'missing_alternative' && typeof sc?.correction === 'string' && /external,\s*uncommitted/i.test(sc.correction)));
+        }
+    }
+    if (c.gaps !== undefined) {
+        const baseGaps = record.gaps;
+        if (!Array.isArray(baseGaps) || !Array.isArray(c.gaps) || c.gaps.length === 0 || c.gaps.length >= baseGaps.length || !c.gaps.every((g) => isSafeText(g, 500))) {
+            invalid('gaps must be a non-empty strict subset of existing record gaps');
+        }
+        let idx = -1;
+        for (const g of c.gaps) {
+            idx = baseGaps.indexOf(g, idx + 1);
+            if (idx === -1) invalid('gaps must be a strict ordered subset of existing record gaps');
+        }
+        next.gaps = [...c.gaps];
+    }
+}
+
+/**
  * Audit helper (tests comparing an effective record with its registered one): `record` with the structured fields that
  * the OD-REV-CLAIMS-01 claimsPatches of its star's revisions may have added removed: the added disputes (by key), the
  * `disputed` flag of the marked themes, and cohostStarId / cohostAlternatives / cohostBinding of the marked conditions.
@@ -338,6 +417,7 @@ export function effectiveLibraryText(packetText, revisionsTexts, { reports = {},
     // (`<libraryId>.<starId>.<scope>`, OD-SUP-TQ-01) is never revised through this path.
     const isSecondary = (r) => typeof r?.recordId === 'string' && r.recordId.startsWith(`${packet.libraryId}.${r.starId}.`);
     const byStar = new Map(packet.records.map((r, i) => [r, i]).filter(([r]) => !isSecondary(r)).map(([r, i]) => [r.starId, i]));
+    const ancestorDigests = new Map();
     for (const rev of revisions) {
         const shape = revisionShape(rev);
         if (shape) fail(shape, `${rev?.revisionId ?? '?'}: keys or field shapes invalid`);
@@ -345,7 +425,10 @@ export function effectiveLibraryText(packetText, revisionsTexts, { reports = {},
         ids.add(rev.revisionId);
         if (!byStar.has(rev.starId) || (starIds && !starIds.includes(rev.starId))) fail(R.REVISION_UNKNOWN_STAR, rev.starId);
         const i = byStar.get(rev.starId);
-        packet.records[i] = applyOne(packet.records[i], rev, { libraryId: packet.libraryId, reports });
+        const prevDigest = packet.records[i].contentDigest;
+        packet.records[i] = applyOne(packet.records[i], rev, { libraryId: packet.libraryId, reports, ancestorDigests });
+        if (!ancestorDigests.has(rev.starId)) ancestorDigests.set(rev.starId, new Set());
+        ancestorDigests.get(rev.starId).add(prevDigest);
     }
     return `${JSON.stringify(packet, null, 2)}\n`;
 }

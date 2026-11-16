@@ -66,8 +66,8 @@ function assertNoLeak(raw, label, releasedIds = []) {
 }
 const rawFetch = async (url) => { const r = await fetch(url); return { status: r.status, raw: Buffer.from(await r.arrayBuffer()).toString('utf8') }; };
 
-// ---- 1. the committed artifact through the client: eleven released stars available, three withheld
-test('1. the actual client returns available for each released star (with the disclosure) and withheld for the other 3 star ids (committed artifact)', async () => {
+// ---- 1. the committed artifact through the client: thirteen released stars available, one withheld
+test('1. the actual client returns available for each released star (with the disclosure) and withheld for the other star id (committed artifact)', async () => {
     const client = clientFor(await appOrigin());
     for (const starId of STAR_IDS) {
         const loaded = await client.load(starId);
@@ -77,7 +77,7 @@ test('1. the actual client returns available for each released star (with the di
         assert.deepEqual({ ...loaded.record.provenance }, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI }, `${starId}: disclosure surfaced`);
     }
     assert.deepEqual(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)), RELEASED_STAR_IDS, 'non-vacuous: every released id is a catalog star');
-    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), ['thai_duong', 'thai_am', 'thien_luong']);
+    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), ['thien_luong']);
 });
 
 // ---- 2. per-star independent release

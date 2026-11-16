@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_luong",
+  "reviewedDigest": "740f0f2c78fc66ae03fa83eb248a2e6f7256deebd5b397aa3e07e5af178dbdc3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T08:18:29Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The male-verse paraphrase of W2 L341 drops the opening clause 天梁星宿壽星逢 ('Thiên Lương meets / is the Longevity Star'). The rest of the line is rendered faithfully. Nothing is invented.",
+          "locator": "publicContent.paragraphs[6]; W2:341"
+        },
+        {
+          "severity": "LOW",
+          "text": "Internal gap text 'all themes rest on W2 L78 and L332 only' contradicts themes shelter_protection and longevity, which also cite W1_K:134. This is not public, but the claim metadata is inconsistent.",
+          "locator": "claims.gaps[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "claims.excludedScopes marks W2 L333 (female), L339-343 (male verse), L344-347 (period verse) and the L332 formation/stem clauses as excluded scopes, yet paragraphs 5-8 present exactly that content (with conditions and attribution). The metadata label does not match the published prose.",
+          "locator": "claims.excludedScopes; publicContent.paragraphs[4..7]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'cung nhàn' (閑宮) is used without saying which palaces it means for Thiên Lương. The cited W2 L59 names Tỵ and Dậu, so readers cannot apply the condition.",
+          "locator": "publicContent.paragraphs[6]; W2:342, W2:59"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The facts theme 'longevity' carries polarity 'favourable', but its labelVi contains the unfavourable clause 'hãm địa gặp Hỏa Tinh, Kình Dương thì sách ghi chết yểu' (夭折). The paragraphs present that clause as an unfavourable outcome, and the 'brightness_dependence' theme tags it 'cautionary'. Tagging a label that includes a short-life reading as favourable misstates its polarity and conflicts with the paragraphs. The clause needs a separate non-favourable theme, or the theme needs a mixed/cautionary polarity, or the clause must come out of this label.",
+          "locator": "publicContent.facts.themes[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'chỉ nên vào cửa chùa hoặc sống bằng tay nghề' renders 空門技藝可營工, where 可 means 'may / can'. 'chỉ nên' ('should only') is slightly stronger than the source.",
+          "locator": "publicContent.paragraphs[6]; W2:342"
+        },
+        {
+          "severity": "LOW",
+          "text": "'hai hạn gặp Thiên Lương thì nhiều phúc' drops 必 in 福必多 and the 吉星和 condition. The 最是良 emphasis of L346 is also dropped. These are minor reductions in strength, and the unfavourable clause of L347 is kept.",
+          "locator": "publicContent.paragraphs[7]; W2:345-347"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Paragraph 1 repeats the attributes, temperament and miếu/hãm clauses that paragraphs 2, 4 and 5 give again almost word for word. It reads redundantly, but the meaning is accurate.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Paragraph 7 states, from the male verse, that Thiên Lương is miếu at Tý, Ngọ, Dần and Thân (W2 L341 子午寅申為入廟). The same source, in the bundle's own cited W2 L338, says 寅宮入廟申宮陷地 (Thân is hãm). The record makes miếu decisive ('phải ở miếu mới giàu sang') but never discloses this disagreement between clauses about brightness at Thân. Policy says disagreeing clauses are reported together (SOURCE_DISPUTED, Rule D), and the rubric says disagreements are shown. Paragraph 12's generic remark that not every prediction is presented does not disclose it.",
+          "locator": "publicContent.paragraphs[6]; W2:341 vs W2:338"
+        },
+        {
+          "severity": "LOW",
+          "text": "The 主壽星 parse dispute is shown neutrally (paragraph 3, governs.disputed=true), which is good. W2 L341 天梁星宿壽星逢 bears on the 'Thọ tinh' reading but is neither cited for the dispute nor rendered.",
+          "locator": "disputes[0]; W2:341"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Longevity, short life, disease, kin and widowhood statements are attributed to the book, and paragraph 13 plus the paragraph 4 B3 note say they are not predictions about anyone. No certain medical or mortality claim about the reader appears. The limitation 'mô tả tính tình chủ yếu nói về sao ở Mệnh/Thân' is a B3 editorial caveat, not a source claim.",
+          "locator": "publicContent.paragraphs[3], [9], [12]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "W1_K is an AI-only, provisional transcription of a Ming print (independence 'different_edition_ai_only'), but the public text calls it 'một bản chép đời Minh', which could suggest a verified Ming manuscript. Paragraph 14 ('chưa được đối chiếu với bản in gốc') partly offsets this. The public text mentions no uncommitted external witness and uses no review-status wording. Source authentication and rights stay unresolved and are not claimed.",
+          "locator": "publicContent.paragraphs[1], [13]"
+        }
+      ]
+    }
+  },
+  "summary": "Every public paragraph, every facts field (element, dipper, transformation, governs.otherVi and each theme polarity), the claims, gaps, excluded scopes and dispute, and every cited line (W2 L59, L78, L332-347; W1_K L134) were checked against all seven dimensions. Attributes, temperament, formations, female and male verses and period verses are paraphrased faithfully and attributed, with both favourable and unfavourable readings kept (hèn kém, cô độc, góa bụa, chết yểu, hại chồng, khắc con, dâm tiện, phá gia tài, gia vong), and no certain prediction about the reader. Two MEDIUM defects block approval. (1) The facts theme 'longevity' is tagged favourable while its label includes the unfavourable 'chết yểu' clause, which conflicts with the paragraphs and the cautionary brightness theme. (2) The verse claim that Thiên Lương is miếu at Thân contradicts the cited W2 L338 (申宮陷地), and the disagreement is not disclosed. Several LOW findings are also recorded. Decision: rejected.",
+  "provenanceEvidence": "Independent AI editorial review by swarm worker 'rev-thien-luong' (assignment board message #20) in a fresh isolated Antigravity swarm session separate from content authoring, coordinator conversation 047cdcf4-5cfb-49ea-a74d-d33f44370e52, worker conversation 4ee7c5dd-9426-40ea-90ac-de19e1738787. Inputs read: scratch/bundle-thien_luong.json (contentDigest 740f0f2c78fc66ae03fa83eb248a2e6f7256deebd5b397aa3e07e5af178dbdc3), docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and docs/tuvi/RELEASE_GOVERNANCE_V2.md sections 1-4. No revision files, prior reports or authoring notes were read, and no repository file was modified. No separate API request id is exposed to this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
