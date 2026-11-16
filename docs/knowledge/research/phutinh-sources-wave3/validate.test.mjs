@@ -83,3 +83,16 @@ test('stale generated files are detected', () => {
   const d = { ...onDisk, 'cells.generated.json': '{}' };
   assert.ok(validate(r, d, freeze, ext, rows).some((m) => m.startsWith('GENERATED_STALE')));
 });
+
+test('OD-SUP-KV-01(c): no Khôi/Việt cell is SOURCE_READY from a pair line', () => {
+  const { r } = setup();
+  for (const c of r.cellsDoc.cells.filter((x) => ['thien_khoi', 'thien_viet'].includes(x.starId))) {
+    if (c.baselineStatus === 'NO_SOURCE' || c.baselineStatus === 'SOURCE_LIMITED') assert.notEqual(c.wave3Status, 'SOURCE_READY', `${c.starId}:${c.palaceId}`);
+  }
+});
+
+test('joint-subject rows never make a cell SOURCE_READY on their own', () => {
+  const { r } = setup();
+  const byRow = Object.fromEntries(r.sourcesDoc.rows.map((s) => [s.rowId, s]));
+  for (const c of r.cellsDoc.cells) for (const id of c.readyRowIds) assert.equal(byRow[id].domainGate, null, id);
+});

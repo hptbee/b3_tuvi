@@ -140,6 +140,21 @@ export function tag(lexicon, text) {
   return out;
 }
 
+// Fable adjudication (2026-11-16) of the wave-3 escalations, applied by the coordinator's instruction:
+// (1) 魁鉞 / 天魁天鉞 joint lines are barred by OD-SUP-KV-01 point 2 answer (c) "Không mã hóa"
+//     (docs/planning/adoption/OD-SUP-KV-01.decision.md:22);
+//     other joint subjects (昌曲, 左輔右弼, 羊陀, 火星鈴星) are not covered by OD-SUP-PAIR-01 and stay
+//     domain-blocked pending an owner question; single-star entries stay encodable per star.
+// (3) every 廟/旺/陷 leaf on a supporting star is UNRESOLVED (P2-BR grades only the 14 major stars).
+// (4) J3 財宅/財福 compounds: palace predicate UNRESOLVED, corroboration only.
+export const KV_STARS = ['thien_khoi', 'thien_viet'];
+export const BRIGHTNESS_RE = /廟|旺|陷|得地|閑宮|利益|和平/u;
+export function domainGate(row) {
+  if (row.attribution !== 'JOINT_NAMED_GROUP') return null;
+  if (row.starIds.some((s) => KV_STARS.includes(s))) return 'BARRED_OD_SUP_KV_01';
+  return 'JOINT_SUBJECT_DOMAIN_BLOCKED';
+}
+
 export function uncertaintyFor(row, text) {
   const u = ['SECONDARY_TRANSCRIPTION_NOT_AUTHENTICATED'];
   if (row.witness === 'J3') u.push('SAME_TRANSCRIPTION_FAMILY_AS_J2_NOT_INDEPENDENT');
@@ -147,7 +162,10 @@ export function uncertaintyFor(row, text) {
   if (row.attribution === 'UNRESOLVED_TOKEN') u.push('SUBJECT_TOKEN_IDENTITY_UNRESOLVED');
   if (/加|見|會|同/u.test(text)) u.push('ADDITION_RELATION_SCOPE_UNDEFINED');
   if (/吉星|諸吉|眾吉|吉曜|諸殺|兇殺|惡殺|殺湊|四殺|三殺/u.test(text)) u.push('UNDEFINED_STAR_GROUP');
-  if (/廟|旺|陷|得地|閑宮|利益|和平/u.test(text)) u.push('BRIGHTNESS_TABLE_SCHOOL_DEPENDENT');
+  if (BRIGHTNESS_RE.test(text)) u.push('SUPPORTING_STAR_BRIGHTNESS_UNRESOLVED');
+  if (row.disposition === 'LIMITED_COMPOUND') u.push('PALACE_PREDICATE_UNRESOLVED_CORROBORATION_ONLY');
+  const g = domainGate(row);
+  if (g) u.push(g);
   if (/身命|命身|身宮/u.test(text)) u.push('THAN_SCOPE_UNRESOLVED');
   if (/限|其年|其月|過度|太歲/u.test(text)) u.push('TEMPORAL_CONTENT_PRESENT');
   if (/[男女]/u.test(text)) u.push('SEX_CONDITION_PRESENT');
@@ -196,6 +214,8 @@ export function buildSources(rowsDoc, texts) {
       kind: r.kind,
       disposition: r.disposition,
       attribution,
+      domainGate: domainGate(row),
+      brightnessConditionUnresolved: BRIGHTNESS_RE.test(trimmed),
       conditionTags: tag(CONDITION_LEXICON, trimmed),
       topicTags: tag(TOPIC_LEXICON, trimmed).map((t) => t.id),
       uncertainty: uncertaintyFor(row, trimmed),
@@ -206,7 +226,7 @@ export function buildSources(rowsDoc, texts) {
   });
 }
 
-export const rowDigest = (s) => sha256(canonical({ witness: s.witness, line: s.line, lineSha256: s.lineSha256, starIds: s.starIds, palaceIds: s.palaceIds, disposition: s.disposition }));
+export const rowDigest = (s) => sha256(canonical({ witness: s.witness, line: s.line, lineSha256: s.lineSha256, starIds: s.starIds, palaceIds: s.palaceIds, disposition: s.disposition, domainGate: s.domainGate }));
 
 export function externalCounts(extDoc) {
   const counts = {};
@@ -224,7 +244,9 @@ export function buildCells(baseline, sources, extDoc) {
   const cells = baseline.cells.map((c) => {
     const key = `${c.starId}:${c.palaceId}`;
     const hits = sources.filter((s) => s.starIds.includes(c.starId) && s.palaceIds.includes(c.palaceId));
-    const ready = hits.filter((s) => s.disposition === 'READY' && UPGRADE_WITNESSES.includes(s.witness));
+    const captured = hits.filter((s) => s.disposition === 'READY' && UPGRADE_WITNESSES.includes(s.witness));
+    const ready = captured.filter((s) => !s.domainGate);
+    const gated = captured.filter((s) => s.domainGate);
     const limited = hits.filter((s) => s.disposition.startsWith('LIMITED_'));
     const corroborating = hits.filter((s) => s.disposition === 'CORROBORATING_FORMATION');
     let status = c.status;
@@ -234,6 +256,12 @@ export function buildCells(baseline, sources, extDoc) {
     } else if (ready.length) {
       status = 'SOURCE_READY';
       basis = 'REPO_WITNESS_CLAUSE_CAPTURED_PROPOSAL_NOT_AUTHORED';
+    } else if (gated.some((s) => s.domainGate === 'BARRED_OD_SUP_KV_01')) {
+      status = 'SOURCE_CAPTURED_BARRED_OD_SUP_KV_01';
+      basis = 'JOINT_KHOI_VIET_LINE_NOT_ENCODED_PER_OD_SUP_KV_01_C';
+    } else if (gated.length) {
+      status = 'SOURCE_CAPTURED_DOMAIN_BLOCKED';
+      basis = 'JOINT_SUBJECT_ONLY_PENDING_OWNER_QUESTION_EXTENDING_KV_01_C';
     } else if (limited.length) {
       status = 'SOURCE_LIMITED';
       basis = c.status === 'SOURCE_LIMITED' ? 'BASELINE_LIMITED_PLUS_LIMITED_WITNESS_ROWS' : 'REPO_WITNESS_LOCATOR_BLOCKED';
@@ -248,9 +276,11 @@ export function buildCells(baseline, sources, extDoc) {
       wave3Status: status,
       wave3Basis: basis,
       readyRowIds: ready.map((s) => s.rowId),
+      gatedRowIds: gated.map((s) => s.rowId),
+      brightnessUnresolvedRowIds: ready.filter((s) => s.brightnessConditionUnresolved).map((s) => s.rowId),
       limitedRowIds: limited.map((s) => s.rowId),
       corroboratingRowIds: corroborating.map((s) => s.rowId),
-      blockers: [...new Set(limited.map((s) => s.disposition))],
+      blockers: [...new Set([...limited.map((s) => s.disposition), ...gated.map((s) => s.domainGate)])],
       conditionTagIds: conditions,
       topicTags: [...new Set(ready.flatMap((s) => s.topicTags))],
       uncertainty,
@@ -275,6 +305,9 @@ export function totals(cells) {
     upgradedFromNoSourceToReady: count((c) => c.baselineStatus === 'NO_SOURCE' && c.wave3Status === 'SOURCE_READY'),
     upgradedFromLimitedToReady: count((c) => c.baselineStatus === 'SOURCE_LIMITED' && c.wave3Status === 'SOURCE_READY'),
     upgradedFromNoSourceToLimited: count((c) => c.baselineStatus === 'NO_SOURCE' && c.wave3Status === 'SOURCE_LIMITED'),
+    capturedBarredKv01: count((c) => c.wave3Status === 'SOURCE_CAPTURED_BARRED_OD_SUP_KV_01'),
+    capturedDomainBlockedJoint: count((c) => c.wave3Status === 'SOURCE_CAPTURED_DOMAIN_BLOCKED'),
+    readyCellsWithBrightnessUnresolvedRows: count((c) => c.wave3Status === 'SOURCE_READY' && c.brightnessUnresolvedRowIds.length > 0),
     cellsWithExternalLeadsOnly: count((c) => Object.keys(c.externalLeadCounts).length > 0 && !c.readyRowIds.length && !c.limitedRowIds.length && ['NO_SOURCE', 'SOURCE_LIMITED'].includes(c.wave3Status)),
   };
 }
@@ -298,8 +331,10 @@ export function build() {
     schema: 'b3.phutinh-sources-wave3.cells/1',
     authority: 'DISCOVERY_STATUS_ONLY_NOT_APPLICABILITY_OR_RELEASE',
     statusDefinitions: {
-      SOURCE_READY: 'In this packet: a clause whose subject is this star (alone or as a named pair) in this function palace is captured verbatim in a repository witness (J2 or J3). No private proposal is authored here. Ready for proposal authoring, not for applicability.',
+      SOURCE_READY: 'In this packet: a clause whose subject is this star alone (single-star entry; joint subjects are gated) in this function palace is captured verbatim in a repository witness (J2 or J3). No private proposal is authored here. Ready for proposal authoring, not for applicability. Any brightness (廟/旺/陷) leaf on a supporting star evaluates UNRESOLVED (see brightnessUnresolvedRowIds).',
       SOURCE_LIMITED: 'A locator exists but the clause is blocked: subject-token identity, temporal domain, compound palace token or a relation (governs ≠ occupies), or the baseline T1 limit.',
+      SOURCE_CAPTURED_BARRED_OD_SUP_KV_01: 'The only captured clauses have the Khôi–Việt pair (魁鉞 / 天魁天鉞) as subject. OD-SUP-KV-01 point 2 answer (c) bars encoding them. Not SOURCE_READY.',
+      SOURCE_CAPTURED_DOMAIN_BLOCKED: 'The only captured clauses have a joint subject (昌曲, 左輔右弼, 羊陀, 火星鈴星) that OD-SUP-PAIR-01 does not cover. Blocked pending an owner question extending OD-SUP-KV-01(c). Not SOURCE_READY.',
       NO_SOURCE: 'No repository witness row and no baseline locator. External leads never change this status.',
     },
     inputPins: sourcesDoc.inputPins,
@@ -321,10 +356,10 @@ export function renderMarkdown(sourcesDoc, cellsDoc) {
   out.push('| Star | Palace | Baseline | Wave 3 | Source rows (witness:line) | Attribution | Conditions (lexical) | Uncertainty | Span hash (first row) | Licence |');
   out.push('|---|---|---|---|---|---|---|---|---|---|');
   for (const c of cellsDoc.cells) {
-    const ids = [...c.readyRowIds, ...c.limitedRowIds, ...c.corroboratingRowIds];
+    const ids = [...c.readyRowIds, ...c.gatedRowIds, ...c.limitedRowIds, ...c.corroboratingRowIds];
     if (!ids.length) continue;
     const rows = ids.map((id) => byId[id]);
-    const fmt = (r) => `${r.witness}:${r.line}${r.disposition === 'READY' ? '' : ` (${r.disposition})`}`;
+    const fmt = (r) => `${r.witness}:${r.line}${r.disposition !== 'READY' ? ` (${r.disposition})` : r.domainGate ? ` (${r.domainGate})` : ''}`;
     const first = rows[0];
     out.push(`| ${c.starId} | ${PALACE_VI[c.palaceId]} | ${c.baselineStatus} | ${c.wave3Status} | ${rows.map(fmt).join(', ')} | ${[...new Set(rows.map((r) => r.attribution))].join(', ')} | ${c.conditionTagIds.join(', ') || '—'} | ${c.uncertainty.filter((u) => u !== 'SECONDARY_TRANSCRIPTION_NOT_AUTHENTICATED').join(', ') || '—'} | \`${first.lineSha256.slice(0, 16)}\` | ${first.licenceStatus === WITNESSES.J2.licenceStatus ? 'mirror MIT notice; edition rights unresolved' : first.licenceStatus} |`);
   }
@@ -375,7 +410,7 @@ export function validate({ files, sourcesDoc, cellsDoc, pins }, onDisk, freeze, 
   if (cellsDoc.cells.length !== 948) err(`CELL_COUNT ${cellsDoc.cells.length}`);
   const sum = Object.values(cellsDoc.totals.wave3).reduce((a, b) => a + b, 0);
   if (sum !== cellsDoc.cells.length) err('TOTALS_DO_NOT_SUM');
-  const rank = { NO_SOURCE: 0, SOURCE_LIMITED: 1, SOURCE_READY: 2, CANONICAL_WITHHELD: 3, RELEASED: 4 };
+  const rank = { NO_SOURCE: 0, SOURCE_LIMITED: 1, SOURCE_CAPTURED_DOMAIN_BLOCKED: 1, SOURCE_CAPTURED_BARRED_OD_SUP_KV_01: 1, SOURCE_READY: 2, CANONICAL_WITHHELD: 3, RELEASED: 4 };
   const byRow = Object.fromEntries(sourcesDoc.rows.map((r) => [r.rowId, r]));
   for (const c of cellsDoc.cells) {
     if (rank[c.wave3Status] < rank[c.baselineStatus]) err(`DOWNGRADE ${c.starId}:${c.palaceId}`);

@@ -10,31 +10,43 @@ The input cell table is [`contextual-wave-2/cells.generated.json`](../../../engi
 |---|---:|
 | Catalog cells (79 stars × 12 palaces) | 948 |
 | Baseline SOURCE_LIMITED / NO_SOURCE | 79 / 848 |
-| **Upgraded to SOURCE_READY** (repository witness only) | **118** |
-| from NO_SOURCE | 95 |
+| **Upgraded to SOURCE_READY** (single-star entries in a repository witness only) | **93** |
+| from NO_SOURCE | 70 |
 | from SOURCE_LIMITED (T1 heading located, body not captured; or the Địa Không/Kiếp × Mệnh domain block) | 23 |
+| of which have at least one row with an UNRESOLVED supporting-star brightness leaf | 47 |
+| SOURCE_CAPTURED_BARRED_OD_SUP_KV_01 (Khôi–Việt pair lines, not encoded) | 12 |
+| SOURCE_CAPTURED_DOMAIN_BLOCKED (joint-subject lines only) | 13 |
 | NO_SOURCE → SOURCE_LIMITED (locator found but blocked) | 13 |
-| Wave 3 totals | SOURCE_READY 130, SOURCE_LIMITED 69, NO_SOURCE 740, RELEASED 9 |
+| Wave 3 totals | SOURCE_READY 105, SOURCE_CAPTURED_DOMAIN_BLOCKED 13, SOURCE_CAPTURED_BARRED_OD_SUP_KV_01 12, SOURCE_LIMITED 69, NO_SOURCE 740, RELEASED 9 |
 | Cells with external leads only (status unchanged) | 25 |
 
-In this packet, SOURCE_READY means that the exact clause is captured verbatim in a repository witness and that its subject is this star, alone or as a named pair, in this function palace. **No private proposal exists yet** for the 118 upgraded cells, so they do not yet meet wave 2's stricter definition, which also requires a proposal. Authoring those proposals is the next step. A ready cell is not an applicable reading.
+In this packet, SOURCE_READY means two things. The exact clause is captured verbatim in a repository witness. Its subject is this star **alone** (a single-star entry) in this function palace. **No private proposal exists yet** for the 93 upgraded cells, so they do not yet meet wave 2's stricter definition, which also requires a proposal. Authoring those proposals is the next step. A ready cell is not an applicable reading.
 
-### Upgraded cells by star
+### Fable adjudication applied (2026-11-16, relayed by the coordinator)
 
-| Star | Cells → SOURCE_READY | Palaces not covered |
-|---|---:|---|
-| Văn Xương | 12 | — |
-| Văn Khúc | 12 | (Phúc Đức only via the J3 joint 昌曲 formation) |
-| Tả Phù | 12 | — |
-| Hữu Bật | 11 | Điền Trạch (no J2 entry) |
-| Lộc Tồn | 12 | — |
-| Kình Dương | 11 | Huynh Đệ (only the 羊玲 token, limited) |
-| Đà La | 11 | Huynh Đệ (only the 羊玲 token, limited) |
-| Hỏa Tinh | 11 | Tật Ách (no entry) |
-| Linh Tinh | 11 | Tật Ách (only the 羊鈴 token, limited) |
-| Thiên Khôi, Thiên Việt | 6 each | Huynh Đệ, Tật Ách, Thiên Di, Nô Bộc, Quan Lộc, Điền Trạch (no 魁鉞 entry) |
-| Địa Không, Địa Kiếp | 1 each (Mệnh, from the separate J2 入命 entries; the T1 Mệnh–Thân clause stays domain-blocked) | Tài Bạch and Phúc Đức are limited (compound 財福); others have no entry |
-| Thiên Mã | 1 (Phu Thê) | Mệnh was already ready |
+1. Lines whose subject is 魁鉞 / 天魁天鉞 (J2 L449, L451, L598, L631, L661, L810, L845) are barred by [OD-SUP-KV-01](../../../planning/adoption/OD-SUP-KV-01.decision.md) point 2, answer (c) "Không mã hóa". All 12 Khôi/Việt cells are `SOURCE_CAPTURED_BARRED_OD_SUP_KV_01`, not SOURCE_READY.
+2. The joint subjects 昌曲, 左輔右弼, 羊陀 and 火星鈴星 are UNRESOLVED. OD-SUP-PAIR-01 does not cover them, and the Thiên Không "hay" precedent does not transfer. A cell resting only on such a line is `SOURCE_CAPTURED_DOMAIN_BLOCKED`, pending an owner question that would extend KV-01(c). Single-star entries (for example 左輔 L569, 右弼 L570, 文昌 L678, 文曲 L679) stay encodable per star.
+3. 羊玲 / 羊鈴 stay LIMITED_TEXTUAL and are attributed to no star.
+4. Every 廟/旺/陷 leaf on a supporting star is UNRESOLVED. P2-BR grades brightness only through the w2-iztro-juan2 profile of the 14 major stars, and S3 records Xương/Khúc/Mã/Lộc Tồn brightness as unsourced. Rows carry `brightnessConditionUnresolved`, and cells carry `brightnessUnresolvedRowIds`.
+5. The palace predicate of the J3 財宅/財福 compounds is UNRESOLVED. Those rows are LIMITED_COMPOUND and serve as corroboration only.
+
+### Cell outcomes by star
+
+| Star | → SOURCE_READY | Domain-blocked (joint only) | Other |
+|---|---:|---|---|
+| Văn Xương | 11 | Huynh Đệ (昌曲 L568) | — |
+| Văn Khúc | 10 | Huynh Đệ (L568), Phúc Đức (J3 昌曲 L363) | — |
+| Tả Phù | 10 | Phu Thê (L595), Tài Bạch (L655) | — |
+| Hữu Bật | 9 | Phu Thê (L595), Tài Bạch (L655) | Điền Trạch: no entry |
+| Lộc Tồn | 12 | — | — |
+| Kình Dương | 9 | Phu Thê (L596), Tử Tức (L628) | Huynh Đệ: 羊玲, limited |
+| Đà La | 9 | Phu Thê (L596), Tử Tức (L628) | Huynh Đệ: 羊玲, limited |
+| Hỏa Tinh | 10 | Phu Thê (L597) | Tật Ách: no entry |
+| Linh Tinh | 10 | Phu Thê (L597) | Tật Ách: 羊鈴, limited |
+| Thiên Khôi, Thiên Việt | 0 | — | 6 each barred by OD-SUP-KV-01 |
+| Địa Không, Địa Kiếp | 1 each (Mệnh, from the separate J2 入命 entries; the T1 Mệnh–Thân clause stays domain-blocked) | — | Tài Bạch and Phúc Đức limited (compound 財福) |
+| Thiên Mã | 1 (Phu Thê) | — | Mệnh was already ready |
+| Đẩu Quân | 0 | — | 6 new temporal-limited cells |
 
 No repository witness was found for Hóa stars, Đào Hoa, Hồng Loan, Thiên Hình or Thiên Diêu outside Mệnh. Hóa Lộc, Quyền, Khoa and Kỵ have Juan 2 paragraphs (J2 L520–551), but they are outside the 79-star catalog, so they are not counted. The other four stars remain NO_SOURCE outside Mệnh, and their only leads are external.
 
@@ -59,7 +71,7 @@ Tân Biên (T1) captures and the Toàn Thư Q&A captures were already censused i
 | `sources.generated.json` | Each row with its line SHA-256 (UTF-8, trimmed, no LF), a short span (≤ 8 chars), lexical condition and topic tags, uncertainty codes, school and licence |
 | `cells.generated.json` | All 948 cells: baseline status, wave-3 status and basis, row ids, blockers, tags, uncertainty and external-lead counts |
 | `CELL_SOURCES.generated.md` | The human-readable table for every cell that has at least one witness row |
-| `freeze.json` | Add-only freeze. Every row digest, every SOURCE_READY cell and the input pins. Later waves may add entries but may not change or remove them |
+| `freeze.json` | Add-only freeze. It holds every row digest (including its `domainGate`), every SOURCE_READY cell and the input pins. Later waves may add entries but may not change or remove them. It was re-frozen once, before merge, to apply the adjudication. Only this PR's own entries changed; no main entry exists |
 
 `node docs/knowledge/research/phutinh-sources-wave3/validate.mjs` checks the following:
 
@@ -98,13 +110,13 @@ The scan was a bounded fetch of named files at pinned commits, using simplified-
 
 ## Proposed patch for the coordinator (not applied)
 
-The wave-2 cell table and the global coverage matrices belong to the integration coordinator. The proposed patch is to rebuild `contextual-wave-2` (or a successor table) with J2 and J3 as an additional input family, and to classify the 118 cells as SOURCE_READY only once a private proposal is authored for each. Until then they stay **SOURCE_CAPTURED / proposal pending**. Apply the 13 new SOURCE_LIMITED locators as listed in `cells.generated.json` (`wave3Basis`).
+The wave-2 cell table and the global coverage matrices belong to the integration coordinator. The proposed patch is to rebuild `contextual-wave-2` (or a successor table) with J2 and J3 as an additional input family, and to classify the 93 cells as SOURCE_READY only once a private proposal is authored for each. The 12 KV-01-barred cells and the 13 joint-subject cells should be carried as captured-but-blocked, never SOURCE_READY. Until then they stay **SOURCE_CAPTURED / proposal pending**. Apply the 13 new SOURCE_LIMITED locators as listed in `cells.generated.json` (`wave3Basis`).
 
-## Escalations
+## Escalations (status after the Fable adjudication)
 
-1. **羊玲 / 羊鈴** (J2 L572, L685). The subject could be 羊陀, 羊鈴 or 陀鈴. The pinned Wikisource WS2 revision 1963110 would decide it, but the needed lines are not in the repository excerpt (`source-reproducibility-v3/qing-excerpts`). A hash-pinned WS2 capture of the 兄弟宮 and 疾厄宮 lines is needed.
-2. **Joint entries** (昌曲, 左輔右弼, 羊陀, 火星鈴星, 魁鉞/天魁天鉞). There are two competing readings: the clause applies to each star alone (precedent `P2:thien_khong:menh:1`, "X hoặc Y"), or it needs both stars together. A domain ruling is needed before encoding.
-3. **J2 brightness vocabulary versus the engine.** J2 lists its own 廟/旺/陷 tables for supporting stars (for example L389–392, L404–407, L454–455, L468–469). These differ by school, as the Juan 2 Quan Lộc packet already found for major stars.
-4. **財宅 / 財福 compounds** (J3). The token could mean either palace or both. It is left limited.
+1. **羊玲 / 羊鈴** (J2 L572, L685). Kept LIMITED_TEXTUAL and attributed to no star. Resolving the subject still needs a hash-pinned capture of the 兄弟宮 and 疾厄宮 lines from Wikisource WS2 revision 1963110.
+2. **Joint subjects** 昌曲, 左輔右弼, 羊陀 and 火星鈴星. These 13 cells are domain-blocked. **Open owner question:** should OD-SUP-KV-01(c), "do not encode a pair-subject palace line", extend to these pairs, or should a distributive or collective reading be adopted? The 魁鉞 pair is already decided by KV-01(c).
+3. **Supporting-star brightness.** Every 廟/旺/陷 leaf is UNRESOLVED until a brightness source and profile for supporting stars is adopted. J2 tables exist at L389–392, L404–407, L454–455 and L468–469, but none is adopted.
+4. **財宅 / 財福** (J3). The palace predicate is UNRESOLVED; these rows are corroboration only.
 
 TESTS: NOT_RUN — OWNER-DIRECTED DEVELOPMENT MODE (the validator was run read-only as a lightweight generator check; the test file was not run).
