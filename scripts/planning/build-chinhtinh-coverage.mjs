@@ -682,6 +682,32 @@ out.push(`Codes: ${CLASSES.map((k) => `${CODE[k]} ${k}`).join('; ')}.`, '');
 out.push(`| Palace \\ Star | ${STARS.join(' | ')} |`, `|---|${STARS.map(() => ':-:').join('|')}|`);
 for (const p of PALACES) out.push(`| ${p} | ${STARS.map((s) => CODE[cellInfo.get(`${p}:${s}`).cls]).join(' | ')} |`);
 out.push('');
+const OP_STATUSES = ['CHART_SERVED', 'RUNTIME_AUTHORIZED', 'RELEASED', 'REVIEW_APPROVED', 'REVIEW_PENDING', 'REVIEW_REJECTED', 'REGISTERED_WITHHELD', 'AUTHORED', 'BLOCKED_WITH_EVIDENCE', 'SOURCE_RESEARCH'];
+const opStatusOf = (ci) => {
+  const us = units.filter((u) => u.star === ci.star && u.palace === ci.palace);
+  const rel = us.filter((u) => u.publication === 'released');
+  if (rel.length) {
+    if (rel.some((u) => u.runtime.startsWith('yes'))) return 'CHART_SERVED';
+    return 'RELEASED';
+  }
+  const wh = us.filter((u) => u.publication !== 'released');
+  if (wh.length) {
+    if (wh.some((u) => u.aiState?.decision === 'approved' && u.aiState.current)) return 'REVIEW_APPROVED';
+    if (wh.some((u) => !u.aiState || !u.aiState.current || u.aiState.decision === 'none')) return 'REVIEW_PENDING';
+    if (wh.some((u) => u.aiState?.decision === 'rejected' && u.aiState.current)) return 'REVIEW_REJECTED';
+    return 'REGISTERED_WITHHELD';
+  }
+  if (ci.cls === 'SOURCE_READY_NEEDS_IMPLEMENTATION' || ci.cls === 'READY_TO_RELEASE') return 'AUTHORED';
+  if (ci.cls.startsWith('BLOCKED_') || ci.cls === 'SOURCE_LIMITED' || ci.cls === 'NO_SOURCE') return 'BLOCKED_WITH_EVIDENCE';
+  return 'SOURCE_RESEARCH';
+};
+const opCounts = Object.fromEntries(OP_STATUSES.map((k) => [k, 0]));
+for (const ci of ciList) opCounts[opStatusOf(ci)] += 1;
+out.push('### Operational execution status (14 stars x 12 palaces, non-authoritative)', '');
+out.push('Maps each of the 168 cells to its highest operational pipeline stage without altering the source/domain classifications above.', '');
+out.push('| Operational Status | Cells |', '|---|--:|');
+for (const k of OP_STATUSES) out.push(`| ${k} | ${opCounts[k]} |`);
+out.push(`| **Total** | **${ciList.length}** |`, '');
 const ranked = ciList.filter((c) => c.gainNow).sort((a, b) => ORDER(a.cls) - ORDER(b.cls) || a.minRank - b.minRank || b.ready.length - a.ready.length || PALACES.indexOf(a.palace) - PALACES.indexOf(b.palace) || STARS.indexOf(a.star) - STARS.indexOf(b.star));
 out.push(`### Next new cells (${ranked.length} cells could be newly covered without a new owner decision)`, '');
 out.push('Order: class (READY_TO_RELEASE, SOURCE_READY_NEEDS_IMPLEMENTATION, NEEDS_EDITORIAL_REVIEW), then the research shortlist order of the best computable clause (batch, rank; the shortlist favours Phuc Duc, Thien Di, Dien Trach, No Boc first), then the number of computable clauses. This is a work-ordering aid, not a release decision. Gain is 1 only if a unit passes the full gate (fresh editorial review, regression validation) and the cell would then be newly covered. Top 40:', '');

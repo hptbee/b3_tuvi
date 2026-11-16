@@ -1,19 +1,19 @@
 # Tử Vi master roadmap
 
 <!-- BEGIN LIVE ROADMAP 2026-11-16 -->
-## Active execution roadmap — verified 2026-11-16 (baseline `main 3cdc1383`, after #665–#667)
+## Active execution roadmap — verified 2026-11-16 (baseline `main 112968a3`, after #669–#671)
 
 **This is the current prioritized plan.** It supersedes the dated 07–15 November milestones and numeric tables further down this document. [CURRENT_STATUS](CURRENT_STATUS.md) owns the current denominator/evidence dashboard; [generated 168-cell matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) owns cell classifications; [interpretation-first V3](TUVI_INTERPRETATION_ROADMAP_V3.md) owns immutable phase scope. Read the latest committed artifacts before carrying out a task.
 
-**Completed / preserve:** #667 (`M3:menh:that_sat:02` + 7 new NOD P2 units), #666 (6 pre-authored NOD cohorts / 8 units + published dispute closure), #665 (`REVISIONS-26` fixing `tu_tuc:thien_dong:1` & `tat_ach:da_la:1`), #663 (`OD-REV-CLAIMS-02` + `thai_duong` & `thai_am` release, 13/14 general Chính Tinh + `thien_luong.r3`), #661 (general Chính Tinh r8 + compact API), #638 (J2:604), #640/#641 and follow-on P2/Supporting releases, 79/79 general Phụ Tinh, active `MDC-P2BR/1`. Zero open PRs at this baseline.
+**Completed / preserve:** #671 (`P2:thai_am:no_boc:1` co-host Thiên Cơ), #670 (append-only palace successor chains + `P2:thien_dong:no_boc:2` `r3`), #669 (dual-record V1+V2 authority + `M3:menh:thai_duong:02a`), #668 (coverage/roadmap refresh), #667 (`M3:menh:that_sat:02` + 7 new NOD P2 units), #666 (6 pre-authored NOD cohorts / 8 units + published dispute closure), #665 (`REVISIONS-26` fixing `tu_tuc:thien_dong:1` & `tat_ach:da_la:1`), #663 (`OD-REV-CLAIMS-02` + `thai_duong` & `thai_am` release, 13/14 general Chính Tinh + `thien_luong.r3`), #661 (general Chính Tinh r8 + compact API), #638 (J2:604), #640/#641 and follow-on P2/Supporting releases, 79/79 general Phụ Tinh, active `MDC-P2BR/1`.
 
 ### P0 — close release-ready content and avoid regressions
 
 | Work item | Remaining delivery | Acceptance / non-goal |
 | --- | --- | --- |
 | **CT-GEN-1** General Chính Tinh (`thien_luong`) | Finish **Thiên Lương** (13/14 → target 14/14). `REVISIONS-6.json` (`thien_luong.r3`, `39e597895d6b`) is prepared; 1 independent `claude-opus-editorial` (`claude-opus-5-5`) review and release rebuild remain once Anthropic Claude quota resets (`2026-11-22T14:45:23Z`). | Preserve frozen source, prior approvals/rejections, source/version pins. Fresh digest-specific independent editorial review, release builder and fixture update to 14/14. No direct mutation of historical revisions, no forced RELEASED. |
-| **CT-V3-REV** Review 18 prepared V3 `AI_NO_DECISION` records | Run fresh `claude-opus-5-5` reviews on the 18 prepared/revised `WITHHELD (AI_NO_DECISION)` units (#665–#667) once Claude quota resets (`2026-11-22T14:45:23Z`), unlocking **+15 new Chính Tinh cells** (`121/168 → 136/168` RELEASED) plus `tat_ach:da_la:1`. | Also triage `thien_dong:no_boc:2` (`r3` EX-1/CO-1 successor if `registerPalaceSuccessors.mjs` is extended for r3) and `M3:menh:thai_duong:02a` (D-1+D-8a dual-record wiring). Do not resurrect the 6 OD-PP-1 withdrawn Mệnh units or the 5 D-8/D-1/D-3 blocked Quan Lộc batch-1 units. |
-| **API/QA debt** | Verify compact `/api/stars` consumer contract and correct stale frontend fixture assumptions (older all-withheld/Tử Vi-only expectations), source/digest integrity and Windows CRLF risks. | `TESTS: NOT_RUN` remains honest until executed. No tests were run as part of the 2026-11-16 roadmap update. Required future integration/privacy/HTTP→React acceptance is not implied by integrity checks. |
+| **CT-V3-REV** Review 21 prepared V3 records (`REVIEW_PENDING`) | Run fresh `claude-opus-5-5` reviews on the 21 prepared/revised `WITHHELD` units (#665–#667, #669–#671) once Claude quota resets (`2026-11-22T14:45:23Z`), unlocking **+17 new Chính Tinh cells** (`121/168 → 138/168` RELEASED; `menh:thai_duong:02a` is co-registered with existing `menh:thai_duong`? Note: `138/168` or `139/168` depending on cell overlap) plus `tat_ach:da_la:1` and `thien_dong:no_boc:2` `r3`. | Do not resurrect the 6 OD-PP-1 withdrawn Mệnh units or the 5 D-8/D-1/D-3 blocked Quan Lộc batch-1 units. |
+| **API/QA debt** | Verify compact `/api/stars` consumer contract and correct stale frontend fixture assumptions (older all-withheld/Tử Vi-only expectations), source/digest integrity and Windows CRLF risks. | `TESTS: NOT_RUN` for full suites under owner-directed development mode. Lightweight targeted tests (`v3DualAuthorityThaiDuong.test.mjs`, `palaceSourceSuccessors.test.mjs`, `v3PublishedPalacesClosure.test.mjs`) pass. |
 
 ### P1 — source-supported star-in-palace coverage
 

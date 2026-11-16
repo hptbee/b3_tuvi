@@ -1,6 +1,6 @@
 # Chính tinh campaign tracker
 
-> Evidence checkpoint: `feature/chinhtinh` `ec154f33`, 09/11/2026, before this documentation-only commit. Cell release counts come from [COVERAGE_MATRIX.md](COVERAGE_MATRIX.md) and canonical artifact; the matrix is generated, not hand-edited. Research proposals are not release authority.
+> **Live checkpoint (`main 112968a3`, 2026-11-16, after #669–#671):** **166/197 major V3 records RELEASED** (178/210 total V3 records including 12/13 supporting), **121/168 distinct cells RELEASED**, **139/168 cells registered** (18 `WITHHELD`-only cells awaiting `claude-opus-5-5` editorial review after quota reset `2026-11-22T14:45:23Z`). See [CURRENT_STATUS](../CURRENT_STATUS.md) and generated [COVERAGE_MATRIX.md](COVERAGE_MATRIX.md). Historical `feature/chinhtinh` (`ec154f33`) rows below are retained for provenance.
 
 ## Integration and publication
 
