@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thai_am",
+  "reviewedDigest": "0943e4fb85820154af6dfdb2e2ec4e74037f7726a73eb167b9e9628e7fe07935",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T08:18:35Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "過房 is rendered 'làm con nuôi họ khác'. 過房 means being adopted into another household or branch, often a relative's. 'Họ khác' (another surname) adds detail the source does not state. The adoption meaning itself is kept.",
+          "locator": "publicContent.paragraphs[6]; QA_thai_am:3-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "The 'Nhật ở Mão, Nguyệt ở Dậu ... nền của phú quý' sentence omits the preceding obscure clause 若相生坐於太陽. The specific placement condition is kept, and no condition is invented.",
+          "locator": "publicContent.paragraphs[5]; QA_thai_am:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "橫 in 博學橫立功名 is not rendered ('lập nên công danh'), and 純祥 is rendered 'thuần hậu'. Neither changes the substantive meaning.",
+          "locator": "publicContent.paragraphs[0], [4]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept throughout: Mệnh/Thân scope; male-only (QA L3) versus both-sexes (QA L5) kin roles; hãm địa with the Khoa/Quyền/Lộc reversal; the female-chart Thái Dương nhập miếu and hãm địa outcomes; the Văn Khúc co-location; and the exception for monks and Taoist priests. The four-malefic clause is limited to the four named stars, and its possible hãm-địa scope is stated explicitly. Stem, gender-verse, period and palace-specific material is excluded as a scope, and paragraph [11] discloses this.",
+          "locator": "publicContent.paragraphs[3]-[7], [11]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The certainty markers 必 (QA L3 必作傷殘之論) and 定 (QA L5 定作傷殘之論) are not rendered explicitly ('thì luận là', 'bị luận là'). The Vietnamese stays categorical and unhedged, and 必 in 失陷必兇 is kept as 'ắt', so this is not a softening of polarity.",
+          "locator": "publicContent.paragraphs[7]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The harsh W2 L254 outcome 酒色邪淫，下賤夭折 is kept in full: in paragraphs [0] and [7] and in the theme label indulgence_when_afflicted. This addresses softening flag SKV2-A-13. 傷夫克子，妾妓之流 and 傷殘 are kept unweakened, and favourable and unfavourable readings appear together.",
+          "locator": "publicContent.paragraphs[0], [6], [7]; facts.themes[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "九流術士 is rendered 'người thuộc chín dòng, làm nghề thuật số'. 'Chín dòng' is a literal, slightly unnatural rendering; the usual Vietnamese term is 'cửu lưu'.",
+          "locator": "publicContent.paragraphs[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "governs.otherVi calls W1 'bản chép đời Minh'. W1 is an AI transcription of a Ming print, and the paragraphs describe it more precisely as 'một bản chép từ một ấn bản khác'. The two wordings are inconsistent but not contradictory.",
+          "locator": "publicContent.facts.governs.otherVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The theme label wealth_and_property states 'hóa khí là Phú' with disputed:false, while facts.transformation is disputed:true. The theme's core claim (wealth and property) holds under both 化富 and 化祿, and paragraph [2] and the transformation fact show the dispute neutrally. Still, the label repeats a disputed term without its own dispute marker.",
+          "locator": "publicContent.facts.themes[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Paragraph [1] says 'mọi nguồn được dẫn đều ghi' Nam and Bắc Đẩu. The QA lines are silent on the dipper; the three witnesses named in the sentence do all read 南北斗.",
+          "locator": "publicContent.paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Both disputes are shown neutrally and match the facts flags: governance (Tài Bạch + Điền Trạch versus Điền Trạch only) and transformation (Phú versus Lộc, noting the Tứ Hóa ambiguity). The lack of independent confirmation between W2 and QA is disclosed. The internal Trung thiên gap, an uncited practice claim, is not asserted in public content.",
+          "locator": "publicContent.paragraphs[2], [13]-[15]; gaps"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Lời cảnh báo nặng nhất' is a B3 editorial ranking, not a source statement. It is harmless and does not change any reading.",
+          "locator": "publicContent.paragraphs[7]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No certain medical or mortality prediction is made. Yểu chiết and thương tàn are framed as traditional views, with explicit disclaimers in paragraphs [7] and [12]. No review or verification status wording, and no uncited commentator or practice attribution, appears in public content.",
+          "locator": "publicContent.paragraphs[7], [9], [12]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements are attributed to the table, the star description block (W2 L254) and two QA passages. Paragraph [13] discloses that the source is not collated with a print in a single sentence, and paragraph [14] discloses the shared transcription family. The rendering is paraphrase rather than long reproduction. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.paragraphs[13], [14]"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of star-library-v2.thai_am at digest 0943e4fb8582. Every public paragraph, every facts field (element, dipper, transformation, governs.otherVi, themes and polarities), the claims, gaps, disputes and excluded scopes were checked against the cited lines W2:74, W2:254, QA_thai_am:3 and :5, W1_K:130 and W2:255-270. The Vietnamese is faithful. Favourable and unfavourable readings are kept at source strength, including tửu sắc tà dâm, hạ tiện, yểu chiết; thương tàn; and hại chồng, khắc con, thiếp kỹ. Conditions and both disputes are preserved. Health and longevity symbolism is framed as traditional, with no personal prediction. There is no review-status wording and no uncited attribution. Only LOW and INFO findings were recorded: minor rendering precision (過房, 九流, 必/定), an undisputed theme label repeating the disputed term Phú, and 'mọi nguồn' wording. All seven dimensions PASS, so the decision is approved.",
+  "provenanceEvidence": "Independent swarm worker session 'rev-thai-am' (Antigravity conversation 5e8691e9-e8cd-4ffa-b478-78e825d29bc5), assigned by coordinator board message #19 (coordinator conversation 047cdcf4-5cfb-49ea-a74d-d33f44370e52), separate from content authoring. Inputs read: scratch/bundle-thai_am.json, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md and a grep of docs/tuvi/RELEASE_GOVERNANCE_V2.md for the report schema. No REVISIONS file, prior thai_am report or authoring note was read. Self-reported model claude-opus-5-5; no API request id is exposed to this session, so model provenance is a claim, not proof. reviewedAt is taken from the node UTC clock.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

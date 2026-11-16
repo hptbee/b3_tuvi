@@ -1,0 +1,129 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thai_duong",
+  "reviewedDigest": "54bcdd958d93fc8575c75fd1aea9379ebcb67a09d7b8e65fb7053b84580663d9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T08:18:39Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match every cited witness: 屬火, 南北斗, 化貴, 為官祿主 (W2:69, W2:164, W1_K:123; element/governs also QA:3, QA:7). 日之精也, 有貴氣，能為文為武, 諸吉集則降禎祥, 處黑星則勞心費力, 男作父星，女為夫主 (QA:3) are rendered faithfully.",
+          "locator": "paragraphs[0]-[3]; W2:69-69; W2:164-164; W1_K:123-123; QA_thai_duong:3-3; QA_thai_duong:7-7"
+        },
+        {
+          "severity": "INFO",
+          "text": "Brightness, kin and health clauses follow the cited lines: 廟旺終身富貴，陷地雖化權祿也兇，官祿亦不顯，先勤終懶，成敗不一，出外離祖可吉; 夜生陷日生廟旺; 女命入廟旺夫益子 / 陷地又見羊陀火鈴忌劫，貧賤殘疾，亦為貞潔之婦，僧道亦清潔; 加兇殺帶疾，化忌目疾 (W2:164); 夫妻…可因妻得貴。陷地加殺，傷妻不吉; 父母宮…有輝則吉，無輝克父 (QA:3); positional sequence 初升/升殿/日麗中天主大富貴/偏垣先勤後惰/西沒貴而不顯，秀而不實/失輝更逢巨暗一生勞碌貧忙 (QA:12-14); 眼目有傷 (QA:15). No passage is copied at length; all is paraphrase.",
+          "locator": "paragraphs[4]-[6]; W2:164-164; QA_thai_duong:3-3; QA_thai_duong:12-14; QA_thai_duong:15-15"
+        },
+        {
+          "severity": "LOW",
+          "text": "Paragraph 4 and 6 draw on lines (QA:12-14, QA:15) that the claims block lists only as excludedScopes (palace_specific, gender_verse), not as theme/attribute evidence. The prose is still supported by bundle-cited lines with conditions kept, so this is a structural consistency note, not a fidelity defect.",
+          "locator": "paragraphs[4], paragraphs[6]; claims.excludedScopes[15]-[16]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: miếu/vượng vs hãm; day/night birth; Thân/Mệnh for the QA temperament verse; sex (nam: father star, Phụ Mẫu, Phu Thê; nữ: husband star, 旺夫益子, hãm + Kình/Đà/Hỏa/Linh/Kỵ/Kiếp); the branch-by-branch QA sequence with the Cự Môn co-condition at Tuất/Hợi/Tý; hãm + Kình Đà xung phá + hung sát for 帶疾. Stem, formation, period and verse readings are excluded rather than generalised, and paragraph 9 states the Mệnh/Thân scope.",
+          "locator": "paragraphs[0], [3]-[6], [9]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Paragraph 6's eye clause from QA:15 names the condition as the 失輝 positions and adds a parenthetical that it stands right after the 更逢巨暗 clause. This honestly discloses that the source does not make clear whether meeting Cự Môn is required, but the wording is awkward; a plainer statement of the open scope would read better.",
+          "locator": "paragraphs[6]; QA_thai_duong:14-15"
+        },
+        {
+          "severity": "LOW",
+          "text": "facts.themes generous_benevolent / forthright_not_petty carry no condition, whereas the sources tie them to 入廟 (W2:164) or 身命 (QA:5, QA:7). The 'Được mô tả' hedge, the Mệnh/Thân limitation and the conditions stated in paragraph 3 mitigate this.",
+          "locator": "publicContent.facts.themes[1]-[2]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable readings appear at full strength next to the favourable ones: 陷地雖化權祿也兇, 官祿不顯, 先勤終懶, 成敗不一, 勞心費力, 先勤後惰, 貴而不顯秀而不實, 一生勞碌貧忙, 無輝克父, 傷妻不吉, 貧賤殘疾, 帶疾, 目疾, 眼目有傷. Kin and health readings are not softened. Facts polarities (three favourable plus luminosity_dependence as neutral, with both sides in its label) agree with the prose.",
+          "locator": "paragraphs[0], [4]-[6]; publicContent.facts.themes"
+        },
+        {
+          "severity": "LOW",
+          "text": "Some unfavourable clauses in cited lines are left out of the prose: 與人寡合招非 (QA:15, next to the eye clause that is used) and 橫發橫破不耐久 (W2:164, with its mitigation 若經商巧藝…禍輕延生). The favourable formation clauses (極品之論 etc.) are also left out, paragraph 11 discloses that conditional readings are omitted, and plenty of unfavourable content stays, so this is not systematic softening.",
+          "locator": "paragraphs[6], [11]; QA_thai_duong:15-15; W2:164-164"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and keeps the classical terms: hóa khí Quý, chủ cung Quan Lộc, miếu/vượng/hãm, hóa Quyền/Lộc, Kình Dương, Đà La, khắc cha. Readings of 偏垣 as 'lệch về tây', 西沒 as 'mặt trời lặn' and 亦為貞潔之婦 as 'dù vẫn là người đàn bà trinh tiết' are acceptable.",
+          "locator": "paragraphs[1], [4], [5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "處黑星 is rendered as 'gặp nơi tối'. 黑星 can also mean dark or malefic stars; the rendering is plausible (compare 黑道遇之則勞, QA:5) but makes one reading look settled.",
+          "locator": "paragraphs[4]; QA_thai_duong:3-3"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No source dispute exists (disputes: []). The 化貴化祿 alternative is flagged internally and not adopted. Limitations disclose the few same-book copies, the lack of collation with an original print, the agreement of the second-edition table, and that the QA layer is not independent confirmation.",
+          "locator": "paragraphs[12]-[13]; claims.attributes.transformation.alternatives"
+        },
+        {
+          "severity": "LOW",
+          "text": "Paragraph 2 says 'mọi nguồn được dẫn đều ghi' Nam and Bắc Đẩu, but the QA layer, cited elsewhere in the record, does not mention the dipper. The colon clause names the two witnesses that do. The internally recorded gap (the modern Vietnamese Trung thiên label has no witness) is not mentioned publicly. That is acceptable because it is not a source dispute, but it is worth noting.",
+          "locator": "paragraphs[2]; claims.gaps"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No diagnosis or certain personal prediction. The health paragraph ends with 'không phải chẩn đoán cho ai', and paragraphs 8 and 11 state that this is not a personal reading or prediction. There is no editorial, review or verification status wording, and nothing is presented as scientific fact.",
+          "locator": "paragraphs[6], [8], [11]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Editorial framing 'Chủ đề quan trọng nhất… sách cổ nêu hai phía với sức nặng như nhau' presents a B3 judgement as if from the source. It fits the cited lines but is not stated by them.",
+          "locator": "paragraphs[4]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is consistent ('sách cổ', 'phần mô tả riêng' = W2 block, 'lớp vấn đáp' = IZQA, 'bảng tra'). The bundle documents no reproduction constraint, and the content is paraphrase only. The source-authentication caveat is one short sentence. sourceAuthentication and rights stay UNRESOLVED; this review neither authenticates the source nor clears rights.",
+          "locator": "paragraphs[12]-[13]"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of star-library-v2.thai_duong at digest 54bcdd958d93… Every public paragraph, every facts field (element, dipper, transformation, governs incl. otherVi, themes and polarities), the claims, gaps, excluded scopes and all cited lines (W2:69, W2:164, W2:124, W2:165-181, QA_thai_duong:3/5/7/9/10/12-14/15, W1_K:123) were checked against b3-ai-editorial-rubric/1 and the interpretation policy. Attributes, brightness dependence, kin (father/husband star, Phụ Mẫu, Phu Thê, female readings) and health (eye) readings are faithful, conditioned and attributed, with unfavourable polarity kept at source strength. There is no diagnosis, no certain prediction, no review-status wording and no conflict between facts and prose. Only LOW findings remain: partial use of excluded-scope lines, an awkward QA:15 scope parenthetical, unconditioned theme labels, minor clause omissions, 處黑星 rendering, 'mọi nguồn được dẫn' breadth, and one editorial framing. All seven dimensions PASS, so the record is approved.",
+  "provenanceEvidence": "Independent swarm worker session 'rev-thai-duong' (Antigravity conversation 257df466-9135-401d-9ac6-ba41355a2575), assigned by coordinator board message #18 in swarm 047cdcf4-5cfb-49ea-a74d-d33f44370e52 and separate from content authoring. Inputs read: scratch/bundle-thai_duong.json, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, and the first lines of ai-reviews/liem_trinh-2139ae1cc5bf.json for field layout only. No REVISIONS file, prior thai_duong report or authoring note was read. No API request id is available to this agent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

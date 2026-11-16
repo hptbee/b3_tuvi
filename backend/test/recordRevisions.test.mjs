@@ -47,22 +47,19 @@ function revision({ id = 'tu_vi.r1', base = baseOf(TU_VI), patch, edit } = {}) {
 }
 const apply = (revisions, opts = {}) => applyRecordRevisions(RAW, [file(revisions)], { reports, starIds: MAIN.starIds, ...opts });
 
-test('committed state: REVISIONS-1/2.json carry tu_vi.r1/r2, REVISIONS-3.json the r1 of the 13 other stars and REVISIONS-4.json five r2; the approvals of the revised digests release exactly RELEASED_STAR_IDS', () => {
+test('committed state: REVISIONS-1..6.json and REVISIONS-5/6 OD-REV-CLAIMS-02 revisions; the approvals release exactly RELEASED_STAR_IDS (13/14, thien_luong withheld at r3)', () => {
     // Fixture premise: the review report of tu_vi at the RAW digest is committed (it motivated tu_vi.r1).
     assert.equal(typeof reports[REPORT], 'string', REPORT);
     assert.equal(JSON.parse(reports[REPORT]).decision, 'rejected');
     assert.equal(MAIN.revisionsDir, 'docs/knowledge/releases/star-library-v2/revisions');
     assert.equal(LIBRARIES.supportingStarsV1.revisionsDir, 'docs/knowledge/releases/supporting-stars-v1/revisions', 'same convention');
-    // The committed revisions: exactly REVISIONS-1.json (tu_vi.r1, on the raw record, motivated by REPORT),
-    // REVISIONS-2.json (tu_vi.r2, on the r1 record, motivated by the rejection of the r1 digest) and REVISIONS-3.json
-    // (one r1 of each other star, on its raw record, motivated by the committed rejection of its raw digest) and
-    // REVISIONS-4.json (one r2 of each of five stars, on its r1 record, motivated by the committed rejection of its r1
-    // digest).
     const R1 = `${MAIN.revisionsDir}/REVISIONS-1.json`;
     const R2 = `${MAIN.revisionsDir}/REVISIONS-2.json`;
     const R3 = `${MAIN.revisionsDir}/REVISIONS-3.json`;
     const R4 = `${MAIN.revisionsDir}/REVISIONS-4.json`;
-    assert.deepEqual(Object.keys(committed.revisions), [R1, R2, R3, R4]);
+    const R5 = `${MAIN.revisionsDir}/REVISIONS-5.json`;
+    const R6 = `${MAIN.revisionsDir}/REVISIONS-6.json`;
+    assert.deepEqual(Object.keys(committed.revisions), [R1, R2, R3, R4, R5, R6]);
     const others = MAIN.starIds.filter((id) => id !== 'tu_vi');
     const r3 = JSON.parse(committed.revisions[R3]).revisions;
     assert.deepEqual(r3.map((r) => [r.revisionId, r.starId]), others.map((id) => [`${id}.r1`, id]), 'one r1 per other star, catalog order');
@@ -74,7 +71,7 @@ test('committed state: REVISIONS-1/2.json carry tu_vi.r1/r2, REVISIONS-3.json th
         assert.deepEqual(r.motivatedBy, { reportPath: rawReport(r.starId), reviewedDigest: rawOf(r.starId).contentDigest, decision: 'rejected' }, r.revisionId);
         assert.equal(JSON.parse(reports[rawReport(r.starId)]).decision, 'rejected', `${r.revisionId}: motivating report committed`);
     }
-    // REVISIONS-4.json: an r2 of exactly these five stars (catalog order), each on its r1 record (REVISIONS-1..3 applied).
+    // REVISIONS-4.json: an r2 of five stars (on r1, motivated by rejection of r1).
     const R2_STARS = ['liem_trinh', 'tham_lang', 'cu_mon', 'thien_tuong', 'pha_quan'];
     const r4 = JSON.parse(committed.revisions[R4]).revisions;
     assert.deepEqual(r4.map((r) => r.starId).sort(), [...R2_STARS].sort());
@@ -89,6 +86,26 @@ test('committed state: REVISIONS-1/2.json carry tu_vi.r1/r2, REVISIONS-3.json th
         assert.deepEqual(r.motivatedBy, { reportPath: r1Report(r.starId), reviewedDigest: r1Of(r.starId).contentDigest, decision: 'rejected' }, r.revisionId);
         assert.equal(JSON.parse(reports[r1Report(r.starId)]).decision, 'rejected', `${r.revisionId}: motivating report committed`);
     }
+    // REVISIONS-5.json: OD-REV-CLAIMS-02 r2 revisions of thai_duong, thai_am, thien_luong (on r1, motivated by raw rejection).
+    const R5_STARS = ['thai_duong', 'thai_am', 'thien_luong'];
+    const r5 = JSON.parse(committed.revisions[R5]).revisions;
+    assert.deepEqual(r5.map((r) => r.starId), R5_STARS);
+    assert.deepEqual(r5.map((r) => r.revisionId), R5_STARS.map((id) => `${id}.r2`));
+    for (const r of r5) {
+        assert.deepEqual(r.base, baseOf(r1Of(r.starId)), r.revisionId);
+        assert.equal(r.editorialVersion, `${r1Of(r.starId).editorialVersion}+${r.revisionId}`, r.revisionId);
+        assert.deepEqual(r.motivatedBy, { reportPath: rawReport(r.starId), reviewedDigest: rawOf(r.starId).contentDigest, decision: 'rejected' }, r.revisionId);
+    }
+    // REVISIONS-6.json: thien_luong.r3 on r2, motivated by the committed rejection of thien_luong.r2.
+    const afterR5 = JSON.parse(applyRecordRevisions(RAW, [R1, R2, R3, R4, R5].map((p) => committed.revisions[p]), { reports, starIds: MAIN.starIds }).text);
+    const r2Of = (starId) => afterR5.records.find((r) => r.starId === starId);
+    const r6 = JSON.parse(committed.revisions[R6]).revisions;
+    assert.deepEqual(r6.map((r) => r.revisionId), ['thien_luong.r3']);
+    const tlR2Report = `${MAIN.reviewsDir}/thien_luong-${r2Of('thien_luong').contentDigest.slice(0, 12)}.json`;
+    assert.deepEqual(r6[0].base, baseOf(r2Of('thien_luong')));
+    assert.deepEqual(r6[0].motivatedBy, { reportPath: tlR2Report, reviewedDigest: r2Of('thien_luong').contentDigest, decision: 'rejected' });
+    assert.equal(JSON.parse(reports[tlR2Report]).decision, 'rejected');
+
     const [r1, ...more1] = JSON.parse(committed.revisions[R1]).revisions;
     const [r2, ...more2] = JSON.parse(committed.revisions[R2]).revisions;
     assert.deepEqual([more1, more2], [[], []], 'one revision per file');
@@ -96,16 +113,12 @@ test('committed state: REVISIONS-1/2.json carry tu_vi.r1/r2, REVISIONS-3.json th
     assert.deepEqual(r1.base, baseOf(TU_VI));
     assert.deepEqual(r1.motivatedBy, { reportPath: REPORT, reviewedDigest: TU_VI.contentDigest, decision: 'rejected' });
     assert.equal(committed.revisionProblem, null);
-    // r1 alone gives the record r2 is based on.
     const afterR1 = JSON.parse(applyRecordRevisions(RAW, [committed.revisions[R1]], { reports, starIds: MAIN.starIds }).text).records.find((r) => r.starId === 'tu_vi');
     assert.equal(afterR1.editorialVersion, 'skv2-editorial-3+tu_vi.r1');
     assert.equal(r2.revisionId, 'tu_vi.r2');
     assert.deepEqual(r2.base, baseOf(afterR1));
     const R1_REPORT = `${MAIN.reviewsDir}/tu_vi-${afterR1.contentDigest.slice(0, 12)}.json`;
     assert.deepEqual(r2.motivatedBy, { reportPath: R1_REPORT, reviewedDigest: afterR1.contentDigest, decision: 'rejected' });
-    // The effective packet: every record is revised (tu_vi by r1 + r2, R2_STARS by r1 + r2, every other star by its r1) and keeps its
-    // record identity, with its source revision chained over the applied revision; each released star is at its
-    // released digest.
     const effective = JSON.parse(committed.packet);
     const effOf = (starId) => effective.records.find((r) => r.starId === starId);
     const revised = effOf('tu_vi');
@@ -113,23 +126,22 @@ test('committed state: REVISIONS-1/2.json carry tu_vi.r1/r2, REVISIONS-3.json th
     assert.equal(revised.contentDigest, RELEASED_DIGEST);
     assert.equal(contentDigestOf(revised.publicContent), RELEASED_DIGEST);
     for (const id of others) {
-        const second = r4.find((r) => r.starId === id);
-        assert.equal(effOf(id).editorialVersion, `${rawOf(id).editorialVersion}+${id}.r1${second ? `+${id}.r2` : ''}`, id);
+        const second = [...r4, ...r5].find((r) => r.starId === id);
+        const third = r6.find((r) => r.starId === id);
+        const expectedVer = `${rawOf(id).editorialVersion}+${id}.r1${second ? `+${id}.r2` : ''}${third ? `+${id}.r3` : ''}`;
+        assert.equal(effOf(id).editorialVersion, expectedVer, id);
         assert.notEqual(effOf(id).contentDigest, rawOf(id).contentDigest, id);
         if (second) assert.notEqual(effOf(id).contentDigest, r1Of(id).contentDigest, id);
+        if (third) assert.notEqual(effOf(id).contentDigest, r2Of(id).contentDigest, id);
         assert.equal(contentDigestOf(effOf(id).publicContent), effOf(id).contentDigest, id);
         assert.equal(effOf(id).recordId, rawOf(id).recordId, id);
         const rev = r3.find((r) => r.starId === id);
         const afterFirst = sha256Hex(`${rawOf(id).sourceRevision}\n${sha256Hex(canonicalJson(rev))}`);
         assert.equal(r1Of(id).sourceRevision, afterFirst, id);
-        assert.equal(effOf(id).sourceRevision, second ? sha256Hex(`${afterFirst}\n${sha256Hex(canonicalJson(second))}`) : afterFirst, id);
+        const afterSecond = second ? sha256Hex(`${afterFirst}\n${sha256Hex(canonicalJson(second))}`) : afterFirst;
+        assert.equal(effOf(id).sourceRevision, third ? sha256Hex(`${afterSecond}\n${sha256Hex(canonicalJson(third))}`) : afterSecond, id);
     }
     for (const id of RELEASED_STAR_IDS) assert.equal(effOf(id).contentDigest, RELEASED_DIGESTS[id], id);
-    // The ledger, every entry at its revised identity. tu_vi: a rejection of the raw digest, a rejection of the r1
-    // digest, then the approval of the r2 digest. R2_STARS: the rejection of the raw digest, the rejection of the r1
-    // digest (which motivated the r2), then the approval of the r2 digest. Every other star: the rejection of its raw
-    // digest, then (where reviewed in r6) the approval of its r1 digest; thai_duong, thai_am and thien_luong carry only
-    // the raw rejection.
     const ledger = JSON.parse(committed.aiLedger);
     const entry = ledger.entries.find((e) => e.starId === 'tu_vi');
     assert.equal(entry.contentDigest, RELEASED_DIGEST);
@@ -137,13 +149,14 @@ test('committed state: REVISIONS-1/2.json carry tu_vi.r1/r2, REVISIONS-3.json th
         ['rejected', TU_VI.contentDigest, REPORT], ['rejected', afterR1.contentDigest, R1_REPORT], ['approved', RELEASED_DIGEST, RELEASED_REPORT]
     ]);
     const revisedReport = (id) => `${MAIN.reviewsDir}/${id}-${effOf(id).contentDigest.slice(0, 12)}.json`;
-    const notReviewedOnRevision = ['thai_duong', 'thai_am', 'thien_luong'];
+    const notReviewedOnRevision = ['thien_luong'];
     for (const id of others) {
         const e = ledger.entries.find((x) => x.starId === id);
         assert.equal(e.contentDigest, effOf(id).contentDigest, id);
         assert.equal(e.editorialVersion, effOf(id).editorialVersion, id);
         const expected = [['rejected', rawOf(id).contentDigest, rawReport(id)]];
         if (R2_STARS.includes(id)) expected.push(['rejected', r1Of(id).contentDigest, r1Report(id)]);
+        if (id === 'thien_luong') expected.push(['rejected', r2Of(id).contentDigest, tlR2Report]);
         if (RELEASED_STAR_IDS.includes(id)) expected.push(['approved', RELEASED_DIGESTS[id], RELEASED_REPORTS[id]]);
         else assert(notReviewedOnRevision.includes(id), `${id}: every withheld star is one not reviewed on its revision`);
         if (RELEASED_STAR_IDS.includes(id)) assert.equal(RELEASED_REPORTS[id], revisedReport(id), `${id}: approval report at the effective digest`);
@@ -330,4 +343,53 @@ test('CLI (temporary copy): r1 makes the artifact and the ledger stale; --sync-l
     assert.equal(out.status, 1);
     assert.match(out.stderr, /per-record revisions refused, every record of star-library-v2 withheld: REVISION_PATCH_NOT_ALLOWED/);
     assert.equal(run('--write').status, 1);
+});
+
+test('OD-REV-CLAIMS-02 main claimsPatch: bounded updates and fail-closed validation', () => {
+    const tl = packet.records.find((r) => r.starId === 'thien_luong');
+    const tlR1 = JSON.parse(committed.revisions[`${MAIN.revisionsDir}/REVISIONS-3.json`]).revisions.find((r) => r.starId === 'thien_luong');
+    const validR2 = {
+        revisionId: 'thien_luong.r2', starId: 'thien_luong',
+        base: { recordId: tl.recordId, contentDigest: '', sourceRevision: '', editorialVersion: 'skv2-editorial-3+thien_luong.r1' },
+        editorialVersion: 'skv2-editorial-3+thien_luong.r1+thien_luong.r2',
+        motivatedBy: { reportPath: `${MAIN.reviewsDir}/thien_luong-${tl.contentDigest.slice(0, 12)}.json`, reviewedDigest: tl.contentDigest, decision: 'rejected' },
+        patch: {
+            claimsPatch: {
+                governsOtherVi: 'Bảng tra không ghi cung chủ nào cho Thiên Lương, chỉ ghi câu chủ về thọ.',
+                themePolarities: { weighty_refined_bearing: 'favourable' },
+                disputeNotes: { 'governs.palace': null },
+                dropExternalDisputes: true,
+                gaps: ['no IZQA (諸星問答…) excerpt in repo for 天梁']
+            }
+        },
+        citationsUsed: ['W2:78-78', 'W2:332-332', 'W1_K:134-134'],
+        rationale: [{ finding: 'TEST FIXTURE finding', change: 'TEST FIXTURE change' }],
+        author: { kind: 'ai-agent', agent: 'claude-code', model: 'claude-opus-5-5', method: 'TEST FIXTURE: OD-REV-CLAIMS-02' }
+    };
+    const after1 = JSON.parse(applyRecordRevisions(RAW, [file([tlR1])], { reports, starIds: MAIN.starIds }).text).records.find((r) => r.starId === 'thien_luong');
+    validR2.base = baseOf(after1);
+    const runTl = (editPatch, extra = {}) => {
+        const cloneR2 = JSON.parse(JSON.stringify(validR2));
+        if (editPatch) editPatch(cloneR2);
+        return applyRecordRevisions(RAW, [file([tlR1]), file([cloneR2])], { reports, starIds: MAIN.starIds, ...extra });
+    };
+    const ok = runTl();
+    assert.equal(ok.reason, undefined, ok.detail);
+    const updated = JSON.parse(ok.text).records.find((r) => r.starId === 'thien_luong');
+    assert.equal(updated.publicContent.facts.governs.otherVi, 'Bảng tra không ghi cung chủ nào cho Thiên Lương, chỉ ghi câu chủ về thọ.');
+    assert.equal(updated.publicContent.facts.themes.find((t) => t.key === 'weighty_refined_bearing').polarity, 'favourable');
+    assert.equal(updated.disputedReadings.length, 1);
+    assert.equal(updated.publicContent.facts.governs.disputed, true, 'committed-source dispute still flags governs');
+    assert.equal(Object.hasOwn(updated.editorial.disputeNotes, 'governs.palace'), false);
+    assert.deepEqual(updated.gaps, ['no IZQA (諸星問答…) excerpt in repo for 天梁']);
+    // Fail-closed checks:
+    assert.equal(runTl((r) => { r.patch.claimsPatch = { bogus: 1 }; }).reason, RR.REVISION_CLAIMS_NOT_ALLOWED);
+    assert.equal(runTl((r) => { r.patch.claimsPatch = {}; }).reason, RR.REVISION_CLAIMS_NOT_ALLOWED);
+    assert.equal(runTl((r) => { r.patch.claimsPatch.governsOtherVi = '<b>bad</b>'; }).reason, RR.REVISION_CLAIMS_INVALID);
+    assert.equal(runTl((r) => { r.patch.claimsPatch.themePolarities = { weighty_refined_bearing: 'mixed' }; }).reason, RR.REVISION_CLAIMS_INVALID);
+    assert.equal(runTl((r) => { r.patch.claimsPatch.dropExternalDisputes = false; }).reason, RR.REVISION_CLAIMS_INVALID);
+    assert.equal(runTl((r) => { r.patch.claimsPatch.gaps = ['invented new gap']; }).reason, RR.REVISION_CLAIMS_INVALID);
+    assert.equal(runTl((r) => { r.citationsUsed = ['W2:78-78']; }).reason, RR.REVISION_CITATION_UNKNOWN);
+    // Ancestor rejection report without claimsPatch is refused:
+    assert.equal(runTl((r) => { r.patch = { summaryVi: 'TEST FIXTURE: chỉ sửa văn bản.' }; }).reason, RR.REVISION_REPORT_MISMATCH);
 });

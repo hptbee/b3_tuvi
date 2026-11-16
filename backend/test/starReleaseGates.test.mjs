@@ -235,15 +235,15 @@ test('fail closed: missing, malformed, duplicate-key and duplicate-entry files w
 });
 
 test('build (policy V2): a complete V1 approval no longer releases anything; legacy ledger sync never touches decisions', () => {
-    const ledger = ledgerText(committed.packet, approveAll(['thai_am']));
-    assert.deepEqual(evaluate({ ledger }).eligibleStarIds, ['thai_am'], 'the V1 evaluator still evaluates its own gates');
-    assert.deepEqual(deriveStarRelease({ ...committed, ledger, reviewers: reviewersText() }).evaluation.eligibleStarIds, RELEASED_STAR_IDS, 'the build consults only the AI ledger: thai_am is not released, RELEASED_STAR_IDS are by their AI approvals');
-    assert.equal(RELEASED_STAR_IDS.includes('thai_am'), false, 'premise: thai_am has no committed AI approval');
+    const ledger = ledgerText(committed.packet, approveAll(['thien_luong']));
+    assert.deepEqual(evaluate({ ledger }).eligibleStarIds, ['thien_luong'], 'the V1 evaluator still evaluates its own gates');
+    assert.deepEqual(deriveStarRelease({ ...committed, ledger, reviewers: reviewersText() }).evaluation.eligibleStarIds, RELEASED_STAR_IDS, 'the build consults only the AI ledger: thien_luong is not released, RELEASED_STAR_IDS are by their AI approvals');
+    assert.equal(RELEASED_STAR_IDS.includes('thien_luong'), false, 'premise: thien_luong has no committed AI approval');
     // Over the committed inputs with the AI approvals removed (in memory), the complete V1 approval releases nothing.
     const { artifact, evaluation } = deriveStarRelease({ ...withoutApprovals(committed), ledger, reviewers: reviewersText() });
     assert.deepEqual(evaluation.eligibleStarIds, [], 'the build consults only the AI ledger');
     for (const item of artifact.stars) assert.deepEqual(item, { starId: item.starId, publication: 'withheld' });
-    assert.equal(contentDigestOf(recordOf(committed.packet, 'thai_am').publicContent), recordOf(committed.packet, 'thai_am').contentDigest);
+    assert.equal(contentDigestOf(recordOf(committed.packet, 'thien_luong').publicContent), recordOf(committed.packet, 'thien_luong').contentDigest);
     const resynced = syncLedger(committed.packet, ledger);
     assert.equal(serialize(resynced), ledger, 'sync is idempotent and keeps decisions verbatim');
     assert.deepEqual(syncLedger(committed.packet, null).entries.flatMap((e) => GATES.flatMap((gate) => e.gates[gate])), [], 'a fresh ledger has no decision');
