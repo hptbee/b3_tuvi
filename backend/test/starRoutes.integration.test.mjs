@@ -1,9 +1,9 @@
 // GET /api/stars and GET /api/stars/:starId over real HTTP (createApp): contract, status codes, headers,
 // bounded bodies, a leak scan on every response, and the merged frontend adapter's client against the server.
 // The "released" app uses an ISOLATED, IN-MEMORY test artifact with fixture AI approvals under release policy V2
-// (createApp's starRelease seam); it is never written to disk. The default app serves the committed artifact: the six
+// (createApp's starRelease seam); it is never written to disk. The default app serves the committed artifact: the eleven
 // RELEASED_STAR_IDS released (each by its committed AI approval at its effective digest; tu_vi at its r2 digest), the
-// other 8 stars withheld. A released entry carries the
+// other 3 stars withheld. A released entry carries the
 // additive `provenance` field; the internal rights status never appears.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -115,19 +115,25 @@ const committedOnly = (starId) => !RELEASED_STAR_IDS.includes(starId);
 const releasedOnly = (starId) => !RELEASED.includes(starId);
 const PROVENANCE = { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI };
 const identity = (starId) => ({ schema: 'b3.public-star-knowledge/1', starId, displayName: getStarById(starId).displayName, scope: 'general' });
-/** The envelope the default app serves for `starId` from the committed artifact. */
+/** Compact metadata-only index entry served by GET /api/stars. */
+const committedIndexEntry = (starId) => ({
+    ...identity(starId),
+    publication: { state: RELEASED_STAR_IDS.includes(starId) ? 'released' : 'withheld', audience: 'public' }
+});
+/** The per-star envelope the default app serves for `starId` from GET /api/stars/:starId. */
 const committedEnvelope = (starId) => (RELEASED_STAR_IDS.includes(starId)
     ? { ...identity(starId), publication: { state: 'released', audience: 'public' }, content: packet.records.find((r) => r.starId === starId).publicContent, contentVersion: 'star-library-v2', provenance: PROVENANCE }
     : { ...identity(starId), publication: { state: 'withheld', audience: 'public' } });
 
-test('GET /api/stars: index of 14 envelopes in canonical order, the six RELEASED_STAR_IDS released and 8 withheld', async () => {
+test('GET /api/stars: compact metadata index of 14 stars in canonical order, the eleven RELEASED_STAR_IDS released and 3 withheld', async () => {
     const response = await call('/api/stars');
     assert.equal(response.status, 200);
     assertHeaders(response, 'index');
     assert.deepEqual(Object.keys(response.json), ['schema', 'stars']);
     assert.equal(response.json.schema, 'b3.public-star-index/1');
-    assert.deepEqual(response.json.stars, STAR_IDS.map(committedEnvelope));
+    assert.deepEqual(response.json.stars, STAR_IDS.map(committedIndexEntry));
     assert(response.bytes < 65536, `index is bounded (${response.bytes} bytes)`);
+    assert(response.bytes < 8192, `compact index stays under 8 KiB (${response.bytes} bytes)`);
     const withheldBytes = Buffer.byteLength(JSON.stringify(response.json.stars.filter((e) => e.publication.state === 'withheld')));
     assert(withheldBytes < 8192, `the withheld envelopes stay small (${withheldBytes} bytes)`);
     assertNoLeak(response.json, 'index', { withheld: committedOnly });
@@ -135,7 +141,7 @@ test('GET /api/stars: index of 14 envelopes in canonical order, the six RELEASED
     assert.equal((await call('/api/stars/')).text, response.text, 'trailing slash');
 });
 
-test('GET /api/stars/:starId: 200 for each of the 14 ids, identity from the catalog; RELEASED_STAR_IDS released (adapter AVAILABLE with the disclosure), 8 WITHHELD', async () => {
+test('GET /api/stars/:starId: 200 for each of the 14 ids, identity from the catalog; RELEASED_STAR_IDS released (adapter AVAILABLE with the disclosure), 3 WITHHELD', async () => {
     for (const starId of STAR_IDS) {
         const response = await call(`/api/stars/${starId}`);
         assert.equal(response.status, 200, starId);
@@ -213,7 +219,9 @@ test('no query parameter is honoured; other methods follow the /api JSON 404 con
 test('released (isolated fixture): content only for approved stars, adapter accepts it, no review metadata leaks', async () => {
     const index = await call('/api/stars', { origin: releasedBase });
     assert.equal(index.status, 200);
+    assert(index.bytes < 8192, `compact released index stays under 8 KiB (${index.bytes} bytes)`);
     assertNoLeak(index.json, 'released index', { withheld: releasedOnly });
+    assert.deepEqual(index.json.stars, STAR_IDS.map((starId) => ({ ...identity(starId), publication: { state: RELEASED.includes(starId) ? 'released' : 'withheld', audience: 'public' } })));
     assert.deepEqual(index.json.stars.filter((e) => e.publication.state === 'released').map((e) => e.starId), RELEASED);
     for (const starId of STAR_IDS) {
         const response = await call(`/api/stars/${starId}`, { origin: releasedBase });
@@ -242,7 +250,7 @@ test('released (isolated fixture): content only for approved stars, adapter acce
     assert.deepEqual((await call('/api/stars/thien_phu')).json, committedRuntime.entry('thien_phu'));
 });
 
-test("adapter client against the server: available for each released star with the disclosure, withheld for 8, not_found, and the 403/404 mapping", async () => {
+test("adapter client against the server: available for each released star with the disclosure, withheld for 3, not_found, and the 403/404 mapping", async () => {
     const client = (origin, endpointFor = (id) => `${origin}/api/stars/${id}`) => createStarKnowledgeClient({ fetcher: fetch, endpointForStar: endpointFor });
     const live = client(base);
     for (const starId of STAR_IDS) {
@@ -254,8 +262,8 @@ test("adapter client against the server: available for each released star with t
         assert.deepEqual([...loaded.record.paragraphs], record.publicContent.paragraphs);
         assert.deepEqual({ ...loaded.record.provenance }, PROVENANCE, `${starId}: the client surfaces the disclosure`);
     }
-    assert.equal(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)).length, 6, 'non-vacuous: six released catalog stars');
-    assert.equal(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)).length, 8);
+    assert.equal(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)).length, 11, 'non-vacuous: eleven released catalog stars');
+    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), ['thai_duong', 'thai_am', 'thien_luong']);
     assert.deepEqual(await live.load('loc_ton'), { status: 'unsupported' });
     // A real 404 from the route maps to not_found.
     assert.deepEqual(await client(base, () => `${base}/api/stars/not_a_star`).load('tu_vi'), { status: 'not_found' });

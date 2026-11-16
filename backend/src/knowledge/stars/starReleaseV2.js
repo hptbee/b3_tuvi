@@ -1,6 +1,10 @@
 /**
  * Star Knowledge V2 — runtime read model for GET /api/stars and GET /api/stars/:starId.
  *
+ * `index()` serves a compact metadata-only list (`b3.public-star-index/1` with `schema`, `starId`,
+ * `displayName`, `scope`, `publication`), while `entry(starId)` serves the full per-star envelope
+ * (`b3.public-star-knowledge/1`, adding `content`, `contentVersion` and `provenance` when released).
+ *
  * Reads only the derived artifact star-release.v2.json (built by backend/scripts/buildStarRelease.mjs under release
  * policy V2, docs/tuvi/RELEASE_GOVERNANCE_V2.md). It never reads the research packet, a ledger, a review report or the
  * legacy meanings, and never imports the release evaluator. Fail-closed: an unreadable or malformed artifact, a schema
@@ -63,7 +67,14 @@ export function createStarReleaseRuntime(artifact) {
             : { ...identity(starId), publication: { state: 'withheld', audience: 'public' } };
         return [starId, deepFreeze(envelope)];
     }));
-    const index = deepFreeze({ schema: STAR_INDEX_SCHEMA, stars: STAR_IDS.map((starId) => entries.get(starId)) });
+    // Compact index envelope: identity + public publication state only (full prose/facts stay on GET /api/stars/:starId).
+    const index = deepFreeze({
+        schema: STAR_INDEX_SCHEMA,
+        stars: STAR_IDS.map((starId) => ({
+            ...identity(starId),
+            publication: { state: entries.get(starId).publication.state, audience: 'public' }
+        }))
+    });
     return {
         artifactValid: valid,
         entry: (starId) => (typeof starId === 'string' && entries.has(starId) ? entries.get(starId) : null),

@@ -24,8 +24,8 @@ Both routes sit under the shared `/api` stack: security headers, `Cache-Control:
 
 | Request | Response |
 | --- | --- |
-| `GET /api/stars` (also `/api/stars/`) | 200 `{ schema: "b3.public-star-index/1", stars: [14 envelopes] }` in canonical order: `tu_vi, thien_co, thai_duong, vu_khuc, thien_dong, liem_trinh, thien_phu, thai_am, tham_lang, cu_mon, thien_tuong, thien_luong, that_sat, pha_quan` |
-| `GET /api/stars/:starId`, one of the 14 ids | 200 per-star envelope `b3.public-star-knowledge/1`, withheld or released |
+| `GET /api/stars` (also `/api/stars/`) | 200 `{ schema: "b3.public-star-index/1", stars: [14 compact metadata envelopes] }` (identity and `publication` only, in canonical order: `tu_vi, thien_co, thai_duong, vu_khuc, thien_dong, liem_trinh, thien_phu, thai_am, tham_lang, cu_mon, thien_tuong, thien_luong, that_sat, pha_quan`) |
+| `GET /api/stars/:starId`, one of the 14 ids | 200 full per-star envelope `b3.public-star-knowledge/1`, withheld or released (detail endpoint) |
 | `GET /api/stars/<anything else>` | 404 `{ error, code: "STAR_NOT_FOUND" }`: unknown, upper-case, percent-encoded, dot-segment or traversal-like, over 32 characters, extra path segments. One constant body; the id is never echoed or logged. |
 | `HEAD` on either route | Same status and headers, no body |
 | `POST`, `PUT`, `PATCH`, `DELETE` | 404 `{ error, code: "NOT_FOUND" }`, the `/api` convention for an unsupported method (no route answers 405) |
@@ -68,7 +68,7 @@ The raw path is matched against `^[a-z_]{1,32}$` **without decoding**, so `tu%5F
 | Never present | Locators, line hashes, file paths, record ids, `contentDigest`, `sourceRevision`, review decisions, reviewer ids, confidence, claim ids, editorial dispute notes, change logs, source audits and correction ids, draft text of a withheld star, Han source text, birth data |
 | Fallback | None. Nothing falls back to `/api/meanings` or the legacy seed, and nothing is inferred from a chart. |
 | Caching | `no-store` on every response |
-| Body size | Per-star responses stay below the adapter's 64 KiB limit (tested) |
+| Body size | The compact index `GET /api/stars` stays under 8 KiB; each per-star `GET /api/stars/:starId` response stays below the adapter's 64 KiB limit |
 
 **Versioning.** `b3.public-star-knowledge/1` and `b3.public-star-index/1` follow the compatibility rules of the public contract (additive only). A new `contentVersion` value marks a new packet; it does not change the envelope.
 
@@ -220,7 +220,7 @@ Nothing else can release a star: not a test, an AI review, a status value in the
   - 403 → `withheld` still holds, but the route does not emit 403.
 
   Unknown ids never reach the network (`unsupported`). Responses are `Cache-Control: no-store`; cache a released record only in memory, as the client does.
-- Never call `/api/meanings` and never fall back to the legacy seed. The index route `GET /api/stars` is available for a list view; it carries the same envelopes.
+- Never call `/api/meanings` and never fall back to the legacy seed. The index route `GET /api/stars` is available as a lightweight metadata list (`schema`, `starId`, `displayName`, `scope`, `publication`); individual star content and provenance are fetched via `GET /api/stars/:starId`.
 
 ## 9. What it does not establish
 

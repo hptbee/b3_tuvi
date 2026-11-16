@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_tuong",
+  "reviewedDigest": "2e854c1fa8f2b30b20d785f0c5c6b79183598afd9b8d9e7d3c9a77f23daf9750",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-16T05:37:04Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes match: Thủy, Nam Đẩu fifth star, 化印, 官祿主 (W2:77, W2:312, QA:3, QA:5, QA:7, W1_K:133); 司爵之宿, 福善, 官祿文星, 佐帝之位.",
+          "locator": "paragraphs[0]-[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Readings are faithful: W2:312 相貌敦厚持重，清白好酒食，衣祿豐足; 紫府左右昌曲日月嘉會…位至三公; 武破羊陀…巧藝，更加火鈴巨機…傷刑不善終; 化廉貞之惡. QA:3 言語誠實…抱不平之氣; 帝座合之則爭權; 佐日月之光; 不隨惡而變誌，不因殺而改移; palace, 限 and 生旺 clauses. QA:5 陷地…巧藝安身，火鈴沖破殘疾; female and monastic clauses. QA:7-8 verse. W2:313, W2:321, W2:323, W2:325-326 and W2:328-330 verses are paraphrased accurately with both polarities.",
+          "locator": "paragraphs[2]-[6]; W2:312-312; QA_thien_tuong:3-3; QA_thien_tuong:5-5; QA_thien_tuong:7-7; QA_thien_tuong:8-8; W2:313-330"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han in public text; paraphrase only.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: Mệnh for the sincerity traits; 陷地 + named stars for 巧藝安身; 生旺之鄉 + Tả Hữu for uy quyền; 入廟 for the female temperament; 昌曲沖破 for 侍妾; malefic combinations for the adverse verses. Paragraphs[3] limits the interaction claims to the named stars only.",
+          "locator": "paragraphs[2]-[6]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The strongly favourable QA wording is balanced by the W2 傷刑不善終 clause, the QA:5 殘疾 clause and the adverse female and period verses (cô độc, hình khắc, tì thiếp, mất mạng), each with its condition; nothing is softened.",
+          "locator": "paragraphs[0], [4]-[6]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Of the male verse group W2:320-323, lines 321 and 323 are used but the favourable line 322 (財官祿主旺家資，權壓當時) is omitted, and paragraphs[10] lists omitted categories as palace, brightness and birth year without naming the sex/period verse groups. Its substance (tài quan, uy quyền) is already present elsewhere, so polarity is not distorted.",
+          "locator": "paragraphs[5], [10]; W2:322"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese; Ấn glossed as con dấu của người giữ chức vụ, Tam công / công khanh, trắc ẩn, vợ lẽ, tì thiếp kept.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The steadfastness dispute (QA:3 unswayed by malefics vs W2:312 and QA:5 harmed) is presented side by side without netting; the 殺湊 ambiguity is noted; the uncertain Ming 印 glyph is disclosed; same-family dependence of QA and block is disclosed.",
+          "locator": "paragraphs[4], [12], [13]; disputes[0]; claims.gaps"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Wealth, rank, spouse/children, illness and death readings are attributed to the book with a non-prediction statement in paragraphs[11]; 延壽-type or mortality wording is not turned into a personal prediction.",
+          "locator": "paragraphs[11]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to description block, Q&A layer and its verse parts is consistent. Authentication disclosure is short and accurate about the Ming table comparison; no rights, review, release or approval status wording.",
+          "locator": "paragraphs[12]-[13]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and fact of the Thiên Tướng record against W2:77, W2:312, W1_K:133, QA_thien_tuong:3, 5, 7 and 8, and the W2:58, W2:120, W2:313-330 ranges. Attributes, favourable character readings, the steadfastness dispute, adverse combination, female and period readings are faithful with conditions kept; severe readings carry a disclaimer; no Han or status wording. One LOW finding (a favourable male verse line omitted, substance present elsewhere). Approved.",
+  "provenanceEvidence": "Independent corroborating AI editorial review by model claude-opus-5-5 (self-reported) under profile claude-opus-editorial, in a subagent session separate from authoring, at 2026-11-16T05:37:04Z. Inputs were limited to the bundle thien_tuong.json (contentDigest 2e854c1fa8f2b30b20d785f0c5c6b79183598afd9b8d9e7d3c9a77f23daf9750), the editorial policy at origin/main docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, the bundle rubric b3-ai-editorial-rubric/1, and the report format spec; a different star-library-v2 report was viewed for field layout only. No API request id is available to this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

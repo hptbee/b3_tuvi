@@ -56,18 +56,25 @@ export function assertCommittedRegistry(assert, registryText) {
     }
 }
 /**
- * The committed release (cce277a0, review round r6): six main stars are released, each at its effective reviewed
+ * The committed release (eac2eeff, review round r8): eleven main stars are released, each at its effective reviewed
  * digest, by exactly one committed approval of profile claude-opus-editorial (report RELEASED_REPORTS[starId]):
- * tu_vi (at the digest of tu_vi.r2), thien_co, vu_khuc, thien_dong, thien_phu and that_sat. The other eight main stars
- * are withheld. Values are copied from the committed artifact star-release.v2.json and AI ledger; tests re-derive them.
+ * tu_vi (at the digest of tu_vi.r2), thien_co, vu_khuc, thien_dong, thien_phu, that_sat (each at its r1 digest) and
+ * liem_trinh, tham_lang, cu_mon, thien_tuong, pha_quan (each at its r2 digest, REVISIONS-4.json). thai_duong, thai_am
+ * and thien_luong are withheld. Values are copied from the committed artifact star-release.v2.json and AI ledger;
+ * tests re-derive them.
  */
 export const RELEASED_DIGESTS = Object.freeze({
     tu_vi: 'bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5',
     thien_co: '22ae683b90475bf3421920e53f7d218b24e7063c3b7ec155d308eb9ce146c8d6',
     vu_khuc: '6485b00a59c05ce5bf130e57a7f250cfa8ff2794ac26bb048a2ca70c050953cd',
     thien_dong: '6bed8310f64e00578d6ef46af34597f20b0cecd1324b78170903aa7f3d7ae4d2',
+    liem_trinh: '2139ae1cc5bf7d83bc36646800a241a3cefe2e9718456dc3b241a83fbad4b388',
     thien_phu: 'eef216ab0bd39e8f85a0594f25bae3bdba5ea9561c894b9c2578133fba6c7d5f',
-    that_sat: '133283a84395ee96513931d2ad7bf8dd5d91d2300722f69e6a41a53a096abc80'
+    tham_lang: 'ee63bc70da44e5ff012bf1ff5d4fd6e89a7cfdc9d425ee0611a4b2df79dcf1eb',
+    cu_mon: 'df983881095cfce80c8c66a318c24336da290ce50c49a579669e3820a918d3d1',
+    thien_tuong: '2e854c1fa8f2b30b20d785f0c5c6b79183598afd9b8d9e7d3c9a77f23daf9750',
+    that_sat: '133283a84395ee96513931d2ad7bf8dd5d91d2300722f69e6a41a53a096abc80',
+    pha_quan: '0ca4a9b170f0f4b59b908f3b9f358d90a2d2b976332dbe4ad049f2bb5bf5008d'
 });
 /** Released main star ids, in catalog (STAR_IDS) order. */
 export const RELEASED_STAR_IDS = Object.freeze(Object.keys(RELEASED_DIGESTS));

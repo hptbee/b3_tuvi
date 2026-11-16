@@ -1,6 +1,6 @@
 // Star Knowledge V2 runtime (backend/src/knowledge/stars/starReleaseV2.js) and its committed artifact
-// (star-release.v2.json, schema b3.star-release/2, release policy V2). The committed artifact releases exactly the six
-// RELEASED_STAR_IDS (tu_vi at its r2 digest and five r6 approvals), each at its committed AI-approved effective digest,
+// (star-release.v2.json, schema b3.star-release/2, release policy V2). The committed artifact releases exactly the eleven
+// RELEASED_STAR_IDS (tu_vi at its r2 digest, five r6 approvals at r1 digests, five r8 approvals at r2 digests), each at its committed AI-approved effective digest,
 // and carries no draft text of any other record and no superseded text of a released one; the runtime accepts only
 // the V2 schema and policy, re-verifies every released digest and provenance and fails closed; envelopes pass the
 // merged frontend adapter.
@@ -28,7 +28,7 @@ const fixtureArtifact = (starIds = STAR_IDS) => deriveStarRelease(aiFixtureTexts
 const released = createStarReleaseRuntime(fixtureArtifact());
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
-test('committed artifact: schema and policy V2, six stars released at their effective digests, eight withheld, no other draft text, derived from the committed inputs', () => {
+test('committed artifact: schema and policy V2, eleven stars released at their effective digests, three withheld, no other draft text, derived from the committed inputs', () => {
     const artifact = JSON.parse(artifactText);
     const { artifact: derived, evaluation } = deriveStarRelease(committed);
     assert.equal(artifactText, serialize(derived), 'artifact is current (buildStarRelease --check)');
@@ -38,7 +38,7 @@ test('committed artifact: schema and policy V2, six stars released at their effe
     assert.deepEqual(Object.keys(artifact.derivedFrom), ['packetSha256', 'aiLedgerSha256', 'aiReviewersSha256', 'reviewersSha256', 'reportsSha256', 'revisionsSha256']);
     // Exactly RELEASED_STAR_IDS are released (in catalog order), each with its effective public content at its
     // approved digest and the fixed unverified disclosure; tu_vi carries the effective tu_vi.r1 + r2 content.
-    assert.deepEqual(RELEASED_STAR_IDS, ['tu_vi', 'thien_co', 'vu_khuc', 'thien_dong', 'thien_phu', 'that_sat']);
+    assert.deepEqual(RELEASED_STAR_IDS, ['tu_vi', 'thien_co', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu', 'tham_lang', 'cu_mon', 'thien_tuong', 'that_sat', 'pha_quan']);
     assert.deepEqual(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)), RELEASED_STAR_IDS, 'catalog order');
     assert.deepEqual(evaluation.eligibleStarIds, RELEASED_STAR_IDS);
     const recordOf = (starId) => packet.records.find((r) => r.starId === starId);
@@ -50,7 +50,7 @@ test('committed artifact: schema and policy V2, six stars released at their effe
     assert.deepEqual(artifact.stars, STAR_IDS.map((starId) => (RELEASED_STAR_IDS.includes(starId)
         ? { starId, publication: 'released', contentDigest: RELEASED_DIGESTS[starId], publicContent: recordOf(starId).publicContent, provenance: { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI } }
         : { starId, publication: 'withheld' })));
-    assert.equal(artifact.stars.filter((s) => s.publication === 'withheld').length, 8);
+    assert.deepEqual(artifact.stars.filter((s) => s.publication === 'withheld').map((s) => s.starId), ['thai_duong', 'thai_am', 'thien_luong']);
     // Only the released items carry content keys.
     const withheldText = JSON.stringify(artifact.stars.filter((s) => s.publication === 'withheld'));
     assert.doesNotMatch(withheldText, /publicContent|contentDigest|paragraphs|summaryVi|labelVi|provenance/);
@@ -61,12 +61,18 @@ test('committed artifact: schema and policy V2, six stars released at their effe
     assert.doesNotMatch(artifactText, PRIVATE_RELEASE_METADATA);
 });
 
-test('default runtime serves the committed artifact: catalog identity, six released, eight withheld, exact keys', () => {
+test('default runtime serves the committed artifact: catalog identity, eleven released, three withheld, exact keys', () => {
     assert.equal(defaultStarRelease.artifactValid, true);
     assert.deepEqual(defaultStarRelease.releasedStarIds(), RELEASED_STAR_IDS);
     const index = defaultStarRelease.index();
     assert.equal(index.schema, STAR_INDEX_SCHEMA);
-    assert.deepEqual(index.stars.map((e) => e.starId), STAR_IDS);
+    assert.deepEqual(index.stars, STAR_IDS.map((starId) => ({
+        schema: STAR_ENTRY_SCHEMA,
+        starId,
+        displayName: getStarById(starId).displayName,
+        scope: 'general',
+        publication: { state: RELEASED_STAR_IDS.includes(starId) ? 'released' : 'withheld', audience: 'public' }
+    })));
     for (const starId of STAR_IDS) {
         const entry = defaultStarRelease.entry(starId);
         const record = packet.records.find((r) => r.starId === starId);
@@ -129,11 +135,11 @@ test('runtime fails closed: bad artifact, tampered digest or shape, duplicates a
 
 test('first-release blocker (Codex handoff): every released committed entry is available and surfaces the disclosure', () => {
     // A released main star must reach the reader with the OD-REL-04 disclosure: normalizeStarKnowledge must carry
-    // provenance.noteVi (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 9.6). Six stars are released in the committed
+    // provenance.noteVi (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 9.6). Eleven stars are released in the committed
     // artifact, so this runs for real over the committed entries (not only over the fixture).
     const fixture = normalizeStarKnowledge(clone(released.entry('tu_vi')), 'tu_vi');
     assert.equal(fixture.status, 'available');
-    assert.deepEqual(defaultStarRelease.releasedStarIds(), RELEASED_STAR_IDS, 'non-vacuous: the committed artifact releases the six RELEASED_STAR_IDS');
+    assert.deepEqual(defaultStarRelease.releasedStarIds(), RELEASED_STAR_IDS, 'non-vacuous: the committed artifact releases the eleven RELEASED_STAR_IDS');
     for (const starId of defaultStarRelease.releasedStarIds()) {
         const served = clone(defaultStarRelease.entry(starId));
         const normalized = normalizeStarKnowledge(served, starId);
@@ -219,7 +225,11 @@ test('mutants R09 R10 C02 C03 C04: deep freeze, runtime libraryId, control chara
     assert.throws(() => { entry.provenance.noteVi = 'x'; }, TypeError);
     assert.throws(() => { entry.content.paragraphs[0] = 'x'; }, TypeError);
     assert.throws(() => { entry.content.facts.themes[0].disputed = true; }, TypeError);
-    assert(Object.isFrozen(released.index().stars));
+    assert(Object.isFrozen(released.index()) && Object.isFrozen(released.index().stars));
+    for (const summary of released.index().stars) {
+        assert(Object.isFrozen(summary) && Object.isFrozen(summary.publication));
+        assert.equal(Object.hasOwn(summary, 'content'), false);
+    }
     // R10: an artifact for another library is not trusted.
     assert.deepEqual(createStarReleaseRuntime({ ...clone(fixtureArtifact(['tu_vi'])), libraryId: 'star-library-v1' }).releasedStarIds(), []);
     const content = clone(packet.records[0].publicContent);
