@@ -1,5 +1,10 @@
 # Roadmap Thần Số Học từ A–Z
 
+<!-- BEGIN NUMEROLOGY REBASE NOTE 2026-11-16 -->
+> **Project-wide roadmap cross-check — 2026-11-16.** This Numerology roadmap is a **separate module**, not a denominator in Chính/Phụ Tinh coverage. Its last independently documented runtime baseline remains 2026-10-14 (profile `pythagorean-vn-v1` 1.2.0, 154 catalog readings, V1 report feature-complete); **no new end-to-end Numerology QA or source/formula certification was performed during the 2026-11-16 Tử Vi roadmap refresh**. The active open backlog as described in §§12, 15 and 18 is: `NUM-K004` (33 / Challenge 0 source-backed meaning), `NUM-K005/006` (existing 154 reading and arrow/name-source quality review), `NUM-K007` (source/rule-backed relationship synthesis), `NUM-K008/009` (presentation and integration closure), plus `NUM-R001..R005` (staging, shared limiter, rollback, compatibility/accessibility and owner release decisions). The five advanced indicators from #31 are **formula-only**, not approved interpretations. Re-audit the latest code before asserting these tasks remain unimplemented; source/rights/formula/production gates are still open according to the last documented snapshot.
+<!-- END NUMEROLOGY REBASE NOTE 2026-11-16 -->
+
+
 > **Roadmap:** v2.1 · **Cập nhật:** 2026-10-14 · **Baseline xác nhận:** `main` `2d08b2e` (PR #20–#24, **#31** knowledge expansion — công thức 5 chỉ số nâng cao).
 > **Runtime:** profile `pythagorean-vn-v1` `1.2.0`, editorial catalog `1.2.0` (102 core/chu kỳ + 44 đỉnh + 8 thử thách = 154 bài), lớp nhãn `arrow-labels-vn-v1`.
 > **Scope:** `V1_FEATURE_COMPLETE` cho calculator + chaptered visual report; **chưa** `FORMULA_SOURCE_VERIFIED`, `RELEASE_GATES_PASSED` hoặc `PRODUCTION_READY`.
