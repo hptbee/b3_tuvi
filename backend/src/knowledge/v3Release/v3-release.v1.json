@@ -4,8 +4,8 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "fd52d2cafaab43cd161af12a1ff57b7965efafe1aa5595b64f2adfa6d36aa180",
-    "aiLedgerSha256": "371fc69eddd07c4bd3ef9e131d3f2956449d21a9d99a82beab6557d9c3a15911",
+    "packetSha256": "5861402e97049875af1b45b579b9cab26f43862dbdf33614c5a9a56987a79025",
+    "aiLedgerSha256": "56e19f5a17627a8d57aae32de047ced51c4bbd55c5d3d512d83a1bc5c2ae9374",
     "aiReviewersSha256": "0ccceddd6c1ac847422cae5ddeacf4d52fc071da39f7852665b7c8fb2d3d793b",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
     "reportsSha256": "470957fd5b8ca6359fac9ed0dd61bb7f7d752201bd6d9d4b6c6bcdbbc9c07d94"
@@ -4267,6 +4267,18 @@
         "sourceAuthentication": "unverified",
         "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1X21hdTox",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6MQ",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE",
+      "publication": "withheld"
     },
     {
       "candidateId": "v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ",
