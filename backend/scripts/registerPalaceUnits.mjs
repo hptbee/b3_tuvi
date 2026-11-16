@@ -39,7 +39,12 @@ export const PALACE_REFS={
         {id:'thiendig2s',palace:'thien_di',packetRef:`${R}v3-p2-wave-g2-br-successor/thien-di-units-g2s.research.json`},
         {id:'quanlocbr1r2d',palace:'quan_loc',packetRef:`${R}v3-p2-batch-br1-units-r2/quan-loc-units-br1r2-disputed.json`},
         {id:'nobocbr1r2d',palace:'no_boc',packetRef:`${R}v3-p2-batch-br1-units-r2/no-boc-units-br1r2-disputed.json`},
-        {id:'taibachbr1r2d',palace:'tai_bach',packetRef:`${R}v3-p2-batch-br1-units-r2/tai-bach-units-br1r2-disputed.json`}],
+        {id:'taibachbr1r2d',palace:'tai_bach',packetRef:`${R}v3-p2-batch-br1-units-r2/tai-bach-units-br1r2-disputed.json`},
+        // NOD wave packets (docs/engineering/release-preparation/nod-wave-units, CSI-D-033, 049, 072 in p2Palaces.js closure).
+        {id:'phumaunod',palace:'phu_mau',packetRef:'docs/engineering/release-preparation/nod-wave-units/phu-mau-units-nod.json'},
+        {id:'quanlocnod',palace:'quan_loc',packetRef:'docs/engineering/release-preparation/nod-wave-units/quan-loc-units-nod.json'},
+        {id:'nobocnod',palace:'no_boc',packetRef:'docs/engineering/release-preparation/nod-wave-units/no-boc-units-nod.json'},
+        {id:'taibachnod',palace:'tai_bach',packetRef:'docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json'}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{

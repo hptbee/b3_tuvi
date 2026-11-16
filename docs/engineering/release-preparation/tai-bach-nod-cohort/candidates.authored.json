@@ -1,0 +1,731 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "tai-bach-nod-cohort",
+ "about": "Editorial preparation for tai-bach-nod-cohort (docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json). WITHHELD until registered Claude Opus editorial review.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "model": "claude-opus-5-5",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json",
+  "sha256": "4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d"
+ },
+ "sources": [
+  {
+   "id": "J2-641",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 641,
+   "endLine": 641,
+   "sha256": "568e07114c00e2824e6d968577cef3c3bbb8885fd8c902fbbc57142515fe1abe",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "廉貞在申寅宮鬧中生財，陷宮先難後易，貪狼生橫發橫破，見羊火極生橫進之財，",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-642",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 642,
+   "endLine": 642,
+   "sha256": "25702aa8c1d8fc690900971fc7251f910fee1d06ae5b34d5a5beda6c129368ee",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "七殺同鬧中取，天相同富足倉箱，如耗劫天空常在官府中破財。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-649",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 649,
+   "endLine": 649,
+   "sha256": "5f12d80fbee3224231c01377fcd114f6eab020e6f9df28b86299e55a66ba1f8b",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天梁富足入廟上等富貴，陷宮辛勤求財度日，天同同白手生財勝祖，",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-650",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 650,
+   "endLine": 650,
+   "sha256": "32ab44d27e8f6d0374c656ceeb8ac9afcbdcb6febcd057f4bd0e665d3f2f9564",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天機同勞心用力發財不多，更改方見成家，加羊陀火鈴空劫，先難後易僅足度日。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-653",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 653,
+   "endLine": 653,
+   "sha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-654",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 654,
+   "endLine": 654,
+   "sha256": "998ac7b2d1de8005c14be9e85c7ea8f4b853e9fa4614e2ad4ad56f57109820e0",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫家忌，東來西去成敗不遂。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-655",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 655,
+   "endLine": 655,
+   "sha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-656",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 656,
+   "endLine": 656,
+   "sha256": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-657",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 657,
+   "endLine": 657,
+   "sha256": "e2df468e7618cbc4d04f6ccbee45fbfb15cba2401364bdf7f484c9a70b597d45",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊辰戌丑未宮鬧中生財，陷地破祖不聚終不能發達，只魚鹽汙垢中生財。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-658",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 658,
+   "endLine": 658,
+   "sha256": "36d60b6171b65c7af2492afaed0ec7837e12c1ff8af67cfdc0cd79ce0999e5f8",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅鬧中生財，陷宮辛勤求財度日，加空劫東來西去。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-659",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 659,
+   "endLine": 659,
+   "sha256": "7a853495728b48f0efed4a2a7e4d50f37ff34c05037ef3f8750b9b9e4be4cd6f",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星獨守橫發橫破，陷宮辛勤，加吉星財多遂誌。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-660",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 660,
+   "endLine": 660,
+   "sha256": "5a22754ea95284d74412af436b9414fbd0dc0ab5d4960e55178140c9a32723ba",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星入廟獨守橫發，陷地孤寒辛苦度日。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-661",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 661,
+   "endLine": 661,
+   "sha256": "3fc97544a96c12dfdc8272b70585417e8b4ba80bde9f1b0af97014c8ce53f818",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "魁鉞主清高中生財一生遂意。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json",
+   "sha256": "4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "NOD wave authored unit packet"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "DECISION-RECORD:P2-BR",
+   "path": "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+   "sha256": "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record (b3.owner-adoption/1) at the AUTHORITY_V2 base"
+  },
+  {
+   "id": "DECISION-RECORD:P2-SETS",
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+   "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "AI_DELEGATED_DOMAIN_DECISION record at the AUTHORITY_V2 base"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:liem_trinh:tai_bach:1",
+   "editorialVersion": "tai-bach-nod-cohort-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2SETS/1#P2-HAO",
+     "MDC-P2SETS/1#P2-KONG"
+    ],
+    "adoptionRecordSha256s": [
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Liêm Trinh ở cung Tài Bạch: “Liêm Trinh tại Thân Dần cung náo trung sinh tài”, tức Liêm Trinh đứng một mình ở hai cung Dần hoặc Thân tại Tài Bạch thì sinh tài trong chốn náo nhiệt."
+    ],
+    "conditionVi": "Liêm Trinh ở cung Tài Bạch, đứng một mình không có chính tinh khác, và cung Tài Bạch ở vị trí Dần hoặc Thân.",
+    "exclusionVi": "Khi Đại Hao, Tiểu Hao, Địa Kiếp hoặc Thiên Không ở ngay cung Tài Bạch, lời luận không áp dụng theo vế cuối mục (“như Hao Kiếp Thiên Không thường tại quan phủ trung phá tài”). Khi các sao này chỉ ở cung đối diện, hoặc khi các sao phụ tinh có mục riêng ở ngay cung Tài Bạch, lời luận chưa được đưa ra.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm chắc chắn về tiền bạc thực tế.",
+    "detailVi": "Câu này là câu mở đầu mục Liêm Trinh ở phần cung Tài Bạch, quyển 2.",
+    "relationNoticeVi": "Các câu khác trong mục Liêm Trinh phần Tài Bạch được xét riêng và không gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Liêm Trinh trong phần cung Tài Bạch.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "liem_trinh",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "97a94af7556fa6726ed412a945296fb78c95aea175bce7befb64bb2ca0fcc566",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "5414fe38bdd9f0014182e1506e1770602a60df6930e68891217a063887a9a7c3",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "39bb91a8c5d9e13de42676a54c8e791fbe605fa2c187a87bdd058b1aaf89180b",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "e8f3e8b13d16b0e016c641c6cfdc2be51e7cf4f464834fe4e6324e5d1d97aeee",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "68787375b2e5e7c548c79ced2e0e53a9290d8d1c7c70c2be7c883133de982d5c",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "359e2660d454a655307d95ed5782991c7a6f8eae5e28e9f070e6243c8aeed831",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "2e2ebc200baa12dcc0780b724c0c971668977bad0a5143045230045d590a54ac",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_luong:tai_bach:1",
+   "editorialVersion": "tai-bach-nod-cohort-vi/1",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2BR/1#P2-BR"
+    ],
+    "adoptionRecordSha256s": [
+     "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da"
+    ]
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Lương ở cung Tài Bạch: “Thiên Lương phú túc nhập miếu thượng đẳng phú quý”, tức Thiên Lương đứng một mình ở đất miếu hoặc vượng tại Tài Bạch thì tiền bạc sung túc, thuộc bậc phú quý thượng đẳng."
+    ],
+    "conditionVi": "Thiên Lương ở cung Tài Bạch, đứng một mình không có chính tinh khác, và ở đất miếu hoặc vượng theo bảng độ sáng của quyển 2.",
+    "exclusionVi": "Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay cung Tài Bạch, lời luận không áp dụng theo vế cuối mục (“tiên nan hậu dị cận túc độ nhật”). Khi các sao này chỉ ở cung đối diện, hoặc khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn ở ngay cung Tài Bạch, lời luận chưa được đưa ra.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm chắc chắn về tiền bạc thực tế.",
+    "detailVi": "Câu này là câu mở đầu mục Thiên Lương ở phần cung Tài Bạch, quyển 2.",
+    "relationNoticeVi": "Các câu khác trong mục Thiên Lương phần Tài Bạch (kể cả câu đồng cung Thiên Đồng hoặc Thiên Cơ) được xét riêng và không gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Lương trong phần cung Tài Bạch.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_luong",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "7a8819375dcdc76906bfc792784457a8c18320be7db70513415930d64198bbc3",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "e478da54cb04c895d503f27757b877c94e30ff8e153fa108440aef68bcdab906",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "22af3e473555badf0a48d6b50c7a53b294b71395ddac1594c1dde0c34351d058",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "e8f3e8b13d16b0e016c641c6cfdc2be51e7cf4f464834fe4e6324e5d1d97aeee",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "161c8e35ed6f72f37bb470bcf8fbfb86bb102287a78eb6d27ab2f40bf9c7be86",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "81dbb21d4e78fa55033e490e82204f53ff5da8514cb6a85c5bd7fc86a9b853dc",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "6d5ac27cbb3f84c3b1256dd040335d2940cbd6c30334bddd70c903f4615e0b2d",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
+     "sourceIds": [
+      "J2-641",
+      "J2-642",
+      "J2-649",
+      "J2-650",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "J2-657",
+      "J2-658",
+      "J2-659",
+      "J2-660",
+      "J2-661",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-BR",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    }
+   ]
+  }
+ ]
+}
