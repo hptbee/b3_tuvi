@@ -29,11 +29,22 @@ The independent review finds this coverage `PLAUSIBLE_BY_PRECEDENT_NOT_VERIFIED`
 
 ## Still open before a final record
 
-- **Reviewer agent id.** The review gives a model but no agent id. `delegatedDecision.js` requires `analyses.adversarial.agentId` to match `/^a[0-9a-f]{16}$/` and to differ from the primary agent (`afad46502c2169af3`). The coordinator must supply it. It is `null` in the draft.
+- **Reviewer agent id.** `SUPCTX.ai-delegated.draft.json` currently records `"agentId": "a61475364a6d9fbfc"` (valid `/^a[0-9a-f]{16}$/`, distinct from primary `"afad46502c2169af3"`), whereas `SUPCTX.adversarial-review.json` / `.md` record only `model: "claude-fable-5-2"` (`provenance: "self-reported; not verifiable from the repository"`). The coordinator must confirm/reconcile this `agentId` before recording.
 - **Lead selection.** `leadSelection` (by, option, rationale) and `statementsSelected` must be filled by the lead, not by this author.
 - **Final paths.** `decisionRef.spec` and `decisionRef.reviewedContract` must equal the registered contract paths. Moving the files changes nothing in their bytes, but the record must name the final paths.
 - **Proposal origin.** The Fable adjudication text exists only as the quotation relayed by the coordinator (contract §3). It is unlocated.
 - **Evidence on main.** Both analyses must be on the trusted base with the same bytes (`DELEGATED_EVIDENCE_NOT_ON_TRUSTED_BASE`).
+
+## Decision Checklist (Ready for Lead / Owner Selection — NOT ADOPTED)
+
+1. **Option A — Delegated Adoption via `AUTHORITY_V2` (`S1–S4` or `S1–S3` deferring `S4`):**
+   - Lead populates `statementsSelected`, `leadSelection` (`by`, `option`, `rationale`), and `recordedAt` in the final record (`docs/planning/adoption/v2/SUPCTX.ai-delegated.v2.json`, `status: "DELEGATED_DECISION_RECORDED"`).
+   - Move/register contract & spec to final paths (`contracts.js` `SUPCTX_DECISION_SPEC` + supporting reachable-key list) and update `decisionRef`.
+   - Owner provides an explicit GitHub issue/PR permalink authorizing `AUTHORITY_V2.scope-002.json` for `MDC-SUPCTX/1` (and the scope-extension mechanism) and confirming `OWNER-DELEGATION-2026-11-09` covers supporting units; pin the final record in `adoptionPins.v2.json` and advance `V3_DOMAIN_AUTHORITY_V2_BASE`.
+2. **Option B — Direct Owner Adoption (`b3.owner-adoption/1`):**
+   - Use an owner adoption record (`SUPCTX.adoption.v2.json`) alongside the same `contracts.js` registration, `adoptionPins.v2.json` pin, and `AUTHORITY_V2.scope-002.json` extension if the owner prefers not to extend `OWNER-DELEGATION-2026-11-09`.
+3. **Option C — Keep `DRAFT_PENDING_LEAD_SELECTION`:**
+   - Leave this package inert; all dependent supporting contextual units remain `UNRESOLVED` (`P2_DECISION_PENDING`).
 
 ## What it would unlock (revision 2, counted from #653)
 
