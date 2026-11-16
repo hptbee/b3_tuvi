@@ -1,7 +1,7 @@
 # Tử Vi current status
 
 <!-- BEGIN VERIFIED STATUS 2026-11-16 -->
-## Live consolidated status — 2026-11-16 (main `e0eb34cb`, after #669–#682)
+## Live consolidated status — 2026-11-16 (main `4107646d`, after #669–#685)
 
 **Authority:** this section supersedes older dated status paragraphs, feature tables and PR checkpoints below. Recount on the latest `main` after every new merge. The baseline SHA here is the **pre-documentation-update** commit, not a permanent HEAD.
 

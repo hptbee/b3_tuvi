@@ -34,7 +34,35 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 4,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 3,
+          "branchName": "Dần"
+        }
+      },
+      "odH5PhuMauNoticeRequired": true,
+      "j3RelationNoticeCleaned": false
     },
     {
       "unitId": "P2:van_xuong:thien_di:1",
@@ -58,7 +86,35 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 5,
+            "year": 1985,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 11,
+          "branchName": "Tuất"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false
     },
     {
       "unitId": "P2:van_khuc:thien_di:1",
@@ -82,7 +138,35 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 5,
+            "year": 1985,
+            "hour": 6,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false
     },
     {
       "unitId": "P2:ta_phu:thien_di:1",
@@ -105,7 +189,35 @@
       "j3RelationExtraRemoved": true,
       "j3Note": "Downstream cohort removes non-equivalent J3 relationExtra (joint/different-palace verse) while preserving frozen Wave-3 research bytes.",
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 8,
+            "gender": "nam"
+          },
+          "branchId": 4,
+          "branchName": "Mão"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": true
     },
     {
       "unitId": "P2:huu_bat:thien_di:1",
@@ -128,7 +240,35 @@
       "j3RelationExtraRemoved": true,
       "j3Note": "Downstream cohort removes non-equivalent J3 relationExtra (joint/different-palace verse) while preserving frozen Wave-3 research bytes.",
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 16,
+            "gender": "nam"
+          },
+          "branchId": 12,
+          "branchName": "Hợi"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": true
     },
     {
       "unitId": "P2:loc_ton:phuc_duc:1",
@@ -152,7 +292,35 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 4,
+          "branchName": "Mão"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false
     },
     {
       "unitId": "P2:huu_bat:phuc_duc:1",
@@ -176,7 +344,35 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 8,
+            "gender": "nam"
+          },
+          "branchId": 12,
+          "branchName": "Hợi"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 4,
+          "branchName": "Mão"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false
     },
     {
       "unitId": "P2:ta_phu:tat_ach:1",
@@ -200,7 +396,35 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 10,
+            "gender": "nam"
+          },
+          "branchId": 4,
+          "branchName": "Mão"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 9,
+          "branchName": "Thân"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false
     },
     {
       "unitId": "P2:huu_bat:tat_ach:1",
@@ -224,7 +448,35 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 18,
+            "gender": "nam"
+          },
+          "branchId": 12,
+          "branchName": "Hợi"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 9,
+          "branchName": "Thân"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false
     },
     {
       "unitId": "P2:ta_phu:huynh_de:1",
@@ -247,7 +499,35 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 18,
+            "gender": "nam"
+          },
+          "branchId": 4,
+          "branchName": "Mão"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false
     },
     {
       "unitId": "P2:huu_bat:huynh_de:1",
@@ -270,7 +550,36 @@
       "j3RelationExtraRemoved": false,
       "j3Note": null,
       "registrationStatus": "NOT_REGISTERED",
-      "gate": "PENDING_SUPCTX_ADOPTION"
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 2,
+            "gender": "nam"
+          },
+          "branchId": 12,
+          "branchName": "Hợi"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false
     }
-  ]
+  ],
+  "engineCastVerified": true
 }
