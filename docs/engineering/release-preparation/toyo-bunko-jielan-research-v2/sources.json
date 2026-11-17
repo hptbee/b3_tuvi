@@ -1,0 +1,380 @@
+{
+  "schema": "b3.toyo-bunko-jielan-research/2",
+  "packetId": "toyo-bunko-jielan-research-v2",
+  "inspectedAt": "2026-11-18",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "eligibility": "BIBLIOGRAPHIC_RESEARCH_ONLY_NOT_SOURCE_READY",
+  "preservesHistoricalVersions": [
+    {
+      "pr": 711,
+      "path": "docs/engineering/release-preparation/jielan-edition-lead-v1/README.md",
+      "lines": 20,
+      "lfSha256": "135abfbec4867262b729ab0b720a09c0ea4c747f41f6b770223ab4a1ad5c78ef"
+    },
+    {
+      "pr": 712,
+      "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/README.md",
+      "lines": 16,
+      "lfSha256": "61798a46214008b723ab26d0e22adcfcac9af57c672eab943d9109223426e777"
+    },
+    {
+      "pr": 712,
+      "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+      "lines": 20,
+      "lfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3"
+    }
+  ],
+  "localWitnessReferences": [
+    {
+      "id": "SOURCE_INVENTORY",
+      "path": "docs/knowledge/research/independent-source-research-claude/SOURCE_INVENTORY.md",
+      "lines": 59,
+      "lfSha256": "8913fdcd1d7409a3f472df7f734e0823b6af52b41baeb2f3d34629e154fed3cd"
+    },
+    {
+      "id": "J2",
+      "role": "iztro / Qing Quanshu juan 2 digital baseline",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lines": 850,
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J3",
+      "role": "iztro / Qing Quanshu juan 3 digital baseline",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "lines": 570,
+      "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "id": "W1-shisi-A",
+      "role": "NAJ 子060-0001 卷二 定富貴貧賤一十四等訣 AI read A",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "lines": 178,
+      "lfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+    },
+    {
+      "id": "W1-shisi-B",
+      "role": "NAJ 子060-0001 卷二 定富貴貧賤一十四等訣 AI read B",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+      "lines": 174,
+      "lfSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da"
+    },
+    {
+      "id": "W1-dingju-C",
+      "role": "NAJ 子060-0001 卷二 太微賦註解 / 定富貴貧賤諸局 AI read C",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "lines": 129,
+      "lfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+    },
+    {
+      "id": "W1-tongyuan-D",
+      "role": "NAJ 子060-0001 卷五 論諸星同位垣 AI read D",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "lines": 202,
+      "lfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e"
+    },
+    {
+      "id": "W1-tongyuan-E",
+      "role": "NAJ 子060-0001 卷五 論諸星同位垣 AI read E",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "lines": 224,
+      "lfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe"
+    },
+    {
+      "id": "W1-gusui-F",
+      "role": "NAJ 子060-0001 卷二 骨髓賦註解 part 1 AI read F",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "lines": 190,
+      "lfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7"
+    },
+    {
+      "id": "W1-gusui-G",
+      "role": "NAJ 子060-0001 卷二 骨髓賦註解 part 2 & 太微賦 AI read G",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "lines": 255,
+      "lfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c"
+    },
+    {
+      "id": "W1-tongyuan-H",
+      "role": "NAJ 子060-0001 卷五 論諸星同位垣 AI read H",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "lines": 111,
+      "lfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b"
+    },
+    {
+      "id": "W1-juan5a-I",
+      "role": "NAJ 子060-0001 卷五 譚星要論–七殺重逢 AI read I",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "lines": 205,
+      "lfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198"
+    },
+    {
+      "id": "W1-juan5b-J",
+      "role": "NAJ 子060-0001 卷五 行限與太歲小限 AI read J",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt",
+      "lines": 218,
+      "lfSha256": "977254af62570984acae0a38ef3078d650956e452b4d575a4700dc78f5f01a47"
+    },
+    {
+      "id": "W1-juan3-K",
+      "role": "NAJ 子060-0001 卷三 placement rules, charts, 論命宮 opening AI read K",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "lines": 228,
+      "lfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+    }
+  ],
+  "toyoBunkoQuanji": {
+    "id": "toyo-bunko-ziwei-doushu-quanji",
+    "title": "新刊希夷陳先生紫微斗數全集",
+    "attributedCredit": "大宋華山希夷陳圖南著；隱逸玉蟾白先生增；十八代孫了然陳道校；金陵益軒唐謙梓",
+    "institution": "公益財團法人東洋文庫 (The Toyo Bunko)",
+    "reportedAccession": "1942-06 (昭和17年6月)",
+    "reportedProvenanceNote": "Chen Zhaoyin (2021, p. 60) records June 1942 Toyo Bunko accession with 金陵益軒唐謙梓 attribution and 罗洪先 preface (有〈序〉); secondary bibliographies also describe a Toyo Bunko 《新刊希夷陳先生紫微斗數全集》 (不分卷, 鈔本) linked to 前間恭作 (Maema Kyōsaku, 1868–1942, 在山樓), whose remaining collection entered Toyo Bunko in 1942 after his 1924 donation.",
+    "luoHongxianPrefaceStatus": "PRESENT_IN_CHEN_2021_TABLE",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "catalogSearchCoverage": [
+      {
+        "system": "東洋文庫所蔵漢籍分類目録 子部 (1993 printed catalog)",
+        "status": "NO_OPEN_FULL_TEXT_PDF",
+        "locator": "Catalog publication confirmed (1993); individual entry not publicly indexed online"
+      },
+      {
+        "system": "Toyo Bunko Chinese Classics DB",
+        "status": "NOT_INDEXED_BY_SEARCH",
+        "locator": "https://kanseki.toyobunko-lab.jp/"
+      },
+      {
+        "system": "Toyo Bunko Academic Repository (NII)",
+        "status": "NO_MATCHING_ITEM_FOUND",
+        "locator": "https://toyo-bunko.repo.nii.ac.jp/"
+      },
+      {
+        "system": "Toyo Bunko Media Repository / NII Digital Silk Road IIIF",
+        "status": "NO_IIIF_OR_DIGITAL_IMAGES_FOUND",
+        "locator": "https://app.toyobunko-lab.jp/ ; https://dsr.nii.ac.jp/toyobunko/"
+      },
+      {
+        "system": "NII CiNii Research / Books",
+        "status": "NO_MATCHING_CATALOG_RECORD_FOUND",
+        "locator": "https://cir.nii.ac.jp/ ; https://ci.nii.ac.jp/books/"
+      },
+      {
+        "system": "National Union Catalog of Chinese Classics (全国漢籍データベース, Kyoto Jinbun)",
+        "status": "NO_MATCHING_RECORD_FOUND",
+        "locator": "https://kanji.zinbun.kyoto-u.ac.jp/"
+      }
+    ],
+    "unverifiedFields": [
+      "callNumber",
+      "printVsManuscriptStatus",
+      "exactJuanCount",
+      "exactCeCount",
+      "physicalDimensionsAndColumns",
+      "microfilmHoldingId"
+    ],
+    "reproductionAndAccessRules": {
+      "libraryAccess": "Closed-stack research library (generally 18+ with ID; advance reservation required for rare/special books).",
+      "specialCopying": "Requires 特別複写許可申請書 plus 図書保存分担料 and copying/microfilm vendor charges.",
+      "imageReuseAndPublication": "Unauthorized reproduction prohibited (無断利用禁止); publication, web, e-book, broadcast, or reprint requires advance application and screening (1+ month), usage fees, mandatory credit (公益財団法人東洋文庫所蔵 / (公財)東洋文庫蔵), deposit copies, and no secondary transfer.",
+      "policyUrl": "https://toyo-bunko.or.jp/"
+    },
+    "scholarlyLead": {
+      "author": "陳昭吟",
+      "title": "道經中署名羅洪先之著作考辨",
+      "journal": "成大中文學報",
+      "issue": 75,
+      "date": "2021-12",
+      "pages": "57-62 (table p. 60)",
+      "publisherUrl": "https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf",
+      "pinnedByPr712Sha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e"
+    }
+  },
+  "jielan": {
+    "workTitle": "紫微斗數捷覽",
+    "fullPrintedTitleClaim": "新刻纂集紫微斗數捷覽",
+    "wanli9Claim": {
+      "id": "jielan-wanli9-1581-claim",
+      "attributedAuthors": "題宋陳希夷撰、宋白玉蟾增輯",
+      "imprintClaim": "明萬曆九年（1581, 辛巳）金陵書坊王氏洛川刊本",
+      "claimedJuanCount": 4,
+      "claimedCeCount": 4,
+      "claimedLayout": "半葉十行二十二字，白口，四周雙邊 (reported in secondary bibliography; unverified against original images)",
+      "claimedHoldingAmbiguity": "Secondary accounts conflict or alternate between 安徽博物院 (formerly 安徽省博物館) and 安徽省圖書館; publisher listing on mybookone.com.hk does not name the public repository.",
+      "earliestDatedClaimStatus": "PUBLISHER_AND_SECONDARY_CLAIM_NOT_INDEPENDENTLY_VERIFIED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "xinyitang2016": {
+      "id": "jielan-xinyitang-2016",
+      "title": "紫微斗數捷覽（明刊孤本）〔原（彩）色本〕附點校本（全二冊不分售）",
+      "editors": "馮一、心一堂術數古籍整理編校小組",
+      "publisher": "心一堂 (Hong Kong)",
+      "publicationDate": "2016-02-01",
+      "isbn13": "9789888317127",
+      "pages": 462,
+      "volumes": 2,
+      "structure": [
+        "Part 1: color facsimile of claimed Ming copy (blurred/damaged pages left unretouched)",
+        "Part 2: punctuated and collated edition drafted by 馮一 and revised by 心一堂編校小組"
+      ],
+      "externalCollationSourcesUsed": [
+        "虛白廬藏 明末清初刻本《紫微斗數全集》",
+        "虛白廬藏 清中期文誠堂刊本《紫微斗數全書》",
+        "虛白廬藏 清代連元閣刊本《紫微斗數全集》"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "transmissionChain": [
+      {
+        "id": "jielan-wanli9-1581-claim",
+        "tier": 0,
+        "kind": "CLAIMED_MING_PRINT_UNINSPECTED",
+        "dependsOn": [],
+        "independentCorroboration": false,
+        "juanCountClaimed": 4,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      {
+        "id": "jielan-xinyitang-2016",
+        "tier": 1,
+        "kind": "COMMERCIAL_FACSIMILE_AND_COLLATED_PUNCTUATED_EDITION",
+        "dependsOn": [
+          "jielan-wanli9-1581-claim"
+        ],
+        "crossCollatedWithExternalTexts": [
+          "虛白廬藏 明末清初刻本《紫微斗數全集》",
+          "虛白廬藏 清中期文誠堂刊本《紫微斗數全書》",
+          "虛白廬藏 清代連元閣刊本《紫微斗數全集》"
+        ],
+        "independentCorroboration": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      {
+        "id": "jielan-shixingji-online",
+        "tier": 2,
+        "kind": "WEB_TRANSCRIPTION_WITH_EXTERNAL_SUPPLEMENTS",
+        "url": "https://shixingji.club/public/ziweidoushujielan",
+        "reportedRevision": "2025-03 (inspected 2026-11-17 in PR #711)",
+        "dependsOn": [
+          "jielan-xinyitang-2016"
+        ],
+        "juanCountDisplayed": 5,
+        "supplementedSectionsNotOriginal": [
+          "卷之五：增補諸篇賦文斷訣 (explicitly supplemented beyond the 4-juan Ming original)",
+          "Missing end material and other absent sections supplemented from other works per site editorial notes (PR #711)"
+        ],
+        "independentCorroboration": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      {
+        "id": "jielan-qiankunyoushu-online",
+        "tier": 3,
+        "kind": "DERIVED_WEB_MIRROR",
+        "url": "https://qiankunyoushu.com/library/ziwei-doushu-jielan",
+        "dependsOn": [
+          "jielan-shixingji-online",
+          "jielan-xinyitang-2016"
+        ],
+        "notes": "Site states text derives from shixingji.club and 心一堂 punctuated edition, and attributes punctuation/annotations to 心一堂 (PR #711). Zero independent corroborative value.",
+        "independentCorroboration": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    ],
+    "otherMirrorsAndIndicesChecked": [
+      {
+        "site": "書格 (shuge.org)",
+        "status": "DISCUSSION_ONLY_NO_HOSTED_SCAN",
+        "note": "Community threads discuss Jielan vs Quanshu/Quanji; shuge.org archives NAJ 《紫微斗數全書》 (W1) but hosts no scan of Jielan."
+      },
+      {
+        "site": "ctext.org / blogs (pixnet, home.blog)",
+        "status": "SECONDARY_REFERENCES_AND_EXCERPTS_ONLY",
+        "note": "No full authenticated scan or public-domain mirror verified."
+      },
+      {
+        "site": "wikisource.org / github.com / zhonghuashu.com / archive.org",
+        "status": "NO_TEXT_FOUND",
+        "note": "No full Jielan transcription found in web search."
+      }
+    ],
+    "lawfulAcquisitionPaths": [
+      {
+        "channel": "Commercial bookseller — 三民網路書店",
+        "url": "https://www.sanmin.com.tw/Product/index/005510617",
+        "type": "PURCHASE_2VOL_PRINT"
+      },
+      {
+        "channel": "Commercial bookseller — 星僑中國五術網 (NCC)",
+        "url": "https://www.ncc.com.tw/books/goods.php?id=12865",
+        "type": "PURCHASE_2VOL_PRINT"
+      },
+      {
+        "channel": "Commercial bookseller — 誠品線上 (Eslite)",
+        "url": "https://www.eslite.com/product/10011100775963",
+        "type": "PURCHASE_2VOL_PRINT",
+        "alternateHistoricUrl": "https://www.eslite.com/product/1001265462491624"
+      },
+      {
+        "channel": "Commercial bookseller — 一本 My Book One (Hong Kong)",
+        "url": "https://www.mybookone.com.hk/",
+        "type": "PURCHASE_2VOL_PRINT",
+        "note": "Indexed product listing for ISBN 9789888317127 confirms 2-vol 心一堂 edition and 虛白廬 collation sources."
+      },
+      {
+        "channel": "Public library / institutional catalogs checked for ISBN 9789888317127",
+        "status": "NO_INDEXED_HOLDINGS_FOUND",
+        "checked": [
+          "WorldCat",
+          "Taiwan NCL",
+          "NTU",
+          "CUHK",
+          "HKU",
+          "HKBU",
+          "CiNii"
+        ]
+      }
+    ]
+  },
+  "structuralComparison": {
+    "W1": {
+      "witness": "NAJ 內閣文庫 子060-0001 (Ming 葆和堂 print)",
+      "title": "新鋟希夷陳先生紫微斗數全書",
+      "juanCount": 7,
+      "luoPreface": "ABSENT",
+      "layout": "半葉10行, unpunctuated",
+      "juanMapping": "卷1 賦論/諸星問答; 卷2 骨髓/太微註解, 一十四等訣, 十等論, 諸局; 卷3 安星訣, 圖表, ○一命宮+男女限訣; 卷4 論兄弟..父母訣; 卷5 譚星要論..論諸星同位垣; 卷6-7 命圖, 批命活套",
+      "independentPrintWitness": true
+    },
+    "J2": {
+      "witness": "derived-juan2.txt (iztro / Qing Quanshu juan 2)",
+      "juanMapping": "Combines end of W1 卷3 (金鎖鐵蛇關..命宮) + W1 卷4 (兄弟..父母宮)",
+      "independentOfQingFamily": false
+    },
+    "J3": {
+      "witness": "derived-juan3.txt (iztro / Qing Quanshu juan 3)",
+      "juanMapping": "Corresponds to W1 卷5 (談星要論..論諸星同垣各司所宜)",
+      "independentOfQingFamily": false
+    },
+    "ToyoBunkoQuanji": {
+      "witness": "Toyo Bunko 1942 accession (金陵益軒唐謙 attribution)",
+      "title": "新刊希夷陳先生紫微斗數全集",
+      "juanCount": "UNVERIFIED (secondary listings note 不分卷; related 合併十八飛星策天紫微斗數全集 is 6 juan: juan 1-2 十八飛星, juan 3-6 紫微斗數)",
+      "luoPreface": "PRESENT (per Chen Zhaoyin 2021 p. 60 table)",
+      "independentFromW1": "UNVERIFIED_PENDING_CATALOG_AND_LEAF_INSPECTION"
+    },
+    "Jielan": {
+      "witness": "新刻纂集紫微斗數捷覽 (1581 Wanli 9 claim; 心一堂 2016 + online layers)",
+      "juanCount": "4 juan claimed in Ming print; 5 juan displayed on shixingji.club (卷5 = 增補諸篇賦文斷訣)",
+      "layout": "半葉十行二十二字 (secondary claim, matching 10-column block density of W1)",
+      "juanMapping": "卷1 安星諸訣; 卷2 廟陷生剋與身命十二宮便覽/流年太歲; 卷3 斗數指南/骨髓賦註解/女命骨髓賦註解/定富貧賤各局; 卷4 十四正曜及雜曜星論/入命入限; 卷5 (online supplement only)",
+      "independentFromW1": "UNVERIFIED_AND_CONTAMINATED_IN_ONLINE_TEXTS"
+    }
+  }
+}
