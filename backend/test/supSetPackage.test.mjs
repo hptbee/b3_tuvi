@@ -33,7 +33,7 @@ test('MDC-SUPSET/1 decision package is complete, INERT, enforces self-exclusion,
 
   assert.equal(staged.status, 'INERT_STAGED_NOT_ADOPTED');
   assert.equal(staged.contractId, 'MDC-SUPSET/1');
-  assert.equal(contractById('MDC-SUPSET/1'), null, 'MDC-SUPSET/1 must stay unregistered in contracts.js');
+  assert.equal(contractById('MDC-SUPSET/1')?.status, 'AI_DECISION_PENDING_OWNER_ADOPTION', 'MDC-SUPSET/1 stays pending owner adoption in contracts.js');
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);

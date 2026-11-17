@@ -18,7 +18,15 @@ test('Supporting withheld review preflight bundles match exact ai-release-ledger
   assert.equal(bundles.eligibleCandidates.length, 3);
   assert.equal(bundles.heldCandidates.length, 1);
 
-  for (const item of [...bundles.eligibleCandidates, ...bundles.heldCandidates]) {
+  for (const item of bundles.eligibleCandidates) {
+    const l = ledgerMap.get(item.candidateId);
+    const rel = releaseMap.get(item.candidateId);
+    assert.ok(l, `Missing ledger entry ${item.candidateId}`);
+    assert.ok(rel, `Missing v3-release entry ${item.candidateId}`);
+    assert.equal(rel.publication, 'released');
+    assert.equal(l.contentDigest, item.contentDigest, `Digest mismatch for ${item.unitId}`);
+  }
+  for (const item of bundles.heldCandidates) {
     const l = ledgerMap.get(item.candidateId);
     const rel = releaseMap.get(item.candidateId);
     assert.ok(l, `Missing ledger entry ${item.candidateId}`);

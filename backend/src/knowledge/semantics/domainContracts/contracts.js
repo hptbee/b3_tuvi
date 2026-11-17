@@ -247,7 +247,7 @@ export const CONTRACTS = deepFreeze([
     ], { spec: SUPGRP_DECISION_SPEC, statementIds: SUPGRP_STATEMENT_IDS }),
     // Supporting operand sets with mandatory host/co-host self-exclusion (docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md).
     // INERT (DRAFT_PENDING_LEAD_SELECTION): not in any AUTHORITY_V2 scope; requires Lead selection + Owner scope extension to activate.
-    contract('MDC-SUPSET', 1, 'SUP-SET-DFR/1', 'SUPSET', 'docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md', '23c6c027942d0a7d77a899cba998f754afc7e0f4c937321d104ef3cfef81a83c', [
+    contract('MDC-SUPSET', 1, 'SUP-SET-DFR/1', 'SUPSET', 'docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md', 'b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3', [
         { id: 'SUP-JI', statements: ['S1'], requires: ['SUP-ZONE'], title: 'JI-B′ supporting auspicious set with mandatory host/co-host self-exclusion; wider arm disclosed UNRESOLVED' },
         { id: 'SUP-SISHA', statements: ['S2'], requires: ['SUP-ZONE'], title: 'SISHA-A supporting Four Malefics in host palace with mandatory host/co-host self-exclusion' },
         { id: 'SUP-SHA', statements: ['S3'], requires: ['SUP-SISHA'], title: 'SHA-A narrowed bare 殺/煞 with mandatory host/co-host self-exclusion' },

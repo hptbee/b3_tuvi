@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0YWlfYmFjaDox",
+  "reviewedDigest": "477bbfc60317d87a103b0f2a173ff9872f8e2241c26267c7df26c62db65094f7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T20:13:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "REVISIONS-27 rev 1 of P2:thai_duong:tai_bach:1 accurately updates exclusionVi after MDC-P2BR/1#P2-BR and MDC-P2BR/1#P2-BR-DN adoption while preserving unfavourable classical meaning of 陷宮勞碌不遂.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified REVISIONS-27 rev 1 digest 477bbfc60317d87a103b0f2a173ff9872f8e2241c26267c7df26c62db65094f7 of P2:thai_duong:tai_bach:1 (v3u-UDI6dGhhaV9kdW9uZzp0YWlfYmFjaDox) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

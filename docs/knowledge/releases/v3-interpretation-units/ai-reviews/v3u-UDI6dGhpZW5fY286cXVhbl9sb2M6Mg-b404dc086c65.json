@@ -1,0 +1,48 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6Mg",
+  "reviewedDigest": "b404dc086c652edffe4faeec7bbf9c035c616131d8f8842bd3e700c1e2cbd47e",
+  "profileId": "carbon-medium-escalation",
+  "model": "gemini-4-carbon-medium",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T20:15:00Z",
+  "decision": "approved",
+  "escalationReason": "OD-P2-03 re-review of REVISIONS-27 rev 1: verify neutral W1/W2 variant disclosure (會文曲為良巨 / 為良不見… + 見羊陀火鈴方宜), unfavourable polarity preservation, and MDC-P2BR/1#P2-BR adoption separation.",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under OD-P2-03 escalation: REVISIONS-27 rev 1 of P2:thien_co:quan_loc:2 removes stale pre-adoption phrasing, neutrally discloses historical textual witnesses without downplaying 陷宮退官失職，吏員立腳, and preserves source boundaries.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified REVISIONS-27 rev 1 digest b404dc086c652edffe4faeec7bbf9c035c616131d8f8842bd3e700c1e2cbd47e of P2:thien_co:quan_loc:2 (v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6Mg) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
