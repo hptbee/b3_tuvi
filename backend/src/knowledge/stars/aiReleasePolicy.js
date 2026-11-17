@@ -65,8 +65,8 @@ export const SOURCE_AUTHENTICATION_VALUES = Object.freeze(['UNRESOLVED', 'AUTHEN
 export const RIGHTS_VALUES = Object.freeze(['UNRESOLVED', 'CLEARED', 'NOT_REQUIRED']);
 export const PROFILE_KEYS = Object.freeze(['profileId', 'kind', 'provider', 'model', 'rubricVersion', 'roles', 'tier', 'registration']);
 // default: the ordinary reviewer (default model claude-opus-5-5). escalation: used only on a documented escalation
-// criterion (models claude-fable-5-1, and claude-fable-5-2 preferred for new escalations under OD-REV-FABLE52-01);
-// its reports must carry escalationReason.
+// criterion (models claude-fable-5-1, claude-fable-5-2 under OD-REV-FABLE52-01, and gemini-4-carbon-medium replacing
+// Claude Fable Low for new escalations under OD-REV-CARBON-01); its reports must carry escalationReason.
 export const PROFILE_TIERS = Object.freeze(['default', 'escalation']);
 export const REGISTRATION_BASES = Object.freeze(['OWNER_RECORD', 'OWNER_DELEGATION']);
 export const OWNER_RECORD_KEYS = Object.freeze(['basis', 'addedBy', 'registeredAt']);
@@ -79,20 +79,30 @@ export const REGISTERED_BY_KEYS = Object.freeze(['kind', 'agent', 'model']);
  * compensating control for registration without an owner act; changing it is a code change under CODEOWNERS.
  */
 /**
- * The one provider and model allowlist for EVERY reviewer profile, whatever its registration basis (owner record or
- * delegation), with each tier bound to its models: `default` reviews with Claude Opus or Sonnet, `escalation` with
- * Claude Fable. Any other provider, model or pairing is not authorized (so Fable can never be registered as `default`
- * to skip escalationReason). Changing this policy is a code change under CODEOWNERS.
+ * The provider and model allowlist for EVERY reviewer profile, whatever its registration basis (owner record or
+ * delegation), with each tier and model bound to its exact provider: `default` reviews with Anthropic Claude Opus or
+ * Sonnet; `escalation` allows Anthropic Claude Fable (history) and Google Gemini 4 Carbon Medium (replacing Claude
+ * Fable Low for new escalations under OD-REV-CARBON-01). Cross-provider or cross-tier pairings are never authorized
+ * (so an escalation model can never be registered as `default` to skip escalationReason). Changing this policy is a
+ * code change under CODEOWNERS.
  */
 export const REVIEWER_MODEL_POLICY = Object.freeze({
     provider: 'anthropic',
+    providers: Object.freeze(['anthropic', 'google']),
+    modelProviders: Object.freeze({
+        'claude-opus-5-5': 'anthropic',
+        'claude-sonnet-5-5': 'anthropic',
+        'claude-fable-5-1': 'anthropic',
+        'claude-fable-5-2': 'anthropic',
+        'gemini-4-carbon-medium': 'google'
+    }),
     tiers: Object.freeze({
         default: Object.freeze(['claude-opus-5-5', 'claude-sonnet-5-5']),
-        // claude-fable-5-2 (thinking effort low) is the preferred escalation model for new escalations
-        // (OD-REV-FABLE52-01); claude-fable-5-1 stays allowed so its recorded history keeps verifying.
-        escalation: Object.freeze(['claude-fable-5-1', 'claude-fable-5-2'])
+        // gemini-4-carbon-medium (provider google) is the preferred escalation model for new escalations
+        // (OD-REV-CARBON-01); claude-fable-5-1 and claude-fable-5-2 stay allowed so their recorded history verifies.
+        escalation: Object.freeze(['claude-fable-5-1', 'claude-fable-5-2', 'gemini-4-carbon-medium'])
     }),
-    models: Object.freeze(['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5', 'claude-fable-5-2'])
+    models: Object.freeze(['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5', 'claude-fable-5-2', 'gemini-4-carbon-medium'])
 });
 /**
  * The coverage of delegation OD-P2-02 exactly as it was recorded (2026-10-24): the reviewer model policy of that date.
@@ -117,6 +127,21 @@ export const OD_REV_FABLE52_01_MODEL_POLICY = Object.freeze({
     tiers: Object.freeze({ default: Object.freeze([]), escalation: Object.freeze(['claude-fable-5-2']) }),
     models: Object.freeze(['claude-fable-5-2'])
 });
+/**
+ * OD-REV-CARBON-01 (docs/planning/adoption/OD-REV-CARBON-01.decision.md): the owner's instruction of 2026-11-18
+ * (2026-11-17T17:15:00Z) moving workflows to Antigravity and replacing Claude Fable Low with Gemini 4 Carbon
+ * (Medium) (`gemini-4-carbon-medium`, provider `google`). It covers one pairing only, `gemini-4-carbon-medium` on
+ * tier `escalation`; it never covers `default`, so escalation models cannot bypass `escalationReason`.
+ */
+export const OD_REV_CARBON_01_MODEL_POLICY = Object.freeze({
+    provider: 'google',
+    providers: Object.freeze(['google']),
+    modelProviders: Object.freeze({
+        'gemini-4-carbon-medium': 'google'
+    }),
+    tiers: Object.freeze({ default: Object.freeze([]), escalation: Object.freeze(['gemini-4-carbon-medium']) }),
+    models: Object.freeze(['gemini-4-carbon-medium'])
+});
 export const RECORDED_DELEGATIONS = Object.freeze({
     'OD-P2-02': Object.freeze({
         effectiveFrom: '2026-10-24T00:00:00Z',
@@ -134,6 +159,14 @@ export const RECORDED_DELEGATIONS = Object.freeze({
         // Registering-agent models allowed by this delegation (the operator agent).
         models: Object.freeze(['claude-opus-5-5']),
         record: 'docs/planning/adoption/OD-REV-FABLE52-01.decision.md'
+    }),
+    'OD-REV-CARBON-01': Object.freeze({
+        effectiveFrom: '2026-11-17T17:15:00Z',
+        modelPolicy: OD_REV_CARBON_01_MODEL_POLICY,
+        provider: OD_REV_CARBON_01_MODEL_POLICY.provider,
+        // Registering-agent models allowed by this delegation (Antigravity Argon orchestrator or authorized operator).
+        models: Object.freeze(['gemini-pro-orchestrator-argon', 'gemini-4-argon-high', 'claude-opus-5-5']),
+        record: 'docs/planning/adoption/OD-REV-CARBON-01.decision.md'
     })
 });
 /**
@@ -458,8 +491,11 @@ function registrationShapeOk(r, humanNames) {
 /** Why a profile's kind, provider, model or tier pairing is outside REVIEWER_MODEL_POLICY, or null. Every basis. */
 export function modelPolicyProblem(p, policy = REVIEWER_MODEL_POLICY) {
     if (p.kind !== 'ai') return `kind ${p.kind} is not ai`;
-    if (p.provider !== policy.provider) return `provider ${p.provider} is not covered by the reviewer model policy`;
+    const allowedProviders = policy.providers ?? [policy.provider];
+    if (!allowedProviders.includes(p.provider)) return `provider ${p.provider} is not covered by the reviewer model policy`;
     if (!policy.models.includes(p.model)) return `model ${p.model} is not on the allowlist of the reviewer model policy`;
+    const expectedProvider = policy.modelProviders?.[p.model] ?? policy.provider;
+    if (p.provider !== expectedProvider) return `provider ${p.provider} is not covered by the reviewer model policy for model ${p.model}`;
     if (!(policy.tiers[p.tier] ?? []).includes(p.model)) return `model ${p.model} is not allowed for tier ${p.tier} (default: ${policy.tiers.default.join(', ')}; escalation: ${policy.tiers.escalation.join(', ')})`;
     return null;
 }

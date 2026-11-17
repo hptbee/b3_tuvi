@@ -1,5 +1,13 @@
 # AGENTS.md
 
+> **Active Antigravity workflow & reviewer governance migration — 2026-11-18 Asia/Saigon (Owner directive).** All active B3 Tử Vi development, classical research, source verification, coding, independent code review, QA, and agent coordination run natively on **Antigravity** (see [Antigravity Agent Workflow](docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md)):
+> - **Main Orchestrator:** **Argon** (`gemini-pro-orchestrator-argon` / `gemini-4-argon-*`).
+> - **Research, source verification, advisory & escalation review:** **Carbon Medium** (`gemini-4-carbon-medium`, provider `google`), replacing Claude Fable Low (`claude-fable-5-2`) for future work ([OD-REV-CARBON-01](docs/planning/adoption/OD-REV-CARBON-01.decision.md)).
+> - **Coding, integration, review & QA:** orchestrator-selected Antigravity sub-agents. Do **not** assign new tasks to external Codex or Claude Code sessions; historical Codex/Claude records stay immutable.
+> - **Official editorial release review (`b3-release-policy/3`):** multi-provider `REVIEWER_MODEL_POLICY` authorizes `gemini-4-carbon-medium` (`provider: "google"`, `tier: "escalation"`, replacing Fable Low for new escalations under `OD-REV-CARBON-01`), while ordinary first-pass `default`-tier editorial reviews await Owner selection of an Antigravity-exposed runtime model via [OD-REV-DEFAULT-AGY-01](docs/planning/adoption/pending/OD-REV-DEFAULT-AGY-01.proposal.md).
+>
+> Dated 2026-11-08 and 2026-11-10 notices below are preserved as historical checkpoints.
+
 > **Current supporting reconciliation — 2026-11-10 Asia/Saigon, IN_PROGRESS.** Local `phutinh/main-reconciliation` combines supporting `55cd7078` with latest verified main `5bd73fd9` (merged #438). General supporting knowledge is **52 canonical /37 RELEASED /15 WITHHELD /27 unregistered**; supporting contextual units are **8 canonical, all WITHHELD /0 RELEASED**. The combined V3 artifact is **106/135 RELEASED**, preserving all127 incoming-main records and authority base `57eee207`; no unmerged #506 decisions are adopted. [Reconciliation evidence](docs/engineering/supporting-campaign/MAIN_RECONCILIATION_2026-11-10.md) records focused tests and two independently found/fixed merge/UI defects. Final [PR #464](https://github.com/hptbee/b3_tuvi/pull/464) remains DRAFT; current full-suite acceptance and integration delivery are pending. Earlier “running” claims and counts below are dated checkpoints, not current PASS evidence. No new editorial approval or release is claimed.
 
 
@@ -105,7 +113,7 @@ Interpretation work is sequenced by the [interpretation-first roadmap V3](docs/p
 - Syntheses cite units and never net polarity or score numerically.
 - School disagreements stay visible until the owner decides.
 
-Release follows [Release governance V2](docs/tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`). Publication is automatic once a record passes AI editorial verification (registered AI reviewer: default Claude Opus, Fable on escalation; digest-bound) and regression validation. A delegated reviewer registration never names a human as its author. Never fabricate a human reviewer, approval or authorization record. Never claim that a source is authenticated or that rights are cleared.
+Release follows [Release governance V2](docs/tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`). Publication is automatic once a record passes AI editorial verification (registered AI reviewer: authorized `default`-tier reviewer under active policy — Antigravity `default`-tier model replacement pending [OD-REV-DEFAULT-AGY-01](docs/planning/adoption/pending/OD-REV-DEFAULT-AGY-01.proposal.md) — or authorized `escalation`-tier Carbon Medium `gemini-4-carbon-medium` under `OD-REV-CARBON-01` replacing legacy Fable escalation for new escalations; digest-bound) and regression validation. A delegated reviewer registration never names a human as its author. Never fabricate a human reviewer, approval or authorization record. Never claim that a source is authenticated or that rights are cleared.
 
 This is product policy; it does not change the portable `{B3_HOME}/rules/`.
 
@@ -141,7 +149,7 @@ Follow [B3 Tử Vi testing policy](docs/engineering/quality/TEST_STRATEGY.md) wh
 
 **No false deployment claim:** a local `RELEASED` artifact and HTTP/React PASS prove local product behavior, **not** that an image or production deployment contains the new release. If deployment packaging might omit required files, record this as a future deployment blocker, not an instruction to restart Docker work. Only revisit Docker on explicit Owner request.
 
-**Delivery order:** Codex handles merged-main QA/security and actual P3/P4 product integration; Claude handles source/editorial P1/P2 releases, targeted domain blockers and user-visible coverage. Do not open governance, infrastructure or documentation-only programs. Always fetch latest `main`; as of the recorded 2026-11-06 baseline `7a96bc40`, public V3 is 35/43 candidates (20/168 star-palace cells, 11/14 major stars at Mệnh). Treat these as dated numbers, never permanent assertions.
+**Delivery order:** Since the 2026-11-18 Antigravity migration, **Argon** orchestrates all Antigravity sub-agents across engineering, QA/security, classical research, and verification (`Carbon Medium` replacing Claude Fable Low; do not assign new tasks to external Codex or Claude Code sessions — the historical 2026-11-06 Codex/Claude division remains provenance only). Do not open governance, infrastructure or documentation-only programs. Always fetch latest `main`; as of the recorded 2026-11-06 baseline `7a96bc40`, public V3 is 35/43 candidates (20/168 star-palace cells, 11/14 major stars at Mệnh). Treat these as dated numbers, never permanent assertions.
 
 ## Active data-first interpretation sequence (Owner directive 2026-11-04)
 

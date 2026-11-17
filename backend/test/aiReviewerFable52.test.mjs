@@ -33,10 +33,10 @@ const reasonsWith = (profile, { reviewedAt = REVIEWED_AT, edit, model } = {}) =>
 };
 
 test('policy: Fable 5.2 is an escalation model only; OD-P2-02 keeps its original coverage', () => {
-    assert.deepEqual(REVIEWER_MODEL_POLICY.tiers.escalation, ['claude-fable-5-1', 'claude-fable-5-2']);
+    assert.deepEqual(REVIEWER_MODEL_POLICY.tiers.escalation, ['claude-fable-5-1', 'claude-fable-5-2', 'gemini-4-carbon-medium']);
     assert.deepEqual(REVIEWER_MODEL_POLICY.tiers.default, ['claude-opus-5-5', 'claude-sonnet-5-5']);
     assert.ok(REVIEWER_MODEL_POLICY.models.includes('claude-fable-5-2'));
-    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02', 'OD-REV-FABLE52-01']);
+    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02', 'OD-REV-FABLE52-01', 'OD-REV-CARBON-01']);
     // No retroactive widening: OD-P2-02 records the policy of its own date.
     assert.equal(RECORDED_DELEGATIONS['OD-P2-02'].modelPolicy, OD_P2_02_MODEL_POLICY);
     assert.deepEqual(OD_P2_02_MODEL_POLICY.tiers.escalation, ['claude-fable-5-1']);
