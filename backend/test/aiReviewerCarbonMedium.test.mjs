@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
     REASONS, RECORDED_DELEGATIONS, REVIEWER_MODEL_POLICY,
-    OD_P2_02_MODEL_POLICY, OD_REV_FABLE52_01_MODEL_POLICY, OD_REV_CARBON_01_MODEL_POLICY,
+    OD_P2_02_MODEL_POLICY, OD_REV_FABLE52_01_MODEL_POLICY, OD_REV_CARBON_01_MODEL_POLICY, OD_REV_DEFAULT_AGY_01_MODEL_POLICY,
     readAiReviewers, registrationProblem, modelPolicyProblem, supportingAiReleaseEvaluator
 } from '../src/knowledge/stars/aiReleasePolicy.js';
 import { LIBRARIES } from '../scripts/buildStarRelease.mjs';
@@ -49,15 +49,29 @@ const reasonsWith = (profile, { reviewedAt = REVIEWED_AT, edit, model } = {}) =>
 test('policy: Carbon Medium (google) is an escalation model only; earlier delegations remain frozen', () => {
     assert.deepEqual(REVIEWER_MODEL_POLICY.providers, ['anthropic', 'google']);
     assert.deepEqual(REVIEWER_MODEL_POLICY.tiers.escalation, ['claude-fable-5-1', 'claude-fable-5-2', 'gemini-4-carbon-medium']);
-    assert.deepEqual(REVIEWER_MODEL_POLICY.tiers.default, ['claude-opus-5-5', 'claude-sonnet-5-5']);
+    assert.deepEqual(REVIEWER_MODEL_POLICY.tiers.default, ['claude-opus-5-5', 'claude-sonnet-5-5', 'gemini-4-carbon-high', 'gemini-4-hydrogen-high']);
     assert.equal(REVIEWER_MODEL_POLICY.modelProviders['gemini-4-carbon-medium'], 'google');
-    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02', 'OD-REV-FABLE52-01', 'OD-REV-CARBON-01']);
+    assert.equal(REVIEWER_MODEL_POLICY.modelProviders['gemini-4-carbon-high'], 'google');
+    assert.equal(REVIEWER_MODEL_POLICY.modelProviders['gemini-4-hydrogen-high'], 'google');
+    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02', 'OD-REV-FABLE52-01', 'OD-REV-CARBON-01', 'OD-REV-DEFAULT-AGY-01']);
 
     // Prior delegations do not widen retroactively.
     assert.equal(OD_P2_02_MODEL_POLICY.provider, 'anthropic');
     assert.equal(OD_P2_02_MODEL_POLICY.models.includes('gemini-4-carbon-medium'), false);
+    assert.equal(OD_P2_02_MODEL_POLICY.models.includes('gemini-4-carbon-high'), false);
     assert.equal(OD_REV_FABLE52_01_MODEL_POLICY.provider, 'anthropic');
     assert.equal(OD_REV_FABLE52_01_MODEL_POLICY.models.includes('gemini-4-carbon-medium'), false);
+    assert.deepEqual(OD_REV_CARBON_01_MODEL_POLICY.tiers, { default: [], escalation: ['gemini-4-carbon-medium'] });
+    assert.equal(OD_REV_CARBON_01_MODEL_POLICY.models.includes('gemini-4-carbon-high'), false);
+
+    // OD-REV-DEFAULT-AGY-01 covers gemini-4-carbon-high & gemini-4-hydrogen-high (google) on tier default only.
+    assert.equal(RECORDED_DELEGATIONS['OD-REV-DEFAULT-AGY-01'].modelPolicy, OD_REV_DEFAULT_AGY_01_MODEL_POLICY);
+    assert.equal(OD_REV_DEFAULT_AGY_01_MODEL_POLICY.provider, 'google');
+    assert.deepEqual(OD_REV_DEFAULT_AGY_01_MODEL_POLICY.tiers, { default: ['gemini-4-carbon-high', 'gemini-4-hydrogen-high'], escalation: [] });
+    assert.deepEqual(RECORDED_DELEGATIONS['OD-REV-DEFAULT-AGY-01'].models, ['gemini-pro-orchestrator-argon', 'gemini-4-argon-high']);
+    assert.equal(RECORDED_DELEGATIONS['OD-REV-DEFAULT-AGY-01'].effectiveFrom, '2026-11-17T18:03:00Z');
+    const defaultDecisionDoc = fileURLToPath(new URL(`../../${RECORDED_DELEGATIONS['OD-REV-DEFAULT-AGY-01'].record}`, import.meta.url));
+    assert.match(fs.readFileSync(defaultDecisionDoc, 'utf8'), /gemini-4-carbon-high/);
 
     // OD-REV-CARBON-01 covers exactly gemini-4-carbon-medium (google) on tier escalation.
     assert.equal(RECORDED_DELEGATIONS['OD-REV-CARBON-01'].modelPolicy, OD_REV_CARBON_01_MODEL_POLICY);
@@ -108,7 +122,8 @@ test('cross-provider spoofing, orchestrator models as reviewers, unapproved mode
         ['cross-provider spoof: google claiming claude-fable-5-2', withRegistration({ ...DELEGATED_PROFILE, provider: 'google', model: 'claude-fable-5-2', tier: 'escalation' }, { decisionId: 'OD-REV-FABLE52-01', registeredAt: '2026-11-14T03:00:00Z' }), /provider google is not covered by the reviewer model policy for model claude-fable-5-2/],
         ['orchestrator argon registered as reviewer', { ...CARBON_MEDIUM, model: 'gemini-pro-orchestrator-argon' }, /model gemini-pro-orchestrator-argon is not on the allowlist/],
         ['argon high registered as reviewer', { ...CARBON_MEDIUM, model: 'gemini-4-argon-high' }, /model gemini-4-argon-high is not on the allowlist/],
-        ['unapproved runtime anthropic model without OD-REV-DEFAULT-AGY-01', { ...CARBON_MEDIUM, provider: 'anthropic', tier: 'default', model: 'claude-opus-4-6-thinking' }, /model claude-opus-4-6-thinking is not on the allowlist/],
+        ['unapproved runtime anthropic model (opus 4.6) excluded by Gemini migration', { ...CARBON_MEDIUM, provider: 'anthropic', tier: 'default', model: 'claude-opus-4-6-thinking' }, /model claude-opus-4-6-thinking is not on the allowlist/],
+        ['unapproved runtime anthropic model (sonnet 4.6) excluded by Gemini migration', { ...CARBON_MEDIUM, provider: 'anthropic', tier: 'default', model: 'claude-sonnet-4-6' }, /model claude-sonnet-4-6 is not on the allowlist/],
         ['unapproved openai runtime model', { ...CARBON_MEDIUM, provider: 'openai', tier: 'default', model: 'gpt-oss-120b-medium' }, /provider openai is not covered/],
         ['Carbon Medium registered under OD-P2-02', withRegistration(CARBON_MEDIUM, { decisionId: 'OD-P2-02' }), /provider google is not covered .*delegation OD-P2-02/],
         ['Carbon Medium registered under OD-REV-FABLE52-01', withRegistration(CARBON_MEDIUM, { decisionId: 'OD-REV-FABLE52-01' }), /provider google is not covered .*delegation OD-REV-FABLE52-01/],
@@ -139,4 +154,47 @@ test('committed Carbon Medium and historical Fable profiles verify; pre-registra
 
     assert.deepEqual(reasonsWith(CARBON_MEDIUM, { reviewedAt: '2026-11-17T17:19:00Z' }), [REASONS.AI_TIMESTAMP_BEFORE_PROFILE]);
     assert.deepEqual(reasonsWith(CARBON_MEDIUM, { reviewedAt: '2026-11-16T12:00:00Z' }), [REASONS.AI_TIMESTAMP_BEFORE_PROFILE]);
+});
+
+test('Gemini default-tier models (carbon-high & hydrogen-high) authorize under OD-REV-DEFAULT-AGY-01 and remain refused on escalation', () => {
+    const DEFAULT_REGISTERED_AT = '2026-11-17T18:04:00Z';
+    const DEFAULT_REVIEWED_AT = '2026-11-17T18:05:00Z';
+    const DEFAULT_NOW = Date.parse('2026-11-17T18:10:00Z');
+    const makeDefault = (model, profileId) => Object.freeze({
+        ...CARBON_MEDIUM,
+        profileId,
+        provider: 'google',
+        model,
+        tier: 'default',
+        registration: Object.freeze({
+            basis: 'OWNER_DELEGATION',
+            decisionId: 'OD-REV-DEFAULT-AGY-01',
+            registeredBy: Object.freeze({ kind: 'ai-agent', agent: 'antigravity-argon', model: 'gemini-pro-orchestrator-argon' }),
+            registeredAt: DEFAULT_REGISTERED_AT
+        })
+    });
+    for (const [model, id] of [['gemini-4-carbon-high', 'fixture-carbon-high-default'], ['gemini-4-hydrogen-high', 'fixture-hydrogen-high-default']]) {
+        const prof = makeDefault(model, id);
+        const read = readAiReviewers(aiReviewersText([prof]), new Map(), DEFAULT_NOW).value.get(prof.profileId);
+        assert.equal(read.authorized, true, read.authorizationProblem);
+        const texts = aiFixtureTexts(SUP, PACKET, {
+            profiles: [prof],
+            edit: ({ review }) => review(STAR, { profile: prof, reviewedAt: DEFAULT_REVIEWED_AT })
+        });
+        assert.deepEqual(supportingAiReleaseEvaluator.evaluate({ ...texts, now: DEFAULT_NOW }).records.find((r) => r.starId === STAR).reasons, []);
+
+        // Cannot register as escalation or with anthropic provider spoof.
+        const asEscalation = readAiReviewers(aiReviewersText([{ ...prof, tier: 'escalation' }]), new Map(), DEFAULT_NOW).value.get(prof.profileId);
+        assert.equal(asEscalation.authorized, false);
+        assert.match(asEscalation.authorizationProblem, /is not allowed for tier escalation/);
+
+        const spoofed = readAiReviewers(aiReviewersText([{ ...prof, provider: 'anthropic' }]), new Map(), DEFAULT_NOW).value.get(prof.profileId);
+        assert.equal(spoofed.authorized, false);
+        assert.match(spoofed.authorizationProblem, /is not covered by the reviewer model policy for model/);
+    }
+    // Pre-cutoff refusal.
+    const preCutoff = withRegistration(makeDefault('gemini-4-carbon-high', 'fixture-too-early'), { registeredAt: '2026-11-17T18:02:59Z' });
+    const preRead = readAiReviewers(aiReviewersText([preCutoff]), new Map(), DEFAULT_NOW).value.get('fixture-too-early');
+    assert.equal(preRead.authorized, false);
+    assert.match(preRead.authorizationProblem, /before delegation OD-REV-DEFAULT-AGY-01 took effect/);
 });

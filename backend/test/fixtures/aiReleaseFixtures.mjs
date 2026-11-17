@@ -102,7 +102,7 @@ export const RELEASED_PROFILE_ID = 'claude-opus-editorial';
  * Private release metadata that never reaches an artifact, an envelope or the index: rights and authentication
  * statuses, reviewer, profile and model ids, report paths and hashes, AI ledger and V1 ledger keys.
  */
-export const PRIVATE_RELEASE_METADATA = /docs\/|reviewerId|decision|evidence|lfSha256|recordId|rights|UNRESOLVED|CLEARED|AUTHENTICATED|claude-|gemini-|carbon-medium|OD-REV-CARBON|profileId|model|reportPath|reportSha256|ai-reviews|aiVerification|reviewedDigest|reviewedAt|rubric|sourceRevision|editorialVersion|recordedBy|dimensions|approved|rejected|registration|OD-P2/;
+export const PRIVATE_RELEASE_METADATA = /docs\/|reviewerId|decision|evidence|lfSha256|recordId|rights|UNRESOLVED|CLEARED|AUTHENTICATED|claude-|gemini-|carbon-high|carbon-medium|hydrogen-high|OD-REV-CARBON|OD-REV-DEFAULT-AGY|profileId|model|reportPath|reportSha256|ai-reviews|aiVerification|reviewedDigest|reviewedAt|rubric|sourceRevision|editorialVersion|recordedBy|dimensions|approved|rejected|registration|OD-P2/;
 
 /**
  * Draft text of unreleased content found in `text` (a serialized artifact, envelope or index): every paragraph, theme

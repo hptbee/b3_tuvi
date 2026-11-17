@@ -145,7 +145,7 @@ export function buildBundle(libraryName, recordKey, { root = REPO_ROOT } = {}) {
         reportPath: aiReportPath(library.libraryId, starId, record.contentDigest),
         reportTemplate: {
             schema: AI_REVIEW_REPORT_SCHEMA, libraryId: library.libraryId, starId, reviewedDigest: record.contentDigest,
-            profileId: '<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: claude-opus-5-5 or claude-sonnet-5-5)>', model: '<the exact model id of that profile>',
+            profileId: '<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: gemini-4-carbon-high or gemini-4-hydrogen-high)>', model: '<the exact model id of that profile>',
             rubricVersion: AI_RUBRIC_VERSION, reviewedAt: '<UTC ISO-8601 time of the review, e.g. 2026-10-24T12:00:00Z>', decision: '<approved|rejected>',
             dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
             summary: '<one paragraph: what was checked and the outcome>',
@@ -217,7 +217,7 @@ export function buildContextualBundle(candidateId, { root = REPO_ROOT } = {}) {
         reportPath: aiReportPath(library.libraryId, candidateId, record.contentDigest),
         reportTemplate: {
             schema: AI_REVIEW_REPORT_SCHEMA, libraryId: library.libraryId, starId: candidateId, reviewedDigest: record.contentDigest,
-            profileId: '<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: claude-opus-5-5 or claude-sonnet-5-5)>', model: '<the exact model id of that profile>',
+            profileId: '<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: gemini-4-carbon-high or gemini-4-hydrogen-high)>', model: '<the exact model id of that profile>',
             rubricVersion: AI_RUBRIC_VERSION, reviewedAt: '<UTC ISO-8601 time of the review, e.g. 2026-10-24T12:00:00Z>', decision: '<approved|rejected>',
             dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
             summary: '<one paragraph: what was checked and the outcome>',
