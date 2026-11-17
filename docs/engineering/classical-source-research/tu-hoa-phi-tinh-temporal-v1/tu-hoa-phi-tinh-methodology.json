@@ -1,0 +1,684 @@
+{
+  "schema": "b3.tu-hoa-phi-tinh-methodology/1",
+  "packageId": "tu-hoa-phi-tinh-temporal-v1",
+  "title": "Layer-3 Tứ Hóa, Phi Tinh (Palace-Stem Flying), Trung Châu Three-Plate Temporal Overlay & Cross-School Methodology",
+  "generatedAt": "2026-11-18T02:25:00+07:00",
+  "baselineCommit": "fe40f2c88249b44b081346d83e4ba6065dc4ed43",
+  "v3DomainAuthorityBase": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+  "v3DomainAuthorityV2Base": "d539bf6e1f1c0464b448273265ad5457e93b8864",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialRelease": "WITHHELD",
+  "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+  "expertVerified": false,
+  "constraints": {
+    "repoRuntimeModified": false,
+    "temporalRuntimeActivated": false,
+    "upstreamCodeExecutedOrImported": false,
+    "quarantinedProseExcluded": true,
+    "quarantineScopeDescription": "Zero Nghê Hải Hạ lecture modules, third-party CC BY-NC-SA Tianji-Ziwei transcripts, generated dataset fortune prose, or modern copyrighted commercial/web edition texts are copied, quoted, or referenced as witness anchors.",
+    "consensusPolicy": "Preserve intra-school, inter-edition (Ming W1 vs Qing WS2), and cross-school conflicts explicitly; never collapse four non-equivalent systems or synthesize false doctrinal consensus.",
+    "forbiddenEvaluativeNumericKeysPolicy": "Zero evaluative numeric keys (score, weight, points, confidence, rank, percentage, ratio, rating, probability, strength) anywhere in this payload."
+  },
+  "epistemicTaxonomy": {
+    "PRIMARY_VERIFIED_WITNESS": "Directly observed verbatim lines in committed B3 primary transcription witnesses, live B3 repository code/hashes, or visually inspected public National Archives of Japan (NAJ) woodblock folios (still marked expertVerified: false pending formal human paleographic sign-off).",
+    "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY": "Structural school mechanics summarized from secondary/attributed doctrinal descriptions where primary witnesses are not yet authenticated or committed in B3.",
+    "INSPECTED_EXTERNAL_SOFTWARE_RULE": "Algorithmic behavior directly inspected statically in external third-party source code (Renhuai123/ziwei-doushu@d4ae2ac) without execution or import.",
+    "UNRESOLVED_OR_GATED": "Disputed, incomplete, unauthenticated, rights-uncleared, or domain-contract-blocked item pending Owner/editorial/human-paleographic resolution."
+  },
+  "b3BaselineFilesCited": [
+    "backend/src/engine/constants.js",
+    "backend/src/engine/normalizeChart.js",
+    "backend/src/engine/tuviRules.mjs",
+    "backend/src/data/formulaV1.mjs",
+    "backend/src/data/tuHoaMap.json",
+    "backend/src/knowledge/modernMajorStemBinding.js",
+    "backend/src/knowledge/tuHoa/profiles.v1.json",
+    "backend/src/knowledge/tuHoa/tuHoaProfiles.js",
+    "backend/src/knowledge/semantics/domainContracts/authorityV2.js",
+    "backend/src/knowledge/semantics/domainContracts/contracts.js",
+    "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+    "backend/src/knowledge/semantics/domainContracts/d7Temporal.js",
+    "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+    "backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json",
+    "backend/src/knowledge/v3Release/v3Runtime.js",
+    "backend/src/time/classicalMajor.js",
+    "backend/src/time/modernMajor.js",
+    "docs/planning/M3_DECISION_CONTRACT_D3.md",
+    "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+    "docs/planning/adoption/v2/AUTHORITY_V2.genesis.json",
+    "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+    "docs/planning/adoption/pending/D7/D7.decision-record.md",
+    "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+    "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+    "docs/tuvi/RELEASE_GOVERNANCE_V2.md",
+    "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+    "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md",
+    "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+    "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+    "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+    "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+    "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+    "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt",
+    "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+    "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+    "docs/knowledge/research/v3-d3-tuhoa-authority/tuhoa-authority.json"
+  ],
+  "liveB3Infrastructure": {
+    "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+    "nguHoDonParity": {
+      "stateSpaceTested": "10 birthYearStemIndex (0..9) x 12 branchId (1..12) = 120 states",
+      "totalStates": 120,
+      "parityResult": "120/120 PASS",
+      "initialDistinctness": true,
+      "oneCharPrefixesObserved": ["G", "Ấ", "B", "Đ", "M", "K", "C", "T", "N", "Q"],
+      "implementations": {
+        "tuviRulesComputeCanChiForBoxes": {
+          "file": "backend/src/engine/tuviRules.mjs",
+          "function": "computeCanChiForBoxes",
+          "lines": "44-53",
+          "formula": {
+            "canDan": "(canYearIndex * 2 + 2) % 10",
+            "dist": "let dist = i - 3; if (dist < 0) dist += 12;",
+            "canCung": "(canDan + dist) % 10",
+            "outputField": "boxes[i].fullCanChi = THIEN_CAN[canCung][0] + '.' + DIA_CHI[i]"
+          }
+        },
+        "modernMajorStem": {
+          "file": "backend/src/time/modernMajor.js",
+          "function": "modernMajorStem",
+          "lines": "35-40",
+          "bindingFile": "backend/src/knowledge/modernMajorStemBinding.js",
+          "tigerStartStemIndexes": [2, 4, 6, 8, 0, 2, 4, 6, 8, 0],
+          "formula": {
+            "sourcePalaceIndex": "(selectedBranchId + 9) % 12",
+            "stemLookup": "S.stemNames[(S.tigerStartStemIndexes[birthYearStemIndex] + sourcePalaceIndex) % 10]"
+          }
+        },
+        "normalizeChart": {
+          "file": "backend/src/engine/normalizeChart.js",
+          "lines": "60-76, 116-167",
+          "outputField": "palaces[branchId - 1].fullCanChi = box.fullCanChi || null",
+          "lunarFields": [
+            "chart.lunar.canIndex (lunar.canIndex ?? lunar.canYearIndex ?? null)",
+            "chart.lunar.canName"
+          ],
+          "palaceFields": [
+            "palaces[k].id",
+            "palaces[k].branchId",
+            "palaces[k].branchName",
+            "palaces[k].isMenh",
+            "palaces[k].daiHan",
+            "palaces[k].trangSinh",
+            "palaces[k].isTuan",
+            "palaces[k].isTriet",
+            "palaces[k].fullCanChi",
+            "palaces[k].thang",
+            "palaces[k].stars"
+          ],
+          "attachTuHoa": "hoa.association = { type: 'tu_hoa', sourceStarId, sourceName, status: source ? 'same_palace' : 'unresolved' }",
+          "representationGaps": [
+            "normalizeChart() emits NO integer palace.canIndex (0..9) on chart.palaces[].",
+            "normalizeChart() emits NO canonical un-abbreviated palace.stemName on chart.palaces[]; fullCanChi truncates the stem to its 1-character Vietnamese initial prefix."
+          ]
+        }
+      },
+      "engineDaiHanAndNatalTuHoa": {
+        "file": "backend/src/engine/tuviRules.mjs",
+        "daiHanLines": "112-113",
+        "daiHanDirectionRule": "isThuan = (gender === 1 && isDuong) || (gender === -1 && !isDuong); boxes[fixChi(isThuan ? menh + i : menh - i)].daiHan = cucId + i * 10",
+        "natalTuHoaLines": "251-260",
+        "scopeNote": "Attaches ONLY birth-year natal tuHoaMap[canYearIndex] via addGood/addBad; zero Phi Hoa, zero Tu Hoa, zero Dai Han Tu Hoa, zero Luu Nien Tu Hoa."
+      },
+      "nguHoDonTable": [
+        {
+          "birthYearStemIndex": 0,
+          "birthYearStemName": "Giáp",
+          "canDanIndex": 2,
+          "canDanName": "Bính",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 1,
+          "birthYearStemName": "Ất",
+          "canDanIndex": 4,
+          "canDanName": "Mậu",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 2,
+          "birthYearStemName": "Bính",
+          "canDanIndex": 6,
+          "canDanName": "Canh",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 3,
+          "birthYearStemName": "Đinh",
+          "canDanIndex": 8,
+          "canDanName": "Nhâm",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 4,
+          "birthYearStemName": "Mậu",
+          "canDanIndex": 0,
+          "canDanName": "Giáp",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 5,
+          "birthYearStemName": "Kỷ",
+          "canDanIndex": 2,
+          "canDanName": "Bính",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 6,
+          "birthYearStemName": "Canh",
+          "canDanIndex": 4,
+          "canDanName": "Mậu",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 7,
+          "birthYearStemName": "Tân",
+          "canDanIndex": 6,
+          "canDanName": "Canh",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 8,
+          "birthYearStemName": "Nhâm",
+          "canDanIndex": 8,
+          "canDanName": "Nhâm",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Hợi"}
+          ]
+        },
+        {
+          "birthYearStemIndex": 9,
+          "birthYearStemName": "Quý",
+          "canDanIndex": 0,
+          "canDanName": "Giáp",
+          "palaces": [
+            {"branchId": 1, "branchName": "Tí", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Tí"},
+            {"branchId": 2, "branchName": "Sửu", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Sửu"},
+            {"branchId": 3, "branchName": "Dần", "canIndex": 0, "stemName": "Giáp", "fullCanChi": "G.Dần"},
+            {"branchId": 4, "branchName": "Mão", "canIndex": 1, "stemName": "Ất", "fullCanChi": "Ấ.Mão"},
+            {"branchId": 5, "branchName": "Thìn", "canIndex": 2, "stemName": "Bính", "fullCanChi": "B.Thìn"},
+            {"branchId": 6, "branchName": "Tị", "canIndex": 3, "stemName": "Đinh", "fullCanChi": "Đ.Tị"},
+            {"branchId": 7, "branchName": "Ngọ", "canIndex": 4, "stemName": "Mậu", "fullCanChi": "M.Ngọ"},
+            {"branchId": 8, "branchName": "Mùi", "canIndex": 5, "stemName": "Kỷ", "fullCanChi": "K.Mùi"},
+            {"branchId": 9, "branchName": "Thân", "canIndex": 6, "stemName": "Canh", "fullCanChi": "C.Thân"},
+            {"branchId": 10, "branchName": "Dậu", "canIndex": 7, "stemName": "Tân", "fullCanChi": "T.Dậu"},
+            {"branchId": 11, "branchName": "Tuất", "canIndex": 8, "stemName": "Nhâm", "fullCanChi": "N.Tuất"},
+            {"branchId": 12, "branchName": "Hợi", "canIndex": 9, "stemName": "Quý", "fullCanChi": "Q.Hợi"}
+          ]
+        }
+      ]
+    },
+    "tuHoaProfilesRegistry": {
+      "files": [
+        "backend/src/knowledge/tuHoa/profiles.v1.json",
+        "backend/src/knowledge/tuHoa/tuHoaProfiles.js"
+      ],
+      "verifyRuntimeEngineProfileResult": {
+        "ok": true,
+        "mismatches": []
+      },
+      "profileSetSha256": "c7e0aaed7c45a8c13f3e06676a0cd68836efdce52953e88458ba4df9182ea2ea",
+      "distinctProfileContentCount": 4,
+      "profiles": [
+        {
+          "profileId": "quanshu-ming-w1-ai",
+          "contentSha256": "2cc2ac722e342f0656645d33d9af8ede58cdcbc3dfdfbf82d6f57d67d4e0e085",
+          "witness": "MING_W1_AI",
+          "status": "RESEARCH_PROFILE_NOT_ADOPTED",
+          "roleNote": "Ming Quanshu W1-AI table; uses GYWTX at Canh; HW-01 pending."
+        },
+        {
+          "profileId": "quanshu-qing-ws2",
+          "contentSha256": "0158f95fc7f632a623ba866c0d0efbe611033eaa7a7de855bfdfbfb2cf58028b",
+          "witness": "QING_WS2",
+          "status": "RESEARCH_PROFILE_NOT_ADOPTED",
+          "roleNote": "Qing Quanshu WS2 table; uses GYWYT at Canh (consistent with W1 Xu-palace list)."
+        },
+        {
+          "profileId": "t1-tan-bien-8-23",
+          "contentSha256": "cbf8f23a15193169bece7bf6483a24b885a6d2d0445a017956c5c3e603612b77",
+          "witness": "T1_TANBIEN",
+          "status": "RESEARCH_PROFILE_NOT_ADOPTED",
+          "roleNote": "Vietnamese Tam Hop T1 Tan Bien table (Tan Quyen = Thien Luong variant; HW-09 pending)."
+        },
+        {
+          "profileId": "iztro-nanpai-2f00e2ab",
+          "contentSha256": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+          "witness": "IZTRO_DOC",
+          "status": "RESEARCH_PROFILE_NOT_ADOPTED",
+          "roleNote": "External iztro reference pinned identically to RUNTIME_ENGINE."
+        },
+        {
+          "profileId": "RUNTIME_ENGINE",
+          "contentSha256": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+          "witness": "RUNTIME",
+          "status": "DEFAULT_CHART_CASTING_UNCHANGED",
+          "roleNote": "Current B3 natal tuHoaMap parity pin."
+        }
+      ]
+    },
+    "authorityAndGatingState": {
+      "d3Contract": {
+        "decisionKey": "MDC-D3/1#L-10",
+        "recordFile": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+        "activeInAuthorityV2": true,
+        "scopeLimit": "NATAL_ONLY",
+        "nonNatalHookFile": "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+        "nonNatalHookFunction": "createD3Hook",
+        "nonNatalCondition": "layer !== 'NATAL'",
+        "nonNatalResultStatus": "UNRESOLVED",
+        "nonNatalReasonCode": "TU_HOA_DECADAL_OUT_OF_SCOPE"
+      },
+      "d7Contract": {
+        "decisionKey": "MDC-D7/1#D7-LN1",
+        "pendingDecisionRecord": "docs/planning/adoption/pending/D7/D7.decision-record.md",
+        "effectiveStatus": "NOT_ADOPTED",
+        "inertModule": "backend/src/knowledge/semantics/domainContracts/d7Temporal.js",
+        "temporalEvaluationFile": "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+        "blockedEvaluations": [
+          "DAI_VAN",
+          "TIEU_VAN",
+          "LUU_THAI_TUE",
+          "LUU_NIEN",
+          "DAI_VAN_TU_HOA",
+          "ANNUAL_TU_HOA"
+        ]
+      }
+    }
+  },
+  "fourNonCollapsibleSystems": {
+    "strictNonCollapsePolicy": "Systems A (Nam Phái Cổ Điển), B (Việt Nam Tam Hợp), C (Trung Châu Phái), and D (Bắc Phái Khâm Thiên Môn & Phi Tinh) employ non-interchangeable rules for stem sourcing, plate rotation, self-transforms, and temporal triggers. B3 MUST preserve explicit school/profile identifiers and never collapse variant tables or blend Phi Tinh / Trung Châu rules into classical Nam Phái or Việt Nam Tam Hợp.",
+    "systemA_namPhaiCoDienToanThu": {
+      "schoolName": "Nam Phái Cổ Điển (Tử Vi Đẩu Số Toàn Thư W1 / WS*)",
+      "epistemicClasses": [
+        "PRIMARY_VERIFIED_WITNESS",
+        "UNRESOLVED_OR_GATED"
+      ],
+      "expertVerified": false,
+      "tuHoaScope": {
+        "birthYearStemTuHoa": true,
+        "palaceStemPhiHoa": false,
+        "tuHoaSelfTransforms": false,
+        "separateDecadalOrAnnualStemTables": false
+      },
+      "w1TemporalTuHoaAudit": {
+        "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+        "auditedTranscriptions": [
+          "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt",
+          "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt"
+        ],
+        "finding": "All temporal Tứ Hóa occurrences in the audited W1 corpus treat passing Hóa Kỵ, Hóa Lộc, Hóa Quyền, or Hóa Khoa in Đại Hạn, Tiểu Hạn, or Thái Tuế strictly as fixed natal birth-stem star occupants encountered by moving temporal pointers (e.g., '逢之', '行至此', '步到'), NEVER palace-stem Phi Hóa or dynamic annual-stem transforms."
+      },
+      "streamW2dPrimaryWoodblockProof": {
+        "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+        "expertVerified": false,
+        "najCollection": "National Archives of Japan Tử Vi Đẩu Số Toàn Thư (W1, item 4468520 Vol. 1 & item 4469314 Vol. 2)",
+        "v1F0076L_and_v1F0077R": {
+          "plate": "v1_f0076.jpg (item 4468520 frame 0076, sha256 1f024907e1be478e3af04478a65e9a60f0de6b28edf40f479bad52fa1025fdae)",
+          "heading": "○安祿權科忌四星變化訣〔論生年干挨次而化〕",
+          "aiCiReading": "Literally carves 挨次 (HWSR-07), NOT WS2 挟火.",
+          "canhRow": "庚日武同相為首 (太陽 Lộc, 武曲 Quyền, 天同 Khoa, 天相 Kỵ — NOT 陽武陰同).",
+          "tanRow": "辛巨陽曲昌至臨 (辛 Quyền = 太陽).",
+          "nhamRow": "壬梁紫府武宿是 (壬 Khoa = 天府, clearly 府, NOT 輔)."
+        },
+        "v1F0080R_anDaiHanQuyet": {
+          "plate": "v1_f0080.jpg (item 4468520 frame 0080, sha256 2274bdebf1a7458a49f18a94ba2bc634958ac0fcec38f063aa5f06ff3b15e72b)",
+          "literalBoxText": "陽男陰女從命前一宮起是父母宮 / 陰男陽女從命後一宮起是兄弟宮",
+          "omissionsInJuan3": "Ruled box in 卷之三 omits explicit 順行/逆行 direction clause and explicit startAge = Cục formula."
+        },
+        "v1F0078L_changShengGloss": {
+          "plate": "v1_f0078.jpg (item 4468520 frame 0078, sha256 c818af515a5c439ea3441c083d567058753f312a98e1c2352277b2ceac215b5d)",
+          "literalGlossCol6": "〔男命順 / 女命逆〕",
+          "contradictionWithJuan6Charts": "Directly contradicted by all 6 陰男 worked charts audited in 卷之六, which run 長生 counter-clockwise (陽男陰女順 / 陰男陽女逆, HW3-B-03)."
+        },
+        "juan6WorkedChartsAudit": {
+          "plates": ["v2_f0064 L", "v2_f0065 R", "v2_f0065 L", "v2_f0066 R", "v2_f0066 L", "v2_f0067 R", "v2_f0067 L", "v2_f0068 R", "v2_f0068 L"],
+          "chartCountInspected": 9,
+          "charts": [
+            {"chartIndex": 1, "plate": "v2_f0064 L", "subject": "孔仲尼命", "stemBranch": "庚戌", "cuc": "土五局", "daiHanRuleObserved": "DV-1 adjacent Phụ Mẫu (丑) cw, age 73 -> 7th decade 未", "tuHoaPlotted": "庚: 太陽(祿) 武曲(權) 同曲(科) 天相(忌)", "changShengDirection": "cw"},
+            {"chartIndex": 2, "plate": "v2_f0065 R", "subject": "子路之命", "stemBranch": "癸丑", "cuc": "木三局", "daiHanRuleObserved": "DV-1 adjacent Huynh Đệ (未) ccw, age 32 -> 3rd decade 巳", "tuHoaPlotted": "癸: 破巨陰貪", "changShengDirection": "ccw"},
+            {"chartIndex": 3, "plate": "v2_f0065 L", "subject": "顏亞聖命", "stemBranch": "辛酉", "cuc": "木三局", "daiHanRuleObserved": "DV-1 adjacent Huynh Đệ (丑) ccw, age 32 -> 3rd decade 亥 (prose 大限七殺重逢)", "tuHoaPlotted": "辛: 巨門(祿) 太陽(權) 文曲(科) 文昌(忌)", "changShengDirection": "ccw"},
+            {"chartIndex": 4, "plate": "v2_f0066 R", "subject": "孟軻之命", "stemBranch": "[丙/庚?]申", "cuc": "金四局", "daiHanRuleObserved": "DV-1 adjacent Phụ Mẫu (巳) cw, age 55 -> 6th decade 戌 (prose 大限地網逢鈴)", "tuHoaPlotted": "庚 rules (祿存申/羊酉/陀未): 太陽(祿) 武曲(權) 太陰/天同(科) 天相(忌)", "changShengDirection": "cw"},
+            {"chartIndex": 5, "plate": "v2_f0066 L", "subject": "端木賜命", "stemBranch": "乙卯", "cuc": "土五局", "daiHanRuleObserved": "Prose 三十五歲大限入亥 (4th decade 35-44 from 寅 ccw; diagram cell shifts)", "tuHoaPlotted": "乙: 天機(祿) 天梁(權) 紫微(科) and (忌) at 文昌/太陰 cell 酉 (pending HW)", "changShengDirection": "ccw"},
+            {"chartIndex": 6, "plate": "v2_f0067 R", "subject": "子羔之命", "stemBranch": "壬子", "cuc": "金四局", "daiHanRuleObserved": "DV-1 adjacent Phụ Mẫu (辰) cw, prose 四十四歲入大限在申宮 (5th decade 44-53)", "tuHoaPlotted": "壬: 天梁(祿) 紫微(權) 天府(科) 武曲(忌)", "changShengDirection": "cw"},
+            {"chartIndex": 7, "plate": "v2_f0067 L", "subject": "冉求之命", "stemBranch": "乙卯", "cuc": "土五局", "daiHanRuleObserved": "DV-1 adjacent Huynh Đệ (寅) ccw, age 65 -> 7th decade 申 (prose 大限天傷)", "tuHoaPlotted": "Not circled / faint (pending HW)", "changShengDirection": "ccw"},
+            {"chartIndex": 8, "plate": "v2_f0068 R", "subject": "子產之命", "stemBranch": "癸丑", "cuc": "金四局", "daiHanRuleObserved": "Boundary age 64 in 午 (54-63 from 亥 vs 64-73 from 子)", "tuHoaPlotted": "癸: 破巨陰貪", "changShengDirection": "ccw"},
+            {"chartIndex": 9, "plate": "v2_f0068 L", "subject": "蘇丞相命", "stemBranch": "辛未", "cuc": "土五局", "daiHanRuleObserved": "Prose 大限入地網 (戌, 3rd decade 25-34 from 子 ccw; diagram carver shift)", "tuHoaPlotted": "辛: 巨門(祿) 太陽(權) 文曲(科) 文昌(忌)", "changShengDirection": "ccw"}
+          ],
+          "combinedFindings": {
+            "daiHanStartAgeEqualsCuc": "Verified across observed Cục 3, 4, 5 (prose & diagrams).",
+            "daiHanAdjacentPalaceAnchor": "DV-1 (Phụ Mẫu / Huynh Đệ) verified directly on 6/9 diagrams + 2/9 prose; 1/9 on 64 boundary.",
+            "tuHoaActivePlotting": "Actively plots Canh GYWTX (孔仲尼, 孟軻), Tan Quyen = Thái Dương (顏亞聖, 蘇丞相), and Nham Khoa = Thiên Phủ (子羔).",
+            "changShengRule": "Runs 陽男陰女順 / 陰男陽女逆 (isThuan) across all 9 charts, contradicting v1_f0078 L col 6 男命順 / 女命逆.",
+            "pendingHumanVerification": ["HW-01", "HWF-13", "HW31-B-03", "HWSR-07", "HW-06", "HW3-C-01", "HW3-C-03", "HW3-C-06", "HW3-B-03"]
+          }
+        }
+      },
+      "w1InternalCanhContradictionAndNhamAgreement": {
+        "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+        "canhConflict": {
+          "w1Juan3KLine54": "w1_juan3_K.txt:54 prints '庚日武同相為首' (GYWTX; AI-only witness awaiting HW-01).",
+          "w1Juan5bJLines177To181": "w1_juan5b_J.txt:177-181 (Xu-palace list) pairs 天同 with 庚, contradicting w1_juan3_K and matching Qing WS2 (GYWYT).",
+          "editorialRule": "Preserve both quanshu-ming-w1-ai (GYWTX) and quanshu-qing-ws2 (GYWYT) under explicit profile IDs without silent override."
+        },
+        "nhamAgreement": "Both Ming W1 and Qing WS2 assign Thiên Phủ as Hóa Khoa for Nhâm birth-year stems."
+      }
+    },
+    "systemB_vietNamTamHop": {
+      "schoolName": "Việt Nam Tam Hợp (T1 Tân Biên, Vũ Tài Lục, Thiên Lương)",
+      "epistemicClasses": [
+        "PRIMARY_VERIFIED_WITNESS",
+        "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+        "UNRESOLVED_OR_GATED"
+      ],
+      "expertVerified": false,
+      "tuHoaScope": {
+        "birthYearStemTuHoa": true,
+        "palaceStemPhiHoa": false,
+        "tuHoaSelfTransforms": false,
+        "luuTuHoa": false,
+        "knownVariant": "t1-tan-bien-8-23 assigns Tân Quyền = Thiên Lương (HW-09 page-image check pending)."
+      },
+      "temporalMechanics": {
+        "daiHan": "Starts at Mệnh with startAge = Cục (2..6), moving Thuận (Yang male / Yin female) vs Nghịch (Yin male / Yang female); T1 p.21 prefers Method 1 while preserving Method 2 adjacent-palace presentation.",
+        "tieuHanAndLuuStars": "Tiểu Hạn traversal plus 9 Lưu stars (Lưu Thái Tuế through Lưu Thiên Mã), evaluated without Lưu Tứ Hóa.",
+        "hierarchicalPrecedence": "Đại Hạn > Tiểu Hạn > Nguyệt Hạn"
+      },
+      "knownB3Rejection": {
+        "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+        "conventionId": "LN-2",
+        "status": "REJECTED_NOT_RECOMMENDED",
+        "detail": "T1 section 10.3 conflates 'lưu niên tiểu hạn' with Thái Tuế; rejected under B3 temporal convention review (LN-2 in OD_D7_TEMPORAL_PROFILE_DECISION.md)."
+      }
+    },
+    "systemC_trungChauPhai": {
+      "schoolName": "Trung Châu Phái (Lục Bân Triệu & Vương Đình Chi)",
+      "epistemicClasses": [
+        "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+        "UNRESOLVED_OR_GATED"
+      ],
+      "expertVerified": false,
+      "b3AuthenticationState": {
+        "epistemicClass": "UNRESOLVED_OR_GATED",
+        "status": "SECONDARY_ONLY_BLOCKED",
+        "blockers": [
+          "TSV-02: Secondary-only coverage in B3; no primary Lục Bân Triệu or Vương Đình Chi witnesses committed.",
+          "LN-4 BLOCKED under current D-7 / temporal validation gates."
+        ]
+      },
+      "threePlateArchitecture": {
+        "plates": [
+          {"plateId": "THIEN_BAN", "nameVi": "Thiên Bàn", "anchor": "Mệnh"},
+          {"plateId": "DIA_BAN", "nameVi": "Địa Bàn", "anchor": "Thân"},
+          {"plateId": "NHAN_BAN", "nameVi": "Nhân Bàn", "anchor": "Phúc Đức"}
+        ],
+        "universalVcdBorrowing": "Universal Vô Chính Diệu opposite-palace star borrowing (借星安宮) preserving the opposite stars' brightness states.",
+        "twelvePalaceFunctionalRotation": "12-palace functional role rotation around Đại Mệnh (Đại Vận Mệnh) and Lưu Niên Mệnh."
+      },
+      "threeLayerTemporalOverlay": {
+        "tuHoaLayers": [
+          "Layer 1: Nguyên Cục (birth-year stem Tứ Hóa)",
+          "Layer 2: Đại Hạn (decadal palace stem derived via Ngũ Hổ Độn)",
+          "Layer 3: Lưu Niên (lunar year stem Tứ Hóa)"
+        ],
+        "luuDieuLayers": "3-layer moving auxiliary stars: Lưu Lộc Tồn, Lưu Kình Dương / Lưu Đà La, Lưu Văn Xương / Lưu Văn Khúc, Lưu Thiên Khôi / Lưu Thiên Việt, Lưu Thiên Mã."
+      },
+      "layer2SixtyStarSystemsModulation": {
+        "epistemicClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+        "modulationPatterns": [
+          "Điệp Lộc / Song Lộc (stacked or dual Lộc across natal/decadal/annual layers)",
+          "Xung Lộc / Ám Lộc (opposite-palace or hidden-branch Lộc synergy)",
+          "Điệp Kỵ / Xung Kỵ (stacked or colliding Kỵ activating latent Lục Sát / Không Kiếp formations from dormant disposition into active Phá cách)",
+          "Hình Kỵ Giáp Ấn temporal modulation (resolving vs triggering flanking Hình-Kỵ pressure during a specific Đại Vận)"
+        ],
+        "b3FormulaV1Comparison": {
+          "file": "backend/src/data/formulaV1.mjs",
+          "lines": "405-560",
+          "note": "B3 natal formulaV1 encodes natal song_loc_trieu_vien, loc_ma_giao_tri, and hinh_ky_giap_an (school-kinh-da-flank; school-tuong-hoa-ky explicitly unsupported), without temporal 60 Tinh Hệ Phá cách modulation."
+        }
+      },
+      "unresolvedStemDisputes": {
+        "epistemicClass": "UNRESOLVED_OR_GATED",
+        "policy": "Secondary Trung Châu reports diverge on multiple stems; preserve all variants explicitly without consensus or profile registration until primary witnesses are verified.",
+        "variantsByStem": {
+          "Canh": ["GYWYT (陽武陰同)", "GYWFT (陽武府同)", "GYWTY (陽武同陰)"],
+          "Nhâm": ["Thiên Phủ Khoa vs Tả Phù Khoa (noting Vương Đình Chi theoretical objection to auxiliary Tả/Hữu Tứ Hóa)"],
+          "Mậu": ["Hữu Bật Khoa vs Thái Dương Khoa"],
+          "Quý": ["Thái Âm Khoa vs Thái Dương Khoa"]
+        }
+      }
+    },
+    "systemD_bacPhaiKhamThienVaPhiTinh": {
+      "schoolName": "Bắc Phái (Khâm Thiên Môn & Phi Tinh Tam Hợp Lai)",
+      "epistemicClasses": [
+        "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+        "UNRESOLVED_OR_GATED"
+      ],
+      "expertVerified": false,
+      "subSchoolBoundaryMatrix": {
+        "khamThienMon": {
+          "starSet": "18-star minimalist core (14 major stars + Tả Phù, Hữu Bật, Văn Xương, Văn Khúc)",
+          "brightnessUsed": false,
+          "tieuHanUsed": false,
+          "tuanTrietUsed": false,
+          "minorAuxiliaryStarsUsed": false,
+          "laiNhanCung": "Mandatory birth-year-stem body/cause anchor strictly within Dần(3)..Hợi(12)",
+          "selfTransformAxis": "Strict Hướng Tâm (1-7 opposite axis pull) vs Ly Tâm (self-palace outward discharge)"
+        },
+        "phiTinhTamHopLai": {
+          "starSet": "Expanded classical star set including minor and auxiliary stars",
+          "brightnessUsed": true,
+          "tieuHanUsage": "Optional or mixed across lineages",
+          "tuanTrietUsage": "Optional or mixed across lineages",
+          "minorAuxiliaryStarsUsed": true,
+          "laiNhanCungUsage": "Adopted in hybrid lineages with varying doctrinal emphasis",
+          "selfTransformAxis": "Hybrid palace-stem flying combined with star/palace reading"
+        }
+      },
+      "laiNhanCungProof": {
+        "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+        "rule": "Find the physical branch in Dần(3)..Hợi(12) whose cyclic Ngũ Hổ Độn palace stem equals birthYearStemIndex.",
+        "mathematicalInvariant": "Every birth year stem 0..9 yields a UNIQUE Lai Nhân Cung strictly inside branches 3..12 (Dần..Hợi) and NEVER in branch 1 (Tí) or branch 2 (Sửu).",
+        "naive12BranchCollisionBugTrap": "A naive scan across all 12 branches 1..12 falsely produces TWO matches on Tân (Sửu=2 and Mão=4) and Nhâm (Tí=1 and Dần=3) because the 10-stem Ngũ Hổ Độn sequence wraps after Hợi(12) back onto Tí(1) and Sửu(2).",
+        "laiNhanCungTable": [
+          {"stemIndex": 0, "stemName": "Giáp", "laiNhanBranchId": 11, "laiNhanBranchName": "Tuất", "naive12BranchHits": [11]},
+          {"stemIndex": 1, "stemName": "Ất", "laiNhanBranchId": 10, "laiNhanBranchName": "Dậu", "naive12BranchHits": [10]},
+          {"stemIndex": 2, "stemName": "Bính", "laiNhanBranchId": 9, "laiNhanBranchName": "Thân", "naive12BranchHits": [9]},
+          {"stemIndex": 3, "stemName": "Đinh", "laiNhanBranchId": 8, "laiNhanBranchName": "Mùi", "naive12BranchHits": [8]},
+          {"stemIndex": 4, "stemName": "Mậu", "laiNhanBranchId": 7, "laiNhanBranchName": "Ngọ", "naive12BranchHits": [7]},
+          {"stemIndex": 5, "stemName": "Kỷ", "laiNhanBranchId": 6, "laiNhanBranchName": "Tị", "naive12BranchHits": [6]},
+          {"stemIndex": 6, "stemName": "Canh", "laiNhanBranchId": 5, "laiNhanBranchName": "Thìn", "naive12BranchHits": [5]},
+          {"stemIndex": 7, "stemName": "Tân", "laiNhanBranchId": 4, "laiNhanBranchName": "Mão", "naive12BranchHits": [2, 4]},
+          {"stemIndex": 8, "stemName": "Nhâm", "laiNhanBranchId": 3, "laiNhanBranchName": "Dần", "naive12BranchHits": [1, 3]},
+          {"stemIndex": 9, "stemName": "Quý", "laiNhanBranchId": 12, "laiNhanBranchName": "Hợi", "naive12BranchHits": [12]}
+        ]
+      },
+      "corePhiTinhMechanics": {
+        "theVsDung": "Sinh Niên Tứ Hóa (birth-year stem) = Thể (latent constitution); Phi Hóa from any palace's Ngũ Hổ Độn stem (Lập Cực) = Dụng (relational activation and time triggers).",
+        "xuatVsNhap": {
+          "huongTamTuHoa": "Opposite palace along 1-7 axis emits Tứ Hóa onto a star occupying the focal palace (inward pull / relational attraction).",
+          "lyTamTuHoa": "Focal palace's own Ngũ Hổ Độn stem transforms a star occupying that same focal palace (outward radiation / self-discharge)."
+        },
+        "chasingAndStructuralAxes": [
+          "Lộc Tùy Kỵ Tẩu (Lộc following Kỵ destination)",
+          "Kỵ Chuyển Kỵ / Lộc Chuyển Kỵ (chaining through target palace stem)",
+          "Nhất Lục Cộng Tông (1 <-> 6 structural resonance, e.g., Mệnh <-> Nô Bộc, Nô Bộc <-> Tật Ách)",
+          "Tứ Chính Vị (1-4-7-10 cardinal pillars: Mệnh - Điền Trạch - Thiên Di - Tử Tức)",
+          "Tài–Quan–Điền–Phúc Phi Hóa nexus"
+        ]
+      }
+    }
+  },
+  "renhuai123StaticAudit": {
+    "epistemicClass": "INSPECTED_EXTERNAL_SOFTWARE_RULE",
+    "upstreamRepo": "Renhuai123/ziwei-doushu",
+    "upstreamCommit": "d4ae2ac231a47146d9e2801fc9a017d712cb3289",
+    "executed": false,
+    "expertVerified": false,
+    "quarantinedPathsExcluded": true,
+    "inspectedFilesLfSha256": {
+      "lib/ziwei/sihua.ts": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf",
+      "lib/ziwei/yunxian-context.ts": "81d7d55a34d885d4a07e2027a27f4ff3944b28baa054b0c58cd88c8741c3207b",
+      "lib/ziwei/school-data.ts": "029dc0b4491eecbcefa47002bae9bd2745260ff92d4f9765bd50ed8e4f851bd1"
+    },
+    "sihuaTsFindings": {
+      "implementedLayers": [
+        "getSiHuaByStem (single-stem lookup)",
+        "getDaXianSiHua (via dxPalace.stem)",
+        "getLiuNianSiHua (lunar year stem)",
+        "getLiuYueSiHua (Ngũ Hổ Độn + leap month day > 15 split)",
+        "getLiuRiSiHua (via lunar-javascript)",
+        "getLiuShiSiHua (via Ngũ Thử Độn)"
+      ],
+      "criticalOmissionsAndConflations": [
+        {
+          "symbol": "detectSelfSihua",
+          "issue": "Detects ONLY Ly Tâm Tự Hóa (palace's own stem transforming a star inside itself); completely OMITS Hướng Tâm Tự Hóa across the 1-7 opposite axis."
+        },
+        {
+          "symbol": "findIncomingPalaces",
+          "issue": "Mislabels arbitrary incoming Phi Hóa source palaces as '来因宫' (Lai Nhân Cung), conflating incoming flying edges with Khâm Thiên Môn's unique birth-year-stem Lai Nhân Cung."
+        },
+        {
+          "symbol": "lib/ziwei/algorithm.ts#L13-L14 & #L629-L642",
+          "issue": "Comments out detectSelfSihua and strips daXians[].siHua due to Nghê Hải Hạ (Thiên Kỷ) doctrinal opposition to Phi Hóa / Tự Hóa, leaving sihua.ts partially dead/export-only in chart generation."
+        }
+      ]
+    },
+    "yunxianContextAndSchoolDataFindings": {
+      "yunxianContext": "Shifts childhood Đại Mệnh via commercial CHILDHOOD_MING_OFFSET [0, -4, -5, -2, +2] for nominal ages 1..5; does NOT implement full Trung Châu 3-plate (Thiên/Địa/Nhân) rotation or 60 Tinh Hệ dynamic brightness modulation.",
+      "schoolDataAndAlgorithm": "Supports ZZ Trung Châu 5-tier brightness table (SCHOOL_BRIGHTNESS_ZZ) and tst='zhongzhou' Thiên Thương / Thiên Sứ swap."
+    }
+  }
+}

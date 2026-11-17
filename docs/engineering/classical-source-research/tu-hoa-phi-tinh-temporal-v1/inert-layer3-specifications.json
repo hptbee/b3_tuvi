@@ -1,0 +1,346 @@
+{
+  "schema": "b3.inert-layer3-specifications/1",
+  "packageId": "tu-hoa-phi-tinh-temporal-v1",
+  "title": "Strictly INERT Layer-3 Tứ Hóa, Phi Tinh, Three-Plate Overlay & Temporal Modulation Technical Specifications",
+  "generatedAt": "2026-11-18T02:25:00+07:00",
+  "baselineCommit": "fe40f2c88249b44b081346d83e4ba6065dc4ed43",
+  "v3DomainAuthorityBase": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+  "v3DomainAuthorityV2Base": "d539bf6e1f1c0464b448273265ad5457e93b8864",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialRelease": "WITHHELD",
+  "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+  "expertVerified": false,
+  "runtimeActivated": false,
+  "yearlyFortuneProseEmitted": false,
+  "epistemicTaxonomy": {
+    "PRIMARY_VERIFIED_WITNESS": "Directly observed verbatim lines in committed primary witness texts or live B3 repository code/hashes.",
+    "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY": "Structural school doctrine summarized from secondary/attributed literature where primary witnesses are not yet authenticated in B3.",
+    "INSPECTED_EXTERNAL_SOFTWARE_RULE": "Algorithmic behavior statically inspected in external source code without execution.",
+    "UNRESOLVED_OR_GATED": "Disputed, incomplete, unauthenticated, rights-uncleared, or domain-contract-blocked item pending Owner/editorial/human-paleographic resolution."
+  },
+  "b3BaselineFilesCited": [
+    "backend/src/engine/normalizeChart.js",
+    "backend/src/engine/tuviRules.mjs",
+    "backend/src/knowledge/tuHoa/profiles.v1.json",
+    "backend/src/knowledge/tuHoa/tuHoaProfiles.js",
+    "backend/src/knowledge/semantics/domainContracts/contracts.js",
+    "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+    "backend/src/knowledge/semantics/domainContracts/d7Temporal.js",
+    "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+    "backend/src/time/modernMajor.js",
+    "docs/planning/M3_DECISION_CONTRACT_D3.md",
+    "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+    "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+    "docs/planning/adoption/pending/D7/D7.decision-record.md"
+  ],
+  "blockerMatrix": {
+    "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+    "d3Blockers": [
+      {
+        "contractId": "MDC-D3/1#L-10",
+        "currentState": "ACTIVE_NATAL_ONLY",
+        "detail": "AUTHORITY_V2 authorizes natal 5-profile evaluation only; calling createD3Hook(profileId, { layer }) with layer !== 'NATAL' fails closed with status='UNRESOLVED' and reasonCode='TU_HOA_DECADAL_OUT_OF_SCOPE'."
+      },
+      {
+        "contractId": "D-3_STEM_VARIANTS",
+        "currentState": "UNRESOLVED_OR_GATED",
+        "detail": "Non-natal and cross-school stem assignments for Canh (GYWTX vs GYWYT vs GYWFT vs GYWTY), Nhâm (Thiên Phủ vs Tả Phù), Mậu (Hữu Bật vs Thái Dương), and Quý (Thái Âm vs Thái Dương) remain unresolved across schools."
+      },
+      {
+        "contractId": "D-3_MODE_ISOLATION",
+        "currentState": "UNRESOLVED_OR_GATED",
+        "detail": "No D-3 extension decision authorizes Phi Hóa, Tự Hóa, Đại Hạn Tứ Hóa, or Lưu Niên Tứ Hóa, nor registers explicit school mode selectors separating Nam Phái, Tam Hợp, Trung Châu, and Bắc Phái."
+      }
+    ],
+    "d7Blockers": [
+      {
+        "contractId": "MDC-D7/1#D7-LN1",
+        "currentState": "NOT_ADOPTED",
+        "detail": "d7Temporal.js remains inert and unimported; DAI_VAN, TIEU_VAN, LUU_THAI_TUE, LUU_NIEN, DAI_VAN_TU_HOA, and ANNUAL_TU_HOA remain UNRESOLVED/BLOCKED in temporalEvaluation.js."
+      },
+      {
+        "contractId": "TSV-02_LN-4",
+        "currentState": "BLOCKED",
+        "detail": "Primary Trung Châu (Lục Bân Triệu & Vương Đình Chi) and Bắc Phái witnesses are unauthenticated and uncommitted in B3."
+      },
+      {
+        "contractId": "TEMPORAL_CONVENTIONS",
+        "currentState": "UNRESOLVED_OR_GATED",
+        "detail": "Age conventions, Tết vs Lập Xuân year boundary (E-4b), leap-month fortune handling (A9-04/05), and 3-plate / Lưu Diệu rules remain pending D-7 decision adoption."
+      },
+      {
+        "contractId": "NORMALIZE_CHART_STEM_GAP",
+        "currentState": "REPRESENTATION_GAP",
+        "detail": "normalizeChart() omits integer palace.canIndex (0..9) and canonical un-abbreviated palace.stemName on chart.palaces[]."
+      }
+    ]
+  },
+  "schemas": {
+    "epistemicClass": "UNRESOLVED_OR_GATED",
+    "nguHoDonPalaceStems": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "b3.inert-research.layer3/ngu-ho-don-palace-stems/1",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "editorialRelease",
+        "temporalActivation",
+        "proseAllowed",
+        "birthYearStemIndex",
+        "palaceStems",
+        "laiNhanCungBranchId"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "b3.inert-research.layer3/ngu-ho-don-palace-stems/1" },
+        "editorialRelease": { "const": "WITHHELD" },
+        "temporalActivation": { "const": "INERT_RESEARCH_SPEC_ONLY" },
+        "proseAllowed": { "const": false },
+        "birthYearStemIndex": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "palaceStems": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["branchId", "canIndex", "fullCanChiPrefixMatch"],
+            "properties": {
+              "branchId": { "type": "integer", "minimum": 1, "maximum": 12 },
+              "canIndex": { "type": "integer", "minimum": 0, "maximum": 9 },
+              "fullCanChiPrefixMatch": { "type": "boolean", "const": true }
+            }
+          }
+        },
+        "laiNhanCungBranchId": { "type": "integer", "minimum": 3, "maximum": 12 }
+      }
+    },
+    "palacePhiHoaGraph": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "b3.inert-research.layer3/palace-phi-hoa-graph/1",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "editorialRelease",
+        "temporalActivation",
+        "proseAllowed",
+        "tuHoaProfileId",
+        "schoolMode",
+        "edges"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "b3.inert-research.layer3/palace-phi-hoa-graph/1" },
+        "editorialRelease": { "const": "WITHHELD" },
+        "temporalActivation": { "const": "INERT_RESEARCH_SPEC_ONLY" },
+        "proseAllowed": { "const": false },
+        "tuHoaProfileId": {
+          "enum": [
+            "quanshu-ming-w1-ai",
+            "quanshu-qing-ws2",
+            "t1-tan-bien-8-23",
+            "iztro-nanpai-2f00e2ab",
+            "RUNTIME_ENGINE"
+          ]
+        },
+        "schoolMode": {
+          "enum": ["BAC_PHAI_KHAM_THIEN", "BAC_PHAI_PHI_TINH_LAI"]
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceBranchId",
+              "sourceCanIndex",
+              "targetBranchId",
+              "starId",
+              "hoaType",
+              "tuHoaAxis"
+            ],
+            "properties": {
+              "sourceBranchId": { "type": "integer", "minimum": 1, "maximum": 12 },
+              "sourceCanIndex": { "type": "integer", "minimum": 0, "maximum": 9 },
+              "targetBranchId": { "type": "integer", "minimum": 1, "maximum": 12 },
+              "starId": { "type": "string", "minLength": 1 },
+              "hoaType": { "enum": ["LOC", "QUYEN", "KHOA", "KY"] },
+              "tuHoaAxis": { "enum": ["NONE", "LY_TAM", "HUONG_TAM"] }
+            }
+          }
+        }
+      }
+    },
+    "threePlateTemporalOverlay": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "b3.inert-research.layer3/three-plate-temporal-overlay/1",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "editorialRelease",
+        "temporalActivation",
+        "proseAllowed",
+        "activePlate",
+        "d3GateStatus",
+        "d7GateStatus",
+        "tuHoaLayers",
+        "luuDieu"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "b3.inert-research.layer3/three-plate-temporal-overlay/1" },
+        "editorialRelease": { "const": "WITHHELD" },
+        "temporalActivation": { "const": "INERT_RESEARCH_SPEC_ONLY" },
+        "proseAllowed": { "const": false },
+        "activePlate": { "enum": ["THIEN_BAN", "DIA_BAN", "NHAN_BAN"] },
+        "d3GateStatus": { "enum": ["UNRESOLVED", "TU_HOA_DECADAL_OUT_OF_SCOPE"] },
+        "d7GateStatus": { "const": "NOT_ADOPTED" },
+        "tuHoaLayers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nguyenCucStemIndex", "daiHanStemIndex", "luuNienStemIndex"],
+          "properties": {
+            "nguyenCucStemIndex": { "type": "integer", "minimum": 0, "maximum": 9 },
+            "daiHanStemIndex": { "type": ["integer", "null"], "minimum": 0, "maximum": 9 },
+            "luuNienStemIndex": { "type": ["integer", "null"], "minimum": 0, "maximum": 9 }
+          }
+        },
+        "luuDieu": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "temporalFormationModulation": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "b3.inert-research.layer3/temporal-formation-modulation/1",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "editorialRelease",
+        "temporalActivation",
+        "proseAllowed",
+        "targetBranchId",
+        "structuralFlags",
+        "predictiveOutcome"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "b3.inert-research.layer3/temporal-formation-modulation/1" },
+        "editorialRelease": { "const": "WITHHELD" },
+        "temporalActivation": { "const": "INERT_RESEARCH_SPEC_ONLY" },
+        "proseAllowed": { "const": false },
+        "targetBranchId": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "structuralFlags": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "diepLocCount",
+            "xungLocCount",
+            "diepKyCount",
+            "xungKyCount",
+            "latentSatTriggered",
+            "hinhKyGiapAnState"
+          ],
+          "properties": {
+            "diepLocCount": { "type": "integer", "minimum": 0 },
+            "xungLocCount": { "type": "integer", "minimum": 0 },
+            "diepKyCount": { "type": "integer", "minimum": 0 },
+            "xungKyCount": { "type": "integer", "minimum": 0 },
+            "latentSatTriggered": { "type": "boolean" },
+            "hinhKyGiapAnState": {
+              "enum": ["ABSENT", "DORMANT", "TRIGGERED", "MITIGATED", "UNRESOLVED"]
+            }
+          }
+        },
+        "predictiveOutcome": { "const": null }
+      }
+    }
+  },
+  "pureFunctionSpecs": [
+    {
+      "name": "resolveNgũHổĐộnPalaceStems",
+      "asciiAlias": "resolveNguHoDonPalaceStems",
+      "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+      "signature": "(params: { birthYearStemIndex: 0..9; authorityState?: { d7Adopted: false } }) => InertResult<NguHoDonPalaceStems>",
+      "outputSchemaId": "b3.inert-research.layer3/ngu-ho-don-palace-stems/1",
+      "determinismInvariant": "Pure deterministic function computing 12 integer palace canIndex values matching tuviRules.mjs#computeCanChiForBoxes, normalizeChart.js#fullCanChi, and modernMajorStem() across all 120 states, plus unique laiNhanCungBranchId restricted to Dan(3)..Hoi(12) and never Ty(1) or Suu(2)."
+    },
+    {
+      "name": "computePalacePhiHoaEdges",
+      "epistemicClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+      "signature": "(params: { chartPalaces: ReadonlyArray<PalaceNode>; tuHoaProfileId: TuHoaProfileId; schoolMode: 'BAC_PHAI_KHAM_THIEN' | 'BAC_PHAI_PHI_TINH_LAI' | 'NAM_PHAI' | 'TAM_HOP'; d3NonNatalAuthorized: false }) => InertResult<PalacePhiHoaGraph>",
+      "outputSchemaId": "b3.inert-research.layer3/palace-phi-hoa-graph/1",
+      "determinismInvariant": "When schoolMode is NAM_PHAI or TAM_HOP, fails closed with unsupported empty edge set; requires explicit tuHoaProfileId from profiles.v1.json; when d3NonNatalAuthorized is false, tags evaluation as TU_HOA_DECADAL_OUT_OF_SCOPE and emits zero prose."
+    },
+    {
+      "name": "detectTuHoaTuHoa",
+      "epistemicClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+      "signature": "(params: { edges: ReadonlyArray<PhiHoaEdge>; palaceBranchId: 1..12 }) => { lyTam: PhiHoaEdge[]; huongTam: PhiHoaEdge[]; oppositeBranchId: 1..12 }",
+      "outputSchemaId": "b3.inert-research.layer3/palace-phi-hoa-graph/1",
+      "determinismInvariant": "Separately classifies BOTH Ly Tam (sourceBranchId === palaceBranchId && targetBranchId === palaceBranchId) AND Huong Tam (sourceBranchId === opposite17Branch(palaceBranchId) && targetBranchId === palaceBranchId), preventing external software omission of 1-7 inward transforms."
+    },
+    {
+      "name": "buildThreePlateOverlay",
+      "epistemicClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+      "signature": "(params: { natalChart: NormalizedChart; plateAnchor: 'THIEN_BAN' | 'DIA_BAN' | 'NHAN_BAN'; daiHanBranchId?: 1..12; luuNienBranchId?: 1..12; luuNienStemIndex?: 0..9; authorityState: { d3NonNatalAuthorized: false; d7Adopted: false } }) => InertResult<ThreePlateTemporalOverlay>",
+      "outputSchemaId": "b3.inert-research.layer3/three-plate-temporal-overlay/1",
+      "determinismInvariant": "Pure structural coordinate mapper only; while d7Adopted === false, forces d7GateStatus='NOT_ADOPTED', d3GateStatus='TU_HOA_DECADAL_OUT_OF_SCOPE', proseAllowed=false, and emits zero temporal fortune prose."
+    },
+    {
+      "name": "evaluateTemporalFormationModulation",
+      "epistemicClass": "UNRESOLVED_OR_GATED",
+      "signature": "(params: { overlay: ThreePlateTemporalOverlay; tuHoaProfileId: TuHoaProfileId; schoolMode: 'TRUNG_CHAU' }) => InertResult<TemporalFormationModulation>",
+      "outputSchemaId": "b3.inert-research.layer3/temporal-formation-modulation/1",
+      "determinismInvariant": "Computes structural flags (diepLocCount, xungLocCount, diepKyCount, xungKyCount, latentSatTriggered, hinhKyGiapAnState) without polarity netting or evaluative scoring; predictiveOutcome is locked to null and proseAllowed is locked to false."
+    }
+  ],
+  "tuHoaProfilesParityInvariants": {
+    "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+    "registryPath": "backend/src/knowledge/tuHoa/profiles.v1.json",
+    "immutableProfileSetSha256": "c7e0aaed7c45a8c13f3e06676a0cd68836efdce52953e88458ba4df9182ea2ea",
+    "registeredProfileContentSha256": {
+      "quanshu-ming-w1-ai": "2cc2ac722e342f0656645d33d9af8ede58cdcbc3dfdfbf82d6f57d67d4e0e085",
+      "quanshu-qing-ws2": "0158f95fc7f632a623ba866c0d0efbe611033eaa7a7de855bfdfbfb2cf58028b",
+      "t1-tan-bien-8-23": "cbf8f23a15193169bece7bf6483a24b885a6d2d0445a017956c5c3e603612b77",
+      "iztro-nanpai-2f00e2ab": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+      "RUNTIME_ENGINE": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b"
+    },
+    "invariants": [
+      "Every stem-to-star lookup MUST declare an explicit profileId in ['quanshu-ming-w1-ai', 'quanshu-qing-ws2', 't1-tan-bien-8-23', 'iztro-nanpai-2f00e2ab', 'RUNTIME_ENGINE']; implicit profile defaulting is forbidden.",
+      "Runtime parity MUST satisfy verifyRuntimeEngineProfile() === { ok: true, mismatches: [] } and immutable profileSetSha256 === 'c7e0aaed7c45a8c13f3e06676a0cd68836efdce52953e88458ba4df9182ea2ea'.",
+      "Trung Châu variant stems (Canh GYWYT/GYWFT/GYWTY, Nhâm Thiên Phủ/Tả Phù, Mậu Hữu Bật/Thái Dương, Quý Thái Âm/Thái Dương) stay unregistered until primary witnesses pass editorial and D-3 gates.",
+      "Ngũ Hổ Độn outputs MUST achieve 120/120 parity with tuviRules.mjs#computeCanChiForBoxes, normalizeChart.js#fullCanChi, and modernMajor.js#modernMajorStem."
+    ]
+  },
+  "negativeSpecCases": [
+    {
+      "id": "NEG-L3-01",
+      "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+      "description": "Non-natal createD3Hook failure under NATAL-only MDC-D3/1#L-10",
+      "assertion": "createD3Hook(profileId, { layer: 'DECADE' | 'DAI_HAN' | 'LUU_NIEN' | 'PHI_HOA' }) MUST fail closed on any tu_hoa node/marker with status === 'UNRESOLVED' and reasonCode 'TU_HOA_DECADAL_OUT_OF_SCOPE'."
+    },
+    {
+      "id": "NEG-L3-02",
+      "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+      "description": "D-7 un-adopted temporal periods emit zero fortune prose",
+      "assertion": "All D-7 gated periods (DAI_VAN, TIEU_VAN, LUU_THAI_TUE, LUU_NIEN, DAI_VAN_TU_HOA, ANNUAL_TU_HOA) stay UNRESOLVED/NOT_ADOPTED/BLOCKED and emit 0 yearly or decadal fortune prose strings while temporalActivation === 'INERT_RESEARCH_SPEC_ONLY'."
+    },
+    {
+      "id": "NEG-L3-03",
+      "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+      "description": "Lai Nhân Cung resolver rejects Tý(1) and Sửu(2) collision trap",
+      "assertion": "resolveNgũHổĐộnPalaceStems MUST reject branches 1 (Tý) and 2 (Sửu) for laiNhanCungBranchId across all 10 stems, resolving Tân(7) uniquely to branch 4 (Mão) and Nhâm(8) uniquely to branch 3 (Dần) instead of naive 12-branch collisions [2, 4] and [1, 3]."
+    },
+    {
+      "id": "NEG-L3-04",
+      "epistemicClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+      "description": "School isolation refuses Phi Hóa / Tự Hóa in Nam Phái and Tam Hợp",
+      "assertion": "Nam Phái Cổ Điển (quanshu-*) and Việt Nam Tam Hợp (t1-*) modes MUST fail closed and reject Phi Hóa and Tự Hóa edge generation rather than fabricating cross-school flying transforms."
+    },
+    {
+      "id": "NEG-L3-05",
+      "epistemicClass": "UNRESOLVED_OR_GATED",
+      "description": "Zero quarantined prose, lecture modules, or copyrighted external editions",
+      "assertion": "Zero Nghê Hải Hạ lecture modules, third-party CC BY-NC-SA Tianji-Ziwei transcripts, generated dataset fortune prose, or modern copyrighted commercial/web edition identifiers may appear in any schema, specification, or payload."
+    }
+  ]
+}
