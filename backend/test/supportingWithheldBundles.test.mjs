@@ -40,8 +40,11 @@ test('Supporting withheld review preflight bundles match exact ai-release-ledger
     'claude-fable-5-1',
     'claude-fable-5-2',
     'gemini-4-carbon-medium',
+    'gemini-4-carbon-high',
+    'gemini-4-hydrogen-high',
   ]);
   assert.equal(bundles.availableSwarmModelsChecked.escalationProfileRegistered, 'carbon-medium-escalation');
+  assert.equal(bundles.availableSwarmModelsChecked.defaultProfileRegistered, 'carbon-high-editorial');
   for (const item of bundles.eligibleCandidates) {
     assert.equal(item.bundlePrepared, true);
     assert.equal(item.citationsVerified, true);
