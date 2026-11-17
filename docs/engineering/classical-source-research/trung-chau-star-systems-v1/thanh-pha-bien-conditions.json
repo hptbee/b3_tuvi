@@ -1,0 +1,864 @@
+{
+  "schema": "b3.classical-source-research.trung-chau-thanh-pha-bien-conditions/1",
+  "packageId": "trung-chau-star-systems-v1",
+  "baselineCommit": "fe40f2c88249b44b081346d83e4ba6065dc4ed43",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialRelease": "WITHHELD",
+  "schoolProfileIsolation": "ISOLATED_LAYER2_RESEARCH_ONLY_NEVER_OVERRIDE_NAM_PHAI",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "schoolProfileIsolation": "ISOLATED_LAYER2_RESEARCH_ONLY_NEVER_OVERRIDE_NAM_PHAI",
+    "claimTaxonomy": {
+      "PRIMARY_VERIFIED_WITNESS": "Directly computed from committed B3 repository code, data JSONs, domain contracts, or verbatim W1/Juan2 research transcriptions.",
+      "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY": "Structural mechanics attributed to published Trung Châu Phái works (Lục Bân Triệu / Vương Đình Chi) or VN Tam Hợp traditions; zero fabricated Chinese prose quotes.",
+      "INSPECTED_EXTERNAL_SOFTWARE_RULE": "Statically parsed from pinned external software repository Renhuai123/ziwei-doushu@d4ae2ac231a47146d9e2801fc9a017d712cb3289 without executing upstream code; not a verified primary print witness.",
+      "UNRESOLVED_OR_GATED": "Unverified secondary claim, disputed stem/star identity, or owner-gated B3 domain contract scope remaining withheld."
+    },
+    "layer2CompatibilityBoundary": {
+      "catalogPosture": "UNREGISTERED_AND_ISOLATED (DR-T20, TSV-02: SCHOOL_VARIANT_UNVERIFIED; zero primary scans/transcriptions in B3)",
+      "nonLeakageInvariants": [
+        "Universal mandatory VCD borrowing (借星安宮, borrowing opposite stars with preserved brightness before Tam Phuong Tu Chinh) MUST NEVER apply to vn-tam-hop-default.",
+        "SB_ZZ 5-tier Trung Chau brightness table (63/168 diffs vs SB_QS; dead SCHOOL_BRIGHTNESS_ZZ only 28/168 semantic match) MUST NEVER mix with T1 starStatus.json or WQC/J2 brightness.",
+        "Secondary Trung Chau sixty-star-system pair taxonomy (六十星系), Dia Ban (Than) / Nhan Ban (Phuc) secondary Cuc, Thien Thuong/Thien Su yin-male/yang-female swap, and theoretical rejection of Ta/Huu Tu Hoa remain strictly quarantined behind a future explicit school-profile selector."
+      ],
+      "vcdIsolationBoundary": {
+        "activeContract": "D5-B/v1-narrow in d5VoChinhDieu.js (INERT)",
+        "scope": "Only D5-S1 (tu_tuc J2:602 BORROWING_CONTEXT) staged for owner decision; D5-S1b child-count transfer, D5-S2 Menh, D5-S3 other 10 palaces, FD-02, and VN VCD Tam Khong / V1 chu-borrowing remain WITHHELD."
+      },
+      "layer3And4Constraints": [
+        "Zero evaluative numeric scoring, weighting, confidence, or polarity netting (INTERPRETATION_DOMAIN_CONTRACT.md §9).",
+        "Preserves school disagreements visibly without overriding Nam Phái (Toàn Thư) or vn-tam-hop-default.",
+        "Future Trung Châu support requires an explicit dedicated school-profile selector and authenticated primary editions."
+      ]
+    },
+    "quarantineGuardrails": [
+      "Zero fabricated verbatim Chinese quotes or copied modern book prose.",
+      "Zero evaluative numeric keys (score, weight, points, confidence, rank, percentage, ratio, strength, rating, probability).",
+      "Zero content from excluded third-party lecture corpora, generated dataset prose archives, or unverified commercial editions.",
+      "Zero replacement or override of Nam Phái (Toàn Thư) or VN Tam Hợp (vn-tam-hop-default) runtime/interpretation authority."
+    ]
+  },
+  "inspectedRepoFiles": [
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "sha256Lf": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
+      "role": "Engine star placement formulas"
+    },
+    {
+      "path": "backend/src/data/tuviRing.json",
+      "sha256Lf": "19e4f6f5c27de6d92aad3cc5323b8f3b13b7ec2ffa69de5e884fa567e9eb8fcb",
+      "role": "Tử Vi ring offsets"
+    },
+    {
+      "path": "backend/src/data/phuRing.json",
+      "sha256Lf": "1fe813a8af7b3173b10a912ad2a6ea4faf216c359cdfc01ab1d235d198cbc1ec",
+      "role": "Thiên Phủ ring offsets (permanent flanking geometry)"
+    },
+    {
+      "path": "backend/src/data/tuHoaMap.json",
+      "sha256Lf": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+      "role": "B3 natal Tứ Hóa table (GYWYT / Nhâm Tả Phù)"
+    },
+    {
+      "path": "backend/src/data/locMap.json",
+      "sha256Lf": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f",
+      "role": "Lộc Tồn branch table"
+    },
+    {
+      "path": "backend/src/data/khoiMap.json",
+      "sha256Lf": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7",
+      "role": "Thiên Khôi stem table"
+    },
+    {
+      "path": "backend/src/data/vietMap.json",
+      "sha256Lf": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26",
+      "role": "Thiên Việt stem table"
+    },
+    {
+      "path": "backend/src/data/combinations.json",
+      "sha256Lf": "b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f",
+      "role": "Legacy 63-formation definitions"
+    },
+    {
+      "path": "backend/src/data/formulaV1.mjs",
+      "sha256Lf": "c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce",
+      "role": "Legacy formula matcher (combo_22, 42, 48, 53)"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+      "sha256Lf": "cf7c1736a8a8b1172cb0705cb9295624fed0ae570c21ccd00104c372af490353",
+      "role": "V3 CONFLICT variants & capture-bound formations"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "sha256Lf": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "role": "Ming W1 Định Phú/Quý/Bần Tiện & Thái Vi Phú transcription"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "sha256Lf": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "role": "Ming W1 Thông Nguyên Phú star-by-star transcription (Part 1)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "sha256Lf": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "role": "Ming W1 Thông Nguyên Phú star-by-star transcription (Part 2)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "sha256Lf": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "role": "Ming W1 Cốt Tủy Phú transcription"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sha256Lf": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "role": "Juan 2 palace witness"
+    }
+  ],
+  "witnessLineAnchors": [
+    {
+      "anchorId": "W1_C_29_TAI_AM_GIAP_AN",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 29,
+      "endLine": 29,
+      "spanLfSha256": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "8 財蔭夾印〔相守命武梁來夾是也田宅宮亦然〕日月夾財〔武守命日月來夾是也財帛宮亦然〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Định Phú Cục: 財蔭夾印 glossed as Vũ+Lương flanking Tướng (0/12 impossible)"
+    },
+    {
+      "anchorId": "W1_C_42_HINH_TU_CORESIDENT",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 42,
+      "endLine": 42,
+      "spanLfSha256": "797a4a95610a11562f3a8fdac44a03627fbd8627c2976dcb61c7238ed76d7aa6",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "9 刑囚夾印〔天刑廉貞同臨身命主武勇之人〕科權祿拱〔見前註解〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Định Quý Cục: 刑囚夾印 glossed as Thiên Hình + Liêm Trinh co-resident"
+    },
+    {
+      "anchorId": "W1_C_50_KIM_DU_PHU_GIA",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 50,
+      "endLine": 50,
+      "spanLfSha256": "679aa1f61e8fdfa778e2e7bef0dea25eb2c5908647a042cfd9207e1a42e7513e",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "5 金輿扶駕〔紫微守命前後有日月來夾是也〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Định Quý Cục: 金輿扶駕 Nhật/Nguyệt flanking Tử Vi (0/12 impossible)"
+    },
+    {
+      "anchorId": "W1_C_75_LOC_PHUNG_XUNG_PHA",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 75,
+      "endLine": 75,
+      "spanLfSha256": "4076a1e589db2eeca0f17f39da83588d8a8ae792eff1a2f4abba118549b47058",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "3 祿逢沖破吉處藏凶〔假如身命官逢祿存或三合有祿却被忌來沖破反為凶兆如限步到於祿位凶星同聚亦以為凶也〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Thái Vi Phú: 祿逢沖破吉處藏凶 concerns Lộc Tồn / Hóa Lộc hit by Kỵ/Sát"
+    },
+    {
+      "anchorId": "W1_C_99_PHU_BAT_GIAP_DE",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 99,
+      "endLine": 99,
+      "spanLfSha256": "126e9818105923725cd7bce43dda7d34b6cc550bfb0c7bfefb06ad978e84c44e",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "7 輔弼夾帝為上品桃花犯主為至淫",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Thái Vi Phú: 輔弼夾帝為上品桃花犯主為至淫"
+    },
+    {
+      "anchorId": "W1_C_102_105_QUAN_THAN_NO_KHI_CHU",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 102,
+      "endLine": 105,
+      "spanLfSha256": "dd1c72d7106775e7d1db93dda4ae8aac6f1f8a606ef648eed104a7738bc2db8e",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "10 〔假如紫微守命得天相昌曲天府得天同天梁相助紫微得夾為君臣慶會逢之無不富貴但有金星與刑忌四耗〕(note continues on L col1)\n\n== 冊1 frame 56 L (margin: 紫微斗數全書 卷之二) ==\n1 〔同度謂之奴欺主臣蔽君反為禍亂須要推詳如安祿山命是也〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Thái Vi Phú: Quân Thần Khánh Hội vs Nô Khi Chủ / Thần Tế Quân failure"
+    },
+    {
+      "anchorId": "W1_C_110_111_HINH_TU_FLANK",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 110,
+      "endLine": 111,
+      "spanLfSha256": "f1af5b7ad2e340ff4840edfa4ae29d1151eeb217bab60aa8bf919cd89ab51bd5",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "6 刑囚夾印刑杖惟司\n7 〔假如身命有天相却被羊貞夾之主人招官非受刑杖終身不能發達只宜僧道可免禍也〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Thái Vi Phú: 刑囚夾印 glossed as Thiên Tướng flanked by Dương + Trinh (0/12 impossible)"
+    },
+    {
+      "anchorId": "W1_D_76_LUONG_DONG_TY_HOI",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 76,
+      "endLine": 76,
+      "spanLfSha256": "deece15b8e2f2b79cbd53d992bb9cdfefe085019fb299e50171125923e22225e",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "6 梁同巳亥男多浪蕩女多淫〔加刑忌殺湊下賤〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Thông Nguyên: 梁同巳亥男多浪蕩女多淫"
+    },
+    {
+      "anchorId": "W1_D_104_THIEN_CO_TY_DAU",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 104,
+      "endLine": 104,
+      "spanLfSha256": "a3cb02e74ed9f7a2093785cc79887db2e1c8fc383614077e2e01f0e9a0e841f0",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "10 天機巳宮酉宮逢好飲離宗奸較重",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Thông Nguyên: 天機巳宮酉宮逢好飲離宗奸較重"
+    },
+    {
+      "anchorId": "W1_E_77_THACH_TRUNG_AN_NGOC",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 77,
+      "endLine": 77,
+      "spanLfSha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "7 巨門子午科權祿石中隱玉福興隆〔冨丑[?]貴辛癸人上格丁[己/巳]次之丙戊主困〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Thông Nguyên: 巨門子午科權祿石中隱玉 (Tân/Quý upper vs Bính/Mậu困)"
+    },
+    {
+      "anchorId": "W1_E_172_TA_HUU_DON_THU",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 172,
+      "endLine": 172,
+      "spanLfSha256": "b33e0b4a35db1baa4b2fc617ea9b95b90d0efb894e5fd322f212b6c24c1aab73",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "6 左右單守照命宮離宗庶出〔身命無正曜是也若三方有紫府相吉〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Thông Nguyên: 左右單守照命宮離宗庶出"
+    },
+    {
+      "anchorId": "W1_F_30_KHOI_VIET_THIN_TUAT",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "fileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "startLine": 30,
+      "endLine": 30,
+      "spanLfSha256": "9c73ab5276174462c5d6ace14fafda8ffa5624b3c58b2b25af5b3738882386d3",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "7 〔假如丙丁壬癸生人在辰戌安命魁鉞加夾更遇紫微天／府日月權祿左右昌曲夾身夾命是爲夾貴富貴必矣〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Cốt Tủy Phú: 丙丁壬癸生人在辰戌安命魁鉞加夾"
+    },
+    {
+      "anchorId": "W1_F_105_HOA_THAM_EXCLUSIONS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "fileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "startLine": 105,
+      "endLine": 105,
+      "spanLfSha256": "136fde0e38051c76e6496dfc91989ad641466215f5d732b1eb0ea233d4d0f955",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "7 〔如辰戌丑未四宮安命值此上格三方吉化拱照尤美如／卯宮安命無殺次之加羊陀劫空不是〕",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "W1 Cốt Tủy Phú: 貪狼火星居廟旺 ... 加羊陀劫空不是"
+    },
+    {
+      "anchorId": "CATV2_68_HINH_TU_AST",
+      "file": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+      "fileLfSha256": "cf7c1736a8a8b1172cb0705cb9295624fed0ae570c21ccd00104c372af490353",
+      "startLine": 68,
+      "endLine": 68,
+      "spanLfSha256": "92b15f563c2c517126502bb9d8aaa9b6c5687bfa34c1e81bdc49e251ecd0dc7b",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "const hinhTu = P => and(unresolved('AN_IDENTITY_UNRESOLVED', '19.2.18 \"Ấn\" is not mapped to a star (Thiên Tướng or Quốc Ấn); review-a uncertainty 1'), { op: 'flank_split', target: P, starIds: ['kinh_duong', 'liem_trinh'] });",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "V3 catalogV2.js hinhTu AST marking AN_IDENTITY_UNRESOLVED + flank_split [kinh_duong, liem_trinh]"
+    },
+    {
+      "anchorId": "CATV2_123_127_FD_V48",
+      "file": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+      "fileLfSha256": "cf7c1736a8a8b1172cb0705cb9295624fed0ae570c21ccd00104c372af490353",
+      "startLine": 123,
+      "endLine": 127,
+      "spanLfSha256": "507e29ed1522e1e0ca55b119ea5d3fabf49e7b73c3b3878a2a7dfc6e1d89d111",
+      "hashMethod": "UTF8_LF_JOINED_LINES_NO_TRAILING_LF",
+      "text": "    ...pair({ combo: 'combo_48', slug: 'hinh-tu-giap-an', name: 'Hình Tù Giáp Ấn', locator: '19.2.18+19.5', digest: 'bce5f042964ab0ae3a2afde54e334c6b09eb5207a85bf0225ca064f3f92bcb98',\n        literal: ['có Ấn tọa thủ, có Hình, Liêm giáp cung'], condition: menhOrQuan(hinhTu),\n        limitations: ['The span names Hình as Kình Dương and Tù as Liêm Trinh; the flank uses kinh_duong and liem_trinh. Which star \"Ấn\" is stays unresolved (Thiên Tướng or Quốc Ấn).'] },\n    { verdict: 'CONFLICT', conditions: ['palace_menh_or_quan_loc', 'avoid_tuan', ...Q_IDS, 'star_an_host', 'star_hinh_liem_flank'] },\n    { verdict: 'CONFLICT', conditions: ['palace_menh_or_quan_loc', ...Q_IDS, 'star_an_host', 'star_hinh_liem_flank'] }),",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "note": "V3 catalogV2.js FD-V48A / FD-V48B CONFLICT variants for combo_48"
+    }
+  ],
+  "permanentPhuRingFlankingProof": {
+    "claimClass": "PRIMARY_VERIFIED_WITNESS",
+    "anchorStar": "thien_tuong",
+    "phuRingIndexOfThienTuong": 4,
+    "offsetsFromThienTuongMod12": {
+      "cu_mon": 11,
+      "thien_luong": 1,
+      "pha_quan": 6,
+      "that_sat": 2,
+      "thai_am": 9,
+      "tham_lang": 10,
+      "thien_phu": 8,
+      "vu_khuc_allowed_set": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "liem_trinh_allowed_set": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    "cuMonPermanentFlankers": {
+      "minus1": "tham_lang",
+      "plus1": "thien_tuong",
+      "locTonAtCuMonPlacesKinhDuongInside": "thien_tuong",
+      "locTonAtCuMonPlacesDaLaInside": "tham_lang"
+    },
+    "geometricExplanation": [
+      "pha_quan (phuRing[10]) is permanently opposite thien_tuong (Δ=+6): it acts via opposite clash (xung chiếu), never adjacent flanking.",
+      "that_sat (phuRing[6]) is permanently at thien_tuong + 2 (so it sits adjacent to thien_luong, NEVER adjacent to thien_tuong).",
+      "vu_khuc (tuviRing[4]) is always at an EVEN offset mod 12 from thien_tuong ({0,2,4,6,8,10}), so Vũ Khúc can co-reside with Tướng (Dần/Thân) or oppose Tướng (Vũ Phá at Tỵ/Hợi when TuVi=Mão/Dậu), NEVER flank Tướng at ±1.",
+      "thien_luong (phuRing[5]) and cu_mon (phuRing[3]) are the ONLY two major stars that permanently flank thien_tuong at ±1; hence Trung Châu treats Thiên Tướng as an emblem governed by its flanking pair plus opposite Phá Quân, whereas Toàn Thư transmits geometrically impossible Vũ+Lương or Kình+Liêm flanking glosses."
+    ]
+  },
+  "flankingFormationsComparison": {
+    "hinhKyGiapAn": {
+      "formationId": "TC_FLANK_HINH_KY_GIAP_AN",
+      "name": "Hình Kỵ Giáp Ấn (Trung Châu) vs Hình Tù / Hình Kỵ in B3 & Toàn Thư",
+      "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+      "trungChauRule": {
+        "targetPalace": "any function palace (especially menh, quan_loc, tai_bach, dien_trach, phu_the)",
+        "anchorStar": "thien_tuong",
+        "flankCondition": {
+          "op": "flank_split",
+          "anchor": "thien_tuong",
+          "leftOrRight": [
+            {
+              "op": "or",
+              "items": [
+                "thien_hinh",
+                "kinh_duong"
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                "hoa_ky_on_cu_mon",
+                "hoa_ky_on_adjacent_palace_star"
+              ]
+            }
+          ]
+        },
+        "geometricRealizationAcrossB3Engine": [
+          "Because phuRing places cu_mon at thien_tuong - 1 and thien_luong at thien_tuong + 1 in every chart, Đinh stem (cu_mon -> hoa_ky) permanently places Hóa Kỵ on one flank of Thiên Tướng.",
+          "With Hình = kinh_duong (natal): exact major-star Hóa Kỵ natal flank occurs ONLY in (a) TuVi=Dần + Đinh (Liêm+Tướng at Ngọ, Lộc Tồn Ngọ, Kình at Mùi/Lương, Cự Kỵ at Tỵ — note Đà La also hits Tỵ!) and (b) TuVi=Tý + Canh under GYWYT (Vũ+Tướng at Thân, Kình at Dậu/Lương, Đồng Kỵ at Mùi/Cự — note GYWYT vs Ming W1 GYWTX is UNRESOLVED under D-3!), plus 4 hour-dependent Xương/Khúc Kỵ cases (Kỷ at TuVi=Tý/Dần; Tân at TuVi=Dậu/Hợi).",
+          "With Hình = thien_hinh (month star 10+month-1): occurs whenever month places thien_hinh on the opposite flank from a natal/decadal/annual Hóa Kỵ (e.g., Đinh Cự Kỵ at -1 and Thiên Hình at +1, or Thiên Hình at -1 and Giáp/Mậu/Canh/Kỷ/Tân Kỵ at +1)."
+        ]
+      },
+      "b3AndClassicalComparison": {
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "b3Combo22": "combinations.json combo_22 + formulaV1.mjs hinh_ky_giap_an (SCHOOL_GATED, publicEligible:false): has school-kinh-da-flank (Kình+Đà flank Tướng = whenever Lộc Tồn co-resides with Tướng) and unsupported school-tuong-hoa-ky (Thiên Tướng Hóa Kỵ, impossible in tuHoaMap.json). Does NOT encode Trung Châu Cự Môn Hóa Kỵ + Thiên Hình/Kình Dương flank!",
+        "b3Combo48": "combinations.json combo_48 Hình Tù Giáp Ấn requires Kình Dương/Thiên Hình + Liêm Trinh flanking Thiên Tướng -> 0/12 UNSATISFIABLE because (Liêm - Tướng) mod 12 is strictly even {0,2,4,6,8,10}, never ±1.",
+        "b3CatalogV2": "catalogV2.js FD-V48A & FD-V48B (Tân Biên 19.2.18): CONFLICT hold; flags AN_IDENTITY_UNRESOLVED (\"Ấn\" = thien_tuong or quoc_an) and encodes flank_split [kinh_duong, liem_trinh].",
+        "mingW1Witness": "w1_dingju_C.txt:42 (定貴局) defines 刑囚夾印 as 天刑 + 廉貞 co-resident in Mệnh/Thân (no Thiên Tướng), whereas w1_dingju_C.txt:110–111 (太微賦註解) defines it as 天相 flanked by 羊貞 (0/12 impossible)."
+      },
+      "verifiedEngineExhaustiveCounts": {
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "natalKinhDuongPlusMajorHoaKyCount": 2,
+        "natalKinhDuongPlusMajorHoaKyCases": [
+          {
+            "tuViBranchVn": "Dần",
+            "stemVn": "Đinh",
+            "tuongBranchVn": "Ngọ",
+            "kinhBranchVn": "Mùi",
+            "kyBranchVn": "Tỵ",
+            "kyStarId": "cu_mon",
+            "d3Status": "AGREED_IN_ALL_TABLES"
+          },
+          {
+            "tuViBranchVn": "Tý",
+            "stemVn": "Canh",
+            "tuongBranchVn": "Thân",
+            "kinhBranchVn": "Dậu",
+            "kyBranchVn": "Mùi",
+            "kyStarId": "thien_dong",
+            "d3Status": "UNRESOLVED_GYWYT_VS_W1_GYWTX"
+          }
+        ],
+        "natalKinhDuongPlusXuongKhucHoaKyCount": 4,
+        "natalKinhDuongPlusXuongKhucHoaKyCases": [
+          {
+            "tuViBranchVn": "Tý",
+            "stemVn": "Kỷ",
+            "hourBranchVn": "Tỵ",
+            "kyStarId": "van_khuc"
+          },
+          {
+            "tuViBranchVn": "Dần",
+            "stemVn": "Kỷ",
+            "hourBranchVn": "Sửu",
+            "kyStarId": "van_khuc"
+          },
+          {
+            "tuViBranchVn": "Dậu",
+            "stemVn": "Tân",
+            "hourBranchVn": "Tuất",
+            "kyStarId": "van_xuong"
+          },
+          {
+            "tuViBranchVn": "Hợi",
+            "stemVn": "Tân",
+            "hourBranchVn": "Dần",
+            "kyStarId": "van_xuong"
+          }
+        ]
+      }
+    },
+    "taiAmGiapAn": {
+      "formationId": "TC_FLANK_TAI_AM_GIAP_AN",
+      "name": "Tài Ấm Giáp Ấn / Lộc Âm Giáp Ấn vs Toàn Thư 武梁夾相 & combo_42",
+      "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+      "trungChauRule": {
+        "anchorStar": "thien_tuong",
+        "flankCondition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "stars_in_zone",
+              "starIds": [
+                "thien_luong"
+              ],
+              "at": "flank_plus_1"
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "hoa_on",
+                  "hoaKind": "hoa_loc",
+                  "at": "flank_minus_1"
+                },
+                {
+                  "op": "stars_in_zone",
+                  "starIds": [
+                    "loc_ton"
+                  ],
+                  "at": "flank_minus_1",
+                  "note": "pulls kinh_duong into thien_tuong"
+                }
+              ]
+            }
+          ]
+        },
+        "geometricFacts": [
+          "thien_luong (Ấm tinh 蔭) is ALWAYS at thien_tuong + 1, and cu_mon is ALWAYS at thien_tuong - 1.",
+          "Therefore Tân stem (cu_mon -> hoa_loc) produces Tài Ấm Giáp Ấn (Hóa Lộc at -1 + Thiên Lương at +1) across ALL 12 Tử Vi orbits; Bính (at TuVi=Tý/Ngọ where Đồng joins Cự), Ất (TuVi=Thìn/Tuất where Cơ joins Cự), and Canh (TuVi=Tỵ/Hợi where Nhật joins Cự) also produce clean Hóa Lộc + Thiên Lương flanking.",
+          "By contrast, placing loc_ton at thien_tuong - 1 (Cự Môn) places loc_ton +1 = kinh_duong DIRECTLY INSIDE Thiên Tướng, introducing Kình Dương pressure inside the seal.",
+          "Lộc Âm Giáp Ấn terminology note: classical/VN usage sometimes alternates Tài Ấm (財蔭 = Lộc + Thiên Lương) and Lộc Ấm/Âm (祿蔭/祿陰); thai_am (phuRing[1]) is permanently at thien_tuong - 3 and can NEVER flank thien_tuong."
+        ]
+      },
+      "b3AndClassicalComparison": {
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "mingW1Witness": "w1_dingju_C.txt:29 (定富局) defines 財蔭夾印 as 相守命武梁來夾是也 (Vũ Khúc + Thiên Lương flanking Thiên Tướng), which is 0/12 geometrically impossible because (Vũ - Tướng) mod 12 is strictly even {0,2,4,6,8,10}.",
+        "b3Combo42": "combinations.json combo_42 Tài Ấn Giao Trì (Vũ Khúc + Thiên Tướng at Dần/Thân) is DISABLED in formulaV1.mjs (HISTORICAL_NAME_NOT_ESTABLISHED)."
+      },
+      "verifiedEngineExhaustiveCounts": {
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "hoaLocAtCuMonOrbitStemPairsCount": 18,
+        "tanStemUniversalAll12Orbits": true,
+        "additionalOrbitStemMatches": [
+          {
+            "tuViBranchVn": "Tý",
+            "stemVn": "Bính",
+            "locStarId": "thien_dong"
+          },
+          {
+            "tuViBranchVn": "Ngọ",
+            "stemVn": "Bính",
+            "locStarId": "thien_dong"
+          },
+          {
+            "tuViBranchVn": "Thìn",
+            "stemVn": "Ất",
+            "locStarId": "thien_co"
+          },
+          {
+            "tuViBranchVn": "Tuất",
+            "stemVn": "Ất",
+            "locStarId": "thien_co"
+          },
+          {
+            "tuViBranchVn": "Tỵ",
+            "stemVn": "Canh",
+            "locStarId": "thai_duong"
+          },
+          {
+            "tuViBranchVn": "Hợi",
+            "stemVn": "Canh",
+            "locStarId": "thai_duong"
+          }
+        ],
+        "vuLuongFlankingThienTuongCount": 0,
+        "thaiAmFlankingThienTuongCount": 0
+      }
+    },
+    "otherSignificantFlanks": {
+      "formationId": "TC_OTHER_SIGNIFICANT_FLANKS",
+      "name": "Flanking on Cự Môn & Tử Phủ",
+      "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+      "details": [
+        "cu_mon is permanently flanked by tham_lang (-1) and thien_tuong (+1); when loc_ton co-resides with cu_mon, kinh_duong hits thien_tuong and da_la hits tham_lang.",
+        "tu_vi / thien_phu flanking invariants (verified via tuviRules.mjs): (a) ta_phu + huu_bat flank ONLY Sửu (months 9, 11) or Mùi (months 3, 5) — giving Tả Hữu Giáp Đế on Tử Phá at Sửu/Mùi (TuVi=Sửu/Mùi) or Tả Hữu Giáp Phủ on Thiên Phủ at Sửu/Mùi (TuVi=Mão/Dậu); (b) van_xuong + van_khuc flank ONLY Sửu (Thân/Tuất hours, 0-based h∈{8,10}) or Mùi (Dần/Thìn hours, 0-based h∈{2,4}); (c) dia_khong + dia_kiep flank ONLY Tỵ (Tỵ/Mùi hours, 0-based h∈{5,7}) or Hợi (Sửu/Hợi hours, 0-based h∈{1,11}); (d) thai_duong + thai_am flank ONLY Sửu or Mùi (TuVi=Mão/Dậu on Thiên Phủ, TuVi=Tỵ/Hợi on Vũ Tham) and can NEVER flank Tử Vi itself (0/12 orbits because Thái Dương = Tử Vi - 3, falsifying W1 w1_dingju_C.txt:50 金輿扶駕); (e) thien_khoi + thien_viet flank ONLY Thìn (Nhâm/Quý: Mão/Tỵ) or Tuất (Bính/Đinh: Hợi/Dậu), matching W1 w1_gusui_F.txt:30."
+      ]
+    }
+  },
+  "branchConstrainedPairFlankingTheorems": {
+    "claimClass": "PRIMARY_VERIFIED_WITNESS",
+    "description": "Exact branch-constrained flanking theorems verified directly against backend/src/engine/tuviRules.mjs, khoiMap.json, vietMap.json, tuviRing.json, and phuRing.json.",
+    "theorems": [
+      {
+        "theoremId": "FLANK_TA_HUU",
+        "starIds": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "allowedFlankedBranchesVn": [
+          "Sửu",
+          "Mùi"
+        ],
+        "triggerByBranchVn": {
+          "Sửu": {
+            "paramName": "anSaoMonth",
+            "values": [
+              9,
+              11
+            ],
+            "note": "Produces Tả Hữu Giáp Đế on Tử Phá at Sửu (TuVi=Sửu) or Tả Hữu Giáp Phủ at Sửu (TuVi=Mão/Dậu)"
+          },
+          "Mùi": {
+            "paramName": "anSaoMonth",
+            "values": [
+              3,
+              5
+            ],
+            "note": "Produces Tả Hữu Giáp Đế on Tử Phá at Mùi (TuVi=Mùi) or Tả Hữu Giáp Phủ at Mùi (TuVi=Mão/Dậu)"
+          }
+        }
+      },
+      {
+        "theoremId": "FLANK_XUONG_KHUC",
+        "starIds": [
+          "van_xuong",
+          "van_khuc"
+        ],
+        "allowedFlankedBranchesVn": [
+          "Sửu",
+          "Mùi"
+        ],
+        "triggerByBranchVn": {
+          "Sửu": {
+            "paramName": "hour0Based",
+            "values": [
+              8,
+              10
+            ],
+            "hourBranchesVn": [
+              "Thân",
+              "Tuất"
+            ]
+          },
+          "Mùi": {
+            "paramName": "hour0Based",
+            "values": [
+              2,
+              4
+            ],
+            "hourBranchesVn": [
+              "Dần",
+              "Thìn"
+            ]
+          }
+        }
+      },
+      {
+        "theoremId": "FLANK_KHONG_KIEP",
+        "starIds": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "allowedFlankedBranchesVn": [
+          "Tỵ",
+          "Hợi"
+        ],
+        "triggerByBranchVn": {
+          "Tỵ": {
+            "paramName": "hour0Based",
+            "values": [
+              5,
+              7
+            ],
+            "hourBranchesVn": [
+              "Tỵ",
+              "Mùi"
+            ]
+          },
+          "Hợi": {
+            "paramName": "hour0Based",
+            "values": [
+              1,
+              11
+            ],
+            "hourBranchesVn": [
+              "Sửu",
+              "Hợi"
+            ]
+          }
+        }
+      },
+      {
+        "theoremId": "FLANK_NHAT_NGUYET",
+        "starIds": [
+          "thai_duong",
+          "thai_am"
+        ],
+        "allowedFlankedBranchesVn": [
+          "Sửu",
+          "Mùi"
+        ],
+        "flankingTuViOrbitsCount": 0,
+        "flankingTuViGeometricProof": "Thái Dương is fixed at Tử Vi - 3 in tuviRing (tuviRing[3]); two stars flanking an anchor at ±1 must sit 2 steps apart around the anchor, whereas Thái Dương is always 3 steps from Tử Vi.",
+        "triggerByBranchVn": {
+          "Sửu": {
+            "tuViOrbitsVn": [
+              "Mão",
+              "Tỵ"
+            ],
+            "note": "TuVi=Mão flanks Thiên Phủ at Sửu; TuVi=Tỵ flanks Vũ Tham at Sửu"
+          },
+          "Mùi": {
+            "tuViOrbitsVn": [
+              "Dậu",
+              "Hợi"
+            ],
+            "note": "TuVi=Dậu flanks Thiên Phủ at Mùi; TuVi=Hợi flanks Vũ Tham at Mùi"
+          }
+        },
+        "falsifiesW1Anchor": "W1_C_50_KIM_DU_PHU_GIA"
+      },
+      {
+        "theoremId": "FLANK_KHOI_VIET",
+        "starIds": [
+          "thien_khoi",
+          "thien_viet"
+        ],
+        "allowedFlankedBranchesVn": [
+          "Thìn",
+          "Tuất"
+        ],
+        "triggerByBranchVn": {
+          "Thìn": {
+            "stemsVn": [
+              "Nhâm",
+              "Quý"
+            ],
+            "khoiBranchVn": "Mão",
+            "vietBranchVn": "Tỵ"
+          },
+          "Tuất": {
+            "stemsVn": [
+              "Bính",
+              "Đinh"
+            ],
+            "khoiBranchVn": "Hợi",
+            "vietBranchVn": "Dậu"
+          }
+        },
+        "matchesW1Anchor": "W1_F_30_KHOI_VIET_THIN_TUAT"
+      }
+    ]
+  },
+  "thanhPhaBienDoctrine": {
+    "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+    "majorSystemThanhPhaBienRules": [
+      {
+        "familyId": "TU_PHU_QUAN_THAN_PHU_TUONG",
+        "name": "Tử Phủ Triều Viên / Quân Thần Khánh Hội / Phủ Tướng Triều Viên",
+        "b3Refs": [
+          "combo_34",
+          "combo_59",
+          "combo_54"
+        ],
+        "thanhCach": [
+          "Tả Hữu Giáp Đế or trine support for Tử Vi",
+          "Lộc Tồn/Hóa Lộc without Không/Kiếp/Tuần/Triệt for Thiên Phủ",
+          "Tài Ấm flanking for Thiên Tướng"
+        ],
+        "phaCach": [
+          "thien_phu meeting dia_khong/dia_kiep/tuan/triet (Không Khố / Lộ Khố)",
+          "tu_vi lacking ta_phu/huu_bat (Cô Quân / Tại Dã)",
+          "Kình/Đà/Hỏa/Linh/Hóa Kỵ fracturing the trine or inducing Nô Khi Chủ (w1_dingju_C.txt:102-105)"
+        ],
+        "bienCach": [
+          "Tử Vi without Tả/Hữu shifts toward Cô Quân / Tại Dã unless Văn Xương/Khúc + Hóa Khoa channel into independent specialist leadership"
+        ]
+      },
+      {
+        "familyId": "CO_NGUYET_DONG_LUONG",
+        "name": "Cơ Nguyệt Đồng Lương",
+        "b3Refs": [
+          "combo_03",
+          "FD-06"
+        ],
+        "thanhCach": [
+          "Complete four-star Dần/Thân triad (Lại Nhân/Sát-free) with Hóa Khoa/Quyền/Lộc or Xương/Khúc stabilizing civil/advisory work"
+        ],
+        "phaCach": [
+          "dia_khong/dia_kiep or kinh_duong/da_la breaking bureaucratic continuity",
+          "excess peach-blossom (dao_hoa/hong_loan/thien_dieu) or hoa_ky creating scandal/litigation",
+          "outside Dần/Thân or unbalanced Mệnh vs Thân"
+        ],
+        "bienCach": [
+          "Controlled single-star Kình/Đà or Hỏa/Linh breaks passive bureaucracy toward technical/surgical/competitive enterprise"
+        ]
+      },
+      {
+        "familyId": "NHAT_NGUYET_TINH_MINH_PHAN_BOI",
+        "name": "Nhật Nguyệt Tịnh Minh / Đồng Lâm / Tàng Huy",
+        "b3Refs": [
+          "combo_05",
+          "FD-V05A",
+          "FD-V05B",
+          "combo_30"
+        ],
+        "thanhCach": [
+          "Sun/Moon in day/night bright poles illuminating Mệnh/Quan (Mão Sun, Hợi Moon, Sửu/Mùi balance)"
+        ],
+        "phaCach": [
+          "luminaries misplaced in dark/inverse branches (phản bối)",
+          "hoa_ky striking thai_duong (Giáp) or thai_am (Ất)",
+          "dia_khong/dia_kiep eclipsing either luminary"
+        ],
+        "bienCach": [
+          "Phản bối / lạc hãm luminaries assisted by Hóa Lộc/Quyền/Khoa and Lục Cát recover via late/cross-cultural effort (Nhật Trầm Thủy Để, Cự Nhật)"
+        ]
+      },
+      {
+        "familyId": "VU_THAM_HOA_LINH_SAT_PHA_THAM",
+        "name": "Vũ Tham & Hỏa/Linh Tham & Sát Phá Tham",
+        "b3Refs": [
+          "combo_12",
+          "combo_13",
+          "combo_14",
+          "combo_40"
+        ],
+        "thanhCach": [
+          "Sửu/Mùi Vũ Tham or tomb Tham Lang paired with clean Hỏa/Linh + Tả/Hữu/Lộc",
+          "Tý/Ngọ Anh Tinh Nhập Miếu Phá Quân with Lộc/Quyền/Xương/Khúc"
+        ],
+        "phaCach": [
+          "dia_khong/dia_kiep + hoa_ky causing bạo phát bạo bại",
+          "kinh_duong/da_la or thien_hinh breaking Tham Lang",
+          "Vũ Khúc Hóa Kỵ (Nhâm) blocking cash-flow"
+        ],
+        "bienCach": [
+          "Hỏa/Linh Tham converts from Bạo Phát to Bạo Phát Bạo Bại when Địa Không/Kiếp, Kình/Đà, Hóa Kỵ, or Thiên Hình strikes Tham Lang"
+        ]
+      },
+      {
+        "familyId": "CU_MON_THACH_TRUNG_DONG_LUONG_LIEM_THAM",
+        "name": "Thạch Trung Ẩn Ngọc / Đồng Lương Tỵ Hợi / Cơ Tỵ Hợi / Liêm Tham Tỵ Hợi / Tử Tham Mão Dậu",
+        "b3Refs": [
+          "combo_15",
+          "combo_47",
+          "combo_62"
+        ],
+        "thanhCach": [
+          "Tý/Ngọ Cự Môn activated by Hóa Lộc/Quyền/Khoa without Hóa Kỵ",
+          "Tử Tham Mão/Dậu checked by Tả/Hữu or Hóa Khoa",
+          "Liêm Tham Tỵ/Hợi stabilized by Hóa Lộc/Xương/Khúc"
+        ],
+        "phaCach": [
+          "cu_mon at Tý/Ngọ lacking hoa_loc/hoa_quyen/hoa_khoa/loc_ton",
+          "cu_mon hoa_ky (Đinh) or hoa_ky opposite turning discretion into scandal",
+          "Bính/Mậu birth stems (w1_tongyuan_E.txt:77) or Tứ Sát assault"
+        ],
+        "bienCach": [
+          "Vương Đình Chi treats Tỵ/Hợi Đồng Lương, Cơ, and Liêm Tham as dual-pole axes (scholarship/artistic enterprise vs drift/scandal depending on Tứ Hóa & Lục Cát/Sát)"
+        ]
+      }
+    ],
+    "lucCatPairCompleteness": {
+      "pairs": [
+        [
+          "ta_phu",
+          "huu_bat"
+        ],
+        [
+          "van_xuong",
+          "van_khuc"
+        ],
+        [
+          "thien_khoi",
+          "thien_viet"
+        ]
+      ],
+      "mechanics": "Trung Châu requires pair completeness (雙見: both stars of a pair co-resident, in Tam Phương Tứ Chính, or flanking). Singleton appearance (單見) creates asymmetry/instability: (1) solo ta_phu or huu_bat in phu_the signals external assistance or third-party relational duality, and in menh indicates support from one side / non-lineal origin (cf. PRIMARY_VERIFIED_WITNESS w1_tongyuan_E.txt:172 左右單守照命宮離宗庶出); (2) solo van_xuong or van_khuc lacks literary-emotional balance (and carries Hóa Kỵ vulnerability in Bính/Tân/Kỷ); (3) solo thien_khoi or thien_viet gives partial/one-way patronage rather than reciprocal 坐貴向貴."
+    },
+    "duongDaGiapLocFragility": {
+      "rule": "Because kinh_duong is permanently at loc_ton + 1 and da_la at loc_ton - 1, any palace holding loc_ton solo is automatically flanked by Dương Đà Giáp Lộc. In Trung Châu, this defensive vault protects loc_ton ONLY when strong majors + Hóa Lộc/Quyền/Khoa support it; if hoa_ky or dia_khong/dia_kiep enters the palace or opposite palace, Kình/Đà convert from protective barriers into constricting blades (Dương Đà Hiệp Kỵ / Lộc Phùng Xung Phá, cf. B3 combo_24 & combo_25)."
+    },
+    "hoaLinhThamAndCatXuTangHung": {
+      "hoaLinhThamDegradation": {
+        "rule": "Hỏa Tham (combo_13) / Linh Tham (combo_14) turn from explosive wealth (暴發) into sudden ruin (暴發暴敗) when tham_lang + hoa_tinh/linh_tinh meet dia_khong/dia_kiep, kinh_duong/da_la, hoa_ky, or thien_hinh (cf. PRIMARY_VERIFIED_WITNESS w1_gusui_F.txt:105 加羊陀劫空不是; contrast B3 combinations.json & formulaV1.mjs which omit these breaking exclusions)."
+      },
+      "catXuTangHungB3Contrast": {
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "b3Combo53": "combinations.json combo_53 pairs bright major stars with Triệt Không or hãm Địa Kiếp, while formulaV1.mjs disables combo_53 (HISTORICAL_NAME_NOT_ESTABLISHED) noting classical w1_dingju_C.txt:75 祿逢沖破吉處藏凶 concerns Lộc Tồn/Lộc hit by Hóa Kỵ/Sát. Trung Châu generalizes Cát Xứ Tàng Hung across apparently noble charts undermined by singleton Lục Cát, concealed Hóa Kỵ, Không Khố/Lộ Khố, or weak Thân/Phúc Đức."
+      }
+    },
+    "tuDaiKhongVongAndSp01": {
+      "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+      "tuanTrietRule": "Trung Châu places Tuần Không and Triệt Không inside Tứ Đại Không Vong (with Địa Không and Thiên Không), WITHOUT VN Tam Hợp age-30 Triệt waning or T1 §3.5 brightness inversion. B3 SP-01 currently refuses marker predicates (contract.js / D-2).",
+      "weakThanAndLucThanToxicity": "Trung Châu reads Thân as Địa Bàn (acquired execution/inner persistence) alongside Mệnh without VN age-30 handover; weak Thân or toxic Lục Thân palaces (co_than/qua_tu, singleton ta_phu/huu_bat in phu_the, damaged phuc_duc) erode Mệnh-level promise."
+    },
+    "brightnessInversionsAndPalaceContext": [
+      {
+        "topic": "Thái Dương / Thái Âm lạc hãm reversals",
+        "details": "Nhật Trầm Thủy Để (Sun at Tý) or Moon in Mão/Thìn/Tỵ (Nhật Nguyệt phản bối) reverses favorably when paired with Hóa Lộc/Quyền/Khoa, Lục Cát, or Cự Nhật Dần/Thân balance; conversely turns severe when paired with Cự Môn Hóa Kỵ / Tứ Sát (Nhật Nguyệt Tàng Huy, combo_30)."
+      },
+      {
+        "topic": "Thiên Cơ / Thiên Đồng at Tỵ/Hợi",
+        "details": "Thiên Đồng solo at Tỵ/Hợi opposite Thiên Lương (Đồng Lương Tỵ Hợi, combo_62) and Thiên Cơ solo at Tỵ/Hợi opposite Thái Âm (combo_47) shift from classical moral stigma (W1 w1_tongyuan_D.txt:76,104) to sensitivity to mobility, restlessness, and Tứ Hóa (Canh Đồng Kỵ vs Đinh/Bính Đồng Lộc/Quyền)."
+      },
+      {
+        "topic": "Phá Quân palace-role inversion",
+        "details": "Phá Quân (Hao tinh governing phu_the, tu_tuc, no_boc) creates relational/filial turbulence in phu_the/tu_tuc even when Miếu/Vượng, whereas at Mệnh/Quan (especially Tý/Ngọ Anh Tinh Nhập Miếu, combo_40) it drives pioneering transformation when balanced by Lộc/Quyền/Xương/Khúc."
+      },
+      {
+        "topic": "Thân & Tật Ách vs Mệnh shifts",
+        "details": "In Trung Châu, Thân (Địa Bàn) tracks acquired trajectory and behavioral adjustment (no age-30 cutoff), while Tật Ách captures constitutional/hidden psychological stress (e.g., Nhật Nguyệt Tật Ách combo_45) that interacts with Mệnh via 1-6 or natal-decadal linkages."
+      }
+    ]
+  }
+}
