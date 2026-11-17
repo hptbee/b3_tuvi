@@ -62,7 +62,68 @@
         }
       },
       "odH5PhuMauNoticeRequired": true,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Lộc Tồn ở cung Phụ Mẫu thì không hình khắc.",
+          "Sách ghi thêm Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sớm phá tài sản của cha, lại có hình thương, không tự lập được gia kế."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Phụ Mẫu.",
+        "exclusionVi": "Khi cung Phụ Mẫu gia thêm Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế bất lợi (sớm hao tổn tài sản của cha, hình thương); khi không có các sao này tại bản cung thì giữ vế bình hòa.",
+        "cautionVi": "Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Gia kế” là cơ nghiệp, kế sinh nhai của gia đình.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Phụ Mẫu; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Lộc Tồn ở cung Phụ Mẫu thì không hình khắc.",
+          "sourceLine": "J2:840",
+          "sourceClause": "祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sớm phá tài sản của cha, lại có hình thương, không tự lập được gia kế.",
+          "sourceLine": "J2:840",
+          "sourceClause": "祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:loc_ton:phu_mau:1",
+        "starId": "loc_ton",
+        "palace": "phu_mau",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phu_mau",
+              "starId": "loc_ton"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "phu_mau",
+              "hostStarId": "loc_ton",
+              "verb": "gia",
+              "tailStars": [
+                "dia_khong",
+                "dia_kiep",
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:van_xuong:thien_di:1",
@@ -114,7 +175,68 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Xương ở cung Thiên Di chủ ra ngoài gặp quý nhân mà phát đạt; sách ghi thêm “tiểu nhân bất túc”.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài kém yên ổn."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế ra ngoài kém yên ổn; khi không có các sao này tại bản cung thì giữ vế ra ngoài gặp quý nhân phát đạt.",
+        "cautionVi": "Chữ “tiểu nhân bất túc” có thể hiểu là kẻ tiểu nhân không làm hại được, hoặc là có điều không vừa ý từ kẻ tiểu nhân; sách không nói rõ. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Quý nhân” là người có địa vị, giúp đỡ mình.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Xương nằm ngay trong cung Thiên Di; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Văn Xương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Xương ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Văn Xương ở cung Thiên Di chủ ra ngoài gặp quý nhân mà phát đạt; sách ghi thêm “tiểu nhân bất túc”.",
+          "sourceLine": "J2:702",
+          "sourceClause": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài kém yên ổn.",
+          "sourceLine": "J2:702",
+          "sourceClause": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:van_xuong:thien_di:1",
+        "starId": "van_xuong",
+        "palace": "thien_di",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "thien_di",
+              "starId": "van_xuong"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "thien_di",
+              "hostStarId": "van_xuong",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:van_khuc:thien_di:1",
@@ -166,7 +288,66 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Khúc ở cung Thiên Di chủ ở ngoài gần quý nhân.",
+          "Sách ghi thêm cát tinh thì được tiền của; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít được toại chí; khi không có các sao này tại bản cung thì giữ vế ra ngoài gần quý nhân, dễ đạt công danh.",
+        "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Toại chí” là đạt được điều mình mong muốn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Khúc nằm ngay trong cung Thiên Di; Văn Khúc chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Khúc thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Khúc ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Văn Khúc ở cung Thiên Di chủ ở ngoài gần quý nhân.",
+          "sourceLine": "J2:703",
+          "sourceClause": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm cát tinh thì được tiền của; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí.",
+          "sourceLine": "J2:703",
+          "sourceClause": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:van_khuc:thien_di:1",
+        "starId": "van_khuc",
+        "palace": "thien_di",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "thien_di",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "thien_di",
+              "hostStarId": "van_khuc",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:ta_phu:thien_di:1",
@@ -217,7 +398,66 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": true
+      "j3RelationNoticeCleaned": true,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Thiên Di chủ trong lúc đi lại, bôn ba có quý nhân phù trì, phát phúc.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người dưới không đủ, nhiều thị phi."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế người dưới không đủ, nhiều thị phi; khi không có các sao này tại bản cung thì giữ vế ra ngoài thông đạt.",
+        "cautionVi": "Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phù trì” là nâng đỡ, giúp sức.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Thiên Di; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù ở cung Thiên Di chủ trong lúc đi lại, bôn ba có quý nhân phù trì, phát phúc.",
+          "sourceLine": "J2:704",
+          "sourceClause": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người dưới không đủ, nhiều thị phi.",
+          "sourceLine": "J2:704",
+          "sourceClause": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:ta_phu:thien_di:1",
+        "starId": "ta_phu",
+        "palace": "thien_di",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "thien_di",
+              "starId": "ta_phu"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "thien_di",
+              "hostStarId": "ta_phu",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:huu_bat:thien_di:1",
@@ -268,7 +508,68 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": true
+      "j3RelationNoticeCleaned": true,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật ở cung Thiên Di chủ ra ngoài gặp quý nhân phù trì mà phát đạt, không nên ở yên một chỗ.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài có tranh giành với người."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế ra ngoài có tranh giành; khi không có các sao này tại bản cung thì giữ vế ra ngoài thông đạt, được quý nhân giúp.",
+        "cautionVi": "Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phù trì” là nâng đỡ, giúp sức.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Thiên Di; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Hữu Bật ở cung Thiên Di chủ ra ngoài gặp quý nhân phù trì mà phát đạt, không nên ở yên một chỗ.",
+          "sourceLine": "J2:705",
+          "sourceClause": "右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài có tranh giành với người.",
+          "sourceLine": "J2:705",
+          "sourceClause": "右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:huu_bat:thien_di:1",
+        "starId": "huu_bat",
+        "palace": "thien_di",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "thien_di",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "thien_di",
+              "hostStarId": "huu_bat",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:loc_ton:phuc_duc:1",
@@ -320,7 +621,69 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Lộc Tồn ở cung Phúc Đức chủ suốt đời phúc dày, sống yên tĩnh.",
+          "Sách ghi thêm cát tinh thì có vui, có phúc; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thân và tâm không được yên."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Phúc Đức.",
+        "exclusionVi": "Khi cung Phúc Đức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở bản cung hoặc tam phương hội chiếu thì thân tâm kém yên; ở cung đối diện đơn lẻ giữ trạng thái chưa xác định.",
+        "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phúc hậu” là phúc dày, được hưởng nhiều điều tốt.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Phúc Đức; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Phúc Đức trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Lộc Tồn ở cung Phúc Đức chủ suốt đời phúc dày, sống yên tĩnh.",
+          "sourceLine": "J2:809",
+          "sourceClause": "祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm cát tinh thì có vui, có phúc; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thân và tâm không được yên.",
+          "sourceLine": "J2:809",
+          "sourceClause": "祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:loc_ton:phuc_duc:1",
+        "starId": "loc_ton",
+        "palace": "phuc_duc",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phuc_duc",
+              "starId": "loc_ton"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "phuc_duc",
+              "hostStarId": "loc_ton",
+              "verb": "hoi",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:huu_bat:phuc_duc:1",
@@ -372,7 +735,69 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật ở cung Phúc Đức chủ suốt đời phúc lộc vẹn toàn.",
+          "Sách ghi thêm cát tinh thì một đời ít lo; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hội lại thì nhọc lòng, kém yên."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Phúc Đức.",
+        "exclusionVi": "Khi cung Phúc Đức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp hội về thì nhọc lòng, kém yên; khi không hội các sao này thì giữ vế hưởng phúc tự nhiên, tuổi già giàu có.",
+        "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phúc lộc toàn mỹ” là phúc và lộc đều đầy đủ, tốt đẹp.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Phúc Đức; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Phúc Đức trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Hữu Bật ở cung Phúc Đức chủ suốt đời phúc lộc vẹn toàn.",
+          "sourceLine": "J2:808",
+          "sourceClause": "右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm cát tinh thì một đời ít lo; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hội lại thì nhọc lòng, kém yên.",
+          "sourceLine": "J2:808",
+          "sourceClause": "右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:huu_bat:phuc_duc:1",
+        "starId": "huu_bat",
+        "palace": "phuc_duc",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phuc_duc",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "phuc_duc",
+              "hostStarId": "huu_bat",
+              "verb": "hoi",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:ta_phu:tat_ach:1",
@@ -424,7 +849,74 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù độc thủ ở cung Tật Ách thì bình hòa.",
+          "Sách ghi thêm cát tinh thì ít tai ách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thường có tai ách."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Tật Ách; câu nguồn nói Tả Phù độc thủ.",
+        "exclusionVi": "Chỉ xét vế đơn thủ khi cung Tật Ách không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung xét theo chiều bất lợi.",
+        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Bình hòa” là yên ổn, không có gì nặng nề.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Tật Ách; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù độc thủ ở cung Tật Ách thì bình hòa.",
+          "sourceLine": "J2:680",
+          "sourceClause": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm cát tinh thì ít tai ách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thường có tai ách.",
+          "sourceLine": "J2:680",
+          "sourceClause": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:ta_phu:tat_ach:1",
+        "starId": "ta_phu",
+        "palace": "tat_ach",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tat_ach",
+              "starId": "ta_phu"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "tat_ach",
+              "hostStarId": "ta_phu",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "tat_ach",
+              "hostStarId": "ta_phu"
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:huu_bat:tat_ach:1",
@@ -476,7 +968,74 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật độc thủ ở cung Tật Ách thì gặp tai ách có người cứu giúp.",
+          "Sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Tật Ách; câu nguồn nói Hữu Bật độc thủ.",
+        "exclusionVi": "Chỉ xét vế đơn thủ khi cung Tật Ách không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung xét theo chiều bất lợi.",
+        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Tật Ách; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Hữu Bật độc thủ ở cung Tật Ách thì gặp tai ách có người cứu giúp.",
+          "sourceLine": "J2:681",
+          "sourceClause": "右弼獨守逢災有救，見羊陀火鈴空劫災多。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách.",
+          "sourceLine": "J2:681",
+          "sourceClause": "右弼獨守逢災有救，見羊陀火鈴空劫災多。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:huu_bat:tat_ach:1",
+        "starId": "huu_bat",
+        "palace": "tat_ach",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tat_ach",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "tat_ach",
+              "hostStarId": "huu_bat",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "tat_ach",
+              "hostStarId": "huu_bat"
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:ta_phu:huynh_de:1",
@@ -527,7 +1086,66 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Huynh Đệ thì sách ghi “có ba người”.",
+          "Sách ghi cùng Thiên Đồng, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, bất hòa."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Huynh Đệ.",
+        "exclusionVi": "Khi cung Huynh Đệ gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít anh em (khoảng hai người); khi không có các sao này tại bản cung thì giữ vế đông anh em, hòa thuận.",
+        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Sách không nói cùng Thiên Đồng là cùng cung hay hội chiếu. Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số.",
+        "detailVi": "“Bất hòa” là không hòa thuận.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Huynh Đệ; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Huynh Đệ trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu. Có nhắc tới trường hợp có Không Kiếp (hữu Không Kiếp) trong đoạn nguồn và giữ nguyên ghi chú minh bạch."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù ở cung Huynh Đệ thì sách ghi “có ba người”.",
+          "sourceLine": "J2:569",
+          "sourceClause": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi cùng Thiên Đồng, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, bất hòa.",
+          "sourceLine": "J2:569",
+          "sourceClause": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:ta_phu:huynh_de:1",
+        "starId": "ta_phu",
+        "palace": "huynh_de",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "huynh_de",
+              "starId": "ta_phu"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "huynh_de",
+              "hostStarId": "ta_phu",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:huu_bat:huynh_de:1",
@@ -578,7 +1196,66 @@
         }
       },
       "odH5PhuMauNoticeRequired": false,
-      "j3RelationNoticeCleaned": false
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật ở cung Huynh Đệ thì sách ghi “ba người”.",
+          "Sách ghi cùng Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, không hòa thuận."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Huynh Đệ.",
+        "exclusionVi": "Khi cung Huynh Đệ gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít anh em (khoảng hai người); khi không có các sao này tại bản cung thì giữ vế đông anh em, hòa thuận.",
+        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Sách không nói cùng các chính tinh là cùng cung hay hội chiếu. Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số.",
+        "detailVi": "“Hòa mục” là hòa thuận, êm ấm.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Huynh Đệ; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Huynh Đệ trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu. Có nhắc tới trường hợp có Không Kiếp (hữu Không Kiếp) trong đoạn nguồn và giữ nguyên ghi chú minh bạch."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Hữu Bật ở cung Huynh Đệ thì sách ghi “ba người”.",
+          "sourceLine": "J2:570",
+          "sourceClause": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi cùng Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, không hòa thuận.",
+          "sourceLine": "J2:570",
+          "sourceClause": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:huu_bat:huynh_de:1",
+        "starId": "huu_bat",
+        "palace": "huynh_de",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "huynh_de",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "huynh_de",
+              "hostStarId": "huu_bat",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh"
+              ]
+            }
+          ]
+        }
+      }
     }
   ],
   "engineCastVerified": true

@@ -53,6 +53,43 @@
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Tài Bạch; Kình Dương chiếu hay hội về không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, câu về Kình Dương.",
         "sourceDisclosureVi": "Diễn giải câu Kình Dương ở cung Tài Bạch trong quyển 2; giữ đủ cả hai vế miếu địa và hãm địa."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Kình Dương ở cung Tài Bạch tại các chi Thìn, Tuất, Sửu, Mùi (nhập miếu) thì sinh tài giữa cảnh náo nhiệt; còn ở hãm địa (Tí, Ngọ, Mão, Dậu) thì phá tổ nghiệp, tiền tài không tụ, trọn đời khó phát đạt, chỉ kiếm sống trong những nghề vất vả, lam lũ.",
+          "sourceLine": "J2:657",
+          "sourceClause": "擎羊辰戌丑未宮鬧中生財，陷地破祖不聚終不能發達，只魚鹽汙垢中生財。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:kinh_duong:tai_bach:1",
+        "starId": "kinh_duong",
+        "palace": "tai_bach",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPBR_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "kinh_duong"
+            },
+            {
+              "op": "brightness",
+              "target": "tai_bach",
+              "star": "kinh_duong",
+              "grades": [
+                "入廟",
+                "陷地"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -101,6 +138,42 @@
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Nô Bộc; Kình Dương chiếu hay hội về không phải là tọa thủ.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, câu về Kình Dương.",
         "sourceDisclosureVi": "Diễn giải câu Kình Dương ở cung Nô Bộc trong quyển 2; giữ đủ cả vế gốc bất lợi lẫn vế nhập miếu về già."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Kình Dương ở cung Nô Bộc thường phản chủ, chiêu oán, không đắc lực, có người giúp cũng không bền lâu; nếu nhập miếu (Thìn, Tuất, Sửu, Mùi) thì đến tuổi muộn mới có thể chiêu nạp được.",
+          "sourceLine": "J2:732",
+          "sourceClause": "擎羊背主招怨不得力，有也不長久入廟晚年方可招。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:kinh_duong:no_boc:1",
+        "starId": "kinh_duong",
+        "palace": "no_boc",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPBR_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "no_boc",
+              "starId": "kinh_duong"
+            },
+            {
+              "op": "brightness",
+              "target": "no_boc",
+              "star": "kinh_duong",
+              "grades": [
+                "入廟"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -150,7 +223,47 @@
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Đà La nhập nam mệnh cát hung quyết (dòng 472).",
         "sourceDisclosureVi": "Diễn giải riêng bốn câu thơ về Đà La hãm địa ở cung Mệnh nam mệnh trong quyển 2; tách biệt với đoạn văn tổng quát ở dòng 467."
       },
-      "nativeSex": "male"
+      "nativeSex": "male",
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư (bài quyết nam mệnh), Đà La ở cung Mệnh gặp hãm địa (Dần, Thân, Tị, Hợi) thì trọn đời dễ gặp khẩu thiệt, quan phi, tài sản tiêu tán, người thân ly tán, cô độc, mọi việc làm đều không như ý.",
+          "sourceLine": "J2:472",
+          "sourceClause": "陀羅在陷不堪聞，口舌官非一世侵，財散人離人孤獨，所為所作不如心。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:da_la:menh:1",
+        "starId": "da_la",
+        "palace": "menh",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPBR_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "da_la"
+            },
+            {
+              "op": "brightness",
+              "target": "menh",
+              "star": "da_la",
+              "grades": [
+                "陷地"
+              ]
+            },
+            {
+              "op": "native_sex",
+              "sex": "male"
+            }
+          ]
+        }
+      }
     },
     {
       "unitId": "P2:kinh_duong:dien_trach:1",
@@ -194,13 +307,63 @@
         "paragraphs": [
           "Theo Toàn Thư, Kình Dương ở cung Điền Trạch nếu nhập miếu (Thìn, Tuất, Sửu, Mùi) thì trước phá sau thành; còn ở hãm địa (Tí, Ngọ, Mão, Dậu) mà gia Địa Không, Địa Kiếp thì thoái bại tổ nghiệp."
         ],
-        "conditionVi": "Kình Dương tọa thủ tại cung Điền Trạch, xét độ sáng theo bảng quyển 2; vế hãm địa còn kèm điều kiện gia Không Kiếp.",
-        "exclusionVi": "Cần cả MDC-SUPBR/1 (độ sáng) và MDC-SUPCTX/1 (phạm vi gia Không Kiếp) trước khi kích hoạt tự động.",
+        "conditionVi": "Kình Dương tọa thủ tại cung Điền Trạch, xét độ sáng theo bảng quyển 2; vế hãm địa còn kèm điều kiện gia Không Kiếp tại bản cung.",
+        "exclusionVi": "Cần đồng thời xác định độ sáng theo bảng quyển 2 Toàn Thư và phạm vi gia Không Kiếp tại bản cung trước khi kích hoạt tự động.",
         "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2; vế gia Không Kiếp phụ thuộc phán quyết phạm vi hội sao.",
         "detailVi": "“Tiên phá hậu thành” nghĩa là ban đầu hao tán rồi về sau mới gây dựng thành tựu.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Điền Trạch.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Kình Dương.",
         "sourceDisclosureVi": "Diễn giải đủ hai vế miếu địa và hãm địa gia Không Kiếp của Kình Dương ở Điền Trạch."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Kình Dương ở cung Điền Trạch nếu nhập miếu (Thìn, Tuất, Sửu, Mùi) thì trước phá sau thành; còn ở hãm địa (Tí, Ngọ, Mão, Dậu) mà gia Địa Không, Địa Kiếp thì thoái bại tổ nghiệp.",
+          "sourceLine": "J2:784",
+          "sourceClause": "擎羊入廟先破後成陷地加空劫退祖業。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:kinh_duong:dien_trach:1",
+        "starId": "kinh_duong",
+        "palace": "dien_trach",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "dien_trach",
+              "starId": "kinh_duong"
+            },
+            {
+              "op": "brightness",
+              "target": "dien_trach",
+              "star": "kinh_duong",
+              "grades": [
+                "入廟",
+                "旺地",
+                "陷地"
+              ]
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "dien_trach",
+              "hostStarId": "kinh_duong",
+              "verb": "gia",
+              "tailStars": [
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -243,13 +406,60 @@
         "paragraphs": [
           "Theo Toàn Thư, Đà La ở cung Tài Bạch thì kiếm tiền trong cảnh náo nhiệt; nếu ở hãm cung (Dần, Thân, Tị, Hợi) thì vất vả cầu tài qua ngày, còn gia Địa Không, Địa Kiếp thì tiền tài đến rồi đi, khó tụ."
         ],
-        "conditionVi": "Đà La tọa thủ tại cung Tài Bạch; vế hãm cung xét theo bảng quyển 2, vế gia Không Kiếp xét theo phạm vi tọa thủ.",
-        "exclusionVi": "Vế gia Không Kiếp cần MDC-SUPCTX/1, vế hãm cung cần MDC-SUPBR/1.",
+        "conditionVi": "Đà La tọa thủ tại cung Tài Bạch; vế hãm cung xét theo bảng quyển 2, vế gia Không Kiếp xét tại bản cung.",
+        "exclusionVi": "Vế gia Không Kiếp xét tại bản cung, vế hãm cung xét theo bảng độ sáng quyển 2 Toàn Thư.",
         "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2.",
         "detailVi": "“Đông lai tây khứ” chỉ tiền tài luân chuyển qua tay rồi tán đi.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Đà La nằm ngay trong cung Tài Bạch.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, câu về Đà La.",
         "sourceDisclosureVi": "Diễn giải đủ vế gốc, vế hãm cung và vế gia Không Kiếp."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Đà La ở cung Tài Bạch thì kiếm tiền trong cảnh náo nhiệt; nếu ở hãm cung (Dần, Thân, Tị, Hợi) thì vất vả cầu tài qua ngày, còn gia Địa Không, Địa Kiếp thì tiền tài đến rồi đi, khó tụ.",
+          "sourceLine": "J2:658",
+          "sourceClause": "陀羅鬧中生財，陷宮辛勤求財度日，加空劫東來西去。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:da_la:tai_bach:1",
+        "starId": "da_la",
+        "palace": "tai_bach",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "da_la"
+            },
+            {
+              "op": "brightness",
+              "target": "tai_bach",
+              "star": "da_la",
+              "grades": [
+                "陷地"
+              ]
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "tai_bach",
+              "hostStarId": "da_la",
+              "verb": "gia",
+              "tailStars": [
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -294,13 +504,67 @@
         "paragraphs": [
           "Theo Toàn Thư, Văn Khúc ở cung Nô Bộc nếu nhập miếu (Tị, Dậu, Sửu) thì được người dưới đắc lực; ở hãm cung (Ngọ, Tuất) thì vô duyên không phần; nếu gia Kình Đà, Hỏa Linh, Không Kiếp thì tôi tớ oán chủ mà bỏ đi."
         ],
-        "conditionVi": "Văn Khúc tọa thủ tại cung Nô Bộc; độ sáng xét theo bảng quyển 2 (nhập miếu Tị Dậu Sửu, hãm Ngọ Tuất), vế sát tinh xét theo MDC-SUPCTX/1.",
-        "exclusionVi": "Cần cả MDC-SUPBR/1 và MDC-SUPCTX/1 để đánh giá đầy đủ các vế.",
+        "conditionVi": "Văn Khúc tọa thủ tại cung Nô Bộc; độ sáng xét theo bảng quyển 2 (nhập miếu Tị Dậu Sửu, hãm Ngọ Tuất), vế gia sát tinh xét tại bản cung.",
+        "exclusionVi": "Cần xét đồng thời độ sáng theo bảng quyển 2 và phạm vi gia sát tinh tại bản cung để đánh giá đầy đủ các vế.",
         "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2; bảng độ sáng quyển 2 của Văn Khúc khác với một số bảng hiện đại ở 6 chi.",
         "detailVi": "Ở các chi đắc địa (Tí, Thìn, Thân), vượng địa (Mão, Mùi, Hợi) hay hòa bình (Dần), câu nguồn không nêu kết luận riêng cho Nô Bộc.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Nô Bộc.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, câu về Văn Khúc.",
         "sourceDisclosureVi": "Diễn giải đủ vế nhập miếu, hãm cung và vế gia Kình Đà, Hỏa Linh, Không Kiếp."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Văn Khúc ở cung Nô Bộc nếu nhập miếu (Tị, Dậu, Sửu) thì được người dưới đắc lực; ở hãm cung (Ngọ, Tuất) thì vô duyên không phần; nếu gia Kình Đà, Hỏa Linh, Không Kiếp thì tôi tớ oán chủ mà bỏ đi.",
+          "sourceLine": "J2:728",
+          "sourceClause": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:van_khuc:no_boc:1",
+        "starId": "van_khuc",
+        "palace": "no_boc",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "no_boc",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "brightness",
+              "target": "no_boc",
+              "star": "van_khuc",
+              "grades": [
+                "入廟",
+                "旺地",
+                "陷地"
+              ]
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "no_boc",
+              "hostStarId": "van_khuc",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -345,13 +609,67 @@
         "paragraphs": [
           "Theo Toàn Thư, Văn Khúc ở cung Quan Lộc nếu miếu vượng (Tị, Dậu, Sửu, Hợi, Mão, Mùi) thì văn võ đều hợp; ở hãm cung (Ngọ, Tuất) mà đồng cung Thiên Cơ, Thái Âm thì làm lại viên có quyền quý; hội Tử Vi, Thiên Phủ, Tả Hữu thì gần bậc quân vương nắm quyền; gia Kình Đà, Hỏa Linh, Không Kiếp thì bình thường."
         ],
-        "conditionVi": "Văn Khúc tọa thủ tại cung Quan Lộc; độ sáng xét theo bảng quyển 2; các vế đồng cung/hội sao và gia sát tinh cần thêm phạm vi MDC-SUPCTX/1 và quan hệ đồng cung.",
-        "exclusionVi": "Còn vế đồng cung Thiên Cơ Thái Âm và hội Tử Phủ Tả Hữu cần xác nhận phạm vi quan hệ sao.",
+        "conditionVi": "Văn Khúc tọa thủ tại cung Quan Lộc; độ sáng xét theo bảng quyển 2; các vế đồng cung/hội sao và gia sát tinh cần xét thêm phạm vi tọa thủ và quan hệ đồng cung.",
+        "exclusionVi": "Còn vế đồng cung Thiên Cơ, Thái Âm và hội Tử Phủ, Tả Hữu cần xác nhận phạm vi quan hệ sao (COSTAR_RELATION_SCOPE).",
         "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2.",
         "detailVi": "“Tư lại” chỉ chức lại viên hành chính thời xưa.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Quan Lộc.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Văn Khúc.",
-        "sourceDisclosureVi": "Diễn giải đủ các vế miếu vượng, hãm cung đồng cung Cơ Âm, hội Tử Phủ Tả Hữu và gia sát tinh Không Kiếp."
+        "sourceDisclosureVi": "Diễn giải đủ các vế miếu vượng, hãm cung đồng cung Cơ Âm, hội Tử Phủ Tả Hữu và gia sát tinh Không Kiếp. Phạm vi quan hệ đồng cung/hội sao (COSTAR_RELATION_SCOPE: đồng cung Thiên Cơ Thái Âm, hội Tử Phủ Tả Hữu) được ghi nhận tách biệt và giữ minh bạch."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Văn Khúc ở cung Quan Lộc nếu miếu vượng (Tị, Dậu, Sửu, Hợi, Mão, Mùi) thì văn võ đều hợp; ở hãm cung (Ngọ, Tuất) mà đồng cung Thiên Cơ, Thái Âm thì làm lại viên có quyền quý; hội Tử Vi, Thiên Phủ, Tả Hữu thì gần bậc quân vương nắm quyền; gia Kình Đà, Hỏa Linh, Không Kiếp thì bình thường.",
+          "sourceLine": "J2:756",
+          "sourceClause": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:van_khuc:quan_loc:1",
+        "starId": "van_khuc",
+        "palace": "quan_loc",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "quan_loc",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "brightness",
+              "target": "quan_loc",
+              "star": "van_khuc",
+              "grades": [
+                "入廟",
+                "旺地",
+                "陷地"
+              ]
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "quan_loc",
+              "hostStarId": "van_khuc",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
       }
     }
   ],
