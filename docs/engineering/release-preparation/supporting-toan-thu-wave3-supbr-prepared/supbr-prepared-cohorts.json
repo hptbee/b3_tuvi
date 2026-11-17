@@ -348,7 +348,6 @@
               "star": "kinh_duong",
               "grades": [
                 "入廟",
-                "旺地",
                 "陷地"
               ]
             },
@@ -545,7 +544,6 @@
               "star": "van_khuc",
               "grades": [
                 "入廟",
-                "旺地",
                 "陷地"
               ]
             },
@@ -610,7 +608,7 @@
           "Theo Toàn Thư, Văn Khúc ở cung Quan Lộc nếu miếu vượng (Tị, Dậu, Sửu, Hợi, Mão, Mùi) thì văn võ đều hợp; ở hãm cung (Ngọ, Tuất) mà đồng cung Thiên Cơ, Thái Âm thì làm lại viên có quyền quý; hội Tử Vi, Thiên Phủ, Tả Hữu thì gần bậc quân vương nắm quyền; gia Kình Đà, Hỏa Linh, Không Kiếp thì bình thường."
         ],
         "conditionVi": "Văn Khúc tọa thủ tại cung Quan Lộc; độ sáng xét theo bảng quyển 2; các vế đồng cung/hội sao và gia sát tinh cần xét thêm phạm vi tọa thủ và quan hệ đồng cung.",
-        "exclusionVi": "Còn vế đồng cung Thiên Cơ, Thái Âm và hội Tử Phủ, Tả Hữu cần xác nhận phạm vi quan hệ sao (COSTAR_RELATION_SCOPE).",
+        "exclusionVi": "Còn vế đồng cung Thiên Cơ, Thái Âm và hội Tử Phủ, Tả Hữu cần xác nhận phạm vi quan hệ đồng cung và hội sao.",
         "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2.",
         "detailVi": "“Tư lại” chỉ chức lại viên hành chính thời xưa.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Quan Lộc.",

@@ -10,7 +10,7 @@
     "P2:huu_bat:thien_di:1 (J3:500 joint/different-palace)"
   ],
   "diaKiepMenhDisclosureNote": "P2:dia_kiep:menh:2 uses single-polarity UNFAVOURABLE disclosure; J2:503-504 belongs to separate male/general reading.",
-  "count": 11,
+  "count": 12,
   "cohorts": [
     {
       "unitId": "P2:loc_ton:phu_mau:1",
@@ -39,14 +39,14 @@
         "positive": {
           "input": {
             "name": "c",
-            "day": 5,
+            "day": 1,
             "month": 1,
-            "year": 1984,
-            "hour": 4,
+            "year": 1989,
+            "hour": 16,
             "gender": "nam"
           },
-          "branchId": 1,
-          "branchName": "Tí"
+          "branchId": 6,
+          "branchName": "Tị"
         },
         "negative": {
           "input": {
@@ -97,7 +97,8 @@
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
-          "MDC-SUPCTX/1#SUP-EX1"
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -152,9 +153,9 @@
         "positive": {
           "input": {
             "name": "c",
-            "day": 5,
-            "month": 5,
-            "year": 1985,
+            "day": 1,
+            "month": 4,
+            "year": 1990,
             "hour": 0,
             "gender": "nam"
           },
@@ -210,7 +211,8 @@
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
-          "MDC-SUPCTX/1#SUP-EX1"
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -265,14 +267,14 @@
         "positive": {
           "input": {
             "name": "c",
-            "day": 5,
-            "month": 5,
-            "year": 1985,
-            "hour": 6,
+            "day": 1,
+            "month": 1,
+            "year": 1991,
+            "hour": 2,
             "gender": "nam"
           },
-          "branchId": 8,
-          "branchName": "Mùi"
+          "branchId": 6,
+          "branchName": "Tị"
         },
         "negative": {
           "input": {
@@ -323,7 +325,8 @@
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
-          "MDC-SUPCTX/1#SUP-EX1"
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -433,7 +436,8 @@
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
-          "MDC-SUPCTX/1#SUP-EX1"
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -485,14 +489,14 @@
         "positive": {
           "input": {
             "name": "c",
-            "day": 5,
+            "day": 1,
             "month": 1,
             "year": 1984,
-            "hour": 16,
+            "hour": 12,
             "gender": "nam"
           },
-          "branchId": 12,
-          "branchName": "Hợi"
+          "branchId": 1,
+          "branchName": "Tí"
         },
         "negative": {
           "input": {
@@ -543,7 +547,8 @@
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
-          "MDC-SUPCTX/1#SUP-EX1"
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -598,14 +603,14 @@
         "positive": {
           "input": {
             "name": "c",
-            "day": 5,
+            "day": 1,
             "month": 1,
-            "year": 1984,
-            "hour": 6,
+            "year": 1985,
+            "hour": 2,
             "gender": "nam"
           },
-          "branchId": 1,
-          "branchName": "Tí"
+          "branchId": 3,
+          "branchName": "Dần"
         },
         "negative": {
           "input": {
@@ -628,7 +633,7 @@
           "Sách ghi thêm cát tinh thì có vui, có phúc; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thân và tâm không được yên."
         ],
         "conditionVi": "Lộc Tồn tọa thủ tại cung Phúc Đức.",
-        "exclusionVi": "Khi cung Phúc Đức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở bản cung hoặc tam phương hội chiếu thì thân tâm kém yên; ở cung đối diện đơn lẻ giữ trạng thái chưa xác định.",
+        "exclusionVi": "Khi cung Phúc Đức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế thân tâm không yên; khi không có các sao này tại bản cung thì giữ vế bình hòa.",
         "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Phúc hậu” là phúc dày, được hưởng nhiều điều tốt.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Phúc Đức; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
@@ -671,7 +676,7 @@
               "op": "supctx_zone_tail",
               "target": "phuc_duc",
               "hostStarId": "loc_ton",
-              "verb": "hoi",
+              "verb": "gia",
               "tailStars": [
                 "kinh_duong",
                 "da_la",
@@ -712,14 +717,14 @@
         "positive": {
           "input": {
             "name": "c",
-            "day": 5,
+            "day": 1,
             "month": 1,
-            "year": 1984,
-            "hour": 8,
+            "year": 1991,
+            "hour": 4,
             "gender": "nam"
           },
-          "branchId": 12,
-          "branchName": "Hợi"
+          "branchId": 1,
+          "branchName": "Tí"
         },
         "negative": {
           "input": {
@@ -742,7 +747,7 @@
           "Sách ghi thêm cát tinh thì một đời ít lo; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hội lại thì nhọc lòng, kém yên."
         ],
         "conditionVi": "Hữu Bật tọa thủ tại cung Phúc Đức.",
-        "exclusionVi": "Khi cung Phúc Đức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp hội về thì nhọc lòng, kém yên; khi không hội các sao này thì giữ vế hưởng phúc tự nhiên, tuổi già giàu có.",
+        "exclusionVi": "Khi cung Phúc Đức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp tụ họp ngay tại bản cung thì xét theo vế nhọc lòng, kém yên; khi không có các sao này tại bản cung thì giữ vế sinh bình phúc lộc toàn mỹ.",
         "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Phúc lộc toàn mỹ” là phúc và lộc đều đầy đủ, tốt đẹp.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Phúc Đức; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
@@ -785,7 +790,7 @@
               "op": "supctx_zone_tail",
               "target": "phuc_duc",
               "hostStarId": "huu_bat",
-              "verb": "hoi",
+              "verb": "gia",
               "tailStars": [
                 "kinh_duong",
                 "da_la",
@@ -826,14 +831,14 @@
         "positive": {
           "input": {
             "name": "c",
-            "day": 5,
-            "month": 1,
-            "year": 1984,
+            "day": 1,
+            "month": 6,
+            "year": 1987,
             "hour": 10,
             "gender": "nam"
           },
-          "branchId": 4,
-          "branchName": "Mão"
+          "branchId": 9,
+          "branchName": "Thân"
         },
         "negative": {
           "input": {
@@ -885,7 +890,8 @@
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
           "MDC-SUPCTX/1#SUP-EX1",
-          "MDC-SUPCTX/1#SUP-SOLO"
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -947,7 +953,7 @@
             "name": "c",
             "day": 5,
             "month": 1,
-            "year": 1984,
+            "year": 1992,
             "hour": 18,
             "gender": "nam"
           },
@@ -1004,7 +1010,8 @@
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
           "MDC-SUPCTX/1#SUP-EX1",
-          "MDC-SUPCTX/1#SUP-SOLO"
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -1121,7 +1128,8 @@
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
-          "MDC-SUPCTX/1#SUP-EX1"
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -1173,9 +1181,9 @@
         "positive": {
           "input": {
             "name": "c",
-            "day": 5,
+            "day": 1,
             "month": 1,
-            "year": 1984,
+            "year": 1987,
             "hour": 2,
             "gender": "nam"
           },
@@ -1231,7 +1239,8 @@
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPCTX_ADOPTION",
         "requiredDecisions": [
-          "MDC-SUPCTX/1#SUP-EX1"
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
           "op": "and",
@@ -1251,6 +1260,122 @@
                 "da_la",
                 "hoa_tinh",
                 "linh_tinh"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:dien_trach:2",
+      "supersedes": "P2:loc_ton:dien_trach:1",
+      "starId": "loc_ton",
+      "palace": "dien_trach",
+      "tier": "CLEAN_SUCCESSOR",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2"
+      ],
+      "j2Line": 783,
+      "j2LineSha256": "b56f54f79ca3124c081ade6db8f529e99994f5ea751257cd724f4acc40ec8e92",
+      "clause": "祿存田園多旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。",
+      "baseSegments": [
+        "祿存田園多旺自置"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "PROPERTY"
+      ],
+      "j3RelationExtraRemoved": false,
+      "j3Note": null,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1985,
+            "hour": 4,
+            "gender": "nam"
+          },
+          "branchId": 3,
+          "branchName": "Dần"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 5,
+          "branchName": "Thìn"
+        }
+      },
+      "odH5PhuMauNoticeRequired": false,
+      "j3RelationNoticeCleaned": false,
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Điền Trạch chủ về điền sản tự gây dựng, dồi dào; nếu không bị sát tinh xâm phạm tại bản cung thì giữ được cơ nghiệp ổn định.",
+          "Trường hợp tại bản cung có gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì điền sản bị chiết giảm, ít tụ giữ."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Điền Trạch; vế cát lợi áp dụng khi bản cung không gia các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp.",
+        "exclusionVi": "Khi cung Điền Trạch gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế điền sản ít tụ; vế hội cát tinh thừa tổ nghiệp giữ tách biệt phạm vi.",
+        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải khẳng định chắc chắn về tài sản hay nhà đất.",
+        "detailVi": "Giữ nguyên cả hai vế thuận và bất lợi của câu nguồn J2:783, thay thế bản ghi cũ vốn chưa mã hóa vế gia sát tinh.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Lộc Tồn nằm ngay trong cung Điền Trạch; Lộc Tồn chiếu hay hội về không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Lộc Tồn (J2:783).",
+        "sourceDisclosureVi": "Bản kế nhiệm P2:loc_ton:dien_trach:2 giữ đủ cả vế cát lợi lẫn vế bất lợi gia Kình Đà Hỏa Linh Không Kiếp của J2:783 (thay thế bản P2:loc_ton:dien_trach:1 cũ)."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Điền Trạch chủ về điền sản tự gây dựng, dồi dào; nếu không bị sát tinh xâm phạm tại bản cung thì giữ được cơ nghiệp ổn định.",
+          "sourceLine": "J2:783",
+          "sourceClause": "祿存田園多旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Trường hợp tại bản cung có gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì điền sản bị chiết giảm, ít tụ giữ.",
+          "sourceLine": "J2:783",
+          "sourceClause": "祿存田園多旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:loc_ton:dien_trach:2",
+        "supersedes": "P2:loc_ton:dien_trach:1",
+        "starId": "loc_ton",
+        "palace": "dien_trach",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "dien_trach",
+              "starId": "loc_ton"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "dien_trach",
+              "hostStarId": "loc_ton",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
               ]
             }
           ]
