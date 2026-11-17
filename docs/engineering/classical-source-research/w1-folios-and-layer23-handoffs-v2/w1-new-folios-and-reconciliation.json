@@ -1,0 +1,1236 @@
+{
+  "schema": "b3.classical-source-research.w1-folios-and-reconciliation/2",
+  "packetId": "w1-folios-and-layer23-handoffs-v2",
+  "generatedAt": "2026-11-18",
+  "baselineCommit": "fe40f2c88249b44b081346d83e4ba6065dc4ed43",
+  "baselinePrChain": [
+    "#718 historical-editions-witness-v1 (2943362a)",
+    "#719 supporting-wave12-reconciliation (18125c31)",
+    "#720 cross-school-comparative-v1 (9af765ef)",
+    "#721 external-ziwei-deep-comparison-v2 (1d39662e)",
+    "#722 evidence-candidates-and-handoffs-v1 (fe40f2c8)"
+  ],
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "modernCopyrightedTextExcluded": true,
+    "sourceFidelity": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "noCaptchaOrPaywallBypass": true,
+    "policyNote": "AI visual inspection of National Archives of Japan (NAJ) W1 woodblock plates resolves recension drift and surfaces internal structural facts, but never replaces formal human paleographic verification (HW-*), authenticates an edition, clears rights, or authorizes publication."
+  },
+  "quarantinePolicy": {
+    "excludedSourcesSummary": "Zero prose, annotations, or unverified modern heuristics are copied or cited from CC BY-NC-SA 4.0 Master Ni files, unverbatim modern classic compilations (0/75), or 2016 Xinyitang ISBN 9789888317127 annotations and dependent commercial/web Jielan editions. See #721 patterns-and-classics-audit.json (51-entry quarantine ledger) and #718 edition-witness-matrix.json.",
+    "forbiddenEvaluativeNumericKeys": [
+      "score",
+      "weight",
+      "points",
+      "confidence",
+      "rank",
+      "percentage",
+      "ratio"
+    ]
+  },
+  "newNajW1Folios": {
+    "witnessId": "NAJ_子060-0001_W1",
+    "acquisitionCount": 16,
+    "allSucceededHttp200": true,
+    "blockedOrFailedCount": 0,
+    "folios": [
+      {
+        "id": "W1-W2D-01",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0074",
+        "relativePath": "stream-w2-d/v1_f0074.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812185700/iiif/M2019050811103249305_0074.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 625734,
+        "sha256": "ab9ff5719c9b873fb8582010ca26f6af6c7a5ab52527577f9a6d4c14c80d37fa",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 二",
+        "plateReadings": [
+          "安紫微 tail (74R c1-2: 從酉宮起紫微庶無差悞...)",
+          "○安十二宮例〔男女俱從逆轉 / 切記莫順去〕 (74R c3-5: 一命宮..十二父母)",
+          "○起五寅例 (74R c6-8)",
+          "○六十花甲子納音歌 (74R c9-74L c9)",
+          "○安南北斗諸星訣 heading (74L c10)"
+        ],
+        "unverifiedGlyphs": []
+      },
+      {
+        "id": "W1-W2D-02",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0075",
+        "relativePath": "stream-w2-d/v1_f0075.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812185800/iiif/M2019050811103249305_0075.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 614688,
+        "sha256": "03fef6ff376d29dca0f06db368933ed38bb81b07939a961356d9777fa82fa9b6",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 三",
+        "plateReadings": [
+          "安南北斗諸星 verse (75R c1-3)",
+          "○安文昌文曲星訣〔論本生時〕 (75R c4-9: c6 contains solid black ink block 墨釘 covering ~7 glyph slots where 順到生時是本鄉 would sit)",
+          "○安左輔右弼星訣〔論本生月〕 (75R c10-75L c5: c2 prints 逆至生月便調停, NOT 正月; c4 omits 戌: 右弼從宮逆轉)",
+          "○安天魁天鉞訣〔論本生年干〕 (75L c6-9: 甲戊庚牛羊 乙己鼠猴鄉 六辛逢馬虎 壬癸兔蛇藏 丙丁猪鷄位 此定貴人方)",
+          "○安天馬星訣〔論本生年支〕 heading (75L c10)"
+        ],
+        "unverifiedGlyphs": [
+          "75R c6: 墨釘 ink block masking ~7 character slots",
+          "75R c9: 餘宮[星?]此 ambiguous/damaged glyph before 此",
+          "75L c1: 是貴[做/倣?] ambiguous closing glyph"
+        ]
+      },
+      {
+        "id": "W1-W2D-03",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0076",
+        "relativePath": "stream-w2-d/v1_f0076.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812185900/iiif/M2019050811103249305_0076.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 607139,
+        "sha256": "1f024907e1be478e3af04478a65e9a60f0de6b28edf40f479bad52fa1025fdae",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 四",
+        "plateReadings": [
+          "天馬 verse + prose note (76R c1-5: 寅午戌人馬居申... 在亥 / 在巳)",
+          "○安祿存星訣〔論本生年干〕 (76R c6-8)",
+          "○安擎羊陀羅二星訣 (76R c9-76L c3)",
+          "○安火鈴二星訣 (76L c4-6: 亥卯未人酉戌房 — literal 酉, no direction clause printed)",
+          "○安祿權科忌四星變化訣〔論生年干挨次而化〕 (76L c7-10: 挨次 clear, 庚日武同相為首, 辛巨陽曲昌至臨, 壬梁紫府武宿是 with 天府)"
+        ],
+        "unverifiedGlyphs": [
+          "76R c6: 甲生祿存在寅[宮/官] minor stroke ambiguity"
+        ]
+      },
+      {
+        "id": "W1-W2D-04",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0077",
+        "relativePath": "stream-w2-d/v1_f0077.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812186000/iiif/M2019050811103249305_0077.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 613461,
+        "sha256": "e8062652cbb9965a89b2d73d54569a89747fa2ca69ef20ac5a9b3b96d46a093f",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 五",
+        "plateReadings": [
+          "四星變化訣 tail + 甲 example (77R c1-3)",
+          "○天空地劫訣〔論本生時〕 (77R c4-7: 亥上起子順安劫 逆回便是天空鄉 — 天空-only, 0 occurrences of 地空)",
+          "○安天傷天使訣 (77R c8-77L c2: 77R c10 prints 命後六宮; 77L c1-2 prints 身與命歲限夾在傷使中間謂之 / 奴夾地 vs WS2 加夾地)",
+          "○安十二宮太歲殺祿神歌訣 (77L c3-9: 博士十二神 verse, 陽男陰女順推輪陰男陽女逆流行)"
+        ],
+        "unverifiedGlyphs": [
+          "77L c2: 奴夾地 woodblock anomaly requiring human check against WS2 加夾地"
+        ]
+      },
+      {
+        "id": "W1-W2D-05",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0078",
+        "relativePath": "stream-w2-d/v1_f0078.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812186100/iiif/M2019050811103249305_0078.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 599446,
+        "sha256": "c818af515a5c439ea3441c083d567058753f312a98e1c2352277b2ceac215b5d",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 六?",
+        "plateReadings": [
+          "○安天刑天姚星訣 (78R c1-3: 天刑酉起正順 / 天姚丑起正順)",
+          "○安三台八座二星訣 (78R c4-6: 左輔順至生日 / 右弼逆至生日)",
+          "○安天哭天虛星訣〔論本生年支〕 (78R c7-9: 哭逆巳兮虛順未 數到生年便居中)",
+          "○安龍池鳳閣訣〔論本生年支〕 (78R c10-78L c1: 龍池子順辰 鳳閣子戌逆)",
+          "○安台輔訣 (78L c2-3: 午起子順至生時)",
+          "○安封誥訣 (78L c4-5: 寅起子順至生時)",
+          "○安長生沐浴冠帶臨官帝旺衰病死墓絕胎養〔男命順 / 女命逆〕 (78L c6-8: literal 男命順女命逆, contradicted by 卷之六 charts)",
+          "○安紅鸞天喜訣 (78L c9-10: 卯上起子逆數之 數到當生太歲支 坐守此宮紅鸞位)"
+        ],
+        "unverifiedGlyphs": [
+          "78R margin: folio number [六?] blurred; frame 0079 also prints 卷之三 六"
+        ]
+      },
+      {
+        "id": "W1-W2D-06",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0079",
+        "relativePath": "stream-w2-d/v1_f0079.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812186200/iiif/M2019050811103249305_0079.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 611372,
+        "sha256": "960157d46ee5b81304d8f9b25172378c1c08d2327aa87c7e99c183f3afd580ea",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 六",
+        "plateReadings": [
+          "紅鸞天喜 tail (79R c1-2: 老人必主[喪?]其[妻?], matching w1_juan3_f79_C.txt)",
+          "○安喪門白虎吊客官府四飛星訣 (79R c3-7: 流年太歲前二位是喪門後二位是吊客...)",
+          "○安斗君訣〔即月將星〕 (79R c8-79L c2)",
+          "○安天德月德解神訣 (79L c3-6)",
+          "○安飛天三殺訣〔即奏書將軍直符〕 (79L c7-10)"
+        ],
+        "unverifiedGlyphs": [
+          "79R c1 foot: [喪/喜]其[妻?] smudge/print wear",
+          "79R margin: folio number uncertain"
+        ]
+      },
+      {
+        "id": "W1-W2D-07",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0080",
+        "relativePath": "stream-w2-d/v1_f0080.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812186300/iiif/M2019050811103249305_0080.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 586986,
+        "sha256": "2274bdebf1a7458a49f18a94ba2bc634958ac0fcec38f063aa5f06ff3b15e72b",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 七 / 八",
+        "plateReadings": [
+          "飛天三殺 closing line 此是流年三殺星 (80R c1)",
+          "○安截路空亡訣〔論本生年〕 (80R c2-4)",
+          "○安旬中空亡訣〔論本生年〕 (80R c5-7)",
+          "○安大限訣 (80R c8-10 enclosed in ruled box DV-1: 陽男陰女從命前一宮起是父母宮 / 陰男陽女從命後一宮起是兄弟宮 — NO 順行/逆行, NO startAge = Cục, remaining space blank)",
+          "○安小限訣〔不論陰陽男俱順數／不論陰陽女俱逆數〕 (80L c1-3)",
+          "○安童限訣 (80L c4-6: 一命二財三疾厄 四妻五福六官祿 餘年一[派?]順流行 十五命宮看端的)",
+          "○安命主 (80L c7-10)"
+        ],
+        "unverifiedGlyphs": [
+          "80L c5: 一[派/泒] ambiguous glyph",
+          "80L c10: [卯?=即]命主星也 carved variant"
+        ]
+      },
+      {
+        "id": "W1-W2D-08",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0081",
+        "relativePath": "stream-w2-d/v1_f0081.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812186400/iiif/M2019050811103249305_0081.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 594289,
+        "sha256": "c9cf88dff79d1e643ff6e68f00230f98d5718a1fd3ea90f5b7f5e5e0eb6e5770",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 八 / 九",
+        "plateReadings": [
+          "安命主 end + unannotated fragment (81R c1: 尋貪狼星即命主也 左輔隨丑至午 右弼隨亥至午)",
+          "○安身主 (81R c2-3: 巳亥人天機[主] — prints 主 instead of 星)",
+          "○論安金鎖鐵蛇關 (81R c4-10)",
+          "○定男女竹羅三限 (81L c1-4)",
+          "○定十二宮弱強 (81L c5-7)",
+          "○定十二宮星辰落閑宮 start (81L c8-10: 紫微子辰亥, 貪狼寅申, 天相辰...)"
+        ],
+        "unverifiedGlyphs": [
+          "81R c3: 天機[主] block variant vs 星"
+        ]
+      },
+      {
+        "id": "W1-W2D-09",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0082",
+        "relativePath": "stream-w2-d/v1_f0082.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812186500/iiif/M2019050811103249305_0082.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 608966,
+        "sha256": "8106dbe2f691d531a00a1b2e0003fbfec7a4c26439ca90cca86110b28c802459",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 九 / 十",
+        "plateReadings": [
+          "落閑宮 tail (82R c1-3: ...戌, 七殺辰亥, 天梁巳酉, 天機巳, 破軍巳申, 武曲申 — 8 stars total)",
+          "○安流祿流羊流陀訣 (82R c4-8)",
+          "○論星辰生剋制化 (82R c9-82L c3)",
+          "○論諸星分屬南北斗化吉凶并分屬五行 start (82L c4-10: 紫微..廉貞)"
+        ],
+        "unverifiedGlyphs": []
+      },
+      {
+        "id": "W1-W2D-10",
+        "vol": "v1",
+        "itemId": "4468520",
+        "frame": "0083",
+        "relativePath": "stream-w2-d/v1_f0083.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812186600/iiif/M2019050811103249305_0083.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 594615,
+        "sha256": "43506cedb00f5660d2f0a60aa1ab97261f26c247e9c5b1b342559a302221eedb",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之三 十 / 十一",
+        "plateReadings": [
+          "南北斗 continuation (83R c1-10: 武曲 為財帛[王?=主]..文昌)",
+          "南北斗 tail (83L c1-10: 文曲, 輔弼, 18 正曜 summary, 魁鉞/天馬, 擎羊, 陀羅, 火鈴, 天空地劫, 天傷天使, 化祿, 化權)"
+        ],
+        "unverifiedGlyphs": [
+          "83R c1: 為財帛[王?=主]",
+          "83R c6: 天相 化[印?] smudged"
+        ]
+      },
+      {
+        "id": "W1-W2D-11",
+        "vol": "v2",
+        "itemId": "4469314",
+        "frame": "0031",
+        "relativePath": "stream-w2-d/v2_f0031.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812194300/iiif/M2019050811103949308_0031.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 630257,
+        "sha256": "c3cbe2a6d6d88ba5a0bb36a8d47af66fe6f8832b480c579346710837cc73168e",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之五 二 / 三",
+        "plateReadings": [
+          "○論男女命同異 opening (v2_f0031 L c6-8; c8 prints 田宅妻妾疾厄宮 vs WS3 奴僕)"
+        ],
+        "unverifiedGlyphs": []
+      },
+      {
+        "id": "W1-W2D-12",
+        "vol": "v2",
+        "itemId": "4469314",
+        "frame": "0032",
+        "relativePath": "stream-w2-d/v2_f0032.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812194400/iiif/M2019050811103949308_0032.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 617233,
+        "sha256": "804a6a3d0641bc92ae6aeadd1077b25167fc32a11e424b8dbf81f7fb54bd9013",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之五 三 back / 四",
+        "plateReadings": [
+          "女命先看身命吉凶...若桃花刑殺要敗絕空亡為吉若諸吉廟旺不佳雖是艱辛貧困亦不為下賤夭折...以官祿遷移七宮為陷 (v2_f0032 R c1-6: verbatim 為吉, 不/佳, 七宮為陷 vs WS3/DJ3 為兇/則佳/七殺)",
+          "○論小兒命 & ○定小兒生時訣 (v2_f0032 R c7 - L)"
+        ],
+        "unverifiedGlyphs": [
+          "32R c8: 大耗[臭/鼻][仰/作]唇",
+          "32R c10: 帝[祿/?][盛/?]"
+        ]
+      },
+      {
+        "id": "W1-W2D-13",
+        "vol": "v2",
+        "itemId": "4469314",
+        "frame": "0065",
+        "relativePath": "stream-w2-d/v2_f0065.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812197700/iiif/M2019050811103949308_0065.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 594954,
+        "sha256": "06c1cc3c94e78945b87e64852c7ff8c45d7442da5c212d1d4165cf09357195fa",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之六 二",
+        "plateReadings": [
+          "Chart 2: 子路之命 (癸丑 陰男 木三局 died 32 甲申; 命=申/兄弟=未; 大限 in 巳; 癸 破巨陰貪; 長生 ccw)",
+          "Chart 3: 顏亞聖命 (辛酉 陰男 木三局 died 32 壬辰; 命=寅/兄弟=丑; 大限 in 亥 + prose 大限七殺重逢; 辛 巨陽曲昌; 長生 ccw)"
+        ],
+        "unverifiedGlyphs": []
+      },
+      {
+        "id": "W1-W2D-14",
+        "vol": "v2",
+        "itemId": "4469314",
+        "frame": "0066",
+        "relativePath": "stream-w2-d/v2_f0066.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812197800/iiif/M2019050811103949308_0066.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 600543,
+        "sha256": "4bea5cc5807dfbb6dd9d1ea8729607730ac26d3eb5021f47cbe601e6c3ace61a",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之六 三",
+        "plateReadings": [
+          "Chart 4: 孟軻之命 ([丙/庚?]申 陽男 金四局 died 55 甲寅; 命=辰/父母=巳; 大限 in 戌 + prose 大限地網逢鈴; 庚 rules 太陽祿/武曲權/太陰天同科/天相忌 + 祿存申/羊酉/陀未; 長生 cw)",
+          "Chart 5: 端木賜命 (乙卯 陰男 土五局 died 41 乙未; 計算 命=卯/兄弟=寅; prose 三十五歲大限入亥; 乙 機梁紫 + 酉(忌) near 文昌/太陰; 長生 ccw)"
+        ],
+        "unverifiedGlyphs": [
+          "v2_f0066 R: 孟軻 stem glyph looks like [丙/庚?] although chart placements follow 庚",
+          "v2_f0066 L: 端木賜 diagram shifts 命垣 to 丑 and 大限 to 戌 while prose states 三十五歲大限入亥; (忌) circle position between 文昌 and 太陰 in 酉 needs human sign-off"
+        ]
+      },
+      {
+        "id": "W1-W2D-15",
+        "vol": "v2",
+        "itemId": "4469314",
+        "frame": "0067",
+        "relativePath": "stream-w2-d/v2_f0067.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812197900/iiif/M2019050811103949308_0067.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 613852,
+        "sha256": "7496efe3ec002e677e829702609492f2038671b19598cdccb1b3f5c1bb33238b",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之六 四",
+        "plateReadings": [
+          "Chart 6: 子羔之命 (壬子 陽男 金四局 died 45 丙申; 命=卯/父母=辰; 大限 in 申 + prose 四十四歲入大限在申宮; 壬 天梁祿/紫微權/天府科 in 未/武曲忌; 長生 cw)",
+          "Chart 7: 冉求之命 (乙卯 陰男 土五局 died 65 己未; 命=卯/兄弟=寅; 大限 in 申 + prose 大限天傷; 長生 ccw)"
+        ],
+        "unverifiedGlyphs": [
+          "v2_f0067 L: 冉求 Tứ Hóa circles not visible/faint — needs human check"
+        ]
+      },
+      {
+        "id": "W1-W2D-16",
+        "vol": "v2",
+        "itemId": "4469314",
+        "frame": "0068",
+        "relativePath": "stream-w2-d/v2_f0068.jpg",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812198000/iiif/M2019050811103949308_0068.jp2/full/2400,/0/default.jpg",
+        "httpStatus": 200,
+        "bytes": 603383,
+        "sha256": "987076c7bec7f122545fce2c558021c1857faabd524800cd989c3e633837b60f",
+        "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+        "expertVerified": false,
+        "folioMargin": "卷之六 五",
+        "plateReadings": [
+          "Chart 8: 子產之命 (癸丑 陰男 金四局 died 64 丙辰; 命=子/兄弟=亥; 大限 in 午 [54-63 from 亥 vs 64-73 from 子 boundary]; 癸 破巨陰貪; 長生 ccw)",
+          "Chart 9: 蘇丞相命 (辛未 陰男 土五局 died 34 甲辰; 命=丑/兄弟=子; prose 大限入地網 [戌 25-34 from 子]; 辛 巨陽曲昌; 長生 ccw)"
+        ],
+        "unverifiedGlyphs": [
+          "v2_f0068 R: 子產 age 64 sits on the 54-63 / 64-73 decade boundary",
+          "v2_f0068 L: 蘇丞相 diagram shifts 天相/大限 into Row 1 Col 3/4 while prose specifies 大限入地網 (戌)"
+        ]
+      }
+    ]
+  },
+  "streamBStagedNajW1Plates": {
+    "count": 10,
+    "plates": [
+      {
+        "relativePath": "stream-b/naj_w1/v2_f0003.jpg",
+        "bytes": 597646,
+        "sha256": "52b479b0a15175a68083d5d1b0d201aac57ffc71c7388166947b97d92e6194c8",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191500/iiif/M2019050811103949308_0003.jp2/full/2400,/0/default.jpg",
+        "scope": "huynh_de:liem_trinh (R5-6 ends cleanly at 有尅且不和)",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/v2_f0006.jpg",
+        "bytes": 612031,
+        "sha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191800/iiif/M2019050811103949308_0006.jp2/full/2400,/0/default.jpg",
+        "scope": "phu_the:thien_ma (L8 standalone 天馬坐妻宮必主得妻才加吉星同主貴美夫婦)",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/v2_f0015.jpg",
+        "bytes": 632563,
+        "sha256": "2bb7f6e5b4656bae0fea9c6290461bd2f9f3daece3165a68399f91949952096a",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192700/iiif/M2019050811103949308_0015.jp2/full/2400,/0/default.jpg",
+        "scope": "thien_di:thien_phu (R9-10 貴人扶持) & thai_am (L1-2 天机同欠寧靜)",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/v2_f0017.jpg",
+        "bytes": 613512,
+        "sha256": "4c9736f1c38709e6bb63b1b4b4b7b1c89547acafc15612b0aea2b45a4c013e6c",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192900/iiif/M2019050811103949308_0017.jp2/full/2400,/0/default.jpg",
+        "scope": "no_boc:liem_trinh (R5-6 天府同多奴多婢) & cu_mon (L6-7 天机同不一心)",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/crop_v2_f0017_liemtrinh.jpg",
+        "bytes": 231077,
+        "sha256": "463d7e1d8bc97563533bdee6fb499c481ce0f7e1f02bc1add5c97e9795011617",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192900/iiif/M2019050811103949308_0017.jp2/3300,800,700,3400/full/0/default.jpg",
+        "scope": "high-res crop confirming 天府同多奴多婢",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/v2_f0019.jpg",
+        "bytes": 611419,
+        "sha256": "743ff61ab9379522fc1222a541cb74de94a7a5e48036744fb660eda555dcf24a",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193100/iiif/M2019050811103949308_0019.jp2/full/2400,/0/default.jpg",
+        "scope": "quan_loc:thien_co (不見), thai_duong (更加科權祿), vu_khuc (財賦), thien_dong (太陰同加權祿吉美天梁同權貴太陰同陷宮胥吏論)",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/v2_f0024.jpg",
+        "bytes": 608237,
+        "sha256": "82a49f16af47a18bd43eaa64e23a721f215eadc0a75ed3171c41ac7ff00cfc89",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193600/iiif/M2019050811103949308_0024.jp2/full/2400,/0/default.jpg",
+        "scope": "phuc_duc:tu_vi (R3-4 天府同享福終身) & vu_khuc (L1-3 加羊陀操心得財)",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/v2_f0025.jpg",
+        "bytes": 602337,
+        "sha256": "63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193700/iiif/M2019050811103949308_0025.jp2/full/2400,/0/default.jpg",
+        "scope": "phuc_duc:that_sat (R8-L1 女人單居福德必為娼婢) & van_khuc (L4-5 standalone entry)",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/crop_v2_f0025_vankhuc.jpg",
+        "bytes": 254138,
+        "sha256": "da48e04738aa590a9db257f3b24adca57e9fc43c0ceceac4f37ee0db0d75b830",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193700/iiif/M2019050811103949308_0025.jp2/1200,800,800,3400/full/0/default.jpg",
+        "scope": "high-res crop confirming 文曲廟旺享福一世安逸...",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/naj_w1/v2_f0064.jpg",
+        "bytes": 583431,
+        "sha256": "0eabfa0b2359fb67dc2464e19bced8ed66d5fccd5e6ac6c5759957cda84752f2",
+        "iiifImageUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812197600/iiif/M2019050811103949308_0064.jp2/full/2400,/0/default.jpg",
+        "scope": "卷之五 end (五卷終) + 卷之六 start (命圖 / 孔仲尼命)",
+        "expertVerified": false
+      }
+    ],
+    "otherExternalWitnesses": [
+      {
+        "relativePath": "7502.pdf",
+        "bytes": 2105566,
+        "sha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e",
+        "scope": "Chen Chaoyin (2021) 成大中文學報 75 pp. 33-74; pp. 60-62 prove Toyo Bunko 全集 listed under 無〈序〉 (REC-TB-01)",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/ncc_preview/12865_P_1655225484912.jpg",
+        "bytes": 90009,
+        "sha256": "c280e4bcaa9792636685b48e5a6873a6aad9730a52dcf65a3c36e510084d4d5b",
+        "scope": "1581 捷覽 Leaf 3 中天諸凶星曜 listing 地空 without 天空",
+        "expertVerified": false
+      },
+      {
+        "relativePath": "stream-b/ncc_preview/12865_P_1655225484096.jpg",
+        "bytes": 87316,
+        "sha256": "1f36ec0ba6d7ca332ccd4c6707b91729312e79a05047dcb0ec9571aff612e15b",
+        "scope": "1581 捷覽 Leaf 5 TOC ○安天空訣 + 9 extra stars absent in W1 v1_f0074-0083",
+        "expertVerified": false
+      }
+    ]
+  },
+  "verifiedW1Findings": {
+    "juan3Frames0074To0083": {
+      "tuHoa_v1_f0076L_77R": {
+        "frame": "v1_f0076 L cols 7-10 & v1_f0077 R cols 1-3",
+        "heading": "○安祿權科忌四星變化訣〔論生年干挨次而化〕",
+        "aiCiVerified": "挨次而化 (扌+矣 + 次, not 挟火; resolves HWSR-07)",
+        "canhRow": "庚日武同相為首 (太陽 Lộc, 武曲 Quyền, 天同 Khoa, 天相 Kỵ — GYWTX, not 陽武陰同)",
+        "tanRow": "辛巨陽曲昌至臨 (巨門 Lộc, 太陽 Quyền, 文曲 Khoa, 文昌 Kỵ)",
+        "nhamRow": "壬梁紫府武宿是 (天梁 Lộc, 紫微 Quyền, 天府 Khoa [府 广+付, not 輔], 武曲 Kỵ)",
+        "allTenRows": [
+          "甲廉破武陽為伴",
+          "乙機梁紫月交侵",
+          "丙同機昌廉貞位",
+          "丁月同機巨門尋",
+          "戊貪月弼機為主",
+          "己武貪梁曲最平",
+          "庚日武同相為首",
+          "辛巨陽曲昌至臨",
+          "壬梁紫府武宿是",
+          "癸破巨陰貪狼停"
+        ]
+      },
+      "placements_v1_f0075_to_0077": {
+        "wenChangWenQu_75R": "75 R c6 has solid black ink block (墨釘) covering ~7 character slots where 順到生時是本鄉 would sit; c9 ends 餘宮[星?]此",
+        "zuoFuYouBi_75L": "75 L c1 ends 是貴[做/倣?]; c2 prints 逆至生月便調停 (生月, not WS2 正月); c4 omits 戌 (右弼從宮逆轉)",
+        "kuiYue_75L": "甲戊庚牛羊 乙己鼠猴鄉 六辛逢馬虎 壬癸兔蛇藏 丙丁猪鷄位 此定貴人方 (75 L c7-8: 丙丁猪鷄位 = 鷄/Dậu, not WS2 狗; 馬虎 order)",
+        "huoLing_76L": "亥卯未人酉戌房 (76 L c6: literal 酉, no 順/逆 direction clause printed)",
+        "tianKongOnly_77R": "亥上起子順安劫 逆回便是天空鄉 (77 R c5: 天空-only, 0 occurrences of 地空)",
+        "nuJiaDi_77L": "身與命歲限夾在傷使中間謂之 / 奴夾地 (77 L c1-2: 命 inserted + 奴夾地 woodblock anomaly vs WS2 加夾地)"
+      },
+      "frames0078To0083AndMissingStarSweep": {
+        "changShengGloss_78L_c6": "〔男命順 / 女命逆〕 (directly contradicted by all 6 陰男 worked charts in 卷之六)",
+        "anDaXianJue_80R_box": "80 R c8-10 enclosed in ruled box (DV-1): 陽男陰女從命前一宮起是父母宮 / 陰男陽女從命後一宮起是兄弟宮 (no 順/逆 clause, no startAge = Cục printed)",
+        "luoXianGong_81L_82R": [
+          "紫微: 子辰亥",
+          "貪狼: 寅申",
+          "天相: 辰戌",
+          "七殺: 辰亥",
+          "天梁: 巳酉",
+          "天機: 巳",
+          "破軍: 巳申",
+          "武曲: 申"
+        ],
+        "negativeSweepCounts": {
+          "enGuangTianGuiCount": 0,
+          "tianChuCount": 0,
+          "diKongCount": 0,
+          "tianKongCount": 5,
+          "jielanLeaf5ExtraTocStarsCount": 0,
+          "jielanLeaf5ExtraTocStarsChecked": [
+            "天官貴人",
+            "天福貴人",
+            "孤辰",
+            "寡宿",
+            "劫殺",
+            "華蓋",
+            "桃花殺",
+            "大耗殺",
+            "破碎殺"
+          ]
+        }
+      }
+    },
+    "juan4AndJuan5Findings": {
+      "phucDucTuVi_v2_f0024R": "天府同享福終身 (proving J2:790 天機同享福終身 is downstream drift) & 武曲 加羊陀操心得財 (財 not 力)",
+      "juan5FemalePolarity_v2_f0032R": {
+        "frame": "v2_f0032 R cols 1-6 (continuation of v2_f0031 L ○論男女命同異)",
+        "literalWoodblockReading": "女命先看身命吉凶如貪狼七殺擎羊則不美次看福德宮吉凶若七殺单居福德必為娼婢三看夫君四看子媳財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴格反無用以子媳夫君福德為正強田宅財帛為次強以官祿遷移七宮為陷",
+        "keyConfirmations": [
+          "Verbatim 為吉 (not 為凶/為兇) at c3 bottom",
+          "Verbatim 不 / 佳 across c3-4 (not 則佳)",
+          "Verbatim 以官祿遷移七宮為陷 (七宮, not WS3:79 / DJ3:99 七殺)",
+          "v2_f0031 L c8 confirms 田宅妻妾疾厄宮 (vs WS3 奴僕)"
+        ]
+      }
+    },
+    "juan6WorkedCharts_v2_f0064L_to_0068L": {
+      "openingFrame": "v2_f0064 L (follows 五卷終 at v2_f0064 R c10; boxed header 命圖)",
+      "chartCount": 9,
+      "provenMechanics": {
+        "startAgeEqualsCuc": "Verified across Cục values 3, 4, 5: 端木賜 (土五局 '三十五歲大限入亥' = 5+30), 子羔 (金四局 '四十四歲入大限在申宮' = 4+40), 蘇丞相 (土五局 died 34 '大限入地網' = 5+20..34), plus 子路/顏亞聖 age 32 3rd dec, 孟軻 age 55 6th dec, 冉求/孔仲尼 ages 65 & 73 7th dec.",
+        "daiHanAnchor": "DV-1 adjacent-palace anchor (陽男陰女 from 父母宮, 陰男陽女 from 兄弟宮) verified directly on 6/9 chart diagrams + prose (孔仲尼, 子路, 顏亞聖, 孟軻, 子羔, 冉求) and explicitly in prose on 2/9 charts with woodblock diagram cell shifts (端木賜, 蘇丞相), while 子產 (age 64) sits on the 54-63 / 64-73 boundary.",
+        "changShengContradiction": "All 6 陰男 charts audited in 卷之六 (子路, 顏亞聖, 端木賜, 冉求, 子產, 蘇丞相) run 長生 counter-clockwise (陽男陰女順 / 陰男陽女逆), directly contradicting v1_f0078 L c6 〔男命順 / 女命逆〕.",
+        "tuHoaChartsMatchJuan3": "孔仲尼 (庚戌) & 孟軻 (庚申 rules) plot 天相(忌) & 天同(科); 顏亞聖 (辛酉) & 蘇丞相 (辛未) plot 太陽(權); 子羔 (壬子) plots 天府(科); 端木賜 (乙卯) & 子路/子產 (癸丑) follow 乙/癸."
+      },
+      "charts": [
+        {
+          "index": 1,
+          "plate": "stream-b/naj_w1/v2_f0064.jpg",
+          "subject": "孔仲尼命",
+          "stemBranch": "庚戌",
+          "yinYangGender": "陽男",
+          "cuc": "土五局",
+          "deathAgeAndYear": "73 (壬戌)",
+          "menhBranch": "子",
+          "daiHanAnchor": "父母=丑 (DV-1)",
+          "daiHanObserved": "Diagram & prose: 大限 in 未 (7th dec 65-74 from 丑 cw)",
+          "tuHoaObserved": "太陽(祿) in 午, 武曲(權) in 巳, (科) in 辰 (天同+文曲), (忌) in 亥 (天相)",
+          "changShengDirection": "cw (申->酉->戌)"
+        },
+        {
+          "index": 2,
+          "plate": "stream-w2-d/v2_f0065.jpg",
+          "subject": "子路之命",
+          "stemBranch": "癸丑",
+          "yinYangGender": "陰男",
+          "cuc": "木三局",
+          "deathAgeAndYear": "32 (甲申)",
+          "menhBranch": "申",
+          "daiHanAnchor": "兄弟=未 (DV-1)",
+          "daiHanObserved": "Diagram: 大限 in 巳 (3rd dec 23-32 from 未 ccw)",
+          "tuHoaObserved": "破軍(祿), 巨門(權), 太陰(科), 貪狼(忌)",
+          "changShengDirection": "ccw (亥->戌->酉)"
+        },
+        {
+          "index": 3,
+          "plate": "stream-w2-d/v2_f0065.jpg",
+          "subject": "顏亞聖命",
+          "stemBranch": "辛酉",
+          "yinYangGender": "陰男",
+          "cuc": "木三局",
+          "deathAgeAndYear": "32 (壬辰)",
+          "menhBranch": "寅",
+          "daiHanAnchor": "兄弟=丑 (DV-1)",
+          "daiHanObserved": "Diagram & prose: 大限 in 亥 (3rd dec 23-32 from 丑 ccw; '大限七殺重逢')",
+          "tuHoaObserved": "巨門(祿), 太陽(權), 文曲(科), 文昌(忌)",
+          "changShengDirection": "ccw (亥->戌->酉)"
+        },
+        {
+          "index": 4,
+          "plate": "stream-w2-d/v2_f0066.jpg",
+          "subject": "孟軻之命",
+          "stemBranch": "[丙/庚?]申",
+          "yinYangGender": "陽男",
+          "cuc": "金四局",
+          "deathAgeAndYear": "55 (甲寅)",
+          "menhBranch": "辰",
+          "daiHanAnchor": "父母=巳 (DV-1)",
+          "daiHanObserved": "Diagram & prose: 大限 in 戌 (6th dec 54-63 from 巳 cw; '大限地網逢鈴')",
+          "tuHoaObserved": "太陽(祿) 申, 武曲(權) 未, (科) 午 (太陰+天同), (忌) 酉 (天相) + 祿存申/羊酉/陀未 (庚 placements)",
+          "changShengDirection": "cw (巳->午->未)"
+        },
+        {
+          "index": 5,
+          "plate": "stream-w2-d/v2_f0066.jpg",
+          "subject": "端木賜命",
+          "stemBranch": "乙卯",
+          "yinYangGender": "陰男",
+          "cuc": "土五局",
+          "deathAgeAndYear": "41 (乙未)",
+          "menhBranch": "卯 (calc; diagram shifts 命垣 to 丑)",
+          "daiHanAnchor": "兄弟=寅 (DV-1)",
+          "daiHanObserved": "Prose: '三十五歲大限入亥' (4th dec 35-44 from 寅 ccw); diagram prints 大限 in 戌",
+          "tuHoaObserved": "天機(祿), 天梁(權), 紫微(科), (忌) in 酉 near 文昌/太陰",
+          "changShengDirection": "ccw (from shifted 未 長生)"
+        },
+        {
+          "index": 6,
+          "plate": "stream-w2-d/v2_f0067.jpg",
+          "subject": "子羔之命",
+          "stemBranch": "壬子",
+          "yinYangGender": "陽男",
+          "cuc": "金四局",
+          "deathAgeAndYear": "45 (丙申)",
+          "menhBranch": "卯",
+          "daiHanAnchor": "父母=辰 (DV-1)",
+          "daiHanObserved": "Diagram & prose: 大限 in 申 ('四十四歲入大限在申宮', 5th dec 44-53 from 辰 cw)",
+          "tuHoaObserved": "天梁(祿), 紫微(權), 天府(科) in 未, 武曲(忌)",
+          "changShengDirection": "cw (巳=長 shifted to 福德)"
+        },
+        {
+          "index": 7,
+          "plate": "stream-w2-d/v2_f0067.jpg",
+          "subject": "冉求之命",
+          "stemBranch": "乙卯",
+          "yinYangGender": "陰男",
+          "cuc": "土五局",
+          "deathAgeAndYear": "65 (己未)",
+          "menhBranch": "卯",
+          "daiHanAnchor": "兄弟=寅 (DV-1)",
+          "daiHanObserved": "Diagram & prose: 大限 in 申 (7th dec 65-74 from 寅 ccw; '大限天傷')",
+          "tuHoaObserved": "Not circled / faint (pending human visual check)",
+          "changShengDirection": "ccw (申->未->午)"
+        },
+        {
+          "index": 8,
+          "plate": "stream-w2-d/v2_f0068.jpg",
+          "subject": "子產之命",
+          "stemBranch": "癸丑",
+          "yinYangGender": "陰男",
+          "cuc": "金四局",
+          "deathAgeAndYear": "64 (丙辰)",
+          "menhBranch": "子",
+          "daiHanAnchor": "兄弟=亥 (DV-1)",
+          "daiHanObserved": "Diagram: 大限 in 午 (54-63 from 亥 vs 64-73 from 子; boundary age 64)",
+          "tuHoaObserved": "破軍(祿), 巨門(權), 太陰(科), 貪狼(忌)",
+          "changShengDirection": "ccw (亥->戌->酉)"
+        },
+        {
+          "index": 9,
+          "plate": "stream-w2-d/v2_f0068.jpg",
+          "subject": "蘇丞相命",
+          "stemBranch": "辛未",
+          "yinYangGender": "陰男",
+          "cuc": "土五局",
+          "deathAgeAndYear": "34 (甲辰)",
+          "menhBranch": "丑",
+          "daiHanAnchor": "兄弟=子 (DV-1)",
+          "daiHanObserved": "Prose: '大限入地網' (戌, 3rd dec 25-34 from 子 ccw); diagram shifts 天相/大限 to Row 1 Col 3/4",
+          "tuHoaObserved": "巨門(祿), 太陽(權), 文曲(科), 文昌(忌)",
+          "changShengDirection": "ccw (申->未->午)"
+        }
+      ]
+    }
+  },
+  "reconciliationLedger": {
+    "comparedPackets": [
+      "docs/engineering/classical-source-research/historical-editions-witness-v1/",
+      "docs/engineering/release-preparation/toyo-bunko-jielan-research-v2/",
+      "docs/engineering/release-preparation/vietnamese-source-provenance-v2/",
+      "docs/engineering/classical-source-research/evidence-candidates-and-handoffs-v1/"
+    ],
+    "items": [
+      {
+        "reconciliationId": "REC-TB-01",
+        "severity": "HIGH_FACTUAL_DISCREPANCY",
+        "affectedRepoPaths": [
+          "docs/engineering/release-preparation/toyo-bunko-jielan-research-v2/sources.json",
+          "docs/engineering/release-preparation/toyo-bunko-jielan-research-v2/README.md"
+        ],
+        "recordedStateInPr719": "sources.json:134 records luoHongxianPrefaceStatus = 'PRESENT_IN_CHEN_2021_TABLE' (and line 369 records luoPreface = 'PRESENT (per Chen Zhaoyin 2021 p. 60 table)').",
+        "verifiedEvidence": "Direct layout extraction of 7502.pdf (Chen Chaoyin 2021) pp. 60-62 (PDF pp. 28-30) confirms #718 is accurate: Chen p. 36 fn. 7 asserts Tang Qian 全集 has Luo's preface, whereas pp. 60-61 Table Rows 3-4 explicitly classify both Toyo Bunko 1942-06 全集 and merged 6-juan 金陵益軒唐謙 策天全集 under 無〈序〉 (NO PREFACE), and p. 62 prose reiterates that both Baohetang and Jinling Tang Qian prints lack Luo's preface.",
+        "disposition": "DOCUMENTED_ONLY_DO_NOT_MUTATE_PR719_HERE"
+      },
+      {
+        "reconciliationId": "REC-TB-02",
+        "severity": "OPEN_IDENTITY_GAP",
+        "affectedRepoPaths": [
+          "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+          "docs/engineering/release-preparation/toyo-bunko-jielan-research-v2/sources.json"
+        ],
+        "recordedStateInPr719": "Maema Kyōsaku (1868-1942, 在山樓) 1942 post-mortem donation alignment + closed-stack / 特別複写許可申請書 / 無断利用禁止 constraints.",
+        "verifiedEvidence": "#718 kanseki.toyobunko-lab.jp/api/item/106001887 & toyo-bunko.repo.nii.ac.jp/api/records/7031 resolve callNumber = VII-3-157 (子 › 術數), extent = 不分卷, volumes = 1冊, editionType = 鈔本 (manuscript, not woodblock 刊本), hasImage = false, collection = 前閒 (flanked by Korean MSS), and Tagawa (1970) microfilm catalog reference. Whether manuscript VII-3-157 (empty publisher/year metadata) is the physical item cited by Chen (2021) p. 60 Row 3 remains UNVERIFIED.",
+        "disposition": "REQUIRES_CLOSED_STACK_MICROFILM_OR_1993_CATALOG_INSPECTION"
+      },
+      {
+        "reconciliationId": "REC-TB-03",
+        "severity": "OPEN_CATALOG_GAP",
+        "affectedRepoPaths": [
+          "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+          "docs/engineering/release-preparation/toyo-bunko-jielan-research-v2/sources.json",
+          "docs/engineering/release-preparation/vietnamese-source-provenance-v2/sources.json"
+        ],
+        "verifiedEvidence": "Open catalog/witness gaps across BOTH packets: exact Tagawa (1970) pp. 57-69 microfilm reel ID (records/7031 lacks PDF), physicalDimensionsAndColumns, internal folio text of VII-3-157, NLK Korean MS 1143448 (71張), 1581 捷覽 Wanli 9 colophon & Anhui holding split (博物院 vs 圖書館), Luo preface presence in the 2016 2-vol hybrid edition (ISBN 9789888317127, 462 pp.), and all 12 Vietnamese/modern editions (T1 5 divergent page counts, V1 vs NLK 1143483 / CiNii BA73215453, Thiên Lương 1974 vs 1985/1986 vs 1951 BnF cb31541646d, Nguyễn Phát Lộc, Vương Đình Chi) remaining Class D gated with sourceAuthentication: UNRESOLVED and rights: UNRESOLVED.",
+        "disposition": "REQUIRES_LAWFUL_ARCHIVAL_AND_PRINT_INSPECTION"
+      },
+      {
+        "reconciliationId": "REC-CENSUS-01",
+        "severity": "DOCUMENTATION_CORRECTION",
+        "affectedRepoPaths": [
+          "docs/planning/CURRENT_STATUS.md",
+          "docs/engineering/supporting-campaign/README.md"
+        ],
+        "recordedStateInDocs": "CURRENT_STATUS.md:15 and supporting-campaign/README.md:14 report '47' prepared Wave-3 cohort units across '44' cells.",
+        "verifiedEvidence": "Direct programmatic inspection across all 6 cohort JSONs yields 47 unique unitIds across 45 distinct (starId, palace) cells: supctx (13 units / 12 cells), supctx-next-6 (6 / 6), supbr (7 / 7), supgrp (4 / 4), supset (17 / 17), wave4 (0 / 0). Only loc_ton:dien_trach has >1 prepared unit (:2, :3, :4).",
+        "disposition": "DOCUMENTED_HERE_FOR_FUTURE_DOC_REFRESH"
+      },
+      {
+        "reconciliationId": "REC-README-01",
+        "severity": "DOCUMENTATION_CORRECTION",
+        "affectedRepoPaths": [
+          "docs/engineering/classical-source-research/evidence-candidates-and-handoffs-v1/README.md"
+        ],
+        "recordedStateInPr722": "evidence-candidates-and-handoffs-v1/README.md:34 cites three pre-merge companion-branch directory strings: editions-and-witness-collation-v1/, external-engine-and-classics-audit-v1/, and cross-school-and-temporal-matrix-v1/.",
+        "verifiedEvidence": "Actual merged directories on fe40f2c8 are historical-editions-witness-v1/ (#718), external-ziwei-deep-comparison-v2/ (#721), and cross-school-comparative-v1/ (#720).",
+        "disposition": "DOCUMENTED_HERE_WITHOUT_MODIFYING_PR722"
+      }
+    ]
+  },
+  "hwPaleographicLedger": {
+    "policyRule": "Every item below stays expertVerified: false until formal human paleographer / domain-lead sign-off under docs/tuvi/RELEASE_GOVERNANCE_V2.md and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+    "priority1_executableAndReleaseBlocking": [
+      {
+        "hwId": "HW-01 / HWF-13 / HW31-B-03 / HWSR-07 / HW3-B-04",
+        "priorityTier": "Priority 1",
+        "expertVerified": false,
+        "topic": "Canh & Nhâm Tứ Hóa + 安火鈴 + 挨次",
+        "plates": [
+          "stream-w2-d/v1_f0076.jpg",
+          "stream-b/naj_w1/v2_f0064.jpg",
+          "stream-w2-d/v2_f0065.jpg",
+          "stream-w2-d/v2_f0066.jpg",
+          "stream-w2-d/v2_f0067.jpg",
+          "stream-w2-d/v2_f0068.jpg",
+          "pending NAJ plate: 冊2 f44 R c4-8"
+        ],
+        "aiVisualPlateAuditConfirmed": "v1_f0076 L c7 prints 挨次而化; c10 prints 庚日武同相為首 (GYWTX), 辛巨陽曲昌至臨, 壬梁紫府武宿是 (天府); 76 L c6 prints 亥卯未人酉戌房 (酉); 卷之六 charts plot these exact placements.",
+        "stillRequiresHumanSignOff": "Human sign-off on v1_f0076 L + acquisition/human read of 冊2 f44 R c4-8 (HW31-B-03 戌 list 天同庚) + OD-D3 L-13/L-15 ruling."
+      },
+      {
+        "hwId": "HW3-B-01 / HW31-B-01 / HW31-B-02",
+        "priorityTier": "Priority 1",
+        "expertVerified": false,
+        "topic": "魁鉞 (Canh, Bính/Đinh, Tân) & 昌曲/輔弼 placement verses",
+        "plates": [
+          "stream-w2-d/v1_f0075.jpg",
+          "stream-w2-d/v1_f0076.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "75 L c7-8 prints 六辛逢馬虎 & 丙丁猪鷄位 (鷄 = Dậu, not WS2 狗); 75 R c6 has ink block 墨釘 (~7 char slots); 75 L c2 prints 逆至生月便調停 (生月, not 正月); 75 L c4 omits 戌.",
+        "stillRequiresHumanSignOff": "Human paleographic sign-off on all placement glyphs, 墨釘 damage at 75 R c6, 75 R c9 [星?], and 75 L c1 [做/倣?]."
+      },
+      {
+        "hwId": "HW3-B-02 / HW3-B-09",
+        "priorityTier": "Priority 1",
+        "expertVerified": false,
+        "topic": "天空 = hour-based star (= Địa Không) vs 0 地空 in W1",
+        "plates": [
+          "stream-w2-d/v1_f0077.jpg",
+          "stream-b/naj_w1/v2_f0064.jpg",
+          "stream-w2-d/v2_f0065.jpg",
+          "stream-w2-d/v2_f0067.jpg",
+          "stream-w2-d/v2_f0068.jpg",
+          "stream-b/ncc_preview/12865_P_1655225484912.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "77 R c5 prints 亥上起子順安劫 逆回便是天空鄉; 0 地空 in v1_f0074-0083 or w1_*.txt; 卷之六 charts actively plot hour-based 天空 beside 地劫.",
+        "stillRequiresHumanSignOff": "Human confirmation of 77 R c4-7 + HW3-B-09 policy ruling mapping 全書 天空 to runtime Địa Không."
+      },
+      {
+        "hwId": "HW-02 / HWF-11 / HW3-B-06 / HWF-05 / HW31-A-10 / HW31-B-06 / HW31-C-12",
+        "priorityTier": "Priority 1",
+        "expertVerified": false,
+        "topic": "十二宮廟旺 chart, 祿權科忌 chart, and 閑宮 / 落閑 / 陷地 referent",
+        "plates": [
+          "stream-w2-d/v1_f0081.jpg",
+          "stream-w2-d/v1_f0082.jpg",
+          "pending: 冊1 f88-89, f49 L, f65 R, 冊2 f36 L"
+        ],
+        "aiVisualPlateAuditConfirmed": "81 L c8 - 82 R c3 verifies full 8-star 定十二宮星辰落閑宮 table.",
+        "stillRequiresHumanSignOff": "Acquisition & human verification of unacquired 冊1 f88-89, f49L, f65R, 冊2 f36L + domain ruling on 陷/閑宮 referent."
+      },
+      {
+        "hwId": "HW-06 / HW3-C-01 / HW3-C-03 / HW3-C-06 / W1-JUAN6-DAIHAN",
+        "priorityTier": "Priority 1",
+        "expertVerified": false,
+        "topic": "安大限訣 & 安童限訣 vs W1 卷之六 worked Đại Hạn charts",
+        "plates": [
+          "stream-w2-d/v1_f0080.jpg",
+          "stream-b/naj_w1/v2_f0064.jpg",
+          "stream-w2-d/v2_f0065.jpg",
+          "stream-w2-d/v2_f0066.jpg",
+          "stream-w2-d/v2_f0067.jpg",
+          "stream-w2-d/v2_f0068.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "80 R c8-10 box prints only adjacent-palace DV-1 (父母/兄弟) with 0 順/逆 or startAge; 卷之六 charts actively apply startAge = Cục (3, 4, 5) + DV-1 across 8/9 charts (+ 1 boundary).",
+        "stillRequiresHumanSignOff": "Human sign-off on 80 R/L + 卷六 charts (孟軻 [丙/庚?], 端木賜/蘇丞相 carver shifts, 子產 age 64 boundary) + HW3-C-03/06 school-profile ruling."
+      },
+      {
+        "hwId": "HW3-B-03",
+        "priorityTier": "Priority 1",
+        "expertVerified": false,
+        "topic": "長生十二神 direction (男命順/女命逆 vs 陽男陰女順/陰男陽女逆)",
+        "plates": [
+          "stream-w2-d/v1_f0078.jpg",
+          "stream-b/naj_w1/v2_f0064.jpg",
+          "stream-w2-d/v2_f0065.jpg",
+          "stream-w2-d/v2_f0066.jpg",
+          "stream-w2-d/v2_f0067.jpg",
+          "stream-w2-d/v2_f0068.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "78 L c6 prints 〔男命順 / 女命逆〕, contradicted by all 6 陰男 worked charts in 卷之六 running 長生 counter-clockwise.",
+        "stillRequiresHumanSignOff": "Human verification of 78 L c6 vs 卷之六 charts + school-profile ruling."
+      }
+    ],
+    "priority2_juan4Juan5TextualRepairsAndPolarityGates": [
+      {
+        "hwId": "HQ-01 / W1-J4-QUANLOC-THIENDONG",
+        "priorityTier": "Priority 2",
+        "expertVerified": false,
+        "topic": "quan_loc:thien_dong + adjacent thien_co / thai_duong / vu_khuc",
+        "plates": [
+          "stream-b/naj_w1/v2_f0019.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "Confirmed 太陰同加權祿吉美天梁同權貴太陰同陷宮胥吏論 + 天機不見 + 太陽更加科權祿 + 武曲財賦.",
+        "stillRequiresHumanSignOff": "Human sign-off on v2_f0019 (胥吏 vs 胥更 controls; 后太 vs 大; CSI-D-055 split)."
+      },
+      {
+        "hwId": "W1-J4-NOBOC-LIEMTRINH",
+        "priorityTier": "Priority 2",
+        "expertVerified": false,
+        "topic": "no_boc:liem_trinh & cu_mon",
+        "plates": [
+          "stream-b/naj_w1/v2_f0017.jpg",
+          "stream-b/naj_w1/crop_v2_f0017_liemtrinh.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "Confirmed 天府同多奴多婢 (fixes J2:718 天同同) and 巨門 天机同不一心 (fixes J2:722).",
+        "stillRequiresHumanSignOff": "Formal human sign-off on v2_f0017."
+      },
+      {
+        "hwId": "W1-J4-PHUCDUC-TUVI",
+        "priorityTier": "Priority 2",
+        "expertVerified": false,
+        "topic": "phuc_duc:tu_vi & vu_khuc",
+        "plates": [
+          "stream-b/naj_w1/v2_f0024.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "Confirmed 天府同享福終身 (fixes J2:790 天機同) and 武曲 加羊陀操心得財.",
+        "stillRequiresHumanSignOff": "Formal human sign-off on v2_f0024."
+      },
+      {
+        "hwId": "W1-J4-PHUCDUC-VANKHUC",
+        "priorityTier": "Priority 2",
+        "expertVerified": false,
+        "topic": "phuc_duc:van_khuc (restored omitted entry) & that_sat",
+        "plates": [
+          "stream-b/naj_w1/v2_f0025.jpg",
+          "stream-b/naj_w1/crop_v2_f0025_vankhuc.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "Confirmed standalone 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜 & 女人單居福德必為娼婢.",
+        "stillRequiresHumanSignOff": "Formal human sign-off on v2_f0025."
+      },
+      {
+        "hwId": "W1-J4-PHUTHE-THIENMA",
+        "priorityTier": "Priority 2",
+        "expertVerified": false,
+        "topic": "phu_the:thien_ma & thien_khoi_viet",
+        "plates": [
+          "stream-b/naj_w1/v2_f0006.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "Confirmed standalone entry 天馬坐妻宮必主得妻才加吉星同主貴美夫婦 (separated from 天魁天鉞; literal 才).",
+        "stillRequiresHumanSignOff": "Formal human sign-off on v2_f0006."
+      },
+      {
+        "hwId": "W1-J4-THIENDI-HUYNHDE",
+        "priorityTier": "Priority 2",
+        "expertVerified": false,
+        "topic": "thien_di:thien_phu / thai_am & huynh_de:liem_trinh",
+        "plates": [
+          "stream-b/naj_w1/v2_f0015.jpg",
+          "stream-b/naj_w1/v2_f0003.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "Confirmed v2_f0015 貴人扶持 / 天机同欠寧靜 and v2_f0003 clean ending 有尅且不和.",
+        "stillRequiresHumanSignOff": "Formal human sign-off on v2_f0015, v2_f0003, and remaining 卷之四 frames."
+      },
+      {
+        "hwId": "HW-07 / W1-J5-FEMALE-POLARITY",
+        "priorityTier": "Priority 2",
+        "expertVerified": false,
+        "topic": "W1 卷之五 female polarity inversion (桃花刑殺要敗絕空亡為吉)",
+        "plates": [
+          "stream-w2-d/v2_f0031.jpg",
+          "stream-w2-d/v2_f0032.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "Confirmed v2_f0032 R c3-6 若桃花刑殺要敗絕空亡為吉若諸吉廟旺不佳 ... 以官祿遷移七宮為陷 (vs WS3/DJ3 為兇/則佳/七殺).",
+        "stillRequiresHumanSignOff": "Formal human sign-off on v2_f0032 R + OD-INTERP-01/02 editorial policy ruling preserving both witnesses visibly."
+      }
+    ],
+    "priority3_temporalFormationsAndUnacquiredPlates": [
+      {
+        "hwId": "HW3-C-02 / HW3-C-04",
+        "priorityTier": "Priority 3",
+        "expertVerified": false,
+        "topic": "Frame 79 四飛星/斗君/天德月德解神/飛天三殺 + 77L 奴夾地",
+        "plates": [
+          "stream-w2-d/v1_f0079.jpg",
+          "stream-w2-d/v1_f0077.jpg"
+        ],
+        "aiVisualPlateAuditConfirmed": "Confirmed 79R-L verbatim against w1_juan3_f79_C.txt (incl. smudge at 79R c1 [喪?]其[妻?]); 77L c1-2 confirms 奴夾地.",
+        "stillRequiresHumanSignOff": "Human confirmation of 79R c1 [喪/喜]其[妻?], 79R margin folio, +1/+2 inclusive count for 前二位, and 77L 奴夾地."
+      },
+      {
+        "hwId": "HW-03, HW-04, HW-05, HW-08, HW3-A-01..13, HW3-B-05/07/08/11/12, HW3-C-07, HW31-A-01..05/11, HW31-B-07/08, HWSR-06",
+        "priorityTier": "Priority 3",
+        "expertVerified": false,
+        "topic": "Remaining W1 卷二 (f39-f73) and 卷五 (f36-f63) paleographic loci",
+        "plates": [
+          "stream-b/naj_w1/v2_f0064.jpg (verified 卷五 end); remaining 冊1 f40L-72R & 冊2 f36L-63L pending"
+        ],
+        "aiVisualPlateAuditConfirmed": "v2_f0064 R c1-10 verified (官祿/妻妾/奴僕/疾厄 ending 五卷終).",
+        "stillRequiresHumanSignOff": "Requires staged NAJ plate inspection + human verification across cited 卷二/卷五 frames."
+      },
+      {
+        "hwId": "HW-09, HW3-B-04 (T1), HW3-B-10, HW3-C-09, HW31-A-06/07, HWSR-05, HV-01..03, HQ-04",
+        "priorityTier": "Priority 3",
+        "expertVerified": false,
+        "topic": "Tân Biên (T1) physical/page-image checks",
+        "plates": [
+          "Outside NAJ W1 (pending physical/lawful T1 edition inspection)"
+        ],
+        "aiVisualPlateAuditConfirmed": "W1 v1_f0076 L isolates W1 reading (酉 / 太陽) from T1 variants.",
+        "stillRequiresHumanSignOff": "Human page-image verification across T1 printings."
+      },
+      {
+        "hwId": "HW-10, HW-11, HW3-A-12, HW3-C-05/08/10..12, HW31-B-04/05, HW31-C-01..12, HWF-01..04/06..10/12, HQ-02/05..10",
+        "priorityTier": "Priority 3",
+        "expertVerified": false,
+        "topic": "Domain-policy, bibliographic, and non-W1 witness gates",
+        "plates": [
+          "Catalog/archival items reconciled in REC-TB-01..03 (Toyo Bunko VII-3-157, NLK 1129884/1143448, 2016 hybrid facsimile)"
+        ],
+        "aiVisualPlateAuditConfirmed": "Reconciled between #718 and #719.",
+        "stillRequiresHumanSignOff": "Owner/domain-lead decisions and lawful archival access."
+      }
+    ]
+  },
+  "crossWaveZeroDuplicationAndLayerBoundaries": {
+    "pr722CandidateSummary": {
+      "path": "docs/engineering/classical-source-research/evidence-candidates-and-handoffs-v1/structured-candidates.json",
+      "totalCandidates": 83,
+      "uniqueCandidateIds": 83,
+      "duplicateCandidateIds": 0,
+      "buckets": {
+        "priority1UnencodedFormations": 26,
+        "priority1W1MissingFormations": 29,
+        "priority2ChinhTinhAudits": 9,
+        "priority3SupportingCandidates": 19
+      },
+      "idNamespace": "RF-*"
+    },
+    "wave12SupportingCensus": {
+      "path": "docs/engineering/supporting-campaign/contextual-wave-12/census-wave12.generated.json",
+      "totalCells": 948,
+      "wave11BaselineResearched": 418,
+      "wave12AddedResearched": 46,
+      "wave12ByStream": {
+        "A1_CH4_15": 30,
+        "A2_CH4_19_23_PT3": 11,
+        "A_CROSS_PALACE_SCAN": 4,
+        "B_CLASSICAL_AUDIT": 1
+      },
+      "sourceResearched": 464,
+      "noSourceCells": 484,
+      "remainingTo500Target": 36,
+      "releasedCells": 11,
+      "releasedUnits": 12,
+      "registeredWithheldCells": 4,
+      "registeredWithheldUnits": 4,
+      "sourceReadyUnregistered": 99,
+      "authoredUnregistered": 52,
+      "blockedWithEvidence": 350,
+      "p0RetractedCount": 2,
+      "p0RetractedCells": [
+        "hoa_cai:no_boc",
+        "hong_loan:no_boc"
+      ],
+      "noSourcePoolSplit": {
+        "named31Priority3NoSource": 86,
+        "other48NoSource": 398,
+        "zeroResearchedStarsCount": 8,
+        "full12StarsCount": 14
+      }
+    },
+    "preparedWave3Cohorts": {
+      "totalUnits": 47,
+      "distinctCells": 45,
+      "multiUnitCell": "loc_ton:dien_trach (:2, :3, :4)",
+      "batches": [
+        {
+          "path": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+          "units": 13,
+          "distinctCells": 12
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+          "units": 6,
+          "distinctCells": 6
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json",
+          "units": 7,
+          "distinctCells": 7
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json",
+          "units": 4,
+          "distinctCells": 4
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supset-prepared/supset-prepared-cohorts.json",
+          "units": 17,
+          "distinctCells": 17
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-toan-thu-wave4-prepared/wave4-prepared-cohorts.json",
+          "units": 0,
+          "distinctCells": 0
+        }
+      ]
+    },
+    "zeroCollisionCheck": {
+      "rfCandidateVsPreparedUnitIdCollisions": 0,
+      "sharedCellDifferentSourceGuards": [
+        {
+          "cell": "thien_ma:phu_the",
+          "preparedUnit": "P2:thien_ma:phu_the:1 (J3:518 + J2:516)",
+          "pr722Candidate": "RF-P3-phu_the-thien_ma-W1-restoration (NAJ W1 v2_f0006 L8 standalone)",
+          "invariant": "Keep separate source-bound units (:1 vs W1 :2); never duplicate or overwrite."
+        },
+        {
+          "cell": "thien_khoc / tang_mon",
+          "preparedUnit": "supgrp-prepared-cohorts.json (4 Khốc-Hư natal units) + Wave 12 tang_mon natal cells",
+          "pr722Candidate": "RF-P3-thien_khoc-tang_mon-fawei (juan1-fawei-excerpt.txt#L10 temporal Lưu Niên pair)",
+          "invariant": "Temporal Lưu Niên pair stays in Layer 3 (D-7 + SUPGRP), never natal single-star cells."
+        }
+      ]
+    },
+    "wave12AbsorptionsAgainstPr722": [
+      {
+        "candidateId": "RF-P3-non31-w1-untapped-minor-stars",
+        "status": "PARTIALLY_ABSORBED_2_IN_W12_24_TUPLES_STILL_NO_SOURCE",
+        "detail": "Of 42 (14 non-31 stars x [menh, phu_mau, thien_di]) tuples: 16 pre-Wave-12 researched, 2 absorbed in Wave 12 (tau_thu:menh via 4.2.24, bach_ho:phu_mau via qa-am-excerpt.txt#L5), 24 remain NO_SOURCE (incl. I:72-75 menh & H:25,78 phu_mau/thien_di)."
+      },
+      {
+        "candidateId": "RF-P3-thien_hy-hong_loan-f79",
+        "status": "PARTIALLY_CHANGED_TARGET_STILL_NO_SOURCE",
+        "detail": "Wave 12 added thien_hy:menh & thien_hy:tat_ach (Tân Biên), not thien_hy:phu_the (f79:L8-9 target stays NO_SOURCE)."
+      },
+      {
+        "candidateId": "RF-P3-thien_khoc-tang_mon-fawei",
+        "status": "PARTIALLY_CHANGED_TARGET_STILL_ACTIONABLE",
+        "detail": "Wave 12 added tang_mon:phu_mau, quan_loc, no_boc (Tân Biên); thien_di & phu_the remain NO_SOURCE and juan1-fawei:L10 temporal pair stays unindexed."
+      },
+      {
+        "candidateId": "RF-P3-thien_khong-vs-dia_khong-homonym",
+        "status": "UPDATED_WAVE12_ADDED_2_REMAINS_8_GUARDED",
+        "detail": "Wave 12 added thien_khong:phuc_duc & huynh_de (Tân Biên); Toàn Thư 天空 homonym guard protects remaining 8 NO_SOURCE + tai_bach BLK."
+      },
+      {
+        "candidateId": "RF-P3-hoa_cai-qua_tu-homonyms",
+        "status": "UPDATED_WAVE12_ADDED_QUA_TU_MENH_REMAINS_6_PLUS_3_GUARDED",
+        "detail": "Wave 12 added qua_tu:menh (Tân Biên); 兩重華蓋 / 武曲寡宿 homonym guard stays enforced across hoa_cai (6 NO_SOURCE) & qua_tu (3 NO_SOURCE)."
+      },
+      {
+        "candidateId": "RF-P3-thai_phu-phong_cao-tam_thai-bat_toa-rank-homonyms",
+        "status": "UPDATED_WAVE12_ADDED_6_OF_42_REMAINS_36_GUARDED",
+        "detail": "Wave 12 added thai_phu:menh, phong_cao:menh, tam_thai:menh/tat_ach, bat_toa:menh/tat_ach; office-rank / 6-palace homonym guard protects 36 remaining NO_SOURCE (10+10+8+8)."
+      },
+      {
+        "candidateId": "RF-P3-an_quang-thien_quy-silence",
+        "status": "UPDATED_WAVE12_ADDED_2_MENH_8_NO_SOURCE_REMAIN",
+        "detail": "Wave 12 added an_quang:menh & thien_quy:menh (Tân Biên 4.2.6); 8 NO_SOURCE remain and Chinese Toàn Thư prose silence (0 hits) remains intact."
+      }
+    ],
+    "fourLayerAndAstBoundaryTable": {
+      "layers": [
+        {
+          "layerId": "LAYER_1",
+          "scope": "VN Tam Hợp / Nam Phái natal engine + mandatory individual star meanings (14 majors + 79 supporting)",
+          "authorityState": "V3_DOMAIN_AUTHORITY_BASE (57eee207: M3-D8, M3-D8a S1/S2) + V3_DOMAIN_AUTHORITY_V2_BASE (d539bf6e: MDC-D1-D6/1, MDC-D3/1#L-10, MDC-P2SETS/1, MDC-P2BR/1). MDC-SUP* remain INERT.",
+          "keyFiles": [
+            "backend/src/engine/schoolProfile.js",
+            "backend/src/engine/tuviRules.mjs",
+            "backend/src/data/starStatus.json",
+            "backend/src/knowledge/stars/star-release.v2.json",
+            "backend/src/knowledge/stars/supporting-star-release.v1.json",
+            "backend/src/knowledge/v3Release/v3-release.v1.json",
+            "backend/src/knowledge/semantics/domainContracts/supSet.js",
+            "backend/src/knowledge/semantics/domainContracts/supportingPendingEval.js"
+          ]
+        },
+        {
+          "layerId": "LAYER_2",
+          "scope": "Trung Châu 60 star systems (SB_ZZ isolated), VCD comparative profiles (D5-B/v1-narrow INERT), and P3 formations (formationsV3, D-2 INERT)",
+          "authorityState": "INERT; 0 public P3 formation prose; Trung Châu universal borrowing & SB_ZZ strictly isolated from vn-tam-hop-default.",
+          "keyFiles": [
+            "backend/src/knowledge/semantics/domainContracts/d2FormationAuthority.js",
+            "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+            "backend/src/knowledge/semantics/formationsV3/leaves.js",
+            "backend/src/knowledge/semantics/formationsV3/definitions.js",
+            "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+            "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+            "backend/src/knowledge/semantics/interpretationV3/p3Runtime.js"
+          ]
+        },
+        {
+          "layerId": "LAYER_3",
+          "scope": "Natal/dynamic Tứ Hóa (D-3 NATAL only), Bắc Phái Phi Tinh / Lai Nhân Cung (OUT_OF_P0_SCOPE), Đại Vận / Lưu Niên & temporal overlay (D-7 INERT)",
+          "authorityState": "MDC-D3/1#L-10 NATAL-only; MDC-D7/1#D7-LN1 NOT_ADOPTED; DV-1 adjacent vs DV-4 Mệnh-start & LN-1 vs LN-3/4 explicitly separated.",
+          "keyFiles": [
+            "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+            "backend/src/knowledge/semantics/domainContracts/d7Temporal.js",
+            "backend/src/time/classicalMajor.js",
+            "backend/src/time/modernMajor.js",
+            "backend/src/time/timeEngine.js",
+            "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js"
+          ]
+        },
+        {
+          "layerId": "LAYER_4",
+          "scope": "D-4 non-scoring synthesis (MDC-D4/1#D4-A INERT, method='NONE') & OD-UX-01 presentation",
+          "authorityState": "INERT; 0/9 public synthesis sections; zero numeric scoring, weighting, or polarity netting.",
+          "keyFiles": [
+            "backend/src/knowledge/semantics/domainContracts/d4Synthesis.js",
+            "backend/src/knowledge/semantics/interpretationV3/palaceDossiers.js",
+            "backend/src/knowledge/semantics/interpretationV3/wholeChartDossier.js",
+            "backend/src/knowledge/v3Release/v3Runtime.js",
+            "frontend/src/components/StarQuickView.jsx"
+          ]
+        }
+      ],
+      "formationsV3VsSupSetAstBoundary": [
+        {
+          "dimension": "IU Class & Layer",
+          "formationsV3": "Layer 2 FORMATION IUs (46 definitions across 36/63 formations; evaluate.js / p3Runtime.js)",
+          "supSetAndSupportingPendingEval": "Layer 1 STAR_PLACEMENT supporting P2 units (47 prepared Wave-3 units across 45 cells)"
+        },
+        {
+          "dimension": "Leaf Operators & Omissions",
+          "formationsV3": "branch, stars_in_zone (incl. nhi_hop), no_major, flank_split, flank_any, cluster, star_on_branch, blocked (brightness, marker, tu_hoa, undefined_set, unresolved), and/or/not; FUNCTION_IDS in definitions.js:12 omits 'than' despite chartQuery.js:17 resolving 'than'; 10 new ops/extensions needed",
+          "supSetAndSupportingPendingEval": "star_present, native_sex, brightness (supBr.js using 'star' key vs formationsV3 'starId'), supctx_zone_tail, supctx_solo, supgrp_cohost, supset_ji, supset_sisha, supset_sha, unresolved, and/or (supctx_xiangsheng defined in supCtx.js:55 but unwired)"
+        },
+        {
+          "dimension": "Self-Exclusion & Bugs",
+          "formationsV3": "Explicit star lists (no implicit host self-exclusion); 3 conflict groups mathematically 0/518,400 unsatisfiable (FD-V05A/B, FD-V38A, FD-V48A/B) plus FD-V12B & FD-V55B",
+          "supSetAndSupportingPendingEval": "Mandatory excluded = Set([hostStarId, ...cohostStarIds]) in supSet.js:128-131; blocked by SUPSET-BUG-01..05 (incl. SUPSET.ai-delegated.draft.json:24-27 pinyin keys zi_wei, tian_fu, tai_yang, tai_yin), SUPCTX-BUG-01..04, SUPBR-BUG-01..04"
+        }
+      ]
+    }
+  }
+}
