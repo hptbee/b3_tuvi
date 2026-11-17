@@ -1,5 +1,6 @@
 {
   "schema": "b3.authority-v2-scope-staged/1",
+  "lane": "AUTHORITY_V2",
   "status": "INERT_STAGED_NOT_ADOPTED",
   "contractId": "MDC-SUPSET/1",
   "decisionKeys": [
@@ -7,5 +8,22 @@
     "MDC-SUPSET/1#SUP-SISHA",
     "MDC-SUPSET/1#SUP-SHA"
   ],
-  "activation": "REQUIRES_EXPLICIT_OWNER_ADOPTION_PIN"
+  "activation": "REQUIRES_EXPLICIT_OWNER_ADOPTION_PIN",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "<OWNER_DECISION_ID: e.g. OD-SUPSET-01>",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>",
+    "verbatim": "<OWNER_VERBATIM: the owner's comment text, copied exactly>",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-SUPSET/1",
+      "decisions": [
+        "SUP-JI",
+        "SUP-SISHA",
+        "SUP-SHA"
+      ]
+    }
+  ]
 }

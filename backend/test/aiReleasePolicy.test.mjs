@@ -24,7 +24,7 @@ import { copyReleaseDirs } from './fixtures/revisionFixtures.mjs';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { packetText as supportingPacketText, syntheticPacket, withDerived } from './fixtures/supportingStarFixtures.mjs';
-import { ADDED, AT, assertCommittedRegistry, DELEGATED_AT, DELEGATED_PROFILE, DELEGATED_REVIEW_AT, FIXTURE_OWNER, FIXTURE_PROFILE, RELEASED_DIGESTS, RELEASED_PROFILE_ID, RELEASED_REPORTS, RELEASED_STAR_IDS, withRegistration, withoutApprovals, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from './fixtures/aiReleaseFixtures.mjs';
+import { ADDED, AT, assertCommittedRegistry, DELEGATED_AT, DELEGATED_PROFILE, DELEGATED_REVIEW_AT, FIXTURE_OWNER, FIXTURE_PROFILE, RELEASED_DIGESTS, RELEASED_PROFILE_ID, RELEASED_PROFILES, RELEASED_REPORTS, RELEASED_STAR_IDS, withRegistration, withoutApprovals, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from './fixtures/aiReleaseFixtures.mjs';
 
 const SUP = LIBRARIES.supportingStarsV1;
 const MAIN = LIBRARIES.starLibraryV2;
@@ -130,7 +130,7 @@ test('committed state: the registered AI profiles, report-backed decisions only 
             assert.ok(registeredProfiles.has(d.profileId), `${d.reportPath}: registered profile`);
         }
         assert.equal(new Set(decisions.map((d) => d.reportPath)).size, decisions.length, 'one decision per report');
-        if (library === MAIN) assert.deepEqual(approvals.map((d) => [d.starId, d.decision, d.reviewedDigest, d.profileId, d.reportPath]), RELEASED_STAR_IDS.map((starId) => [starId, 'approved', RELEASED_DIGESTS[starId], RELEASED_PROFILE_ID, RELEASED_REPORTS[starId]]), 'exactly one committed main approval per released star');
+        if (library === MAIN) assert.deepEqual(approvals.map((d) => [d.starId, d.decision, d.reviewedDigest, d.profileId, d.reportPath]), RELEASED_STAR_IDS.map((starId) => [starId, 'approved', RELEASED_DIGESTS[starId], RELEASED_PROFILES[starId] ?? RELEASED_PROFILE_ID, RELEASED_REPORTS[starId]]), 'exactly one committed main approval per released star');
         const released = ledger.entries.filter((e) => expectedAiReason(e) === null).map((e) => keyOfEntry(library, e));
         if (library === MAIN) assert.deepEqual(released, RELEASED_STAR_IDS);
         assert.deepEqual(Object.keys(inputs.reports).sort(), decisions.map((d) => d.reportPath).sort(), 'every committed report is referenced by a committed decision');
@@ -765,7 +765,7 @@ test('file-level failures withhold every record of the library', () => {
 test('build: --check passes on the committed state; both artifacts are b3.star-release/2; main releases exactly RELEASED_STAR_IDS; supporting releases exactly the eligible records', () => {
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(RELEASED_STAR_IDS.length, 13, 'non-vacuous: thirteen committed main releases');
+    assert.equal(RELEASED_STAR_IDS.length, 14, 'non-vacuous: fourteen committed main releases');
     assert.match(result.stdout, new RegExp(`star-release\\.v2\\.json is up to date \\(${RELEASED_STAR_IDS.length} released, ${STAR_IDS.length - RELEASED_STAR_IDS.length} withheld; b3-release-policy/3\\)`));
     // Released record keys; a star is served from its only eligible record, so released stars are counted per star.
     const supportingReleased = JSON.parse(readSupportingInputs().aiLedger).entries.filter((e) => expectedAiReason(e) === null).map((e) => keyOfEntry(SUP, e));

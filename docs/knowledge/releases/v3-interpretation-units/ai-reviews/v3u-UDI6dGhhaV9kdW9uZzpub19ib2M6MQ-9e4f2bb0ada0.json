@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpub19ib2M6MQ",
+  "reviewedDigest": "9e4f2bb0ada0be8eb1cd531936f3609f3be5355ec8f926ccc2a0b4c9e0a5afe2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:05:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi lists item (5) (day/night Ngọ/Tý cutoff) and brightness conventions under \"do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận\", contradicting active servedUnder MDC-P2BR/1#P2-BR and MDC-P2BR/1#P2-BR-DN.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Fails to distinguish owner-adopted P2-BR and P2-BR-DN conventions from still-open conventions EX-1, B3-ADJ-v1-016, CO-1, and SCOPE-1.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected for revision: exclusionVi retains stale pre-adoption \"chưa được chủ dự án chấp thuận\" language covering P2-BR and P2-BR-DN rules already active in servedUnder.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest 9e4f2bb0ada0be8eb1cd531936f3609f3be5355ec8f926ccc2a0b4c9e0a5afe2 of P2:thai_duong:no_boc:1 (v3u-UDI6dGhhaV9kdW9uZzpub19ib2M6MQ) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

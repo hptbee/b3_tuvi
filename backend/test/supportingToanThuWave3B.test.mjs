@@ -19,7 +19,7 @@ test('supporting wave3 batch B compiles and preserves closure with 0 CO-1 relati
   assert.ok(ctx.inventory.every(r => r.compiled && r.publication === 'WITHHELD' && !r.interpretationAllowed));
 });
 
-test('supporting wave3 batch B V3 records are WITHHELD (AI_NO_DECISION) with valid public identities', () => {
+test('supporting wave3 batch B V3 records are RELEASED on Wave A approvals with valid public identities', () => {
   const recs = deriveSupportingToanThuWave3BRecords(read);
   assert.equal(recs.length, 2);
   for (const r of recs) {
@@ -33,8 +33,8 @@ test('supporting wave3 batch B V3 records are WITHHELD (AI_NO_DECISION) with val
     const item = artifact.candidates.find(c => c.candidateId === token);
     const ev = evaluation.records.find(r => r.starId === token);
     assert.ok(item && ev, `candidate present: ${id}`);
-    assert.equal(item.publication, 'withheld');
-    assert.deepEqual(ev.reasons, ['AI_NO_DECISION']);
+    assert.equal(item.publication, 'released');
+    assert.deepEqual(ev.reasons, []);
   }
 });
 

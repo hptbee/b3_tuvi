@@ -1,0 +1,60 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDox",
+  "reviewedDigest": "0d170e6c727b239c5ca00a2690d7ab70c175a53d380df4077efcc5e349b5b843",
+  "profileId": "carbon-medium-escalation",
+  "model": "gemini-4-carbon-medium",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:15:00Z",
+  "decision": "rejected",
+  "escalationReason": "OD-P2-03 (disputed P2-HAO and P2-KONG operand sets on J2:642 如耗劫天空常在官府中破財 and cross-clause EX-1 tail attachment in Tài Bạch)",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi applies Đại Hao, Tiểu Hao, Địa Kiếp, Thiên Không via MDC-P2SETS/1 (P2-HAO and P2-KONG) without disclosing the mandatory HAO-B and KONG-B alternatives, nor EX-1 PAIR_LEVEL, CO-1 REPORT_BOTH, or B3-ADJ-v1-016 HOST_ONLY alternatives.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Omits disclosure that Như Hao Kiếp Thiên Không follows the Thiên Tướng co-clause in J2:642 rather than unconditionally governing the opening solo Liêm Trinh clause.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected under OD-P2-03 escalation: applies P2-HAO and P2-KONG without required HAO-B/KONG-B disclosures and omits EX-1, CO-1, and B3-ADJ-v1-016 alternative disclosures on J2:641-642.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest 0d170e6c727b239c5ca00a2690d7ab70c175a53d380df4077efcc5e349b5b843 of P2:liem_trinh:tai_bach:1 (v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDox) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

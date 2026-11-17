@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0aGllbl9kaTox",
+  "reviewedDigest": "9d43ad2401443863ad61730b5303672b7a683477c33759539158d9f21941919c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:00:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "P2:thai_am:thien_di:1 faithfully preserves 陷宮招是非 under MDC-P2BR/1#P2-BR, explicitly discloses Dậu/Tuất/Hợi textual brightness conflict and cohost exclusion rules without inventing unsupported rules, and passes all rubric criteria.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified digest 9d43ad2401443863ad61730b5303672b7a683477c33759539158d9f21941919c of P2:thai_am:thien_di:1 (v3u-UDI6dGhhaV9hbTp0aGllbl9kaTox) against classical clause, condition/exclusion trees, servedUnder records, and public prose policies.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

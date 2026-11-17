@@ -11,25 +11,41 @@ import { activeDecisions } from '../src/knowledge/semantics/domainContracts/auth
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const lfSha = (rel) => createHash('sha256').update(readFileSync(path.join(root, rel), 'utf8').replaceAll('\r\n', '\n')).digest('hex');
 
-test('pending MDC-SUPCTX/1 and MDC-SUPBR/1 decision packages match contracts.js pins and remain INERT', () => {
+test('pending MDC-SUPCTX/1, MDC-SUPBR/1, MDC-SUPGRP/1 and MDC-SUPSET/1 decision packages match contracts.js pins and remain INERT', () => {
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG, DK.SUP_BR]) {
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG, DK.SUP_BR, DK.SUP_GRP, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA]) {
     assert.equal(active.has(k), false, `must stay inert: ${k}`);
   }
 
-  for (const [contractId, draftPath, adoptionPath, scopePath] of [
+  for (const [contractId, draftPath, adoptionPath, scopePath, expectedScopeSchemas] of [
     [
       'MDC-SUPCTX/1',
       'docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.ai-delegated.draft.json',
       'docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.adoption.v2.staged.json',
       'docs/planning/adoption/pending/MDC-SUPCTX/AUTHORITY_V2.scope-supctx.staged.json',
+      ['b3.domain-authority-v2-scope-extension/1'],
     ],
     [
       'MDC-SUPBR/1',
       'docs/planning/adoption/pending/MDC-SUPBR/SUPBR.ai-delegated.draft.json',
       'docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adoption.v2.staged.json',
       'docs/planning/adoption/pending/MDC-SUPBR/AUTHORITY_V2.scope-supbr.staged.json',
+      ['b3.domain-authority-v2-scope-extension/1'],
+    ],
+    [
+      'MDC-SUPGRP/1',
+      'docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.ai-delegated.draft.json',
+      'docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.adoption.v2.staged.json',
+      'docs/planning/adoption/pending/MDC-SUPGRP/AUTHORITY_V2.scope-supgrp.staged.json',
+      ['b3.authority-v2-scope-staged/1'],
+    ],
+    [
+      'MDC-SUPSET/1',
+      'docs/planning/adoption/pending/MDC-SUPSET/SUPSET.ai-delegated.draft.json',
+      'docs/planning/adoption/pending/MDC-SUPSET/SUPSET.adoption.v2.staged.json',
+      'docs/planning/adoption/pending/MDC-SUPSET/AUTHORITY_V2.scope-supset.staged.json',
+      ['b3.authority-v2-scope-staged/1'],
     ],
   ]) {
     const c = contractById(contractId);
@@ -50,10 +66,11 @@ test('pending MDC-SUPCTX/1 and MDC-SUPBR/1 decision packages match contracts.js 
     const stagedAdopt = JSON.parse(readFileSync(path.join(root, adoptionPath), 'utf8'));
     assert.equal(stagedAdopt.schema, 'b3.owner-adoption/1');
     assert.equal(stagedAdopt.decisionRef.decisionId, c.decisionId);
+    assert.equal(stagedAdopt.decisionRef.specSha256, spec.sha256);
     assert.ok(stagedAdopt.ownerStatement.url.includes('<OWNER_COMMENT_URL'));
 
     const stagedScope = JSON.parse(readFileSync(path.join(root, scopePath), 'utf8'));
-    assert.equal(stagedScope.schema, 'b3.domain-authority-v2-scope-extension/1');
+    assert.ok(expectedScopeSchemas.includes(stagedScope.schema));
     assert.ok(stagedScope.ownerInstruction.url.includes('<OWNER_COMMENT_URL'));
   }
 });

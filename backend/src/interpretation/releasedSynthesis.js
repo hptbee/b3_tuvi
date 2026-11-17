@@ -284,7 +284,7 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const seen = new Set(), alsoSurfaced = [];
         const evidenceIndex = new Map();
         const formationEvaluator = options.formationEvaluator ?? await defaultFormationEvaluator().catch(() => null);
-        const formationLinkage = buildFormationLinkage(chart, formationEvaluator);
+        const formationLinkage = buildFormationLinkage(chart, formationEvaluator, active);
         const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
             const palace = chart.palaces.find((p) => p.functionId === functionId);
             if (!palace) throw Error('MISSING_PALACE');
@@ -300,11 +300,19 @@ export async function buildReleasedSynthesis(input, options = {}) {
                     starId: st.starId, authority: a.authority, decisions: [...a.decisions], decisionStatus: a.decisionStatus, leafOutcome: a.leafOutcome });
             }
             for (const e of evidence) evidenceIndex.set(e.evidenceId, functionId);
+            const sectionIntroRefs = functionId === 'tu_tuc' ? ['J2:601', 'J2:604'] : functionId === 'tat_ach' ? ['J2:663', 'J2:664'] : [];
             return {
                 functionId, structure: facts, evidence,
                 groups: groupPalaceEvidence(evidence, unresolved, functionId),
                 groupLabelsVi: GROUP_LABELS_VI,
                 formationLinks: formationLinkage.palaceLinks[functionId] ?? [],
+                presentationOrder: {
+                    contract: 'D4-SYNTHESIS-METHOD/v1',
+                    decision: DK.D4_A,
+                    status: status(DK.D4_A, 'ACTIVE', 'NOT_ADOPTED'),
+                    sectionIntroFirst: sectionIntroRefs.length > 0,
+                    sectionIntroRefs,
+                },
                 gaps: evidence.length ? gaps : [{ code: 'NO_RELEASED_READING_IN_PALACE', textVi: GAP_TEXT_VI }, ...gaps],
                 generalKnowledgeRefs: generalKnowledgeRefs(palace, supportingRuntime),
                 method: 'NONE', interpretation: null, publication: PUBLICATION,
@@ -355,6 +363,31 @@ export async function buildReleasedSynthesis(input, options = {}) {
                 activeDecisions: active,
                 // MDC-D4/1#D4-A is the staged AUTHORITY_V2 key for D4-SYNTHESIS-METHOD/v1 (no record or scope exists, so INACTIVE today). Metadata only.
                 d4: { contract: 'D4-SYNTHESIS-METHOD/v1', decision: DK.D4_A, status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED') },
+                d2: {
+                    contract: 'D2-FORMATION-AUTHORITY/v1',
+                    struct: { decision: DK.D2_STRUCT, status: keyStatus(DK.D2_STRUCT) },
+                    digest: { decision: DK.D2_DIGEST, status: keyStatus(DK.D2_DIGEST) },
+                    unit: { decision: DK.D2_UNIT, status: keyStatus(DK.D2_UNIT) },
+                },
+                d5: { contract: 'D5-VCD-BORROWING/v1', status: 'UNRESOLVED_D5' },
+                d7: { contract: 'MDC-D7/1', decision: DK.D7_LN1, status: keyStatus(DK.D7_LN1) },
+                supporting: {
+                    supCtx: {
+                        contract: 'MDC-SUPCTX/1',
+                        ex1: keyStatus(DK.SUP_EX1),
+                        zone: keyStatus(DK.SUP_ZONE),
+                        solo: keyStatus(DK.SUP_SOLO),
+                        xiangSheng: keyStatus(DK.SUP_XIANGSHENG),
+                    },
+                    supBr: { contract: 'MDC-SUPBR/1', status: keyStatus(DK.SUP_BR) },
+                    supGrp: { contract: 'MDC-SUPGRP/1', decision: 'MDC-SUPGRP/1#SUP-GRP', status: keyStatus('MDC-SUPGRP/1#SUP-GRP') },
+                    supSet: {
+                        contract: 'MDC-SUPSET/1',
+                        ji: keyStatus('MDC-SUPSET/1#SUP-JI'),
+                        sisha: keyStatus('MDC-SUPSET/1#SUP-SISHA'),
+                        sha: keyStatus('MDC-SUPSET/1#SUP-SHA'),
+                    },
+                },
                 // Scoped: each authority has its own key and scope. A key being active never decides a chart-dependent leaf (leafOutcome).
                 brightness: {
                     menh: { authority: BRIGHTNESS_AUTHORITY.MENH_D1, decision: DK.D1, scope: ['menh'], status: keyStatus(DK.D1) },

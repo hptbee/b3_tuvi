@@ -15,6 +15,8 @@ import { d245Authority, v2ActiveStagedKeys, D2D4D7_KEYS } from '../src/knowledge
 import { applyD2Policy, d2UnitEligibility, definitionDigestV1 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
 import { synthesize } from '../src/knowledge/semantics/domainContracts/d4Synthesis.js';
 import { d7ConventionAdoption, D7_CONVENTION_DECISIONS } from '../src/knowledge/semantics/domainContracts/d7Temporal.js';
+import { buildTemporalEvaluation, prepareTemporalEvaluationNatal } from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
+import { castLocalChart, chartDigest, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from '../src/knowledge/semantics/formationsV3/catalogV1.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -133,7 +135,17 @@ test('D-7: d7ConventionAdoption never lifts without a genuine v2 key, and never 
     }
     const ev = read('backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js');
     assert.ok(ev.includes("{ id: 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', adoption: 'NOT_ADOPTED'"), 'static convention unchanged');
-    assert.ok(!ev.includes('d7Temporal'), 'not yet connected to the private temporal evaluator');
+    assert.ok(ev.includes('d7ConventionAdoption'), 'connected to the private temporal evaluator');
+    const sample = { day: 15, month: 6, year: 1990, hour: 10, gender: 1 };
+    const natal = prepareTemporalEvaluationNatal({ input: sample, chartDigest: chartDigest(castLocalChart(sample).normalizedChart), profile: LOCAL_PROFILE });
+    const req = { schemaVersion: 'b3.temporal-evaluation-request/1', view: { date: { day: 1, month: 6, year: 2026 }, timezone: 'Asia/Ho_Chi_Minh' }, conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'nominal_plus_one' } };
+    for (const cap of CAPS) {
+        const out = buildTemporalEvaluation(natal.handle, req, { authority: cap });
+        const ltt = out.layers.find((l) => l.layerId === 'LUU_THAI_TUE');
+        assert.notEqual(ltt.resolution, 'RESOLVED');
+        assert.equal(ltt.candidates[0].profileAdoption, 'NOT_ADOPTED');
+        assert.equal(out.conventions.find((c) => c.id === 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH').adoption, 'NOT_ADOPTED');
+    }
 });
 
 test('FD-P3-28 candidate P3C-28-02: WITHHELD, bound to the pinned span, adverse limbs kept, no Han or status text', () => {

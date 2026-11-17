@@ -1,0 +1,66 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "e25accf089599787cb718e73e8c006ffef3a176b1b0ef7b4895e6830bbc86f05",
+  "profileId": "carbon-medium-escalation",
+  "model": "gemini-4-carbon-medium",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:16:00Z",
+  "decision": "rejected",
+  "escalationReason": "OD-P2-03 (source clause J2:649 天梁富足入廟上等富貴 specifies 入廟 strictly, whereas condition encodes grades [M, V] \"miếu hoặc vượng\" without source basis or brightness alternative disclosure)",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "J2:649 clause states 天梁富足入廟上等富貴 (入廟 only), whereas definition.condition encodes grades [\"M\",\"V\"] and conditionVi states \"ở đất miếu hoặc vượng\", over-generalizing the source brightness constraint.",
+          "locator": "definition.condition / publicContent.conditionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi attaches J2:650 malefic tail without disclosing EX-1 PAIR_LEVEL, CO-1 REPORT_BOTH, or B3-ADJ-v1-016 HOST_ONLY alternatives.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Unacknowledged brightness grade expansion ([M] -> [M,V]) and missing open-convention alternative disclosures.",
+          "locator": "publicContent.conditionVi / publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected under OD-P2-03 escalation: over-generalizes J2:649 入廟 to [\"M\",\"V\"] (\"miếu hoặc vượng\") without source support and omits EX-1, CO-1, and B3-ADJ-v1-016 disclosures.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest e25accf089599787cb718e73e8c006ffef3a176b1b0ef7b4895e6830bbc86f05 of P2:thien_luong:tai_bach:1 (v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

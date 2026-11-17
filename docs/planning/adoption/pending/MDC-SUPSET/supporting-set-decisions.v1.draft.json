@@ -1,0 +1,39 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SUP-SET-DFR/1",
+  "contract": "MDC-SUPSET/1",
+  "status": "DRAFT_PENDING_LEAD_SELECTION",
+  "about": "Operand-set contract (JI-B' for auspicious stars, SISHA-A for Four Malefics, narrowed SHA-A for bare 殺/煞) for supporting-star contextual units with mandatory host and co-host self-exclusion. Inert until Lead selection and Owner adoption.",
+  "selfExclusionRule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+  "jiXingMembers": ["ta_phu", "huu_bat", "van_xuong", "van_khuc", "thien_khoi", "thien_viet", "thien_ma"],
+  "jiXingDisclosedUnresolvedWiderArm": ["loc_ton", "tu_vi", "thien_phu", "thai_duong", "thai_am"],
+  "siShaMembers": ["kinh_duong", "da_la", "hoa_tinh", "linh_tinh"],
+  "hardExclusions": [
+    "HOST_STAR_SELF_MATCH",
+    "COHOST_STAR_SELF_MATCH",
+    "GUI_STAR_TERM",
+    "XIONG_SHA_ZHU_SHA_HAO_SHA",
+    "TU_HUA_WITHOUT_D3",
+    "KONG_JIE_IN_SISHA"
+  ],
+  "decisions": [
+    {
+      "id": "SUP-JI",
+      "statement": "S1",
+      "title": "JI-B' with mandatory host/co-host self-exclusion for 吉/吉星/諸吉/會吉/加吉; wider arm (loc_ton, tu_vi, thien_phu, thai_duong, thai_am) stays UNRESOLVED and disclosed; requires SUP-ZONE.",
+      "requires": ["SUP-ZONE"]
+    },
+    {
+      "id": "SUP-SISHA",
+      "statement": "S2",
+      "title": "SISHA-A with strict host-palace presence and self-exclusion for 四殺 (kinh_duong, da_la, hoa_tinh, linh_tinh); opposite/三方 presence UNRESOLVED; requires SUP-ZONE.",
+      "requires": ["SUP-ZONE"]
+    },
+    {
+      "id": "SUP-SHA",
+      "statement": "S3",
+      "title": "Narrowed SHA-A with self-exclusion for bare 殺/煞 after 加/見/無/有/逢; 兇殺/惡殺/諸殺/耗殺 UNRESOLVED; requires SUP-SISHA.",
+      "requires": ["SUP-SISHA"]
+    }
+  ]
+}

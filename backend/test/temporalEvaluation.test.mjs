@@ -173,6 +173,19 @@ test('worker dispatch: the authenticated loopback serves temporal-evaluation; in
     assert.match(worker, /'temporal-evaluation': createTemporalEvaluationPreview/);
 });
 
+test('non-genuine authority capabilities cannot lift D-7 LUU_THAI_TUE adoption in buildTemporalEvaluation', () => {
+    const prepared = prepareTemporalEvaluationNatal(committed(CHARTS[0]));
+    const r = request(DATES[0]);
+    const baseline = buildTemporalEvaluation(prepared.handle, r);
+    for (const fake of [null, undefined, {}, { kind: 'b3-domain-contract-authority', decisions: ['MDC-D7/1#D7-LN1'] }]) {
+        const out = buildTemporalEvaluation(prepared.handle, r, { authority: fake });
+        assert.equal(out.evaluationId, baseline.evaluationId);
+        assert.equal(out.conventions.find(c => c.id === 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH').adoption, 'NOT_ADOPTED');
+        assert.equal(out.layers.find(l => l.layerId === 'LUU_THAI_TUE').resolution, 'UNRESOLVED');
+        assert.equal(validateTemporalEvaluation(out, prepared.handle, r, { authority: fake }).valid, true);
+    }
+});
+
 test('only the authenticated private preview adapter imports the evaluation module', () => {
     const walk = p => readdirSync(p, { withFileTypes: true }).flatMap(d => d.isDirectory() ? walk(join(p, d.name)) : [join(p, d.name)]);
     const importers = walk(join(root, 'backend/src')).filter(p => /\.m?js$/.test(p) && /(?:from|import\(?)\s*['"][^'"]*temporalEvaluation\.js['"]/.test(readFileSync(p, 'utf8')))

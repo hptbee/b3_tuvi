@@ -1,0 +1,31 @@
+{
+  "id": "SUPGRP.adoption",
+  "schema": "b3.owner-adoption/1",
+  "status": "ADOPTED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json",
+    "specSha256": "1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86",
+    "decisionId": "SUP-GRP-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md"
+  },
+  "decision": "ADOPT",
+  "statementsAdopted": [
+    "S1"
+  ],
+  "owner": {
+    "kind": "owner",
+    "login": "hptbee"
+  },
+  "adoptedAt": "<OWNER_COMMENT_CREATED_AT: ISO-8601 UTC creation time of the owner's comment>",
+  "reviewedCommit": "<REVIEWED_COMMIT: the 40-hex merge commit, on main, of the PR that added this contract>",
+  "ownerStatement": {
+    "kind": "github-issue-comment",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>"
+  },
+  "answers": {
+    "recordedBy": "Agent-staged Option B template (INERT). Recommended when adopting directly with CO_HOST_ONLY.",
+    "scopeExtension": "Stage as next free slot in V2_SCOPE_EXTENSIONS (separate from D2-D4-D7, MDC-SUPCTX, MDC-SUPBR, MDC-SUPSET).",
+    "decisionRecord": "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md",
+    "notAdopted": "DZ1485, OD-SUP-KV-01 Point 2, COSTAR_RELATION_SCOPE, LIMITED_TEMPORAL, BRIGHTNESS_OUTSIDE_SUPBR, LIMITED_COMPOUND"
+  }
+}

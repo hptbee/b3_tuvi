@@ -157,6 +157,28 @@ export const SUPBR_DECISION_SPEC = deepFreeze({
 });
 export const SUPBR_STATEMENT_IDS = Object.freeze(['S1']);
 
+/**
+ * Draft supporting pair/group co-host attribution spec (SUP-GRP-DFR/1): contract MDC-SUPGRP/1.
+ * INERT: DRAFT_PENDING_LEAD_SELECTION — not in AUTHORITY_V2.genesis.json or V2_SCOPE_EXTENSIONS.
+ */
+export const SUPGRP_DECISION_SPEC = deepFreeze({
+    id: 'SUP-GRP-DFR/1',
+    path: 'docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json',
+    sha256: '1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86',
+});
+export const SUPGRP_STATEMENT_IDS = Object.freeze(['S1']);
+
+/**
+ * Draft supporting operand-set spec (SUP-SET-DFR/1): contract MDC-SUPSET/1.
+ * INERT: DRAFT_PENDING_LEAD_SELECTION — not in AUTHORITY_V2.genesis.json or V2_SCOPE_EXTENSIONS.
+ */
+export const SUPSET_DECISION_SPEC = deepFreeze({
+    id: 'SUP-SET-DFR/1',
+    path: 'docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json',
+    sha256: 'cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464',
+});
+export const SUPSET_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -218,6 +240,18 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-SUPBR', 1, 'SUP-BR-DFR/1', 'SUPBR', 'docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md', '0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0', [
         { id: 'SUP-BR', statements: ['S1'], requires: [], title: 'J2-bound supporting brightness for van_khuc (12 branches), kinh_duong (8 reachable), da_la (8 reachable); unmapped tokens & impossible branches UNRESOLVED' },
     ], { spec: SUPBR_DECISION_SPEC, statementIds: SUPBR_STATEMENT_IDS }),
+    // Supporting pair/group co-host attribution (docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md).
+    // INERT (DRAFT_PENDING_LEAD_SELECTION): not in any AUTHORITY_V2 scope; hard-excludes DZ1485 and OD-SUP-KV-01 Point 2.
+    contract('MDC-SUPGRP', 1, 'SUP-GRP-DFR/1', 'SUPGRP', 'docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md', '1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d', [
+        { id: 'SUP-GRP', statements: ['S1'], requires: [], title: 'CO_HOST_ONLY attribution for single-palace JOINT clauses across 10 classical co-hostable supporting pairs' },
+    ], { spec: SUPGRP_DECISION_SPEC, statementIds: SUPGRP_STATEMENT_IDS }),
+    // Supporting operand sets with mandatory host/co-host self-exclusion (docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md).
+    // INERT (DRAFT_PENDING_LEAD_SELECTION): not in any AUTHORITY_V2 scope; requires Lead selection + Owner scope extension to activate.
+    contract('MDC-SUPSET', 1, 'SUP-SET-DFR/1', 'SUPSET', 'docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md', '23c6c027942d0a7d77a899cba998f754afc7e0f4c937321d104ef3cfef81a83c', [
+        { id: 'SUP-JI', statements: ['S1'], requires: ['SUP-ZONE'], title: 'JI-B′ supporting auspicious set with mandatory host/co-host self-exclusion; wider arm disclosed UNRESOLVED' },
+        { id: 'SUP-SISHA', statements: ['S2'], requires: ['SUP-ZONE'], title: 'SISHA-A supporting Four Malefics in host palace with mandatory host/co-host self-exclusion' },
+        { id: 'SUP-SHA', statements: ['S3'], requires: ['SUP-SISHA'], title: 'SHA-A narrowed bare 殺/煞 with mandatory host/co-host self-exclusion' },
+    ], { spec: SUPSET_DECISION_SPEC, statementIds: SUPSET_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -256,10 +290,15 @@ export const DK = Object.freeze({
     SUP_SOLO: 'MDC-SUPCTX/1#SUP-SOLO',
     SUP_XIANGSHENG: 'MDC-SUPCTX/1#SUP-XIANGSHENG',
     SUP_BR: 'MDC-SUPBR/1#SUP-BR',
+    SUP_GRP: 'MDC-SUPGRP/1#SUP-GRP',
+    SUP_JI: 'MDC-SUPSET/1#SUP-JI',
+    SUP_SISHA: 'MDC-SUPSET/1#SUP-SISHA',
+    SUP_SHA: 'MDC-SUPSET/1#SUP-SHA',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([
     DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG, DK.SUP_BR,
+    DK.SUP_GRP, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA,
 ].sort());
 
 /**

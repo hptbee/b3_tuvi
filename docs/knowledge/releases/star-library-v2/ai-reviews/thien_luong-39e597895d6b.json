@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "thien_luong",
+  "reviewedDigest": "39e597895d6b6e661283f8b8c8b1353bec7cb6704ff0633571b36ee6d9779219",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T18:50:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent review of star-library-v2 record thien_luong.r3 against cited witnesses W2:59, W2:78, W2:332-347, and W1_K:134. Confirms all prior REVISIONS-6 fixes hold: longevity theme matches favourable polarity without mixing in brightness_dependence destruction, Thân palace brightness conflict between W2:338 (陷地) and W2:341 (入廟) and Tỵ/Dậu idle palace (W2:59) are transparently disclosed, classical W2/W1-K wording and gaps are accurate, no certain prediction is made, and sourceAuthentication/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) under registered profile carbon-high-editorial (gemini-4-carbon-high, provider google, OD-REV-DEFAULT-AGY-01); inspected .b3/ai-review/main/thien_luong.json.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

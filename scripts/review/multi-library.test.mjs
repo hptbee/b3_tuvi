@@ -20,9 +20,9 @@ import { aiFixtureTexts, withoutApprovals } from '../../backend/test/fixtures/ai
 import { readReviewInputs, buildReviewPackets, buildUnifiedReviewPackets, writeReviewPackets, runCli } from './generate-star-review.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-// Fixed after the committed November editorial history (latest committed AI decision on main: 2026-11-16T08:18:39Z);
+// Fixed after the committed editorial history (latest committed Wave A decision on 2026-11-17T19:17:00Z);
 // an earlier clock cannot reproduce its artifact.
-const NOW = Date.parse('2026-11-16T09:00:00Z');
+const NOW = Date.parse('2026-11-18T00:00:00Z');
 const MAIN = ['tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu', 'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_luong', 'that_sat', 'pha_quan'];
 const SUPPORTING = ['loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat', ...SUPPORTING_ADDITION_IDS];
 const INPUT = { main: readReviewInputs(ROOT), supporting: readReviewInputs(ROOT, 'supporting') };

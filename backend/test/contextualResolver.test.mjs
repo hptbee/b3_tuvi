@@ -479,11 +479,19 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     assert.deepEqual(v3Closure.filter(f => NEVER_SERVED.test(f)).map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), [
         'src/knowledge/stars/aiReleasePolicy.js', 'src/knowledge/stars/starReleaseGates.js'
     ]);
-    assert.ok(reachableFiles(path.join(BACKEND, 'server.js')).has(V3_RUNTIME), 'the actual server reaches the governed V3 gateway');
+    const PUBLIC_V3_IMPORTERS = ['src/knowledge/v3Release/v3ChartReadings.js', 'src/routes/v3ReleaseRoutes.js'];
+    const PRIVATE_SYNTHESIS_IMPORTERS = ['src/interpretation/releasedSynthesis.js', 'src/knowledge/semantics/interpretationV3/preview/synthesisWorker.js'];
+    const serverReachable = reachableFiles(path.join(BACKEND, 'server.js'));
+    const appReachable = reachableFiles(path.join(BACKEND, 'src/app.js'));
+    assert.ok(serverReachable.has(V3_RUNTIME), 'the actual server reaches the governed V3 gateway');
+    for (const rel of PRIVATE_SYNTHESIS_IMPORTERS) {
+        const abs = path.join(BACKEND, rel);
+        assert.equal(serverReachable.has(abs), false, `${rel} must never be reachable from server.js`);
+        assert.equal(appReachable.has(abs), false, `${rel} must never be reachable from src/app.js`);
+    }
     const importers = scan(path.join(BACKEND, 'src')).filter(f => /\.m?js$/.test(f) && /\b(?:from|import\s*\()\s*['"][^'"]*v3Runtime\.js['"]/.test(readFileSync(f, 'utf8')));
-    // The chart-wide product consumer delegates to the same governed interpreter.
-    // Both routes remain covered by the complete reachable-file checks above.
-    assert.deepEqual(importers.map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), ['src/knowledge/v3Release/v3ChartReadings.js', 'src/routes/v3ReleaseRoutes.js'], 'only the two exact governed public consumers can import the gateway');
+    // The chart-wide product consumer delegates to the same governed interpreter; private synthesis/worker modules stay unreachable from routes/app/server.
+    assert.deepEqual(importers.map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), [...PUBLIC_V3_IMPORTERS, ...PRIVATE_SYNTHESIS_IMPORTERS].sort(), 'only the governed public consumers and unrouted private synthesis modules can import the gateway');
     assert.ok(reachableFiles(path.join(BACKEND, 'src', 'routes', 'v3ChartReadingRoutes.js')).has(V3_RUNTIME), 'chart readings reach the same governed release gateway');
     // Mutation controls use scratch module declarations, not live executable copies or production decisions.
     // The same walk must ignore the reviewed gateway and still detect a direct evaluator import beside it.
@@ -507,6 +515,12 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
             assert.equal(text.split(statement).length, 2, 'V3 has exactly its reviewed shared-leaf import');
             assert.ok(!MARK.test(text.replace(statement, '')), 'V3 must not gain any other contextual dependency');
             for (const token of [/\bfetch\s*\(/, /node:https?/, /anthropic|openai|langchain|@ai-sdk|node:net|child_process/i, /process\.env/, /writeFileSync|appendFileSync/]) assert.ok(!token.test(text), `private V3 matches ${token}`);
+            continue;
+        }
+        if (f === path.join(V3_ROOT, 'temporalEvaluation.js')) {
+            const text = readFileSync(f, 'utf8'), statement = "import tuHoaTables from '../profiles/tu-hoa-school-tables.v1.json' with { type: 'json' };";
+            assert.equal(text.split(statement).length, 2, 'temporalEvaluation has only its static read-only Tứ Hóa tables import');
+            assert.ok(!MARK.test(text.replace(statement, '')), 'temporalEvaluation must not refer to any contextual resolver module');
             continue;
         }
         assert.ok(!MARK.test(readFileSync(f, 'utf8')), `${f} refers to the contextual resolver`);

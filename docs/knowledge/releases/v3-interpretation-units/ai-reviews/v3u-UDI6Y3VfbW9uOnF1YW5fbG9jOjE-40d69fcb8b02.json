@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjE",
+  "reviewedDigest": "40d69fcb8b0282a71fe1762a1b60c7404f7b24eb6cc8c12e8aac29236fe44a04",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:13:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi cites \"theo vế cuối mục\" without disclosing the EX-1 PAIR_LEVEL alternative, the KONG-B alternative under MDC-P2SETS/1, the CO-1 REPORT_BOTH alternative, or the B3-ADJ-v1-016 HOST_ONLY alternative.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Fails to distinguish open project conventions from explicit statements of the Cự Môn Quan Lộc entry (J2:749).",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected: exclusionVi asserts entry-tail exclusion without required alternative disclosures for EX-1, KONG-B, CO-1, and B3-ADJ-v1-016.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest 40d69fcb8b0282a71fe1762a1b60c7404f7b24eb6cc8c12e8aac29236fe44a04 of P2:cu_mon:quan_loc:1 (v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjE) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -89,6 +89,7 @@ export const RELEASED_DIGESTS = Object.freeze({
     tham_lang: 'ee63bc70da44e5ff012bf1ff5d4fd6e89a7cfdc9d425ee0611a4b2df79dcf1eb',
     cu_mon: 'df983881095cfce80c8c66a318c24336da290ce50c49a579669e3820a918d3d1',
     thien_tuong: '2e854c1fa8f2b30b20d785f0c5c6b79183598afd9b8d9e7d3c9a77f23daf9750',
+    thien_luong: '39e597895d6b6e661283f8b8c8b1353bec7cb6704ff0633571b36ee6d9779219',
     that_sat: '133283a84395ee96513931d2ad7bf8dd5d91d2300722f69e6a41a53a096abc80',
     pha_quan: '0ca4a9b170f0f4b59b908f3b9f358d90a2d2b976332dbe4ad049f2bb5bf5008d'
 });
@@ -100,6 +101,9 @@ export const RELEASED_REPORTS = Object.freeze(Object.fromEntries(Object.entries(
 export const TU_VI_RELEASED_DIGEST = RELEASED_DIGESTS.tu_vi;
 export const TU_VI_RELEASED_REPORT = RELEASED_REPORTS.tu_vi;
 export const RELEASED_PROFILE_ID = 'claude-opus-editorial';
+export const RELEASED_PROFILES = Object.freeze({
+    thien_luong: 'carbon-high-editorial'
+});
 
 /**
  * Private release metadata that never reaches an artifact, an envelope or the index: rights and authentication

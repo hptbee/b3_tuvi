@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6MQ",
+  "reviewedDigest": "1db14552d87ccbdbae65b8b61b319d979260435d9ba195b21d677d72a2abdef8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T18:57:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "P2:thien_dong:tu_tuc:1 cleanly remedies prior relationNoticeVi/source issues, preserves the classical 天同廟旺五子有貴 reading with explicit non-predictive framing and alternative disclosures under MDC-P2BR/1#P2-BR and MDC-P2SETS/1#P2-J2-604.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified digest 1db14552d87ccbdbae65b8b61b319d979260435d9ba195b21d677d72a2abdef8 of P2:thien_dong:tu_tuc:1 (v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6MQ) against classical clause, condition/exclusion trees, servedUnder records, and public prose policies.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnF1YW5fbG9jOjE",
+  "reviewedDigest": "9325d05eb8a8863e77258bb1384cd4658f6898164bf1dca8f6cd6e3ae1939773",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:12:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "condition encodes same_palace(tham_lang, tu_vi) only while conditionVi adds an unencoded engine branch assertion \"(hai sao này chỉ đồng cung ở Mão hoặc Dậu)\"; exclusionVi also omits EX-1 (PAIR_LEVEL), CO-1 (REPORT_BOTH), B3-ADJ-v1-016 (HOST_ONLY), and P2-KONG (KONG-B) alternative disclosures.",
+          "locator": "publicContent.conditionVi / publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Does not disclose that EX-1 entry-wide tail attachment (from J2:749) and KONG-A/B operand choice remain open conventions.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected: conditionVi injects unencoded branch constraint beyond AST, and exclusionVi omits alternative disclosures for EX-1, B3-ADJ-v1-016, CO-1, and KONG-B.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest 9325d05eb8a8863e77258bb1384cd4658f6898164bf1dca8f6cd6e3ae1939773 of P2:tham_lang:quan_loc:1 (v3u-UDI6dGhhbV9sYW5nOnF1YW5fbG9jOjE) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
