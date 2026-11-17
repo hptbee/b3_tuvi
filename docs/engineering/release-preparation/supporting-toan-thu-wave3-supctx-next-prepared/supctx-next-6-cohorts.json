@@ -65,12 +65,14 @@
         {
           "sentenceIndex": 1,
           "vi": "Theo Toàn Thư, Đà La độc thủ ở cung Quan Lộc thì bình thường.",
-          "sourceLine": "J2:761"
+          "sourceLine": "J2:761",
+          "sourceClause": "陀羅獨守平常，加吉星亦虛名而已。"
         },
         {
           "sentenceIndex": 2,
           "vi": "Sách ghi dù thêm cát tinh cũng chỉ là hư danh mà thôi.",
-          "sourceLine": "J2:761"
+          "sourceLine": "J2:761",
+          "sourceClause": "陀羅獨守平常，加吉星亦虛名而已。"
         }
       ],
       "p2Unit": {
@@ -97,7 +99,8 @@
             }
           ]
         }
-      }
+      },
+      "clause": "陀羅獨守平常，加吉星亦虛名而已。"
     },
     {
       "unitId": "P2:van_xuong:tat_ach:1",
@@ -160,12 +163,14 @@
         {
           "sentenceIndex": 1,
           "vi": "Theo Toàn Thư, Văn Xương độc thủ ở cung Tật Ách thì ít tai ách.",
-          "sourceLine": "J2:678"
+          "sourceLine": "J2:678",
+          "sourceClause": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。"
         },
         {
           "sentenceIndex": 2,
           "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách; cùng các cát tinh thì một đời không tai ách.",
-          "sourceLine": "J2:678"
+          "sourceLine": "J2:678",
+          "sourceClause": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。"
         }
       ],
       "p2Unit": {
@@ -208,7 +213,8 @@
             }
           ]
         }
-      }
+      },
+      "clause": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。"
     },
     {
       "unitId": "P2:ta_phu:phu_mau:1",
@@ -272,12 +278,14 @@
         {
           "sentenceIndex": 1,
           "vi": "Theo Toàn Thư, Tả Phù độc thủ ở cung Phụ Mẫu thì không hình khắc.",
-          "sourceLine": "J2:838"
+          "sourceLine": "J2:838",
+          "sourceClause": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。"
         },
         {
           "sentenceIndex": 2,
           "vi": "Sách ghi cùng Liêm Trinh thì sớm hình khắc; thêm Văn Xương mà tương sinh thì không hình khắc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ, sống dưới hai họ thì được kéo dài sự sống.",
-          "sourceLine": "J2:838"
+          "sourceLine": "J2:838",
+          "sourceClause": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。"
         }
       ],
       "p2Unit": {
@@ -318,7 +326,8 @@
             }
           ]
         }
-      }
+      },
+      "clause": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。"
     },
     {
       "unitId": "P2:huu_bat:phu_mau:1",
@@ -343,8 +352,8 @@
           "input": {
             "name": "c",
             "day": 1,
-            "month": 1,
-            "year": 1990,
+            "month": 2,
+            "year": 1992,
             "hour": 6,
             "gender": "nam"
           },
@@ -381,12 +390,14 @@
         {
           "sentenceIndex": 1,
           "vi": "Theo Toàn Thư, Hữu Bật độc thủ ở cung Phụ Mẫu thì không hình khắc.",
-          "sourceLine": "J2:839"
+          "sourceLine": "J2:839",
+          "sourceClause": "右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。"
         },
         {
           "sentenceIndex": 2,
           "vi": "Sách ghi thêm cát tinh thì được cha mẹ che chở; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội lại thì rời tổ, sống yên dưới hai họ.",
-          "sourceLine": "J2:839"
+          "sourceLine": "J2:839",
+          "sourceClause": "右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。"
         }
       ],
       "p2Unit": {
@@ -427,7 +438,8 @@
             }
           ]
         }
-      }
+      },
+      "clause": "右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。"
     },
     {
       "unitId": "P2:ta_phu:dien_trach:1",
@@ -452,12 +464,12 @@
             "name": "c",
             "day": 1,
             "month": 1,
-            "year": 1984,
+            "year": 1987,
             "hour": 2,
             "gender": "nam"
           },
-          "branchId": 3,
-          "branchName": "Dần"
+          "branchId": 4,
+          "branchName": "Mão"
         },
         "negative": {
           "input": {
@@ -489,12 +501,14 @@
         {
           "sentenceIndex": 1,
           "vi": "Theo Toàn Thư, Tả Phù ở cung Điền Trạch chủ có tổ nghiệp.",
-          "sourceLine": "J2:782"
+          "sourceLine": "J2:782",
+          "sourceClause": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。"
         },
         {
           "sentenceIndex": 2,
           "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít; gặp cát tinh thì nhiều.",
-          "sourceLine": "J2:782"
+          "sourceLine": "J2:782",
+          "sourceClause": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。"
         }
       ],
       "p2Unit": {
@@ -531,7 +545,8 @@
             }
           ]
         }
-      }
+      },
+      "clause": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。"
     },
     {
       "unitId": "P2:huu_bat:tu_tuc:1",
@@ -583,7 +598,7 @@
           "Sách ghi thêm cát tinh thì có con quý; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa."
         ],
         "conditionVi": "Hữu Bật tọa thủ tại cung Tử Tức.",
-        "exclusionVi": "Khi cung Tử Tức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế con cái muộn màng hoặc giảm số lượng; khi không có các sao này tại bản cung thì giữ vế con cái đông đủ, hiếu thuận.",
+        "exclusionVi": "Khi cung Tử Tức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế số con giảm một nửa; khi không có các sao này tại bản cung thì giữ vế ba người con.",
         "cautionVi": "Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số.",
         "detailVi": "“Quý tử” là con hiển đạt.",
         "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Tử Tức; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
@@ -594,12 +609,14 @@
         {
           "sentenceIndex": 1,
           "vi": "Theo Toàn Thư, Hữu Bật ở cung Tử Tức thì sách ghi “ba người”.",
-          "sourceLine": "J2:624"
+          "sourceLine": "J2:624",
+          "sourceClause": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。"
         },
         {
           "sentenceIndex": 2,
           "vi": "Sách ghi thêm cát tinh thì có con quý; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa.",
-          "sourceLine": "J2:624"
+          "sourceLine": "J2:624",
+          "sourceClause": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。"
         }
       ],
       "p2Unit": {
@@ -636,7 +653,8 @@
             }
           ]
         }
-      }
+      },
+      "clause": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。"
     }
   ]
 }
