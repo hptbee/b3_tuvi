@@ -1,0 +1,1353 @@
+{
+  "schema": "b3.classical-source-research.primary-passage-collations/1",
+  "generatedAt": "2026-11-18",
+  "packetId": "historical-editions-witness-v1",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "promotionEligibility": "RESEARCH_AND_COLLATION_ONLY",
+    "modernCopyrightedTextExcluded": true,
+    "copyrightExclusionStatement": "All passages collated here come exclusively from public-domain / archival pre-modern woodblocks (NAJ W1), unpunctuated 1581 Ming facsimile table/TOC sample leaves (ncc_preview), or already committed B3 research witnesses (w1_*.txt, WS*, derived-juan2/3.txt). Zero copyrighted 心一堂 punctuation/commentary or shixingji/qiankunyoushu transcriptions are copied."
+  },
+  "structuralAndProvenanceFindings": [
+    {
+      "findingId": "w1-7juan-vs-ws-3juan-and-ws3-truncation",
+      "topic": "Macro-structural reorganization between Ming 7-juan W1 and Qing/modern 3-juan WS",
+      "summary": "NAJ W1 spans 7 juan across Vol. 1 (129 frames) and Vol. 2 (137 frames), ending at v2_f0136.jpg (新鐫陳希夷先生紫微斗數全書卷之七終). Wikisource merges W1 卷1+卷2 -> WS1 (dropping 太微賦註解, 補遺骨髓賦註解, all 註解 notes in 骨髓賦/女命骨髓賦, and the first half of 一十四等訣, while misplacing its second half into 女命骨髓賦), merges W1 卷3+卷4 -> WS2, maps W1 卷5 -> WS3 while truncating prematurely at WS3:668 before the 6 closing palace subsections (福德, 遷移, 官祿, 妻妾, 奴僕, 疾厄) ending 五卷終, and drops W1 卷6-7.",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "fileSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+          "startLine": 67,
+          "endLine": 93,
+          "spanSha256": "adbbfb6c3ef7f9fc20155d3f39f99a28b4e91024b6a9f8ec811c596f5e09f965",
+          "text": "10 ### 福德\n(lower half of the page below columns 1-10 is blank, ruled lines only)\n\n== 冊2 frame 63 L (margin: 紫微斗數全書 卷之五 三十五) ==\n1 七殺單居福德女人娼妓無疑\n2 ### 遷移\n3 活祿子午位遷移材名冠世\n4 祿存子午位遷移身命逢之利祿宜\n5 梁武會吉于遷移巨商高賈〔加刑忌平常〕\n6 廉貞破殺會遷移死于外道\n7 七殺羊刄二官符離鄉遭配〔當生及流年官符是也又行 / 歲限在遷移宮〕\n8 四殺遷移父母宮身危祖蕩\n9 ### 官祿\n10 太陽文曲昌於官祿皇殿朝班\n\n== 冊2 frame 64 R (margin: 紫微斗數全書 卷之五 三十五) ==\n1 昌曲貪狼于[己/巳]亥遭官刑囚 ‖ (lower part of same column, set off by a ruled line) 廉貞羊殺於官祿枷杻難逃\n2 破耗羊陀官祿位到處乞求\n3 ### 妻妾\n4 太陰文曲於妻宮蟾宮折桂\n5 天馬四生妻宮富貴還當封贈\n6 ### 奴僕\n7 權祿吉星奴僕位縱然官守也奔波\n8 ### 疾厄\n9 日月疾厄命宮空腰[肞/駝]目暗\n10 巨門羊陀于疾厄羸黃貧[乏/之]\n   (foot of last column:) 五卷終"
+        }
+      ],
+      "externalImageAnchors": [
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0002.jpg",
+          "sha256": "d94123ccbd3515f5eece58933f202436f5ac93b3e4056e9d5219199979d70b5a",
+          "bytes": 524563,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812178500/iiif/M2019050811103249305_0002.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 1 title leaf & 目録 (南陽堂較梓)",
+          "exactReading": "陳希夷先生著 紫微斗數全書 南陽堂較梓"
+        },
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0005.jpg",
+          "sha256": "4697400090c37a7bc1147c6758dd9d51e5f8998b54a7834ec250bdf5ab6b04cc",
+          "bytes": 586271,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812178800/iiif/M2019050811103249305_0005.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 1 卷之一 opening",
+          "exactReading": "新鋟希夷陳先生紫微斗數全書卷之一 / 江西負鼎子潘希尹補輯 / 閩關西後裔楊一宇叅閱 / 書林葆和堂葉　梓行"
+        },
+        {
+          "relativePath": "stream-b/naj_w1/v2_f0064.jpg",
+          "sha256": "0eabfa0b2359fb67dc2464e19bced8ed66d5fccd5e6ac6c5759957cda84752f2",
+          "bytes": 583431,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812197600/iiif/M2019050811103949308_0064.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 2 卷之五 end (R col 10) -> 卷之六 start (L)",
+          "exactReading": "五卷終 / 卷之六 / 命圖 / 孔仲尼命"
+        },
+        {
+          "relativePath": "stream-b/naj_w1/v2_f0136.jpg",
+          "sha256": "e459877795b9dc081666133454c90ebec1f5821e2296d7a66761e384b5d2de94",
+          "bytes": 280761,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812204800/iiif/M2019050811103949308_0136.jp2/full/1575,/0/default.jpg",
+          "folioLocator": "Vol. 2 closing leaf",
+          "exactReading": "新鐫陳希夷先生紫微斗數全書卷之七終"
+        }
+      ],
+      "externalWikitextAnchors": [
+        {
+          "relativePath": "stream-b/ws_紫微斗數全書_卷一_rev7913704.wikitext",
+          "revId": 7913704,
+          "fileSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+          "startLine": 5,
+          "endLine": 8,
+          "spanSha256": "ed677f4b0cdb32b3fa616f42ce7909219ade5d2b257238ef419f0d5a3c98535a",
+          "text": "=== 羅序 ===\n嘗聞命之理微，鮮有知之真而順受之者，余謂功名富貴，有命存焉，遂捐厥職，訪道學者，以為之宗，行抵華山下，詢知希夷公，曾得道於茲矣。因陟其巔，謁其祠，將返，見一道者，年須弱冠，態度老誠，遂進禮。承出書示予，予問之，曰︰「希夷公紫微斗數集也。」始觀排列星辰，猶不省其奧窔，既讀其論，論則有道理。玩其斷，斷則有神，即以賤降試之，果毫髮不爽。於是喟然歎曰︰「造化至玄而闡明之，若對鑑焉。非心涵造化，能之乎？星辰至遠，而指視之若運掌，然非胸藏星斗者，能之乎？天位乎上，地位乎下，而人則藐然於中者，先生則以天合之人，人合之天，即星辰之變化，而知人命之休咎，是非學貫天人，而一之者，又孰能之乎？猗歟休哉！先生真高人也，神人也，不然胡為乎而有是高志！又胡為乎而有是神數也！」予乃捧持之，遍示天下，俾世之人，知有命而順受之可也。胡乃祖作之，而子秘之，則繼述之道安在哉？請志予言，以弁是書之首。時陳子去希夷公，一十八代，諱道號「了然」，年方二十有六。　\n\n時{{YL|嘉靖庚戌}}春三月既望之吉 賜進士及第吉水羅洪先撰"
+        },
+        {
+          "relativePath": "stream-b/ws_紫微斗數全書_卷三_rev2268626.wikitext",
+          "revId": 2268626,
+          "fileSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+          "startLine": 668,
+          "endLine": 671,
+          "spanSha256": "dc33aec6c10afd38ca94a286063ac0ac487bc3ea67bbdd94230953f750f4e183",
+          "text": "劫空临财福之乡生来贫贱\n</poem>\n</onlyinclude>\n{{footer|previous=[[../卷二|卷二]]}}"
+        }
+      ]
+    },
+    {
+      "findingId": "dj2-opencc-mirror-of-ws2",
+      "topic": "Provenance of docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "summary": "Char-stream collation shows derived-juan2.txt (DJ2:553-846) is an OpenCC s2tw conversion of WS2:1320-1660 (similarity 0.9806) with zero deliberate lexical variants in the 12 palaces apart from relocating 定公卿..定曹吏 from the tail of 九官祿 (WS2:1549-1567) up to DJ2:115-124. In 一 命宮, DJ2 manually replaced 6 of 12 天空 occurrences with 地空 (6 地空, 5 天空 remaining in the full file) and omitted 天傷, 天使, 歲君, and 斗君.",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 123,
+          "endLine": 124,
+          "spanSha256": "e04aef140f5b758582d04fecd052cfb85f04d6f72e73ecaa2fc75056b989560c",
+          "text": "定曹吏\n太陽化官在陽宮，更有光輝使不兇，若逢紫府兼左右，一生曹吏逞英雄。"
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+          "fileSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+          "startLine": 37,
+          "endLine": 37,
+          "spanSha256": "7d4baeee5f1bf12e3405cd302b25b8ef399e6a9cd6e68e61d9ed0fe9842349d3",
+          "text": "顺数命前六位是天伤，命后六位是天使，天伤安在奴仆宫，天使安在疾厄宫。身与岁限夹在伤使中间，谓之加夹地更加恶曜多凶。 "
+        }
+      ],
+      "externalWikitextAnchors": [
+        {
+          "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+          "revId": 1963110,
+          "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+          "startLine": 1549,
+          "endLine": 1567,
+          "spanSha256": "2be46efe06c15b259dd5504478e6247e038720954c9c1ecb0ce1f7842abc42e5",
+          "text": "定公卿  \n\n辅弼星缠帝座中，高官三品入朝中，空亡恶曜三方见，指是虚名受荫封。  \n\n定两官府  \n\n昌曲二曜最难逢，建节封侯笑语中，若然凶杀来临破，须然好处也成凶。\n  \n定文官  \n\n文官昌曲挂朝衣，官禄之中喜有之，紫相更兼权禄至，定居风宪肃朝仪。\n  \n定武官  \n\n将军武曜最为良，帝座权衡在禄乡，辅弼二星兼拱照，金章玉带佐皇王。  \n\n定曹吏 \n \n太阳化官在阳宫，更有光辉使不凶，若逢紫府兼左右，一生曹吏逞英雄。  "
+        }
+      ]
+    },
+    {
+      "findingId": "dj3-opencc-mirror-of-ws3",
+      "topic": "Provenance of docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "summary": "derived-juan3.txt (DJ3:48-566) is an almost byte-for-byte OpenCC s2tw conversion of WS3:5-670 (similarity 0.9922; drops 1 又 character; introduces mechanical OpenCC conversions 卜商→蔔商 at DJ3:361, 呂后→呂後 at DJ3:514, 貪狠→貪狼, 斗→鬥, 十幹). Note EXCERPT_INDEX.json leaves WS3 excerptFile=null while pinning fetchedSha256 ed327a68...",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 361,
+          "endLine": 361,
+          "spanSha256": "8a5c30213fa7c15b6099bb58c29902567f97ad6f39ab536f5d1ec334d3360b30",
+          "text": "昌曲臨於丑未時逢卯酉近天顏 賈誼蔔商，昌曲未宮命丑宮。在命兼化吉者方論。"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 514,
+          "endLine": 514,
+          "spanSha256": "8a73acf22f266ab1f7e4e1033454872a25ba03b24e80405e2a1621c0996494de",
+          "text": "雙祿守命呂後專權"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 566,
+          "endLine": 566,
+          "spanSha256": "ff7d03092bafcbb426963fca89ab599e4a16b3ae06b985c10831cfba81c28648",
+          "text": "劫空臨財福之鄉生來貧賤"
+        }
+      ],
+      "externalWikitextAnchors": [
+        {
+          "relativePath": "stream-b/ws_紫微斗數全書_卷三_rev2268626.wikitext",
+          "revId": 2268626,
+          "fileSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+          "startLine": 668,
+          "endLine": 668,
+          "spanSha256": "504c46b09db48330fcd38fb7bc7683a8783dbebe9787474b6e485be5ea41e6d4",
+          "text": "劫空临财福之乡生来贫贱"
+        }
+      ]
+    },
+    {
+      "findingId": "jielan-1581-tikong-vs-dikong",
+      "topic": "1581 Ming 捷覽 sample leaves (○安天空訣 & 地空) vs 全書 (W1 & WS1-WS3 天空-only)",
+      "summary": "Public original Ming facsimile sample leaves from 2016 心一堂 (ISBN 9789888317127) show Leaf 5 TOC ○安天空訣 and Leaf 3 中天諸凶星曜 boxed entry 地空 (屬火上天空亡之神) alongside 地劫 with NO 天空 entry. By contrast, all 11 W1 transcriptions and all downloaded WS* wikitexts have 地空 count = 0 (W1 v1_f0054 and WS1:633 both read 天空地劫), showing the 6 地空 occurrences in DJ2 are modern edits not present in WS2 or W1.",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 39,
+          "endLine": 39,
+          "spanSha256": "2443b50fefd19ffc758859749c79cab77940efefbcb3a43d5039c1c4bf738fc6",
+          "text": "3 生逢空猶如半天折翅"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "fileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+          "startLine": 87,
+          "endLine": 87,
+          "spanSha256": "ebe0ae35887047e3efb3e2ad9d0fee708308766586526a466fc1ea3479120795",
+          "text": "6 空亡定要得用天空最為緊要"
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+          "fileSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+          "startLine": 40,
+          "endLine": 40,
+          "spanSha256": "81e9b0d4d30f4f4592e2617f872c777a5bc3906c21bf9a5b5b6d6693287de28f",
+          "text": "生逢天空犹如半天折翅，命中遇劫恰如浪里行船。"
+        }
+      ],
+      "externalImageAnchors": [
+        {
+          "relativePath": "stream-b/ncc_preview/12865_P_1655225484096.jpg",
+          "sha256": "1f36ec0ba6d7ca332ccd4c6707b91729312e79a05047dcb0ec9571aff612e15b",
+          "bytes": 87316,
+          "folioLocator": "1581 捷覽 Leaf 5 目錄",
+          "exactReading": "○安天空訣"
+        },
+        {
+          "relativePath": "stream-b/ncc_preview/12865_P_1655225484912.jpg",
+          "sha256": "c280e4bcaa9792636685b48e5a6873a6aad9730a52dcf65a3c36e510084d4d5b",
+          "bytes": 90009,
+          "folioLocator": "1581 捷覽 Leaf 3 中天諸凶星曜",
+          "exactReading": "地空: 屬火上天空亡之神 (no standalone 天空)"
+        },
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0054.jpg",
+          "sha256": "cb215be222778ad16b8e884dc0774d215b62f2353ca1a1166de2535d8c12133d",
+          "bytes": 601999,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812183700/iiif/M2019050811103249305_0054.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "W1 卷之二 folio 16 L col 5",
+          "exactReading": "火鈴羊陀及巨門天空地劫又相臨"
+        }
+      ],
+      "externalWikitextAnchors": [
+        {
+          "relativePath": "stream-b/ws_紫微斗數全書_卷一_rev7913704.wikitext",
+          "revId": 7913704,
+          "fileSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+          "startLine": 633,
+          "endLine": 633,
+          "spanSha256": "4a06cd7115613ea2e23f9094539162f72b5477ff19660f38018ce8325db6279c",
+          "text": "火铃羊陀及巨门，天空地劫又相临。"
+        }
+      ]
+    }
+  ],
+  "juan4PalaceDefectAndLexicalCollations": [
+    {
+      "collationId": "w1-j4-no_boc-liem_trinh",
+      "cellOrScope": "no_boc:liem_trinh (奴僕 / 廉貞)",
+      "matrixFlag": "BOD UNMAPPED:OTHER:FABRICATED_PAIR",
+      "defectType": "CORRUPTED_COHOST_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0017.jpg",
+        "sha256": "4c9736f1c38709e6bb63b1b4b4b7b1c89547acafc15612b0aea2b45a4c013e6c",
+        "bytes": 613512,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192900/iiif/M2019050811103949308_0017.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 folio 15L-16R (slave palace); cropped in crop_v2_f0017_liemtrinh.jpg (sha256 463d7e1d8bc97563533bdee6fb499c481ce0f7e1f02bc1add5c97e9795011617)",
+        "exactReading": "天府同多奴多婢"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 718,
+        "endLine": 718,
+        "spanSha256": "ae6b7acae607787e8d7fedcd0bd1c57da874e366b7e9a30798813549640599af",
+        "text": "廉貞陷地奴背主，晚年方招得，入廟一呼百諾，貪狼同欠力，七殺同背主，天同同多奴多婢，加羊陀火鈴不旺，會走。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1499,
+        "endLine": 1499,
+        "spanSha256": "989d4a3cc315128f1c9d737f72ba2c50195b1d966bd576b5aa43574c6648e55e",
+        "text": "廉贞陷地奴背主，晚年方招得，入庙一呼百诺，贪狼同欠力，七杀同背主，天同同多奴多婢，加羊陀火铃不旺，会走。  "
+      },
+      "resolution": "W1 resolves FABRICATED_PAIR: late 天同同 in WS2/DJ2 is a corruption of 天府同 (aligning with 天府 co-occurrence)."
+    },
+    {
+      "collationId": "w1-j4-quan_loc-thien_dong",
+      "cellOrScope": "quan_loc:thien_dong (官祿 / 天同, B19D20)",
+      "matrixFlag": "SL SOURCE:MID_ENTRY_TAIL",
+      "defectType": "CORRUPTED_STAR_AND_COHORTS_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0019.jpg",
+        "sha256": "743ff61ab9379522fc1222a541cb74de94a7a5e48036744fb660eda555dcf24a",
+        "bytes": 611419,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193100/iiif/M2019050811103949308_0019.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 官祿 right col 10 -> left col 1 (see also QUAN_743_ANALYSIS.md)",
+        "exactReading": "天同入廟文武皆宜無羊陀火鈴吉巨門同先小後太太陰同加權祿吉美天梁同權貴太陰同陷宮胥吏論"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 743,
+        "endLine": 743,
+        "spanSha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+        "text": "天同入廟文武皆宜，無羊陀火鈴吉，巨門同先小後大，太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1526,
+        "endLine": 1526,
+        "spanSha256": "410284b1d45e68497f42f48a51b5a1d1d5e47e884e7803f014cd47bd1befe3ca",
+        "text": "天同入庙文武皆宜，无羊陀火铃吉，巨门同先小后大，太阳昌曲科权禄吉美天姿，同权贵太阴同，陷宫胥更论。  "
+      },
+      "resolution": "Primary image v2_f0019.jpg (corroborating QUAN_743_ANALYSIS.md and correcting a typo in stream_b_primary_witness_collation_report.md line 97) reads 太陰同加權祿吉美天梁同權貴太陰同陷宮胥吏論: fixes 天姿→天梁, 胥更→胥吏, and removes spurious 太陽昌曲科; eliminates the orphan 同 premise."
+    },
+    {
+      "collationId": "w1-j4-quan_loc-thien_co-thai_duong-vu_khuc",
+      "cellOrScope": "quan_loc:thien_co / thai_duong / vu_khuc (官祿 天機/太陽/武曲)",
+      "matrixFlag": "INVERSION_AND_LEXICAL_REPAIR",
+      "defectType": "POLARITY_INVERSION_AND_GLYPH_CORRUPTION",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0019.jpg",
+        "sha256": "743ff61ab9379522fc1222a541cb74de94a7a5e48036744fb660eda555dcf24a",
+        "bytes": 611419,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193100/iiif/M2019050811103949308_0019.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 官祿 right cols 1-6",
+        "exactReading": "天機: 會文曲為良不見羊陀火鈴方宜 | 太陽: 左右魁鉞昌曲同更加科權祿一品之貴 | 武曲: 會科權祿為財賦之官"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 739,
+        "endLine": 741,
+        "spanSha256": "cb2e9d92e7c651c5f42fe49bdeab2188e4033534dba90939532c4cc69aacaa61",
+        "text": "天機入廟權貴，會文曲為良巨，見羊陀火鈴方宜，天梁同文武之材，太陰同名振邊夷，陷宮退官失職，吏員立腳。\n太陽入廟文武為良，不見羊陀火鈴吉，太陰同貴顯，左右昌曲魁鉞同更君科祿權，定居一品之貴。\n武曲入廟與昌曲左右同宮，武職崢嶸，常人發福，會科權祿為財富之官，貪狼同為貪汙之官，破軍同軍旅內出身，"
+      },
+      "resolution": "In 天機, 不 corrupted to 巨， inverting malefic negation; in 太陽, 更加科權祿 corrupted to 更君科祿權定居一品; in 武曲, 財賦 corrupted to 財富."
+    },
+    {
+      "collationId": "w1-j4-thien_di-thien_phu",
+      "cellOrScope": "thien_di:thien_phu (遷移 / 天府)",
+      "matrixFlag": "SL SOURCE:OTHER:CLAUSE_BOUNDARY",
+      "defectType": "MODERN_MISPUNCTUATION_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0015.jpg",
+        "sha256": "2bb7f6e5b4656bae0fea9c6290461bd2f9f3daece3165a68399f91949952096a",
+        "bytes": 632563,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192700/iiif/M2019050811103949308_0015.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 遷移 right cols 9-10; cropped in crop_v2_f0015_thienphu.jpg (sha256 adf50d9ea85c62e87930bb4b36cd1e8223bf1ef2d6ae100eb7ce2d5f4b566e28)",
+        "exactReading": "天府出外遇貴人扶持同紫微發福"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 694,
+        "endLine": 694,
+        "spanSha256": "b5eff2126824f50b09289666cfd23c888f203f1184c9c6538677b7195b1169a9",
+        "text": "天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1473,
+        "endLine": 1473,
+        "spanSha256": "5e4e8c2565f404b3e36bd7a40f9c03b32aa17da12b88b0bfb52523210bb1f404",
+        "text": "天府出外遇贵人扶，持同紫微发福，廉贞武曲闹中取财作巨商。  "
+      },
+      "resolution": "W1 has zero punctuation; the split comma inside 扶，持 is solely a modern editorial segmentation error in WS2/DJ2 (consistent with 扶持 on v2_f0014 L2)."
+    },
+    {
+      "collationId": "w1-j4-phuc_duc-van_khuc",
+      "cellOrScope": "phuc_duc:van_khuc (福德 / 文曲)",
+      "matrixFlag": "OMITTED_IN_LATE_RECENSION",
+      "defectType": "OMITTED_STAR_ENTRY_RESTORED",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0025.jpg",
+        "sha256": "63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87",
+        "bytes": 602337,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193700/iiif/M2019050811103949308_0025.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 福德 left cols 4-5; cropped in crop_v2_f0025_vankhuc.jpg (sha256 da48e04738aa590a9db257f3b24adca57e9fc43c0ceceac4f37ee0db0d75b830)",
+        "exactReading": "文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 806,
+        "endLine": 807,
+        "spanSha256": "749a705ea1c568376b08caeb967d04e9dbc206ef9ec54d7d9637e2752a2b633d",
+        "text": "文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫，心身俱不得安靜。\n左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1613,
+        "endLine": 1614,
+        "spanSha256": "f5f9c95646fb7ba3d9f699fd05682e3b82379d75eedc67ad14de8fccab2dcb7b",
+        "text": "文昌加吉星入庙享福快乐，陷地遇羊陀火铃空劫，心身俱不得安静。  \n左辅加吉星享福独守，晚年安宁，加羊陀火铃空劫辛勤。  "
+      },
+      "resolution": "Restores complete standalone 文曲 entry under 福德 omitted between 文昌 and 左輔 in WS2 and DJ2."
+    },
+    {
+      "collationId": "w1-j4-phu_the-thien_ma",
+      "cellOrScope": "phu_the:thien_ma & thien_khoi_viet (妻妾 / 天魁天鉞 & 天馬)",
+      "matrixFlag": "FUSED_HEADINGS_SEPARATED",
+      "defectType": "MERGED_ENTRIES_SPLIT",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0006.jpg",
+        "sha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+        "bytes": 612031,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191800/iiif/M2019050811103949308_0006.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 妻妾 left cols 7-9",
+        "exactReading": "天魁天鉞多主夫婦美麗 | 天馬坐妻宮必主得妻才加吉星同主貴美夫婦"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 598,
+        "endLine": 598,
+        "spanSha256": "dfa84821878d3b1c1b7918b875d8c324fb260c2ca905ea84074f1f3329b42ca1",
+        "text": "天魁天鉞多主夫婦美麗，坐妻宮必主得妻財，加吉星同主貴美夫婦。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1368,
+        "endLine": 1368,
+        "spanSha256": "5d114468eab6b942f9af221501b9f98ffdf92b1867f63d54d3a07cdbf0097dd9",
+        "text": "天魁天钺多主夫妇美丽，坐妻宫必主得妻财，加吉星同主贵美夫妇。  "
+      },
+      "resolution": "Restores 天馬 as an independent heading and preserves original glyph 妻才 (modernized to 妻財 and fused under 天魁天鉞 in WS2/DJ2)."
+    },
+    {
+      "collationId": "w1-j4-huynh_de-liem_trinh",
+      "cellOrScope": "huynh_de:liem_trinh (兄弟 / 廉貞)",
+      "matrixFlag": "MODERN_GLOSS_INTERPOLATION",
+      "defectType": "LATE_APPENDED_SENTENCE_DETECTED",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0003.jpg",
+        "sha256": "52b479b0a15175a68083d5d1b0d201aac57ffc71c7388166947b97d92e6194c8",
+        "bytes": 597646,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191500/iiif/M2019050811103949308_0003.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 兄弟 right cols 5-6",
+        "exactReading": "廉貞入廟二人貪狼同招怨天相同二人七殺同一人天府同加左右昌曲有三人見羊陀火鈴空劫有尅且不和"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 559,
+        "endLine": 559,
+        "spanSha256": "396eac041916c3d2c8c0f6098c6bd36fe700c335ec85826f6fa7df180886133a",
+        "text": "廉貞入廟二人，貪狼同招怨天相同二人，七殺同一人，天府同加左右昌曲有三人，見羊陀火鈴空劫有克且不和。兄弟感情融洽，但兄弟不多。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1327,
+        "endLine": 1327,
+        "spanSha256": "7104325f09cf0e07bbbc558345d5dbe30db37cb5e0c0b665c0bf6db5c4ac06ba",
+        "text": "廉贞入庙二人，贪狼同招怨天相同二人，七杀同一人，天府同加左右昌曲有三人，见羊陀火铃空劫有克且不和。兄弟感情融洽，但兄弟不多。  "
+      },
+      "resolution": "W1 ends at 有尅且不和; proves 兄弟感情融洽，但兄弟不多。 is a late modern interpolation in WS2/DJ2."
+    },
+    {
+      "collationId": "w1-j4-tai_bach-that_sat-liem_trinh-order",
+      "cellOrScope": "tai_bach:that_sat, liem_trinh, thien_luong/thien_tuong order (財帛)",
+      "matrixFlag": "SL SOURCE:OTHER:SOURCE_LIMITED",
+      "defectType": "PRE_DIGITAL_ABSENCE_PLUS_LEXICAL_AND_ORDER_FIXES",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0010.jpg",
+        "sha256": "a77a6d14793dec69abf0efd8ff0819b143bb11e3a70c4c2e6632f5e36bc8533c",
+        "bytes": 629038,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192200/iiif/M2019050811103949308_0010.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 財帛 left cols 9-10 (continued on v2_f0011.jpg sha256 dffdea9fed2fdff99a4e34c0c08523f563966e1e6f3969bec036ebafcb151280)",
+        "exactReading": "廉貞: 陷宮先難後遂貪狼同...天相同富足倉廂加耗劫天空常在官府中破財 | v2_f0011: 天梁 precedes 天相; no standalone 七殺"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 641,
+        "endLine": 650,
+        "spanSha256": "7d0e4eab331a2e5f159d19ec41fd77f34d11511f548f8f21b94709602c8455c9",
+        "text": "廉貞在申寅宮鬧中生財，陷宮先難後易，貪狼生橫發橫破，見羊火極生橫進之財，\n七殺同鬧中取，天相同富足倉箱，如耗劫天空常在官府中破財。\n天府富足，見羊陀火鈴空劫有成敗，紫微同巨積，廉貞武曲同加權祿為富奢翁。\n太陰入廟富足倉箱，陷宮成敗不聚，太陽同先少後多，天機同白手生財成家，天同同財旺生身，祿存兼左右同主大富。\n貪狼廟旺橫發，陷地貧窮，紫微同守現成，家計自後更豐盈，見火星三十年前成敗，三十年後橫發。\n巨門白手生財成家，宜鬧中取，氣高之人橫破，\n太陽同入廟守見成家計，天機同財氣生身，所作不一，天同同白手成家，九流人吉，加羊陀火鈴空劫破財多端。\n天相富足，紫微同財氣橫進，武曲同加四殺百工生財，廉貞同商賈生財，加羊陀火鈴空劫耗忌，成敗無積聚。\n天梁富足入廟上等富貴，陷宮辛勤求財度日，天同同白手生財勝祖，\n天機同勞心用力發財不多，更改方見成家，加羊陀火鈴空劫，先難後易僅足度日。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1417,
+        "endLine": 1425,
+        "spanSha256": "645d7b54c3d299515273de4fe95f0423651c5344bbaea406ae17e9db4b7492d2",
+        "text": "七杀同闹中取，天相同富足仓箱，如耗劫天空常在官府中破财。  \n天府富足，见羊陀火铃空劫有成败，紫微同巨积，廉贞武曲同加权禄为富奢翁。  \n太阴入庙富足仓箱，陷宫成败不聚，太阳同先少后多，天机同白手生财成家，天同同财旺生身，禄存兼左右同主大富。  \n贪狼庙旺横发，陷地贫穷，紫微同守现成，家计自后更丰盈，见火星三十年前成败，三十年后横发。  \n巨门白手生财成家，宜闹中取，气高之人横破，\n太阳同入庙守见成家计，天机同财气生身，所作不一，天同同白手成家，九流人吉，加羊陀火铃空劫破财多端。  \n天相富足，紫微同财气横进，武曲同加四杀百工生财，廉贞同商贾生财，加羊陀火铃空劫耗忌，成败无积聚。  \n天梁富足入庙上等富贵，陷宫辛勤求财度日，天同同白手生财胜祖，\n天机同劳心用力发财不多，更改方见成家，加羊陀火铃空劫，先难后易仅足度日。  "
+      },
+      "resolution": "Confirms standalone 七殺 absence originates in W1 (v2_f0011 transitions 天梁 -> 天相 -> 破軍), repairs 如耗劫→加耗劫 / 後易→後遂 / 貪狼生→貪狼同 in 廉貞, and records 天梁 before 天相 in W1 (swapped in WS2/DJ2)."
+    },
+    {
+      "collationId": "w1-j4-pre-digital-ns-cells",
+      "cellOrScope": "tat_ach:tham_lang, tat_ach:thien_luong, dien_trach:that_sat, phuc_duc:thien_luong",
+      "matrixFlag": "NS (SOURCE_ABSENT_PRE_DIGITAL)",
+      "defectType": "PRE_DIGITAL_ABSENCE_CONFIRMED",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0013.jpg",
+        "sha256": "5b407738f20b27a46411aef124cdeb4697cc1f7f7aee7e2c77119325cb45bbad",
+        "bytes": 630821,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192500/iiif/M2019050811103949308_0013.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 疾厄 (v2_f0012-0013), 田宅 (v2_f0023), 福德 (v2_f0025)",
+        "exactReading": "All 4 standalone cells omitted directly in Ming W1 (also omitting dien_trach 右弼/魁鉞 and thien_di 魁鉞)"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 778,
+        "endLine": 778,
+        "spanSha256": "9dce2300b68eb376ecb2da753cbdc9688e0079b036fdae7bb1248fdbc0e1f4da",
+        "text": "天梁入廟旺有祖業，天同同先難後易，天機同不見羊陀火鈴空劫，終有田宅。"
+      },
+      "resolution": "Excludes modern scraping loss as cause of these NS gaps: W1 卷之四 omits them as carved."
+    },
+    {
+      "collationId": "w1-j4-phu_the-vu_khuc-thien_phu-huynh_de-pha_quan",
+      "cellOrScope": "phu_the:vu_khuc, phu_the:thien_phu, huynh_de:pha_quan",
+      "matrixFlag": "CORROBORATED_OR_VARIANT_CONTROL",
+      "defectType": "MING_BASELINE_CONFIRMATION",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0005.jpg",
+        "sha256": "5c6c7dcf6d49761868b4d2bc5926128b6ba72b2ecc6614b71871eae979721652",
+        "bytes": 614981,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191700/iiif/M2019050811103949308_0005.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 妻妾 right cols 3-4, 10 (plus v2_f0004.jpg right col 1 破軍)",
+        "exactReading": "v2_f0005 武曲: 加吉星因妻得財凶娶因妻去產 | 天府: 天府相生寵愛夫主貴 | v2_f0004 破軍: 武曲同二人紫微同二人廉貞同一人 (no 七殺同)"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 581,
+        "endLine": 584,
+        "spanSha256": "9ea5453d47950140a3260f3cb5702fcd8f88e594aad2c2a0e4186b6d32cc073f",
+        "text": "武曲背克宜遲娶，同年夫婦也相當，加吉星因妻得財，兇娶因妻去產，貪狼同招遲無刑七殺同克二三妻，加羊陀火鈴空劫更克。\n天同遲娶諧老，夫宜長妻宜少，加四殺欠和生離，巨門同加四殺亦克，太陰同助美容，天梁同極美夫婦。\n廉貞三度作新郎，即貪狼同愈克七殺同亦刑，且欠和加，羊陀火鈴主生離，府諧老性剛者無克。\n天府相生寵愛夫主貴，見羊陀火鈴空劫遲娶免刑，晚娶得諧老。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1351,
+        "endLine": 1353,
+        "spanSha256": "ba90bfbeb8b9718849f88f283f58325a3a703a006e70bb01d6f139eab8431712",
+        "text": "武曲背克宜迟娶，同年夫妇也相当，加吉星因妻得财，凶娶因妻去产，贪狼同招迟无刑七杀同克二三妻，加羊陀火铃空劫更克。  \n天同迟娶谐老，夫宜长妻宜少，加四杀欠和生离，巨门同加四杀亦克，太阴同助美容，天梁同极美夫妇。  \n廉贞三度作新郎，即贪狼同愈克七杀同亦刑，且欠和加，羊陀火铃主生离，府谐老性刚者无克。  "
+      },
+      "resolution": "Directly reading v2_f0005.jpg confirms BOTH 天府相生寵愛夫主貴 and 加吉星因妻得財凶娶因妻去產 ARE genuine W1 carved text; v2_f0004.jpg confirms W1 破軍/兄弟 omits 七殺同 present in DJ2:557."
+    },
+    {
+      "collationId": "w1-j4-huynh_de-kinh_da",
+      "cellOrScope": "huynh_de:kinh_da (兄弟 / 擎羊陀羅)",
+      "defectType": "LEXICAL_CORRUPTION_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0004.jpg",
+        "sha256": "6a7ef9c997e3caa5633ad15676786cdcaeac46a83031bb6244d739e8c226df72",
+        "bytes": 602934,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191600/iiif/M2019050811103949308_0004.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 兄弟 right col 10",
+        "exactReading": "羊陀尅害入廟一人眾吉星加有二三人陷地全無"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 572,
+        "endLine": 572,
+        "spanSha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+        "text": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1340,
+        "endLine": 1340,
+        "spanSha256": "1ef0dfac596a1632de693c565f00bb88f9c1c78af9207a63f8c5a42516e3cd37",
+        "text": "羊玲克害入庙一人，众吉星加有二三人，陷地全无。  "
+      },
+      "resolution": "W1 羊陀尅害 fixes late graphic corruption 羊玲."
+    },
+    {
+      "collationId": "w1-j4-phu_the-liem_trinh-thai_am-thien_luong",
+      "cellOrScope": "phu_the:liem_trinh, thai_am, thien_luong (妻妾 廉貞/太陰/天梁)",
+      "defectType": "LEXICAL_CORRUPTION_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0005.jpg",
+        "sha256": "5c6c7dcf6d49761868b4d2bc5926128b6ba72b2ecc6614b71871eae979721652",
+        "bytes": 614981,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191700/iiif/M2019050811103949308_0005.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 妻妾 right col 9, left col 3; plus v2_f0006.jpg right cols 1-3",
+        "exactReading": "廉貞: 天府同諧老 | 太陰: 天同〻內助 | v2_f0006 天梁: 加羊陀火鈴空劫終不和順"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 583,
+        "endLine": 589,
+        "spanSha256": "23b67130f834baeac4199f74f2d633ae055e0a34734ab1df585374a5b2a6c52d",
+        "text": "廉貞三度作新郎，即貪狼同愈克七殺同亦刑，且欠和加，羊陀火鈴主生離，府諧老性剛者無克。\n天府相生寵愛夫主貴，見羊陀火鈴空劫遲娶免刑，晚娶得諧老。\n太陰入廟男女皆貴美夫婦，加昌曲極美，加羊陀火鈴空劫耗忌，不克主生離，太陽同諧老，夫同同內助，天機同美好宜少年。\n貪狼男女不得美，三次作新郎，入廟宜遲娶，廉貞同主克，加羊陀火鈴主生離，紫微同年長方可對。\n巨門宜年長定克欠和，太陽同無四殺加諧老，天機同內助美貌，天同同性聰之妻並頭，加羊陀火鈴空劫定克二妻或主生離。\n天相貌美賢淑夫宜年長，親上成親，紫微同諧老，武曲少和，廉貞同入廟免刑，加羊陀火鈴空劫刑克。\n天梁妻宜大美容，天同同和氣，天機招美淑，加羊陀火鈴空劫朵不和順。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1353,
+        "endLine": 1355,
+        "spanSha256": "54ecd509af281c22e5e47d7bc9784c2303d4026bbef914025d942e508cdc653f",
+        "text": "廉贞三度作新郎，即贪狼同愈克七杀同亦刑，且欠和加，羊陀火铃主生离，府谐老性刚者无克。  \n天府相生宠爱夫主贵，见羊陀火铃空劫迟娶免刑，晚娶得谐老。  \n太阴入庙男女皆贵美夫妇，加昌曲极美，加羊陀火铃空劫耗忌，不克主生离，太阳同谐老，夫同同内助，天机同美好宜少年。  "
+      },
+      "resolution": "Fixes 3 late corruptions in WS2/DJ2: 府諧老→天府同諧老, 夫同同內助→天同〻內助, and 朵不和順→終不和順 (verified directly on v2_f0006.jpg R2-3)."
+    },
+    {
+      "collationId": "w1-j4-tu_tuc-thai_duong-tham_lang-cu_mon",
+      "cellOrScope": "tu_tuc:thai_duong, tham_lang, cu_mon (子女 太陽/貪狼/巨門)",
+      "defectType": "LEXICAL_CORRUPTION_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0008.jpg",
+        "sha256": "1a41f2a33931ede191d3bbb3c11fb001c2f6508258d707c2809e6ded5390f1cc",
+        "bytes": 626903,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192000/iiif/M2019050811103949308_0008.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 子女 right col 1, left cols 6-8",
+        "exactReading": "太陽: 陷地有三子不成器 | 貪狼: 紫微同三人...加吉星一人 | 巨門: 入廟二人...太陽同居頭一二子易養"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 608,
+        "endLine": 617,
+        "spanSha256": "f9a5119c12e46f7c5bb4421adde11a765721cddf6998da685151c86fb58f5e98",
+        "text": "太陽入廟男三女二晚子貴，巨門同三人，太陰同五人，陷地有三子不成蓋，再加羊陀火鈴空劫止留一子送終。\n武曲主一子或成至生者多，破軍同主刑，止有一人，加羊陀火鈴空劫絕祀，貪狼晚招二子，天相同先招外子，後親生一子，七殺同主孤或傷殘之子。\n天同廟旺五子有貴，巨門同三人，太陰同五人，在午宮陷地減半，天梁同先女後男有二子，守在申宮只可留一子送終，\n在寅宮加吉星有三子，加羊陀火鈴空劫見刑克，子少送終。\n廉貞一人，天府同主貴子三人，若貪狼破軍七殺同主孤，再加羊陀火鈴空劫全無，天相同有二子。\n天府五人，武曲同二人，紫微同四五人，廉貞同三人，加羊陀火鈴空劫止三人。\n太陰女三男二先女後男，廟旺有貴子，陷地減半，招軟弱之子，或虛花不成器，\n太陽同五人，天機同二人，天同同五人，廟地無克，陷宮有克，加羊陀火鈴空劫子少。\n貪狼廟旺二人，早有刑克，紫微同二人，廉貞同子少，如占星二人，武曲同三人，先難後易。\n巨門入廟二入，先難後易，太陽同居一二子易養，加羊陀火鈴子少，天機同一人，有吉星同二人加空劫全無。"
+      },
+      "resolution": "Fixes 不成蓋→不成器 (DJ2:608), 如占星→加吉星 (with 一人 on v2_f0008.jpg L7 vs 二人 in DJ2:616, and 紫微同三人 vs 二人), and 二入→二人 / missing 頭 in 巨門 (DJ2:617)."
+    },
+    {
+      "collationId": "w1-j4-tai_bach-thai_duong",
+      "cellOrScope": "tai_bach:thai_duong (財帛 / 太陽)",
+      "defectType": "LEXICAL_CORRUPTION_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0010.jpg",
+        "sha256": "a77a6d14793dec69abf0efd8ff0819b143bb11e3a70c4c2e6632f5e36bc8533c",
+        "bytes": 629038,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192200/iiif/M2019050811103949308_0010.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 財帛 left col 1",
+        "exactReading": "致大富...早年成敗中末充盈"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 637,
+        "endLine": 637,
+        "spanSha256": "9c8e9124c60432fb6045dfc3cec6a6f596ecbba836297a817ba745572d1bace7",
+        "text": "太陽入廟豐足，陷宮勞碌不遂，太陰同加左右吉星發財不小，祿存同操心得財玫大富，巨門同早年成敗中未充盈。"
+      },
+      "resolution": "Fixes graphic/OCR typos 玫大富→致大富 and 中未→中末."
+    },
+    {
+      "collationId": "w1-j4-tat_ach-cu_mon",
+      "cellOrScope": "tat_ach:cu_mon (疾厄 / 巨門)",
+      "defectType": "LEXICAL_CORRUPTION_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0013.jpg",
+        "sha256": "5b407738f20b27a46411aef124cdeb4697cc1f7f7aee7e2c77119325cb45bbad",
+        "bytes": 630821,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192500/iiif/M2019050811103949308_0013.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 疾厄 left col 5",
+        "exactReading": "加羊火酒色之疾"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 674,
+        "endLine": 674,
+        "spanSha256": "5dcfcbce39610a2a0a35f0536352a93932e79511dd12e68afb35b0f798eae2e1",
+        "text": "巨門少年膿血之厄，太陽同有頭瘋疽，天同同下部主有瘋癥，加羊火酒免之疾，加忌有耳目之憂。"
+      },
+      "resolution": "Fixes graphic typo 酒免之疾→酒色之疾."
+    },
+    {
+      "collationId": "w1-j4-thien_di-thai_am",
+      "cellOrScope": "thien_di:thai_am (遷移 / 太陰)",
+      "defectType": "CORRUPTED_STAR_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0015.jpg",
+        "sha256": "2bb7f6e5b4656bae0fea9c6290461bd2f9f3daece3165a68399f91949952096a",
+        "bytes": 632563,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192700/iiif/M2019050811103949308_0015.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 遷移 left cols 1-2; cropped in crop_v2_f0015_thaiam.jpg (sha256 acefccf910b2860362af0c5b07642754c92474a21406acbc7224d07044757f5c)",
+        "exactReading": "太陰入廟...太陽同極美天机同欠寧靜"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 695,
+        "endLine": 695,
+        "spanSha256": "a25e17bc05dff0490ec7039c8349bf7a6b6c7407d2723f7c99a0cf955d7bae83",
+        "text": "太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。"
+      },
+      "resolution": "Fixes self-pairing corruption 太陰同欠寧靜 back to 天机同 (天機同) 欠寧靜."
+    },
+    {
+      "collationId": "w1-j4-no_boc-cu_mon",
+      "cellOrScope": "no_boc:cu_mon (奴僕 / 巨門)",
+      "defectType": "CORRUPTED_STAR_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0017.jpg",
+        "sha256": "4c9736f1c38709e6bb63b1b4b4b7b1c89547acafc15612b0aea2b45a4c013e6c",
+        "bytes": 613512,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192900/iiif/M2019050811103949308_0017.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 奴僕 left cols 6-7",
+        "exactReading": "天机同不一心天同同末年招得"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 722,
+        "endLine": 722,
+        "spanSha256": "21d23dcec69ffa27e5571d2f523ea750742763126b25fb9a3373ee1530c1629d",
+        "text": "巨門入廟早年不得力，招是非，不能久居，太陽同助主衛家，天同天一心，天同同末年招得。"
+      },
+      "resolution": "Fixes 天同天一心 back to 天机同 (天機同) 不一心."
+    },
+    {
+      "collationId": "w1-j4-quan_loc-cu_mon-huu_bat-caolai",
+      "cellOrScope": "quan_loc:cu_mon, huu_bat, 定曹吏 (官祿)",
+      "defectType": "LEXICAL_CORRUPTION_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0020.jpg",
+        "sha256": "ca3c27d4b84a444fc3895c2a9fd5905342a7ae91f444350e55a6910bd911cf0a",
+        "bytes": 612889,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193200/iiif/M2019050811103949308_0020.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 官祿 right col 2, left cols 5-6 (plus v2_f0021.jpg left col 9 定曹吏 sha256 97a5019912902715b5996a0d47e292587deeec7c44dab9814f9b2bef06246c9c)",
+        "exactReading": "巨門: 退官卸職 | 右弼: 不利文人...見羊陀火鈴空劫 | 定曹吏: 太陽化吉在陽宮 更有光輝始不凶 若逢紫微兼左右 一生曹吏逞英雄"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 749,
+        "endLine": 758,
+        "spanSha256": "587f285bbadf6a6f28fc2dc7578e482871e6b057a910ea18fe56e82333cb3076",
+        "text": "陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職。\n天相入廟文武皆宜食祿千鐘，陷地成敗，紫微同權貴，昌曲左右同權顯榮貴，\n武曲同邊夷之職，廉貞同崢嶸權貴，加羊陀火鈴空劫有貶謫。\n天梁廟午會左右魁鉞，文武之材天同同權貴不小，天機同崢嶸貴顯，加羊陀火鈴空劫平。\n七殺廟旺武職崢嶸權貴非小，不宜文人，武曲同權貴，廉貞同功名顯達。\n破軍廟旺武職軒勝，武曲同加權祿，文昌文曲顯達，加羊陀火鈴平常，紫微同宮名振揚，廉貞同文人不耐久，胥吏最美。\n文昌入廟太陽同加吉科權祿，文武之材，同天府文曲富貴雙全。\n文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。\n左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。\n右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。"
+      },
+      "secondaryCommittedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 123,
+        "endLine": 124,
+        "spanSha256": "e04aef140f5b758582d04fecd052cfb85f04d6f72e73ecaa2fc75056b989560c",
+        "text": "定曹吏\n太陽化官在陽宮，更有光輝使不兇，若逢紫府兼左右，一生曹吏逞英雄。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1567,
+        "endLine": 1567,
+        "spanSha256": "6f5577d6b460466b448cae5961147979c1ed80fbb6dc9ac9f393804f2dd43bc6",
+        "text": "太阳化官在阳宫，更有光辉使不凶，若逢紫府兼左右，一生曹吏逞英雄。  "
+      },
+      "resolution": "Fixes 退宮→退官, 不和文人→不利文人, 見美陀→見羊陀, and 定曹吏 化官→化吉 / 使不凶→始不凶 / 紫府→紫微."
+    },
+    {
+      "collationId": "w1-j4-dien_trach-thien_luong",
+      "cellOrScope": "dien_trach:thien_luong (田宅 / 天梁)",
+      "defectType": "LATE_ADDITION_OF_KONG_JIE",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0023.jpg",
+        "sha256": "825127371835e19d5b1ecce9682368a185d57925b25095c6c4f1c71de16b6458",
+        "bytes": 600948,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193500/iiif/M2019050811103949308_0023.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 田宅 right col 8",
+        "exactReading": "天机同不見羊陀火鈴終有田宅"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 778,
+        "endLine": 778,
+        "spanSha256": "9dce2300b68eb376ecb2da753cbdc9688e0079b036fdae7bb1248fdbc0e1f4da",
+        "text": "天梁入廟旺有祖業，天同同先難後易，天機同不見羊陀火鈴空劫，終有田宅。"
+      },
+      "externalWikitextAnchor": {
+        "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+        "revId": 1963110,
+        "fileSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "startLine": 1583,
+        "endLine": 1583,
+        "spanSha256": "ca81d37db0493f175a7ad897b8b0bd5859877248b0aa5e764285a0cd05d6d36d",
+        "text": "天梁入庙旺有祖业，天同同先难后易，天机同不见羊陀火铃空劫，终有田宅。  "
+      },
+      "resolution": "W1 卷之四 lacks 空劫 in this 天機 co-occurrence clause (added in WS2/DJ2)."
+    },
+    {
+      "collationId": "w1-j4-phuc_duc-tu_vi-vu_khuc",
+      "cellOrScope": "phuc_duc:tu_vi, vu_khuc (福德 紫微/武曲)",
+      "defectType": "CORRUPTED_STAR_AND_LEXICAL_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0024.jpg",
+        "sha256": "82a49f16af47a18bd43eaa64e23a721f215eadc0a75ed3171c41ac7ff00cfc89",
+        "bytes": 608237,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193600/iiif/M2019050811103949308_0024.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 福德 right col 3-4 (紫微), left col 3 (武曲)",
+        "exactReading": "紫微: 天府同享福終身 | 武曲: 加羊陀操心得財"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 790,
+        "endLine": 795,
+        "spanSha256": "d03b76787763a0802739d9a6deaf77ab4c7ceee3b03d7266ba8cae93d3d34a4e",
+        "text": "紫微福厚享福安樂，天府天相同終身獲吉，破軍同勞心費力不安，加羊陀鈴空劫福薄，天機同享福終身。\n天機先勞後逸，巨門同勞力欠安，天梁同享福，太陰同主快樂，加羊陀火鈴空劫奔走不得寧靜。\n太陽忙中發福，太陰同快樂，巨門同費力欠安，天梁同快樂，\n女人會吉星，招賢明之夫，享福，加羊陀火鈴空劫忌耗，終身不美之論。\n武曲勞心費力，入廟安然享福，破軍同東走西行，不寧靜，天相同老境安康，\n七殺同欠安康，貪狼同晚年享福，見火鈴星安逸，加羊陀操心得力。"
+      },
+      "resolution": "Fixes 紫微 天機同享福終身 back to 天府同享福終身 (reciprocity with 天府 entry), and 武曲 操心得力 back to 操心得財."
+    },
+    {
+      "collationId": "w1-j4-phu_mau-cu_mon-loc_ton",
+      "cellOrScope": "phu_mau:cu_mon, loc_ton (父母 巨門/祿存)",
+      "defectType": "SEGMENTATION_AND_LEXICAL_REPAIR",
+      "w1ImageAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0027.jpg",
+        "sha256": "239bc6e8a967926b8d9acda2fc0997037b826d54680d56228f342ec193cfba9d",
+        "bytes": 613261,
+        "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193900/iiif/M2019050811103949308_0027.jp2/full/2400,/0/default.jpg",
+        "folioLocator": "Vol. 2 卷之四 父母 left col 8 (plus v2_f0028.jpg left col 4 祿存 sha256 2c801becebc0886f15f6a66f97b4d7a4811e0fcf1f58a4593e42fad2decf081e)",
+        "exactReading": "v2_f0027 巨門: 巨門陷地傷尅棄祖過太陽同少和天机同重拜天同同或退祖無刑 | v2_f0028 祿存: 中末自成家計"
+      },
+      "committedRepoAnchor": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 830,
+        "endLine": 840,
+        "spanSha256": "9216d0c274ef3f0ff66a4c272abfa96a4c47d07ba95fd57755992384227c5d04",
+        "text": "巨門陷地傷克棄祖過房，太陽同少和，天機同重，拜天同同或退祖無刑，加羊陀火鈴空劫父母不周全。\n天相廟旺無刑，紫微同無刑克，廉貞同亦刑，加羊陀火鈴空劫早刑。\n天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑，\n天同同加四殺有刑，無殺無刑，天機同無刑，太陽同克遲，加四殺空劫亦克早。\n七殺克早離祖，六親骨肉孤獨，武曲同亦刑，廉貞同刑早，紫微同加吉星無刑，加羊陀火鈴空劫，父母不周全。\n破軍克早離祖，更名寄養免刑，武曲同克早，廉貞同亦早克，紫微同無刑。\n文昌加吉星入廟無刑，加羊陀火鈴有刑，或退祖二姓延生。\n文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。\n左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。\n右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。\n祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。"
+      },
+      "resolution": "Directly reading v2_f0027.jpg resolves Stream B report omission of 或: W1 reads 天机同重拜天同同或 / 退祖無刑 (and 過太陽 without 房), fixing modern mis-punctuation 重，拜; v2_f0028.jpg fixes 中不→中末."
+    }
+  ],
+  "juan2Juan3Juan5Collations": [
+    {
+      "collationId": "w1-j2-nu_menh_gu_sui_fu_zhujie",
+      "scope": "W1 卷之二 ○女命骨髓賦註解 vs WS1:618-637",
+      "summary": "W1 preserves full interlinear 〔註解〕 rulings across 19 verse units (exact palace/stem conditions for 府相, 廉貞清白, 天同, 紫微太陽, 左右/魁鉞/天相, 祿存/府相朝垣, 七殺, 十干化祿, etc., including woodblock typos 生守 on v1_f0052 and 亥宮生命 on v1_f0053), ALL stripped in WS1:618-637. Main-verse variants: W1 福相臨 (WS1:624 福來臨), 淫泆 (WS1:630 淫佚), 相奏合 (WS1:632 相凑合).",
+      "externalImageAnchors": [
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0052.jpg",
+          "sha256": "baa2f9acaf8f9f3edf3d22a37bd62538f79826f4899b35ea62c63c1f5761a4c4",
+          "bytes": 619390,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812183500/iiif/M2019050811103249305_0052.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 1 卷之二 folio 14L ○女命骨髓賦註解 start",
+          "exactReading": "府相之星女命纏必當子貴與夫賢"
+        },
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0053.jpg",
+          "sha256": "e6d291d869c24f89bee4417cc9f2ef863150a276a1ecbe8bb0950480a62b407f",
+          "bytes": 600472,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812183600/iiif/M2019050811103249305_0053.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 1 卷之二 folio 15R-15L",
+          "exactReading": "右弼天相福相臨 / 亥宮生命丙午生人合格"
+        },
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0054.jpg",
+          "sha256": "cb215be222778ad16b8e884dc0774d215b62f2353ca1a1166de2535d8c12133d",
+          "bytes": 601999,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812183700/iiif/M2019050811103249305_0054.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 1 卷之二 folio 16R-16L",
+          "exactReading": "貪狼內狠多淫泆 / 更得祿存相奏合 / 天空地劫又相臨"
+        }
+      ],
+      "externalWikitextAnchors": [
+        {
+          "relativePath": "stream-b/ws_紫微斗數全書_卷一_rev7913704.wikitext",
+          "revId": 7913704,
+          "fileSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+          "startLine": 618,
+          "endLine": 636,
+          "spanSha256": "4e6770c0ca0a65dd0405c22fd39e5e80875eec687dec1686517c00093061994e",
+          "text": "===女命骨髓赋===\n<poem>\n府相之星女命躔，必当子贵与夫贤。\n廉贞清白能相守，更有天同理亦然。\n端正紫微太阳星，早遇贤夫性可凭。\n太阳寅到午，遇吉终是福。\n左辅天魁为福寿，右弼天相福來临。\n禄存厚重多衣食，府相朝垣命必荣。\n紫府巳亥相互辅，左右扶持福必生。\n巨门天机为破荡。天梁月曜女命贫。\n擎羊火星为下贱。文昌文曲福不全。\n武曲之宿为寡宿。破军一曜性难明。\n贪狼内狠多淫佚。七杀沉吟福不荣。\n十干化禄最荣昌，女命逢之大吉昌。\n更得禄存相凑合，旺夫益子受恩光。\n火铃羊陀及巨门，天空地劫又相临。\n贪狼七杀廉贞宿，武曲加临克害侵。\n三方四正嫌逢杀，更在夫宫祸患深。\n若是本宫无正曜，必主生离克害真。"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j2-tai_wei_fu_zhujie_self_correction",
+      "scope": "W1 卷之二 太微賦註解 (v1_f0057-0060) — omitted from WS1",
+      "summary": "WS1 completely drops 太微賦註解. At 刑遇貪狼號曰風流綵杖 (v1_f0057 L8-10), the Ming commentator quotes the 寅-palace rule and explicitly refutes it: 余詳之非也，寅宮無擎羊到位，只有陀羅所值，後學要明此論. At 善福守於空位 (v1_f0059 L1), glosses 空位 as 本宮無星辰 with 天機天同三合照.",
+      "externalImageAnchors": [
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0057.jpg",
+          "sha256": "82c2f63569afd70fcdc679339c013907fb2fa404c73b48211e895204820f98a0",
+          "bytes": 614779,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812184000/iiif/M2019050811103249305_0057.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 1 卷之二 folio 19L cols 8-10",
+          "exactReading": "刑遇貪狼號曰風流綵杖〔...余詳之非也寅宮無擎羊到位只有陀羅所值後學要明此論〕"
+        },
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0059.jpg",
+          "sha256": "92ce7d7e687fae032c3d6b7714f20a9187e9f15a0acea4319120c0316fe37ab3",
+          "bytes": 609337,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812184200/iiif/M2019050811103249305_0059.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 1 卷之二 folio 21L col 1",
+          "exactReading": "善福守於空位〔假如身命坐於空位乃本宮無星辰也天機天同三合照...〕"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j2-bu_yi_gu_sui_fu_zhujie_omitted",
+      "scope": "W1 卷之二 ○補遺骨髓賦註解 (v1_f0060 R6-0061 R7) — omitted from WS1",
+      "summary": "Preserves 8 commented maxims completely absent from WS1: 文曲武曲居廟旺處將相之材, 左右同宮披緋衣紫, 廉貞在未并申宮富貴聲揚播遠名, 巨機酉上化吉者便有財官也不終, 明祿暗祿位至公卿, 活祿逢迎夫子文章冠世, 西施傾國命犯擎羊以捐軀, 項羽英雄限到天空而喪國.",
+      "externalImageAnchors": [
+        {
+          "relativePath": "stream-b/naj_w1/v1_f0060.jpg",
+          "sha256": "82eeb50801c9ae0f3fd28ded8466a2b24a81f2d49fbef63d11200116ab95c4aa",
+          "bytes": 618532,
+          "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812184300/iiif/M2019050811103249305_0060.jp2/full/2400,/0/default.jpg",
+          "folioLocator": "Vol. 1 卷之二 folio 22R cols 6-8 & folio 22L",
+          "exactReading": "○補遺骨髓賦註解 ... 明祿暗祿位至公卿"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j2-tai_wei_fu_verse_deltas",
+      "scope": "W1 太微賦 main verse (w1_gusui_G.txt + w1_dingju_C.txt) vs WS1:10-61",
+      "summary": "Programmatic alignment (len 887 vs 837, similarity 0.9408) documents substantive W1 readings corrupted/altered in WS1: 理旨易明 (WS1: 難明), 諸星凶逢吉也凶 (WS1: 凶也凶), 馬頭帶箭 (WS1: 帶劍), 泛水桃花 (WS1: 犯水), 金轝捧節 (WS1: 金輿捧櫛), 文章令盛 (WS1: 全盛), 刑傷產室 (WS1: 破祖), 羊鈴合於命宮 / 破軍羊鈴 (WS1: 鈴羊 / 羊陀), and 太微賦註解 空亡定要得用天空最為緊要.",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 191,
+          "endLine": 191,
+          "spanSha256": "5f0138393c549cbb44e622b677228ca4db860d8ac4b6284cd97ac28a7c1f3f85",
+          "text": "6 斗數至玄至微理旨易明雖設問於百篇之中猶有言而未"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 206,
+          "endLine": 206,
+          "spanSha256": "bfa8794fbedf92be62f06dbd8e66fd194b0a3e0f8c33052d0f7e60ccef543130",
+          "text": "9 虐諸星吉逢凶也吉諸星凶逢吉也凶輔弼夾帝為上品桃"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 210,
+          "endLine": 210,
+          "spanSha256": "905876de8de7c7d3922a4ae06eeb2d167f924081432be268926ee7029c7917d5",
+          "text": "1 文拱命貴而且賢日月夾財不權則富馬頭帶箭鎮衛邊疆"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 215,
+          "endLine": 218,
+          "spanSha256": "01240b10c44354e03dc6335ffc8817ade68435ce40e6b7c0e43b664225953b71",
+          "text": "6 朝東日月守不如照合蔭福聚不怕凶危貪居亥子名為泛\n7 水桃花刑遇貪狼號曰風流彩杖七殺廉貞同位路上埋屍\n8 破軍暗曜同鄉水中作塚祿居奴僕縱有官也奔馳帝遇凶\n9 徒雖獲吉而無道帝坐金車則曰金轝捧節福安文曜謂之"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 222,
+          "endLine": 229,
+          "spanSha256": "44b84a7253d93fbfcedd2d7c465f88d9aea0ce699ed793ba1b7ed7debd707629",
+          "text": "1 文曲於妻宮蟾宮折桂文章令盛祿存守於田財堆金積玉\n2 財蔭坐於遷移巨商高賈耗居祿位沿途乞食貪會旺宮終\n3 身鼠竊殺居絕地天年夭似顏回貪坐生鄉壽考永如彭祖\n4 忌暗同居身命疾厄沉困[尫/弱]羸凶星會於父母遷移刑傷產\n5 室刑殺同廉貞於官祿枷杻難逃官府加刑殺於遷移離鄉\n6 遭配善福守於空位天竺生涯輔弼単守命宮離宗庶出七\n7 殺臨於身命加惡殺必定死亡羊鈴合於命宮遇白虎須當\n8 刑戮官府發於吉曜流殺怕逢破軍羊鈴憑太歲以引行病"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "fileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+          "startLine": 87,
+          "endLine": 87,
+          "spanSha256": "ebe0ae35887047e3efb3e2ad9d0fee708308766586526a466fc1ea3479120795",
+          "text": "6 空亡定要得用天空最為緊要"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j2-gu_sui_fu_verse_and_anecdotes",
+      "scope": "W1 斗數骨髓賦註解 (w1_gusui_F.txt + w1_gusui_G.txt) vs WS1:530-617",
+      "summary": "WS1 strips all bracketed 〔〕 interlinear notes plus unbracketed commentary paragraphs citing 王[蟾?]先生 and personal Ming anecdote 舍親李逢春隨兄任湖廣 (similarity 0.8211). Verse deltas: W1 文昌文曲爲人多學多能 (WS1: 文曲武曲), 位至公卿 (WS1: 三公), 生逢空猶如半天折翅 (WS1: 生逢天空), 廉貪并 (WS1: 廉貞并), 槁苗得雨 (WS1: 稿田), 貪狼入廟必為娼 (WS1: 入命).",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "fileSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+          "startLine": 62,
+          "endLine": 62,
+          "spanSha256": "2747b7f028247cc29746a45406aaabf29a4107e963f0a8d1348557db27519d94",
+          "text": "1 文昌文曲爲人多學多能左輔右弼秉性克寬克厚"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "fileSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+          "startLine": 78,
+          "endLine": 78,
+          "spanSha256": "60e4ebbb5d39190f0afe0ac5a8ad81204a26b12f53c1daeb7f1dc23785985052",
+          "text": "4 紫微居午無殺湊位至公卿"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 39,
+          "endLine": 39,
+          "spanSha256": "2443b50fefd19ffc758859749c79cab77940efefbcb3a43d5039c1c4bf738fc6",
+          "text": "3 生逢空猶如半天折翅"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 101,
+          "endLine": 101,
+          "spanSha256": "a6fca5559c3f1829cad8fa43269d940b544b50b7ba1c815ef2f99f7fe31bd909",
+          "text": "2 巨梁相會廉貪并合祿鴛鴦一世榮"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 138,
+          "endLine": 145,
+          "spanSha256": "a70bfd71023b8de006113177abfcf715f402f4a90aaaa6156b7a6f4e86471624",
+          "text": "2 化拱照不加殺是也故王[蟾?]先生嘗曰數中義論最精微 / 断法在人活變奇〕\n3 身命定要精求恐差分數\n4 〔欲安身命先辨時辰真則命無不應身命既定之後即看 / 本宮生旺死絕何如然後依星推断〕\n5 陰隲延年增百福至於陷地不遭傷\n6 〔身命星弱又行弱限反得福壽此必心好陰隲所致余嘗 / 驗之舍親李逢春隨兄任湖廣遇一相師相他壽促可速\n7 歸之及至中途風阻見一貧者周之錢米其人感[德?][恃?]親 / 文陷奉逢春回辭而回後無一恙後之兄任其相師見之\n8 笑曰先生陰隲相現矣後當居台閣[再/冉]三問之春不對及 / 後徐探方知其故今果遊泮此其驗也〕\n9 命實運堅槁苗得雨命衰限弱嫩草遭霜"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "startLine": 174,
+          "endLine": 174,
+          "spanSha256": "7f6afa85b9e3c5f8412cb21d13bc6f438275aea7a31cc10c08c8324b21c9ae73",
+          "text": "1 七殺守身終是夭貪狼入廟必為娼"
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+          "fileSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+          "startLine": 40,
+          "endLine": 40,
+          "spanSha256": "81e9b0d4d30f4f4592e2617f872c777a5bc3906c21bf9a5b5b6d6693287de28f",
+          "text": "生逢天空犹如半天折翅，命中遇劫恰如浪里行船。"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j2-yishisi_split_and_misplacement",
+      "scope": "W1 ○定富貴貧賤一十四等訣 (w1_shisi_A.txt) vs WS1:638-739",
+      "summary": "WS1 completely omits the 1st half of ○定富貴貧賤一十四等訣 (論夾貴格..論暗祿格, W1 61R col 8-63R) and misplaces the 2nd half (beginning 論對面朝斗格) under ===女命骨髓赋=== (similarity 0.9231). Variants: W1 祿存對面在遷移 (WS1:643 corrupt 禄有), 南極天同 (WS1: 南極星同), 冲耗使 (WS1: 逢耗使), 若於三合 (WS1 corrupt 前示三合), 貪貞 (WS1: 貪廉).",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "fileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+          "startLine": 20,
+          "endLine": 21,
+          "spanSha256": "13dada1b599e3ff033690a825bd9002b75be41c82c2a97415e1864ff936a9457",
+          "text": "8 ### ○定富貴貧賤一十四等訣\n9 論夾貴格者有六有紫府夾命有日月夾命有昌曲夾命有"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "fileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+          "startLine": 73,
+          "endLine": 74,
+          "spanSha256": "14dc51fe8ed1ec7bc9633128b64090364f1cc1c652207a9b91428e9aae429320",
+          "text": "1 論對面朝斗格子午宮逢祿存是也\n2 詩　祿存對面在遷移　子午逢之利祿宜"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "fileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+          "startLine": 135,
+          "endLine": 138,
+          "spanSha256": "8b14560981268032310c71b19721ca2bfcdca9927a37d4c70b83931fb5baf107",
+          "text": "3 詩　貪狼入庙最高強　南極天同壽命長\n4 曰　北斗帝星無惡殺　綿〻老耄衍禎祥\n5 又　七殺臨身終是夭　貪狼入庙定為娼\n6 曰　若於三合相臨照　也學韓君去竊香"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "fileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+          "startLine": 149,
+          "endLine": 149,
+          "spanSha256": "5009146cc9c39b34202f3c4a8856353b85a2f0a942763d6241a8fd811604fe54",
+          "text": "5 曰　疾厄擎羊冲耗使　折傷肢躰不和平"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "fileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+          "startLine": 162,
+          "endLine": 162,
+          "spanSha256": "f8bb6e3ba99122bdb75f7f6b3ee87ef902ab2027cbd45a55d6bec6c79384d297",
+          "text": "6 詩　命逢破耗與貪貞　七殺三方照及身"
+        }
+      ],
+      "externalWikitextAnchors": [
+        {
+          "relativePath": "stream-b/ws_紫微斗數全書_卷一_rev7913704.wikitext",
+          "revId": 7913704,
+          "fileSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+          "startLine": 641,
+          "endLine": 643,
+          "spanSha256": "2508ad207946805a721203bdccb29d1b6cffd36cd0684462080e7624f2e72562",
+          "text": "论对面朝斗格 子午宫逢禄存是也\n\n诗曰 禄有对面在迁移，子午逢之利禄宜，德合吉壤人敬重，双全富贵福稀奇。"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j2-ding_za_ju_crossrefs_and_reorder",
+      "scope": "W1 定貴局 / 定雜局 (w1_dingju_C.txt) vs WS1:799-873",
+      "summary": "In 定貴局, W1 refers readers backward with 見前註解; WS1 edits this to 見前批注 despite omitting the referenced annotations. In 定雜局, W1 opens with 吉凶相半 / 枯木逢春 / 步數無依 / 水上駕屋 whereas WS1 swaps section order (putting 風雲際會 first) and corrupts 駕屋 -> 駕星 (similarity 0.8799).",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "fileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+          "startLine": 40,
+          "endLine": 49,
+          "spanSha256": "635f9b947f5a20409e377dcddd96790585623d5f056c8b6c1e7ba67820c54d21",
+          "text": "7 七殺朝斗〔見前註解〕日月並明〔見前註解〕\n8 明珠出海〔見前註解〕日月同臨〔見前註解〕\n9 刑囚夾印〔天刑廉貞同臨身命主武勇之人〕科權祿拱〔見前註解〕\n10 貪火相逢〔謂二星守命同[君/居]廟旺是也〕武曲守垣〔武守命卯宮是也餘不是〕\n\n== 冊1 frame 72 L (margin: 紫微斗數全書 卷之二, leaf 三十四?) ==\n1 府相朝垣〔見前註解〕紫府朝垣〔見前註解〕\n2 文星暗拱〔見前註解〕權祿生逢〔二星守命廟旺是也陷不是〕\n3 擎羊入廟〔辰戌丑未守命遇吉是也〕巨机居卯〔見前註解〕\n4 明祿暗祿〔見前註解〕科明祿暗〔見前註解〕"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "fileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+          "startLine": 59,
+          "endLine": 60,
+          "spanSha256": "007c08626e2d31b906ade1c4335631b6470f2a08c4676cbc36dcb6f59f8e7610",
+          "text": "2 吉凶相半〔命有正星限吉則發限衰不發是也〕枯木逢春〔謂命衰限好是也〕\n3 步數無依〔前限接後限連綿不分是也〕水上駕屋〔一年好一年不好是也〕"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j3-si_hua_and_stars",
+      "scope": "W1 卷之三 (w1_juan3_K.txt) vs WS2 (ws2-1963110.txt) & derived-juan2.txt",
+      "summary": "W1 fixes 4 major WS2/DJ2 corruptions in 四化 & star tables: 〔論生年干挨次而化〕 (WS2:21 挟火而化), 庚日武同相為首 (4 stars, vs WS2:25 庚日武阴同为首 — only 3 stars!), 南斗將星 (DJ2:79 南鬥降星), and 善佐帝令星 (DJ2:83 善住雨令星). Both agree on 甲戌旬中空申酉.",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "fileSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "startLine": 51,
+          "endLine": 54,
+          "spanSha256": "128f5f0ec8b5d4f46fdf82da1044b1a58dac12f27221eb5bda0de685efa90ddd",
+          "text": "7 ### ○安祿權科忌四星變化訣〔論生年干挨次而化〕\n8 甲廉破武陽為伴　乙機梁紫月交侵　丙同機昌廉貞位\n9 丁月同機巨門尋　戊貪月弼機為主　[己/巳]武貪梁曲最平\n10 庚日武同相為首　辛巨陽曲昌至臨　壬梁紫府武宿是"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "fileSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "startLine": 75,
+          "endLine": 75,
+          "spanSha256": "1413811e5faa4aa53747e7a732b1275be6f347072275f26d00c1036e045d8307",
+          "text": "6 甲子旬中空戌亥　甲戌旬中空申酉　甲申旬中空午未"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "fileSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "startLine": 135,
+          "endLine": 135,
+          "spanSha256": "666bfa28a2c1b70d63ee3cec91fc55682f4dd92de508fedba583450fbe3cf5fe",
+          "text": "8 七殺屬火金南斗將星遇帝為權"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "fileSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "startLine": 141,
+          "endLine": 141,
+          "spanSha256": "230ee9f00dd2912029c3e036a30fcb2ce3a62efa950ea0cfc2803bc3636b8b72",
+          "text": "2 輔弼二星屬土南北斗善佐帝令星"
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+          "fileSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+          "startLine": 21,
+          "endLine": 21,
+          "spanSha256": "608da2b7d8d586e6f357b3565e3eb44d76209d8d22824b8530b97086ad4e0e92",
+          "text": "安禄权科忌四星变化诀 论生年干 挟火而化"
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+          "fileSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+          "startLine": 25,
+          "endLine": 25,
+          "spanSha256": "b3090a5fca646d954a7a7881b566a7bfee9385058d1c5126d9e5144efc98a9bc",
+          "text": "戊贪月弼机为主，己武贪梁曲最平，庚日武阴同为首，辛巨阳曲昌至临，"
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+          "fileSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+          "startLine": 76,
+          "endLine": 76,
+          "spanSha256": "6f6972b577945087bbb425a7352884ef4105b9bd61d7b55cd7c396a66072099a",
+          "text": "甲午旬中空辰巳，甲申旬中空午未，甲戌旬中空申酉。"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 79,
+          "endLine": 79,
+          "spanSha256": "af9bdb0c4f7b9d166bc8304e589bf117ee4b4158d2c14cb5a09ae8d72f7ba33d",
+          "text": "七殺屬火金南鬥降星遇帝為權"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "startLine": 83,
+          "endLine": 83,
+          "spanSha256": "6676e7e5002629bd1ccd7c1fb11ee605e33128bc850dd7371dae0f17b06f3bb2",
+          "text": "輔弼二星北鬥善住雨令星"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j5-personality_and_polarity_reversal",
+      "scope": "W1 卷之五 ○論人性格何如 & female polarity reversal (w1_juan5a_I.txt) vs WS3:79 / DJ3:99",
+      "summary": "W1 preserves entire omitted section ○論人性格何如 (w1_juan5a_I.txt:54) plus preamble 遇此主災悔官非孝服火盜破財刑傷死亡立見 (L181). In the female rule, W1 L68 reads 若桃花刑殺要敗絕空亡為吉 (auspicious if peach-blossom/malefics fall in decaying/empty houses), whereas WS3:79 and DJ3:99 invert the polarity to 敗絕空亡為凶/兇! Also W1 L61 reads 田宅妻妾疾厄宮 (WS3:79 奴僕) and L99 reads 辰戌丑未 (vs WS3 寅午巳酉).",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "fileSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "startLine": 54,
+          "endLine": 54,
+          "spanSha256": "a6b25745df78663a0bde6002ddceb34ef7b34541ce11ab04ab3d84c76e08f614",
+          "text": "1 ### ○論人性格何如"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "fileSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "startLine": 61,
+          "endLine": 61,
+          "spanSha256": "0703a9eaca199c4a5a685739ee330f7e4738932f2f241ca38d25b5388536777e",
+          "text": "8 吉忌外看田宅妻妾疾厄宮吉凶[已/己/巳]録于後又看父毋妻"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "fileSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "startLine": 68,
+          "endLine": 68,
+          "spanSha256": "3aa2ef513cec562b41e5116f056f2fc0b515308dcd4c334b5ff9e500ca604c80",
+          "text": "3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "fileSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "startLine": 99,
+          "endLine": 99,
+          "spanSha256": "ccfaf2f3b22482e98401dd4b8b021dd8d6b521dbf44559d3310e3fbd3917fc71",
+          "text": "10 如辰戌丑未生人見辰戌丑未時最毒"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "fileSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "startLine": 181,
+          "endLine": 181,
+          "spanSha256": "53b9dae875d2a350be737a9ef99082e4d346445809140496fdf97ce4550dd7f7",
+          "text": "8 〔遇此主災悔官非孝服火盜破財刑傷死亡立見〕"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 99,
+          "endLine": 99,
+          "spanSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+          "text": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。"
+        }
+      ],
+      "externalWikitextAnchors": [
+        {
+          "relativePath": "stream-b/ws_紫微斗數全書_卷三_rev2268626.wikitext",
+          "revId": 2268626,
+          "fileSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+          "startLine": 79,
+          "endLine": 79,
+          "spanSha256": "922d0c37c9f827f851d1380d0325f98be14d3108f53ab0ffc5126ea560adfe44",
+          "text": "女命先看身命吉凶，如贪狼七杀擎羊则不美。次看福德宫吉凶，若七杀单居福德必为娼婢。三看夫君，四看子媳财帛田宅。若桃花刑杀要败绝空亡为凶，若诸吉庙旺则佳，虽是艰辛贫困亦不为下溅夭折论。女因夫贵，女命贵格反为无用，以子媳夫君福德为正强。田宅财帛为次强。宫禄迁移七杀为陷。"
+        }
+      ]
+    },
+    {
+      "collationId": "w1-j5-tongyuan_astronomy_and_6palaces",
+      "scope": "W1 卷之五 諸星同位垣論 (w1_tongyuan_D/E/H.txt) vs WS3 / derived-juan3.txt",
+      "summary": "W1 w1_tongyuan_H.txt:67-93 retains the 6 closing palace subsections (福德, 遷移, 官祿, 妻妾, 奴僕, 疾厄, ending 五卷終) completely lost after WS3:668 / DJ3:566. Within the shared body: 左右夾命 in W1 (E:168, 丑安命 九月十一月生) is astronomically consistent (Left/Right Assistants flank 丑 at 子/寅 in months 9/11), whereas WS3 / DJ3:499 corrupts to 四七十一月 (3 months!); W1 D:79 天梁文曲 (DJ3:292 文昌); D:112 文曲同亦然; E:26 夫妻... vs DJ3:386 火星柔弱; E:68 stem/palace variant vs DJ3:421; H:42-43 命強身弱 + 貪武守身 (DJ3:550 命弱身強, omits 貪武守身).",
+      "committedRepoAnchors": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "fileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+          "startLine": 79,
+          "endLine": 79,
+          "spanSha256": "0880bfe4e986f32b0c1992d8a7f298801ae428cd2c8abdaec65ed6c6c2ee32f9",
+          "text": "9 天梁文曲居廟旺位至臺綱"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "fileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+          "startLine": 112,
+          "endLine": 112,
+          "spanSha256": "8b3b7224f890e7f31dc4c61da421f423d5bc3e1b4d5fb3801c23750b1c9cde40",
+          "text": "6 太陽文昌于官祿皇殿朝班〔文曲同亦然〕"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "fileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+          "startLine": 26,
+          "endLine": 26,
+          "spanSha256": "b48856447c10fcaa30bd63a286b31c94256e0b1e0183d34e96702e944778395d",
+          "text": "3 武曲之星為寡宿〔夫妻[?]婦奪夫權方免剋如兩剛相敵必主刑剋生離〕"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "fileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+          "startLine": 68,
+          "endLine": 68,
+          "spanSha256": "837a57c735fb6a3f632939c8cce0e8583313a6fd4763ead42e844822b864fca0",
+          "text": "10 廉貞清白能相守〔女人甲己庚癸安命坐子宮甲庚人坐辰宮命坐寅不貴即富餘宮勿論〕"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "fileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+          "startLine": 168,
+          "endLine": 170,
+          "spanSha256": "17681c3f4bea7da086275fbd5a72dce6c52485e7d40c2b8f50d2bdc889a82388",
+          "text": "2 左右夾命為貴格〔如安命在丑左輔在子右弼在寅宮九月十一月生者是也不貴則大富〕\n3 右弼左輔終身福厚〔在命宮遷移是也三方次之〕\n4 左右同宮披緋衣紫〔辰戌安命正月七月生者丑安命十[?]月生者未安命四月生者卯亥安命"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "fileSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+          "startLine": 42,
+          "endLine": 43,
+          "spanSha256": "e9729f97c425db247e662335024380261adbd6152b4c279e5135bfcfe24ac4b2",
+          "text": "9 命強身弱財源不聚\n10 貪武守身無吉命反不為良"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "fileSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+          "startLine": 67,
+          "endLine": 93,
+          "spanSha256": "adbbfb6c3ef7f9fc20155d3f39f99a28b4e91024b6a9f8ec811c596f5e09f965",
+          "text": "10 ### 福德\n(lower half of the page below columns 1-10 is blank, ruled lines only)\n\n== 冊2 frame 63 L (margin: 紫微斗數全書 卷之五 三十五) ==\n1 七殺單居福德女人娼妓無疑\n2 ### 遷移\n3 活祿子午位遷移材名冠世\n4 祿存子午位遷移身命逢之利祿宜\n5 梁武會吉于遷移巨商高賈〔加刑忌平常〕\n6 廉貞破殺會遷移死于外道\n7 七殺羊刄二官符離鄉遭配〔當生及流年官符是也又行 / 歲限在遷移宮〕\n8 四殺遷移父母宮身危祖蕩\n9 ### 官祿\n10 太陽文曲昌於官祿皇殿朝班\n\n== 冊2 frame 64 R (margin: 紫微斗數全書 卷之五 三十五) ==\n1 昌曲貪狼于[己/巳]亥遭官刑囚 ‖ (lower part of same column, set off by a ruled line) 廉貞羊殺於官祿枷杻難逃\n2 破耗羊陀官祿位到處乞求\n3 ### 妻妾\n4 太陰文曲於妻宮蟾宮折桂\n5 天馬四生妻宮富貴還當封贈\n6 ### 奴僕\n7 權祿吉星奴僕位縱然官守也奔波\n8 ### 疾厄\n9 日月疾厄命宮空腰[肞/駝]目暗\n10 巨門羊陀于疾厄羸黃貧[乏/之]\n   (foot of last column:) 五卷終"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 292,
+          "endLine": 292,
+          "spanSha256": "e1480e2cc1d701cd22eb0c38da9706a1928cb15f7d205168499b23c70da2cf39",
+          "text": "天梁文昌居廟旺位至臺綱"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 386,
+          "endLine": 386,
+          "spanSha256": "1d779f8130085f68cc3270f58d7a398af0effbc4dcb5f6a212122a4bd515f37f",
+          "text": "武曲之星為寡宿 火星柔弱，婦奪夫權方免刑克。若兩剛相敵，必主刑克生離。"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 421,
+          "endLine": 421,
+          "spanSha256": "c7b305a7e7d0239005eed1277852515741e612b9cbec91ef41a807b4b4fbb3ff",
+          "text": "廉貞清白能相守 女人甲己庚癸安命申酉亥子宮，丙辛乙戊安命寅卯巳午是也，若辰戌丑未反賤。"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 499,
+          "endLine": 501,
+          "spanSha256": "7039514821ad117bb614190368fd2f2492fafdb2a6b5cd89846eee4f5f0f3799",
+          "text": "左右夾命為貴格 如安命在丑宮，左輔在子宮，右弼在寅宮。四七十一月生者是也，若不貴則大富\n右弼左輔終身福厚 在命宮遷移是也，三方次之。\n左右同宮披羅衣紫 辰戌宮安命，正月七月生者，丑宮安命。四月生者卯亥宮安命，六月十二月生者，三方勿論。"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 550,
+          "endLine": 550,
+          "spanSha256": "8c61a0c239799c5457dac8b5d67b6b075f3eeeeb51da0bb2bb6eec5c3d26feaf",
+          "text": "命弱身強財源不聚"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 566,
+          "endLine": 566,
+          "spanSha256": "ff7d03092bafcbb426963fca89ab599e4a16b3ae06b985c10831cfba81c28648",
+          "text": "劫空臨財福之鄉生來貧賤"
+        }
+      ]
+    }
+  ]
+}

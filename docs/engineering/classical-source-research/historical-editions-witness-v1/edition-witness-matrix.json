@@ -1,0 +1,1224 @@
+{
+  "schema": "b3.classical-source-research.edition-witness-matrix/1",
+  "generatedAt": "2026-11-18",
+  "packetId": "historical-editions-witness-v1",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "promotionEligibility": "RESEARCH_AND_COLLATION_ONLY",
+    "modernCopyrightedTextExcluded": true,
+    "noCaptchaOrPaywallBypass": true,
+    "authoringAndReleaseNote": "Research, textual collation, source authentication, rights clearance, and editorial release remain separate gates. Nothing in this packet promotes any record to SOURCE_VERIFIED, unlocks runtime publication, or alters frozen docs/knowledge artifacts.",
+    "copyrightPolicyNote": "Modern copyrighted punctuation, annotations, commentary, or post-publication transcriptions from 心一堂 (2016 ISBN 9789888317127), shixingji.club, or qiankunyoushu.com are strictly excluded. Only bibliographic catalog metadata and unpunctuated 1581 Ming facsimile table/TOC headings visible in public preview leaves are cited."
+  },
+  "epistemicClasses": {
+    "A_PRIMARY_OBSERVED_RECORD_OR_TEXT": "Primary digital images, institutional catalog API/metadata records, or raw witness text bytes directly observed and SHA-256 verified in this session.",
+    "B_ATTRIBUTED_SECONDARY_SCHOLARSHIP": "Attributed peer-reviewed or academic scholarship whose arguments and edition classifications are cited by author, journal, and exact page number.",
+    "C_UNVERIFIED_BOOKSELLER_PUBLISHER_OR_FORUM_CLAIM": "Bookseller, modern reprint publisher, or website descriptions that have not yet been verified against inspected historical folios or institutional catalogs.",
+    "D_INACCESSIBLE_OR_GATED_RECORD": "Records verified to exist in a catalog or referenced online whose page images or full text are behind physical donor-room rules, terminal restrictions, CAPTCHAs, HTTP errors, or TLS failures and were NOT bypassed."
+  },
+  "editionLineages": [
+    {
+      "lineageId": "daozang-1607-dz1485",
+      "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+      "workTitle": "紫微斗數 (3卷, 萬曆續道藏 DZ1485)",
+      "dateAndPublisher": "Ming Wanli 35 (1607), 張國祥 / 正統道藏續道藏; reproduced in 1997 《堪輿集成》(CiNii BA60700365 / NDL R100000136-I1970867909906607536)",
+      "attributedNames": "陳摶 (陳希夷)",
+      "luoPrefacePresent": false,
+      "structure": "3 juan; distinct Bazi-hybrid + star system (論次序, 八字, 紅鸞, 天貫, 天庫, 天印) structurally aligned with the 十八飛星 tradition",
+      "holdingsAndWitnesses": [
+        {
+          "repository": "Toyo Bunko",
+          "recordId": "103019720",
+          "callNumber": "III-13-7",
+          "extent": "三卷 (道藏)",
+          "hasImage": false
+        },
+        {
+          "repository": "Wikisource",
+          "pageTitle": "紫微斗數",
+          "url": "https://zh.wikisource.org/wiki/紫微斗數",
+          "revId": 11135824,
+          "timestamp": "2026-10-19T19:11:52Z",
+          "externalWikitextSha256": "223de663bfa45e5421a07f5af8b718d1c725e9ceda1f84e3480e100104e9cf78",
+          "externalPlaintextSha256": "d573d930a5e3848586d3c55fa75059b64a9f3d2bb9abb7b593ad4da9ff811c73",
+          "notes": "Wikisource root 紫微斗數 (rev 11135824) transmits this 3-juan 十八飛星 / DZ1485 treatise, NOT 紫微斗數全書; 5 occurrences of 天空 and 0 of 地空."
+        }
+      ],
+      "relationshipToB3": "Distinct classical treatise from 紫微斗數全書 (Chen 2021 Table Row 1). Establishes pre-1607 print circulation without Luo Hongxian preface, but cannot adjudicate 14-major-star Quanshu palace rules."
+    },
+    {
+      "lineageId": "jinling-wang-luochuan-1581-jielan",
+      "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+      "secondaryEvidenceClasses": [
+        "C_UNVERIFIED_BOOKSELLER_PUBLISHER_OR_FORUM_CLAIM",
+        "D_INACCESSIBLE_OR_GATED_RECORD"
+      ],
+      "workTitle": "新刻纂集紫微斗數捷覽 (4卷)",
+      "dateAndPublisher": "Attributed to Ming Wanli 9 (1581), 金陵書坊王氏洛川; held/cited via Anhui Museum claim and 2016 心一堂 2-vol facsimile+punctuated commercial reprint (ISBN 9789888317127, 462 pp., edited by 馮一 et al., NCC goods.php?id=12865)",
+      "attributedNames": "陳希夷撰, 白玉蟾增輯 (bookseller listing attribution)",
+      "luoPrefacePresent": null,
+      "luoPrefaceNote": "Unverified in full (physical 462-page volume not held or inspected; Chen 2021 p. 58 cites Liao Weijun 2020 MA thesis referencing Wang Luochuan — misprinted 玉洛川 on p. 58 — without inspecting Wanli 9 leaves in his Table 1).",
+      "structure": "Attributed 4 juan; public original facsimile sample leaves (ncc_preview) show table of contents and boxed star taxonomy tables.",
+      "verifiedPublicPreviewLeaves": [
+        {
+          "file": "12865_P_1655225484096.jpg",
+          "sha256": "1f36ec0ba6d7ca332ccd4c6707b91729312e79a05047dcb0ec9571aff612e15b",
+          "leafLabel": "卷一 目錄 leaf 5 (original Ming facsimile leaf)",
+          "observedPrimaryHeadings": [
+            "○水二局圖",
+            "○火六局圖",
+            "○土五局圖",
+            "○安身命訣",
+            "○定十二宮六親尅官例",
+            "○定命主訣",
+            "○定身主訣",
+            "○安天才天壽台輔封誥訣",
+            "○安天官貴人訣",
+            "○安天福貴人訣",
+            "○安天空訣",
+            "○定旬中空亡訣",
+            "○定截路空亡訣",
+            "○安天哭天虛星訣",
+            "○安孤辰寡宿訣",
+            "○安劫殺星訣",
+            "○安華蓋星訣",
+            "○安桃花殺訣",
+            "○安大耗殺訣",
+            "○安破碎殺訣",
+            "○安太歲十二神訣",
+            "○安博士十二神訣"
+          ],
+          "note": "TOC title literally reads ○安天空訣 (without modern 星), unpunctuated woodblock facsimile."
+        },
+        {
+          "file": "12865_P_1655225484912.jpg",
+          "sha256": "c280e4bcaa9792636685b48e5a6873a6aad9730a52dcf65a3c36e510084d4d5b",
+          "leafLabel": "Leaf 3 〈中〉〈天〉〈諸〉〈凶〉〈星〉〈曜〉 + ○十干例 / ○十二支例",
+          "observedPrimaryCells": [
+            "地劫: 屬火上天劫殺之神",
+            "地空: 屬火上天空亡之神",
+            "天使: 屬火上天驛使之神",
+            "天傷: 屬火上天虛耗之神",
+            "天姚",
+            "化忌",
+            "天虛",
+            "天哭",
+            "空亡",
+            "華蓋",
+            "劫殺",
+            "寡宿",
+            "孤辰",
+            "天刑"
+          ],
+          "note": "Class A visual verification on the unpunctuated woodblock leaf: lists 地空 (屬火上天空亡之神) alongside 地劫 with NO standalone 天空 entry, contrasting with Ming W1 and Qing/modern WS1-WS3 全書 which use 天空 exclusively (地空 = 0)."
+        }
+      ],
+      "catalogAbsenceAcrossMajorLibraries": "0 hits in Harvard HOLLIS, CiNii Books, Japan NDL Search, National Library of Korea, Taiwan NCL Rare Books, and Archive.org.",
+      "modernDependentOnlineCaveats": {
+        "modernCopyrightedTextExcluded": true,
+        "dependentSites": [
+          {
+            "url": "https://shixingji.club/public/ziweidoushujielan",
+            "status": "Dependent modern edited transcription (March 2025 revision note); editorial notes explicitly state missing end material and absent sections were supplemented from other works. Not inspected/copied for text."
+          },
+          {
+            "url": "https://qiankunyoushu.com/library/ziwei-doushu-jielan",
+            "status": "Explicitly states text derives from shixingji and the 2016 心一堂 punctuated edition, and that punctuation/annotations belong to 心一堂. Dependent layer, NOT an independent corroborating witness; excluded."
+          }
+        ]
+      },
+      "relationshipToB3": "Chronological and terminological control lead only (explaining the later 地空 vs 天空 split). Full text remains Class D gated behind an unread commercial facsimile; modern 心一堂 / shixingji text strictly excluded."
+    },
+    {
+      "lineageId": "naj-w1-baohetang-quanshu",
+      "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+      "workTitle": "新鋟希夷陳先生紫微斗數全書 (7卷)",
+      "dateAndPublisher": "Ming Wanli-era Jianyang woodblock print (title leaf: 南陽堂較梓; 卷之一 opening: 書林葆和堂葉　梓行; closing colophon: 新鐫陳希夷先生紫微斗數全書卷之七終, undated); Chen (2021, p. 61) cites Lucille Chia (2002, pp. 297-298) identifying Jianyang publishers 葉會廷/葉天熹 (葆和堂) and 葉文橋 (南陽堂).",
+      "attributedNames": "陳希夷著 / 陳搏撰 (catalog), 江西負鼎子潘希尹補輯, 閩關西後裔楊一宇叅閱 (on v1_f0005.jpg; catalog writes 補訂者 潘希尹; Chen 2021 quotes 恭閱).",
+      "luoPrefacePresent": false,
+      "repositoryHolding": {
+        "institution": "National Archives of Japan (國立公文書館 / 內閣文庫)",
+        "provenance": "紅葉山文庫 (Momijiyama Bunko) -> 內閣文庫 漢書 子の部",
+        "callNumber": "子060-0001",
+        "librarySlipNumber": "漢15856",
+        "recordUrl": "https://www.digital.archives.go.jp/file/1078787",
+        "access": "公開 (Public), CC0 metadata",
+        "iiifVolumes": [
+          {
+            "volume": 1,
+            "itemId": "4468520",
+            "viewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameCount": 129
+          },
+          {
+            "volume": 2,
+            "itemId": "4469314",
+            "viewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameCount": 137
+          }
+        ]
+      },
+      "verifiedPhysicalLeavesAndStructure": {
+        "imprintReconciliation": "Title leaf v1_f0002.jpg prints 陳希夷先生著 / 紫微斗數全書 / 南陽堂較梓 with red 南陽堂 seal (and TOC 壹卷/貳卷); 卷之一 opening v1_f0005.jpg prints 新鋟希夷陳先生紫微斗數全書卷之一 / 江西負鼎子潘希尹補輯 / 閩關西後裔楊一宇叅閱 / 書林葆和堂葉　梓行 (with 2-char blank space after 葉). Reconciles Shuge South-Yang-Tang metadata with B3 Baohetang metadata.",
+        "juanSpan": [
+          {
+            "juan": 1,
+            "frames": "v1_f0005..v1_f0039",
+            "content": "太微賦 / 形性賦 / 星垣問答論 / 斗數準繩 / 斗數彀率 / 增補太微賦"
+          },
+          {
+            "juan": 2,
+            "frames": "v1_f0039L..v1_f0073R",
+            "content": "斗數骨髓賦註解 (0039L-0052L) -> 女命骨髓賦註解 (0052L-0054L) -> 太微賦註解 (0055R-0060R) -> 補遺骨髓賦註解 (0060R-0061R col 7) -> 定富貴貧賤一十四等訣 (0061R col 8-0067R) -> 十二宮諸星得地/失陷/貧賤/定雜局 (0067R-0073R)"
+          },
+          {
+            "juan": 3,
+            "frames": "v1_f0073L..v1_f0129",
+            "content": "安身命例 / 四化訣 / 空亡 / 格局與星位論 (partially transcribed in w1_juan3_K.txt from 76L-89)"
+          },
+          {
+            "juan": 4,
+            "frames": "v2_f0002..v2_f0028",
+            "content": "十二宮訣 (兄/妻/子/財/疾/遷/奴/官/田/福/父 + 定公卿..定曹吏)"
+          },
+          {
+            "juan": 5,
+            "frames": "v2_f0029L..v2_f0064R",
+            "content": "談星要論..論人性格何如..諸星同位垣論 (with 6 closing palaces ending 五卷終 at v2_f0064R col 10)"
+          },
+          {
+            "juan": 6,
+            "frames": "v2_f0064L..v2_f0121 (at least v2_f0115 folio 52)",
+            "content": "命圖 (opens with 孔仲尼命 at v2_f0064L; folio 52 at v2_f0115 covers 納粟之命/廩生之命)"
+          },
+          {
+            "juan": 7,
+            "frames": "v2_f0122..v2_f0136 (v2_f0137 blank cover)",
+            "content": "附批命活套 (v2_f0125 folios 4-5 rhymed templates; ends v2_f0136 新鐫陳希夷先生紫微斗數全書卷之七終)"
+          }
+        ],
+        "downstreamReproductions": [
+          "Harvard HOLLIS MMS 990147409190203941: 《子海珍本編. 海外卷(日本). 內閣文庫》, 南京: 鳳凰出版社, 2016 (Vol. 8 facsimile)",
+          "Shuge: https://www.shuge.org/view/zi_wei_dou_shu_quan_shu/",
+          "Archive.org item 20260506_20260506_1217 (PDF mirror)"
+        ],
+        "existingB3CaptureCount": "31 IIIF image captures in docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json (W1-R01..W1-R31) + 11 transcriptions in w1-transcriptions/ + 50 high-res JPG/crop files verified in scratch/external/stream-b/naj_w1/."
+      },
+      "relationshipToB3": "Earliest directly imaged and full-frame-accessible print witness of 紫微斗數全書 available to B3; resolves dozens of corruptions, fusions, omissions, and modern interpolations in B3 W2 / WS1-WS3 / DJ2-DJ3, while its stemmatic relation to Tang Qian 全集 and 1581 捷覽 remains unresolved.",
+      "structure": "7 juan across 2 bound volumes (冊1: 卷1–卷3, 129 IIIF frames; 冊2: 卷4–卷7, 137 IIIF frames; 十二宮訣 sits in 卷4, 命圖 in 卷6, 批命活套 in 卷7 ending v2_f0136)"
+    },
+    {
+      "lineageId": "jinling-tang-qian-quanji-and-toyo-bunko-vii-3-157",
+      "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+      "secondaryEvidenceClasses": [
+        "B_ATTRIBUTED_SECONDARY_SCHOLARSHIP",
+        "D_INACCESSIBLE_OR_GATED_RECORD"
+      ],
+      "workTitle": "新刊希夷陳先生紫微斗數全集 / 新刻合併十八飛星策天紫微斗數全集",
+      "dateAndPublisher": "Jinling Yixuan Tang Qian (金陵益軒唐謙, verified active printer at Wanli 20 / 1592 via NLK 51899613 and Toyo Bunko 103020863); exact Tang Qian printing of 紫微斗數全集 not yet observed directly online.",
+      "attributedNames": "陳圖南/陳摶著, 白玉蟾增; merged 6-juan editions also list 南州草坪徐良弼校正 & 十八代孫了然陳道校 (Chen 2021 pp. 60-61 Rows 3-4).",
+      "luoPrefacePresent": null,
+      "luoPrefaceInternalTension": "Chen Chaoyin (2021) exhibits an unresolved internal contradiction: p. 36 fn. 7 asserts Luo preface appears in both a Ming Jinling Tang Qian print of 《新刻希夷陳先生紫微斗數全集》 and Shanghai Guangyi Shuju, whereas pp. 60-62 Table Rows 3-4 explicitly classify BOTH Tang Qian *全集* editions as WITHOUT Luo preface and attribute the Luo preface to post-1904 Shanghai lithographs (Rows 5-6) and Taipei Jiwen Press (Row 7, based on Tang Qian + 南北山人 = 童彭年).",
+      "tangQianCorroboration": [
+        {
+          "institution": "National Library of Korea",
+          "recordId": "51899613 / EOL000031002",
+          "callNumber": "古古5-15-11-2",
+          "title": "(新刊校正增補)圓機詩韻活法全書",
+          "imprint": "木板本(中國), 金陵: 唐謙, 萬曆 20 (1592), 14卷7冊",
+          "significance": "Class A dated catalog witness corroborating Tang Qian as a real 1592 Jinling commercial woodblock publisher."
+        },
+        {
+          "institution": "Toyo Bunko",
+          "recordId": "103020863",
+          "callNumber": "III-15-825",
+          "title": "新刻重校增補圓機活法詩學全書",
+          "note": "本文系統: 據明金陵唐謙刊本",
+          "significance": "Independently corroborates Tang Qian Jinling print pedigree."
+        }
+      ],
+      "toyoBunkoRecord": {
+        "institution": "Toyo Bunko Kanseki Database (東洋文庫漢籍分類目録)",
+        "itemId": "106001887",
+        "oldDbId": "471894",
+        "itemUrl": "https://kanseki.toyobunko-lab.jp/item/106001887",
+        "apiUrl": "https://kanseki.toyobunko-lab.jp/api/item/106001887",
+        "callNumber": "VII-3-157",
+        "classification": "子 › 術數",
+        "title": "新刊希夷陳先生紫微斗數全集",
+        "juan": "不分卷",
+        "volumes": "1冊",
+        "editionType": "鈔本 (manuscript copy — NOT 刊本 woodblock print)",
+        "authorsInMetadata": [
+          "陳摶 (宋) 撰",
+          "白玉蟾 (宋) 增"
+        ],
+        "publisherInMetadata": "",
+        "yearInMetadata": "",
+        "collection": "前閒 (Maema Kyōsaku 前閒恭作 / 前間恭作, 1868-1942-01-02)",
+        "hasImage": false,
+        "imageFacet": "その他（画像なし）",
+        "iiifLink": "",
+        "sharedShelfmarkContext": [
+          "106001889 詩所 (寫本)",
+          "106001890 文昌帝君孝經(漢諺文) (刊, 前閒恭作)",
+          "106001892 唐純陽呂祖師生々神數(純陽祕訣) (寫本)",
+          "106001893 骰譜 (寫本)",
+          "106001894 零言上 (寫本朝鮮)",
+          "106001895 華山罷睡錄 (寫本朝鮮本)"
+        ],
+        "microfilmLeadUrl": "https://toyo-bunko.repo.nii.ac.jp/api/records/7031",
+        "microfilmCitation": "田川孝三 (Tagawa Kōzō), 〈東洋文庫蔵朝鮮本マイクロフィルム目録-2-〉, 《東洋文庫書報》1 (1970-03), pp. 57-69 (metadata-only repository record; no PDF attached; 0 hits on dsr.nii.ac.jp/toyobunko)",
+        "criticalGapVsChen2021": "Chen (2021, p. 60 Row 3) treats TB VII-3-157 as a Tang Qian imprint entered into Toyo Bunko in Showa 17 (1942-06, matching Maema posthumous donation), whereas TB official metadata catalogs 106001887 strictly as an undivided 1-vol 鈔本 manuscript without Tang Qian or Chen Dao fields and provides zero folio images."
+      },
+      "chenChaoyin2021Scholarship": {
+        "artifactRelativePath": "7502.pdf",
+        "bytes": 2105566,
+        "sha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e",
+        "pdfPages": 42,
+        "citation": "陳昭吟 (Chen Chao-Yin), 〈道經中署名羅洪先之著作考辨〉, 《成大中文學報》第75期 (2021年12月), pp. 33-74 (PDF pp. 1-42)",
+        "tangJianVariantCount": 0,
+        "tangJianNote": "Literal string 唐兼 occurs 0 times across all 42 pages of Chen (2021); it consistently reads 唐謙 (杜孚信 typo for 杜信孚 《明代版刻綜錄》 vol. 4 pp. 5b-6a no. 066).",
+        "prefacesChecked": "None of the 43 prefaces in 《羅洪先集》(38) + 《補編》(5) include 〈紫微斗數全書序〉; in Jiajing 29 (1550, age 47 sui), Luo stayed in Jiangxi (鄒東廓 congratulation 2nd month, 《夏遊記》, 4th-month 〈困辨錄序〉, 6th-month illness & letter explicitly declining immortality arts) and could not travel to Mt. Hua in the 3rd month.",
+        "sevenEditionComparisonTablePages": "pp. 60-61 (PDF pp. 28-29): Rows 1-4 WITHOUT Luo preface (1607 續道藏, NAJ 葆和堂/南陽堂 全書, Toyo Bunko 1942-06 全集, merged 6-juan 金陵唐謙 策天全集); Rows 5-7 WITH Luo preface (post-1904 上海廣益書局, post-1904 上海校經山房 改良紫微斗數全書, modern 集文出版社 reprint based on Tang Qian + 南北山人/童彭年)."
+      },
+      "relationshipToB3": "CRITICAL WITNESS GAP. Do NOT cite Toyo Bunko VII-3-157 as a read Ming woodblock or treat Taipei Jiwen / 竹林 / 武陵 modern reprints as clean substitutes for Ming Tang Qian.",
+      "structure": "Toyo Bunko VII-3-157 (106001887): 不分卷, 1冊, 鈔本 manuscript (hasImage: false); merged 十八飛星策天紫微斗數全集 editions in Chen (2021) Row 4 & NLK 1129884 Qing print split 卷1–2 十八飛星 and 卷3–6 紫微斗數"
+    },
+    {
+      "lineageId": "nlk-and-modern-chinese-taiwan-holdings",
+      "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+      "secondaryEvidenceClasses": [
+        "D_INACCESSIBLE_OR_GATED_RECORD"
+      ],
+      "workTitle": "NLK parallel 全集 / 全書 manuscripts, Qing print, post-1904 Shanghai lithographs, and 1958+ Taiwan reprints",
+      "dateAndPublisher": "Korean/Chinese manuscripts, Qing 4-vol 6-juan print, post-1904 Shanghai lithographs (廣益書局, 校經山房, 錦章圖書局), 1958 竹林書局, 1971 竹林 5th ed., 1975 集文 / 南北山人 (童彭年), 1981-1987 宏業 / 陳永泰 / 武陵.",
+      "attributedNames": "陳圖南 / 陳摶 / 陳希夷; Shanghai & 1958 竹林 editions carry 嘉靖庚戌 (1550) 羅洪先 preface.",
+      "luoPrefacePresent": true,
+      "luoPrefaceNote": "Explicitly attested in NLK 1303038693 (廣益書局) and NLK 1143483 (1958 竹林書局), as well as Chen (2021) Rows 5-7; manuscripts 1143448 and Qing 6-juan print 1129884 remain uninspected offline/at terminals.",
+      "structure": "Mixed: manuscripts (71 ff.), 6-juan Qing print (卷1-2, 卷3, 卷4, 卷5-6), and 4-juan Shanghai/Taiwan reorganized lithographs/typesets.",
+      "holdings": [
+        {
+          "institution": "NLK",
+          "id": "1143448 / KOL000013406",
+          "callNumber": "의산古1499-5",
+          "title": "新刊希夷陳先生紫微斗數全集",
+          "edition": "筆寫本 (MS), 71張, 21.0x19.0 cm",
+          "access": "Class D — undigitized, 5th-floor donor room only"
+        },
+        {
+          "institution": "NLK",
+          "id": "1129884 / EOL000015630 (CNTS-00131696679..682)",
+          "callNumber": "古1490-4-1..4",
+          "title": "(新刊合倂十八琥星策)紫微斗數全集 [catalog typo 琥 for 飛]",
+          "edition": "淸版 (Qing print), 4冊 (卷1-2, 3, 4, 5-6), 24.0 cm",
+          "access": "Class D — digitized, NLK/partner terminals only"
+        },
+        {
+          "institution": "NLK",
+          "id": "1303038693 / EOL202600025",
+          "callNumber": "영산古1496-135-1..4",
+          "title": "新鋟希夷陳先生紫微斗數全書..卷1-4 (書背題: 校正紫微斗數全書)",
+          "edition": "石版本, 上海廣益書局 (carries 1550 Luo preface)",
+          "access": "Class D — offline donor room only"
+        },
+        {
+          "institution": "NLK",
+          "id": "CNTS-00129051510..513",
+          "title": "新鐫希夷陳先生紫微斗數全書 卷1..4",
+          "edition": "上海校經山房 (潘希尹 補輯; 楊一宇 參閱)",
+          "access": "Class D — NLK/partner terminals only"
+        },
+        {
+          "institution": "NLK",
+          "id": "729098135 / EOL202000097 (CNTS-00126031971)",
+          "title": "新鐫希夷陳先生紫微斗數全書 卷2-4 (表題: 改良紫微斗數全書)",
+          "edition": "石版本, 錦章圖書局, 全4卷4冊",
+          "access": "Class D — NLK/partner terminals only"
+        },
+        {
+          "institution": "NLK",
+          "id": "1143483 / KOL000013371 (CNTS-00047977017)",
+          "callNumber": "古1496-14-1..2",
+          "title": "紫微斗數全書 1-2",
+          "edition": "鉛活字本, 1958 竹林書局, 4卷2冊 (carries 1550 Luo preface)",
+          "access": "Class D — NLK/partner terminals only"
+        },
+        {
+          "institution": "NLK",
+          "id": "15970983 (CNTS-00047996572 & CNTS-00130003478)",
+          "callNumber": "古1490-52",
+          "title": "紫微斗數方書 (筆寫本, 春岡藏) & 紫微斗數 卷3 (진도남)",
+          "access": "Class D — marked off-site free in catalog, but viewer.nl.go.kr/main.wviewer returned HTTP 404"
+        },
+        {
+          "institution": "CiNii / NDL",
+          "id": "BA73215453 / R100000001-I13111400033512",
+          "title": "紫微斗數全書",
+          "edition": "竹林書局, 5th ed., 1971.3 (Tokyo Metro Central Library)"
+        },
+        {
+          "institution": "CiNii / NDL",
+          "id": "BA73215996 / R100000001-I13111400033513",
+          "title": "紫微斗數全書",
+          "edition": "南北山人編註 / 童彭年校梓, 1975.8, 448p"
+        },
+        {
+          "institution": "HOLLIS",
+          "id": "99160019041003941 & 99159105276503941",
+          "title": "紫微斗數宣微 (觀雲主人, 集文 1976) & 飛星紫微斗數/考證合集 (梁湘潤, 大華 [1983?])"
+        },
+        {
+          "institution": "Archive.org",
+          "id": "20210923_20210923_0241 & 20210924_20210924_0431",
+          "title": "Modern scans of 南北山人 (Tong Pengnian) 《紫微斗数全书》",
+          "access": "Not downloaded (modern copyright status)"
+        }
+      ],
+      "relationshipToB3": "Establishes the post-1904 Shanghai lithograph and 1958+ Taiwan commercial print bridge through which the pseudonymous 1550 Luo preface and 3/4-juan structural reorganization entered modern circulation."
+    },
+    {
+      "lineageId": "qing-early-woodblock-leads-wenguang-wencheng-lianyuan",
+      "evidenceClass": "C_UNVERIFIED_BOOKSELLER_PUBLISHER_OR_FORUM_CLAIM",
+      "secondaryEvidenceClasses": [
+        "D_INACCESSIBLE_OR_GATED_RECORD",
+        "A_PRIMARY_OBSERVED_RECORD_OR_TEXT"
+      ],
+      "workTitle": "紫微斗數全書 (文光堂 / 文誠堂) & 紫微斗數全集 (連元閣)",
+      "dateAndPublisher": "Reputed late-Ming/Qing woodblocks (文光堂/敦化堂/繼述堂, 文誠堂, 連元閣); only reflected secondhand via modern commentary/reprints such as 了無居士 《淸朝木刻陳希夷紫微斗數全集現代評註》(1991, HOLLIS 99159244404703941) and 中州古籍 1995 (CiNii BA74300310, 徐良弼).",
+      "attributedNames": "陳希夷 / 潘希尹 / 楊一宇 (全書) or 陳希夷 / 白玉蟾 / 徐良弼 (全集).",
+      "luoPrefacePresent": null,
+      "structure": "Uninspected pre-1904 woodblock editions; 0 pre-modern copies found in HOLLIS, NDL, NLK, or Taiwan NCL.",
+      "relationshipToB3": "Catalog/bibliographic leads only; uninspected and unusable as primary witnesses."
+    },
+    {
+      "lineageId": "late-recension-w2-wikisource-and-iztro",
+      "evidenceClass": "A_PRIMARY_OBSERVED_RECORD_OR_TEXT",
+      "workTitle": "Wikisource 《紫微斗數全書》(WS0-WS3) & SylarLong/iztro (W2 / derived-juan2 / derived-juan3)",
+      "dateAndPublisher": "Wikisource Chinese 3-juan recension (rev 850736 / 7913704 / 1963110 / 2268626; transclusion rev 850734) tagged 清朝; SylarLong/iztro ancientBook-2.html pinned at commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb (SHA-256 438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a).",
+      "attributedNames": "Carries === 羅序 === signed 時嘉靖庚戌春三月既望之吉 賜進士及第吉水羅洪先撰 (WS1 rev 7913704 lines 5-8).",
+      "luoPrefacePresent": true,
+      "structure": "Reorganized 3-juan structure: WS1 = W1 卷1 + compressed/excerpted 卷2 (strips 註解, drops 補遺 & half of 一十四等訣, misplaces 2nd half inside 女命骨髓賦); WS2 = W1 卷3 + 卷4 (12 palaces moved from 卷4 to 卷2); WS3 = W1 卷5 truncated at WS3:668 before 6 closing palaces; drops W1 卷6-7. derived-juan2.txt and derived-juan3.txt are OpenCC s2tw mirrors of WS2 and WS3.",
+      "relationshipToB3": "B3 current working binding record (W2 / iztro-juan2-2f00e2ab0c80 / EXCERPT_INDEX.json). Keep pinned where historical B3 decisions reference its exact digests, but classify strictly as a late reorganized, corrupt-prone recension carrying the pseudonymous 1550 Luo preface."
+    }
+  ],
+  "blockedAndGatedEndpoints": [
+    {
+      "source": "ctext.org",
+      "status": "Cloudflare Turnstile JS challenge",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Stopped without solving/bypassing"
+    },
+    {
+      "source": "catalog.hathitrust.org",
+      "status": "HTTP 403 Forbidden",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Stopped"
+    },
+    {
+      "source": "toyo-bunko.or.jp",
+      "status": "HTTP connection timeout",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Used kanseki.toyobunko-lab.jp API & toyo-bunko.repo.nii.ac.jp metadata API instead"
+    },
+    {
+      "source": "kanji.zinbun.kyoto-u.ac.jp/kanseki",
+      "status": "HTTP 403 Forbidden / WinError 10061",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Stopped"
+    },
+    {
+      "source": "shanben.ioc.u-tokyo.ac.jp & aleweb.ncl.edu.tw",
+      "status": "SSL CERTIFICATE_VERIFY_FAILED",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Stopped without disabling certificate verification"
+    },
+    {
+      "source": "rarebooks.ith.sinica.edu.tw",
+      "status": "HTTP connection timeout",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Stopped"
+    },
+    {
+      "source": "taiwanebook.ncl.edu.tw / nbinet3.ncl.edu.tw",
+      "status": "HTTP 404 / HTTP 410 Gone",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Stopped; checked rbook.ncl.edu.tw (0 rare Ziwei Doushu hits)"
+    },
+    {
+      "source": "cir.nii.ac.jp",
+      "status": "HTTP 202 empty body (WAF/JS challenge)",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Used ci.nii.ac.jp/books/opensearch/search documented JSON endpoint instead"
+    },
+    {
+      "source": "api.lib.harvard.edu",
+      "status": "HTTP 403 Forbidden",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Used hollis.harvard.edu/primaws/rest/pub/pnxs Primo VE API instead"
+    },
+    {
+      "source": "wul.waseda.ac.jp",
+      "status": "HTTP 503 Service Unavailable",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Stopped"
+    },
+    {
+      "source": "NLK terminal-only / donor-room / viewer.nl.go.kr/main.wviewer",
+      "status": "In-library terminals or donor room only (1143448, 1129884, 1303038693, CNTS-00129051510..513, 729098135, 1143483); viewer URL HTTP 404 (15970983)",
+      "evidenceClass": "D_INACCESSIBLE_OR_GATED_RECORD",
+      "bypassAttempted": false,
+      "resolution": "Stopped at catalog metadata"
+    }
+  ],
+  "committedRepoWitnesses": [
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之二 定富貴貧賤一十四等訣 (61R-67R, blind reader A)",
+      "bytes": 10072,
+      "sha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "lineCount": 178,
+      "diKongCount": 0,
+      "tianKongCount": 1
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之二 定富貴貧賤一十四等訣 (61R-67R, blind reader B)",
+      "bytes": 9770,
+      "sha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da",
+      "lineCount": 174,
+      "diKongCount": 0,
+      "tianKongCount": 1
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之二 太微賦註解 excerpt + 失陷貧賤論 + 定富貴貧賤雜局 (55R-56L, 67R-73R)",
+      "bytes": 9507,
+      "sha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "lineCount": 129,
+      "diKongCount": 0,
+      "tianKongCount": 1
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之五 諸星同位垣論 first half",
+      "bytes": 11870,
+      "sha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "lineCount": 202,
+      "diKongCount": 0,
+      "tianKongCount": 0
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之五 諸星同位垣論 middle",
+      "bytes": 13831,
+      "sha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "lineCount": 224,
+      "diKongCount": 0,
+      "tianKongCount": 0
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之二 斗數骨髓賦註解 part 1",
+      "bytes": 13539,
+      "sha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "lineCount": 190,
+      "diKongCount": 0,
+      "tianKongCount": 1
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之二 斗數骨髓賦註解 part 2 + 太微賦 main verse",
+      "bytes": 17653,
+      "sha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "lineCount": 255,
+      "diKongCount": 0,
+      "tianKongCount": 6
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之五 諸星同位垣論 tail + 6 closing palace subsections ending 五卷終",
+      "bytes": 6767,
+      "sha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "lineCount": 111,
+      "diKongCount": 0,
+      "tianKongCount": 0
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之五 談星要論 through 論人性格何如 / 論太歲小限",
+      "bytes": 12517,
+      "sha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "lineCount": 205,
+      "diKongCount": 0,
+      "tianKongCount": 2
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之五 太歲 / 限宮歌",
+      "bytes": 11459,
+      "sha256": "977254af62570984acae0a38ef3078d650956e452b4d575a4700dc78f5f01a47",
+      "lineCount": 218,
+      "diKongCount": 0,
+      "tianKongCount": 0
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "group": "w1_transcription",
+      "role": "W1 卷之三 安祿權科忌四星變化訣 / 空亡 / 星位 (76L-89)",
+      "bytes": 16054,
+      "sha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "lineCount": 228,
+      "diKongCount": 0,
+      "tianKongCount": 5
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "group": "derived_w2",
+      "role": "B3 derived juan2 working transcription (OpenCC s2tw mirror of WS2:1320-1660 + edited 命宮)",
+      "bytes": 75117,
+      "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lineCount": 850,
+      "diKongCount": 6,
+      "tianKongCount": 5
+    },
+    {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "group": "derived_w2",
+      "role": "B3 derived juan3 working transcription (OpenCC s2tw mirror of WS3:5-670)",
+      "bytes": 36510,
+      "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "lineCount": 570,
+      "diKongCount": 0,
+      "tianKongCount": 2
+    },
+    {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+      "group": "ws_excerpt",
+      "role": "Committed bounded excerpt of Wikisource 紫微斗數全書/卷一 rev 7913704",
+      "bytes": 6465,
+      "sha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+      "lineCount": 51,
+      "diKongCount": 0,
+      "tianKongCount": 2
+    },
+    {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "group": "ws_excerpt",
+      "role": "Committed bounded excerpt of Wikisource 紫微斗數全書/卷二 rev 1963110",
+      "bytes": 11364,
+      "sha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "lineCount": 161,
+      "diKongCount": 0,
+      "tianKongCount": 2
+    }
+  ],
+  "externalWitnessManifest": [
+    {
+      "relativePath": "7502.pdf",
+      "category": "secondary_scholarship_pdf",
+      "bytes": 2105566,
+      "sha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e",
+      "citation": "陳昭吟 (Chen Chao-Yin), 〈道經中署名羅洪先之著作考辨〉, 《成大中文學報》75 (2021-12), pp. 33-74",
+      "url": "https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf"
+    },
+    {
+      "relativePath": "紫微斗數_rev11135824.txt",
+      "category": "wikisource_plaintext",
+      "bytes": 103313,
+      "sha256": "d573d930a5e3848586d3c55fa75059b64a9f3d2bb9abb7b593ad4da9ff811c73",
+      "diKongCount": 0,
+      "tianKongCount": 5,
+      "pageTitle": "紫微斗數 (DZ1485)",
+      "revId": 11135824
+    },
+    {
+      "relativePath": "紫微斗數全書_rev850736.txt",
+      "category": "wikisource_plaintext",
+      "bytes": 3188,
+      "sha256": "8bfed6be35e8eaf8a33f8c7061ca26d2e1625094d5d36833fb86f64bd1461223",
+      "diKongCount": 0,
+      "tianKongCount": 1,
+      "pageTitle": "紫微斗數全書",
+      "revId": 850736
+    },
+    {
+      "relativePath": "紫微斗數全書_全覽_rev850734.txt",
+      "category": "wikisource_plaintext",
+      "bytes": 43,
+      "sha256": "7c898c6b8c63e1bd434cc77449ff5cf34f1b6d5679686c357178162581cc40b1",
+      "diKongCount": 0,
+      "tianKongCount": 0,
+      "pageTitle": "紫微斗數全書/全覽",
+      "revId": 850734
+    },
+    {
+      "relativePath": "紫微斗數全書_卷一_rev7913704.txt",
+      "category": "wikisource_plaintext",
+      "bytes": 68571,
+      "sha256": "9b81424e19cd4185f4a0ca1989137e6a86da75c6d82597627f600fa0aeabb62b",
+      "diKongCount": 0,
+      "tianKongCount": 8,
+      "pageTitle": "紫微斗數全書/卷一",
+      "revId": 7913704
+    },
+    {
+      "relativePath": "紫微斗數全書_卷二_rev1963110.txt",
+      "category": "wikisource_plaintext",
+      "bytes": 108396,
+      "sha256": "cb8bfbf2ba8da708df142b4e6794b1d45a726c87073bb962fb7c70e9c3436d01",
+      "diKongCount": 0,
+      "tianKongCount": 12,
+      "pageTitle": "紫微斗數全書/卷二",
+      "revId": 1963110
+    },
+    {
+      "relativePath": "紫微斗數全書_卷三_rev2268626.txt",
+      "category": "wikisource_plaintext",
+      "bytes": 37390,
+      "sha256": "12944508fe35ea516fe0df97ac28dbdfe6662dece1f9b5fc19f9e48a32d50070",
+      "diKongCount": 0,
+      "tianKongCount": 2,
+      "pageTitle": "紫微斗數全書/卷三",
+      "revId": 2268626
+    },
+    {
+      "relativePath": "stream-b/ws_紫微斗數_rev11135824.wikitext",
+      "category": "wikisource_wikitext",
+      "bytes": 100203,
+      "sha256": "223de663bfa45e5421a07f5af8b718d1c725e9ceda1f84e3480e100104e9cf78",
+      "diKongCount": 0,
+      "tianKongCount": 5,
+      "pageTitle": "紫微斗數 (DZ1485)",
+      "revId": 11135824
+    },
+    {
+      "relativePath": "stream-b/ws_紫微斗數全書_rev850736.wikitext",
+      "category": "wikisource_wikitext",
+      "bytes": 3091,
+      "sha256": "d9ad732fc3e86c21e945ecfce4e8d24b1ad6d00ae464a377b0419a7b0b73d818",
+      "diKongCount": 0,
+      "tianKongCount": 1,
+      "pageTitle": "紫微斗數全書",
+      "revId": 850736
+    },
+    {
+      "relativePath": "stream-b/ws_紫微斗數全書_全覽_rev850734.wikitext",
+      "category": "wikisource_wikitext",
+      "bytes": 41,
+      "sha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+      "diKongCount": 0,
+      "tianKongCount": 0,
+      "pageTitle": "紫微斗數全書/全覽",
+      "revId": 850734
+    },
+    {
+      "relativePath": "stream-b/ws_紫微斗數全書_卷一_rev7913704.wikitext",
+      "category": "wikisource_wikitext",
+      "bytes": 67698,
+      "sha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+      "diKongCount": 0,
+      "tianKongCount": 8,
+      "pageTitle": "紫微斗數全書/卷一",
+      "revId": 7913704
+    },
+    {
+      "relativePath": "stream-b/ws_紫微斗數全書_卷二_rev1963110.wikitext",
+      "category": "wikisource_wikitext",
+      "bytes": 106736,
+      "sha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+      "diKongCount": 0,
+      "tianKongCount": 12,
+      "pageTitle": "紫微斗數全書/卷二",
+      "revId": 1963110
+    },
+    {
+      "relativePath": "stream-b/ws_紫微斗數全書_卷三_rev2268626.wikitext",
+      "category": "wikisource_wikitext",
+      "bytes": 36720,
+      "sha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+      "diKongCount": 0,
+      "tianKongCount": 2,
+      "pageTitle": "紫微斗數全書/卷三",
+      "revId": 2268626
+    },
+    {
+      "relativePath": "stream-b/ncc_preview/12865_G_1655225484552.jpg",
+      "category": "ncc_12865_preview",
+      "bytes": 22918,
+      "sha256": "1a8044141e12ad8fd70ee362b993a56b1ddb018a658dcba81b5a722e2c955a9c",
+      "sampleType": "cover_thumbnail",
+      "role": "NCC cover/bookshop thumbnail for 2016 心一堂 ISBN 9789888317127"
+    },
+    {
+      "relativePath": "stream-b/ncc_preview/12865_P_1655225484096.jpg",
+      "category": "ncc_12865_preview",
+      "bytes": 87316,
+      "sha256": "1f36ec0ba6d7ca332ccd4c6707b91729312e79a05047dcb0ec9571aff612e15b",
+      "sampleType": "facsimile_or_preview_leaf",
+      "role": "Original Ming facsimile sample leaf 5 TOC: ○安天空訣 (unpunctuated)"
+    },
+    {
+      "relativePath": "stream-b/ncc_preview/12865_P_1655225484638.jpg",
+      "category": "ncc_12865_preview",
+      "bytes": 91096,
+      "sha256": "fb6a1a08911c2ce37b3276ea5ac87aaecd7eabc93590ecfbc0be19495ba5f385",
+      "sampleType": "facsimile_or_preview_leaf",
+      "role": "1581 捷覽 NCC publisher preview sample page"
+    },
+    {
+      "relativePath": "stream-b/ncc_preview/12865_P_1655225484677.jpg",
+      "category": "ncc_12865_preview",
+      "bytes": 118719,
+      "sha256": "61962ec3e7a10c001ed0b5cc001ddebde994146ecb1b8332b899b38ae23b00c7",
+      "sampleType": "facsimile_or_preview_leaf",
+      "role": "1581 捷覽 NCC publisher preview sample page"
+    },
+    {
+      "relativePath": "stream-b/ncc_preview/12865_P_1655225484853.jpg",
+      "category": "ncc_12865_preview",
+      "bytes": 150641,
+      "sha256": "bd96e0a9126b4f039b379c488d20205cff1de52379ff8b6e716830b1745d476d",
+      "sampleType": "facsimile_or_preview_leaf",
+      "role": "1581 捷覽 NCC publisher preview sample page"
+    },
+    {
+      "relativePath": "stream-b/ncc_preview/12865_P_1655225484912.jpg",
+      "category": "ncc_12865_preview",
+      "bytes": 90009,
+      "sha256": "c280e4bcaa9792636685b48e5a6873a6aad9730a52dcf65a3c36e510084d4d5b",
+      "sampleType": "facsimile_or_preview_leaf",
+      "role": "Original Ming facsimile sample leaf 3 中天諸凶星曜: 地空 屬火上天空亡之神 (no 天空)"
+    },
+    {
+      "relativePath": "stream-b/ncc_preview/12865_P_1655225484948.jpg",
+      "category": "ncc_12865_preview",
+      "bytes": 78895,
+      "sha256": "ca7cabf86ff21f1c9b5facecd59a77781302af2467911fac61200ac0e0a519db",
+      "sampleType": "facsimile_or_preview_leaf",
+      "role": "1581 捷覽 NCC publisher preview sample page"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0002.jpg",
+      "category": "naj_priority",
+      "bytes": 524563,
+      "sha256": "d94123ccbd3515f5eece58933f202436f5ac93b3e4056e9d5219199979d70b5a",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812178500/iiif/M2019050811103249305_0002.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0003.jpg",
+      "category": "naj_priority",
+      "bytes": 588396,
+      "sha256": "6c83fdf5a583b4c7304277d33bd0dcea45ea128e15840fcf9f0d83d18891a8c2",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812178600/iiif/M2019050811103249305_0003.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0004.jpg",
+      "category": "naj_priority",
+      "bytes": 575561,
+      "sha256": "9a1d3f698333cf28ec4accdd5e5e5f049a22c00d6cd8d0edfc10a6d581ddb930",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812178700/iiif/M2019050811103249305_0004.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0005.jpg",
+      "category": "naj_priority",
+      "bytes": 586271,
+      "sha256": "4697400090c37a7bc1147c6758dd9d51e5f8998b54a7834ec250bdf5ab6b04cc",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812178800/iiif/M2019050811103249305_0005.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0002.jpg",
+      "category": "naj_priority",
+      "bytes": 465188,
+      "sha256": "9c73ad40bf03f2fadedeb8291fbd8671102ea7351396f1ef82e4e4f3db2f30ad",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191400/iiif/M2019050811103949308_0002.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0010.jpg",
+      "category": "naj_priority",
+      "bytes": 629038,
+      "sha256": "a77a6d14793dec69abf0efd8ff0819b143bb11e3a70c4c2e6632f5e36bc8533c",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192200/iiif/M2019050811103949308_0010.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0011.jpg",
+      "category": "naj_priority",
+      "bytes": 637247,
+      "sha256": "dffdea9fed2fdff99a4e34c0c08523f563966e1e6f3969bec036ebafcb151280",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192300/iiif/M2019050811103949308_0011.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0012.jpg",
+      "category": "naj_priority",
+      "bytes": 626612,
+      "sha256": "20f71873bd03b1036b8efc47e78a4542bb513b3e61b3f5e73cfbd20dc8a92147",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192400/iiif/M2019050811103949308_0012.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0013.jpg",
+      "category": "naj_priority",
+      "bytes": 630821,
+      "sha256": "5b407738f20b27a46411aef124cdeb4697cc1f7f7aee7e2c77119325cb45bbad",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192500/iiif/M2019050811103949308_0013.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0014.jpg",
+      "category": "naj_priority",
+      "bytes": 618623,
+      "sha256": "50255e6bc5943aed3e50487da67764f01c2b2fb32b950730328766e806dd701c",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192600/iiif/M2019050811103949308_0014.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0015.jpg",
+      "category": "naj_priority",
+      "bytes": 632563,
+      "sha256": "2bb7f6e5b4656bae0fea9c6290461bd2f9f3daece3165a68399f91949952096a",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192700/iiif/M2019050811103949308_0015.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0016.jpg",
+      "category": "naj_priority",
+      "bytes": 612415,
+      "sha256": "65dbf2e710aa01af0061beb58ebf3f276ece31a8f43ce7057308bbcfe9a377b9",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192800/iiif/M2019050811103949308_0016.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0022.jpg",
+      "category": "naj_priority",
+      "bytes": 641184,
+      "sha256": "32d64bf80d14d8f58d5ad9fd5412295c6dba62e3357f85b3146c72255652c481",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193400/iiif/M2019050811103949308_0022.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0023.jpg",
+      "category": "naj_priority",
+      "bytes": 600948,
+      "sha256": "825127371835e19d5b1ecce9682368a185d57925b25095c6c4f1c71de16b6458",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193500/iiif/M2019050811103949308_0023.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0024.jpg",
+      "category": "naj_priority",
+      "bytes": 608237,
+      "sha256": "82a49f16af47a18bd43eaa64e23a721f215eadc0a75ed3171c41ac7ff00cfc89",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193600/iiif/M2019050811103949308_0024.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0025.jpg",
+      "category": "naj_priority",
+      "bytes": 602337,
+      "sha256": "63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193700/iiif/M2019050811103949308_0025.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0026.jpg",
+      "category": "naj_priority",
+      "bytes": 598444,
+      "sha256": "7281f73758f4b4d9038b72d2f10d85c010b90f67de38fd1e72382a8621e3c62f",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193800/iiif/M2019050811103949308_0026.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0027.jpg",
+      "category": "naj_priority",
+      "bytes": 613261,
+      "sha256": "239bc6e8a967926b8d9acda2fc0997037b826d54680d56228f342ec193cfba9d",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193900/iiif/M2019050811103949308_0027.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0028.jpg",
+      "category": "naj_priority",
+      "bytes": 607218,
+      "sha256": "2c801becebc0886f15f6a66f97b4d7a4811e0fcf1f58a4593e42fad2decf081e",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812194000/iiif/M2019050811103949308_0028.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "priority_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0003.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 597646,
+      "sha256": "52b479b0a15175a68083d5d1b0d201aac57ffc71c7388166947b97d92e6194c8",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191500/iiif/M2019050811103949308_0003.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0004.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 602934,
+      "sha256": "6a7ef9c997e3caa5633ad15676786cdcaeac46a83031bb6244d739e8c226df72",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191600/iiif/M2019050811103949308_0004.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0005.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 614981,
+      "sha256": "5c6c7dcf6d49761868b4d2bc5926128b6ba72b2ecc6614b71871eae979721652",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191700/iiif/M2019050811103949308_0005.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0006.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 612031,
+      "sha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191800/iiif/M2019050811103949308_0006.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0007.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 623414,
+      "sha256": "2470f87015d183ffdc1a7dbb9db2d9ba2928ea1781eeb68fdc8eedb633a1ee05",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812191900/iiif/M2019050811103949308_0007.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0008.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 626903,
+      "sha256": "1a41f2a33931ede191d3bbb3c11fb001c2f6508258d707c2809e6ded5390f1cc",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192000/iiif/M2019050811103949308_0008.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0009.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 619355,
+      "sha256": "f347c0347d239bd87f08a893894138b012f27eddc4d5719e58898dbb725a63fa",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192100/iiif/M2019050811103949308_0009.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0017.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 613512,
+      "sha256": "4c9736f1c38709e6bb63b1b4b4b7b1c89547acafc15612b0aea2b45a4c013e6c",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192900/iiif/M2019050811103949308_0017.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0018.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 607537,
+      "sha256": "5b519ee5fec75e723a891adce0fadd8f72f8da62977f892a3a5193022b66de92",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193000/iiif/M2019050811103949308_0018.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0019.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 611419,
+      "sha256": "743ff61ab9379522fc1222a541cb74de94a7a5e48036744fb660eda555dcf24a",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193100/iiif/M2019050811103949308_0019.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0020.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 612889,
+      "sha256": "ca3c27d4b84a444fc3895c2a9fd5905342a7ae91f444350e55a6910bd911cf0a",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193200/iiif/M2019050811103949308_0020.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0021.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 598298,
+      "sha256": "97a5019912902715b5996a0d47e292587deeec7c44dab9814f9b2bef06246c9c",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193300/iiif/M2019050811103949308_0021.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0064.jpg",
+      "category": "naj_juan4_rest",
+      "bytes": 583431,
+      "sha256": "0eabfa0b2359fb67dc2464e19bced8ed66d5fccd5e6ac6c5759957cda84752f2",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812197600/iiif/M2019050811103949308_0064.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "juan4_rest_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0052.jpg",
+      "category": "naj_extra",
+      "bytes": 619390,
+      "sha256": "baa2f9acaf8f9f3edf3d22a37bd62538f79826f4899b35ea62c63c1f5761a4c4",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812183500/iiif/M2019050811103249305_0052.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0053.jpg",
+      "category": "naj_extra",
+      "bytes": 600472,
+      "sha256": "e6d291d869c24f89bee4417cc9f2ef863150a276a1ecbe8bb0950480a62b407f",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812183600/iiif/M2019050811103249305_0053.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0054.jpg",
+      "category": "naj_extra",
+      "bytes": 601999,
+      "sha256": "cb215be222778ad16b8e884dc0774d215b62f2353ca1a1166de2535d8c12133d",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812183700/iiif/M2019050811103249305_0054.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0057.jpg",
+      "category": "naj_extra",
+      "bytes": 614779,
+      "sha256": "82c2f63569afd70fcdc679339c013907fb2fa404c73b48211e895204820f98a0",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812184000/iiif/M2019050811103249305_0057.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0058.jpg",
+      "category": "naj_extra",
+      "bytes": 608500,
+      "sha256": "7b4f55b4421594eac84ed228ea540df8d0a27cc708ecc3733dbbe56ccc0f4770",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812184100/iiif/M2019050811103249305_0058.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0059.jpg",
+      "category": "naj_extra",
+      "bytes": 609337,
+      "sha256": "92ce7d7e687fae032c3d6b7714f20a9187e9f15a0acea4319120c0316fe37ab3",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812184200/iiif/M2019050811103249305_0059.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v1_f0060.jpg",
+      "category": "naj_extra",
+      "bytes": 618532,
+      "sha256": "82eeb50801c9ae0f3fd28ded8466a2b24a81f2d49fbef63d11200116ab95c4aa",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812184300/iiif/M2019050811103249305_0060.jp2/full/2400,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0105.jpg",
+      "category": "naj_extra",
+      "bytes": 317695,
+      "sha256": "afd524e68c8ab68ce627c06cc7710ab94fb7087862960eaebdf8a27d0c6ee14d",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812201700/iiif/M2019050811103949308_0105.jp2/full/1575,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0115.jpg",
+      "category": "naj_extra",
+      "bytes": 318244,
+      "sha256": "d1442a2ddb3e10757c9a1132ec0a6209ef0c83cbb629488c5fa4a15262fd7645",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812202700/iiif/M2019050811103949308_0115.jp2/full/1575,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0125.jpg",
+      "category": "naj_extra",
+      "bytes": 340139,
+      "sha256": "810fcc8f6be3562520576b19989c70788acb1291661a2d955e806a9bb6e2e642",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812203700/iiif/M2019050811103949308_0125.jp2/full/1575,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0136.jpg",
+      "category": "naj_extra",
+      "bytes": 280761,
+      "sha256": "e459877795b9dc081666133454c90ebec1f5821e2296d7a66761e384b5d2de94",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812204800/iiif/M2019050811103949308_0136.jp2/full/1575,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/v2_f0137.jpg",
+      "category": "naj_extra",
+      "bytes": 190782,
+      "sha256": "036e77d83c7c6cfea7d741880c1480d48cfc6fff02bbdf3ab3f44895223c8149",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812204900/iiif/M2019050811103949308_0137.jp2/full/1575,/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/crop_v1_f0005_imprint.jpg",
+      "category": "naj_extra",
+      "bytes": 225882,
+      "sha256": "29c6922a595b5017a98a5e9c1f833f6ac5bde436cc688400e8fadd6c67d1e14d",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812178800/iiif/M2019050811103249305_0005.jp2/3800,1500,1000,2000/full/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/crop_v2_f0015_thienphu.jpg",
+      "category": "naj_extra",
+      "bytes": 199035,
+      "sha256": "adf50d9ea85c62e87930bb4b36cd1e8223bf1ef2d6ae100eb7ce2d5f4b566e28",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192700/iiif/M2019050811103949308_0015.jp2/5000,800,700,3400/full/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/crop_v2_f0015_thaiam.jpg",
+      "category": "naj_extra",
+      "bytes": 217912,
+      "sha256": "acefccf910b2860362af0c5b07642754c92474a21406acbc7224d07044757f5c",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192700/iiif/M2019050811103949308_0015.jp2/2400,800,700,3400/full/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/crop_v2_f0017_liemtrinh.jpg",
+      "category": "naj_extra",
+      "bytes": 231077,
+      "sha256": "463d7e1d8bc97563533bdee6fb499c481ce0f7e1f02bc1add5c97e9795011617",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812192900/iiif/M2019050811103949308_0017.jp2/3300,800,700,3400/full/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/crop_v2_f0025_vankhuc.jpg",
+      "category": "naj_extra",
+      "bytes": 254138,
+      "sha256": "da48e04738aa590a9db257f3b24adca57e9fc43c0ceceac4f37ee0db0d75b830",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193700/iiif/M2019050811103949308_0025.jp2/1200,800,800,3400/full/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    },
+    {
+      "relativePath": "stream-b/naj_w1/crop_v2_f0026_locton.jpg",
+      "category": "naj_extra",
+      "bytes": 217760,
+      "sha256": "a5973dcf165cab609f37abd39e3a36dabc6c23e2a861a6bd8f11a334b5095028",
+      "iiifUrl": "https://www.digital.archives.go.jp/api/content/item/da12/C102812193800/iiif/M2019050811103949308_0026.jp2/4800,800,700,3400/full/0/default.jpg",
+      "sourceHashLog": "extra_hashes.json"
+    }
+  ]
+}
