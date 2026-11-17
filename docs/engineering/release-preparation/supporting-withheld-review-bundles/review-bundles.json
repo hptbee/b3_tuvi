@@ -11,6 +11,8 @@
       "claude-opus-4-6-thinking",
       "claude-sonnet-4-6"
     ],
+    "googleEscalationModelExposed": "gemini-4-carbon-medium",
+    "escalationProfileRegistered": "carbon-medium-escalation",
     "anthropicQuotas": {
       "claude-opus-4-6-thinking": "100%",
       "claude-sonnet-4-6": "100%"
@@ -19,10 +21,11 @@
       "claude-opus-5-5",
       "claude-sonnet-5-5",
       "claude-fable-5-1",
-      "claude-fable-5-2"
+      "claude-fable-5-2",
+      "gemini-4-carbon-medium"
     ]
   },
-  "quotaBlocker": "Runtime swarm models expose claude-opus-4-6-thinking and claude-sonnet-4-6 (100% quota), whereas RELEASE_GOVERNANCE_V2 / aiReleasePolicy.js REVIEWER_MODEL_POLICY authorizes only claude-opus-5-5, claude-sonnet-5-5, claude-fable-5-1, or claude-fable-5-2; model substitution or identity fabrication is prohibited.",
+  "quotaBlocker": "Escalation tier is authorized on Antigravity via carbon-medium-escalation (gemini-4-carbon-medium, provider google, OD-REV-CARBON-01), but ordinary first-pass default-tier review of these 3 bundles awaits Owner decision OD-REV-DEFAULT-AGY-01 because runtime exposes claude-opus-4-6-thinking and claude-sonnet-4-6 while REVIEWER_MODEL_POLICY default tier currently authorizes only claude-opus-5-5 or claude-sonnet-5-5; model substitution, escalation bypass, or identity fabrication is prohibited.",
   "eligibleCandidates": [
     {
       "unitId": "P2:da_la:tat_ach:1",

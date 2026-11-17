@@ -125,12 +125,17 @@ test('cross-provider spoofing, orchestrator models as reviewers, unapproved mode
     assert.notEqual(modelPolicyProblem({ kind: 'ai', provider: 'google', model: 'claude-opus-5-5', tier: 'default' }), null);
 });
 
-test('historical Fable profiles stay intact and pre-registration Carbon Medium reviews are refused', () => {
+test('committed Carbon Medium and historical Fable profiles verify; pre-registration Carbon Medium reviews are refused', () => {
     const committed = fs.readFileSync(fileURLToPath(new URL('../../docs/knowledge/releases/ai-reviewers.json', import.meta.url)), 'utf8');
     const registry = readAiReviewers(committed, new Map(), NOW).value;
     assert.equal(registry.get('claude-opus-editorial').authorized, true);
     assert.equal(registry.get('claude-fable-escalation').authorized, true);
     assert.equal(registry.get('claude-fable52-escalation').authorized, true);
+    const carbonProfile = registry.get('carbon-medium-escalation');
+    assert.equal(carbonProfile.authorized, true, carbonProfile?.authorizationProblem);
+    assert.equal(carbonProfile.provider, 'google');
+    assert.equal(carbonProfile.model, 'gemini-4-carbon-medium');
+    assert.equal(carbonProfile.tier, 'escalation');
 
     assert.deepEqual(reasonsWith(CARBON_MEDIUM, { reviewedAt: '2026-11-17T17:19:00Z' }), [REASONS.AI_TIMESTAMP_BEFORE_PROFILE]);
     assert.deepEqual(reasonsWith(CARBON_MEDIUM, { reviewedAt: '2026-11-16T12:00:00Z' }), [REASONS.AI_TIMESTAMP_BEFORE_PROFILE]);
