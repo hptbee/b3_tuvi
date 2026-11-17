@@ -1,0 +1,980 @@
+{
+  "schema": "b3.vietnamese-source-provenance/2",
+  "generatedAt": "2026-11-18",
+  "packetScope": "BIBLIOGRAPHIC_AND_SCHOOL_PROVENANCE_RESEARCH_ONLY",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "eligibility": "RESEARCH_PROVENANCE_ONLY_NOT_RELEASE_AUTHORIZED",
+    "noFullTextRedistribution": true,
+    "note": "Catalog and archive records establish bibliographic existence and edition metadata only. They do not verify textual identity between uncollated scans and original prints, do not authorize redistribution or public narration, and do not modify frozen canonical registries."
+  },
+  "baseline": {
+    "sourcesJsonPath": "docs/knowledge/sources.json",
+    "sourcesJsonLfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+    "schoolsJsonPath": "docs/knowledge/schools.json",
+    "schoolsJsonLfSha256": "b1cbabc3a87195073ed6ae3c5b4d1116f68d92824d32148c92336c8d3dc483ce",
+    "schoolVariantsPath": "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+    "schoolVariantsLfSha256": "0f082fd6d984c9d930dd1fe5238c5715274648a677e678070bd92d25ca4c6013",
+    "rightsMatrixPath": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+    "rightsMatrixLfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+    "schoolProfilePath": "backend/src/engine/schoolProfile.js",
+    "schoolProfileLfSha256": "992e1498471c504602df59d0eda3ef3df5e8b0d17a7cfb195512128068531734"
+  },
+  "works": [
+    {
+      "workId": "thai-thu-lang-tan-bien",
+      "existingSourceId": "thai-thu-lang-tan-bien",
+      "title": "Tử Vi Đẩu Số Tân Biên",
+      "author": "Vân Đằng Thái Thứ Lang (bút danh; tên thật và năm sinh/mất chưa xác minh thư tịch)",
+      "role": "authored_work",
+      "schoolId": "vn-tam-hop-default",
+      "schoolTradition": "Tử Vi Tam Hợp Việt Nam giữa thế kỷ 20; giáo trình thực hành 3 phần (Lập thành, Luận đoán tổng quát, Luận đoán vận hạn).",
+      "bibliographicStatus": "conflicting_secondary",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "WORKING_TEXT_READ_IN_V1_PACKET",
+      "catalogRecords": [
+        {
+          "recordId": "ol-harvard-41683818",
+          "repository": "OpenLibrary (Harvard Library MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL61732989M",
+          "identifiers": {
+            "oclc": "41683818",
+            "openLibraryEditionKey": "OL61732989M",
+            "openLibraryWorkKey": "OL45286052W",
+            "dewey": "133.5"
+          },
+          "publisher": "Đại Nam",
+          "place": "Glendale, CA",
+          "year": "1981",
+          "pages": 352,
+          "catalogNote": "Cataloged title: Tử-vi dẩu số : lập-thành, luận-đoán. MARC note states: '\"Tân biên.\" Reprint. Originally published: Saigon : Tín-Đức Thư-xã, 1956.'",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "emic-605898-hcmc-477358",
+          "repository": "EMIC / Thư viện Khoa học Tổng hợp TP.HCM",
+          "catalogUrl": "https://www.emiclib.com/Item/ItemDetail/605898",
+          "alternateCatalogUrl": "https://phucvu.thuvientphcm.gov.vn/Item/ItemDetail/477358?siteid=2",
+          "identifiers": {
+            "emicId": "605898",
+            "hcmcId": "477358",
+            "callNumber": "VV 3328/2012",
+            "holdingTag": "GSL_K08$jVV 3328/2012$x124/2012",
+            "dewey": "133.5"
+          },
+          "publisher": "Thời đại",
+          "place": "Hà Nội",
+          "year": "2012",
+          "pages": 427,
+          "catalogNote": "Tử vi đẩu số tân biên : lập thành - luận đoán / Vân Đằng Thái Thứ Lang. Bản in vật lý chưa mở và chưa đối chữ với PDF 277 trang.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "gbooks-Pta7AQAACAAJ",
+          "repository": "Google Books",
+          "catalogUrl": "https://books.google.com/books?id=Pta7AQAACAAJ",
+          "identifiers": {
+            "googleBooksId": "Pta7AQAACAAJ"
+          },
+          "publisher": "Tín Đức Thư Xã",
+          "place": null,
+          "year": "200?",
+          "pages": 356,
+          "catalogNote": "No preview; bibliographic card lists 356 pages under Tín Đức Thư Xã.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "gbooks-RU9ezwEACAAJ",
+          "repository": "Google Books",
+          "catalogUrl": "https://books.google.com/books?id=RU9ezwEACAAJ",
+          "identifiers": {
+            "googleBooksId": "RU9ezwEACAAJ"
+          },
+          "publisher": "Tín Đức Thư Xã",
+          "place": null,
+          "year": "2021",
+          "pages": 275,
+          "catalogNote": "Listed as reprint, 275 pages, no preview.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ia-tan-bien-multipart-2017",
+          "repository": "Internet Archive",
+          "catalogUrl": "https://archive.org/details/TuViDdauSoTanBien-VDThaiThuLang-DV",
+          "identifiers": {
+            "iaIdentifier": "TuViDdauSoTanBien-VDThaiThuLang-DV",
+            "ark": "ark:/13960/t9p32tv9r"
+          },
+          "publisher": null,
+          "place": null,
+          "year": "2017 (upload)",
+          "pages": null,
+          "catalogNote": "User-contributed multipart scan (6 parts + MUCLUC), publicdate 2017-07-31. No licenseurl or copyright-status field; uncollated against print.",
+          "accessRestriction": "user_upload_unverified_rights",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ia-tan-bien-2021",
+          "repository": "Internet Archive",
+          "catalogUrl": "https://archive.org/details/tu-vi-dau-so-tan-bien-van-dang-thai-thu-lang",
+          "identifiers": {
+            "iaIdentifier": "tu-vi-dau-so-tan-bien-van-dang-thai-thu-lang",
+            "ark": "ark:/13960/t9d60sr0f"
+          },
+          "publisher": null,
+          "place": null,
+          "year": "2021 (upload)",
+          "pages": null,
+          "catalogNote": "Publicdate 2021-02-14; attached PDF TuViDauSoTanBien-VanDangThaiThuLang.pdf is only 19,056 bytes (incomplete/stub artifact).",
+          "accessRestriction": "user_upload_unverified_rights",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Original 1956 Saigon imprint ('Tín-Đức Thư-xã, 1956') is attested via the 1981 Đại Nam reprint's Harvard MARC note (OCLC 41683818, 352 pp.), not via direct inspection of a 1956 print.",
+        "Page counts diverge across every observed edition: 352 pp. (1981 Đại Nam), 356 pp. (Google Books 200?), 427 pp. (2012 NXB Thời đại, EMIC 605898), 277 pp. (2014 InDesign CC digital PDF, sha256 941b1045...b4458), and 275 pp. (Google Books 2021 reprint).",
+        "The 2014 working PDF carries a 'SÀI GÒN - 1956' cover statement inside an Adobe InDesign CC 2014 (2014-11-03) file; owner acceptance of its digital identity does not authenticate 1956 print fidelity."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "14-star brightness table (Miếu/Vượng/Đắc/Bình/Hãm)",
+          "summary": "Engine starStatus.json for the 14 major stars aligns with Tân Biên §3 rather than Quanshu Ming/Qing tables (16 hard conflicts with Qing chart; only Tân Biên equates 閑宮 with Hãm).",
+          "evidenceBasis": "VERIFIED_REPO_WITNESS"
+        },
+        {
+          "topic": "Khôi/Việt stem Canh (TXV-10 / ESC-A1-03)",
+          "summary": "Tân Biên §8.10 places Khôi/Việt at Ngọ/Dần for Canh, whereas Quanshu WS2, iztro and B3 runtime use Sửu/Mùi.",
+          "evidenceBasis": "VERIFIED_REPO_WITNESS"
+        },
+        {
+          "topic": "Hỏa Tinh start for Hợi/Mão/Mùi (TXV-25)",
+          "summary": "The 2014 Tân Biên PDF text layer prints Dần for Hợi/Mão/Mùi (duplicating the row above; unresolved whether authorial or typesetting slip), whereas Quanshu Ming/Qing, iztro and B3 runtime use Dậu.",
+          "evidenceBasis": "VERIFIED_REPO_WITNESS"
+        },
+        {
+          "topic": "Lưu Hà stem table (OD-CALC-LH-01)",
+          "summary": "Tân Biên p.16 §8.31 differs from B3's legacy initial table at Đinh (Thìn vs Thân), Canh (Thân vs Mão) and Tân (Mão vs Thìn); B3 adopted T1 §8.31 as default via OD-CALC-LH-01.",
+          "evidenceBasis": "VERIFIED_REPO_WITNESS"
+        },
+        {
+          "topic": "Tứ Hóa stem Tân, Quyền",
+          "summary": "2014 Tân Biên PDF text layer prints Thiên Lương for Tân Quyền (vs Thái Dương in Ming W1, Qing WS2, iztro and B3 runtime; unresolved whether typo or intentional).",
+          "evidenceBasis": "VERIFIED_REPO_WITNESS"
+        },
+        {
+          "topic": "Lộc Mã Giao Trì, Mã + Không Vong & Đẩu Quân/Thái Tuế keying",
+          "summary": "Tân Biên allows opposite-palace Lộc Mã Giao Trì (vs same-palace in Quanshu), interprets Mã + Tuần/Triệt as Tử Mã (vs Triệt lộ in Quanshu), keys Thái Tuế ring & Đẩu Quân natally (vs Lưu niên in Quanshu), and sets Triệt cutoff at age 30 (disputed by Nguyễn Phát Lộc).",
+          "evidenceBasis": "VERIFIED_REPO_WITNESS"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "UNKNOWN (pseudonym only; legal identity, death date and estate assignments unestablished).",
+        "editionLayerRisks": "2014 PDF carries InDesign typesetting layer and third-party website copyright notice; 2012 NXB Thời đại edition carries separate modern editorial/publisher layer.",
+        "onlineScanCaveat": "Public HTTP 200 download of the 2014 PDF or IA multipart scan does not grant reproduction or public narration permission.",
+        "permittedRepoUse": "Metadata, locators and hashes only; no new verbatim text added to repo (RIGHTS_MATRIX T1-WORK / T1-ED2012 / T1-PDF2014 / T1-IA2017)."
+      }
+    },
+    {
+      "workId": "vu-tai-luc-toan-thu",
+      "existingSourceId": "vu-tai-luc-toan-thu",
+      "title": "Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch và bình chú)",
+      "author": "Hi Di Trần Đoàn / La Hồng Tiên (classical attribution); Vũ Tài Lục (translator & commentator)",
+      "role": "translation_and_commentary",
+      "schoolId": "vn-tam-hop-default",
+      "schoolTradition": "Việt dịch có chọn lọc và bình chú từ ấn bản chữ Hán Đài Loan (Trúc Lâm Ấn Thư Cục), đối chiếu thêm sách mệnh lý Trung Hoa và phú Nôm Việt Nam.",
+      "bibliographicStatus": "conflicting_secondary",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "WORKING_TEXT_READ_IN_V1_PACKET",
+      "catalogRecords": [
+        {
+          "recordId": "ol-talis-1973-ngan-ha",
+          "repository": "OpenLibrary (TALIS MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL21822991M",
+          "identifiers": {
+            "openLibraryEditionKey": "OL21822991M",
+            "openLibraryWorkKey": "OL13474668W"
+          },
+          "publisher": "Ngân Hà",
+          "place": "Saigon",
+          "year": "1973",
+          "pages": null,
+          "catalogNote": "Cataloged title: 'Tu vi dau so toan thu'; statement: 'Hi Di Trần Đoàn ; Vũ Tài Lục dịch và bình chú.' Corroborates Saigon 1973 Ngân Hà imprint in an external library MARC record.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ol-harvard-45574480",
+          "repository": "OpenLibrary (Harvard Library MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL62187182M",
+          "identifiers": {
+            "oclc": "45574480",
+            "openLibraryEditionKey": "OL62187182M",
+            "openLibraryWorkKey": "OL45672112W"
+          },
+          "publisher": "Ngân hà thư xã",
+          "place": "[s.l.]",
+          "year": "[n.d.]",
+          "pages": 341,
+          "catalogNote": "Cataloged at Harvard without date (`[n.d.]`), 341 pages. Distinct physical pagination from the 170-page VNI digital PDF.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "gbooks-v2-dan-long-1hHYEAAAQBAJ",
+          "repository": "Google Books",
+          "catalogUrl": "https://books.google.com/books?id=1hHYEAAAQBAJ",
+          "identifiers": {
+            "googleBooksId": "1hHYEAAAQBAJ"
+          },
+          "publisher": "NXB Thời Đại (liên kết Cty CP sách Tri Thức Việt / StreetLib)",
+          "place": "Hà Nội",
+          "year": null,
+          "pages": 600,
+          "catalogNote": "Credited to 'Trần Đoàn, Lâm Canh Phàm, StreetLib', translated by Đan Long with Thích Minh Nghiêm. Verbatim match to V1 in all 6 snippets sampled in vietnamese-source-verification; extra 600-page length unexplained.",
+          "accessRestriction": "google_books_snippet_only",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Harvard MARC (OCLC 45574480) records 341 pages with undated Ngân Hà Thư Xã imprint, whereas TALIS MARC records Saigon : Ngân Hà, 1973; the working VNI PDF at docsach.edu.vn (sha256 38ca2325...641b) is 170 pages with title page 'NGÂN – HÀ THƯ – XÃ XUẤT – BẢN' and no year inside the PDF.",
+        "The Đan Long / NXB Thời Đại edition (600 pp., Google Books 1hHYEAAAQBAJ) reproduces Vũ Tài Lục's Vietnamese prose, query marks '(?)' and typos ('miễu tai') verbatim in all six checked snippets; it is a dependent edition for those passages, and 'Lâm Canh Phàm' remains unverified.",
+        "Do not conflate Toàn Thư (全書, translated by Vũ Tài Lục) with Tử Vi Đẩu Số Toàn Tập (全集, translated by Quách Ngọc Bội) or with Vũ Tài Lục's own authored work Tử Vi Tinh Điển."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Taiwanese Trúc Lâm Ấn Thư Cục Chinese base vs Ming W1 print",
+          "summary": "V1 p.1 states it translates a Taiwan Trúc Lâm Ấn Thư Cục edition of La Hồng Tiên's Quanshu (4-tập structure). In C02 (Cơ/Quan) and X1 (Tử/Phúc) it follows the later Qing/W2 recension rather than Ming W1; in C01 (Đồng/Quan) it preserves Thiên Lương like W1; it mislabels Phủ/Phu Thê as Thái Dương (p.82), renders 天相 as Thiên Đồng in X2 (p.82), and omits several classical clauses.",
+          "evidenceBasis": "VERIFIED_REPO_WITNESS"
+        },
+        {
+          "topic": "85 Quanshu stars vs 104 Vietnamese stars",
+          "summary": "V1 explicitly flags that the Quanshu base lists 85 stars (14 major + 71 others) while Vietnamese practice uses 104 stars (noting Đào Hoa's absence/prominence), and supplements Quanshu with Chinese Bazi/Ziwei commentaries and Vietnamese Nôm phú (Việt Viêm Tử, Dịch Lý Huyền Cơ).",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "UNKNOWN (translator dates/heirs/assignments unverified; modern translation & commentary carry independent copyright layer distinct from the classical text).",
+        "editionLayerRisks": "Working PDF hosted by docsach.edu.vn carries site 'All rights reserved' footer; V2 (1hHYEAAAQBAJ) is a modern commercial NXB Thời Đại / Tri Thức Việt / StreetLib publication.",
+        "onlineScanCaveat": "Public PDF accessibility does not authorize reproduction; V1 has 139 high-exposure PROJECT_WORDING occurrences flagged for independent paraphrase in RIGHTS_MATRIX.",
+        "permittedRepoUse": "Metadata, locators and hashes only; never count V1/V2 as independent support for a Chinese reading (RIGHTS_MATRIX V1-TRANSLATION / V1-ED1973 / V1-PDF)."
+      }
+    },
+    {
+      "workId": "vu-tai-luc-tinh-dien",
+      "existingSourceId": null,
+      "title": "Tử Vi Tinh Điển (Luận về các sao trong Tử Vi)",
+      "author": "Vũ Tài Lục (sưu khảo; authored/compiled monograph — NOT Nguyễn Phát Lộc)",
+      "role": "authored_work",
+      "schoolId": "vn-tam-hop-variants",
+      "schoolTradition": "Khảo luận cá nhân theo nền Tam Hợp, tổ chức theo từng ngôi sao và kho phú cổ.",
+      "bibliographicStatus": "catalog_verified_edition_exists",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "BIBLIOGRAPHIC_LEAD_ONLY",
+      "catalogRecords": [
+        {
+          "recordId": "ol-sfpl-881383270",
+          "repository": "OpenLibrary (San Francisco Public Library MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL27162227M",
+          "identifiers": {
+            "oclc": "881383270",
+            "openLibraryEditionKey": "OL27162227M",
+            "openLibraryWorkKey": "OL19982091W"
+          },
+          "publisher": "Nhà sách Tự Lực",
+          "place": "Garden Grove, CA",
+          "year": null,
+          "pages": 374,
+          "catalogNote": "MARC title: 'Tử vi tinh điển'; alternate title: 'Zi wei jing dian'; by_statement: 'Vũ Tài Lục sưu khảo'. Resolves attribution against erroneous assignment to Nguyễn Phát Lộc.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Some secondary prompts and booklists misattribute Tử Vi Tinh Điển to Nguyễn Phát Lộc; SFPL MARC (OCLC 881383270) and secondary bibliographic reviews confirm the author/compiler is Vũ Tài Lục ('Vũ Tài Lục sưu khảo').",
+        "Circulating OCR scans preserve a 'Copyright SG 2005 by Vũ Tài Lục' notice (~371–374 pp.), whereas retyped digital versions sometimes strip the 2005 copyright statement and introduce spacing/OCR errors."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Authorial divergence from Toàn Thư & star-attribute claims",
+          "summary": "Secondary comparison notes Tinh Điển is Vũ Tài Lục's own compilation (not a Quanshu translation), assigns contested attributes (e.g. Thất Sát as 'âm hỏa âm kim', Văn Xương hãm at Dần/Ngọ/Tuất), and cites at least one Phá Quân verse as 'Đẩu Số Toàn Thư' that is absent from V1 itself.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "UNKNOWN / LIKELY PROTECTED (explicit 'Copyright SG 2005 by Vũ Tài Lục' notice reported in print/OCR editions; modern US printings by Nhà sách Tự Lực).",
+        "editionLayerRisks": "2005 copyright notice and modern diaspora print edition layers.",
+        "onlineScanCaveat": "OCR/retyped scans circulating online carry no redistribution clearance.",
+        "permittedRepoUse": "Bibliographic record and authorship disambiguation only; not read or cited for interpretations."
+      }
+    },
+    {
+      "workId": "nguyen-phat-loc-ham-so",
+      "existingSourceId": "nguyen-phat-loc-ham-so",
+      "title": "Tử Vi Hàm Số",
+      "author": "Nguyễn Phát Lộc",
+      "role": "authored_work",
+      "schoolId": "vn-tam-hop-variants",
+      "schoolTradition": "Tử Vi Tam Hợp Việt Nam canh tân theo phương pháp 'hàm số' đa biến (Mệnh–Thân và tương quan liên cung).",
+      "bibliographicStatus": "catalog_verified_reprints_original_uninspected",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "PARTIAL_EXCERPTS_ONLY",
+      "catalogRecords": [
+        {
+          "recordId": "ol-harvard-9449353",
+          "repository": "OpenLibrary (Harvard Library MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL59448046M",
+          "identifiers": {
+            "oclc": "9449353",
+            "lccClass": "BF1708.8.V5 N46 1980zx",
+            "openLibraryEditionKey": "OL59448046M",
+            "openLibraryWorkKey": "OL43610052W"
+          },
+          "publisher": "[s.n.] (reprint); original Saigon : Khoa học Nhân văn",
+          "place": "United States (reprint) / Saigon (original)",
+          "year": "1980 (reprint) / 1974 (MARC original note)",
+          "pages": 468,
+          "catalogNote": "MARC note: 'Reprint. Originally published: Saigon : Khoa học Nhân văn, 1974. (Tủ sách Khoa học Nhân văn)'.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ia-bwb-Y0-CHB-767",
+          "repository": "Internet Archive (Better World Books digitization)",
+          "catalogUrl": "https://archive.org/details/bwb_Y0-CHB-767",
+          "identifiers": {
+            "iaIdentifier": "bwb_Y0-CHB-767",
+            "ark": "ark:/13960/s2prs31z5zv"
+          },
+          "publisher": null,
+          "place": null,
+          "year": "1974",
+          "pages": 486,
+          "catalogNote": "Physical digitization (486 images / 484 page images), date 1974, access-restricted-item=true (printdisabled/inlibrary controlled lending).",
+          "accessRestriction": "inlibrary_lending_restricted",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Secondary commentary cites preface date '9 tháng 9 năm 1972' (Saigon) and variously gives 1970, 1972, or 1974, whereas both Harvard MARC (OCLC 9449353) and Internet Archive physical scan (bwb_Y0-CHB-767) record a 1974 Saigon / Khoa Học Nhân Văn imprint (~468–486 pp.).",
+        "The partial web excerpt on tuvi.xemtuong.net used by earlier B3 batches ('bản trích lọc') lacks pagination and edition statement and contains 3 structurally impossible same-palace items in its Thiên Cơ section ('Cự Lương đồng cung' V2179, 'Cự Nguyệt ở Thân'); whether those slips originate in print or web transcription remains open."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Relaying of Thái Thứ Lang (T1)",
+          "summary": "H1 explicitly cites Thái Thứ Lang in Thiên Cơ physiognomy/pathology items, descending from T1 pp.74, 183 (not independent of T1).",
+          "evidenceBasis": "VERIFIED_REPO_WITNESS"
+        },
+        {
+          "topic": "Tuần & Triệt strength, polarity and element (vs T1 & Thiên Lương)",
+          "summary": "Secondary comparison documents that Hàm Số disputes T1's 30-year Triệt cutoff and equal Tuần/Triệt intensity: argues Tuần is milder (attenuates without inverting) while Triệt is stronger/decisive, and assigns palace-branch elements to Tuần/Triệt rather than fixed elements (Kim/Hỏa) used by Thiên Lương.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "UNKNOWN / PROTECTED (1970s modern Vietnamese author; author death date/estate unknown; IA digitization is controlled access-restricted-item).",
+        "editionLayerRisks": "Web excerpt source tuvi.xemtuong.net/quydinh.php expressly forbids copying, republishing or distributing without written consent and limits use to non-commercial personal research.",
+        "onlineScanCaveat": "IA lending status and XemTuong terms strictly preclude redistribution in public repos or product surfaces.",
+        "permittedRepoUse": "Metadata, locators and hashes only (RIGHTS_MATRIX H1-WORK / H1-WEB)."
+      }
+    },
+    {
+      "workId": "nguyen-phat-loc-tong-hop",
+      "existingSourceId": "nguyen-phat-loc-tong-hop",
+      "title": "Tử Vi Tổng Hợp",
+      "author": "Nguyễn Phát Lộc",
+      "role": "authored_work",
+      "schoolId": "vn-tam-hop-variants",
+      "schoolTradition": "Tử Vi Tam Hợp Việt Nam; tách 'Khoa Tử Vi' (Quyển Nhất) và 'Thuật Tử Vi / Phương pháp Quy cách' (Quyển Nhì).",
+      "bibliographicStatus": "catalog_verified_reprints_original_uninspected",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "BIBLIOGRAPHIC_LEAD_ONLY",
+      "catalogRecords": [
+        {
+          "recordId": "ol-harvard-9449374",
+          "repository": "OpenLibrary (Harvard Library MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL61656821M",
+          "identifiers": {
+            "oclc": "9449374",
+            "lccClass": "BF1708.8.V5 N461 1980zx",
+            "openLibraryEditionKey": "OL61656821M",
+            "openLibraryWorkKey": "OL45222601W"
+          },
+          "publisher": "[s.n.] (reprint); original Saigon : Khoa Học Nhân Văn",
+          "place": "United States (reprint) / Saigon (original)",
+          "year": "1980 (reprint) / 1974 (MARC original note)",
+          "pages": 686,
+          "catalogNote": "MARC note: 'Reprint. Originally published: Saigon : Khoa Học Nhân Văn, 1974. (Tủ sách Khoa học Nhân văn)'. Matches 686-page count in retail listings.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Harvard MARC (OCLC 9449374) matches the 686-page count noted in modern reprints (retail barcode 8935236401586) and confirms 'Saigon : Khoa Học Nhân Văn, 1974' as original publication.",
+        "Secondary commentary cites preface 'Vĩnh Long, ngày 18 tháng 9 năm 1974' and notes circulating digital text copies run ~438 pages with OCR/typing errors."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "1974 doctrinal polemics (vs Việt Viêm Tử & Thiên Lương)",
+          "summary": "Secondary evidence records that Tổng Hợp critiques Việt Viêm Tử's Tử Vi Áo Bí (pp. 571–573 on Tuần/Triệt rules) and critiques Thiên Lương's 1974 Tử Vi Nghiệm Lý on birth-year triads and Lộc Tồn.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "UNKNOWN / PROTECTED (1974 modern work; modern domestic reprints carry publisher/distributor layers).",
+        "editionLayerRisks": "Modern commercial reprints (e.g. Minh Thắng / NXB Thời Đại) carry separate typographic/publishing rights.",
+        "onlineScanCaveat": "Unverified digital PDFs carry no license.",
+        "permittedRepoUse": "Bibliographic metadata only; not read in repository."
+      }
+    },
+    {
+      "workId": "thien-luong-nghiem-ly",
+      "existingSourceId": "thien-luong-nghiem-ly",
+      "title": "Tử Vi Nghiệm Lý (1974) & Tử Vi Nghiệm Lý Toàn Thư (di cảo, c. 1985–1986)",
+      "author": "Thiên Lương (Lê Quang Khải, 1910–1984/1985?; 1951 Hà Nội 'Thiên Lương và Vân Thái' identity unverified)",
+      "role": "authored_work",
+      "schoolId": "thien-luong",
+      "schoolTradition": "Phái Thiên Lương (Việt Nam Lý Số): lấy vòng Thái Tuế làm trục bản thể/đạo lý ('chính danh'), phối vòng Lộc Tồn và Tràng Sinh, luận Nạp Âm Hoa Giáp và Thiên Tài/Thiên Thọ nhân quả.",
+      "bibliographicStatus": "conflicting_secondary",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "NOT_READ_IN_REPO",
+      "catalogRecords": [
+        {
+          "recordId": "ol-talis-1985-dainam",
+          "repository": "OpenLibrary (TALIS MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL13885769M",
+          "identifiers": {
+            "openLibraryEditionKey": "OL13885769M",
+            "openLibraryWorkKey": "OL10640295W"
+          },
+          "publisher": "Dai Nam",
+          "place": "Glendale, Calif",
+          "year": "1985",
+          "pages": null,
+          "catalogNote": "Cataloged as 'Tu vi nghiem [ly] toan thu', author Thien Luong. Corroborates c.1985 California posthumous publication.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ia-bwb-S0-EGG-090",
+          "repository": "Internet Archive (Better World Books digitization)",
+          "catalogUrl": "https://archive.org/details/bwb_S0-EGG-090",
+          "identifiers": {
+            "iaIdentifier": "bwb_S0-EGG-090",
+            "ark": "ark:/13960/s27vs8vnk3r"
+          },
+          "publisher": "Dainam Publishing Co.",
+          "place": "Glendale, CA",
+          "year": "1986",
+          "pages": 254,
+          "catalogNote": "Physical digitization of 'Tu Vi Nghiem Ly Toan Thu', 254 images (252 page images), date 1986, access-restricted-item=true.",
+          "accessRestriction": "inlibrary_lending_restricted",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ia-TViNghihmLToanThu-dv",
+          "repository": "Internet Archive",
+          "catalogUrl": "https://archive.org/details/TViNghihmLToanThu-dv",
+          "identifiers": {
+            "iaIdentifier": "TViNghihmLToanThu-dv",
+            "ark": "ark:/13960/t53g0s178"
+          },
+          "publisher": null,
+          "place": null,
+          "year": "2017 (upload)",
+          "pages": null,
+          "catalogNote": "User-uploaded multipart PDF scan of Tử Vi Nghiệm Lý Toàn Thư (3 parts + MucLuc), publicdate 2017-08-08.",
+          "accessRestriction": "user_upload_unverified_rights",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ia-TVnghiemlyLyMenhHoc-dv",
+          "repository": "Internet Archive",
+          "catalogUrl": "https://archive.org/details/TVnghiemlyLyMenhHoc-dv",
+          "identifiers": {
+            "iaIdentifier": "TVnghiemlyLyMenhHoc-dv",
+            "ark": "ark:/13960/t7gr2xj36"
+          },
+          "publisher": null,
+          "place": null,
+          "year": "2017 (upload)",
+          "pages": null,
+          "catalogNote": "User-uploaded multipart PDF scan titled 'Tu Vi Nghiem Ly -Ly Menh Hoc- ThienLuong -dv', publicdate 2017-08-08.",
+          "accessRestriction": "user_upload_unverified_rights",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "gbooks-2022-rosyrain",
+          "repository": "OpenLibrary / Google Books",
+          "catalogUrl": "https://books.google.com/books?id=uvCezwEACAAJ",
+          "alternateCatalogUrl": "https://openlibrary.org/books/OL46809593M",
+          "identifiers": {
+            "isbn13": "9798987723401",
+            "googleBooksId": "uvCezwEACAAJ",
+            "openLibraryEditionKey": "OL46809593M",
+            "openLibraryWorkKey": "OL34507596W"
+          },
+          "publisher": "Rosy Rain / Jennifer Uyen Le",
+          "place": "United States",
+          "year": "2022",
+          "pages": 330,
+          "catalogNote": "Modern family/estate edition: 'Tử Vi Thiên Lương Tổng Hợp' (Vol. 1 of Tử Vi Nghiệm Lý Lý Mệnh Học); second ISBN 9798987723418 (OL46830850M). Confirms active family/estate publishing in 2022.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "bnf-cb31541646d-1951-hanoi",
+          "repository": "BnF Catalogue Général (SRU)",
+          "catalogUrl": "https://catalogue.bnf.fr/ark:/12148/cb31541646d",
+          "identifiers": {
+            "ark": "ark:/12148/cb31541646d"
+          },
+          "publisher": "l'Auteur (self-published)",
+          "place": "Hà Nội",
+          "year": "1951",
+          "pages": null,
+          "catalogNote": "Title: 'Thiên Lương và Vân Thái. Số tử vi khoa học. [Tựa của Nguyễn Quân.]' Predates Lê Quang Khải's 1954 move south and 1970 Khoa Học Huyền Bí debut; identity with Lê Quang Khải is UNVERIFIED.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Two distinct works are frequently conflated: (1) Tử Vi Nghiệm Lý (Saigon, spring 1974, ~240 pp., 2,000 copies, compiling Khoa Học Huyền Bí 1970–1973 essays; no MARC record verified here) vs (2) Tử Vi Nghiệm Lý Toàn Thư (posthumous ~45 topical essays, published in California by Lê Hồng Đức / Hội Nghiên Cứu Tử Vi và Lý Số via DAINAMCO, 1985/1986 per TALIS MARC & IA bwb_S0-EGG-090).",
+        "Death date inconsistency inside Toàn Thư editions: biography gives '17/09/1985 (22-08 Giáp Tý)' (Giáp Tý = 1984), while Fullerton introduction is dated 15-08-1985 ('first death anniversary').",
+        "Disambiguation: BnF 1951 Hà Nội 'Thiên Lương và Vân Thái. Số tử vi khoa học' (cb31541646d) and a separate 'Tử Vi Nghiệm Lý' by 'Tĩnh Diện' cited in secondary lectures must not be conflated with Lê Quang Khải's works without physical inspection."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Lộc Tồn, Kình Dương & Đà La placement (calc-thien-luong-loc-kinh-da)",
+          "summary": "Secondary sources & schools.json note Thiên Lương alters Kình Dương / Đà La placement relative to Lộc Tồn (linking Kình Dương to Lực Sĩ / Yin-Yang polarity reversals instead of universal Lộc+1/Lộc-1), disputed by Trình Minh Đức. Remains research-only and unwired in B3.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        },
+        {
+          "topic": "Vòng Thái Tuế ontological axis (interp-thien-luong-thai-tue)",
+          "summary": "Unlike Tân Biên or Quanshu where Thái Tuế is a branch-ring / annual pointer, Thiên Lương treats the Thái Tuế triad vs Tang-Tuế-Điếu / Âm-Long-Trực / Dương-Tử-Phúc as the moral/character axis of the chart, paired with Thiên Tài / Thiên Thọ and Thiên Không. Marked non-default interpretation variant in schools.json.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        },
+        {
+          "topic": "Lưu Hà & Tuần/Triệt fixed elements",
+          "summary": "Secondary discussions attribute a distinct Lưu Hà reasoning and fixed elements (Kim Tuần / Hỏa Triệt) to Thiên Lương, opposed by Nguyễn Phát Lộc; no primary book passage is in the B3 repo.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "PROTECTED / FAMILY ESTATE ACTIVE (author died 1984/1985; family/estate published 2022 compilation ISBN 9798987723401/9798987723418; IA bwb_S0-EGG-090 is access-restricted-item).",
+        "editionLayerRisks": "Posthumous DAINAMCO 1985/1986 editorial layer and 2022 Rosy Rain estate layer.",
+        "onlineScanCaveat": "IA lending and user scans carry no redistribution permission.",
+        "permittedRepoUse": "Bibliographic metadata and school-profile documentation only; no text read or copied."
+      }
+    },
+    {
+      "workId": "trung-chau-wang-tingzhi",
+      "existingSourceId": "trung-chau-wang-tingzhi",
+      "title": "Trung Châu Phái Tử Vi Đẩu Số (Lục Bân Triệu / Vương Đình Chi — 紫微斗數講義 & 安星法及推斷實例)",
+      "author": "Vương Đình Chi (王亭之 / 談錫永, 1935–); Lu Binzhao (陸斌兆, original manuscript)",
+      "role": "school_corpus",
+      "schoolId": "trung-chau",
+      "schoolTradition": "Trung Châu Phái (Hương Cảng, nửa sau thế kỷ 20): nhánh Tam Hợp nhấn mạnh 60 Tinh Hệ (星系), Tam đại tinh hệ (thêm Trung Thiên Đẩu), Tá cung an sao, Địa bàn/Nhân bàn và 36 Lưu diệu lấy Lưu Thái Tuế làm trục.",
+      "bibliographicStatus": "catalog_verified_edition_exists",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "NOT_READ_IN_REPO",
+      "catalogRecords": [
+        {
+          "recordId": "ol-harvard-25352777-vol1",
+          "repository": "OpenLibrary (Harvard Library MARC) & Google Books",
+          "catalogUrl": "https://openlibrary.org/books/OL58348980M",
+          "alternateCatalogUrl": "https://books.google.com/books?id=sv9IGwAACAAJ",
+          "identifiers": {
+            "oclc": "25352777",
+            "isbn10": "9571300292",
+            "isbn13": "9789571300290",
+            "openLibraryEditionKey": "OL58348980M",
+            "openLibraryWorkKey": "OL42834934W",
+            "googleBooksId": "sv9IGwAACAAJ"
+          },
+          "publisher": "時報出版公司 (時報文化)",
+          "place": "Taibei Shi",
+          "year": "1987 (Harvard) / 2002 (Google Books)",
+          "pages": 188,
+          "catalogNote": "《紫微斗數講義：如何排命盤》 (陸斌兆編著 ; 王亭之補註). Resolves prior repo gap where only a secondary Vietnamese web article was recorded.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ol-harvard-25352894-vol2",
+          "repository": "OpenLibrary (Harvard Library MARC) & Google Books",
+          "catalogUrl": "https://openlibrary.org/books/OL58348981M",
+          "alternateCatalogUrl": "https://books.google.com/books?id=t-WoJgAACAAJ",
+          "identifiers": {
+            "oclc": "25352894",
+            "isbn10": "9571300306",
+            "isbn13": "9789571300306",
+            "openLibraryEditionKey": "OL58348981M",
+            "openLibraryWorkKey": "OL42834935W",
+            "googleBooksId": "t-WoJgAACAAJ"
+          },
+          "publisher": "時報出版公司 (時報文化)",
+          "place": "Taibei Shi",
+          "year": "1987",
+          "pages": 346,
+          "catalogNote": "《紫微斗數講義：星曜的特性》 (陸斌兆編著 ; 王亭之補註).",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "gbooks-fudan-9787309094718",
+          "repository": "Google Books",
+          "catalogUrl": "https://books.google.com/books?id=CRScnQEACAAJ",
+          "identifiers": {
+            "isbn10": "7309094719",
+            "isbn13": "9787309094718",
+            "googleBooksId": "CRScnQEACAAJ"
+          },
+          "publisher": "復旦大學出版社 (Fudan University Press)",
+          "place": "Shanghai",
+          "year": "2013",
+          "pages": 271,
+          "catalogNote": "《紫微斗数讲义：星曜性质》 (斗术玄空系列).",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "gbooks-fudan-9787309096651",
+          "repository": "Google Books",
+          "catalogUrl": "https://books.google.com/books?id=BT1sngEACAAJ",
+          "identifiers": {
+            "isbn10": "7309096657",
+            "isbn13": "9787309096651",
+            "googleBooksId": "BT1sngEACAAJ"
+          },
+          "publisher": "復旦大學出版社 (Fudan University Press)",
+          "place": "Shanghai",
+          "year": "2013",
+          "pages": 143,
+          "catalogNote": "《安星法及推断实例》 (斗数玄空系列) by Tingzhi Wang.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Vietnamese readers commonly conflate two separate series by Wang Tingzhi: Trung Châu Tam Hợp Phái vs Trung Châu Tứ Hóa Phái (actually two distinct traditions presented by the same author); Vietnamese multi-volume translations also recombine chapters from multiple HK/Taiwan books.",
+        "Earlier HK editions (博益出版社 1985–1998, 紫微斗數學會 1986) are noted in secondary bibliographies; Taiwan 時報文化 (1987) and Mainland 復旦大學出版社 (2013) editions have verified ISBN/OCLC catalog cards."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Hỏa Tinh / Linh Tinh placement & polarity",
+          "summary": "Secondary Vietnamese sources (sources.json:143, ESC-A1-02) report Hỏa/Linh differences relative to Vietnamese Tam Hợp software; Zhongzhou manuals emphasize palm-rule 安星法, 'Hỏa minh Linh ám' (陽火/陰火) polarity, and 夾/對宮 star-system interactions. Requires primary inspection of 安星法及推斷實例 (ISBN 9787309096651).",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        },
+        {
+          "topic": "Lưu Thái Tuế & 36 流曜 (temporal framework)",
+          "summary": "Zhongzhou centers annual forecasting on Lưu Thái Tuế plus 歲前十二神 & 將前十二神 and full 流曜 (流祿/羊/陀/昌/曲/魁/鉞/馬/四化), contrasting with Vietnamese natal Thái Tuế and T1 Tiểu hạn. Marked LN-4 BLOCKED in OD-D7 pending primary Zhongzhou text.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        },
+        {
+          "topic": "Thiên Mã (Niên Mã vs Nguyệt Mã & Lưu Mã)",
+          "summary": "Zhongzhou uses year-branch Niên Mã natally (matching Quanshu/B3) while flagging HK/TW Nguyệt Mã (month-horse) variants and tracking Lưu Thiên Mã by Đại hạn / Lưu niên branch.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        },
+        {
+          "topic": "Thiên Khôi / Thiên Việt",
+          "summary": "Uses 甲戊庚牛羊 (Canh = Sửu/Mùi, agreeing with Quanshu/runtime against T1 Ngọ/Dần) and 辛逢虎馬; explicitly rejects equating Khôi/Việt with academic exams ('天魁天鉞不主科名'), treating them as opportunity/patronage stars plus Lưu Khôi/Việt.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        },
+        {
+          "topic": "Palace interpretation & Tinh hệ",
+          "summary": "Separates Trung Thiên Đẩu (Thái Dương/Thái Âm) as a 3rd star family (disputed by Trình Minh Đức), reads Phụ Mẫu palace for physiognomy, borrows full opposite-palace star groups in VCD (Tá cung an sao), and modernizes Nô Bộc / occupational readings.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "PROTECTED (modern Hong Kong author; works actively published under 時報文化 and 復旦大學出版社 ISBNs).",
+        "editionLayerRisks": "Both Chinese editions and Vietnamese translations carry active publisher/translator copyright layers.",
+        "onlineScanCaveat": "Circulating Chinese/Vietnamese PDFs and blogs lack redistribution permission.",
+        "permittedRepoUse": "Bibliographic metadata and school-profile documentation only; no Zhongzhou text copied or wired into runtime."
+      }
+    },
+    {
+      "workId": "viet-viem-tu-ao-bi",
+      "existingSourceId": null,
+      "title": "Tử Vi Áo Bí Biện Chứng Học",
+      "author": "Hà Lạc Dã Phu Việt Viêm Tử (Lê Tư Vinh, s. 1926)",
+      "role": "authored_work",
+      "schoolId": "vn-tam-hop-variants",
+      "schoolTradition": "Tử Vi Tam Hợp Việt Nam pha lý số Hà Đồ–Lạc Thư và khẩu quyết bấm tay lập số.",
+      "bibliographicStatus": "catalog_verified_edition_exists",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "NOT_READ_IN_REPO",
+      "catalogRecords": [
+        {
+          "recordId": "ol-loc-79984422",
+          "repository": "OpenLibrary (Library of Congress MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL4091985M",
+          "identifiers": {
+            "lccn": "79984422",
+            "lccClass": "BF1708.8.V5 H3 1979",
+            "openLibraryEditionKey": "OL4091985M",
+            "openLibraryWorkKey": "OL6320269W"
+          },
+          "publisher": "Lê Tư Vinh",
+          "place": "[Alexandria, VA]",
+          "year": "1979",
+          "pages": 729,
+          "catalogNote": "Library of Congress MARC record; 729 p.; original Saigon edition preface dated Nhâm Tý (1972). Cited by Vũ Tài Lục V1 p.2 for phú Nôm and by Nguyễn Phát Lộc Tổng Hợp pp.571–573.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "ol-harvard-37023557",
+          "repository": "OpenLibrary (Harvard Library MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL59350922M",
+          "identifiers": {
+            "oclc": "37023557",
+            "openLibraryEditionKey": "OL59350922M",
+            "openLibraryWorkKey": "OL43542171W"
+          },
+          "publisher": "[s.n.]",
+          "place": "United States",
+          "year": "19uu",
+          "pages": 729,
+          "catalogNote": "Harvard copy matching 729-page pagination.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Self-published Saigon 1972 ('Mạnh Thu năm Nhâm Tý') vs 1979 Alexandria, VA printing (LCCN 79984422, 729 pp.).",
+        "Must be distinguished from classical/folk 'Phú Tử Vi Lê Quý Đôn' / 'Thần Khê Định Số' despite sharing the keyword 'Áo bí' in online discussions."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Tuần/Triệt rules ('chận đầu / theo gót') & hand-palm placement verse",
+          "summary": "Teaches full hand-palm chart casting via mnemonic verses; its Tuần/Triệt rules (pp. 571–573) are explicitly analyzed and critiqued by Nguyễn Phát Lộc in Tử Vi Tổng Hợp.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "UNKNOWN / PROTECTED (1972/1979 modern Vietnamese work; LCCN 79984422).",
+        "editionLayerRisks": "Author self-published US 1979 edition.",
+        "onlineScanCaveat": "Online forum PDF scans carry no redistribution clearance.",
+        "permittedRepoUse": "Bibliographic metadata only."
+      }
+    },
+    {
+      "workId": "nguyen-manh-bao-bo-tuc-le-quy-don",
+      "existingSourceId": null,
+      "title": "Tử-vi bổ-túc (attribution to Ma-Y Lão-Tổ & Lê Quý Đôn)",
+      "author": "Nguyễn Mạnh Bảo (soạn giả); Ma-Y Lão-Tổ & Lê Quý Đôn (attributed, unverified)",
+      "role": "traditional_attribution",
+      "schoolId": "unverified",
+      "schoolTradition": "Truyền thống phú Nôm / cổ học Việt Nam (gán cho Lê Quý Đôn, 1726–1784, qua bản biên tập năm 1958 của Nguyễn Mạnh Bảo).",
+      "bibliographicStatus": "unverified_attribution",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "NOT_READ_IN_REPO",
+      "catalogRecords": [
+        {
+          "recordId": "hathitrust-loc-90147980",
+          "repository": "HathiTrust (Cornell University) & OpenLibrary (LoC MARC)",
+          "catalogUrl": "https://catalog.hathitrust.org/Record/103423820",
+          "alternateCatalogUrl": "https://openlibrary.org/books/OL1931887M",
+          "identifiers": {
+            "lccn": "90147980",
+            "oclc": "21517506",
+            "hathiTrustId": "coo.31924123274445",
+            "openLibraryEditionKey": "OL1931887M",
+            "openLibraryWorkKey": "OL23113811W"
+          },
+          "publisher": "Nguyễn Mạnh Bảo",
+          "place": "Saigon",
+          "year": "1958",
+          "pages": 183,
+          "catalogNote": "MARC statement: 'Nguyễn-Mạnh-Bảo soạn-giả ; trước-tác Ma-Y Lão-Tổ ; diễn-giải quốc-âm, Lê-Quí-Đôn.' HathiTrust rightsCode='ic' ('Limited (search-only)').",
+          "accessRestriction": "limited_search_only_ic",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Lê Quý Đôn (1726–1784) authorship of the Nôm song-thất-lục-bát verse ('Một là bàn đến Mệnh viên...') and Thần Khê Định Số is an UNVERIFIED traditional attribution; even Nguyễn Mạnh Bảo expressed uncertainty, and modern literary/Tử Vi scholars regard it as probable pseudepigrapha (thác danh).",
+        "HathiTrust classifies the 1958 Saigon compilation itself as 'ic' (in-copyright, search-only) due to Nguyễn Mạnh Bảo's modern compilation/editorial layer."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Folk Nôm mnemonic verse layer",
+          "summary": "Influential Vietnamese mnemonic summary of 12-palace/star traits; not an independent historical witness for classical Quanshu star rules.",
+          "evidenceBasis": "CATALOG_METADATA_ONLY"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "IN-COPYRIGHT COMPILATION LAYER (1958 Saigon edition marked 'ic' in HathiTrust; underlying pre-19th-century attributions unverified).",
+        "editionLayerRisks": "Nguyễn Mạnh Bảo (1958) editorial/compilation copyright.",
+        "onlineScanCaveat": "HathiTrust 'ic' limits to search-only; folk verse attributions do not authorize copying the 1958 book.",
+        "permittedRepoUse": "Bibliographic metadata and attribution caution only."
+      }
+    },
+    {
+      "workId": "dang-son-khoa-hoc",
+      "existingSourceId": null,
+      "title": "Tử Vi Hoàn Toàn Khoa Học (Tập 1 & Tập 2)",
+      "author": "Đằng Sơn (bút danh; tiểu sử tự thuật TS kỹ sư hóa học)",
+      "role": "authored_work",
+      "schoolId": "vn-tam-hop-variants",
+      "schoolTradition": "Nam phái Việt Nam cải tiến dưới góc nhìn toán-lý hiện đại (tìm cơ chế địa bàn, Tuần Triệt, ngũ hành cục, can chi).",
+      "bibliographicStatus": "catalog_verified_edition_exists",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "NOT_READ_IN_REPO",
+      "catalogRecords": [
+        {
+          "recordId": "ol-loc-2006366159-vol1",
+          "repository": "OpenLibrary (Library of Congress MARC)",
+          "catalogUrl": "https://openlibrary.org/books/OL23190316M",
+          "identifiers": {
+            "lccn": "2006366159",
+            "openLibraryEditionKey": "OL23190316M",
+            "openLibraryWorkKey": "OL13771133W"
+          },
+          "publisher": "CT Printing & Graphics",
+          "place": "Silver Spring, MD",
+          "year": "2004",
+          "pages": null,
+          "catalogNote": "Tập 1 (2004), Library of Congress MARC record.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        },
+        {
+          "recordId": "gbooks-9781460948828-vol2",
+          "repository": "Google Books & OpenLibrary",
+          "catalogUrl": "https://books.google.com/books?id=AeEnYAAACAAJ",
+          "alternateCatalogUrl": "https://openlibrary.org/books/OL54223551M",
+          "identifiers": {
+            "isbn10": "1460948823",
+            "isbn13": "9781460948828",
+            "googleBooksId": "AeEnYAAACAAJ",
+            "openLibraryEditionKey": "OL54223551M",
+            "openLibraryWorkKey": "OL39807707W"
+          },
+          "publisher": "CreateSpace Independent Publishing Platform (Last Science Publishing)",
+          "place": "San Jose, CA",
+          "year": "2011",
+          "pages": 358,
+          "catalogNote": "Tu Vi hoan toan khoa Hoc 2 : Part II: A treatise on the stars of the heavenly stems and the earthly Branches.",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Vol. 1 (2004, Silver Spring, MD, LCCN 2006366159) and Vol. 2 (2011, San Jose / CreateSpace, ISBN 9781460948828) are modern 21st-century diaspora monographs."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Modern mechanistic / mathematical Tam Hợp reconstruction",
+          "summary": "Proposes modern rationales for Địa bàn, Tuần/Triệt and stem-branch star rules; modern personal synthesis, not a classical witness.",
+          "evidenceBasis": "CATALOG_METADATA_ONLY"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "PROTECTED (2004/2011 contemporary works with active ISBN/LCCN records).",
+        "editionLayerRisks": "Active US commercial/POD publishing.",
+        "onlineScanCaveat": "Unauthorized PDFs carry no license.",
+        "permittedRepoUse": "Bibliographic metadata only."
+      }
+    },
+    {
+      "workId": "chieu-dau-so-tu-vi-1932",
+      "existingSourceId": null,
+      "title": "Số tử-vi...",
+      "author": "Chiêu Đẩu",
+      "role": "authored_work",
+      "schoolId": "unverified",
+      "schoolTradition": "Ấn phẩm Tử Vi chữ Quốc ngữ thời kỳ đầu tại Hà Nội (1932).",
+      "bibliographicStatus": "catalog_verified_edition_exists",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": true,
+      "textualEvidenceStatus": "NOT_READ_IN_REPO",
+      "catalogRecords": [
+        {
+          "recordId": "bnf-cb357520761-1932",
+          "repository": "BnF Catalogue Général (SRU)",
+          "catalogUrl": "https://catalogue.bnf.fr/ark:/12148/cb357520761",
+          "identifiers": {
+            "ark": "ark:/12148/cb357520761"
+          },
+          "publisher": "libr. Tân-Dân",
+          "place": "Hà Nội",
+          "year": "1932",
+          "pages": null,
+          "catalogNote": "Demonstrates printed Quốc ngữ Tử Vi publishing in Hanoi more than two decades prior to Tân Biên (1956).",
+          "accessRestriction": "catalog_metadata_only",
+          "observedAt": "2026-11-18"
+        }
+      ],
+      "editionDiscrepancies": [
+        "Recorded at BnF (Tân-Dân, Hà Nội, 1932); physical book not inspected in this session."
+      ],
+      "schoolAndTechnicalVariants": [],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "UNKNOWN (author identity and death date not established; French dépôt légal / colonial imprint requires legal determination before assuming public domain).",
+        "editionLayerRisks": "Physical edition not inspected.",
+        "onlineScanCaveat": "No online scan observed.",
+        "permittedRepoUse": "Bibliographic milestone citation only."
+      }
+    },
+    {
+      "workId": "buu-dinh-ung-dung-and-chiet-trung",
+      "existingSourceId": null,
+      "title": "Tử Vi Ứng Dụng (Bửu Đình / Nguyễn Nguyên Bảy) & Tử Vi Chiết Trung (uncataloged leads)",
+      "author": "Bửu Đình (bút danh đương đại) / Nguyễn Nguyên Bảy (1940–2022, hiệu BNN)",
+      "role": "authored_work",
+      "schoolId": "vn-tam-hop-variants",
+      "schoolTradition": "Các hệ luận giải đương đại (hậu 2000) trên mạng và sách tự ấn hành: Tử Vi Ứng Dụng (Bửu Đình) tách biệt hoàn toàn với Tử Vi Ứng Dụng (Nguyễn Nguyên Bảy, bộ BNN Giải Mã Dịch Học).",
+      "bibliographicStatus": "online_circulation_only",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "catalogRecordVerified": false,
+      "textualEvidenceStatus": "NOT_READ_IN_REPO",
+      "catalogRecords": [],
+      "editionDiscrepancies": [
+        "No verifiable library MARC, LCCN, OCLC, EMIC, BnF, or ISBN catalog record was found for either Bửu Đình's Tử Vi Ứng Dụng or any printed book titled Tử Vi Chiết Trung.",
+        "CRITICAL DISAMBIGUATION: Secondary web summaries sometimes falsely equate the contemporary online Tử Vi author 'Bửu Đình' (active 2000s–2010s, citing Việt Viêm Tử's 1972 Tử Vi Áo Bí) with the historical anti-colonial writer Nguyễn Phúc Bửu Đình (1898–c.1931, author of Mảnh trăng thu, OL5987383W), or conflate Bửu Đình with Nguyễn Nguyên Bảy (1940–2022, author of Tử Vi Ứng Dụng in BNN Giải Mã Dịch Học).",
+        "'Tử Vi Chiết Trung' appears in search results as a methodological term ('chiết trung' / eclectic synthesis) or informal online compilation, not an authenticated printed monograph."
+      ],
+      "schoolAndTechnicalVariants": [
+        {
+          "topic": "Contemporary 'Tử Vi Ứng Dụng' (Bửu Đình) claims",
+          "summary": "Secondary descriptions report Bửu Đình rejects rigid Đắc/Hãm grades, discards the 30-year Mệnh/Thân split and traditional Tuần/Triệt rules, and uses custom software rules; zero primary cataloged print or verified witness exists in B3.",
+          "evidenceBasis": "SECONDARY_DISCOVERY_REQUIRES_PRIMARY_COLLATION"
+        }
+      ],
+      "copyrightAndRedistribution": {
+        "authorRightsStatus": "PROTECTED / UNKNOWN (contemporary 21st-century authors/bloggers; Nguyễn Nguyên Bảy books note copyright registration without established formal publisher).",
+        "editionLayerRisks": "Web-published lecture notes and unverified PDF compilations.",
+        "onlineScanCaveat": "Online blog/forum circulation grants no license.",
+        "permittedRepoUse": "Disambiguation and negative catalog check only; do not use as source evidence."
+      }
+    }
+  ]
+}
