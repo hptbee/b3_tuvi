@@ -2,6 +2,7 @@
 // Never activates unapproved contracts; returns UNRESOLVED whenever any required decision key is absent from `active`.
 import { checkSupCtxGate, evalSupZoneTail, evalSupSolo } from './supCtx.js';
 import { checkSupportingDualGates, evaluateSupBrLeaf, loadSupportingBrightnessProfile } from './supBr.js';
+import { checkSupGrpGate, evalSupGrpCohost, SUPGRP_DECISION_KEY } from './supGrp.js';
 import { DK } from './contracts.js';
 
 let cachedProfile = null;
@@ -22,7 +23,8 @@ function normalizeGender(raw) {
 /** Evaluate a READY_PENDING_DECISION supporting p2Unit against a real cast chart and an explicit `active` Set. */
 export function evaluateSupportingPendingUnit({ p2Unit, chart, active = new Set(), profile = null }) {
     const req = p2Unit?.requiredDecisions ?? [];
-    const dual = checkSupportingDualGates(req, active);
+    const nonGrpReq = req.filter((k) => k !== SUPGRP_DECISION_KEY);
+    const dual = checkSupportingDualGates(nonGrpReq, active);
     if (!dual.allowed) {
         return Object.freeze({
             status: 'UNRESOLVED',
@@ -32,7 +34,11 @@ export function evaluateSupportingPendingUnit({ p2Unit, chart, active = new Set(
             ]),
         });
     }
-    const supCtxKeys = req.filter((k) => k !== DK.SUP_BR);
+    const grpGate = checkSupGrpGate(req, active);
+    if (!grpGate.ok) {
+        return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze(grpGate.reasons) });
+    }
+    const supCtxKeys = nonGrpReq.filter((k) => k !== DK.SUP_BR);
     if (supCtxKeys.length) {
         const ctxGate = checkSupCtxGate(supCtxKeys, active);
         if (!ctxGate.ok) {
@@ -104,6 +110,17 @@ export function evaluateSupportingPendingUnit({ p2Unit, chart, active = new Set(
                 return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze(['NOT_SOLO']) });
             }
             results.push({ op: leaf.op, status: 'MATCH', reason: solo.reason });
+        } else if (leaf.op === 'supgrp_cohost') {
+            const p = byFunc.get(leaf.target);
+            if (!p) return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`PALACE_NOT_FOUND:${leaf.target}`]) });
+            const grp = evalSupGrpCohost({ stars: leaf.stars, hostStars: starSet(p) });
+            if (grp.result === 'UNRESOLVED') {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([grp.reason]) });
+            }
+            if (grp.result === 'NO_MATCH') {
+                return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze([grp.reason]) });
+            }
+            results.push({ op: leaf.op, status: 'MATCH' });
         } else {
             return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`UNSUPPORTED_OP:${leaf.op}`]) });
         }

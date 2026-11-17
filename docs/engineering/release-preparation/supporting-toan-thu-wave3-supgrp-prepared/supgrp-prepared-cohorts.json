@@ -1,0 +1,377 @@
+{
+  "schema": "b3.supporting-supgrp-prepared-cohorts/1",
+  "status": "PENDING_SUPGRP_ADOPTION",
+  "registeredInV3Release": false,
+  "about": "4 standalone MDC-SUPGRP/1 CO_HOST_ONLY cohorts (thien_khoc/thien_hu x menh/phu_mau) with verified ENGINE_CAST co-host controls, full 8-field editorial, sentenceMap, and READY_PENDING_DECISION p2Unit trees.",
+  "count": 4,
+  "cohorts": [
+    {
+      "unitId": "P2:thien_khoc:menh:1",
+      "starId": "thien_khoc",
+      "palace": "menh",
+      "pairStars": [
+        "thien_khoc",
+        "thien_hu"
+      ],
+      "tier": "SUPGRP_COHOST_READY",
+      "source": "TOAN_THU_WIKISOURCE_J1",
+      "clause": "哭虛為惡曜，臨命最非常。",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FATE",
+        "TEMPERAMENT"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPGRP_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 6,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 7,
+          "branchName": "Ngọ"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 12,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), Thiên Khốc và Thiên Hư là hai sao thuộc nhóm bất lợi; khi cả hai cùng tọa thủ tại cung Mệnh thì chủ về cuộc đời nhiều trắc trở, biến động lớn và nỗi ưu phiền."
+        ],
+        "conditionVi": "Thiên Khốc và Thiên Hư đồng thời tọa thủ tại cung Mệnh trên lá số.",
+        "exclusionVi": "Không áp dụng nếu chỉ có một trong hai sao Thiên Khốc hoặc Thiên Hư tại cung này; các điều kiện hạn vận và vị trí Sửu Mão Thân ở các câu sau được tách riêng.",
+        "cautionVi": "Đây là lời thơ phú cổ theo Tử Vi Đẩu Số Toàn Thư quyển 1 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về vận mệnh hay gia sản.",
+        "detailVi": "Đây là lời luận đồng cung cho cặp sao Khốc–Hư ở cung Mệnh theo bài phú quyển 1; chỉ kích hoạt khi cả hai sao cùng hiện diện tại cung Mệnh.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi cả Thiên Khốc và Thiên Hư cùng nằm ngay trong cung Mệnh; nếu chỉ có một sao đơn lẻ thì không kích hoạt lời luận cặp sao này.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, bài phú về Thiên Khốc – Thiên Hư.",
+        "sourceDisclosureVi": "Diễn giải sát một vế bất lợi từ bài phú Khốc Hư (Toàn Thư quyển 1) dưới hình thức luận giải cặp sao đồng cung; không làm nhẹ sắc thái cổ văn."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), Thiên Khốc và Thiên Hư là hai sao thuộc nhóm bất lợi; khi cả hai cùng tọa thủ tại cung Mệnh thì chủ về cuộc đời nhiều trắc trở, biến động lớn và nỗi ưu phiền.",
+          "sourceLine": "J1:KHOC_HU"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:thien_khoc:menh:1",
+        "starId": "thien_khoc",
+        "palace": "menh",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "thien_khoc"
+            },
+            {
+              "op": "supgrp_cohost",
+              "target": "menh",
+              "stars": [
+                "thien_khoc",
+                "thien_hu"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:thien_hu:menh:1",
+      "starId": "thien_hu",
+      "palace": "menh",
+      "pairStars": [
+        "thien_khoc",
+        "thien_hu"
+      ],
+      "tier": "SUPGRP_COHOST_READY",
+      "source": "TOAN_THU_WIKISOURCE_J1",
+      "clause": "哭虛為惡曜，臨命最非常。",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FATE",
+        "TEMPERAMENT"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPGRP_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 6,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 7,
+          "branchName": "Ngọ"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 12,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), Thiên Hư cùng Thiên Khốc là hai sao bất lợi; khi cả hai cùng tọa thủ tại cung Mệnh thì chủ về nhiều biến động, trắc trở và lo âu trong đời."
+        ],
+        "conditionVi": "Thiên Hư và Thiên Khốc đồng thời tọa thủ tại cung Mệnh trên lá số.",
+        "exclusionVi": "Không áp dụng nếu chỉ có một trong hai sao Thiên Khốc hoặc Thiên Hư tại cung này; các điều kiện hạn vận và vị trí Sửu Mão Thân ở các câu sau được tách riêng.",
+        "cautionVi": "Đây là lời thơ phú cổ theo Tử Vi Đẩu Số Toàn Thư quyển 1 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về vận mệnh hay gia sản.",
+        "detailVi": "Đây là lời luận đồng cung cho cặp sao Khốc–Hư ở cung Mệnh theo bài phú quyển 1; chỉ kích hoạt khi cả hai sao cùng hiện diện tại cung Mệnh.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi cả Thiên Hư và Thiên Khốc cùng nằm ngay trong cung Mệnh; nếu chỉ có một sao đơn lẻ thì không kích hoạt lời luận cặp sao này.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, bài phú về Thiên Khốc – Thiên Hư.",
+        "sourceDisclosureVi": "Diễn giải sát một vế bất lợi từ bài phú Khốc Hư (Toàn Thư quyển 1) dưới hình thức luận giải cặp sao đồng cung; không làm nhẹ sắc thái cổ văn."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), Thiên Hư cùng Thiên Khốc là hai sao bất lợi; khi cả hai cùng tọa thủ tại cung Mệnh thì chủ về nhiều biến động, trắc trở và lo âu trong đời.",
+          "sourceLine": "J1:KHOC_HU"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:thien_hu:menh:1",
+        "starId": "thien_hu",
+        "palace": "menh",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "thien_hu"
+            },
+            {
+              "op": "supgrp_cohost",
+              "target": "menh",
+              "stars": [
+                "thien_khoc",
+                "thien_hu"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:thien_khoc:phu_mau:1",
+      "starId": "thien_khoc",
+      "palace": "phu_mau",
+      "pairStars": [
+        "thien_khoc",
+        "thien_hu"
+      ],
+      "tier": "SUPGRP_COHOST_READY",
+      "source": "TOAN_THU_WIKISOURCE_J1",
+      "clause": "加臨父母內，破蕩賣田莊。",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN",
+        "PROPERTY"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPGRP_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 5,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 7,
+          "branchName": "Ngọ"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 14,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Khốc và Thiên Hư cùng tọa thủ tại cung Phụ Mẫu thì chủ về gia sản cha mẹ dễ suy hao, tán tài hoặc phải bán bớt điền trang."
+        ],
+        "conditionVi": "Thiên Khốc và Thiên Hư đồng thời tọa thủ tại cung Phụ Mẫu trên lá số.",
+        "exclusionVi": "Không áp dụng nếu chỉ có một trong hai sao Thiên Khốc hoặc Thiên Hư tại cung này; các điều kiện hạn vận và vị trí Sửu Mão Thân ở các câu sau được tách riêng.",
+        "cautionVi": "Đây là lời thơ phú cổ theo Tử Vi Đẩu Số Toàn Thư quyển 1 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về vận mệnh hay gia sản.",
+        "detailVi": "Đây là lời luận đồng cung cho cặp sao Khốc–Hư ở cung Phụ Mẫu theo bài phú quyển 1; chỉ kích hoạt khi cả hai sao cùng hiện diện tại cung Phụ Mẫu.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ áp dụng khi cả Thiên Khốc và Thiên Hư cùng nằm ngay trong cung Phụ Mẫu; nếu chỉ có một sao đơn lẻ thì không kích hoạt lời luận cặp sao này.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, bài phú về Thiên Khốc – Thiên Hư.",
+        "sourceDisclosureVi": "Diễn giải sát một vế bất lợi từ bài phú Khốc Hư (Toàn Thư quyển 1) dưới hình thức luận giải cặp sao đồng cung; không làm nhẹ sắc thái về gia sản cha mẹ."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Khốc và Thiên Hư cùng tọa thủ tại cung Phụ Mẫu thì chủ về gia sản cha mẹ dễ suy hao, tán tài hoặc phải bán bớt điền trang.",
+          "sourceLine": "J1:KHOC_HU"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:thien_khoc:phu_mau:1",
+        "starId": "thien_khoc",
+        "palace": "phu_mau",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phu_mau",
+              "starId": "thien_khoc"
+            },
+            {
+              "op": "supgrp_cohost",
+              "target": "phu_mau",
+              "stars": [
+                "thien_khoc",
+                "thien_hu"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:thien_hu:phu_mau:1",
+      "starId": "thien_hu",
+      "palace": "phu_mau",
+      "pairStars": [
+        "thien_khoc",
+        "thien_hu"
+      ],
+      "tier": "SUPGRP_COHOST_READY",
+      "source": "TOAN_THU_WIKISOURCE_J1",
+      "clause": "加臨父母內，破蕩賣田莊。",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN",
+        "PROPERTY"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPGRP_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 5,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 7,
+          "branchName": "Ngọ"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 14,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ hao tán điền trang."
+        ],
+        "conditionVi": "Thiên Hư và Thiên Khốc đồng thời tọa thủ tại cung Phụ Mẫu trên lá số.",
+        "exclusionVi": "Không áp dụng nếu chỉ có một trong hai sao Thiên Khốc hoặc Thiên Hư tại cung này; các điều kiện hạn vận và vị trí Sửu Mão Thân ở các câu sau được tách riêng.",
+        "cautionVi": "Đây là lời thơ phú cổ theo Tử Vi Đẩu Số Toàn Thư quyển 1 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về vận mệnh hay gia sản.",
+        "detailVi": "Đây là lời luận đồng cung cho cặp sao Khốc–Hư ở cung Phụ Mẫu theo bài phú quyển 1; chỉ kích hoạt khi cả hai sao cùng hiện diện tại cung Phụ Mẫu.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ áp dụng khi cả Thiên Hư và Thiên Khốc cùng nằm ngay trong cung Phụ Mẫu; nếu chỉ có một sao đơn lẻ thì không kích hoạt lời luận cặp sao này.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, bài phú về Thiên Khốc – Thiên Hư.",
+        "sourceDisclosureVi": "Diễn giải sát một vế bất lợi từ bài phú Khốc Hư (Toàn Thư quyển 1) dưới hình thức luận giải cặp sao đồng cung; không làm nhẹ sắc thái về gia sản cha mẹ."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ hao tán điền trang.",
+          "sourceLine": "J1:KHOC_HU"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:thien_hu:phu_mau:1",
+        "starId": "thien_hu",
+        "palace": "phu_mau",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phu_mau",
+              "starId": "thien_hu"
+            },
+            {
+              "op": "supgrp_cohost",
+              "target": "phu_mau",
+              "stars": [
+                "thien_khoc",
+                "thien_hu"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
