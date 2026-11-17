@@ -1,0 +1,53 @@
+{
+  "schema": "b3.external-classics-screening/1",
+  "upstream": {
+    "repository": "https://github.com/Renhuai123/ziwei-doushu",
+    "commit": "d4ae2ac231a47146d9e2801fc9a017d712cb3289",
+    "upstreamLicenseClaim": "MIT for repository code; underlying passage rights and edition provenance not established",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "eligibility": "RESEARCH_SCREENING_ONLY_NOT_SOURCE_READY",
+  "entries": [
+    {
+      "id": "qs-1-2",
+      "file": "lib/classics/data/quanshu.ts",
+      "lfSha256": "7a6aade3d467064a9b3f44dc9a2a8f34f5953bb12e802388664588efb5e3b3bd",
+      "idLine": 28,
+      "signal": "Modern-register wording appears under a Ming-classic heading; no edition or folio is supplied.",
+      "findingKind": "ATTRIBUTION_REQUIRES_VERIFICATION"
+    },
+    {
+      "id": "qs-2-1",
+      "file": "lib/classics/data/quanshu.ts",
+      "lfSha256": "7a6aade3d467064a9b3f44dc9a2a8f34f5953bb12e802388664588efb5e3b3bd",
+      "idLine": 44,
+      "signal": "Modern financial classifications lack a source passage locator; compare the separate J2 palace clauses before attributing them to the classical text.",
+      "findingKind": "SOURCE_COMPARISON_REQUIRED"
+    },
+    {
+      "id": "qj-1-2",
+      "file": "lib/classics/data/quanji.ts",
+      "lfSha256": "1269cdb36dc39a8eca375a1451bc5240c7174f161dfecbec0984a9a5cb0f58ae",
+      "idLine": 29,
+      "signal": "A birth-year-stem placement description differs in scope from B3's bureau-and-lunar-day calculation; neither software implementation is an authenticated edition.",
+      "findingKind": "CALCULATION_CLAIM_REQUIRES_SOURCE"
+    },
+    {
+      "id": "gsf-3-2",
+      "file": "lib/classics/data/gusuifu.ts",
+      "lfSha256": "9e0155d31810c51a43255e0ee13d14f51a0211e9ad66f3f0615b9a93c6e9d675",
+      "idLine": 75,
+      "signal": "The passage includes modern occupation language under a historical-work heading; translation or editorial additions are not separately identified.",
+      "findingKind": "ATTRIBUTION_REQUIRES_VERIFICATION"
+    }
+  ],
+  "localComparison": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fullLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "startLine": 634,
+    "endLine": 644,
+    "spanLfSha256NoTerminalNewline": "e1a8e88abfdaf7724082aa929d2e3edaf9e45e32eb0b48fcd72e1604dd580ab1",
+    "scope": "Tài Bạch section; comparison context only, not proof that unrelated claims are absent from every edition."
+  }
+}
