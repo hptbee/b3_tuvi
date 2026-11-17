@@ -22,7 +22,7 @@ test('All 18 Wave 3 prepared cohorts (11 SUPCTX + 7 SUPBR) are NOT_REGISTERED, c
 
   assert.equal(supctx.registeredInV3Release, false);
   assert.equal(supbr.registeredInV3Release, false);
-  assert.equal(supctx.cohorts.length, 11);
+  assert.equal(supctx.cohorts.length, 12);
   assert.equal(supbr.cohorts.length, 7);
 
   const cap = loadPublishedDomainAuthority(ROOT);
@@ -60,6 +60,9 @@ test('All 18 Wave 3 prepared cohorts (11 SUPCTX + 7 SUPBR) are NOT_REGISTERED, c
 
   const vkQl = supbr.cohorts.find(c => c.unitId === 'P2:van_khuc:quan_loc:1');
   assert.ok(vkQl.editorial.sourceDisclosureVi.includes('COSTAR_RELATION_SCOPE'));
+  assert.equal(vkQl.editorial.exclusionVi.includes('COSTAR_RELATION_SCOPE'), false);
+  const ltDt2 = supctx.cohorts.find(c => c.unitId === 'P2:loc_ton:dien_trach:2');
+  assert.equal(ltDt2?.supersedes, 'P2:loc_ton:dien_trach:1');
 });
 
 test('Simulating active MDC-SUPCTX/1 and MDC-SUPBR/1 gates evaluates positive/negative controls and enforces dual-gate isolation', () => {
