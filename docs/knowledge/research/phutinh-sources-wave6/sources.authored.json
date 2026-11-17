@@ -1,0 +1,47 @@
+{
+  "schema": "b3.phutinh-wave6-sources/1",
+  "scope": "RESEARCH_ONLY_NO_PUBLICATION",
+  "records": [
+    {
+      "cell": "luc_si:menh",
+      "starId": "luc_si",
+      "palaceId": "menh",
+      "sourceFamily": "W1_NAJ_MING_PRINT",
+      "najCallNumber": "子060-0001",
+      "najViewer": "https://www.digital.archives.go.jp/img/4469314 (冊2 frame 58R col 3)",
+      "repoPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "line": 133,
+      "quote": "擎羊逢力士李廣難封〔甲生人命卯丙人命午庚人命酉壬人命子方論吉多平常加殺凶〕",
+      "corroboration": "derived-juan3.txt:472",
+      "attribution": "GROUP",
+      "wave6Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+        "COSTAR_RELATION_SCOPE",
+        "AUSPICIOUS_SET_UNDEFINED",
+        "SHA_SET_UNDEFINED"
+      ]
+    },
+    {
+      "cell": "quan_phu_f9:menh",
+      "starId": "quan_phu_f9",
+      "palaceId": "menh",
+      "sourceFamily": "W1_NAJ_MING_PRINT",
+      "najCallNumber": "子060-0001",
+      "najViewer": "https://www.digital.archives.go.jp/img/4468520 (冊1 frame 46L col 5)",
+      "repoPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "line": 28,
+      "quote": "〔身命宮二星坐守及二限又遇官符等殺依此断〕",
+      "verseLine": 27,
+      "verseQuote": "官符太歲公冶有縲絏之憂",
+      "attribution": "GROUP",
+      "wave6Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "SINGLE_PASS_AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+        "COSTAR_RELATION_SCOPE",
+        "THAN_SCOPE_MENH_COMMA_THAN",
+        "LIMITED_TEMPORAL"
+      ]
+    }
+  ]
+}
