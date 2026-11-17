@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
 const HAN_RE = /[\u4e00-\u9fff]/;
-const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR)\/1/;
+const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP)\/1|COSTAR_RELATION_SCOPE|P2:[a-z0-9_:]+|J2:\d+|\bdòng \d+\b/;
 
 test('6 additional MDC-SUPCTX/1 Wave 3 cohorts are NOT_REGISTERED, complete, and fail closed under AUTHORITY_V2', () => {
   const doc = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json');

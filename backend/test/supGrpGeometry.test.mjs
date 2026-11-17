@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
 const HAN_RE = /[\u4e00-\u9fff]/;
-const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP)\/1|COSTAR_RELATION_SCOPE/;
+const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP)\/1|COSTAR_RELATION_SCOPE|P2:[a-z0-9_:]+|J2:\d+|\bdòng \d+\b/;
 
 test('4 standalone MDC-SUPGRP/1 Khoc-Hu cohorts are NOT_REGISTERED, complete, and fail closed under AUTHORITY_V2', () => {
   const doc = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json');
@@ -90,4 +90,17 @@ test('Real ENGINE_CAST co-host geometry: Khoc-Hu / Ta-Huu / Xuong-Khuc / Khong-K
   }
   assert.equal(neverCohostObserved.size, 0, 'Kinh-Da and Khoi-Viet must never co-occupy any palace');
   assert.equal(SUPGRP_ALLOWED_PAIRS.length, 10);
+
+  // Placement-invariant check across all 10 Heavenly Stems (years 1984..1993): Kinh-Da and Khoi-Viet never share a branch
+  for (let year = 1984; year <= 1993; year++) {
+    const ch = normalizedChartCastOf({ name: 'inv', day: 5, month: 1, year, hour: 0, gender: 'nam' }).chart;
+    const branchOf = star => ch.palaces.find(p => p.stars.some(s => s.starId === star))?.branchId;
+    const loc = branchOf('loc_ton');
+    const kinh = branchOf('kinh_duong');
+    const da = branchOf('da_la');
+    assert.equal(kinh, ((loc % 12) + 1));
+    assert.equal(da, (((loc + 10) % 12) + 1));
+    assert.notEqual(kinh, da);
+    assert.notEqual(branchOf('thien_khoi'), branchOf('thien_viet'));
+  }
 });

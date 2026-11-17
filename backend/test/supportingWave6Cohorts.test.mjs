@@ -14,15 +14,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
 const HAN_RE = /[\u4e00-\u9fff]/;
-const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR)\/1/;
+const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP)\/1|COSTAR_RELATION_SCOPE|P2:[a-z0-9_:]+|J2:\d+|\bdòng \d+\b/;
 
-test('All 18 Wave 3 prepared cohorts (11 SUPCTX + 7 SUPBR) are NOT_REGISTERED, complete, and fail closed under AUTHORITY_V2', () => {
+test('All 13 SUPCTX + 7 SUPBR prepared cohorts are NOT_REGISTERED, clean across all 8 editorial fields, and fail closed under AUTHORITY_V2', () => {
   const supctx = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json');
   const supbr = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json');
 
   assert.equal(supctx.registeredInV3Release, false);
   assert.equal(supbr.registeredInV3Release, false);
-  assert.equal(supctx.cohorts.length, 12);
+  assert.equal(supctx.cohorts.length, 13);
   assert.equal(supbr.cohorts.length, 7);
 
   const cap = loadPublishedDomainAuthority(ROOT);
@@ -34,11 +34,15 @@ test('All 18 Wave 3 prepared cohorts (11 SUPCTX + 7 SUPBR) are NOT_REGISTERED, c
   for (const c of [...supctx.cohorts, ...supbr.cohorts]) {
     assert.equal(c.registrationStatus, 'NOT_REGISTERED');
     assert.ok(c.editorial && Array.isArray(c.editorial.paragraphs) && c.editorial.paragraphs.length > 0);
+    for (const p of c.editorial.paragraphs) {
+      assert.equal(HAN_RE.test(p), false, `${c.unitId} paragraphs must have no Han characters`);
+      assert.equal(INTERNAL_CODE_RE.test(p), false, `${c.unitId} paragraphs must have no internal codes`);
+    }
     for (const field of ['conditionVi', 'exclusionVi', 'cautionVi', 'detailVi', 'relationNoticeVi', 'attributionVi', 'sourceDisclosureVi']) {
       assert.equal(typeof c.editorial[field], 'string', `${c.unitId} missing editorial.${field}`);
       assert.ok(c.editorial[field].trim().length > 0, `${c.unitId} empty editorial.${field}`);
       assert.equal(HAN_RE.test(c.editorial[field]), false, `${c.unitId} editorial.${field} must have no Han characters`);
-      assert.equal(INTERNAL_CODE_RE.test(c.editorial[field]), false, `${c.unitId} editorial.${field} must have no internal contract code`);
+      assert.equal(INTERNAL_CODE_RE.test(c.editorial[field]), false, `${c.unitId} editorial.${field} must have no internal code`);
     }
     assert.ok(Array.isArray(c.sentenceMap) && c.sentenceMap.length > 0, `${c.unitId} missing sentenceMap`);
     assert.equal(c.p2Unit?.encodeStatus, 'READY_PENDING_DECISION');
@@ -58,11 +62,12 @@ test('All 18 Wave 3 prepared cohorts (11 SUPCTX + 7 SUPBR) are NOT_REGISTERED, c
     assert.equal(c.editorial.relationNoticeVi.includes('quyển 3'), false);
   }
 
-  const vkQl = supbr.cohorts.find(c => c.unitId === 'P2:van_khuc:quan_loc:1');
-  assert.ok(vkQl.editorial.sourceDisclosureVi.includes('COSTAR_RELATION_SCOPE'));
-  assert.equal(vkQl.editorial.exclusionVi.includes('COSTAR_RELATION_SCOPE'), false);
   const ltDt2 = supctx.cohorts.find(c => c.unitId === 'P2:loc_ton:dien_trach:2');
+  const ltDt3 = supctx.cohorts.find(c => c.unitId === 'P2:loc_ton:dien_trach:3');
   assert.equal(ltDt2?.supersedes, 'P2:loc_ton:dien_trach:1');
+  assert.equal(ltDt2?.valence, 'FAVOURABLE');
+  assert.equal(ltDt3?.supersedes, 'P2:loc_ton:dien_trach:1');
+  assert.equal(ltDt3?.valence, 'UNFAVOURABLE');
 });
 
 test('Simulating active MDC-SUPCTX/1 and MDC-SUPBR/1 gates evaluates positive/negative controls and enforces dual-gate isolation', () => {
@@ -75,7 +80,9 @@ test('Simulating active MDC-SUPCTX/1 and MDC-SUPBR/1 gates evaluates positive/ne
 
   const multiLimbIds = new Set([
     'P2:kinh_duong:tai_bach:1',
+    'P2:kinh_duong:no_boc:1',
     'P2:kinh_duong:dien_trach:1',
+    'P2:da_la:tai_bach:1',
     'P2:van_khuc:no_boc:1',
     'P2:van_khuc:quan_loc:1',
   ]);
@@ -84,11 +91,21 @@ test('Simulating active MDC-SUPCTX/1 and MDC-SUPBR/1 gates evaluates positive/ne
     const negInput = c.engineCastControls.negative.input ?? c.engineCastControls.negative;
     const negChart = normalizedChartCastOf(negInput).chart;
     if (multiLimbIds.has(c.unitId)) {
-      const limb1Only = structuredClone(c.p2Unit);
-      const brLeaf = limb1Only.predicate.items.find(i => i.op === 'brightness');
-      brLeaf.grades = ['入廟', '旺地'];
+      const limb1Brightness = {
+        op: 'brightness',
+        target: c.palace,
+        star: c.starId,
+        grades: c.unitId === 'P2:da_la:tai_bach:1' ? ['陷地'] : ['入廟', '旺地'],
+      };
+      const limb1Only = {
+        ...c.p2Unit,
+        predicate: {
+          op: 'and',
+          items: [limb1Brightness, ...c.p2Unit.predicate.items.filter(i => i.op !== 'or')],
+        },
+      };
       const negLimb1 = evaluateSupportingPendingUnit({ p2Unit: limb1Only, chart: negChart, active: allKeys });
-      assert.equal(negLimb1.status, 'NO_MATCH', `${c.unitId} negative (陷地) control must not match limb 1 (入廟/旺地)`);
+      assert.equal(negLimb1.status, 'NO_MATCH', `${c.unitId} negative control must not match limb 1 (got ${negLimb1.status})`);
     } else {
       const negRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: negChart, active: allKeys });
       assert.equal(negRes.status, 'NO_MATCH', `${c.unitId} negative control should evaluate NO_MATCH`);

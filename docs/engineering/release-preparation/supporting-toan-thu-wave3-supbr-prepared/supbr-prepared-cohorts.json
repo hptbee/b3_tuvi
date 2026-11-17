@@ -165,11 +165,24 @@
               "starId": "kinh_duong"
             },
             {
-              "op": "brightness",
-              "target": "no_boc",
-              "star": "kinh_duong",
-              "grades": [
-                "入廟"
+              "op": "or",
+              "items": [
+                {
+                  "op": "brightness",
+                  "target": "no_boc",
+                  "star": "kinh_duong",
+                  "grades": [
+                    "入廟"
+                  ]
+                },
+                {
+                  "op": "brightness",
+                  "target": "no_boc",
+                  "star": "kinh_duong",
+                  "grades": [
+                    "陷地"
+                  ]
+                }
               ]
             }
           ]
@@ -216,12 +229,12 @@
           "Theo Toàn Thư (bài quyết nam mệnh), Đà La ở cung Mệnh gặp hãm địa (Dần, Thân, Tị, Hợi) thì trọn đời dễ gặp khẩu thiệt, quan phi, tài sản tiêu tán, người thân ly tán, cô độc, mọi việc làm đều không như ý."
         ],
         "conditionVi": "Nam mệnh có Đà La tọa thủ tại cung Mệnh ở các chi hãm địa (Dần, Thân, Tị, Hợi) theo bảng quyển 2 (dưới tiêu đề Đà La nhập nam mệnh cát hung quyết).",
-        "exclusionVi": "Câu thơ này không nêu điều kiện loại trừ riêng; đoạn văn tổng quát về Đà La ở cung Mệnh (dòng 467) được giữ tách riêng.",
+        "exclusionVi": "Câu thơ này không nêu điều kiện loại trừ riêng; đoạn văn tổng quát về Đà La ở cung Mệnh được giữ tách riêng.",
         "cautionVi": "Đây là lời bài quyết cổ về nam mệnh trong Toàn Thư quyển 2; không phải dự báo chắc chắn cho mọi trường hợp.",
         "detailVi": "Bài thơ nằm ngay dưới mục “Đà La nhập nam mệnh cát hung quyết” nên được giới hạn phạm vi cho nam mệnh.",
         "relationNoticeVi": "Lời luận chỉ áp dụng cho nam mệnh có Đà La nằm ngay trong cung Mệnh ở thế hãm theo quyển 2 Toàn Thư.",
-        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Đà La nhập nam mệnh cát hung quyết (dòng 472).",
-        "sourceDisclosureVi": "Diễn giải riêng bốn câu thơ về Đà La hãm địa ở cung Mệnh nam mệnh trong quyển 2; tách biệt với đoạn văn tổng quát ở dòng 467."
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần Đà La nhập nam mệnh cát hung quyết.",
+        "sourceDisclosureVi": "Diễn giải câu thơ lục ngôn về Đà La hãm địa ở cung Mệnh nam mệnh trong quyển 2; giữ tách biệt với đoạn văn tổng quát về Đà La ở cung Mệnh."
       },
       "nativeSex": "male",
       "sentenceMap": [
@@ -373,6 +386,7 @@
       "status": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
       "requiredContracts": [
         "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
         "MDC-SUPCTX/1#SUP-ZONE"
       ],
       "j2Line": 658,
@@ -429,6 +443,7 @@
         "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
         "requiredDecisions": [
           "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
           "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
@@ -440,14 +455,6 @@
               "starId": "da_la"
             },
             {
-              "op": "brightness",
-              "target": "tai_bach",
-              "star": "da_la",
-              "grades": [
-                "陷地"
-              ]
-            },
-            {
               "op": "supctx_zone_tail",
               "target": "tai_bach",
               "hostStarId": "da_la",
@@ -455,6 +462,27 @@
               "tailStars": [
                 "dia_khong",
                 "dia_kiep"
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "brightness",
+                  "target": "tai_bach",
+                  "star": "da_la",
+                  "grades": [
+                    "陷地"
+                  ]
+                },
+                {
+                  "op": "brightness",
+                  "target": "tai_bach",
+                  "star": "da_la",
+                  "grades": [
+                    "入廟"
+                  ]
+                }
               ]
             }
           ]
@@ -484,9 +512,9 @@
       "engineCastControls": {
         "positive": {
           "name": "c",
-          "day": 5,
+          "day": 1,
           "month": 1,
-          "year": 1984,
+          "year": 1987,
           "hour": 2,
           "gender": "nam"
         },
@@ -539,15 +567,6 @@
               "starId": "van_khuc"
             },
             {
-              "op": "brightness",
-              "target": "no_boc",
-              "star": "van_khuc",
-              "grades": [
-                "入廟",
-                "陷地"
-              ]
-            },
-            {
               "op": "supctx_zone_tail",
               "target": "no_boc",
               "hostStarId": "van_khuc",
@@ -559,6 +578,30 @@
                 "linh_tinh",
                 "dia_khong",
                 "dia_kiep"
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "brightness",
+                  "target": "no_boc",
+                  "star": "van_khuc",
+                  "grades": [
+                    "入廟",
+                    "陷地"
+                  ]
+                },
+                {
+                  "op": "brightness",
+                  "target": "no_boc",
+                  "star": "van_khuc",
+                  "grades": [
+                    "旺地",
+                    "得地",
+                    "和平"
+                  ]
+                }
               ]
             }
           ]
@@ -588,10 +631,10 @@
       "engineCastControls": {
         "positive": {
           "name": "c",
-          "day": 5,
-          "month": 7,
-          "year": 1985,
-          "hour": 6,
+          "day": 1,
+          "month": 1,
+          "year": 1991,
+          "hour": 0,
           "gender": "nam"
         },
         "negative": {
@@ -613,7 +656,7 @@
         "detailVi": "“Tư lại” chỉ chức lại viên hành chính thời xưa.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Quan Lộc.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Văn Khúc.",
-        "sourceDisclosureVi": "Diễn giải đủ các vế miếu vượng, hãm cung đồng cung Cơ Âm, hội Tử Phủ Tả Hữu và gia sát tinh Không Kiếp. Phạm vi quan hệ đồng cung/hội sao (COSTAR_RELATION_SCOPE: đồng cung Thiên Cơ Thái Âm, hội Tử Phủ Tả Hữu) được ghi nhận tách biệt và giữ minh bạch."
+        "sourceDisclosureVi": "Diễn giải câu Văn Khúc ở cung Quan Lộc trong quyển 2; giữ tách bạch phần xét độ sáng với phần gia sát tinh và phần quan hệ đồng cung Thiên Cơ Thái Âm, hội Tử Phủ Tả Hữu."
       },
       "sentenceMap": [
         {
@@ -643,16 +686,6 @@
               "starId": "van_khuc"
             },
             {
-              "op": "brightness",
-              "target": "quan_loc",
-              "star": "van_khuc",
-              "grades": [
-                "入廟",
-                "旺地",
-                "陷地"
-              ]
-            },
-            {
               "op": "supctx_zone_tail",
               "target": "quan_loc",
               "hostStarId": "van_khuc",
@@ -664,6 +697,30 @@
                 "linh_tinh",
                 "dia_khong",
                 "dia_kiep"
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "brightness",
+                  "target": "quan_loc",
+                  "star": "van_khuc",
+                  "grades": [
+                    "入廟",
+                    "旺地",
+                    "陷地"
+                  ]
+                },
+                {
+                  "op": "brightness",
+                  "target": "quan_loc",
+                  "star": "van_khuc",
+                  "grades": [
+                    "得地",
+                    "和平"
+                  ]
+                }
               ]
             }
           ]
