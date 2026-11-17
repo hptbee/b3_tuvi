@@ -39,7 +39,9 @@ test('Supporting withheld review preflight bundles match exact ai-release-ledger
     'claude-sonnet-5-5',
     'claude-fable-5-1',
     'claude-fable-5-2',
+    'gemini-4-carbon-medium',
   ]);
+  assert.equal(bundles.availableSwarmModelsChecked.escalationProfileRegistered, 'carbon-medium-escalation');
   for (const item of bundles.eligibleCandidates) {
     assert.equal(item.bundlePrepared, true);
     assert.equal(item.citationsVerified, true);

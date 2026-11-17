@@ -35,12 +35,19 @@ export const FIXTURE_OWNER = Object.freeze({
  * Both are delegated registrations by an AI agent: never a human author, no addedBy (the committed decisions are by claude-opus-editorial).
  */
 export const COMMITTED_PROFILES = Object.freeze([
-    Object.freeze({ profileId: 'claude-opus-editorial', model: 'claude-opus-5-5', tier: 'default' }),
-    Object.freeze({ profileId: 'claude-fable-escalation', model: 'claude-fable-5-1', tier: 'escalation' }),
-    // OD-REV-FABLE52-01: Claude Fable 5.2 (thinking effort low), the escalation reviewer for new escalations.
-    Object.freeze({ profileId: 'claude-fable52-escalation', model: 'claude-fable-5-2', tier: 'escalation' })
+    Object.freeze({ profileId: 'claude-opus-editorial', provider: 'anthropic', model: 'claude-opus-5-5', tier: 'default' }),
+    Object.freeze({ profileId: 'claude-fable-escalation', provider: 'anthropic', model: 'claude-fable-5-1', tier: 'escalation' }),
+    // OD-REV-FABLE52-01: Claude Fable 5.2 (thinking effort low), legacy escalation reviewer.
+    Object.freeze({ profileId: 'claude-fable52-escalation', provider: 'anthropic', model: 'claude-fable-5-2', tier: 'escalation' }),
+    // OD-REV-CARBON-01: Google Gemini 4 Carbon (Medium), replacing Claude Fable Low for new escalations.
+    Object.freeze({ profileId: 'carbon-medium-escalation', provider: 'google', model: 'gemini-4-carbon-medium', tier: 'escalation' })
 ]);
-const COMMITTED_DECISION_IDS = Object.freeze({ 'claude-opus-editorial': 'OD-P2-02', 'claude-fable-escalation': 'OD-P2-02', 'claude-fable52-escalation': 'OD-REV-FABLE52-01' });
+const COMMITTED_DECISION_IDS = Object.freeze({
+    'claude-opus-editorial': 'OD-P2-02',
+    'claude-fable-escalation': 'OD-P2-02',
+    'claude-fable52-escalation': 'OD-REV-FABLE52-01',
+    'carbon-medium-escalation': 'OD-REV-CARBON-01'
+});
 /** Asserts that the committed registry holds exactly COMMITTED_PROFILES, each a well-formed delegated registration. */
 export function assertCommittedRegistry(assert, registryText) {
     const file = JSON.parse(registryText);
