@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg",
+  "reviewedDigest": "54fca1e14978acce8bcd616ab6c3f16a2a6ab4e84a921fe49353259325fd0c77",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T20:10:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "REVISIONS-27 rev 1 of P2:thien_dong:no_boc:2 accurately updates exclusionVi after MDC-P2SETS/1#P2-KIAN adoption, keeps open cautious conventions disclosed, and faithfully renders 太陰同得力.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified REVISIONS-27 rev 1 digest 54fca1e14978acce8bcd616ab6c3f16a2a6ab4e84a921fe49353259325fd0c77 of P2:thien_dong:no_boc:2 (v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-withheld-review-bundles/1",
-  "status": "READY_FOR_GEMINI_DEFAULT_EDITORIAL_REVIEW",
+  "status": "ELIGIBLE_CANDIDATES_REVIEWED_AND_RELEASED",
   "eligibleReviewer": "carbon-high-editorial",
   "bundlePrepared": true,
   "citationsVerified": true,
@@ -32,34 +32,34 @@
       "gemini-4-hydrogen-high"
     ]
   },
-  "quotaBlocker": "NONE — Default-tier editorial reviews are unblocked on Antigravity via carbon-high-editorial (gemini-4-carbon-high, provider google, OD-REV-DEFAULT-AGY-01), with carbon-medium-escalation (gemini-4-carbon-medium, OD-REV-CARBON-01) registered for OD-P2-03 escalations; runtime claude-opus-4-6-thinking / claude-sonnet-4-6 remain excluded.",
+  "quotaBlocker": "NONE — Default-tier editorial reviews completed for all three eligible candidates via carbon-high-editorial (gemini-4-carbon-high, provider google, OD-REV-DEFAULT-AGY-01) in PR #728.",
   "eligibleCandidates": [
     {
       "unitId": "P2:da_la:tat_ach:1",
       "candidateId": "v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
       "contentDigest": "12764c4a638fbda38fba1639a3c51b8730820208aa0e9ad122a85124094d13fa",
-      "action": "READY_FOR_FRESH_EDITORIAL_REVIEW",
+      "action": "REVIEWED_AND_RELEASED",
       "bundlePrepared": true,
       "citationsVerified": true,
-      "notes": "REVISIONS-26 rev 1 removed uncited quyển 3 assertion; zero reviews on current digest."
+      "notes": "REVISIONS-26 rev 1 approved under carbon-high-editorial (2026-11-17T19:01:00Z, PR #728) and released."
     },
     {
       "unitId": "P2:hoa_tinh:phuc_duc:1",
       "candidateId": "v3u-UDI6aG9hX3Rpbmg6cGh1Y19kdWM6MQ",
       "contentDigest": "6fc5884d5f8c165d6e83037b9a4c0b51950bc59dcfec3d2d1fc7542da7412842",
-      "action": "READY_FOR_FRESH_EDITORIAL_REVIEW",
+      "action": "REVIEWED_AND_RELEASED",
       "bundlePrepared": true,
       "citationsVerified": true,
-      "notes": "Editorial and host-only predicate clean; zero reviews."
+      "notes": "Editorial and host-only predicate approved under carbon-high-editorial (2026-11-17T19:02:00Z, PR #728) and released."
     },
     {
       "unitId": "P2:dia_kiep:menh:2",
       "candidateId": "v3u-UDI6ZGlhX2tpZXA6bWVuaDoy",
       "contentDigest": "82d4a3f07891057ce6cc92929a03b445cc6fb85bbd37458d0f1e4a0e8192a166",
-      "action": "READY_FOR_FRESH_EDITORIAL_REVIEW",
+      "action": "REVIEWED_AND_RELEASED",
       "bundlePrepared": true,
       "citationsVerified": true,
-      "notes": "Female-native reading clean (OD-INTERP-02); zero reviews."
+      "notes": "Female-native reading approved under carbon-high-editorial (2026-11-17T19:03:00Z, PR #728) and released."
     }
   ],
   "heldCandidates": [

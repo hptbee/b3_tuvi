@@ -1,0 +1,48 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6MQ",
+  "reviewedDigest": "9a782e9cce5bdebf155e753511b4fdfbccffe24d12dbd27cdef1b13b4115394a",
+  "profileId": "carbon-medium-escalation",
+  "model": "gemini-4-carbon-medium",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T20:14:00Z",
+  "decision": "approved",
+  "escalationReason": "OD-P2-03 re-review of REVISIONS-27 rev 1: verify neutral W1/W2 variant disclosure (會文曲為良巨 / 為良不見… + 見羊陀火鈴方宜) and MDC-P2BR/1#P2-BR adoption separation.",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under OD-P2-03 escalation: REVISIONS-27 rev 1 of P2:thien_co:quan_loc:1 removes stale pre-adoption phrasing, neutrally discloses both historical Văn Khúc/sát tinh textual witnesses, and preserves 天機入廟權貴 boundaries.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified REVISIONS-27 rev 1 digest 9a782e9cce5bdebf155e753511b4fdfbccffe24d12dbd27cdef1b13b4115394a of P2:thien_co:quan_loc:1 (v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6MQ) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

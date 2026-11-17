@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpub19ib2M6Mg",
+  "reviewedDigest": "0d4053b520efa9e019dca143cf33ebbe8dce8df91725c240c460401d1deb9190",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T20:12:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "REVISIONS-27 rev 1 of P2:thai_duong:no_boc:2 accurately updates exclusionVi after MDC-P2BR/1#P2-BR and MDC-P2BR/1#P2-BR-DN adoption while preserving unfavourable classical meaning of 陷宮無分，有也怨主，會走.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified REVISIONS-27 rev 1 digest 0d4053b520efa9e019dca143cf33ebbe8dce8df91725c240c460401d1deb9190 of P2:thai_duong:no_boc:2 (v3u-UDI6dGhhaV9kdW9uZzpub19ib2M6Mg) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
