@@ -360,6 +360,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/thienDongTuTucWitness.integration.test.mjs',
     'test/thaiDuongMenhCalendar.integration.test.mjs',
     'test/releaseAudit.test.mjs',
     'test/p2CanonicalRegistration.integration.test.mjs',
