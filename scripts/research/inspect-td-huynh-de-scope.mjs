@@ -1,0 +1,62 @@
+// RESEARCH ONLY. This compares competing source-scope readings; it is not a canonical compiled unit, authority or publication.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {castChart} from '../../docs/knowledge/research/v3-p2-ref001-star-specs/tools/verify-lib.mjs';
+import {prepareP2Chart} from '../../backend/src/knowledge/semantics/interpretationV3/p2Report.js';
+import {evaluateUnboundV3Condition} from '../../backend/src/knowledge/semantics/interpretationV3/applicability.js';
+import {createD1Hook} from '../../backend/src/knowledge/semantics/domainContracts/d1Brightness.js';
+import {simulatedApprovedProfiles} from '../../backend/src/knowledge/semantics/domainContracts/simulation.js';
+import {carriersByProfile} from '../../backend/src/knowledge/semantics/domainContracts/d3TuHoa.js';
+import {calculateTuVi} from '../../backend/src/engine/tuviRules.mjs';
+import {cleanStarName} from '../../backend/src/engine/starNames.js';
+import {hourBranchIndex} from '../../backend/src/engine/hourBranch.js';
+const source=readFileSync('docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt','utf8').replaceAll('\r\n','\n');
+const sourceHash=createHash('sha256').update(source).digest('hex');
+assert.equal(sourceHash,'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7');
+const line=source.split('\n')[557];
+assert.equal(createHash('sha256').update(line,'utf8').digest('hex'),'301729aa56fdd294be13793fbe822817bbfe46ef52be6267a2df4e889112b98e');
+assert.ok(line.includes('天梁同二三人'));
+const reciprocalLine=source.split('\n')[564];
+assert.equal(createHash('sha256').update(reciprocalLine,'utf8').digest('hex'),'505ab6429209edd90cc14caac68551b4259eb0cbf845e42c23f76dd05645a66e');
+assert.ok(reciprocalLine.includes('天同同三人'));
+const pair={op:'same_palace',target:'huynh_de',starIds:['thien_dong','thien_luong']};
+const adverse=['kinh_duong','da_la','hoa_tinh','linh_tinh','dia_khong','dia_kiep'];
+const adverseHost={op:'or',items:adverse.map(starId=>({op:'star_present',target:'huynh_de',starId}))};
+const cases=[{day:15,month:10,year:1963,hour:0,gender:1},{day:1,month:1,year:1960,hour:8,gender:1}];
+const hook=createD1Hook({profiles:simulatedApprovedProfiles(true),palace:{dn:false}});
+const rows=[];
+for(const input of cases){
+ const chart=castChart(input),prepared=prepareP2Chart(chart); assert.equal(prepared.valid,true);
+ const present=evaluateUnboundV3Condition(pair,prepared.handle,'condition');
+ const six=evaluateUnboundV3Condition(adverseHost,prepared.handle,'exclusion');
+ const env={normalized:chart,chartRef:{hourBranch:hourBranchIndex(input.hour)},inputMissing:false};
+ const grade=grades=>hook({op:'brightness',star:'thien_dong',target:'huynh_de',grades},'condition','/condition',env);
+ const temple=grade(['M']),fallen=grade(['H']);
+ const carriers=carriersByProfile(chart.lunar.canIndex,'hoa_ky'),unique=[...new Set(Object.values(carriers))];
+ const host=chart.palaces.find(p=>p.functionId==='huynh_de'),opp=(host.branchId+5)%12+1;
+ const zones=[host.branchId,opp,(host.branchId+3)%12+1,(host.branchId+7)%12+1];
+ const marker=unique.length===1?chart.palaces.filter(p=>p.stars.some(s=>s.starId===unique[0])).map(p=>p.branchId):[];
+ const selected=chart.palaces.filter(p=>zones.includes(p.branchId)).map(p=>({branch:p.branchId,adverse:p.stars.map(s=>s.starId).filter(s=>adverse.includes(s))}));
+ rows.push({input,hostBranch:host.branchId,pair:present.status,temple:temple.status,fallen:fallen.status,hostAdverse:six.status,hoaKyCarriers:carriers,hoaKyCarrierBranches:marker,zones,selected,fullUnitResult:'NOT_COMPILED_SCOPE_UNRESOLVED'});
+}
+assert.deepEqual(rows.map(r=>r.pair),['MATCH','MATCH']);
+assert.deepEqual(rows.map(r=>r.temple),['NO_MATCH','NO_MATCH']);
+assert.deepEqual(rows.map(r=>r.fallen),['NO_MATCH','NO_MATCH']);
+assert.deepEqual(rows.map(r=>r.hostAdverse),['NO_MATCH','NO_MATCH']);
+assert.equal(new Set(Object.values(rows[0].hoaKyCarriers)).size,1);assert.equal(new Set(Object.values(rows[1].hoaKyCarriers)).size,1);
+assert.ok(!rows[0].hoaKyCarrierBranches.some(b=>rows[0].zones.includes(b)));assert.ok(rows[0].selected.every(z=>z.adverse.length===0));assert.deepEqual(rows[1].hoaKyCarrierBranches,[9]);assert.equal(rows[1].hostBranch,9);assert.ok(rows[1].selected.some(z=>z.branch===3&&z.adverse.includes('linh_tinh')));
+const ringPositions=new Set(), pairBranches=new Set();
+for(let stem=0;stem<10;stem++) for(let day=1;day<=30;day++){ const {boxes}=calculateTuVi(stem,1,day,2,1,1);for(let i=1;i<=12;i++){const stars=boxes[i].majorStars.map(cleanStarName);if(stars.includes('Tử Vi'))ringPositions.add(i);if(stars.includes('Thiên Đồng')&&stars.includes('Thiên Lương'))pairBranches.add(i);}}
+assert.deepEqual([...ringPositions].sort((a,b)=>a-b),[1,2,3,4,5,6,7,8,9,10,11,12]);
+assert.deepEqual([...pairBranches].sort((a,b)=>a-b),[3,9]);
+// A second real chart tests the other pair branch. Its additional stars are not treated as an exclusion result.
+const danInput={day:28,month:2,year:1962,hour:22,gender:1};
+const danChart=castChart(danInput),danPrepared=prepareP2Chart(danChart);
+assert.equal(danPrepared.valid,true);
+assert.equal(danChart.palaces.find(p=>p.functionId==='huynh_de').branchId,3);
+assert.equal(evaluateUnboundV3Condition(pair,danPrepared.handle,'condition').status,'MATCH');
+const danEnv={normalized:danChart,chartRef:{hourBranch:hourBranchIndex(danInput.hour)},inputMissing:false};
+const danTemple=hook({op:'brightness',star:'thien_dong',target:'huynh_de',grades:['M']},'condition','/condition',danEnv);
+assert.equal(danTemple.status,'NO_MATCH');
+console.log(JSON.stringify({sourceHash,sourceLines:[558,565],sourceScope:'UNRESOLVED',notes:'Synthetic profile injection for research only. No canonical unit or authorized release result.',ringPositions:[...ringPositions].sort((a,b)=>a-b),pairBranches:[...pairBranches].sort((a,b)=>a-b),danBranchCheck:{input:danInput,branch:3,pair:'MATCH',temple:danTemple.status},rows},null,2));
