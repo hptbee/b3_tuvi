@@ -1,0 +1,39 @@
+{
+  "schema": "b3.supporting-withheld-review-bundles/1",
+  "status": "PREFLIGHT_COMPLETE_AWAITING_REVIEWER_QUOTA",
+  "eligibleReviewer": "claude-opus-editorial",
+  "quotaBlocker": "claude-opus-5-5 quota 0% until 2026-11-22T14:45:23Z",
+  "eligibleCandidates": [
+    {
+      "unitId": "P2:da_la:tat_ach:1",
+      "candidateId": "v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
+      "contentDigest": "12764c4a638fbda38fba1639a3c51b8730820208aa0e9ad122a85124094d13fa",
+      "action": "READY_FOR_FRESH_EDITORIAL_REVIEW",
+      "notes": "REVISIONS-26 rev 1 removed uncited quyển 3 assertion; zero reviews on current digest."
+    },
+    {
+      "unitId": "P2:hoa_tinh:phuc_duc:1",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6cGh1Y19kdWM6MQ",
+      "contentDigest": "6fc5884d5f8c165d6e83037b9a4c0b51950bc59dcfec3d2d1fc7542da7412842",
+      "action": "READY_FOR_FRESH_EDITORIAL_REVIEW",
+      "notes": "Editorial and host-only predicate clean; zero reviews."
+    },
+    {
+      "unitId": "P2:dia_kiep:menh:2",
+      "candidateId": "v3u-UDI6ZGlhX2tpZXA6bWVuaDoy",
+      "contentDigest": "82d4a3f07891057ce6cc92929a03b445cc6fb85bbd37458d0f1e4a0e8192a166",
+      "action": "READY_FOR_FRESH_EDITORIAL_REVIEW",
+      "notes": "Female-native reading clean (OD-INTERP-02); zero reviews."
+    }
+  ],
+  "heldCandidates": [
+    {
+      "unitId": "P2:loc_ton:dien_trach:1",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
+      "contentDigest": "86518ce6ba096fe292b7fb314c170d28e2a03cc6c202cddab6fd538fecbe2e96",
+      "action": "HOLD_DO_NOT_SUBMIT",
+      "supersededBy": ["P2:loc_ton:dien_trach:2", "P2:loc_ton:dien_trach:3"],
+      "reason": "Omitted adverse J2:783 clause 加羊陀火鈴空劫田宅少 under exclusion:null."
+    }
+  ]
+}
