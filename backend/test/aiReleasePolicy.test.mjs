@@ -284,7 +284,7 @@ const withDelegated = (profile, extra = {}) => reasonsOf({ profiles: [profile], 
 
 test('revision 3: a delegated registration under OD-P2-02 is authorized only within the recorded delegation', () => {
     assert.equal(RELEASE_POLICY, 'b3-release-policy/3');
-    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02', 'OD-REV-FABLE52-01']); // OD-REV-FABLE52-01: aiReviewerFable52.test.mjs
+    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02', 'OD-REV-FABLE52-01', 'OD-REV-CARBON-01']); // OD-REV-FABLE52-01: aiReviewerFable52.test.mjs; OD-REV-CARBON-01: aiReviewerCarbonMedium.test.mjs
     assert.deepEqual(RECORDED_DELEGATIONS['OD-P2-02'].models, ['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5']);
     assert(Object.isFrozen(RECORDED_DELEGATIONS) && Object.isFrozen(RECORDED_DELEGATIONS['OD-P2-02']) && Object.isFrozen(RECORDED_DELEGATIONS['OD-P2-02'].models));
     // Valid: a delegated registration, and a valid owner record.

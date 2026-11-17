@@ -41,13 +41,17 @@ export const COMMITTED_PROFILES = Object.freeze([
     Object.freeze({ profileId: 'claude-fable52-escalation', model: 'claude-fable-5-2', tier: 'escalation' })
 ]);
 const COMMITTED_DECISION_IDS = Object.freeze({ 'claude-opus-editorial': 'OD-P2-02', 'claude-fable-escalation': 'OD-P2-02', 'claude-fable52-escalation': 'OD-REV-FABLE52-01' });
-/** Asserts that the committed registry holds exactly COMMITTED_PROFILES, each a well-formed OD-P2-02 delegation. */
+/** Asserts that the committed registry holds exactly COMMITTED_PROFILES, each a well-formed delegated registration. */
 export function assertCommittedRegistry(assert, registryText) {
     const file = JSON.parse(registryText);
     assert.equal(file.schema, 'b3.ai-reviewers/2');
-    assert.deepEqual(file.profiles.map(({ profileId, model, tier }) => ({ profileId, model, tier })), COMMITTED_PROFILES.map((p) => ({ ...p })));
+    assert.deepEqual(
+        file.profiles.map(({ profileId, model, tier }) => ({ profileId, model, tier })),
+        COMMITTED_PROFILES.map(({ profileId, model, tier }) => ({ profileId, model, tier }))
+    );
+    const expectedProviders = Object.fromEntries(COMMITTED_PROFILES.map((p) => [p.profileId, p.provider ?? 'anthropic']));
     for (const p of file.profiles) {
-        assert.equal(p.provider, 'anthropic', p.profileId);
+        assert.equal(p.provider, expectedProviders[p.profileId], p.profileId);
         assert.deepEqual(p.roles, ['ai_editorial_verification'], p.profileId);
         assert.equal(p.registration.basis, 'OWNER_DELEGATION', p.profileId);
         assert.equal(p.registration.decisionId, COMMITTED_DECISION_IDS[p.profileId], p.profileId);
@@ -91,7 +95,7 @@ export const RELEASED_PROFILE_ID = 'claude-opus-editorial';
  * Private release metadata that never reaches an artifact, an envelope or the index: rights and authentication
  * statuses, reviewer, profile and model ids, report paths and hashes, AI ledger and V1 ledger keys.
  */
-export const PRIVATE_RELEASE_METADATA = /docs\/|reviewerId|decision|evidence|lfSha256|recordId|rights|UNRESOLVED|CLEARED|AUTHENTICATED|claude-|profileId|model|reportPath|reportSha256|ai-reviews|aiVerification|reviewedDigest|reviewedAt|rubric|sourceRevision|editorialVersion|recordedBy|dimensions|approved|rejected|registration|OD-P2/;
+export const PRIVATE_RELEASE_METADATA = /docs\/|reviewerId|decision|evidence|lfSha256|recordId|rights|UNRESOLVED|CLEARED|AUTHENTICATED|claude-|gemini-|carbon-medium|OD-REV-CARBON|profileId|model|reportPath|reportSha256|ai-reviews|aiVerification|reviewedDigest|reviewedAt|rubric|sourceRevision|editorialVersion|recordedBy|dimensions|approved|rejected|registration|OD-P2/;
 
 /**
  * Draft text of unreleased content found in `text` (a serialized artifact, envelope or index): every paragraph, theme
