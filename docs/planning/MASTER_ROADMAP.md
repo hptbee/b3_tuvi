@@ -1,7 +1,7 @@
 # Tử Vi master roadmap
 
 <!-- BEGIN LIVE ROADMAP 2026-11-16 -->
-## Active execution roadmap — verified 2026-11-17 (baseline `main 00c84e7f`, Wave 6)
+## Active execution roadmap — verified 2026-11-17 (baseline `main 98309d6d`, Wave 7)
 
 **This is the current prioritized plan.** It supersedes the dated 07–15 November milestones and numeric tables further down this document. [CURRENT_STATUS](CURRENT_STATUS.md) owns the current denominator/evidence dashboard; [generated 168-cell matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) owns cell classifications; [interpretation-first V3](TUVI_INTERPRETATION_ROADMAP_V3.md) owns immutable phase scope. Read the latest committed artifacts before carrying out a task.
 
@@ -21,8 +21,8 @@
 | --- | --- | --- |
 | **CT-168-NOD** | Implement the **16/47 unreleased NOD cells** under active domain decisions where sources and reachable predicates genuinely permit. | NOD ≠ automatic source-ready: independently verify source line, host condition/exclusion, ENGINE_CAST, reviewer and runtime. |
 | **CT-168-BLOCKED** | Resolve **4 brightness-only**, **3 D-3**, **17 other-domain**, **3 SOURCE_LIMITED** and **4 NO_SOURCE** cells. | Preserve source-school variants; independent evidence and applicable decision adoption for each blocker. Do not fill empty cells with generic prose. |
-| **SUP-W6** | Wave 6 verified **225/948 `SOURCE_RESEARCHED`** (`723 NO_SOURCE`, **275** short of `500/948`), authenticated NAJ `子060-0001` for `W1`, confirmed 0/99 `SOURCE_READY` cells computable without `MDC-SUPCTX/1`, and upgraded all **18** prepared Wave 3 cohorts (`11 SUPCTX` + `7 SUPBR`) to `READY_PENDING_DECISION` + `supportingPendingEval.js` (contracts still `INERT`, cohorts `NOT_REGISTERED`). | Supply local `Tu-vi-dau-so.pdf` for `OD-SRC-TB-01` capture, clear rights on Trung Châu / Nam Phái / Bắc Phái sources, and adopt `MDC-SUPCTX/1` + `MDC-SUPBR/1`. |
-| **SUPCTX/1 & SUPBR/1** | Complete lead selection, Owner permalinks, and `adoptionPins.v2.json` pins per [SUPCTX DECISION_MEMO](adoption/pending/MDC-SUPCTX/DECISION_MEMO.md) (#677) and [SUPBR DECISION_MEMO](adoption/pending/MDC-SUPBR/DECISION_MEMO.md) (#682). | Both remain `DRAFT_PENDING_LEAD_SELECTION` / `INERT` and strictly independent; units needing both fail closed until both are adopted. |
+| **SUP-W7** | Wave 7 verified **232/948 `SOURCE_RESEARCHED`** (`716 NO_SOURCE`, **268** short of `500/948`) via exhaustive 11-file `W1` scan (+7 cells, #697), prepared **6** more `MDC-SUPCTX/1` cohorts (`18 → 24` total prepared cohorts, #698), and staged the `MDC-SUPGRP/1` decision package (`INERT`). | Supply local `Tu-vi-dau-so.pdf` for `OD-SRC-TB-01` capture, clear rights on Trung Châu / Nam Phái / Bắc Phái sources, and adopt `MDC-SUPCTX/1`, `MDC-SUPBR/1`, and `MDC-SUPGRP/1`. |
+| **SUPCTX/1, SUPBR/1 & SUPGRP/1** | Complete lead selection, Owner permalinks, and `adoptionPins.v2.json` pins per [SUPCTX DECISION_MEMO](adoption/pending/MDC-SUPCTX/DECISION_MEMO.md) (#677), [SUPBR DECISION_MEMO](adoption/pending/MDC-SUPBR/DECISION_MEMO.md) (#682), and [SUPGRP DECISION_MEMO](adoption/pending/MDC-SUPGRP/DECISION_MEMO.md). | All three remain `DRAFT_PENDING_LEAD_SELECTION` / `INERT` and strictly independent; units needing multiple gates fail closed until all required gates are adopted. |
 | **SRC-EXPAND** | Source-authenticated, rights-aware research for the 79 SOURCE_LIMITED cells and the still-NO_SOURCE area (Wave-2 census is dated); evaluate classical originals, Tân Biên sections, Nghê Hải Hạ/天紀 and school differences when relevant. | Exact edition/line/reference; no copy-paste of rights-restricted transcripts, synthetic source consensus or false independent corroboration. |
 
 ### P2 — next interpretation layers and product readiness

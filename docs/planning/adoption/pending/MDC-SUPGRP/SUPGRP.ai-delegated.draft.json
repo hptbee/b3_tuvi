@@ -1,0 +1,33 @@
+{
+  "schema": "b3.ai-delegated-decision-draft/1",
+  "status": "DRAFT_PENDING_LEAD_SELECTION",
+  "contractId": "MDC-SUPGRP/1",
+  "decisionKey": "MDC-SUPGRP/1#SUP-GRP",
+  "recommendedOption": "A_CO_HOST_ONLY",
+  "allowedPairs": [
+    ["ta_phu", "huu_bat"],
+    ["van_xuong", "van_khuc"],
+    ["thien_khoc", "thien_hu"],
+    ["hoa_tinh", "linh_tinh"],
+    ["dia_khong", "dia_kiep"],
+    ["tam_thai", "bat_toa"],
+    ["an_quang", "thien_quy"],
+    ["thai_phu", "phong_cao"],
+    ["long_tri", "phuong_cac"],
+    ["co_than", "qua_tu"]
+  ],
+  "hardExclusions": [
+    "DZ1485_SHIBA_FEIXING_SYSTEM",
+    "OD_SUP_KV_01_POINT_2_KHOI_VIET",
+    "COSTAR_RELATION_SCOPE",
+    "LIMITED_TEMPORAL",
+    "BRIGHTNESS_OUTSIDE_SUPBR",
+    "LIMITED_COMPOUND"
+  ],
+  "standaloneUnlockCells": [
+    "thien_khoc:menh",
+    "thien_khoc:phu_mau",
+    "thien_hu:menh",
+    "thien_hu:phu_mau"
+  ]
+}
