@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
+import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { sectionNoticeProblem } from '../src/knowledge/v3Release/sectionScopeNotices.js';
+import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domainContracts/supportingPendingEval.js';
+import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+
+const HAN_RE = /[\u4e00-\u9fff]/;
+const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR)\/1/;
+
+test('All 18 Wave 3 prepared cohorts (11 SUPCTX + 7 SUPBR) are NOT_REGISTERED, complete, and fail closed under AUTHORITY_V2', () => {
+  const supctx = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json');
+  const supbr = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json');
+
+  assert.equal(supctx.registeredInV3Release, false);
+  assert.equal(supbr.registeredInV3Release, false);
+  assert.equal(supctx.cohorts.length, 11);
+  assert.equal(supbr.cohorts.length, 7);
+
+  const cap = loadPublishedDomainAuthority(ROOT);
+  const liveActive = activeDecisions(cap);
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR]) {
+    assert.equal(liveActive.has(k), false, `${k} must stay INERT in AUTHORITY_V2`);
+  }
+
+  for (const c of [...supctx.cohorts, ...supbr.cohorts]) {
+    assert.equal(c.registrationStatus, 'NOT_REGISTERED');
+    assert.ok(c.editorial && Array.isArray(c.editorial.paragraphs) && c.editorial.paragraphs.length > 0);
+    for (const field of ['conditionVi', 'exclusionVi', 'cautionVi', 'detailVi', 'relationNoticeVi', 'attributionVi', 'sourceDisclosureVi']) {
+      assert.equal(typeof c.editorial[field], 'string', `${c.unitId} missing editorial.${field}`);
+      assert.ok(c.editorial[field].trim().length > 0, `${c.unitId} empty editorial.${field}`);
+      assert.equal(HAN_RE.test(c.editorial[field]), false, `${c.unitId} editorial.${field} must have no Han characters`);
+      assert.equal(INTERNAL_CODE_RE.test(c.editorial[field]), false, `${c.unitId} editorial.${field} must have no internal contract code`);
+    }
+    assert.ok(Array.isArray(c.sentenceMap) && c.sentenceMap.length > 0, `${c.unitId} missing sentenceMap`);
+    assert.equal(c.p2Unit?.encodeStatus, 'READY_PENDING_DECISION');
+    assert.ok(Array.isArray(c.p2Unit?.requiredDecisions) && c.p2Unit.requiredDecisions.length > 0);
+
+    const posInput = c.engineCastControls.positive.input ?? c.engineCastControls.positive;
+    const posChart = normalizedChartCastOf(posInput).chart;
+    const res = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: liveActive });
+    assert.equal(res.status, 'UNRESOLVED', `${c.unitId} must stay UNRESOLVED under live AUTHORITY_V2`);
+  }
+
+  const phuMau = supctx.cohorts.find(c => c.unitId === 'P2:loc_ton:phu_mau:1');
+  assert.equal(sectionNoticeProblem({ palace: 'phu_mau', relationNoticeVi: phuMau.editorial.relationNoticeVi }), null);
+
+  for (const id of ['P2:ta_phu:thien_di:1', 'P2:huu_bat:thien_di:1']) {
+    const c = supctx.cohorts.find(x => x.unitId === id);
+    assert.equal(c.editorial.relationNoticeVi.includes('quyển 3'), false);
+  }
+
+  const vkQl = supbr.cohorts.find(c => c.unitId === 'P2:van_khuc:quan_loc:1');
+  assert.ok(vkQl.editorial.sourceDisclosureVi.includes('COSTAR_RELATION_SCOPE'));
+});
+
+test('Simulating active MDC-SUPCTX/1 and MDC-SUPBR/1 gates evaluates positive/negative controls and enforces dual-gate isolation', () => {
+  const supctx = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json');
+  const supbr = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json');
+
+  const allKeys = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR]);
+  const supCtxOnly = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
+  const supBrOnly = new Set([DK.SUP_BR]);
+
+  const multiLimbIds = new Set([
+    'P2:kinh_duong:tai_bach:1',
+    'P2:kinh_duong:dien_trach:1',
+    'P2:van_khuc:no_boc:1',
+    'P2:van_khuc:quan_loc:1',
+  ]);
+
+  for (const c of [...supctx.cohorts, ...supbr.cohorts]) {
+    const negInput = c.engineCastControls.negative.input ?? c.engineCastControls.negative;
+    const negChart = normalizedChartCastOf(negInput).chart;
+    if (multiLimbIds.has(c.unitId)) {
+      const limb1Only = structuredClone(c.p2Unit);
+      const brLeaf = limb1Only.predicate.items.find(i => i.op === 'brightness');
+      brLeaf.grades = ['入廟', '旺地'];
+      const negLimb1 = evaluateSupportingPendingUnit({ p2Unit: limb1Only, chart: negChart, active: allKeys });
+      assert.equal(negLimb1.status, 'NO_MATCH', `${c.unitId} negative (陷地) control must not match limb 1 (入廟/旺地)`);
+    } else {
+      const negRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: negChart, active: allKeys });
+      assert.equal(negRes.status, 'NO_MATCH', `${c.unitId} negative control should evaluate NO_MATCH`);
+    }
+  }
+
+  // Dual-gated cohorts must fail closed when only one of SUPBR or SUPCTX is active
+  for (const c of supbr.cohorts.filter(x => x.tier === 'DUAL_SUPBR_SUPCTX')) {
+    const posInput = c.engineCastControls.positive.input ?? c.engineCastControls.positive;
+    const posChart = normalizedChartCastOf(posInput).chart;
+    assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: supBrOnly }).status, 'UNRESOLVED');
+    assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: supCtxOnly }).status, 'UNRESOLVED');
+    const full = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: allKeys });
+    assert.equal(full.status, 'MATCH', `${c.unitId} positive control should evaluate MATCH when both gates active`);
+  }
+
+  // SUPBR-only cohorts evaluate MATCH with SUP_BR alone
+  for (const c of supbr.cohorts.filter(x => x.tier === 'SUPBR_ONLY_READY')) {
+    const posInput = c.engineCastControls.positive.input ?? c.engineCastControls.positive;
+    const posChart = normalizedChartCastOf(posInput).chart;
+    const res = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: supBrOnly });
+    assert.equal(res.status, 'MATCH', `${c.unitId} positive control should evaluate MATCH with SUP_BR`);
+  }
+});
