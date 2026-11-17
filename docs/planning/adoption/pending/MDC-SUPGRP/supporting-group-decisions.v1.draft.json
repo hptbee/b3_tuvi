@@ -1,0 +1,35 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SUP-GRP-DFR/1",
+  "contract": "MDC-SUPGRP/1",
+  "status": "DRAFT_PENDING_LEAD_SELECTION",
+  "about": "Narrow J2/W4 supporting-star co-host attribution contract for single-palace JOINT clauses across 10 classical co-hostable pairs. Hard-excludes DZ1485 and OD-SUP-KV-01 Point 2. Inert until Lead selection and Owner adoption.",
+  "allowedPairs": [
+    ["ta_phu", "huu_bat"],
+    ["van_xuong", "van_khuc"],
+    ["thien_khoc", "thien_hu"],
+    ["hoa_tinh", "linh_tinh"],
+    ["dia_khong", "dia_kiep"],
+    ["tam_thai", "bat_toa"],
+    ["an_quang", "thien_quy"],
+    ["thai_phu", "phong_cao"],
+    ["long_tri", "phuong_cac"],
+    ["co_than", "qua_tu"]
+  ],
+  "hardExclusions": [
+    "DZ1485_SHIBA_FEIXING_SYSTEM",
+    "OD_SUP_KV_01_POINT_2_KHOI_VIET",
+    "COSTAR_RELATION_SCOPE",
+    "LIMITED_TEMPORAL",
+    "BRIGHTNESS_OUTSIDE_SUPBR",
+    "LIMITED_COMPOUND"
+  ],
+  "decisions": [
+    {
+      "id": "SUP-GRP",
+      "statement": "S1",
+      "title": "CO_HOST_ONLY: a single-palace JOINT pair/group clause evaluates MATCH only when every named star of the allowed pair occupies that function palace simultaneously; never-co-occupying pairs (kinh_duong/da_la, thien_khoi/thien_viet) never fire; relationNoticeVi and sourceDisclosureVi must disclose joint co-host scope.",
+      "recommendedOption": "A_CO_HOST_ONLY"
+    }
+  ]
+}

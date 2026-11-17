@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "f2c452cc38fc8ec8a369528817c964add4acc6cb6e7f5cdd7dea960c7641b02f",
-    "aiLedgerSha256": "5a74405abb8b285b886ea710112a3aa5c593b68666e25cc6ae87e7de7e147b56",
+    "packetSha256": "739d23edeb0f65b7548e2f7c37bb3af430d4a2b035ab98b24ff1cb0392525f1c",
+    "aiLedgerSha256": "fe4abab6c6986ef7d18fe89d5e8dd36b6556e40c3655d22b71634d8b53530e41",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "f36b4bbcaab5e0252210dca25c645c04591121283aa8f92d85f3a87873b74d0d"
+    "reportsSha256": "ed38926f27ffbbceb464352ec6d43b7df329e0431f6bc7ff5b81c2e63ce3eb5e"
   },
   "candidates": [
     {
@@ -857,11 +857,53 @@
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGF0X3NhdDowMg",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "9484d251342a3d5f13a2f29afe1c9adcb9fc2e0ffffb1c137c30345d46777cb7",
+      "publicContent": {
+        "starId": "that_sat",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư chép trong phần mở đầu mục sao Thất Sát ở cung Mệnh: “vi nhân mục đại tính cấp, hỉ nộ vô thường, tác sự tiến thoái trầm ngâm”. Nghĩa là người có dáng mắt to, tính nóng nảy, vui giận thất thường, khi làm việc thường hay tiến thoái đắn đo, trầm ngâm cân nhắc."
+        ],
+        "conditionVi": "Lời này áp dụng khi Thất Sát ở cung Mệnh và là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời mở đầu này còn áp dụng riêng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "Đây là lời mô tả tính cách và tác phong theo cách nói truyền thống của sách cổ, không phải lời khẳng định chắc chắn cho mọi người có lá số. Việc chỉ đưa ra lời này khi Thất Sát đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của câu mở đầu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
+        "sourceExplanationVi": "Câu này nằm ở dòng mở đầu mục sao Thất Sát trong quyển 2. Sách không ghi rõ câu mở đầu tả tướng mạo và tính tình này chỉ áp dụng khi Thất Sát độc thủ hay cả khi đồng cung chính tinh khác; vì vậy ứng dụng chỉ hiển thị khi Thất Sát đứng một mình ở Mệnh.",
+        "relationNoticeVi": "Trong mục sao Thất Sát, sách còn nhiều lời luận khác tùy theo cung vị, năm sinh, giới tính và các sao hội hợp; mỗi lời có điều kiện riêng và không được gộp hay cộng trừ với lời mở đầu này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thất Sát, phần mở đầu.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGFpX2R1b25nOjAyYQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "f8596560f1a0aa8d3ad596ecacb6fa7d5fc25a3795a3054aedb029e30866a0b5",
+      "publicContent": {
+        "starId": "thai_duong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư chép trong phần mở đầu mục sao Thái Dương ở cung Mệnh: “Thái Dương nhập miếu hình mạo đường đường, hùng tráng diện phương viên mãn”. Nghĩa là khi Thái Dương nhập miếu ở Mệnh thì dáng vẻ đường hoàng, hùng tráng, khuôn mặt vuông vức đầy đặn."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Thái Dương ở cung Mệnh; Thái Dương là chính tinh duy nhất trong cung Mệnh; và Thái Dương ở đất miếu theo quy tắc độ sáng được áp dụng. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng riêng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, giới tính hay Tứ Hóa.",
+        "cautionVi": "Đây là lời mô tả dung mạo theo cách nói truyền thống của sách cổ, không phải lời khẳng định chắc chắn cho mọi người có lá số. Việc chỉ đưa ra lời này khi Thái Dương đứng một mình ở Mệnh là cách đọc thống nhất của trang.",
+        "sourceExplanationVi": "Câu này nằm ở dòng mở đầu mục sao Thái Dương trong quyển 2. Các vế tiếp theo trong cùng dòng nói về sinh ngày/đêm, tính tình, cách cục hay các sao sát kỵ được xét thành những đơn vị riêng, không gộp vào lời mô tả dung mạo này.",
+        "relationNoticeVi": "Trong mục sao Thái Dương, sách còn nhiều lời luận khác về ngày đêm, tính cách, phú quý và tai ách tùy theo cung vị, năm sinh, giới tính và các sao hội hợp; mỗi lời có điều kiện riêng và không được gộp hay cộng trừ với lời này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thái Dương, phần mở đầu.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy",
@@ -4368,7 +4410,28 @@
     },
     {
       "candidateId": "v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6MQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "1db14552d87ccbdbae65b8b61b319d979260435d9ba195b21d677d72a2abdef8",
+      "publicContent": {
+        "starId": "thien_dong",
+        "palace": "tu_tuc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Đồng ở cung Tử Tức: “Thiên Đồng miếu vượng ngũ tử hữu quý”, tức Thiên Đồng ở đất miếu hoặc vượng thì có năm con, trong đó có con quý hiển. Đây là con số và lời luận cát lợi theo cách luận của sách cổ."
+        ],
+        "conditionVi": "Thiên Đồng phải ở cung Tử Tức và là chính tinh duy nhất trong cung. Khi Thiên Đồng đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Thiên Đồng phải ở đất miếu hoặc vượng. Độ sáng (miếu, vượng, hãm) trong câu này được xét theo các câu về vị trí của sao trong chính quyển 2 của bản chép iztro, tại cung có sao đứng, như dẫn dưới đây. Độ sáng hiển thị trên lá số theo Tân Biên có thể khác ở một số vị trí; lời luận này theo các câu của quyển 2. Quyển 2 ghi về vị trí của Thiên Đồng: “Tý cung vượng địa, Ngọ cung hãm”, “Mão Dậu cung hòa bình”, “Dần cung lợi, Thân cung vượng, dữ Thiên Lương đồng độ”, “Tị Hợi cung nhập miếu”, “Thìn Tuất cung hòa bình”, “Sửu Mùi cung bất đắc địa, dữ Cự Môn đồng độ”. Vì vậy, khi Thiên Đồng là chính tinh duy nhất trong cung, lời luận ứng ở Tị, Hợi; ở Mão, Dậu, Thìn, Tuất (hòa bình) thì không ứng.",
+        "exclusionVi": "Các sao dưới đây được xét khi ở ngay cung Tử Tức, trừ khi có nói khác. Cuối mục Thiên Đồng sách ghi “gia Dương Đà Hỏa Linh Không Kiếp kiến hình khắc, tử thiểu tống chung”: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì thấy hình khắc, ít con lo việc tống chung. Khi một trong sáu sao này ở cung Tử Tức, lời bất lợi ấy chi phối và lời luận trên không được đưa ra. Sách không nói rõ vế ấy áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây vế ấy được hiểu là áp dụng cho cả mục. Sao chỉ ở cung đối diện (đối cung): khi các sao ấy chỉ ở đối cung mà không ở cung Tử Tức, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi nói trên sẽ áp dụng; theo cách hiểu chỉ xét ngay cung Tử Tức, lời luận vẫn được đưa ra. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn: khi một trong các sao này ở cung Tử Tức, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Hai cung tam hợp không được xét; theo cách hiểu tính cả tam phương tứ chính, các lời bất lợi nói trên cũng có thể áp dụng, và được nêu ra ở đây, không bị bỏ qua. Các điểm sau là cách đọc mà ứng dụng dùng, không phải lời của sách, mỗi điểm kèm cách hiểu khác: (1) coi câu này là lời luận cho sao khi là chính tinh duy nhất trong cung, không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu này cũng áp dụng khi sao đồng cung một chính tinh khác, và khi đó câu này được nêu cùng câu riêng của cặp sao, không gộp hay cộng trừ; (2) coi vế về sát tinh ở cuối mục là áp dụng cho cả mục; theo cách hiểu khác, vế ấy chỉ gắn với vế đứng ngay trước nó và không loại trừ lời luận này; (3) xét các sao ở ngay cung và ở đối cung, không xét hai cung tam hợp; theo cách hiểu khác, chỉ xét ngay cung, hoặc xét cả tam phương tứ chính; (4) không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; theo cách hiểu khác, cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ.",
+        "cautionVi": "Đây là con số và lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về con cái thực tế, kể cả số con. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Trong cùng mục, các câu riêng cho Thiên Đồng đồng cung Cự Môn, Thái Âm hoặc Thiên Lương nêu con số khác, có câu gắn với cung Ngọ hay cung Dần, Thân; các câu ấy thuộc các cặp sao, không thuộc lời luận này. Con số năm con là cách luận của sách cổ, không phải lời đoán về số con thực tế. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thiên Đồng. Mục này có câu riêng cho Thiên Đồng đồng cung Cự Môn, Thái Âm hoặc Thiên Lương; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lưu ý kèm theo trong phần cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Đồng trong phần cung Tử Tức.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE",
@@ -4680,7 +4743,28 @@
     },
     {
       "candidateId": "v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "12764c4a638fbda38fba1639a3c51b8730820208aa0e9ad122a85124094d13fa",
+      "publicContent": {
+        "starId": "da_la",
+        "palace": "tat_ach",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Toàn Thư, Đà La ở cung Tật Ách chủ thuở nhỏ gặp tai ách, môi, răng, đầu, mặt bị tổn thương; sách cho rằng có thương tích, phá tướng thì mới kéo dài được tuổi thọ."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Tật Ách.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể. Lời “có thương tích thì mới kéo dài tuổi thọ” là cách nói giải hạn của sách cổ.",
+        "sourceExplanationVi": "“Phá tướng” là có vết thương, vết sẹo làm thay đổi tướng mạo.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Tật Ách; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Đà La.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Đà La ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ",
@@ -4709,15 +4793,78 @@
     },
     {
       "candidateId": "v3u-UDI6Y3VfbW9uOmRpZW5fdHJhY2g6NQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "6d74e4a0ede8a5f6284bde248d20840dfd2622d3248e2c2536ec8eac3c7c4b00",
+      "publicContent": {
+        "starId": "cu_mon",
+        "palace": "dien_trach",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Cự Môn ở cung Điền Trạch: “Cự Môn miếu vượng hoạnh phát trí mãi”, tức ở đất miếu vượng thì phát đạt bất ngờ, mua sắm được nhà đất. Đây là lời luận thuận lợi theo truyền thống."
+        ],
+        "conditionVi": "Cự Môn phải ở cung Điền Trạch và là chính tinh duy nhất trong cung. Khi Cự Môn đồng cung Thiên Cơ hoặc Thiên Đồng, mục này không có câu riêng cho cặp sao ấy và sách không nói câu này có áp dụng hay không, nên lời luận chưa được đưa ra. Khi Cự Môn đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Cự Môn phải ở đất miếu hoặc vượng. Độ sáng (miếu, vượng, hãm) trong câu này được xét theo các câu về vị trí của sao trong chính quyển 2 của bản chép iztro, tại cung có sao đứng, như dẫn dưới đây. Độ sáng hiển thị trên lá số theo Tân Biên có thể khác ở một số vị trí; lời luận này theo các câu của quyển 2. Quyển 2 ghi về vị trí của Cự Môn: “Tý Ngọ cung vượng địa”, “Tị Hợi vượng cung đơn thủ”, “Thìn Tuất cung hòa bình”; các vị trí nhập miếu Mão Dậu và Dần Thân được ghi là đồng độ với Thiên Cơ và với Thái Dương, còn Sửu Mùi là “bất đắc địa”. Vì vậy, khi Cự Môn là chính tinh duy nhất trong cung, lời luận ứng ở Tý, Ngọ và ở Tị, Hợi (chữ “vượng cung” được đọc là vượng), còn ở Thìn, Tuất thì không ứng.",
+        "exclusionVi": "Các sao dưới đây được xét khi ở ngay cung Điền Trạch, trừ khi có nói khác. Cuối mục Cự Môn sách ghi “gia Dương Đà Hỏa Linh Không Kiếp điền trạch toàn vô”: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì nhà đất hoàn toàn không có. Khi một trong sáu sao này ở cung Điền Trạch, lời bất lợi ấy chi phối và lời luận trên không được đưa ra. Sách không nói rõ vế ấy áp dụng cho cả mục hay chỉ cho vế đứng ngay trước nó; ở đây vế ấy được hiểu là áp dụng cho cả mục. Sao chỉ ở cung đối diện (đối cung): khi các sao ấy chỉ ở đối cung mà không ở cung Điền Trạch, lời luận không được đưa ra; đây là cách làm thận trọng của dự án. Theo cách hiểu tính cả đối cung, lời bất lợi nói trên sẽ áp dụng; theo cách hiểu chỉ xét ngay cung Điền Trạch, lời luận vẫn được đưa ra. Hai cung tam hợp không được xét; theo cách hiểu tính cả tam phương tứ chính, lời bất lợi ấy cũng có thể áp dụng, và được nêu ra ở đây, không bị bỏ qua. Văn Xương, Văn Khúc, Tả Phù, Lộc Tồn: khi một trong các sao này ở cung Điền Trạch, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là cách đọc mà ứng dụng dùng, không phải lời của sách, mỗi điểm kèm cách hiểu khác: (1) coi câu này là lời luận cho sao khi là chính tinh duy nhất trong cung, không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu này cũng áp dụng khi sao đồng cung một chính tinh khác, ở những vị trí mà điều kiện về độ sáng cũng thỏa, và khi đó câu này được nêu cùng câu riêng của cặp sao, không gộp hay cộng trừ; (2) coi vế về sát tinh là áp dụng cho cả mục; theo cách hiểu khác, vế ấy chỉ gắn với vế đứng ngay trước nó và không loại trừ lời luận này; (3) xét các sao ở ngay cung và ở đối cung, không xét hai cung tam hợp; theo cách hiểu khác, chỉ xét ngay cung, hoặc xét cả tam phương tứ chính; (4) không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; theo cách hiểu khác, cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ; (5) đọc nhãn “vượng cung” là vượng; theo cách hiểu khác, nhãn ấy không phải vượng và câu này không ứng ở Tị, Hợi.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về nhà đất thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Ngay sau câu này, mục Cự Môn ghi “hãm địa vô phần, nhân điền sản chiêu phi”: ở đất hãm thì không có phần nhà đất, vì nhà đất mà chuốc thị phi. Các câu về vị trí của Cự Môn trong quyển 2 không ghi Cự Môn hãm ở vị trí nào, nên câu bất lợi ấy chưa được xét theo các câu ấy, nhưng được nêu rõ ở đây. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Cự Môn. Mục này có câu riêng cho Cự Môn đồng cung Thái Dương, và mục Thái Dương cũng có câu riêng cho cặp sao ấy; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Cự Môn trong phần cung Điền Trạch.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzoy",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "cd1b4b678bc7fda42363b1c430106fb622f44fa5fd20bc02e339bfe7ff901a85",
+      "publicContent": {
+        "starId": "thai_am",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư luận Thái Âm ở cung Quan Lộc: “hãm địa khí cao hoạnh phá nan hiển đạt”, tức ở đất hãm thì khí tính cao ngạo, gặp phá tán bất ngờ, khó hiển đạt về công danh. Đây là lời luận bất lợi theo truyền thống."
+        ],
+        "conditionVi": "Thái Âm phải ở cung Quan Lộc và là chính tinh duy nhất trong cung. Khi Thái Âm đồng cung Thái Dương, mục này không có câu riêng cho cặp sao ấy và sách không nói câu này có áp dụng hay không, nên lời luận chưa được đưa ra. Khi Thái Âm đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Thái Âm phải ở đất hãm. Độ sáng (miếu, vượng, hãm) trong câu này được xét theo các câu về vị trí của sao trong chính quyển 2 của bản chép iztro, tại cung có sao đứng, như dẫn dưới đây. Độ sáng hiển thị trên lá số theo Tân Biên có thể khác ở một số vị trí; lời luận này theo các câu của quyển 2. Quyển 2 ghi về vị trí của Thái Âm: “Tý Sửu Dần cung nhập miếu”, “Mão Thìn Tị cung hãm địa”, “Ngọ cung hãm, Mùi Thân cung lợi ích”, “Dậu Tuất Hợi cung nhập miếu”; một câu phú trong cùng quyển lại ghi “Dậu Tuất Hợi viên vi đắc địa”. Vì vậy, khi Thái Âm là chính tinh duy nhất trong cung, lời luận ứng ở Mão, Thìn, Tị; ở Dậu, Tuất, Hợi cả hai cách ghi (nhập miếu, đắc địa) đều không phải hãm nên lời luận không ứng.",
+        "exclusionVi": "Mục Thái Âm trong cung Quan Lộc không có vế “gia” về sát tinh đi kèm; các sao ở đối cung và ở hai cung tam hợp không được xét. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh: khi một trong các sao này ở cung Quan Lộc, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là cách đọc mà ứng dụng dùng, không phải lời của sách, mỗi điểm kèm cách hiểu khác: (1) coi câu này là lời luận cho sao khi là chính tinh duy nhất trong cung, không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu này cũng áp dụng khi sao đồng cung một chính tinh khác, ở những vị trí mà điều kiện về độ sáng cũng thỏa, và khi đó câu này được nêu cùng câu riêng của cặp sao, không gộp hay cộng trừ; (2) không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; theo cách hiểu khác, cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ.",
+        "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về công danh thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+        "sourceExplanationVi": "Câu này là vế thứ hai của mục Thái Âm, ngay sau câu mở đầu “Thái Âm nhập miếu đa quý” (nhập miếu thì nhiều quý hiển); câu mở đầu ấy là lời cát lợi, theo các câu về vị trí của quyển 2 chỉ ứng ở các vị trí có chính tinh khác đồng cung hoặc ở các vị trí mà các dòng của sách cho độ sáng khác nhau, nên chưa được xét, nhưng được nêu rõ ở đây. Mục này còn ghi Thái Âm “hội Thái Dương, Xương Khúc Tả Hữu” thì có quý hiển tam phẩm; ứng dụng chưa xác định cách “hội” nên chỉ nêu kèm; khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật ở ngay cung Quan Lộc thì lời luận không được đưa ra, như đã nói ở phần loại trừ. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thái Âm. Mục Thái Âm và mục Thiên Đồng trong cung Quan Lộc có câu riêng cho Thái Âm đồng cung Thiên Đồng, mục Thái Âm có câu riêng cho Thái Âm đồng cung Thiên Cơ; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhhaV9hbTp0aGllbl9kaTox",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "9d43ad2401443863ad61730b5303672b7a683477c33759539158d9f21941919c",
+      "publicContent": {
+        "starId": "thai_am",
+        "palace": "thien_di",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư luận Thái Âm ở cung Thiên Di: “hãm cung chiêu thị phi”, tức ở cung hãm thì ra ngoài chuốc lấy thị phi. Đây là lời luận bất lợi theo truyền thống."
+        ],
+        "conditionVi": "Thái Âm phải ở cung Thiên Di và là chính tinh duy nhất trong cung. Khi Thái Âm đồng cung Thiên Cơ, mục này không có câu riêng cho cặp sao ấy và sách không nói câu này có áp dụng hay không, nên lời luận chưa được đưa ra. Khi Thái Âm đồng cung một chính tinh mà mục này có câu riêng, câu riêng ấy chi phối và lời luận này không áp dụng. Thái Âm phải ở đất hãm. Độ sáng (miếu, vượng, hãm) trong câu này được xét theo các câu về vị trí của sao trong chính quyển 2 của bản chép iztro, tại cung có sao đứng, như dẫn dưới đây. Độ sáng hiển thị trên lá số theo Tân Biên có thể khác ở một số vị trí; lời luận này theo các câu của quyển 2. Quyển 2 ghi về vị trí của Thái Âm: “Tý Sửu Dần cung nhập miếu”, “Mão Thìn Tị cung hãm địa”, “Ngọ cung hãm, Mùi Thân cung lợi ích”, “Dậu Tuất Hợi cung nhập miếu”; một câu phú trong cùng quyển lại ghi “Dậu Tuất Hợi viên vi đắc địa”. Vì vậy, khi Thái Âm là chính tinh duy nhất trong cung, lời luận ứng ở Mão, Thìn, Tị; ở Dậu, Tuất, Hợi cả hai cách ghi (nhập miếu, đắc địa) đều không phải hãm nên lời luận không ứng.",
+        "exclusionVi": "Mục Thái Âm trong cung Thiên Di không có vế “gia” về sát tinh đi kèm; các sao ở đối cung và ở hai cung tam hợp không được xét. Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh: khi một trong các sao này ở cung Thiên Di, mục riêng của sao ấy trong cùng phần có lời luận riêng cho cung này, nên lời luận không được đưa ra. Sách không nói lời luận nào chi phối khi hai mục cùng ứng; đây là quy ước của dự án, và theo cách hiểu khác thì cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ. Các điểm sau là cách đọc mà ứng dụng dùng, không phải lời của sách, mỗi điểm kèm cách hiểu khác: (1) coi câu này là lời luận cho sao khi là chính tinh duy nhất trong cung, không chi phối câu riêng của cặp sao; theo cách hiểu khác, câu này cũng áp dụng khi sao đồng cung một chính tinh khác, ở những vị trí mà điều kiện về độ sáng cũng thỏa, và khi đó câu này được nêu cùng câu riêng của cặp sao, không gộp hay cộng trừ; (2) không đưa ra lời luận khi một sao phụ hay một sát tinh có mục riêng trong cùng phần; theo cách hiểu khác, cả hai lời luận được nêu cùng nhau, không gộp hay cộng trừ.",
+        "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về việc ra ngoài thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+        "sourceExplanationVi": "Câu này là vế thứ hai của mục Thái Âm, ngay sau câu mở đầu “Thái Âm nhập miếu xuất ngoại ngộ quý phát tài” (nhập miếu thì ra ngoài gặp quý nhân, phát tài); câu mở đầu ấy là lời cát lợi, theo các câu về vị trí của quyển 2 chỉ ứng ở các vị trí có chính tinh khác đồng cung hoặc các vị trí mà sách cho độ sáng khác nhau, nên chưa được xét, nhưng được nêu rõ ở đây. Trong mục còn có câu “Thái Âm đồng khiếm ninh tĩnh”, nhắc chính Thái Âm như một sao đồng cung; đây có thể là chỗ chép sai, có thể vốn nói về Thiên Cơ, nên không được dựa vào. Câu gốc không nêu điều kiện về tuổi, giới tính hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thái Âm. Mục này có câu riêng cho Thái Âm đồng cung Thái Dương và đồng cung Thiên Đồng; các câu ấy không thuộc lời luận này; mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Thiên Di), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6MQ",
@@ -4773,11 +4920,54 @@
     },
     {
       "candidateId": "v3u-UDI6aG9hX3Rpbmg6cGh1Y19kdWM6MQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "6fc5884d5f8c165d6e83037b9a4c0b51950bc59dcfec3d2d1fc7542da7412842",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "phuc_duc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Toàn Thư, Hỏa Tinh ở cung Phúc Đức chủ kém yên ổn, lao lực, vất vả.",
+          "Sách ghi thêm cát tinh thì về già được toại chí."
+        ],
+        "conditionVi": "Hỏa Tinh tọa thủ tại cung Phúc Đức.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách không kể tên các cát tinh, nên vế về già toại chí chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "sourceExplanationVi": "“Toại chí” là đạt được điều mình mong muốn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hỏa Tinh nằm ngay trong cung Phúc Đức; Hỏa Tinh chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hỏa Tinh thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Hỏa Tinh.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hỏa Tinh ở cung Phúc Đức trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6ZGlhX2tpZXA6bWVuaDoy",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "82d4a3f07891057ce6cc92929a03b445cc6fb85bbd37458d0f1e4a0e8192a166",
+      "publicContent": {
+        "starId": "dia_kiep",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Toàn Thư, nữ mệnh có Địa Kiếp ở cung Mệnh thì sách cho là chỉ có thể làm vợ lẽ, kỹ nữ hay tì nữ mà thôi."
+        ],
+        "conditionVi": "Địa Kiếp tọa thủ tại cung Mệnh của nữ mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Lời này phản ánh cách nhìn về thân phận người nữ trong sách cổ. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "sourceExplanationVi": "“Thiên phòng” là vợ lẽ; “kỹ” là kỹ nữ; “tì” là người hầu gái.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Kiếp nằm ngay trong cung Mệnh; Địa Kiếp chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Kiếp thuộc phần kiến thức chung về sao. Đoạn chung về Địa Kiếp ở cung Mệnh được giữ ở một mục riêng.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Mệnh, câu về Địa Kiếp.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Địa Kiếp ở cung Mệnh trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",

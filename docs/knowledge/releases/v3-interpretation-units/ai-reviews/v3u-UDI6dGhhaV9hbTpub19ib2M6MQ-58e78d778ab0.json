@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpub19ib2M6MQ",
+  "reviewedDigest": "58e78d778ab0b44e9e65b44d4b8a75d5fc1f533998f363e898443067111e1b69",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:17:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi withholds the reading on co-present Văn Xương/Văn Khúc/Tả Phù/Hữu Bật/Lộc Tồn or six malefics (host or opposite palace) without disclosing the CO-1 REPORT_BOTH and B3-ADJ-v1-016 HOST_ONLY alternatives.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Fails to separate project withholding conventions from the Thái Âm / Thiên Cơ Nô Bộc clause and omit alternatives disclosure.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected: exclusionVi omits required CO-1 and B3-ADJ-v1-016 alternative disclosures and leaves project withholding rules indistinguishable from classical text.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest 58e78d778ab0b44e9e65b44d4b8a75d5fc1f533998f363e898443067111e1b69 of P2:thai_am:no_boc:1 (v3u-UDI6dGhhaV9hbTpub19ib2M6MQ) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

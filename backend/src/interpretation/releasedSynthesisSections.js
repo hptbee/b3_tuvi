@@ -165,7 +165,7 @@ export async function defaultFormationEvaluator() {
  * Structure only: each registered definition with its status and anchor palaces, interpretationAllowed false. Any failure
  * is NOT_EVALUABLE, never a negative. `palaceLinks` lists, per function palace, the live definitions anchored there.
  */
-export function buildFormationLinkage(chart, evaluator) {
+export function buildFormationLinkage(chart, evaluator, active = null) {
     let raw;
     try { raw = typeof evaluator === 'function' ? evaluator(chart) : null; } catch { raw = null; }
     if (!raw || !Array.isArray(raw.results)) raw = { status: 'NOT_EVALUABLE', reasonCodes: ['FORMATION_EVALUATOR_UNAVAILABLE'], results: [] };
@@ -176,6 +176,20 @@ export function buildFormationLinkage(chart, evaluator) {
     }));
     const palaceLinks = Object.fromEntries(chart.palaces.map((p) => [p.functionId, items.filter((f) => LIVE.has(f.status) && f.anchors.includes(p.functionId))
         .map((f) => ({ definitionId: f.definitionId, usage: f.usage, status: f.status, anchorMatched: f.matchedAnchors.includes(p.functionId), interpretationAllowed: false }))]));
-    return { labelVi: SECTION_LABELS_VI.formationLinkage, status: raw.status, reasonCodes: [...(raw.reasonCodes ?? [])],
-        scope: 'REGISTERED_V1_DEFINITIONS_NATAL', items, palaceLinks, interpretationAllowed: false, interpretation: null };
+    const keys = Array.isArray(active) ? new Set(active) : null;
+    const d2Status = (key) => (!keys ? 'UNKNOWN_NO_CAPABILITY' : keys.has(key) ? 'ACTIVE' : 'NOT_ADOPTED');
+    return {
+        labelVi: SECTION_LABELS_VI.formationLinkage, status: raw.status, reasonCodes: [...(raw.reasonCodes ?? [])],
+        scope: 'REGISTERED_V1_DEFINITIONS_NATAL', items, palaceLinks,
+        d2Authority: {
+            contract: 'D2-FORMATION-AUTHORITY/v1',
+            decisions: {
+                struct: { decision: 'MDC-D2/1#D2-STRUCT', status: d2Status('MDC-D2/1#D2-STRUCT') },
+                digest: { decision: 'MDC-D2/1#D2-DIGEST', status: d2Status('MDC-D2/1#D2-DIGEST') },
+                unit: { decision: 'MDC-D2/1#D2-UNIT', status: d2Status('MDC-D2/1#D2-UNIT') },
+            },
+            proseEligibility: 'WITHHELD',
+        },
+        interpretationAllowed: false, interpretation: null,
+    };
 }

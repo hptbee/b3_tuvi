@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg",
+  "reviewedDigest": "f6ccc4791b39bc290c4049ae2e707c729177a09c843caed2f680737069c24e13",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:04:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi still claims \"Cách đọc chữ “kiến” ... là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận\", contradicting active servedUnder MDC-P2SETS/1#P2-KIAN.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Governance status disclosure conflates the owner-adopted P2-KIAN convention with still-open project conventions (EX-1, B3-ADJ-v1-016, CO-1, R-GRADE) in public exclusionVi.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected for revision: exclusionVi asserts that the P2-KIAN reading of \"kiến\" is unapproved even though MDC-P2SETS/1#P2-KIAN is active in servedUnder; must separate adopted P2-KIAN from open conventions.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest f6ccc4791b39bc290c4049ae2e707c729177a09c843caed2f680737069c24e13 of P2:thien_dong:no_boc:2 (v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6Mg) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

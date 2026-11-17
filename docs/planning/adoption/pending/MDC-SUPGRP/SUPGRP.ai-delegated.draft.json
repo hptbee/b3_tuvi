@@ -3,6 +3,15 @@
   "status": "DRAFT_PENDING_LEAD_SELECTION",
   "contractId": "MDC-SUPGRP/1",
   "decisionKey": "MDC-SUPGRP/1#SUP-GRP",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json",
+    "specSha256": "1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86",
+    "decisionId": "SUP-GRP-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md"
+  },
+  "statementsSelected": [],
+  "leadSelection": null,
+  "recordedAt": null,
   "recommendedOption": "A_CO_HOST_ONLY",
   "allowedPairs": [
     ["ta_phu", "huu_bat"],

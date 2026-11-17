@@ -10,12 +10,12 @@ import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND} from '../../src/knowledge
 
 export const SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS = Object.freeze(['P2:giai_than:dien_trach:1', 'P2:giai_than:tai_bach:1',
     'P2:thien_khong:menh:1', 'P2:thai_tue:menh:1', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2', 'P2:pha_toai:menh:1',
-    'P2:kiep_sat:menh:1', 'P2:kiep_sat:tat_ach:1', 'P2:da_la:phu_mau:1', 'P2:linh_tinh:phu_mau:1']);
+    'P2:kiep_sat:menh:1', 'P2:kiep_sat:tat_ach:1', 'P2:da_la:phu_mau:1', 'P2:da_la:tat_ach:1', 'P2:linh_tinh:phu_mau:1',
+    'P2:hoa_tinh:phuc_duc:1', 'P2:dia_kiep:menh:2']);
 // Registered WITHHELD with no decision on file. None at the committed state: registration is not review or release.
 export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze([]);
-// Registered WITHHELD on a recorded AI rejection of the current digest (AI_REJECTED): the host-only Toàn Thư quyển 2 unit Đà La ×
-// Tật Ách :1 (SUPPORTING_TOAN_THU J2 family, supporting-toan-thu-wave3-context-1). A rejection is never a release.
-export const SUPPORTING_CONTEXTUAL_REJECTED_UNIT_IDS = Object.freeze(['P2:da_la:tat_ach:1']);
+// Registered WITHHELD on a recorded AI rejection of the current digest (AI_REJECTED). None at the committed state after Wave A approval of Đà La × Tật Ách :1.
+export const SUPPORTING_CONTEXTUAL_REJECTED_UNIT_IDS = Object.freeze([]);
 // Registered base digests replaced in place by a governed successor registration before any review. They are never approved,
 // released or served; the successor is released only on approvals of its own digest.
 export const SUPPORTING_CONTEXTUAL_REPLACED_BASE_DIGESTS = Object.freeze({
@@ -68,6 +68,7 @@ export function assertGenuinelyReleased({record, evaluation, ledger, artifact, p
     }
     if (history.size && record.editorialDefinition) assert.equal(record.editorialDefinition.revision?.motivatedBy?.kind, V3_POST_RELEASE_KIND, unitId);
     for (const decision of entry.aiVerification) {
+        if (decision.decision === 'rejected' && decision.reviewedDigest !== record.contentDigest) continue;
         assert.equal(decision.decision, 'approved', unitId);
         assert.ok(decision.reviewedDigest === record.contentDigest || history.has(decision.reviewedDigest), `${unitId}: ${decision.reviewedDigest}`);
     }

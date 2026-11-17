@@ -83,18 +83,18 @@ async function host(t) {
     };
 }
 
-test('committed state: the twelve units are released at their approved digests; Phá Toái only at its successor digest; Đà La × Tật Ách is rejected and withheld', () => {
-    assert.equal(RELEASED.length, 12);
+test('committed state: fifteen supporting contextual units are released at their approved digests (including Wave A approvals); zero rejected/withheld', () => {
+    assert.equal(RELEASED.length, 15);
     for (const unitId of RELEASED) {
         const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
         assert.equal(c.publication, 'released', unitId); assert.equal(c.contentDigest, r.contentDigest, unitId);
         assert.equal(V3_COMMITTED_RELEASED_DIGESTS[tokenOf(unitId)], c.contentDigest, unitId);
-        // The latest decision approves exactly the current effective digest; any earlier decision is an approval of a verified
-        // post-release-correction base of this record (history), never of an unrelated digest.
+        // The latest decision approves exactly the current effective digest; any earlier approval is of a verified
+        // post-release-correction base, and any earlier rejection is only of a superseded pre-fix digest.
         const history = correctedBases(r);
         assert.ok(entry.aiVerification.length >= 1, unitId);
         assert.equal(entry.aiVerification.at(-1).decision, 'approved', unitId); assert.equal(entry.aiVerification.at(-1).reviewedDigest, c.contentDigest, unitId);
-        assert.ok(entry.aiVerification.every(v => v.decision === 'approved' && (v.reviewedDigest === c.contentDigest || history.has(v.reviewedDigest))), unitId);
+        assert.ok(entry.aiVerification.every(v => (v.decision === 'approved' && (v.reviewedDigest === c.contentDigest || history.has(v.reviewedDigest))) || (v.decision === 'rejected' && v.reviewedDigest !== c.contentDigest)), unitId);
         assert.deepEqual(c.publicContent, r.publicContent, unitId); assert.deepEqual(c.provenance.noteVi, PROVENANCE_NOTE_VI, unitId);
         assert.doesNotMatch(JSON.stringify(c.publicContent), HAN, unitId);
     }
@@ -106,9 +106,8 @@ test('committed state: the twelve units are released at their approved digests; 
         assert.equal(V3_COMMITTED_RELEASED_DIGESTS[tokenOf(unitId)], undefined, unitId);
         assert.ok(record(unitId), unitId);
     }
-    // Exactly one unit is withheld on a recorded rejection: one decision, a rejection binding its current digest, no approval,
-    // metadata-only candidate, and none of its text or its digest in the artifact.
-    assert.deepEqual(REJECTED, ['P2:da_la:tat_ach:1']);
+    // No supporting contextual unit remains rejected at the committed state after Wave A approval of Đà La × Tật Ách :1.
+    assert.deepEqual(REJECTED, []);
     for (const unitId of REJECTED) {
         const r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
         assert.ok(r, unitId); assert.ok(!RELEASED.includes(unitId), unitId);

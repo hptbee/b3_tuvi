@@ -725,6 +725,25 @@
             "unsupported_assertions": "PASS",
             "provenance_and_rights_constraints": "PASS"
           }
+        },
+        {
+          "decision": "approved",
+          "profileId": "carbon-high-editorial",
+          "model": "gemini-4-carbon-high",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-17T18:50:00Z",
+          "reviewedDigest": "39e597895d6b6e661283f8b8c8b1353bec7cb6704ff0633571b36ee6d9779219",
+          "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/thien_luong-39e597895d6b.json",
+          "reportSha256": "4447f6f238a9ac271b4e6e327203f3d16aad3391586039e1ca780adf1f5e7cf4",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
         }
       ],
       "sourceAuthentication": {

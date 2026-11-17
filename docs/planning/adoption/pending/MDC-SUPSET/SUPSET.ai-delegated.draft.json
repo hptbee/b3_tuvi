@@ -3,6 +3,15 @@
   "status": "DRAFT_PENDING_LEAD_SELECTION",
   "contractId": "MDC-SUPSET/1",
   "specId": "SUP-SET-DFR/1",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json",
+    "specSha256": "cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464",
+    "decisionId": "SUP-SET-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md"
+  },
+  "statementsSelected": [],
+  "leadSelection": null,
+  "recordedAt": null,
   "decisionKeys": [
     "MDC-SUPSET/1#SUP-JI",
     "MDC-SUPSET/1#SUP-SISHA",
@@ -21,10 +30,10 @@
   ],
   "jiXingDisclosedUnresolvedWiderArm": [
     "loc_ton",
-    "zi_wei",
-    "tian_fu",
-    "tai_yang",
-    "tai_yin"
+    "tu_vi",
+    "thien_phu",
+    "thai_duong",
+    "thai_am"
   ],
   "siShaMembers": [
     "kinh_duong",

@@ -1,0 +1,60 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6MQ",
+  "reviewedDigest": "61f069ced32231e4862fa24246934fe43b997cd04bc8f652be997f1f17f1b8ed",
+  "profileId": "carbon-medium-escalation",
+  "model": "gemini-4-carbon-medium",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:08:00Z",
+  "decision": "rejected",
+  "escalationReason": "OD-P2-03 (classical textual/polarity ambiguity on J2:739 riders 會文曲為良巨，見羊陀火鈴方宜 vs W1 variant 為良不見羊陀火鈴方宜, plus governance disclosure mismatch with servedUnder MDC-P2BR/1#P2-BR)",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi still classifies item (6) and the convention block as \"quy ước của dự án do AI đề xuất... chưa được chủ dự án chấp thuận\" despite active servedUnder MDC-P2BR/1#P2-BR.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi translates \"hội Văn Khúc vi lương cự\" unconditionally as \"gặp Văn Khúc thì càng tốt lớn\" without flagging the textual witness divergence (\"vi lương bất kiến...\") that flips the polarity of the adjacent \"Dương Đà Hỏa Linh phương nghi\" rider.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected under OD-P2-03 escalation for revision: exclusionVi contains stale pre-adoption wording for P2-BR and gives an unhedged \"càng tốt lớn\" gloss of 會文曲為良巨 without noting the competing classical textual variant (為良不見...).",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest 61f069ced32231e4862fa24246934fe43b997cd04bc8f652be997f1f17f1b8ed of P2:thien_co:quan_loc:1 (v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6MQ) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
+  "reviewedDigest": "12764c4a638fbda38fba1639a3c51b8730820208aa0e9ad122a85124094d13fa",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:01:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "P2:da_la:tat_ach:1 accurately renders Toàn Thư quyển 2 Tật Ách Đà La clause with medical/longevity non-certainty framing and clear tọa thủ scope, resolving prior source fidelity findings.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified digest 12764c4a638fbda38fba1639a3c51b8730820208aa0e9ad122a85124094d13fa of P2:da_la:tat_ach:1 (v3u-UDI6ZGFfbGE6dGF0X2FjaDox) against classical clause, condition/exclusion trees, servedUnder records, and public prose policies.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

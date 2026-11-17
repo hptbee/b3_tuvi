@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0YWlfYmFjaDox",
+  "reviewedDigest": "c070723c1a4ae4ccb1806e1b374e4e0c93d3a0a63aba436077374b2bdded95f8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:07:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi states items (1)-(4) — including (4) Ngọ/Tý day-night rule — are unapproved AI proposals despite active servedUnder MDC-P2BR/1#P2-BR and MDC-P2BR/1#P2-BR-DN.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public convention summary fails to separate owner-adopted P2-BR and P2-BR-DN conventions from still-open conventions B3-ADJ-v1-016, CO-1, and SCOPE-1.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected for revision: exclusionVi retains stale \"chưa được chủ dự án chấp thuận\" wording covering adopted P2-BR-DN / P2-BR conventions.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest c070723c1a4ae4ccb1806e1b374e4e0c93d3a0a63aba436077374b2bdded95f8 of P2:thai_duong:tai_bach:1 (v3u-UDI6dGhhaV9kdW9uZzp0YWlfYmFjaDox) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -133,8 +133,9 @@ test('committed runtime: declared records are authorized only with an owner capa
     // The previous v1 pin (D-8a only) still drops the D8-REG record: it is honoured only from a base that carries its adoption record.
     const prior = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: (r, n) => loadPublishedDomainAuthority(r, n, 'b2fe16ff473ddc32d0e680a6d1e5101077cd2efb', null)});
     assert.equal(prior.releasedCount(), released - v2Cited.length - 1);
-    // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
-    assert.equal(off.releasedCount(), released - v2Cited.length - releasedDeclared.length);
+    // Without the capability all declared records (v2Cited + DECLARED + later v1-only declared releases like That Sat 02) are dropped.
+    const extraV1Declared = releasedRows.filter(c => !v2Cited.includes(c.candidateId) && !releasedDeclared.map(tokenOf).includes(c.candidateId) && packet.records.find(r => r.starId === c.candidateId)?.editorialDefinition.servedUnder);
+    assert.equal(off.releasedCount(), released - v2Cited.length - releasedDeclared.length - extraV1Declared.length);
     // Thien Co 03a (D8-REG) is served on the real base exactly on its literal APPLIES witness; its UNRESOLVED and negative witnesses never serve it.
     const co = releasedRows.find(c => c.candidateId === tokenOf('M3:menh:thien_co:03a'));
     assert.ok(co);
@@ -237,7 +238,8 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
     const on = createV3ReleaseRuntime(inputs, artifactText, {root});
     const laneOff = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => v1Capability});
     const releasedRows = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released');
-    const ids = V3_COMMITTED_V2_CITED.map(t => Buffer.from(t.slice(4), 'base64url').toString());
+    // P2 AUTHORITY_V2 units use witness-inputs.json; M3:menh:thai_duong:02a is exercised by v3DualAuthorityThaiDuong.test.mjs.
+    const ids = V3_COMMITTED_V2_CITED.map(t => Buffer.from(t.slice(4), 'base64url').toString()).filter(id => id.startsWith('P2:'));
     const CONVENTION_DECIDED = new Set(['P2:thien_tuong:tai_bach:2#opposite_only_tail_star', 'P2:thien_tuong:tai_bach:3#opposite_only_tail_star']);
     // Witnesses from each unit's research packet; a same-ID source successor packet (*-r2) replaces its base packet's cases for that unit.
     const research = fileURLToPath(new URL('../../docs/knowledge/research/', import.meta.url));

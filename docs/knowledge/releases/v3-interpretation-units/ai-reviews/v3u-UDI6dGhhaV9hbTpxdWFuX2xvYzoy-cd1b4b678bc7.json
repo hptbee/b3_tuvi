@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzoy",
+  "reviewedDigest": "cd1b4b678bc7fda42363b1c430106fb622f44fa5fd20bc02e339bfe7ff901a85",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T18:59:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "P2:thai_am:quan_loc:2 faithfully encodes Thái Âm solo hãm at Quan Lộc under MDC-P2BR/1#P2-BR, excludes unsettled Dậu/Tuất/Hợi conflicts accurately, discloses co-present and meeting caveats, and preserves classical negative polarity.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified digest cd1b4b678bc7fda42363b1c430106fb622f44fa5fd20bc02e339bfe7ff901a85 of P2:thai_am:quan_loc:2 (v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzoy) against classical clause, condition/exclusion trees, servedUnder records, and public prose policies.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

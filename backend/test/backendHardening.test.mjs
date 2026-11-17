@@ -251,6 +251,32 @@ try {
         // served module that evaluates contextual entries, and its semantics imports are pinned below (never the
         // resolver, the quality linter, the preview or any shadow, provisional or diagnostics module).
         const POLICY_IMPORTERS = ['knowledge/stars/aiReleasePolicy.js', 'knowledge/contextualRelease/contextualReleasePolicy.js'];
+        const PRIVATE_SYNTHESIS_IMPORTERS = ['interpretation/releasedSynthesis.js', 'interpretation/releasedSynthesisSections.js'];
+        const reachableFrom = entry => {
+            const seen = new Set(), stack = [entry];
+            const spec = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
+            while (stack.length) {
+                const file = stack.pop();
+                if (seen.has(file)) continue;
+                seen.add(file);
+                if (!/\.m?js$/.test(file)) continue;
+                for (const m of readFileSync(file, 'utf8').matchAll(spec)) {
+                    const s = m[1] ?? m[2] ?? m[3];
+                    if (!s.startsWith('.')) continue;
+                    const base = path.resolve(path.dirname(file), s);
+                    const hit = [base, `${base}.js`, `${base}.mjs`, path.join(base, 'index.js')].find(c => { try { return statSync(c).isFile(); } catch { return false; } });
+                    if (hit) stack.push(hit);
+                }
+            }
+            return seen;
+        };
+        const serverReach = reachableFrom(path.join(srcRoot, '../server.js'));
+        const appReach = reachableFrom(path.join(srcRoot, 'app.js'));
+        for (const rel of PRIVATE_SYNTHESIS_IMPORTERS) {
+            const abs = path.join(srcRoot, rel);
+            assert.equal(serverReach.has(abs), false, `${rel} must never be reachable from server.js`);
+            assert.equal(appReach.has(abs), false, `${rel} must never be reachable from src/app.js`);
+        }
         const SERVED_CONTEXTUAL = 'knowledge/contextualRelease/contextualReleaseRuntime.js';
         const semanticsLines = (rel) => (readFileSync(path.join(srcRoot, rel), 'utf8').replace(/\r\n/g, '\n').match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? [])
             .filter((line) => /\bimport\b|\bexport\b|\bfrom\b|\brequire\(/.test(line));
@@ -278,7 +304,7 @@ try {
             // The Quan Loc and Tai Bach cohort loaders (2026-11): each compiles its own pinned units packet and registers it with the same cross-wave evaluator.
             "import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';",
             "import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';",
-            "import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context} from '../semantics/interpretationV3/p2SupportingContext.js';",
+            "import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext} from '../semantics/interpretationV3/p2SupportingContext.js';",
             "import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';",
             // The palace-family loader (Phúc Đức, Điền Trạch, ...; d7e03d7d/baa07f21) has the same import graph as p2TaiBach.js and
             // registers digest-pinned packets from palace-registry-pins.v1.json with the same cross-wave evaluator.
@@ -303,7 +329,7 @@ try {
             "import {loadDomainContractAuthorityV2} from '../semantics/domainContracts/loadAuthorityV2.js';",
             "import {combineDomainAuthority} from '../semantics/domainContracts/authorityCombined.js';"
         ], 'the V3 gateway imports only the owner-capability loaders, the v1+v2 combiner and inspectors');
-        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3 && f !== V3_INPUTS && f !== V3_RUNTIME), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
+        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && !PRIVATE_SYNTHESIS_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3 && f !== V3_INPUTS && f !== V3_RUNTIME), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();
         assert.deepEqual(envReaders, ['db/sqlite.js', 'http/numerologyRateLimit.js', 'http/publicRateConfig.js', 'knowledge/projection/buildProjection.js'],

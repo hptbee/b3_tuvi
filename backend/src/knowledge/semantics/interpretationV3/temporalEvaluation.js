@@ -17,6 +17,7 @@ import { branchIndexRelations } from '../../../engine/palaceRelation.js';
 import { prepareFormationChart } from '../formationsV3/chartFacts.js';
 import { loadFormationSources } from '../formationsV3/sources.js';
 import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../formationsV3/evaluate.js';
+import { d7ConventionAdoption } from '../domainContracts/d7Temporal.js';
 import tuHoaTables from '../profiles/tu-hoa-school-tables.v1.json' with { type: 'json' };
 
 export const TEMPORAL_EVALUATION_VERSION = 'b3.temporal-evaluation/1';
@@ -150,11 +151,12 @@ const annualRequest = r => ({ schemaVersion: 'b3.temporal-context-request/1', pe
 // ---------------------------------------------------------------------------------------------------------------
 // Layers
 // ---------------------------------------------------------------------------------------------------------------
-function candidateOf(context) {
+function candidateOf(context, authority = null) {
     const conventionId = PROFILE_CONVENTION[context.sourceProfileId] ?? null;
+    const staticAdoption = conventionOf(conventionId)?.adoption ?? 'NOT_ADOPTED';
     return { contextId: context.contextId, periodId: context.periodIdentity.id, sourceProfileId: context.sourceProfileId,
         calculationProfileId: context.calculationProfileId, originLayer: context.originLayer, conventionId,
-        profileAdoption: conventionOf(conventionId)?.adoption ?? 'NOT_ADOPTED',
+        profileAdoption: d7ConventionAdoption(conventionId, staticAdoption, authority),
         calculationStatus: context.calculationStatus, evidenceStatus: context.evidenceStatus, availability: context.availability,
         reasonCodes: [...context.reasonCodes], nominalAge: context.periodIdentity.nominalAge,
         physicalBranch: context.physicalBranch ? { ...context.physicalBranch } : null,
@@ -364,15 +366,16 @@ function proseOf(natal, r, thaiTueRequest) {
 // Public (private-module) API
 // ---------------------------------------------------------------------------------------------------------------
 /** Deterministic structured evaluation. Throws only on an untrusted natal capability or an invalid request. */
-export function buildTemporalEvaluation(handle, rawRequest) {
+export function buildTemporalEvaluation(handle, rawRequest, options = {}) {
     const natal = natals.get(handle);
     if (!natal) throw Error('UNTRUSTED_TEMPORAL_EVALUATION_NATAL');
+    const authority = options?.authority ?? null;
     const r = requestOf(rawRequest);
     const contexts = temporalPreviewProfiles().map(profile => {
         const request = contextRequest(profile, r);
         return { profile, request, context: buildTemporalContext(natal.temporal, request) };
     });
-    const candidates = contexts.map(x => candidateOf(x.context));
+    const candidates = contexts.map(x => candidateOf(x.context, authority));
     const layers = TEMPORAL_LAYERS.map(layer => resolveLayer(layer, candidates.filter(c => contexts.find(x => x.context.contextId === c.contextId).profile.periodKind === layer.periodKind)));
     const thaiTue = contexts.find(x => x.profile.periodKind === 'luu_thai_tue');
     const modern = candidates.find(c => c.sourceProfileId === 'P7-C-IZTRO' && c.calculationStatus === 'SUPPORTED') ?? null;
@@ -405,7 +408,7 @@ export function buildTemporalEvaluation(handle, rawRequest) {
         request: r,
         view: { viewingLunarYear: view.viewingLunarYear, yearStem: view.yearStem, yearBranch: view.yearBranch,
             nominalAge: candidates.map(c => c.nominalAge).find(a => Number.isInteger(a)) ?? null },
-        conventions: TEMPORAL_CONVENTIONS.map(c => ({ ...c })),
+        conventions: TEMPORAL_CONVENTIONS.map(c => ({ ...c, adoption: d7ConventionAdoption(c.id, c.adoption, authority) })),
         layers, transformations: [decade, annual], annualStars: stars, overlays: overlayList, signals,
         formations: { status: natal.formations.status, reasonCodes: [...natal.formations.reasonCodes], scope: 'NATAL_ONLY_REGISTERED_V1_DEFINITIONS' },
         prose,
@@ -447,8 +450,8 @@ export function datedEventProblems(value, path = '$', depth = 0) {
 
 /** Full rederivation; any modified field, stale chart or request fails. */
 export const TEMPORAL_EVALUATION_VALIDATION_LIMITS = Object.freeze({ nodes: 16384, depth: 16, keys: 256, string: 4096 });
-export function validateTemporalEvaluation(candidate, handle, request) {
+export function validateTemporalEvaluation(candidate, handle, request, options = {}) {
     const snap = snapshotData(candidate, TEMPORAL_EVALUATION_VALIDATION_LIMITS);
-    try { return freeze({ valid: snap.ok && isDeepStrictEqual(snap.value, buildTemporalEvaluation(handle, request)) }); }
+    try { return freeze({ valid: snap.ok && isDeepStrictEqual(snap.value, buildTemporalEvaluation(handle, request, options)) }); }
     catch { return freeze({ valid: false }); }
 }

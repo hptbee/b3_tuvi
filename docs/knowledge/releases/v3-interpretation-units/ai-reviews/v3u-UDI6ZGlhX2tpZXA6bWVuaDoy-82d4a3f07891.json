@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGlhX2tpZXA6bWVuaDoy",
+  "reviewedDigest": "82d4a3f07891057ce6cc92929a03b445cc6fb85bbd37458d0f1e4a0e8192a166",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:03:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "P2:dia_kiep:menh:2 faithfully preserves Nữ mệnh Địa Kiếp at Mệnh without euphemism, provides neutral historical framing without predictive claims, and complies with OD-INTERP-01/02 and rights policies.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified digest 82d4a3f07891057ce6cc92929a03b445cc6fb85bbd37458d0f1e4a0e8192a166 of P2:dia_kiep:menh:2 (v3u-UDI6ZGlhX2tpZXA6bWVuaDoy) against classical clause, condition/exclusion trees, servedUnder records, and public prose policies.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

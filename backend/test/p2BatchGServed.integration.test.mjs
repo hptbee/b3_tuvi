@@ -89,5 +89,5 @@ test('batch G: the committed artifact releases all four batch-G units: the two T
     }
     assert.deepEqual([...BATCH_G_DECISION_UNIT_IDS].sort(), ['P2:thien_phu:quan_loc:1', 'P2:tu_vi:tu_tuc:1']);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
-    assert.equal(V3_COMMITTED_RELEASED.length, 166 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus the three approved P2-BR r7 units (Tham Lang Huynh De:1 and Tu Tuc:1, Thien Co Huynh De:1 r3 successor); plus the two approved wave-H units (Thien Co Phu Mau:1, Vu Khuc Tat Ach:1); plus the Tat Ach g1 unit and the eleven P2-BR units; plus the two P2-BR r4 successors (Cu Mon Huynh De:1, Pha Quan Thien Di:1); plus the twelve supporting contextual units released (Pha Toai :1 as its governed r2 successor; Kiep Sat x2; Da La Phu Mau:1 and Linh Tinh Phu Mau:1 on the wave-3 Toan Thu reviews, Da La Tat Ach:1 AI_REJECTED, withheld)');
+    assert.equal(V3_COMMITTED_RELEASED.length, 172 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'includes Wave A major-star approvals (M3:menh:that_sat:02, M3:menh:thai_duong:02a, P2:thien_dong:tu_tuc:1, P2:cu_mon:dien_trach:5, P2:thai_am:quan_loc:2, P2:thai_am:thien_di:1) plus all released supporting contextual units');
 });

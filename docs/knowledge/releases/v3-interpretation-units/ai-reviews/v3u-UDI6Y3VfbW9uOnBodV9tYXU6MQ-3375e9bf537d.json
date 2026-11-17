@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnBodV9tYXU6MQ",
+  "reviewedDigest": "3375e9bf537db5b0f9d7bea99430301f4c87b644b100aa1d48013453683a8eac",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-17T19:11:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi states only that readings are withheld when minor/malefic stars co-occupy or appear in the opposite palace, without disclosing the CO-1 REPORT_BOTH or B3-ADJ-v1-016 HOST_ONLY alternatives (and alternatives array is empty).",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Does not identify CO-1 and B3-ADJ-v1-016 exclusions as project conventions rather than explicit rules of the Phụ Mẫu source entry.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected: exclusionVi omits CO-1 and B3-ADJ-v1-016 alternative disclosures required by open-convention policy and blurs project exclusion rules with classical source statements.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) audited digest 3375e9bf537db5b0f9d7bea99430301f4c87b644b100aa1d48013453683a8eac of P2:cu_mon:phu_mau:1 (v3u-UDI6Y3VfbW9uOnBodV9tYXU6MQ) against source locators, conventions/alternatives, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

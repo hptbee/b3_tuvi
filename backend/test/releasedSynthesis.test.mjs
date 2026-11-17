@@ -192,3 +192,27 @@ test('brightness: a Mệnh unit served under an MDC-P2BR/1 key is disclosed as a
     const menh = out.palaces.find((x) => x.functionId === 'menh');
     assert.ok(menh.groups.unresolved.some((u) => u.kind === 'BRIGHTNESS_AUTHORITY_SCOPE_MISMATCH' && u.decisions.includes('MDC-P2BR/1#P2-BR')));
 });
+
+test('wholeChart.domain, palace presentationOrder, and formationLinkage d2Authority reflect four-layer inert readiness', async () => {
+    const out = await buildReleasedSynthesis(INPUT, { v3Runtime: fakeRuntime() });
+    const d = out.wholeChart.domain;
+    assert.equal(d.d2.contract, 'D2-FORMATION-AUTHORITY/v1');
+    assert.equal(d.d2.struct.status, 'INACTIVE');
+    assert.equal(d.d5.status, 'UNRESOLVED_D5');
+    assert.equal(d.d7.decision, 'MDC-D7/1#D7-LN1');
+    assert.equal(d.d7.status, 'INACTIVE');
+    assert.equal(d.supporting.supCtx.zone, 'INACTIVE');
+    assert.equal(d.supporting.supBr.status, 'INACTIVE');
+    assert.equal(d.supporting.supGrp.status, 'INACTIVE');
+    assert.equal(d.supporting.supSet.ji, 'INACTIVE');
+    assert.equal(out.wholeChart.formationLinkage.d2Authority.proseEligibility, 'WITHHELD');
+    assert.equal(out.wholeChart.formationLinkage.d2Authority.decisions.struct.status, 'NOT_ADOPTED');
+    const tuTuc = out.palaces.find((x) => x.functionId === 'tu_tuc');
+    const tatAch = out.palaces.find((x) => x.functionId === 'tat_ach');
+    const menh = out.palaces.find((x) => x.functionId === 'menh');
+    assert.equal(tuTuc.presentationOrder.sectionIntroFirst, true);
+    assert.deepEqual(tuTuc.presentationOrder.sectionIntroRefs, ['J2:601', 'J2:604']);
+    assert.equal(tatAch.presentationOrder.sectionIntroFirst, true);
+    assert.deepEqual(tatAch.presentationOrder.sectionIntroRefs, ['J2:663', 'J2:664']);
+    assert.equal(menh.presentationOrder.sectionIntroFirst, false);
+});
