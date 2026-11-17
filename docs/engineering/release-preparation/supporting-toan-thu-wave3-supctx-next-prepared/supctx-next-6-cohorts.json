@@ -1,0 +1,646 @@
+{
+  "schema": "b3.supporting-supctx-next-prepared-cohorts/1",
+  "status": "PENDING_SUPCTX_ADOPTION",
+  "registeredInV3Release": false,
+  "about": "6 additional MDC-SUPCTX/1 (S1-S3) Wave 3 supporting cohorts prepared with verified ENGINE_CAST controls, full 8-field editorial, sentenceMap, and READY_PENDING_DECISION p2Unit trees.",
+  "count": 6,
+  "cohorts": [
+    {
+      "unitId": "P2:da_la:quan_loc:1",
+      "starId": "da_la",
+      "palace": "quan_loc",
+      "tier": "CLEAN_NEXT",
+      "requiredSupCtxRules": [
+        "S3"
+      ],
+      "j2Line": 761,
+      "j2LineSha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CAREER",
+        "STATUS"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1993,
+            "hour": 14,
+            "gender": "nam"
+          },
+          "branchId": 11,
+          "branchName": "Tuất"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 5,
+          "branchName": "Thìn"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Đà La độc thủ ở cung Quan Lộc thì bình thường.",
+          "Sách ghi dù thêm cát tinh cũng chỉ là hư danh mà thôi."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Quan Lộc; câu nguồn nói Đà La độc thủ.",
+        "exclusionVi": "Chỉ xét vế đơn thủ khi cung Quan Lộc không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ.",
+        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ (không có chính tinh, hay không có sao nào khác), và không kể tên các cát tinh, nên lời luận chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Hư danh” là có tiếng mà không có thực quyền, thực lợi.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Quan Lộc; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Đà La.",
+        "sourceDisclosureVi": "Diễn giải sát với một vế bất lợi trong câu nguồn Toàn Thư quyển 2; giữ nguyên sắc thái bất lợi mà không làm nhẹ nghĩa."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Đà La độc thủ ở cung Quan Lộc thì bình thường.",
+          "sourceLine": "J2:761"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi dù thêm cát tinh cũng chỉ là hư danh mà thôi.",
+          "sourceLine": "J2:761"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:da_la:quan_loc:1",
+        "starId": "da_la",
+        "palace": "quan_loc",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "quan_loc",
+              "starId": "da_la"
+            },
+            {
+              "op": "supctx_solo",
+              "target": "quan_loc",
+              "hostStarId": "da_la"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:tat_ach:1",
+      "starId": "van_xuong",
+      "palace": "tat_ach",
+      "tier": "CLEAN_NEXT",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "j2Line": 678,
+      "j2LineSha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf",
+      "valence": "MIXED",
+      "domains": [
+        "HEALTH"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 3,
+            "year": 1993,
+            "hour": 8,
+            "gender": "nam"
+          },
+          "branchId": 7,
+          "branchName": "Ngọ"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Xương độc thủ ở cung Tật Ách thì ít tai ách.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách; cùng các cát tinh thì một đời không tai ách."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Tật Ách; câu nguồn nói Văn Xương độc thủ.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Tật Ách không có chính tinh đồng cung. Khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bệnh tật bất lợi.",
+        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Xương nằm ngay trong cung Tật Ách; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Văn Xương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Xương ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Văn Xương độc thủ ở cung Tật Ách thì ít tai ách.",
+          "sourceLine": "J2:678"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách; cùng các cát tinh thì một đời không tai ách.",
+          "sourceLine": "J2:678"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:van_xuong:tat_ach:1",
+        "starId": "van_xuong",
+        "palace": "tat_ach",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tat_ach",
+              "starId": "van_xuong"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "tat_ach",
+              "hostStarId": "van_xuong",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "tat_ach",
+              "hostStarId": "van_xuong"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:phu_mau:1",
+      "starId": "ta_phu",
+      "palace": "phu_mau",
+      "tier": "CLEAN_NEXT",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "j2Line": 838,
+      "j2LineSha256": "1a7dc4f63c216b4e55165df3e5f11374614598abc4ca27dccf8cbdf3b7cc28d4",
+      "valence": "MIXED",
+      "domains": [
+        "KIN",
+        "LONGEVITY"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 4,
+            "year": 1990,
+            "hour": 22,
+            "gender": "nam"
+          },
+          "branchId": 7,
+          "branchName": "Ngọ"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 2,
+          "branchName": "Sửu"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù độc thủ ở cung Phụ Mẫu thì không hình khắc.",
+          "Sách ghi cùng Liêm Trinh thì sớm hình khắc; thêm Văn Xương mà tương sinh thì không hình khắc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ, sống dưới hai họ thì được kéo dài sự sống."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Phụ Mẫu; câu nguồn nói Tả Phù độc thủ.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung. Khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bất lợi đối với cha mẹ.",
+        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ, không nói cùng Liêm Trinh hay thêm Văn Xương là cùng cung hay hội chiếu, và không nói “tương sinh” là giữa những gì. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Nhị tính” là sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Phụ Mẫu; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù độc thủ ở cung Phụ Mẫu thì không hình khắc.",
+          "sourceLine": "J2:838"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi cùng Liêm Trinh thì sớm hình khắc; thêm Văn Xương mà tương sinh thì không hình khắc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ, sống dưới hai họ thì được kéo dài sự sống.",
+          "sourceLine": "J2:838"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:ta_phu:phu_mau:1",
+        "starId": "ta_phu",
+        "palace": "phu_mau",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phu_mau",
+              "starId": "ta_phu"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "phu_mau",
+              "hostStarId": "ta_phu",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "phu_mau",
+              "hostStarId": "ta_phu"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:phu_mau:1",
+      "starId": "huu_bat",
+      "palace": "phu_mau",
+      "tier": "CLEAN_NEXT",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "j2Line": 839,
+      "j2LineSha256": "c886aacf248088b6df4eea654fac58714d69afed0795830038b028dc7839453d",
+      "valence": "MIXED",
+      "domains": [
+        "KIN"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1990,
+            "hour": 6,
+            "gender": "nam"
+          },
+          "branchId": 12,
+          "branchName": "Hợi"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 2,
+          "branchName": "Sửu"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật độc thủ ở cung Phụ Mẫu thì không hình khắc.",
+          "Sách ghi thêm cát tinh thì được cha mẹ che chở; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội lại thì rời tổ, sống yên dưới hai họ."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Phụ Mẫu; câu nguồn nói Hữu Bật độc thủ.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung. Khi thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp tụ họp tại bản cung thì xét theo vế hình khắc cha mẹ.",
+        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ và không kể tên các cát tinh. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Tý ấm” là được che chở, nhờ phúc của cha mẹ.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Phụ Mẫu; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Hữu Bật độc thủ ở cung Phụ Mẫu thì không hình khắc.",
+          "sourceLine": "J2:839"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm cát tinh thì được cha mẹ che chở; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội lại thì rời tổ, sống yên dưới hai họ.",
+          "sourceLine": "J2:839"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:huu_bat:phu_mau:1",
+        "starId": "huu_bat",
+        "palace": "phu_mau",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phu_mau",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "phu_mau",
+              "hostStarId": "huu_bat",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "phu_mau",
+              "hostStarId": "huu_bat"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:dien_trach:1",
+      "starId": "ta_phu",
+      "palace": "dien_trach",
+      "tier": "CLEAN_NEXT",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2"
+      ],
+      "j2Line": 782,
+      "j2LineSha256": "c6e769759dd4939beeeb3d5cd61c8a606be0c6f1561a37be7a8dfc7f381e9b70",
+      "valence": "MIXED",
+      "domains": [
+        "PROPERTY"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 2,
+            "gender": "nam"
+          },
+          "branchId": 3,
+          "branchName": "Dần"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 4,
+          "branchName": "Mão"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Điền Trạch chủ có tổ nghiệp.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít; gặp cát tinh thì nhiều."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Điền Trạch.",
+        "exclusionVi": "Khi cung Điền Trạch gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế hao tán điền sản; khi không có các sao này tại bản cung thì giữ vế giữ vững tổ nghiệp, gia tăng điền sản.",
+        "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Tổ nghiệp” là ruộng đất, nhà cửa do tổ tiên để lại.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Điền Trạch; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Điền Trạch trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù ở cung Điền Trạch chủ có tổ nghiệp.",
+          "sourceLine": "J2:782"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít; gặp cát tinh thì nhiều.",
+          "sourceLine": "J2:782"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:ta_phu:dien_trach:1",
+        "starId": "ta_phu",
+        "palace": "dien_trach",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "dien_trach",
+              "starId": "ta_phu"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "dien_trach",
+              "hostStarId": "ta_phu",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:tu_tuc:1",
+      "starId": "huu_bat",
+      "palace": "tu_tuc",
+      "tier": "CLEAN_NEXT",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2"
+      ],
+      "j2Line": 624,
+      "j2LineSha256": "baff0d7fc0df5f3bff3471d7f98aacfd04c1b4349b6502717ed587c14fc65f92",
+      "valence": "MIXED",
+      "domains": [
+        "FERTILITY",
+        "KIN"
+      ],
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 18,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí"
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 10,
+          "branchName": "Dậu"
+        }
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật ở cung Tử Tức thì sách ghi “ba người”.",
+          "Sách ghi thêm cát tinh thì có con quý; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Tử Tức.",
+        "exclusionVi": "Khi cung Tử Tức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế con cái muộn màng hoặc giảm số lượng; khi không có các sao này tại bản cung thì giữ vế con cái đông đủ, hiếu thuận.",
+        "cautionVi": "Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số.",
+        "detailVi": "“Quý tử” là con hiển đạt.",
+        "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Tử Tức; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Tử Tức trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Hữu Bật ở cung Tử Tức thì sách ghi “ba người”.",
+          "sourceLine": "J2:624"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm cát tinh thì có con quý; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa.",
+          "sourceLine": "J2:624"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:huu_bat:tu_tuc:1",
+        "starId": "huu_bat",
+        "palace": "tu_tuc",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tu_tuc",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "tu_tuc",
+              "hostStarId": "huu_bat",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
