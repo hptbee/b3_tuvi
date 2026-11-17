@@ -1,0 +1,2597 @@
+{
+  "schema": "b3.external-engine-deep-comparison/2",
+  "status": "RESEARCH_ONLY_NOT_CLASSICAL_AUTHORITY",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialRelease": "WITHHELD",
+  "upstream": {
+    "repository": "https://github.com/Renhuai123/ziwei-doushu",
+    "commit": "d4ae2ac231a47146d9e2801fc9a017d712cb3289",
+    "releaseTag": "v4.0-13d",
+    "b3BaselineCommit": "c1c817b2f208f402b55e95090a00fe439477d3c9",
+    "generatedAtUtc": "2026-11-17T18:07:48.778Z",
+    "constraintsVerified": {
+      "b3WriteZero": true,
+      "upstreamCodeExecutedOrImported": false,
+      "proseQuotedOrExtracted": false
+    },
+    "releaseAssetManifestFiles": [
+      "MANIFEST.json",
+      "SHA256SUMS.txt"
+    ],
+    "upstreamFilesLfSha256": {
+      "lib/ziwei/algorithm.ts": "4734d6491010af6c553ca9c43509edbce11318467270668ca73129522e558021",
+      "lib/ziwei/cities.ts": "b7e4f21774e7a48f5bd9bddc14b3b5eecf79c35a6be6de416f6ee141c98829d9",
+      "lib/ziwei/clock-adjust.ts": "776f199c477ca2efbfdf2517866db50ca420faad358bc9987c47f3fec7b2ba2f",
+      "lib/ziwei/constants.ts": "02f190b8e2718c202de239d57a7e26e0b7b8e1f5155ddce1dbfe92ca1d6eec4e",
+      "lib/ziwei/db-analysis.ts": "636daecb042d1ad0120602ac2edc1839f15a8e022a68358e20697b2a3a96cc1a",
+      "lib/ziwei/dst-cn.ts": "06b39645faa1a625614cb31cc19c604092abd32bfbed55caa0d40437c9bf8b84",
+      "lib/ziwei/famous.ts": "1d135a2772761c6cfa7a8368042210e6704addbf55db9c479d1034c49c2b3a38",
+      "lib/ziwei/heming-knowledge.ts": "f82c88881771775720dadedd3f92276e0db31e56a7921ba8adf6648e51d7d179",
+      "lib/ziwei/history.ts": "d77ed566d2b6148991454db15a9603ac8f8a89d9f5142fd1f182835d59645c3d",
+      "lib/ziwei/lunar-javascript.d.ts": "507e9f20c4dc835dacede0354271500582d22071fd65d9a7e6c5396cdc58861d",
+      "lib/ziwei/lunar-solar.ts": "5fdebda6ab16aa96b8cfc2efe2311e5bf2f4d5af130780d0a853a014a60474f0",
+      "lib/ziwei/patterns-dingfu.ts": "1987bd0ebdf81792712a999817fbea1eaa33579f592280a10ae632df2b2a6425",
+      "lib/ziwei/patterns-dinggui.ts": "5b358b3d4dbe230dd83a48d6fdccb51690813c5eca7d7c137ce2ca157cc3b6a6",
+      "lib/ziwei/patterns-dingpin.ts": "b5f194be716646cac02b3bde662624a2945570443d22bc389113028d003516b4",
+      "lib/ziwei/patterns-dingza.ts": "cdb18bd69993b9138893b8ed438d4dd9310e8f2b6c3da648ac653738311abff2",
+      "lib/ziwei/patterns.ts": "7a86fcfeab0a176026fc519659c630e970a0fd2aa7cf60f09a8d26969398b0f4",
+      "lib/ziwei/school-config.ts": "cf1cb62502001c609a05d8386048d5cc23ea07fb24a21f2dd9dae0dec210d46f",
+      "lib/ziwei/school-data.ts": "029dc0b4491eecbcefa47002bae9bd2745260ff92d4f9765bd50ed8e4f851bd1",
+      "lib/ziwei/school-tables.generated.ts": "182a255d0121cd4f5f692ad2b29780c3fa36f3e1861768062c3b89b31fca196c",
+      "lib/ziwei/share.ts": "573033f80a7eefc8660716fd22533c117461c5ad58695806fa8dc9f3263b81ce",
+      "lib/ziwei/shier-shen.ts": "1ea6c4d27298ea776f8ddac5212ca41c9832f1eccc8450d2cb109080d9ae0b0e",
+      "lib/ziwei/sihua.ts": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf",
+      "lib/ziwei/true-solar-time.ts": "a8aead8de5eb62db55eb10fa3a0e4d264e96ca483752d2127f5391609a0dcddf",
+      "lib/ziwei/types.ts": "1b906035368cebc2e6a9dd90372b8b097421e8687752c7278d069b8c5451e755",
+      "lib/ziwei/yunxian-context.ts": "81d7d55a34d885d4a07e2027a27f4ff3944b28baa054b0c58cd88c8741c3207b",
+      "scripts/regression/birthform-birthinfo-consistency.test.ts": "1bf9b3e8210e12b1e94ff1a54f7a31f83ec027b61b268ee32b87cb84dfb3eacd",
+      "scripts/regression/chart-demo-layout.test.tsx": "a6263a64b05187957a186bd8c1520648368efa891a83539c8568594dc29f3a83",
+      "scripts/regression/clock-adjust.test.ts": "a8d09135f562a8c43b0b73c3fb496756e869ccd87839584e7fb6cafab12cf5ff",
+      "scripts/regression/dst-cn.test.ts": "b379b04ef3b6f265dae967a6b7561d41ff88495f5d351ab46d0a57e4d3b299bf",
+      "scripts/regression/famous-hour-consistency.test.ts": "a511f5f15f3443aa617cc4ef01eefdc603cbcb626b94d6edaad4ee806cb0c259",
+      "scripts/regression/form-equation-of-time.test.tsx": "59df9fdd3d7281bfa39f6eae61cc06e7fa9894a8e64e51c27dac692bfa63ae75",
+      "scripts/regression/form-true-solar-day.test.ts": "ab2604621de6b0bc1a790f89d04124990021e2e03af90521fca34b7569d8a2a4",
+      "scripts/regression/gender-validation.test.ts": "54981a76d457552a07559266923046e5f4668ff7941d2e2f28199cd3508d5f23",
+      "scripts/regression/heming-refresh.test.ts": "56f8abcb0ed5e2237c23d2aced302edaf32b5afe39eb0001e8372d78aeb0c5f2",
+      "scripts/regression/heming-stream.test.ts": "81cbefe3ba91c770b693a3bc2449419918d79a79cf095dc17f2a0ea20ba798ab",
+      "scripts/regression/hongluan-tianxi.test.ts": "b49b8fa1758e265f037b92e508c0338a1ea8157f346ae5b8eb21322f2f25973f",
+      "scripts/regression/iztro-time-index-boundary.test.ts": "614315e7a1bb077eb6b5dda49f26fb422761e51fa49edaf54822a05f9331738d",
+      "scripts/regression/leap-policy-validation.test.ts": "bab641363eae7f467458f03e141abc45b40d631b1be1c504865b0da331fa5199",
+      "scripts/regression/natal-dual-sihua-same-palace.test.ts": "ed92534e73a00986c1eacad0e2cdeead4d98e8f42ec60d9448a267ee08b1edc7",
+      "scripts/regression/neutral-naming.test.ts": "9f4d73ae1c7523a3634435dc469e69485f213b62b3700f46034d1923445a0f98",
+      "scripts/regression/palace-minor-stars.test.tsx": "a7bf0e28abf194089528cfbaee252a19f7629292eae5a5987336f9bc3bde3968",
+      "scripts/regression/pan-integrity.test.ts": "a6a2bf70fb0481c3ad56cfe39b6390a274925833c5d0100022f818cd427010f4",
+      "scripts/regression/patterns-dingfu.test.ts": "955e0a23935a0326329dc02a7c0718569168392561998a1592000d703b7e8604",
+      "scripts/regression/patterns-dinggui.test.ts": "bf666bbe35a990d5a7117f3d34e18cc71aefe5fa4f6018dba27a664bd2cd81ed",
+      "scripts/regression/patterns-dingpin.test.ts": "e0bc110797012baa95a57b690585f5ba96602cd1132a7b5a70edb53c3375b21d",
+      "scripts/regression/patterns-dingza.test.ts": "ed22142745a27afcf9a6d9c0c7488e011ff86690ef0f9ad369fdd0fb17d0fe7f",
+      "scripts/regression/patterns-sihua-bonus.test.ts": "dc3b5118db8723425b0265a0a52882f2d34a2baa882ad4abd003f4688c0ca23c",
+      "scripts/regression/sizhu-lichun-boundary.test.ts": "8f5b4f7659bfdbf52288e995b06f435e0d7add5bcf9ffdfa52acc05c7bcd43e4",
+      "scripts/regression/solar-date-exists.test.ts": "b0c918ef1d807d9b533cd0f77f3bcca8bcc6d6cbdb950cb7618b45ea259fa7be",
+      "package.json": "cbf9227a6de73c51e1fe96a438adf0da16faaaa7c7463465a91a35e905f292ba",
+      "README.md": "1cde682deb5bac139181f77a7dfcf9d583855c31ed18efbc74ad27c2c9737e00",
+      "README.en.md": "4e61f278496cef35aab729d79619861230ebe7e3294f89307d6a38518b5a441b",
+      "MANIFEST.json": "770c64da335edfe01f9ca6a7536cc083e416a1b481782c662b6b1dcebf4fa866",
+      "SHA256SUMS.txt": "897b532dd13df7c2dc118701277400c33c8b521effbe7f3e2e30eb7030bd3d19"
+    }
+  },
+  "majorStarPlacement": {
+    "cucDayMatrix": {
+      "statesTotal": 150,
+      "statesMatched": 150,
+      "mismatches": [],
+      "starCellsTotal": 2100,
+      "starCellsMatched": 2100
+    },
+    "wxjs120States": {
+      "total": 120,
+      "matched": 120,
+      "mismatches": []
+    },
+    "structuralEmissionOrderDifference": {
+      "utc8SplitDualStarSwaps": 2950,
+      "b3InSetDualStarSwaps": 2814,
+      "note": "Coordinates across all 14 stars x 150 (cucId, day) states match 100%, but palace array ordering differs when 2 majors share a palace: iztro/upstream emits all tuviRing stars before phuRing stars (26,328/26,328 dataset ms match), whereas B3 tuviRules.mjs:130-133 interleaves tuviRing[i] and phuRing[i] inside one i=0..11 loop. Under UTC+8 + split, B3 loop order matches 23,378/26,328 (2,950 dual-star order swaps: 1,022 in 1960 + 908 in 1984 + 1,020 in 1990). Under B3 UTC+7 + leap < 15, 25,070/26,328 rows match the Mệnh star set while 22,256/26,328 match the exact first star, yielding 2,814 twoStarOrder swaps among inSet-matching rows (1,022 in 1960 + 772 in 1984 + 1,020 in 1990; the remaining 1984 dual-star rows fall inside calendarUtc7vsUtc8=1,210 and leapDay15=48)."
+    }
+  },
+  "supportingAndSpiritStars": {
+    "externalRuntimeObservationsVerified": {
+      "fixturesChecked": 60,
+      "checksRun": 1091,
+      "matched": 1091,
+      "mismatches": [],
+      "iztroConfigInObservations": {
+        "yearDivide": "normal",
+        "horoscopeDivide": "normal",
+        "ageDivide": "normal",
+        "dayDivide": "forward",
+        "algorithm": "default"
+      }
+    },
+    "exhaustiveDomainComparisons": [
+      {
+        "name": "Lộc Tồn (10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Kình Dương (10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Đà La (10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Khôi (iztro native, 10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Việt (iztro native, 10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Khôi (upstream KY_ARR1 patch, 10 stems)",
+        "domainSize": 10,
+        "match": 9,
+        "mismatch": 1,
+        "sampleDiffs": [
+          {
+            "i": 7,
+            "b3": 6,
+            "up": 2
+          }
+        ]
+      },
+      {
+        "name": "Thiên Việt (upstream KY_ARR1 patch, 10 stems)",
+        "domainSize": 10,
+        "match": 9,
+        "mismatch": 1,
+        "sampleDiffs": [
+          {
+            "i": 7,
+            "b3": 2,
+            "up": 6
+          }
+        ]
+      },
+      {
+        "name": "Quốc Ấn (10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Đường Phù (10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Quan (10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Phúc (10 stems)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Trù (10 stems)",
+        "domainSize": 10,
+        "match": 9,
+        "mismatch": 1,
+        "sampleDiffs": [
+          {
+            "i": 9,
+            "b3": 10,
+            "up": 11
+          }
+        ]
+      },
+      {
+        "name": "Lưu Hà (10 stems: B3 T1 vs B3 legacy, upstream ABSENT)",
+        "domainSize": 10,
+        "match": 7,
+        "mismatch": 3,
+        "sampleDiffs": [
+          {
+            "i": 3,
+            "b3": 4,
+            "up": 8
+          },
+          {
+            "i": 6,
+            "b3": 8,
+            "up": 3
+          },
+          {
+            "i": 7,
+            "b3": 3,
+            "up": 4
+          }
+        ]
+      },
+      {
+        "name": "Triệt (10 stems pair sorted)",
+        "domainSize": 10,
+        "match": 10,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Mã (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Đào Hoa / Hàm Trì (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Hoa Cái (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Kiếp Sát (12 branches: B3 vs iztro adj / jiangqian12[5])",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Phá Toái (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Hồng Loan (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Hỷ (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Long Trì (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Phượng Các / Giải Thần(B3) vs Niên Giải(iztro) (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Khốc (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Hư (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Không (12 branches: yearBranch+1)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Đức (12 branches: B3 natal vs iztro suiqian12[9] / adj)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Nguyệt Đức (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Long Đức (12 branches: B3 Thái Tuế[7] vs upstream pulled suiqian12[7])",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Cô Thần (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Quả Tú (12 branches)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Chủ Thân (12 branches)",
+        "domainSize": 12,
+        "match": 11,
+        "mismatch": 1,
+        "sampleDiffs": [
+          {
+            "i": 6,
+            "b3": "Linh Tinh",
+            "up": "Hỏa Tinh"
+          }
+        ]
+      },
+      {
+        "name": "Tả Phù (12 months)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Hữu Bật (12 months)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Hình (12 months)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Diêu & Thiên Y (12 months)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thiên Giải (12 months)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Địa Giải (12 months)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Văn Xương (12 hours)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Văn Khúc (12 hours)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Địa Không (12 hours)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Địa Kiếp (12 hours)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Thai Phụ (12 hours)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      },
+      {
+        "name": "Phong Cáo (12 hours: B3 vs iztro forward vs setup.txt prose)",
+        "domainSize": 12,
+        "match": 12,
+        "mismatch": 0,
+        "sampleDiffs": []
+      }
+    ],
+    "hoaLinhGrid": {
+      "total": 288,
+      "hoaMatch": 168,
+      "linhMatch": 168,
+      "sampleMismatches": [
+        {
+          "br": "子",
+          "h": 1,
+          "isThuan": true,
+          "b3": [
+            "卯",
+            "酉"
+          ],
+          "up": [
+            "卯",
+            "亥"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 1,
+          "isThuan": false,
+          "b3": [
+            "丑",
+            "亥"
+          ],
+          "up": [
+            "卯",
+            "亥"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 2,
+          "isThuan": true,
+          "b3": [
+            "辰",
+            "申"
+          ],
+          "up": [
+            "辰",
+            "子"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 2,
+          "isThuan": false,
+          "b3": [
+            "子",
+            "子"
+          ],
+          "up": [
+            "辰",
+            "子"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 3,
+          "isThuan": true,
+          "b3": [
+            "巳",
+            "未"
+          ],
+          "up": [
+            "巳",
+            "丑"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 3,
+          "isThuan": false,
+          "b3": [
+            "亥",
+            "丑"
+          ],
+          "up": [
+            "巳",
+            "丑"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 4,
+          "isThuan": true,
+          "b3": [
+            "午",
+            "午"
+          ],
+          "up": [
+            "午",
+            "寅"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 4,
+          "isThuan": false,
+          "b3": [
+            "戌",
+            "寅"
+          ],
+          "up": [
+            "午",
+            "寅"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 5,
+          "isThuan": true,
+          "b3": [
+            "未",
+            "巳"
+          ],
+          "up": [
+            "未",
+            "卯"
+          ]
+        },
+        {
+          "br": "子",
+          "h": 5,
+          "isThuan": false,
+          "b3": [
+            "酉",
+            "卯"
+          ],
+          "up": [
+            "未",
+            "卯"
+          ]
+        }
+      ]
+    },
+    "anQuangThienQuyGrid": {
+      "total": 360,
+      "anQuangMatch": 360,
+      "thienQuyMatch": 60
+    },
+    "trangSinhStarts": {
+      "total": 10,
+      "match": 10
+    },
+    "keyDiscrepanciesAndWitnesses": [
+      {
+        "star": "Thiên Khôi / Thiên Việt (天魁/天钺)",
+        "domainResult": "iztro native TIANKUI_TABLE matches B3 10/10; upstream applySchoolKuiyue (KY_ARR1) matches B3 9/10 (differs at Tân).",
+        "upstreamBehavior": "algorithm.ts:372-401 calls applySchoolKuiyue using SCHOOL_AX.KY_ARR1[8]=[3,7] -> Tân sets Khôi=Dần(2), Việt=Ngọ(6) (swapped vs iztro/B3). KY_ARR2/3/4 exist in school-tables.generated.ts but school-config.ts kuiyueSchool is unwired.",
+        "b3Behavior": "khoiMap.json / vietMap.json: Canh=[Sửu(1),Mùi(7)], Tân=[Ngọ(6),Dần(2)] (uses 0-based -> 1-based [2,8] and [7,3]).",
+        "b3Witnesses": "B3 TU_VI_SCHOOL_VARIANTS.md notes Canh=Sửu/Mùi & Tân=Ngọ/Dần agrees with Toàn Thư Qing WS2 & Ming W1; Tân Biên T1 §8.10 is the exception at Canh (Ngọ/Dần)."
+      },
+      {
+        "star": "Hỏa Tinh / Linh Tinh (火星/铃星)",
+        "domainResult": "168/288 (58.33%) across 12 yearBranches × 12 hours × 2 polarity-gender flags (isThuan).",
+        "upstreamBehavior": "iztro & upstream always count forward with birth hour from start branches (Dần-Ngọ-Tuất: Sửu/Mão; Thân-Tý-Thìn: Dần/Tuất; Tị-Dậu-Sửu: Mão/Tuất; Hợi-Mão-Mùi: Dậu/Tuất).",
+        "b3Behavior": "tuviRules.mjs:170-179 uses identical start branches (hybrid Dậu/Tuất for Hợi-Mão-Mùi rather than T1 literal Dần/Tuất), but counts Hỏa +h / Linh -h when isThuan and swaps (-h / +h) when !isThuan (matching T1 direction rule).",
+        "b3Witnesses": "TU_VI_SCHOOL_VARIANTS.md & v3-f01-independent-placement-audit: B3 directional reversal aligns with T1 Tân Biên; Hợi-Mão-Mùi Dậu/Tuất start aligns with modern/Toàn Thư convention."
+      },
+      {
+        "star": "Thiên Quý (天贵)",
+        "domainResult": "60/360 (16.67%) across 12 Văn Khúc positions × 30 lunar days (matches only on days 1, 7, 13, 19, 25).",
+        "upstreamBehavior": "iztro / upstream places Thiên Quý forward from Văn Khúc by (day - 2) steps: fixIndex(vanKhuc + day - 2).",
+        "b3Behavior": "tuviRules.mjs:207 places Thiên Quý backward from Văn Khúc: fixChi(vanKhuc - day + 2). (Both engines agree 360/360 on Ân Quang = vanXuong + day - 2.)",
+        "b3Witnesses": "docs/knowledge/research/v3-f01-source-closure/THIEN_QUY_SOURCE_AUDIT.md classifies T1 Tân Biên semantics as SOURCE_AMBIGUOUS (96/97 F-01 placement coverage withheld on thien_quy pending resolution); modern software forward rule is recorded separately as N-M-QUY."
+      },
+      {
+        "star": "Thiên Trù (天厨)",
+        "domainResult": "9/10 birth-year stems match; differs at Quý (9).",
+        "upstreamBehavior": "iztro & SCHOOL_AX.TC[10] = 12 (1-based Hợi, 0-based 11; formula \"癸豬堂\").",
+        "b3Behavior": "tuviRules.mjs:218 sets Quý -> 11 (1-based Tuất, 0-based 10), matching T1 Tân Biên §8.32 literal table.",
+        "b3Witnesses": "v3-f01-final-placement-and-boundary-audit/ENGINE_COMPARISONS.md: explicitly evidenced named-source variant (SOURCE_VARIANT) between T1 Tuất and modern/QS Hợi."
+      },
+      {
+        "star": "Chủ Mệnh (命主)",
+        "domainResult": "Table values match 12/12, but anchor branch differs -> 2,364/26,328 (8.98%) matches in v4.0-13d.",
+        "upstreamBehavior": "iztro & algorithm.ts:MING_ZHU_TABLE lookup by Mệnh-palace earthly branch (menhChi).",
+        "b3Behavior": "tuviRules.mjs:268-274 defaults to school.chuMenhBy = \"yearChi\" (birth-year branch), with explicit opt-in school.chuMenhBy = \"menhChi\".",
+        "b3Witnesses": "TU_VI_SCHOOL_VARIANTS.md documents Sơn Khiêm / Toàn Tập (yearChi) vs Tử Vi Đẩu Số Toàn Thư (menhChi) as an open dual convention."
+      },
+      {
+        "star": "Chủ Thân (身主)",
+        "domainResult": "11/12 year branches match; differs at Ngọ -> 18,192/26,328 (69.10%) matches in v4.0-13d (all 8,136 mismatches are Canh-Ngọ 1990 lunar-year charts).",
+        "upstreamBehavior": "iztro & algorithm.ts:SHEN_ZHU_TABLE map Ngọ -> Hỏa Tinh (火星).",
+        "b3Behavior": "tuviRules.mjs:269 maps Ngọ -> Linh Tinh (đã chốt P0; TU_VI_SCHOOL_VARIANTS.md cites Kabala, Học viện lý số, tracuulasotuvi).",
+        "b3Witnesses": "TU_VI_SCHOOL_VARIANTS.md notes Hỏa Tinh at Ngọ was flagged as an engine error in P0 cleanup."
+      },
+      {
+        "star": "Lưu Hà (流霞)",
+        "domainResult": "7/10 between B3 T1 default and B3 legacy; ABSENT in upstream & iztro.",
+        "upstreamBehavior": "Not placed anywhere in iztro or lib/ziwei/.",
+        "b3Behavior": "tuviRules.mjs:243 + schoolProfile.js:39-42 defaults to t1-tan-bien-8-31 [10,11,8,5,6,7,9,4,12,3] (OD-CALC-LH-01, #236) vs legacy [10,11,8,9,6,7,4,5,12,3] (differs at Đinh, Canh, Tân).",
+        "b3Witnesses": "v3-luu-ha-source-authority/FINDINGS.md & LUU_HA_DECISION_DELTA.md: T1 p.16 §8.31 verified in working text/PDF; legacy Đinh/Canh/Tân lacks recovered historical authority."
+      },
+      {
+        "star": "Văn Tinh / Lưu Niên Văn Tinh (文星)",
+        "domainResult": "Natal Văn Tinh in B3 vs ABSENT as natal star in upstream & iztro.",
+        "upstreamBehavior": "Absent from natal chart; SCHOOL_AX.LIUCHANG = [0,6,7,9,10,9,10,12,1,3,4] matches B3 stem row numerically (with Nhâm=Dần) but is explicitly reserved for horary 流昌 in upstream.",
+        "b3Behavior": "tuviRules.mjs:222-224 places natal Văn Tinh by birth-year stem (school.vanTinhNham = \"dan\" | \"dau\").",
+        "b3Witnesses": "TU_VI_SCHOOL_VARIANTS.md: Mậu Thân/Kỷ Dậu confirmed across 3 VN sources; Nhâm Dần vs Dậu kept as configurable school variant."
+      },
+      {
+        "star": "Phong Cáo (封诰)",
+        "domainResult": "12/12 runtime match between B3 and iztro/upstream code; iztro documentation defect detected.",
+        "upstreamBehavior": "iztro runtime places Phong Cáo at fixIndex(vanKhuc - 2) (same as B3 tuviRules.mjs:205), verified across o1 fixtures; SCHOOL_AX.FG is a dead/mislabeled table.",
+        "b3Behavior": "tuviRules.mjs:205 fixChi(vanKhuc - 2). Note: iztro setup.txt §19 prose erroneously states counting counter-clockwise while code counts forward (2 + hour) matching B3.",
+        "b3Witnesses": "Verified by external-observed o1 runtime fixtures + B3 Ref001 placement audit."
+      },
+      {
+        "star": "Giải Thần (解神) vs Niên Giải (年解)",
+        "domainResult": "12/12 match between B3 Giải Thần and upstream/iztro Niên Giải (10 - yearBranch); upstream ALSO places monthly 解神.",
+        "upstreamBehavior": "iztro/upstream emits BOTH 年解 (year-branch, 10 - yearBranch) AND monthly 解神 (SCHOOL_AX.JS = [9,9,11,11,1,1,3,3,5,5,7,7] 1-based by effective lunar month).",
+        "b3Behavior": "tuviRules.mjs:203 emits ONLY year-branch Giải Thần (fixChi(11 - chiYearIndex + 1)); no monthly Giải Thần.",
+        "b3Witnesses": "v3-f01-final-placement-and-boundary-audit: B3 giai_than mapped to iztro 年解, monthly 解神 not placed in B3."
+      },
+      {
+        "star": "Trường Sinh 12 (长生十二神 — Thủy vs Thổ)",
+        "domainResult": "10/10 start branches (5 bureaus × 2 directions) match.",
+        "upstreamBehavior": "SCHOOL_AX.SECS starts Thủy-2 at Thân(9), Mộc-3 at Hợi(12), Kim-4 at Tị(6), Thổ-5 at Thân(9), Hỏa-6 at Dần(3); uses isThuan (Yang-M/Yin-F forward, else reverse). school-config.ts changshengSchool (\"shui-tu\"|\"huo-tu\") is unwired.",
+        "b3Behavior": "tuviRules.mjs:136-137 tsStart = {2:9, 3:12, 4:6, 5:9, 6:3} (1-based) + isThuan -> identical Thủy-Thổ co-palace at Thân.",
+        "b3Witnesses": "Confirmed across both engines; Hỏa-Thổ co-palace alternative exists only as unwired type option in upstream."
+      },
+      {
+        "star": "Bác Sĩ 12 (博士十二神)",
+        "domainResult": "12/12 positions × 2 directions match (start Lộc Tồn, forward if isThuan else reverse).",
+        "upstreamBehavior": "shier-shen.ts BOSHI_SHEN: [博士,力士,青龙,小耗,将军,奏书,飞廉,喜神,病符,大耗,伏兵,官府]. Also emits 蜚廉 by yearBranch in adjectiveStars and natal 大耗 at suiPo±1 via applySchoolDahao.",
+        "b3Behavior": "tuviRules.mjs:143-148 bsArray.json places [Bác Sĩ..Quan Phủ] (last member Quan Phủ = quan_phu_1ee7 = 官府). Does not place separate year-branch Phi Liêm or suiPo±1 Đại Hao.",
+        "b3Witnesses": "v3-f01-supporting-placement-audit: B3 & iztro match on Quan Phủ (官府); T1 literal text printed Quan Phù (flagged SOURCE_AMBIGUOUS in B3 supporting audit)."
+      },
+      {
+        "star": "Thái Tuế 12 (太岁十二神) vs Tuế Tiền 12 (岁前十二神) & Tướng Tiền 12",
+        "domainResult": "Divergent ring structure; Long Đức (year+7) & Kiếp Sát (jiangXing+5) match 12/12.",
+        "upstreamBehavior": "iztro suiqian12 = [岁建,晦气,丧门,贯索,官符,小耗,岁破,龙德,白虎,天德,吊客,病符]; jiangqian12 = [将星,攀鞍,岁驿,息神,华盖,劫煞,灾煞,天煞,指背,咸池,月煞,亡神]. algorithm.ts:562-566 pulls ONLY 龙德 (suiqian12[7]) + 劫煞 (jiangqian12[5]) into palace.stars and adds 大耗 via applySchoolDahao (suiPo ± 1 by year parity).",
+        "b3Behavior": "tuviRules.mjs:151-157 emits full VN Thái Tuế ring [Thái Tuế, Thiếu Dương, Tang Môn, Thiếu Âm, Quan Phù, Tử Phù, Tuế Phá, Long Đức, Bạch Hổ, Phúc Đức, Điếu Khách, Trực Phù]; omits Tướng Tiền 12 ring (emits natal Đào Hoa, Hoa Cái, Kiếp Sát, Thiên Mã individually).",
+        "b3Witnesses": "Tuế Tiền vs Thái Tuế ring divergence matches Taiwanese/Chinese Ziwei vs VN Tử Vi convention; natal Đào Hoa/Hoa Cái/Kiếp Sát positions still match 12/12."
+      },
+      {
+        "star": "Tuần Không & Triệt Lộ (旬空 & 截空)",
+        "domainResult": "26,328/26,328 exact two-palace match in v4.0-13d after upstream patches.",
+        "upstreamBehavior": "Native iztro places ONLY single 旬空 (no 副旬) and single 截空 (JK_ARR1). Upstream algorithm.ts:413-453 adds 副旬 (applySchoolFuxun -> odd/even adjacent branch) and 副截 + swaps 截空/副截 on odd stems (applySchoolJiekong, JK_ARR2).",
+        "b3Behavior": "tuviRules.mjs:262-266 sets palace flags isTuan (2 adjacent branches) and isTriet (2 adjacent branches by Ngũ Hổ/stem pair).",
+        "b3Witnesses": "Dataset v4.0-13d verification confirms 26,328/26,328 agreement on both Tuần and Triệt palace pairs."
+      },
+      {
+        "star": "Tam Thai/Bát Tọa, Thiên Tài/Thiên Thọ, Thiên Thương/Thiên Sứ, Thiên La/Địa Võng, Đẩu Quân",
+        "domainResult": "Tam Thai/Bát Tọa, Thiên Tài/Thiên Thọ, Thiên Thương/Thiên Sứ match 100% in runtime observations; Thiên La/Địa Võng & natal Đẩu Quân are B3-only.",
+        "upstreamBehavior": "iztro/upstream emits Tam Thai (taPhu + day - 1), Bát Tọa (huuBat - day + 1), Thiên Tài (menh + yearBranch), Thiên Thọ (than + yearBranch), Thiên Thương/Thiên Sứ (fixed menh+5 / menh+7 under algorithm=\"default\"; school-config tianshiTianshang=\"zhongzhou\" unwired). Does NOT emit natal Thiên La, Địa Võng, or natal Đẩu Quân (SCHOOL_AX.ZNDJ is uncalled).",
+        "b3Behavior": "tuviRules.mjs:212-231 emits all of those plus natal Đẩu Quân (thaiTuePos - anSaoMonth + hour), Thiên La (Thìn 5), Địa Võng (Tuất 11). B3 schoolProfile.thienThuongSwap=false is documentary only.",
+        "b3Witnesses": "o1/o2 runtime observations verify Tam Thai, Bát Tọa, Thiên Tài, Thiên Thọ, Thiên Thương, Thiên Sứ parity."
+      },
+      {
+        "star": "Stars Exclusive to One Engine & Time/Solar Modules",
+        "domainResult": "Presence asymmetry + China DST / True Solar Time modules absent in B3.",
+        "upstreamBehavior": "Upstream-only stars: monthly 解神, 天巫, 天月, 阴煞, Tướng Tiền 12 (将星..亡神), suiqian12 (岁建/晦气/贯索/岁破..), year-branch 蜚廉, natal 大耗 (suiPo±1). Time modules: dst-cn.ts (XLS_CN Mainland DST spans 1986-1991 etc., 1988 starts 4/10 vs IANA 4/17, prompts only — never auto-subtracts 1h), clock-adjust.ts, true-solar-time.ts (NOAA EoT + longitude + 4-mode resolveZiweiDayOffset), lunar-solar.ts (1900-2050).",
+        "b3Behavior": "B3-only stars: natal Văn Tinh, Lưu Hà, Đẩu Quân, Thiên La, Địa Võng, Thái Tuế ring (Thiếu Dương, Thiếu Âm, Quan Phù, Tử Phù, Phúc Đức, Trực Phù). B3 time: hourBranchIndex (23h=Tí keeping civil date keepSolarDate) + calendarProfiles (UTC+7 vs UTC+8).",
+        "b3Witnesses": "B3 TU_VI_SCHOOL_VARIANTS.md & CALENDAR_BOUNDARIES.md record keepSolarDate and UTC+7 Vietnamese civil calendar conventions."
+      }
+    ],
+    "timeSolarAndDstModules": {
+      "upstreamModules": {
+        "dst-cn.ts": {
+          "table": "XLS_CN",
+          "scope": "Mainland China DST spans (1986-1991 historical spans)",
+          "behavior": "Prompts user only; never auto-subtracts 1h",
+          "knownBoundaryDivergence": "1988 DST start coded as 1988-04-10 vs IANA tzdb 1988-04-17"
+        },
+        "clock-adjust.ts": {
+          "behavior": "Pure DST / historical timezone clock offset helper"
+        },
+        "true-solar-time.ts": {
+          "formula": "NOAA Equation of Time + longitude solar offset",
+          "lateZishiModes": [
+            "next-day",
+            "current-day",
+            "all-current",
+            "day-cur-time-next"
+          ],
+          "resolver": "resolveZiweiDayOffset"
+        },
+        "lunar-solar.ts": {
+          "supportedYears": "1900-2050",
+          "calendarBackend": "lunar-javascript"
+        }
+      },
+      "b3Conventions": {
+        "hourHandling": "hourBranchIndex (23:00 maps to Tý while preserving civil date via keepSolarDate)",
+        "calendarProfiles": [
+          "UTC+7 (default Vietnam civil calendar)",
+          "UTC+8 (comparison profile; 1984-10L flagged UNRESOLVED in astro-utc8-v1.json)"
+        ],
+        "supportedYears": "1960-2199"
+      }
+    }
+  },
+  "schoolConfigsAndTables": {
+    "upstreamConfigSwitches": {
+      "declaredCount": 10,
+      "keys": [
+        "brightnessSchool",
+        "gengYearSihua",
+        "tianmaSchool",
+        "tiankongSchool",
+        "jiekongSchool",
+        "kuiyueSchool",
+        "tianshiTianshang",
+        "changshengSchool",
+        "lateZishi",
+        "leapMonth"
+      ],
+      "defaults": {
+        "brightnessSchool": "default (resolved to SB_QS since 2026-10-20)",
+        "gengYearSihua": "GYWYT",
+        "tianmaSchool": "year-branch",
+        "tiankongSchool": "normal",
+        "jiekongSchool": "double",
+        "kuiyueSchool": "qs1",
+        "tianshiTianshang": "normal",
+        "changshengSchool": "yin-yang-shun-ni",
+        "lateZishi": "next-day",
+        "leapMonth": "split"
+      },
+      "effectivelyWiredInGenerateChart": [
+        "leapMonth",
+        "brightnessSchool"
+      ],
+      "unwiredStubsInOssSnapshot": [
+        "gengYearSihua",
+        "tianmaSchool",
+        "tiankongSchool",
+        "jiekongSchool",
+        "kuiyueSchool",
+        "tianshiTianshang",
+        "changshengSchool",
+        "lateZishi"
+      ],
+      "unwiredNote": "algorithm.ts comments reference a private/omitted school-patches module; only applySchoolKuiyue(KY_ARR1), applySchoolJiekong(JK_ARR2), applySchoolDahao, applySchoolFuxun, and leapMonth/brightnessSchool execute in OSS generateChart()."
+    },
+    "b3ConfigSwitches": {
+      "declaredCount": 10,
+      "id": "vn-tam-hop-default",
+      "keys": [
+        "chuMenhBy",
+        "chuThanNgo",
+        "ducBy",
+        "phaToaiBy",
+        "duongPhuBy",
+        "vanTinhNham",
+        "leapMonth",
+        "tyHour",
+        "thienThuongSwap",
+        "luuHaTable"
+      ],
+      "effectivelyWiredInCalculateTuVi": [
+        "chuMenhBy",
+        "vanTinhNham",
+        "luuHaTable"
+      ],
+      "documentaryOnlyKeys": [
+        "chuThanNgo",
+        "ducBy",
+        "phaToaiBy",
+        "duongPhuBy",
+        "leapMonth",
+        "tyHour",
+        "thienThuongSwap"
+      ]
+    },
+    "tuHoaOrdering": "Both upstream (SI_HUA_TABLE / SCHOOL_AX.SHB) and B3 (tuHoaMap.json / profiles.v1.json) strictly use [Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ]. No school table permutes slot order itself.",
+    "tuHoaDefaultMatch": "40/40 (10 stems × 4 slots) identical between upstream SI_HUA_TABLE, iztro, and B3 RUNTIME_ENGINE (tuHoaMap.json).",
+    "upstreamShbVariantsCount": 16,
+    "upstreamShbVariants": [
+      {
+        "key": "SHB_ARR_JLPWY",
+        "stemScope": "Giáp",
+        "starsCn": [
+          "廉贞",
+          "破军",
+          "武曲",
+          "太阳"
+        ],
+        "starIds": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ]
+      },
+      {
+        "key": "SHB_ARR_JLPQY",
+        "stemScope": "Giáp",
+        "starsCn": [
+          "廉贞",
+          "破军",
+          "文曲",
+          "太阳"
+        ],
+        "starIds": [
+          "liem_trinh",
+          "pha_quan",
+          "van_khuc",
+          "thai_duong"
+        ]
+      },
+      {
+        "key": "SHB_ARR_WTYYOUJ",
+        "stemScope": "Mậu",
+        "starsCn": [
+          "贪狼",
+          "太阴",
+          "右弼",
+          "天机"
+        ],
+        "starIds": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ]
+      },
+      {
+        "key": "SHB_ARR_WTYYANGJ",
+        "stemScope": "Mậu",
+        "starsCn": [
+          "贪狼",
+          "太阴",
+          "太阳",
+          "天机"
+        ],
+        "starIds": [
+          "tham_lang",
+          "thai_am",
+          "thai_duong",
+          "thien_co"
+        ]
+      },
+      {
+        "key": "SHB_ARR_GYWYT",
+        "stemScope": "Canh",
+        "starsCn": [
+          "太阳",
+          "武曲",
+          "太阴",
+          "天同"
+        ],
+        "starIds": [
+          "thai_duong",
+          "vu_khuc",
+          "thai_am",
+          "thien_dong"
+        ]
+      },
+      {
+        "key": "SHB_ARR_GYWTY",
+        "stemScope": "Canh",
+        "starsCn": [
+          "太阳",
+          "武曲",
+          "天同",
+          "太阴"
+        ],
+        "starIds": [
+          "thai_duong",
+          "vu_khuc",
+          "thien_dong",
+          "thai_am"
+        ]
+      },
+      {
+        "key": "SHB_ARR_GYWFT",
+        "stemScope": "Canh",
+        "starsCn": [
+          "太阳",
+          "武曲",
+          "天府",
+          "天同"
+        ],
+        "starIds": [
+          "thai_duong",
+          "vu_khuc",
+          "thien_phu",
+          "thien_dong"
+        ]
+      },
+      {
+        "key": "SHB_ARR_GYWFX",
+        "stemScope": "Canh",
+        "starsCn": [
+          "太阳",
+          "武曲",
+          "天府",
+          "天相"
+        ],
+        "starIds": [
+          "thai_duong",
+          "vu_khuc",
+          "thien_phu",
+          "thien_tuong"
+        ]
+      },
+      {
+        "key": "SHB_ARR_GYWTX",
+        "stemScope": "Canh",
+        "starsCn": [
+          "太阳",
+          "武曲",
+          "天同",
+          "天相"
+        ],
+        "starIds": [
+          "thai_duong",
+          "vu_khuc",
+          "thien_dong",
+          "thien_tuong"
+        ]
+      },
+      {
+        "key": "SHB_ARR_XJYQC",
+        "stemScope": "Tân",
+        "starsCn": [
+          "巨门",
+          "太阳",
+          "文曲",
+          "文昌"
+        ],
+        "starIds": [
+          "cu_mon",
+          "thai_duong",
+          "van_khuc",
+          "van_xuong"
+        ]
+      },
+      {
+        "key": "SHB_ARR_XJYWC",
+        "stemScope": "Tân",
+        "starsCn": [
+          "巨门",
+          "太阳",
+          "武曲",
+          "文昌"
+        ],
+        "starIds": [
+          "cu_mon",
+          "thai_duong",
+          "vu_khuc",
+          "van_xuong"
+        ]
+      },
+      {
+        "key": "SHB_ARR_RLZFW",
+        "stemScope": "Nhâm",
+        "starsCn": [
+          "天梁",
+          "紫微",
+          "左辅",
+          "武曲"
+        ],
+        "starIds": [
+          "thien_luong",
+          "tu_vi",
+          "ta_phu",
+          "vu_khuc"
+        ]
+      },
+      {
+        "key": "SHB_ARR_RLZFW2",
+        "stemScope": "Nhâm",
+        "starsCn": [
+          "天梁",
+          "紫微",
+          "天府",
+          "武曲"
+        ],
+        "starIds": [
+          "thien_luong",
+          "tu_vi",
+          "thien_phu",
+          "vu_khuc"
+        ]
+      },
+      {
+        "key": "SHB_ARR_RLZXW",
+        "stemScope": "Nhâm",
+        "starsCn": [
+          "天梁",
+          "紫微",
+          "天相",
+          "武曲"
+        ],
+        "starIds": [
+          "thien_luong",
+          "tu_vi",
+          "thien_tuong",
+          "vu_khuc"
+        ]
+      },
+      {
+        "key": "SHB_ARR_GPJYT1",
+        "stemScope": "Quý",
+        "starsCn": [
+          "破军",
+          "巨门",
+          "太阴",
+          "贪狼"
+        ],
+        "starIds": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      },
+      {
+        "key": "SHB_ARR_GPJYT2",
+        "stemScope": "Quý",
+        "starsCn": [
+          "破军",
+          "巨门",
+          "太阳",
+          "贪狼"
+        ],
+        "starIds": [
+          "pha_quan",
+          "cu_mon",
+          "thai_duong",
+          "tham_lang"
+        ]
+      }
+    ],
+    "b3ProfilesVsUpstreamDefault": [
+      {
+        "profileId": "quanshu-ming-w1-ai",
+        "witness": "MING_W1_AI",
+        "diffsFromUpstreamDefault": [
+          {
+            "stem": "庚",
+            "slot": "科",
+            "b3Profile": "天同",
+            "upstreamDefault": "太阴"
+          },
+          {
+            "stem": "庚",
+            "slot": "忌",
+            "b3Profile": "天相",
+            "upstreamDefault": "天同"
+          },
+          {
+            "stem": "壬",
+            "slot": "科",
+            "b3Profile": "天府",
+            "upstreamDefault": "左辅"
+          }
+        ]
+      },
+      {
+        "profileId": "quanshu-qing-ws2",
+        "witness": "QING_WS2",
+        "diffsFromUpstreamDefault": [
+          {
+            "stem": "壬",
+            "slot": "科",
+            "b3Profile": "天府",
+            "upstreamDefault": "左辅"
+          }
+        ]
+      },
+      {
+        "profileId": "t1-tan-bien-8-23",
+        "witness": "T1_TANBIEN",
+        "diffsFromUpstreamDefault": [
+          {
+            "stem": "辛",
+            "slot": "权",
+            "b3Profile": "天梁",
+            "upstreamDefault": "太阳"
+          }
+        ]
+      },
+      {
+        "profileId": "iztro-nanpai-2f00e2ab",
+        "witness": "IZTRO_DOC",
+        "diffsFromUpstreamDefault": []
+      },
+      {
+        "profileId": "RUNTIME_ENGINE",
+        "witness": "RUNTIME",
+        "diffsFromUpstreamDefault": []
+      }
+    ],
+    "b3ToShbVariantCrosswalk": [
+      {
+        "b3ProfileId": "quanshu-ming-w1-ai",
+        "Canh": {
+          "b3": [
+            "太阳",
+            "武曲",
+            "天同",
+            "天相"
+          ],
+          "matchingUpstreamKey": "SHB_ARR_GYWTX",
+          "upstreamStars": [
+            "太阳",
+            "武曲",
+            "天同",
+            "天相"
+          ],
+          "exactMatch": true
+        },
+        "Nham": {
+          "b3": [
+            "天梁",
+            "紫微",
+            "天府",
+            "武曲"
+          ],
+          "matchingUpstreamKey": "SHB_ARR_RLZFW2",
+          "upstreamStars": [
+            "天梁",
+            "紫微",
+            "天府",
+            "武曲"
+          ],
+          "exactMatch": true
+        }
+      },
+      {
+        "b3ProfileId": "quanshu-qing-ws2",
+        "Canh": {
+          "b3": [
+            "太阳",
+            "武曲",
+            "太阴",
+            "天同"
+          ],
+          "matchingUpstreamKey": "SHB_ARR_GYWYT",
+          "upstreamStars": [
+            "太阳",
+            "武曲",
+            "太阴",
+            "天同"
+          ],
+          "exactMatch": true
+        },
+        "Nham": {
+          "b3": [
+            "天梁",
+            "紫微",
+            "天府",
+            "武曲"
+          ],
+          "matchingUpstreamKey": "SHB_ARR_RLZFW2",
+          "upstreamStars": [
+            "天梁",
+            "紫微",
+            "天府",
+            "武曲"
+          ],
+          "exactMatch": true
+        }
+      },
+      {
+        "b3ProfileId": "t1-tan-bien-8-23",
+        "Tan": {
+          "b3": [
+            "巨门",
+            "天梁",
+            "文曲",
+            "文昌"
+          ],
+          "matchingUpstreamKey": null,
+          "note": "Tân Quyền=天梁 appears ONLY in T1 Tân Biên PDF text layer; neither SHB_ARR_XJYQC [巨门,太阳,文曲,文昌] nor SHB_ARR_XJYWC [巨门,太阳,武曲,文昌] matches it."
+        }
+      }
+    ],
+    "deadOrMislabelledUpstreamTables": [
+      "SCHOOL_AX.TY: comment explicitly warns \"⚠️ 非天姚\" (star35 non-monotonic); actual chart uses 丑起正月顺.",
+      "SCHOOL_AX.FG: unverified 10-element row, not Phong Cáo (code computes vanKhuc - 2).",
+      "SCHOOL_AX.YS: 12-entry alternating table labeled 旬空(生年干); unwired (actual Fuxun/XunKong uses Sexagenary JiaZi decade).",
+      "SCHOOL_AX.ZNDJ / XIAOXIAN / SECS / LIUCHANG / LIUQU: present in school-tables.generated.ts with 0 call sites in lib/ziwei/.",
+      "school-data.ts SCHOOL_BRIGHTNESS_QS/XD1/ZZ/XD2: dead tables; header claims 1=寅 and 0=陷..7=庙 while arrays match 1=子 and 1=庙..7=陷."
+    ]
+  },
+  "brightnessAudit": {
+    "criticalTemporalDrift": {
+      "datasetDefault_2026_10_15": "SB_XD2 (5-grade: 庙/旺/平/闲/陷)",
+      "upstreamOssDefault_since_2026_10_20": "SB_QS (7-grade: 庙/旺/得/利/平/不/陷 — aligned with iztro except 天梁:巳=得 vs iztro/WQC=落陷)",
+      "sbQsVsSbXd2Agreement": "102/168 (66 major cells differ!)"
+    },
+    "major168MatrixComparisons": {
+      "SB_QS_vs_WQC": {
+        "exactLabelMatch": 167,
+        "diffsCount": 1,
+        "diffs": [
+          {
+            "star": "天梁",
+            "branch": "巳",
+            "qs": "得",
+            "wqc": "落陷"
+          }
+        ]
+      },
+      "iztroNative_vs_WQC": {
+        "exactLabelMatch": 168,
+        "diffsCount": 0
+      },
+      "SB_QS_vs_SB_XD2": {
+        "exactLabelMatch": 102,
+        "diffsCount": 66
+      },
+      "SB_QS_vs_SB_XD1": {
+        "exactLabelMatch": 148,
+        "diffsCount": 20
+      },
+      "SB_QS_vs_SB_ZZ": {
+        "exactLabelMatch": 105,
+        "diffsCount": 63
+      },
+      "SB_QS_vs_DEFAULT_BRIGHTNESS": {
+        "exactLabelMatch": 142,
+        "diffsCount": 26
+      },
+      "SB_QS_vs_J2_W2": {
+        "exactLabelMatch": 146,
+        "unresolvedOrIdleInW2": 9,
+        "polarityConflict": 0,
+        "diffsCount": 13
+      },
+      "B3_starStatus_vs_SB_QS": {
+        "exactClassMatch": 54,
+        "polarityConflict": 17,
+        "neutralBoundary": 97,
+        "conflicts": [
+          {
+            "star": "天机",
+            "branch": "丑",
+            "b3": "Đ",
+            "qs": "陷",
+            "tb": "Đắc địa",
+            "wqc": "落陷",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "天机",
+            "branch": "寅",
+            "b3": "H",
+            "qs": "得",
+            "tb": "Hãm địa",
+            "wqc": "得地",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "天机",
+            "branch": "未",
+            "b3": "Đ",
+            "qs": "陷",
+            "tb": "Đắc địa",
+            "wqc": "落陷",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "太阳",
+            "branch": "申",
+            "b3": "H",
+            "qs": "得",
+            "tb": "Hãm địa",
+            "wqc": "得地",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "太阴",
+            "branch": "寅",
+            "b3": "H",
+            "qs": "旺",
+            "tb": "Hãm địa",
+            "wqc": "旺",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "贪狼",
+            "branch": "子",
+            "b3": "H",
+            "qs": "旺",
+            "tb": "Hãm địa",
+            "wqc": "旺",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "贪狼",
+            "branch": "午",
+            "b3": "H",
+            "qs": "旺",
+            "tb": "Hãm địa",
+            "wqc": "旺",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "巨门",
+            "branch": "巳",
+            "b3": "H",
+            "qs": "旺",
+            "tb": "Hãm địa",
+            "wqc": "旺",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "天梁",
+            "branch": "巳",
+            "b3": "H",
+            "qs": "得",
+            "tb": "Hãm địa",
+            "wqc": "落陷",
+            "classification": "VARIANT",
+            "w1c": "平和",
+            "iz3": "陷",
+            "w1v": "陷",
+            "disputes": [
+              "DR-T06",
+              "DR-T11",
+              "DR-T15",
+              "DR-T16",
+              "DR-T22"
+            ]
+          },
+          {
+            "star": "天梁",
+            "branch": "申",
+            "b3": "V",
+            "qs": "陷",
+            "tb": "Vượng địa",
+            "wqc": "落陷",
+            "classification": "HARD_CONFLICT",
+            "w1c": "落陷",
+            "iz3": "陷",
+            "w1v": "陷",
+            "disputes": [
+              "DR-H12",
+              "DR-T02"
+            ]
+          },
+          {
+            "star": "天梁",
+            "branch": "酉",
+            "b3": "H",
+            "qs": "得",
+            "tb": "Hãm địa",
+            "wqc": "得地",
+            "classification": "HARD_CONFLICT",
+            "w1c": "得地",
+            "iz3": "地",
+            "w1v": "NOT_STATED",
+            "disputes": [
+              "DR-H13",
+              "DR-T06"
+            ]
+          },
+          {
+            "star": "七杀",
+            "branch": "卯",
+            "b3": "H",
+            "qs": "旺",
+            "tb": "Hãm địa",
+            "wqc": "旺",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "七杀",
+            "branch": "辰",
+            "b3": "H",
+            "qs": "庙",
+            "tb": "Hãm địa",
+            "wqc": "庙",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "七杀",
+            "branch": "酉",
+            "b3": "H",
+            "qs": "旺",
+            "tb": "Hãm địa",
+            "wqc": "旺",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "七杀",
+            "branch": "戌",
+            "b3": "H",
+            "qs": "庙",
+            "tb": "Hãm địa",
+            "wqc": "庙",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "破军",
+            "branch": "寅",
+            "b3": "H",
+            "qs": "得",
+            "tb": "Hãm địa",
+            "wqc": "得地",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          },
+          {
+            "star": "破军",
+            "branch": "申",
+            "b3": "H",
+            "qs": "得",
+            "tb": "Hãm địa",
+            "wqc": "得地",
+            "classification": null,
+            "w1c": null,
+            "iz3": null,
+            "w1v": null,
+            "disputes": []
+          }
+        ]
+      },
+      "B3_starStatus_vs_SB_XD2": {
+        "exactClassMatch": 60,
+        "polarityConflict": 18,
+        "neutralBoundary": 90
+      },
+      "B3_starStatus_vs_iztroNative": {
+        "exactClassMatch": 55,
+        "polarityConflict": 16
+      }
+    },
+    "thienLuongTiDetail": {
+      "cellId": "thien_luong:Tị",
+      "star": "thien_luong",
+      "starHan": "天梁",
+      "branch": "Tị",
+      "branchHan": "巳",
+      "branchIndex": 6,
+      "witnesses": {
+        "TB": {
+          "status": "Hãm địa",
+          "code": "H",
+          "explicit": true,
+          "locator": {
+            "file": "tanbien.txt (private retypeset text; not in the repository; OD-SRC-TB-01)",
+            "line": 2154,
+            "section": "§3.12",
+            "page": 38,
+            "lineSha256": "a138216fe6cd031952464a679f1fdd4de3bc062ebfd4a06012c9c0c6a2f45079"
+          }
+        },
+        "WQC": {
+          "status": "落陷",
+          "explicit": true,
+          "locator": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:134"
+        },
+        "W1C": {
+          "status": "平和",
+          "explicit": true,
+          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:192"
+        },
+        "J2": {
+          "status": "NOT_STATED",
+          "explicit": false,
+          "locator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:334-338",
+          "w2ProfileStatus": "UNRESOLVED",
+          "w2Reason": "OVERLAY_ONLY",
+          "overlay": [
+            "閑"
+          ]
+        },
+        "IZ3": {
+          "status": "陷",
+          "explicit": true,
+          "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:288"
+        },
+        "W1V": {
+          "status": "陷",
+          "explicit": true,
+          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:71"
+        }
+      },
+      "dependent": {
+        "IZT": {
+          "key": "xian",
+          "glossInferred": "陷",
+          "locator": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/data/stars.ts:68",
+          "arrayIndex": 3,
+          "note": "modern software table; label-for-label copy of the WQC chart after the abbreviation fold; not an independent witness"
+        }
+      },
+      "explicitWitnesses": [
+        "TB",
+        "WQC",
+        "W1C",
+        "IZ3",
+        "W1V"
+      ],
+      "detectionClasses": {
+        "TB": "-",
+        "WQC": "-",
+        "W1C": "0",
+        "IZ3": "-",
+        "W1V": "-"
+      },
+      "chineseLabelKeys": [
+        "平",
+        "陷"
+      ],
+      "hardPairs": [],
+      "hardKinds": [],
+      "classification": "VARIANT",
+      "classificationReason": "CHINESE_LABELS_DIFFER",
+      "priorAuthorityDisposition": "SOURCE_VARIANT",
+      "disputes": [
+        "DR-T06",
+        "DR-T11",
+        "DR-T15",
+        "DR-T16",
+        "DR-T22"
+      ]
+    },
+    "supportingStarsBrightness": {
+      "b3StarStatusTotalRows": 22,
+      "b3StarStatusNamedStars": [
+        "Tử Vi",
+        "Thiên Cơ",
+        "Thái Dương",
+        "Vũ Khúc",
+        "Thiên Đồng",
+        "Liêm Trinh",
+        "Thiên Phủ",
+        "Thái Âm",
+        "Tham Lang",
+        "Cự Môn",
+        "Thiên Tướng",
+        "Thiên Lương",
+        "Thất Sát",
+        "Phá Quân",
+        "Văn Khúc",
+        "Văn Xương",
+        "Thiên Mã",
+        "Lộc Tồn",
+        "Hóa Lộc",
+        "Hóa Khoa",
+        "Hóa Quyền",
+        "Hóa Kỵ"
+      ],
+      "upstreamNamedGradedStarsPerTable": {
+        "QS": 58,
+        "XD1": 58,
+        "ZZ": 58,
+        "XD2": 58
+      },
+      "upstreamNonZeroArrayRowsPerTable": {
+        "QS": 59,
+        "XD1": 59,
+        "ZZ": 59,
+        "XD2": 59,
+        "unmappedRowIndex": 49,
+        "duplicatesRowIndex": 82,
+        "duplicatesStar": "咸池",
+        "note": "58 named stars mapped in SCHOOL_STAR_ID_TO_NAME (14 major + 44 supporting) across 59 non-zero array rows; SB_QS/XD1/ZZ/XD2 include unmapped non-zero row index 49 duplicating row 82 (咸池)."
+      },
+      "lingXingCopyBugInQs": "In SB_QS (and iztro), 铃星 copies 火星 brightness verbatim [陷,得,庙,利,...]; SB_XD2 gives distinct 铃星 values [陷,平,庙,旺,...].",
+      "kinhDaSpanDifference": "擎羊/陀罗 grade 8 non-empty palaces in SB_QS/SB_ZZ/SB_XD2 vs 12 in SB_XD1.",
+      "b3UnsourcedSupportingAndTuHoa": {
+        "note": "B3 starStatus.json includes 8 non-major rows (Văn Xương, Văn Khúc, Thiên Mã, Lộc Tồn + 4 Tứ Hóa); upstream NEVER assigns brightness grades to Tứ Hóa stars, while mapping 58 named graded stars (14 major + 44 supporting/minor) across 59 non-zero array rows (unmapped row 49 duplicates row 82 咸池).",
+        "provenanceRef": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+        "b3SupportingProvenanceKeys": [
+          "meta",
+          "polarityRule",
+          "provenanceLabel",
+          "majorTable",
+          "supportingRows",
+          "conflictSplitTotals",
+          "luminaryFanbei",
+          "omittedRows"
+        ]
+      },
+      "comparisonRows": {
+        "Văn Xương": {
+          "b3Row": [
+            "Đ",
+            "H",
+            "H",
+            "Đ",
+            "Đ",
+            "H",
+            "Đ",
+            "H",
+            "Đ",
+            "Đ",
+            "Đ",
+            "Đ"
+          ],
+          "qsRow": [
+            "得",
+            "庙",
+            "陷",
+            "利",
+            "得",
+            "庙",
+            "陷",
+            "利",
+            "得",
+            "庙",
+            "陷",
+            "利"
+          ],
+          "xd2Row": [
+            "旺",
+            "庙",
+            "陷",
+            "平",
+            "旺",
+            "庙",
+            "闲",
+            "平",
+            "旺",
+            "庙",
+            "陷",
+            "平"
+          ],
+          "izRow": [
+            "得",
+            "庙",
+            "陷",
+            "利",
+            "得",
+            "庙",
+            "陷",
+            "利",
+            "得",
+            "庙",
+            "陷",
+            "利"
+          ]
+        },
+        "Văn Khúc": {
+          "b3Row": [
+            "Đ",
+            "H",
+            "Đ",
+            "Đ",
+            "H",
+            "H",
+            "H",
+            "Đ",
+            "Đ",
+            "Đ",
+            "Đ",
+            "H"
+          ],
+          "qsRow": [
+            "得",
+            "庙",
+            "平",
+            "旺",
+            "得",
+            "庙",
+            "陷",
+            "旺",
+            "得",
+            "庙",
+            "陷",
+            "旺"
+          ],
+          "xd2Row": [
+            "庙",
+            "旺",
+            "陷",
+            "平",
+            "旺",
+            "庙",
+            "平",
+            "旺",
+            "旺",
+            "庙",
+            "陷",
+            "平"
+          ],
+          "izRow": [
+            "得",
+            "庙",
+            "平",
+            "旺",
+            "得",
+            "庙",
+            "陷",
+            "旺",
+            "得",
+            "庙",
+            "陷",
+            "旺"
+          ]
+        },
+        "Thiên Mã": {
+          "b3Row": [
+            null,
+            null,
+            "Đ",
+            null,
+            null,
+            "Đ",
+            null,
+            null,
+            "Đ",
+            null,
+            null,
+            "H"
+          ],
+          "qsRow": [
+            "",
+            "",
+            "旺",
+            "",
+            "",
+            "平",
+            "",
+            "",
+            "旺",
+            "",
+            "",
+            "平"
+          ],
+          "xd2Row": [
+            "",
+            "",
+            "旺",
+            "",
+            "",
+            "平",
+            "",
+            "",
+            "旺",
+            "",
+            "",
+            "平"
+          ],
+          "izRow": null
+        },
+        "Lộc Tồn": {
+          "b3Row": [
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M"
+          ],
+          "qsRow": [
+            "庙",
+            "",
+            "庙",
+            "庙",
+            "",
+            "庙",
+            "庙",
+            "",
+            "庙",
+            "庙",
+            "",
+            "庙"
+          ],
+          "xd2Row": [
+            "旺",
+            "",
+            "庙",
+            "旺",
+            "",
+            "庙",
+            "旺",
+            "",
+            "庙",
+            "旺",
+            "",
+            "庙"
+          ],
+          "izRow": null
+        },
+        "火星": {
+          "b3Row": null,
+          "qsRow": [
+            "陷",
+            "得",
+            "庙",
+            "利",
+            "陷",
+            "得",
+            "庙",
+            "利",
+            "陷",
+            "得",
+            "庙",
+            "利"
+          ],
+          "xd2Row": [
+            "陷",
+            "平",
+            "庙",
+            "旺",
+            "陷",
+            "平",
+            "庙",
+            "旺",
+            "陷",
+            "平",
+            "庙",
+            "旺"
+          ],
+          "izRow": [
+            "陷",
+            "得",
+            "庙",
+            "利",
+            "陷",
+            "得",
+            "庙",
+            "利",
+            "陷",
+            "得",
+            "庙",
+            "利"
+          ]
+        },
+        "铃星": {
+          "b3Row": null,
+          "qsRow": [
+            "陷",
+            "得",
+            "庙",
+            "利",
+            "陷",
+            "得",
+            "庙",
+            "利",
+            "陷",
+            "得",
+            "庙",
+            "利"
+          ],
+          "xd2Row": [
+            "陷",
+            "平",
+            "庙",
+            "旺",
+            "陷",
+            "平",
+            "庙",
+            "旺",
+            "陷",
+            "平",
+            "庙",
+            "旺"
+          ],
+          "izRow": [
+            "陷",
+            "得",
+            "庙",
+            "利",
+            "陷",
+            "得",
+            "庙",
+            "利",
+            "陷",
+            "得",
+            "庙",
+            "利"
+          ]
+        },
+        "擎羊": {
+          "b3Row": null,
+          "qsRow": [
+            "陷",
+            "庙",
+            "",
+            "陷",
+            "庙",
+            "",
+            "陷",
+            "庙",
+            "",
+            "陷",
+            "庙",
+            ""
+          ],
+          "xd2Row": [
+            "陷",
+            "庙",
+            "",
+            "陷",
+            "庙",
+            "",
+            "陷",
+            "庙",
+            "",
+            "陷",
+            "庙",
+            ""
+          ],
+          "izRow": [
+            "陷",
+            "庙",
+            "(blank)",
+            "陷",
+            "庙",
+            "(blank)",
+            "陷",
+            "庙",
+            "(blank)",
+            "陷",
+            "庙",
+            "(blank)"
+          ]
+        },
+        "陀罗": {
+          "b3Row": null,
+          "qsRow": [
+            "",
+            "庙",
+            "陷",
+            "",
+            "庙",
+            "陷",
+            "",
+            "庙",
+            "陷",
+            "",
+            "庙",
+            "陷"
+          ],
+          "xd2Row": [
+            "",
+            "庙",
+            "陷",
+            "",
+            "庙",
+            "陷",
+            "",
+            "庙",
+            "陷",
+            "",
+            "庙",
+            "陷"
+          ],
+          "izRow": [
+            "(blank)",
+            "庙",
+            "陷",
+            "(blank)",
+            "庙",
+            "陷",
+            "(blank)",
+            "庙",
+            "陷",
+            "(blank)",
+            "庙",
+            "陷"
+          ]
+        },
+        "地空": {
+          "b3Row": null,
+          "qsRow": [
+            "平",
+            "陷",
+            "陷",
+            "平",
+            "陷",
+            "庙",
+            "庙",
+            "平",
+            "庙",
+            "庙",
+            "陷",
+            "陷"
+          ],
+          "xd2Row": [
+            "平",
+            "陷",
+            "陷",
+            "平",
+            "陷",
+            "庙",
+            "庙",
+            "平",
+            "庙",
+            "庙",
+            "陷",
+            "陷"
+          ],
+          "izRow": null
+        },
+        "地劫": {
+          "b3Row": null,
+          "qsRow": [
+            "陷",
+            "陷",
+            "平",
+            "平",
+            "陷",
+            "不",
+            "庙",
+            "平",
+            "庙",
+            "平",
+            "平",
+            "陷"
+          ],
+          "xd2Row": [
+            "陷",
+            "陷",
+            "平",
+            "平",
+            "陷",
+            "闲",
+            "庙",
+            "平",
+            "庙",
+            "平",
+            "平",
+            "旺"
+          ],
+          "izRow": null
+        }
+      }
+    },
+    "deadSchoolBrightnessSemanticMatchesOutOf168": {
+      "SCHOOL_BRIGHTNESS_QS_vs_SB_QS": 6,
+      "SCHOOL_BRIGHTNESS_XD1_vs_SB_XD1": 9,
+      "SCHOOL_BRIGHTNESS_ZZ_vs_SB_ZZ": 28,
+      "SCHOOL_BRIGHTNESS_XD2_vs_SB_XD2": 25,
+      "rootCause": "Dead SCHOOL_BRIGHTNESS_* tables are identical to SB_*[1..14] arrays (1=子, 1=庙..7=陷) while code comment/converter assumed 1=寅 and 0=陷..7=庙."
+    }
+  },
+  "v4DatasetVerification": {
+    "datasetsVerified": {
+      "year-1960.jsonl.zst": {
+        "rawSha256": "a3d98a20e63dd170a3b0c5d2ef3b3c59af2fbcf80e14c78d7f254c718801e332",
+        "matchesSha256Sums": true,
+        "matchesManifest": true,
+        "zstBytes": 1919875,
+        "rawBytes": 737661087,
+        "charts": 8784,
+        "readings": 114192
+      },
+      "year-1984.jsonl.zst": {
+        "rawSha256": "e320deeff027db6f1e80c73efbd69cb3691ab4438c002678d9ab91d3a8ef0fbb",
+        "matchesSha256Sums": true,
+        "matchesManifest": true,
+        "zstBytes": 2003914,
+        "rawBytes": 745173725,
+        "charts": 8784,
+        "readings": 114192
+      },
+      "year-1990.jsonl.zst": {
+        "rawSha256": "d89f446543a2f542c03b8df2e81cfc48cf422b7968bf833d6ceeebfd3f94f4da",
+        "matchesSha256Sums": true,
+        "matchesManifest": true,
+        "zstBytes": 1957581,
+        "rawBytes": 742012341,
+        "charts": 8760,
+        "readings": 113880
+      }
+    },
+    "totalRecordsAnalyzed": 26328,
+    "schemaValidCount": 26328,
+    "cIsObjectCount": 26328,
+    "cucDayPairsCovered": 150,
+    "msDistributionCounts": {
+      "天机": 2390,
+      "破军": 1146,
+      "紫微": 2332,
+      "武曲": 2180,
+      "天同": 2102,
+      "null": 4484,
+      "七杀": 1192,
+      "巨门": 996,
+      "贪狼": 996,
+      "廉贞": 1992,
+      "天府": 1130,
+      "太阳": 2332,
+      "天相": 994,
+      "天梁": 1034,
+      "太阴": 1028
+    },
+    "menhStarCardinalityCounts": {
+      "emptyMenhRows": 4484,
+      "singleStarMenhRows": 13278,
+      "dualStarMenhRows": 8566
+    },
+    "tDimensionLengthStatsOnly": {
+      "overview": {
+        "min": 2270,
+        "max": 6739,
+        "mean": 4048.17
+      },
+      "personality": {
+        "min": 1674,
+        "max": 5450,
+        "mean": 3259.92
+      },
+      "love": {
+        "min": 1558,
+        "max": 4233,
+        "mean": 2624.61
+      },
+      "career": {
+        "min": 1379,
+        "max": 3883,
+        "mean": 2499.7
+      },
+      "wealth": {
+        "min": 1248,
+        "max": 3858,
+        "mean": 2402.45
+      },
+      "health": {
+        "min": 2189,
+        "max": 3988,
+        "mean": 2931.31
+      },
+      "family": {
+        "min": 999,
+        "max": 3095,
+        "mean": 1737.45
+      },
+      "children": {
+        "min": 1110,
+        "max": 2822,
+        "mean": 1809.16
+      },
+      "move": {
+        "min": 1014,
+        "max": 3186,
+        "mean": 1934.8
+      },
+      "friends": {
+        "min": 1027,
+        "max": 3086,
+        "mean": 1758.57
+      },
+      "home": {
+        "min": 975,
+        "max": 2845,
+        "mean": 1763.76
+      },
+      "spirit": {
+        "min": 1065,
+        "max": 3006,
+        "mean": 1858.89
+      },
+      "parents": {
+        "min": 1090,
+        "max": 3159,
+        "mean": 1870.49
+      }
+    },
+    "engineComparisons": {
+      "upstreamUtc8Split_tuviFirst_vs_datasetMs": {
+        "matched": 26328,
+        "total": 26328,
+        "rate": 1
+      },
+      "upstreamUtc8Split_loopOrder_vs_datasetMs": {
+        "matched": 23378,
+        "total": 26328,
+        "rate": 0.887952
+      },
+      "upstreamUtc8PrevMonth_tuviFirst_vs_datasetMs": {
+        "matched": 25400,
+        "total": 26328,
+        "rate": 0.964752
+      },
+      "upstreamUtc7Split_tuviFirst_vs_datasetMs": {
+        "matched": 25114,
+        "total": 26328,
+        "rate": 0.953889
+      },
+      "b3Cast_exactFirstStar_vs_datasetMs": {
+        "matched": 22256,
+        "total": 26328,
+        "rate": 0.845336
+      },
+      "b3Cast_starInMenhSet_vs_datasetMs": {
+        "matched": 25070,
+        "total": 26328,
+        "rate": 0.952218
+      }
+    },
+    "perYearSummary": {
+      "1960": {
+        "rows": 8784,
+        "leapRows": 696,
+        "leapMonthInfo": {
+          "month": 6,
+          "days": 29,
+          "firstSolar": "1960-7-24",
+          "lastSolar": "1960-8-21"
+        },
+        "upSplit_utc8_tuviFirst": 8784,
+        "upSplit_utc8_loopOrder": 7762,
+        "b3VsDs_exactFirst": 7738,
+        "b3VsDs_inSet": 8760,
+        "calendarDiffDays_b3VsUtc8": 0,
+        "b3VsUtc7TableDiffs": 0,
+        "calDiffSpans": []
+      },
+      "1984": {
+        "rows": 8784,
+        "leapRows": 696,
+        "leapMonthInfo": {
+          "month": 10,
+          "days": 29,
+          "firstSolar": "1984-11-23",
+          "lastSolar": "1984-12-21"
+        },
+        "upSplit_utc8_tuviFirst": 8784,
+        "upSplit_utc8_loopOrder": 7876,
+        "b3VsDs_exactFirst": 6802,
+        "b3VsDs_inSet": 7574,
+        "calendarDiffDays_b3VsUtc8": 69,
+        "b3VsUtc7TableDiffs": 0,
+        "calDiffSpans": [
+          {
+            "label": "1984 mid-year lunation boundary (UTC+7 M5 starts 1984-05-30 vs UTC+8 M4-30)",
+            "days": 30,
+            "first": {
+              "solar": "1984-5-30",
+              "b3": "1984-5-1",
+              "utc8": "1984-4-30",
+              "b3Cert": "COMPUTED",
+              "utc8Status": "SUPPORTED_WITH_CONVENTION"
+            },
+            "last": {
+              "solar": "1984-6-28",
+              "b3": "1984-5-30",
+              "utc8": "1984-5-29",
+              "b3Cert": "COMPUTED",
+              "utc8Status": "SUPPORTED_WITH_CONVENTION"
+            }
+          },
+          {
+            "label": "1984 year-end leap 10 boundary (UTC+8 10L + M11[1..10] vs B3 UTC+7 non-leap M11 + M12)",
+            "days": 39,
+            "first": {
+              "solar": "1984-11-23",
+              "b3": "1984-11-1",
+              "utc8": "1984-10L-1",
+              "b3Cert": "COMPUTED",
+              "utc8Status": "UNRESOLVED"
+            },
+            "last": {
+              "solar": "1984-12-31",
+              "b3": "1984-12-10",
+              "utc8": "1984-11-10",
+              "b3Cert": "COMPUTED",
+              "utc8Status": "UNRESOLVED"
+            }
+          }
+        ]
+      },
+      "1990": {
+        "rows": 8760,
+        "leapRows": 696,
+        "leapMonthInfo": {
+          "month": 5,
+          "days": 29,
+          "firstSolar": "1990-6-23",
+          "lastSolar": "1990-7-21"
+        },
+        "upSplit_utc8_tuviFirst": 8760,
+        "upSplit_utc8_loopOrder": 7740,
+        "b3VsDs_exactFirst": 7716,
+        "b3VsDs_inSet": 8736,
+        "calendarDiffDays_b3VsUtc8": 0,
+        "b3VsUtc7TableDiffs": 0,
+        "calDiffSpans": []
+      }
+    },
+    "leapMonthBreakdown": {
+      "day1_14": {
+        "rows": 1008,
+        "b3_vs_ds_firstStar": 620,
+        "b3_vs_ds_inSet": 690,
+        "upSplit_vs_ds": 1008,
+        "upPrev_vs_ds": 1008,
+        "upNext_vs_ds": 80
+      },
+      "day15": {
+        "rows": 72,
+        "b3_vs_ds_firstStar": 0,
+        "b3_vs_ds_inSet": 0,
+        "upSplit_vs_ds": 72,
+        "upPrev_vs_ds": 72,
+        "upNext_vs_ds": 0
+      },
+      "day16_30": {
+        "rows": 1008,
+        "b3_vs_ds_firstStar": 892,
+        "b3_vs_ds_inSet": 1008,
+        "upSplit_vs_ds": 1008,
+        "upPrev_vs_ds": 80,
+        "upNext_vs_ds": 1008
+      }
+    },
+    "tyHourStats": {
+      "h0": {
+        "rows": 2194,
+        "b3_vs_ds_inSet": 2080,
+        "up_vs_ds": 2194
+      },
+      "h11": {
+        "rows": 2194,
+        "b3_vs_ds_inSet": 2084,
+        "up_vs_ds": 2194
+      }
+    },
+    "fullChartMetadataB3VsUpstreamUtc8Split": {
+      "menhMatch": 25656,
+      "thanMatch": 25656,
+      "cucMatch": 25992,
+      "chuMenhMatch": 2364,
+      "chuThanMatch": 18192,
+      "daXianDirMatch": 26328,
+      "tuanMatch": 26328,
+      "trietMatch": 26328,
+      "mismatchReasons": {
+        "calendarUtc7vsUtc8": 1210,
+        "leapDay15": 48,
+        "twoStarOrder": 2814
+      }
+    },
+    "b3ExactFirstStarMismatchSample": [
+      {
+        "k": "1960-08-07-0-male",
+        "dsMs": null,
+        "b3First": "紫微",
+        "b3Set": [
+          "紫微",
+          "天府"
+        ],
+        "up8First": null,
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-0-female",
+        "dsMs": null,
+        "b3First": "紫微",
+        "b3Set": [
+          "紫微",
+          "天府"
+        ],
+        "up8First": null,
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-1-male",
+        "dsMs": "紫微",
+        "b3First": null,
+        "b3Set": [],
+        "up8First": "紫微",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-1-female",
+        "dsMs": "紫微",
+        "b3First": null,
+        "b3Set": [],
+        "up8First": "紫微",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-2-male",
+        "dsMs": "天梁",
+        "b3First": "紫微",
+        "b3Set": [
+          "紫微"
+        ],
+        "up8First": "天梁",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-2-female",
+        "dsMs": "天梁",
+        "b3First": "紫微",
+        "b3Set": [
+          "紫微"
+        ],
+        "up8First": "天梁",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-3-male",
+        "dsMs": "紫微",
+        "b3First": "天梁",
+        "b3Set": [
+          "天梁"
+        ],
+        "up8First": "紫微",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-3-female",
+        "dsMs": "紫微",
+        "b3First": "天梁",
+        "b3Set": [
+          "天梁"
+        ],
+        "up8First": "紫微",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-4-male",
+        "dsMs": "天机",
+        "b3First": "紫微",
+        "b3Set": [
+          "紫微",
+          "天相"
+        ],
+        "up8First": "天机",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-4-female",
+        "dsMs": "天机",
+        "b3First": "紫微",
+        "b3Set": [
+          "紫微",
+          "天相"
+        ],
+        "up8First": "天机",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-5-male",
+        "dsMs": "贪狼",
+        "b3First": "天机",
+        "b3Set": [
+          "天机",
+          "巨门"
+        ],
+        "up8First": "贪狼",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      },
+      {
+        "k": "1960-08-07-5-female",
+        "dsMs": "贪狼",
+        "b3First": "天机",
+        "b3Set": [
+          "天机",
+          "巨门"
+        ],
+        "up8First": "贪狼",
+        "b3Lunar": "1960-6L-15",
+        "utc8Lunar": "1960-6L-15",
+        "reason": "LEAP_DAY_15_SPLIT"
+      }
+    ]
+  }
+}
