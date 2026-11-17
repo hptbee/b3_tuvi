@@ -31,4 +31,22 @@ test('Supporting withheld review preflight bundles match exact ai-release-ledger
   assert.equal(held.unitId, 'P2:loc_ton:dien_trach:1');
   assert.equal(held.action, 'HOLD_DO_NOT_SUBMIT');
   assert.deepEqual(held.supersededBy, ['P2:loc_ton:dien_trach:2', 'P2:loc_ton:dien_trach:3']);
+
+  assert.equal(bundles.bundlePrepared, true);
+  assert.equal(bundles.citationsVerified, true);
+  assert.deepEqual(bundles.availableSwarmModelsChecked.policyAuthorizedModels, [
+    'claude-opus-5-5',
+    'claude-sonnet-5-5',
+    'claude-fable-5-1',
+    'claude-fable-5-2',
+  ]);
+  for (const item of bundles.eligibleCandidates) {
+    assert.equal(item.bundlePrepared, true);
+    assert.equal(item.citationsVerified, true);
+    const localBundle = path.join(ROOT, '.b3/ai-review/v3', `${item.candidateId}.json`);
+    if (fs.existsSync(localBundle)) {
+      const parsed = JSON.parse(fs.readFileSync(localBundle, 'utf8'));
+      assert.equal(parsed.contentDigest, item.contentDigest);
+    }
+  }
 });
