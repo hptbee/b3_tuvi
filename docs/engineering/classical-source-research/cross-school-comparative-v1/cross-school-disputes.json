@@ -1,0 +1,2340 @@
+{
+  "schema": "b3.cross-school-disputes/1",
+  "version": "1.0.0",
+  "title": "Cross-School Tử Vi Traditions & Predicate Comparative Research Matrix",
+  "generatedAt": "2026-11-18T01:10:00+07:00",
+  "baselineCommit": "fd8d01185655b5b625f668c9ef069cb75a513089",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialRelease": "WITHHELD",
+  "constraints": {
+    "consensusPolicy": "Never invent consensus where schools, editions (Ming W1 vs Qing WS*), or authors disagree; preserve intra-school, inter-edition, and inter-school disagreements explicitly.",
+    "verificationDiscipline": "Distinguish B3_VERIFIED_REPO_FACT, INSPECTED_EXTERNAL_CODE, PRIMARY_OR_PUBLISHED_SCHOOL_REF, and UNRESOLVED_OR_UNVERIFIED_SECONDARY explicitly.",
+    "evaluativeScoringPolicy": "Forbidden keys and evaluative numeric fields: score, weight, points, confidence, rank, percentage, percentages."
+  },
+  "evidenceTaxonomy": {
+    "B3_VERIFIED_REPO_FACT": "Directly verified in committed B3 repository docs, research packets, adoption records, or engine/domain contract code on the baseline commit.",
+    "INSPECTED_EXTERNAL_CODE": "Directly inspected in pinned external software comparator source code (Renhuai123/ziwei-doushu@d4ae2ac231a47146d9e2801fc9a017d712cb3289) or B3's pinned iztro comparator (2f00e2ab0c80).",
+    "PRIMARY_OR_PUBLISHED_SCHOOL_REF": "Attributed to named primary or published classical/modern school works (e.g., Toàn Thư W1/WS*, Tân Biên T1, Vũ Tài Lục V1, Thiên Lương, Nguyễn Phát Lộc, Lục Bân Triệu, Vương Đình Chi, Khâm Thiên / Phi Tinh works) without claiming source authentication or rights clearance.",
+    "UNRESOLVED_OR_UNVERIFIED_SECONDARY": "Secondary citations, unverified online summaries, AI-only transcriptions awaiting HW-* human paleographic checks, or contradictory secondary school reports."
+  },
+  "externalComparators": {
+    "renhuaiZiweiDoushu": {
+      "repository": "Renhuai123/ziwei-doushu",
+      "commit": "d4ae2ac231a47146d9e2801fc9a017d712cb3289",
+      "inspectedFiles": [
+        "lib/ziwei/school-config.ts",
+        "lib/ziwei/school-data.ts",
+        "lib/ziwei/algorithm.ts",
+        "lib/ziwei/sihua.ts",
+        "lib/ziwei/patterns.ts",
+        "lib/ziwei/yunxian-context.ts",
+        "lib/ziwei/shier-shen.ts",
+        "lib/ziwei/heming-knowledge.ts"
+      ],
+      "evidenceClass": "INSPECTED_EXTERNAL_CODE",
+      "scopeLimit": "External software comparator only; never treated as classical source authority or B3 runtime execution."
+    },
+    "iztro": {
+      "pin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "b3Classification": "SW (ACCEPTED_SOURCE_SCOPED_PROJECTION for modern computational comparison only, never classical interpretation authority).",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT"
+    }
+  },
+  "b3BaselineFilesCited": [
+    "backend/src/data/khoiMap.json",
+    "backend/src/data/starStatus.json",
+    "backend/src/data/tuHoaMap.json",
+    "backend/src/data/vietMap.json",
+    "backend/src/engine/schoolProfile.js",
+    "backend/src/engine/tuviRules.mjs",
+    "backend/src/knowledge/conditional/contract.js",
+    "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md",
+    "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+    "backend/src/knowledge/semantics/domainContracts/p2-brightness-decisions.v1.json",
+    "backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js",
+    "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+    "backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json",
+    "backend/src/knowledge/tuHoa/profiles.v1.json",
+    "backend/src/knowledge/v3Release/v3Runtime.js",
+    "backend/src/time/classicalMajor.js",
+    "backend/src/time/modernMajor.js",
+    "backend/src/time/modernMinor.js",
+    "docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md",
+    "docs/engineering/M3_PREDICATE_READINESS.md",
+    "docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md",
+    "docs/engineering/supporting-campaign/README.md",
+    "docs/engineering/supporting-campaign/placement/README.md",
+    "docs/knowledge/research/d1-d6-brightness-decision/DISPUTE_REGISTER.md",
+    "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+    "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md",
+    "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+    "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md",
+    "docs/knowledge/research/knowledge-wave-3/formation/HIGH_IMPACT_CONFLICTS.md",
+    "docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.md",
+    "docs/knowledge/research/knowledge-wave-3/integration/CROSS_DOMAIN_CONFLICT_REGISTER.md",
+    "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md",
+    "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md",
+    "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.md",
+    "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.md",
+    "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_MATRIX.md",
+    "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_PROFILES.md",
+    "docs/knowledge/research/v3-d1-d6-brightness-authority/DECISION_PROPOSAL.md",
+    "docs/knowledge/research/v3-d1-d6-brightness-authority/MATRIX.md",
+    "docs/knowledge/research/v3-d1-d6-brightness-authority/README.md",
+    "docs/knowledge/research/v3-d3-tuhoa-authority/README.md",
+    "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+    "docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md",
+    "docs/knowledge/research/v3-domain-rulings-p1/README.md",
+    "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md",
+    "docs/knowledge/research/v3-p2-supporting-giai-than/README.md",
+    "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/README.md",
+    "docs/knowledge/research/v3-p5-domain-completeness/MEANING_GAP_MATRIX.md",
+    "docs/knowledge/research/v3-p5-domain-completeness/PROPOSED_INTERPRETATION_UNITS.md",
+    "docs/knowledge/research/v3-p5-domain-completeness/SOURCE_FINDINGS.md",
+    "docs/knowledge/research/v3-p7-d7-annual-ma-readiness/README.md",
+    "docs/knowledge/research/v3-p7-d7-annual-ma-readiness/T05_ANNUAL_MA_SOURCE_RULE.md",
+    "docs/knowledge/research/v3-p7-t01-editorial-candidate/README.md",
+    "docs/knowledge/research/v3-p7-t01-editorial-candidate/SOURCE_AND_SEMANTICS.md",
+    "docs/knowledge/research/v3-p7-temporal-domain/CLASSICAL_MODERN_PROFILE_COMPARISON.md",
+    "docs/knowledge/research/v3-p7-temporal-domain/D7_DECISION_BRIEF.md",
+    "docs/knowledge/research/v3-p7-temporal-domain/NATAL_TEMPORAL_RELATIONS.md",
+    "docs/knowledge/research/v3-p7-temporal-domain/RESEARCH_GAPS.md",
+    "docs/knowledge/research/v3-p7-temporal-domain/TEMPORAL_UNIT_CANDIDATES.md",
+    "docs/planning/CURRENT_STATUS.md",
+    "docs/planning/M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md",
+    "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+    "docs/planning/OD_D3_TUHOA_DECISION.md",
+    "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+    "docs/planning/OD_DOMAIN_BLOCKERS_UNBLOCK_PACKAGE_2026-11-15.md",
+    "docs/planning/OD_P7_T01_SCOPE_DECISION.md",
+    "docs/planning/adoption/M3-D8.adoption.json",
+    "docs/planning/adoption/M3-D8A.adoption.json",
+    "docs/planning/adoption/OD-D1D6-P2-01.decision.md",
+    "docs/planning/adoption/OD-D1D6-P2-01a.clarification.md",
+    "docs/planning/adoption/pending/D2/D2.decision-record.md",
+    "docs/planning/adoption/pending/D4/D4.decision-record.md",
+    "docs/planning/adoption/pending/D7/D7.decision-record.md",
+    "docs/planning/adoption/v2/AUTHORITY_V2.genesis.json",
+    "docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json",
+    "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json",
+    "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+    "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+    "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+    "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+    "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+  ],
+  "traditionProfiles": [
+    {
+      "id": "nam_phai_quanshu",
+      "name": "Nam Phái Cổ Điển (Toàn Thư & Toàn Tập)",
+      "sources": [
+        {
+          "citation": "Tử Vi Đẩu Số Toàn Thư (羅洪先序, Ming print NAJ 子060-0001 = B3 W1 AI-read; Qing Wikisource WS1/WS2/WS3/IZ3/W2)",
+          "evidenceClass": "B3_VERIFIED_REPO_FACT"
+        },
+        {
+          "citation": "Tử Vi Đẩu Số Toàn Tập (hậu thế mộc bản / Đài-Hương biên tập)",
+          "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+        }
+      ],
+      "coreEpistemology": "Classical star-palace placement, brightness-conditioned Phú verses (太微賦, 骨髓賦, 定貴局, 諸星問答論), 7-tier brightness table, birth-stem Tứ Hóa only, static Tam Phương Tứ Chính + Giáp, adjacent-palace Đại Hạn anchor without explicit start age.",
+      "b3Status": "Primary classical corpus in B3. Ming W1 (AI-only, pending HW-* human plate checks) and Qing WS* are treated as one textual family with documented internal contradictions; neither is authenticated or rights-cleared.",
+      "b3RepoRefs": [
+        "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+        "docs/knowledge/research/v3-d1-d6-brightness-authority/MATRIX.md",
+        "docs/knowledge/research/v3-d3-tuhoa-authority/README.md"
+      ],
+      "unresolvedFlags": [
+        "Ming W1 AI transcription awaits human paleographic verification (HW-01, HW3-A-*, HW3-B-*, HW3-C-*).",
+        "Source authentication and edition rights remain UNRESOLVED."
+      ]
+    },
+    {
+      "id": "trung_chau",
+      "name": "Trung Châu Phái (Lục Bân Triệu & Vương Đình Chi)",
+      "sources": [
+        {
+          "citation": "Lục Bân Triệu, Tử Vi Đẩu Số Giảng Nghĩa (陸斌兆《紫微斗數講義》)",
+          "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+        },
+        {
+          "citation": "Vương Đình Chi (Đàm Tích Vĩnh), Trung Châu Tử Vi Đẩu Số Sơ Cấp / Thâm Tạo Giảng Nghĩa & 60 Tinh Hệ (六十星系)",
+          "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+        },
+        {
+          "citation": "Secondary Tứ Hóa & Lưu Niên citations (庚=陽武府同, 壬=梁紫府武; 戊=貪陰陽機 vs 貪陰右機 edition split; Hỏa/Linh counting summaries)",
+          "evidenceClass": "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+        }
+      ],
+      "coreEpistemology": "60-star-system structural pairs (星系交涉), mandatory universal VCD borrowing (借星安宮 preserving opposite brightness), 3-plate static/dynamic architecture (天盤/地盤/人盤 & 原局/大限/流年), rotating Lưu Niên Mệnh + 9 Lưu Diệu + Lưu Tứ Hóa, 5-tier brightness (廟旺平閑陷), theoretical rejection of Tả/Hữu Tứ Hóa.",
+      "b3Status": "NOT registered or committed as a complete source profile in B3 (explicit evidence gaps DR-T20, TSV-02 SCHOOL_VARIANT_UNVERIFIED; LN-4 blocked pending primary text acquisition).",
+      "b3RepoRefs": [
+        "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+        "docs/knowledge/research/v3-d3-tuhoa-authority/README.md",
+        "docs/knowledge/research/v3-p7-temporal-domain/RESEARCH_GAPS.md"
+      ],
+      "unresolvedFlags": [
+        "Primary Trung Châu scans/transcriptions are not yet acquired in B3 (DR-T20, TSV-02).",
+        "Secondary reports conflict on Hỏa/Linh counting direction and Mậu Tứ Hóa edition splits."
+      ]
+    },
+    {
+      "id": "bac_phai",
+      "name": "Bắc Phái (Khâm Thiên Tứ Hóa & Phi Tinh / Hà Lạc)",
+      "sources": [
+        {
+          "citation": "Khâm Thiên Môn Tứ Hóa (Thái Minh Hoành 蔡明宏 / Trần Vĩnh Du): 18-star core, Lai Nhân Cung (來因宮), Ly Tâm / Hướng Tâm Tự Hóa (離心/向心自化)",
+          "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+        },
+        {
+          "citation": "Phi Tinh Tứ Hóa / Hà Lạc (Lương Nhược Du 梁若瑜 / Từ Tăng Sinh 徐曾生): Đại Hạn / Lưu Niên Phi Hóa, Khí Số Vị, Lộc Tùy Kỵ Tẩu",
+          "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+        }
+      ],
+      "coreEpistemology": "Discards brightness grades (廟旺利陷), discards Tiểu Hạn, discards Tuần/Triệt and most minor stars (Khâm Thiên keeps strictly 18 stars: 14 majors + Tả, Hữu, Xương, Khúc); treats stars as passive Thể activated solely by birth-stem and palace-stem Phi Hóa (Dụng), Lai Nhân Cung, Nhất Lục Cộng Tông (1-6), Tài-Quan-Điền-Phúc, Lục Hợp and Xung Chiếu.",
+      "b3Status": "OUTSIDE B3 P0 scope (TU_VI_SCHOOL_VARIANTS.md). B3 wave-2 (TU_HOA_RESEARCH.md) verifies zero Phi Hóa, Tự Hóa, or palace-stem Tứ Hóa support in Toàn Thư or T1.",
+      "b3RepoRefs": [
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+        "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md",
+        "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_PROFILES.md"
+      ],
+      "unresolvedFlags": [
+        "No Bắc Phái primary corpus is ingested or scheduled in B3 P0/V3 natal scope."
+      ]
+    },
+    {
+      "id": "vn_tam_hop",
+      "name": "Việt Nam Tam Hợp (Tân Biên, Vũ Tài Lục, Thiên Lương, Nguyễn Phát Lộc)",
+      "sources": [
+        {
+          "citation": "Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên (1956, B3 T1 working PDF SHA 941b1045...)",
+          "evidenceClass": "B3_VERIFIED_REPO_FACT"
+        },
+        {
+          "citation": "Vũ Tài Lục, Tử Vi Đẩu Số (B3 V1 dependent translation + Bát Pháp / Tứ Yếu / Thực-Hư commentary)",
+          "evidenceClass": "B3_VERIFIED_REPO_FACT"
+        },
+        {
+          "citation": "Thiên Lương (Lê Hữu Khải), Tử Vi Nghiệm Lý / Tử Vi Nghiệm Lý Toàn Thư",
+          "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+        },
+        {
+          "citation": "Nguyễn Phát Lộc, Tử Vi Hàm Số",
+          "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+        }
+      ],
+      "coreEpistemology": "5-tier brightness (M, V, Đ, B, H), Bản Mệnh Nạp Âm vs Cục sinh-khắc, Âm Dương Thuận/Nghịch Lý, age-30 Mệnh-to-Thân pivot, 3-ring synthesis (Thái Tuế–Lộc Tồn–Tràng Sinh in Thiên Lương), Tuần lifelong vs Triệt waning after 30 and brightness inversion, VCD Đắc Tam Không, 9 Lưu stars without Lưu Tứ Hóa, Đại > Tiểu > Nguyệt hierarchy.",
+      "b3Status": "B3 chart engine (vn-tam-hop-default / tuviRules.mjs) is a documented composite matching T1 on 168/168 major-star brightnesses, Hỏa/Linh direction, year-branch Thiên Không, Lưu Hà (OD-CALC-LH-01), and Ngọ Chủ Thân (Linh Tinh), while matching Qing WS2/iztro on Khôi/Việt Canh, Hỏa Hợi-Mão-Mùi start, and tuHoaMap.json.",
+      "b3RepoRefs": [
+        "backend/src/engine/schoolProfile.js",
+        "backend/src/engine/tuviRules.mjs",
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+        "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+        "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md"
+      ],
+      "unresolvedFlags": [
+        "T1 2014 retypeset PDF is unauthenticated and awaits page-image checks (HW-09, DR-T14).",
+        "Internal VN Tam Hợp splits (T1 vs V1 vs Thiên Lương vs Toàn Tập/Sơn Khiêm) must not be flattened."
+      ]
+    },
+    {
+      "id": "software_modern_comparators",
+      "name": "Modern Software & External Code Comparators (iztro, B3 Runtime, Renhuai123/ziwei-doushu)",
+      "sources": [
+        {
+          "citation": "B3 Runtime: backend/src/engine/schoolProfile.js & backend/src/engine/tuviRules.mjs",
+          "evidenceClass": "B3_VERIFIED_REPO_FACT"
+        },
+        {
+          "citation": "iztro pin 2f00e2ab0c80 (modern-decadal, modern-minor, modern-decadal-mutagen)",
+          "evidenceClass": "B3_VERIFIED_REPO_FACT"
+        },
+        {
+          "citation": "External repo: Renhuai123/ziwei-doushu@d4ae2ac231a47146d9e2801fc9a017d712cb3289 (lib/ziwei/school-config.ts, school-data.ts, algorithm.ts, sihua.ts, patterns.ts, yunxian-context.ts, shier-shen.ts, heming-knowledge.ts)",
+          "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+        }
+      ],
+      "coreEpistemology": "iztro implements Mệnh-start Đại Hạn, Cục start age, decade/annual Tứ Hóa; Renhuai123/ziwei-doushu exposes 10 typed SchoolConfig toggles (4 brightness profiles QS/XD1/ZZ/XD2, 5 Canh Tứ Hóa variants, year/month Thiên Mã, normal/shun-jia-shi Thiên Không, single/double/zhanyan Triệt, 4 Khôi Việt tables, normal/zhongzhou Thương-Sứ, 3 Tràng Sinh soil variants, 4 late-Tý & 4 leap-month modes) atop Nghê Hạ (《天紀》) / Toàn Thư rules while also adding 6-layer Sihua overlays.",
+      "b3Status": "B3 treats iztro as software-only (SW, ACCEPTED_SOURCE_SCOPED_PROJECTION for modern calculation comparison, never classical interpretation authority); B3 runtime itself is a documented composite hybrid with zero implied interpretive authority.",
+      "b3RepoRefs": [
+        "backend/src/engine/schoolProfile.js",
+        "backend/src/engine/tuviRules.mjs",
+        "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md",
+        "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md"
+      ],
+      "unresolvedFlags": [
+        "Computational agreement between software engines is never treated as independent classical corroboration."
+      ]
+    }
+  ],
+  "comparativeAxes": [
+    {
+      "axisNumber": 1,
+      "axisId": "menh_than_cuc",
+      "title": "Mệnh–Thân–Cục Relationships",
+      "subtopics": [
+        {
+          "topicId": "nap_am_vs_cuc",
+          "topic": "Bản Mệnh Nạp Âm vs Cục Ngũ Hành (Sinh/Khắc)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Computes 60 Nạp Âm and 5-element Cục; mentions generic 生剋制化 (W1-I 31L, WS1 準繩 L119) and 論格星數高下, but states NO deterministic Bản Mệnh vs Cục verdict clause (v3-p5 SOURCE_FINDINGS §2).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Vương Đình Chi uses Cục strictly for Tử Vi placement, Đại Hạn start age, and Tràng Sinh ring; rejects mechanical Bản Mệnh vs Cục fortune evaluation in favor of 60 Tinh Hệ.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Uses Cục strictly for Tử Vi placement and Đại Hạn start age; discards Nạp Âm Bản Mệnh vs Cục sinh/khắc completely, centering on Lai Nhân Cung (來因宮) and Hà Lạc số.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Tân Biên (T1 §1.4 p.31): hierarchy Mệnh sinh Cục > Cục sinh Mệnh > Mệnh khắc Cục ('rất xấu, độ số bị chiết giảm một phần'); silent on Cục khắc Mệnh / đồng hành in that span. Thiên Lương (Nghiệm Lý) views Cục as Hoàn cảnh/Địa lợi and Mệnh as Bản thể, softening Mệnh khắc Cục to effort against environment. Nguyễn Phát Lộc (Hàm Số) treats sinh/khắc as elemental equilibrium coefficients.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L97–102 computes all 5 cucKhacMenh labels; iztro & Renhuai123/ziwei-doushu omit cucKhacMenh natal verdicts (heming-knowledge.ts mentions elemental synastry only).",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX1-01-A",
+              "parties": ["nam_phai_quanshu", "trung_chau", "bac_phai", "vn_tam_hop"],
+              "summary": "VN Tam Hợp (T1 §1.4) assigns an explicit natal hierarchy to Bản Mệnh vs Cục sinh/khắc, whereas Toàn Thư gives no Bản Mệnh vs Cục verdict clause and Trung Châu / Bắc Phái reject or discard it.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX1-01-B",
+              "parties": ["vn_tam_hop (T1)", "vn_tam_hop (Thiên Lương)", "vn_tam_hop (Nguyễn Phát Lộc)"],
+              "summary": "Intra-VN Tam Hợp divergence: T1 degrades Mệnh khắc Cục strongly, whereas Thiên Lương frames Cục as environmental context (Địa lợi) and Hàm Số frames equilibrium.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            }
+          ],
+          "preservedDisagreements": [
+            "No classical Toàn Thư Bản Mệnh vs Cục verdict clause exists; T1 §1.4 hierarchy cannot be generalized onto Toàn Thư or Trung Châu/Bắc Phái.",
+            "Cục khắc Mệnh and Mệnh-Cục đồng hành remain silent in T1 §1.4."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Classical Toàn Thư 星×數 (論格星數高下) definition of 數 as Nạp Âm/Cục harmony is an unverified inference (INTERPRETATION_METHOD_COMPARISON.md §11.2)."
+          ],
+          "b3Impact": {
+            "summary": "v3-p5-domain-completeness proposes H-MC-01/02/03 bound strictly to T1_TANBIEN (§1.4), leaving Cục khắc Mệnh & đồng hành as NO_UNIT (MEANING_GAP_MATRIX.md), preventing T1's elemental hierarchy from leaking onto Toàn Thư units.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "docs/knowledge/research/v3-p5-domain-completeness/SOURCE_FINDINGS.md",
+            "docs/knowledge/research/v3-p5-domain-completeness/MEANING_GAP_MATRIX.md",
+            "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md"
+          ]
+        },
+        {
+          "topicId": "am_duong_thuan_nghich",
+          "topic": "Âm Dương Thuận / Nghịch Lý",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Uses Year-Stem/Branch Polarity × Sex (陽男陰女 / 陰男陽女) for Đại Hạn and Bác Sĩ ring (WS2 L102, L173). Separately, Qing juan3 L109–112 (H-HOUR-01/02) judges Hour-branch parity == Mệnh-branch parity (六陽時+陽宮 / 六陰時+陰宮 = 吉, reverse = 少遂). Does NOT define VN 'Year polarity == Mệnh-branch parity'.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Uses 陽男陰女 / 陰男陽女 for Đại Hạn and Tràng Sinh direction; does not gate natal destiny on Vietnamese 'Âm Dương thuận/nghịch lý'.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Uses 陽男陰女 / 陰男陽女 strictly for Đại Hạn direction; ignores VN Thuận/Nghịch lý label.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 (p.31 §1.5) defines Âm Dương thuận lý as Year polarity == Mệnh-branch parity ('Tý/Dần'); T1 p.52 §4.1.2 contains an internal contradiction ('Dương cư Dương vị' with Âm/Âm parenthesis); T1 p.225 restates Hour/Mệnh parity. Thiên Lương treats Nghịch lý as life friction/struggle, not automatic failure.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L104–107 computes thuanLy via Year-stem parity == Mệnh-branch parity.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX1-02-A",
+              "parties": ["nam_phai_quanshu", "vn_tam_hop (T1)"],
+              "summary": "Qing Toàn Thư H-HOUR-01/02 checks Birth Hour parity vs Mệnh branch parity, whereas T1 §1.5 and B3 tuviRules.mjs define Âm Dương thuận/nghịch lý by Birth Year stem parity vs Mệnh branch parity.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX1-02-B",
+              "parties": ["vn_tam_hop (T1 p.31)", "vn_tam_hop (T1 p.52)", "vn_tam_hop (T1 p.225)"],
+              "summary": "T1 contradicts itself internally between Year parity (p.31), Dương cư Dương vị parenthetical text (p.52), and Hour/Mệnh parity (p.225).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Hour-vs-Mệnh parity (QING_QUANSHU) and Year-vs-Mệnh parity (T1/B3 runtime) are non-equivalent predicates.",
+            "Tết vs Lập Xuân year boundary (E-4b) flips year stem/branch parity on roughly 2% of civil days near Tết."
+          ],
+          "unverifiedOrOpenFlags": [
+            "T1 p.31 vs p.52 internal inconsistency preserved in v3-p5 SOURCE_FINDINGS.md §3.",
+            "Calendar boundary (Tết vs Lập Xuân, E-4b) stays open under D-7 (OD_D7_TEMPORAL_PROFILE_DECISION.md §3.3)."
+          ],
+          "b3Impact": {
+            "summary": "v3-p5 MEANING_GAP_MATRIX keeps Âm/Dương Nam/Nữ as CALCULATION_ONLY_NO_UNIT, retains T1 Year-vs-Mệnh parity conflict, and emits H-HOUR-01/02 strictly under QING_QUANSHU.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "docs/knowledge/research/v3-p5-domain-completeness/SOURCE_FINDINGS.md",
+            "docs/knowledge/research/v3-p5-domain-completeness/MEANING_GAP_MATRIX.md",
+            "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md"
+          ]
+        },
+        {
+          "topicId": "than_cu_6_cung",
+          "topic": "Thân Cư 6 Cung (Mệnh, Phúc, Quan, Di, Tài, Phối)",
+          "consensusStatus": "SPLIT_WITH_SHARED_CORE",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Places Thân at Dần + month - 1 + hour - 1 (falling only in the 6 even offsets from Mệnh). Reads 身命 jointly without a fixed age-30 handover (W1-I, WS1 L121; V1 p.64 labels Mệnh=Thể / Thân=Dụng against 骨髓賦's 對宮=體用).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Rejects mechanical 'before 30 Mệnh / after 30 Thân'; uses Thân palace as the anchor of Địa Bàn (地盤) in 3-plate (天/地/人) analysis to diagnose inner tendencies and acquired temperament.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Largely sidelines Thân palace; shifts causal emphasis and acquired destiny focus to Lai Nhân Cung (來因宮), Đại Hạn, and Tự Hóa.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 (p.7, p.53–55, p.249–250) and Thiên Lương codify the age-30 handover (Mệnh = tiền vận <30, Thân = hậu vận >=30; 'Mệnh tốt không bằng Thân tốt') and domain meanings for all 6 Thân locations.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L71, L110 and Renhuai123/ziwei-doushu algorithm.ts L576 mark exactly one isShenGong / THÂN palace.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX1-03-A",
+              "parties": ["nam_phai_quanshu", "trung_chau", "bac_phai", "vn_tam_hop"],
+              "summary": "All four place Thân in the same 6 palaces, but disagree fundamentally on function: Toàn Thư reads 命身 jointly, Trung Châu uses Thân as Địa Bàn, Bắc Phái sidelines Thân for Lai Nhân Cung, and VN Tam Hợp enforces an age-30 Mệnh-to-Thân pivot.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX1-03-B",
+              "parties": ["nam_phai_quanshu (W1-I)", "B3 OQ-5 (body_palace)"],
+              "summary": "Classical 命身 clauses are ambiguous between OR vs AND evaluation across Mệnh and Thân (M3_DOMAIN_BLOCKER_DECISION_PACKAGE §3.7 OQ-5).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Placement of Thân across 6 palaces is shared, while the VN age-30 handover, Trung Châu Địa Bàn, and classical 命身 OR-vs-AND semantics remain incompatible.",
+            "body_palace predicate (AM-BODY) stays PROPOSED_NOT_ADOPTED in B3."
+          ],
+          "unverifiedOrOpenFlags": [
+            "T1 p.6 descriptive ring prose omits Phụ Mẫu (v3-p5 SOURCE_FINDINGS §1)."
+          ],
+          "b3Impact": {
+            "summary": "M3_DOMAIN_BLOCKER_DECISION_PACKAGE §3.7 tracks 26 M3 units gated on proposed body_palace (AM-BODY PROPOSED_NOT_ADOPTED; OQ-5 disputes 命身 OR vs AND). v3-p5 H-BODY-01/02 remain PREDICATE_BLOCKED / OWNER_DECISION_REQUIRED.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "docs/planning/M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md",
+            "docs/knowledge/research/v3-p5-domain-completeness/SOURCE_FINDINGS.md",
+            "docs/knowledge/research/v3-p5-domain-completeness/MEANING_GAP_MATRIX.md"
+          ]
+        },
+        {
+          "topicId": "chu_menh_chu_than",
+          "topic": "Chủ Mệnh (命主) & Chủ Thân (身主)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Chủ Mệnh keyed to Mệnh palace branch (menhChi: 子貪狼, 丑亥巨門, 寅戌祿存, 卯酉文曲, 辰申廉貞, 巳未武曲, 午破軍); Chủ Thân keyed to birth-year branch (yearChi: 子午火星, 丑未天相, 寅申天梁, 卯酉天同, 辰戌文昌, 巳亥天機). Ming W1-I 29L reads '第一看命主吉凶' vs Qing WS3 L8 '第一看命宮吉凶'.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Chủ Mệnh keyed to menhChi; Chủ Thân keyed to yearChi (子午 = Hỏa Tinh). Used as secondary background anchors in 60 Tinh Hệ.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Ignores Chủ Mệnh and Chủ Thân entirely in Khâm Thiên Phi Hóa.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Split on Chủ Mệnh: Toàn Thư/Tân Biên (menhChi) vs Toàn Tập/Sơn Khiêm (yearChi variant in TU_VI_SCHOOL_VARIANTS.md L24). On Chủ Thân year Ngọ: T1/VN mainstream tables assign Linh Tinh (Tí=Hỏa, Ngọ=Linh), diverging from Chinese 子午=火星.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 schoolProfile.js defaults chuMenhBy='yearChi' (configurable to 'menhChi') and hardcodes chuThanNgo='Linh Tinh' (tuviRules.mjs L268–274). Conversely, iztro & Renhuai123/ziwei-doushu algorithm.ts L274–282 use menhChi for Chủ Mệnh and 火星 for BOTH 子 and 午 Chủ Thân.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX1-04-A",
+              "parties": ["nam_phai_quanshu", "trung_chau", "vn_tam_hop (Toàn Tập/Sơn Khiêm/B3 default)"],
+              "summary": "Chủ Mệnh lookup key diverges between Mệnh branch (menhChi) and Birth-Year branch (yearChi).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX1-04-B",
+              "parties": ["nam_phai_quanshu / trung_chau / iztro / ziwei-doushu", "vn_tam_hop / B3 tuviRules.mjs"],
+              "summary": "Chủ Thân for Ngọ birth-year branch assigns Hỏa Tinh in Chinese traditions/comparators vs Linh Tinh in VN Tam Hợp and B3.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "chuMenhBy (yearChi vs menhChi) and Chủ Thân year Ngọ (Linh Tinh vs Hỏa Tinh) remain active school variants.",
+            "Ming W1-I 命主 vs Qing WS3 命宮 paleographic divergence remains unresolved."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Ming W1-I 命主 vs Qing WS3 命宮 variant awaits human paleographic check.",
+            "Zero source-complete interpretation units bound to Chủ Mệnh/Chủ Thân lookup in B3 (v3-p5 MEANING_GAP_MATRIX NO_UNIT)."
+          ],
+          "b3Impact": {
+            "summary": "TU_VI_SCHOOL_VARIANTS.md keeps chuMenhBy configurable and fixes chuThanNgo='Linh Tinh'. Reference Chart 001 has Mệnh=yearChi=Dậu, requiring separate discriminating fixtures per CONTRACT §11.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/schoolProfile.js",
+            "backend/src/engine/tuviRules.mjs",
+            "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+            "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "docs/knowledge/research/v3-p5-domain-completeness/MEANING_GAP_MATRIX.md"
+          ]
+        },
+        {
+          "topicId": "cuc_derivation_role",
+          "topic": "Cục Derivation & Structural Role",
+          "consensusStatus": "SPLIT_WITH_SHARED_CORE",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Ngũ Hổ Độn + Mệnh branch Nạp Âm -> Cục (2..6). Used for Tử Vi ring; 安大限訣 (TC-01/02) does NOT state start age = Cục (implied only in W1 vol 6 charts); WS2 L130 links Tràng Sinh start to Cục with 男順女逆 direction.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Same derivation; computes separate Cục for Địa Bàn (Thân) and Nhân Bàn (Phúc). Uses Cục for Tử Vi, Đại Hạn start age, and Tràng Sinh (陽男陰女順).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Same derivation; uses Cục ONLY for Tử Vi placement and Đại Hạn start age; discards Tràng Sinh and Nạp Âm comparison.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Same derivation; uses Cục for Tử Vi, Đại Hạn start age, Tràng Sinh (isThuan), AND elemental comparison with Bản Mệnh (T1 §1.4; Thiên Lương 3-ring framework).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L55–60, iztro, and Renhuai123/ziwei-doushu share identical Ngũ Hổ Độn + Nạp Âm Cục arithmetic.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX1-05-A",
+              "parties": ["nam_phai_quanshu (WS2 L130)", "trung_chau / vn_tam_hop / B3 / iztro"],
+              "summary": "WS2 L130 states Tràng Sinh direction by biological sex (男順女逆), conflicting with 陽男陰女順行 (isThuan) on half of all charts (PROFILE_COMPATIBILITY knob 14).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX1-05-B",
+              "parties": ["nam_phai_quanshu (verse)", "trung_chau / bac_phai / vn_tam_hop"],
+              "summary": "Quanshu 安大限訣 omits explicit Cục=start-age wording (implied only in W1 vol 6 charts), whereas later schools formalize start age = Cục (and Trung Châu derives extra Cục for Địa/Nhân Bàn).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Cục arithmetic agrees across all traditions, but Tràng Sinh direction (WS2 男順女逆 vs 陽男陰女), Thủy-Thổ vs Hỏa-Thổ soil rule, and Đại Hạn start-age authority stay split."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Qing WS2 L130 Tràng Sinh direction (男順女逆) conflicts with T1/Trung Châu/iztro/B3 (陽男陰女順行) for half of all charts (PROFILE_COMPATIBILITY knob 14)."
+          ],
+          "b3Impact": {
+            "summary": "F-01 placement audit confirms Cục arithmetic matches across T1, Quanshu, iztro, and B3, while temporal start-age authority remains open under D-7.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md",
+            "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md",
+            "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md"
+          ]
+        }
+      ]
+    },
+    {
+      "axisNumber": 2,
+      "axisId": "main_supporting_combinations",
+      "title": "Main & Supporting-Star Combinations",
+      "subtopics": [
+        {
+          "topicId": "loc_ma_combo",
+          "topic": "Lộc Mã Giao Trì, Chiết Tiễn Mã, Chiết Túc Mã, Tử Mã & Mã Đầu Đới Kiếm",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Lộc Tồn + Thiên Mã SAME PALACE = 祿馬交馳, also called 折鞭馬 (W1-C:86, WS1:419); Đà La + Thiên Mã = 折足馬; Thiên Mã + Tiết Lộ Không Vong (Triệt) = 死馬/Tử Mã (W1-C:76, W2:516). Mã Đầu Đới Kiếm (combo_41) splits internally across 7 loci: 骨髓賦 condemns Kình at Ngọ, 太微賦註解 favors Kình+Đồng+Tham at Ngọ for Bính/Mậu+化吉, 定貴局 says 'Mã có刃 (not Ngọ)' which is 0/144 reachable in same palace.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Accepts Lộc Tồn OR Hóa Lộc with Thiên Mã (same palace strongest, also opposite/trine) as 祿馬交馳; emphasizes Hỏa/Linh or Tuần/Triệt/Đà breaking it. Treats Kình at Ngọ (Bính/Mậu) as harsh frontier-military Phản vi kỳ cách.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Reads Hóa Lộc + Thiên Mã primarily via Phi Hóa (e.g., Đại Hạn/Lưu Niên Hóa Lộc flying to Natal/Annual Mã), discarding Lộc Tồn and fixed Mã-Tử/Đới Kiếm prose.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 p.42 REVERSES Quanshu terminology: Lộc Tồn + Mã SAME PALACE = Chiết Tiễn Mã (adverse/restricted), OPPOSITE = Lộc Mã Giao Trì; widens Chiết Túc Mã to đồng cung OR xung chiếu; Tử Mã = Mã + Tuần/Triệt or Tuyệt/Hợi (Cùng Đồ Mã). Treats Kình at Ngọ as Mã Đầu Đới Kiếm (Phản vi kỳ cách when Bính/Mậu + cát hóa).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "Renhuai123/ziwei-doushu school-config.ts L25 exposes year-branch vs month-branch Thiên Mã (月馬). B3 formulaV1 combo_19 encodes profile conflict (CROSS_DOMAIN_CONFLICT_REGISTER X-05); combo_41 splits Kình Tứ Mộ (PS-A-32) from Ngọ pattern (PS-A-33).",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX2-01-A",
+              "parties": ["nam_phai_quanshu", "vn_tam_hop (T1)"],
+              "summary": "Direct terminological inversion: same-palace Lộc Tồn + Mã is auspicious 祿馬交馳 (= 折鞭馬) in Quanshu vs adverse Chiết Tiễn Mã in T1 (which requires opposite-palace Lộc + Mã for Lộc Mã Giao Trì).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX2-01-B",
+              "parties": ["nam_phai_quanshu (W1-C:76)", "vn_tam_hop (T1)"],
+              "summary": "Tử Mã means Mã + Triệt (Tiết Lộ Không Vong) in Quanshu vs Mã + Tuần/Triệt or Tuyệt/Hợi in T1.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX2-01-C",
+              "parties": ["nam_phai_quanshu (Cốt Tủy Phú)", "nam_phai_quanshu (Thái Vi Phú)", "nam_phai_quanshu (Định Quý Cục)"],
+              "summary": "Intra-Quanshu 7-locus conflict on Mã Đầu Đới Kiếm (combo_41), including an unreachable 0/144 same-palace non-Ngọ branch condition.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Never evaluate Quanshu same-palace Lộc Mã or Triệt-only Tử Mã using T1 opposite-palace / Tuần+Triệt predicates.",
+            "Month-branch Thiên Mã (月馬) in Renhuai123/ziwei-doushu is unattested in B3's Quanshu/T1 corpus."
+          ],
+          "unverifiedOrOpenFlags": [
+            "T1 natal Thiên Mã table p.15 prints 'Tân, Tý, Thìn' (verified PDF image typo for Thân; SOURCE_RULES.md L28); p.269 annual table correctly prints Thân.",
+            "Month-branch Thiên Mã (月馬) appears in Renhuai123/ziwei-doushu config, not attested in B3's Quanshu/T1 corpus."
+          ],
+          "b3Impact": {
+            "summary": "CROSS_DOMAIN_CONFLICT_REGISTER X-05 & PROFILE_COMPATIBILITY knobs 23–24 forbid mixing Quanshu same-palace Lộc Mã or Triệt-only Tử Mã with T1 opposite-palace Lộc Mã or Tuần/Triệt Tử Mã. PS-A-16 & PS-A-33 remain un-released proposals under D-2.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/knowledge/research/knowledge-wave-3/integration/CROSS_DOMAIN_CONFLICT_REGISTER.md",
+            "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md",
+            "docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.md",
+            "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md"
+          ]
+        },
+        {
+          "topicId": "xuong_khuc",
+          "topic": "Văn Xương & Văn Khúc (Giờ vs Tuổi/Lưu Niên, Brightness, Geometry)",
+          "consensusStatus": "SPLIT_WITH_SHARED_CORE",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Natal placement by birth hour (Xương Tuất reverse, Khúc Thìn forward; WS2 L38). Ming W1 frame 75 untranscribed. Mentions 流年昌曲 in WS1 L369 without a placement formula. Classifies Văn Khúc as Bắc Đẩu (W1-K 82L). WS3:424–431 records đồng cung at Sửu/Mùi (Mão/Dậu hours) and flank around Sửu/Mùi.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Same natal hour placement; ALSO places Lưu Xương / Lưu Khúc (流昌/流曲) by viewing-year stem. Assigns 5-tier brightness and uses 昌曲 in 60 Tinh Hệ (e.g., 昌曲夾命, 鈴昌陀武).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Uses natal Xương/Khúc in the 18-star Khâm Thiên core WITHOUT brightness grades; tracks them strictly via Tứ Hóa (丙 Xương Khoa, 辛 Khúc Khoa/Xương Kỵ, 己 Khúc Kỵ) plus 大限昌曲 (decade-stem Xương/Khúc) in Phi Tinh systems.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Same natal hour placement; T1 p.16 §8.33 places Lưu Niên Văn Tinh (natal star by birth stem, NOT moving lưu star); T1 assigns Văn Khúc to Nam Đẩu (opposite of Quanshu).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 starStatus.json has unsourced brightness rows for Xương/Khúc (hard conflicts vs WQC; D6-B labels them 'chưa có nguồn'). Renhuai123/ziwei-doushu yunxian-context.ts L75 references decade 大昌大曲.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX2-02-A",
+              "parties": ["nam_phai_quanshu", "vn_tam_hop (T1)"],
+              "summary": "Văn Khúc star-group attribution reverses: Bắc Đẩu in Quanshu (W1-K 82L) vs Nam Đẩu in T1.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX2-02-B",
+              "parties": ["trung_chau / bac_phai / ziwei-doushu", "nam_phai_quanshu / vn_tam_hop"],
+              "summary": "Trung Châu places Lưu Xương/Lưu Khúc by year stem and Phi Tinh uses 大昌/大曲 by decade stem, whereas Quanshu and T1 provide no moving Xương/Khúc placement rule (TEMPORAL_MATRIX U-09).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Natal hour placement is shared, whereas Lưu/Đại Xương-Khúc, Văn Khúc Bắc/Nam Đẩu polarity, and supporting-star brightness tables diverge across schools.",
+            "B3 starStatus.json Xương/Khúc brightness rows lack classical source authority and are tagged 'chưa có nguồn' under D6-B."
+          ],
+          "unverifiedOrOpenFlags": [
+            "TEMPORAL_MATRIX U-09: No Toàn Thư or T1 rule places Lưu Xương/Lưu Khúc.",
+            "Ming W1 frame 75 untranscribed (HW3-B-01)."
+          ],
+          "b3Impact": {
+            "summary": "D-6 (P2-D6-LABELS / D6-B) marks Xương/Khúc brightness rows 'chưa có nguồn'; D-7/P7 blocks any Lưu Xương/Khúc evaluation in B3.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/data/starStatus.json",
+            "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md",
+            "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_MATRIX.md",
+            "docs/planning/adoption/OD-D1D6-P2-01.decision.md"
+          ]
+        },
+        {
+          "topicId": "ta_huu",
+          "topic": "Tả Phù & Hữu Bật (Month Rule vs Tam Phương / Đồng Cung / Tứ Hóa)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Month placement (Tả Thìn forward, Hữu Tuất backward; WS2 L46). Derived geometry: đồng cung ONLY at Sửu (m10) / Mùi (m4), flank ONLY around Sửu (m9,11) / Mùi (m3,5), yet WS3:580/582 prints conflicting/garbled month lists (mixing opposite-palace Thìn/Tuất m1/m7 into đồng cung). Gives Tả/Hữu NO brightness table. Ming W1 & Qing WS2 read 戊=弼 (Hữu Bật) Hóa Khoa, 壬=天府 Hóa Khoa (NOT Tả Phù).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Same month placement. Vương Đình Chi argues 輔弼 are assistant stars that should NOT take Tứ Hóa (戊=太陽科 or historical 右弼, 壬=天府科 — secondary citation). Highlights 單守 (solo Tả or Hữu in Mệnh/Phu Thê) and 輔弼拱主/夾帝.",
+              "evidenceClass": "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+            },
+            "bac_phai": {
+              "summary": "Includes Tả/Hữu in the 18-star core WITHOUT brightness; heavily uses BOTH 戊 Hữu Bật Hóa Khoa and 壬 Tả Phù Hóa Khoa for Phi Hóa & Tự Hóa.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Same month placement; uses 壬 Tả Phù Hóa Khoa (matching iztro/runtime). V1 p.17 debates 'Chính < Chiếu < Giáp' limiting Giáp to Tả/Hữu. Emphasizes solo Tả/Hữu in Phu Thê/Mệnh as secondary marriage/disruption indicator.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L159–160, tuHoaMap.json, and Renhuai123/ziwei-doushu use month placement + 戊 Hữu Bật Khoa / 壬 Tả Phù Khoa.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX2-03-A",
+              "parties": ["nam_phai_quanshu (W1 & WS2)", "vn_tam_hop (T1) / bac_phai / iztro / B3 runtime"],
+              "summary": "Nhâm stem Hóa Khoa is Thiên Phủ in Ming W1 and Qing WS2 vs Tả Phù in T1, Bắc Phái, iztro, and B3 tuHoaMap.json.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX2-03-B",
+              "parties": ["trung_chau (theory)", "bac_phai / vn_tam_hop"],
+              "summary": "Vương Đình Chi (secondary citation) rejects Tả/Hữu taking Tứ Hóa in principle, directly opposite to Bắc Phái and VN Tam Hợp.",
+              "evidenceClass": "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+            },
+            {
+              "disputeId": "AX2-03-C",
+              "parties": ["nam_phai_quanshu (WS3:580/582)", "nam_phai_quanshu (WS2 month geometry)"],
+              "summary": "WS3:580/582 garbles opposite-palace Thìn/Tuất (months 1/7) into đồng cung lists despite month placement restricting đồng cung strictly to Sửu/Mùi (X-08).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Under D-3 L-10, Nhâm Hóa Khoa (Thiên Phủ vs Tả Phù) remains UNRESOLVED whenever deciding a Hóa leaf.",
+            "combo_36 (Tả Hữu Đồng Cung) is geometry-restricted to Sửu/Mùi (PS-A-28)."
+          ],
+          "unverifiedOrOpenFlags": [
+            "CROSS_DOMAIN_CONFLICT_REGISTER X-08 / HW3-B-05: Ming W1-E:170 uncertain '十[?]月' glyph for đồng cung at Sửu.",
+            "W1-K frame 75 Tả/Hữu verse untranscribed (HW3-B-01)."
+          ],
+          "b3Impact": {
+            "summary": "Tả Phù Nhâm Hóa Khoa blocks D-3 sensitive units under L-10 (e.g. huynh_de:thai_am, quan_loc:thai_duong); combo_36 (Tả Hữu Đồng Cung) restricted to Sửu/Mùi (PS-A-28).",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "backend/src/data/tuHoaMap.json",
+            "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+            "docs/knowledge/research/knowledge-wave-3/integration/CROSS_DOMAIN_CONFLICT_REGISTER.md",
+            "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.md"
+          ]
+        },
+        {
+          "topicId": "khoi_viet",
+          "topic": "Thiên Khôi & Thiên Việt (Canh, Tân, Giáp-Mậu-Canh, Bính-Đinh Variants)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Qing WS2 L52 verse ('甲戊庚牛羊 乙己鼠猴鄉 六辛逢虎馬 壬癸兔蛇藏 丙丁豬狗位'): Canh = Sửu/Mùi; Tân = unordered {Dần, Ngọ}; Bính/Đinh literally printed Hợi/Tuất ('豬狗' — probable copy error for Hợi/Dậu '豬雞' required by Ming W1-F:30 Tuất flank). Ming frame 75 untranscribed.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Follows Canh = Sửu/Mùi, Bính/Đinh = Hợi/Dậu; Vương Đình Chi explicitly critiques 'Thiên Ất Củng Mệnh' (combo_35) as a pseudo-formation (偽格) because Giáp/Mậu/Canh covers 3 of 10 stems.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Excluded from Khâm Thiên 18-star core; occasionally tracked in Taiwanese Phi Tinh / Hà Lạc variants.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 p.11 §8.10: Canh & Tân = Khôi Ngọ / Việt Dần (OUTLIER for Canh vs Qing WS2/Trung Châu/iztro); Bính/Đinh = Hợi/Dậu (agrees with Ming flank note & iztro against printed WS2).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L168 (khoiMap.json / vietMap.json) uses Sửu/Mùi for Canh (WS2/iztro), Ngọ/Dần for Tân, Hợi/Dậu for Bính/Đinh. External Renhuai123/ziwei-doushu exposes 4 KuiYue schools (qs1, qs2, zhong-yiming, network), where default qs1 swaps Tân to Khôi Dần / Việt Ngọ (algorithm.ts L345).",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX2-04-A",
+              "parties": ["nam_phai_quanshu / trung_chau / B3 khoiMap-vietMap", "vn_tam_hop (T1 §8.10)"],
+              "summary": "Canh stem Khôi/Việt places Sửu/Mùi in Toàn Thư/Trung Châu/B3 vs Ngọ/Dần in Tân Biên (T1).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX2-04-B",
+              "parties": ["nam_phai_quanshu (printed WS2)", "nam_phai_quanshu (W1-F:30 flank) / vn_tam_hop / B3"],
+              "summary": "Bính/Đinh printed literal WS2 '豬狗' (Hợi/Tuất) breaks the Tuất flank note in Ming W1-F:30, which requires Hợi/Dậu.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX2-04-C",
+              "parties": ["B3 / T1 (Tân=Ngọ/Dần)", "ziwei-doushu qs1 (Tân=Dần/Ngọ)", "qs2 / zhong-yiming / network"],
+              "summary": "Tân and remaining stem assignments swap Khôi vs Việt across software presets (`qs1` vs `B3` vs `qs2` vs `zhong-yiming` vs `network`).",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          ],
+          "preservedDisagreements": [
+            "Canh charts invert between opposition (Sửu-Mùi in B3/WS2) and trine (Dần-Ngọ in T1), directly changing combo_35 and combo_59.",
+            "Tân swaps Khôi/Việt direction between B3/T1 (Ngọ/Dần) and Renhuai123/ziwei-doushu qs1 (Dần/Ngọ)."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Ming W1 frame 75 Khôi/Việt verse untranscribed (HW3-B-01).",
+            "Chung Nghĩa Minh (zhong-yiming) & qs2 specific stem swaps documented in school-config.ts L256–259; exact stem tables in external code lack primary citation provenance."
+          ],
+          "b3Impact": {
+            "summary": "PROFILE_COMPATIBILITY knobs 3–5 & X-06/X-07: Canh chart formations (combo_35, combo_59) change from opposition (Sửu–Mùi in B3/WS2) to trine (Dần–Ngọ in T1); Bính/Đinh flank at Tuất fails if WS2 literal Hợi/Tuất is used.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "backend/src/data/khoiMap.json",
+            "backend/src/data/vietMap.json",
+            "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+            "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md",
+            "docs/knowledge/research/knowledge-wave-3/integration/CROSS_DOMAIN_CONFLICT_REGISTER.md"
+          ]
+        },
+        {
+          "topicId": "hoa_linh_tham",
+          "topic": "Hỏa Tinh, Linh Tinh & Tham Lang (Start, Direction, Formation Predicate)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Start branches in BOTH Ming W1-K:49–50 and Qing WS2 L74: Hợi-Mão-Mùi -> Hỏa Dậu / Linh Tuất (酉戌房). Counting direction is UNSTATED in Quanshu (NO_QUANSHU). Hỏa/Linh + Tham (combo_13/14, W2:479) requires Tham Lang Miếu/Vượng in same palace (or tam hợp), without 羊陀劫空.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Start branches match Quanshu (Hợi-Mão-Mùi = Dậu/Tuất). Secondary modern summaries conflict on counting direction from Tý hour (both forward 俱順數 vs polarity/gender split), unverified against primary Vương Đình Chi texts in B3. Values đồng cung far above tam phương, noting late timing or Hóa Lộc burst vs Kỵ/Sát boom-bust.",
+              "evidenceClass": "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+            },
+            "bac_phai": {
+              "summary": "Excluded from Khâm Thiên 18-star core; wealth bursts are diagnosed via Hóa Lộc + Hóa Quyền / Phi Hóa rather than Hỏa/Linh Tham.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 p.11 L329 text layer prints Hợi-Mão-Mùi Hỏa start = Dần (OUTLIER vs Quanshu/iztro/B3 Dậu). T1 p.10 L312–313 explicitly mandates gender/polarity direction: Dương Nam/Âm Nữ Hỏa forward & Linh reverse, reversed for Âm Nam/Dương Nữ. Views Sát/Bại tinh as helpers to Sát-Phá-Liêm-Tham (T1 p.250).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L170–179 hybridizes Quanshu starts (Dậu/Tuất) + T1 direction (isThuan) — documented composite in SOURCE_RULES.md L22. iztro doc example counts BOTH forward (IZM:2527).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX2-05-A",
+              "parties": ["nam_phai_quanshu / B3 runtime", "vn_tam_hop (T1 p.11 text layer)"],
+              "summary": "Hợi-Mão-Mùi Hỏa Tinh start branch is Dậu in Ming W1/Qing WS2/B3 vs Dần in T1 p.11 text layer (awaiting HW-09 plate verification).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX2-05-B",
+              "parties": ["vn_tam_hop (T1 p.10) / B3 tuviRules.mjs", "iztro doc (both forward)", "nam_phai_quanshu (silent)", "trung_chau (secondary split)"],
+              "summary": "Counting direction differs on non-Dương-Nam/Âm-Nữ charts between T1/B3 polarity-split reversal and iztro's always-forward example, while Quanshu omits direction and secondary Trung Châu summaries contradict each other.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "tuviRules.mjs L170–179 is an explicit cross-tradition hybrid (Quanshu starts + T1 isThuan direction).",
+            "Do not assert a single Trung Châu Hỏa/Linh counting direction until primary Vương Đình Chi editions are verified."
+          ],
+          "unverifiedOrOpenFlags": [
+            "T1 p.11 Hỏa start Dần for Hợi-Mão-Mùi awaits original print verification (HW-09).",
+            "TU_VI_SCHOOL_VARIANTS.md L29 notes two identical isDuong branches in legacy code; real direction is governed by isThuan.",
+            "Secondary summaries of Trung Châu Hỏa/Linh counting direction conflict (both forward 俱順數 vs polarity-split) and remain unverified against primary Vương Đình Chi texts in B3."
+          ],
+          "b3Impact": {
+            "summary": "PROFILE_COMPATIBILITY knobs 7–8 & X-09: shifts Hỏa/Linh position on every non-Dương-Nam/Âm-Nữ chart compared with iztro forward rule, directly altering combo_13, combo_14, combo_21, combo_27, and every 四殺 exclusion.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+            "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md",
+            "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md",
+            "docs/knowledge/research/knowledge-wave-3/integration/CROSS_DOMAIN_CONFLICT_REGISTER.md"
+          ]
+        }
+      ]
+    },
+    {
+      "axisNumber": 3,
+      "axisId": "cat_hung_conditions_exceptions",
+      "title": "Cát / Hung Conditions & Exceptions",
+      "subtopics": [
+        {
+          "topicId": "che_hoa_phan_vi_ky",
+          "topic": "Chế Hóa & Phản Vi Kỳ Cách (Kình Ngọ/Tứ Mộ, Linh/Hỏa Tham, Phá/Sát/Liêm)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Clause-scoped exceptions: W1-C:56R ('七殺破軍專依羊鈴...有制反可'), W1-I:30R (fallen Mệnh rescued by 化吉/祿), W2:552 ('忌星入廟反為佳'). Intra-textual conflicts: combo_41 Kình at Ngọ (骨髓賦 adverse vs 太微註解 Bính/Mậu+Đồng/Tham+化吉 favorable; WS1:440 Tứ Mộ birth exempt); combo_20 Liêm Trinh at Mùi (W1-E:53 雄宿朝元 favorable vs WS1:44 路上埋屍 fatal).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Frames Phản vi kỳ cách as controlled activation requiring rescue/balance ('激發' vs '調和'): e.g., Sát-Phá-Tham + Lộc/Tả Hữu/Khoa; Tham Lang in Tứ Mộ + Hỏa/Linh; Kình in Ngọ (Bính/Mậu) for military/frontier hardship-to-achievement; Liêm-Sát at Mùi viewed as severe risk ('路上埋屍') absent strong Lộc/Khoa control.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Rejects star brightness and Sát-star Chế Hóa; reversal occurs strictly via Tứ Hóa dynamics (Hóa Khoa resolving Hóa Kỵ, Hướng Tâm Tự Hóa stabilizing Ly Tâm Tự Hóa, Lộc catching Kỵ).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Systematizes V1 p.18 Thực/Hư Cát Hung grid ('sao xấu miếu địa là hư hung -> biến hung thành cát'), T1 brightness shielding (§3.4), and Thiên Lương's 'Tuần/Triệt + Thái Tuế' transformation ('bĩ cực thái lai'). Explicitly classifies Kình Ngọ (Mã Đầu Đới Kiếm), Linh/Hỏa Tham, Phá Quân Tý/Ngọ, Thất Sát Dần/Thân/Tý/Ngọ as Kỳ cách.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "software_comparators": {
+              "summary": "Renhuai123/ziwei-doushu patterns.ts / patterns-dinggui.ts implements 3-tier conditions (required, bonus, breaking) using Nghê Hạ《天紀》+ Toàn Thư rules.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX3-01-A",
+              "parties": ["nam_phai_quanshu (W1-E:53)", "nam_phai_quanshu (WS1:44)", "trung_chau"],
+              "summary": "Authentic classical polarity reversal on Liêm Trinh + Thất Sát at Mùi (combo_20): 雄宿朝元 noble vs 路上埋屍 fatal.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX3-01-B",
+              "parties": ["nam_phai_quanshu / trung_chau / vn_tam_hop", "bac_phai"],
+              "summary": "Reversal is conditioned by Sát Chế Hóa and brightness in Nam Phái/VN Tam Hợp vs solely Tứ Hóa/Tự Hóa mechanics in Bắc Phái.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            }
+          ],
+          "preservedDisagreements": [
+            "Opposite-valence classical clauses are kept visible as CONTESTED or SHOWN_TOGETHER and are never netted into a single score.",
+            "D-2 remains DRAFT_PENDING_OWNER_ADOPTION with FD-P3-28 as the only clean candidate out of 46 in D2.decision-record.md."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Liêm Trinh Mùi polarity split (combo_20) is an authentic classical conflict inside Toàn Thư itself (HW3-A-02)."
+          ],
+          "b3Impact": {
+            "summary": "CONTRACT §6.3/§6.4 (Rule E + peerEffect) and R-P2-2/R-P2-4 keep opposite-valence peers visible as CONTESTED or SHOWN_TOGETHER without netting. D-2 stays DRAFT_PENDING_OWNER_ADOPTION (FD-P3-28 only clean candidate in D2.decision-record.md).",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md",
+            "docs/knowledge/research/knowledge-wave-3/formation/HIGH_IMPACT_CONFLICTS.md",
+            "docs/planning/adoption/pending/D2/D2.decision-record.md"
+          ]
+        },
+        {
+          "topicId": "gender_differences",
+          "topic": "Gender Differences (Nam Mệnh vs Nữ Mệnh)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "HARD EDITION REVERSAL (INTERPRETATION_METHOD_COMPARISON §0.1): Ming W1-I 32R reads 女命 '要敗絕空亡為吉...諸吉廟旺不佳', whereas Qing WS3 L79 reads the exact opposite ('要敗絕空亡為凶...諸吉廟旺則佳'). Male cường cung = Thân/Mệnh/Tài/Quan/Di; Female = Thân/Mệnh/Phúc/Phu/Tử (W1-I 31L–32R).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Rejects literal feudal domesticity penalties on female Sát-Phá-Tham/Tử-Phủ/Vũ-Khúc charts; reinterprets strong/solitary female stars as career leadership & independence while focusing marriage tension in Phu Thê/Phúc Đức.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Gender governs Đại Hạn direction AND star gender typing (Thái Dương/Thiên Cơ/Vũ Khúc/Liêm Trinh = 男星; Thái Âm/Cự Môn/Tham Lang/Thiên Đồng = 女星 in Khâm Thiên/Phi Tinh Lục Thân reading).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 & V1 (p.64) follow Qing WS3 polarity (Nữ mệnh cường cung = Phu/Phúc/Tử), retaining strong classical marriage/chastity judgments for Sát-Phá-Tham, Thái Dương hãm, Cô Quả, Đào Hồng.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 encodes gender gates via native_sex (DSP-58); unknown sex evaluates UNRESOLVED (CONTRACT §7.1).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX3-02-A",
+              "parties": ["nam_phai_quanshu (Ming W1-I 32R)", "nam_phai_quanshu (Qing WS3 L79)"],
+              "summary": "Direct text reversal on Nữ mệnh: Ming W1-I 32R AI transcription reads 敗絕空亡為吉 / 諸吉廟旺不佳, while Qing WS3 L79 reads the exact opposite.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX3-02-B",
+              "parties": ["vn_tam_hop / Qing WS3", "trung_chau", "bac_phai"],
+              "summary": "Classical/T1 female domesticity/chastity penalties vs Trung Châu modern career reinterpretation vs Bắc Phái male/female star typing.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            }
+          ],
+          "preservedDisagreements": [
+            "Harsh classical female readings are preserved verbatim with source attribution and zero euphemism per OD-INTERP-01/02, never making certain marriage or fertility predictions.",
+            "Ming W1-I 32R vs Qing WS3 L79 stays flagged pending human visual verification."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Ming W1-I 32R female reversal awaits human visual verification of NAJ 子060-0001 scans."
+          ],
+          "b3Impact": {
+            "summary": "OD-INTERP-01/02 requires preserving harsh classical female readings verbatim without euphemism while disclosing source attribution and never stating certain marriage/fertility predictions; native_sex missing yields UNRESOLVED.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+            "docs/planning/M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md"
+          ]
+        },
+        {
+          "topicId": "brightness_inversions",
+          "topic": "Brightness-Dependent Inversions & Grade Scales",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "7-grade scale (廟, 旺, 得地, 利益, 平和, 不得地, 落陷) plus separate 落閑 list (15 W2 cells). Unexplained 陷地 referents for Vũ Khúc, Thất Sát (Ming E:97 says 無陷), and Cự Môn (DR-T03, DR-T04). Ming W1C vs Qing WQC polarity reversal at Thái Âm Dần (Ming/T1 陷 vs Qing 旺/廟).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "5-grade scale (廟, 旺, 平, 閑, 陷) reflected in Renhuai123/ziwei-doushu school-data.ts ZZ table (L238–240). Treats brightness as contextual conditioning rather than absolute fortune polarity; recognizes Hóa Kỵ at Tứ Mộ/Miếu reversals.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            },
+            "bac_phai": {
+              "summary": "REJECTS brightness (廟旺利陷) completely in Khâm Thiên Tứ Hóa (18-star core); evaluates star expression via Tứ Hóa & palace interplay instead.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "5-grade scale (Miếu, Vượng, Đắc, Bình hòa, Hãm — T1 §3) used in B3 runtime starStatus.json (168/168 match on 14 majors). Reverses polarity vs Toàn Thư on 13 confirmed tradition-difference cells (Thiên Cơ Sửu/Dần/Mùi, Thái Dương Sửu/Thân, Tham Lang Tí/Ngọ, Thiên Lương Thân/Dậu, Thất Sát Mão/Thìn/Dậu/Tuất) plus 7 insufficient-evidence cells. T1 §3.26 assigns Hóa Kỵ đắc địa at Tứ Mộ.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "Renhuai123/ziwei-doushu exposes 4 brightness schools (QS 7-tier, XD1 7-tier, ZZ 5-tier, XD2 5-tier). B3 M3-D1-D6 (Mệnh) + P2-BR (P2 under OD-D1D6-P2-01/01a/02) strictly isolate J2 evaluation (w2-iztro-juan2 only) from T1 display ('theo Tân Biên', 8 supporting rows 'chưa có nguồn').",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX3-03-A",
+              "parties": ["nam_phai_quanshu (W2/J2)", "vn_tam_hop (T1 §3 / B3 starStatus.json)"],
+              "summary": "13 confirmed polarity inversions + 7 insufficient-evidence cells between T1 and Toàn Thư flip 37 of 50 Wave 1 Mệnh units if T1 brightness is applied to J2 prose.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX3-03-B",
+              "parties": ["nam_phai_quanshu / vn_tam_hop / trung_chau", "bac_phai"],
+              "summary": "7-tier Toàn Thư vs 5-tier T1/Trung Châu scales vs Bắc Phái discarding brightness altogether.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            {
+              "disputeId": "AX3-03-C",
+              "parties": ["nam_phai_quanshu (Ming W1C)", "nam_phai_quanshu (Qing WQC)"],
+              "summary": "Thái Âm at Dần reverses between Ming W1C/T1 (陷) and Qing WQC (旺/廟).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "D1-B and P2-BR enforce strict source binding: J2 clauses use W2 only, never T1, WQC, or Ming tables.",
+            "Under OD-D1D6-P2-01a, every brightness condition at a 閑 seat in P2 stays UNRESOLVED (including favourable grades); NO_REFERENT, UNKNOWN_CELL, and FX-1 stay UNRESOLVED."
+          ],
+          "unverifiedOrOpenFlags": [
+            "T1 §3 page images & provenance E3 remain open (DR-T14); 閑 overlay Q-BR-01, FX-1 (Thiên Lương Thân), and NO_REFERENT 陷 remain open.",
+            "Thái Dương P2 day/night boundary outside 子/午 hours and outside Nô Bộc / Tài Bạch stays UNRESOLVED under OD-D1D6-P2-01 Q3."
+          ],
+          "b3Impact": {
+            "summary": "37 of 50 Wave 1 Mệnh units change outcome if T1 table is swapped onto J2 text (v3-d1-d6 DECISION_PROPOSAL). Adopted M3-D1-D6 (Mệnh) and P2-BR (P2, active at V3_DOMAIN_AUTHORITY_V2_BASE d539bf6e) enforce strict D1-B source-bound evaluation plus D6-B provenance labels.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/data/starStatus.json",
+            "docs/knowledge/research/v3-d1-d6-brightness-authority/MATRIX.md",
+            "docs/knowledge/research/v3-d1-d6-brightness-authority/DECISION_PROPOSAL.md",
+            "docs/knowledge/research/d1-d6-brightness-decision/DISPUTE_REGISTER.md",
+            "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json",
+            "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+            "docs/planning/adoption/OD-D1D6-P2-01.decision.md",
+            "docs/planning/adoption/OD-D1D6-P2-01a.clarification.md"
+          ]
+        }
+      ]
+    },
+    {
+      "axisNumber": 4,
+      "axisId": "tuan_triet_sat_giai",
+      "title": "Tuần–Triệt & Sát/Giải Tinh Interactions",
+      "subtopics": [
+        {
+          "topicId": "tuan_triet_mechanics",
+          "topic": "Tuần (旬中空亡) & Triệt (截路空亡) Mechanics, Waning & Inversion",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Placements attested in Ming W1-K:72–75 & Qing WS2 L166–170. W1-I 29L / WS3:7 ranks 天空/截空 most urgent, 旬空 next for Lộc/Mã. W1-C:76 splits Triệt into 正截路 (first branch) and 傍空 (second branch). SILENT on half-palace split, age-30 waning, brightness inversion, or VCD Tam Không. Note V1 p.57 inaccurately claims Toàn Thư is silent on Tuần/Triệt.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Classes Tuần & Triệt among 四大空亡 (with Địa Không & Thiên Không). Triệt = sudden cut-off/blockade (忌 Mệnh/Tài/Điền, 喜 Tật Ách); Tuần = milder hollowing reducing both good and bad stars and aiding detachment. Does NOT adopt VN age-30 waning or Miếu↔Hãm inversion.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Completely EXCLUDES Tuần and Triệt from Khâm Thiên 18-star Phi Hóa analysis.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Uniquely Vietnamese doctrines: (1) Triệt strong before age 30 and wanes after 30, Tuần acts lifelong (Tân Biên, Thiên Lương, Nguyễn Phát Lộc); (2) Asymmetric half-palace / Yin-Yang branch weighting across the two flagged branches; (3) Tuần encloses/preserves (đóng) vs Triệt severs (chặt); (4) T1 §3.5 p.35 inverts brightness (dims Miếu/Vượng, brightens Hãm); (5) T1 p.254 treats Tuần/Triệt as Bắc Đẩu for half-period timing and reverses child sex (p.267).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L262–266 sets symmetric isTuan / isTriet flags on both branches. Renhuai123/ziwei-doushu school-config.ts L31 splits Triệt into double (正副双星 with yin-stem swap), single, and zhanyan (占验派 Mậu->Tuất, Quý->Hợi), and places 旬空 + 副旬.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX4-01-A",
+              "parties": ["vn_tam_hop", "nam_phai_quanshu", "trung_chau", "bac_phai"],
+              "summary": "VN Tam Hợp's age-30 Triệt waning, asymmetric two-palace split, brightness inversion, and VCD Tam Không are unattested in Toàn Thư, rejected/absent in Trung Châu, and excluded in Bắc Phái.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX4-01-B",
+              "parties": ["B3 tuviRules.mjs", "ziwei-doushu jiekongSchool (double/single/zhanyan)"],
+              "summary": "Software engines disagree on symmetric dual-branch Triệt flags (B3) vs yin-stem Chính/Bàng swap, single-branch, or zhanyan Mậu/Quý placement.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          ],
+          "preservedDisagreements": [
+            "SP-01 strictly refuses `marker` (Tuần/Triệt) in executable interpretation predicates, blocking VN waning, inversion, and VCD Tam Không.",
+            "MDC-P2SETS/1#P2-KONG isolates `空` away from Tuần/Triệt markers, leaving J2:349/671/714 UNRESOLVED."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Whether 截空 (WS3:7) always equals 截路空亡 (SUPPORTING_STAR_SEMANTICS L645) and full stem Chính/Bàng split beyond Giáp (W1-C:76) remain open."
+          ],
+          "b3Impact": {
+            "summary": "B3 SP-01 (SPRINT_3B_CONDITIONAL_FOUNDATION.md; conditional/contract.js) strictly REFUSES `marker` (Tuần/Triệt) as an interpretation condition/exclusion predicate. P2-SETS (MDC-P2SETS/1#P2-KONG) narrows `空` away from Tuần/Triệt markers, keeping J2:349/671/714 and T1 Tuần/Triệt clauses UNRESOLVED.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "backend/src/knowledge/conditional/contract.js",
+            "docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md",
+            "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+            "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.md"
+          ]
+        },
+        {
+          "topicId": "giai_tinh_neutralization",
+          "topic": "Giải Thần, Thiên Giải, Địa Giải & Neutralizing Sát Tinh",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Places Giải Thần by birth-year branch from Tuất backward (WS2 L155, W1 f79L), Thiên Giải (Thân+m), Địa Giải (Mùi+m). Major rescue against Sát/Hạn falls primarily to 壽星/福蔭 (Tử Vi, Thiên Đồng, Thiên Lương, Tham Lang in natal Mệnh, W1-I 34L) and Tử Vi/Thiên Tướng/Lộc Tồn (W1-I 36L), not minor Giải stars.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Separates Niên Giải (年解, year branch Tuất reverse) from Nguyệt Giải (月解, month-based pair-palace star). Uses Thiên Lương (蔭星), Hóa Khoa, Tử Vi, Lộc Tồn, and Giải stars to mitigate crisis/litigation without claiming complete neutralization of Không Kiếp volatility.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Discards Giải Thần, Thiên Giải, Địa Giải, and all Lục Sát; neutralization (解厄) occurs strictly via Hóa Khoa (解忌) or Hóa Lộc.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1, V1, Thiên Lương elevate Thiên Giải–Địa Giải–Giải Thần as the premier 'Bộ Sao Cứu Giải', AND elevate Tuần/Triệt as primary neutralizers of Không Kiếp, Kình Đà, Hỏa Linh, Hình Kỵ. Crucially, T1 §3.47 p.45 states an individual UNFAVOURABLE wealth-dissipation clause for Giải Thần in Điền Trạch or Tài Bạch (v3-p2-supporting-giai-than).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 tuviRules.mjs L201–203 implements year-branch Giải Thần (matching Phượng Các branch) + month-based Thiên Giải/Địa Giải; Renhuai123/ziwei-doushu tracks BOTH 月解神 (56) and 年解 (79).",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX4-02-A",
+              "parties": ["nam_phai_quanshu", "vn_tam_hop", "bac_phai"],
+              "summary": "Classical rescue centers on main stars (Tử/Đồng/Lương/Tướng) and Bắc Phái relies strictly on Hóa Khoa, whereas VN Tam Hợp elevates minor Thiên/Địa/Giải Thần and Tuần/Triệt as primary Sát neutralizers.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX4-02-B",
+              "parties": ["vn_tam_hop (T1 §3.47 individual Giải Thần)", "vn_tam_hop (shared Bộ Sao Cứu Giải)"],
+              "summary": "T1 §3.47 attributes adverse wealth dissipation to Giải Thần in Điền Trạch/Tài Bạch, conflicting with generic VN textbook claims that all Giải stars unconditionally rescue.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Shared Thiên/Địa/Giải rescue prose cannot be conflated onto individual Giải Thần palace units.",
+            "Undefined Sát rosters (四殺 vs 六殺 vs Bại tinh vs 兇殺/惡殺) remain split under P2-SETS."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Supporting campaign context distinctions and Han/source limits recorded in supporting-campaign/README.md."
+          ],
+          "b3Impact": {
+            "summary": "B3 released P2:giai_than:dien_trach:1 and P2:giai_than:tai_bach:1 specifically for the unfavourable T1 §3.47 wealth clauses while refusing to import the shared Thiên/Địa/Giải rescue prose as a counterclaim (v3-p2-supporting-giai-than/README.md).",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "docs/knowledge/research/v3-p2-supporting-giai-than/README.md",
+            "docs/engineering/supporting-campaign/README.md",
+            "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json"
+          ]
+        }
+      ]
+    },
+    {
+      "axisNumber": 5,
+      "axisId": "phuc_tai_quan_tam_phuong_vcd",
+      "title": "Phúc–Tài–Quan, Tam Phương Tứ Chính & Vô Chính Diệu (VCD)",
+      "subtopics": [
+        {
+          "topicId": "tam_phuong_vs_phi_hoa_pairs",
+          "topic": "Tam Phương Tứ Chính Weighting vs Bắc Phái Palace Pairs & Phi Hóa",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Internally split: 骨髓賦 (W1-F 39L, WS1:536) prioritizes 福德 first, 遷移 second, distinguishing 對宮 (體用) and 三合 (源流); 譚星要論 (W1-I 29L) puts 命主/命宮 first, 三方 (遷財官) third, 福德 fourth. Uses Giáp (夾) separately (overridden by Tam Phương, W1-F 40L). SILENT on Lục Hợp (六合/nhị hợp).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Evaluates Bản cung + Đối cung + Tam hợp holistically + Giáp cung, plus selective Lục Hợp ('暗合' hidden linkage). Integrates Phúc Đức deeply via Nhân Bàn (人盤) and Mệnh–Phúc coupling.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Subordinates static Tam Phương star-gathering to dynamic 宮干飛化 (Phi Hóa). Uses Xung Chiếu (對宮 clash), Tam Hợp (1-5-9), Nhất Lục Cộng Tông (1-6, e.g. Mệnh–Tật Ách, Phúc–Nô), Khí Số Vị (9th palace forward), Lục Hợp (陰陽交感), and the 4-palace Tài-Quan-Điền-Phúc axis via Lộc/Kỵ flying traces.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 p.20 §9.4 explicitly injects Nhị hợp (Lục Hợp) into standard palace inspection ('tam hợp + xung chiếu + nhị hợp', ONLY-IN-T1). V1 p.18 Thập Dụ adds Lân phương (Giáp). Thiên Lương prioritizes Phúc Đức + Vòng Thái Tuế over raw Tài/Quan stars.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 CONTRACT §3.1/§8.2 forbids implicit cross-palace borrowing/influence and requires explicit anchor relation (tam_hop | xung_chieu | giap | nhi_hop | tam_phuong_tu_chinh); D-4 remains method=NONE.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX5-01-A",
+              "parties": ["nam_phai_quanshu (Cốt Tủy vs Đàm Tinh)", "vn_tam_hop (T1 §9.4)", "bac_phai"],
+              "summary": "Toàn Thư omits Lục Hợp/Nhị Hợp and splits internally on Phúc Đức vs Mệnh ordering, T1 injects Nhị Hợp into standard inspection (with a defective Sửu worked example), and Bắc Phái subordinates static Tam Phương to palace-stem Phi Hóa and 1-6/Khí Số Vị.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "No school-neutral combination precedence or numeric palace weighting rule exists in B3.",
+            "Source-stated reading orders (J2:664 Tật Ách, J2:601–603 Tử Tức) serve as presentationOrder metadata only under D-4."
+          ],
+          "unverifiedOrOpenFlags": [
+            "T1 p.20 §9.4 worked example for Sửu mismatches standard opposite/trine/nhị hợp geometry (INTERPRETATION_METHOD_COMPARISON.md §4)."
+          ],
+          "b3Impact": {
+            "summary": "D4.decision-record.md (MDC-D4/1#D4-A, DRAFT_PENDING_OWNER_ADOPTION) fixes synthesis method=NONE and treats reading orders (J2:664, J2:601–603) solely as presentationOrder metadata, keeping 0/9 M6 synthesis sections public.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "docs/planning/adoption/pending/D4/D4.decision-record.md",
+            "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md"
+          ]
+        },
+        {
+          "topicId": "vcd_borrowing_rules",
+          "topic": "Vô Chính Diệu (VCD) Borrowing Rules (D-5)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Internally split on Mệnh VCD: 骨髓賦 ('殀折孤貧', no borrowing) vs 譚星要論 (checks 吉星 in 財官二宮, NOT opposite borrowing). ONLY Tử Tức section (J2:602 '如本宮無星曜專看對宮...') explicitly states opposite-palace reading; silent on the other 11 palaces.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Universal mandatory 借星安宮: borrows ALL stars (major, minor, sát, natal Hóa) from opposite palace into ANY empty palace, RETAINING opposite-palace brightness grades, and computing Tam Phương Tứ Chính AFTER completing borrowing for empty wing palaces.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Does NOT borrow stars to trigger Phi Hóa ('借星不借干'): an empty palace always emits Phi Hóa using its OWN physical palace stem (宮干). Opposite-palace stars act only as external Xung/Chiếu imagery.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "V1 p.18 states borrowing opposite main stars as 'chủ' (plus an impossible fallback if opposite is also empty). T1 p.32, p.53, p.119 & Thiên Lương prioritize VCD Đắc Tam Không (Tuần + Triệt + Thiên/Địa Không) or bright Nhật/Nguyệt chiếu over simple mechanical borrowing.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "Renhuai123/ziwei-doushu algorithm.ts L605–617 auto-populates borrowedStars on every empty palace; B3 vo_chinh_dieu (host_stars exact [], M3_PREDICATE_READINESS.md) and d5VoChinhDieu.js (inert D5-B/v1-narrow) detect empty palaces without auto-borrowing.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX5-02-A",
+              "parties": ["nam_phai_quanshu (J2:602 Tử Tức only)", "trung_chau (universal 借星安宮)", "bac_phai (借星不借干)", "vn_tam_hop (V1/T1 Tam Không)"],
+              "summary": "Only Tử Tức J2:602 authorizes opposite-palace borrowing in Toàn Thư, whereas Trung Châu borrows all stars universally, Bắc Phái denies Phi Hóa borrowing, and VN Tam Hợp leans on V1 borrowing or T1 Tam Không / Nhật Nguyệt Chiếu Bích.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Universal Trung Châu 借星安宮 and VN V1 borrowing are NOT adopted in B3.",
+            "d5VoChinhDieu.js remains inert (D5_NOT_ADOPTED), restricting candidate D5-S1 scope strictly to Tử Tức J2:602 while keeping Mệnh (D5-S2) and all other 10 palaces (D5-S3) WITHHELD."
+          ],
+          "unverifiedOrOpenFlags": [
+            "V1 p.18's 'if opposite palace is also empty' clause is structurally unreachable (0/144 charts have two opposite empty palaces under 14-star placement)."
+          ],
+          "b3Impact": {
+            "summary": "Directly governs B3 open decision D-5 (OWNER_DECISION_OPTIONS.md §D-5; d5VoChinhDieu.js): D5-B restricts candidate borrowing solely to Tử Tức (J2:602), keeping VCD Mệnh/Tài Bạch/Huynh Đệ UNRESOLVED and blocking FD-02 in D-2.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+            "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+            "docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md",
+            "docs/engineering/M3_PREDICATE_READINESS.md",
+            "docs/planning/adoption/pending/D2/D2.decision-record.md"
+          ]
+        }
+      ]
+    },
+    {
+      "axisNumber": 6,
+      "axisId": "classical_formations_predicates",
+      "title": "Classical Formations & Exact School-Specific Predicates",
+      "subtopics": [
+        {
+          "topicId": "tu_phu_vu_tuong",
+          "topic": "Tử Phủ Vũ Tướng / Phủ Tướng Triều Viên (combo_01, combo_34, combo_54)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Distinct narrow specs: Tử Phủ Đồng Cung (Dần/Thân, PS-A-01), Tử Phủ Triều Viên (Mệnh Dần/Thân + Tử/Phủ trine, PS-A-26), Phủ Tướng Triều Viên (Mệnh + Phủ/Tướng in trine partners, 12/144 cells, PS-A-37), each with 'no 殺' exclusions.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Decomposes into 60 Tinh Hệ by exact palace branch (e.g., 紫微天府寅申, 廉貞天相子午, 武曲天府子午), testing Tả/Hữu, Lộc Tồn, and Phủ against Không/Kiếp ('空庫/露庫').",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Does not classify rank by static 'Tử Phủ Vũ Tướng' alignment; evaluates only via Tứ Hóa and Phi Tinh flows among Mệnh-Tài-Quan stems.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Tân Biên & modern VN manuals group them into broad 'Tử Phủ Vũ Tướng Liêm' triads (often adding Lộc/Tả Hữu or disputing Phủ Tướng Triều Viên's exact palace anchor -> CONFLICT in D-2).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 combo_54 is CONFLICT under D-2; Renhuai123/ziwei-doushu patterns.ts L143–196 requires Phủ & Tướng in different palaces in Mệnh's Tam Phương Tứ Chính.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX6-01-A",
+              "parties": ["nam_phai_quanshu (PS-A-01/26/37)", "vn_tam_hop (broad triad)", "trung_chau (60 Tinh Hệ)", "bac_phai"],
+              "summary": "Exact palace anchors (Mệnh at Dần/Thân vs any trine, Phủ+Tướng distinct palaces vs umbrella triad) conflict directly, leaving combo_54 conflicted under D-2.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Disputed Phủ Tướng / Tử Phủ formation definitions stay barred from APPLIES until D-2 S1–S3 and conflict resolution."
+          ],
+          "unverifiedOrOpenFlags": [],
+          "b3Impact": {
+            "summary": "D2.decision-record.md keeps combo_54 and other conflicting definitions barred from APPLIES until D-2 S1–S3 + conflict resolution.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/planning/adoption/pending/D2/D2.decision-record.md",
+            "docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.md",
+            "docs/knowledge/research/knowledge-wave-3/formation/HIGH_IMPACT_CONFLICTS.md"
+          ]
+        },
+        {
+          "topicId": "co_nguyet_dong_luong",
+          "topic": "Cơ Nguyệt Đồng Lương (combo_03)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "W1-F 44R & WS3:369 note: Thân OR Mệnh at Dần/Thân with Cơ, Âm, Đồng, Lương in Tam Hợp (6/144 cells, PS-A-02). 太微賦 WS1:566 adds '作吏人'.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Splits strictly by branch system (機陰寅申, 同梁寅申, 機梁辰戌, 同陰子午), distinguishing Dần/Thân (classic civil official) from Thìn/Tuất and Tý/Ngọ variants.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Evaluates via stem Tứ Hóa (e.g. Đinh year produces Tam Kỳ inside Cơ-Âm-Đồng; Ất produces Cơ Lộc-Lương Quyền-Âm Kỵ).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Tân Biên & popular 63-cách manuals frequently widen 'Cơ Nguyệt Đồng Lương' to any chart whose Mệnh-Tài-Quan houses the four stars (including Thân in other branches or dropping the Dần/Thân restriction).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 M3_DOMAIN_BLOCKER_DECISION_PACKAGE §3.12 (FDEF) pins complete Cơ Nguyệt Đồng Lương at Dần/Thân for thien_luong:17b/17c.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX6-02-A",
+              "parties": ["nam_phai_quanshu (PS-A-02 Dần/Thân)", "vn_tam_hop (broad 4-star Tam Hợp)"],
+              "summary": "Classical Dần/Thân Mệnh/Thân anchor (6/144 cells) vs broad modern VN loosening to any Mệnh-Tài-Quan carrying the four stars.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "PS-A-02 preserves the classical Dần/Thân Mệnh/Thân anchor separately from broad modern 4-star Tam Hợp variants."
+          ],
+          "unverifiedOrOpenFlags": [],
+          "b3Impact": {
+            "summary": "B3 PS-A-02 keeps classical Dần/Thân Mệnh/Thân anchor distinct from broad modern 4-star Tam Hợp variants; M3_DOMAIN_BLOCKER_DECISION_PACKAGE §3.12 (FDEF) tracks thien_luong:17b/17c.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/planning/M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md",
+            "docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.md"
+          ]
+        },
+        {
+          "topicId": "sat_pha_tham",
+          "topic": "Sát Phá Tham (combo_11, combo_12, combo_40, combo_20, combo_50)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "No unified Sát-Phá-Tham formation; assesses individual cells: 七殺朝斗/仰斗 (Dần/Thân/Tý/Ngọ, PS-A-09), 英星入廟 (Phá Tý/Ngọ, PS-A-31), 貪武同行 (Sửu/Mùi vs Tứ Mộ, PS-A-10). Severe internal clash at Liêm+Sát Mùi (雄宿朝元 favorable vs 路上埋屍 fatal).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Treats Sát-Phá-Tham as a core structural triad of change/transformation across 60 Tinh Hệ, hinging on whether it meets Lộc (constructive pioneering) vs Kỵ/Sát (turmoil).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Tracks Sát-Phá-Tham strictly through Giáp/Kỷ/Quý Tứ Hóa (Phá Lộc/Quyền, Tham Quyền/Kỵ, Liêm Lộc/Kỵ) and Phi Hóa clashes.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 (p.250–251) unites Sát-Phá-Liêm-Tham as one dynamic archetype supported by Lục Sát and Bại tinh; Tân Biên places Phá Quân Dần/Thân as Hãm (vs Quanshu 得地).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 PREDICATE_SPECIFICATIONS splits PS-A-09/10/17/31/45; D-1 isolates Phá/Thất Sát/Vũ Khúc brightness clauses on Dần/Thân/Mão/Dậu/Tuất.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX6-03-A",
+              "parties": ["nam_phai_quanshu", "vn_tam_hop (T1 p.250–251)", "trung_chau"],
+              "summary": "Toàn Thư evaluates discrete single-star/pair cells without an umbrella Sát-Phá-Tham formation, whereas T1 unifies Sát-Phá-Liêm-Tham with Lục Sát/Bại tinh support and flips Phá Quân Dần/Thân brightness.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX6-03-B",
+              "parties": ["nam_phai_quanshu (W1-E:53)", "nam_phai_quanshu (WS1:44)"],
+              "summary": "Liêm+Sát Mùi (combo_20) flips between auspicious 雄宿朝元 and fatal 路上埋屍 inside Toàn Thư.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Sát-Phá-Tham cannot be collapsed into a single positive/negative umbrella predicate; combo_20 preserves CONTESTED polarity."
+          ],
+          "unverifiedOrOpenFlags": [
+            "combo_20 Mùi polarity reversal (HIGH_IMPACT_CONFLICTS §2)."
+          ],
+          "b3Impact": {
+            "summary": "Prevents collapsing Sát-Phá-Tham into a single positive/negative verdict; D-1 brightness conflicts isolate Phá/Thất Sát/Vũ Khúc brightness clauses.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.md",
+            "docs/knowledge/research/knowledge-wave-3/formation/HIGH_IMPACT_CONFLICTS.md",
+            "docs/knowledge/research/v3-d1-d6-brightness-authority/MATRIX.md"
+          ]
+        },
+        {
+          "topicId": "nhat_nguyet_formations",
+          "topic": "Nhật Nguyệt Tịnh Minh / Đồng Lâm / Tàng Huy (combo_05, 06, 30, 38)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "combo_05 Tịnh Minh (Mệnh Sửu + Nhật Tỵ + Âm Dậu); combo_06 Minh Châu Xuất Hải (Mệnh Mùi + Nhật Mão + Âm Hợi); combo_38 Đồng Lâm (Mệnh Sửu/Mùi with Nhật+Âm OPPOSITE; whereas Nhật+Âm IN Mệnh at Sửu/Mùi is ADVERSE without 化吉 per WS3:398); combo_30 Tàng Huy (WS1:855 both luminaries 反背 + Cự Ám).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Highlights 日月反背 (Sun at Tuất-Dần, Moon at Mão-Mùi) requiring Hóa Lộc/Quyền/Khoa or Cự/Nhật/Âm dynamic balance; notes Sửu/Mùi Đồng Lâm needs 化吉 or Triệt/Khoa to avoid cold/indecision.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Evaluates Sun/Moon via Tứ Hóa (Giáp Sun Kỵ, Canh Sun Lộc, Tân Sun Quyền; Ất Moon Kỵ, Đinh Moon Lộc, Mậu Moon Quyền, Quý Moon Khoa), discarding branch-based Tàng Huy / 反背 brightness lists.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 combo_38 clause 1 (Nhật Tý + Nguyệt Hợi) is structurally IMPOSSIBLE (0/144); modern 108s treats Đồng Lâm same-palace as favourable (reversing WS3:398). Sprint-9c combo_30 (Cự+Âm same palace) is ALSO 0/144 impossible.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 HIGH_IMPACT_CONFLICTS §3, §8 & counts.mjs proved both T1 Nhật-Tý/Nguyệt-Hợi and formulaV1 default combo_30 have 0/144 reachability.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX6-04-A",
+              "parties": ["nam_phai_quanshu (WS3:398)", "modern VN manuals (108s)"],
+              "summary": "WS3:398 treats Nhật+Âm same-palace at Sửu/Mùi as adverse without 化吉, whereas popular modern manuals mark Đồng Lâm same-palace favourable.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX6-04-B",
+              "parties": ["nam_phai_quanshu (Ming W1)", "nam_phai_quanshu (WQC)", "nam_phai_quanshu (WS1)"],
+              "summary": "L1/L2/L3 luminary 反背 branch lists disagree inside Toàn Thư witnesses (X-13, HW3-B-12).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "combo_30 default stays DISABLED/UNSATISFIABLE_DEFAULT (0/144); combo_38 default stays opposite-palace only.",
+            "X-13 luminary 反背 branch discrepancies remain unresolved pending HW3-B-12."
+          ],
+          "unverifiedOrOpenFlags": [
+            "L1/L2/L3 luminary 反背 branch list disagreements inside W1/WQC/WS1 (X-13, HW3-B-12)."
+          ],
+          "b3Impact": {
+            "summary": "combo_30 stays DISABLED/UNSATISFIABLE_DEFAULT; combo_38 default stays opposite-palace only; X-13 tracks luminary 反背 disagreements.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/knowledge/research/knowledge-wave-3/formation/HIGH_IMPACT_CONFLICTS.md",
+            "docs/knowledge/research/knowledge-wave-3/integration/CROSS_DOMAIN_CONFLICT_REGISTER.md"
+          ]
+        },
+        {
+          "topicId": "vcd_tam_khong",
+          "topic": "VCD Tam Không (combo_63)",
+          "consensusStatus": "SCHOOL_SPECIFIC",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "NOT PRESENT. No year-based Thiên Không exists in Toàn Thư; W1-G:78 makes VCD + hour-placed Thiên Không (Địa Không) adverse.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "NOT RECOGNIZED as an auspicious Tam Không formation; 空 stars in VCD signify mental detachment, unworldliness, or instability.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "NOT RECOGNIZED; ignores all 4 Không stars.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Authored in T1 (p.53, p.119) & Thiên Lương: Mệnh VCD + Tuần/Triệt án ngữ + Thiên Không + Địa Không (T1 L4445 names BOTH Thiên Không and Địa Không).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 formulaV1 combo_63 checks only Thiên Không (missing Địa Không), flagged as VIETNAMESE_AUTHORED_ONLY in formation research.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX6-05-A",
+              "parties": ["vn_tam_hop (T1/Thiên Lương)", "nam_phai_quanshu", "trung_chau", "bac_phai"],
+              "summary": "VCD Đắc Tam Không is strictly VN Tam Hợp-authored; Toàn Thư treats VCD + hour-Thiên Không (=Địa Không) as adverse, Trung Châu treats 空 as instability/detachment, and Bắc Phái ignores all Không stars.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Never project VN VCD Tam Không as a classical Toàn Thư formation.",
+            "Blocked by both D-2 (conflict/unadopted) and SP-01 (`marker` Tuần/Triệt refused)."
+          ],
+          "unverifiedOrOpenFlags": [],
+          "b3Impact": {
+            "summary": "Cannot be promoted as a classical Toàn Thư formation; blocked by both D-2 and SP-01 (`marker` Tuần/Triệt refused).",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/knowledge/research/knowledge-wave-3/formation/HIGH_IMPACT_CONFLICTS.md",
+            "docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md",
+            "docs/planning/adoption/pending/D2/D2.decision-record.md"
+          ]
+        },
+        {
+          "topicId": "hung_cach_phi_tinh",
+          "topic": "Hung Cách & Phi Tinh Predicates (Lộc Kỵ Giao Chiến, Khoa Quyền Lộc Giáp, Hình Tù Giáp Ấn, Kình Đà Giáp Mệnh)",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "combo_48 Hình Tù Giáp Ấn: 定貴局 (WS1:835) = Thiên Hình + Liêm Trinh same palace (noble), vs 太微註解 (W1-C:110) = Tướng flanked by Kình+Liêm (impossible 0/12). combo_58 Kình Đà Giáp Mệnh = Lộc Tồn in Mệnh, triggered ONLY by Mệnh Hóa Kỵ and exempted by Lộc Miếu+吉 (W1-A:31). combo_16 Khoa Quyền Lộc uses natal Hóa only. combo_25 祿逢沖破 is static natal Lộc broken by Kỵ.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Tracks Hình Tù Giáp Ấn (Liêm+Tướng+Kình at Tý/Ngọ or Thiên Hình+Liêm+Tướng, NOT literal Liêm flank) and Kình Đà Giáp Kỵ (羊陀夾忌); adds Lưu Hóa & Lưu Kình/Đà triggers in Đại/Lưu Niên (e.g. Linh Xương Đà Vũ combo_21).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Core predicates are dynamic Phi Tinh rules: Lộc Kỵ Giao Chiến (飛星祿忌同宮 or 雙忌對沖 across Bản Mệnh/Đại Hạn/Lưu Niên), Khoa Quyền Lộc Giáp (by flying palace stems), Tự Hóa Kỵ沖; ignores Kình Đà Giáp Mệnh and Thiên Hình.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 §19.2.18 defines Hình Tù Giáp Ấn as Ấn + (Hình=Kình) + Liêm flank (0/10,800 charts satisfiable); combo_58 adds 'dark Mệnh' precondition (T1 p.112).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "B3 formulaV1 default for combo_48 is structurally UNSATISFIABLE (0/12); D-3 L-10 restricts Hóa evaluation strictly to natal birth-stem.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX6-06-A",
+              "parties": ["nam_phai_quanshu (WS1:835 vs W1-C:110)", "vn_tam_hop (T1 §19.2.18)", "trung_chau"],
+              "summary": "Hình Tù Giáp Ấn diverges between Thiên Hình+Liêm same palace (WS1:835), impossible Liêm+Kình flanking Tướng (W1-C:110 / T1 §19.2.18: 0 charts), and Trung Châu Liêm+Tướng+Kình at Tý/Ngọ.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX6-06-B",
+              "parties": ["bac_phai", "trung_chau", "nam_phai_quanshu"],
+              "summary": "Phi Tinh dynamic palace-stem Lộc Kỵ Giao Chiến / Khoa Quyền Lộc Giáp vs Trung Châu Lưu Hóa triggers vs Toàn Thư static natal-only Tứ Hóa.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "0%-satisfiable defaults (combo_48, combo_30) are refused.",
+            "Dynamic Phi Tinh (Lộc Kỵ Giao Chiến) and Lưu Hóa triggers remain out of natal B3 scope under D-3 L-10."
+          ],
+          "unverifiedOrOpenFlags": [
+            "W1-C:110 羊貞夾 gloss needs paleographic check (HW3-A-05)."
+          ],
+          "b3Impact": {
+            "summary": "B3 refuses 0%-satisfiable defaults (combo_48, combo_30), blocks Phi Tinh Lộc Kỵ Giao Chiến (U-03, D-3 natal only), and keeps combo_58 gated on qualifier policy (PS-A-40).",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "docs/knowledge/research/knowledge-wave-3/formation/HIGH_IMPACT_CONFLICTS.md",
+            "docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.md",
+            "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json"
+          ]
+        }
+      ]
+    },
+    {
+      "axisNumber": 7,
+      "axisId": "temporal_rules_m7",
+      "title": "Đại Vận, Tiểu Vận, Lưu Niên & Temporal Interpretation Rules (B3 M7 / D-7 / T01)",
+      "subtopics": [
+        {
+          "topicId": "dai_van_start_span",
+          "topic": "Đại Vận (Đại Hạn) Anchor, Age, Span & Childhood Handover",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "CONFLICT (TC-01/02): BOTH Ming W1-K (80R) & Qing WS2 (L173–175) start Đại Hạn at ADJACENT PALACE (Phụ Mẫu for Dương Nam/Âm Nữ, Huynh Đệ for Âm Nam/Dương Nữ) — a 10-year shift. 安大限訣 omits start age (Cục implied only by W1 vol 6 examples) & span (implied 10 by heading/上五年). Đồng Hạn covers ages 1–6 + unexplained '十五命宮' (TC-14, U-12).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Starts at Mệnh (anchorOffset 0), start age = Cục (nominal age), 10 years/palace, direction = year-stem/branch parity × sex. Uses Đồng Hạn (1–6 rule) before Cục age, borrows opposite stars if Đại Hạn palace is VCD.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Starts at Mệnh, start age = Cục, 10 years/palace, direction = 陽男陰女順 / 陰男陽女逆. Largely ignores Đồng Hạn; reads decade primarily via Đại Hạn palace stem Phi Hóa (大限四化).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 Method 1 (preferred, p.20) starts at Mệnh at age=Cục; T1 Method 2 (p.21) preserves adjacent-palace start (Huynh Đệ example). T1 p.239 runs Đồng Hạn to age 12 and switches to adult limits at 13 (conflicting with Quanshu '15'). V1 p.96 records both Mệnh & La Hồng Tiên adjacent-palace schools as undecided.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "iztro (time/modernMajor.js) & B3 tuviRules.mjs L113 use Mệnh-start + Cục; B3 time/classicalMajor.js (quanshu-classical-major-v1) implements adjacent-palace start; Renhuai123/ziwei-doushu yunxian-context.ts L66–72 implements commercial childhood offsets [0, -4, -5, -2, +2].",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX7-01-A",
+              "parties": ["nam_phai_quanshu (DV-1 adjacent start)", "trung_chau / bac_phai / T1 Method 1 / iztro (DV-4 Mệnh start)"],
+              "summary": "Adjacent-palace Đại Hạn start (Phụ Mẫu/Huynh Đệ, DV-1) vs Mệnh-palace start (DV-2/DV-4) creates a full 10-year / one-palace shift on every decade across the chart.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX7-01-B",
+              "parties": ["nam_phai_quanshu (1–6 + 十五命宮)", "vn_tam_hop (T1 1–12 -> 13)", "ziwei-doushu ([0,-4,-5,-2,+2])"],
+              "summary": "Childhood (Đồng Hạn) handover rules disagree across Quanshu, T1, and external software.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "B3 keeps DV-1 (classicalMajor.js) and DV-4 (modernMajor.js) side by side as parallel named candidates (DV-5), leaving DAI_VAN UNRESOLVED.",
+            "Cục start age in Quanshu remains flagged START_AGE_FROM_UNVERIFIED_AI_READ pending W1 vol 6 human plate re-read."
+          ],
+          "unverifiedOrOpenFlags": [
+            "W1 vol 6 example frames (103R/L, 100R/L, 102R/L, 105R, 118L, 101R anomaly) require human re-reading to verify implied classical Cục start age (RESEARCH_GAPS priority 1)."
+          ],
+          "b3Impact": {
+            "summary": "B3 D7.decision-record.md & OD_D7_TEMPORAL_PROFILE_DECISION.md keep DAI_VAN as UNRESOLVED (parallel DV-1 vs DV-4 candidates, DV-5), blocking automated decade interpretation until W1 vol 6 re-read and D-7 resolution.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "backend/src/time/classicalMajor.js",
+            "backend/src/time/modernMajor.js",
+            "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+            "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+            "docs/planning/adoption/pending/D7/D7.decision-record.md",
+            "docs/knowledge/research/v3-p7-temporal-domain/CLASSICAL_MODERN_PROFILE_COMPARISON.md",
+            "docs/knowledge/research/v3-p7-temporal-domain/RESEARCH_GAPS.md"
+          ]
+        },
+        {
+          "topicId": "tieu_van_anchors",
+          "topic": "Tiểu Vận / Tiểu Hạn Anchors & Priority Hierarchy",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Birth-year triad anchor (寅午戌->辰, 申子辰->戌, 巳酉丑->未, 亥卯未->丑), male forward / female reverse regardless of Yin/Yang (TC-10/11). Start age on anchor unstated in verse (implied 1 in W1 charts). Reading order checks Đại, Tiểu, Thái Tuế separately then pairwise WITHOUT hierarchy (TI-08).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Same triad anchors & male-forward/female-reverse rule starting age 1; treats Tiểu Hạn as personal subjective year track, subordinate to Đại Hạn and Lưu Niên (Thái Tuế).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Khâm Thiên Tứ Hóa DISCARDS Tiểu Hạn entirely ('不看小限'); some Phi Tinh branches inspect it only optionally as a minor trigger.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "Same triad anchors & sex direction, labeling palaces with year branches from birth branch (TC-12). T1 p.249 §2.1 asserts explicit hierarchy Đại hạn > Tiểu hạn > Nguyệt hạn (TI-09, ONLY-IN-T1) and T1 p.268 conflates 'lưu niên tiểu hạn' heading with Thái Tuế.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "iztro (time/modernMinor.js) implements same triads/sex/age-1 (ages 1–120); B3 temporalEvaluation.js leaves TIEU_VAN UNRESOLVED.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX7-02-A",
+              "parties": ["nam_phai_quanshu / trung_chau / vn_tam_hop", "bac_phai (Khâm Thiên)"],
+              "summary": "Khâm Thiên discards Tiểu Hạn completely, whereas Toàn Thư, Trung Châu, and VN Tam Hợp compute it from birth-year triads by sex.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX7-02-B",
+              "parties": ["nam_phai_quanshu (no hierarchy, separate Thái Tuế)", "vn_tam_hop (T1 Đại>Tiểu>Nguyệt & 'lưu niên tiểu hạn' conflation)"],
+              "summary": "T1 introduces explicit Đại > Tiểu > Nguyệt priority (ONLY-IN-T1) and conflates 'lưu niên tiểu hạn' heading with Thái Tuế (LN-2, rejected in B3).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "LN-2 (T1 Tiểu hạn / Thái Tuế conflation alias) is explicitly rejected.",
+            "TIEU_VAN remains UNRESOLVED / TIEU_VAN_CLASSICAL BLOCKED under OD_D7."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Childhood handover age between Đồng Hạn and Tiểu/Đại Hạn remains open (U-12)."
+          ],
+          "b3Impact": {
+            "summary": "OD_D7 keeps TIEU_VAN UNRESOLVED (TIEU_VAN_CLASSICAL BLOCKED; LN-2 T1 alias rejected because it collapses Thái Tuế and Tiểu Hạn).",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/time/modernMinor.js",
+            "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+            "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+            "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_MATRIX.md"
+          ]
+        },
+        {
+          "topicId": "luu_nien_thai_tue_layers",
+          "topic": "Lưu Niên (Thái Tuế vs Rotating Mệnh), Đẩu Quân, Lưu Tứ Hóa & Lưu Diệu",
+          "consensusStatus": "DISPUTED",
+          "evidenceClassesPresent": [
+            "B3_VERIFIED_REPO_FACT",
+            "INSPECTED_EXTERNAL_CODE",
+            "PRIMARY_OR_PUBLISHED_SCHOOL_REF",
+            "UNRESOLVED_OR_UNVERIFIED_SECONDARY"
+          ],
+          "positionsBySchool": {
+            "nam_phai_quanshu": {
+              "summary": "Thái Tuế = natal physical palace of viewing-year branch (TC-18, NO function rotation). Đẩu Quân (TC-36/37) starts 正月 at flowing-year Thái Tuế palace. Annual stars: worked examples only for Lưu Lộc/Kình/Đà (己, 庚, U-08); Tang Môn '前二位' count (+1 vs +2) unresolved (U-07); Lưu Xương/Khúc mentioned without placement (U-09). ZERO Lưu Tứ Hóa or decade-stem Tứ Hóa — evaluates NATAL Hóa Kỵ hit by limits (TI-21) and Nam/Bắc Đẩu half-period splits (TI-23).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "trung_chau": {
+              "summary": "Three-layer dynamic model (Nguyên Cục / Đại Hạn / Lưu Niên) WITH 12-palace function rotation (Đại Mệnh, Lưu Mệnh = Thái Tuế branch), FULL Lưu Tứ Hóa (decade stem + viewing-year stem), AND 9+ Lưu Diệu (Lưu Lộc, Kình, Đà, Khôi, Việt, Mã, Xương, Khúc, Khốc, Hư, Tang, Hổ, Đào, Hồng). Đẩu Quân from Lưu Thái Tuế drives Lưu Nguyệt.",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "bac_phai": {
+              "summary": "Three-layer (or 4-layer) Phi Tinh rotation: Đại Hạn Phi Hóa (decade stem flying into Tài-Quan-Điền-Phúc / 1-6 / Natal Lai Nhân Cung) + Lưu Niên stem & Lưu Niên palace-stem Phi Hóa + Tự Hóa collisions. Omits annual minor stars (Khốc/Hư/Tang/Hổ/Mã).",
+              "evidenceClass": "PRIMARY_OR_PUBLISHED_SCHOOL_REF"
+            },
+            "vn_tam_hop": {
+              "summary": "T1 §4 p.267–269: NO Lưu Tứ Hóa (TC-46 explicitly omits Hóa from moving stars); evaluates natal Hóa in Hạn (TI-25) + 9 Lưu stars (Lưu Thái Tuế, Tang Môn +2 forward, Bạch Hổ opposite, Khốc/Hư from Ngọ reverse/forward, full 10-stem Lưu Lộc/Kình/Đà, Lưu Mã) + Tràng Sinh / elemental chain (TI-24). Splits Đẩu Quân into natal Thái Tuế star (§8.35, tuviRules.mjs L226) vs Tiểu Hạn monthly limit (§10.4).",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            "software_comparators": {
+              "summary": "iztro computes decade/year/month/day/hour stems & mutagens; Renhuai123/ziwei-doushu sihua.ts computes 6-layer Tứ Hóa & shier-shen.ts rotates Tuế Tiền/Tướng Tiền 12 gods per limit, even while patterns.ts/algorithm.ts note Nghê Hạ rejects Phi Hóa.",
+              "evidenceClass": "INSPECTED_EXTERNAL_CODE"
+            }
+          },
+          "disputedBetweenSchools": [
+            {
+              "disputeId": "AX7-03-A",
+              "parties": ["nam_phai_quanshu / vn_tam_hop (LN-1 non-rotating branch)", "trung_chau / bac_phai (LN-3/LN-4 rotating 12 function palaces)"],
+              "summary": "Classical Toàn Thư and T1 evaluate the viewing-year physical branch palace (Thái Tuế) without rotating the 12 function palaces, whereas Trung Châu and Bắc Phái rotate Đại Mệnh / Lưu Mệnh and all 12 function palaces.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX7-03-B",
+              "parties": ["nam_phai_quanshu / vn_tam_hop (no Lưu Tứ Hóa)", "trung_chau / bac_phai / iztro / ziwei-doushu (period Tứ Hóa)"],
+              "summary": "Both Toàn Thư and T1 explicitly lack decade/annual Tứ Hóa rules (evaluating natal Hóa Kỵ instead), whereas Trung Châu, Bắc Phái, iztro, and ziwei-doushu emit layered Lưu/Đại Hạn Tứ Hóa.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            },
+            {
+              "disputeId": "AX7-03-C",
+              "parties": ["nam_phai_quanshu (Đẩu Quân = annual Thái Tuế)", "vn_tam_hop (T1 natal §8.35 vs monthly §10.4)"],
+              "summary": "Toàn Thư anchors Đẩu Quân to viewing-year Thái Tuế, whereas T1 splits a natal Đẩu Quân star (implemented in B3 tuviRules.mjs L226) from a monthly limit rule.",
+              "evidenceClass": "B3_VERIFIED_REPO_FACT"
+            }
+          ],
+          "preservedDisagreements": [
+            "Only non-rotating LN-1 (LUU_THAI_TUE_QUANSHU_YEAR_BRANCH) calculation pointer and narrow P7-T01 scope (Thái Tuế == Natal Mệnh, EMPHASIS_ONLY) are scoped; LN-3/LN-4 rotation and TH-1/TH-2 period Tứ Hóa remain BLOCKED.",
+            "Even if LN-1 calculation is adopted under D-7, period prose stays WITHHELD and natal readings cited on that branch stay natal."
+          ],
+          "unverifiedOrOpenFlags": [
+            "Quanshu W1 frame 79 AI reading (Đẩu Quân, Tang Môn, Thiên/Nguyệt Đức, Giải Thần) awaits human verification (HW3-C-02, HW3-C-04).",
+            "Tết vs Lập Xuân year boundary (E-4b) and Day/Night hour boundary (TC-51 / U-15) remain unresolved."
+          ],
+          "b3Impact": {
+            "summary": "Maps directly to B3 M7 / D-7 / P7-T01: (1) Only LUU_THAI_TUE pointer (LN-1 / P7-C-TAISUI) & narrow P7-T01 (EMPHASIS_ONLY at Thái Tuế == Mệnh) have owner-confirmed scope (OD-P7-T01-SCOPE-01, contract pending; MDC-D7/1#D7-LN1 draft); (2) LN-3/LN-4 rotation stay BLOCKED (TSV-02/03); (3) Period Tứ Hóa (TH-1/TH-2, tu_hoa_han) stays BLOCKED; (4) P7-T02..04 blocked; P7-T05 (T1 annual Mã) has PREDICATE_READY semantics outside T01 scope.",
+            "evidenceClass": "B3_VERIFIED_REPO_FACT"
+          },
+          "b3RepoRefs": [
+            "backend/src/engine/tuviRules.mjs",
+            "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+            "backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js",
+            "docs/planning/OD_P7_T01_SCOPE_DECISION.md",
+            "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+            "docs/planning/adoption/pending/D7/D7.decision-record.md",
+            "docs/knowledge/research/v3-p7-t01-editorial-candidate/README.md",
+            "docs/knowledge/research/v3-p7-d7-annual-ma-readiness/README.md",
+            "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "b3DomainDecisionCrosswalk": [
+    {
+      "id": "D-1",
+      "state": "ADOPTED_SCOPED_AUTHORITY_V2 (Mệnh: MDC-D1-D6/1#D1, #DN-COMBINED; P2: MDC-P2BR/1#P2-BR, #P2-BR-DN)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json",
+        "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+        "docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json",
+        "docs/planning/adoption/OD-D1D6-P2-01.decision.md",
+        "docs/planning/adoption/OD-D1D6-P2-01a.clarification.md",
+        "backend/src/knowledge/v3Release/v3Runtime.js",
+        "backend/src/knowledge/semantics/domainContracts/p2-brightness-decisions.v1.json"
+      ],
+      "crossSchoolBoundaryEnforced": "Enforces D1-B source-bound brightness: J2 clauses evaluate w2-iztro-juan2 only (pinned f5bfb1c5), never T1 (13 confirmed + 7 open conflicts), WQC, or Ming tables. In P2 (active at V3_DOMAIN_AUTHORITY_V2_BASE d539bf6e), 閑 seats are strictly UNRESOLVED (OD-D1D6-P2-01a), NO_REFERENT/UNKNOWN_CELL/FX-1 stay UNRESOLVED, and DN-COMBINED applies only at Tý/Ngọ hours in Nô Bộc and Tài Bạch.",
+      "notes": "Trung Châu ZZ and Bắc Phái brightness rejection remain excluded from J2 evaluation."
+    },
+    {
+      "id": "D-2",
+      "state": "DRAFT_PENDING_OWNER_ADOPTION (MDC-D2/1)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/pending/D2/D2.decision-record.md",
+        "docs/knowledge/research/knowledge-wave-3/formation/HIGH_IMPACT_CONFLICTS.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Keeps disputed 63-formation catalog entries (Phủ Tướng combo_54, Hình Tù combo_48, Nhật Nguyệt Tàng Huy combo_30, Lộc Mã combo_19, VCD Tam Không combo_63) barred from APPLIES. Under D2 S1–S3, only FD-P3-28 is unit-eligible; 0 public formation prose.",
+      "notes": "Prevents collapsing school-specific formation variants or 0%-satisfiable predicates."
+    },
+    {
+      "id": "D-3",
+      "state": "ADOPTED_SCOPED_AUTHORITY_V2 (MDC-D3/1#L-10: S1, S2, S4)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+        "docs/planning/OD_D3_TUHOA_DECISION.md",
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+        "backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json",
+        "backend/src/knowledge/tuHoa/profiles.v1.json"
+      ],
+      "crossSchoolBoundaryEnforced": "Natal-only Tứ Hóa evaluation determinate solely where all pinned profiles agree (36/40 cells). Holds 庚 Khoa/Kỵ (W1 GYWTX AI-only vs WS2/T1/iztro GYWYT), 辛 Quyền (T1 Thiên Lương vs Thái Dương), and 壬 Khoa (Quanshu Thiên Phủ vs T1/iztro/Bắc Phái Tả Phù) UNRESOLVED; excludes secondary-cited Trung Châu (庚=陽武府同, 戊=貪陰陽機) and all period Tứ Hóa.",
+      "notes": "Chart casting continues using tuHoaMap.json (RUNTIME_ENGINE) separately from interpretation authority."
+    },
+    {
+      "id": "D-4",
+      "state": "DRAFT_PENDING_OWNER_ADOPTION (MDC-D4/1#D4-A)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/pending/D4/D4.decision-record.md",
+        "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Fixes synthesis method=NONE with no scoring, netting, or cross-school precedence weighting. Source-stated reading orders (J2:664 Tật Ách, J2:601–603 Tử Tức) carry presentationOrder metadata only; 0/9 M6 synthesis sections public.",
+      "notes": "Blocks inventing VN Nhị hợp or Bắc Phái 1-6/Khí Số Vị synthesis rules on top of Toàn Thư."
+    },
+    {
+      "id": "D-5",
+      "state": "OPEN / INERT_PROPOSED_D5_B (D5_NOT_ADOPTED)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+        "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+        "docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Inert D5-B/v1-narrow restricts prospective borrowing strictly to Tử Tức (J2:602), keeping Mệnh (D5-S2) and all other 10 palaces (D5-S3) WITHHELD. Blocks Trung Châu universal 借星安宮, Bắc Phái Phi Hóa rules, and VN Tam Không / V1 borrowing.",
+      "notes": "Always held until an adopted D-5 record exists (also blocks FD-02 in D-2)."
+    },
+    {
+      "id": "D-6",
+      "state": "ADOPTED_SCOPED_AUTHORITY_V2_P2_LABELS (MDC-P2BR/1#P2-D6-LABELS / D6-B)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+        "docs/planning/adoption/OD-D1D6-P2-01.decision.md",
+        "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md",
+        "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md",
+        "backend/src/data/starStatus.json"
+      ],
+      "crossSchoolBoundaryEnforced": "P2-BR S3 adopts Q4 = D6-B display provenance labels: 14 Chính Tinh grades labelled 'theo Tân Biên' and 8 supporting/Tứ Hóa rows (Văn Xương, Văn Khúc, Thiên Mã, Lộc Tồn, 4 Hóa) labelled 'chưa có nguồn'. Labels carry zero value changes and zero interpretation authority.",
+      "notes": "M3-D1-D6.ai-delegated.v2.json left S3 (Mệnh D-6 display labels) out of scope; P2-BR.adoption.v2.json enacted P2-D6-LABELS at d539bf6e."
+    },
+    {
+      "id": "D-7",
+      "state": "DRAFT_PENDING_OWNER_ADOPTION (MDC-D7/1#D7-LN1)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/pending/D7/D7.decision-record.md",
+        "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+        "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+        "backend/src/time/classicalMajor.js",
+        "backend/src/time/modernMajor.js",
+        "backend/src/time/modernMinor.js"
+      ],
+      "crossSchoolBoundaryEnforced": "At most resolves LN-1 non-rotating LUU_THAI_TUE calculation pointer if adopted; keeps Đại Vận (DV-1 adjacent vs DV-4 Mệnh), Tiểu Vận (TV-1..3), Lưu Niên 12-palace rotation (LN-3/LN-4 Trung Châu/Bắc Phái), and period Tứ Hóa (TH-1/TH-2) UNRESOLVED/BLOCKED.",
+      "notes": "Temporal evaluator currently resolves 0/4 temporal layers."
+    },
+    {
+      "id": "D-8",
+      "state": "ADOPTED (M3-D8.adoption.json: S1, S2)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/M3-D8.adoption.json",
+        "backend/src/knowledge/v3Release/v3Runtime.js",
+        "docs/planning/M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Explicitly discloses B3 engineering/coding conventions (DSP-*, B3-ADJ-v1-016) rather than fabricating classical source authority.",
+      "notes": "Active at V3_DOMAIN_AUTHORITY_BASE 57eee207."
+    },
+    {
+      "id": "D-8a",
+      "state": "ADOPTED (M3-D8A.adoption.json: S1, S2 — D8a-0)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/M3-D8A.adoption.json",
+        "backend/src/knowledge/v3Release/v3Runtime.js",
+        "docs/planning/M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Preserves SCOPE-1 co-host ambiguity (SOLO vs DIRECTIONAL vs ADD) in J2 clauses instead of silently rewriting solo verses as co-host rules.",
+      "notes": "Active at V3_DOMAIN_AUTHORITY_BASE 57eee207."
+    },
+    {
+      "id": "P2-SETS",
+      "state": "ADOPTED_SCOPED_AUTHORITY_V2 (P2-SETS.ai-delegated.v2.json: S1–S9)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+        "backend/src/knowledge/v3Release/v3Runtime.js"
+      ],
+      "crossSchoolBoundaryEnforced": "Resolves narrow J2 sets (e.g. 四殺=羊陀火鈴, narrowed 殺/空/耗) while keeping Tuần/Triệt markers, 兇殺/惡殺/諸殺, wider 諸吉星 lists, and J2:349/671/714 空亡 UNRESOLVED.",
+      "notes": "Active at V3_DOMAIN_AUTHORITY_V2_BASE d539bf6e."
+    },
+    {
+      "id": "SP-01",
+      "state": "REFUSED / UNSUPPORTED (marker predicate rejected)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "backend/src/knowledge/conditional/contract.js",
+        "docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md",
+        "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Strictly refuses category `marker` (Tuần/Triệt) inside executable condition trees (INVALID_CONDITION), preventing VN age-30 Triệt waning, ~70/30 palace weighting, brightness inversion, and VCD Tam Không from bypassing classical source gates.",
+      "notes": "Matches INTERPRETATION_DOMAIN_CONTRACT.md §5.1."
+    },
+    {
+      "id": "P7-T01",
+      "state": "SCOPE_APPROVED_CONTRACT_PENDING (OD-P7-T01-SCOPE-01/v1)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/OD_P7_T01_SCOPE_DECISION.md",
+        "backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js",
+        "docs/knowledge/research/v3-p7-t01-editorial-candidate/README.md",
+        "docs/knowledge/research/v3-p7-t01-editorial-candidate/SOURCE_AND_SEMANTICS.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Owner confirmed narrow scope ONLY for QUANSHU_MING_QING / P7-C-TAISUI / quanshu-ming-qing-year-branch-palace-v1 / LUU_THAI_TUE (Thái Tuế == Natal Mệnh, MIXED / EMPHASIS_ONLY). Canonical contract adoption, evaluator binding, editorial review, and release stay pending; excludes P7-T02..05, rotating Lưu Niên (LN-3/4), and annual Hóa.",
+      "notes": "temporalClauseReadiness.js keeps execution DENIED / D7_OPEN."
+    },
+    {
+      "id": "OD-CALC-LH-01",
+      "state": "RECORDED_DEFAULT_ACTIVE (t1-tan-bien-8-31 default; b3-legacy-initial selectable)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+        "backend/src/engine/schoolProfile.js",
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Sets birth-stem Lưu Hà table to Tân Biên §8.31 (moving Đinh->Thìn, Canh->Thân, Tân->Mão) while keeping unsourced b3-legacy-initial as a named compatibility selector (never blended). Calculation convention only: no temporal Lưu Hà rule, no source authentication.",
+      "notes": "Reopenable if an authenticated Toàn Thư table or legacy source is located."
+    },
+    {
+      "id": "schoolProfile.js",
+      "state": "ENGINE_COMPOSITE_PROFILE (vn-tam-hop-default)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "backend/src/engine/schoolProfile.js",
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Declares 10 properties on DEFAULT_SCHOOL, of which ONLY 3 (chuMenhBy, vanTinhNham, luuHaTable) alter calculateTuVi output while 7 (chuThanNgo, ducBy, phaToaiBy, duongPhuBy, leapMonth, tyHour, thienThuongSwap) describe hardcoded rules. Unknown luuHaTable throws RangeError.",
+      "notes": "Documents hybrid VN/Quanshu/iztro choices transparently instead of claiming a single pure school."
+    },
+    {
+      "id": "tuviRules.mjs",
+      "state": "ENGINE_RUNTIME_IMPLEMENTATION (calculateTuVi)",
+      "evidenceClass": "B3_VERIFIED_REPO_FACT",
+      "b3RepoRefs": [
+        "backend/src/engine/tuviRules.mjs",
+        "backend/src/data/starStatus.json",
+        "backend/src/data/tuHoaMap.json",
+        "backend/src/data/khoiMap.json",
+        "backend/src/data/vietMap.json",
+        "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md"
+      ],
+      "crossSchoolBoundaryEnforced": "Implements documented cross-school composite chart casting: T1 14-major brightness + 8 unsourced rows (starStatus.json), Quanshu Hỏa/Linh starts + T1 isThuan direction (L170–179), WS2/iztro Khôi/Việt Canh & Tứ Hóa (khoiMap/vietMap/tuHoaMap), VN Ngọ Chủ Thân=Linh Tinh (L269), Mệnh+Cục daiHan (L113), symmetric isTuan/isTriet (L262–266), natal Đẩu Quân (L226).",
+      "notes": "Chart placement conventions never authorize V3 interpretive meaning."
+    }
+  ],
+  "externalSchoolConfigCrosswalk": {
+    "upstreamRepo": "Renhuai123/ziwei-doushu",
+    "upstreamCommit": "d4ae2ac231a47146d9e2801fc9a017d712cb3289",
+    "upstreamFile": "lib/ziwei/school-config.ts",
+    "evidenceClass": "INSPECTED_EXTERNAL_CODE",
+    "note": "school-config.ts header comment states '9 类' while SchoolConfig & SCHOOL_PARAM_KEYS define 10 typed switches (`bs, gys, tm, tk, jk, ky, tst, cs, lz, lm`). All 10 are compared individually below against B3's vn-tam-hop-default hybrid profile.",
+    "b3ComparisonFiles": [
+      "backend/src/engine/schoolProfile.js",
+      "backend/src/engine/tuviRules.mjs",
+      "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+      "backend/src/data/starStatus.json",
+      "backend/src/data/tuHoaMap.json",
+      "backend/src/data/khoiMap.json",
+      "backend/src/data/vietMap.json"
+    ],
+    "switches": [
+      {
+        "switchKey": "brightnessSchool",
+        "urlParamKey": "bs",
+        "externalOptions": ["default (QS 7-tier)", "XD2 (5-tier)", "XD1 (7-tier)", "ZZ (Trung Châu 5-tier)"],
+        "externalDefault": "default (QS)",
+        "b3RuntimeBehavior": "Hardcoded T1 14 majors (5-tier) + 8 unsourced rows in starStatus.json (getStarStatus, tuviRules.mjs L29–33).",
+        "b3HybridAlignment": "DIVERGES_AT_RUNTIME_ISOLATED_AT_EVALUATION",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/tuviRules.mjs",
+          "backend/src/data/starStatus.json",
+          "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json",
+          "docs/planning/adoption/v2/P2-BR.adoption.v2.json"
+        ],
+        "disagreementImpact": "T1 flips 13 confirmed cells vs Toàn Thư (37/50 Wave 1 Mệnh units); B3 D1-B/P2-BR strictly isolates w2-iztro-juan2 from starStatus.json and marks T1/supporting provenance via D6-B."
+      },
+      {
+        "switchKey": "gengYearSihua",
+        "urlParamKey": "gys",
+        "externalOptions": ["GYWYT (陽武陰同)", "GYWTY (陽武同陰)", "GYWFT (陽武府同)", "GYWFX (陽武府相)", "GYWTX (陽武同相)"],
+        "externalDefault": "GYWYT",
+        "b3RuntimeBehavior": "Hardcoded GYWYT in backend/src/data/tuHoaMap.json (tuviRules.mjs L252–260); not user-selectable at runtime.",
+        "b3HybridAlignment": "RUNTIME_MATCHES_DEFAULT_EVAL_HELD_BY_D3",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/data/tuHoaMap.json",
+          "backend/src/engine/tuviRules.mjs",
+          "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+          "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+        ],
+        "disagreementImpact": "D-3 L-10 holds Ming W1 (GYWTX AI-only) vs WS2/T1/iztro (GYWYT) UNRESOLVED on Canh Khoa/Kỵ; Trung Châu GYWFT remains excluded (unverified secondary)."
+      },
+      {
+        "switchKey": "tianmaSchool",
+        "urlParamKey": "tm",
+        "externalOptions": ["year-branch", "month-branch"],
+        "externalDefault": "year-branch",
+        "b3RuntimeBehavior": "Hardcoded year-branch Thiên Mã only (tuviRules.mjs L195–196).",
+        "b3HybridAlignment": "MATCHES_DEFAULT_ONLY",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/tuviRules.mjs",
+          "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md"
+        ],
+        "disagreementImpact": "Month-branch Thiên Mã (月馬) appears in external software but is unattested in B3's Quanshu/T1 natal corpus."
+      },
+      {
+        "switchKey": "tiankongSchool",
+        "urlParamKey": "tk",
+        "externalOptions": ["normal (Thái Tuế + 1)", "shun-jia-shi"],
+        "externalDefault": "normal",
+        "b3RuntimeBehavior": "Hardcoded Thái Tuế + 1 for Thiên Không (tuviRules.mjs L228); separate hour-based Địa Không at L165.",
+        "b3HybridAlignment": "MATCHES_DEFAULT_ONLY",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/tuviRules.mjs",
+          "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/README.md"
+        ],
+        "disagreementImpact": "B3 distinguishes T1/year Thiên Không (Thái Tuế+1) from Quanshu hour-placed 天空 (=Địa Không) so Quanshu VCD/Thiên Không clauses are never silently mapped onto Thái Tuế+1."
+      },
+      {
+        "switchKey": "jiekongSchool",
+        "urlParamKey": "jk",
+        "externalOptions": ["double (正副双星 with yin-stem swap)", "single", "zhanyan (占验派 Mậu->Tuất, Quý->Hợi)"],
+        "externalDefault": "double",
+        "b3RuntimeBehavior": "Marks both Triệt branches symmetrically with isTriet=true (tuviRules.mjs L265–266); no Chính/Bàng asymmetry or zhanyan rule.",
+        "b3HybridAlignment": "DIVERGES_IN_ASYMMETRY_DETAIL",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/tuviRules.mjs",
+          "docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md",
+          "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json"
+        ],
+        "disagreementImpact": "B3 SP-01 refuses marker predicates altogether, preventing symmetric vs Chính/Bàng vs zhanyan Triệt differences from driving released interpretation."
+      },
+      {
+        "switchKey": "kuiyueSchool",
+        "urlParamKey": "ky",
+        "externalOptions": ["qs1 (Tân: Khôi Dần, Việt Ngọ)", "qs2", "zhong-yiming", "network"],
+        "externalDefault": "qs1",
+        "b3RuntimeBehavior": "Single table in khoiMap.json / vietMap.json (tuviRules.mjs L168): Canh=Sửu/Mùi, Tân=Ngọ/Dần, Bính-Đinh=Hợi/Dậu.",
+        "b3HybridAlignment": "DIVERGES_ON_TAN_AND_T1_CANH",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/tuviRules.mjs",
+          "backend/src/data/khoiMap.json",
+          "backend/src/data/vietMap.json",
+          "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+        ],
+        "disagreementImpact": "External default qs1 swaps Tân vs B3/T1 (Dần/Ngọ vs Ngọ/Dần), while T1 diverges from B3/WS2 on Canh (Ngọ/Dần vs Sửu/Mùi), altering Canh and Tân formations."
+      },
+      {
+        "switchKey": "tianshiTianshang",
+        "urlParamKey": "tst",
+        "externalOptions": ["normal (fixed Nô/Tật)", "zhongzhou (swap on Âm Nam / Dương Nữ)"],
+        "externalDefault": "normal",
+        "b3RuntimeBehavior": "Hardcoded fixed Nô Bộc / Tật Ách (tuviRules.mjs L227; descriptive thienThuongSwap: false in schoolProfile.js).",
+        "b3HybridAlignment": "MATCHES_DEFAULT_ONLY",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/schoolProfile.js",
+          "backend/src/engine/tuviRules.mjs",
+          "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+          "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md"
+        ],
+        "disagreementImpact": "Trung Châu swaps Thiên Thương/Thiên Sứ on half of charts (yin-male/yang-female); B3 keeps fixed Nô/Tật per Quanshu/T1 (PROFILE_COMPATIBILITY knob 13)."
+      },
+      {
+        "switchKey": "changshengSchool",
+        "urlParamKey": "cs",
+        "externalOptions": ["yin-yang-shun-ni", "shui-tu (Thổ=Thân)", "huo-tu (Thổ=Dần)"],
+        "externalDefault": "yin-yang-shun-ni",
+        "b3RuntimeBehavior": "Hardcoded Thủy-Thổ at Thân (tsStart[5]=9, tuviRules.mjs L136–137) + isThuan direction (yin-yang-shun-ni).",
+        "b3HybridAlignment": "MATCHES_DEFAULT_ONLY",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/tuviRules.mjs",
+          "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md"
+        ],
+        "disagreementImpact": "Ignores huo-tu (Hỏa-Thổ at Dần) and WS2 L130 biological-sex 男順女逆 Tràng Sinh direction (PROFILE_COMPATIBILITY knob 14)."
+      },
+      {
+        "switchKey": "lateZishi",
+        "urlParamKey": "lz",
+        "externalOptions": ["next-day (23h treated as next day)", "current-day (Nghê Sư)", "all-current (Bát Tự)", "day-cur-time-next (Bát Tự)"],
+        "externalDefault": "next-day",
+        "b3RuntimeBehavior": "Hardcoded keepSolarDate (schoolProfile.js descriptive tyHour: 'keepSolarDate'; hourBranch.js keeps the entered solar day for 23h–0h Tý).",
+        "b3HybridAlignment": "DIVERGES_FROM_EXTERNAL_DEFAULT",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/schoolProfile.js",
+          "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+        ],
+        "disagreementImpact": "External default advances 23h–24h late-Tý to next day whereas B3 keeps the entered solar day (matching external 'current-day' on solar date handling), creating a 1-day Mệnh/Tử Vi shift for 23:00–23:59 births."
+      },
+      {
+        "switchKey": "leapMonth",
+        "urlParamKey": "lm",
+        "externalOptions": ["split (days 1–15 keep prior month; >15 advances)", "prev-month", "next-month (Nghê Sư)", "origin-month (iztro fixLeap=false)"],
+        "externalDefault": "split",
+        "b3RuntimeBehavior": "Hardcoded lunarDay < 15 keeps month and lunarDay >= 15 advances in resolveAnSaoMonth (tuviRules.mjs L22–26; descriptive leapMonth: 'day15' in schoolProfile.js).",
+        "b3HybridAlignment": "DIVERGES_ON_DAY_15_BOUNDARY",
+        "evidenceClasses": ["INSPECTED_EXTERNAL_CODE", "B3_VERIFIED_REPO_FACT"],
+        "b3RepoRefs": [
+          "backend/src/engine/schoolProfile.js",
+          "backend/src/engine/tuviRules.mjs",
+          "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+        ],
+        "disagreementImpact": "Upstream Renhuai123/ziwei-doushu split (algorithm.ts L173–176) keeps lunarDay === 15 in the prior month (rawLunarDay > 15 advances), whereas B3 resolveAnSaoMonth (tuviRules.mjs L24) uses lunarDay < 15 so day === 15 advances to the next month; Stream C cross-checks on year-1960/1984/1990.jsonl.zst verified 72/72 day === 15 leap-month rows diverge (0/72 match vs 72/72 upstream >15), while classicalMajor.js refuses natal leap days 1–14 under DV-1."
+      }
+    ]
+  }
+}
