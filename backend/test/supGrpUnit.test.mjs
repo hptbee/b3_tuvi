@@ -8,9 +8,13 @@ const active = new Set([SUPGRP_DECISION_KEY]);
 test('supGrp.js enforces active authority, allowed-pair validation, duplicate rejection, and palace validation', () => {
   const host = new Set(['thien_khoc', 'thien_hu', 'kinh_duong', 'da_la', 'thien_khoi', 'thien_viet']);
 
-  // Missing authority fails closed
+  // Missing or omitted authority fails closed (including direct helper calls)
   assert.deepEqual(
     evalSupGrpCohost({ stars: ['thien_khoc', 'thien_hu'], hostStars: host, target: 'menh', active: new Set() }),
+    { result: 'UNRESOLVED', reason: `P2_DECISION_NOT_ACTIVE:${SUPGRP_DECISION_KEY}` }
+  );
+  assert.deepEqual(
+    evalSupGrpCohost({ stars: ['thien_khoc', 'thien_hu'], hostStars: host, target: 'menh' }),
     { result: 'UNRESOLVED', reason: `P2_DECISION_NOT_ACTIVE:${SUPGRP_DECISION_KEY}` }
   );
 
