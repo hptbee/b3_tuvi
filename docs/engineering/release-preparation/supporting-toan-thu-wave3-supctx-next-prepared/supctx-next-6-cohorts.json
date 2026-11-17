@@ -55,7 +55,7 @@
         ],
         "conditionVi": "Đà La tọa thủ tại cung Quan Lộc; câu nguồn nói Đà La độc thủ.",
         "exclusionVi": "Chỉ xét vế đơn thủ khi cung Quan Lộc không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ.",
-        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ (không có chính tinh, hay không có sao nào khác), và không kể tên các cát tinh, nên lời luận chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác), và vế thêm cát tinh cũng chỉ là hư danh chưa xác định tập cát tinh. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Hư danh” là có tiếng mà không có thực quyền, thực lợi.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Quan Lộc; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Đà La.",
@@ -153,12 +153,20 @@
         ],
         "conditionVi": "Văn Xương tọa thủ tại cung Tật Ách; câu nguồn nói Văn Xương độc thủ.",
         "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Tật Ách không có chính tinh đồng cung. Khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bệnh tật bất lợi.",
-        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất; riêng vế cùng các cát tinh thì một đời không tai ách vẫn chưa xác định phạm vi chữ “cùng” và tập cát tinh. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
         "detailVi": "“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Xương nằm ngay trong cung Tật Ách; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Văn Xương.",
         "sourceDisclosureVi": "Diễn giải riêng câu Văn Xương ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
       },
+      "disclosedUnresolvedBranches": [
+        {
+          "clause": "同諸吉星一生無災",
+          "kind": "FAVOURABLE_SET_LIMB",
+          "reason": "TAIL_VERB_DONG_AND_SUP_JI_UNRESOLVED",
+          "disclosureVi": "Vế cùng các cát tinh thì một đời không tai ách vừa dùng động từ “cùng” chưa xác định vừa thuộc tập cát tinh ngoài phạm vi hợp đồng ngữ cảnh hiện hành."
+        }
+      ],
       "sentenceMap": [
         {
           "sentenceIndex": 1,
@@ -268,12 +276,26 @@
         ],
         "conditionVi": "Tả Phù tọa thủ tại cung Phụ Mẫu; câu nguồn nói Tả Phù độc thủ.",
         "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung. Khi gia Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế bất lợi đối với cha mẹ.",
-        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ, không nói cùng Liêm Trinh hay thêm Văn Xương là cùng cung hay hội chiếu, và không nói “tương sinh” là giữa những gì. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất; riêng vế bất lợi cùng Liêm Trinh sớm hình khắc (phạm vi chữ “cùng”) và vế thêm Văn Xương tương sinh không hình khắc vẫn chưa xác định được trên lá số nên vế nền không được xem là vô điều kiện. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Nhị tính” là sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi.",
         "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Phụ Mẫu; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Tả Phù.",
         "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
       },
+      "disclosedUnresolvedBranches": [
+        {
+          "clause": "廉貞同早刑",
+          "kind": "UNFAVOURABLE_COSTAR_LIMB",
+          "reason": "TAIL_VERB_DONG_AND_COSTAR_SCOPE_UNRESOLVED",
+          "disclosureVi": "Vế bất lợi cùng Liêm Trinh thì sớm hình khắc dùng động từ “cùng” chưa xác định phạm vi đồng cung hay hội chiếu (trường hợp Liêm Trinh ở bản cung cũng làm điều kiện đơn thủ không thỏa), nên được nêu kèm để vế nền không trở thành vô điều kiện."
+        },
+        {
+          "clause": "加文昌相生無刑",
+          "kind": "FAVOURABLE_XIANGSHENG_LIMB",
+          "reason": "XIANGSHENG_AND_COSTAR_RELATION_UNRESOLVED",
+          "disclosureVi": "Vế thêm Văn Xương mà tương sinh thì không hình khắc có điều kiện tương sinh ngoài phạm vi xét hiện hành nên giữ trạng thái mở."
+        }
+      ],
       "sentenceMap": [
         {
           "sentenceIndex": 1,
@@ -380,7 +402,7 @@
         ],
         "conditionVi": "Hữu Bật tọa thủ tại cung Phụ Mẫu; câu nguồn nói Hữu Bật độc thủ.",
         "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung. Khi thấy Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh tụ họp ngay tại bản cung thì xét theo vế hình khắc cha mẹ.",
-        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ và không kể tên các cát tinh. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh tụ lại xét theo chữ “gặp” tại bản cung theo quy ước đề xuất; còn vế thêm cát tinh được cha mẹ che chở chưa xác định tập cát tinh. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Tý ấm” là được che chở, nhờ phúc của cha mẹ.",
         "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Phụ Mẫu; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Hữu Bật.",
@@ -423,7 +445,7 @@
               "op": "supctx_zone_tail",
               "target": "phu_mau",
               "hostStarId": "huu_bat",
-              "verb": "gia",
+              "verb": "kien",
               "tailStars": [
                 "kinh_duong",
                 "da_la",
@@ -491,7 +513,7 @@
         ],
         "conditionVi": "Tả Phù tọa thủ tại cung Điền Trạch.",
         "exclusionVi": "Khi cung Điền Trạch gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế hao tán điền sản; khi không có các sao này tại bản cung thì giữ vế giữ vững tổ nghiệp, gia tăng điền sản.",
-        "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế hội cát tinh thì nhiều nên vế đó chưa xác định được trên lá số; vế bất lợi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Tổ nghiệp” là ruộng đất, nhà cửa do tổ tiên để lại.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Điền Trạch; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Tả Phù.",
@@ -599,7 +621,7 @@
         ],
         "conditionVi": "Hữu Bật tọa thủ tại cung Tử Tức.",
         "exclusionVi": "Khi cung Tử Tức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế số con giảm một nửa; khi không có các sao này tại bản cung thì giữ vế ba người con.",
-        "cautionVi": "Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số.",
+        "cautionVi": "Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất; còn vế thêm cát tinh có con quý chưa xác định tập cát tinh.",
         "detailVi": "“Quý tử” là con hiển đạt.",
         "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Tử Tức; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức, câu về Hữu Bật.",
@@ -641,7 +663,7 @@
               "op": "supctx_zone_tail",
               "target": "tu_tuc",
               "hostStarId": "huu_bat",
-              "verb": "gia",
+              "verb": "kien",
               "tailStars": [
                 "kinh_duong",
                 "da_la",

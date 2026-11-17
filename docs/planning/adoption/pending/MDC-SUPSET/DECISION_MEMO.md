@@ -1,9 +1,11 @@
 # Decision Memo — `MDC-SUPSET/1` (Supporting Star Operand Sets: `吉星` & `煞星`)
 
+- **Status:** `DRAFT_PENDING_LEAD_SELECTION` / **`INERT`** (not registered in `contracts.js`, no pin in `adoptionPins.json`, inactive on trusted `AUTHORITY_V2` base).
+
 ## 1. Problem Statement
 `MDC-P2SETS/1` (`backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md`) defines `P2-JI`, `P2-SISHA`, and `P2-SHA` exclusively for Wave 5 major-star P2 units (`contracts.js`). Likewise, `MDC-SUPCTX/1` explicitly leaves `吉`/`吉星`/`諸吉`/`會吉` and bare `殺`/`諸殺` `UNRESOLVED`.
 
-As a result, supporting-star units across Wave 3 (`16` blocked candidates, including `6` standalone set-blocked cells `kinh_duong:tat_ach`, `da_la:dien_trach`, `linh_tinh:phuc_duc`, `dia_kiep:menh:1`, `loc_ton:quan_loc`, `loc_ton:tu_tuc`, `thien_ma:phu_the`) and `loc_ton:dien_trach` (`J2:783`, `會吉星承祖業榮昌`) fail closed (`P2_DECISION_PENDING` / `UNRESOLVED`) until a supporting-scope contract defines set membership and **host self-exclusion**.
+As a result, supporting-star units across Wave 3 (`16` blocked candidates, including `7` standalone set-blocked cells `kinh_duong:tat_ach`, `da_la:dien_trach`, `linh_tinh:phuc_duc`, `dia_kiep:menh:1`, `loc_ton:quan_loc`, `loc_ton:tu_tuc`, `thien_ma:phu_the`) and `loc_ton:dien_trach` (`J2:783`, `會吉星承祖業榮昌`) fail closed (`P2_DECISION_PENDING` / `UNRESOLVED`) until a supporting-scope contract defines set membership and **host self-exclusion**.
 
 ## 2. Structural Self-Exclusion Requirement
 Five supporting-star families are **members of `JI-B'` itself**:
@@ -17,7 +19,7 @@ Similarly, `擎羊` (`kinh_duong`), `陀羅` (`da_la`), `火星` (`hoa_tinh`), a
   - **Option A (Recommended — `JI_B_PRIME_WITH_SELF_EXCLUSION`):** Mirrors `P2-JI` (`左輔`, `右弼`, `文昌`, `文曲`, `天魁`, `天鉞`, `天馬`), keeps `祿存` + listed major stars in the disclosed `UNRESOLVED` wider arm, keeps `化祿`/`化權`/`化科` under D-3, excludes `貴`, and **strictly excludes the host star and declared co-hosts** from matching `JI-B'`. Requires `MDC-SUPCTX/1#SUP-ZONE`.
   - **Option B (Strict bar):** Keep all supporting `吉星`/`諸吉`/`會吉` clauses `UNRESOLVED`.
 - **Q2 (`SUP-SISHA` & `SUP-SHA` — Malefic Sets `四殺` & bare `殺`/`煞`):**
-  - **Option A (Recommended):** Mirrors `P2-SISHA` (`擎羊`, `陀羅`, `火星`, `鈴星` in host palace; `空劫`/`忌`/`諸殺` excluded; `三方`/opposite stays `UNRESOLVED`) and `P2-SHA` narrowed, plus **strict host & co-host self-exclusion**.
+  - **Option A (Recommended):** Mirrors `P2-SISHA` (`擎羊`, `陀羅`, `火星`, `鈴星` in host palace; `空劫`/`忌`/`諸殺` excluded and returning `NO_MATCH` under `SUP-SISHA`; `三方`/opposite stays `UNRESOLVED`) and `P2-SHA` narrowed (four `SISHA` core members match in host, while `七殺`, `地空`, `地劫`, `劫殺` sitting in the host palace without a core `SISHA` match evaluate `UNRESOLVED` with `SHA_WIDER_ARM_UNRESOLVED`), plus **strict host & co-host self-exclusion**.
 - **Q3 (`loc_ton:dien_trach` `J2:783` `會吉星承祖業榮昌`):**
   - Authorize `MDC-SUPSET/1#SUP-JI` (+ `MDC-SUPCTX/1#SUP-ZONE`) only for `loc_ton:dien_trach` successor review; note `祿存` itself is in the wider arm, not the core 7 `JI-B'` set, while non-self-matching `三方` vs host `會` follows `SUP-ZONE` fail-closed rules.
 - **Q4 (Adoption Posture):** Staged `DRAFT_PENDING_LEAD_SELECTION` / `INERT` (`AUTHORITY_V2.scope-supset.staged.json`).

@@ -327,7 +327,18 @@
       "j2_503UncitedRemoved": false,
       "registrationStatus": "NOT_REGISTERED",
       "gate": "PENDING_SUPSET_AND_SUPCTX_ADOPTION",
-      "note": "Clean SUPSET standalone unit (J2:684). Note: 加吉星災少 is a softening tail on an adverse base; mode:\"exclusion\" matches the Wave 3 EXCLUDES proposal, while SUP-EX1 softening-tail boundary vs split reading remains subject to editorial review.",
+      "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI",
+      "softeningTailSpec": {
+        "tailClass": "SOFTENING",
+        "basePolarity": "UNFAVOURABLE",
+        "tailClause": "加吉星災少",
+        "softenedOutcomeVi": "Thêm cát tinh thuộc nhóm quy ước tại bản cung thì tai ách ít.",
+        "supEx1Applicable": false,
+        "bindingDecision": "MDC-SUPSET/1#SUP-JI",
+        "zoneDecision": "MDC-SUPCTX/1#SUP-ZONE",
+        "note": "Softening tail on an adverse base is never an S1 (SUP-EX1) exclusion; evaluates cleanly under SUP-JI (mode: softening) + SUP-ZONE split/softening boundary."
+      },
+      "note": "Clean SUPSET standalone unit (J2:684). 加吉星災少 is an ADVERSE_BASE_SOFTENED_BY_JI softening tail bound cleanly to SUP-JI + SUP-ZONE (mode: \"softening\"), never conflated with SUP-EX1 contrary-tail exclusions.",
       "engineCastControls": {
         "positive": {
           "input": {
@@ -458,13 +469,58 @@
           ],
           "hostSishaMatched": [],
           "hostMalefic6Matched": [],
-          "note": "Kinh Duong + Van Xuong in Tat Ach -> excluded by 加吉星."
+          "note": "Kinh Duong + Van Xuong in Tat Ach -> softened by 加吉星 (EXCLUDED from unsoftened adverse base)."
+        },
+        "widerArmUnresolved": {
+          "input": {
+            "name": "c",
+            "day": 7,
+            "month": 1,
+            "year": 1984,
+            "hour": 14,
+            "gender": "nam"
+          },
+          "branchId": 2,
+          "branchName": "Sửu",
+          "hostPresent": true,
+          "palaceStars": [
+            "tu_vi",
+            "pha_quan",
+            "thai_phu",
+            "hoa_loc",
+            "kinh_duong",
+            "quan_phu_1ee7",
+            "tang_mon",
+            "thien_su"
+          ],
+          "oppositeBranchId": 8,
+          "oppositeStars": [
+            "thien_tuong",
+            "tau_thu",
+            "thien_giai",
+            "hoa_cai",
+            "tam_thai",
+            "bat_toa",
+            "thien_tho",
+            "bach_ho",
+            "thien_khoc",
+            "dau_quan"
+          ],
+          "tamPhuongJiMatched": [
+            "thien_viet",
+            "thien_ma"
+          ],
+          "hostJiMatched": [],
+          "hostSishaMatched": [],
+          "hostMalefic6Matched": [],
+          "note": "Kinh Duong + Tu Vi (JI wider arm, zero JI-B' in host) in Tat Ach -> UNRESOLVED (JI_WIDER_ARM_UNRESOLVED)."
         }
       },
       "expectedStatuses": {
         "positive": "MATCH",
         "negative": "NO_MATCH",
-        "exclusion": "EXCLUDED"
+        "exclusion": "EXCLUDED",
+        "widerArmUnresolved": "UNRESOLVED"
       },
       "editorial": {
         "paragraphs": [
@@ -499,6 +555,15 @@
         "palace": "tat_ach",
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPSET_AND_SUPCTX_ADOPTION",
+        "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI",
+        "softeningTailSpec": {
+          "tailClass": "SOFTENING",
+          "basePolarity": "UNFAVOURABLE",
+          "tailClause": "加吉星災少",
+          "supEx1Applicable": false,
+          "bindingDecision": "MDC-SUPSET/1#SUP-JI",
+          "zoneDecision": "MDC-SUPCTX/1#SUP-ZONE"
+        },
         "requiredDecisions": [
           "MDC-SUPSET/1#SUP-JI",
           "MDC-SUPCTX/1#SUP-ZONE"
@@ -517,7 +582,8 @@
               "hostStarId": "kinh_duong",
               "cohostStarIds": [],
               "verb": "gia",
-              "mode": "exclusion"
+              "mode": "softening",
+              "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI"
             }
           ]
         }
@@ -552,7 +618,18 @@
       "j2_503UncitedRemoved": false,
       "registrationStatus": "NOT_REGISTERED",
       "gate": "PENDING_SUPSET_AND_SUPCTX_ADOPTION",
-      "note": "Clean SUPSET standalone unit (J2:785). Aggravating VARIANT limb 加空劫全無 is disclosed in paragraphs.",
+      "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI",
+      "softeningTailSpec": {
+        "tailClass": "SOFTENING",
+        "basePolarity": "UNFAVOURABLE",
+        "tailClause": "加吉星先無後有",
+        "softenedOutcomeVi": "Thêm cát tinh thuộc nhóm quy ước tại bản cung thì chuyển biến trước không sau có.",
+        "supEx1Applicable": false,
+        "bindingDecision": "MDC-SUPSET/1#SUP-JI",
+        "zoneDecision": "MDC-SUPCTX/1#SUP-ZONE",
+        "note": "Softening tail on an adverse base is never an S1 (SUP-EX1) exclusion; evaluates cleanly under SUP-JI (mode: softening) + SUP-ZONE split/softening boundary."
+      },
+      "note": "Clean SUPSET standalone unit (J2:785). 加吉星先無後有 is an ADVERSE_BASE_SOFTENED_BY_JI softening tail bound cleanly to SUP-JI + SUP-ZONE (mode: \"softening\"), never conflated with SUP-EX1 contrary-tail exclusions. Aggravating VARIANT limb 加空劫全無 is disclosed in paragraphs.",
       "engineCastControls": {
         "positive": {
           "input": {
@@ -726,6 +803,15 @@
         "palace": "dien_trach",
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPSET_AND_SUPCTX_ADOPTION",
+        "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI",
+        "softeningTailSpec": {
+          "tailClass": "SOFTENING",
+          "basePolarity": "UNFAVOURABLE",
+          "tailClause": "加吉星先無後有",
+          "supEx1Applicable": false,
+          "bindingDecision": "MDC-SUPSET/1#SUP-JI",
+          "zoneDecision": "MDC-SUPCTX/1#SUP-ZONE"
+        },
         "requiredDecisions": [
           "MDC-SUPSET/1#SUP-JI",
           "MDC-SUPCTX/1#SUP-ZONE"
@@ -744,7 +830,8 @@
               "hostStarId": "da_la",
               "cohostStarIds": [],
               "verb": "gia",
-              "mode": "exclusion"
+              "mode": "softening",
+              "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI"
             }
           ]
         }
@@ -778,7 +865,18 @@
       "j2_503UncitedRemoved": false,
       "registrationStatus": "NOT_REGISTERED",
       "gate": "PENDING_SUPSET_AND_SUPCTX_ADOPTION",
-      "note": "Clean SUPSET standalone unit (J2:814). VARIANT limb 獨守辛勤 is disclosed in paragraphs.",
+      "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI",
+      "softeningTailSpec": {
+        "tailClass": "SOFTENING",
+        "basePolarity": "UNFAVOURABLE",
+        "tailClause": "加吉星平和",
+        "softenedOutcomeVi": "Thêm cát tinh thuộc nhóm quy ước tại bản cung thì bình hòa.",
+        "supEx1Applicable": false,
+        "bindingDecision": "MDC-SUPSET/1#SUP-JI",
+        "zoneDecision": "MDC-SUPCTX/1#SUP-ZONE",
+        "note": "Softening tail on an adverse base is never an S1 (SUP-EX1) exclusion; evaluates cleanly under SUP-JI (mode: softening) + SUP-ZONE split/softening boundary."
+      },
+      "note": "Clean SUPSET standalone unit (J2:814). 加吉星平和 is an ADVERSE_BASE_SOFTENED_BY_JI softening tail bound cleanly to SUP-JI + SUP-ZONE (mode: \"softening\"), never conflated with SUP-EX1 contrary-tail exclusions. VARIANT limb 獨守辛勤 is disclosed in paragraphs.",
       "engineCastControls": {
         "positive": {
           "input": {
@@ -953,6 +1051,15 @@
         "palace": "phuc_duc",
         "encodeStatus": "READY_PENDING_DECISION",
         "gate": "PENDING_SUPSET_AND_SUPCTX_ADOPTION",
+        "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI",
+        "softeningTailSpec": {
+          "tailClass": "SOFTENING",
+          "basePolarity": "UNFAVOURABLE",
+          "tailClause": "加吉星平和",
+          "supEx1Applicable": false,
+          "bindingDecision": "MDC-SUPSET/1#SUP-JI",
+          "zoneDecision": "MDC-SUPCTX/1#SUP-ZONE"
+        },
         "requiredDecisions": [
           "MDC-SUPSET/1#SUP-JI",
           "MDC-SUPCTX/1#SUP-ZONE"
@@ -971,7 +1078,8 @@
               "hostStarId": "linh_tinh",
               "cohostStarIds": [],
               "verb": "gia",
-              "mode": "exclusion"
+              "mode": "softening",
+              "clauseMode": "ADVERSE_BASE_SOFTENED_BY_JI"
             }
           ]
         }
@@ -1179,13 +1287,51 @@
           "hostSishaMatched": [],
           "hostMalefic6Matched": [],
           "note": "Loc Ton in Quan Loc; Van Xuong/Van Khuc/Thien Ma only outside host in tam phuong -> UNRESOLVED under SUP-ZONE hoi."
+        },
+        "widerArmUnresolved": {
+          "input": {
+            "name": "c",
+            "day": 10,
+            "month": 1,
+            "year": 1984,
+            "hour": 10,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": true,
+          "palaceStars": [
+            "thai_duong",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "dao_hoa",
+            "thien_y",
+            "thien_dieu",
+            "thien_khong"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "thien_luong",
+            "long_duc",
+            "dia_giai",
+            "thien_quan",
+            "phi_liem",
+            "dia_khong"
+          ],
+          "tamPhuongJiMatched": [],
+          "hostJiMatched": [],
+          "hostSishaMatched": [],
+          "hostMalefic6Matched": [],
+          "note": "Loc Ton + Thai Duong (JI wider arm, zero JI-B' in tam phuong) in Quan Loc -> UNRESOLVED (JI_WIDER_ARM_UNRESOLVED)."
         }
       },
       "expectedStatuses": {
         "positive": "MATCH",
         "negative": "NO_MATCH",
         "conditionAbsent": "NO_MATCH",
-        "tamPhuongUnresolved": "UNRESOLVED"
+        "tamPhuongUnresolved": "UNRESOLVED",
+        "widerArmUnresolved": "UNRESOLVED"
       },
       "editorial": {
         "paragraphs": [
@@ -1498,7 +1644,7 @@
       "j2_503UncitedRemoved": false,
       "registrationStatus": "NOT_REGISTERED",
       "gate": "PENDING_SUPSET_SUPCTX_AND_J3_LOCATOR",
-      "note": "Primary clause J3:518 + J2:516 context. Predicate cleanly encodes 加殺不美 via supset_sha (requiring SUP-SHA + SUP-SISHA + SUP-ZONE). VARIANT limbs carry unresolved TRIET_LO_MARKER (截路空亡) and QUYEN_LOC_IDENTITY (權祿), and canonical registration requires J3_LOCATOR_SUPPORT.",
+      "note": "Primary clause J3:518 + J2:516 context. Predicate cleanly encodes 加殺不美 via supset_sha (requiring SUP-SHA + SUP-SISHA + SUP-ZONE; Dia Kiep/Dia Khong/That Sat/Kiep Sat in host evaluate UNRESOLVED SHA_WIDER_ARM_UNRESOLVED under SUP-SHA while remaining excluded from SUP-SISHA). VARIANT limbs carry unresolved TRIET_LO_MARKER (截路空亡) and QUYEN_LOC_IDENTITY (權祿), and canonical registration requires J3_LOCATOR_SUPPORT.",
       "engineCastControls": {
         "positive": {
           "input": {
@@ -1536,9 +1682,9 @@
           "hostJiMatched": [],
           "hostSishaMatched": [],
           "hostMalefic6Matched": [],
-          "note": "Thien Ma in Phu The; zero SISHA stars in Phu The or opposite Quan Loc (Dia Kiep in trine does not count)."
+          "note": "Thien Ma in Phu The; zero SISHA or SHA wider-arm stars in Phu The and zero SISHA in opposite Quan Loc."
         },
-        "kongJieNonMatch": {
+        "widerArmUnresolved": {
           "input": {
             "name": "c",
             "day": 1,
@@ -1575,7 +1721,7 @@
           "hostMalefic6Matched": [
             "dia_kiep"
           ],
-          "note": "Thien Ma + Dia Kiep in Phu The with zero SISHA stars -> MATCH (proves Dia Kiep is NOT in SISHA)."
+          "note": "Thien Ma + Dia Kiep in Phu The with zero SISHA stars -> UNRESOLVED (SHA_WIDER_ARM_UNRESOLVED under SUP-SHA; Dia Kiep is excluded from SUP-SISHA)."
         },
         "negative": {
           "input": {
@@ -1671,57 +1817,49 @@
         "oppositeUnresolved": {
           "input": {
             "name": "c",
-            "day": 1,
-            "month": 1,
+            "day": 4,
+            "month": 2,
             "year": 1984,
-            "hour": 10,
+            "hour": 20,
             "gender": "nam"
           },
-          "branchId": 6,
-          "branchName": "Tị",
+          "branchId": 3,
+          "branchName": "Dần",
           "hostPresent": true,
           "palaceStars": [
             "tu_vi",
-            "that_sat",
-            "hi_than",
-            "van_xuong",
-            "thien_viet",
-            "thien_ma",
-            "dia_giai",
-            "duong_phu",
-            "thien_phuc",
-            "tue_pha",
-            "thien_hu"
-          ],
-          "oppositeBranchId": 12,
-          "oppositeStars": [
             "thien_phu",
-            "luc_si",
-            "phuong_cac",
-            "thien_y",
-            "giai_than",
-            "thai_phu",
-            "da_la",
-            "thai_tue",
-            "thien_dieu"
+            "loc_ton",
+            "bac_si",
+            "van_khuc",
+            "thien_ma",
+            "tang_mon",
+            "co_than"
+          ],
+          "oppositeBranchId": 9,
+          "oppositeStars": [
+            "that_sat",
+            "thien_giai",
+            "bat_toa",
+            "phi_liem",
+            "bach_ho",
+            "linh_tinh"
           ],
           "tamPhuongJiMatched": [
-            "van_xuong",
-            "van_khuc",
-            "thien_viet"
+            "huu_bat",
+            "van_khuc"
           ],
           "hostJiMatched": [
-            "van_xuong",
-            "thien_viet"
+            "van_khuc"
           ],
           "hostSishaMatched": [],
           "hostMalefic6Matched": [],
-          "note": "Thien Ma in Phu The; Da La only in opposite Quan Loc -> UNRESOLVED under SUP-ZONE."
+          "note": "Thien Ma in Phu The (zero SISHA or SHA wider-arm stars in host); Linh Tinh only in opposite Quan Loc -> UNRESOLVED (OUTSIDE_HOST_PALACE_UNRESOLVED)."
         }
       },
       "expectedStatuses": {
         "positive": "MATCH",
-        "kongJieNonMatch": "MATCH",
+        "widerArmUnresolved": "UNRESOLVED",
         "negative": "NO_MATCH",
         "exclusion": "EXCLUDED",
         "oppositeUnresolved": "UNRESOLVED"

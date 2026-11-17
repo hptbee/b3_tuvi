@@ -22,7 +22,9 @@ test('All 13 SUPCTX + 7 SUPBR prepared cohorts are NOT_REGISTERED, clean across 
 
   assert.equal(supctx.registeredInV3Release, false);
   assert.equal(supbr.registeredInV3Release, false);
+  assert.equal(supctx.count, 13);
   assert.equal(supctx.cohorts.length, 13);
+  assert.ok(supctx.about.includes('13') && supctx.about.includes('12 cells'), 'supctx.about must describe 13 cohorts across 12 cells');
   assert.equal(supbr.cohorts.length, 7);
 
   const cap = loadPublishedDomainAuthority(ROOT);
@@ -68,6 +70,16 @@ test('All 13 SUPCTX + 7 SUPBR prepared cohorts are NOT_REGISTERED, clean across 
   assert.equal(ltDt2?.valence, 'FAVOURABLE');
   assert.equal(ltDt3?.supersedes, 'P2:loc_ton:dien_trach:1');
   assert.equal(ltDt3?.valence, 'UNFAVOURABLE');
+
+  for (const id of ['P2:loc_ton:phuc_duc:1', 'P2:huu_bat:phuc_duc:1', 'P2:ta_phu:tat_ach:1', 'P2:huu_bat:tat_ach:1']) {
+    const c = supctx.cohorts.find(x => x.unitId === id);
+    const zt = c.p2Unit.predicate.items.find(i => i.op === 'supctx_zone_tail');
+    assert.equal(zt?.verb, 'kien', `${id} 見/見…湊 tail must use verb 'kien'`);
+  }
+  for (const id of ['P2:ta_phu:huynh_de:1', 'P2:huu_bat:huynh_de:1']) {
+    const c = supctx.cohorts.find(x => x.unitId === id);
+    assert.ok(Array.isArray(c.disclosedUnresolvedBranches) && c.disclosedUnresolvedBranches.length >= 2, `${id} missing disclosedUnresolvedBranches`);
+  }
 });
 
 test('Simulating active MDC-SUPCTX/1 and MDC-SUPBR/1 gates evaluates positive/negative controls and enforces dual-gate isolation', () => {

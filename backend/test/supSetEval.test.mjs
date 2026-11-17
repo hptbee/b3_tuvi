@@ -8,6 +8,7 @@ import {
   SUPSET_JI_B_PRIME,
   SUPSET_SISHA,
   SUPSET_JI_WIDER_ARM_UNRESOLVED,
+  SUPSET_SHA_WIDER_ARM_UNRESOLVED,
   checkSupSetGate,
   evalSupSetMatch,
 } from '../src/knowledge/semantics/domainContracts/supSet.js';
@@ -44,6 +45,7 @@ test('MDC-SUPSET/1 constants, INERT posture under AUTHORITY_V2, and gate prerequ
   assert.deepEqual(SUPSET_JI_B_PRIME, ['ta_phu', 'huu_bat', 'van_xuong', 'van_khuc', 'thien_khoi', 'thien_viet', 'thien_ma']);
   assert.deepEqual(SUPSET_SISHA, ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh']);
   assert.deepEqual(SUPSET_JI_WIDER_ARM_UNRESOLVED, ['loc_ton', 'tu_vi', 'thien_phu', 'thai_duong', 'thai_am']);
+  assert.deepEqual(SUPSET_SHA_WIDER_ARM_UNRESOLVED, ['that_sat', 'dia_khong', 'dia_kiep', 'kiep_sat']);
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
@@ -133,6 +135,44 @@ test('Mandatory host and co-host self-exclusion prevents self-matching for all S
   assert.equal(cohostEx.result, 'NO_MATCH');
   assert.equal(cohostEx.reason, 'SELF_EXCLUDED');
 
+  // Self-exclusion for wider-arm stars: host loc_ton or co-host thai_am does not trigger JI_WIDER_ARM_UNRESOLVED
+  const widerSelf = evalSupSetMatch({
+    kind: 'ji',
+    verb: 'gia',
+    hostStarId: 'loc_ton',
+    hostStars: new Set(['loc_ton']),
+    tamPhuongStars: new Set(['loc_ton']),
+    target: 'quan_loc',
+    active: ALL_SUPSET_ACTIVE,
+  });
+  assert.equal(widerSelf.result, 'NO_MATCH');
+  assert.equal(widerSelf.reason, null);
+  assert.equal(widerSelf.disclosedWiderArm, undefined);
+
+  const widerCohost = evalSupSetMatch({
+    kind: 'ji',
+    verb: 'gia',
+    hostStarId: 'van_khuc',
+    cohostStarIds: ['thai_am'],
+    hostStars: new Set(['van_khuc', 'thai_am']),
+    tamPhuongStars: new Set(['van_khuc', 'thai_am']),
+    target: 'menh',
+    active: ALL_SUPSET_ACTIVE,
+  });
+  assert.equal(widerCohost.result, 'NO_MATCH');
+  assert.equal(widerCohost.disclosedWiderArm, undefined);
+
+  const shaWiderSelf = evalSupSetMatch({
+    kind: 'sha',
+    hostStarId: 'dia_khong',
+    hostStars: new Set(['dia_khong']),
+    tamPhuongStars: new Set(['dia_khong']),
+    target: 'menh',
+    active: ALL_SUPSET_ACTIVE,
+  });
+  assert.equal(shaWiderSelf.result, 'NO_MATCH');
+  assert.equal(shaWiderSelf.reason, null);
+
   // Self-exclusion for every SISHA member under both 'sisha' and 'sha'
   for (const star of SUPSET_SISHA) {
     for (const kind of ['sisha', 'sha']) {
@@ -161,8 +201,8 @@ test('Mandatory host and co-host self-exclusion prevents self-matching for all S
   }
 });
 
-test('SUP-JI handles hoi vs gia/kien zone semantics and wider-arm disclosure', () => {
-  // hoi: host -> MATCH; tamPhuong only -> UNRESOLVED (HOI_OUTSIDE_HOST); absent -> NO_MATCH
+test('SUP-JI handles hoi vs gia/kien zone semantics and JI_WIDER_ARM_UNRESOLVED disclosure', () => {
+  // hoi: host -> MATCH; tamPhuong only -> UNRESOLVED (HOI_OUTSIDE_HOST); wider-arm in host -> UNRESOLVED (JI_WIDER_ARM_UNRESOLVED); clean -> NO_MATCH
   const hoiHost = evalSupSetMatch({
     kind: 'ji',
     verb: 'hoi',
@@ -187,7 +227,7 @@ test('SUP-JI handles hoi vs gia/kien zone semantics and wider-arm disclosure', (
   assert.equal(hoiOutside.result, 'UNRESOLVED');
   assert.equal(hoiOutside.reason, 'HOI_OUTSIDE_HOST');
 
-  const hoiAbsent = evalSupSetMatch({
+  const hoiWiderArm = evalSupSetMatch({
     kind: 'ji',
     verb: 'hoi',
     hostStarId: 'loc_ton',
@@ -196,11 +236,37 @@ test('SUP-JI handles hoi vs gia/kien zone semantics and wider-arm disclosure', (
     target: 'dien_trach',
     active: ALL_SUPSET_ACTIVE,
   });
-  assert.equal(hoiAbsent.result, 'NO_MATCH');
-  assert.deepEqual(hoiAbsent.disclosedWiderArm, ['tu_vi']);
+  assert.equal(hoiWiderArm.result, 'UNRESOLVED');
+  assert.equal(hoiWiderArm.reason, 'JI_WIDER_ARM_UNRESOLVED');
+  assert.deepEqual(hoiWiderArm.disclosedWiderArm, ['tu_vi']);
 
-  // gia / kien: host -> MATCH; opposite only -> UNRESOLVED (OPPOSITE_ONLY); trine only -> NO_MATCH (SAN_FANG_DISCLOSED)
+  const hoiClean = evalSupSetMatch({
+    kind: 'ji',
+    verb: 'hoi',
+    hostStarId: 'loc_ton',
+    hostStars: new Set(['loc_ton']),
+    tamPhuongStars: new Set(['loc_ton']),
+    target: 'dien_trach',
+    active: ALL_SUPSET_ACTIVE,
+  });
+  assert.equal(hoiClean.result, 'NO_MATCH');
+  assert.equal(hoiClean.reason, null);
+
+  // gia / kien: host -> MATCH; wider-arm in host -> UNRESOLVED (JI_WIDER_ARM_UNRESOLVED); opposite only -> UNRESOLVED; trine only -> NO_MATCH (SAN_FANG_DISCLOSED); clean -> NO_MATCH
   for (const verb of ['gia', 'kien']) {
+    const widerInHost = evalSupSetMatch({
+      kind: 'ji',
+      verb,
+      hostStarId: 'loc_ton',
+      hostStars: new Set(['loc_ton', 'thai_duong']),
+      tamPhuongStars: new Set(['loc_ton', 'thai_duong']),
+      target: 'quan_loc',
+      active: ALL_SUPSET_ACTIVE,
+    });
+    assert.equal(widerInHost.result, 'UNRESOLVED');
+    assert.equal(widerInHost.reason, 'JI_WIDER_ARM_UNRESOLVED');
+    assert.deepEqual(widerInHost.disclosedWiderArm, ['thai_duong']);
+
     const oppOnly = evalSupSetMatch({
       kind: 'ji',
       verb,
@@ -226,10 +292,23 @@ test('SUP-JI handles hoi vs gia/kien zone semantics and wider-arm disclosure', (
     });
     assert.equal(trineOnly.result, 'NO_MATCH');
     assert.equal(trineOnly.reason, 'SAN_FANG_DISCLOSED');
+
+    const cleanAbsent = evalSupSetMatch({
+      kind: 'ji',
+      verb,
+      hostStarId: 'loc_ton',
+      hostStars: new Set(['loc_ton']),
+      oppositeStars: new Set(),
+      tamPhuongStars: new Set(['loc_ton']),
+      target: 'quan_loc',
+      active: ALL_SUPSET_ACTIVE,
+    });
+    assert.equal(cleanAbsent.result, 'NO_MATCH');
+    assert.equal(cleanAbsent.reason, null);
   }
 });
 
-test('SUP-SISHA and SUP-SHA enforce strict host-palace presence and exclude dia_khong/dia_kiep/hoa_ky', () => {
+test('SUP-SISHA returns NO_MATCH for non-SISHA malefics while SUP-SHA returns SHA_WIDER_ARM_UNRESOLVED for that_sat/dia_khong/dia_kiep/kiep_sat in host', () => {
   for (const kind of ['sisha', 'sha']) {
     const hostHit = evalSupSetMatch({
       kind,
@@ -266,17 +345,45 @@ test('SUP-SISHA and SUP-SHA enforce strict host-palace presence and exclude dia_
     assert.equal(trineUnresolved.result, 'UNRESOLVED');
     assert.equal(trineUnresolved.reason, 'OUTSIDE_HOST_PALACE_UNRESOLVED');
 
-    const nonSishaMalefics = evalSupSetMatch({
+    const hoaKyClean = evalSupSetMatch({
       kind,
       hostStarId: 'loc_ton',
-      hostStars: new Set(['loc_ton', 'dia_khong', 'dia_kiep', 'hoa_ky']),
-      oppositeStars: new Set(['dia_khong']),
-      tamPhuongStars: new Set(['loc_ton', 'dia_khong', 'dia_kiep', 'hoa_ky']),
+      hostStars: new Set(['loc_ton', 'hoa_ky']),
+      oppositeStars: new Set(['hoa_ky']),
+      tamPhuongStars: new Set(['loc_ton', 'hoa_ky']),
       target: 'huynh_de',
       active: ALL_SUPSET_ACTIVE,
     });
-    assert.equal(nonSishaMalefics.result, 'NO_MATCH');
-    assert.equal(nonSishaMalefics.reason, null);
+    assert.equal(hoaKyClean.result, 'NO_MATCH');
+    assert.equal(hoaKyClean.reason, null);
+  }
+
+  // SUP-SISHA explicitly excludes that_sat, dia_khong, dia_kiep, kiep_sat -> NO_MATCH
+  const sishaNonMembers = evalSupSetMatch({
+    kind: 'sisha',
+    hostStarId: 'loc_ton',
+    hostStars: new Set(['loc_ton', 'that_sat', 'dia_khong', 'dia_kiep', 'kiep_sat']),
+    oppositeStars: new Set(['dia_khong']),
+    tamPhuongStars: new Set(['loc_ton', 'that_sat', 'dia_khong', 'dia_kiep', 'kiep_sat']),
+    target: 'huynh_de',
+    active: ALL_SUPSET_ACTIVE,
+  });
+  assert.equal(sishaNonMembers.result, 'NO_MATCH');
+  assert.equal(sishaNonMembers.reason, null);
+
+  // SUP-SHA evaluates UNRESOLVED (SHA_WIDER_ARM_UNRESOLVED) for those 4 stars in host when no SISHA hits host
+  for (const widerStar of SUPSET_SHA_WIDER_ARM_UNRESOLVED) {
+    const shaWider = evalSupSetMatch({
+      kind: 'sha',
+      hostStarId: 'loc_ton',
+      hostStars: new Set(['loc_ton', widerStar]),
+      tamPhuongStars: new Set(['loc_ton', widerStar]),
+      target: 'huynh_de',
+      active: ALL_SUPSET_ACTIVE,
+    });
+    assert.equal(shaWider.result, 'UNRESOLVED', `SUP-SHA must treat ${widerStar} in host as UNRESOLVED`);
+    assert.equal(shaWider.reason, 'SHA_WIDER_ARM_UNRESOLVED');
+    assert.deepEqual(shaWider.disclosedWiderArm, [widerStar]);
   }
 });
 
@@ -353,8 +460,44 @@ test('supportingPendingEval wires MDC-SUPSET/1 fail-closed gating, bypass preven
   );
   assert.equal(
     evaluateSupportingPendingUnit({ p2Unit: partialReqShaUnit, chart: makeChart({ target: 'menh', host: ['loc_ton', 'dia_khong', 'dia_kiep'] }), active: ALL_SUPSET_ACTIVE }).status,
+    'UNRESOLVED',
+  );
+  const shaPendingWider = evaluateSupportingPendingUnit({ p2Unit: partialReqShaUnit, chart: makeChart({ target: 'menh', host: ['loc_ton', 'dia_khong', 'dia_kiep'] }), active: ALL_SUPSET_ACTIVE });
+  assert.deepEqual(shaPendingWider.reasons, ['SHA_WIDER_ARM_UNRESOLVED']);
+  assert.deepEqual(shaPendingWider.disclosedWiderArm, ['dia_khong', 'dia_kiep']);
+  assert.equal(
+    evaluateSupportingPendingUnit({ p2Unit: partialReqShaUnit, chart: makeChart({ target: 'menh', host: ['loc_ton', 'hoa_ky'] }), active: ALL_SUPSET_ACTIVE }).status,
     'NO_MATCH',
   );
+
+  // Condition mode propagates wider-arm UNRESOLVED and preserves disclosedWiderArm on UNRESOLVED & NO_MATCH
+  const jiCondWider = evaluateSupportingPendingUnit({ p2Unit: locTonDienTrachJiUnit, chart: makeChart({ host: ['loc_ton', 'tu_vi'] }), active: ALL_SUPSET_ACTIVE });
+  assert.equal(jiCondWider.status, 'UNRESOLVED');
+  assert.deepEqual(jiCondWider.reasons, ['JI_WIDER_ARM_UNRESOLVED']);
+  assert.deepEqual(jiCondWider.disclosedWiderArm, ['tu_vi']);
+  const jiCondTrineWider = evaluateSupportingPendingUnit({ p2Unit: locTonDienTrachJiUnit, chart: makeChart({ host: ['loc_ton'], tri1: ['thai_am'] }), active: ALL_SUPSET_ACTIVE });
+  assert.equal(jiCondTrineWider.status, 'NO_MATCH');
+  assert.deepEqual(jiCondTrineWider.disclosedWiderArm, ['thai_am']);
+
+  // mode: 'softening' separates softening tails from SUP-EX1 while returning EXCLUDED on host JI-B' hit
+  const softeningUnit = {
+    requiredDecisions: [SUP_JI, DK.SUP_ZONE],
+    predicate: {
+      op: 'and',
+      items: [
+        { op: 'star_present', target: 'tat_ach', starId: 'kinh_duong' },
+        { op: 'supset_ji', target: 'tat_ach', hostStarId: 'kinh_duong', verb: 'gia', mode: 'softening' },
+      ],
+    },
+  };
+  assert.equal(evaluateSupportingPendingUnit({ p2Unit: softeningUnit, chart: makeChart({ target: 'tat_ach', host: ['kinh_duong'] }), active: ALL_SUPSET_ACTIVE }).status, 'MATCH');
+  const softened = evaluateSupportingPendingUnit({ p2Unit: softeningUnit, chart: makeChart({ target: 'tat_ach', host: ['kinh_duong', 'van_xuong'] }), active: ALL_SUPSET_ACTIVE });
+  assert.equal(softened.status, 'EXCLUDED');
+  assert.deepEqual(softened.reasons, ['SUPSET_SOFTENING_TAIL_IN_HOST']);
+  const softeningWider = evaluateSupportingPendingUnit({ p2Unit: softeningUnit, chart: makeChart({ target: 'tat_ach', host: ['kinh_duong', 'tu_vi'] }), active: ALL_SUPSET_ACTIVE });
+  assert.equal(softeningWider.status, 'UNRESOLVED');
+  assert.deepEqual(softeningWider.reasons, ['JI_WIDER_ARM_UNRESOLVED']);
+  assert.deepEqual(softeningWider.disclosedWiderArm, ['tu_vi']);
 
   // Default / mode: 'exclusion' matches supctx_zone_tail semantics (excluded when set hits host, MATCH when absent)
   const defaultExclusionUnit = {

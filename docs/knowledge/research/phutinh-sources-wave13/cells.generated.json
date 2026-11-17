@@ -1,0 +1,662 @@
+{
+  "schema": "b3.phutinh-wave13-cells/1",
+  "count": 9,
+  "tanBienCount": 4,
+  "classicalCount": 5,
+  "quarantinedOrRejectedCount": 19,
+  "cells": [
+    {
+      "cell": "tieu_hao:dien_trach",
+      "starId": "tieu_hao",
+      "palaceId": "dien_trach",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "chapter": 19,
+      "page": 233,
+      "bodyEndPage": 233,
+      "section": "19.5->19.1",
+      "kind": "CH19_PHU_CUC_BAI_TINH_GROUP_QUALIFIER",
+      "attribution": "GROUP",
+      "predicateTags": [
+        "AUTHOR_DEFINED_GROUP_LUC_BAI",
+        "PHU_CUC_AVOID_BAI_TINH",
+        "DISJUNCTIVE_PALACE_DIEN_TRACH",
+        "MDC_SUPGRP_REQUIRED"
+      ],
+      "headingLines": [
+        4
+      ],
+      "bodySpans": [
+        {
+          "page": 233,
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "palaceScopeSpans": [
+        {
+          "section": "19.1",
+          "page": 229,
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "sha256": "7ac1eb8155f7810eceea56c0d7dd1ce2e672ac1a6b675ed874868aea78b640ac",
+          "roleAscii": "Ch 19.1 Phu cuc explicitly governs Menh and Dien, Tai (Dien, Tai -> Dien Trach)"
+        }
+      ],
+      "definitionSpans": [
+        {
+          "section": "1.8.11",
+          "page": 12,
+          "lines": [
+            6,
+            7
+          ],
+          "sha256": "e99d8516805bb4d5e890ac4878609cc8eb254b520d1d84d31de5f80554b54bab",
+          "roleAscii": "Ch 1.8.11 explicitly enumerates 6 members of Luc Bai (Khoc, Hu, Song Hao, Tang Mon, Bach Ho)"
+        },
+        {
+          "section": "3.27",
+          "page": 41,
+          "lines": [
+            24
+          ],
+          "sha256": "fd193ce695777041dd70bcd810056c30ad306437649f6024216550eafc006f86",
+          "roleAscii": "Ch 3.27 heading explicitly classifies tieu_hao as (Bai tinh)"
+        },
+        {
+          "section": "4.2.24",
+          "page": 121,
+          "lines": [
+            6
+          ],
+          "sha256": "4d9abae8a6d675ca8a65104e64f109184d109540abc7de8512bbfdcb9eac2952",
+          "roleAscii": "Ch 4.2.24 Luc Bai group heading"
+        }
+      ],
+      "headingSha256": "6d1bc2b80bff854981f01b5be2f6420a0729faf7aedf69ca1a4932a478e5cf30",
+      "bodySha256": "45827cce25e12469de3b89004356dbb2558090a9a8abb9af8a05600dcdec976f",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "OD_SRC_TB_01_TEXT_RESTRICTED",
+        "RIGHTS_UNRESOLVED",
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "GROUP_DEFINITION_EXPANSION_REVIEW",
+        "MDC-SUPGRP/1",
+        "COSTAR_COMPOUND_SCOPE",
+        "DISJUNCTIVE_PALACE_DIEN_TAI_SCOPE",
+        "SECTION_BACKREFERENCE_19_5_TO_19_1"
+      ],
+      "provenanceStream": "C_TAN_BIEN_GROUP_SCAN",
+      "notesAscii": "Tan Bien Ch 19.5 (p.233 L5-10) qualifies Ch 19.1 Phu cuc (p.229 L5-22, Dien, Tai -> Dien Trach) to avoid Bai tinh, explicitly defined in Ch 1.8.11 (p.12 L6-7), Ch 3.27 (p.41 L24), and Ch 4.2.24 (p.121 L6).",
+      "recordSha256": "3d24b87c5db176fbf6904f2bbdb427a7be9e0b410971eb4dbdd8cd684ba54047"
+    },
+    {
+      "cell": "bach_ho:tai_bach",
+      "starId": "bach_ho",
+      "palaceId": "tai_bach",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "chapter": 19,
+      "page": 233,
+      "bodyEndPage": 233,
+      "section": "19.5->19.1",
+      "kind": "CH19_PHU_CUC_BAI_TINH_GROUP_QUALIFIER",
+      "attribution": "GROUP",
+      "predicateTags": [
+        "AUTHOR_DEFINED_GROUP_LUC_BAI",
+        "PHU_CUC_AVOID_BAI_TINH",
+        "DISJUNCTIVE_PALACE_TAI_BACH",
+        "MDC_SUPGRP_REQUIRED"
+      ],
+      "headingLines": [
+        4
+      ],
+      "bodySpans": [
+        {
+          "page": 233,
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "palaceScopeSpans": [
+        {
+          "section": "19.1",
+          "page": 229,
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "sha256": "7ac1eb8155f7810eceea56c0d7dd1ce2e672ac1a6b675ed874868aea78b640ac",
+          "roleAscii": "Ch 19.1 Phu cuc explicitly governs Menh and Dien, Tai (Dien, Tai -> Tai Bach)"
+        }
+      ],
+      "definitionSpans": [
+        {
+          "section": "1.8.11",
+          "page": 12,
+          "lines": [
+            6,
+            7
+          ],
+          "sha256": "e99d8516805bb4d5e890ac4878609cc8eb254b520d1d84d31de5f80554b54bab",
+          "roleAscii": "Ch 1.8.11 explicitly enumerates 6 members of Luc Bai (Khoc, Hu, Song Hao, Tang Mon, Bach Ho)"
+        },
+        {
+          "section": "3.28",
+          "page": 41,
+          "lines": [
+            27
+          ],
+          "sha256": "e85795828d6cbb55677b51a2e8b66611725d792785a45e6f19f6c346a8d3ff97",
+          "roleAscii": "Ch 3.28 heading explicitly classifies bach_ho as (Bai tinh)"
+        },
+        {
+          "section": "4.2.24",
+          "page": 121,
+          "lines": [
+            6
+          ],
+          "sha256": "4d9abae8a6d675ca8a65104e64f109184d109540abc7de8512bbfdcb9eac2952",
+          "roleAscii": "Ch 4.2.24 Luc Bai group heading"
+        }
+      ],
+      "headingSha256": "6d1bc2b80bff854981f01b5be2f6420a0729faf7aedf69ca1a4932a478e5cf30",
+      "bodySha256": "45827cce25e12469de3b89004356dbb2558090a9a8abb9af8a05600dcdec976f",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "OD_SRC_TB_01_TEXT_RESTRICTED",
+        "RIGHTS_UNRESOLVED",
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "GROUP_DEFINITION_EXPANSION_REVIEW",
+        "MDC-SUPGRP/1",
+        "COSTAR_COMPOUND_SCOPE",
+        "DISJUNCTIVE_PALACE_DIEN_TAI_SCOPE",
+        "SECTION_BACKREFERENCE_19_5_TO_19_1"
+      ],
+      "provenanceStream": "C_TAN_BIEN_GROUP_SCAN",
+      "notesAscii": "Tan Bien Ch 19.5 (p.233 L5-10) qualifies Ch 19.1 Phu cuc (p.229 L5-22, Dien, Tai -> Tai Bach) to avoid Bai tinh, explicitly defined in Ch 1.8.11 (p.12 L6-7), Ch 3.28 (p.41 L27), and Ch 4.2.24 (p.121 L6).",
+      "recordSha256": "86886c6b549a1b26c08904cb9ed55163c1e4ebbb98721249377ce4ab0662aed8"
+    },
+    {
+      "cell": "thien_khoc:tai_bach",
+      "starId": "thien_khoc",
+      "palaceId": "tai_bach",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "chapter": 19,
+      "page": 233,
+      "bodyEndPage": 233,
+      "section": "19.5->19.1",
+      "kind": "CH19_PHU_CUC_BAI_TINH_GROUP_QUALIFIER",
+      "attribution": "GROUP",
+      "predicateTags": [
+        "AUTHOR_DEFINED_GROUP_LUC_BAI",
+        "PHU_CUC_AVOID_BAI_TINH",
+        "DISJUNCTIVE_PALACE_TAI_BACH",
+        "MDC_SUPGRP_REQUIRED"
+      ],
+      "headingLines": [
+        4
+      ],
+      "bodySpans": [
+        {
+          "page": 233,
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "palaceScopeSpans": [
+        {
+          "section": "19.1",
+          "page": 229,
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "sha256": "7ac1eb8155f7810eceea56c0d7dd1ce2e672ac1a6b675ed874868aea78b640ac",
+          "roleAscii": "Ch 19.1 Phu cuc explicitly governs Menh and Dien, Tai (Dien, Tai -> Tai Bach)"
+        }
+      ],
+      "definitionSpans": [
+        {
+          "section": "1.8.11",
+          "page": 12,
+          "lines": [
+            6,
+            7
+          ],
+          "sha256": "e99d8516805bb4d5e890ac4878609cc8eb254b520d1d84d31de5f80554b54bab",
+          "roleAscii": "Ch 1.8.11 explicitly enumerates 6 members of Luc Bai (Khoc, Hu, Song Hao, Tang Mon, Bach Ho)"
+        },
+        {
+          "section": "3.29",
+          "page": 42,
+          "lines": [
+            3
+          ],
+          "sha256": "bee6c5b2b27955b2c8fa9998e1964cfbcf5e3aa72950b119f2402e5a76a06e21",
+          "roleAscii": "Ch 3.29 heading explicitly classifies thien_khoc as (Bai tinh)"
+        },
+        {
+          "section": "4.2.24",
+          "page": 121,
+          "lines": [
+            6
+          ],
+          "sha256": "4d9abae8a6d675ca8a65104e64f109184d109540abc7de8512bbfdcb9eac2952",
+          "roleAscii": "Ch 4.2.24 Luc Bai group heading"
+        }
+      ],
+      "headingSha256": "6d1bc2b80bff854981f01b5be2f6420a0729faf7aedf69ca1a4932a478e5cf30",
+      "bodySha256": "45827cce25e12469de3b89004356dbb2558090a9a8abb9af8a05600dcdec976f",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "OD_SRC_TB_01_TEXT_RESTRICTED",
+        "RIGHTS_UNRESOLVED",
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "GROUP_DEFINITION_EXPANSION_REVIEW",
+        "MDC-SUPGRP/1",
+        "COSTAR_COMPOUND_SCOPE",
+        "DISJUNCTIVE_PALACE_DIEN_TAI_SCOPE",
+        "SECTION_BACKREFERENCE_19_5_TO_19_1"
+      ],
+      "provenanceStream": "C_TAN_BIEN_GROUP_SCAN",
+      "notesAscii": "Tan Bien Ch 19.5 (p.233 L5-10) qualifies Ch 19.1 Phu cuc (p.229 L5-22, Dien, Tai -> Tai Bach) to avoid Bai tinh, explicitly defined in Ch 1.8.11 (p.12 L6-7), Ch 3.29 (p.42 L3), and Ch 4.2.24 (p.121 L6).",
+      "recordSha256": "41a5fe20d175e8e33b1bf20aa6a6b485e966cbbb94ddc473fa460b0e9d3e977f"
+    },
+    {
+      "cell": "thien_hu:tai_bach",
+      "starId": "thien_hu",
+      "palaceId": "tai_bach",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "chapter": 19,
+      "page": 233,
+      "bodyEndPage": 233,
+      "section": "19.5->19.1",
+      "kind": "CH19_PHU_CUC_BAI_TINH_GROUP_QUALIFIER",
+      "attribution": "GROUP",
+      "predicateTags": [
+        "AUTHOR_DEFINED_GROUP_LUC_BAI",
+        "PHU_CUC_AVOID_BAI_TINH",
+        "DISJUNCTIVE_PALACE_TAI_BACH",
+        "MDC_SUPGRP_REQUIRED"
+      ],
+      "headingLines": [
+        4
+      ],
+      "bodySpans": [
+        {
+          "page": 233,
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "palaceScopeSpans": [
+        {
+          "section": "19.1",
+          "page": 229,
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "sha256": "7ac1eb8155f7810eceea56c0d7dd1ce2e672ac1a6b675ed874868aea78b640ac",
+          "roleAscii": "Ch 19.1 Phu cuc explicitly governs Menh and Dien, Tai (Dien, Tai -> Tai Bach)"
+        }
+      ],
+      "definitionSpans": [
+        {
+          "section": "1.8.11",
+          "page": 12,
+          "lines": [
+            6,
+            7
+          ],
+          "sha256": "e99d8516805bb4d5e890ac4878609cc8eb254b520d1d84d31de5f80554b54bab",
+          "roleAscii": "Ch 1.8.11 explicitly enumerates 6 members of Luc Bai (Khoc, Hu, Song Hao, Tang Mon, Bach Ho)"
+        },
+        {
+          "section": "3.29",
+          "page": 42,
+          "lines": [
+            3
+          ],
+          "sha256": "bee6c5b2b27955b2c8fa9998e1964cfbcf5e3aa72950b119f2402e5a76a06e21",
+          "roleAscii": "Ch 3.29 heading explicitly classifies thien_hu as (Bai tinh)"
+        },
+        {
+          "section": "4.2.24",
+          "page": 121,
+          "lines": [
+            6
+          ],
+          "sha256": "4d9abae8a6d675ca8a65104e64f109184d109540abc7de8512bbfdcb9eac2952",
+          "roleAscii": "Ch 4.2.24 Luc Bai group heading"
+        }
+      ],
+      "headingSha256": "6d1bc2b80bff854981f01b5be2f6420a0729faf7aedf69ca1a4932a478e5cf30",
+      "bodySha256": "45827cce25e12469de3b89004356dbb2558090a9a8abb9af8a05600dcdec976f",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "OD_SRC_TB_01_TEXT_RESTRICTED",
+        "RIGHTS_UNRESOLVED",
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "GROUP_DEFINITION_EXPANSION_REVIEW",
+        "MDC-SUPGRP/1",
+        "COSTAR_COMPOUND_SCOPE",
+        "DISJUNCTIVE_PALACE_DIEN_TAI_SCOPE",
+        "SECTION_BACKREFERENCE_19_5_TO_19_1"
+      ],
+      "provenanceStream": "C_TAN_BIEN_GROUP_SCAN",
+      "notesAscii": "Tan Bien Ch 19.5 (p.233 L5-10) qualifies Ch 19.1 Phu cuc (p.229 L5-22, Dien, Tai -> Tai Bach) to avoid Bai tinh, explicitly defined in Ch 1.8.11 (p.12 L6-7), Ch 3.29 (p.42 L3), and Ch 4.2.24 (p.121 L6).",
+      "recordSha256": "c8ce63b249673c3669ab065e315302eb8d0f8bd4025281f968ad250ff18a4559"
+    },
+    {
+      "cell": "thien_hy:phu_the",
+      "starId": "thien_hy",
+      "palaceId": "phu_the",
+      "sourceId": "ziwei-doushu-quanshu-w1-f79c",
+      "editionId": "naj-w1-ming-wanli-35-juan3-f79c",
+      "file": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+      "fileLfSha256": "ec1fc7f6aff60265a0e08e7e9eaf11bac7543b8154ba930665f3bd6e18318179",
+      "line": 7,
+      "bodyStartLine": 8,
+      "bodyEndLine": 9,
+      "section": "juan3-f79R-hongloan-thienhy-tail",
+      "kind": "CLASSICAL_MING_VERSE_PAIRED",
+      "attribution": "PAIR",
+      "predicateTags": [
+        "PAIRED_STAR_HONG_LOAN_OPPOSITE_AXIS",
+        "MARRIAGE_AGE_BRACKET_30_VS_50",
+        "MISSING_FRAME_78_OPENING"
+      ],
+      "headingSha256": "a210700f2a72b1f9aeb5eb9f893b839a2c94aef680c04a37eaac334f21e75ce2",
+      "bodySha256": "56553e787113a4eaf486ad18262ba79860e7f5906a1a779a5b80b32fd019127c",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "MISSING_W1_FRAME_78_OPENING_CLAUSE",
+        "TEXT_UNCERTAINTY_SAN_OR_XI_QI",
+        "D7_TEMPORAL_AGE_BRACKET_BOUNDARY",
+        "NON_CERTAIN_MORTALITY_HEDGING",
+        "ORIGINAL_EDITION_UNAUTHENTICATED"
+      ],
+      "provenanceStream": "B_CLASSICAL_PR722_INTEGRATION",
+      "notesAscii": "Ming W1 juan 3 frame 79 R L8-9 preserves Hong Loan / Thien Hy marriage verse tail pairing opposite-palace Thien Hy in Phu The context (<30 yrs auspicious vs >50 yrs unsuitable); L18 & L40 document frame 78 gutter crop.",
+      "recordSha256": "6f430252b6e48551344ae42363b535f3f5d7458830784351ea6eb56f0b6a1824"
+    },
+    {
+      "cell": "bac_si:menh",
+      "starId": "bac_si",
+      "palaceId": "menh",
+      "sourceId": "ziwei-doushu-quanshu-w1-juan5a-i",
+      "editionId": "naj-w1-ming-wanli-35-juan5a-f32r",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "line": 72,
+      "bodyStartLine": 73,
+      "bodyEndLine": 75,
+      "section": "juan5a-xiaoer-ming-f32R-line72-75",
+      "kind": "CLASSICAL_MING_XIAOER_PHYSIOGNOMY",
+      "attribution": "GROUP",
+      "predicateTags": [
+        "XIAOER_PEDIATRIC_PHYSIOGNOMY_SCOPE",
+        "PAIRED_WITH_LUC_SI",
+        "PHYSIOGNOMY_SOMATIC"
+      ],
+      "headingSha256": "97fe15a57c3d013375b3febd34d5005d733c52260920ef07001471bb9297ff4b",
+      "bodySha256": "8c592108a653c9b9bb296bb94f0e69100e36dd7bf14a8f0cfe99773d27d3268f",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "XIAOER_PEDIATRIC_AND_PHYSIOGNOMY_SCOPE",
+        "PAIR_WITH_LUC_SI_ATTRIBUTION",
+        "ORIGINAL_EDITION_UNAUTHENTICATED"
+      ],
+      "provenanceStream": "B_CLASSICAL_PR722_INTEGRATION",
+      "notesAscii": "Ming W1 juan 5 frame 32 R Lun Xiao Er Ming L72-75 (corroborated by Qing derived-juan3 L100-101) attributes pediatric somatic stature (shang duan xia chang) to Bac Si + Luc Si at Menh.",
+      "corroboratingSpans": [
+        {
+          "file": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 100,
+          "endLine": 101,
+          "lines": [
+            100,
+            101
+          ],
+          "sha256": "31fd985842176d4ab35e6df289f09686faac95b7bdc992da43d5ef85fd0d263c"
+        }
+      ],
+      "recordSha256": "750951f12c13b5b58b700f60d192fcf9e324bd67e3f06c8ff4f5fb6270c7a038"
+    },
+    {
+      "cell": "thanh_long:menh",
+      "starId": "thanh_long",
+      "palaceId": "menh",
+      "sourceId": "ziwei-doushu-quanshu-w1-juan5a-i",
+      "editionId": "naj-w1-ming-wanli-35-juan5a-f32r",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "line": 72,
+      "bodyStartLine": 73,
+      "bodyEndLine": 75,
+      "section": "juan5a-xiaoer-ming-f32R-line72-75",
+      "kind": "CLASSICAL_MING_XIAOER_PHYSIOGNOMY",
+      "attribution": "GROUP",
+      "predicateTags": [
+        "XIAOER_PEDIATRIC_PHYSIOGNOMY_SCOPE",
+        "PAIRED_WITH_RELEASED_TUONG_QUAN",
+        "PHYSIOGNOMY_SOMATIC"
+      ],
+      "headingSha256": "97fe15a57c3d013375b3febd34d5005d733c52260920ef07001471bb9297ff4b",
+      "bodySha256": "8c592108a653c9b9bb296bb94f0e69100e36dd7bf14a8f0cfe99773d27d3268f",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "XIAOER_PEDIATRIC_AND_PHYSIOGNOMY_SCOPE",
+        "PAIR_WITH_TUONG_QUAN_ATTRIBUTION",
+        "PRESERVE_RELEASED_TUONG_QUAN_MENH",
+        "ORIGINAL_EDITION_UNAUTHENTICATED"
+      ],
+      "provenanceStream": "B_CLASSICAL_PR722_INTEGRATION",
+      "notesAscii": "Ming W1 juan 5 frame 32 R Lun Xiao Er Ming L72-75 (corroborated by Qing derived-juan3 L100-101) attributes pediatric facial/cranial traits to Thanh Long paired with Tuong Quan (keeping released tuong_quan:menh unchanged).",
+      "corroboratingSpans": [
+        {
+          "file": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 100,
+          "endLine": 101,
+          "lines": [
+            100,
+            101
+          ],
+          "sha256": "31fd985842176d4ab35e6df289f09686faac95b7bdc992da43d5ef85fd0d263c"
+        }
+      ],
+      "recordSha256": "76b71d83ea538e7e3115a382d60f474f65f8d6f7a9af80e5355415cc6c7b8a12"
+    },
+    {
+      "cell": "tu_phu:menh",
+      "starId": "tu_phu",
+      "palaceId": "menh",
+      "sourceId": "ziwei-doushu-quanshu-w1-juan5a-i",
+      "editionId": "naj-w1-ming-wanli-35-juan5a-f32r",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "line": 72,
+      "bodyStartLine": 73,
+      "bodyEndLine": 75,
+      "section": "juan5a-xiaoer-ming-f32R-line72-75",
+      "kind": "CLASSICAL_MING_XIAOER_PHYSIOGNOMY",
+      "attribution": "GROUP",
+      "predicateTags": [
+        "FIRST_CONTEXTUAL_WITNESS_FOR_TU_PHU",
+        "XIAOER_PEDIATRIC_PHYSIOGNOMY_SCOPE",
+        "PAIRED_WITH_BENH_PHU"
+      ],
+      "headingSha256": "97fe15a57c3d013375b3febd34d5005d733c52260920ef07001471bb9297ff4b",
+      "bodySha256": "8c592108a653c9b9bb296bb94f0e69100e36dd7bf14a8f0cfe99773d27d3268f",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "XIAOER_PEDIATRIC_AND_PHYSIOGNOMY_SCOPE",
+        "PAIR_WITH_BENH_PHU_ATTRIBUTION",
+        "ORIGINAL_EDITION_UNAUTHENTICATED"
+      ],
+      "provenanceStream": "B_CLASSICAL_PR722_INTEGRATION",
+      "notesAscii": "First contextual witness for previously 0/12 NO_SOURCE star Tu Phu (Tu Phu / Death Charm): Ming W1 juan 5 frame 32 R Lun Xiao Er Ming L72-75 (corroborated by Qing derived-juan3 L100-101) pairs Tu Phu + Benh Phu voice/temperament traits at Menh.",
+      "corroboratingSpans": [
+        {
+          "file": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 100,
+          "endLine": 101,
+          "lines": [
+            100,
+            101
+          ],
+          "sha256": "31fd985842176d4ab35e6df289f09686faac95b7bdc992da43d5ef85fd0d263c"
+        }
+      ],
+      "recordSha256": "cbbb109490bb4fd84c0130557dd30c5bf20c049d2e0eea98c8a8c73474de76f0"
+    },
+    {
+      "cell": "quan_phu_1ee7:menh",
+      "starId": "quan_phu_1ee7",
+      "palaceId": "menh",
+      "sourceId": "ziwei-doushu-quanshu-w1-juan5a-i",
+      "editionId": "naj-w1-ming-wanli-35-juan5a-f32r",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "line": 72,
+      "bodyStartLine": 73,
+      "bodyEndLine": 75,
+      "section": "juan5a-xiaoer-ming-f32R-line72-75",
+      "kind": "CLASSICAL_MING_XIAOER_PEDIATRIC",
+      "attribution": "GROUP",
+      "predicateTags": [
+        "XIAOER_PEDIATRIC_MORTALITY_WARNING",
+        "PAIRED_WITH_TAU_THU",
+        "MALEFIC_AC_YAO_CONDITION",
+        "UNAMBIGUOUS_HAN_QUAN_PHU_VS_TAN_BIEN_PHU"
+      ],
+      "headingSha256": "97fe15a57c3d013375b3febd34d5005d733c52260920ef07001471bb9297ff4b",
+      "bodySha256": "8c592108a653c9b9bb296bb94f0e69100e36dd7bf14a8f0cfe99773d27d3268f",
+      "wave13Status": "BLOCKED_WITH_EVIDENCE",
+      "blockers": [
+        "XIAOER_PEDIATRIC_AND_PHYSIOGNOMY_SCOPE",
+        "NON_CERTAIN_MORTALITY_HEDGING",
+        "OPEN_AC_YAO_SET_DEFINITION",
+        "PAIR_WITH_TAU_THU_ATTRIBUTION",
+        "ORIGINAL_EDITION_UNAUTHENTICATED"
+      ],
+      "provenanceStream": "B_CLASSICAL_PR722_INTEGRATION",
+      "notesAscii": "Ming W1 juan 5 frame 32 R Lun Xiao Er Ming L72-75 (and derived-juan3 L100-101) uses unambiguous Han Quan Phu paired with Tau Thu meeting Ac Yao in pediatric Menh warning; resolves Wave 12 Tan Bien 4.2.22/4.2.24 ambiguous Phu rejection without touching TB rejection record.",
+      "corroboratingSpans": [
+        {
+          "file": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "startLine": 100,
+          "endLine": 101,
+          "lines": [
+            100,
+            101
+          ],
+          "sha256": "31fd985842176d4ab35e6df289f09686faac95b7bdc992da43d5ef85fd0d263c"
+        }
+      ],
+      "recordSha256": "4174d2198a1624c749563b0992cdc72271355f1a5201af800f811b5f6caa5eb3"
+    }
+  ]
+}

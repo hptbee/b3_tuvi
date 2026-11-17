@@ -1,0 +1,44 @@
+《紫微斗數全書》明刊本 NAJ 內閣文庫 子060-0001 — 卷之四 (冊2 / v2.list) Wave 13 Primary Folio Restorations
+Source: Ming print 《新鍥希夷陳先生紫微斗數全書》, National Archives of Japan 內閣文庫 子060-0001, 冊2 (v2.list) master plate inspections surfaced in Anti 3 PR #722 (`docs/engineering/classical-source-research/evidence-candidates-and-handoffs-v1/structured-candidates.json` & `HANDOFF_ANTI_2.md`).
+Status: AI visual plate readings (Stream B), NOT human-verified. Research/provenance preservation only (`sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `editorialRelease: WITHHELD`, `sourceFidelity: NOT_REVIEWED`, `traditionalValidation: NONE`).
+Note: Existing Wave 2 transcription files in `docs/knowledge/research/knowledge-wave-2/w1-transcriptions/` remain frozen and unmodified.
+
+======================================================================
+1. van_khuc:phuc_duc — `RF-P3-phuc_duc-van_khuc-W1-restoration`
+======================================================================
+NAJ W1 plate ref: 冊2 (v2.list) frame v2_f0025 L (`crop_v2_f0025_vankhuc.jpg`), 卷之四 福德宮
+Section / Star: 福德宮 — 文曲 (`van_khuc:phuc_duc`)
+
+== 冊2 frame v2_f0025 L (卷之四 福德宮 — 文曲 solo entry) ==
+1 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜
+
+Comparison with Qing transcription (WS2:1613-1614 / `docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:806-807`):
+- Omission locus in `derived-juan2.txt` (fileLfSha256 `b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7`; span L806-807 LF sha256 `749a705ea1c568376b08caeb967d04e9dbc206ef9ec54d7d9637e2752a2b633d`):
+  - L806: 文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫，心身俱不得安靜。
+  - [MISSING in WS2 / DJ2: `文曲` entry restored here from NAJ W1 v2_f0025 L]
+  - L807: 左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。
+- Policy & Gate Notes:
+  - Do NOT treat the WS2/DJ2 L806-807 omission as classical silence; `v2_f0025 L` supplies the dedicated 福德宮 solo entry.
+  - Encoding remains gated on three staged supporting domain contracts:
+    1. `MDC-SUPBR/1` (`SUP-BR`: brightness `廟旺` for `van_khuc` under J2/W1 profile),
+    2. `MDC-SUPSET/1` (`SUP-JI`: `加吉星` on second limb `加吉星福壽雙全`),
+    3. `MDC-SUPCTX/1` (`SUP-EX1` + `SUP-ZONE`: contrary malefic tail `見羊陀火鈴空劫心身也不寧靜`).
+
+======================================================================
+2. thien_ma:phu_the — `RF-P3-phu_the-thien_ma-W1-restoration`
+======================================================================
+NAJ W1 plate ref: 冊2 (v2.list) frame v2_f0006 L cols 5-6 (`v2_f0006 L5-6`), 卷之四 妻妾宮
+Section / Stars: 妻妾宮 — 天魁天鉞 (`thien_khoi`, `thien_viet`) vs. 天馬 (`thien_ma`)
+
+== 冊2 frame v2_f0006 L cols 5-6 (卷之四 妻妾宮 — separate headings) ==
+5 天魁天鉞多主夫婦美麗
+6 天馬坐妻宮必主得妻才加吉星同主貴美夫婦
+
+Comparison with Qing transcription (WS2:1368 / `docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:598`):
+- Fused-heading corruption locus in `derived-juan2.txt` (L598 LF sha256 `dfa84821878d3b1c1b7918b875d8c324fb260c2ca905ea84074f1f3329b42ca1`):
+  - DJ2:598: 天魁天鉞多主夫婦美麗，坐妻宮必主得妻財，加吉星同主貴美夫婦。
+- Variants & Separation Notes:
+  - NAJ W1 `v2_f0006 L5-6` preserves two distinct headings (`天魁天鉞...` on col 5 vs. `天馬...` on col 6), proving `坐妻宮必主得妻才加吉星同主貴美夫婦` belongs to `天馬` (`thien_ma`), NOT `天魁天鉞`.
+  - Also records lexical variant `妻才` (W1) vs. `妻財` (WS2/DJ2).
+  - Heading 1 (`天魁天鉞多主夫婦美麗`) stays bound under `OD-SUP-KV-01` Point 2 bar (pair-subject palace clause not encoded individually).
+  - Heading 2 (`天馬坐妻宮必主得妻才加吉星同主貴美夫婦`) restores the independent solo `thien_ma:phu_the` heading cleanly separated from the `DJ2:598` / `WS2:1368` fusion, with the second limb (`加吉星`) gated on `MDC-SUPSET/1`.
