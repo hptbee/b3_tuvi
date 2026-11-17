@@ -38,7 +38,7 @@
    - `tier: 'default'` in `OD_REV_CARBON_01_MODEL_POLICY` is empty (`[]`), so `gemini-4-carbon-medium` can **never** be registered or invoked as a `default`-tier reviewer to skip `escalationReason`.
    - Authorized registering-agent models under `OD-REV-CARBON-01`: `['gemini-pro-orchestrator-argon', 'gemini-4-argon-high', 'claude-opus-5-5']`, recorded with `registeredBy.kind: 'ai-agent'` and no `addedBy`.
 4. **Tier and review criteria unchanged:** `b3-release-policy/3`, the 7-dimension editorial rubric, single-review-per-digest binding, report SHA-256 verification, timestamp checks, base-anchored `check-star-ledger.mjs` separation (profile registration and review approval must occur in separate changes), and `OD-P2-03` escalation criteria (`escalationReason` required and non-placeholder) remain strictly enforced.
-5. **Default-tier replacement left to owner:** Replacing the missing legacy `default`-tier models (`claude-opus-5-5` / `claude-sonnet-5-5`) with an Antigravity-exposed runtime model (`claude-opus-4-6-thinking` / `claude-sonnet-4-6`) is NOT decided here and is staged separately as `docs/planning/adoption/pending/OD-REV-DEFAULT-AGY-01.proposal.md`.
+5. **Default-tier replacement finalized separately:** Replacing Opus/Sonnet on tier `default` with Gemini was subsequently authorized by the Owner in [OD-REV-DEFAULT-AGY-01](OD-REV-DEFAULT-AGY-01.decision.md) (`gemini-4-carbon-high` & `gemini-4-hydrogen-high`).
 
 ## What it does not decide
 
