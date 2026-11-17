@@ -73,14 +73,24 @@ test('All 17 MDC-SUPSET/1 prepared cohorts are NOT_REGISTERED, clean across all 
       assert.equal(res.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must fail closed under live AUTHORITY_V2`);
     }
   }
-  assert.equal(totalControls, 58);
+  assert.equal(totalControls, 60);
 
   const ltDt4 = pkg.cohorts.find((c) => c.unitId === 'P2:loc_ton:dien_trach:4');
   assert.equal(ltDt4?.supersedes, 'P2:loc_ton:dien_trach:1');
   assert.equal(ltDt4?.valence, 'FAVOURABLE');
+
+  for (const id of ['P2:kinh_duong:tat_ach:1', 'P2:da_la:dien_trach:1', 'P2:linh_tinh:phuc_duc:1']) {
+    const c = pkg.cohorts.find((x) => x.unitId === id);
+    assert.equal(c?.clauseMode, 'ADVERSE_BASE_SOFTENED_BY_JI', `${id} missing clauseMode`);
+    assert.equal(c?.softeningTailSpec?.supEx1Applicable, false, `${id} must mark supEx1Applicable: false`);
+    assert.equal(c?.p2Unit?.clauseMode, 'ADVERSE_BASE_SOFTENED_BY_JI', `${id} p2Unit missing clauseMode`);
+    assert.equal(c?.p2Unit?.requiredDecisions.includes(DK.SUP_EX1), false, `${id} must not bind SUP-EX1`);
+    const jiLeaf = c.p2Unit.predicate.items.find((i) => i.op === 'supset_ji');
+    assert.equal(jiLeaf?.mode, 'softening', `${id} supset_ji must use mode: 'softening'`);
+  }
 });
 
-test('Simulating active MDC-SUPSET/1 and MDC-SUPCTX/1 gates matches all 58 ENGINE_CAST controls and geometry metadata', () => {
+test('Simulating active MDC-SUPSET/1 and MDC-SUPCTX/1 gates matches all 60 ENGINE_CAST controls and geometry metadata', () => {
   const pkg = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supset-prepared/supset-prepared-cohorts.json');
   const simActive = new Set([
     DK.SUP_EX1,
@@ -112,6 +122,17 @@ test('Simulating active MDC-SUPSET/1 and MDC-SUPCTX/1 gates matches all 58 ENGIN
         c.expectedStatuses[ctrlKey],
         `${c.unitId} [${ctrlKey}] expected ${c.expectedStatuses[ctrlKey]}, got ${simRes.status} (${simRes.reasons?.join(',')})`,
       );
+      if (ctrlKey === 'widerArmUnresolved') {
+        const expectedReason = c.unitId === 'P2:thien_ma:phu_the:1' ? 'SHA_WIDER_ARM_UNRESOLVED' : 'JI_WIDER_ARM_UNRESOLVED';
+        assert.deepEqual(simRes.reasons, [expectedReason], `${c.unitId} [${ctrlKey}] expected ${expectedReason}`);
+        assert.ok(Array.isArray(simRes.disclosedWiderArm) && simRes.disclosedWiderArm.length > 0, `${c.unitId} [${ctrlKey}] missing disclosedWiderArm`);
+      }
+      if (c.unitId === 'P2:thien_ma:phu_the:1' && ctrlKey === 'oppositeUnresolved') {
+        assert.deepEqual(simRes.reasons, ['OUTSIDE_HOST_PALACE_UNRESOLVED']);
+      }
+      if (c.clauseMode === 'ADVERSE_BASE_SOFTENED_BY_JI' && ctrlKey === 'exclusion') {
+        assert.deepEqual(simRes.reasons, ['SUPSET_SOFTENING_TAIL_IN_HOST']);
+      }
     }
   }
 });

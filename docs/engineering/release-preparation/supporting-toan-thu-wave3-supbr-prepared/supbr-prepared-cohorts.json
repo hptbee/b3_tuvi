@@ -5,6 +5,12 @@
   "count": 7,
   "supbrOnlyCount": 3,
   "dualGatedCount": 4,
+  "bugfixAuditNotes": [
+    "SUPBR-BUG-01 (P2:kinh_duong:dien_trach:1, J2:784): moved dia_khong/dia_kiep supctx_zone_tail out of top-level EX-1 exclusion into mode:'adverse_only' strictly inside the 陷地 regime so 入廟先破後成 is never falsely excluded; added regimeSplit, polarityByRegime, disclosedUnresolvedBranches, and real ENGINE_CAST regime controls.",
+    "SUPBR-BUG-02 (P2:van_khuc:quan_loc:1, J2:756): fixed positive witness to real solo 旺地 control (1986-11-01 h22 Mão), wired MDC-SUPCTX/1#SUP-SOLO on the 廟旺獨守 limb, restored explicit coStarDependencies and disclosedUnresolvedCoStarBranches (COSTAR_RELATION_SCOPE / OD-P3-COSTARS for 陷宮與天機太陰同宮 and 會紫府左右), removed unsourced 得地/和平 brightness MATCH.",
+    "SUPBR-BUG-03 (tai_bach/no_boc polarity separation): separated opposing brightness polarities across reachable branches into explicit regimeSplit, polarityByRegime, split sentenceMap entries, and per-regime predicates without false EX-1 exclusion of adverse 陷地 bases (kinh_duong:tai_bach, kinh_duong:no_boc, da_la:tai_bach, van_khuc:no_boc).",
+    "SUPBR-BUG-04 (W3-J2-L783 loc_ton:dien_trach): documented lexical false-positive brightness flag (田園多旺自置) in SUPBR_BUGFIX_AUDIT.md without mutating frozen Wave 3 research."
+  ],
   "cohorts": [
     {
       "unitId": "P2:kinh_duong:tai_bach:1",
@@ -22,8 +28,68 @@
         "辰戌丑未宮",
         "陷地"
       ],
+      "valence": "MIXED",
+      "polarityByRegime": {
+        "miao": {
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "branchNames": [
+            "Sửu",
+            "Thìn",
+            "Mùi",
+            "Tuất"
+          ],
+          "valence": "FAVOURABLE",
+          "clause": "擎羊辰戌丑未宮鬧中生財"
+        },
+        "xian": {
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "branchNames": [
+            "Tí",
+            "Mão",
+            "Ngọ",
+            "Dậu"
+          ],
+          "valence": "UNFAVOURABLE",
+          "clause": "陷地破祖不聚終不能發達，只魚鹽汙垢中生財"
+        }
+      },
+      "disclosedUnresolvedBranches": [
+        {
+          "branches": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "branchNames": [
+            "Dần",
+            "Tị",
+            "Thân",
+            "Hợi"
+          ],
+          "status": "IMPOSSIBLE_CHART_GEOMETRY",
+          "reason": "IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG",
+          "disclosureVi": "Kình Dương không thể an tại bốn chi Dần, Tị, Thân, Hợi nên mọi trường hợp rơi vào bốn chi này giữ trạng thái chưa xác định."
+        }
+      ],
       "registrationStatus": "NOT_REGISTERED",
-      "note": null,
+      "note": "SUPBR-BUG-03 fix: separates FAVOURABLE 入廟 (辰戌丑未) limb from UNFAVOURABLE 陷地 (子午卯酉) limb in predicate, polarityByRegime, regimeSplit, and sentenceMap.",
       "engineCastControls": {
         "positive": {
           "name": "c",
@@ -40,26 +106,117 @@
           "year": 1984,
           "hour": 16,
           "gender": "nam"
+        },
+        "hostAbsent": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": "nam"
         }
       },
       "editorial": {
         "paragraphs": [
-          "Theo Toàn Thư, Kình Dương ở cung Tài Bạch tại các chi Thìn, Tuất, Sửu, Mùi (nhập miếu) thì sinh tài giữa cảnh náo nhiệt; còn ở hãm địa (Tí, Ngọ, Mão, Dậu) thì phá tổ nghiệp, tiền tài không tụ, trọn đời khó phát đạt, chỉ kiếm sống trong những nghề vất vả, lam lũ."
+          "Theo Toàn Thư quyển 2, Kình Dương ở cung Tài Bạch tại các chi Thìn, Tuất, Sửu, Mùi (nhập miếu) thì sinh tài giữa cảnh náo nhiệt.",
+          "Ngược lại, nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) tại cung Tài Bạch thì phá tổ nghiệp, tiền tài không tụ, trọn đời khó phát đạt, chỉ kiếm sống trong những nghề vất vả, lam lũ."
         ],
-        "conditionVi": "Kình Dương tọa thủ tại cung Tài Bạch, xét độ sáng theo bảng quyển 2 (nhập miếu ở Thìn, Tuất, Sửu, Mùi; hãm địa ở Tí, Ngọ, Mão, Dậu).",
-        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ riêng.",
-        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2, dùng để tham khảo truyền thống, không phải lời khẳng định tuyệt đối về tài vận.",
-        "detailVi": "“Ngư diêm ô cấu” là cách nói cổ chỉ những công việc lao lực, vất vả, môi trường lam lũ.",
+        "conditionVi": "Kình Dương tọa thủ tại cung Tài Bạch; đánh giá độ sáng theo bảng quyển 2 Toàn Thư với hai trạng thái tách biệt: nhập miếu ở Thìn, Tuất, Sửu, Mùi (vế thuận sinh tài) và hãm địa ở Tí, Ngọ, Mão, Dậu (vế bất lợi phá tổ, khó tụ tài). Các chi Dần, Tị, Thân, Hợi không thể an Kình Dương nên luôn giữ chưa xác định.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ riêng; hai trạng thái nhập miếu và hãm địa phân tách rạch ròi theo từng chi cung Tài Bạch.",
+        "cautionVi": "Hai vế nhập miếu (thuận lợi) và hãm địa (bất lợi) mang sắc thái trái ngược nhau theo từng địa chi, không được gộp chung. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định tuyệt đối về tài vận.",
+        "detailVi": "“Ngư diêm ô cấu” là cách nói cổ chỉ những công việc lao lực, vất vả, môi trường lam lũ. Vế thuận nhập miếu và vế bất lợi hãm địa được tách riêng theo từng chế độ độ sáng.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Tài Bạch; Kình Dương chiếu hay hội về không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, câu về Kình Dương.",
-        "sourceDisclosureVi": "Diễn giải câu Kình Dương ở cung Tài Bạch trong quyển 2; giữ đủ cả hai vế miếu địa và hãm địa."
+        "sourceDisclosureVi": "Diễn giải câu Kình Dương ở cung Tài Bạch trong quyển 2; giữ tách bạch rạch ròi sắc thái thuận lợi ở Thìn, Tuất, Sửu, Mùi với sắc thái bất lợi ở Tí, Ngọ, Mão, Dậu mà không làm nhẹ lời cổ."
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Toàn Thư, Kình Dương ở cung Tài Bạch tại các chi Thìn, Tuất, Sửu, Mùi (nhập miếu) thì sinh tài giữa cảnh náo nhiệt; còn ở hãm địa (Tí, Ngọ, Mão, Dậu) thì phá tổ nghiệp, tiền tài không tụ, trọn đời khó phát đạt, chỉ kiếm sống trong những nghề vất vả, lam lũ.",
+          "vi": "Theo Toàn Thư quyển 2, Kình Dương ở cung Tài Bạch tại các chi Thìn, Tuất, Sửu, Mùi (nhập miếu) thì sinh tài giữa cảnh náo nhiệt.",
           "sourceLine": "J2:657",
-          "sourceClause": "擎羊辰戌丑未宮鬧中生財，陷地破祖不聚終不能發達，只魚鹽汙垢中生財。"
+          "sourceClause": "擎羊辰戌丑未宮鬧中生財",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) tại cung Tài Bạch thì phá tổ nghiệp, tiền tài không tụ, trọn đời khó phát đạt, chỉ kiếm sống trong những nghề vất vả, lam lũ.",
+          "sourceLine": "J2:657",
+          "sourceClause": "陷地破祖不聚終不能發達，只魚鹽汙垢中生財。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "regimeSplit": [
+        {
+          "regimeId": "kinh_duong:tai_bach:miao",
+          "sentenceIndex": 1,
+          "valence": "FAVOURABLE",
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "clause": "擎羊辰戌丑未宮鬧中生財",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "brightness",
+                "target": "tai_bach",
+                "star": "kinh_duong",
+                "grades": [
+                  "入廟"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "kinh_duong:tai_bach:xian",
+          "sentenceIndex": 2,
+          "valence": "UNFAVOURABLE",
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "clause": "陷地破祖不聚終不能發達，只魚鹽汙垢中生財",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "brightness",
+                "target": "tai_bach",
+                "star": "kinh_duong",
+                "grades": [
+                  "陷地"
+                ]
+              }
+            ]
+          }
         }
       ],
       "p2Unit": {
@@ -80,12 +237,34 @@
               "starId": "kinh_duong"
             },
             {
-              "op": "brightness",
-              "target": "tai_bach",
-              "star": "kinh_duong",
-              "grades": [
-                "入廟",
-                "陷地"
+              "op": "or",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "tai_bach",
+                      "star": "kinh_duong",
+                      "grades": [
+                        "入廟"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "tai_bach",
+                      "star": "kinh_duong",
+                      "grades": [
+                        "陷地"
+                      ]
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -107,8 +286,68 @@
       "brightnessTokens": [
         "入廟"
       ],
+      "valence": "MIXED",
+      "polarityByRegime": {
+        "miao": {
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "branchNames": [
+            "Sửu",
+            "Thìn",
+            "Mùi",
+            "Tuất"
+          ],
+          "valence": "MIXED",
+          "clause": "入廟晚年方可招"
+        },
+        "xian": {
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "branchNames": [
+            "Tí",
+            "Mão",
+            "Ngọ",
+            "Dậu"
+          ],
+          "valence": "UNFAVOURABLE",
+          "clause": "擎羊背主招怨不得力，有也不長久"
+        }
+      },
+      "disclosedUnresolvedBranches": [
+        {
+          "branches": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "branchNames": [
+            "Dần",
+            "Tị",
+            "Thân",
+            "Hợi"
+          ],
+          "status": "IMPOSSIBLE_CHART_GEOMETRY",
+          "reason": "IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG",
+          "disclosureVi": "Kình Dương không thể an tại bốn chi Dần, Tị, Thân, Hợi nên mọi trường hợp rơi vào bốn chi này giữ trạng thái chưa xác định."
+        }
+      ],
       "registrationStatus": "NOT_REGISTERED",
-      "note": null,
+      "note": "SUPBR-BUG-03 fix: separates UNFAVOURABLE 陷地 base (背主招怨不得力，有也不長久) from MIXED late-life conditional 入廟 regime (入廟晚年方可招).",
       "engineCastControls": {
         "positive": {
           "name": "c",
@@ -125,26 +364,117 @@
           "year": 1984,
           "hour": 10,
           "gender": "nam"
+        },
+        "hostAbsent": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": "nam"
         }
       },
       "editorial": {
         "paragraphs": [
-          "Theo Toàn Thư, Kình Dương ở cung Nô Bộc thường phản chủ, chiêu oán, không đắc lực, có người giúp cũng không bền lâu; nếu nhập miếu (Thìn, Tuất, Sửu, Mùi) thì đến tuổi muộn mới có thể chiêu nạp được."
+          "Theo Toàn Thư quyển 2, Kình Dương ở cung Nô Bộc ở thế hãm địa (Tí, Ngọ, Mão, Dậu) thì phản chủ, chiêu oán, không đắc lực, có người giúp cũng không bền lâu.",
+          "Nếu Kình Dương nhập miếu (Thìn, Tuất, Sửu, Mùi) ở cung Nô Bộc thì vẫn trải qua sự bất lợi khó bền trước đó, đến tuổi muộn mới có thể chiêu nạp được người giúp đỡ."
         ],
-        "conditionVi": "Kình Dương tọa thủ tại cung Nô Bộc; vế vãn niên xét thêm điều kiện nhập miếu (Thìn, Tuất, Sửu, Mùi) theo bảng quyển 2.",
-        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ riêng.",
-        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2, phản ánh quan niệm truyền thống về quan hệ chủ – tớ / bạn bè cộng sự.",
-        "detailVi": "“Bội chủ chiêu oán” chỉ người dưới quyền hoặc bạn bè dễ phụ lòng, sinh oán trách.",
+        "conditionVi": "Kình Dương tọa thủ tại cung Nô Bộc, xét độ sáng theo bảng quyển 2 Toàn Thư với hai trạng thái tách biệt: hãm địa ở Tí, Ngọ, Mão, Dậu (vế bất lợi phản chủ, chiêu oán, không bền) và nhập miếu ở Thìn, Tuất, Sửu, Mùi (vế có điều kiện tuổi muộn mới chiêu nạp được). Các chi Dần, Tị, Thân, Hợi không thể an Kình Dương nên giữ chưa xác định.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ riêng; vế bất lợi nền và vế nhập miếu về vãn niên được tách riêng theo độ sáng.",
+        "cautionVi": "Vế nhập miếu chỉ nêu khả năng chiêu nạp vào tuổi muộn sau giai đoạn khó bền lâu, mang tính pha trộn có điều kiện, không phải cát lợi thuần túy và không xóa bỏ phần bất lợi ở hãm địa. Đây là lời sách cổ theo Toàn Thư quyển 2 về quan hệ chủ tớ và bạn bè cộng sự.",
+        "detailVi": "“Bội chủ chiêu oán” chỉ người dưới quyền hoặc bạn bè dễ phụ lòng, sinh oán trách. Tách riêng chế độ bất lợi ở hãm địa với chế độ nhập miếu về già mới chiêu nạp được.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Nô Bộc; Kình Dương chiếu hay hội về không phải là tọa thủ.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, câu về Kình Dương.",
-        "sourceDisclosureVi": "Diễn giải câu Kình Dương ở cung Nô Bộc trong quyển 2; giữ đủ cả vế gốc bất lợi lẫn vế nhập miếu về già."
+        "sourceDisclosureVi": "Diễn giải câu Kình Dương ở cung Nô Bộc trong quyển 2; tách bạch vế bất lợi ở hãm địa với vế nhập miếu về tuổi muộn mới chiêu nạp được, không trộn lẫn hai sắc thái."
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Toàn Thư, Kình Dương ở cung Nô Bộc thường phản chủ, chiêu oán, không đắc lực, có người giúp cũng không bền lâu; nếu nhập miếu (Thìn, Tuất, Sửu, Mùi) thì đến tuổi muộn mới có thể chiêu nạp được.",
+          "vi": "Theo Toàn Thư quyển 2, Kình Dương ở cung Nô Bộc ở thế hãm địa (Tí, Ngọ, Mão, Dậu) thì phản chủ, chiêu oán, không đắc lực, có người giúp cũng không bền lâu.",
           "sourceLine": "J2:732",
-          "sourceClause": "擎羊背主招怨不得力，有也不長久入廟晚年方可招。"
+          "sourceClause": "擎羊背主招怨不得力，有也不長久",
+          "valence": "UNFAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Nếu Kình Dương nhập miếu (Thìn, Tuất, Sửu, Mùi) ở cung Nô Bộc thì vẫn trải qua sự bất lợi khó bền trước đó, đến tuổi muộn mới có thể chiêu nạp được người giúp đỡ.",
+          "sourceLine": "J2:732",
+          "sourceClause": "入廟晚年方可招。",
+          "valence": "MIXED"
+        }
+      ],
+      "regimeSplit": [
+        {
+          "regimeId": "kinh_duong:no_boc:miao",
+          "sentenceIndex": 2,
+          "valence": "MIXED",
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "clause": "入廟晚年方可招",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "brightness",
+                "target": "no_boc",
+                "star": "kinh_duong",
+                "grades": [
+                  "入廟"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "kinh_duong:no_boc:xian",
+          "sentenceIndex": 1,
+          "valence": "UNFAVOURABLE",
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "clause": "擎羊背主招怨不得力，有也不長久",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "brightness",
+                "target": "no_boc",
+                "star": "kinh_duong",
+                "grades": [
+                  "陷地"
+                ]
+              }
+            ]
+          }
         }
       ],
       "p2Unit": {
@@ -168,19 +498,29 @@
               "op": "or",
               "items": [
                 {
-                  "op": "brightness",
-                  "target": "no_boc",
-                  "star": "kinh_duong",
-                  "grades": [
-                    "入廟"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "no_boc",
+                      "star": "kinh_duong",
+                      "grades": [
+                        "入廟"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "op": "brightness",
-                  "target": "no_boc",
-                  "star": "kinh_duong",
-                  "grades": [
-                    "陷地"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "no_boc",
+                      "star": "kinh_duong",
+                      "grades": [
+                        "陷地"
+                      ]
+                    }
                   ]
                 }
               ]
@@ -204,6 +544,65 @@
       "brightnessTokens": [
         "在陷"
       ],
+      "valence": "UNFAVOURABLE",
+      "polarityByRegime": {
+        "xian_male": {
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "branchNames": [
+            "Dần",
+            "Tị",
+            "Thân",
+            "Hợi"
+          ],
+          "nativeSex": "male",
+          "valence": "UNFAVOURABLE",
+          "clause": "陀羅在陷不堪聞，口舌官非一世侵，財散人離人孤獨，所為所作不如心。"
+        }
+      },
+      "disclosedUnresolvedBranches": [
+        {
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "branchNames": [
+            "Tí",
+            "Mão",
+            "Ngọ",
+            "Dậu"
+          ],
+          "status": "IMPOSSIBLE_CHART_GEOMETRY",
+          "reason": "IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG",
+          "disclosureVi": "Đà La không thể an tại bốn chi Tí, Mão, Ngọ, Dậu nên mọi trường hợp rơi vào bốn chi này giữ trạng thái chưa xác định."
+        },
+        {
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "branchNames": [
+            "Sửu",
+            "Thìn",
+            "Mùi",
+            "Tuất"
+          ],
+          "status": "UNSTATED_IN_VERSE",
+          "reason": "J2:472_VERSE_COVERS_XIAN_ONLY",
+          "disclosureVi": "Bài thơ này chỉ luận riêng trường hợp nam mệnh Đà La hãm địa; các chi nhập miếu thuộc đoạn văn tổng quát tách riêng."
+        }
+      ],
       "registrationStatus": "NOT_REGISTERED",
       "note": "J2:472 standalone verse only; J2:467 paragraph remains blocked by 獨守/加吉/女命/生人.",
       "engineCastControls": {
@@ -222,6 +621,14 @@
           "year": 1984,
           "hour": 4,
           "gender": "nam"
+        },
+        "femaleControl": {
+          "name": "c",
+          "day": 5,
+          "month": 1,
+          "year": 1984,
+          "hour": 4,
+          "gender": "nu"
         }
       },
       "editorial": {
@@ -242,7 +649,8 @@
           "sentenceIndex": 1,
           "vi": "Theo Toàn Thư (bài quyết nam mệnh), Đà La ở cung Mệnh gặp hãm địa (Dần, Thân, Tị, Hợi) thì trọn đời dễ gặp khẩu thiệt, quan phi, tài sản tiêu tán, người thân ly tán, cô độc, mọi việc làm đều không như ý.",
           "sourceLine": "J2:472",
-          "sourceClause": "陀羅在陷不堪聞，口舌官非一世侵，財散人離人孤獨，所為所作不如心。"
+          "sourceClause": "陀羅在陷不堪聞，口舌官非一世侵，財散人離人孤獨，所為所作不如心。",
+          "valence": "UNFAVOURABLE"
         }
       ],
       "p2Unit": {
@@ -286,7 +694,6 @@
       "status": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
       "requiredContracts": [
         "MDC-SUPBR/1#SUP-BR",
-        "MDC-SUPCTX/1#SUP-EX1",
         "MDC-SUPCTX/1#SUP-ZONE"
       ],
       "j2Line": 784,
@@ -296,8 +703,92 @@
         "入廟",
         "陷地"
       ],
+      "valence": "MIXED",
+      "polarityByRegime": {
+        "miao": {
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "branchNames": [
+            "Sửu",
+            "Thìn",
+            "Mùi",
+            "Tuất"
+          ],
+          "valence": "MIXED",
+          "clause": "擎羊入廟先破後成",
+          "excludedByKongJie": false
+        },
+        "xian_gia_khong_kiep": {
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "branchNames": [
+            "Tí",
+            "Mão",
+            "Ngọ",
+            "Dậu"
+          ],
+          "tailVerb": "gia",
+          "tailStars": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "tailMode": "adverse_only",
+          "valence": "UNFAVOURABLE",
+          "clause": "陷地加空劫退祖業"
+        }
+      },
+      "disclosedUnresolvedBranches": [
+        {
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "branchNames": [
+            "Tí",
+            "Mão",
+            "Ngọ",
+            "Dậu"
+          ],
+          "condition": "陷地 without 地空/地劫 in host; or with 地空/地劫 only in opposite palace",
+          "status": "NO_MATCH_WHEN_NO_KONGJIE_OR_UNRESOLVED_OPPOSITE_ONLY",
+          "disclosureVi": "Ở các chi hãm địa (Tí, Ngọ, Mão, Dậu), nếu bản cung Điền Trạch và cung đối diện không có Địa Không hay Địa Kiếp thì vế thoái tổ nghiệp không áp dụng; nếu Địa Không hoặc Địa Kiếp chỉ nằm ở cung đối diện thì giữ trạng thái chưa xác định."
+        },
+        {
+          "branches": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "branchNames": [
+            "Dần",
+            "Tị",
+            "Thân",
+            "Hợi"
+          ],
+          "status": "IMPOSSIBLE_CHART_GEOMETRY",
+          "reason": "IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG",
+          "disclosureVi": "Kình Dương không thể an tại bốn chi Dần, Tị, Thân, Hợi nên mọi trường hợp rơi vào bốn chi này giữ trạng thái chưa xác định."
+        }
+      ],
       "registrationStatus": "NOT_REGISTERED",
-      "note": null,
+      "note": "SUPBR-BUG-01 fix: isolates supctx_zone_tail(dia_khong, dia_kiep, mode:'adverse_only') strictly to the 陷地 regime so 入廟先破後成 (MIXED) is never falsely excluded when 空劫 co-occur at an 入廟 branch.",
       "engineCastControls": {
         "positive": {
           "name": "c",
@@ -314,26 +805,145 @@
           "year": 1984,
           "hour": 6,
           "gender": "nam"
+        },
+        "miaoWithKongJie": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 4,
+          "gender": "nam"
+        },
+        "xianWithKongJie": {
+          "name": "c",
+          "day": 1,
+          "month": 9,
+          "year": 1986,
+          "hour": 10,
+          "gender": "nam"
+        },
+        "xianOppositeKongJie": {
+          "name": "c",
+          "day": 1,
+          "month": 3,
+          "year": 1984,
+          "hour": 4,
+          "gender": "nam"
         }
       },
       "editorial": {
         "paragraphs": [
-          "Theo Toàn Thư, Kình Dương ở cung Điền Trạch nếu nhập miếu (Thìn, Tuất, Sửu, Mùi) thì trước phá sau thành; còn ở hãm địa (Tí, Ngọ, Mão, Dậu) mà gia Địa Không, Địa Kiếp thì thoái bại tổ nghiệp."
+          "Theo Toàn Thư quyển 2, Kình Dương ở cung Điền Trạch khi nhập miếu (Thìn, Tuất, Sửu, Mùi) thì trước phá sau thành.",
+          "Nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) tại cung Điền Trạch mà gia thêm Địa Không hoặc Địa Kiếp ngay tại bản cung thì thoái bại tổ nghiệp."
         ],
-        "conditionVi": "Kình Dương tọa thủ tại cung Điền Trạch, xét độ sáng theo bảng quyển 2; vế hãm địa còn kèm điều kiện gia Không Kiếp tại bản cung.",
-        "exclusionVi": "Cần đồng thời xác định độ sáng theo bảng quyển 2 Toàn Thư và phạm vi gia Không Kiếp tại bản cung trước khi kích hoạt tự động.",
-        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2; vế gia Không Kiếp phụ thuộc phán quyết phạm vi hội sao.",
-        "detailVi": "“Tiên phá hậu thành” nghĩa là ban đầu hao tán rồi về sau mới gây dựng thành tựu.",
-        "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Điền Trạch.",
+        "conditionVi": "Kình Dương tọa thủ tại cung Điền Trạch, xét độ sáng theo bảng quyển 2 Toàn Thư theo hai nhánh tách biệt: nhánh nhập miếu (Thìn, Tuất, Sửu, Mùi) áp dụng độc lập về ý nghĩa trước phá sau thành; nhánh hãm địa (Tí, Ngọ, Mão, Dậu) chỉ kích hoạt khi có thêm Địa Không hoặc Địa Kiếp ngay tại bản cung Điền Trạch.",
+        "exclusionVi": "Điều kiện gia Địa Không, Địa Kiếp chỉ gắn với nhánh hãm địa, không loại trừ nhánh nhập miếu (trước phá sau thành vẫn giữ nguyên dù bản cung có Không Kiếp). Với nhánh hãm địa, nếu bản cung không có Địa Không hay Địa Kiếp thì vế thoái tổ nghiệp không áp dụng; nếu Địa Không hoặc Địa Kiếp chỉ nằm ở cung đối diện thì giữ chưa xác định.",
+        "cautionVi": "Nhánh nhập miếu mang sắc thái pha trộn (trước hao tán sau thành tựu), còn nhánh hãm địa gia Không Kiếp mang sắc thái bất lợi thuần túy; trường hợp hãm địa không gia Không Kiếp không được sách nêu riêng trong câu này. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo, không phải khẳng định chắc chắn về nhà đất hay gia sản.",
+        "detailVi": "“Tiên phá hậu thành” nghĩa là ban đầu hao tán rồi về sau mới gây dựng thành tựu; “thoái tổ nghiệp” là sa sút, hao tổn sản nghiệp tổ tiên để lại. Hai nhánh được giữ tách biệt để không loại trừ nhầm nhánh nhập miếu.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Điền Trạch; Kình Dương chiếu hay hội về không phải là tọa thủ.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Kình Dương.",
-        "sourceDisclosureVi": "Diễn giải đủ hai vế miếu địa và hãm địa gia Không Kiếp của Kình Dương ở Điền Trạch."
+        "sourceDisclosureVi": "Diễn giải đủ và tách biệt hai nhánh của Kình Dương ở Điền Trạch trong quyển 2: nhánh nhập miếu trước phá sau thành và nhánh bất lợi khi hãm địa gia Địa Không, Địa Kiếp tại bản cung."
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Toàn Thư, Kình Dương ở cung Điền Trạch nếu nhập miếu (Thìn, Tuất, Sửu, Mùi) thì trước phá sau thành; còn ở hãm địa (Tí, Ngọ, Mão, Dậu) mà gia Địa Không, Địa Kiếp thì thoái bại tổ nghiệp.",
+          "vi": "Theo Toàn Thư quyển 2, Kình Dương ở cung Điền Trạch khi nhập miếu (Thìn, Tuất, Sửu, Mùi) thì trước phá sau thành.",
           "sourceLine": "J2:784",
-          "sourceClause": "擎羊入廟先破後成陷地加空劫退祖業。"
+          "sourceClause": "擎羊入廟先破後成",
+          "valence": "MIXED"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) tại cung Điền Trạch mà gia thêm Địa Không hoặc Địa Kiếp ngay tại bản cung thì thoái bại tổ nghiệp.",
+          "sourceLine": "J2:784",
+          "sourceClause": "陷地加空劫退祖業。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "regimeSplit": [
+        {
+          "regimeId": "kinh_duong:dien_trach:miao",
+          "sentenceIndex": 1,
+          "valence": "MIXED",
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "clause": "擎羊入廟先破後成",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "brightness",
+                "target": "dien_trach",
+                "star": "kinh_duong",
+                "grades": [
+                  "入廟"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "kinh_duong:dien_trach:xian_khong_kiep",
+          "sentenceIndex": 2,
+          "valence": "UNFAVOURABLE",
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "clause": "陷地加空劫退祖業",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "brightness",
+                "target": "dien_trach",
+                "star": "kinh_duong",
+                "grades": [
+                  "陷地"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "dien_trach",
+                "hostStarId": "kinh_duong",
+                "verb": "gia",
+                "tailStars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "mode": "adverse_only"
+              }
+            ]
+          }
         }
       ],
       "p2Unit": {
@@ -344,7 +954,6 @@
         "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
         "requiredDecisions": [
           "MDC-SUPBR/1#SUP-BR",
-          "MDC-SUPCTX/1#SUP-EX1",
           "MDC-SUPCTX/1#SUP-ZONE"
         ],
         "predicate": {
@@ -356,22 +965,45 @@
               "starId": "kinh_duong"
             },
             {
-              "op": "brightness",
-              "target": "dien_trach",
-              "star": "kinh_duong",
-              "grades": [
-                "入廟",
-                "陷地"
-              ]
-            },
-            {
-              "op": "supctx_zone_tail",
-              "target": "dien_trach",
-              "hostStarId": "kinh_duong",
-              "verb": "gia",
-              "tailStars": [
-                "dia_khong",
-                "dia_kiep"
+              "op": "or",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "dien_trach",
+                      "star": "kinh_duong",
+                      "grades": [
+                        "入廟"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "dien_trach",
+                      "star": "kinh_duong",
+                      "grades": [
+                        "陷地"
+                      ]
+                    },
+                    {
+                      "op": "supctx_zone_tail",
+                      "target": "dien_trach",
+                      "hostStarId": "kinh_duong",
+                      "verb": "gia",
+                      "tailStars": [
+                        "dia_khong",
+                        "dia_kiep"
+                      ],
+                      "mode": "adverse_only"
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -395,8 +1027,86 @@
       "brightnessTokens": [
         "陷宮"
       ],
+      "valence": "MIXED",
+      "polarityByRegime": {
+        "miao_clean": {
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "branchNames": [
+            "Sửu",
+            "Thìn",
+            "Mùi",
+            "Tuất"
+          ],
+          "excludedBy": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "valence": "FAVOURABLE",
+          "clause": "陀羅鬧中生財"
+        },
+        "xian": {
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "branchNames": [
+            "Dần",
+            "Tị",
+            "Thân",
+            "Hợi"
+          ],
+          "valence": "UNFAVOURABLE",
+          "clause": "陷宮辛勤求財度日"
+        },
+        "gia_khong_kiep": {
+          "grades": [
+            "入廟",
+            "陷地"
+          ],
+          "tailVerb": "gia",
+          "tailStars": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "tailMode": "adverse_only",
+          "valence": "UNFAVOURABLE",
+          "clause": "加空劫東來西去"
+        }
+      },
+      "disclosedUnresolvedBranches": [
+        {
+          "branches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "branchNames": [
+            "Tí",
+            "Mão",
+            "Ngọ",
+            "Dậu"
+          ],
+          "status": "IMPOSSIBLE_CHART_GEOMETRY",
+          "reason": "IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG",
+          "disclosureVi": "Đà La không thể an tại bốn chi Tí, Mão, Ngọ, Dậu nên mọi trường hợp rơi vào bốn chi này giữ trạng thái chưa xác định."
+        }
+      ],
       "registrationStatus": "NOT_REGISTERED",
-      "note": null,
+      "note": "SUPBR-BUG-03 fix: separates FAVOURABLE 入廟 (鬧中生財, EX-1 excluded if 空劫 in host) from UNFAVOURABLE 陷地 (陷宮辛勤求財度日, never falsely excluded by EX-1) and UNFAVOURABLE 加空劫東來西去.",
       "engineCastControls": {
         "positive": {
           "name": "c",
@@ -413,26 +1123,206 @@
           "year": 1984,
           "hour": 20,
           "gender": "nam"
+        },
+        "miaoClean": {
+          "name": "c",
+          "day": 1,
+          "month": 3,
+          "year": 1984,
+          "hour": 18,
+          "gender": "nam"
+        },
+        "xianWithKongJie": {
+          "name": "c",
+          "day": 1,
+          "month": 3,
+          "year": 1985,
+          "hour": 18,
+          "gender": "nam"
+        },
+        "miaoOppositeKongJie": {
+          "name": "c",
+          "day": 1,
+          "month": 9,
+          "year": 1984,
+          "hour": 8,
+          "gender": "nam"
         }
       },
       "editorial": {
         "paragraphs": [
-          "Theo Toàn Thư, Đà La ở cung Tài Bạch thì kiếm tiền trong cảnh náo nhiệt; nếu ở hãm cung (Dần, Thân, Tị, Hợi) thì vất vả cầu tài qua ngày, còn gia Địa Không, Địa Kiếp thì tiền tài đến rồi đi, khó tụ."
+          "Theo Toàn Thư quyển 2, Đà La ở cung Tài Bạch khi nhập miếu (Thìn, Tuất, Sửu, Mùi) và không gia Địa Không, Địa Kiếp thì sinh tài giữa cảnh náo nhiệt.",
+          "Nếu Đà La ở hãm cung (Dần, Thân, Tị, Hợi) thì vất vả cầu tài qua ngày; còn khi gia thêm Địa Không hoặc Địa Kiếp ngay tại bản cung thì tiền tài đến rồi đi, khó tụ giữ."
         ],
-        "conditionVi": "Đà La tọa thủ tại cung Tài Bạch; vế hãm cung xét theo bảng quyển 2, vế gia Không Kiếp xét tại bản cung.",
-        "exclusionVi": "Vế gia Không Kiếp xét tại bản cung, vế hãm cung xét theo bảng độ sáng quyển 2 Toàn Thư.",
-        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2.",
-        "detailVi": "“Đông lai tây khứ” chỉ tiền tài luân chuyển qua tay rồi tán đi.",
-        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đà La nằm ngay trong cung Tài Bạch.",
+        "conditionVi": "Đà La tọa thủ tại cung Tài Bạch, xét theo bảng độ sáng quyển 2 Toàn Thư (hãm cung ở Dần, Thân, Tị, Hợi; nhập miếu ở Thìn, Tuất, Sửu, Mùi). Các chi Tí, Ngọ, Mão, Dậu không thể an Đà La nên giữ chưa xác định.",
+        "exclusionVi": "Khi Đà La nhập miếu tại bản cung mà có thêm Địa Không hoặc Địa Kiếp ngay trong cung Tài Bạch thì vế thuận sinh tài bị loại trừ và chuyển sang vế bất lợi tiền tài đến rồi đi; nếu Địa Không hoặc Địa Kiếp chỉ ở cung đối diện thì giữ chưa xác định. Vế bất lợi ở hãm cung không bị loại trừ bởi việc gia thêm Không Kiếp.",
+        "cautionVi": "Ba sắc thái được tách biệt rõ ràng: vế thuận khi nhập miếu không gia Không Kiếp, vế bất lợi khi ở hãm cung vất vả cầu tài, và vế bất lợi khi gia Địa Không hoặc Địa Kiếp. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định tuyệt đối về tài chính.",
+        "detailVi": "“Đông lai tây khứ” chỉ tiền tài luân chuyển qua tay rồi tán đi. Giữ tách biệt hai vế bất lợi (hãm cung và gia Không Kiếp) với vế thuận nhập miếu.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đà La nằm ngay trong cung Tài Bạch; Đà La chiếu hay hội về không phải là tọa thủ.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, câu về Đà La.",
-        "sourceDisclosureVi": "Diễn giải đủ vế gốc, vế hãm cung và vế gia Không Kiếp."
+        "sourceDisclosureVi": "Diễn giải tách bạch ba vế của Đà La ở cung Tài Bạch trong quyển 2: vế thuận nhập miếu khi không gia Không Kiếp, vế bất lợi ở hãm cung và vế bất lợi khi gia Địa Không, Địa Kiếp."
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Toàn Thư, Đà La ở cung Tài Bạch thì kiếm tiền trong cảnh náo nhiệt; nếu ở hãm cung (Dần, Thân, Tị, Hợi) thì vất vả cầu tài qua ngày, còn gia Địa Không, Địa Kiếp thì tiền tài đến rồi đi, khó tụ.",
+          "vi": "Theo Toàn Thư quyển 2, Đà La ở cung Tài Bạch khi nhập miếu (Thìn, Tuất, Sửu, Mùi) và không gia Địa Không, Địa Kiếp thì sinh tài giữa cảnh náo nhiệt.",
           "sourceLine": "J2:658",
-          "sourceClause": "陀羅鬧中生財，陷宮辛勤求財度日，加空劫東來西去。"
+          "sourceClause": "陀羅鬧中生財",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Nếu Đà La ở hãm cung (Dần, Thân, Tị, Hợi) thì vất vả cầu tài qua ngày.",
+          "sourceLine": "J2:658",
+          "sourceClause": "陷宮辛勤求財度日",
+          "valence": "UNFAVOURABLE"
+        },
+        {
+          "sentenceIndex": 3,
+          "vi": "Khi gia thêm Địa Không hoặc Địa Kiếp ngay tại bản cung thì tiền tài đến rồi đi, khó tụ giữ.",
+          "sourceLine": "J2:658",
+          "sourceClause": "加空劫東來西去。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "regimeSplit": [
+        {
+          "regimeId": "da_la:tai_bach:xian",
+          "sentenceIndex": 2,
+          "valence": "UNFAVOURABLE",
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "clause": "陷宮辛勤求財度日",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "brightness",
+                "target": "tai_bach",
+                "star": "da_la",
+                "grades": [
+                  "陷地"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "da_la:tai_bach:miao",
+          "sentenceIndex": 1,
+          "valence": "FAVOURABLE",
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "clause": "陀羅鬧中生財",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "brightness",
+                "target": "tai_bach",
+                "star": "da_la",
+                "grades": [
+                  "入廟"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "tai_bach",
+                "hostStarId": "da_la",
+                "verb": "gia",
+                "tailStars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "da_la:tai_bach:khong_kiep",
+          "sentenceIndex": 3,
+          "valence": "UNFAVOURABLE",
+          "grades": [
+            "入廟",
+            "陷地"
+          ],
+          "branches": [
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11,
+            12
+          ],
+          "clause": "加空劫東來西去",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "brightness",
+                "target": "tai_bach",
+                "star": "da_la",
+                "grades": [
+                  "入廟",
+                  "陷地"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "tai_bach",
+                "hostStarId": "da_la",
+                "verb": "gia",
+                "tailStars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "mode": "adverse_only"
+              }
+            ]
+          }
         }
       ],
       "p2Unit": {
@@ -455,32 +1345,42 @@
               "starId": "da_la"
             },
             {
-              "op": "supctx_zone_tail",
-              "target": "tai_bach",
-              "hostStarId": "da_la",
-              "verb": "gia",
-              "tailStars": [
-                "dia_khong",
-                "dia_kiep"
-              ]
-            },
-            {
               "op": "or",
               "items": [
                 {
-                  "op": "brightness",
-                  "target": "tai_bach",
-                  "star": "da_la",
-                  "grades": [
-                    "陷地"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "tai_bach",
+                      "star": "da_la",
+                      "grades": [
+                        "陷地"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "op": "brightness",
-                  "target": "tai_bach",
-                  "star": "da_la",
-                  "grades": [
-                    "入廟"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "tai_bach",
+                      "star": "da_la",
+                      "grades": [
+                        "入廟"
+                      ]
+                    },
+                    {
+                      "op": "supctx_zone_tail",
+                      "target": "tai_bach",
+                      "hostStarId": "da_la",
+                      "verb": "gia",
+                      "tailStars": [
+                        "dia_khong",
+                        "dia_kiep"
+                      ]
+                    }
                   ]
                 }
               ]
@@ -507,8 +1407,101 @@
         "入廟",
         "陷宮"
       ],
+      "valence": "MIXED",
+      "polarityByRegime": {
+        "miao_clean": {
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            6,
+            10
+          ],
+          "branchNames": [
+            "Sửu",
+            "Tị",
+            "Dậu"
+          ],
+          "excludedBy": [
+            "kinh_duong",
+            "da_la",
+            "hoa_tinh",
+            "linh_tinh",
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "valence": "FAVOURABLE",
+          "clause": "文曲入廟得力"
+        },
+        "xian": {
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            7,
+            11
+          ],
+          "branchNames": [
+            "Ngọ",
+            "Tuất"
+          ],
+          "valence": "UNFAVOURABLE",
+          "clause": "陷宮無分"
+        },
+        "gia_sat_khong_kiep": {
+          "grades": [
+            "入廟",
+            "旺地",
+            "得地",
+            "和平",
+            "陷地"
+          ],
+          "tailVerb": "gia",
+          "tailStars": [
+            "kinh_duong",
+            "da_la",
+            "hoa_tinh",
+            "linh_tinh",
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "tailMode": "adverse_only",
+          "valence": "UNFAVOURABLE",
+          "clause": "加羊陀火鈴空劫怨主逃走"
+        }
+      },
+      "disclosedUnresolvedBranches": [
+        {
+          "grades": [
+            "旺地",
+            "得地",
+            "和平"
+          ],
+          "branches": [
+            1,
+            3,
+            4,
+            5,
+            8,
+            9,
+            12
+          ],
+          "branchNames": [
+            "Tí",
+            "Dần",
+            "Mão",
+            "Thìn",
+            "Mùi",
+            "Thân",
+            "Hợi"
+          ],
+          "status": "UNSTATED_IN_SOURCE_CLAUSE",
+          "disclosureVi": "Ở các chi đắc địa (Tí, Thìn, Thân), vượng địa (Mão, Mùi, Hợi) và hòa bình (Dần), câu nguồn không nêu kết luận độ sáng riêng cho cung Nô Bộc."
+        }
+      ],
       "registrationStatus": "NOT_REGISTERED",
-      "note": null,
+      "note": "SUPBR-BUG-03 fix: separates FAVOURABLE 入廟得力 (EX-1 excluded on host malefic tail) from UNFAVOURABLE 陷宮無分 and UNFAVOURABLE 加羊陀火鈴空劫怨主逃走; removes unsourced 旺地/得地/和平 brightness match.",
       "engineCastControls": {
         "positive": {
           "name": "c",
@@ -525,26 +1518,208 @@
           "year": 1984,
           "hour": 4,
           "gender": "nam"
+        },
+        "miaoWithMalefic": {
+          "name": "c",
+          "day": 1,
+          "month": 5,
+          "year": 1984,
+          "hour": 18,
+          "gender": "nam"
+        },
+        "unstatedBranchClean": {
+          "name": "c",
+          "day": 9,
+          "month": 5,
+          "year": 1986,
+          "hour": 6,
+          "gender": "nam"
+        },
+        "miaoOppositeMalefic": {
+          "name": "c",
+          "day": 5,
+          "month": 1,
+          "year": 1984,
+          "hour": 2,
+          "gender": "nam"
         }
       },
       "editorial": {
         "paragraphs": [
-          "Theo Toàn Thư, Văn Khúc ở cung Nô Bộc nếu nhập miếu (Tị, Dậu, Sửu) thì được người dưới đắc lực; ở hãm cung (Ngọ, Tuất) thì vô duyên không phần; nếu gia Kình Đà, Hỏa Linh, Không Kiếp thì tôi tớ oán chủ mà bỏ đi."
+          "Theo Toàn Thư quyển 2, Văn Khúc ở cung Nô Bộc nếu nhập miếu (Tị, Dậu, Sửu) và không gia sát tinh thì được người dưới đắc lực.",
+          "Ở hãm cung (Ngọ, Tuất) thì vô duyên không phần; còn nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì tôi tớ oán chủ mà bỏ đi."
         ],
-        "conditionVi": "Văn Khúc tọa thủ tại cung Nô Bộc; độ sáng xét theo bảng quyển 2 (nhập miếu Tị Dậu Sửu, hãm Ngọ Tuất), vế gia sát tinh xét tại bản cung.",
-        "exclusionVi": "Cần xét đồng thời độ sáng theo bảng quyển 2 và phạm vi gia sát tinh tại bản cung để đánh giá đầy đủ các vế.",
-        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2; bảng độ sáng quyển 2 của Văn Khúc khác với một số bảng hiện đại ở 6 chi.",
-        "detailVi": "Ở các chi đắc địa (Tí, Thìn, Thân), vượng địa (Mão, Mùi, Hợi) hay hòa bình (Dần), câu nguồn không nêu kết luận riêng cho Nô Bộc.",
-        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Nô Bộc.",
+        "conditionVi": "Văn Khúc tọa thủ tại cung Nô Bộc; độ sáng xét theo bảng quyển 2 Toàn Thư (nhập miếu ở Tị, Dậu, Sửu; hãm cung ở Ngọ, Tuất). Các chi đắc địa, vượng địa và hòa bình không có lời luận độ sáng riêng trong câu này.",
+        "exclusionVi": "Khi Văn Khúc nhập miếu tại cung Nô Bộc mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế thuận đắc lực bị loại trừ và chuyển sang vế bất lợi tôi tớ oán chủ bỏ đi; nếu các sao này chỉ ở cung đối diện thì giữ chưa xác định. Vế bất lợi ở hãm cung không bị loại trừ bởi sát tinh gia thêm.",
+        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2; bảng độ sáng quyển 2 của Văn Khúc khác với một số bảng hiện đại ở sáu chi. Vế thuận nhập miếu và hai vế bất lợi (hãm cung, gia sát tinh Không Kiếp) được tách biệt rõ, không gộp chung sắc thái.",
+        "detailVi": "Ở các chi đắc địa (Tí, Thìn, Thân), vượng địa (Mão, Mùi, Hợi) hay hòa bình (Dần), câu nguồn không nêu kết luận độ sáng riêng cho cung Nô Bộc; chỉ vế gia sáu sát tinh tại bản cung mới áp dụng nếu rơi vào nhóm sao này.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Nô Bộc; Văn Khúc chiếu hay hội về không phải là tọa thủ.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, câu về Văn Khúc.",
-        "sourceDisclosureVi": "Diễn giải đủ vế nhập miếu, hãm cung và vế gia Kình Đà, Hỏa Linh, Không Kiếp."
+        "sourceDisclosureVi": "Diễn giải tách bạch ba vế của Văn Khúc ở cung Nô Bộc trong quyển 2: vế thuận nhập miếu không sát tinh, vế bất lợi hãm cung và vế bất lợi gia Kình Đà, Hỏa Linh, Không Kiếp."
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Toàn Thư, Văn Khúc ở cung Nô Bộc nếu nhập miếu (Tị, Dậu, Sửu) thì được người dưới đắc lực; ở hãm cung (Ngọ, Tuất) thì vô duyên không phần; nếu gia Kình Đà, Hỏa Linh, Không Kiếp thì tôi tớ oán chủ mà bỏ đi.",
+          "vi": "Theo Toàn Thư quyển 2, Văn Khúc ở cung Nô Bộc nếu nhập miếu (Tị, Dậu, Sửu) và không gia sát tinh thì được người dưới đắc lực.",
           "sourceLine": "J2:728",
-          "sourceClause": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。"
+          "sourceClause": "文曲入廟得力",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ở hãm cung (Ngọ, Tuất) thì vô duyên không phần.",
+          "sourceLine": "J2:728",
+          "sourceClause": "陷宮無分",
+          "valence": "UNFAVOURABLE"
+        },
+        {
+          "sentenceIndex": 3,
+          "vi": "Nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì tôi tớ oán chủ mà bỏ đi.",
+          "sourceLine": "J2:728",
+          "sourceClause": "加羊陀火鈴空劫怨主逃走。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "regimeSplit": [
+        {
+          "regimeId": "van_khuc:no_boc:miao",
+          "sentenceIndex": 1,
+          "valence": "FAVOURABLE",
+          "grades": [
+            "入廟"
+          ],
+          "branches": [
+            2,
+            6,
+            10
+          ],
+          "clause": "文曲入廟得力",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "brightness",
+                "target": "no_boc",
+                "star": "van_khuc",
+                "grades": [
+                  "入廟"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "no_boc",
+                "hostStarId": "van_khuc",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "van_khuc:no_boc:xian",
+          "sentenceIndex": 2,
+          "valence": "UNFAVOURABLE",
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            7,
+            11
+          ],
+          "clause": "陷宮無分",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "brightness",
+                "target": "no_boc",
+                "star": "van_khuc",
+                "grades": [
+                  "陷地"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "van_khuc:no_boc:malefic_tail",
+          "sentenceIndex": 3,
+          "valence": "UNFAVOURABLE",
+          "grades": [
+            "入廟",
+            "旺地",
+            "得地",
+            "和平",
+            "陷地"
+          ],
+          "branches": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clause": "加羊陀火鈴空劫怨主逃走",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "no_boc",
+                "hostStarId": "van_khuc",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "mode": "adverse_only"
+              }
+            ]
+          }
         }
       ],
       "p2Unit": {
@@ -567,39 +1742,46 @@
               "starId": "van_khuc"
             },
             {
-              "op": "supctx_zone_tail",
-              "target": "no_boc",
-              "hostStarId": "van_khuc",
-              "verb": "gia",
-              "tailStars": [
-                "kinh_duong",
-                "da_la",
-                "hoa_tinh",
-                "linh_tinh",
-                "dia_khong",
-                "dia_kiep"
-              ]
-            },
-            {
               "op": "or",
               "items": [
                 {
-                  "op": "brightness",
-                  "target": "no_boc",
-                  "star": "van_khuc",
-                  "grades": [
-                    "入廟",
-                    "陷地"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "no_boc",
+                      "star": "van_khuc",
+                      "grades": [
+                        "入廟"
+                      ]
+                    },
+                    {
+                      "op": "supctx_zone_tail",
+                      "target": "no_boc",
+                      "hostStarId": "van_khuc",
+                      "verb": "gia",
+                      "tailStars": [
+                        "kinh_duong",
+                        "da_la",
+                        "hoa_tinh",
+                        "linh_tinh",
+                        "dia_khong",
+                        "dia_kiep"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "op": "brightness",
-                  "target": "no_boc",
-                  "star": "van_khuc",
-                  "grades": [
-                    "旺地",
-                    "得地",
-                    "和平"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "no_boc",
+                      "star": "van_khuc",
+                      "grades": [
+                        "陷地"
+                      ]
+                    }
                   ]
                 }
               ]
@@ -617,7 +1799,8 @@
       "requiredContracts": [
         "MDC-SUPBR/1#SUP-BR",
         "MDC-SUPCTX/1#SUP-EX1",
-        "MDC-SUPCTX/1#SUP-ZONE"
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPCTX/1#SUP-SOLO"
       ],
       "j2Line": 756,
       "j2LineSha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
@@ -626,15 +1809,172 @@
         "廟旺",
         "陷宮"
       ],
+      "valence": "MIXED",
+      "coStarDependencies": [
+        {
+          "clause": "陷宮與天機太陰同宮，胥吏權貴",
+          "sourceLine": "J2:756",
+          "stars": [
+            "thien_co",
+            "thai_am"
+          ],
+          "verb": "同宮",
+          "brightnessConstraint": [
+            "陷地"
+          ],
+          "blocker": "COSTAR_RELATION_SCOPE",
+          "policySeparation": "OD-P3-COSTARS",
+          "status": "UNRESOLVED",
+          "note": "Co-star relation scope for 陷宮與天機太陰同宮 remains outside MDC-SUPBR/1 and MDC-SUPCTX/1 under OD-P3-COSTARS; note also thien_co and thai_am cannot co-occupy Ngọ(7) or Tuất(11) simultaneously in iztro placement."
+        },
+        {
+          "clause": "會紫府左右近君頻而執政",
+          "sourceLine": "J2:756",
+          "stars": [
+            "tu_vi",
+            "thien_phu",
+            "ta_phu",
+            "huu_bat"
+          ],
+          "verb": "會",
+          "brightnessConstraint": null,
+          "blocker": "COSTAR_RELATION_SCOPE",
+          "policySeparation": "OD-P3-COSTARS",
+          "status": "UNRESOLVED",
+          "note": "Multi-star meeting relation 會紫府左右 remains outside MDC-SUPBR/1 and MDC-SUPCTX/1 under OD-P3-COSTARS / COSTAR_RELATION_SCOPE."
+        }
+      ],
+      "disclosedUnresolvedCoStarBranches": [
+        {
+          "branchId": "xian_thien_co_thai_am",
+          "clause": "陷宮與天機太陰同宮，胥吏權貴",
+          "blocker": "COSTAR_RELATION_SCOPE",
+          "policySeparation": "OD-P3-COSTARS",
+          "expectedStatus": "UNRESOLVED",
+          "valence": "FAVOURABLE",
+          "disclosureVi": "Nhánh Văn Khúc ở hãm cung đồng cung với Thiên Cơ và Thái Âm (tư lại quyền quý) giữ nguyên trạng thái chưa xác định do phụ thuộc phạm vi quan hệ đồng cung nhiều sao."
+        },
+        {
+          "branchId": "hoi_tu_phu_ta_huu",
+          "clause": "會紫府左右近君頻而執政",
+          "blocker": "COSTAR_RELATION_SCOPE",
+          "policySeparation": "OD-P3-COSTARS",
+          "expectedStatus": "UNRESOLVED",
+          "valence": "FAVOURABLE",
+          "disclosureVi": "Nhánh Văn Khúc hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật (gần bậc quân vương nắm quyền) giữ nguyên trạng thái chưa xác định do phụ thuộc phạm vi hội hợp nhiều sao."
+        }
+      ],
+      "disclosedUnresolvedBranches": [
+        {
+          "grades": [
+            "得地",
+            "和平"
+          ],
+          "branches": [
+            1,
+            3,
+            5,
+            9
+          ],
+          "branchNames": [
+            "Tí",
+            "Dần",
+            "Thìn",
+            "Thân"
+          ],
+          "status": "UNSTATED_IN_SOURCE_CLAUSE",
+          "disclosureVi": "Ở các chi đắc địa (Tí, Thìn, Thân) và hòa bình (Dần), câu nguồn không nêu kết luận độ sáng riêng."
+        }
+      ],
+      "polarityByRegime": {
+        "miao_wang_solo": {
+          "grades": [
+            "入廟",
+            "旺地"
+          ],
+          "branches": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12
+          ],
+          "branchNames": [
+            "Sửu",
+            "Mão",
+            "Tị",
+            "Mùi",
+            "Dậu",
+            "Hợi"
+          ],
+          "soloConvention": "MDC-SUPCTX/1#SUP-SOLO",
+          "excludedBy": [
+            "kinh_duong",
+            "da_la",
+            "hoa_tinh",
+            "linh_tinh",
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "valence": "FAVOURABLE",
+          "clause": "文曲廟旺文武皆宜"
+        },
+        "xian_co_am": {
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            7,
+            11
+          ],
+          "branchNames": [
+            "Ngọ",
+            "Tuất"
+          ],
+          "status": "UNRESOLVED",
+          "blocker": "COSTAR_RELATION_SCOPE",
+          "valence": "FAVOURABLE",
+          "clause": "陷宮與天機太陰同宮，胥吏權貴"
+        },
+        "hoi_tu_phu_ta_huu": {
+          "grades": null,
+          "status": "UNRESOLVED",
+          "blocker": "COSTAR_RELATION_SCOPE",
+          "valence": "FAVOURABLE",
+          "clause": "會紫府左右近君頻而執政"
+        },
+        "gia_sat_khong_kiep": {
+          "grades": [
+            "入廟",
+            "旺地",
+            "得地",
+            "和平",
+            "陷地"
+          ],
+          "tailVerb": "gia",
+          "tailStars": [
+            "kinh_duong",
+            "da_la",
+            "hoa_tinh",
+            "linh_tinh",
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "tailMode": "adverse_only",
+          "valence": "NEUTRAL",
+          "clause": "加羊陀火鈴空劫平常"
+        }
+      },
       "registrationStatus": "NOT_REGISTERED",
-      "note": null,
+      "note": "SUPBR-BUG-02 + SUPBR-BUG-03 fix: restores real solo 旺地 witness (1986-11-01 h22 Mão), wires MDC-SUPCTX/1#SUP-SOLO onto the 廟旺 solo limb, restores explicit COSTAR_RELATION_SCOPE / OD-P3-COSTARS co-star disclosures & unresolved guards for 陷宮與天機太陰同宮 and 會紫府左右, removes unsourced 得地/和平 brightness match, and separates polarity across regimes.",
       "engineCastControls": {
         "positive": {
           "name": "c",
           "day": 1,
-          "month": 1,
-          "year": 1991,
-          "hour": 0,
+          "month": 11,
+          "year": 1986,
+          "hour": 22,
           "gender": "nam"
         },
         "negative": {
@@ -644,26 +1984,300 @@
           "year": 1985,
           "hour": 4,
           "gender": "nam"
+        },
+        "miaoSolo": {
+          "name": "c",
+          "day": 1,
+          "month": 11,
+          "year": 1998,
+          "hour": 10,
+          "gender": "nam"
+        },
+        "miaoWithMalefic": {
+          "name": "c",
+          "day": 1,
+          "month": 11,
+          "year": 1988,
+          "hour": 10,
+          "gender": "nam"
+        },
+        "miaoWithMainStar": {
+          "name": "c",
+          "day": 1,
+          "month": 3,
+          "year": 1986,
+          "hour": 2,
+          "gender": "nam"
+        },
+        "miaoWithMinorOnly": {
+          "name": "c",
+          "day": 1,
+          "month": 11,
+          "year": 1986,
+          "hour": 10,
+          "gender": "nam"
+        },
+        "deDiClean": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1991,
+          "hour": 0,
+          "gender": "nam"
+        },
+        "soloWithZiFuTrine": {
+          "name": "c",
+          "day": 5,
+          "month": 11,
+          "year": 1998,
+          "hour": 22,
+          "gender": "nam"
+        },
+        "xianCoStar": {
+          "name": "c",
+          "day": 13,
+          "month": 4,
+          "year": 1984,
+          "hour": 4,
+          "gender": "nam"
         }
       },
       "editorial": {
         "paragraphs": [
-          "Theo Toàn Thư, Văn Khúc ở cung Quan Lộc nếu miếu vượng (Tị, Dậu, Sửu, Hợi, Mão, Mùi) thì văn võ đều hợp; ở hãm cung (Ngọ, Tuất) mà đồng cung Thiên Cơ, Thái Âm thì làm lại viên có quyền quý; hội Tử Vi, Thiên Phủ, Tả Hữu thì gần bậc quân vương nắm quyền; gia Kình Đà, Hỏa Linh, Không Kiếp thì bình thường."
+          "Theo Toàn Thư quyển 2, Văn Khúc ở cung Quan Lộc khi miếu vượng (Tị, Dậu, Sửu, Hợi, Mão, Mùi) thì văn võ đều hợp.",
+          "Sách còn ghi: ở hãm cung (Ngọ, Tuất) mà đồng cung Thiên Cơ, Thái Âm thì làm lại viên có quyền quý; hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật thì gần bậc quân vương nắm quyền; còn gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì bình thường."
         ],
-        "conditionVi": "Văn Khúc tọa thủ tại cung Quan Lộc; độ sáng xét theo bảng quyển 2; các vế đồng cung/hội sao và gia sát tinh cần xét thêm phạm vi tọa thủ và quan hệ đồng cung.",
-        "exclusionVi": "Còn vế đồng cung Thiên Cơ, Thái Âm và hội Tử Phủ, Tả Hữu cần xác nhận phạm vi quan hệ đồng cung và hội sao.",
-        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2.",
-        "detailVi": "“Tư lại” chỉ chức lại viên hành chính thời xưa.",
-        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Quan Lộc.",
+        "conditionVi": "Văn Khúc tọa thủ tại cung Quan Lộc. Vế miếu vượng (Tị, Dậu, Sửu, Hợi, Mão, Mùi) chỉ được đánh giá khi Văn Khúc đứng riêng theo quy ước đơn thủ (không có chính tinh và không có sao phụ khác trong nhóm mười ba sao nêu tên tại bản cung) và không gia sát tinh. Các nhánh đồng cung Thiên Cơ, Thái Âm ở hãm cung và hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật phụ thuộc quy ước quan hệ nhiều sao nên giữ trạng thái chưa xác định. Ở các chi đắc địa (Tí, Thìn, Thân) và hòa bình (Dần), câu nguồn không nêu vế độ sáng riêng.",
+        "exclusionVi": "Khi Văn Khúc miếu vượng tại bản cung mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại cung Quan Lộc thì vế thuận văn võ đều hợp bị loại trừ và chuyển sang vế bình thường; nếu các sát tinh này chỉ ở cung đối diện thì giữ chưa xác định. Khi bản cung có chính tinh đồng cung thì vế đơn thủ không kích hoạt; nếu có sao phụ khác trong nhóm nêu tên tại bản cung (khi chưa bị sát tinh loại trừ) thì giữ chưa xác định.",
+        "cautionVi": "Hai nhánh liên kết nhiều sao (hãm cung đồng cung Thiên Cơ, Thái Âm; hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật) thuộc phạm vi quan hệ đồng cung và hội hợp chưa được quy ước riêng nên luôn giữ trạng thái chưa xác định. Ngoài ra, theo cách an chính tinh thông thường, Thiên Cơ và Thái Âm không cùng đóng tại Ngọ hay Tuất. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo.",
+        "detailVi": "“Tư lại” chỉ chức lại viên hành chính thời xưa; “bình thường” là mức trung bình so với vế miếu vượng văn võ đều hợp. Phần đơn thủ miếu vượng, phần gia sát tinh bình thường và hai nhánh đồng cung hoặc hội hợp nhiều sao được giữ tách biệt hoàn toàn.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Quan Lộc; Văn Khúc chiếu hay hội về không phải là tọa thủ.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Văn Khúc.",
-        "sourceDisclosureVi": "Diễn giải câu Văn Khúc ở cung Quan Lộc trong quyển 2; giữ tách bạch phần xét độ sáng với phần gia sát tinh và phần quan hệ đồng cung Thiên Cơ Thái Âm, hội Tử Phủ Tả Hữu."
+        "sourceDisclosureVi": "Diễn giải câu Văn Khúc ở cung Quan Lộc trong quyển 2; giữ tách bạch nhánh đơn thủ miếu vượng (có xét loại trừ sát tinh tại bản cung), nhánh gia sát tinh bình thường, cùng hai nhánh phụ thuộc quan hệ đồng cung Thiên Cơ, Thái Âm và hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật luôn được công khai là chưa xác định."
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Toàn Thư, Văn Khúc ở cung Quan Lộc nếu miếu vượng (Tị, Dậu, Sửu, Hợi, Mão, Mùi) thì văn võ đều hợp; ở hãm cung (Ngọ, Tuất) mà đồng cung Thiên Cơ, Thái Âm thì làm lại viên có quyền quý; hội Tử Vi, Thiên Phủ, Tả Hữu thì gần bậc quân vương nắm quyền; gia Kình Đà, Hỏa Linh, Không Kiếp thì bình thường.",
+          "vi": "Theo Toàn Thư quyển 2, Văn Khúc ở cung Quan Lộc khi miếu vượng (Tị, Dậu, Sửu, Hợi, Mão, Mùi) thì văn võ đều hợp.",
           "sourceLine": "J2:756",
-          "sourceClause": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。"
+          "sourceClause": "文曲廟旺文武皆宜",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ở hãm cung (Ngọ, Tuất) mà đồng cung Thiên Cơ, Thái Âm thì làm lại viên có quyền quý.",
+          "sourceLine": "J2:756",
+          "sourceClause": "陷宮與天機太陰同宮，胥吏權貴",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 3,
+          "vi": "Hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật thì gần bậc quân vương nắm quyền.",
+          "sourceLine": "J2:756",
+          "sourceClause": "會紫府左右近君頻而執政",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 4,
+          "vi": "Nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì bình thường.",
+          "sourceLine": "J2:756",
+          "sourceClause": "加羊陀火鈴空劫平常。",
+          "valence": "NEUTRAL"
+        }
+      ],
+      "regimeSplit": [
+        {
+          "regimeId": "van_khuc:quan_loc:miao_wang_solo",
+          "sentenceIndex": 1,
+          "valence": "FAVOURABLE",
+          "grades": [
+            "入廟",
+            "旺地"
+          ],
+          "branches": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12
+          ],
+          "clause": "文曲廟旺文武皆宜",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPCTX/1#SUP-SOLO"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "brightness",
+                "target": "quan_loc",
+                "star": "van_khuc",
+                "grades": [
+                  "入廟",
+                  "旺地"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "quan_loc",
+                "hostStarId": "van_khuc",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "supctx_solo",
+                "target": "quan_loc",
+                "hostStarId": "van_khuc"
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "van_khuc:quan_loc:xian_co_am_costar",
+          "sentenceIndex": 2,
+          "valence": "FAVOURABLE",
+          "grades": [
+            "陷地"
+          ],
+          "branches": [
+            7,
+            11
+          ],
+          "clause": "陷宮與天機太陰同宮，胥吏權貴",
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "brightness",
+                "target": "quan_loc",
+                "star": "van_khuc",
+                "grades": [
+                  "陷地"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_RELATION_SCOPE",
+                "reason": "COSTAR_RELATION_SCOPE:XIAN_THIEN_CO_THAI_AM"
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "van_khuc:quan_loc:hoi_tu_phu_ta_huu_costar",
+          "sentenceIndex": 3,
+          "valence": "FAVOURABLE",
+          "grades": null,
+          "branches": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clause": "會紫府左右近君頻而執政",
+          "requiredDecisions": [],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_RELATION_SCOPE",
+                "reason": "COSTAR_RELATION_SCOPE:HOI_TU_PHU_TA_HUU"
+              }
+            ]
+          }
+        },
+        {
+          "regimeId": "van_khuc:quan_loc:malefic_tail_ordinary",
+          "sentenceIndex": 4,
+          "valence": "NEUTRAL",
+          "grades": [
+            "入廟",
+            "旺地",
+            "得地",
+            "和平",
+            "陷地"
+          ],
+          "branches": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clause": "加羊陀火鈴空劫平常",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "quan_loc",
+                "hostStarId": "van_khuc",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "mode": "adverse_only"
+              }
+            ]
+          }
         }
       ],
       "p2Unit": {
@@ -675,7 +2289,8 @@
         "requiredDecisions": [
           "MDC-SUPBR/1#SUP-BR",
           "MDC-SUPCTX/1#SUP-EX1",
-          "MDC-SUPCTX/1#SUP-ZONE"
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
         ],
         "predicate": {
           "op": "and",
@@ -686,39 +2301,57 @@
               "starId": "van_khuc"
             },
             {
-              "op": "supctx_zone_tail",
-              "target": "quan_loc",
-              "hostStarId": "van_khuc",
-              "verb": "gia",
-              "tailStars": [
-                "kinh_duong",
-                "da_la",
-                "hoa_tinh",
-                "linh_tinh",
-                "dia_khong",
-                "dia_kiep"
-              ]
-            },
-            {
               "op": "or",
               "items": [
                 {
-                  "op": "brightness",
-                  "target": "quan_loc",
-                  "star": "van_khuc",
-                  "grades": [
-                    "入廟",
-                    "旺地",
-                    "陷地"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "quan_loc",
+                      "star": "van_khuc",
+                      "grades": [
+                        "入廟",
+                        "旺地"
+                      ]
+                    },
+                    {
+                      "op": "supctx_zone_tail",
+                      "target": "quan_loc",
+                      "hostStarId": "van_khuc",
+                      "verb": "gia",
+                      "tailStars": [
+                        "kinh_duong",
+                        "da_la",
+                        "hoa_tinh",
+                        "linh_tinh",
+                        "dia_khong",
+                        "dia_kiep"
+                      ]
+                    },
+                    {
+                      "op": "supctx_solo",
+                      "target": "quan_loc",
+                      "hostStarId": "van_khuc"
+                    }
                   ]
                 },
                 {
-                  "op": "brightness",
-                  "target": "quan_loc",
-                  "star": "van_khuc",
-                  "grades": [
-                    "得地",
-                    "和平"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "quan_loc",
+                      "star": "van_khuc",
+                      "grades": [
+                        "陷地"
+                      ]
+                    },
+                    {
+                      "op": "unresolved",
+                      "key": "COSTAR_RELATION_SCOPE",
+                      "reason": "COSTAR_RELATION_SCOPE:XIAN_THIEN_CO_THAI_AM"
+                    }
                   ]
                 }
               ]

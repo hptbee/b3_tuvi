@@ -300,14 +300,15 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     throw new Error('Expected REC-CENSUS-01 44-cell typo at CURRENT_STATUS.md:15 and supporting-campaign/README.md:14');
   }
 
-  // 4. SUPSET-BUG-04 pinyin keys in SUPSET.ai-delegated.draft.json
+  // 4. SUPSET-BUG-04 pinyin keys (pre-Wave-13 fe40f2c8) or canonical B3 IDs (post-Wave-13 fix) in SUPSET.ai-delegated.draft.json
   const supsetDraft = readJson('docs/planning/adoption/pending/MDC-SUPSET/SUPSET.ai-delegated.draft.json');
   const widerArm = supsetDraft.jiXingDisclosedUnresolvedWiderArm ?? [];
   const expectedPinyinKeys = ['zi_wei', 'tian_fu', 'tai_yang', 'tai_yin'];
-  for (const pk of expectedPinyinKeys) {
-    if (!widerArm.includes(pk)) {
-      throw new Error(`Expected SUPSET-BUG-04 pinyin key "${pk}" in SUPSET.ai-delegated.draft.json`);
-    }
+  const expectedCanonicalIds = ['loc_ton', 'tu_vi', 'thien_phu', 'thai_duong', 'thai_am'];
+  const hasAllPinyin = expectedPinyinKeys.every((pk) => widerArm.includes(pk));
+  const hasResolvedCanonical = expectedCanonicalIds.every((id) => widerArm.includes(id)) && expectedPinyinKeys.every((pk) => !widerArm.includes(pk));
+  if (!hasAllPinyin && !hasResolvedCanonical) {
+    throw new Error('Expected either pre-fix SUPSET-BUG-04 pinyin keys or resolved canonical B3 IDs in SUPSET.ai-delegated.draft.json');
   }
 
   // 5. FUNCTION_IDS omits 'than' in definitions.js while chartQuery.js resolves 'than'

@@ -47,6 +47,16 @@ test('6 additional MDC-SUPCTX/1 Wave 3 cohorts are NOT_REGISTERED, complete, and
   const tuTuc = doc.cohorts.find(x => x.unitId === 'P2:huu_bat:tu_tuc:1');
   assert.equal(sectionNoticeProblem({ palace: 'tu_tuc', relationNoticeVi: tuTuc.editorial.relationNoticeVi }), null);
   assert.ok(tuTuc.editorial.relationNoticeVi.includes(J2_604_NOTICE.required));
+
+  for (const id of ['P2:huu_bat:phu_mau:1', 'P2:huu_bat:tu_tuc:1']) {
+    const c = doc.cohorts.find(x => x.unitId === id);
+    const zt = c.p2Unit.predicate.items.find(i => i.op === 'supctx_zone_tail');
+    assert.equal(zt?.verb, 'kien', `${id} 見/見…湊 tail must use verb 'kien'`);
+  }
+  for (const id of ['P2:ta_phu:phu_mau:1', 'P2:van_xuong:tat_ach:1']) {
+    const c = doc.cohorts.find(x => x.unitId === id);
+    assert.ok(Array.isArray(c.disclosedUnresolvedBranches) && c.disclosedUnresolvedBranches.length >= 1, `${id} missing disclosedUnresolvedBranches`);
+  }
 });
 
 test('Simulating active MDC-SUPCTX/1 evaluates all 6 next cohorts cleanly on positive/negative ENGINE_CAST controls', () => {

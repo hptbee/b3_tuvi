@@ -21,16 +21,22 @@
   ],
   "jiXingDisclosedUnresolvedWiderArm": [
     "loc_ton",
-    "zi_wei",
-    "tian_fu",
-    "tai_yang",
-    "tai_yin"
+    "tu_vi",
+    "thien_phu",
+    "thai_duong",
+    "thai_am"
   ],
   "siShaMembers": [
     "kinh_duong",
     "da_la",
     "hoa_tinh",
     "linh_tinh"
+  ],
+  "shaWiderArmUnresolved": [
+    "that_sat",
+    "dia_khong",
+    "dia_kiep",
+    "kiep_sat"
   ],
   "requires": {
     "MDC-SUPSET/1#SUP-JI": ["MDC-SUPCTX/1#SUP-ZONE"],

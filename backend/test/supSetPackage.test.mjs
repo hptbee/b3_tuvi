@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
 import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { contractById } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { SUPSET_JI_WIDER_ARM_UNRESOLVED, SUPSET_SHA_WIDER_ARM_UNRESOLVED } from '../src/knowledge/semantics/domainContracts/supSet.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -21,12 +23,17 @@ test('MDC-SUPSET/1 decision package is complete, INERT, enforces self-exclusion,
     'MDC-SUPSET/1#SUP-SHA',
   ]);
   assert.equal(draft.selfExclusionRule, 'EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH');
+  assert.deepEqual(draft.jiXingDisclosedUnresolvedWiderArm, ['loc_ton', 'tu_vi', 'thien_phu', 'thai_duong', 'thai_am']);
+  assert.deepEqual(draft.jiXingDisclosedUnresolvedWiderArm, SUPSET_JI_WIDER_ARM_UNRESOLVED);
+  assert.deepEqual(draft.shaWiderArmUnresolved, ['that_sat', 'dia_khong', 'dia_kiep', 'kiep_sat']);
+  assert.deepEqual(draft.shaWiderArmUnresolved, SUPSET_SHA_WIDER_ARM_UNRESOLVED);
   assert.ok(draft.hardExclusions.includes('HOST_STAR_SELF_MATCH'));
   assert.ok(draft.coveredCells.includes('loc_ton:dien_trach'));
   assert.equal(draft.coveredCells.length, 17);
 
   assert.equal(staged.status, 'INERT_STAGED_NOT_ADOPTED');
   assert.equal(staged.contractId, 'MDC-SUPSET/1');
+  assert.equal(contractById('MDC-SUPSET/1'), null, 'MDC-SUPSET/1 must stay unregistered in contracts.js');
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);

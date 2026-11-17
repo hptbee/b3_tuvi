@@ -210,7 +210,7 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-SUPCTX', 1, 'SUP-CTX-DFR/1', 'SUPCTX', 'docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md', 'bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c', [
         { id: 'SUP-EX1', statements: ['S1'], requires: ['SUP-ZONE'], title: 'Supporting own-entry contrary tail exclusion on favourable/neutral base in J2:553-847 (adverse bases untouched)' },
         { id: 'SUP-ZONE', statements: ['S2'], requires: [], title: 'Supporting tail zone: 加/見 host-presence (opposite UNRESOLVED, 三方 disclosed); bare 會 3-way; 見 governs 湊' },
-        { id: 'SUP-SOLO', statements: ['S3'], requires: [], title: 'Supporting 獨守/單居 in J2:553-847: 3-way across 14 main + 14 named minor stars (J2:807 & essays excluded)' },
+        { id: 'SUP-SOLO', statements: ['S3'], requires: [], title: 'Supporting 獨守/單居 in J2:553-847: 3-way across 14 main + 13 named minor stars (J2:807 & essays excluded)' },
         { id: 'SUP-XIANGSHENG', statements: ['S4'], requires: [], title: 'Supporting 相生 at 寅 only for single-element stars where SZ-A and SZ-B agree' },
     ], { spec: SUPCTX_DECISION_SPEC, statementIds: SUPCTX_STATEMENT_IDS }),
     // Supporting-star J2-bound brightness (docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md).

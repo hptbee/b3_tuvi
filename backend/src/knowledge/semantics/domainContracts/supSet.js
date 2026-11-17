@@ -37,6 +37,13 @@ export const SUPSET_JI_WIDER_ARM_UNRESOLVED = Object.freeze([
     'thai_am',
 ]);
 
+export const SUPSET_SHA_WIDER_ARM_UNRESOLVED = Object.freeze([
+    'that_sat',
+    'dia_khong',
+    'dia_kiep',
+    'kiep_sat',
+]);
+
 const KIND_TO_KEY = Object.freeze({
     ji: SUPSET_DECISION_KEYS.SUP_JI,
     sisha: SUPSET_DECISION_KEYS.SUP_SISHA,
@@ -50,7 +57,7 @@ const SUPSET_PREREQUISITES = Object.freeze({
 });
 
 const hasActiveKey = (active, key) => Boolean(active && typeof active.has === 'function' && active.has(key));
-const normalizeJiVerb = (verb) => (verb === 'jia' ? 'gia' : verb === 'jian' ? 'kien' : verb);
+const normalizeJiVerb = (verb) => (verb === 'jia' ? 'gia' : verb === 'jian' ? 'kien' : verb === 'hui' ? 'hoi' : verb);
 const failUnresolved = (reason) => Object.freeze({
     result: 'UNRESOLVED',
     reason,
@@ -138,10 +145,21 @@ export function evalSupSetMatch({
         const widerArm = SUPSET_JI_WIDER_ARM_UNRESOLVED.filter(
             (s) => !excluded.has(s) && (hostStars.has(s) || oppositeStars.has(s) || tamPhuongStars.has(s)),
         );
+        const widerArmInHost = SUPSET_JI_WIDER_ARM_UNRESOLVED.filter(
+            (s) => !excluded.has(s) && hostStars.has(s),
+        );
         const extra = widerArm.length ? { disclosedWiderArm: Object.freeze(widerArm) } : {};
         const matched = candidates.filter((s) => hostStars.has(s));
         if (matched.length) {
             return Object.freeze({ result: 'MATCH', reason: null, matchedStars: Object.freeze(matched), ...extra });
+        }
+        if (widerArmInHost.length) {
+            return Object.freeze({
+                result: 'UNRESOLVED',
+                reason: 'JI_WIDER_ARM_UNRESOLVED',
+                matchedStars: Object.freeze([]),
+                ...extra,
+            });
         }
         if (normVerb === 'hoi') {
             const outside = candidates.some((s) => tamPhuongStars.has(s) || oppositeStars.has(s));
@@ -165,9 +183,21 @@ export function evalSupSetMatch({
     }
 
     // Strict host-palace presence ONLY for SUP-SISHA and SUP-SHA; opposite or 三方 stays UNRESOLVED.
+    const shaWiderArmInHost = kind === 'sha'
+        ? SUPSET_SHA_WIDER_ARM_UNRESOLVED.filter((s) => !excluded.has(s) && hostStars.has(s))
+        : [];
+    const shaExtra = shaWiderArmInHost.length ? { disclosedWiderArm: Object.freeze(shaWiderArmInHost) } : {};
     const matched = candidates.filter((s) => hostStars.has(s));
     if (matched.length) {
-        return Object.freeze({ result: 'MATCH', reason: null, matchedStars: Object.freeze(matched) });
+        return Object.freeze({ result: 'MATCH', reason: null, matchedStars: Object.freeze(matched), ...shaExtra });
+    }
+    if (shaWiderArmInHost.length) {
+        return Object.freeze({
+            result: 'UNRESOLVED',
+            reason: 'SHA_WIDER_ARM_UNRESOLVED',
+            matchedStars: Object.freeze([]),
+            ...shaExtra,
+        });
     }
     if (candidates.some((s) => oppositeStars.has(s) || tamPhuongStars.has(s))) {
         return failUnresolved('OUTSIDE_HOST_PALACE_UNRESOLVED');

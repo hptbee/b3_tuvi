@@ -23,14 +23,20 @@ const S4_YIN_RESULT = Object.freeze({
     van_khuc: 'UNRESOLVED',
 });
 
+const normalizeZoneVerb = (verb) => (verb === 'jia' ? 'gia' : verb === 'jian' ? 'kien' : verb === 'hui' ? 'hoi' : verb);
+
 /** S2 zone check for a star list in host / opposite / tam phương tứ chính. */
 export function evalSupZoneTail({ verb, tailStars, hostStarId, hostStars, oppositeStars, tamPhuongStars }) {
+    const normVerb = normalizeZoneVerb(verb);
+    if (normVerb !== 'gia' && normVerb !== 'kien' && normVerb !== 'hoi') {
+        return { result: 'UNRESOLVED', reason: `UNSUPPORTED_TAIL_VERB:${String(verb)}` };
+    }
     // Guard against self-referential tokens (e.g. 鈴 in linh_tinh:thien_di J2:710).
     const effective = tailStars.filter((s) => s !== hostStarId);
     if (!effective.length) return { result: 'UNRESOLVED', reason: 'SELF_REFERENTIAL_TAIL' };
     const inHost = effective.some((s) => hostStars.has(s));
     if (inHost) return { result: 'MATCH', reason: null };
-    if (verb === 'hoi') {
+    if (normVerb === 'hoi') {
         const inTamPhuong = effective.some((s) => tamPhuongStars.has(s));
         return inTamPhuong ? { result: 'UNRESOLVED', reason: 'HOI_OUTSIDE_HOST' } : { result: 'NO_MATCH', reason: null };
     }
@@ -54,7 +60,7 @@ export function evalSupSolo({ hostStarId, hostStars, entryExtraStars = [] }) {
 /** S4 相生 at 寅 (branchId === 3) for single-element J2 stars. */
 export function evalSupXiangSheng({ starId, branchId }) {
     if (branchId !== 3) return { result: 'UNRESOLVED', reason: 'NOT_YIN_BRANCH' };
-    const r = S4_YIN_RESULT[starId] ?? 'UNRESOLVED';
+    const r = Object.hasOwn(S4_YIN_RESULT, starId) ? S4_YIN_RESULT[starId] : 'UNRESOLVED';
     return { result: r, reason: r === 'UNRESOLVED' ? 'XIANGSHENG_OPEN' : null };
 }
 

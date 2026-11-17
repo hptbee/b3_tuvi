@@ -1,6 +1,6 @@
 // Fail-closed evaluator for READY_PENDING_DECISION supporting-star cohorts (MDC-SUPCTX/1, MDC-SUPBR/1, MDC-SUPGRP/1, MDC-SUPSET/1).
 // Never activates unapproved contracts; returns UNRESOLVED whenever any required decision key is absent from `active`.
-import { checkSupCtxGate, evalSupZoneTail, evalSupSolo } from './supCtx.js';
+import { checkSupCtxGate, evalSupZoneTail, evalSupSolo, evalSupXiangSheng } from './supCtx.js';
 import { checkSupportingDualGates, evaluateSupBrLeaf, loadSupportingBrightnessProfile } from './supBr.js';
 import { checkSupGrpGate, evalSupGrpCohost, SUPGRP_DECISION_KEY, VALID_FUNCTIONAL_PALACES } from './supGrp.js';
 import { checkSupSetGate, evalSupSetMatch, SUPSET_DECISION_KEYS } from './supSet.js';
@@ -22,7 +22,7 @@ const SUPSET_LEAF_KEY = Object.freeze({
     supset_sisha: SUPSET_DECISION_KEYS.SUP_SISHA,
     supset_sha: SUPSET_DECISION_KEYS.SUP_SHA,
 });
-const SUPSET_VALID_MODES = new Set([undefined, 'exclusion', 'adverse_only', 'condition', 'positive']);
+const SUPSET_VALID_MODES = new Set([undefined, 'exclusion', 'softening', 'adverse_only', 'condition', 'positive']);
 
 function starSet(palace) {
     return new Set((palace?.stars ?? []).map((s) => s.starId));
@@ -51,6 +51,9 @@ function evalSupSetLeaf(leaf, { byFunc, byBranch, active, results }) {
     if (!Number.isInteger(p.branchId) || p.branchId < 1 || p.branchId > 12) {
         return { done: Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`INVALID_PALACE_BRANCH:${leaf.target}`]) }) };
     }
+    if (!SUPSET_VALID_MODES.has(leaf.mode)) {
+        return { done: Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`UNSUPPORTED_SUPSET_MODE:${String(leaf.mode)}`]) }) };
+    }
     const { hostStars, oppositeStars, tamPhuongStars } = zoneStars(p, byBranch);
     const setRes = evalSupSetMatch({
         kind: SUPSET_LEAF_KIND[leaf.op],
@@ -63,27 +66,37 @@ function evalSupSetLeaf(leaf, { byFunc, byBranch, active, results }) {
         target: leaf.target,
         active,
     });
-    if (setRes.result === 'UNRESOLVED') {
-        return { done: Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([setRes.reason ?? 'SUPSET_UNRESOLVED']) }) };
-    }
-    if (!SUPSET_VALID_MODES.has(leaf.mode)) {
-        return { done: Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`UNSUPPORTED_SUPSET_MODE:${String(leaf.mode)}`]) }) };
-    }
     const widerExtra = setRes.disclosedWiderArm ? { disclosedWiderArm: setRes.disclosedWiderArm } : {};
+    if (setRes.result === 'UNRESOLVED') {
+        return {
+            done: Object.freeze({
+                status: 'UNRESOLVED',
+                reasons: Object.freeze([setRes.reason ?? 'SUPSET_UNRESOLVED']),
+                ...widerExtra,
+            }),
+        };
+    }
     if (leaf.mode === 'adverse_only' || leaf.mode === 'condition' || leaf.mode === 'positive') {
         if (setRes.result !== 'MATCH') {
             const fallback = leaf.mode === 'adverse_only' ? 'ADVERSE_TAIL_ABSENT' : 'SUPSET_CONDITION_ABSENT';
-            return { done: Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze([setRes.reason ?? fallback]) }) };
+            return {
+                done: Object.freeze({
+                    status: 'NO_MATCH',
+                    reasons: Object.freeze([setRes.reason ?? fallback]),
+                    ...widerExtra,
+                }),
+            };
         }
         return {
             entry: { op: leaf.op, status: 'MATCH', reason: setRes.reason, matchedStars: setRes.matchedStars, ...widerExtra },
         };
     }
     if (setRes.result === 'MATCH') {
+        const reason = leaf.mode === 'softening' ? 'SUPSET_SOFTENING_TAIL_IN_HOST' : 'SUPSET_EXCLUSION_IN_HOST';
         return {
             done: Object.freeze({
                 status: 'EXCLUDED',
-                reasons: Object.freeze(['SUPSET_EXCLUSION_IN_HOST']),
+                reasons: Object.freeze([reason]),
                 leaves: Object.freeze([
                     ...results,
                     { op: leaf.op, status: 'EXCLUDED', reason: setRes.reason, matchedStars: setRes.matchedStars, ...widerExtra },
@@ -195,6 +208,27 @@ function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
                 return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze(['NOT_SOLO']) });
             }
             results.push({ op: leaf.op, status: 'MATCH', reason: solo.reason });
+        } else if (leaf.op === 'supctx_xiangsheng') {
+            if (!active?.has(DK.SUP_XIANGSHENG)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`P2_DECISION_NOT_ACTIVE:${DK.SUP_XIANGSHENG}`]) });
+            }
+            if (typeof leaf.target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(leaf.target)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`INVALID_TARGET_PALACE:${String(leaf.target)}`]) });
+            }
+            const p = byFunc.get(leaf.target);
+            if (!p) return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`PALACE_NOT_FOUND:${leaf.target}`]) });
+            if (!Number.isInteger(p.branchId) || p.branchId < 1 || p.branchId > 12) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`INVALID_PALACE_BRANCH:${leaf.target}`]) });
+            }
+            const starId = leaf.starId ?? leaf.hostStarId;
+            const xs = evalSupXiangSheng({ starId, branchId: p.branchId });
+            if (xs.result === 'UNRESOLVED') {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([xs.reason ?? 'XIANGSHENG_OPEN']) });
+            }
+            if (xs.result === 'NO_MATCH') {
+                return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze([`XIANGSHENG_MISMATCH:${String(starId)}@${p.branchId}`]) });
+            }
+            results.push({ op: leaf.op, status: 'MATCH', reason: xs.reason });
         } else if (leaf.op === 'supgrp_cohost') {
             if (!active?.has(SUPGRP_DECISION_KEY)) {
                 return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`P2_DECISION_NOT_ACTIVE:${SUPGRP_DECISION_KEY}`]) });

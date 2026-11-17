@@ -1,0 +1,530 @@
+{
+  "artifactId": "vn-tam-hop-foundation-audit-v1",
+  "schemaVersion": "1.0.0",
+  "generatedDate": "2026-11-18",
+  "worktreeBranch": "feat/anti2-foundation-and-wave13",
+  "auditedBaselineCommit": "fe40f2c8",
+  "schoolId": "vn-tam-hop-default",
+  "posture": {
+    "auditScope": "LAYER_1_FOUNDATION_AND_SCHOOL_CONSISTENCY",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "engineMutationApplied": false,
+    "tuviRulesUntouched": true
+  },
+  "auditedFiles": {
+    "engine": [
+      "backend/src/engine/tuviRules.mjs",
+      "backend/src/engine/schoolProfile.js",
+      "backend/src/engine/palaceRelation.js",
+      "backend/src/engine/starCatalog.js",
+      "backend/src/engine/constants.js",
+      "backend/src/engine/lunar.js",
+      "backend/src/engine/hourBranch.js",
+      "backend/src/engine/palaceCatalog.js",
+      "backend/src/engine/normalizeChart.js",
+      "backend/src/engine/chartInput.js",
+      "backend/src/engine/calculationIdentity.js",
+      "backend/src/engine/starNames.js",
+      "backend/src/engine/formulaRelations.js",
+      "backend/src/engine/conditionEval.js",
+      "backend/src/engine/chartQuery.js",
+      "backend/src/engine/ruleEngine.js"
+    ],
+    "calendar": [
+      "backend/src/calendar/b3Calendar.js"
+    ],
+    "serviceAndRouteCallers": {
+      "absentRequestedFileNote": "backend/src/engine/tuviService.js does not exist anywhere in the repository; runtime chart calculation is invoked directly by route/interpretation adapters without passing a custom 8th schoolProfile argument.",
+      "actualCallers": [
+        "backend/src/routes/chartRoutes.js",
+        "backend/src/routes/contextualRoutes.js",
+        "backend/src/interpretation/analyze.js",
+        "backend/src/knowledge/semantics/interpretationV3/natalCast.js"
+      ]
+    },
+    "dataTables": [
+      "backend/src/data/tuHoaMap.json",
+      "backend/src/data/starStatus.json",
+      "backend/src/data/placementReference.json",
+      "backend/src/data/tuviRing.json",
+      "backend/src/data/phuRing.json",
+      "backend/src/data/tsArray.json",
+      "backend/src/data/locMap.json",
+      "backend/src/data/bsArray.json",
+      "backend/src/data/khoiMap.json",
+      "backend/src/data/vietMap.json",
+      "backend/src/data/NAP_AM_MAP.json",
+      "backend/src/data/brightness-profiles/rt-engine-convention.v1.json",
+      "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+      "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json",
+      "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+      "backend/src/knowledge/tuHoa/profiles.v1.json",
+      "backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json"
+    ],
+    "domainContractsAndConsumers": [
+      "backend/src/knowledge/semantics/domainContracts/supBr.js",
+      "backend/src/knowledge/semantics/domainContracts/supCtx.js",
+      "backend/src/knowledge/semantics/domainContracts/supSet.js",
+      "backend/src/knowledge/semantics/domainContracts/supGrp.js",
+      "backend/src/knowledge/semantics/domainContracts/supportingPendingEval.js",
+      "backend/src/knowledge/semantics/domainContracts/contracts.js",
+      "backend/src/knowledge/semantics/domainContracts/blockerGroups.js",
+      "backend/src/knowledge/semantics/domainContracts/d1Brightness.js",
+      "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+      "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_BRIGHTNESS.md",
+      "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md",
+      "backend/src/knowledge/semantics/domainContracts/p2-brightness-decisions.v1.json",
+      "backend/src/knowledge/semantics/domainContracts/p2-domain-decisions.v1.json",
+      "backend/src/knowledge/semantics/contextualProfile.js",
+      "backend/src/knowledge/semantics/contextualQuality.js",
+      "backend/src/knowledge/conditional/contract.js",
+      "backend/src/data/formulaV1.mjs",
+      "backend/src/knowledge/editorial/vnEditorialRecommendation.js"
+    ],
+    "researchArtifacts": [
+      "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+      "docs/engineering/classical-source-research/external-ziwei-deep-comparison-v2/engine-comparison-matrix.json",
+      "docs/engineering/classical-source-research/external-ziwei-deep-comparison-v2/patterns-and-classics-audit.json",
+      "docs/engineering/classical-source-research/evidence-candidates-and-handoffs-v1/HANDOFF_ANTI_2.md",
+      "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+      "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+      "docs/knowledge/research/v3-f01-source-closure/THIEN_QUY_SOURCE_AUDIT.md",
+      "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md",
+      "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md",
+      "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md",
+      "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.md",
+      "docs/knowledge/schools.json"
+    ]
+  },
+  "quantitativeSummary": {
+    "placedStarsPerChart": {
+      "total": 97,
+      "majors": 14,
+      "goods": 48,
+      "bads": 35
+    },
+    "starCatalogEntries": {
+      "total": 99,
+      "chinh_tinh": 14,
+      "tu_hoa": 4,
+      "phu_tinh": 79,
+      "marker": 2,
+      "placedVsCatalogMismatches": 0,
+      "starColorsCount": 98,
+      "engineOnlyStarsMissingFromStarColors": [
+        "Thiên Trù"
+      ],
+      "catalogEntriesWithSeededElementStatusUnknown": 84
+    },
+    "stateSpacesChecked": {
+      "chinhTinhCucDayStates": 150,
+      "chinhTinhStarPalaceCells": 2100,
+      "tuHoaCanStarCells": 40,
+      "tuHoaUnanimousAcrossProfiles": 36,
+      "tuHoaDisputedCells": 4,
+      "giapTyYearPairs": 60,
+      "hoaLinhValidParityStates": 1440,
+      "anSaoMonthDayBoundaryPairs": 30,
+      "anQuangThienQuyReferenceStates": 360,
+      "thienQuyReverseVsForwardOverlapStates": 60,
+      "thienQuyOverlapDays": [
+        2,
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    "brightnessAndSupportingStats": {
+      "starStatusTotalKeys": 22,
+      "starStatusMajorKeys": 14,
+      "starStatusUnsourcedNonMajorKeys": 8,
+      "starStatusVsRtEngineConventionMatches": 168,
+      "starStatusVsRtEngineConventionTotal": 168,
+      "w2IztroJuan2Cells": 168,
+      "w2IztroJuan2Documented": 159,
+      "w2IztroJuan2Unresolved": 9,
+      "w2IztroJuan2XianOverlay": 15,
+      "w2IztroJuan2Folded": 111,
+      "wqcQingWs2Cells": 168,
+      "wqcQingWs2Documented": 144,
+      "wqcQingWs2Inferred": 24,
+      "supbrJ2Wave3Stars": {
+        "van_khuc": {
+          "documented": 12,
+          "unresolved": 0,
+          "foldedCells": 9,
+          "differsFromRuntimeStarStatusOnBranches": 9
+        },
+        "kinh_duong": {
+          "documented": 8,
+          "unresolved": 4,
+          "impossibleBranches": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "foldedCells": 8
+        },
+        "da_la": {
+          "documented": 8,
+          "unresolved": 4,
+          "impossibleBranches": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "foldedCells": 8
+        }
+      }
+    },
+    "schoolProfileKeys": {
+      "totalConfigKeys": 10,
+      "dynamicallyWiredKeys": 3,
+      "descriptiveMetadataOnlyKeys": 7
+    }
+  },
+  "classification": {
+    "verifiedCrossEngineParity": [
+      {
+        "id": "PARITY-MENH-THAN",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "Mệnh and Thân anchor formulas from Dần (branch 3) + (anSaoMonth - 1) +/- (hour - 1) match iztro, Renhuai123/ziwei-doushu, Toàn Thư, and T1 for ordinary months.",
+        "details": "posThang = fixChi(3 + anSaoMonth - 1); menh = fixChi(posThang - (hour - 1)); than = fixChi(posThang + (hour - 1)). Thân always falls on one of the 6 even offsets from Mệnh (0: Mệnh, 2: Phúc Đức, 4: Quan Lộc, 6: Thiên Di, 8: Tài Bạch, 10: Phu Thê).",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L69-L71"
+        ]
+      },
+      {
+        "id": "PARITY-PALACE-RING",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "12-palace clockwise ring order matches all comparators.",
+        "details": "boxes[fixChi(menh + i)].cungName = CUNG_CHUC[i] assigns MỆNH, PHỤ MẪU, PHÚC ĐỨC, ĐIỀN TRẠCH, QUAN LỘC, NÔ BỘC, THIÊN DI, TẬT ÁCH, TÀI BẠCH, TỬ TỨC, PHU THÊ, HUYNH ĐỆ clockwise around Địa Chi 1..12, aligned with palaceCatalog.js FUNCTION_PALACES (using NÔ BỘC / PHU THÊ VN labels).",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L109",
+          "backend/src/engine/constants.js#L6",
+          "backend/src/engine/palaceCatalog.js#L1-L64"
+        ]
+      },
+      {
+        "id": "PARITY-NGU-HO-DON-CUC",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "Ngũ Hổ Độn palace stems and Nạp Âm Cục derivation (2/3/4/5/6) match NAP_AM_MAP.json, iztro, and ziwei-doushu across all 60 Giáp Tý pairs.",
+        "details": "Mệnh palace stem + branch Nạp Âm maps cleanly to Thủy Nhị Cục (2), Mộc Tam Cục (3), Kim Tứ Cục (4), Thổ Ngũ Cục (5), Hỏa Lục Cục (6).",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L44-L60",
+          "backend/src/engine/tuviRules.mjs#L73-L80",
+          "backend/src/data/NAP_AM_MAP.json"
+        ]
+      },
+      {
+        "id": "PARITY-14-CHINH-TINH",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "All 14 Chính Tinh branch placements match across all 150 (cucId, day) states (2,100 star-palace cells).",
+        "details": "An Tử Vi classical quotient/remainder placement across cucId in {2,3,4,5,6} and day in 1..30 plus Thiên Phủ mirror fixChi(18 - tuViPos) and tuviRing / phuRing offsets match iztro, ziwei-doushu, Toàn Thư, and T1.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L120-L133",
+          "backend/src/data/tuviRing.json",
+          "backend/src/data/phuRing.json"
+        ]
+      },
+      {
+        "id": "PARITY-CORE-SUPPORTING-RINGS",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "Core month/hour/year supporting stars and 12-stage rings match cross-engine branch formulas.",
+        "details": "Exact branch parity verified for Lộc Tồn, Kình Dương (+1), Đà La (-1), Quốc Ấn (+8 / fixChi(locPos - 4)), Đường Phù (-7), Thiên Quan, Thiên Phúc, Tả Phù (Thìn + month - 1), Hữu Bật (Tuất - month + 1), Văn Xương (Tuất - hour + 1), Văn Khúc (Thìn + hour - 1), Địa Không (Hợi - hour + 1), Địa Kiếp (Hợi + hour - 1), Thai Phụ (Khúc + 2), Phong Cáo (Khúc - 2), Ân Quang (Xương + day - 2), Tam Thai (Tả Phù + day - 1), Bát Tọa (Hữu Bật - day + 1), Thiên Tài (Mệnh + yearChi - 1), Thiên Thọ (Thân + yearChi - 1), Thiên Thương (Mệnh + 5), Thiên Sứ (Mệnh + 7), Long Trì (Thìn + yearChi - 1), Phượng Các (Tuất - yearChi + 1), Giải Thần (Tuất - yearChi + 1; year-branch Niên Giải), Thiên Khốc (Ngọ - yearChi + 1), Thiên Hư (Ngọ + yearChi - 1), Đào Hoa, Hồng Loan (Mão - yearChi + 1), Thiên Hỷ (Hồng Loan + 6), Cô Thần, Quả Tú, Thiên Mã, Hoa Cái, Kiếp Sát, Phá Toái, Thiên Hình (Dậu + month - 1), Thiên Diêu (Sửu + month - 1), Thiên Y (Sửu + month - 1), Thiên Giải (Thân + month - 1), Địa Giải (Mùi + month - 1), Thiên Không (yearChi + 1), Tràng Sinh 12 (Thủy/Thổ co-palace at Thân, direction isThuan), Bác Sĩ 12 (starts at Lộc Tồn, direction isThuan, terminates at Quan Phủ / 官府), and Tuần/Triệt 2-branch masks.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L135-L266",
+          "backend/src/data/locMap.json",
+          "backend/src/data/tsArray.json",
+          "backend/src/data/bsArray.json"
+        ]
+      },
+      {
+        "id": "PARITY-PALACE-GEOMETRY",
+        "area": "palaceRelationsAndGeometry",
+        "summary": "Tam Hợp, Xung Chiếu, Giáp cung, Nhị Hợp, and Tam Phương Tứ Chính branch arithmetic obey canonical Z_12 cyclic identities.",
+        "details": "For every branch b in 1..12: Tam Hợp partners [wrap(b+4), wrap(b-4)] partition the 12 branches into 4 disjoint elemental triads (Thủy {9,1,5}, Hỏa {3,7,11}, Kim {6,10,2}, Mộc {12,4,8}); Xung Chiếu wrap(b+6) is an involution with gcd/order 2; Giáp [wrap(b-1), wrap(b+1)] covers adjacent palaces; Nhị Hợp pairs {1,2}, {3,12}, {4,11}, {5,10}, {6,9}, {7,8} satisfy sum ≡ 3 mod 12; Tam Phương Tứ Chính contains 4 distinct branches [b, b+4, b-4, b+6].",
+        "codeRefs": [
+          "backend/src/engine/palaceRelation.js#L1-L84"
+        ]
+      },
+      {
+        "id": "PARITY-TU-HOA-DEFAULT",
+        "area": "tuHoaNatalAssociations",
+        "summary": "tuHoaMap.json matches IZTRO_DOC / RUNTIME_ENGINE / ziwei-doushu default SI_HUA_TABLE across all 40 cells and agrees on 36/40 cells across all 4 D-3 classical profiles.",
+        "details": "All 4 D-3 profiles (MING_W1_AI, QING_WS2, T1_TANBIEN, IZTRO_DOC/RUNTIME_ENGINE) agree unanimously on Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh (Lộc=Thái Dương, Quyền=Vũ Khúc), Tân (Lộc=Cự Môn, Khoa=Văn Khúc, Kỵ=Văn Xương), Nhâm (Lộc=Thiên Lương, Quyền=Tử Vi, Kỵ=Vũ Khúc), and Quý.",
+        "codeRefs": [
+          "backend/src/data/tuHoaMap.json",
+          "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+          "backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json"
+        ]
+      }
+    ],
+    "deliberateVnTamHopDefaultSchoolDifferences": [
+      {
+        "id": "DIFF-LEAP-MONTH-DAY15",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "Leap month splits strictly at lunarDay < 15 vs >= 15 (day 15 advances to month + 1, 12L wraps to 1).",
+        "vsComparators": "Matches iztro half-month convention and DEFAULT_SCHOOL.leapMonth = 'day15'; diverges from Renhuai123/ziwei-doushu 'split' mode which keeps day === 15 in the prior month (rawLunarDay > 15) and from Zhongzhou/pure-prev/next-month variants.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L22-L26",
+          "backend/src/engine/schoolProfile.js#L21-L22"
+        ]
+      },
+      {
+        "id": "DIFF-TY-HOUR-NO-SPLIT",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "Giờ Tý maps both 23h and 0h to branch 1 (Tí) without advancing the lunar day (tyHour = 'keepSolarDate').",
+        "vsComparators": "Matches iztro single-Zishi / keepSolarDate baseline; diverges from ziwei-doushu default lateZishi: 'next-day' (and distinguishes Early/Late Rat split).",
+        "codeRefs": [
+          "backend/src/engine/hourBranch.js#L1-L9",
+          "backend/src/engine/schoolProfile.js#L23-L24"
+        ]
+      },
+      {
+        "id": "DIFF-CALENDAR-UTC7-TET",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "Vietnamese UTC+7 civil lunar calendar with Tết year boundary (not Lập Xuân), astronomical overrides, and BOUNDARY_UNCERTAIN fail-closed flag.",
+        "vsComparators": "Hồ Ngọc Đức tables covering TK13..TK22 in lunar.js, gated to 1960-01-01..2199-12-31 in chartInput.js / b3Calendar.js.",
+        "codeRefs": [
+          "backend/src/engine/lunar.js#L1-L137",
+          "backend/src/engine/chartInput.js#L1-L88",
+          "backend/src/calendar/b3Calendar.js#L1-L154"
+        ]
+      },
+      {
+        "id": "DIFF-BAN-MENH-THUAN-LY",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "Vietnamese Bản Mệnh vs Cục ngũ hành relation labels (5 states) and Thuận/Nghịch Lý polarity-match rule.",
+        "vsComparators": "thuanLy tests Year-stem polarity === Mệnh-branch polarity (Vietnamese school heuristic), contrasting with Qing/H-HOUR Hour-branch vs Mệnh-branch checks.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L81-L107"
+        ]
+      },
+      {
+        "id": "DIFF-DAI-HAN-MODERN",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "Đại Hạn starts at Mệnh (cucId + i*10, direction isThuan), matching modern/iztro/T1 Preferred.",
+        "vsComparators": "Differs from classical Quanshu DV-1 adjacent-palace Đại Hạn progression (modeled separately in semantics/classicalMajor.js).",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L112-L114"
+        ]
+      },
+      {
+        "id": "DIFF-HOA-LINH-HYBRID",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "Hỏa Tinh and Linh Tinh use a composite hybrid: Quanshu/iztro Dậu/Tuất start for Hợi-Mão-Mùi combined with T1 isThuan (gender + year polarity) direction reversal.",
+        "vsComparators": "Pure Quanshu/iztro always steps Hỏa clockwise and Linh counter-clockwise regardless of gender/yin-yang; T1 text reverses direction on isThuan but specifies Dần/Tuất for Hợi-Mão-Mùi. B3 matches 1,440/1,440 valid-parity charts under the isThuan branching invariant and diverges from always-forward engines on 168/288 year-triad × hour × gender states.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L170-L179"
+        ]
+      },
+      {
+        "id": "DIFF-THIEN-QUY-REVERSE",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "Thiên Quý counts backward from Văn Khúc: fixChi(vanKhuc - day + 2).",
+        "vsComparators": "Explicitly flagged SOURCE_AMBIGUOUS in THIEN_QUY_SOURCE_AUDIT.md. Standard Quanshu / iztro / ziwei-doushu use forward fixChi(vanKhuc + day - 2). Reverse matches forward on only 60 of 360 (vanKhucPos, day) combinations (lunar days 2, 8, 14, 20, 26).",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L207",
+          "docs/knowledge/research/v3-f01-source-closure/THIEN_QUY_SOURCE_AUDIT.md"
+        ]
+      },
+      {
+        "id": "DIFF-THIEN-TRU-QUY-TUAT",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "Thiên Trù for Quý stem places at Tuất (11) per T1 §8.32.",
+        "vsComparators": "Matches 9/10 stems across comparators; diverges on Quý (9) where iztro / ziwei-doushu place Thiên Trù at Hợi (12).",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L218"
+        ]
+      },
+      {
+        "id": "DIFF-KHOI-VIET-HYBRID",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "Thiên Khôi / Thiên Việt combines WS2/iztro Canh = Sửu/Mùi with Bính-Đinh = Hợi/Dậu and Tân = Ngọ/Dần.",
+        "vsComparators": "T1 sets Canh = Ngọ/Dần; ziwei-doushu qs1 sets Tân = Dần/Ngọ; literal WS2 verse reads Bính-Đinh Hợi/Tuất (🐷🐶).",
+        "codeRefs": [
+          "backend/src/data/khoiMap.json",
+          "backend/src/data/vietMap.json"
+        ]
+      },
+      {
+        "id": "DIFF-CHU-MENH-CHU-THAN",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "Chủ Mệnh defaults to 'yearChi' (Sơn Khiêm / Toàn Tập); Chủ Thân Ngọ (7) uses 'Linh Tinh' (VN consensus).",
+        "vsComparators": "Toàn Thư, T1, iztro, ziwei-doushu, and Trung Châu derive Chủ Mệnh from Mệnh branch ('menhChi') and place Chủ Thân at Ngọ as 'Hỏa Tinh'. Setting chuMenhBy='menhChi' is supported via schoolProfile; chuThanNgo='Linh Tinh' is hardcoded in tuviRules.mjs.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L268-L274",
+          "backend/src/engine/schoolProfile.js#L9-L12"
+        ]
+      },
+      {
+        "id": "DIFF-VN-NATAL-STAR-INVENTORY",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "VN Tam Hợp natal inventory includes Thái Tuế 12, Đẩu Quân, natal Thiên/Nguyệt Đức (Tị start), Văn Tinh, Lưu Hà (t1-tan-bien-8-31), Thiên La (5), Địa Võng (11) and omits Tướng Tiền 12, monthly Giải Thần, Thiên Vu, Thiên Nguyệt, Âm Sát, year Phi Liêm, and suiPo±1 Đại Hao.",
+        "vsComparators": "Nguyệt Đức in B3 starts at Tị + chi (VN natal convention) vs Quanshu annual Tí start. Lưu Hà uses t1-tan-bien-8-31 (OD-CALC-LH-01) over b3-legacy-initial (which differed on Đinh, Canh, Tân). Giải Thần in tuviRules.mjs is strictly Niên Giải (Tuất - yearChi + 1).",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L151-L243",
+          "backend/src/engine/schoolProfile.js#L13-L42"
+        ]
+      },
+      {
+        "id": "DIFF-BRIGHTNESS-PROVENANCE-ISOLATION",
+        "area": "brightnessTuanTrietAndStarGroups",
+        "summary": "starStatus.json mirrors T1 §3 for 14 major stars (168/168 match rt-engine-convention.v1.json) plus 8 unsourced non-major rows, while V3 domain contracts fail closed and never consume starStatus.json.",
+        "vsComparators": "vs wqc-qing-ws2.v1.json: 16-17 hard polarity conflicts on 14 majors; vs w2-iztro-juan2.v1.json: 13 confirmed + 7 open conflicts. The 8 non-major starStatus.json rows (Văn Xương, Văn Khúc, Thiên Mã, Lộc Tồn, 4 Tứ Hóa) are marked 'chưa có nguồn' under MDC-P2BR/1#P2-D6-LABELS. Under supBr.js (MDC-SUPBR/1), Văn Khúc differs from J2 (supbr-j2-wave3.v1.json) on 9/12 branches; Kình Dương (8 reachable, 4 impossible [3,6,9,12]) and Đà La (8 reachable, 4 impossible [1,4,7,10]) are absent from starStatus.json and gated behind DK.SUP_BR.",
+        "codeRefs": [
+          "backend/src/data/starStatus.json",
+          "backend/src/data/brightness-profiles/rt-engine-convention.v1.json",
+          "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+          "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json",
+          "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+          "backend/src/knowledge/semantics/domainContracts/supBr.js",
+          "backend/src/knowledge/semantics/domainContracts/d1Brightness.js"
+        ]
+      },
+      {
+        "id": "DIFF-TUAN-TRIET-MARKER-REFUSAL",
+        "area": "brightnessTuanTrietAndStarGroups",
+        "summary": "Tuần and Triệt are emitted as symmetric box flags (isTuan / isTriet) with no Chính/Bàng asymmetry or age-30 decay, and V3 semantic conditional contracts refuse them as SP-01 non-star markers.",
+        "vsComparators": "Vietnamese folk/T1 practice often treats pre-30 vs post-30 Tuần/Triệt dominance or Chính/Bàng weighting; Layer 1 emits unweighted boolean flags and conditional/contract.js blocks marker evaluation until an explicit marker-rule contract is adopted.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L262-L266",
+          "backend/src/knowledge/conditional/contract.js"
+        ]
+      },
+      {
+        "id": "DIFF-STAR-GROUPS-STRICT-BOUNDS",
+        "area": "brightnessTuanTrietAndStarGroups",
+        "summary": "Classical star-group sets are kept strictly partitioned in V3 domain contracts, contrasting with legacy formulaV1 / contextualProfile groupings.",
+        "vsComparators": "supSet.js enforces JI-B' (6 Lục Cát + Thiên Mã = 7 stars), holds Lộc Tồn / Tử Vi / Thiên Phủ / Thái Dương / Thái Âm unresolved outside JI-B', and separates Tứ Sát (SUPSET_SISHA: Kình, Đà, Hỏa, Linh) from Lục Sát / Không Kiếp (contextualProfile.js MALEFIC_STARS = 6 Sát) and formulaV1.mjs SAT (6 Sát + Hóa Kỵ = 7). supGrp.js strictly isolates 10 allowed pairs and 2 never-co-host pairs (Kình/Đà, Khôi/Việt).",
+        "codeRefs": [
+          "backend/src/knowledge/semantics/domainContracts/supSet.js",
+          "backend/src/knowledge/semantics/domainContracts/supGrp.js",
+          "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md",
+          "backend/src/knowledge/semantics/contextualProfile.js#L54",
+          "backend/src/data/formulaV1.mjs#L10"
+        ]
+      },
+      {
+        "id": "DIFF-TU-HOA-FOUR-DISPUTED-CELLS",
+        "area": "tuHoaNatalAssociations",
+        "summary": "Layer 1 attaches tuHoaMap.json (IzTro / Runtime convention) onto boxes[].goodStars (Hóa Lộc/Quyền/Khoa) and boxes[].badStars (Hóa Kỵ), while V3 D-3 semantics fail-closed on the 4 school-disputed cells.",
+        "vsComparators": "Disputed cells across MING_W1_AI, QING_WS2, T1_TANBIEN, and IZTRO_DOC/RUNTIME_ENGINE: (1) Canh Khoa; (2) Canh Kỵ; (3) Tân Quyền; (4) Nhâm Khoa (exact carrier disagreements across all 5 registered D3 profiles are asserted in vnTamHopFoundation.test.mjs). Note cross-school-disputes.json also documents Canh Arm 3, Canh Arm 4, and Mậu Hữu Bật vs Thiên Cơ Kỵ variants outside tuHoaMap.json.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L251-L260",
+          "backend/src/data/tuHoaMap.json",
+          "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+          "backend/src/knowledge/tuHoa/profiles.v1.json",
+          "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json"
+        ]
+      }
+    ],
+    "codeCleanlinessAndDocumentationNotes": [
+      {
+        "id": "NOTE-SCHOOL-PROFILE-WIRING-3-VS-7",
+        "area": "schoolProfileSwitchWiringAndBoundaries",
+        "summary": "Only 3 of 10 DEFAULT_SCHOOL config keys dynamically alter calculateTuVi output; 7 keys are descriptive metadata constants.",
+        "wiredKeys": [
+          "chuMenhBy",
+          "vanTinhNham",
+          "luuHaTable"
+        ],
+        "descriptiveMetadataKeys": [
+          "chuThanNgo",
+          "ducBy",
+          "phaToaiBy",
+          "duongPhuBy",
+          "leapMonth",
+          "tyHour",
+          "thienThuongSwap"
+        ],
+        "validationNote": "resolveSchool throws RangeError on unknown luuHaTable, whereas calculateTuVi does not validate unrecognized chuMenhBy values (any value !== 'menhChi' falls through to yearChi) or invalid gender values beyond === 1 / === -1.",
+        "codeRefs": [
+          "backend/src/engine/schoolProfile.js#L1-L49",
+          "backend/src/engine/tuviRules.mjs#L221-L274",
+          "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+        ]
+      },
+      {
+        "id": "NOTE-HOA-LINH-DEAD-ISDUONG-BRANCH",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "tuviRules.mjs lines 172-176 contain an identical if (isDuong) ... else ... block for Hỏa/Linh start positions; actual direction is determined at line 178 via if (!isThuan).",
+        "decision": "Preserved untouched so existing research audits and exact line citations remain valid; parity behavior is 100% deterministic across all 1,440 valid-parity inputs.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L170-L179"
+        ]
+      },
+      {
+        "id": "NOTE-DUAL-STAR-INTERLEAVING",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "tuviRules.mjs loops i=0..11 placing both tuviRing and phuRing in one pass, producing reverse array emission order in dual-star boxes relative to separate-loop engines (Thiên Phủ before Vũ Khúc at Mệnh in Tử Phủ/Vũ Phủ cases, etc.), though semantic sets are order-independent.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L130-L133"
+        ]
+      },
+      {
+        "id": "NOTE-QUAN-PHU-STAR-ARRAY-PLACEMENT",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "Thái Tuế ring places 'Quan Phù' (starId: quan_phu_f9) into goodStars (while Bác Sĩ ring's 'Quan Phủ' starId: quan_phu_1ee7 is placed in badStars); preserved as existing UI/bucket convention.",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L151-L157",
+          "backend/src/engine/tuviRules.mjs#L143-L148"
+        ]
+      },
+      {
+        "id": "NOTE-UNUSED-MENH-PARAM-AND-PARITY-UNCHECKED",
+        "area": "menhThanCucAndPalaceStructure",
+        "summary": "computeCanChiForBoxes(boxes, canYearIndex, menh) declares an unused 3rd parameter 'menh', and calculateTuVi does not reject impossible (canYearIndex, chiYearIndex) opposite-parity pairs (falling back to 'Kim Bạch Kim' in NAP_AM_MAP lookup).",
+        "codeRefs": [
+          "backend/src/engine/tuviRules.mjs#L44-L53",
+          "backend/src/engine/tuviRules.mjs#L81-L88"
+        ]
+      },
+      {
+        "id": "NOTE-STAR-COLORS-AND-CATALOG-ELEMENT-UNKNOWN",
+        "area": "majorAndSupportingStarPlacement",
+        "summary": "constants.js STAR_COLORS defines 98 entries (omitting Thiên Trù, explicitly tracked via ENGINE_ONLY_STARS in starCatalog.js); 84 of 99 starCatalog entries report elementStatus: 'unknown' because only 14 majors + Lộc Tồn have seeded elements.",
+        "codeRefs": [
+          "backend/src/engine/constants.js",
+          "backend/src/engine/starCatalog.js"
+        ]
+      },
+      {
+        "id": "NOTE-PALACE-RELATION-TERM-DIVERGENCE",
+        "area": "palaceRelationsAndGeometry",
+        "summary": "palaceRelation.js tamHop(b) excludes the origin branch (2 partner branches: [b+4, b-4]) whereas formulaRelations.js tamHop(b) returns 3 branches ([b, b+4, b-4]); ruleEngine.js separates tam_hop (3), tam_hop_partners (2), aspect (3), and tam_phuong_tu_chinh (4).",
+        "codeRefs": [
+          "backend/src/engine/palaceRelation.js#L26-L51",
+          "backend/src/engine/formulaRelations.js#L22-L25",
+          "backend/src/engine/ruleEngine.js#L35-L51"
+        ]
+      },
+      {
+        "id": "NOTE-SUPCTX-MINOR-COUNT-DOC-DRIFT",
+        "area": "brightnessTuanTrietAndStarGroups",
+        "summary": "supCtx.js lists 13 named minor stars in SUPCTX_MINOR_STARS (6 Lục Cát + Lộc Tồn + 6 Sát), whereas contracts.js line 213 prose describes '14 main + 14 named minor stars' (with context-specific extra stars handled via entryExtraStars).",
+        "codeRefs": [
+          "backend/src/knowledge/semantics/domainContracts/supCtx.js",
+          "backend/src/knowledge/semantics/domainContracts/contracts.js#L213"
+        ]
+      },
+      {
+        "id": "NOTE-TUVI-SERVICE-ABSENT",
+        "area": "schoolProfileSwitchWiringAndBoundaries",
+        "summary": "No backend/src/engine/tuviService.js file exists; callers live in chartRoutes.js, contextualRoutes.js, analyze.js, and natalCast.js.",
+        "codeRefs": [
+          "backend/src/routes/chartRoutes.js",
+          "backend/src/routes/contextualRoutes.js",
+          "backend/src/interpretation/analyze.js",
+          "backend/src/knowledge/semantics/interpretationV3/natalCast.js"
+        ]
+      }
+    ]
+  }
+}

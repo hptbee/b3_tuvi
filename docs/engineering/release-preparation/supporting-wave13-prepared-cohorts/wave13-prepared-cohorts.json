@@ -1,0 +1,589 @@
+{
+  "schema": "b3.supporting-wave13-prepared-cohorts/1",
+  "status": "PENDING_SUPCTX_AND_SUPBR_ADOPTION",
+  "registeredInV3Release": false,
+  "about": "2 immediately actionable Wave 3/12 SOURCE_READY supporting cohorts (P2:loc_ton:thien_di:1 standalone J2:706 excluding J3:510; P2:van_khuc:phu_mau:1 dual-gated J2:837 under MDC-SUPBR/1 + MDC-SUPCTX/1), with verified ENGINE_CAST controls, clean 8-field Vietnamese editorial, OD-H5-SCOPE-01 phu_mau notice, sentenceMap, and READY_PENDING_DECISION p2Unit trees.",
+  "count": 2,
+  "cohorts": [
+    {
+      "unitId": "P2:loc_ton:thien_di:1",
+      "starId": "loc_ton",
+      "palace": "thien_di",
+      "tier": "CLEAN",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2"
+      ],
+      "requiredContracts": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "source": "J2",
+      "j2Line": 706,
+      "j2LineSha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088",
+      "clause": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。",
+      "baseSegments": [
+        "祿存出外衣祿遂心"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "TRAVEL",
+        "WEALTH"
+      ],
+      "j3AttributionExcluded": true,
+      "j3Note": "Standalone J2:706 cohort; excludes J3:510 (derived-juan3.txt:510 祿存子午位遷移身命逢之利祿宜), which lies outside MDC-SUPCTX/1 J2:553-847 scope and carries unresolved THAN_SCOPE_MENH_COMMA_THAN, BRANCH_TERM, and J3_LOCATOR_SUPPORT blockers.",
+      "odH5PhuMauNoticeRequired": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 10,
+            "year": 1984,
+            "hour": 4,
+            "gender": "nam"
+          },
+          "branchId": 3,
+          "branchName": "Dần",
+          "hostPresent": true,
+          "palaceStars": [
+            "tu_vi",
+            "thien_phu",
+            "loc_ton",
+            "bac_si",
+            "huu_bat",
+            "thien_ma",
+            "tang_mon",
+            "co_than"
+          ],
+          "oppositeBranchId": 9,
+          "oppositeStars": [
+            "that_sat",
+            "van_xuong",
+            "thai_phu",
+            "bat_toa",
+            "thien_tai",
+            "phi_liem",
+            "bach_ho"
+          ],
+          "hostMalefic6Matched": [],
+          "tamPhuongMalefic6Matched": [],
+          "note": "Loc Ton in Thien Di (Dan); zero of the 6 malefics in host or anywhere in tam phuong tu chinh."
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "hostPresent": false,
+          "palaceStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "oppositeBranchId": 1,
+          "oppositeStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "hostMalefic6Matched": [],
+          "tamPhuongMalefic6Matched": [
+            "linh_tinh"
+          ],
+          "note": "Loc Ton absent from Thien Di (sits in opposite Menh palace)."
+        },
+        "exclusion": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 5,
+            "year": 1984,
+            "hour": 18,
+            "gender": "nam"
+          },
+          "branchId": 3,
+          "branchName": "Dần",
+          "hostPresent": true,
+          "palaceStars": [
+            "loc_ton",
+            "bac_si",
+            "thien_ma",
+            "thien_quy",
+            "thien_tho",
+            "tang_mon",
+            "dia_khong",
+            "co_than"
+          ],
+          "oppositeBranchId": 9,
+          "oppositeStars": [
+            "thai_duong",
+            "cu_mon",
+            "thien_tai",
+            "phi_liem",
+            "bach_ho",
+            "dia_kiep",
+            "hoa_ky"
+          ],
+          "hostMalefic6Matched": [
+            "dia_khong"
+          ],
+          "tamPhuongMalefic6Matched": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "note": "Loc Ton + Dia Khong in Thien Di -> EXCLUDED under SUP-EX1."
+        },
+        "tamPhuongUnresolved": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 12,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": true,
+          "palaceStars": [
+            "thai_am",
+            "thien_dong",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thai_phu",
+            "hoa_khoa",
+            "thien_khong"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "long_duc",
+            "thien_giai",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "hostMalefic6Matched": [],
+          "tamPhuongMalefic6Matched": [
+            "linh_tinh"
+          ],
+          "note": "Loc Ton in Thien Di (Ti), zero of the 6 malefics in host, Linh Tinh in tam hop (Than) -> UNRESOLVED (HOI_OUTSIDE_HOST) under SUP-ZONE."
+        }
+      },
+      "expectedStatuses": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH",
+        "exclusion": "EXCLUDED",
+        "tamPhuongUnresolved": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Thiên Di chủ ra ngoài cơm áo, bổng lộc được như ý.",
+          "Sách ghi thêm rằng khi hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì khi giao thiệp với người ngoài nhiều điều không vừa ý."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Thiên Di và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp tại bản cung hoặc trong tam phương tứ chính của cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bất lợi (giao thiệp với người nhiều điều bất mãn, không vừa ý). Nếu các sát tinh này chỉ xuất hiện ở cung đối diện hoặc hai cung tam hợp mà không có tại bản cung thì giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời đoán chắc chắn về tài lộc hay quan hệ giao tế của một người cụ thể.",
+        "detailVi": "“Y lộc toại tâm” chỉ cơm áo, bổng lộc được toại nguyện, vừa lòng; vế bất lợi “dữ nhân đa bất túc ý” chỉ sự không vừa ý trong quan hệ với người ngoài.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Thiên Di; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế thuận về y lộc lẫn vế bất lợi khi hội sáu sát tinh."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Thiên Di chủ ra ngoài cơm áo, bổng lộc được như ý.",
+          "sourceLine": "J2:706",
+          "sourceClause": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm rằng khi hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì khi giao thiệp với người ngoài nhiều điều không vừa ý.",
+          "sourceLine": "J2:706",
+          "sourceClause": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:loc_ton:thien_di:1",
+        "starId": "loc_ton",
+        "palace": "thien_di",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "thien_di",
+              "starId": "loc_ton"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "thien_di",
+              "hostStarId": "loc_ton",
+              "verb": "hoi",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:phu_mau:1",
+      "starId": "van_khuc",
+      "palace": "phu_mau",
+      "tier": "DUAL_SUPBR_SUPCTX",
+      "requiredSupCtxRules": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "source": "J2",
+      "j2Line": 837,
+      "j2LineSha256": "b9ecfcadd2eb48dc8a41c1518896bd5ce84aba60a1f2d361a3064c617c31357f",
+      "clause": "文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。",
+      "baseSegments": [
+        "文曲獨守入廟無刑"
+      ],
+      "brightnessTokens": [
+        "入廟"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "KIN"
+      ],
+      "odH5PhuMauNoticeRequired": true,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+      "engineCastControls": {
+        "positive": {
+          "input": {
+            "name": "c",
+            "day": 28,
+            "month": 5,
+            "year": 1994,
+            "hour": 2,
+            "gender": "nam"
+          },
+          "branchId": 6,
+          "branchName": "Tị",
+          "hostPresent": true,
+          "palaceStars": [
+            "long_duc",
+            "van_khuc",
+            "hong_loan",
+            "thien_tru",
+            "van_tinh",
+            "dai_hao"
+          ],
+          "oppositeBranchId": 12,
+          "oppositeStars": [
+            "tham_lang",
+            "liem_trinh",
+            "thieu_duong",
+            "thien_hy",
+            "thien_giai",
+            "hoa_loc",
+            "tieu_hao",
+            "co_than",
+            "thien_su",
+            "thien_khong",
+            "kiep_sat"
+          ],
+          "hostMalefic6Matched": [],
+          "tamPhuongMalefic6Matched": [
+            "da_la"
+          ],
+          "note": "Van Khuc at Ti (入廟), solo (no main star and no other SUPCTX minor star), zero of the 6 malefics in host or opposite palace (Da La in tam hop disclosed under SUP-ZONE gia)."
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 2,
+          "branchName": "Sửu",
+          "hostPresent": false,
+          "palaceStars": [
+            "cu_mon",
+            "thien_dong",
+            "an_quang",
+            "thien_quy",
+            "hoa_quyen",
+            "kinh_duong",
+            "quan_phu_1ee7",
+            "tang_mon",
+            "dau_quan"
+          ],
+          "oppositeBranchId": 8,
+          "oppositeStars": [
+            "tau_thu",
+            "hoa_cai",
+            "bach_ho",
+            "thien_khoc",
+            "thien_hinh",
+            "thien_su"
+          ],
+          "hostMalefic6Matched": [
+            "kinh_duong"
+          ],
+          "tamPhuongMalefic6Matched": [
+            "kinh_duong",
+            "hoa_tinh"
+          ],
+          "note": "Van Khuc absent from Phu Mau."
+        },
+        "notSoloNegative": {
+          "input": {
+            "name": "c",
+            "day": 25,
+            "month": 4,
+            "year": 1990,
+            "hour": 2,
+            "gender": "nam"
+          },
+          "branchId": 6,
+          "branchName": "Tị",
+          "hostPresent": true,
+          "palaceStars": [
+            "thien_phu",
+            "van_khuc",
+            "tieu_hao",
+            "truc_phu",
+            "pha_toai"
+          ],
+          "oppositeBranchId": 12,
+          "oppositeStars": [
+            "tu_vi",
+            "that_sat",
+            "thien_giai",
+            "van_tinh",
+            "thien_quan",
+            "nguyet_duc",
+            "dai_hao",
+            "tu_phu",
+            "thien_su",
+            "kiep_sat"
+          ],
+          "hostMalefic6Matched": [],
+          "tamPhuongMalefic6Matched": [
+            "kinh_duong"
+          ],
+          "note": "Van Khuc at Ti (入廟) co-hosted with main star Thien Phu -> NO_MATCH (NOT_SOLO)."
+        },
+        "nonMieuNegative": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 11,
+            "year": 1986,
+            "hour": 20,
+            "gender": "nam"
+          },
+          "branchId": 3,
+          "branchName": "Dần",
+          "hostPresent": true,
+          "palaceStars": [
+            "van_khuc",
+            "an_quang",
+            "tieu_hao",
+            "thai_tue"
+          ],
+          "oppositeBranchId": 9,
+          "oppositeStars": [
+            "thien_dong",
+            "thien_luong",
+            "phuong_cac",
+            "thien_ma",
+            "giai_than",
+            "van_tinh",
+            "hoa_loc",
+            "dai_hao",
+            "tue_pha",
+            "thien_hu",
+            "thien_su"
+          ],
+          "hostMalefic6Matched": [],
+          "tamPhuongMalefic6Matched": [
+            "kinh_duong"
+          ],
+          "note": "Van Khuc at Dan (平和 under J2 table, not 入廟), solo -> NO_MATCH (BRIGHTNESS_MISMATCH)."
+        },
+        "exclusion": {
+          "input": {
+            "name": "c",
+            "day": 23,
+            "month": 12,
+            "year": 1984,
+            "hour": 10,
+            "gender": "nam"
+          },
+          "branchId": 10,
+          "branchName": "Dậu",
+          "hostPresent": true,
+          "palaceStars": [
+            "tau_thu",
+            "phuc_duc",
+            "van_khuc",
+            "dao_hoa",
+            "thien_hy",
+            "thien_quy",
+            "thien_phuc",
+            "thien_duc",
+            "hoa_tinh",
+            "luu_ha"
+          ],
+          "oppositeBranchId": 4,
+          "oppositeStars": [
+            "thien_co",
+            "cu_mon",
+            "thieu_am",
+            "ta_phu",
+            "hong_loan",
+            "kinh_duong",
+            "quan_phu_1ee7",
+            "linh_tinh",
+            "thien_su"
+          ],
+          "hostMalefic6Matched": [
+            "hoa_tinh"
+          ],
+          "tamPhuongMalefic6Matched": [
+            "kinh_duong",
+            "da_la",
+            "hoa_tinh",
+            "linh_tinh"
+          ],
+          "note": "Van Khuc at Dau (入廟) + Hoa Tinh in Phu Mau -> EXCLUDED under SUP-EX1 before SUP-SOLO."
+        }
+      },
+      "expectedStatuses": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH",
+        "notSoloNegative": "NO_MATCH",
+        "nonMieuNegative": "NO_MATCH",
+        "exclusion": "EXCLUDED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Văn Khúc độc thủ ở cung Phụ Mẫu mà nhập miếu (tại các chi Sửu, Tị, Dậu) thì không hình khắc cha mẹ.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì cha mẹ đều không chu toàn."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ ngay tại cung Phụ Mẫu ở thế nhập miếu (Sửu, Tị hoặc Dậu theo bảng độ sáng quyển 2) và độc thủ (không có chính tinh và không có các phụ tinh được nêu khác đồng cung); đồng thời không gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp ngay tại bản cung.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung. Khi cung Phụ Mẫu gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bất lợi (cha mẹ đều không chu toàn); nếu các sao này chỉ ở cung đối diện thì giữ trạng thái chưa xác định.",
+        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ (không có chính tinh hay không có sao nào khác), và bảng độ sáng quyển 2 của Văn Khúc khác với một số bảng hiện đại ở một số chi. Đây là lời sách cổ về cung Phụ Mẫu để tham khảo truyền thống, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phụ mẫu câu bất chu toàn” chỉ tình trạng cha mẹ đều không được trọn vẹn, bình yên. Ở các chi không phải nhập miếu của Văn Khúc theo bảng quyển 2 (như vượng, đắc, bình hòa hay hãm địa), câu nguồn này không nêu kết luận riêng.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Văn Khúc nằm ngay trong cung Phụ Mẫu; Văn Khúc chiếu hay hội về cung này không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư. Ý nghĩa chung của Văn Khúc thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Khúc ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế bình hòa khi độc thủ nhập miếu lẫn vế bất lợi nghiêm trọng đối với cha mẹ khi gia sáu sát tinh."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2, Văn Khúc độc thủ ở cung Phụ Mẫu mà nhập miếu (tại các chi Sửu, Tị, Dậu) thì không hình khắc cha mẹ.",
+          "sourceLine": "J2:837",
+          "sourceClause": "文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì cha mẹ đều không chu toàn.",
+          "sourceLine": "J2:837",
+          "sourceClause": "文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:van_khuc:phu_mau:1",
+        "starId": "van_khuc",
+        "palace": "phu_mau",
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPBR_AND_SUPCTX_ADOPTION",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phu_mau",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "brightness",
+              "target": "phu_mau",
+              "star": "van_khuc",
+              "grades": [
+                "入廟"
+              ]
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "phu_mau",
+              "hostStarId": "van_khuc",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "phu_mau",
+              "hostStarId": "van_khuc"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "engineCastVerified": true,
+  "editorialPrepared": true
+}

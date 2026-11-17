@@ -2,7 +2,7 @@
   "schema": "b3.supporting-supctx-prepared-cohorts/1",
   "status": "PENDING_SUPCTX_ADOPTION",
   "registeredInV3Release": false,
-  "about": "11 MDC-SUPCTX/1 downstream prepared supporting cohorts (9 clean + 2 disclosed 有空劫) with J3 non-equivalent relationExtra removed cleanly without modifying frozen contextual-wave-3 bytes.",
+  "about": "13 MDC-SUPCTX/1 downstream prepared supporting cohorts across 12 cells (9 clean + 2 disclosed 有空劫 + 2 loc_ton:dien_trach successor limbs :2/:3) with J3 non-equivalent relationExtra removed cleanly without modifying frozen contextual-wave-3 bytes.",
   "j3AttributionCleanups": [
     "P2:loc_ton:tai_bach:1 (J3:509/563 joint 財宅 + 在命方可喜)",
     "P2:van_khuc:phu_the:1 (J3:330 temporal/different-palace)",
@@ -298,7 +298,7 @@
         ],
         "conditionVi": "Văn Khúc tọa thủ tại cung Thiên Di.",
         "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít được toại chí; khi không có các sao này tại bản cung thì giữ vế ra ngoài gần quý nhân.",
-        "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế thêm cát tinh được tiền của nên vế thuận đó chưa xác định được trên lá số; vế bất lợi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Toại chí” là đạt được điều mình mong muốn.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Khúc nằm ngay trong cung Thiên Di; Văn Khúc chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Khúc thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Văn Khúc.",
@@ -634,7 +634,7 @@
         ],
         "conditionVi": "Lộc Tồn tọa thủ tại cung Phúc Đức.",
         "exclusionVi": "Khi cung Phúc Đức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế thân tâm không yên; khi không có các sao này tại bản cung thì giữ vế bình hòa.",
-        "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế thêm cát tinh có vui có phúc nên vế đó chưa xác định được trên lá số; vế bất lợi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Phúc hậu” là phúc dày, được hưởng nhiều điều tốt.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Phúc Đức; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Lộc Tồn.",
@@ -676,7 +676,7 @@
               "op": "supctx_zone_tail",
               "target": "phuc_duc",
               "hostStarId": "loc_ton",
-              "verb": "gia",
+              "verb": "kien",
               "tailStars": [
                 "kinh_duong",
                 "da_la",
@@ -748,7 +748,7 @@
         ],
         "conditionVi": "Hữu Bật tọa thủ tại cung Phúc Đức.",
         "exclusionVi": "Khi cung Phúc Đức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp tụ họp ngay tại bản cung thì xét theo vế nhọc lòng, kém yên; khi không có các sao này tại bản cung thì giữ vế sinh bình phúc lộc toàn mỹ.",
-        "cautionVi": "Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế thêm cát tinh ít lo nên vế đó chưa xác định được trên lá số; vế bất lợi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tụ lại xét theo chữ “gặp” tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
         "detailVi": "“Phúc lộc toàn mỹ” là phúc và lộc đều đầy đủ, tốt đẹp.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Phúc Đức; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Hữu Bật.",
@@ -790,7 +790,7 @@
               "op": "supctx_zone_tail",
               "target": "phuc_duc",
               "hostStarId": "huu_bat",
-              "verb": "gia",
+              "verb": "kien",
               "tailStars": [
                 "kinh_duong",
                 "da_la",
@@ -862,7 +862,7 @@
         ],
         "conditionVi": "Tả Phù tọa thủ tại cung Tật Ách; câu nguồn nói Tả Phù độc thủ.",
         "exclusionVi": "Chỉ xét vế đơn thủ khi cung Tật Ách không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung xét theo chiều bất lợi.",
-        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác), và vế thêm cát tinh ít tai ách chưa xác định tập cát tinh. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
         "detailVi": "“Bình hòa” là yên ổn, không có gì nặng nề.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Tật Ách; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Tả Phù.",
@@ -905,7 +905,7 @@
               "op": "supctx_zone_tail",
               "target": "tat_ach",
               "hostStarId": "ta_phu",
-              "verb": "gia",
+              "verb": "kien",
               "tailStars": [
                 "kinh_duong",
                 "da_la",
@@ -982,7 +982,7 @@
         ],
         "conditionVi": "Hữu Bật tọa thủ tại cung Tật Ách; câu nguồn nói Hữu Bật độc thủ.",
         "exclusionVi": "Chỉ xét vế đơn thủ khi cung Tật Ách không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung xét theo chiều bất lợi.",
-        "cautionVi": "Sách không định nghĩa “độc thủ” cho sao phụ. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
         "detailVi": "“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Tật Ách; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Hữu Bật.",
@@ -1025,7 +1025,7 @@
               "op": "supctx_zone_tail",
               "target": "tat_ach",
               "hostStarId": "huu_bat",
-              "verb": "gia",
+              "verb": "kien",
               "tailStars": [
                 "kinh_duong",
                 "da_la",
@@ -1101,12 +1101,26 @@
         ],
         "conditionVi": "Tả Phù tọa thủ tại cung Huynh Đệ.",
         "exclusionVi": "Khi cung Huynh Đệ gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít anh em (khoảng hai người); khi không có các sao này tại bản cung thì giữ vế đông anh em, hòa thuận.",
-        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Sách không nói cùng Thiên Đồng là cùng cung hay hội chiếu. Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số.",
+        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất; tuy nhiên vế cùng Thiên Đồng, Văn Xương, Văn Khúc (phạm vi đồng cung hay hội chiếu) và vế bất lợi có Địa Không, Địa Kiếp (phạm vi chữ “có”) vẫn chưa xác định được trên lá số nên vế nền không được xem là vô điều kiện.",
         "detailVi": "“Bất hòa” là không hòa thuận.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Huynh Đệ; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Tả Phù.",
         "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Huynh Đệ trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu. Có nhắc tới trường hợp có Không Kiếp (hữu Không Kiếp) trong đoạn nguồn và giữ nguyên ghi chú minh bạch."
       },
+      "disclosedUnresolvedBranches": [
+        {
+          "clause": "同天同昌曲有四五人",
+          "kind": "FAVOURABLE_COSTAR_BRANCH",
+          "reason": "TAIL_VERB_DONG_AND_COSTAR_SCOPE_UNRESOLVED",
+          "disclosureVi": "Vế cùng Thiên Đồng, Văn Xương, Văn Khúc có bốn, năm người chưa xác định phạm vi đồng cung hay hội chiếu nên giữ trạng thái mở."
+        },
+        {
+          "clause": "有空劫欠力不和",
+          "kind": "UNFAVOURABLE_LIMB",
+          "reason": "TAIL_VERB_HUU_UNRESOLVED",
+          "disclosureVi": "Vế bất lợi có Địa Không, Địa Kiếp thì kém sức, bất hòa dùng động từ “có” nên chưa xác định phạm vi và không làm vế nền trở thành vô điều kiện."
+        }
+      ],
       "sentenceMap": [
         {
           "sentenceIndex": 1,
@@ -1212,12 +1226,26 @@
         ],
         "conditionVi": "Hữu Bật tọa thủ tại cung Huynh Đệ.",
         "exclusionVi": "Khi cung Huynh Đệ gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít anh em (khoảng hai người); khi không có các sao này tại bản cung thì giữ vế đông anh em, hòa thuận.",
-        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Sách không nói cùng các chính tinh là cùng cung hay hội chiếu. Sách không kể tên các sao trong nhóm, không nói gặp ở cùng cung hay hội chiếu và không nói cần đủ hay chỉ một sao, nên các vế có điều kiện chưa xác định được trên lá số.",
+        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất; tuy nhiên vế cùng Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc (phạm vi đồng cung hay hội chiếu) và vế bất lợi có Địa Không, Địa Kiếp (phạm vi chữ “có”) vẫn chưa xác định được trên lá số nên vế nền không được xem là vô điều kiện.",
         "detailVi": "“Hòa mục” là hòa thuận, êm ấm.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Huynh Đệ; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Hữu Bật.",
         "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Huynh Đệ trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu. Có nhắc tới trường hợp có Không Kiếp (hữu Không Kiếp) trong đoạn nguồn và giữ nguyên ghi chú minh bạch."
       },
+      "disclosedUnresolvedBranches": [
+        {
+          "clause": "同府相紫微昌曲有四五人",
+          "kind": "FAVOURABLE_COSTAR_BRANCH",
+          "reason": "TAIL_VERB_DONG_AND_COSTAR_SCOPE_UNRESOLVED",
+          "disclosureVi": "Vế cùng Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc có bốn, năm người chưa xác định phạm vi đồng cung hay hội chiếu nên giữ trạng thái mở."
+        },
+        {
+          "clause": "有空劫欠力不和睦",
+          "kind": "UNFAVOURABLE_LIMB",
+          "reason": "TAIL_VERB_HUU_UNRESOLVED",
+          "disclosureVi": "Vế bất lợi có Địa Không, Địa Kiếp thì kém sức, không hòa thuận dùng động từ “có” nên chưa xác định phạm vi và không làm vế nền trở thành vô điều kiện."
+        }
+      ],
       "sentenceMap": [
         {
           "sentenceIndex": 1,

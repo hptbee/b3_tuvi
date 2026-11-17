@@ -13,9 +13,10 @@ const v3Release = JSON.parse(readFileSync(path.join(root, 'backend/src/knowledge
 const registeredIds = new Set((v3Release.candidates || []).map((c) => c.candidateId));
 const profile = loadSupportingBrightnessProfile(path.join(root, 'backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json'));
 
-test('11 MDC-SUPCTX/1 prepared cohorts remain unregistered and pass real ENGINE_CAST host controls', () => {
+test('13 MDC-SUPCTX/1 prepared cohorts across 12 cells remain unregistered and pass real ENGINE_CAST host controls', () => {
   const doc = JSON.parse(readFileSync(path.join(root, 'docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json'), 'utf8'));
-  assert.equal(doc.count, 11);
+  assert.equal(doc.count, 13);
+  assert.equal(doc.cohorts.length, 13);
   assert.equal(doc.registeredInV3Release, false);
 
   for (const c of doc.cohorts) {
