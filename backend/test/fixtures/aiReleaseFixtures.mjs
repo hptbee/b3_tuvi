@@ -40,13 +40,16 @@ export const COMMITTED_PROFILES = Object.freeze([
     // OD-REV-FABLE52-01: Claude Fable 5.2 (thinking effort low), legacy escalation reviewer.
     Object.freeze({ profileId: 'claude-fable52-escalation', provider: 'anthropic', model: 'claude-fable-5-2', tier: 'escalation' }),
     // OD-REV-CARBON-01: Google Gemini 4 Carbon (Medium), replacing Claude Fable Low for new escalations.
-    Object.freeze({ profileId: 'carbon-medium-escalation', provider: 'google', model: 'gemini-4-carbon-medium', tier: 'escalation' })
+    Object.freeze({ profileId: 'carbon-medium-escalation', provider: 'google', model: 'gemini-4-carbon-medium', tier: 'escalation' }),
+    // OD-REV-DEFAULT-AGY-01: Google Gemini 4 Carbon (High), replacing Claude Opus as primary default reviewer.
+    Object.freeze({ profileId: 'carbon-high-editorial', provider: 'google', model: 'gemini-4-carbon-high', tier: 'default' })
 ]);
 const COMMITTED_DECISION_IDS = Object.freeze({
     'claude-opus-editorial': 'OD-P2-02',
     'claude-fable-escalation': 'OD-P2-02',
     'claude-fable52-escalation': 'OD-REV-FABLE52-01',
-    'carbon-medium-escalation': 'OD-REV-CARBON-01'
+    'carbon-medium-escalation': 'OD-REV-CARBON-01',
+    'carbon-high-editorial': 'OD-REV-DEFAULT-AGY-01'
 });
 /** Asserts that the committed registry holds exactly COMMITTED_PROFILES, each a well-formed delegated registration. */
 export function assertCommittedRegistry(assert, registryText) {

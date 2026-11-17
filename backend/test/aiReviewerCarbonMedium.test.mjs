@@ -197,4 +197,13 @@ test('Gemini default-tier models (carbon-high & hydrogen-high) authorize under O
     const preRead = readAiReviewers(aiReviewersText([preCutoff]), new Map(), DEFAULT_NOW).value.get('fixture-too-early');
     assert.equal(preRead.authorized, false);
     assert.match(preRead.authorizationProblem, /before delegation OD-REV-DEFAULT-AGY-01 took effect/);
+
+    // Verify committed carbon-high-editorial profile in ai-reviewers.json.
+    const committed = fs.readFileSync(fileURLToPath(new URL('../../docs/knowledge/releases/ai-reviewers.json', import.meta.url)), 'utf8');
+    const committedReg = readAiReviewers(committed, new Map(), DEFAULT_NOW).value;
+    const carbonHighProfile = committedReg.get('carbon-high-editorial');
+    assert.equal(carbonHighProfile.authorized, true, carbonHighProfile?.authorizationProblem);
+    assert.equal(carbonHighProfile.provider, 'google');
+    assert.equal(carbonHighProfile.model, 'gemini-4-carbon-high');
+    assert.equal(carbonHighProfile.tier, 'default');
 });

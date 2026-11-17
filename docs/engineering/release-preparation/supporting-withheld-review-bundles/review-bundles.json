@@ -1,18 +1,23 @@
 {
   "schema": "b3.supporting-withheld-review-bundles/1",
-  "status": "PREFLIGHT_COMPLETE_BLOCKED_REVIEWER_MODEL_CATALOG_MISMATCH",
-  "eligibleReviewer": "claude-opus-editorial",
+  "status": "READY_FOR_GEMINI_DEFAULT_EDITORIAL_REVIEW",
+  "eligibleReviewer": "carbon-high-editorial",
   "bundlePrepared": true,
   "citationsVerified": true,
   "preparedBundleDir": ".b3/ai-review/v3",
   "availableSwarmModelsChecked": {
-    "checkedAt": "2026-11-17T23:48:21+07:00",
+    "checkedAt": "2026-11-18T01:03:00+07:00",
+    "googleDefaultModelsExposed": [
+      "gemini-4-carbon-high",
+      "gemini-4-hydrogen-high"
+    ],
+    "defaultProfileRegistered": "carbon-high-editorial",
+    "googleEscalationModelExposed": "gemini-4-carbon-medium",
+    "escalationProfileRegistered": "carbon-medium-escalation",
     "anthropicModelsExposed": [
       "claude-opus-4-6-thinking",
       "claude-sonnet-4-6"
     ],
-    "googleEscalationModelExposed": "gemini-4-carbon-medium",
-    "escalationProfileRegistered": "carbon-medium-escalation",
     "anthropicQuotas": {
       "claude-opus-4-6-thinking": "100%",
       "claude-sonnet-4-6": "100%"
@@ -22,10 +27,12 @@
       "claude-sonnet-5-5",
       "claude-fable-5-1",
       "claude-fable-5-2",
-      "gemini-4-carbon-medium"
+      "gemini-4-carbon-medium",
+      "gemini-4-carbon-high",
+      "gemini-4-hydrogen-high"
     ]
   },
-  "quotaBlocker": "Escalation tier is authorized on Antigravity via carbon-medium-escalation (gemini-4-carbon-medium, provider google, OD-REV-CARBON-01), but ordinary first-pass default-tier review of these 3 bundles awaits Owner decision OD-REV-DEFAULT-AGY-01 because runtime exposes claude-opus-4-6-thinking and claude-sonnet-4-6 while REVIEWER_MODEL_POLICY default tier currently authorizes only claude-opus-5-5 or claude-sonnet-5-5; model substitution, escalation bypass, or identity fabrication is prohibited.",
+  "quotaBlocker": "NONE — Default-tier editorial reviews are unblocked on Antigravity via carbon-high-editorial (gemini-4-carbon-high, provider google, OD-REV-DEFAULT-AGY-01), with carbon-medium-escalation (gemini-4-carbon-medium, OD-REV-CARBON-01) registered for OD-P2-03 escalations; runtime claude-opus-4-6-thinking / claude-sonnet-4-6 remain excluded.",
   "eligibleCandidates": [
     {
       "unitId": "P2:da_la:tat_ach:1",
