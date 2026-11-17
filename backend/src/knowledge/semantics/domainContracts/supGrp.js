@@ -46,7 +46,7 @@ export function checkSupGrpGate(pendingKeys = [], active = new Set()) {
  * Enforces active authority, canonical 2-star pair validation, duplicate rejection, and functional-palace validation.
  */
 export function evalSupGrpCohost({ stars, hostStars, target = null, active = null }) {
-    if (active !== null && !active?.has(SUPGRP_DECISION_KEY)) {
+    if (!active?.has(SUPGRP_DECISION_KEY)) {
         return { result: 'UNRESOLVED', reason: `P2_DECISION_NOT_ACTIVE:${SUPGRP_DECISION_KEY}` };
     }
     if (target !== null && (typeof target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(target))) {
