@@ -1,0 +1,2489 @@
+{
+  "schema": "b3.classical-source-research.trung-chau-luc-vuong-and-d5-vcd/2",
+  "packageId": "trung-chau-60-systems-and-d5-v2",
+  "baselineCommit": "a5fada80d1b47e08e5a7457b9a7d6be8e33381b8",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialRelease": "WITHHELD",
+  "expertVerified": false,
+  "sourceFidelity": "NOT_REVIEWED",
+  "traditionalValidation": "NONE",
+  "releasePermission": "withheld",
+  "schoolProfileIsolation": "ISOLATED_LAYER2_RESEARCH_ONLY_NEVER_OVERRIDE_NAM_PHAI",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "sourceFidelity": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "releasePermission": "withheld",
+    "schoolProfileIsolation": "ISOLATED_LAYER2_RESEARCH_ONLY_NEVER_OVERRIDE_NAM_PHAI",
+    "quarantineComplianceNote": "Quarantined modern commentary directories, commercial web transcriptions, modern 2016 hybrid facsimile [ISBN 9789888317127], non-permissive license prose, and pre-generated chart archives strictly excluded; zero fabricated Chinese quotations; zero evaluative numeric fields.",
+    "layer2CompatibilityBoundary": {
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "defaultProfileUntouched": "vn-tam-hop-default",
+      "d5RuntimeState": "D5_NOT_ADOPTED (INERT)",
+      "pr723Relation": "Expands cleanly beyond PR #723 (trung-chau-star-systems-v1) with per-pole pre/post-borrow TPTC semantics across all 60 systems + 12 VCD axes, 12-axis Luc/Vuong comparison, 6-state Thanh/Pha/Bien/Cuu Giai state machine, and 518,400-state D-5 VCD matrix without repeating PR #723 raw 168-cell SB_ZZ table dump.",
+      "nonLeakageInvariants": [
+        "Universal Trung Chau VCD borrowing (借星安宮) remains isolated Layer-2 research comparator metadata and never mutates vn-tam-hop-default occupies/governs or d5VoChinhDieu.js.",
+        "60-star-system conditional rules and external SB_ZZ grades remain WITHHELD and never override Nam Phai (Toan Thu) or VN Tam Hop P2/P3 interpretations.",
+        "Zero evaluative numeric scoring, weighting, ranking, or polarity-netting fields are emitted anywhere in this package."
+      ]
+    }
+  },
+  "inspectedRepoFiles": [
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "sha256Lf": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec"
+    },
+    {
+      "path": "backend/src/data/tuviRing.json",
+      "sha256Lf": "19e4f6f5c27de6d92aad3cc5323b8f3b13b7ec2ffa69de5e884fa567e9eb8fcb"
+    },
+    {
+      "path": "backend/src/data/phuRing.json",
+      "sha256Lf": "1fe813a8af7b3173b10a912ad2a6ea4faf216c359cdfc01ab1d235d198cbc1ec"
+    },
+    {
+      "path": "backend/src/data/locMap.json",
+      "sha256Lf": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f"
+    },
+    {
+      "path": "backend/src/data/bsArray.json",
+      "sha256Lf": "e6b34abbb232f315400d1cd3bfb8873b25c3dc6e4b2725279d0e202915ebcfd6"
+    },
+    {
+      "path": "backend/src/data/khoiMap.json",
+      "sha256Lf": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7"
+    },
+    {
+      "path": "backend/src/data/vietMap.json",
+      "sha256Lf": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26"
+    },
+    {
+      "path": "backend/src/data/tuHoaMap.json",
+      "sha256Lf": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+    },
+    {
+      "path": "backend/src/data/starStatus.json",
+      "sha256Lf": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f"
+    },
+    {
+      "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+      "sha256Lf": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7"
+    },
+    {
+      "path": "backend/src/data/formulaV1.mjs",
+      "sha256Lf": "c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+      "sha256Lf": "45223ff2bc0a95ba48826eee8e6fcbb813e9b971a86bc72a762ef6e58dd08710"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/d8aScope.js",
+      "sha256Lf": "6478e65e6847787a9ee11b09e17f13f3db346bf9c4bca96589e8bca845f22939"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+      "sha256Lf": "2564c3ea6fdc899233146f093fc3ea7c43dc9d56f325f5464f8be0fd30d4ecdc"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+      "sha256Lf": "cf7c1736a8a8b1172cb0705cb9295624fed0ae570c21ccd00104c372af490353"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/formationsV3/evaluate.js",
+      "sha256Lf": "4b2a09c26e61eb6c86787c4807a53975c434af05268ba37c87db4b9248a0e019"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/formationsV3/leaves.js",
+      "sha256Lf": "e15c1884c16c572167e20449c0726376bf036f35a7a5f8a65b469abe607ab669"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/applicability.js",
+      "sha256Lf": "49b1eb3a58daf3df99ed7e56861b6bb37fe26c81d855ad05943434d5c9942592"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/peers.js",
+      "sha256Lf": "9607922ed1878d6da33f543719a8620dcbaf9427c0bc19b80b8547131595dadd"
+    },
+    {
+      "path": "docs/engineering/classical-source-research/trung-chau-star-systems-v1/star-systems-and-vcd-matrix.json",
+      "sha256Lf": "76acded343633fa094edac9deed24a14e88c7a8f8508c3811f4ca04f3bdad53f"
+    },
+    {
+      "path": "docs/engineering/classical-source-research/trung-chau-star-systems-v1/thanh-pha-bien-conditions.json",
+      "sha256Lf": "a8655bd4ca4f9d63b61318bfb43aff6c454a12a3075a0a6d0f17db56cb23f2f9"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "sha256Lf": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "sha256Lf": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "sha256Lf": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "sha256Lf": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "sha256Lf": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "sha256Lf": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "sha256Lf": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "sha256Lf": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "sha256Lf": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sha256Lf": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+  ],
+  "witnessLineAnchors": [
+    {
+      "anchorId": "W1_C_29_TAI_AM_GIAP_AN",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 29,
+      "endLine": 29,
+      "spanLfSha256": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562",
+      "text": "8 財蔭夾印〔相守命武梁來夾是也田宅宮亦然〕日月夾財〔武守命日月來夾是也財帛宮亦然〕"
+    },
+    {
+      "anchorId": "W1_C_39_MA_DAU_DOI_KIEM",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 39,
+      "endLine": 39,
+      "spanLfSha256": "af6b0a9795ad863952b5d9948f6701c9734eebbf51ee042346b2659364579f0e",
+      "text": "6 坐貴向貴〔謂魁鉞在命迭相坐拱是也〕馬頭帶劍〔謂馬有刄是也不是居午格〕"
+    },
+    {
+      "anchorId": "W1_C_42_HINH_TU_CORESIDENT",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 42,
+      "endLine": 42,
+      "spanLfSha256": "797a4a95610a11562f3a8fdac44a03627fbd8627c2976dcb61c7238ed76d7aa6",
+      "text": "9 刑囚夾印〔天刑廉貞同臨身命主武勇之人〕科權祿拱〔見前註解〕"
+    },
+    {
+      "anchorId": "W1_C_43_HOA_THAM_LINH_THAM",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 43,
+      "endLine": 43,
+      "spanLfSha256": "d78f4c8c9b5f3b5c03d6c16b0649c4928f8615ff0917b1203060025d4f41ae0c",
+      "text": "10 貪火相逢〔謂二星守命同[君/居]廟旺是也〕武曲守垣〔武守命卯宮是也餘不是〕"
+    },
+    {
+      "anchorId": "W1_C_75_LOC_PHUNG_XUNG_PHA",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 75,
+      "endLine": 75,
+      "spanLfSha256": "4076a1e589db2eeca0f17f39da83588d8a8ae792eff1a2f4abba118549b47058",
+      "text": "3 祿逢沖破吉處藏凶〔假如身命官逢祿存或三合有祿却被忌來沖破反為凶兆如限步到於祿位凶星同聚亦以為凶也〕"
+    },
+    {
+      "anchorId": "W1_C_83_84_NHAT_NGUYET_PHAN_BOI",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 83,
+      "endLine": 84,
+      "spanLfSha256": "a6d37e9d06c7807b7c76b5c8a125c11ec2615c268911d6455fa723f7211240f8",
+      "text": "2 日月最嫌反背〔假如日在酉戌亥子丑月在卯辰巳午未皆為反背仍看上弦下弦月在上弦望日吉下弦晦月凶若日月同垣便〕\n3 〔看人生時日喜太陽月喜太陰方可論禍福〕"
+    },
+    {
+      "anchorId": "W1_C_108_111_MA_DAU_AND_HINH_TU",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "startLine": 108,
+      "endLine": 111,
+      "spanLfSha256": "809d12d988c1fe99a2e9a1d5fc966cffc265b8cb39bca6e123083f0c73b55901",
+      "text": "4 馬頭帶箭鎮御邊疆\n5 〔假如午宮安命遇有天同貪狼擎羊丙[戊/戌]人逢之化吉雖以羊[刄/及]在命以為美論富貴皆可許也只不耐久〕\n6 刑囚夾印刑杖惟司\n7 〔假如身命有天相却被羊貞夾之主人招官非受刑杖終身不能發達只宜僧道可免禍也〕"
+    },
+    {
+      "anchorId": "W1_D_77_DUONG_LUONG_XUONG_LOC",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 77,
+      "endLine": 77,
+      "spanLfSha256": "db81073c6ca42fba58f4e0dfde5733983a0501e97d6a397a9f4b845babeb956c",
+      "text": "7 天梁太陽昌祿會臚傳第一名"
+    },
+    {
+      "anchorId": "W1_D_88_MA_DAU_DOI_KIEM_THIEN_LUONG",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 88,
+      "endLine": 88,
+      "spanLfSha256": "e04a470b73a0b1b02273375f4ca6013fee4368b0e6267dd6e44e9a0209c252e1",
+      "text": "6 同[貪/會]羊陀居午位丙戊鎮禦邊疆為馬頭帶劍富且貴"
+    },
+    {
+      "anchorId": "W1_D_109_112_THAI_DUONG",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 109,
+      "endLine": 112,
+      "spanLfSha256": "065d20989bc5149af7c397ed03a39d21318481bbdbf0a66b69fb53eeb0541744",
+      "text": "3 (廟)卯午 (旺)寅辰巳 (陷)戌亥子丑\n4 日照雷門子辰卯地晝生富貴聲揚\n5 太陽居午庚辛丁巳人富貴雙全\n6 太陽文昌于官祿皇殿朝班〔文曲同亦然〕"
+    },
+    {
+      "anchorId": "W1_D_137_141_THAI_AM_PHAN_BOI",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 137,
+      "endLine": 141,
+      "spanLfSha256": "ed8da7af2f0961529278daef1d2911bf8d2ccf20e0c9ef0f6a4bf2fa009b4452",
+      "text": "7 日月夾命夾財加吉曜不權則富〔加羊陀沖守宜僧道〕\n8 日月最嫌反背〔如日月同宮看人之生時日喜太陽夜宜太陰若反背日戌月辰日亥月巳日子月〕\n9 〔午若出外離宗成家也吉勿槩以反背論〕\n10 陰陽左右家為佳\n"
+    },
+    {
+      "anchorId": "W1_E_29_HOA_THAM",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 29,
+      "endLine": 29,
+      "spanLfSha256": "ee0a353b206934ef3da24b33b51f28209506438442f73f4c37dfea72b304dd35",
+      "text": "6 貪狼遇鈴火四墓宮豪富家資侯伯貴〔辰戌佳丑未次守照俱可〕"
+    },
+    {
+      "anchorId": "W1_E_36_LIEM_THAM_TY_HOI",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 36,
+      "endLine": 36,
+      "spanLfSha256": "595f4ab6384e4038998434632b29f811e8df58a895744fd4f45ac7d4ec39b646",
+      "text": "2 貪貞巳亥加殺不為屠戶亦遭刑〔享福不久〕"
+    },
+    {
+      "anchorId": "W1_E_47_LIEM_THAM_DONG_DO",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 47,
+      "endLine": 47,
+      "spanLfSha256": "74a510fe85480fe81b3b3c3cfe60f5690ead4c0da3be38402b04f7b52769023f",
+      "text": "1 貪貞同度男多浪蕩女多淫"
+    },
+    {
+      "anchorId": "W1_E_77_THACH_TRUNG_AN_NGOC",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 77,
+      "endLine": 77,
+      "spanLfSha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8",
+      "text": "7 巨門子午科權祿石中隱玉福興隆〔冨丑[?]貴辛癸人上格丁[己/巳]次之丙戊主困〕"
+    },
+    {
+      "anchorId": "W1_E_96_104_THAT_SAT",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 96,
+      "endLine": 104,
+      "spanLfSha256": "552d7932d12e2bd60c8f9d75ccd851f1873c1b73c6117a656fc48fedb4aa626b",
+      "text": "2 ### 七殺\n3 （廟）丑寅未申戌　（旺）子午卯酉　（平）巳亥　（無）（陷）\n4 七殺寅申子午一生爵祿榮昌〔為七殺朝斗格〕\n5 七殺破軍專依羊鈴之虐\n6 七殺廉貞同位路上埋屍〔觀廉貞內註會耗於遷移亦然陷地加化忌尤凶〕\n7 七殺破軍宜出外諸般手藝不能精\n8 殺臨身命流年刑忌災傷〔逢紫相祿存可解〕\n9 殺臨絕地會羊陀顏回夭折\n10 七殺重逢四殺腰陀背曲陣中亡〔殺與鈴火主陣亡又看[疾/庚]厄〕"
+    },
+    {
+      "anchorId": "W1_E_132_KINH_DUONG_MA_DAU",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 132,
+      "endLine": 132,
+      "spanLfSha256": "5be243d974cfeb487d2cb087bc0bbd82172f635b989ad9c9d1b3982d22e8fef9",
+      "text": "2 擎羊子午卯酉非夭折而刑傷〔午凶卯次子酉又次馬頭帶劍吉多勿論〕"
+    },
+    {
+      "anchorId": "W1_F_71_75_THAT_SAT_TRIEU_DAU",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "fileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "startLine": 71,
+      "endLine": 75,
+      "spanLfSha256": "79d23d475ed379204e7141a90965101023ed0f8d38d12bc51b85eface8b9b507",
+      "text": "10 七殺朝斗爵祿榮昌\n11 〔假如寅申子午四宮安身命七殺值之是也亦要左右魁〕\n\n== 冊1 frame 42 R (margin: 紫微斗數全書 卷之二 三) ==\n1 〔鉞昌曲坐照拱合一生富貴榮華或遇吉限尤美若加殺／不是〕"
+    },
+    {
+      "anchorId": "W1_F_94_95_THAM_VU_MO_TRUNG",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "fileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "startLine": 94,
+      "endLine": 95,
+      "spanLfSha256": "354be6d18373969d92f0c0b00e080edd5ef06aef3915315ea04bcdd7c76cd52b",
+      "text": "8 貪鈴並守將相之名\n9 〔假如辰戌丑未子宮安命值之是爲入廟依此斷如加吉／惟子辰二宮坐守尤佳戊[己/巳]生人合格〕"
+    },
+    {
+      "anchorId": "W1_F_104_105_HOA_LINH_THAM",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "fileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "startLine": 104,
+      "endLine": 105,
+      "spanLfSha256": "04e231dd4f069f494987b45be81ea28b93a5b870ab4eb3ae6fb662e1e35719d2",
+      "text": "6 貪狼火星居廟旺名鎮諸邦\n7 〔如辰戌丑未四宮安命值此上格三方吉化拱照尤美如／卯宮安命無殺次之加羊陀劫空不是〕"
+    },
+    {
+      "anchorId": "W1_G_39_40_BAN_THIEN_CHIET_SI",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "startLine": 39,
+      "endLine": 40,
+      "spanLfSha256": "07ba3bf9343254143ea38a5f3b9cb10408d8925a114201875baa8438c6e74ab5",
+      "text": "3 生逢空猶如半天折翅\n4 〔命宮值天空坐守作平常之論尤恐中年跌剥倘横發必 / 主凶亡如命在亥子時生人命在巳午時生人是也〕"
+    },
+    {
+      "anchorId": "W1_G_79_80_MA_DAU_DOI_KIEM",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "startLine": 79,
+      "endLine": 80,
+      "spanLfSha256": "1c62c4ecece3c512a38bfa89476a66321acaf6b473e382b280a63bfac6fbae9d",
+      "text": "5 馬頭帶劍非夭折則主刑傷\n6 〔擎羊在午守命卯次之酉又次之為羊[刃/刄]落陷是也寅申 / 巳亥四宮陀羅守命亦然如辰戌丑未不忌〕"
+    },
+    {
+      "anchorId": "W1_G_85_88_THAT_SAT_TRIEU_DAU",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "startLine": 85,
+      "endLine": 88,
+      "spanLfSha256": "c64fc0bd44208e6707d51ba9309fd996aafc1ddf21ae94060dbf5ffef10006cd",
+      "text": "11 朝斗仰斗爵祿榮昌\n\n== 冊1 frame 49 R (margin: 紫微斗數全書 卷之二, leaf 十) ==\n1 〔七殺守命旺宮是也如子午寅申為朝斗三方為仰斗入 / 格者富貴若迁移官祿二宮不在此論〕"
+    },
+    {
+      "anchorId": "W1_G_134_138_NHAT_NGUYET_PHAN_BOI",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "startLine": 134,
+      "endLine": 138,
+      "spanLfSha256": "fe30528a863f8920843bcb5d0f47e92a5bc4e3d8236c04ae4207da569bbcbf95",
+      "text": "10 日月最嫌反背乃為失輝\n\n== 冊1 frame 51 R (margin: 紫微斗數全書 卷之二, leaf 十二) ==\n1 〔太陽在申酉戌亥子太陰在寅卯辰巳午則日月無輝何 / 貴之有然有日月反背而多富貴者要看本宮三合有吉\n2 化拱照不加殺是也故王[蟾?]先生嘗曰數中義論最精微 / 断法在人活變奇〕"
+    },
+    {
+      "anchorId": "W1_A_18_19_BAN_THIEN_CHIET_SI",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "fileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "startLine": 18,
+      "endLine": 19,
+      "spanLfSha256": "dce01affce6fd18536d7bdd805b21acf11d36e8f6256af5452b20c39418dfdb1",
+      "text": "6 項羽英雄限到天空而喪國\n7 〔生處帝室或劫空冲照猶如半天折翅劫空俱在命[猶?]內｜三方稍輕只可平常度日倘有橫發有財祿必主喪亡〕"
+    },
+    {
+      "anchorId": "W1_A_93_97_HOA_THAM_CACH",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "fileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "startLine": 93,
+      "endLine": 97,
+      "spanLfSha256": "02b44642b8e1e97d7a195571a4ba2c9f03142ef9230b38cb6fb2ace4e72f64da",
+      "text": "9 論貪狼遇火名為火貴格三合照身命是也\n10 詩　火遇貪狼照命宮　封侯食祿是英雄\n\n== 冊1 frame 64 L (margin: 紫微斗數全書 卷之二 二十六) ==\n1 曰　三方若然無凶殺　到老應知福壽隆"
+    },
+    {
+      "anchorId": "W1_K_51_57_TU_HOA_VERSE",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "startLine": 51,
+      "endLine": 57,
+      "spanLfSha256": "f1fae56c2966a9222baecf262194f76dc7ca0b0ea5b359226486786bcc90abd2",
+      "text": "7 ### ○安祿權科忌四星變化訣〔論生年干挨次而化〕\n8 甲廉破武陽為伴　乙機梁紫月交侵　丙同機昌廉貞位\n9 丁月同機巨門尋　戊貪月弼機為主　[己/巳]武貪梁曲最平\n10 庚日武同相為首　辛巨陽曲昌至臨　壬梁紫府武宿是\n\n== 冊1 frame 77 R (margin: 紫微斗數全書 卷之三 [folio no. illegible, ~五]) ==\n1 癸破巨陰貪狼停"
+    },
+    {
+      "anchorId": "W1_K_191_200_BRIGHTNESS_CHART",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "startLine": 191,
+      "endLine": 200,
+      "spanLfSha256": "ce8320ea1d6e171f1bda8516af809faaf320338b0ef4a0048c39658f16435885",
+      "text": "  辰: 廟 府梁貪 武羊 | 旺 日破 | 得地 紫昌曲殺 | 利益 机貞 | 平和 相同巨 | 不得地 — | 落陷 月\n  巳: 廟 同昌曲 | 旺 紫日 | 得地 府相存 | 利益 — | 平和 机武殺破 梁 | 不得地 — | 落陷 月貞貪陀\n\n== 冊1 frame 89 R (margin: 紫微斗數全書 卷之三 十七) — 十二宮廟旺 chart, part 2 ==\nHeader row 午 未 申 酉 戌 亥 (right→left); row labels now on the LEFT edge: 廟 旺 得地 利益 平和 不得地 落陷.\n  午: 廟 紫机破 梁存 | 旺 府日武 貪巨殺 | 得地 相 | 利益 — | 平和 貞 | 不得地 月 | 落陷 同昌曲 羊\n  未: 廟 紫武破府 貪羊陀 | 旺 梁曲破 | 得地 相日月 | 利益 貞昌 | 平和 巨 | 不得地 同 | 落陷 —\n  申: 廟 相貞巨殺 | 旺 紫同 | 得地 府昌曲 武日机 | 利益 月 | 平和 貪陀 | 不得地 — | 落陷 梁\n  酉: 廟 巨昌机曲 | 旺 紫羊月 府殺 | 得地 梁 | 利益 武貪 | 平和 日同貞 | 不得地 — (faint show-through only) | 落陷 破相\n  戌: 廟 府梁貪殺 武鈴羊陀 | 旺 月破 | 得地 紫相 | 利益 机貞 | 平和 巨同 | 不得地 日 | 落陷 昌曲"
+    },
+    {
+      "anchorId": "W1_D_49_50_TU_VI_NU_MENH",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "startLine": 49,
+      "endLine": 50,
+      "spanLfSha256": "48b1ea14e0dddd63b8ece9a21835d882bc23c7bfe000ea213575ed77c646148c",
+      "text": "3 女命紫微在寅午申宮吉貴美旺夫益子陷地平常惟子\n4 宮及巳亥加四殺美玉瑕玷日後不美"
+    },
+    {
+      "anchorId": "W1_E_172_TA_HUU_DON_THU",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "startLine": 172,
+      "endLine": 172,
+      "spanLfSha256": "b33e0b4a35db1baa4b2fc617ea9b95b90d0efb894e5fd322f212b6c24c1aab73",
+      "text": "6 左右單守照命宮離宗庶出〔身命無正曜是也若三方有紫府相吉〕"
+    },
+    {
+      "anchorId": "W1_F_29_31_KHOI_VIET_THIN_TUAT",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "fileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "startLine": 29,
+      "endLine": 31,
+      "spanLfSha256": "00d92630cba4cb4baf6bd422632015c49479ce5fdb3a7c1aa32283ce202cc251",
+      "text": "6 夾貴夾祿少人知夾權夾科世所宜\n7 〔假如丙丁壬癸生人在辰戌安命魁鉞加夾更遇紫微天／府日月權祿左右昌曲夾身夾命是爲夾貴富貴必矣〕\n8 〔如甲生人身命丑卯而寅[祿?]居中是生成之祿尤爲上格／其餘者若甲寅乙卯庚申辛酉四位俱同此格〕"
+    },
+    {
+      "anchorId": "J2_164_170_THAI_DUONG_DAY_NIGHT",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 164,
+      "endLine": 170,
+      "spanLfSha256": "9f291d225d59b210af5e5fb1585b45dc8df2efe52cb52226ac6e22a7f733997f",
+      "text": "太陽火，南北鬥化貴，為官祿主。太陽入廟形貌堂堂，雄壯面方圓滿，夜生陷日生廟旺，心慈面紫色，好濟施。 若會左右昌曲魁鉞太陰祿存守照官祿，財官昭著，極品之論，文武皆宜之。 身逢吉聚貴人門下客，否則公卿走卒，六庚生人命坐卯宮，第一廟所，六壬次之。 命在亥，申生人下局，否則夭壽貧窮，雖發不耐久。 廟旺終身富貴，陷地雖化權祿也兇，官祿亦不顯，先勤終懶，成敗不一，出外離祖可吉。 與羊陀沖破又陷下局，橫發橫破不耐久，若經商巧藝，辛苦勞力而禍輕延生矣，加兇殺帶疾，化忌目疾。 女命入廟旺夫益子，若陷地又見羊陀火鈴忌劫，貧賤殘疾，亦為貞潔之婦，僧道亦清潔。\n子宮陷午宮旺，丁己生人財官格，壬丙戊生人悔吝。\n卯宮廟酉宮和平，乙辛生人財官格，甲庚生人困。\n寅宮旺申宮得地與巨門同度，丁己甲庚生人財官格。\n巳宮旺財官格。亥宮陷逢殺孤寡貧窮。\n辰宮旺財官格。戌宮陷反背孤寡。\n丑宮陷未宮得地與太陰同度，加吉星財官格。"
+    },
+    {
+      "anchorId": "J2_274_THAM_LANG",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 274,
+      "endLine": 274,
+      "spanLfSha256": "50b84e67786db0519ce91567ee585ff91b3aa5380e15e4070bf257fd63b6ce23",
+      "text": "卯酉宮利益，與紫微同度，見火星貴，乙辛己生人宜之，財官格。"
+    },
+    {
+      "anchorId": "J2_338_341_THIEN_LUONG_THAN_CONTESTED",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 338,
+      "endLine": 341,
+      "spanLfSha256": "2afafa27a4326ba32d0fe0c4a28e8b0f5cd04e8a258b4ac24bd90f6a1542d5e1",
+      "text": "寅宮入廟申宮陷地，與天同同度，丁己甲庚生人財官格。\n天梁入男命吉兇訣\n天梁之曜數中強，形神穩重性溫良，左右昌曲來會合，管教富貴列朝綱。\n天梁星宿壽星逢，機日文昌左右同，子午寅申為入廟，官資清顯至三公。"
+    },
+    {
+      "anchorId": "J2_479_485_HOA_TINH_THAM",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 479,
+      "endLine": 485,
+      "spanLfSha256": "a41ee4f08d8e95b24b97341cef6a00aa4751144f3fdfc6d193af31552af35b7b",
+      "text": "火星，南鬥浮星。性剛強出眾，唇齒四肢有傷，毛發有異，形容各別。諸宮不美，惟貪狼廟旺同度，指日立邊功，為財官格， 利東南生人不利西北生人，及喜寅卯巳午生人為禍較輕，更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。 女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。\n寅午戌人宜，申子辰人陷災吝困頓，巳酉丑人得地吉，亥卯未人利益，吉多發福。\n火星入限吉兇訣\n火星得地限宮逢，喜氣盈門百事通，仕宦逢之皆發福，常人得此財豐隆。\n火星一宿最乖張，無事官災鬧一場，克害六親應不免，破財艱苦免恓惶。\n鈴星\n鈴星火，南鬥浮星。性毒形神破相，膽大出眾，宜寅午戌人權貴，亦利東南生人限行福厚，西北生人限行成敗，雖富貴亦不耐久， 入廟遇貪狼武曲，威鎮邊夷，更會紫府左右不貴即富， 如居陷地夭折破相延壽，或離祖重拜父母。 女命性剛背六親，傷夫克子，遇吉始能豐足。"
+    },
+    {
+      "anchorId": "J2_602_TU_TUC_VCD",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "startLine": 602,
+      "endLine": 602,
+      "spanLfSha256": "cc812282d1e81b6e5e2efb79d6a175f37952bcbf78f8af9ddd89fa0be814b020",
+      "text": "如本宮無星曜專看對宮有何星宿主有幾子。若善星貴星守子女宮必主其人生子昌盛貴顯。若惡星又同刑殺守子女宮，不是刑克，主生強橫破蕩之子。"
+    },
+    {
+      "anchorId": "W1_F_19_MENH_VCD_CO_BAN",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "fileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "startLine": 19,
+      "endLine": 19,
+      "spanLfSha256": "1180299681773a5664a76c2887d9b275f93498b8e298e9987db9402071bac5b0",
+      "text": "9 移分對宮之体用定三合之源流命無正曜殀折孤貧吉有"
+    },
+    {
+      "anchorId": "W1_I_15_MENH_VCD_TAI_QUAN_CUNG_CHIEU",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "startLine": 15,
+      "endLine": 15,
+      "spanLfSha256": "0fa0d4831cacb71e81fe5196fc0f37d40bf7740aa190344406cd728ccc56aafc",
+      "text": "10 孤獨貧窮若命宮無正曜者財官二宮有吉星拱照富貴"
+    },
+    {
+      "anchorId": "W1_H_29_MENH_VCD_NHI_TINH_DIEN_SINH",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "startLine": 29,
+      "endLine": 29,
+      "spanLfSha256": "d85eb03857ea04a18cedd448425ad88f01752f3cf158bbba9fddc518c1a8d5f8",
+      "text": "8 命無正曜二姓延生〔或過房出繼隨母繼拜入 / 贅或又是庶母所生者〕"
+    },
+    {
+      "anchorId": "W1_G_77_78_MENH_VCD_DON_TRI_THIEN_KHONG",
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "startLine": 77,
+      "endLine": 78,
+      "spanLfSha256": "e7807efcbd1a6f330de165fd12d77e5dcf4121e141c20d79647a539156ced234",
+      "text": "3 命裡逢空不飄流即主疾苦\n4 〔如命宮不見正星單值天空坐守更三合加殺化忌依此 / 断加吉星亦不至此甚也〕"
+    }
+  ],
+  "summaryCounts": {
+    "divergenceAxisCount": 12,
+    "stateMachineStateCount": 6,
+    "evaluationStageCount": 6,
+    "breakerCategoryCount": 7,
+    "bienCachTransformCount": 5,
+    "cuuGiaiRescueRuleCount": 4,
+    "verifiedWitnessSpanSha256Count": 40,
+    "zeroOccurrenceImpossibilityProofsCount": 4,
+    "sexagenaryTotalCharts": 518400,
+    "comparatorTestVectorCount": 10
+  },
+  "lucVuongDivergenceMatrix": {
+    "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+    "provenanceDisclaimer": {
+      "claimClass": "UNRESOLVED_OR_GATED",
+      "statement": "B3 currently holds zero authenticated primary scans or transcriptions of Lục Bân Triệu (Tử Vi Đẩu Số Giảng Nghĩa) or Vương Đình Chi (Trung Châu Phái Sơ Cấp / Thâm Tạo Giảng Nghĩa / Lục Thập Tinh Hệ / Đoạn Chú), tracked under evidence gaps DR-T20 and TSV-02 (SCHOOL_VARIANT_UNVERIFIED). All Lục Bân Triệu and Vương Đình Chi doctrinal descriptions below are strictly ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY or UNRESOLVED_OR_GATED; only Toàn Thư W1/J2 excerpts, topological invariants derived from tuviRules.mjs, T1-verified comparisons, and B3 domain contracts carry PRIMARY_VERIFIED_WITNESS."
+    },
+    "axes": [
+      {
+        "axisIndex": 1,
+        "axisId": "AXIS_01_NHAM_TU_HOA_AND_AUXILIARY_OBJECTION",
+        "topic": "Nhâm Stem Tứ Hóa (Tả Phù vs Thiên Phủ) & Auxiliary Tả/Hữu Tứ Hóa Objection",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Early Hong Kong Trung Châu foundation transmits classical natal/annual Tứ Hóa usage in lecture examples; exact Nhâm/Canh/Mậu cell choices across original printings require primary edition audit (DR-T20 / TSV-02)."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Objects theoretically to auxiliary stars Tả Phù and Hữu Bật receiving Tứ Hóa because they are assistant aides rather than autonomous major planets: assigns Nhâm Hóa Khoa to Thiên Phủ (aligning with Toàn Thư) and in secondary citations assigns Mậu Hóa Khoa to Thái Dương (vs historical Hữu Bật) alongside Canh GYWYT (陽武陰同) vs alternative Trung Châu tables; note secondary Trung Châu reports also diverge internally on Canh/Mậu/Quý."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Ming W1 folio 卷之三 四 (W1-W2D-03, v1_f0076L c7-10) and Qing WS2 assign Nhâm = 梁紫府武 (Hóa Khoa = Thiên Phủ) and Mậu = 貪陰弼機 (Hóa Khoa = Hữu Bật). Ming W1 卷三 verse assigns Canh = 武同相為首 (GWYTX), diverging from Qing WS2 GYWYT/GYWFT and its own 卷五."
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "T1 (Tân Biên) assigns Nhâm = Lương, Tử, Tả Phù, Vũ (Tả Phù Hóa Khoa) and Canh = Dương, Vũ, Âm, Đồng, differing from Toàn Thư W1/WS2 on Tân Quyền (Thiên Lương vs Thái Dương) and Nhâm Khoa (Tả Phù vs Thiên Phủ)."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Runtime tuHoaMap.json casts Nhâm = [Thiên Lương, Tử Vi, Tả Phù, Vũ Khúc] (matching iztro/T1). Under MDC-D3/1 L-10 (RECOMMENDED_PENDING_OWNER_ADOPTION), interpretation evaluates across 5 pinned profiles (quanshu-ming-w1-ai, quanshu-qing-ws2, t1-tan-bien-8-23, iztro-nanpai-2f00e2ab, RUNTIME_ENGINE): 36/40 cells agree; 4 disagree (Canh Khoa/Kỵ, Tân Quyền, Nhâm Khoa). Out of 67 D-3 M3 units, 10 are structurally insensitive and up to 57 are sensitive on Canh/Tân/Nhâm charts; unassigned/decadal Hóa stay UNRESOLVED.",
+          "refs": [
+            "backend/src/data/tuHoaMap.json",
+            "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js",
+            "docs/planning/M3_DECISION_CONTRACT_D3.md",
+            "docs/planning/OD_D3_TUHOA_DECISION.md"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Nhâm Hóa Khoa (Thiên Phủ vs Tả Phù) remains UNRESOLVED under L-10 whenever decisive.",
+            "Secondary Trung Châu Mậu/Canh/Quý stem tables lack primary scan verification (TSV-02)."
+          ]
+        }
+      },
+      {
+        "axisIndex": 2,
+        "axisId": "AXIS_02_THIEN_TUONG_FLANKING_DOCTRINE",
+        "topic": "Thiên Tướng Flanking: Hình Kỵ Giáp Ấn vs Hình Tù Giáp Ấn & Tài Ấm Giáp Ấn",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Covers Tài Ấm Giáp Ấn and Hình Kỵ Giáp Ấn alongside traditional Thiên Tướng triad conditions without treating flanking as the sole organizing axis of all Thiên Tướng branch pairs."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Elevates flanking (Giáp cung) as the primary structural determinant across all 6 Thiên Tướng configurations because 天相 is permanently flanked by Cự Môn (-1) and Thiên Lương (+1). Classifies into Tài Ấm Giáp Ấn (Lộc/Hóa Lộc at -1 + Thiên Lương 蔭 at +1) vs Hình Kỵ Giáp Ấn (Thiên Hình or Kình Dương + Hóa Kỵ across the two adjacent flanks, especially Đinh stem Cự Môn Hóa Kỵ at -1 or natal/temporal Kỵ + Hình)."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Internally split and partially impossible geometrically: (1) W1 C:42 (定貴局) defines 刑囚夾印 as 天刑 + 廉貞 co-resident in Mệnh/Thân; (2) W1 C:110-111 (太微賦註解) defines 刑囚夾印 as 天相 flanked by 擎羊 + 廉貞; (3) W1 C:29 (定富局) defines 財蔭夾印 as 相守命武梁來夾. Mathematical phuRing proof confirms (Vũ - Tướng) mod 12 and (Liêm - Tướng) mod 12 are strictly even {0,2,4,6,8,10}, so Vũ+Lương or Kình+Liêm flanking Thiên Tướng occurs on 0/518,400 charts (PROOF-04 / PROOF-10)."
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "T1 Tân Biên 19.2.18 propagates Hình Tù Giáp Ấn with Liêm Trinh + Kình Dương flanking Thiên Tướng/Quốc Ấn, which splits into catalogV2.js CONFLICT variants FD-V48A/B (`AN_IDENTITY_UNRESOLVED`). Tài Ấn Giao Trì (Vũ Khúc + Thiên Tướng Dần/Thân) is distinct from Tài Ấm flanking."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Verified exhaustive counts over tuviRules.mjs: Đinh stem puts Cự Môn Hóa Kỵ at Tướng - 1 in all 12 orbits; natal Kình Dương + major-star Hóa Kỵ flanking Tướng occurs in exactly 2 (TuVi, stem) states (TuVi=Dần + Đinh Cự Kỵ; TuVi=Tý + Canh Đồng Kỵ under GYWYT — contested under D-3) plus 4 hour-dependent Xương/Khúc Kỵ cases; Tài Ấm via Hóa Lộc at Cự Môn occurs in 18 (orbit, stem) pairs (all 12 Tân orbits + Bính Tý/Ngọ + Ất Thìn/Tuất + Canh Tỵ/Hợi), whereas Lộc Tồn at Cự Môn pulls Kình Dương directly inside Thiên Tướng itself. B3 disables combo_22 (`formulaV1` uses Kình+Đà or unsupported Tướng Kỵ, missing Trung Châu Cự Kỵ + Hình) and combo_42 (`HISTORICAL_NAME_NOT_ESTABLISHED`), and holds combo_48 on CONFLICT.",
+          "refs": [
+            "docs/engineering/classical-source-research/trung-chau-star-systems-v1/thanh-pha-bien-conditions.json",
+            "docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-chart-witnesses.json",
+            "backend/src/knowledge/semantics/formationsV3/catalogV2.js",
+            "backend/src/data/formulaV1.mjs"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "combo_48 FD-V48A/B remains CONFLICT_HELD on Ấn star identity (`thien_tuong` vs `quoc_an`) and literal impossibility of Liêm-flanks-Tướng.",
+            "Canh Tý Đồng Kỵ flank depends on unresolved D-3 GYWYT vs Ming W1 GYWTX conflict."
+          ]
+        }
+      },
+      {
+        "axisIndex": 3,
+        "axisId": "AXIS_03_KHONG_KHO_LO_KHO_TAI_AM_PHU_VAULT",
+        "topic": "Không Khố / Lộ Khố / Tài Ẩm (Vũ Phủ, Thiên Phủ at Mão/Tỵ)",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Treats Thiên Phủ as South Dipper vault star requiring preservation from Không/Kiếp/Tứ Sát and pairing with Lộc Tồn/Hóa Lộc and Tả/Hữu across classical vault branches (including Mão/Dậu, Tỵ/Hợi, Sửu/Mùi solo seats and Vũ Phủ Tý/Ngọ)."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Codifies Thiên Phủ vault states sharply across 60 Tinh Hệ (`SYS_16` solo Phủ at Mão/Dậu opp Vũ Sát; `SYS_35` Sửu/Mùi opp Liêm Sát; `SYS_43` Vũ Phủ at Tý/Ngọ opp Thất Sát; `SYS_60` Tỵ/Hợi opp Tử Sát; `SYS_34` Tử Phủ Dần/Thân): distinguishes Lộc-filled/guarded vault from Không Khố (hollow vault under Địa Không/Địa Kiếp/Tuần/Triệt lacking Lộc) and Lộ Khố (exposed/raided vault when Kình/Đà/Sát or Kỵ breaches Phủ, notably Nhâm stem Vũ Khúc Hóa Kỵ in Vũ Phủ)."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "W1 D:52 grades Thiên Phủ `(廟)子丑寅未 (旺)午酉辰戌 (地)卯巳申亥 (無陷)`. W1 D:53 states `天府戌宮無殺湊甲巳人腰金又且富〔加四殺有疵〕`; W1 D:59-61 emphasizes Thiên Phủ + Lộc Tồn/Xương Khúc/Tả Hữu/Vũ Khúc (`巨萬之資` / `富奢翁`). J2:237/239 states Mão (`入廟`) & Dậu (`旺地`) Ất/Bính/Tân tài-quan, six seats (`Dần/Ngọ/Tuất/Hợi/Mão/Mùi`) Kỷ noble, and `Hợi/Mão/Mùi/Thìn/Dậu` Giáp/Canh not noble (`先大後小，有始無終`)."
+        },
+        "vnTamHopT1": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "VN Tam Hợp adopts Phủ Ấn and Phủ Tướng Triều Viên with strong concern for Tuần/Triệt/Không/Kiếp hollowing Thiên Phủ (`kho trống`), while applying T1 brightness (where Thiên Phủ lacks Hãm) and age-30 Triệt waning."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "B3 star-systems-and-vcd-matrix.json verifies exact opposite pairs: solo Thiên Phủ Mão/Dậu opposes Vũ Sát, Tỵ/Hợi opposes Tử Sát, Sửu/Mùi opposes Liêm Sát; Vũ Phủ occurs strictly at Tý/Ngọ opposing Thất Sát. External SB_ZZ introduces an unverified brightness anomaly `天府:酉=陷` vs WQC `旺` and T1 `Bình hòa`. B3 SP-01 blocks Tuần/Triệt predicates for Không Khố/Lộ Khố.",
+          "refs": [
+            "docs/engineering/classical-source-research/trung-chau-star-systems-v1/star-systems-and-vcd-matrix.json",
+            "docs/engineering/classical-source-research/trung-chau-star-systems-v1/thanh-pha-bien-conditions.json",
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Repo check shows 0 occurrences of the exact Vietnamese/Trung Châu lexical phrase 'Tài Ẩm' (`財飲` / `財暗`) in base-main non-quarantined files; distinct from verified W1 `Tài Ấm` (`財蔭夾印`) and Trung Châu `Không Khố / Lộ Khố`, any specialized 'Tài Ẩm' rule for Vũ Phủ or Thiên Phủ at Mão/Tỵ remains UNRESOLVED_OR_GATED pending primary Trung Châu witnesses.",
+            "SB_ZZ anomaly Thiên Phủ Dậu=陷 is unverified software encoding (quarantined).",
+            "Tuần/Triệt role in Không Khố is blocked under SP-01."
+          ]
+        }
+      },
+      {
+        "axisIndex": 4,
+        "axisId": "AXIS_04_HOA_LINH_THAM_AND_BREAKING",
+        "topic": "Hỏa/Linh Tham (Tứ Mộ vs Phú/Quý, Mão/Tý & Breaking Conditions)",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Preserves classical 四墓 (Thìn/Tuất/Sửu/Mùi) Hỏa/Linh Tham explosive-wealth doctrine while warning strongly against added Sát/Không/Kiếp."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Frames Hỏa Tham / Linh Tham through structural duality: sudden breakthrough wealth (`Bạo Phát`) when Hỏa/Linh properly stimulates Tham Lang (best at Tứ Mộ, plus Tý/Thân/Dần dynamics with Lộc/Tả Hữu and no Sát-Kỵ), converting cleanly into sudden collapse (`Bạo Phát Bạo Bại`) whenever Địa Không/Kiếp, Kình/Đà, Hóa Kỵ, or Thiên Hình co-strikes Tham Lang; also tracks Hỏa/Linh pairing across the Tam Phương web rather than Mệnh alone."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Internal variants across W1/J2: (1) W1 E:29 grades Tham+Linh/Hỏa in 四墓宮 (`辰戌佳丑未次守照俱可`); (2) W1 F:94-95 lists 貪鈴並守 in `辰戌丑未子` (`惟子辰二宮坐守尤佳 戊己生人合格`); (3) W1 F:104-105 lists 貪狼火星 in `辰戌丑未`, secondary `卯宮安命無殺次之`, and explicit exclusion `加羊陀劫空不是`; (4) W1 A:93-97 (`火貴格`) defines `三合照身命...三方若然無凶殺`; (5) J2:274 states Tham `卯酉宮利益，與紫微同度，見火星貴，乙辛己生人宜之`; J2:479/485 adds birth-branch-triad suitability (`寅午戌宜` vs `申子辰陷`, Southeast vs Northwest) and condemns Kình Dương co-residency (`與擎羊同垣則繈褓災厄`). Note Ming W1 卷三 placement prints no forward/reverse direction clause for Hỏa/Linh!"
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "T1 places Hỏa/Linh with Dương Nam Âm Nữ / Âm Nam Dương Nữ counting direction (`isThuan`) and treats Hỏa Tham / Linh Tham in Mệnh or Tam Hợp with strong breaking caveats if joined by Tuần/Triệt or Tứ Sát."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "tuviRules.mjs uses T1 direction (`isThuan` flip) with Qing WS2/iztro Hợi-Mão-Mùi Hỏa start (`10 = Dậu`). formulaV1.mjs combo_13 omits the W1 F:105 `加羊陀劫空不是` exclusion and imposes an unsourced `soleMajor` bug (which blocks Dần/Mão/Sửu/Mùi/Tý dual-major Tham pairs, excluding J2:274 Tử Tham Mão!). combo_14 Linh Tham is missing in formulaV1.",
+          "refs": [
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+            "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "docs/engineering/classical-source-research/trung-chau-star-systems-v1/thanh-pha-bien-conditions.json"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Hỏa/Linh counting direction diverges between T1/B3 (`isThuan` polarity×sex), iztro (forward-only), and conflicting secondary Trung Châu accounts (cross-school-disputes.json).",
+            "combo_13 & combo_14 Wave-3 AST predicates remain proposals without owner D-2 adoption."
+          ]
+        }
+      },
+      {
+        "axisIndex": 5,
+        "axisId": "AXIS_05_DAO_HOA_CON_LIEM_THAM_VS_DUONG_LUONG_XUONG_LOC",
+        "topic": "Đào Hoa Cổn (Liêm Tham Tỵ/Hợi + Đào Hồng + Sát) vs Dương Lương Xương Lộc",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Follows stronger classical moral/penal and romantic-entanglement warning for Liêm Trinh + Tham Lang at Tỵ/Hợi (both Hãm), intensified when stacked with peach-blossom auxiliaries and Sát; separately treats Thái Dương + Thiên Lương + Văn Xương + Lộc as classical civil-examination distinction."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "In `SYS_20_tham_lang_liem_trinh_巳亥` (VCD opposite), reframes Liêm Tham Tỵ/Hợi away from uniform moral condemnation into a dual-pole desire/emotion axis: constructive artistic/social/material appeal when stabilized by Hóa Lộc/Lộc Tồn + balanced Xương/Khúc (and checking whether Xương/Khúc Hóa Kỵ triggers emotional distortion), vs turbulent indulgence/scandal/legal exposure under Đào Hồng overload + Sát/Hóa Kỵ. Contrasts sharply with the cool scholarly/supervisory Yang-Liang axis (Dương Lương Xương Lộc) whose risk is pedantry/isolation rather than desire excess."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "For Liêm Tham: W1 E:36 (`貪貞巳亥加殺不為屠戶亦遭刑〔享福不久〕`) and W1 E:47 (`貪貞同度男多浪蕩女多淫`); for Dương Lương Xương Lộc: W1 D:77 (`天梁太陽昌祿會臚傳第一名`) states the four-star meeting WITHOUT branch constraint (`Mão` or `Tý/Ngọ`)."
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "T1 treats Liêm Tham Tỵ/Hợi under `Hãm` dual peach-blossom / penal liability (`Tỵ/Hợi` both Hãm) while elevating Đào Hồng + Sát in romantic/scandal readings. For combo_08 Dương Lương Xương Lộc, T1 p.94 locates it at `Mão` (Sun+Lương co-resident; PS-A-06 alternatively encodes `Mệnh Tý/Ngọ` Thiên Lương/Thái Dương opposite!)."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "`SYS_20_tham_lang_liem_trinh_巳亥` topology is verified in `star-systems-and-vcd-matrix.json`. For combo_08 Dương Lương Xương Lộc, `FORMATION_REASSESSMENT.md` and `review-a/b.json` mark it `PASSAGE_NOT_LOCATED` / `PARTIAL_CONDITION` (W1 verse without `格` title; `T1 p.94` vs modern `Mão` vs `PS-A-06` Tý/Ngọ conflict).",
+          "refs": [
+            "docs/engineering/classical-source-research/trung-chau-star-systems-v1/star-systems-and-vcd-matrix.json",
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+            "docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.md",
+            "docs/knowledge/research/knowledge-wave-2/FORMATION_REASSESSMENT.md"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Repo check shows 0 occurrences of the exact title 'Đào Hoa Cổn' (`桃花滾`) in non-quarantined base-main files; its exact auxiliary boundary (`Đào Hoa + Hồng Loan + Lục Sát` quorum on Liêm Tham Tỵ/Hợi) remains UNRESOLVED_OR_GATED pending primary Trung Châu witnesses.",
+            "combo_08 Dương Lương Xương Lộc Mão vs Tý/Ngọ vs branch-free verse scope stays unresolved."
+          ]
+        }
+      },
+      {
+        "axisIndex": 6,
+        "axisId": "AXIS_06_THACH_TRUNG_AN_NGOC",
+        "topic": "Thạch Trung Ẩn Ngọc (Cự Môn Tý/Ngọ + Hóa Lộc/Quyền vs Kỵ/Sát)",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Emphasizes Cự Môn as dark/gossip planet requiring bright Thái Dương illumination or Tý/Ngọ Thạch Trung Ẩn Ngọc auspicious transformations (Lộc/Quyền/Khoa) to surface hidden talent after struggle."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Systematizes Cự Môn across 6 branch-pairs by Sun-illumination geometry (`Dần/Thân` Cự Nhật, `Tỵ` Sun illuminating `Hợi` Cự, `Tý/Ngọ` opposite `Thiên Cơ`) and reads Thạch Trung Ẩn Ngọc (`SYS_12_cu_mon_子午`) as a dual-pole intellect/scrutiny axis: restrained, polished legal/academic/investigative authority when carved by Hóa Lộc/Quyền/Khoa (and clean Lục Cát), vs suspicious, sharp-tongued litigation/scandal when hit by Hóa Kỵ (especially Đinh stem `Cự Môn Hóa Kỵ`) or Tứ Sát — preserving classical Bính/Mậu adverse stem warning."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "W1 E:77 states verbatim: `巨門子午科權祿石中隱玉福興隆〔冨丑[?]貴辛癸人上格丁[己/巳]次之丙戊主困〕` (and WS1:663 specifies `科權祿`, W2:292 names Kình/Đà/Hỏa/Linh/Hóa Kỵ breaking). Note `PS-A-12` models the base `Mệnh/Thân Tý/Ngọ + Cự Môn` with Tứ Hóa/stem overlays separated."
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "T1 and modern runtime lean toward making Hóa Lộc/Quyền/Lộc Tồn mandatory at Mệnh, restricting upgrade to Tý in formulaV1, and emphasizing early-life polishing (`khắc khổ tiền vận`) before recognition."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "formation-predicate-specs.json (`combo_15`) documents 5 formulaV1 discrepancies: Tý-only restriction, omitting Hóa Khoa, requiring Mệnh-only placement instead of Tam Phương, mandating Hóa Lộc on the base cách, and omitting the Bính/Mậu adverse stem exclusion (`W2:292` / `W1 E:77`). `classical-formations-predicates-v2` classifies `combo_15` as `SAFE_GATED_ON_EXISTING_CONTRACT` once ideal tree additions (`birth_stem` + `tu_hoa`) are adopted under D-2/D-3.",
+          "refs": [
+            "docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-predicate-specs.json",
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+            "docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.md"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Tân Quyền (Thái Dương vs Thiên Lương) and Hóa Kỵ stem rules interact under MDC-D3/1 L-10; W1 E:77 uncertain glyph `[冨丑?]` / `丁[己/巳]` and WS3 truncated `丙戊主男` note remain open for HW paleographic check."
+          ]
+        }
+      },
+      {
+        "axisIndex": 7,
+        "axisId": "AXIS_07_THAI_AM_THAI_DUONG_PHAN_BOI_VS_DAC_VIEN",
+        "topic": "Thái Âm & Thái Dương Phản Bối vs Đắc Viên (Day/Night & Recovery)",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Maintains strict classical Sun/Moon brightness polarity (Sun auspicious in Dần–Ngọ daytime, Moon auspicious in Dậu–Sửu nighttime; Phản Bối in opposite poles as hardship/parental separation), softening only with strong Tam Hóa and clean Lục Cát."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Systematizes Sun/Moon systems around branch brightness + `Tứ Hóa` + `Cự Nhật` balance: distinguishes unredeemed `Phản Bối / Tàng Huy` (dark Sun/Moon struck by Hóa Kỵ/Tứ Sát/Không Kiếp) from constructive turnaround (`Nhật Trầm Thủy Để` at Tý or Phản Bối assisted by Hóa Lộc/Quyền/Khoa, Lục Cát, or cross-regional/foreign mobility), noting distinct functional-palace shifts (career effort vs parental/ocular liability)."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Multiple primary nuances: (1) W1 D:110 `日照雷門子辰卯地晝生富貴聲揚` (Mão bright, day birth); (2) W1 D:138-139 `日月最嫌反背` notes `日戌月辰 日亥月巳 日子月午 若出外離宗成家也吉 勿槩以反背論`; (3) W1 C:83-84 adds lunar phase (`上弦望日吉 下弦晦月凶`) plus day/night birth hour (`日喜太陽月喜太陰`); (4) W1 G:134-138 (`王[蟾?]先生`) states Phản Bối with `本宮三合有吉化拱照不加殺` still yields wealth/nobility; (5) J2:164 (`夜生陷日生廟旺`) conflicts with J2:165-170 seat table on Mùi/Thân/Dậu and day-in-陷 / night-in-廟; (6) W1 Dần Thái Âm (`旺` in W1 vs `陷` in WQC) and `X-13` W1/WQC/WS1 differing phản bối branch lists."
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "T1 encodes `Nhật Nguyệt Tịnh Minh` (`Mệnh Sửu + Nhật Tỵ + Âm Dậu`) plus `Tân Biên 19.2.15` `Sửu + Nhật Tý + Âm Hợi` (0/518,400 impossible per PROOF-05) and `Đồng Lâm` (`Sửu/Mùi`), while treating Phản Bối through T1's Tuần/Triệt brightness inversion (`hạn chế tối tăm khi gặp Tuần/Triệt`)."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "PROOF-05 proves `Tân Biên 19.2.15` (`Sửu + Nhật Tý + Âm Hợi`) is 0/518,400 impossible; PROOF-09 proves `combo_05 / 38A` `Nhật Tỵ + Âm Dậu` in `Sửu/Mùi` cannot occur together inside Mệnh. For P2 interpretations, MDC-D1-D6/1 Amendment A2 mandates `COMBINED` (seat grade g(s) must match birth-time set B={廟,旺} or {陷} AND agree on leaf status, making Mùi/Thân/Dậu and mismatched day/night births `UNRESOLVED` pending `day_night_birth` + `DN-E` hour bounds). Formations hold brightness leaves `UNRESOLVED` (`BRIGHTNESS_LEAF_CONTRACT`).",
+          "refs": [
+            "docs/planning/M3_DECISION_CONTRACT_D1_D6.md",
+            "docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-chart-witnesses.json",
+            "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "X-13 internal Toàn Thư phản bối branch lists (C:83 vs D:138 vs G:135 vs WQC) and Thái Âm Dần conflict (W1 vs WQC) remain unresolved.",
+            "day_night_birth (DN-E sunrise/sunset) and MDC-D1-D6/1 A2 COMBINED await owner adoption; combo_30 Nhật Nguyệt Tàng Huy stays DISABLED."
+          ]
+        }
+      },
+      {
+        "axisIndex": 8,
+        "axisId": "AXIS_08_60_TINH_HE_VS_STAR_BRANCH_TAXONOMY",
+        "topic": "60 Tinh Hệ Dual-Pole Framework (星系交涉) vs Lục Bân Triệu Star-Branch Taxonomy",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Organized star-by-star and branch-by-branch in classical lecture sequence (`Tử Vi Đẩu Số Giảng Nghĩa`), retaining traditional fixed auspicious/inauspicious cách cục classifications while introducing HK borrowing and Lưu Niên Tứ Hóa."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Separates original Lục Bân Triệu text via `Đoạn Chú` commentary and reconstructs the entire major-star layer into 60 Star Systems (`六十星系`, folded mathematically from 120 populated palace states across 6 symmetrical orbits into 38 distinct host star-sets = 60 branch-pair systems). Evaluates each system via host + opposite palace (`Đối cung`) + `Tam Phương Tứ Chính` web (`星系交涉`), pairing opposing behavioral/life poles (constructive discipline vs destructive excess) instead of static good/bad labels — e.g., reinterpreting `Đồng Lương Tỵ/Hợi` around mobility/inquiry vs drift rather than blanket sexual stigma."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Organized by thematic prose essays (`卷一/二`), palace-by-star branch verses/prose (`卷二/卷五` e.g. `W1 D:76 梁同巳亥男多浪蕩女多淫`), and cataloged named `定富/定貴/定貧賤/定雜局` formations (`W1 C`). Does NOT group major stars into 60 opposing-pair Tinh Hệ."
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Organized around star-in-palace entries, classical cách cục lists, and VN 3-ring/brightness heuristics (Chính/Phụ/Sát/Bại classification); adopts neither the 60 Tinh Hệ pairing nor `星系交涉` dual-pole taxonomy."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "`star-systems-and-vcd-matrix.json` mathematically verifies the 6-orbit / 144-state -> 120 populated + 24 VCD -> 60-system (`SYS_01..SYS_60`) partition directly against `tuviRules.mjs`. External 5-tier `SB_ZZ` table matches `SB_QS` on `105/168` cells (`8` polarity reversals incl. `紫微 辰=陷`, `天府 酉=陷`) and matches B3 `starStatus.json` on only `58/168` cells (`14` polarity reversals). B3 `M3` units strictly follow `derived-juan2.txt` clause-by-clause with `D8-A` solo/co-host isolation (`SCOPE-1`), never importing 60 Tinh Hệ prose.",
+          "refs": [
+            "docs/engineering/classical-source-research/trung-chau-star-systems-v1/star-systems-and-vcd-matrix.json",
+            "docs/planning/M3_DECISION_CONTRACT_D8A.md"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "60 Tinh Hệ doctrinal poles (`星系交涉`) remain secondary summaries (`DR-T20` / `TSV-02`) and require a future dedicated Layer-2 school profile selector plus primary edition scans before B3 integration.",
+            "`SB_ZZ` brightness anomalies are strictly quarantined (`INSPECTED_EXTERNAL_SOFTWARE_RULE`)."
+          ]
+        }
+      },
+      {
+        "axisIndex": 9,
+        "axisId": "AXIS_09_AN_SAO_AND_TUVI_QUYET_NUANCES",
+        "topic": "An Sao / Tử Vi Quyết Nuances (Leap Month, Tử Vi Step, Woodblock Variants, Thương/Sứ, Chủ Mệnh/Thân)",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Transmits traditional Hong Kong Trung Châu star-placement rules (`Tử Vi Quyết`, month/hour auxiliaries, `Đẩu Quân`, `Ân Quang/Thiên Quý` off-by-one/step nuances, `Tứ Hóa`, `Lưu Diệu`) prior to Vương Đình Chi's systematic textual annotations."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Audits star-placement inconsistencies in HK practice: explicitly adopts `Thiên Thương` / `Thiên Sứ` reversal for `Âm Nam / Dương Nữ` (`cross-school-disputes.json` / `thanh-pha-bien-conditions.json`), separates `Niên Giải` (year-branch) from `Nguyệt Giải` (month-based), applies `Tả Phù / Hữu Bật` without brightness, and rejects `Thiên Không` conflation with `Địa Không` (`Tứ Đại Không Vong` keeps both distinct)."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "NAJ W1 woodblock inspections (`W1-W2D-01..06`, `v1_f0074..0079`) prove significant textual anomalies inside Ming Toàn Thư vs Qing WS2: (1) `f0075R` ink block (`墨釘`) masking ~7 glyphs in Văn Xương/Khúc; (2) `f0075L` `逆至生月便調停` (vs WS2 `正月`) and omits `戌` in Hữu Bật reverse clause; (3) `f0075L` Khôi/Việt prints `六辛逢馬虎` and `丙丁猪鷄位` (vs WS2 `豬狗`); (4) `f0076L` Hỏa/Linh `亥卯未人酉戌房` with NO forward/reverse direction clause; (5) `f0077R` uses `天空` ONLY (`0` occurrences of `地空` in all 11 `w1_*.txt` and `f0074-0078`); (6) `f0077L` `奴夾地` (vs WS2 `加夾地`); (7) `f0078L` prints `男命順 女命逆` for Tràng Sinh, contradicted by 6 `陰男` charts in `卷之六`!"
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "T1 has documented anomalies vs Toàn Thư/iztro: `Thiên Mã` misprint for `Tân, Tý, Thìn`; `Canh` Khôi/Việt `Ngọ/Dần` (vs `Sửu/Mùi`); Hỏa `Hợi-Mão-Mùi` start `Dần/Mão/Sửu` variance; `Chủ Mệnh` keyed to `yearChi` vs `menhChi`, `Chủ Thân Ngọ = Linh Tinh`; fixed `Thiên Thương` (+5) & `Thiên Sứ` (+7); and year-branch `Thiên Không = Thái Tuế + 1` separate from hour `Địa Không`."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "B3 `tuviRules.mjs` is a verified composite: (1) `Tử Vi` (`x = (cucId - (day % cucId)) % cucId; p = floor((day+x)/cucId); 2+p ± x`) and `Thiên Phủ` (`18 - tuViPos`) match `iztro` across 150 `(cucId, day)` states / `2,100` star cells (`engine-comparison-matrix.json`), though B3 interleaves `tuviRing[i]`/`phuRing[i]` causing `2,950` (`UTC+8`) / `2,814` (`UTC+7`) palace array order swaps; (2) `resolveAnSaoMonth` switches leap month at `lunarDay < 15` (`48` `leapDay15` diffs vs `iztro` `> 15`); (3) `chuMenhBy` configurable (`yearChi` default vs `menhChi`), `chuThan[7] = 'Linh Tinh'`; (4) fixed `Thiên Thương/Sứ`; (5) configurable `luuHaTable` (`OD-CALC-LH-01`) and `vanTinhNham` (`Dần` default vs `Dậu`).",
+          "refs": [
+            "backend/src/engine/tuviRules.mjs",
+            "docs/engineering/classical-source-research/w1-folios-and-layer23-handoffs-v2/w1-new-folios-and-reconciliation.json",
+            "docs/engineering/classical-source-research/external-ziwei-deep-comparison-v2/engine-comparison-matrix.json",
+            "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Exact HK `An Sao / Tử Vi Quyết` variations (e.g. leap-month `day <= 15` vs `> 15` vs solar-term split, `Âm Nam/Dương Nữ Thương/Sứ` swap, `Nguyệt Giải`, `Ân Quang/Thiên Quý` boundary conventions) remain secondary-only (`DR-T20`) and stay disabled on `vn-tam-hop-default`.",
+            "Ming W1 ink-block (`f0075R`) and `奴夾地` (`f0077L`) await human paleographic checks (`HW-*`)."
+          ]
+        }
+      },
+      {
+        "axisIndex": 10,
+        "axisId": "AXIS_10_VO_CHINH_DIEU_TREATMENT",
+        "topic": "Vô Chính Diệu (VCD) Borrowing, Brightness Retention, & Tam Không",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Codifies universal Hong Kong Trung Châu `借星安宮` (borrowing opposite-palace major stars for any palace with zero major stars across all 12 functional palaces)."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Mandates universal 3-step `借星安宮` sequencing: (Step 1) project opposite major stars into every empty palace while strictly retaining their original opposite-branch brightness grades; (Step 2) evaluate `Tam Phương Tứ Chính` *after* Step 1 so empty triad wings supply borrowed majors (critical in `Tử Vi = Tỵ/Hợi` where 2 of 3 triad palaces are VCD); (Step 3) evaluate physical adjacent flanks and `Nhị Hợp` without moving stars. Rejects VN `VCD Đắc Tam Không`."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Explicitly attests opposite-palace borrowing ONLY in `J2:602` (`derived-juan2.txt:602` `子女宮: 如本宮無星曜專看對宮有何星宿主有幾子`). `Mệnh` VCD splits between `骨髓賦` (`殀折孤貧`) and `譚星要論` (`財官二宮有吉星拱照`), while the remaining 10 palaces are silent on borrowing. No `VCD Tam Không` or age-30 `Triệt` waning exists in Toàn Thư."
+        },
+        "vnTamHopT1": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "`V1 p.18` borrows opposite majors as `chủ` (plus an impossible `0/144` double-empty fallback); `T1 p.53` and Thiên Lương elevate `VCD Đắc Tam Không` (Tuần/Triệt + Thiên Không + Địa Không) and T1 §3.5 brightness inversion under Tuần/Triệt."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Topological proof over `tuviRules.mjs`: across 144 `(tuViPos, palace)` states (`24` VCD seats), `0/72` opposite axes are double-empty and `24/24` VCD seats face a `2`-major opposite palace (`0` in Dần/Thân; `2` in 4 orbits; `4` in Tỵ/Hợi). Under `d5VoChinhDieu.js` (`D5_NOT_ADOPTED`), ONLY `D5-S1` (`tu_tuc` `J2:602` `BORROWING_CONTEXT`, requiring R-MAIN + R-SECTION + R-LITERAL agreement) is `RECOMMENDED_PENDING_OWNER_ADOPTION`, while `D5-S1b`, `D5-S2` (`menh`), and `D5-S3` (other 10 palaces) remain `WITHHELD` (`UNRESOLVED_D5`).",
+          "refs": [
+            "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+            "docs/engineering/classical-source-research/trung-chau-star-systems-v1/star-systems-and-vcd-matrix.json",
+            "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Universal Trung Châu `借星安宮` MUST NEVER leak into `vn-tam-hop-default` (`thanh-pha-bien-conditions.json` non-leakage invariant).",
+            "D5-S1b, D5-S2, D5-S3, and VN VCD Tam Không remain WITHHELD / UNRESOLVED."
+          ]
+        }
+      },
+      {
+        "axisIndex": 11,
+        "axisId": "AXIS_11_LUC_CAT_PAIR_COMPLETENESS_AND_FLANKING",
+        "topic": "Lục Cát Pair Completeness (單見 vs 雙見), Dương Đà Giáp Lộc, & Branch-Constrained Flanks",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Emphasizes classical `輔弼拱主`, `左右單守`, and `Lục Cát` congregation alongside `Tứ Sát` exclusions."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Enforces strict pair completeness (`雙見` — both `Tả/Hữu`, `Xương/Khúc`, `Khôi/Việt` co-resident, in Tam Phương, or flanking) vs singleton (`單見`) asymmetry/relational disruption (solo `Tả/Hữu` in Phu Thê indicating third-party duality; solo `Xương/Khúc` carrying `Bính/Tân/Kỷ` Hóa Kỵ risk; solo `Khôi/Việt` one-way aid). Also treats permanent `Dương Đà Giáp Lộc` as a protective vault only when supported by bright majors + Tam Hóa, converting into constricting blades when `Hóa Kỵ` or `Không/Kiếp` strikes."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Attests `W1 E:172` (`左右單守照命宮離宗庶出`), `W1 F:30` (`魁鉞夾命` at Thìn/Tuất), `W1 D:24` (`紫府全依輔弼`), and `W1 F f40L` (`祿在生旺` vs `羊陀夾忌` / `夾空夾劫`), while falsifying geometrically impossible W1 `金輿扶駕` (`W1 C:50`: Sun/Moon can NEVER flank Tử Vi because `Sun = Tử Vi - 3`, `0/12` orbits)."
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Uses `Tả Hữu Đồng Cung` (`combo_36`), `Thiên Ất Củng Mệnh` (`combo_35`), `Kình Đà Hiệp Kỵ` (`combo_24`), and debates `Chính < Chiếu < Giáp` (`V1 p.17` limiting Giáp mainly to Tả/Hữu)."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "`thanh-pha-bien-conditions.json` proves exact physical branch-flanking invariants in `tuviRules.mjs`: `FLANK_TA_HUU` (`Sửu` m9/11, `Mùi` m3/5), `FLANK_XUONG_KHUC` (`Sửu` Thân/Tuất, `Mùi` Dần/Thìn), `FLANK_KHONG_KIEP` (`Tỵ` Tỵ/Mùi, `Hợi` Sửu/Hợi), `FLANK_NHAT_NGUYET` (`Sửu` Mão/Dậu TuVi, `Mùi` Dậu/Hợi TuVi; NEVER Tử Vi), `FLANK_KHOI_VIET` (`Thìn` Nhâm/Quý, `Tuất` Bính/Đinh). Also `Dương Đà Giáp Lộc` holds around every solo `Lộc Tồn` palace unconditionally (`loc_ton ± 1`).",
+          "refs": [
+            "docs/engineering/classical-source-research/trung-chau-star-systems-v1/thanh-pha-bien-conditions.json",
+            "docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-chart-witnesses.json"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Pair completeness (`雙見` vs `單見`) quorum thresholds across Tam Phương vs same-palace remain gated under `DSP-59` / `DSP-64` and `D-2`."
+          ]
+        }
+      },
+      {
+        "axisIndex": 12,
+        "axisId": "AXIS_12_TU_DAI_KHONG_VONG_CUU_GIAI_AND_3_PLATES",
+        "topic": "Tứ Đại Không Vong, Cứu Giải Bounds, & 3-Plate / 3-Layer Temporal Dynamics",
+        "lucBanTrieu": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Employs Hong Kong Trung Châu Lưu Niên Mệnh rotation, Lưu Niên Tứ Hóa, and `Tứ Đại Không Vong` (`Tuần, Triệt, Địa Không, Thiên Không`) without VN age-30 `Triệt` waning or age-30 `Mệnh -> Thân` handover."
+        },
+        "vuongDinhChi": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "summary": "Formalizes `3-Plate` static/dynamic architecture (`Thiên Bàn = Mệnh`, `Địa Bàn = Thân`, `Nhân Bàn = Phúc Đức`) + `3-Layer` temporal overlays (Natal + Decadal `Ngũ Hổ Độn` Tứ Hóa + Annual Tứ Hóa + `9 Lưu Diệu` pairs). Temporal `Điệp Kỵ / Xung Kỵ` activates dormant natal vulnerabilities from conditional state into active `Phá Cách`, while `Điệp Lộc / Thiên Lương / Hóa Khoa / Giải` mitigate crisis without erasing underlying structural risk or treating `Tuần/Triệt` as brightness inverters."
+        },
+        "toanThuQuanshuW1J2": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Reads `Thân` and `Mệnh` jointly without age-30 cutoff (`W1-I`), uses `天空` exclusively as hour star (`= Địa Không`), ignores `Tuần/Triệt` brightness inversion and age-30 waning, anchors rescue in major/principal structures (`W1 E:101` `逢紫相祿存可解`, `J2:671` `天府災少臨災有救`), and leaves zero classical witness for decadal `大限四化` (`MDC-D3/1 §4`)."
+        },
+        "vnTamHopT1": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "Codifies age-30 `Mệnh -> Thân` handover (`T1 p.7`), `Tuần` lifelong vs `Triệt` waning after 30, `T1 §3.5` brightness inversion, `9 Lưu` stars without `Lưu Tứ Hóa`, and elevates `Thiên Giải–Địa Giải–Giải Thần` as `Bộ Sao Cứu Giải` while `T1 §3.47 p.45` states an individual adverse wealth-dissipation clause for `Giải Thần` in `Điền Trạch / Tài Bạch`."
+        },
+        "b3ContractAndCodeState": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "summary": "B3 enforces `MARKER_LEAF_CONTRACT.active = false` (`SP-01`, `BLOCKED_OPERAND:marker` for all `Tuần/Triệt` predicates including `Tứ Đại Không Vong` & `VCD Tam Không`), keeps decadal Hóa out of scope (`TU_HOA_DECADAL_OUT_OF_SCOPE` under `MDC-D3/1`), holds `LN-4` (`OD_D7_TEMPORAL_PROFILE_DECISION.md`) `BLOCKED` pending primary Trung Châu witnesses (`TSV-02`), and preserves `T1 §3.47` individual `Giải Thần` wealth clauses separately from `Bộ Sao Cứu Giải` (`cross-school-disputes.json` AX4-02).",
+          "refs": [
+            "backend/src/knowledge/semantics/formationsV3/leaves.js",
+            "docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md",
+            "docs/planning/M3_DECISION_CONTRACT_D3.md",
+            "docs/engineering/classical-source-research/tu-hoa-phi-tinh-temporal-v1/tu-hoa-phi-tinh-methodology.json",
+            "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json"
+          ]
+        },
+        "unresolvedOrGated": {
+          "claimClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "SP-01 (`Tuần/Triệt` scope, chiếu vs đồng cung, age-30 waning, brightness inversion) blocks every marker leaf to `UNRESOLVED`.",
+            "D-7 (`DV-1..5`, `LN-4`, `TV-1..3`, `TH-1..3`, `E-4b` Tết vs Lập Xuân) and decadal Tứ Hóa remain BLOCKED / UNRESOLVED."
+          ]
+        }
+      }
+    ]
+  },
+  "thanhPhaBienCuuGiaiStateMachine": {
+    "claimClass": "PRIMARY_VERIFIED_WITNESS",
+    "title": "Deterministic Non-Scoring Thành Cách / Phá Cách / Biến Cách / Cứu Giải State Machine Specification",
+    "designPrinciples": [
+      "Deterministic Kleene tri-state + governance-gated transition model (ZERO evaluative numbers, scores, weights, confidences, ranks, percentages, or numeric polarity netting).",
+      "Grounded directly in B3's existing evaluator semantics: applicability.js (`classifyApplicability`), peers.js (`resolveRuleE`), formationsV3/leaves.js (`ZONES`, `LEAF_OPS`, `MARKER_LEAF_CONTRACT`, `BRIGHTNESS_LEAF_CONTRACT`), formationsV3/evaluate.js (`CONFLICT_HOLD`, `QUALIFIER_UNRESOLVED`, `QUALIFIER_EFFECT_REQUIRES_D2`), and MDC-D1-D6/1, MDC-D3/1, MDC-D8/1, MDC-D8A/1.",
+      "Fail-closed: any missing chart input, open domain contract on a decisive path, cross-profile disagreement (L-10 / COMBINED / D8-L-AGREE), or active CONFLICT hold resolves strictly to UNRESOLVED.",
+      "Non-netting polarity preservation (OD-INTERP-01 / INTERPRETATION_DOMAIN_CONTRACT.md §9): restoration (CUU_GIAI_RESTORED) or transformation (BIEN_CACH) records both the active breaker/volatility and the mitigating/converting structure without upgrading back to unqualified THANH_CACH."
+    ],
+    "states": [
+      {
+        "stateId": "THANH_CACH",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "b3ApplicabilityMapping": "APPLIES or APPLIES_UNDER_CONVENTION (no live breaking exclusion, no adverse peer conflict, all decisive gates deterministic)",
+        "definition": "Core formation structural condition evaluates to M (MATCH), all required demographic/stem/day-night/brightness/Tứ Hóa/auxiliary conditions hold, and zero active breaker predicates B_1..B_7 trigger."
+      },
+      {
+        "stateId": "BIEN_CACH",
+        "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+        "b3ApplicabilityMapping": "Explicit transformation branch condition == M + primary source/attributed transformation rule adopted under school profile (currently gated in B3 whenever relying on SP-01/D-1/D-2/D-3 open operands)",
+        "definition": "Core structural condition == M, an ordinarily disruptive/adverse agent triggers (e.g. Hỏa/Linh, Kình Dương at Ngọ, Không/Kiếp, Phản Bối), AND a narrow classical/school-bound transformation predicate T_1..T_5 simultaneously matches, shifting structural expression rather than destroying the chart (e.g. Bạo Phát, Mã Đầu Đới Tiễn finite frontier power, Phản Bối recovery)."
+      },
+      {
+        "stateId": "PHA_CACH_CONDITIONAL",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "b3ApplicabilityMapping": "Conditional qualification / temporal-transit trigger (`W1 C:75` Hạn step, `W1 D:139` `出外離宗`, single minor asymmetry without hard destruction, or `CUU_GIAI` partial mitigation leaving structural tension)",
+        "definition": "Core condition == M, and either a conditional/context-sensitive weakening or temporal activation risk applies (e.g. `出外離宗` relocation condition, finite-durability `只不耐久`, natal vulnerability awaiting temporal `Điệp Kỵ` activation in Trung Châu, or singleton `單見` Lục Cát asymmetry) without reaching hard structural ruin."
+      },
+      {
+        "stateId": "PHA_CACH_BROKEN",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "b3ApplicabilityMapping": "EXCLUDED (BREAKING_CONDITION_MET) via classifyApplicability(M, M)",
+        "definition": "Core condition == M, at least one hard breaking predicate B_1..B_7 evaluates to M (`EXCLUDED`), no valid Biến Cách transformation T_1..T_5 matches, and no eligible Cứu Giải restoration predicate matches."
+      },
+      {
+        "stateId": "CUU_GIAI_RESTORED",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "b3ApplicabilityMapping": "Mitigation / rescue clause == M over an active breaker (e.g. `W1 E:101` 紫相祿存可解; `W1 F f40L` 三方權祿); strictly preserves Rule E visibility if adverse peer remains live",
+        "definition": "Core condition == M and an active breaker condition triggered (`PHA_CACH_BROKEN` or `PHA_CACH_CONDITIONAL` base), AND an explicit source-bound rescue/containment predicate matches (`R_1..R_4`). The breaker record remains attached (`breakerTriggers` preserved; never flattened into `THANH_CACH`)."
+      },
+      {
+        "stateId": "UNRESOLVED",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "b3ApplicabilityMapping": "UNRESOLVED | NOT_EVALUABLE | CONTESTED (Rule E live adverse peer) | VARIANT_CONFLICT_OPEN | QUALIFIER_EFFECT_REQUIRES_D2 | BLOCKED_OPERAND:marker | BLOCKED_OPERAND:brightness | TU_HOA_PROFILE_DEPENDENT | DN_GRADE_DISAGREE | UNRESOLVED_D5",
+        "definition": "Fail-closed state returned whenever any decisive leaf or exclusion/transformation/rescue operand encounters missing chart input, open contract (D-1/D-2/D-3/D-5/D-7/D-8/D-8a/SP-01), cross-profile disagreement, or undecided variant/Rule E conflict."
+      }
+    ],
+    "evaluationPipeline": [
+      {
+        "stepId": "STEP_0_GOVERNANCE_AND_PRECONDITIONS",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "guards": [
+          "calendarCertainty === 'COMPUTED' (else -> UNRESOLVED)",
+          "mainStarInventoryComplete === true (else -> UNRESOLVED: MAIN_STAR_INVENTORY_INCOMPLETE)",
+          "variantConflictHold.decided === true (else -> UNRESOLVED: VARIANT_CONFLICT_OPEN:<conflictId>)",
+          "schoolProfile === 'nam_phai_quanshu' | 'vn_tam_hop_default' (Layer-2 Trung Châu 60 Tinh Hệ / universal VCD borrow / SB_ZZ isolated behind explicit future profile gate; never silently applied)",
+          "Active domain contract checks on decisive leaves: D-3 `L-10` unanimity + `runtimeCastingProblem === null`, D-1/D-6 `A1/A2 COMBINED` (`DN-E` hour boundary), D-5 (`D5_NOT_ADOPTED` -> empty palace `UNRESOLVED_D5`), D-8 (`D8-REG` / `D8-L-AGREE`), D-8a (`host_stars exact` solo-host guard), `SP-01` (`MARKER_LEAF_CONTRACT.active === false` -> `BLOCKED_OPERAND:marker`), formation brightness (`BRIGHTNESS_LEAF_CONTRACT.state === 'NOT_ADOPTED_FOR_FORMATIONS'` -> `BLOCKED_OPERAND:brightness`)."
+        ]
+      },
+      {
+        "stepId": "STEP_1_CORE_FORMATION_PREDICATE",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "rule": "Evaluate conditionTree C under Kleene {M, N, U} (leaves.js + applicability.js). If C === N -> CONDITION_NOT_MET (outside formation applicability; exclusion & qualifiers silenced per evaluate.js:103). If C === U on decisive branch -> UNRESOLVED. If C === M -> proceed to Step 2."
+      },
+      {
+        "stepId": "STEP_2_BREAKER_DETECTION",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "rule": "Given C === M, evaluate applicable breaker predicates B_1..B_7 for the formation under tri-state Kleene logic. Any breaker evaluating to U on an unmasked decisive path sets potential U_breaker flag (cannot claim THANH_CACH when a decisive breaker cannot be ruled out!). Collect all matched hard breakers (`hardBreaks`) and conditional breakers (`conditionalBreaks`)."
+      },
+      {
+        "stepId": "STEP_3_BIEN_CACH_TRANSFORMATION_CHECK",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "rule": "Only if an expected transformation rule T_k is explicitly paired with the matched breaker (e.g., Hỏa/Linh on Tham Lang in `Tứ Mộ`, Kình at Ngọ in Bính/Mậu `Mã Đầu Đới Tiễn`, Phản Bối + Hóa Lộc/Quyền/Khoa without Sát), evaluate T_k and its counter-exclusions (e.g. `加羊陀劫空`). If T_k === U -> UNRESOLVED. If T_k === M AND zero un-transformed hardBreaks remain -> state = BIEN_CACH (with original volatility noted)."
+      },
+      {
+        "stepId": "STEP_4_CUU_GIAI_RESTORATION_CHECK",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "rule": "If hardBreaks is non-empty and not converted to BIEN_CACH (or if conditionalBreaks need mitigation), evaluate source-bound restoration rules R_1..R_4. Enforce SP-01 and T1 §3.47 isolation: if rescue relies on `Tuần/Triệt` -> UNRESOLVED (`BLOCKED_OPERAND:marker`); if rescue applies `Bộ Sao Cứu Giải` onto individual `Giải Thần` in Tài/Điền -> DISALLOWED. If R === U -> UNRESOLVED. If R === M -> state = CUU_GIAI_RESTORED (while retaining Rule E `CONTESTED` check if peer conflict remains live)."
+      },
+      {
+        "stepId": "STEP_5_DETERMINISTIC_PRECEDENCE_AND_FINAL_EMISSION",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "precedenceOrder": [
+          "1. UNRESOLVED: any decisive input missing, open contract block (`D-1..D-8a`, `SP-01`), cross-profile disagreement (`L-10`, `COMBINED`), `VARIANT_CONFLICT_OPEN`, `QUALIFIER_UNRESOLVED / REQUIRES_D2`, decisive `U` on breaker/transform/rescue, or live adverse peer (`resolveRuleE -> CONTESTED`).",
+          "2. PHA_CACH_BROKEN: hardBreaks non-empty AND no valid BIEN_CACH transform AND no valid CUU_GIAI rescue.",
+          "3. CUU_GIAI_RESTORED: hardBreaks non-empty AND explicit R_k == M AND no remaining un-rescued decisive U.",
+          "4. BIEN_CACH: breaker transformed cleanly via explicit T_k == M with zero un-transformed hardBreaks.",
+          "5. PHA_CACH_CONDITIONAL: zero un-transformed hardBreaks AND conditionalBreaks non-empty (e.g. `出外離宗` / `只不耐久` / `Điệp Kỵ` dormant risk / `單見`).",
+          "6. THANH_CACH: zero hardBreaks, zero conditionalBreaks, zero unresolved decisive gates -> APPLIES / APPLIES_UNDER_CONVENTION."
+        ]
+      }
+    ],
+    "breakerPredicates": [
+      {
+        "breakerId": "BRK_01_LUC_SAT",
+        "name": "Lục Sát Co-Residency / Assault (`羊陀火鈴劫空` / `四殺`)",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "exists z in formationExclusionZone(DSP-64): count(stars_in_zone(S_set, target, z)) >= k(DSP-59), where S_set in {TuSat=['kinh_duong','da_la','hoa_tinh','linh_tinh'], LucSat=TuSat union ['dia_khong','dia_kiep']}; additionally B3-ADJ-v1-016 / EX-1 govern bare `加殺` tails.",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_F_71_75_THAT_SAT_TRIEU_DAU",
+            "quote": "〔假如寅申子午四宮安身命七殺值之是也...若加殺／不是〕"
+          },
+          {
+            "anchorId": "W1_F_104_105_HOA_LINH_THAM",
+            "quote": "〔...加羊陀劫空不是〕"
+          },
+          {
+            "anchorId": "J2_479_485_HOA_TINH_THAM",
+            "quote": "更與擎羊同垣，則繈褓災厄，孤克下局"
+          }
+        ],
+        "b3GatesAndNotes": "P2-SETS distinguishes `四殺` vs `六殺` vs generic `兇殺/惡殺/諸殺`; `OPERAND:殺` unresolved until bound by unit/contract (`D-8` DSP-59/64, `EX-1`, `EX-4`). `T1` vs `Quanshu` agrees on the 6 Sát stars (`tuviRules.mjs`), while Trung Châu adds `Thiên Hình` as a functional breaker in many systems (`ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY`)."
+      },
+      {
+        "breakerId": "BRK_02_KY_HINH_XUNG_PHA",
+        "name": "Hóa Kỵ / Thiên Hình Assault & Flanking (`沖破` / `刑忌` / `刑囚` / `刑忌夾印`)",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "(tu_hoa(stem, 'hoa_ky') in {target, opposite, tam_hop} or thien_hinh in target) OR (target_has('thien_tuong') and flank_split(target, ['thien_hinh'|'kinh_duong'], ['hoa_ky_carrier'])) OR (co_resident(['thien_hinh','liem_trinh']))",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_E_96_104_THAT_SAT",
+            "quote": "殺臨身命流年刑忌災傷〔逢紫相祿存可解〕"
+          },
+          {
+            "anchorId": "W1_C_42_HINH_TU_CORESIDENT",
+            "quote": "9 刑囚夾印〔天刑廉貞同臨身命主武勇之人〕"
+          },
+          {
+            "anchorId": "W1_C_108_111_MA_DAU_AND_HINH_TU",
+            "quote": "6 刑囚夾印刑杖惟司 7 〔假如身命有天相却被羊貞夾之...〕"
+          }
+        ],
+        "b3GatesAndNotes": "Natal Hóa Kỵ is gated by `MDC-D3/1 L-10` on disputed Canh (`Thiên Đồng` vs `Thiên Tướng` vs `Thái Âm` vs `Thiên Cơ`); decadal/annual Hóa Kỵ stays `UNRESOLVED` (`TU_HOA_DECADAL_OUT_OF_SCOPE`, `LN-4` blocked). Geometry splits `W1 C:110` impossible `羊貞夾相` (`0/518,400`) from Trung Châu `Cự Kỵ (-1)` + `Hình/Kình (+1)` around `Thiên Tướng`."
+      },
+      {
+        "breakerId": "BRK_03_KHONG_KIEP_BAN_KHONG_CHIET_SI",
+        "name": "Địa Không / Địa Kiếp — Bán Thiên Chiết Sí & Không Khố / Lộ Khố",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "branch_pair_check: (dia_khong in menh or (dia_khong in zone and dia_kiep in zone)) OR flank_split(menh, ['dia_khong','dia_kiep']) OR (thien_phu in palace and any(['dia_khong','dia_kiep','tuan','triet']) in zone_or_palace)",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_G_39_40_BAN_THIEN_CHIET_SI",
+            "quote": "3 生逢空猶如半天折翅 4 〔命宮值天空坐守作平常之論尤恐中年跌剥倘横發必 / 主凶亡如命在亥子時生人命在巳午時生人是也〕"
+          },
+          {
+            "anchorId": "W1_A_18_19_BAN_THIEN_CHIET_SI",
+            "quote": "6 項羽英雄限到天空而喪國 7 〔生處帝室或劫空冲照猶如半天折翅劫空俱在命[猶?]內｜三方稍輕只可平常度日倘有橫發有財祿必主喪亡〕"
+          }
+        ],
+        "b3GatesAndNotes": "W1 uses `天空` exclusively for the hour star (`= Địa Không`), never VN year-branch `Thiên Không = Thái Tuế + 1`. Catalog `combo_31` (`Bán Không Chiết Xỉ`) is DISABLED (`NAME_MISMATCH` corruption of `折翅` -> `折齒/Xỉ` and unsupported `Sát/Tướng` co-requirement). `Không Khố/Lộ Khố` branches involving `Tuần/Triệt` block to `UNRESOLVED` under `SP-01`."
+      },
+      {
+        "breakerId": "BRK_04_LOC_PHUNG_XUNG_PHA",
+        "name": "Lộc Phùng Xung Phá & Dương Đà Hiệp Kỵ (`吉處藏凶`)",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "((loc_ton in {target, tam_hop} or hoa_loc in {target, tam_hop}) and hoa_ky in {opposite, target, tam_hop}) OR (loc_ton in target and hoa_ky in target)",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_C_75_LOC_PHUNG_XUNG_PHA",
+            "quote": "3 祿逢沖破吉處藏凶〔假如身命官逢祿存或三合有祿却被忌來沖破反為凶兆如限步到於祿位凶星同聚亦以為凶也〕"
+          }
+        ],
+        "b3GatesAndNotes": "Because `kinh_duong = loc_ton + 1` and `da_la = loc_ton - 1`, placing `hoa_ky` inside a `loc_ton` palace automatically produces `Dương Đà Hiệp Kỵ` (`combo_24`); Trung Châu emphasizes how `Lộc`'s defensive flanking turns into constricting blades when `Hóa Kỵ` or `Không/Kiếp` hits. Notice W1 `C:75` also flags temporal `限步到於祿位凶星同聚` (`PHA_CACH_CONDITIONAL` / temporal gate)."
+      },
+      {
+        "breakerId": "BRK_05_HOA_KY_NHAP_KHONG",
+        "name": "Hóa Kỵ + Không (Địa Không / Tuần / Triệt) Interaction",
+        "claimClass": "UNRESOLVED_OR_GATED",
+        "formalPredicate": "hoa_ky in zone and (dia_khong in zone or marker(tuan) in zone or marker(triet) in zone)",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_C_75_LOC_PHUNG_XUNG_PHA",
+            "quote": "却被忌來沖破反為凶兆"
+          },
+          {
+            "anchorId": "W1_G_39_40_BAN_THIEN_CHIET_SI",
+            "quote": "命宮值天空坐守作平常之論尤恐中年跌剥"
+          }
+        ],
+        "b3GatesAndNotes": "CRITICAL SPLIT: (a) When `Không = Địa Không` (`W1` `天空`) joins `Hóa Kỵ` on `Lộc` or bright stars (`Tàng Huy`, `Phùng Không`), primary witnesses (`combo_23`, `combo_25`, `combo_30`) treat it strictly as a deepening breaker; (b) When `Không = Tuần/Triệt` and secondary VN/Trung Châu doctrines debate whether `Tuần/Triệt` 'traps/mutes' `Hóa Kỵ` vs deepens loss, B3 strictly enforces `SP-01` (`MARKER_LEAF_CONTRACT.active = false` -> `BLOCKED_OPERAND:marker`) and returns `UNRESOLVED`."
+      },
+      {
+        "breakerId": "BRK_06_BRIGHTNESS_COLLAPSE",
+        "name": "Brightness Collapse (`Lạc Hãm / Phản Bối`)",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "brightness(star, palace_branch, sourceProfile) in {'陷', '落陷', '失陷'} OR (sun_branch in phan_boi_sun and moon_branch in phan_boi_moon)",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_D_109_112_THAI_DUONG",
+            "quote": "（廟）卯午 （旺）寅辰巳 （陷）戌亥子丑"
+          },
+          {
+            "anchorId": "W1_C_83_84_NHAT_NGUYET_PHAN_BOI",
+            "quote": "2 日月最嫌反背〔假如日在酉戌亥子丑月在卯辰巳午未皆為反背...〕"
+          },
+          {
+            "anchorId": "J2_338_341_THIEN_LUONG_THAN_CONTESTED",
+            "quote": "寅宮入廟申宮陷地 vs 子午寅申為入廟"
+          }
+        ],
+        "b3GatesAndNotes": "In B3 `formationsV3/leaves.js:26`, EVERY formation brightness leaf is currently blocked (`BRIGHTNESS_LEAF_CONTRACT.state = 'NOT_ADOPTED_FOR_FORMATIONS' -> UNRESOLVED`). In `M3` P2 units, `MDC-D1-D6/1` binds J2 to `w2-iztro-juan2`, treats `天梁 申` as `CONTESTED` (A1), and applies `COMBINED` to `Thái Dương` (A2). `SB_ZZ` and `T1` brightness tables remain isolated."
+      },
+      {
+        "breakerId": "BRK_07_WRONG_GENDER_STEM_DAYNIGHT",
+        "name": "Demographic / Stem / Day-Night / Parity Constraint Failures",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "(stem in excluded_stems or stem not in required_stems) OR (required_day_night != chart_day_night) OR (required_gender != chart_gender) OR (hour_menh_parity_mismatch)",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_E_77_THACH_TRUNG_AN_NGOC",
+            "quote": "〔冨丑[?]貴辛癸人上格丁[己/巳]次之丙戊主困〕"
+          },
+          {
+            "anchorId": "J2_164_170_THAI_DUONG_DAY_NIGHT",
+            "quote": "夜生陷日生廟旺 ... 子宮陷午宮旺，丁己生人財官格，壬丙戊生人悔吝"
+          },
+          {
+            "anchorId": "W1_D_49_50_TU_VI_NU_MENH",
+            "quote": "女命紫微在寅午申宮吉貴美... 惟子宮及巳亥加四殺美玉瑕玷"
+          }
+        ],
+        "b3GatesAndNotes": "Subsumes `MDC-D1-D6/1` `day_night_birth` (`DN-A..DN-D` vs uncomputable `DN-E` hour risk), `D-8` `DSP-58` / `RD-10` sex gates, `H-HOUR-01/02` (Qing Hour-vs-Mệnh parity) vs `T1` Year-vs-Mệnh parity, and birth-stem filters (e.g. `Thạch Trung Ẩn Ngọc` `Bính/Mậu`; `Nhật Chiếu Lôi Môn` day; `Nguyệt Lãng Thiên Môn` night)."
+      }
+    ],
+    "bienCachTransformations": [
+      {
+        "transformId": "TRANS_01_THAT_SAT_TRIEU_DAU_KHONG_KIEP",
+        "name": "Thất Sát Triều Đẩu + Không/Kiếp (Primary W1 Disqualification vs Secondary Attributed Biến Cách)",
+        "claimClass": "UNRESOLVED_OR_GATED",
+        "primaryWitnessStatus": {
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "rule": "W1 F:71-75 (`七殺朝斗爵祿榮昌〔假如寅申子午四宮安身命...若加殺／不是〕`) and W1 G:85-88 (`如子午寅申為朝斗三方為仰斗...若迁移官祿二宮不在此論`) explicitly EXCLUDE added Sát (`若加殺不是`) and exclude `Quan Lộc / Thiên Di` anchors! W1 E:96-104 also marks Sát + Sát/Hao/Kình/Đà/Hỏa/Linh as severe adversity (`路上埋屍`, `顏回夭折`, `陣中亡`)."
+        },
+        "secondaryBienCachSummary": {
+          "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "rule": "Attributed Trung Châu / VN Tam Hợp secondary doctrine distinguishes `Thất Sát Triều Đẩu` (`Tý/Ngọ/Dần/Thân`) meeting `Địa Không / Địa Kiếp` *alone* (free of `Kình/Đà/Hỏa/Linh/Kỵ` and aided by `Lộc/Tả Hữu`) as a narrow `Biến Cách` shifting from orthodox military/bureaucratic rank into abstract thought, religious/philosophical autonomy, or unconventional entrepreneurship (`bán không chiết sí` tension if `Hóa Kỵ` or `Tứ Sát` joins)."
+        },
+        "stateMachineBehavior": "Under B3 primary Toàn Thư (`QUANSHU`), `Thất Sát Triều Đẩu + Sát/Không/Kiếp` stays `EXCLUDED` (`PHA_CACH_BROKEN`) or `UNRESOLVED` (`OPERAND:殺` open, `PS-A-09`); secondary `BIEN_CACH` cannot activate without a future explicit Layer-2 school profile and primary witness authentication (`DR-T20` / `TSV-02`).",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_F_71_75_THAT_SAT_TRIEU_DAU",
+            "quote": "若加殺／不是"
+          },
+          {
+            "anchorId": "W1_G_85_88_THAT_SAT_TRIEU_DAU",
+            "quote": "如子午寅申為朝斗三方為仰斗入格者富貴若迁移官祿二宮不在此論"
+          }
+        ]
+      },
+      {
+        "transformId": "TRANS_02_HOA_LINH_THAM",
+        "name": "Hỏa Tham / Linh Tham (Tứ Sát Transformed in Tứ Mộ + Clean Auxiliary Bounds)",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "tham_lang in menh_or_than and branch(tham_lang) in {'Thìn','Tuất','Sửu','Mùi'} (variants: +{'Tý'} for Linh W1 F:95; +{'Mão'} without Sát W1 F:105) and (hoa_tinh or linh_tinh) in {target, tam_hop (W1 A:93)} and NOT any(['kinh_duong','da_la','dia_khong','dia_kiep']) (W1 F:105) and NOT hoa_ky (Trung Châu)",
+        "transformationLogic": "Ordinarily `Hỏa/Linh` trigger `BRK_01_LUC_SAT` (`J2:479` `諸宮不美，惟貪狼廟旺同度`), but in Tứ Mộ tombs (`Thìn/Tuất/Sửu/Mùi`) with Tham Lang and ZERO `Kình/Đà/Không/Kiếp/Kỵ`, the fire/tomb resonance transforms into `BIEN_CACH` (`Hỏa/Linh Tham Bạo Phát / 名鎮諸邦`). If `Kình/Đà/Không/Kiếp/Kỵ` co-occurs, transformation FAILS (`W1 F:105 加羊陀劫空不是`) -> reverts to `PHA_CACH_BROKEN` (`Bạo Phát Bạo Bại`).",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_E_29_HOA_THAM",
+            "quote": "6 貪狼遇鈴火四墓宮豪富家資侯伯貴〔辰戌佳丑未次守照俱可〕"
+          },
+          {
+            "anchorId": "W1_F_94_95_THAM_VU_MO_TRUNG",
+            "quote": "〔假如辰戌丑未子宮安命值之...惟子辰二宮坐守尤佳戊[己/巳]生人合格〕"
+          },
+          {
+            "anchorId": "W1_F_104_105_HOA_LINH_THAM",
+            "quote": "〔如辰戌丑未四宮安命值此上格...如／卯宮安命無殺次之加羊陀劫空不是〕"
+          }
+        ]
+      },
+      {
+        "transformId": "TRANS_03_MA_DAU_DOI_KIEM",
+        "name": "Kình Dương at Ngọ -> Mã Đầu Đới Tiễn (`馬頭帶箭` vs `馬頭帶劍` vs `擎羊入廟`)",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "branch(menh) === 'Ngọ' and kinh_duong in menh and birth_stem in {'Bính','Mậu'} (entailed by Kình=Ngọ in tuviRules.mjs) and relates(thien_dong, tham_lang) and吉化(hoa_loc|hoa_quyen|hoa_khoa in zone)",
+        "transformationLogic": "Catalog splits three un-aliased identities (`PS-A-32` `擎羊入廟` Sửu/Thìn/Mùi/Tuất vs `PS-A-33` `馬頭帶箭` Ngọ vs adverse `馬頭帶劍`). Bare `Kình Dương` at `Ngọ` defaults to `PHA_CACH_BROKEN` (`W1 E:132 午凶`, `W1 G:79-80 非夭折則主刑傷`). Narrowly transforms (`BIEN_CACH`) under `W1 C:108-109` (`Bính/Mậu + Đồng/Tham + 逢之化吉`) or `W1 E:132` (`吉多勿論`) — yet MUST retain the explicit durability warning `只不耐久` (`PHA_CACH_CONDITIONAL` overlay: frontier martial/entrepreneurial distinction without longevity immunity).",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_C_108_111_MA_DAU_AND_HINH_TU",
+            "quote": "4 馬頭帶箭鎮御邊疆 5 〔假如午宮安命遇有天同貪狼擎羊丙[戊/戌]人逢之化吉...只不耐久〕"
+          },
+          {
+            "anchorId": "W1_E_132_KINH_DUONG_MA_DAU",
+            "quote": "2 擎羊子午卯酉非夭折而刑傷〔午凶卯次子酉又次馬頭帶劍吉多勿論〕"
+          },
+          {
+            "anchorId": "W1_D_88_MA_DAU_DOI_KIEM_THIEN_LUONG",
+            "quote": "6 同[貪/會]羊陀居午位丙戊鎮禦邊疆為馬頭帶劍富且貴"
+          }
+        ]
+      },
+      {
+        "transformId": "TRANS_04_TU_DAI_KHONG_VONG_AND_SP01",
+        "name": "Tứ Đại Không Vong Transformations (VCD Tam Không / Kim-Hỏa Không) vs SP-01",
+        "claimClass": "UNRESOLVED_OR_GATED",
+        "formalPredicate": "(no_major(menh) and marker(tuan|triet) and dia_khong and year_thien_khong) OR (element(menh_branch) in {'Kim','Hỏa'} and dia_khong in menh)",
+        "transformationLogic": "Secondary VN Tam Hợp (`T1 p.53`, `Thiên Lương`) and secondary Trung Châu accounts propose `BIEN_CACH` when `Tuần/Triệt + Địa Không + Thiên Không` converge on a `Vô Chính Diệu` Mệnh (`Đắc Tam Không`), or when `Không` sits in `Kim/Hỏa` element palaces (`Kim Không Tắc Minh` / `Hỏa Không Tắc Phát`). In B3: (1) `W1` has `0` attestations of `VCD Tam Không` or year-branch `Thiên Không`; (2) `MARKER_LEAF_CONTRACT.active = false` (`SP-01`) blocks every `Tuần/Triệt` operand; (3) therefore EVERY such transformation evaluates deterministically to **`UNRESOLVED`** (`BLOCKED_OPERAND:marker`).",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_G_39_40_BAN_THIEN_CHIET_SI",
+            "quote": "3 生逢空猶如半天折翅"
+          }
+        ]
+      },
+      {
+        "transformId": "TRANS_05_PHAN_BOI_RECOVERY_AND_OUTMIGRATION",
+        "name": "Nhật Nguyệt Phản Bối Recovery (`吉化拱照不加殺` / `出外離宗`)",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "formalPredicate": "is_phan_boi(sun, moon) and all(['hoa_loc'|'hoa_quyen'|'hoa_khoa', luc_cat]) in tam_phuong and NOT any(sat_stars)",
+        "transformationLogic": "Ordinarily `Phản Bối` triggers `BRK_06_BRIGHTNESS_COLLAPSE` (`PHA_CACH_BROKEN`), but transforms (`BIEN_CACH` / `PHA_CACH_CONDITIONAL`) along two explicit W1 witnesses: (a) `W1 G:136` (`王[蟾?]先生`: `要看本宮三合有吉化拱照不加殺是也`), and (b) `W1 D:139` (`若出外離宗成家也吉 勿槩以反背論`, conditional on leaving natal home/lineage!). Remains gated on `D-1`, `D-3`, `BRIGHTNESS_LEAF_CONTRACT`, and `X-13` branch-list reconciliation in `formationsV3`.",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_G_134_138_NHAT_NGUYET_PHAN_BOI",
+            "quote": "有日月反背而多富貴者要看本宮三合有吉化拱照不加殺是也"
+          },
+          {
+            "anchorId": "W1_D_137_141_THAI_AM_PHAN_BOI",
+            "quote": "〔...若出外離宗成家也吉勿槩以反背論〕"
+          }
+        ]
+      }
+    ],
+    "cuuGiaiRescueRules": [
+      {
+        "ruleId": "RST_01_TU_TUONG_LOC_TON_CONTAINMENT",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "targetBreaker": "BRK_01_LUC_SAT / BRK_02_KY_HINH_XUNG_PHA on Thất Sát",
+        "predicate": "that_sat in {menh, than} and hinh_ky_or_sat_present and all_or_any(['tu_vi', 'thien_tuong', 'loc_ton']) in zone",
+        "effect": "Transitions to CUU_GIAI_RESTORED per W1 E:101 (`殺臨身命流年刑忌災傷〔逢紫相祿存可解〕`), preserving original threat notice.",
+        "witnessAnchors": [
+          {
+            "anchorId": "W1_E_96_104_THAT_SAT",
+            "quote": "殺臨身命流年刑忌災傷〔逢紫相祿存可解〕"
+          }
+        ]
+      },
+      {
+        "ruleId": "RST_02_QUYEN_LOC_AGAINST_KHONG_KIEP_FLANK",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "targetBreaker": "BRK_03_KHONG_KIEP_BAN_KHONG_CHIET_SI (combo_57 Không Kiếp Giáp Mệnh)",
+        "predicate": "flank_split(menh, ['dia_khong', 'dia_kiep']) and (hoa_quyen in tam_phuong or hoa_loc in tam_phuong)",
+        "effect": "Transitions from `夾敗` (`combo_57`) to CUU_GIAI_RESTORED / non-敗 per W1 F f40L (`三方遇權祿 -> not 夾敗`), subject to `MDC-D3/1 L-10` on disputed stems.",
+        "witnessAnchors": []
+      },
+      {
+        "ruleId": "RST_03_THIEN_PHU_DISASTER_RELIEF_NOT_IMMUNITY",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "targetBreaker": "Adverse Sát in Thiên Phủ (J2:671 Tật Ách)",
+        "predicate": "thien_phu in tat_ach (solo) with crisis context",
+        "effect": "Records conditional relief (`臨災有救`) without asserting blanket Sát immunity (`knowledge-first-batch-2`: must NOT erase separate Sát clauses; preserves co-host vs solo `D-8a` scope).",
+        "witnessAnchors": []
+      },
+      {
+        "ruleId": "RST_04_VN_CUU_GIAI_AND_TUAN_TRIET_GUARDRAIL",
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "targetBreaker": "Any Sát/Kỵ breaker claiming rescue via Giải Thần or Tuần/Triệt",
+        "predicate": "(giai_than in {tai_bach, dien_trach}) OR marker(tuan|triet)",
+        "effect": "HARD GUARDRAIL: (1) Under T1 §3.47 p.45, Giải Thần in Điền Trạch or Tài Bạch is an UNFAVOURABLE wealth-dissipation unit (`P2:giai_than:dien_trach:1`, `P2:giai_than:tai_bach:1`), NEVER overridden by shared `Bộ Sao Cứu Giải` prose; (2) Any Tuần/Triệt mitigation claim hits `SP-01` (`BLOCKED_OPERAND:marker`) and forces `UNRESOLVED`.",
+        "witnessAnchors": []
+      }
+    ],
+    "m3DecisionContractsCrosswalk": {
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "baselineOfContracts": "3ea8ec01 (M3_DECISION_CONTRACTS_INDEX.md)",
+      "m3Totals": {
+        "totalUnits": 313,
+        "readyUnits": 22,
+        "blockedUnits": 291,
+        "privatePositiveAllowlist": 20,
+        "j2LineHashesVerified": 313
+      },
+      "recommendedContractUnlockCounts": {
+        "d8Reg12EntriesCount": 12,
+        "d8RegUnitsUsingCount": 156,
+        "d8LocalExDomainUnresolvedCount": 99,
+        "d1D6TaggedCount": 165,
+        "d1D6TagUnlockWithA2Count": 19,
+        "d3TaggedCount": 67,
+        "d3SensitiveUpperBoundCount": 57,
+        "d3InsensitiveCount": 10,
+        "d8aTaggedCount": 46,
+        "d8aSoloHostOnlyUnlockCount": 15,
+        "jointD1A2PlusD3PlusD8RegCount": 44,
+        "jointD1A2PlusD3PlusD8RegWithoutPveCount": 43,
+        "jointWithD8aSoloHostCount": 71,
+        "jointWithD8aSoloHostWithoutPveCount": 70
+      },
+      "stateMachineImpact": "Every M3/formation unit whose decisive path depends on un-adopted D-1 (`A1/A2`), D-2 (`FDEF` / `OPERAND:殺` / qualifiers), D-3 (`L-10` Canh/Tân/Nhâm), D-5 (`D5-S1b/S2/S3`), D-7 (`LN-4` / `大限四化`), D-8 (`D8-L-AGREE` / 99 EX-DOMAIN), D-8a (`co-hosted`), or `SP-01` (`Tuần/Triệt`) transitions deterministically to `UNRESOLVED` rather than `THANH_CACH`, `BIEN_CACH`, `PHA_CACH_BROKEN`, or `CUU_GIAI_RESTORED`."
+    }
+  },
+  "d5SexagenaryVcdAndFourSchoolMatrix": {
+    "claimClass": "PRIMARY_VERIFIED_WITNESS",
+    "sexagenary518400Distribution": {
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "totalStates": 518400,
+      "orbitDriftCount": 0,
+      "doubleEmptyAxisCount": 0,
+      "vcdSeatsCount": 24,
+      "tuViBranchDistribution": {
+        "Tí": 24192,
+        "Sửu": 41472,
+        "Dần": 51840,
+        "Mão": 51840,
+        "Thìn": 58752,
+        "Tị": 51840,
+        "Ngọ": 55296,
+        "Mùi": 44928,
+        "Thân": 38016,
+        "Dậu": 34560,
+        "Tuất": 31104,
+        "Hợi": 34560
+      },
+      "menhBranchDistribution": {
+        "Tí": 43200,
+        "Sửu": 43200,
+        "Dần": 43200,
+        "Mão": 43200,
+        "Thìn": 43200,
+        "Tị": 43200,
+        "Ngọ": 43200,
+        "Mùi": 43200,
+        "Thân": 43200,
+        "Dậu": 43200,
+        "Tuất": 43200,
+        "Hợi": 43200
+      },
+      "chartVcdCountDistribution": {
+        "zeroVcdChartsDanOrThanOrbits": 89856,
+        "twoVcdChartsEightOrbits": 342144,
+        "fourVcdChartsTyOrHoiOrbits": 86400,
+        "otherCharts": 0,
+        "chartsWithAnyVcdPalace": 428544,
+        "totalPalaceSlotsAllCharts": 6220800,
+        "totalVcdPalaceSlots": 1029888
+      },
+      "uniformEmptyBranchMarginalPerPalace": {
+        "Tí": 2880,
+        "Sửu": 7488,
+        "Dần": 9216,
+        "Mão": 7488,
+        "Thìn": 2880,
+        "Tị": 3744,
+        "Ngọ": 4320,
+        "Mùi": 13824,
+        "Thân": 12384,
+        "Dậu": 13824,
+        "Tuất": 4320,
+        "Hợi": 3456
+      },
+      "twelveFunctionalPalacesSummary": [
+        {
+          "functionId": "menh",
+          "d5ScopeId": "D5-S2",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "phu_mau",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "phuc_duc",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "dien_trach",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "quan_loc",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "no_boc",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "thien_di",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "tat_ach",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "tai_bach",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "tu_tuc",
+          "d5ScopeId": "D5-S1",
+          "d5ContractStatus": "RECOMMENDED_PENDING_OWNER_ADOPTION",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "phu_the",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        },
+        {
+          "functionId": "huynh_de",
+          "d5ScopeId": "D5-S3",
+          "d5ContractStatus": "WITHHELD",
+          "vcdCount": 85824,
+          "nonVcdCount": 432576,
+          "twoVcdInTriadCount": 14400
+        }
+      ],
+      "twentyFourVcdSeats": {
+        "t1OppVsEmptyBrightnessDiffPairsOutOf48": 16,
+        "sbZzOppVsEmptyBrightnessDiffPairsOutOf48": 28,
+        "sbZzQuarantineClass": "INSPECTED_EXTERNAL_SOFTWARE_RULE",
+        "seats": [
+          {
+            "seatKey": "1:2",
+            "tuViBranchId": 1,
+            "tuViBranch": "Tí",
+            "emptyBranchId": 2,
+            "emptyBranch": "Sửu",
+            "oppositeBranchId": 8,
+            "oppositeBranch": "Mùi",
+            "oppositeMajorStarIds": [
+              "cu_mon",
+              "thien_dong"
+            ],
+            "exactCountPerPalace": 2016,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "cu_mon:T1(H->H)|W2(不得地->不得地)|ZZ(陷->旺);thien_dong:T1(H->H)|W2(不得地->不得地)|ZZ(陷->陷)"
+          },
+          {
+            "seatKey": "1:4",
+            "tuViBranchId": 1,
+            "tuViBranch": "Tí",
+            "emptyBranchId": 4,
+            "emptyBranch": "Mão",
+            "oppositeBranchId": 10,
+            "oppositeBranch": "Dậu",
+            "oppositeMajorStarIds": [
+              "thai_duong",
+              "thien_luong"
+            ],
+            "exactCountPerPalace": 2016,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "thai_duong:T1(H->V)|W2(和平->廟)|ZZ(闲->庙);thien_luong:T1(H->V)|W2(得地->入廟)|ZZ(闲->庙)"
+          },
+          {
+            "seatKey": "2:3",
+            "tuViBranchId": 2,
+            "tuViBranch": "Sửu",
+            "emptyBranchId": 3,
+            "emptyBranch": "Dần",
+            "oppositeBranchId": 9,
+            "oppositeBranch": "Thân",
+            "oppositeMajorStarIds": [
+              "thien_dong",
+              "thien_luong"
+            ],
+            "exactCountPerPalace": 3456,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "thien_dong:T1(M->M)|W2(旺->利)|ZZ(旺->闲);thien_luong:T1(V->V)|W2(陷地->入廟)|ZZ(陷->庙)"
+          },
+          {
+            "seatKey": "2:12",
+            "tuViBranchId": 2,
+            "tuViBranch": "Sửu",
+            "emptyBranchId": 12,
+            "emptyBranch": "Hợi",
+            "oppositeBranchId": 6,
+            "oppositeBranch": "Tị",
+            "oppositeMajorStarIds": [
+              "liem_trinh",
+              "tham_lang"
+            ],
+            "exactCountPerPalace": 3456,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "liem_trinh:T1(H->H)|W2(陷地->陷地)|ZZ(陷->陷);tham_lang:T1(H->H)|W2(陷地->陷地)|ZZ(陷->陷)"
+          },
+          {
+            "seatKey": "4:9",
+            "tuViBranchId": 4,
+            "tuViBranch": "Mão",
+            "emptyBranchId": 9,
+            "emptyBranch": "Thân",
+            "oppositeBranchId": 3,
+            "oppositeBranch": "Dần",
+            "oppositeMajorStarIds": [
+              "thai_am",
+              "thien_co"
+            ],
+            "exactCountPerPalace": 4320,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "thai_am:T1(H->V)|W2(入廟->利益)|ZZ(闲->平);thien_co:T1(H->V)|W2(得地->得地)|ZZ(旺->平)"
+          },
+          {
+            "seatKey": "4:10",
+            "tuViBranchId": 4,
+            "tuViBranch": "Mão",
+            "emptyBranchId": 10,
+            "emptyBranch": "Dậu",
+            "oppositeBranchId": 4,
+            "oppositeBranch": "Mão",
+            "oppositeMajorStarIds": [
+              "tham_lang",
+              "tu_vi"
+            ],
+            "exactCountPerPalace": 4320,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "tham_lang:T1(H->H)|W2(利益->利益)|ZZ(闲->平);tu_vi:T1(B->B)|W2(UNRESOLVED->UNRESOLVED)|ZZ(旺->平)"
+          },
+          {
+            "seatKey": "5:8",
+            "tuViBranchId": 5,
+            "tuViBranch": "Thìn",
+            "emptyBranchId": 8,
+            "emptyBranch": "Mùi",
+            "oppositeBranchId": 2,
+            "oppositeBranch": "Sửu",
+            "oppositeMajorStarIds": [
+              "thai_am",
+              "thai_duong"
+            ],
+            "exactCountPerPalace": 4896,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "thai_am:T1(Đ->Đ)|W2(入廟->利益)|ZZ(庙->平);thai_duong:T1(Đ->Đ)|W2(陷->得地)|ZZ(陷->平)"
+          },
+          {
+            "seatKey": "5:10",
+            "tuViBranchId": 5,
+            "tuViBranch": "Thìn",
+            "emptyBranchId": 10,
+            "emptyBranch": "Dậu",
+            "oppositeBranchId": 4,
+            "oppositeBranch": "Mão",
+            "oppositeMajorStarIds": [
+              "cu_mon",
+              "thien_co"
+            ],
+            "exactCountPerPalace": 4896,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "cu_mon:T1(M->M)|W2(入廟->入廟)|ZZ(庙->庙);thien_co:T1(M->M)|W2(旺地->旺地)|ZZ(旺->旺)"
+          },
+          {
+            "seatKey": "6:7",
+            "tuViBranchId": 6,
+            "tuViBranch": "Tị",
+            "emptyBranchId": 7,
+            "emptyBranch": "Ngọ",
+            "oppositeBranchId": 1,
+            "oppositeBranch": "Tí",
+            "oppositeMajorStarIds": [
+              "thai_am",
+              "thien_dong"
+            ],
+            "exactCountPerPalace": 4320,
+            "isTwoVcdInSameTriad": true,
+            "gradesOppVsEmp": "thai_am:T1(V->H)|W2(入廟->陷)|ZZ(庙->陷);thien_dong:T1(V->H)|W2(旺地->陷)|ZZ(旺->陷)"
+          },
+          {
+            "seatKey": "6:8",
+            "tuViBranchId": 6,
+            "tuViBranch": "Tị",
+            "emptyBranchId": 8,
+            "emptyBranch": "Mùi",
+            "oppositeBranchId": 2,
+            "oppositeBranch": "Sửu",
+            "oppositeMajorStarIds": [
+              "tham_lang",
+              "vu_khuc"
+            ],
+            "exactCountPerPalace": 4320,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "tham_lang:T1(M->M)|W2(入廟->入廟)|ZZ(庙->庙);vu_khuc:T1(M->M)|W2(入廟->入廟)|ZZ(庙->庙)"
+          },
+          {
+            "seatKey": "6:9",
+            "tuViBranchId": 6,
+            "tuViBranch": "Tị",
+            "emptyBranchId": 9,
+            "emptyBranch": "Thân",
+            "oppositeBranchId": 3,
+            "oppositeBranch": "Dần",
+            "oppositeMajorStarIds": [
+              "cu_mon",
+              "thai_duong"
+            ],
+            "exactCountPerPalace": 4320,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "cu_mon:T1(V->Đ)|W2(入廟->入廟)|ZZ(庙->庙);thai_duong:T1(V->H)|W2(旺->得地)|ZZ(旺->闲)"
+          },
+          {
+            "seatKey": "6:11",
+            "tuViBranchId": 6,
+            "tuViBranch": "Tị",
+            "emptyBranchId": 11,
+            "emptyBranch": "Tuất",
+            "oppositeBranchId": 5,
+            "oppositeBranch": "Thìn",
+            "oppositeMajorStarIds": [
+              "thien_co",
+              "thien_luong"
+            ],
+            "exactCountPerPalace": 4320,
+            "isTwoVcdInSameTriad": true,
+            "gradesOppVsEmp": "thien_co:T1(M->M)|W2(利益->利益)|ZZ(庙->庙);thien_luong:T1(M->M)|W2(入廟->入廟)|ZZ(旺->旺)"
+          },
+          {
+            "seatKey": "7:8",
+            "tuViBranchId": 7,
+            "tuViBranch": "Ngọ",
+            "emptyBranchId": 8,
+            "emptyBranch": "Mùi",
+            "oppositeBranchId": 2,
+            "oppositeBranch": "Sửu",
+            "oppositeMajorStarIds": [
+              "cu_mon",
+              "thien_dong"
+            ],
+            "exactCountPerPalace": 4608,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "cu_mon:T1(H->H)|W2(不得地->不得地)|ZZ(旺->陷);thien_dong:T1(H->H)|W2(不得地->不得地)|ZZ(陷->陷)"
+          },
+          {
+            "seatKey": "7:10",
+            "tuViBranchId": 7,
+            "tuViBranch": "Ngọ",
+            "emptyBranchId": 10,
+            "emptyBranch": "Dậu",
+            "oppositeBranchId": 4,
+            "oppositeBranch": "Mão",
+            "oppositeMajorStarIds": [
+              "thai_duong",
+              "thien_luong"
+            ],
+            "exactCountPerPalace": 4608,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "thai_duong:T1(V->H)|W2(廟->和平)|ZZ(庙->闲);thien_luong:T1(V->H)|W2(入廟->得地)|ZZ(庙->闲)"
+          },
+          {
+            "seatKey": "8:6",
+            "tuViBranchId": 8,
+            "tuViBranch": "Mùi",
+            "emptyBranchId": 6,
+            "emptyBranch": "Tị",
+            "oppositeBranchId": 12,
+            "oppositeBranch": "Hợi",
+            "oppositeMajorStarIds": [
+              "liem_trinh",
+              "tham_lang"
+            ],
+            "exactCountPerPalace": 3744,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "liem_trinh:T1(H->H)|W2(陷地->陷地)|ZZ(陷->陷);tham_lang:T1(H->H)|W2(陷地->陷地)|ZZ(陷->陷)"
+          },
+          {
+            "seatKey": "8:9",
+            "tuViBranchId": 8,
+            "tuViBranch": "Mùi",
+            "emptyBranchId": 9,
+            "emptyBranch": "Thân",
+            "oppositeBranchId": 3,
+            "oppositeBranch": "Dần",
+            "oppositeMajorStarIds": [
+              "thien_dong",
+              "thien_luong"
+            ],
+            "exactCountPerPalace": 3744,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "thien_dong:T1(M->M)|W2(利->旺)|ZZ(闲->旺);thien_luong:T1(V->V)|W2(入廟->陷地)|ZZ(庙->陷)"
+          },
+          {
+            "seatKey": "10:3",
+            "tuViBranchId": 10,
+            "tuViBranch": "Dậu",
+            "emptyBranchId": 3,
+            "emptyBranch": "Dần",
+            "oppositeBranchId": 9,
+            "oppositeBranch": "Thân",
+            "oppositeMajorStarIds": [
+              "thai_am",
+              "thien_co"
+            ],
+            "exactCountPerPalace": 2880,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "thai_am:T1(V->H)|W2(利益->入廟)|ZZ(平->闲);thien_co:T1(V->H)|W2(得地->得地)|ZZ(平->旺)"
+          },
+          {
+            "seatKey": "10:4",
+            "tuViBranchId": 10,
+            "tuViBranch": "Dậu",
+            "emptyBranchId": 4,
+            "emptyBranch": "Mão",
+            "oppositeBranchId": 10,
+            "oppositeBranch": "Dậu",
+            "oppositeMajorStarIds": [
+              "tham_lang",
+              "tu_vi"
+            ],
+            "exactCountPerPalace": 2880,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "tham_lang:T1(H->H)|W2(利益->利益)|ZZ(平->闲);tu_vi:T1(B->B)|W2(UNRESOLVED->UNRESOLVED)|ZZ(平->旺)"
+          },
+          {
+            "seatKey": "11:2",
+            "tuViBranchId": 11,
+            "tuViBranch": "Tuất",
+            "emptyBranchId": 2,
+            "emptyBranch": "Sửu",
+            "oppositeBranchId": 8,
+            "oppositeBranch": "Mùi",
+            "oppositeMajorStarIds": [
+              "thai_am",
+              "thai_duong"
+            ],
+            "exactCountPerPalace": 2592,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "thai_am:T1(Đ->Đ)|W2(利益->入廟)|ZZ(平->庙);thai_duong:T1(Đ->Đ)|W2(得地->陷)|ZZ(平->陷)"
+          },
+          {
+            "seatKey": "11:4",
+            "tuViBranchId": 11,
+            "tuViBranch": "Tuất",
+            "emptyBranchId": 4,
+            "emptyBranch": "Mão",
+            "oppositeBranchId": 10,
+            "oppositeBranch": "Dậu",
+            "oppositeMajorStarIds": [
+              "cu_mon",
+              "thien_co"
+            ],
+            "exactCountPerPalace": 2592,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "cu_mon:T1(M->M)|W2(入廟->入廟)|ZZ(庙->庙);thien_co:T1(M->M)|W2(旺地->旺地)|ZZ(旺->旺)"
+          },
+          {
+            "seatKey": "12:1",
+            "tuViBranchId": 12,
+            "tuViBranch": "Hợi",
+            "emptyBranchId": 1,
+            "emptyBranch": "Tí",
+            "oppositeBranchId": 7,
+            "oppositeBranch": "Ngọ",
+            "oppositeMajorStarIds": [
+              "thai_am",
+              "thien_dong"
+            ],
+            "exactCountPerPalace": 2880,
+            "isTwoVcdInSameTriad": true,
+            "gradesOppVsEmp": "thai_am:T1(H->V)|W2(陷->入廟)|ZZ(陷->庙);thien_dong:T1(H->V)|W2(陷->旺地)|ZZ(陷->旺)"
+          },
+          {
+            "seatKey": "12:2",
+            "tuViBranchId": 12,
+            "tuViBranch": "Hợi",
+            "emptyBranchId": 2,
+            "emptyBranch": "Sửu",
+            "oppositeBranchId": 8,
+            "oppositeBranch": "Mùi",
+            "oppositeMajorStarIds": [
+              "tham_lang",
+              "vu_khuc"
+            ],
+            "exactCountPerPalace": 2880,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "tham_lang:T1(M->M)|W2(入廟->入廟)|ZZ(庙->庙);vu_khuc:T1(M->M)|W2(入廟->入廟)|ZZ(庙->庙)"
+          },
+          {
+            "seatKey": "12:3",
+            "tuViBranchId": 12,
+            "tuViBranch": "Hợi",
+            "emptyBranchId": 3,
+            "emptyBranch": "Dần",
+            "oppositeBranchId": 9,
+            "oppositeBranch": "Thân",
+            "oppositeMajorStarIds": [
+              "cu_mon",
+              "thai_duong"
+            ],
+            "exactCountPerPalace": 2880,
+            "isTwoVcdInSameTriad": false,
+            "gradesOppVsEmp": "cu_mon:T1(Đ->V)|W2(入廟->入廟)|ZZ(庙->庙);thai_duong:T1(H->V)|W2(得地->旺)|ZZ(闲->旺)"
+          },
+          {
+            "seatKey": "12:5",
+            "tuViBranchId": 12,
+            "tuViBranch": "Hợi",
+            "emptyBranchId": 5,
+            "emptyBranch": "Thìn",
+            "oppositeBranchId": 11,
+            "oppositeBranch": "Tuất",
+            "oppositeMajorStarIds": [
+              "thien_co",
+              "thien_luong"
+            ],
+            "exactCountPerPalace": 2880,
+            "isTwoVcdInSameTriad": true,
+            "gradesOppVsEmp": "thien_co:T1(M->M)|W2(利益->利益)|ZZ(庙->庙);thien_luong:T1(M->M)|W2(入廟->入廟)|ZZ(旺->旺)"
+          }
+        ]
+      },
+      "tuTucD5S1TriggerProof": {
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "algebraicBijectionTheorem": "bsArray (12 Bac Si stars at locPos ± i mod 12) and tueArray (12 Thai Tue stars at chiYearIndex + i mod 12) are disjoint 12-branch bijections in category phu_tinh, placing >= 2 non-marker catalog stars in every palace of every chart (6,220,800/6,220,800 slots).",
+        "vcdCharts": 85824,
+        "nonVcdMainStarPresentCharts": 432576,
+        "rSectionEmptyNoTuanTriet": 12151,
+        "rSectionEmptyWithTuanTriet": 5090,
+        "rSectionEmptyTotal": 17241,
+        "rLiteralEmptyFullEngineRoster": 0,
+        "minAuxStarsInVcdTuTuc": 2,
+        "maxAuxStarsInVcdTuTuc": 16,
+        "minAuxStarsAcrossAll6220800PalaceSlots": 2,
+        "implicationForD5S1": "Full calculateTuVi places Bac Si + Thai Tue rings (>=2 stars/palace), so R_LITERAL=EMPTY occurs 0/518400 times: D5-S1 trigger gives 432,576 NO_MATCH and 85,824 UNRESOLVED (D5_TRIGGER_READING_DISAGREES)."
+      },
+      "vnTamHopVcdConfigurations518400": {
+        "menhVcdTuanTrietBreakdown": {
+          "total": 85824,
+          "tuanOnly": 11856,
+          "trietOnly": 12240,
+          "bothTuanTriet": 2448,
+          "neitherTuanTriet": 59280,
+          "hasTuanOrTriet": 26544,
+          "tuanTrietDiaKhong_all3InTPTC": 12544,
+          "tuanTrietDiaKhong_all3InTPTC_0InMenh": 5220,
+          "tuanTrietDiaKhong_all3InTPTC_exact1InMenh": 5316,
+          "tuanTrietDiaKhong_all3InTPTC_exact2InMenh": 1804,
+          "tuanTrietDiaKhong_all3InsideMenh": 204,
+          "tuanTrietDiaKhong_all3InTPTC_atLeast1InMenh": 7324,
+          "tuanTrietDiaKhong_ge2InTPTC_nhiOrTam": 50432,
+          "formulaV1_tuanOrTrietAtMenh_thienKhongInTPTC": 8880,
+          "tuanTrietThienKhong_all3InTPTC": 11880,
+          "tuanTrietThienKhong_all3InTPTC_0InMenh": 4416,
+          "tuanTrietThienKhong_all3InTPTC_exact1InMenh": 5520,
+          "tuanTrietThienKhong_all3InTPTC_exact2InMenh": 1896,
+          "tuanTrietThienKhong_all3InsideMenh": 48,
+          "tuanTrietThienKhong_all3InTPTC_atLeast1InMenh": 7464,
+          "tuanTrietThienKhong_ge2InTPTC": 51024,
+          "t1Literal_tuanOrTrietAtMenh_bothThienDiaKhongInTPTC": 2960,
+          "t1Literal_all4InTPTC_tuanOrTrietAtMenh": 1816,
+          "w1G78_diaKhongAtVcdMenh": 7152,
+          "vcdMenh_sunAndMoonInTPTC": 43200
+        },
+        "taiBachVcdTuanTrietBreakdown": {
+          "total": 85824,
+          "tuanOnly": 11712,
+          "trietOnly": 12960,
+          "bothTuanTriet": 2592,
+          "neitherTuanTriet": 58560
+        },
+        "allVcdPalaceSlotsTuanTrietBreakdown": {
+          "total": 1029888,
+          "tuanOnly": 140640,
+          "trietOnly": 155040,
+          "bothTuanTriet": 31008,
+          "neitherTuanTriet": 703200
+        },
+        "nhatNguyetTinhMinh518400": {
+          "menhSuu_sunTy_moonHoi": 0,
+          "menhMui_sunMao_moonHoi": 4608,
+          "menhMui_sunMao_moonHoi_andMenhVcd": 4608,
+          "quanSuu_sunTy_moonHoi": 0,
+          "quanMui_sunMao_moonHoi": 4608,
+          "quanMui_sunMao_moonHoi_andQuanVcd": 4608
+        }
+      }
+    },
+    "fourSchoolComparativeAudit": {
+      "nam_phai_quanshu": {
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "scopeAndClauses": {
+          "tu_tuc_J2_602": {
+            "locator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:602",
+            "clauseVerbatim": "如本宮無星曜專看對宮有何星宿主有幾子",
+            "nonBorrowingNeighbors": "J2:601 次看對宮有沖刑否 (clash check), J2:602 善星貴星守子女宮 / 惡星又同刑殺守子女宮 (occupying stars), J2:628/630 (occupied star-specific opposite checks), J2:632 (鬥君 timing marker). None of these generalizes VCD borrowing.",
+            "childCountScopeLimit": "Scoped solely to 主有幾子; child-count prose in J2:605-631 uses 守 (occupy) and remains WITHHELD under D5-S1b."
+          },
+          "menh_vcd_internal_split": [
+            {
+              "locator": "w1_gusui_F.txt:19 (冊1 frame 39L c9, 骨髓賦)",
+              "clauseVerbatim": "命無正曜殀折孤貧",
+              "stance": "Flat unfavourable classical verse without rescue clause."
+            },
+            {
+              "locator": "w1_juan5a_I.txt:15 (冊2 frame 29L c10, 譚星要論)",
+              "clauseVerbatim": "若命宮無正曜者財官二宮有吉星拱照富貴全美",
+              "stance": "Looks to auspicious support in Tài Bạch and Quan Lộc (NOT opposite-palace borrowing)."
+            },
+            {
+              "locator": "w1_tongyuan_H.txt:29 (冊2 frame 61L c8)",
+              "clauseVerbatim": "命無正曜二姓延生",
+              "stance": "Conditional lineage / adoption branch."
+            },
+            {
+              "locator": "w1_gusui_G.txt:77-78 (冊1 frame 48L c3-4, 骨髓賦註解)",
+              "clauseVerbatim": "如命宮不見正星單值天空坐守更三合加殺化忌依此斷加吉星亦不至此甚也",
+              "stance": "VCD Mệnh with lone hour-placed 天空 (= Địa Không in modern B3/iztro naming) + Sát/Kỵ in triad is adverse."
+            }
+          ],
+          "remainingTenPalaces": "Silent across Juan 2 palace sections (searched for 無星, 本宮無, 空宮, 借, 對宮 per OWNER_DECISION_OPTIONS.md). Silence is neither prohibition nor permission."
+        },
+        "openFlags": [
+          "UNRESOLVED_OR_GATED: W1 transcriptions are single-pass AI image readings; J2 secondary_transcription retains sourceAuthentication=UNRESOLVED, rights=UNRESOLVED, expertVerified=false.",
+          "UNRESOLVED_OR_GATED: Lexical tension between 無星曜 (J2:602 literal no stars) and 無正曜 / 不見正星 (W1 no main star)."
+        ]
+      },
+      "vn_tam_hop_t1_v1": {
+        "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+        "coreDoctrines": {
+          "occupiesVsGovernsBoundary": {
+            "claimClass": "PRIMARY_VERIFIED_WITNESS",
+            "rule": "OD-UX-01 & FOUR_LAYER_ARCHITECTURE_CONTRACT.md §2 invariant 2 strictly forbid relocating opposite stars into occupies (tọa thủ); external illumination/aspects stay tagged governs (hội chiếu / xung chiếu).",
+            "v1HostGuestRule": "V1 p.18 treats opposite-palace main stars as borrowed chủ when local palace has no main star, with an impossible fallback (0/518,400 reachable) if opposite is also empty."
+          },
+          "t1DacTamKhongAndNhiKhong": {
+            "locators": [
+              "T1 p.32, p.53 (INTERPRETATION_METHOD_COMPARISON.md:56-57)",
+              "T1 L1761-1762, L4445-4446 p.119 (SUPPORTING_STAR_SEMANTICS.md:514)",
+              "docs/knowledge/research/sprint-9c/passages/menh-vcd-dac-tam-khong.txt",
+              "backend/src/data/formulaV1.mjs:1282-1299"
+            ],
+            "structuralSummary": "Prioritizes VCD Mệnh rescue via Tuần/Triệt + Không stars (or bright main stars hội chiếu / Nhật Nguyệt illumination) over mechanical borrowing. V1 p.151 marks 1 Không in Mệnh + 2 Không in Tam Phương Tứ Chính as Đắc Tam Không thượng cách while V1 p.161 warns all 3 Không in Mệnh makes wealth/status hard to sustain; Đắc Nhị Không holds when 2 of 3 Không align.",
+            "identityDispute": "UNRESOLVED_OR_GATED: T1 L1761/L4445 names Tuần, Triệt, Thiên Không AND Địa Không; formulaV1.mjs:1292 counts only {tuan, triet} at Mệnh + Thiên Không in aspect (excluding Địa Không); sprint-9c phamngochien excerpt cites Tuần/Triệt at Mệnh + 2-of-3 {Tuần, Triệt, Thiên Không}; year-placed Thiên Không (Thái Tuế + 1, T1 L525 p.16) is NO_QUANSHU, whereas Quanshu 天空 is hour-placed Địa Không. combo_63 (FD-C63) stays CONFLICT / UNRESOLVED_IDENTITY and blocked under D-2 & SP-01."
+          },
+          "nhatNguyetTinhMinhAndLuminaryReflection": {
+            "locators": [
+              "docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt (T1 19.2.15 + 19.5)",
+              "backend/src/knowledge/semantics/formationsV3/catalogV2.js (FD-V05A vs FD-V05B)",
+              "backend/src/data/formulaV1.mjs:188-196 (minh_chau_b3_legacy)"
+            ],
+            "structuralSummary": "T1 19.2.15 states Mệnh or Quan Lộc at Sửu with Nhật@Tý + Nguyệt@Hợi OR at Mùi with Nhật@Mão + Nguyệt@Hợi. Exhaustive 518,400 check proves Sửu+Tý+Hợi is 0/518,400 impossible while Mùi+Mão+Hợi occurs 4,608/518,400 for Mệnh and 4,608/518,400 for Quan Lộc (100% VCD at Mùi under Tử Vi=Ngọ), subject to Q-19.5 Tuần/Triệt/Sát/Bại qualifier and unresolved REVIEW_A/REVIEW_B CONFLICT."
+          },
+          "tuanTrietBrightnessInversionAndAge30Waning": {
+            "locator": "T1 §3.5 p.35 (INTERPRETATION_METHOD_COMPARISON.md:77); W1-I 29L c3 「天空截空最緊旬空次之」",
+            "structuralSummary": "T1 §3.5 models Tuần/Triệt inverting main-star brightness (dimming Miếu/Vượng, brightening Hãm) and attenuating Triệt after age 30; SP-01 refuses marker-driven brightness mutation and age-30 waning in B3 public runtime."
+          }
+        }
+      },
+      "trung_chau_luc_ban_trieu_vuong_dinh_chi": {
+        "claimClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+        "locators": [
+          "docs/engineering/classical-source-research/trung-chau-star-systems-v1/star-systems-and-vcd-matrix.json",
+          "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json"
+        ],
+        "structuralSummary": "Universal 借星安宮 triggers whenever chinh_tinh.length === 0 across ALL 12 functional palaces as well as rotated Đại Hạn and Lưu Hạn plates. Step 1 projects both opposite-palace major stars (retaining their original opposite physical branch brightness grades, NEVER re-evaluated at the empty branch) BEFORE Step 2 computes Tam Phương Tứ Chính (critical for the 86,400/518,400 Tử Vi = Tị/Hợi charts where two VCD palaces share the same triad). Vương Đình Chi integrates opposite-borrowed hubs into the 60 Star Systems (六十星系) dual-pole matrix over Lục Bân Triệu's lecture baseline.",
+        "tuanTrietSp01Posture": "Tứ Đại Không Vong does not invert brightness, does not wane at age 30, and does not create auspicious VCD Tam Không formations.",
+        "openFlags": [
+          "UNRESOLVED_OR_GATED: External SB_ZZ brightness dataset carries mandatory quarantine flag (14 polarity reversals vs B3 starStatus T1, 8 vs SB_QS); primary Lục Bân Triệu / Vương Đình Chi print verification is required prior to any non-comparator usage."
+        ]
+      },
+      "b3_d5_contract": {
+        "claimClass": "PRIMARY_VERIFIED_WITNESS",
+        "contractIdentity": "D5-VCD-BORROWING/v1 (option D5-B/v1-narrow)",
+        "modulePath": "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+        "scopes": {
+          "D5-S1": {
+            "palace": "tu_tuc",
+            "status": "RECOMMENDED_PENDING_OWNER_ADOPTION",
+            "scopeNote": "J2:602 主有幾子 evidence context only (BORROWING_CONTEXT); requires triple agreement of R_MAIN, R_SECTION (31 candidate stars), and R_LITERAL."
+          },
+          "D5-S1b": {
+            "palace": "tu_tuc",
+            "status": "WITHHELD",
+            "scopeNote": "Applying J2:605-631 occupying-star child counts to borrowed opposite stars is unauthorized."
+          },
+          "D5-S2": {
+            "palace": "menh",
+            "status": "WITHHELD",
+            "scopeNote": "Classical sources diverge (W1-F vs W1-I vs T1 p.53 vs V1 p.18); FD-02 & combo_63 remain blocked under D-2/D-5."
+          },
+          "D5-S3": {
+            "palace": "phu_mau, phuc_duc, dien_trach, quan_loc, no_boc, thien_di, tat_ach, tai_bach, phu_the, huynh_de",
+            "status": "WITHHELD",
+            "scopeNote": "J2 silent across all other 10 palaces; all empty seats return UNRESOLVED_D5."
+          }
+        },
+        "authorityPosture": "d245Authority always appends D5_NOT_ADOPTED; contracts.js registers no MDC-D5 key and no AUTHORITY_V2 staged package exists for D-5. Geometry remains NAVIGATION_ONLY."
+      }
+    },
+    "baselineV3IsolationSnapshotAtA5fada80": {
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "snapshotCommit": "a5fada80d1b47e08e5a7457b9a7d6be8e33381b8",
+      "v3ReleasePublicVcdBorrowingUnitsCount": 0,
+      "remainingCellsD5BlockerCount": 0,
+      "zeroRuntimeImportsOfD5VoChinhDieuInEngineOrHttp": true,
+      "v3ReleaseTotalsAtSnapshot": {
+        "totalCandidates": 213,
+        "releasedTotal": 193,
+        "withheldTotal": 20
+      }
+    },
+    "inertVcdComparatorSpec": {
+      "claimClass": "PRIMARY_VERIFIED_WITNESS",
+      "functionName": "evaluateInertVcdComparator",
+      "signature": "evaluateInertVcdComparator(chart, functionPalaceId, options = { mode: \"fail_closed_default\", brightnessTable: null })",
+      "supportedModes": [
+        "fail_closed_default",
+        "all_four_schools",
+        "b3_d5_contract",
+        "nam_phai_quanshu",
+        "vn_tam_hop",
+        "trung_chau"
+      ],
+      "failClosedInvariants": [
+        "Pure function: zero chart mutation, zero FS/network writes, zero dynamic rule registration.",
+        "Fail-closed default: omitted or fail_closed_default mode returns status UNRESOLVED_D5 (when VCD) or NOT_APPLICABLE_MAIN_OCCUPIED, borrowedMainStarIds=[], borrowedUnitIds=[], publication='WITHHELD', geometry='NAVIGATION_ONLY'.",
+        "Unknown options.mode returns UNRESOLVED_UNKNOWN_MODE; invalid functionPalaceId returns UNRESOLVED_INVALID_PALACE; incomplete 14-major-star inventory (d8aScope mainStarInventory.complete === false) returns UNRESOLVED_INSUFFICIENT_FACTS.",
+        "Zero evaluative numeric keys anywhere in outputs or specification.",
+        "Zero quarantined strings or unverified external tables imported."
+      ],
+      "testVectors": [
+        {
+          "caseId": "CASE-01_FAIL_CLOSED_DEFAULTS",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "Default omitted options, bogus mode, and incomplete inventory guard on Ref001",
+          "solarInputOrFixture": {
+            "year": 1993,
+            "month": 3,
+            "day": 10,
+            "hour": 12,
+            "gender": 1
+          },
+          "functionPalaceId": "tai_bach",
+          "optionsMode": "fail_closed_default",
+          "expectedStatus": "UNRESOLVED_D5",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 6,
+          "expectedOppositeBranchId": 12,
+          "expectedOppositeMainStarIds": [
+            "tham_lang",
+            "liem_trinh"
+          ],
+          "expectedOppositeSeatSource": null,
+          "expectedTrineCascadeCount": null,
+          "expectedTrungChauCascade": null,
+          "expectedNamPhaiStatus": null,
+          "expectedVnNhatNguyetTinhMinh": null,
+          "expectedD5Trigger": null,
+          "expectedD5TriggerReason": null
+        },
+        {
+          "caseId": "CASE-02_REF001_TAI_BACH",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "Ref001 (TuVi=Mui) VCD Tai Bach at Ty vs all 4 schools",
+          "solarInputOrFixture": {
+            "year": 1993,
+            "month": 3,
+            "day": 10,
+            "hour": 12,
+            "gender": 1
+          },
+          "functionPalaceId": "tai_bach",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "UNRESOLVED_D5_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 6,
+          "expectedOppositeBranchId": 12,
+          "expectedOppositeMainStarIds": [
+            "tham_lang",
+            "liem_trinh"
+          ],
+          "expectedOppositeSeatSource": "OCCUPIED",
+          "expectedTrineCascadeCount": 0,
+          "expectedTrungChauCascade": false,
+          "expectedNamPhaiStatus": "SOURCE_SILENT_NO_BORROWING_RULE",
+          "expectedVnNhatNguyetTinhMinh": null,
+          "expectedD5Trigger": null,
+          "expectedD5TriggerReason": null
+        },
+        {
+          "caseId": "CASE-03_TUVI_TY_MENH_MAO",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "1986-04-03 h:0 g:1 (TuVi=Ty) VCD Menh at Mao facing Dau Sun+Luong (T1 opp=H vs empty=V)",
+          "solarInputOrFixture": {
+            "year": 1986,
+            "month": 4,
+            "day": 3,
+            "hour": 0,
+            "gender": 1
+          },
+          "functionPalaceId": "menh",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "UNRESOLVED_D5_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 4,
+          "expectedOppositeBranchId": 10,
+          "expectedOppositeMainStarIds": [
+            "thai_duong",
+            "thien_luong"
+          ],
+          "expectedOppositeSeatSource": "OCCUPIED",
+          "expectedTrineCascadeCount": 0,
+          "expectedTrungChauCascade": false,
+          "expectedNamPhaiStatus": "NO_UNIVERSAL_BORROWING_INTERNAL_QUANSHU_SPLIT",
+          "expectedVnNhatNguyetTinhMinh": false,
+          "expectedD5Trigger": null,
+          "expectedD5TriggerReason": null
+        },
+        {
+          "caseId": "CASE-04_TUVI_NGO_MENH_MUI_NNTM_TAM_KHONG",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "1990-03-03 h:16 g:1 (TuVi=Ngo) VCD Menh at Mui with Triet, Nhat Nguyet Tinh Minh & Tam Khong",
+          "solarInputOrFixture": {
+            "year": 1990,
+            "month": 3,
+            "day": 3,
+            "hour": 16,
+            "gender": 1
+          },
+          "functionPalaceId": "menh",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "UNRESOLVED_D5_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 8,
+          "expectedOppositeBranchId": 2,
+          "expectedOppositeMainStarIds": [
+            "cu_mon",
+            "thien_dong"
+          ],
+          "expectedOppositeSeatSource": "OCCUPIED",
+          "expectedTrineCascadeCount": 0,
+          "expectedTrungChauCascade": false,
+          "expectedNamPhaiStatus": "NO_UNIVERSAL_BORROWING_INTERNAL_QUANSHU_SPLIT",
+          "expectedVnNhatNguyetTinhMinh": true,
+          "expectedD5Trigger": null,
+          "expectedD5TriggerReason": null
+        },
+        {
+          "caseId": "CASE-05_TUVI_MAO_MENH_THAN",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "1986-02-20 h:12 g:1 (TuVi=Mao) VCD Menh at Than facing Dan Co+Am (T1 opp=H vs empty=V)",
+          "solarInputOrFixture": {
+            "year": 1986,
+            "month": 2,
+            "day": 20,
+            "hour": 12,
+            "gender": 1
+          },
+          "functionPalaceId": "menh",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "UNRESOLVED_D5_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 9,
+          "expectedOppositeBranchId": 3,
+          "expectedOppositeMainStarIds": [
+            "thien_co",
+            "thai_am"
+          ],
+          "expectedOppositeSeatSource": "OCCUPIED",
+          "expectedTrineCascadeCount": 0,
+          "expectedTrungChauCascade": false,
+          "expectedNamPhaiStatus": "NO_UNIVERSAL_BORROWING_INTERNAL_QUANSHU_SPLIT",
+          "expectedVnNhatNguyetTinhMinh": false,
+          "expectedD5Trigger": null,
+          "expectedD5TriggerReason": null
+        },
+        {
+          "caseId": "CASE-06_TUVI_DAU_TU_TUC_R_SECTION_EMPTY",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "1986-12-22 h:12 g:1 (TuVi=Dau) VCD Tu Tuc at Mao: R_SECTION=EMPTY vs R_LITERAL=OCCUPIED",
+          "solarInputOrFixture": {
+            "year": 1986,
+            "month": 12,
+            "day": 22,
+            "hour": 12,
+            "gender": 1
+          },
+          "functionPalaceId": "tu_tuc",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "UNRESOLVED_D5_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 4,
+          "expectedOppositeBranchId": 10,
+          "expectedOppositeMainStarIds": [
+            "tu_vi",
+            "tham_lang"
+          ],
+          "expectedOppositeSeatSource": "OCCUPIED",
+          "expectedTrineCascadeCount": 0,
+          "expectedTrungChauCascade": false,
+          "expectedNamPhaiStatus": "SOURCE_SCOPED_WITNESS_J2_602",
+          "expectedVnNhatNguyetTinhMinh": null,
+          "expectedD5Trigger": "UNRESOLVED",
+          "expectedD5TriggerReason": "D5_TRIGGER_READING_DISAGREES"
+        },
+        {
+          "caseId": "CASE-07_TUVI_TY6_TWO_VCD_IN_TRIAD_MENH",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "1986-02-22 h:8 g:1 (TuVi=Ti6) 2-VCD-in-triad Menh@Tuat & Tai Bach@Ngo",
+          "solarInputOrFixture": {
+            "year": 1986,
+            "month": 2,
+            "day": 22,
+            "hour": 8,
+            "gender": 1
+          },
+          "functionPalaceId": "menh",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "UNRESOLVED_D5_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 11,
+          "expectedOppositeBranchId": 5,
+          "expectedOppositeMainStarIds": [
+            "thien_co",
+            "thien_luong"
+          ],
+          "expectedOppositeSeatSource": "OCCUPIED",
+          "expectedTrineCascadeCount": 1,
+          "expectedTrungChauCascade": true,
+          "expectedNamPhaiStatus": "NO_UNIVERSAL_BORROWING_INTERNAL_QUANSHU_SPLIT",
+          "expectedVnNhatNguyetTinhMinh": false,
+          "expectedD5Trigger": null,
+          "expectedD5TriggerReason": null
+        },
+        {
+          "caseId": "CASE-08_TUVI_HOI_TWO_VCD_IN_TRIAD_TU_TUC",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "1986-05-09 h:20 g:1 (TuVi=Hoi) 2-VCD-in-triad Tu Tuc@Thin & No Boc@Ty",
+          "solarInputOrFixture": {
+            "year": 1986,
+            "month": 5,
+            "day": 9,
+            "hour": 20,
+            "gender": 1
+          },
+          "functionPalaceId": "tu_tuc",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "UNRESOLVED_D5_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 5,
+          "expectedOppositeBranchId": 11,
+          "expectedOppositeMainStarIds": [
+            "thien_co",
+            "thien_luong"
+          ],
+          "expectedOppositeSeatSource": "OCCUPIED",
+          "expectedTrineCascadeCount": 1,
+          "expectedTrungChauCascade": true,
+          "expectedNamPhaiStatus": "SOURCE_SCOPED_WITNESS_J2_602",
+          "expectedVnNhatNguyetTinhMinh": null,
+          "expectedD5Trigger": "UNRESOLVED",
+          "expectedD5TriggerReason": "D5_TRIGGER_READING_DISAGREES"
+        },
+        {
+          "caseId": "CASE-09_SYNTHETIC_D5_CX2_EMPTY_TU_TUC",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "Synthetic D5-CX2 stripped empty tu_tuc: trigger MATCH still UNRESOLVED_D5",
+          "solarInputOrFixture": {
+            "syntheticMutationOf": "Ref001"
+          },
+          "functionPalaceId": "tu_tuc",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "UNRESOLVED_D5_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": true,
+          "expectedBranchId": 7,
+          "expectedOppositeBranchId": 1,
+          "expectedOppositeMainStarIds": [
+            "cu_mon"
+          ],
+          "expectedOppositeSeatSource": "OCCUPIED",
+          "expectedTrineCascadeCount": 0,
+          "expectedTrungChauCascade": false,
+          "expectedNamPhaiStatus": "SOURCE_SCOPED_WITNESS_J2_602",
+          "expectedVnNhatNguyetTinhMinh": null,
+          "expectedD5Trigger": "MATCH",
+          "expectedD5TriggerReason": null
+        },
+        {
+          "caseId": "CASE-10_TUVI_TY6_OCCUPIED_SYS55_FACING_3_EMPTY_EXT",
+          "claimClass": "PRIMARY_VERIFIED_WITNESS",
+          "description": "Non-VCD occupied SYS_55 Mệnh@Dần (Thái Dương + Cự Môn under Tử Vi=Tị) facing VCD Thân + 2 VCD trine wings (Ngọ, Tuất): oppositeSeat reports VCD_EMPTY_BORROWED_STEP1_SELF_REFLECTION instead of OCCUPIED",
+          "solarInputOrFixture": {
+            "year": 1984,
+            "month": 1,
+            "day": 10,
+            "hour": 22,
+            "gender": 1
+          },
+          "functionPalaceId": "menh",
+          "optionsMode": "all_four_schools",
+          "expectedStatus": "MAIN_OCCUPIED_WITH_INERT_COMPARATORS",
+          "expectedPublication": "WITHHELD",
+          "expectedBorrowedMainStarIdsCount": 0,
+          "expectedIsVcd": false,
+          "expectedBranchId": 3,
+          "expectedOppositeBranchId": 9,
+          "expectedOppositeMainStarIds": [],
+          "expectedOppositeSeatSource": "VCD_EMPTY_BORROWED_STEP1_SELF_REFLECTION",
+          "expectedTrineCascadeCount": 2,
+          "expectedTrungChauCascade": false,
+          "expectedNamPhaiStatus": "NOT_APPLICABLE_MAIN_OCCUPIED",
+          "expectedVnNhatNguyetTinhMinh": null,
+          "expectedD5Trigger": null,
+          "expectedD5TriggerReason": null
+        }
+      ]
+    }
+  }
+}
