@@ -1,0 +1,293 @@
+{
+  "schema": "b3.chinhtinh-withheld-remediation-matrix/1",
+  "wave": "wave-5",
+  "generatedAt": "2026-11-18T13:15:00Z",
+  "scope": "ENGINEERING_REMEDIATION_AUDIT_ONLY",
+  "releaseAuthority": "NONE",
+  "totals": {
+    "v3RegisteredCandidates": 213,
+    "v3Released": 199,
+    "v3Withheld": 14,
+    "majorRegistered": 197,
+    "majorReleased": 184,
+    "majorWithheld": 13,
+    "majorDistinctCellsReleased": 136,
+    "majorDistinctCellsTotal": 168,
+    "supportingRegistered": 16,
+    "supportingReleased": 15,
+    "supportingWithheld": 1
+  },
+  "revisions29TextOnlyEligibility": {
+    "eligibleCount": 0,
+    "reason": "v3Revisions.js applyV3Revisions only updates editorial prose and sentenceMap (plus addedSourceRefs on a post_release_correction with a code-listed decisionKey). None of the 14 WITHHELD records can be remediated by a text-only REVISIONS-29: the 6 OD-PP-1 Mệnh records fail conditional_applicability due to missing AST exclusions, missing peer relations, or open predicates/conventions (body_palace, SCOPE-1, DSP-61, R-PP1_RELATION); the 4 Quan Lộc batch-1 blocked units are hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS due to exclusion:null; P2:thai_duong:quan_loc:1, P2:liem_trinh:no_boc:1, and P2:thien_luong:tai_bach:1 are already on r2 source successors with AI_NO_DECISION; and P2:loc_ton:dien_trach:1 is HOLD_DO_NOT_SUBMIT with AI_NO_DECISION (superseded by prepared :2/:3/:4)."
+  },
+  "odPp1MenhRejectedRecords": [
+    {
+      "commissionedId": "PP1-PHA-QUAN-MENH-04A",
+      "unitId": "P2M3:pha_quan:menh:04a",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ",
+      "contentDigest": "8ec29412cff1c290aee7189d229b2008d151a41bfb5d050f3c7d2a6c8ffdba0e",
+      "sourceRevision": "f06046b3f735316c40f6eb44d1c0b9a1751290c0330789c8d19ef0d06a471904",
+      "editorialVersion": "ba12b7a5e6f3225dd8f82c72f64bf53bc092f13f0fcc1cb2653293661176accd",
+      "locator": "J2:367",
+      "clause": "喜紫微有威權",
+      "servedUnder": null,
+      "rejectionReportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ-8ec29412cff1-pp1.json",
+      "rejectionReportSha256": "704fa8222f851bfba15d1503f0ee3377604a01ac075cdcad84146104b7326d65",
+      "failedDimensions": [
+        "source_fidelity",
+        "conditional_applicability",
+        "polarity_preservation",
+        "disputes_and_gaps"
+      ],
+      "defectClasses": [
+        "CONDITION",
+        "RELATION",
+        "TEXT"
+      ],
+      "structuralBlockers": [
+        "DSP-61 (J2:367 與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折 not linked as contradicts peer :04c)",
+        "MISSING_PREDICATE:body_palace (J2:379 身宮 male verse 廉貞火羊陀會兇，不見傷殘定壽夭 :22; Liêm Trinh always in tam hợp of Tử-Phá Sửu/Mùi)",
+        "OPEN_CONVENTION:SCOPE-1 (J2:382 破軍女命不宜逢 :24a host-level female adverse verse)"
+      ],
+      "textOnlyRevisionPossible": false,
+      "requiredRemediation": "Mệnh source-unit/relation successor encoding adding DSP-61 (:04c), J2:379 (:22, body_palace), and J2:382 (:24a) peer relations/exclusions, plus full-strength OD-INTERP-02 disclosure, followed by fresh independent editorial review."
+    },
+    {
+      "commissionedId": "PP1-PHA-QUAN-MENH-05",
+      "unitId": "P2M3:pha_quan:menh:05",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1",
+      "contentDigest": "c478a9b4c5ad13cbb856b121dcd23e7036a0c1a7986109558e5e35b083fb4fdb",
+      "sourceRevision": "ee503fb6d6bbdab299c1d1409db50e177fb95a9f36800a46745b3e98d06ffdf8",
+      "editorialVersion": "c86998c38f04c7c2bd52055847fc733d29d8acf2ddc1f0b8c8a4b7405a0ab270",
+      "locator": "J2:367",
+      "clause": "六癸甲生人，坐子午宮者位至三公",
+      "servedUnder": null,
+      "rejectionReportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1-c478a9b4c5ad-pp1.json",
+      "rejectionReportSha256": "ae50f6f3d92bc4cbfc4c2c1262d8ff9fbcf183a07425a08a219735debb05b542",
+      "failedDimensions": [
+        "conditional_applicability",
+        "polarity_preservation",
+        "disputes_and_gaps"
+      ],
+      "defectClasses": [
+        "CONDITION",
+        "RELATION",
+        "TEXT"
+      ],
+      "structuralBlockers": [
+        "MISSING_PREDICATE:body_palace (J2:379 身宮 male verse :22 applies when Thân cư Mệnh; Liêm Trinh always opposite Phá Quân at Tý/Ngọ)",
+        "OPEN_CONVENTION:SCOPE-1 (J2:378 破軍一曜最難當 :21a and J2:382 破軍女命不宜逢 :24a unlinked)",
+        "OD-INTERP-02_DISCLOSURE (J2:367 Văn Khúc continuation 更入水鄉殘疾，雖富不久、夭折 omitted)"
+      ],
+      "textOnlyRevisionPossible": false,
+      "requiredRemediation": "Mệnh source-unit/relation successor adding LIVE_PEER/contradicts relations to :22, :21a, and :24a, plus full-strength Văn Khúc disclosure in relationNoticeVi, followed by fresh independent editorial review."
+    },
+    {
+      "commissionedId": "PP1-PHA-QUAN-MENH-07",
+      "unitId": "P2M3:pha_quan:menh:07",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3",
+      "contentDigest": "7ad7ffc4f2be81e64c8715d53b5c4bdeab4d28f7d025f28b45708a8749f2f227",
+      "sourceRevision": "8540095e97b092b63145e54ec9ad4aedcb3829c931a9f3a6b35b0780d72d6fe2",
+      "editorialVersion": "e91971b33e8cf31ae3ad1387126262db70ae7e85ec53a764e22036de276cb734",
+      "locator": "J2:367",
+      "clause": "丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小",
+      "servedUnder": null,
+      "rejectionReportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3-7ad7ffc4f2be-pp1.json",
+      "rejectionReportSha256": "4f50d210e9e8b0df46cac4484b588a6129b23ef39fdca7209adfe7cccc9a9b6e",
+      "failedDimensions": [
+        "conditional_applicability",
+        "polarity_preservation",
+        "disputes_and_gaps"
+      ],
+      "defectClasses": [
+        "CONDITION",
+        "RELATION",
+        "TEXT"
+      ],
+      "structuralBlockers": [
+        "MISSING_PREDICATE:body_palace (J2:379 身宮 male verse :22 applies on male Thân cư Mệnh charts; at Sửu/Mùi Liêm Trinh is always in tam hợp)",
+        "OPEN_CONVENTION:SCOPE-1 (J2:378 :21a and J2:382 :24a unlinked)",
+        "OPEN_CONVENTION:EX-1 (J2:367 遇廉貞羊陀火鈴於陷宮 attachment to :07 vs separate clause)"
+      ],
+      "textOnlyRevisionPossible": false,
+      "requiredRemediation": "Mệnh source-unit/relation successor adding :22, :21a, :24a relations/exclusions and neutral disclosure of J2:367 文曲 / 廉貞羊陀火鈴於陷宮, followed by fresh independent editorial review."
+    },
+    {
+      "commissionedId": "PP1-PHA-QUAN-MENH-12",
+      "unitId": "P2M3:pha_quan:menh:12",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+      "contentDigest": "5511c317d1a7c90bbaa029d0f0ced750d3f080a71a80d56b2aec7789c61f1cb5",
+      "sourceRevision": "0aaaba6531476d46cbde241c8c69b096ff0f5a93fe5515baeb208c0df109600b",
+      "editorialVersion": "2322b25f7ff210dd24bb77a1dac7128909327f1b8546744ace8579767aa50d41",
+      "locator": "J2:369",
+      "clause": "丙戊生人主困",
+      "servedUnder": null,
+      "rejectionReportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy-5511c317d1a7-pp1.json",
+      "rejectionReportSha256": "916f2263d5c5991a12da3ca0c8118c9456988741e8c9585d253e7eb7444aa033",
+      "failedDimensions": [
+        "conditional_applicability",
+        "disputes_and_gaps"
+      ],
+      "defectClasses": [
+        "CONDITION",
+        "RELATION",
+        "TEXT"
+      ],
+      "structuralBlockers": [
+        "MISSING_RELATION:J2-381 (female verse J2:381 子午宮中福壽昌，旺夫益子 unit :23 matches every female chart in scope including :12 positive witness and contradicts 主困)",
+        "MISSING_RELATION:J2-376-377 (male temple verses :19/:20 unlinked)",
+        "OD-INTERP-02_DISCLOSURE (J2:367 Bính/Mậu/Dần 孤單殘疾，雖富貴不久、夭折 withheld in relationNoticeVi)"
+      ],
+      "textOnlyRevisionPossible": false,
+      "requiredRemediation": "Mệnh relation/unit successor adding contradicts/LIVE_PEER relation to :23 (J2:381) and :19/:20, plus full-strength J2:367 kin/longevity disclosure, followed by fresh independent editorial review."
+    },
+    {
+      "commissionedId": "PP1-PHA-QUAN-MENH-14",
+      "unitId": "P2M3:pha_quan:menh:14",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0",
+      "contentDigest": "f71de84a6bcd708e56e9f8b3db2094d82a4eaa5219e20c1ae0534d95e1a56ff0",
+      "sourceRevision": "055ff78425b447d7898bdfa4a14b7ed45863a71b2c5e4b33f957c82b400c07fb",
+      "editorialVersion": "3ec228fb68976834abb1f09a4e0875e4d2932c6ed3e8d91ac5c6acc22078821f",
+      "locator": "J2:370",
+      "clause": "甲庚丙生人不耐久",
+      "servedUnder": null,
+      "rejectionReportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0-f71de84a6bcd-pp1.json",
+      "rejectionReportSha256": "97c7ba4c87f7dfe33f3c30830e8a0aeeaeeeee8bb29bf63fe3c63864b0bc60e6",
+      "failedDimensions": [
+        "conditional_applicability",
+        "polarity_preservation",
+        "disputes_and_gaps"
+      ],
+      "defectClasses": [
+        "CONDITION",
+        "RELATION",
+        "TEXT"
+      ],
+      "structuralBlockers": [
+        "MISSING_RELATION:J2-378 (Giáp always puts Phá Quân Hóa Quyền in Mệnh, triggering favourable :21b 化祿科權喜異常 and adverse :21c 陷地仍加殺破祖離宗)",
+        "MISSING_RELATION:J2-379-382 (Giáp-Mão and Canh-Dậu always put Kình Dương in Mệnh with Liêm Trinh, triggering :22 and female :24b 擎羊加陷便為兇，克害良人非一次)",
+        "MISSING_RELATION:J2-367 (:04c Văn Khúc and :04a Tử Vi)"
+      ],
+      "textOnlyRevisionPossible": false,
+      "requiredRemediation": "Mệnh source-unit/relation successor encoding peer relations/exclusions to :21b, :21c, :22, :24b, :04c, :04a and disclosing all omitted clauses at full strength, followed by fresh independent editorial review."
+    },
+    {
+      "commissionedId": "PP1-THAT-SAT-MENH-19",
+      "unitId": "M3:menh:that_sat:19",
+      "candidateId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+      "contentDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+      "sourceRevision": "7f67498dae476a8b5586acdd0a975a7115c10919acf01c6b005c5733e387a027",
+      "editorialVersion": "1ae97bdbf202f62567c2b19c5f6e02a85cb70f600ec6a3789934dc207eec15b5",
+      "locator": "J2:361",
+      "clause": "女命愁逢七殺星，作事果斷又聰明，氣高誌大無男女，不免刑夫歷苦辛",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D8A/1#D8A-SOLO"
+        ],
+        "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+      },
+      "rejectionReportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ-cc85b0998da8-pp1.json",
+      "rejectionReportSha256": "1f16c29e4c5039468d9a26c8a72321a815a3bed83fa84e537d244cf00c4d0440",
+      "failedDimensions": [
+        "conditional_applicability",
+        "disputes_and_gaps",
+        "unsupported_assertions"
+      ],
+      "defectClasses": [
+        "CONDITION",
+        "RELATION",
+        "TEXT"
+      ],
+      "structuralBlockers": [
+        "R-PP1_RELATION (J2:349 female Mệnh clause 女人入廟加權祿，旺夫益子 unit M3:menh:that_sat:09a applies as MATCH or UNRESOLVED on solo Thất Sát at Miếu seats Dần/Thân/Thìn/Tuất and contradicts 無男女/刑夫)",
+        "OD-INTERP-02_DISCLOSURE (J2:349 female favourable 女人入廟加權祿，旺夫益子 and adverse 陷地遇羊火，則以傷克下賤論 not disclosed)",
+        "UNSUPPORTED_ASSERTION (closing sentence attributes B3 MIXED grading label to the source book)"
+      ],
+      "textOnlyRevisionPossible": false,
+      "requiredRemediation": "Mệnh relation/unit successor (R-PP1_RELATION) adding peer relation or exclusion with M3:menh:that_sat:09a, disclosing J2:349 female clauses at full strength, and removing book attribution of MIXED, followed by fresh independent editorial review."
+    }
+  ],
+  "otherWithheldV3Records": [
+    {
+      "unitId": "P2:that_sat:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ",
+      "contentDigest": "4a3caea1364c9c8b9cd7fc5a239731699a4207fbbea5e162de7bca0557276b6b",
+      "category": "QUAN_LOC_BATCH1_BLOCKED",
+      "ledgerStatus": "AI_NO_DECISION",
+      "cellAlreadyReleasedBy": [
+        "P2:that_sat:quan_loc:2"
+      ],
+      "blockerSummary": "Hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (exclusion:null omits J2:742 陷宮及陀鈴劫忌功名無分 and J2:755-763 CO-1 arms)."
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:1",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzox",
+      "contentDigest": "4442dcc34a0e71119f8edfe8dd76ab85097bc7a61a1f3f2d609069b23a31cb5d",
+      "category": "QUAN_LOC_BATCH1_BLOCKED",
+      "ledgerStatus": "AI_NO_DECISION",
+      "cellAlreadyReleasedBy": [
+        "P2:liem_trinh:quan_loc:2"
+      ],
+      "blockerSummary": "Hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (exclusion:null omits J2:747 陷宮貪汙之官，加羊陀空劫平常 and J2:755-763 CO-1 arms)."
+    },
+    {
+      "unitId": "P2:thai_am:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
+      "contentDigest": "a3ae38b3f116f3067b9edcab2eed7187f43900f3e5ef7513d25e527f51c06928",
+      "category": "QUAN_LOC_BATCH1_BLOCKED",
+      "ledgerStatus": "AI_NO_DECISION",
+      "cellAlreadyReleasedBy": [
+        "P2:thai_am:quan_loc:2"
+      ],
+      "blockerSummary": "Hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (exclusion:null omits J2:746 陷地氣高橫破難顯達, J2:743 太陰同，陷宮胥更論, and J2:755-763 CO-1 arms)."
+    },
+    {
+      "unitId": "P2:tu_vi:quan_loc:1",
+      "candidateId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ",
+      "contentDigest": "a85f37ecb6bc9070a24a8ba9cf4f9dddc2897283134911f05f8a0247ef2f07d6",
+      "category": "QUAN_LOC_BATCH1_BLOCKED",
+      "ledgerStatus": "AI_NO_DECISION",
+      "cellAlreadyReleasedBy": [
+        "P2:tu_vi:quan_loc:2"
+      ],
+      "blockerSummary": "Hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (exclusion:null omits J2:745 無羊陀火鈴空耗全美 / 見空劫平常, J2:738 加羊陀火鈴平常, and J2:755-763 CO-1 arms)."
+    },
+    {
+      "unitId": "P2:thai_duong:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+      "contentDigest": "62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4",
+      "category": "QUAN_LOC_R2_SUCCESSOR_CANDIDATE",
+      "ledgerStatus": "AI_NO_DECISION",
+      "cellAlreadyReleasedBy": [],
+      "blockerSummary": "Registered on r2 successor (V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS, quan-loc-thai-duong-r2-cohort); withheld (AI_NO_DECISION) with cell dispute CSI-D-056, OPEN:TD-DN-GRADE-P2, and J2:740 opening scope open."
+    },
+    {
+      "unitId": "P2:liem_trinh:no_boc:1",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+      "contentDigest": "f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac",
+      "category": "NOD_WAVE_R2_SUCCESSOR",
+      "ledgerStatus": "AI_NO_DECISION",
+      "cellAlreadyReleasedBy": [],
+      "blockerSummary": "Registered on r2 source successor (V3_PALACE_SOURCE_SUCCESSORS, no-boc-nod-r2-lt1-cohort) superseding rejected base digest b6d5604cd4cd; awaits fresh independent editorial review."
+    },
+    {
+      "unitId": "P2:thien_luong:tai_bach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
+      "contentDigest": "2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed",
+      "category": "NOD_WAVE_R2_SUCCESSOR",
+      "ledgerStatus": "AI_NO_DECISION",
+      "cellAlreadyReleasedBy": [],
+      "blockerSummary": "Registered on r2 source successor (V3_PALACE_SOURCE_SUCCESSORS, tai-bach-nod-r2-tl1-cohort) superseding rejected base digest e25accf08959; awaits OD-P2-03 (J2:652 見蔭於身) / fresh editorial review."
+    },
+    {
+      "unitId": "P2:loc_ton:dien_trach:1",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
+      "contentDigest": "86518ce6ba096fe292b7fb314c170d28e2a03cc6c202cddab6fd538fecbe2e96",
+      "category": "SUPPORTING_HOLD_DO_NOT_SUBMIT",
+      "ledgerStatus": "AI_NO_DECISION",
+      "cellAlreadyReleasedBy": [],
+      "blockerSummary": "Held under HOLD_DO_NOT_SUBMIT in supporting-withheld-review-bundles/review-bundles.json because exclusion:null omits adverse J2:783 limb 加羊陀火鈴空劫田宅少; superseded by prepared INERT cohorts P2:loc_ton:dien_trach:2, :3, :4 under MDC-SUPCTX / MDC-SUPSET."
+    }
+  ]
+}

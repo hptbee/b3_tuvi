@@ -1,0 +1,94 @@
+{
+  "schema": "b3.pending-owner-decision-spec/1",
+  "decisionId": "OD-QBR01A-01",
+  "questionId": "Q-BR-01a",
+  "title": "Resolution of OVERLAY_PENDING_QBR01A on masked-unresolved exclusion brightness leaves (P2:vu_khuc:tat_ach:1 at Thìn/Tuất)",
+  "status": "DRAFT_PENDING_OWNER_SELECTION",
+  "activated": false,
+  "selectedOption": null,
+  "authorityRequired": "OWNER_DECISION",
+  "targetUnit": {
+    "unitId": "P2:vu_khuc:tat_ach:1",
+    "candidateId": "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjE",
+    "cohortId": "wave-h-br-tat-ach",
+    "publication": "released",
+    "contentDigest": "cfef2a45e4c61caa208d18d4d4ec327e25b7ac75628f593925230e3256822e46",
+    "sourceRevision": "4b809df9ff042ed39c167939736f81109263e3537e3b3e425b6ca580711d6155",
+    "editorialVersion": "b0c4b0d23e3c54963055e11356374ed2efa95019625ac172ca26929123ed14f3",
+    "servedUnder": [
+      "MDC-P2BR/1#P2-BR",
+      "MDC-P2SETS/1#P2-SISHA"
+    ],
+    "positiveSoloBranches": [
+      5,
+      11
+    ]
+  },
+  "sourceIsolationAudit": {
+    "primaryClauseLocator": "J2:668",
+    "primaryClause": "武曲繈褓災迍手足頭面有傷",
+    "exclusionTailClause": "陷地加四殺，眼手足疾痔疾瘋瘡",
+    "citedJ2Lines": [
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      664,
+      668,
+      678,
+      679,
+      680,
+      681,
+      682,
+      685
+    ],
+    "leaksJuan1QaOverlay": false,
+    "excludedJuan1Locators": [
+      "J1:185 (卯宮安命無破耗)",
+      "WS1:590 (武曲閑宮)",
+      "W1 G:104 (巳亥閑宮 gloss)"
+    ]
+  },
+  "pinnedEvidence": {
+    "researchPacket": {
+      "path": "docs/knowledge/research/v3-p2-wave-h-br-units/tat-ach-units-whb.json",
+      "lfSha256": "6dfdfe49f9320a7cb33dd664e70f13a9aca7d9160f82f6c942cf9e9cbff180a0"
+    },
+    "editorialCohort": {
+      "path": "docs/engineering/release-preparation/wave-h-br-tat-ach/candidates.authored.json",
+      "lfSha256": "3fe39da70e9a45327f01644defc4ec485f5fa4471bc9272fbe2c50cf43ddb088"
+    },
+    "brightnessProfile": {
+      "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+      "lfSha256": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7",
+      "profileContentSha256": "f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555"
+    },
+    "d1BrightnessModule": {
+      "path": "backend/src/knowledge/semantics/domainContracts/d1Brightness.js",
+      "lfSha256": "4388991314491a85094883ad9c14665aca7a8a8692cdb1f0628686ab102af26b"
+    },
+    "sourceBrightnessModule": {
+      "path": "backend/src/knowledge/semantics/sourceBrightness/sourceBrightness.js",
+      "lfSha256": "77b82194b43fff164983465b9e9c68aede25fa8e33535524e0af09130881200a"
+    }
+  },
+  "options": [
+    {
+      "id": "OPTION_A",
+      "code": "KEEP_FAIL_CLOSED_PENDING_QBR01",
+      "summary": "Keep sourceBrightness.js and domainContractBatch.js unchanged; P2:vu_khuc:tat_ach:1 stays RELEASED in artifact and fail-closed (not_evaluable) at runtime until Q-BR-01 parts A/B human verification."
+    },
+    {
+      "id": "OPTION_B",
+      "code": "MASKED_UNRESOLVED_NON_BLOCKING_WHEN_CONJUNCT_FALSE",
+      "summary": "In domainContractBatch.js leafReasons, surface UNRESOLVED contract reasons only from determiningNodes and unresolved (not maskedUnresolved when a sibling conjunct in and(...) is determinately NO_MATCH), allowing P2:vu_khuc:tat_ach:1 to serve at Thìn/Tuất when 四殺 is absent while still withholding whenever 四殺 is present."
+    },
+    {
+      "id": "OPTION_C",
+      "code": "ADOPT_QBR01_BA_OR_PER_SEAT_IDLE_CHECK",
+      "summary": "Resolve seatless 陷 at non-閑 seats (Thìn/Tuất 入廟, overlay []) as NO_MATCH or NO_REFERENT under Q-BR-01 part B, keeping only actual 閑 seat Thân (branch 9) UNRESOLVED."
+    }
+  ]
+}

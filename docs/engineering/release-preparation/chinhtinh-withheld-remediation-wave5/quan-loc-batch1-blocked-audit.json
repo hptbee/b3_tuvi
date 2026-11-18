@@ -1,0 +1,151 @@
+{
+  "schema": "b3.quan-loc-batch1-blocked-audit/1",
+  "wave": "wave-5",
+  "generatedAt": "2026-11-18T13:15:00Z",
+  "scope": "ENGINEERING_REMEDIATION_AUDIT_ONLY",
+  "releaseAuthority": "NONE",
+  "basePacketPath": "docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json",
+  "basePinsPath": "backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json",
+  "r2SuccessorRegistrations": [
+    {
+      "unitId": "P2:that_sat:quan_loc:2",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mg",
+      "cohortId": "quan-loc-batch2-cohort",
+      "packetPath": "docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json",
+      "pinsPath": "backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json",
+      "baseDigest": "fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0",
+      "contentDigest": "6349d6858c27bd2050a39c4e622fce75f751467ce029af604f8f1f719fcdc59d",
+      "publication": "released",
+      "pairPeerUnitId": "P2:liem_trinh:quan_loc:2"
+    },
+    {
+      "unitId": "P2:thai_duong:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+      "cohortId": "quan-loc-thai-duong-r2-cohort",
+      "packetPath": "docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json",
+      "pinsPath": "backend/src/knowledge/semantics/interpretationV3/quan-loc-thai-duong-r2-registry-pins.v1.json",
+      "baseDigest": "925e1bd9c2761e3699ccb785c70a2fd0012f891debfcf7be75c272af4ded633c",
+      "contentDigest": "62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4",
+      "publication": "withheld",
+      "remainingBlockers": [
+        "CSI-D-056 (cell dispute not in published palace closure)",
+        "OPEN:TD-DN-GRADE-P2 (MDC-P2BR/1#P2-BR-DN covers only no_boc and tai_bach)",
+        "J2:740 opening 太陽入廟 / 不見羊陀火鈴吉 attachment scope"
+      ]
+    }
+  ],
+  "blockedUnits": [
+    {
+      "unitId": "P2:that_sat:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ",
+      "starId": "that_sat",
+      "palace": "quan_loc",
+      "cohostStarId": "vu_khuc",
+      "engineBranches": [
+        4,
+        10
+      ],
+      "locator": "J2:753",
+      "clause": "武曲同權貴",
+      "contentDigest": "4a3caea1364c9c8b9cd7fc5a239731699a4207fbbea5e162de7bca0557276b6b",
+      "sourceRevision": "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8",
+      "editorialVersion": "6b920c9efa4976fcae902d1675586bf19fb116825fe9b56e933374daedfb242c",
+      "baseExclusion": null,
+      "omittedSourceClauses": [
+        "J2:742 (co-host Vũ Khúc entry: 七殺同橫立功名 followed by end tail 陷宮及陀鈴劫忌功名無分, combining grade 陷宮 and 化忌)",
+        "J2:753 (host Thất Sát opening grade 七殺廟旺)",
+        "J2:755-763 (CO-1 supporting-star entries in 官祿宮: 文曲/左輔/右弼/擎羊/陀羅/火星/鈴星)"
+      ],
+      "runtimeGate": "QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS in backend/src/knowledge/v3Release/v3Content.js; createPublishedP2Executor returns null",
+      "cellCoverageStatus": "CELL_ALREADY_RELEASED",
+      "releasedSiblingUnitsInCell": [
+        "P2:that_sat:quan_loc:2"
+      ],
+      "unblockingRequirement": "Requires a same-ID r2 successor encoding in quanLocSuccessors.js + V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS with J2:742 (P2-BR + L-10) and J2:755-763 CO-1 exclusion arms, plus a fresh editorial review."
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:1",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzox",
+      "starId": "liem_trinh",
+      "palace": "quan_loc",
+      "cohostStarId": "tham_lang",
+      "engineBranches": [
+        6,
+        12
+      ],
+      "locator": "J2:744",
+      "clause": "貪狼同鬧中權貴",
+      "contentDigest": "4442dcc34a0e71119f8edfe8dd76ab85097bc7a61a1f3f2d609069b23a31cb5d",
+      "sourceRevision": "7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8",
+      "editorialVersion": "aab2db6a0f05a34b8d52800f706993819b844727479a77aa72193f392c5f2880",
+      "baseExclusion": null,
+      "omittedSourceClauses": [
+        "J2:747 (co-host Tham Lang entry: 陷宮貪汙之官，加羊陀空劫平常; at Tỵ/Hợi Tham Lang is 陷宮 in W2, so under CO-1 + R-GRADE the adverse clause fires on every positive seat)",
+        "J2:744 (host Liêm Trinh opening 廉貞入廟武職權貴不耐久 and 紫微會三方文職諭)",
+        "J2:755-763 (CO-1 supporting-star entries in 官祿宮)"
+      ],
+      "runtimeGate": "QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS in backend/src/knowledge/v3Release/v3Content.js; createPublishedP2Executor returns null",
+      "cellCoverageStatus": "CELL_ALREADY_RELEASED",
+      "releasedSiblingUnitsInCell": [
+        "P2:liem_trinh:quan_loc:2"
+      ],
+      "unblockingRequirement": "At Tỵ/Hợi (the only Liêm Trinh + Tham Lang co-host seats), W2 grades both Liêm Trinh and Tham Lang 陷, so J2:747 陷宮貪汙之官 applies on every chart under CO-1 unless a reciprocal pair relation (SHOWN_TOGETHER / qualifies) is ruled; also requires J2:755-763 CO-1 arms."
+    },
+    {
+      "unitId": "P2:thai_am:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
+      "starId": "thai_am",
+      "palace": "quan_loc",
+      "cohostStarId": "thien_dong",
+      "engineBranches": [
+        1,
+        7
+      ],
+      "locator": "J2:746",
+      "clause": "天同同文武皆宜",
+      "contentDigest": "a3ae38b3f116f3067b9edcab2eed7187f43900f3e5ef7513d25e527f51c06928",
+      "sourceRevision": "c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d",
+      "editorialVersion": "29e0c5d2464ff03ae5a4158d10a64acc94e882e37a386b69dbb3d6f874141533",
+      "baseExclusion": null,
+      "omittedSourceClauses": [
+        "J2:746 (host Thái Âm entry preceding clause: 陷地氣高橫破難顯達; at Ngọ W2 grades Thái Âm 不得地/陷-disputed)",
+        "J2:743 (co-host Thiên Đồng entry: 太陰同，陷宮胥更論, directly qualifying the Đồng–Âm pair at 陷宮)",
+        "J2:755-763 (CO-1 supporting-star entries in 官祿宮)"
+      ],
+      "runtimeGate": "QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS in backend/src/knowledge/v3Release/v3Content.js; createPublishedP2Executor returns null",
+      "cellCoverageStatus": "CELL_ALREADY_RELEASED",
+      "releasedSiblingUnitsInCell": [
+        "P2:thai_am:quan_loc:2"
+      ],
+      "unblockingRequirement": "Requires a same-ID r2 successor encoding with J2:746 and J2:743 brightness-gated exclusions (MDC-P2BR/1#P2-BR) plus J2:755-763 CO-1 arms and fresh editorial review."
+    },
+    {
+      "unitId": "P2:tu_vi:quan_loc:1",
+      "candidateId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ",
+      "starId": "tu_vi",
+      "palace": "quan_loc",
+      "cohostStarId": "thien_phu",
+      "engineBranches": [
+        3,
+        9
+      ],
+      "locator": "J2:738",
+      "clause": "天府同權貴名利兩全",
+      "contentDigest": "a85f37ecb6bc9070a24a8ba9cf4f9dddc2897283134911f05f8a0247ef2f07d6",
+      "sourceRevision": "b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6",
+      "editorialVersion": "128134a4d66d05c21d059f2a03ffaebc85796e9b5ff73aae1c7d295a7d723d8a",
+      "baseExclusion": null,
+      "omittedSourceClauses": [
+        "J2:738 (host Tử Vi mid-entry tail 加羊陀火鈴平常 before the 天府同 clause)",
+        "J2:745 (co-host Thiên Phủ entry: 天府入廟無羊陀火鈴空耗全美，紫微同守羊陀火鈴大貴，但有好詐，見空劫平常 — carries 耗 P2-HAO and conflicting 羊陀火鈴 verdicts between J2:738 平常 and J2:745 大貴，但有好詐)",
+        "J2:755-763 (CO-1 supporting-star entries in 官祿宮)"
+      ],
+      "runtimeGate": "QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS in backend/src/knowledge/v3Release/v3Content.js; createPublishedP2Executor returns null",
+      "cellCoverageStatus": "CELL_ALREADY_RELEASED",
+      "releasedSiblingUnitsInCell": [
+        "P2:tu_vi:quan_loc:2"
+      ],
+      "unblockingRequirement": "Requires resolving the J2:738 vs J2:745 羊陀火鈴 contradiction on Tử–Phủ charts and authoring a same-ID r2 successor encoding with J2:738, J2:745 (P2-HAO), and J2:755-763 CO-1 arms, followed by fresh editorial review."
+    }
+  ]
+}
