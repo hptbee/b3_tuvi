@@ -455,7 +455,7 @@ import {
     GROUP_LABELS_VI,
     SECTION_LABELS_VI,
     POLARITY_LABELS_VI,
-     buildEvidenceIndex,
+    buildEvidenceIndex,
     buildAttributionSummary,
     buildMenhThanCuc,
     buildPhucTaiQuanLinkage,
@@ -463,6 +463,7 @@ import {
     buildTemporalReadiness,
     buildFourLayerLimitations,
     buildFormationLinkage,
+    buildWave5ControlledSynthesis,
 } from '../../src/interpretation/releasedSynthesisSections.js';
 import {
     BRIGHTNESS_AUTHORITY,
@@ -788,6 +789,15 @@ function buildReleasedSynthesisSyncInternal(input, options = {}) {
             },
             alsoSurfaced
         );
+        const wave5ControlledSynthesis = buildWave5ControlledSynthesis({
+            chart,
+            palaces,
+            byFn,
+            formationLinkage,
+            evidenceIndex: builtEvidenceIndex,
+            active,
+            releasedFormations: options.releasedFormations ?? [],
+        });
         const wholeChart = {
             menh: { functionId: 'menh', branchName: menh?.branchName ?? null },
             than: { functionId: than?.functionId ?? null, branchName: than?.branchName ?? null, overlay: true, coLocatedWithMenh: Boolean(than?.isMenh) },
@@ -812,12 +822,18 @@ function buildReleasedSynthesisSyncInternal(input, options = {}) {
             },
             crossPalace,
             menhThanCuc,
-            phucTaiQuanLinkage: buildPhucTaiQuanLinkage(byFn),
-            tamPhuongTuChinhLinkage: buildTamPhuongTuChinhLinkage(byFn, 'menh'),
+            phucTaiQuanLinkage: wave5ControlledSynthesis.phucTaiQuan,
+            tamPhuongTuChinhLinkage: wave5ControlledSynthesis.tamPhuongTuChinh,
             formationLinkage: (({ palaceLinks, ...rest }) => rest)(formationLinkage),
             evidenceIndex: builtEvidenceIndex,
             attributionSummary: buildAttributionSummary(builtEvidenceIndex),
+            evidenceAttribution: wave5ControlledSynthesis.evidenceAttribution,
             countervailingGroups: palaces.flatMap((p) => p.groups.countervailing),
+            unresolvedAndCountervailing: wave5ControlledSynthesis.unresolvedAndCountervailing,
+            d4GovernanceGuard: wave5ControlledSynthesis.d4GovernanceGuard,
+            d4ContractBoundary: wave5ControlledSynthesis.d4ContractBoundary,
+            controlledSynthesisPolicy: wave5ControlledSynthesis.controlledSynthesisPolicy,
+            wave5ControlledSynthesis,
             sectionLabelsVi: SECTION_LABELS_VI,
             gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
             unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
@@ -878,6 +894,7 @@ function buildReleasedSynthesisSyncInternal(input, options = {}) {
             schoolId: chart.schoolId ?? null,
             palaces,
             wholeChart,
+            wave5ControlledSynthesis,
         };
         return deepFreeze({ ...body, synthesisDigest: sha256Canonical(body) });
     } catch {
