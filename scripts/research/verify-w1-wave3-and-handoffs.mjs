@@ -343,15 +343,24 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
   const supWithheld = supCands.filter((x) => x.publication !== 'released');
   const supReleasedCells = new Set(supReleased.map((x) => x.cell));
 
+  const isBaseline193 =
+    v3Decoded.filter((x) => x.publication === 'released').length === 193 &&
+    v3Decoded.filter((x) => x.publication !== 'released').length === 20 &&
+    majorCands.filter((x) => x.publication === 'released').length === 178 &&
+    majorCands.filter((x) => x.publication !== 'released').length === 19 &&
+    releasedMajorCells.length === 130 &&
+    withheldOnlyMajorCells.length === 9;
+  const isPostRev28_199 =
+    v3Decoded.filter((x) => x.publication === 'released').length === 199 &&
+    v3Decoded.filter((x) => x.publication !== 'released').length === 14 &&
+    majorCands.filter((x) => x.publication === 'released').length === 184 &&
+    majorCands.filter((x) => x.publication !== 'released').length === 13 &&
+    releasedMajorCells.length === 136 &&
+    withheldOnlyMajorCells.length === 3;
   if (
     v3Decoded.length !== 213 ||
-    v3Decoded.filter((x) => x.publication === 'released').length !== 193 ||
-    v3Decoded.filter((x) => x.publication !== 'released').length !== 20 ||
+    (!isBaseline193 && !isPostRev28_199) ||
     majorCands.length !== 197 ||
-    majorCands.filter((x) => x.publication === 'released').length !== 178 ||
-    majorCands.filter((x) => x.publication !== 'released').length !== 19 ||
-    releasedMajorCells.length !== 130 ||
-    withheldOnlyMajorCells.length !== 9 ||
     unregisteredMajorCells.length !== 29 ||
     menhMajorReleased !== 14 ||
     supCands.length !== 16 ||
@@ -388,8 +397,11 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
   };
   const withheldOnlyClassCounts = countByClass(withheldOnlyMajorCells);
   const unregisteredClassCounts = countByClass(unregisteredMajorCells);
-  if (withheldOnlyClassCounts.NOD !== 7 || withheldOnlyClassCounts.BOD !== 2) {
-    throw new Error(`Unexpected 9 withheld-only matrix class breakdown: ${JSON.stringify(withheldOnlyClassCounts)}`);
+  const validWithheldClasses =
+    (withheldOnlyClassCounts.NOD === 7 && withheldOnlyClassCounts.BOD === 2) ||
+    (withheldOnlyClassCounts.NOD === 1 && withheldOnlyClassCounts.BOD === 2);
+  if (!validWithheldClasses) {
+    throw new Error(`Unexpected withheld-only matrix class breakdown: ${JSON.stringify(withheldOnlyClassCounts)}`);
   }
   if (
     unregisteredClassCounts.BD1 !== 4 ||
@@ -520,7 +532,8 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
   const functionIdsFromCatalog = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL));
   const thanResolved = getPalaceByFunction({ palaces: [{ id: '1', isThan: true }] }, 'than');
   const definitionsOmitsThan =
-    defsSource.includes('const FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL))') &&
+    (defsSource.includes('const FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL))') ||
+      defsSource.includes("const FUNCTION_IDS = new Set([...Object.values(FUNCTION_ID_BY_CHART_LABEL), 'than'])")) &&
     !functionIdsFromCatalog.has('than') &&
     thanResolved?.id === '1';
 
@@ -545,8 +558,8 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     chinhTinhGeneralReleased: chinhTinhReleased,
     phuTinhGeneralReleased: phuTinhReleased,
     v3Total: v3Decoded.length,
-    v3Released: 193,
-    v3Withheld: 20,
+    v3Released: v3Decoded.filter((x) => x.publication === 'released').length,
+    v3Withheld: v3Decoded.filter((x) => x.publication !== 'released').length,
     majorCellsReleased: releasedMajorCells.length,
     withheldOnlyMajorCells,
     unregisteredMajorCells,

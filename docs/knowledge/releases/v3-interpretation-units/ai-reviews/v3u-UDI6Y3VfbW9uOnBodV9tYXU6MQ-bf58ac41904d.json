@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnBodV9tYXU6MQ",
+  "reviewedDigest": "bf58ac41904da6a2464fcfbe258ec7141f79a866d7616a4f38db26fcacdd80c1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-18T00:18:02Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: REVISIONS-28 rev 1 adds complete CO-1 and B3-ADJ-v1-016 alternative disclosures, discloses J2:830/J2:822 tails and bản cung Không/Kiếp AST boundary honestly, separates adopted P2-KIAN from open conventions, quotes J2:830 accurately in detailVi, and preserves SECTION_SCOPE_NOTICES.phu_mau.text verbatim.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified REVISIONS-28 rev 1 digest bf58ac41904da6a2464fcfbe258ec7141f79a866d7616a4f38db26fcacdd80c1 of P2:cu_mon:phu_mau:1 (v3u-UDI6Y3VfbW9uOnBodV9tYXU6MQ) against derived-juan2.txt locators, AST conditions/exclusions, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDox",
+  "reviewedDigest": "0fb18f6bd010fdc5d527e7bc3e30a58a85fc1844760e4f073fcd7c03b4618b64",
+  "profileId": "carbon-medium-escalation",
+  "model": "gemini-4-carbon-medium",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-18T00:18:05Z",
+  "decision": "approved",
+  "escalationReason": "OD-P2-03 Criterion 1 & Criterion 2 re-review of REVISIONS-28 rev 1 following prior AI_REJECTED report v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDox-0d170e6c727b.json on base digest 0d170e6c727b239c5ca00a2690d7ab70c175a53d380df4077efcc5e349b5b843 and multi-key MDC-P2SETS/1#P2-HAO + MDC-P2SETS/1#P2-KONG + EX-1/CO-1/B3-ADJ-v1-016 interaction on J2:641-642.",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under OD-P2-03 escalation: REVISIONS-28 rev 1 discloses HAO-B, KONG-B, EX-1 (PAIR_LEVEL on Thiên Tướng co-clause J2:642), CO-1 (REPORT_BOTH including J2:641 kiến Dương Hỏa clause), and B3-ADJ-v1-016 (HOST_ONLY and tam phương tứ chính), separates adopted P2-HAO/P2-KONG from open conventions, and quotes J2:641 and W1 v2_f0010 accurately.",
+  "provenanceEvidence": "Antigravity review session (047cdcf4-5cfb-49ea-a74d-d33f44370e52) verified REVISIONS-28 rev 1 digest 0fb18f6bd010fdc5d527e7bc3e30a58a85fc1844760e4f073fcd7c03b4618b64 of P2:liem_trinh:tai_bach:1 (v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDox) against derived-juan2.txt locators, AST conditions/exclusions, servedUnder records, and editorial rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
