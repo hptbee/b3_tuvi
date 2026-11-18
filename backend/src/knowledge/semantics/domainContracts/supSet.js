@@ -56,7 +56,7 @@ const SUPSET_PREREQUISITES = Object.freeze({
     [SUPSET_DECISION_KEYS.SUP_SHA]: Object.freeze([SUPSET_DECISION_KEYS.SUP_SISHA, DK.SUP_ZONE]),
 });
 
-const hasActiveKey = (active, key) => Boolean(active && typeof active.has === 'function' && active.has(key));
+const hasActiveKey = (active, key) => active instanceof Set && active.has(key);
 const normalizeJiVerb = (verb) => (verb === 'jia' ? 'gia' : verb === 'jian' ? 'kien' : verb === 'hui' ? 'hoi' : verb);
 const failUnresolved = (reason) => Object.freeze({
     result: 'UNRESOLVED',
@@ -67,31 +67,39 @@ const failUnresolved = (reason) => Object.freeze({
 /** Gate check: refuses evaluation unless every MDC-SUPSET/1#* key and its prerequisite closure are active in `active`. */
 export function checkSupSetGate(pendingKeys = [], active = new Set()) {
     if (!Array.isArray(pendingKeys)) {
-        return { ok: false, reasons: ['INVALID_PENDING_DECISIONS'] };
+        return Object.freeze({ ok: false, reasons: Object.freeze(['INVALID_PENDING_DECISIONS']) });
     }
+    if (active !== undefined && active !== null && !(active instanceof Set)) {
+        return Object.freeze({ ok: false, reasons: Object.freeze(['INVALID_ACTIVE_AUTHORITY_SET']) });
+    }
+    const effectiveActive = active ?? new Set();
     const req = pendingKeys.filter((k) => typeof k === 'string' && k.startsWith(`${SUPSET_CONTRACT}#`));
-    if (!req.length) return { ok: true, reasons: [] };
+    if (!req.length) return Object.freeze({ ok: true, reasons: Object.freeze([]) });
 
     const reasons = [];
     const pushReason = (r) => { if (!reasons.includes(r)) reasons.push(r); };
 
     for (const key of req) {
         if (!Object.hasOwn(SUPSET_PREREQUISITES, key)) {
-            pushReason(hasActiveKey(active, key) ? `UNKNOWN_DECISION_KEY:${key}` : `P2_DECISION_NOT_ACTIVE:${key}`);
+            pushReason(hasActiveKey(effectiveActive, key) ? `UNKNOWN_DECISION_KEY:${key}` : `P2_DECISION_NOT_ACTIVE:${key}`);
             continue;
         }
-        if (!hasActiveKey(active, key)) pushReason(`P2_DECISION_NOT_ACTIVE:${key}`);
+        if (!hasActiveKey(effectiveActive, key)) pushReason(`P2_DECISION_NOT_ACTIVE:${key}`);
         for (const dep of SUPSET_PREREQUISITES[key]) {
-            if (!hasActiveKey(active, dep)) pushReason(`P2_DECISION_NOT_ACTIVE:${dep}`);
+            if (!hasActiveKey(effectiveActive, dep)) pushReason(`P2_DECISION_NOT_ACTIVE:${dep}`);
         }
     }
-    return { ok: reasons.length === 0, reasons };
+    return Object.freeze({ ok: reasons.length === 0, reasons: Object.freeze(reasons) });
 }
 
 function validateMatchInputs({ kind, target, hostStarId, cohostStarIds, hostStars, oppositeStars, tamPhuongStars, active }) {
+    if (active !== undefined && active !== null && !(active instanceof Set)) {
+        return failUnresolved('INVALID_ACTIVE_AUTHORITY_SET');
+    }
+    const effectiveActive = active ?? new Set();
     const decisionKey = Object.hasOwn(KIND_TO_KEY, kind) ? KIND_TO_KEY[kind] : null;
     if (!decisionKey) return failUnresolved(`INVALID_SUPSET_KIND:${String(kind)}`);
-    const gate = checkSupSetGate([decisionKey], active);
+    const gate = checkSupSetGate([decisionKey], effectiveActive);
     if (!gate.ok) return failUnresolved(gate.reasons[0]);
     if (target !== null && target !== undefined && (typeof target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(target))) {
         return failUnresolved(`INVALID_TARGET_PALACE:${String(target)}`);
@@ -116,17 +124,21 @@ function validateMatchInputs({ kind, target, hostStarId, cohostStarIds, hostStar
  * Fail-closed operand-set evaluator for MDC-SUPSET/1 (SUP-JI, SUP-SISHA, SUP-SHA).
  * Enforces active authority prerequisites, host & co-host self-exclusion, and zone semantics.
  */
-export function evalSupSetMatch({
-    kind,
-    verb = 'gia',
-    hostStarId,
-    cohostStarIds = [],
-    hostStars,
-    oppositeStars = new Set(),
-    tamPhuongStars = new Set(),
-    target = null,
-    active = new Set(),
-} = {}) {
+export function evalSupSetMatch(opts = {}) {
+    if (!opts || typeof opts !== 'object' || Array.isArray(opts)) {
+        return failUnresolved('INVALID_SUPSET_INPUT');
+    }
+    const {
+        kind,
+        verb = 'gia',
+        hostStarId,
+        cohostStarIds = [],
+        hostStars,
+        oppositeStars = new Set(),
+        tamPhuongStars = new Set(),
+        target = null,
+        active = new Set(),
+    } = opts;
     const invalid = validateMatchInputs({
         kind, target, hostStarId, cohostStarIds, hostStars, oppositeStars, tamPhuongStars, active,
     });
