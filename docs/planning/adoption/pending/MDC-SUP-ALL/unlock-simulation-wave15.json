@@ -1,0 +1,504 @@
+{
+  "schema": "b3.mdc-sup-all-unlock-simulation/1",
+  "status": "SIMULATED_ADOPTION_ANALYSIS_INERT",
+  "baseline": "e7b56d3bb8078720c29eeb22b4769848d7ce2476",
+  "preparedInventorySummary": {
+    "totalPreparedCohorts": 99,
+    "totalDistinctCells": 94,
+    "sourceReadyDistinctCells": 81,
+    "blockedWithEvidenceSupGrpCells": 11,
+    "registeredWithheldSupersededCells": 1,
+    "alreadyReleasedSiblingCells": 1,
+    "perFileBreakdown": [
+      {
+        "file": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+        "cohorts": 13,
+        "cells": 12
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+        "cohorts": 6,
+        "cells": 6
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json",
+        "cohorts": 7,
+        "cells": 7
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json",
+        "cohorts": 4,
+        "cells": 4
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supset-prepared/supset-prepared-cohorts.json",
+        "cohorts": 17,
+        "cells": 17
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-toan-thu-wave4-prepared/wave4-prepared-cohorts.json",
+        "cohorts": 0,
+        "cells": 0
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-wave13-prepared-cohorts/wave13-prepared-cohorts.json",
+        "cohorts": 2,
+        "cells": 2
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+        "cohorts": 38,
+        "cells": 36
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-wave15-prepared-cohorts/wave15-prepared-cohorts.json",
+        "cohorts": 12,
+        "cells": 12
+      }
+    ]
+  },
+  "handoffAnti2Wave3TrioVerification": [
+    {
+      "cell": "kinh_duong:thien_di",
+      "unitId": "P2:kinh_duong:thien_di:1",
+      "gateUnlockedUnderTrio": true,
+      "controlStatusesUnderTrio": [
+        "MATCH",
+        "MATCH",
+        "MATCH",
+        "MATCH",
+        "NO_MATCH"
+      ]
+    },
+    {
+      "cell": "da_la:phuc_duc",
+      "unitId": "P2:da_la:phuc_duc:1",
+      "gateUnlockedUnderTrio": true,
+      "controlStatusesUnderTrio": [
+        "MATCH",
+        "MATCH",
+        "MATCH",
+        "MATCH",
+        "NO_MATCH"
+      ]
+    },
+    {
+      "cell": "da_la:no_boc",
+      "unitId": "P2:da_la:no_boc:1",
+      "gateUnlockedUnderTrio": true,
+      "controlStatusesUnderTrio": [
+        "MATCH",
+        "MATCH",
+        "MATCH",
+        "UNRESOLVED",
+        "NO_MATCH"
+      ]
+    },
+    {
+      "cell": "da_la:thien_di",
+      "unitId": "P2:da_la:thien_di:1",
+      "gateUnlockedUnderTrio": true,
+      "controlStatusesUnderTrio": [
+        "MATCH",
+        "MATCH",
+        "MATCH",
+        "UNRESOLVED",
+        "UNRESOLVED",
+        "NO_MATCH"
+      ]
+    },
+    {
+      "cell": "van_khuc:tat_ach",
+      "unitId": "P2:van_khuc:tat_ach:1",
+      "gateUnlockedUnderTrio": true,
+      "controlStatusesUnderTrio": [
+        "MATCH",
+        "MATCH",
+        "NO_MATCH",
+        "EXCLUDED",
+        "UNRESOLVED",
+        "UNRESOLVED",
+        "EXCLUDED"
+      ]
+    }
+  ],
+  "subsets16": [
+    {
+      "subsetMask": 0,
+      "adoptedContracts": [],
+      "effectiveActiveDecisionKeys": [],
+      "gateUnlockedCohorts": 0,
+      "gateUnlockedDistinctCells": 0,
+      "positiveMatchCohorts": 0,
+      "positiveMatchDistinctCells": 0,
+      "extraUnresolvedFailClosedCohorts": 0,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 0,
+        "blockedWithEvidenceSupGrpCells": 0,
+        "registeredWithheldSupersededCells": 0,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 1,
+      "adoptedContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "gateUnlockedCohorts": 30,
+      "gateUnlockedDistinctCells": 29,
+      "positiveMatchCohorts": 21,
+      "positiveMatchDistinctCells": 20,
+      "extraUnresolvedFailClosedCohorts": 9,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 28,
+        "blockedWithEvidenceSupGrpCells": 0,
+        "registeredWithheldSupersededCells": 1,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 2,
+      "adoptedContracts": [
+        "MDC-SUPBR/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "gateUnlockedCohorts": 5,
+      "gateUnlockedDistinctCells": 5,
+      "positiveMatchCohorts": 4,
+      "positiveMatchDistinctCells": 4,
+      "extraUnresolvedFailClosedCohorts": 1,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 5,
+        "blockedWithEvidenceSupGrpCells": 0,
+        "registeredWithheldSupersededCells": 0,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 3,
+      "adoptedContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPBR/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "gateUnlockedCohorts": 45,
+      "gateUnlockedDistinctCells": 44,
+      "positiveMatchCohorts": 31,
+      "positiveMatchDistinctCells": 30,
+      "extraUnresolvedFailClosedCohorts": 14,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 43,
+        "blockedWithEvidenceSupGrpCells": 0,
+        "registeredWithheldSupersededCells": 1,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 4,
+      "adoptedContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "gateUnlockedCohorts": 4,
+      "gateUnlockedDistinctCells": 4,
+      "positiveMatchCohorts": 4,
+      "positiveMatchDistinctCells": 4,
+      "extraUnresolvedFailClosedCohorts": 0,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 0,
+        "blockedWithEvidenceSupGrpCells": 4,
+        "registeredWithheldSupersededCells": 0,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 5,
+      "adoptedContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "gateUnlockedCohorts": 40,
+      "gateUnlockedDistinctCells": 39,
+      "positiveMatchCohorts": 27,
+      "positiveMatchDistinctCells": 26,
+      "extraUnresolvedFailClosedCohorts": 13,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 28,
+        "blockedWithEvidenceSupGrpCells": 10,
+        "registeredWithheldSupersededCells": 1,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 6,
+      "adoptedContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPGRP/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "gateUnlockedCohorts": 9,
+      "gateUnlockedDistinctCells": 9,
+      "positiveMatchCohorts": 8,
+      "positiveMatchDistinctCells": 8,
+      "extraUnresolvedFailClosedCohorts": 1,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 5,
+        "blockedWithEvidenceSupGrpCells": 4,
+        "registeredWithheldSupersededCells": 0,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 7,
+      "adoptedContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPBR/1",
+        "MDC-SUPGRP/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "gateUnlockedCohorts": 55,
+      "gateUnlockedDistinctCells": 54,
+      "positiveMatchCohorts": 37,
+      "positiveMatchDistinctCells": 36,
+      "extraUnresolvedFailClosedCohorts": 18,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 43,
+        "blockedWithEvidenceSupGrpCells": 10,
+        "registeredWithheldSupersededCells": 1,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 8,
+      "adoptedContracts": [
+        "MDC-SUPSET/1"
+      ],
+      "effectiveActiveDecisionKeys": [],
+      "gateUnlockedCohorts": 0,
+      "gateUnlockedDistinctCells": 0,
+      "positiveMatchCohorts": 0,
+      "positiveMatchDistinctCells": 0,
+      "extraUnresolvedFailClosedCohorts": 0,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 0,
+        "blockedWithEvidenceSupGrpCells": 0,
+        "registeredWithheldSupersededCells": 0,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 9,
+      "adoptedContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPSET/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "gateUnlockedCohorts": 67,
+      "gateUnlockedDistinctCells": 64,
+      "positiveMatchCohorts": 36,
+      "positiveMatchDistinctCells": 33,
+      "extraUnresolvedFailClosedCohorts": 31,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 62,
+        "blockedWithEvidenceSupGrpCells": 0,
+        "registeredWithheldSupersededCells": 1,
+        "alreadyReleasedSiblingCells": 1
+      }
+    },
+    {
+      "subsetMask": 10,
+      "adoptedContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPSET/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "gateUnlockedCohorts": 5,
+      "gateUnlockedDistinctCells": 5,
+      "positiveMatchCohorts": 4,
+      "positiveMatchDistinctCells": 4,
+      "extraUnresolvedFailClosedCohorts": 1,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 5,
+        "blockedWithEvidenceSupGrpCells": 0,
+        "registeredWithheldSupersededCells": 0,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 11,
+      "adoptedContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPBR/1",
+        "MDC-SUPSET/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "gateUnlockedCohorts": 87,
+      "gateUnlockedDistinctCells": 84,
+      "positiveMatchCohorts": 51,
+      "positiveMatchDistinctCells": 48,
+      "extraUnresolvedFailClosedCohorts": 36,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 81,
+        "blockedWithEvidenceSupGrpCells": 1,
+        "registeredWithheldSupersededCells": 1,
+        "alreadyReleasedSiblingCells": 1
+      }
+    },
+    {
+      "subsetMask": 12,
+      "adoptedContracts": [
+        "MDC-SUPGRP/1",
+        "MDC-SUPSET/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "gateUnlockedCohorts": 4,
+      "gateUnlockedDistinctCells": 4,
+      "positiveMatchCohorts": 4,
+      "positiveMatchDistinctCells": 4,
+      "extraUnresolvedFailClosedCohorts": 0,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 0,
+        "blockedWithEvidenceSupGrpCells": 4,
+        "registeredWithheldSupersededCells": 0,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 13,
+      "adoptedContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1",
+        "MDC-SUPSET/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "gateUnlockedCohorts": 79,
+      "gateUnlockedDistinctCells": 74,
+      "positiveMatchCohorts": 42,
+      "positiveMatchDistinctCells": 39,
+      "extraUnresolvedFailClosedCohorts": 37,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 62,
+        "blockedWithEvidenceSupGrpCells": 10,
+        "registeredWithheldSupersededCells": 1,
+        "alreadyReleasedSiblingCells": 1
+      }
+    },
+    {
+      "subsetMask": 14,
+      "adoptedContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPGRP/1",
+        "MDC-SUPSET/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "gateUnlockedCohorts": 9,
+      "gateUnlockedDistinctCells": 9,
+      "positiveMatchCohorts": 8,
+      "positiveMatchDistinctCells": 8,
+      "extraUnresolvedFailClosedCohorts": 1,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 5,
+        "blockedWithEvidenceSupGrpCells": 4,
+        "registeredWithheldSupersededCells": 0,
+        "alreadyReleasedSiblingCells": 0
+      }
+    },
+    {
+      "subsetMask": 15,
+      "adoptedContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPBR/1",
+        "MDC-SUPGRP/1",
+        "MDC-SUPSET/1"
+      ],
+      "effectiveActiveDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "gateUnlockedCohorts": 99,
+      "gateUnlockedDistinctCells": 94,
+      "positiveMatchCohorts": 57,
+      "positiveMatchDistinctCells": 54,
+      "extraUnresolvedFailClosedCohorts": 42,
+      "byCellClassification": {
+        "sourceReadyDistinctCells": 81,
+        "blockedWithEvidenceSupGrpCells": 11,
+        "registeredWithheldSupersededCells": 1,
+        "alreadyReleasedSiblingCells": 1
+      }
+    }
+  ]
+}

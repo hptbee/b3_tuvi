@@ -474,9 +474,9 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
   const w14CovText = readText('docs/engineering/supporting-campaign/contextual-wave-14/COVERAGE_REPORT.md');
   const drift02ResolvedInPr730 =
     curStatusText.includes('prepared cohorts') &&
-    (supReadmeText.includes('**47** distinct cells') || supReadmeText.includes('**82** distinct cells')) &&
+    (supReadmeText.includes('**47** distinct cells') || supReadmeText.includes('**82** distinct cells') || supReadmeText.includes('**94** distinct cells')) &&
     w13CovText.includes('**49** cohorts across **47** distinct cells') &&
-    (w14CovText.includes('**49** cohorts across **47** distinct cells') || w14CovText.includes('**87** cohorts across **82** distinct cells'));
+    (w14CovText.includes('**49** cohorts across **47** distinct cells') || w14CovText.includes('**87** cohorts across **82** distinct cells') || w14CovText.includes('**99** cohorts across **94** distinct cells'));
 
   const drift03ResolvedInPr730 =
     !censusMjsText.includes('preparedCellsTotal: 44 +') &&
@@ -509,7 +509,8 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     c14.corpusExhaustedAtCurrentBaseline !== true ||
     !(
       (c14.preparedCohortsTotal === 49 && c14.preparedCellsTotal === 47) ||
-      (c14.preparedCohortsTotal === 87 && c14.preparedCellsTotal === 82)
+      (c14.preparedCohortsTotal === 87 && c14.preparedCellsTotal === 82) ||
+      (c14.preparedCohortsTotal === 99 && c14.preparedCellsTotal === 94)
     ) ||
     w14Audit.agentIGatekeeperVerdict?.s1TanBienNearMissesVerified !== 27 ||
     w14Audit.agentIGatekeeperVerdict?.s2TanBienLocatorsVerified !== 48 ||

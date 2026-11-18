@@ -32,22 +32,22 @@
   "analyses": {
     "primary": {
       "role": "PRIMARY_ANALYSIS",
-      "agentId": null,
-      "model": null,
+      "agentId": "a05119cdaabe743cd",
+      "model": "gemini-4-carbon-medium",
       "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.primary-analysis.md",
-      "sha256": null
+      "sha256": "182a6ea729df806db85aef8f90d1317a272485be00218940341486478c6d43d4"
     },
     "adversarial": {
       "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
-      "agentId": null,
-      "model": null,
+      "agentId": "a724ea9d2e0c04376",
+      "model": "gemini-4-carbon-medium",
       "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adversarial-review.md",
-      "sha256": null
+      "sha256": "fa7f15f95821331e2e8bcda22acb87e54c663fd5c1ebb8e7906513dc667d35cf"
     }
   },
   "leadSelection": null,
   "profileApproval": null,
-  "reviewedCommit": null,
+  "reviewedCommit": "e7b56d3bb8078720c29eeb22b4769848d7ce2476",
   "recordedAt": null,
   "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
 }

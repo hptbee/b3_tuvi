@@ -1,0 +1,120 @@
+{
+  "schema": "b3.naj-w1-wave3-supporting-audit/1",
+  "status": "AUDIT_RECORD_ONLY_INERT",
+  "baseline": "e7b56d3bb8078720c29eeb22b4769848d7ce2476",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "modernCopyrightedTextExcluded": true,
+    "sourceFidelity": "NOT_REVIEWED",
+    "traditionalValidation": "NONE"
+  },
+  "reconciledBaselinePrs": {
+    "pr730": "Resolved DRIFT-02, DRIFT-03, REC-TB-01..03, REC-README-01, Wave-4 link; locked 473/948 empirical ceiling + 475 exhausted NO_SOURCE + 79/79 supporting-identity-placement-audit-v1.",
+    "pr734": "w1-folios-provenance-and-handoffs-v3 (16 NAJ W1 plates, 1581 Tiep Lam 12865_P_1655225484638.jpg Class A preview, Toyo Bunko VII-3-157 hasImage=false, VN Class A-D rights matrix).",
+    "pr735And737": "Expanded prepared INERT cohorts from Wave 13 (49 cohorts / 47 cells) to Wave 14 (87 cohorts / 82 cells), including preparing the 5 HANDOFF_ANTI_2_WAVE3 triple-unlocked SOURCE_READY cells.",
+    "wave15": "Completed MDC-SUPGRP & MDC-SUPSET analyses (DRIFT-05), SUPBR digest metadata, MDC-SUP-ALL turnkey package (99 cohorts / 94 cells), 12 newly actionable INERT cohorts (81/99 SOURCE_READY prepared), and SUP-EXT-BLOCKERS."
+  },
+  "pr734NajW1Plates": {
+    "acquisitionCount": 16,
+    "witnessId": "NAJ_子060-0001_W1",
+    "folios": [
+      { "id": "W1-W3-P01", "file": "v1_f0048.jpg", "bytes": 598576, "sha256": "694d0070c9dc0825f39da023a40ff483234d032b129da59f1eea360de38a74ff" },
+      { "id": "W1-W3-P02", "file": "v1_f0049.jpg", "bytes": 621117, "sha256": "cb30b303d78c2627418db7fa368c71319cdbdb8572b623ced5f8130b906ea674" },
+      { "id": "W1-W3-P03", "file": "v1_f0050.jpg", "bytes": 619905, "sha256": "700c460a00e294a62133e6d9c912a55ded986286fdc86720fad9799f401c0935" },
+      { "id": "W1-W3-P04", "file": "v1_f0051.jpg", "bytes": 641639, "sha256": "6a52123d29af3748764f2758e14dd7a1aeb71988ec26d871e2e23c5fbd8f9ef2" },
+      { "id": "W1-W3-P05", "file": "v1_f0056.jpg", "bytes": 610353, "sha256": "5b0aaedec76fd9ead57cafbf3a351abd58e856f1274e65e0096270b16259eef3" },
+      { "id": "W1-W3-P06", "file": "v1_f0061.jpg", "bytes": 603399, "sha256": "204881cbf8d9e2ee166b8d53184647efc3896126f4d128c935221fd2c75ebd2f" },
+      { "id": "W1-W3-P07", "file": "v1_f0062.jpg", "bytes": 603851, "sha256": "389ef9e22cbdfe76c84d1bc7321cf6d58cd9fbefadad9d2f4a54426944b962b1" },
+      { "id": "W1-W3-P08", "file": "v1_f0063.jpg", "bytes": 604522, "sha256": "eb670ec24f6a443898431030c42ebde265884ed2980e7f4e127f491671d127b8" },
+      { "id": "W1-W3-P09", "file": "v1_f0065.jpg", "bytes": 619042, "sha256": "fe8c8b88d30da2aa50350fe1033a921e60c4c3366f514656bfeab6f4ed156448" },
+      { "id": "W1-W3-P10", "file": "v1_f0071.jpg", "bytes": 620941, "sha256": "e7caa31bd5cdceeac4d658e072b224515fc7dbb19bc26e4fbbcacbc84def0ce8" },
+      { "id": "W1-W3-P11", "file": "v1_f0072.jpg", "bytes": 622359, "sha256": "9cc7be9f730677b3fd3c0d0b4d67ee2d0496c037ca2cc05f4f4c1192bc1042f9" },
+      { "id": "W1-W3-P12", "file": "v2_f0029.jpg", "bytes": 604768, "sha256": "52dc6d22ea7a84e84921231b0386092c5af658e725950e09ee6c95f900c93bbf", "supportingFinding": "29 R c3 carves woodblock typo 魁鈴 (for 魁鉞, compare v2_f0010 R c2) closing 父母宮 beside 火星 (29 R c1), 鈴星 (29 R c2), and 鬥君 (29 R c4-5); 29 L c3-4 confirms HW-07 (第一看命主)." },
+      { "id": "W1-W3-P13", "file": "v2_f0043.jpg", "bytes": 594378, "sha256": "237417917357d23f3668b25f59150f0a38a44e08e4707f74bfae0b5da6534d14" },
+      { "id": "W1-W3-P14", "file": "v2_f0044.jpg", "bytes": 587132, "sha256": "e3566840ad031a7d86f2c15aab0f54cba6242b9bc9fdf130fbcc975a6a5efe50" },
+      { "id": "W1-W3-P15", "file": "v2_f0045.jpg", "bytes": 610396, "sha256": "e64719d6618d7cb401b3c45952a862af91e12569bcff5632c47028a9f7414f5e" },
+      { "id": "W1-W3-P16", "file": "v2_f0046.jpg", "bytes": 600638, "sha256": "0a4af01b8e18530738a221225e4f8d3fc0467bf936a8d303ed7ddf1bb75ec885" }
+    ],
+    "streamBVisualFollowupPlates": [
+      { "file": "stream-b/naj_w1/v2_f0007.jpg", "bytes": 623414, "sha256": "2470f87015d183ffdc1a7dbb9db2d9ba2928ea1781eeb68fdc8eedb633a1ee05" },
+      { "file": "stream-b/naj_w1/v2_f0010.jpg", "bytes": 629038, "sha256": "a77a6d14793dec69abf0efd8ff0819b143bb11e3a70c4c2e6632f5e36bc8533c", "note": "10 R c2 prints 魁鉞 clearly vs 29 R c3 魁鈴 typo" },
+      { "file": "stream-b/naj_w1/v2_f0012.jpg", "bytes": 626612, "sha256": "20f71873bd03b1036b8efc47e78a4542bb513b3e61b3f5e73cfbd20dc8a92147" },
+      { "file": "stream-b/naj_w1/v2_f0028.jpg", "bytes": 607218, "sha256": "2c801becebc0886f15f6a66f97b4d7a4811e0fcf1f58a4593e42fad2decf081e" }
+    ]
+  },
+  "strictEditionAndAuthorSeparation": {
+    "tiepLam1581VsNajW1": {
+      "nonIdentityConfirmed": true,
+      "tiepLamPrimaryPlate": "stream-b/ncc_preview/12865_P_1655225484638.jpg",
+      "bytes": 91096,
+      "sha256": "fb6a1a08911c2ce37b376ea5ac87aaecd7eabc93590ecfbc0be19495ba5f385",
+      "layout": "半葉十行二十二字, 四周雙邊 + 〈北〉〈斗〉〈星〉〈主〉",
+      "companionPreviewPlates": ["12865_P_1655225484096.jpg (○安恩光天貴訣, ○安天才天壽台輔封誥訣, ○安天空訣 TOC)", "12865_P_1655225484912.jpg (地空 + ○安天空訣)", "12865_P_1655225484853.jpg (2016 back cover; 0 Anhui holding mention)"],
+      "najW1Comparison": "NAJ W1 v1_f0074-0083 has 0 hits for 恩光/天貴/天才/天壽/台輔/封誥 and prints 天空 = 地空 (77R c5); never treat 1581 Jielan and NAJ W1 as identical witnesses, and exclude 2016 ISBN 978-988-8317-12-7 editorial apparatus."
+    },
+    "toyoBunkoVII_3_157": {
+      "catalogId": "106001887",
+      "callNumber": "VII-3-157",
+      "materialType": "鈔本 (不分卷 1冊)",
+      "hasImage": false,
+      "luoHongxianPrefaceStatus": "ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4",
+      "citationRule": "Cite metadata and REC-TB-01..03 only; never treat as imaged Ming print."
+    },
+    "nguyenPhatLocVsNguyenManhBao": {
+      "mustNeverMergeAuthors": true,
+      "nguyenPhatLoc": {
+        "works": ["Tử Vi Hàm Số", "Tử Vi Tổng Hợp (1974 Saigon)"],
+        "epistemicClass": "Class B / Class C",
+        "disposition": "UNRESOLVED / MODERN_COPYRIGHTED_TEXT_EXCLUDED"
+      },
+      "nguyenManhBao": {
+        "work": "Tử-vi bổ-túc (Saigon, 1958)",
+        "identifiers": ["LoC LCCN 90147980", "HathiTrust coo.31924123274445 (rightsCode: ic)"],
+        "epistemicClass": "Class C / Class D (in-copyright search-only)",
+        "disposition": "UNRESOLVED / EXCLUDED_IN_COPYRIGHT"
+      }
+    },
+    "classABCDRightsMatrixCount": 14,
+    "classSummary": {
+      "Class A": "NAJ W1 (EV-NAJ-ITEM-1078787) + 1581 Tiep Lam 7 staged ncc_preview plates + NLK/TB API catalog metadata",
+      "Class B": "Modern scholarly studies & 20th-c. VN treatises (Chen 2021, T1 Tân Biên, Thiên Lương, V1/V2, Nguyễn Phát Lộc) — structural/comparative audit only, no verbatim release",
+      "Class C": "Catalog/secondary descriptive entries (Wikisource pending folio proof, Nguyễn Mạnh Bảo 1958 LCCN 90147980)",
+      "Class D": "Hard-excluded copyrighted/commercial/unacquired resources (Master Ni CC BY-NC-SA 4.0 corpus, 0/75 unverified classics data, commercial web portals, 2016 ISBN 978-988-8317-12-7 body/notes, Vương Đình Chi, Khâm Thiên Môn, DZ1485, unimaged TB body)"
+    }
+  },
+  "mandatoryIsolationGroups6": [
+    {
+      "groupNumber": 1,
+      "id": "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+      "rule": "天空 in Toàn Thư (NAJ W1 v1_f0077 R c5, 1581 Tiep Lam 4912) maps strictly to hour-based dia_khong, never thien_khong."
+    },
+    {
+      "groupNumber": 2,
+      "id": "GR-02_LIANGCHONG_HUAGAI",
+      "rule": "兩重華蓋 is a positional idiom, never equivalent to catalog star hoa_cai."
+    },
+    {
+      "groupNumber": 3,
+      "id": "GR-03_WUQU_GUASU",
+      "rule": "武曲寡宿 is an idiom/characterization, never equivalent to catalog star qua_tu."
+    },
+    {
+      "groupNumber": 4,
+      "id": "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+      "rule": "Classical office/palace phrases 台輔 / 三台 / 八座 are strictly isolated from supporting stars thai_phu, tam_thai, bat_toa."
+    },
+    {
+      "groupNumber": 5,
+      "id": "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+      "rule": "an_quang / thien_quy have 0 contextual prose hits in Chinese Toàn Thư (0/722/W1); never invent Toàn Thư readings."
+    },
+    {
+      "groupNumber": 6,
+      "id": "XIAOER_I_72_75_PLUS_GR_07_AND_RETRACTIONS_AND_CLASS_D_IP",
+      "rule": "Preserve I:72-75 小耗 omission, ID-HAO separation (Bác Sĩ dai_hao vs Thái Tuế tue_pha), P0 retractions (hoa_cai:no_boc, hong_loan:no_boc), DZ1485 exclusion, and strict Class D IP quarantine."
+    }
+  ]
+}

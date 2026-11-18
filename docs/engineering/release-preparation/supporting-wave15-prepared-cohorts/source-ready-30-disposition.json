@@ -1,0 +1,75 @@
+{
+  "schema": "b3.supporting-source-ready-30-disposition/1",
+  "baseline": {
+    "commit": "e7b56d3bb8078720c29eeb22b4769848d7ce2476",
+    "reconciledPrs": ["#730", "#735", "#737"],
+    "sourceResearchedCells": 473,
+    "noSourceCells": 475,
+    "totalCells": 948,
+    "corpusExhaustedAtCurrentBaseline": true,
+    "wave14AddedResearched": 0,
+    "priorPreparedCohorts": 87,
+    "priorPreparedDistinctCells": 82,
+    "priorSourceReadyPrepared": 69,
+    "priorSourceReadyUnprepared": 30
+  },
+  "wave15Result": {
+    "newlyPreparedCohortsCount": 12,
+    "newlyPreparedSourceReadyCellsCount": 12,
+    "remainingUnpreparedSourceReadyCount": 18,
+    "totalPreparedCohorts": 99,
+    "totalPreparedDistinctCells": 94,
+    "totalSourceReadyPrepared": 81,
+    "sourceReadyTotal": 99
+  },
+  "handoff5TripleUnlockedReconciliation": {
+    "note": "The 5 SOURCE_READY unprepared cells highlighted in HANDOFF_ANTI_2_WAVE3.md (d45c4f60) as immediately unlockable by the MDC-SUPCTX/1 + MDC-SUPBR/1 + MDC-SUPSET/1 trio were prepared in PR #735 (wave14-prepared-cohorts.json) and stay verified INERT awaiting MDC-SUP* Owner adoption.",
+    "cells": [
+      { "cell": "kinh_duong:thien_di", "preparedUnitId": "P2:kinh_duong:thien_di:1", "preparedInPr": "#735", "requiredContracts": ["MDC-SUPBR/1#SUP-BR", "MDC-SUPCTX/1#SUP-EX1", "MDC-SUPCTX/1#SUP-ZONE"] },
+      { "cell": "da_la:phuc_duc", "preparedUnitId": "P2:da_la:phuc_duc:1", "preparedInPr": "#735", "requiredContracts": ["MDC-SUPBR/1#SUP-BR", "MDC-SUPCTX/1#SUP-EX1", "MDC-SUPCTX/1#SUP-ZONE"] },
+      { "cell": "da_la:no_boc", "preparedUnitId": "P2:da_la:no_boc:1", "preparedInPr": "#735", "requiredContracts": ["MDC-SUPBR/1#SUP-BR", "MDC-SUPCTX/1#SUP-ZONE"] },
+      { "cell": "da_la:thien_di", "preparedUnitId": "P2:da_la:thien_di:1", "preparedInPr": "#735", "requiredContracts": ["MDC-SUPBR/1#SUP-BR", "MDC-SUPCTX/1#SUP-EX1", "MDC-SUPCTX/1#SUP-ZONE"] },
+      { "cell": "van_khuc:tat_ach", "preparedUnitId": "P2:van_khuc:tat_ach:1", "preparedInPr": "#735", "requiredContracts": ["MDC-SUPBR/1#SUP-BR", "MDC-SUPCTX/1#SUP-ZONE"] }
+    ]
+  },
+  "newlyPrepared12InWave15": [
+    { "cell": "hoa_tinh:huynh_de", "unitId": "P2:hoa_tinh:huynh_de:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 573, "note": "FORBIDDEN_BRIGHTNESS_5 compliant (BRIGHTNESS_NO_J2_TABLE unresolved leaf, no brightness op)" },
+    { "cell": "loc_ton:phu_the", "unitId": "P2:loc_ton:phu_the:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 594, "note": "Uses supctx_xiangsheng (Yin MISMATCH NO_MATCH) + TRIET_LO_KHONG_VONG unresolved leaf + selfExclusionDisclosure" },
+    { "cell": "ta_phu:tu_tuc", "unitId": "P2:ta_phu:tu_tuc:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 623, "note": "Mandatory OD-H5 J2:601+J2:604 notice + selfExclusionDisclosure + PHA_SAT_TOKEN" },
+    { "cell": "van_xuong:tu_tuc", "unitId": "P2:van_xuong:tu_tuc:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 625, "note": "Mandatory OD-H5 J2:601+J2:604 notice + selfExclusionDisclosure + TAIL_VERB_YOU" },
+    { "cell": "linh_tinh:tu_tuc", "unitId": "P2:linh_tinh:tu_tuc:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 630, "note": "FORBIDDEN_BRIGHTNESS_5 compliant + supctx_solo + mandatory OD-H5 J2:601+J2:604 notice" },
+    { "cell": "loc_ton:tai_bach", "unitId": "P2:loc_ton:tai_bach:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 656, "note": "supctx_zone_tail EX-1 + HAO_KY_IDENTITY unresolved leaf + selfExclusionDisclosure" },
+    { "cell": "huu_bat:no_boc", "unitId": "P2:huu_bat:no_boc:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 730, "note": "supctx_zone_tail EX-1 before supctx_solo + HAO_KY_IDENTITY" },
+    { "cell": "loc_ton:no_boc", "unitId": "P2:loc_ton:no_boc:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 731, "note": "supctx_zone_tail kien + HAO_KY_IDENTITY + selfExclusionDisclosure" },
+    { "cell": "hoa_tinh:quan_loc", "unitId": "P2:hoa_tinh:quan_loc:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 762, "note": "FORBIDDEN_BRIGHTNESS_5 compliant + BRIGHTNESS_NO_J2_TABLE + COSTAR_MAJOR" },
+    { "cell": "ta_phu:phuc_duc", "unitId": "P2:ta_phu:phuc_duc:1", "bucket": "NON_MENH_J2_PALACE", "j2Line": 807, "note": "Respects SUPCTX S3 J2:807 open punctuation rule + supctx_zone_tail EX-1 + selfExclusionDisclosure" },
+    { "cell": "van_khuc:menh", "unitId": "P2:van_khuc:menh:1", "bucket": "REMEDIATED_PRE553_MENH", "j2Line": 409, "note": "Remediated from Wave 14 deferral with explicit requiredDecisions so live AUTHORITY_V2 fails closed UNRESOLVED on 100% of controls" },
+    { "cell": "loc_ton:menh", "unitId": "P2:loc_ton:menh:1", "bucket": "REMEDIATED_PRE553_MENH", "j2Line": 438, "note": "Remediated from Wave 14 deferral with explicit requiredDecisions + selfExclusionDisclosure" }
+  ],
+  "remainingBlocked18": {
+    "odSrcTb01TanBienRequired_11": [
+      { "cell": "thai_tue:phu_the", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "tue_pha:menh", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "tuong_quan:phu_the", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "phuc_binh:phu_the", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "dao_hoa:menh", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "hong_loan:menh", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "thien_dieu:menh", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "thien_hinh:menh", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "thien_khoc:tat_ach", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "thien_hu:tat_ach", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" },
+      { "cell": "thien_ma:menh", "blockerCode": "OD_SRC_TB_01_TAN_BIEN_REQUIRED" }
+    ],
+    "pre553MenhMultiVerseEssays_6": [
+      { "cell": "kinh_duong:menh", "blockerCode": "PRE553_MENH_ESSAY_AND_XIANGONG_SCOPE" },
+      { "cell": "hoa_tinh:menh", "blockerCode": "PRE553_MENH_ESSAY_AND_EXT_BRIGHTNESS_SCOPE" },
+      { "cell": "linh_tinh:menh", "blockerCode": "PRE553_MENH_ESSAY_AND_EXT_BRIGHTNESS_SCOPE" },
+      { "cell": "van_xuong:menh", "blockerCode": "PRE553_MENH_ESSAY_AND_EXT_BRIGHTNESS_SCOPE" },
+      { "cell": "ta_phu:menh", "blockerCode": "PRE553_MENH_ESSAY_AND_EXT_BRIGHTNESS_SCOPE" },
+      { "cell": "huu_bat:menh", "blockerCode": "PRE553_MENH_ESSAY_AND_EXT_BRIGHTNESS_SCOPE" }
+    ],
+    "temporalScopeD7_1": [
+      { "cell": "dau_quan:quan_loc", "j2Line": 764, "blockerCode": "MDC_D7_TEMPORAL_DOUJUN_SCOPE" }
+    ]
+  }
+}
