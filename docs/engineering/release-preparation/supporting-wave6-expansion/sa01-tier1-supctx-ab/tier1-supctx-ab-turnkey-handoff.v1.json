@@ -1,0 +1,1272 @@
+{
+  "schema": "b3.wave6-sa01-supctx-ab-handoff/1",
+  "waveId": "WAVE_6_MASSIVE_SUPPORTING_EXPANSION",
+  "subAgentId": "SA-01",
+  "tier": "TIER_1_IMMEDIATE_POST_ADOPTION",
+  "handoffDirection": "Anti 2 -> Anti 1",
+  "designatedIntegrationWriter": "Anti 1",
+  "status": "PENDING_CONTRACT_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "governanceLocks": {
+    "publication": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "promotionAuthorizedUnderLiveAuthority": false,
+    "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_ANTI1"
+  },
+  "minimalContractSubset": [
+    "MDC-SUPCTX/1"
+  ],
+  "requiredDecisionsUnion": [
+    "MDC-SUPCTX/1#SUP-EX1",
+    "MDC-SUPCTX/1#SUP-SOLO",
+    "MDC-SUPCTX/1#SUP-ZONE"
+  ],
+  "zeroDependencyContracts": [
+    "MDC-SUPBR/1",
+    "MDC-SUPGRP/1",
+    "MDC-SUPSET/1"
+  ],
+  "sourceCorpusBinding": {
+    "sourceId": "TOAN_THU_J2",
+    "editionId": "derived-juan2-foundational-v1",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "batches": [
+    {
+      "batchId": "batch-a-supctx-ready-1",
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "lfSha256": "66f884f2a4ea24c0da733f843ce4e3749e450a892bb82252850d36fd9b26d17a",
+      "candidateCount": 9,
+      "distinctCellCount": 9,
+      "unitIds": [
+        "P2:da_la:quan_loc:1",
+        "P2:huu_bat:huynh_de:1",
+        "P2:huu_bat:phu_mau:1",
+        "P2:huu_bat:phuc_duc:1",
+        "P2:huu_bat:tat_ach:1",
+        "P2:huu_bat:thien_di:1",
+        "P2:huu_bat:tu_tuc:1",
+        "P2:loc_ton:phu_mau:1",
+        "P2:loc_ton:phuc_duc:1"
+      ]
+    },
+    {
+      "batchId": "batch-b-supctx-ready-2",
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "lfSha256": "72bf25bc124b3abc47481c50dbf3ca9ad8b956158eba6bcab1da9fdd4a845f3d",
+      "candidateCount": 9,
+      "distinctCellCount": 9,
+      "unitIds": [
+        "P2:loc_ton:thien_di:1",
+        "P2:ta_phu:dien_trach:1",
+        "P2:ta_phu:huynh_de:1",
+        "P2:ta_phu:phu_mau:1",
+        "P2:ta_phu:tat_ach:1",
+        "P2:ta_phu:thien_di:1",
+        "P2:van_khuc:thien_di:1",
+        "P2:van_xuong:tat_ach:1",
+        "P2:van_xuong:thien_di:1"
+      ]
+    }
+  ],
+  "subKeyBreakdown": {
+    "unlockedBySupEx1AndSupZoneAlone": {
+      "decisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "unitCount": 12,
+      "unitIds": [
+        "P2:huu_bat:huynh_de:1",
+        "P2:huu_bat:phuc_duc:1",
+        "P2:huu_bat:thien_di:1",
+        "P2:huu_bat:tu_tuc:1",
+        "P2:loc_ton:phu_mau:1",
+        "P2:loc_ton:phuc_duc:1",
+        "P2:loc_ton:thien_di:1",
+        "P2:ta_phu:dien_trach:1",
+        "P2:ta_phu:huynh_de:1",
+        "P2:ta_phu:thien_di:1",
+        "P2:van_khuc:thien_di:1",
+        "P2:van_xuong:thien_di:1"
+      ]
+    },
+    "unlockedBySupSoloAlone": {
+      "decisionKeys": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "unitCount": 1,
+      "unitIds": [
+        "P2:da_la:quan_loc:1"
+      ]
+    },
+    "unlockedByAddingSupSoloToEx1AndZone": {
+      "decisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "incrementalUnitCount": 6,
+      "incrementalUnitIds": [
+        "P2:da_la:quan_loc:1",
+        "P2:huu_bat:phu_mau:1",
+        "P2:huu_bat:tat_ach:1",
+        "P2:ta_phu:phu_mau:1",
+        "P2:ta_phu:tat_ach:1",
+        "P2:van_xuong:tat_ach:1"
+      ],
+      "cumulativeUnitCount": 18,
+      "cumulativeUnitIds": [
+        "P2:da_la:quan_loc:1",
+        "P2:huu_bat:huynh_de:1",
+        "P2:huu_bat:phu_mau:1",
+        "P2:huu_bat:phuc_duc:1",
+        "P2:huu_bat:tat_ach:1",
+        "P2:huu_bat:thien_di:1",
+        "P2:huu_bat:tu_tuc:1",
+        "P2:loc_ton:phu_mau:1",
+        "P2:loc_ton:phuc_duc:1",
+        "P2:loc_ton:thien_di:1",
+        "P2:ta_phu:dien_trach:1",
+        "P2:ta_phu:huynh_de:1",
+        "P2:ta_phu:phu_mau:1",
+        "P2:ta_phu:tat_ach:1",
+        "P2:ta_phu:thien_di:1",
+        "P2:van_khuc:thien_di:1",
+        "P2:van_xuong:tat_ach:1",
+        "P2:van_xuong:thien_di:1"
+      ]
+    },
+    "unlockedByAddingSupXiangsheng": {
+      "decisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "incrementalUnitCount": 0,
+      "incrementalUnitIds": [],
+      "cumulativeUnitCount": 18,
+      "note": "Zero Batch A/B candidates require SUP-XIANGSHENG (all 18 unlock under SUP-EX1 + SUP-ZONE + SUP-SOLO); SUP-XIANGSHENG is part of MDC-SUPCTX/1 but has 0 dependency in Tier-1 Batch A/B."
+    }
+  },
+  "coverageProjection": {
+    "currentReleasedSupportingContextualCells": 14,
+    "currentRegisteredWithheldSupportingContextualCells": 1,
+    "totalSupportingMatrixCells": 948,
+    "netNewDistinctCells": 18,
+    "projectedReleasedSupportingContextualCellsAfterAnti1AdoptionAndReview": 32,
+    "projectedCoverageFractionAfterRelease": "32/948"
+  },
+  "preflightSummary": {
+    "preflightSchema": "b3.supporting-fast-lane-preflight/1",
+    "reviewPackageSchema": "b3.anti1-supporting-review-package/1",
+    "preflightValid": true,
+    "validationOk": true,
+    "hasConflicts": false,
+    "validationErrorCount": 0,
+    "conflictCount": 0,
+    "promotionAuthorized": false,
+    "promotionStatus": "BLOCKED_AWAITING_OWNER_ADOPTION",
+    "candidateCount": 18,
+    "distinctCellCount": 18,
+    "netNewDistinctCells": 18,
+    "cleanEvaluatableCount": 18,
+    "partialUnresolvedCount": 0,
+    "totalWitnessEvaluations": 38,
+    "totalPositiveMatches": 18,
+    "totalNegativeControls": 19,
+    "totalUnresolvedControls": 1,
+    "packageSha256": "ecdb0d56aebfd7d8b8b6b7ceb273c99675da5787991fdcb633abacb8920537a6"
+  },
+  "candidateCount": 18,
+  "netNewDistinctCells": 18,
+  "packageSha256": "ecdb0d56aebfd7d8b8b6b7ceb273c99675da5787991fdcb633abacb8920537a6",
+  "candidates": [
+    {
+      "unitId": "P2:da_la:quan_loc:1",
+      "candidateToken": "v3u-UDI6ZGFfbGE6cXVhbl9sb2M6MQ",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "starId": "da_la",
+      "palace": "quan_loc",
+      "cell": "da_la:quan_loc",
+      "j2Line": 761,
+      "j2EndLine": 761,
+      "j2Clause": "陀羅獨守平常，加吉星亦虛名而已。",
+      "j2LineSha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_solo"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_SOLO_ALONE",
+        "unlockedByEx1AndZoneAlone": false,
+        "unlockedBySoloAlone": true,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": true,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "407cfad1784a67a003b7b16733092c79b95b70d353ff328ba8235ac80873ee05",
+      "preflightCandidateDigestSha256": "99049bcbe126556256e4c656599f5dd25e5b86c1e3131c83253b9e796207c108",
+      "candidateDigestSha256": "407cfad1784a67a003b7b16733092c79b95b70d353ff328ba8235ac80873ee05",
+      "editorialDigestSha256": "fa5855aca238d55b2a625a52441897eccded9932bf860f4a34b9f12e12bac88e",
+      "p2UnitDigestSha256": "8b006207297b02349d21592b02db2ba0441c61e465de328c3f411306200e4279",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:huu_bat:huynh_de:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDpodXluaF9kZTox",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "huu_bat",
+      "palace": "huynh_de",
+      "cell": "huu_bat:huynh_de",
+      "j2Line": 570,
+      "j2EndLine": 570,
+      "j2Clause": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。",
+      "j2LineSha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "96f6bc018b48e6670b8e54c4a5bbba7aefb65b9f1753405c1a07ac45cf137c03",
+      "preflightCandidateDigestSha256": "09910e74145c0d76b05e8ebc1bd9a7b5058b95747dc1b2b7410283596e9d7a5b",
+      "candidateDigestSha256": "96f6bc018b48e6670b8e54c4a5bbba7aefb65b9f1753405c1a07ac45cf137c03",
+      "editorialDigestSha256": "f38a10a85e2a671f1826fc70b4df25d85a4f86f0be8aa68cad4a5a4018fe0878",
+      "p2UnitDigestSha256": "76a7efb8093100b1990667cd96e9c64be8b1215c82ed1a348339b3b3ca09adac",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:huu_bat:phu_mau:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDpwaHVfbWF1OjE",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "starId": "huu_bat",
+      "palace": "phu_mau",
+      "cell": "huu_bat:phu_mau",
+      "j2Line": 839,
+      "j2EndLine": 839,
+      "j2Clause": "右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。",
+      "j2LineSha256": "c886aacf248088b6df4eea654fac58714d69afed0795830038b028dc7839453d",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_solo",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_PLUS_SUP_SOLO",
+        "unlockedByEx1AndZoneAlone": false,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": true,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "8e3647b71595b3c816b2537c37ebde8265d36c90b5290168322866c367b3f597",
+      "preflightCandidateDigestSha256": "394ed878e6819a164ed0bb02f31c8c264fe5dca1db06f23d30652002c395c68e",
+      "candidateDigestSha256": "8e3647b71595b3c816b2537c37ebde8265d36c90b5290168322866c367b3f597",
+      "editorialDigestSha256": "e8b2adb830208eb7f9f4954e6fe2fd3d0afaebccc9df0a062c90ed51274a31ca",
+      "p2UnitDigestSha256": "84b8d88f2d30b2b5f0c403bad042ec5d62b8f97fd5b9bf63dd36c3628a3b38de",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:huu_bat:phuc_duc:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzox",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "huu_bat",
+      "palace": "phuc_duc",
+      "cell": "huu_bat:phuc_duc",
+      "j2Line": 808,
+      "j2EndLine": 808,
+      "j2Clause": "右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。",
+      "j2LineSha256": "4498813a4e9f833cf42bb382c7ebb89426634c2a13b835df062ee919f6596daf",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "089b7faae32226a582d2bd0c506a3a8d397505e728c822e5b0b7fd2e7c712522",
+      "preflightCandidateDigestSha256": "ed3db0206f7bbcf6140bb90fbd1f813232be39b51455fbe6cde2306440e637d9",
+      "candidateDigestSha256": "089b7faae32226a582d2bd0c506a3a8d397505e728c822e5b0b7fd2e7c712522",
+      "editorialDigestSha256": "114a24b5ad62de12978ada6eca9e06586acad8ed3bd812cbefd5c8c0a6f33c2a",
+      "p2UnitDigestSha256": "cbf63d3b6e20304c7d68b1228b156068ebeb1db614b2006cebff759c6fed1f1c",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:huu_bat:tat_ach:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDp0YXRfYWNoOjE",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "huu_bat",
+      "palace": "tat_ach",
+      "cell": "huu_bat:tat_ach",
+      "j2Line": 681,
+      "j2EndLine": 681,
+      "j2Clause": "右弼獨守逢災有救，見羊陀火鈴空劫災多。",
+      "j2LineSha256": "b9e83d69d898f8f9e3b74b029f042384784749cb0cea1da3d037d72081190ca6",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_solo",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_PLUS_SUP_SOLO",
+        "unlockedByEx1AndZoneAlone": false,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": true,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "3f30f8c6f8a777eef9f1b866c8a95cc534ca141fbebbe941205956ac65624a88",
+      "preflightCandidateDigestSha256": "4b3c9a1e525654c059ea7b13beaed3b0fb82a5f278032be9a3ce23c01a27c7ed",
+      "candidateDigestSha256": "3f30f8c6f8a777eef9f1b866c8a95cc534ca141fbebbe941205956ac65624a88",
+      "editorialDigestSha256": "096e2dc8f0d6dc527aa25ae22862366ce0e5612686d3ef2b2c1b796e6cd20aa1",
+      "p2UnitDigestSha256": "a8cc5ed5a386ea259f19a439d7beabee2f558e09c8d484838de204fd89777ea9",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:huu_bat:thien_di:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDp0aGllbl9kaTox",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "huu_bat",
+      "palace": "thien_di",
+      "cell": "huu_bat:thien_di",
+      "j2Line": 705,
+      "j2EndLine": 705,
+      "j2Clause": "右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。",
+      "j2LineSha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "ed765130b4f5f91bfbb22de7a9e2d3e514f54b4977da8829302d01c4228df965",
+      "preflightCandidateDigestSha256": "3ade7f0b481a4d80fb4ef28fb75e5a113072aa28d98f4f2e1c0fafb44640e01a",
+      "candidateDigestSha256": "ed765130b4f5f91bfbb22de7a9e2d3e514f54b4977da8829302d01c4228df965",
+      "editorialDigestSha256": "d642eec59c432eb42f24b1e838d2958459d864f4920d728107ccee6565478c3a",
+      "p2UnitDigestSha256": "7d641d37911b39e9a7ee67569a513040a228a6a8805f22c6a10cff701b0c04ba",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:huu_bat:tu_tuc:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "starId": "huu_bat",
+      "palace": "tu_tuc",
+      "cell": "huu_bat:tu_tuc",
+      "j2Line": 624,
+      "j2EndLine": 624,
+      "j2Clause": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。",
+      "j2LineSha256": "baff0d7fc0df5f3bff3471d7f98aacfd04c1b4349b6502717ed587c14fc65f92",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "7638696b23857e5a125de8ba15d31f666ace0ac1fb0261defb239f45da0b7e63",
+      "preflightCandidateDigestSha256": "be8b4acb80ab844b7b4f9615eff337f1f125a3eee704c490dd16c8007e89adc1",
+      "candidateDigestSha256": "7638696b23857e5a125de8ba15d31f666ace0ac1fb0261defb239f45da0b7e63",
+      "editorialDigestSha256": "a57bc526dc51c45bdbe23415b87153cf2a43d71493bff9193a5b4a0bf80427d9",
+      "p2UnitDigestSha256": "d74455482bee76ac09605ccb4cfbe233f7424d7a4aeedc6d6683b611cf118334",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:loc_ton:phu_mau:1",
+      "candidateToken": "v3u-UDI6bG9jX3RvbjpwaHVfbWF1OjE",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "loc_ton",
+      "palace": "phu_mau",
+      "cell": "loc_ton:phu_mau",
+      "j2Line": 840,
+      "j2EndLine": 840,
+      "j2Clause": "祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。",
+      "j2LineSha256": "ac896b012d5ed58bca01342e4320631c4c0e40e71cb4aa21df62e59c015d00ff",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "d079633650c43b8f8c23d773f29186c7695feca2a9fbc5bb486f224fd693bde3",
+      "preflightCandidateDigestSha256": "bec38e06a38a6ff0893940753e28382a47fb29e5afed4bfb7a35df93ea702494",
+      "candidateDigestSha256": "d079633650c43b8f8c23d773f29186c7695feca2a9fbc5bb486f224fd693bde3",
+      "editorialDigestSha256": "9130533093aef3c8234b59d9533a94f99c4cbbb7c42ab6ae98c397a347121c67",
+      "p2UnitDigestSha256": "67389631828ada2a42dd8ce0649c78a9900723d5b49c9ef8f67c520541fdc169",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:loc_ton:phuc_duc:1",
+      "candidateToken": "v3u-UDI6bG9jX3RvbjpwaHVjX2R1Yzox",
+      "batchId": "batch-a-supctx-ready-1",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "loc_ton",
+      "palace": "phuc_duc",
+      "cell": "loc_ton:phuc_duc",
+      "j2Line": 809,
+      "j2EndLine": 809,
+      "j2Clause": "祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。",
+      "j2LineSha256": "15a7f7e5d20bae5b63ddcc4d1f3a3dfba9d8fd4a940645275a178a3edf3b5b57",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "5b95973acb42dd1578f4b72f59bccb9dceb3ed4fe4d715361d7ea8d03765b30d",
+      "preflightCandidateDigestSha256": "8672601d1799d5b7504fc0b114e7379365aa783a322cf68bc85f04df16c2f725",
+      "candidateDigestSha256": "5b95973acb42dd1578f4b72f59bccb9dceb3ed4fe4d715361d7ea8d03765b30d",
+      "editorialDigestSha256": "33a18e85c95903541cb3bcbfe480b951221216f39566b5c02e7cd7cf38af5e69",
+      "p2UnitDigestSha256": "a382dc3765043d36ebd55751f763b1a7426f420961af12114ae2f1f5e0678167",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:loc_ton:thien_di:1",
+      "candidateToken": "v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave13-prepared-cohorts/wave13-prepared-cohorts.json",
+      "starId": "loc_ton",
+      "palace": "thien_di",
+      "cell": "loc_ton:thien_di",
+      "j2Line": 706,
+      "j2EndLine": 706,
+      "j2Clause": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。",
+      "j2LineSha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 4,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 2,
+      "unresolvedControlCount": 1,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH",
+        "exclusion": "EXCLUDED",
+        "tamPhuongUnresolved": "UNRESOLVED"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "76f1c256531f6b55ce0c5b21b5472696a6f2c8aacc162926577676b73610a48a",
+      "preflightCandidateDigestSha256": "387184680ea6b4f0370c18860c7da509ec80263a4bda5ac86e5874bf2cdd7f97",
+      "candidateDigestSha256": "76f1c256531f6b55ce0c5b21b5472696a6f2c8aacc162926577676b73610a48a",
+      "editorialDigestSha256": "c579660d8f2df14a49bc4647c194ae0654d01afa66b56e040feb6b57b0c6b599",
+      "p2UnitDigestSha256": "45604e7a26631fb008e6eab1a66b519d0a4edc5b764e0b23b28c0f514e0c8864",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:ta_phu:dien_trach:1",
+      "candidateToken": "v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "starId": "ta_phu",
+      "palace": "dien_trach",
+      "cell": "ta_phu:dien_trach",
+      "j2Line": 782,
+      "j2EndLine": 782,
+      "j2Clause": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。",
+      "j2LineSha256": "c6e769759dd4939beeeb3d5cd61c8a606be0c6f1561a37be7a8dfc7f381e9b70",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "cee6e2928104dacfb900fb1f14d51c1c7f517d4c44d13100cb9c91c48206ffa0",
+      "preflightCandidateDigestSha256": "1e8bd69854422571438cbd0f6c16f871fca254d39efa5284c0f7728595f757c4",
+      "candidateDigestSha256": "cee6e2928104dacfb900fb1f14d51c1c7f517d4c44d13100cb9c91c48206ffa0",
+      "editorialDigestSha256": "e0ca04282782b0c562bd0eb5f1d06afd2b5d49c88247578d79db5eafb7eb8541",
+      "p2UnitDigestSha256": "548c7ff00e8e60c21bbe6d506a5cdf633f8bf6838747cf5cd8b640d0bef1af35",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:ta_phu:huynh_de:1",
+      "candidateToken": "v3u-UDI6dGFfcGh1Omh1eW5oX2RlOjE",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "ta_phu",
+      "palace": "huynh_de",
+      "cell": "ta_phu:huynh_de",
+      "j2Line": 569,
+      "j2EndLine": 569,
+      "j2Clause": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+      "j2LineSha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "d3afb0556115324fd68ae3f2d9298125d1b0a71a0847e1a858eaebe677ce8e4b",
+      "preflightCandidateDigestSha256": "9f6c5f35fdefee84a2861ee6507e3853534362f91637bb2bffb9d5bbf46cab2c",
+      "candidateDigestSha256": "d3afb0556115324fd68ae3f2d9298125d1b0a71a0847e1a858eaebe677ce8e4b",
+      "editorialDigestSha256": "fdf72d2ed0192da1195cb47d7fba4ed1398afd2af9238801550a51b458372327",
+      "p2UnitDigestSha256": "426ca05176812242f79ab9d5e7758acc6f28bccd0b2fe1d9ca0cd4c436d01399",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:ta_phu:phu_mau:1",
+      "candidateToken": "v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "starId": "ta_phu",
+      "palace": "phu_mau",
+      "cell": "ta_phu:phu_mau",
+      "j2Line": 838,
+      "j2EndLine": 838,
+      "j2Clause": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。",
+      "j2LineSha256": "1a7dc4f63c216b4e55165df3e5f11374614598abc4ca27dccf8cbdf3b7cc28d4",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_solo",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_PLUS_SUP_SOLO",
+        "unlockedByEx1AndZoneAlone": false,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": true,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "a7cbe4c587da9373a2ea81994c0f369bb5f7231f3479adb60fad30337b4b23a1",
+      "preflightCandidateDigestSha256": "a94568d5e0d1a0837055781d45c492ead66478f6b4a701d7a54af4779e9f68f6",
+      "candidateDigestSha256": "a7cbe4c587da9373a2ea81994c0f369bb5f7231f3479adb60fad30337b4b23a1",
+      "editorialDigestSha256": "b82cbe0ed9158cc662933e819be0075829f05855d99ae23e66628998d189d34d",
+      "p2UnitDigestSha256": "24d90e9a5079fa0bd066419ecd4fb25a422b6266595ae279bc9feebafedb825f",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:ta_phu:tat_ach:1",
+      "candidateToken": "v3u-UDI6dGFfcGh1OnRhdF9hY2g6MQ",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "ta_phu",
+      "palace": "tat_ach",
+      "cell": "ta_phu:tat_ach",
+      "j2Line": 680,
+      "j2EndLine": 680,
+      "j2Clause": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。",
+      "j2LineSha256": "209be4f6dda635472120fbde6c67bf4d74b4a8e4568d496bd4487f478a3359dc",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_solo",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_PLUS_SUP_SOLO",
+        "unlockedByEx1AndZoneAlone": false,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": true,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "d6068a41f2892b8fd49e8496248d48ad325d7ff3c28549c46b52511edbec8ae5",
+      "preflightCandidateDigestSha256": "4cb002cd9523bee0cd23ff531560d2204f4ee636cf2beda66537cf5aed3e895e",
+      "candidateDigestSha256": "d6068a41f2892b8fd49e8496248d48ad325d7ff3c28549c46b52511edbec8ae5",
+      "editorialDigestSha256": "eccdf203c954f362f78bceb39f7a5dda8b7b7190eccdb5d994516a6efb54f238",
+      "p2UnitDigestSha256": "423da2e0c4d8397bed4bf188676e860e02f702021da1c8517a681a705aaf27b4",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:ta_phu:thien_di:1",
+      "candidateToken": "v3u-UDI6dGFfcGh1OnRoaWVuX2RpOjE",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "ta_phu",
+      "palace": "thien_di",
+      "cell": "ta_phu:thien_di",
+      "j2Line": 704,
+      "j2EndLine": 704,
+      "j2Clause": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。",
+      "j2LineSha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "541e12326fcb5fb7b2c754e1bce12087d75e1149cc7734d4a0bfcdb43638b81b",
+      "preflightCandidateDigestSha256": "1354f851af4992ac3e0b8ec13a01952ee88e9053a51e13dd6b3b29cd6b926b04",
+      "candidateDigestSha256": "541e12326fcb5fb7b2c754e1bce12087d75e1149cc7734d4a0bfcdb43638b81b",
+      "editorialDigestSha256": "3d27233b20a091cc9d13eef6b23462eaa077e9631ee45e7896669e17565f8f32",
+      "p2UnitDigestSha256": "f2dc01ce59f8b32fafffa5f71bc5d0c3f313f0c8aeca972fae8c71e1099aa4e0",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:van_khuc:thien_di:1",
+      "candidateToken": "v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "van_khuc",
+      "palace": "thien_di",
+      "cell": "van_khuc:thien_di",
+      "j2Line": 703,
+      "j2EndLine": 703,
+      "j2Clause": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。",
+      "j2LineSha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "a8ca854b4fd3d4cf74bcd155b37da49322245b46d712a21fa398aa61a7a6dfc1",
+      "preflightCandidateDigestSha256": "3df3846c2bdb6422a10525dbe263a48765e54e877733d9b77269b59d1a0df0f6",
+      "candidateDigestSha256": "a8ca854b4fd3d4cf74bcd155b37da49322245b46d712a21fa398aa61a7a6dfc1",
+      "editorialDigestSha256": "f2e4fc706e7689296c88cb8376878a213a774b1ce21197480493f904b56afcaf",
+      "p2UnitDigestSha256": "fb8fe5c740864401ef2a5528d7ea9ff74952b8ae51122533e1ea5de52be54c73",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:van_xuong:tat_ach:1",
+      "candidateToken": "v3u-UDI6dmFuX3h1b25nOnRhdF9hY2g6MQ",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "starId": "van_xuong",
+      "palace": "tat_ach",
+      "cell": "van_xuong:tat_ach",
+      "j2Line": 678,
+      "j2EndLine": 678,
+      "j2Clause": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。",
+      "j2LineSha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_solo",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_PLUS_SUP_SOLO",
+        "unlockedByEx1AndZoneAlone": false,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": true,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "8a6269ee84af409811f3e6ee175bb3ccc1bc3e22fe09a463f5ca0e1ff823b164",
+      "preflightCandidateDigestSha256": "da9492436ebd5d262999e3e212794573f45079bb204e7a56fd8c43a06cade542",
+      "candidateDigestSha256": "8a6269ee84af409811f3e6ee175bb3ccc1bc3e22fe09a463f5ca0e1ff823b164",
+      "editorialDigestSha256": "71f3b7cb54a8c4842a46d58ef4dd6830ac5cdd9b8e5a43925aafebea0ff75a75",
+      "p2UnitDigestSha256": "b95ce3c905acfeab9e3e16fbe68543099993bb03f29746c02f2f330398d5f7ba",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    },
+    {
+      "unitId": "P2:van_xuong:thien_di:1",
+      "candidateToken": "v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE",
+      "batchId": "batch-b-supctx-ready-2",
+      "batchPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "starId": "van_xuong",
+      "palace": "thien_di",
+      "cell": "van_xuong:thien_di",
+      "j2Line": 702,
+      "j2EndLine": 702,
+      "j2Clause": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。",
+      "j2LineSha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c",
+      "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "minimalContractSubset": [
+        "MDC-SUPCTX/1"
+      ],
+      "predicateOps": [
+        "and",
+        "star_present",
+        "supctx_zone_tail"
+      ],
+      "hasUnresolvedLeaf": false,
+      "subKeyBreakdown": {
+        "subKeyTier": "SUP_EX1_AND_SUP_ZONE_ALONE",
+        "unlockedByEx1AndZoneAlone": true,
+        "unlockedBySoloAlone": false,
+        "unlockedByEx1ZonePlusSolo": true,
+        "requiresSupSolo": false,
+        "requiresSupXiangsheng": false,
+        "unlockedByFullMdcSupctx": true
+      },
+      "witnessCount": 2,
+      "positiveMatchCount": 1,
+      "negativeControlCount": 1,
+      "unresolvedControlCount": 0,
+      "witnessControlsByStatus": {
+        "positive": "MATCH",
+        "negative": "NO_MATCH"
+      },
+      "liveAuthorityStatus": "UNRESOLVED",
+      "offlineWitnessConsistent": true,
+      "batchManifestCandidateDigestSha256": "1db450cb8e05a4124fe7ab0e0db8d2c751b1ae27b3ebb85d039c142f860ada6f",
+      "preflightCandidateDigestSha256": "26c60a9f9a9618d89e1b3cd682a0c3b904f88f75bd6e31daaa105f73c53ace1a",
+      "candidateDigestSha256": "1db450cb8e05a4124fe7ab0e0db8d2c751b1ae27b3ebb85d039c142f860ada6f",
+      "editorialDigestSha256": "c36adc3f0643976439da39c6e56e2395c4393572504a3fca5bfb017c22179c34",
+      "p2UnitDigestSha256": "c85a74b40f6c5b43dbd1c85ad92729d25f5df5f6aa790823c8eb85c7fcc5b5e8",
+      "netNewCell": true,
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false
+    }
+  ]
+}
