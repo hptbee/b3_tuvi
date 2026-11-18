@@ -63,6 +63,23 @@ test('Real ENGINE_CAST co-host geometry: Khoc-Hu / Ta-Huu / Xuong-Khuc / Khong-K
     assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: negChart, active: grpActive }).status, 'NO_MATCH');
   }
 
+  assert.ok(doc.supplementalNegativeControls, 'supgrp-prepared-cohorts must carry supplementalNegativeControls');
+  const liveActive = activeDecisions(loadPublishedDomainAuthority(ROOT));
+  let supNegCount = 0;
+  for (const c of doc.cohorts) {
+    const extra = doc.supplementalNegativeControls[c.unitId];
+    assert.ok(extra, `missing supplementalNegativeControls for ${c.unitId}`);
+    for (const [k, ctrl] of Object.entries(extra)) {
+      supNegCount += 1;
+      const ch = normalizedChartCastOf(ctrl.input).chart;
+      assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: ch, active: liveActive }).status, 'UNRESOLVED');
+      const simRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: ch, active: grpActive });
+      assert.equal(simRes.status, ctrl.verifiedSimStatus, `${c.unitId} [${k}] sim status mismatch`);
+      assert.deepEqual(simRes.reasons, ctrl.verifiedSimReasons, `${c.unitId} [${k}] sim reasons mismatch`);
+    }
+  }
+  assert.equal(supNegCount, 8);
+
   const cohostObserved = new Set();
   const neverCohostObserved = new Set();
   const trineCohostObserved = new Set();

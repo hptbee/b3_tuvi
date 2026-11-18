@@ -373,5 +373,589 @@
         }
       }
     }
-  ]
+  ],
+  "supplementalNegativeControls": {
+    "P2:thien_khoc:menh:1": {
+      "soloThienHu": {
+        "input": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 13,
+          "gender": "nam"
+        },
+        "branchId": 6,
+        "branchName": "Tị",
+        "palaceStars": [
+          "thien_co",
+          "hi_than",
+          "thien_viet",
+          "thien_ma",
+          "dia_giai",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ],
+        "palaceStarBrightness": [
+          "thien_co(V)",
+          "hi_than",
+          "thien_viet",
+          "thien_ma(Đ)",
+          "dia_giai",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeBranchName": "Hợi",
+        "oppositeStars": [
+          "thai_am",
+          "luc_si",
+          "van_khuc",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_khoa",
+          "da_la",
+          "thai_tue",
+          "thien_dieu"
+        ],
+        "tamHopStars": [
+          "phong_cao",
+          "tieu_hao",
+          "dieu_khach",
+          "pha_toai",
+          "cu_mon",
+          "thien_dong",
+          "thai_phu",
+          "hoa_quyen",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "tang_mon"
+        ],
+        "note": "Solo Thien Hu without Thien Khoc (tests COHOST_PAIR_INCOMPLETE specifically on thien_hu units).",
+        "verifiedLiveStatus": "UNRESOLVED",
+        "verifiedSimStatus": "NO_MATCH",
+        "verifiedSimReasons": [
+          "HOST_ABSENT:thien_khoc@menh"
+        ]
+      },
+      "bothAbsent": {
+        "input": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 1,
+          "gender": "nam"
+        },
+        "branchId": 12,
+        "branchName": "Hợi",
+        "palaceStars": [
+          "vu_khuc",
+          "pha_quan",
+          "luc_si",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_loc",
+          "da_la",
+          "thai_tue",
+          "linh_tinh",
+          "thien_dieu"
+        ],
+        "palaceStarBrightness": [
+          "vu_khuc(H)",
+          "pha_quan(H)",
+          "luc_si",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_loc(V)",
+          "da_la",
+          "thai_tue",
+          "linh_tinh",
+          "thien_dieu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeBranchName": "Tị",
+        "oppositeStars": [
+          "thien_tuong",
+          "hi_than",
+          "van_khuc",
+          "thien_viet",
+          "thien_ma",
+          "dia_giai",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "tamHopStars": [
+          "tu_vi",
+          "tham_lang",
+          "quan_phu_f9",
+          "thien_khoi",
+          "long_tri",
+          "phong_cao",
+          "van_tinh",
+          "dai_hao",
+          "hoa_ky",
+          "that_sat",
+          "liem_trinh",
+          "tau_thu",
+          "thai_phu",
+          "hoa_cai",
+          "bach_ho",
+          "thien_khoc",
+          "thien_hinh"
+        ],
+        "note": "Both Thien Khoc and Thien Hu absent from host palace.",
+        "verifiedLiveStatus": "UNRESOLVED",
+        "verifiedSimStatus": "NO_MATCH",
+        "verifiedSimReasons": [
+          "HOST_ABSENT:thien_khoc@menh"
+        ]
+      }
+    },
+    "P2:thien_hu:menh:1": {
+      "soloThienHu": {
+        "input": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 13,
+          "gender": "nam"
+        },
+        "branchId": 6,
+        "branchName": "Tị",
+        "palaceStars": [
+          "thien_co",
+          "hi_than",
+          "thien_viet",
+          "thien_ma",
+          "dia_giai",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ],
+        "palaceStarBrightness": [
+          "thien_co(V)",
+          "hi_than",
+          "thien_viet",
+          "thien_ma(Đ)",
+          "dia_giai",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeBranchName": "Hợi",
+        "oppositeStars": [
+          "thai_am",
+          "luc_si",
+          "van_khuc",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_khoa",
+          "da_la",
+          "thai_tue",
+          "thien_dieu"
+        ],
+        "tamHopStars": [
+          "phong_cao",
+          "tieu_hao",
+          "dieu_khach",
+          "pha_toai",
+          "cu_mon",
+          "thien_dong",
+          "thai_phu",
+          "hoa_quyen",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "tang_mon"
+        ],
+        "note": "Solo Thien Hu without Thien Khoc (tests COHOST_PAIR_INCOMPLETE specifically on thien_hu units).",
+        "verifiedLiveStatus": "UNRESOLVED",
+        "verifiedSimStatus": "NO_MATCH",
+        "verifiedSimReasons": [
+          "COHOST_PAIR_INCOMPLETE"
+        ]
+      },
+      "bothAbsent": {
+        "input": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 1,
+          "gender": "nam"
+        },
+        "branchId": 12,
+        "branchName": "Hợi",
+        "palaceStars": [
+          "vu_khuc",
+          "pha_quan",
+          "luc_si",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_loc",
+          "da_la",
+          "thai_tue",
+          "linh_tinh",
+          "thien_dieu"
+        ],
+        "palaceStarBrightness": [
+          "vu_khuc(H)",
+          "pha_quan(H)",
+          "luc_si",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_loc(V)",
+          "da_la",
+          "thai_tue",
+          "linh_tinh",
+          "thien_dieu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeBranchName": "Tị",
+        "oppositeStars": [
+          "thien_tuong",
+          "hi_than",
+          "van_khuc",
+          "thien_viet",
+          "thien_ma",
+          "dia_giai",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "tamHopStars": [
+          "tu_vi",
+          "tham_lang",
+          "quan_phu_f9",
+          "thien_khoi",
+          "long_tri",
+          "phong_cao",
+          "van_tinh",
+          "dai_hao",
+          "hoa_ky",
+          "that_sat",
+          "liem_trinh",
+          "tau_thu",
+          "thai_phu",
+          "hoa_cai",
+          "bach_ho",
+          "thien_khoc",
+          "thien_hinh"
+        ],
+        "note": "Both Thien Khoc and Thien Hu absent from host palace.",
+        "verifiedLiveStatus": "UNRESOLVED",
+        "verifiedSimStatus": "NO_MATCH",
+        "verifiedSimReasons": [
+          "HOST_ABSENT:thien_hu@menh"
+        ]
+      }
+    },
+    "P2:thien_khoc:phu_mau:1": {
+      "soloThienHu": {
+        "input": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 15,
+          "gender": "nam"
+        },
+        "branchId": 6,
+        "branchName": "Tị",
+        "palaceStars": [
+          "thien_co",
+          "hi_than",
+          "thien_viet",
+          "thien_ma",
+          "dia_giai",
+          "an_quang",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "palaceStarBrightness": [
+          "thien_co(V)",
+          "hi_than",
+          "thien_viet",
+          "thien_ma(Đ)",
+          "dia_giai",
+          "an_quang",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeBranchName": "Hợi",
+        "oppositeStars": [
+          "thai_am",
+          "luc_si",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_khoa",
+          "da_la",
+          "thai_tue",
+          "thien_dieu",
+          "thien_su"
+        ],
+        "tamHopStars": [
+          "thien_quy",
+          "tieu_hao",
+          "dieu_khach",
+          "dau_quan",
+          "thien_thuong",
+          "pha_toai",
+          "cu_mon",
+          "thien_dong",
+          "hoa_quyen",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "tang_mon",
+          "hoa_tinh"
+        ],
+        "note": "Solo Thien Hu without Thien Khoc (tests COHOST_PAIR_INCOMPLETE specifically on thien_hu units).",
+        "verifiedLiveStatus": "UNRESOLVED",
+        "verifiedSimStatus": "NO_MATCH",
+        "verifiedSimReasons": [
+          "HOST_ABSENT:thien_khoc@phu_mau"
+        ]
+      },
+      "bothAbsent": {
+        "input": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 1,
+          "gender": "nam"
+        },
+        "branchId": 1,
+        "branchName": "Tí",
+        "palaceStars": [
+          "thai_duong",
+          "loc_ton",
+          "bac_si",
+          "thieu_duong",
+          "huu_bat",
+          "dao_hoa",
+          "an_quang",
+          "thien_tho",
+          "dia_kiep",
+          "thien_khong"
+        ],
+        "palaceStarBrightness": [
+          "thai_duong(H)",
+          "loc_ton(M)",
+          "bac_si",
+          "thieu_duong",
+          "huu_bat",
+          "dao_hoa",
+          "an_quang",
+          "thien_tho",
+          "dia_kiep",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeBranchName": "Ngọ",
+        "oppositeStars": [
+          "thien_luong",
+          "long_duc",
+          "thien_giai",
+          "tam_thai",
+          "thien_quan",
+          "phi_liem",
+          "thien_su"
+        ],
+        "tamHopStars": [
+          "cu_mon",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "benh_phu",
+          "tu_phu",
+          "thien_thuong",
+          "thien_la",
+          "tuong_quan",
+          "quoc_an",
+          "phuc_duc",
+          "bat_toa",
+          "thien_duc",
+          "hoa_tinh",
+          "kiep_sat"
+        ],
+        "note": "Both Thien Khoc and Thien Hu absent from host palace.",
+        "verifiedLiveStatus": "UNRESOLVED",
+        "verifiedSimStatus": "NO_MATCH",
+        "verifiedSimReasons": [
+          "HOST_ABSENT:thien_khoc@phu_mau"
+        ]
+      }
+    },
+    "P2:thien_hu:phu_mau:1": {
+      "soloThienHu": {
+        "input": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 15,
+          "gender": "nam"
+        },
+        "branchId": 6,
+        "branchName": "Tị",
+        "palaceStars": [
+          "thien_co",
+          "hi_than",
+          "thien_viet",
+          "thien_ma",
+          "dia_giai",
+          "an_quang",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "palaceStarBrightness": [
+          "thien_co(V)",
+          "hi_than",
+          "thien_viet",
+          "thien_ma(Đ)",
+          "dia_giai",
+          "an_quang",
+          "duong_phu",
+          "thien_phuc",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeBranchName": "Hợi",
+        "oppositeStars": [
+          "thai_am",
+          "luc_si",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_khoa",
+          "da_la",
+          "thai_tue",
+          "thien_dieu",
+          "thien_su"
+        ],
+        "tamHopStars": [
+          "thien_quy",
+          "tieu_hao",
+          "dieu_khach",
+          "dau_quan",
+          "thien_thuong",
+          "pha_toai",
+          "cu_mon",
+          "thien_dong",
+          "hoa_quyen",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "tang_mon",
+          "hoa_tinh"
+        ],
+        "note": "Solo Thien Hu without Thien Khoc (tests COHOST_PAIR_INCOMPLETE specifically on thien_hu units).",
+        "verifiedLiveStatus": "UNRESOLVED",
+        "verifiedSimStatus": "NO_MATCH",
+        "verifiedSimReasons": [
+          "COHOST_PAIR_INCOMPLETE"
+        ]
+      },
+      "bothAbsent": {
+        "input": {
+          "name": "c",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 1,
+          "gender": "nam"
+        },
+        "branchId": 1,
+        "branchName": "Tí",
+        "palaceStars": [
+          "thai_duong",
+          "loc_ton",
+          "bac_si",
+          "thieu_duong",
+          "huu_bat",
+          "dao_hoa",
+          "an_quang",
+          "thien_tho",
+          "dia_kiep",
+          "thien_khong"
+        ],
+        "palaceStarBrightness": [
+          "thai_duong(H)",
+          "loc_ton(M)",
+          "bac_si",
+          "thieu_duong",
+          "huu_bat",
+          "dao_hoa",
+          "an_quang",
+          "thien_tho",
+          "dia_kiep",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeBranchName": "Ngọ",
+        "oppositeStars": [
+          "thien_luong",
+          "long_duc",
+          "thien_giai",
+          "tam_thai",
+          "thien_quan",
+          "phi_liem",
+          "thien_su"
+        ],
+        "tamHopStars": [
+          "cu_mon",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "benh_phu",
+          "tu_phu",
+          "thien_thuong",
+          "thien_la",
+          "tuong_quan",
+          "quoc_an",
+          "phuc_duc",
+          "bat_toa",
+          "thien_duc",
+          "hoa_tinh",
+          "kiep_sat"
+        ],
+        "note": "Both Thien Khoc and Thien Hu absent from host palace.",
+        "verifiedLiveStatus": "UNRESOLVED",
+        "verifiedSimStatus": "NO_MATCH",
+        "verifiedSimReasons": [
+          "HOST_ABSENT:thien_hu@phu_mau"
+        ]
+      }
+    }
+  }
 }

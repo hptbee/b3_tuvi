@@ -27,8 +27,8 @@ test('Supporting Wave 14 census confirms 473/948 researched, 475/475 exhausted N
   assert.equal(c14.withheldUnits, 1);
   assert.equal(c14.counts.REGISTERED_WITHHELD, 1);
   assert.equal(c14.s3InvalidatedRfNon31NoSourceTuples, 20);
-  assert.equal(c14.preparedCohortsTotal >= 49, true);
-  assert.equal(c14.preparedCellsTotal >= 47, true);
+  assert.equal(c14.preparedCohortsTotal, 87);
+  assert.equal(c14.preparedCellsTotal, 82);
 
   const blockerAudit = JSON.parse(read('docs/engineering/supporting-campaign/contextual-wave-14/wave14-blocker-and-exhaustion-audit.json'));
   assert.equal(blockerAudit.agentIGatekeeperVerdict.task1SourceResearchAudit, 'PASS');
