@@ -11,6 +11,9 @@ import {
   V3_RELEASE_REL_PATH,
   FORBIDDEN_EVAL_TOKENS,
   checkFileCleanliness,
+  loadLiveB3Runtime,
+  matchesExpectedTemporalEvaluationId,
+  recomputeNatalTuHoaSensitivity,
   validateReadmeContent,
   validateLayer3TuHoaPhiTinhVectors,
 } from './validate-layer3-tuhoa-phitinh-vectors.mjs';
@@ -262,4 +265,53 @@ test('rejects CRLF line endings, trailing whitespace, local file URIs, out-of-ra
   const fileUriProbe = `${baseReadme}[local](${['file:', '///C:/secret.md'].join('')})\n`;
   const fileUriRes = validateReadmeContent(fileUriProbe, { repoRoot: REPO_ROOT });
   assert.ok(fileUriRes.errors.some((e) => e.includes('Quarantined pattern "file-uri"')));
+});
+
+test('reconciles post-#740 V3 non-Canh:hoa_ky releases and post-#741 TEMPORAL_CONVENTIONS metadata while failing closed on tampered evaluationId', async () => {
+  const rt = await loadLiveB3Runtime(REPO_ROOT);
+  const tuhoaDoc = loadTuHoaVectors();
+  const threePlateDoc = loadThreePlateVectors();
+
+  const liveSens = recomputeNatalTuHoaSensitivity(REPO_ROOT, rt);
+  const v3Art = tuhoaDoc.natalTuHoaEightProfileAudit.crossLayerSensitivity.v3ReleaseArtifact;
+  assert.equal(liveSens.releasedCanhKyUnitIds.length, v3Art.canhHoaKySensitiveReleasedCount);
+  assert.deepEqual(liveSens.releasedCanhKyUnitIds, v3Art.canhHoaKySensitiveReleasedUnitIds);
+  assert.equal(liveSens.v3ReleasedCount + liveSens.v3WithheldCount, liveSens.v3TotalCandidates);
+  assert.ok(liveSens.v3ReleasedCount >= v3Art.releasedCount);
+
+  const sub0 = threePlateDoc.partB_tieuVanLuuThaiTueAndLuuTinhVectors.subjectVectors[0];
+  const vw0 = sub0.views[0];
+  const evalNatal = rt.prepareTemporalEvaluationNatal({
+    input: sub0.input,
+    chartDigest: sub0.chartDigest,
+    profile: rt.LOCAL_PROFILE,
+  });
+  const ev = rt.buildTemporalEvaluation(evalNatal.handle, {
+    schemaVersion: 'b3.temporal-evaluation-request/1',
+    view: { date: vw0.viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+    conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
+  });
+  assert.equal(matchesExpectedTemporalEvaluationId(ev, ev.evaluationId), true);
+  assert.equal(matchesExpectedTemporalEvaluationId(ev, vw0.b3EvaluationId), true);
+  assert.equal(
+    matchesExpectedTemporalEvaluationId(
+      ev,
+      'temporal-evaluation:0000000000000000000000000000000000000000000000000000000000000000',
+    ),
+    false,
+  );
+  const tamperedEv = {
+    ...ev,
+    conventions: ev.conventions.map((c) =>
+      c.id === 'DAI_VAN_CLASSICAL_QUANSHU' ? { ...c, adoption: 'OWNER_ADOPTED' } : c,
+    ),
+  };
+  assert.equal(matchesExpectedTemporalEvaluationId(tamperedEv, vw0.b3EvaluationId), false);
+
+  const badPartBEvalId = loadThreePlateVectors();
+  badPartBEvalId.partB_tieuVanLuuThaiTueAndLuuTinhVectors.subjectVectors[0].views[0].b3EvaluationId =
+    'temporal-evaluation:0000000000000000000000000000000000000000000000000000000000000000';
+  const rPartB = await validateLayer3TuHoaPhiTinhVectors({ repoRoot: REPO_ROOT, threePlateData: badPartBEvalId });
+  assert.equal(rPartB.valid, false);
+  assert.ok(rPartB.errors.some((e) => e.includes('evaluationId or datedEventProblems mismatch')));
 });
