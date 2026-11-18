@@ -64,12 +64,21 @@ import {
 } from '../private/formationsV3Ext/operatorsGatedExt.js';
 
 import {
+  THANH_PHA_BIEN_APPLICABILITY_STATES,
+  THANH_PHA_BIEN_BREAKING_STATES,
+  THANH_PHA_BIEN_RESCUE_STATES,
+  THANH_PHA_BIEN_VARIATION_STATES,
+  THANH_PHA_BIEN_COMPOSITE_STATES,
   evaluateTreeV3Ext,
   evaluateFormationV3Ext,
   evaluateFormationBatchV3Ext,
+  evaluateCatalogV3Ext,
   evaluateFormationV3ExtSpecProbe,
   evaluateOnePerPalaceLeaf,
-} from '../private/formationsV3Ext/evaluateExt.js';
+  evaluateFormationThanhPhaBienV3Ext,
+  evaluateCatalogThanhPhaBienV3Ext,
+  prepareChartForFormationsV3Ext,
+} from '../private/formationsV3Ext/index.js';
 
 // ---- Test Fixtures ----
 
@@ -912,4 +921,167 @@ test('[Anti3] all exported constants are frozen', (t) => {
   assert.ok(Object.isFrozen(GOVERNANCE_LOCKS_V3_EXT));
   assert.ok(Object.isFrozen(INACTIVE_EXT_GATES));
   assert.ok(Object.isFrozen(SCHOOL_PROFILES_V3_EXT));
+  assert.ok(Object.isFrozen(THANH_PHA_BIEN_APPLICABILITY_STATES));
+  assert.ok(Object.isFrozen(THANH_PHA_BIEN_BREAKING_STATES));
+  assert.ok(Object.isFrozen(THANH_PHA_BIEN_RESCUE_STATES));
+  assert.ok(Object.isFrozen(THANH_PHA_BIEN_VARIATION_STATES));
+  assert.ok(Object.isFrozen(THANH_PHA_BIEN_COMPOSITE_STATES));
 });
+
+// ======== 20. WS-03: 5-State Non-Netted Formation AST (Thành / Phá / Cứu Giải / Biến / Unresolved) ========
+
+test('[Anti3] WS-03 evaluateFormationThanhPhaBienV3Ext covers all 5 distinct non-netted states & composite transitions', (t) => {
+  const { chart, handle } = prepareExtHandle(1984, 2, 15, 0, 1);
+  const menhPalace = resolveTargetPalaceV3Ext(handle, 'menh');
+  const menhBranchName = DIA_CHI[Number(menhPalace.branchId)];
+
+  // 1. Applicable match on Mệnh branch -> verify 5 distinct non-netted states
+  const applicableDef = {
+    definitionId: 'SYNTH-TPB-MATCH',
+    formationId: 'synthetic_tpb_match',
+    name: 'synthetic_tpb_match',
+    usage: 'synthetic_test_fixture',
+    anchors: ['menh'],
+    readings: [{
+      readingId: 'R1',
+      origin: 'SYNTHETIC',
+      evidenceRef: 'test',
+      condition: { op: 'branch', target: 'menh', branches: [menhBranchName] },
+      exclusion: null,
+    }],
+    qualifiers: [],
+    grades: [],
+    limitations: [],
+    unencodedClauses: [],
+    formulaRef: null,
+    readingRelation: null,
+  };
+  const rMatch = evaluateFormationThanhPhaBienV3Ext(applicableDef, handle);
+  assert.equal(rMatch.applicability.status, 'APPLICABLE_MATCH');
+  assert.ok(THANH_PHA_BIEN_BREAKING_STATES.includes(rMatch.breakingConditions.status));
+  assert.ok(THANH_PHA_BIEN_RESCUE_STATES.includes(rMatch.rescueConditions.status));
+  assert.ok(THANH_PHA_BIEN_VARIATION_STATES.includes(rMatch.variation.status));
+  assert.equal(typeof rMatch.unresolvedEvidence.hasUnresolvedGatesOrEvidence, 'boolean');
+  assert.ok(THANH_PHA_BIEN_COMPOSITE_STATES.includes(rMatch.compositeState));
+  assert.equal(rMatch.nonNetted, true);
+  assert.equal(rMatch.nettingApplied, false);
+  assert.equal(rMatch.numericalScore, null);
+  assert.equal(rMatch.publicExposure, false);
+  assertGovernanceLocks(rMatch);
+  assert.ok(Object.isFrozen(rMatch));
+  assert.ok(Object.isFrozen(rMatch.states));
+
+  // 2. Non-applicable formation -> NOT_APPLICABLE & KHONG_THANH_CACH
+  const wrongBranchName = DIA_CHI[(Number(menhPalace.branchId) % 12) + 1];
+  const notApplicableDef = {
+    ...applicableDef,
+    definitionId: 'SYNTH-TPB-NOMATCH',
+    formationId: 'synthetic_tpb_nomatch',
+    name: 'synthetic_tpb_nomatch',
+    readings: [{
+      readingId: 'R1',
+      origin: 'SYNTHETIC',
+      evidenceRef: 'test',
+      condition: { op: 'branch', target: 'menh', branches: [wrongBranchName] },
+      exclusion: null,
+    }],
+  };
+  const rNoMatch = evaluateFormationThanhPhaBienV3Ext(notApplicableDef, handle);
+  assert.equal(rNoMatch.applicability.status, 'NOT_APPLICABLE');
+  assert.equal(rNoMatch.compositeState, 'KHONG_THANH_CACH');
+  assertGovernanceLocks(rNoMatch);
+
+  // 3. Explicit exclusion triggered -> breakingConditions.status === 'BROKEN'
+  const brokenDef = {
+    ...applicableDef,
+    definitionId: 'SYNTH-TPB-BROKEN',
+    formationId: 'synthetic_tpb_broken',
+    name: 'synthetic_tpb_broken',
+    readings: [{
+      readingId: 'R1',
+      origin: 'SYNTHETIC',
+      evidenceRef: 'test',
+      condition: { op: 'branch', target: 'menh', branches: [menhBranchName] },
+      exclusion: { op: 'branch', target: 'menh', branches: [menhBranchName] },
+    }],
+  };
+  const rBroken = evaluateFormationThanhPhaBienV3Ext(brokenDef, handle);
+  assert.equal(rBroken.applicability.status, 'APPLICABLE_MATCH');
+  assert.equal(rBroken.breakingConditions.status, 'BROKEN');
+  assert.equal(rBroken.breakingConditions.exclusionTreeTriggered, true);
+  assert.ok(['CUU_GIAI', 'PHA_CACH'].includes(rBroken.compositeState));
+  if (rBroken.rescueConditions.status === 'RESCUED') {
+    assert.equal(rBroken.rescueConditions.bothBreakAndRescuePreserved, true);
+    assert.equal(rBroken.variation.status, 'MIXED_COUNTERVAILING');
+  }
+  assertGovernanceLocks(rBroken);
+
+  // 4. Gated D-1 brightness prerequisite -> UNRESOLVED_PREREQUISITE & missingAuthorityGates includes 'D-1' & Q-BR-01A
+  const gatedDef = {
+    ...applicableDef,
+    definitionId: 'SYNTH-TPB-GATED-D1',
+    formationId: 'synthetic_tpb_gated_d1',
+    name: 'synthetic_tpb_gated_d1',
+    readings: [{
+      readingId: 'R1',
+      origin: 'SYNTHETIC',
+      evidenceRef: 'test',
+      condition: { op: 'brightness', target: 'menh', starIds: [FIRST_MAIN], at: 'target', quantifier: 'all', grades: ['M'] },
+      exclusion: null,
+    }],
+  };
+  const rGated = evaluateFormationThanhPhaBienV3Ext(gatedDef, handle);
+  assert.equal(rGated.applicability.status, 'UNRESOLVED_PREREQUISITE');
+  assert.equal(rGated.unresolvedEvidence.hasUnresolvedGatesOrEvidence, true);
+  assert.ok(rGated.unresolvedEvidence.missingAuthorityGates.includes('D-1'));
+  assert.ok(rGated.unresolvedEvidence.brightnessOverlayDisputes.includes('Q-BR-01A'));
+  assert.equal(rGated.compositeState, 'UNRESOLVED');
+  assertGovernanceLocks(rGated);
+
+  // 5. Backward-compatible aliases prepareChartForFormationsV3Ext & evaluateCatalogV3Ext
+  const aliasPrepared = prepareChartForFormationsV3Ext({ chart, provenance: { kind: 'ENGINE_CAST' } });
+  assert.equal(aliasPrepared.valid, true);
+  const aliasCat = evaluateCatalogV3Ext(aliasPrepared.handle, {
+    definitionIds: [TRUSTED_FORMATION_DEFINITIONS[0].definitionId],
+  });
+  assert.equal(aliasCat.valid, true);
+  assert.equal(aliasCat.results.length, 1);
+  assertGovernanceLocks(aliasCat);
+});
+
+test('[Anti3] WS-03 evaluateCatalogThanhPhaBienV3Ext evaluates catalog & rejects hostile inputs fail-closed', (t) => {
+  const { handle } = prepareExtHandle();
+  const subsetIds = TRUSTED_FORMATION_DEFINITIONS.slice(0, 6).map((d) => d.definitionId);
+  const catRes = evaluateCatalogThanhPhaBienV3Ext(handle, { definitionIds: subsetIds });
+
+  assert.equal(catRes.valid, true);
+  assert.equal(catRes.status, 'EVALUATED');
+  assert.equal(catRes.totalEvaluated, subsetIds.length);
+  assert.equal(catRes.results.length, subsetIds.length);
+  assert.equal(catRes.nonNetted, true);
+  assert.equal(catRes.publicExposure, false);
+  assertGovernanceLocks(catRes);
+  assert.ok(Object.isFrozen(catRes));
+
+  let sumCounts = 0;
+  for (const k of THANH_PHA_BIEN_COMPOSITE_STATES) {
+    sumCounts += catRes.countsByCompositeState[k];
+  }
+  assert.equal(sumCounts, subsetIds.length);
+
+  // Hostile / invalid inputs fail closed
+  const badSingle = evaluateFormationThanhPhaBienV3Ext(new Proxy({}, {}), handle);
+  assert.equal(badSingle.compositeState, 'UNRESOLVED');
+  assert.equal(badSingle.publicExposure, false);
+  assertGovernanceLocks(badSingle);
+
+  const badCatalog = evaluateCatalogThanhPhaBienV3Ext(null);
+  assert.equal(badCatalog.valid, false);
+  assert.equal(badCatalog.status, 'NOT_EVALUABLE');
+  assert.equal(badCatalog.publicExposure, false);
+  assertGovernanceLocks(badCatalog);
+
+  const dupCatalog = evaluateCatalogThanhPhaBienV3Ext(handle, { definitionIds: ['FD-01', 'FD-01'] });
+  assert.equal(dupCatalog.valid, false);
+});
+

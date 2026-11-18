@@ -83,10 +83,20 @@ export {
 } from './specCorpusAdapter.js';
 
 export {
+    THANH_PHA_BIEN_APPLICABILITY_STATES,
+    THANH_PHA_BIEN_BREAKING_STATES,
+    THANH_PHA_BIEN_RESCUE_STATES,
+    THANH_PHA_BIEN_VARIATION_STATES,
+    THANH_PHA_BIEN_COMPOSITE_STATES,
     evaluateOnePerPalaceLeaf,
     evaluateTreeV3Ext,
     evaluateFormationV3Ext,
     evaluateFormationBatchV3Ext,
+    evaluateCatalogV3Ext,
     evaluateFormationV3ExtSpecProbe,
     createMinimalPerturbationEvaluatorV3Ext,
+    evaluateFormationThanhPhaBienV3Ext,
+    evaluateCatalogThanhPhaBienV3Ext,
+    prepareChartForFormationsV3Ext,
 } from './evaluateExt.js';
+
