@@ -618,7 +618,7 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     filePath: loaded.relPath,
     fileSha256: loaded.sha256,
     line: norm.line ?? null,
-    lineSpan: norm.lineSpan ? { startLine: norm.lineSpan.startLine, endLine: norm.lineSpan.endLine } : null,
+    lineSpan: norm.lineSpan ? Object.freeze({ startLine: norm.lineSpan.startLine, endLine: norm.lineSpan.endLine }) : null,
     lineOrClauseSha256: verifiedLineSha256,
     locatorKey: locatorLabel,
   });
