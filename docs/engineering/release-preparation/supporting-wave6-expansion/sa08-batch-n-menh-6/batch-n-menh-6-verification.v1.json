@@ -1,0 +1,824 @@
+{
+  "schema": "b3.wave6-sa08-batch-n-verification/1",
+  "subagentId": "SA-08",
+  "wave": "wave6-supporting-expansion",
+  "targetBatchId": "batch-n-pre553-menh-ext-6",
+  "status": "VERIFIED_PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "odInterp01ClassicalPolarityPreserved": true,
+    "odInterp02UnsoftenedFemaleAndAdverseClausesPreserved": true,
+    "starStatusJsonReadInEvaluator": false
+  },
+  "inputs": {
+    "batchNManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json",
+    "batchNManifestLfSha256": "c69e17e73adbd81dca91e926b1a1f81a13ea5bab58047b5b00299441cecf543a",
+    "wave5ExtMenhCohortsPath": "docs/engineering/release-preparation/supporting-wave5-ext-menh-cohorts/wave5-ext-menh-cohorts.json",
+    "wave5ExtMenhCohortsLfSha256": "a10f026074e42830f1b2c8d96fd84da441d23d5eef7977b094b854199faa03ce",
+    "j2SourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "j2FileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "supBrExtMatrixPath": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supbr-ext-primary-witness-matrix.v1.json",
+    "verbHaoMatrixPath": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/verb-hao-18-clause-decomposition.v1.json",
+    "thanAndW1LeadsAuditPath": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json"
+  },
+  "summary": {
+    "candidateCount": 6,
+    "distinctCellCount": 6,
+    "netNewMenhCellsUnlocked": 6,
+    "verifiedEngineCastControlsCount": 18,
+    "maleRestrictedCandidatesCount": 4,
+    "generalAndFemaleEssayCandidatesCount": 2,
+    "forbiddenBrightness5StarsInBatchCount": 5,
+    "unmappedXianGongCandidatesCount": 1,
+    "supSetJiSelfExcludedCandidatesCount": 3,
+    "supSetSishaSelfExcludedCandidatesCount": 3,
+    "allCandidatesInertWithheld": true,
+    "preflightValid": true,
+    "promotionAuthorizedUnderLiveAuthority": false,
+    "promotionStatusUnderLiveAuthority": "BLOCKED_AWAITING_OWNER_ADOPTION"
+  },
+  "forbiddenBrightness5Verification": {
+    "forbiddenBrightness5Stars": [
+      "hoa_tinh",
+      "huu_bat",
+      "linh_tinh",
+      "ta_phu",
+      "van_xuong"
+    ],
+    "batchNForbiddenBrightness5Stars": [
+      "hoa_tinh",
+      "huu_bat",
+      "linh_tinh",
+      "ta_phu",
+      "van_xuong"
+    ],
+    "soleSupBrBoundStarInBatchN": "kinh_duong",
+    "kinhDuongBoundProfileId": "supbr-j2-wave3",
+    "kinhDuongUnmappedTokenAtJ2_459": "閑宮",
+    "zeroBrightnessLeafOnForbidden5": true,
+    "zeroSupBrDecisionKeyOnForbidden5": true
+  },
+  "genderScopeAndNegativeControlAudit": {
+    "maleRestrictedUnits": [
+      {
+        "unitId": "P2:van_xuong:menh:1",
+        "starId": "van_xuong",
+        "headingLine": "J2:393",
+        "headingText": "文昌入男命吉兇訣",
+        "headingLfSha256": "e4a248d7b36d0ef812e796f7b86d436c50f88b68e009dbf63eb2f7cea238340d",
+        "predicateNativeSex": "male",
+        "femaleControlKey": "femaleControl",
+        "femaleControlInput": { "name": "c", "day": 25, "month": 9, "year": 1984, "hour": 0, "gender": "nu" },
+        "femaleControlBranchId": 11,
+        "femaleControlBranchName": "Tuất",
+        "femaleControlHostPresent": true,
+        "evaluatorStatusUnderRequiredDecisions": "NO_MATCH",
+        "evaluatorReason": "GENDER_MISMATCH:female",
+        "semanticDisposition": "DOES_NOT_APPLY",
+        "separateFemaleVersesInJ2": "J2:396-398 (文昌入女命吉兇訣 kept separate)"
+      },
+      {
+        "unitId": "P2:ta_phu:menh:1",
+        "starId": "ta_phu",
+        "headingLine": "J2:418",
+        "headingText": "左輔入男命吉兇訣",
+        "headingLfSha256": "8d0aa5a125469ec9f5e9899acbbc21477c3275d5eb3d3969566e5681e22cc510",
+        "predicateNativeSex": "male",
+        "femaleControlKey": "femaleControl",
+        "femaleControlInput": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 19, "gender": "nu" },
+        "femaleControlBranchId": 3,
+        "femaleControlBranchName": "Dần",
+        "femaleControlHostPresent": true,
+        "evaluatorStatusUnderRequiredDecisions": "NO_MATCH",
+        "evaluatorReason": "GENDER_MISMATCH:female",
+        "semanticDisposition": "DOES_NOT_APPLY",
+        "separateFemaleVersesInJ2": "J2:421-423 (左輔入女命吉兇訣 kept separate)"
+      },
+      {
+        "unitId": "P2:huu_bat:menh:1",
+        "starId": "huu_bat",
+        "headingLine": "J2:429",
+        "headingText": "右弼入男命吉兇訣",
+        "headingLfSha256": "b54f79c287c15efe3080a71aa7a04ca612f95dfceef2487276bf35ccdce84f55",
+        "predicateNativeSex": "male",
+        "femaleControlKey": "femaleControl",
+        "femaleControlInput": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 0, "gender": "nu" },
+        "femaleControlBranchId": 1,
+        "femaleControlBranchName": "Tí",
+        "femaleControlHostPresent": true,
+        "evaluatorStatusUnderRequiredDecisions": "NO_MATCH",
+        "evaluatorReason": "GENDER_MISMATCH:female",
+        "semanticDisposition": "DOES_NOT_APPLY",
+        "separateFemaleVersesInJ2": "None printed in J2 (J2 jumps from J2:431 to J2:432 右弼入限吉兇訣; general essay J2:428 has 女命會吉星旺夫益子)"
+      },
+      {
+        "unitId": "P2:kinh_duong:menh:1",
+        "starId": "kinh_duong",
+        "headingLine": "J2:456",
+        "headingText": "擎羊入男命吉兇訣",
+        "headingLfSha256": "a0a572c95e22be3a2e1e42cd6bcd3ad1e4ed5b45777e762c8b4b554dc38c4d90",
+        "predicateNativeSex": "male",
+        "femaleControlKey": "femaleControl",
+        "femaleControlInput": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 0, "gender": "nu" },
+        "femaleControlBranchId": 2,
+        "femaleControlBranchName": "Sửu",
+        "femaleControlHostPresent": true,
+        "evaluatorStatusUnderRequiredDecisions": "NO_MATCH",
+        "evaluatorReason": "GENDER_MISMATCH:female",
+        "semanticDisposition": "DOES_NOT_APPLY",
+        "separateFemaleVersesInJ2": "J2:460-461 (擎羊入女命吉兇訣 kept separate; note duplicate heading J2:462 is transit 擎羊守限細推詳)"
+      }
+    ],
+    "generalAndFemaleEssayUnits": [
+      {
+        "unitId": "P2:hoa_tinh:menh:1",
+        "starId": "hoa_tinh",
+        "headingLine": "J2:478",
+        "headingText": "火星",
+        "headingLfSha256": "dfbd8b22727ac5f4f7a8d8eb55b20d03dcb2747e4f9114c36173ac509b9662f6",
+        "predicateNativeSex": null,
+        "whyNoSoloMaleMenhHeadingInJ2": "J2 prints general essay 火星 (J2:478-480) and jumps directly to 火星入限吉兇訣 (J2:481) and paired 火鈴二星入男命吉兇訣 (J2:489).",
+        "femaleClauseInSource": "女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。",
+        "unsoftenedVietnameseParagraph": "Đối với nữ mệnh, nguyên văn Toàn Thư quyển 2 ghi lời luận nặng nề theo quan niệm xã hội xưa: tâm độc, trong khắc nghiệt ngoài giả tạo giảo hoạt, lấn chồng khắc con, không giữ phụ đạo, nhiều thị phi, dâm dục hạ tiện.",
+        "femaleHostControlKey": "unresolvedFemaleHostMatch",
+        "femaleHostControlStatusUnderRequiredDecisions": "UNRESOLVED",
+        "policyCompliance": ["OD-INTERP-01", "OD-INTERP-02"]
+      },
+      {
+        "unitId": "P2:linh_tinh:menh:1",
+        "starId": "linh_tinh",
+        "headingLine": "J2:484",
+        "headingText": "鈴星",
+        "headingLfSha256": "6133daf8ef5a2905e467415b973a391f0f606e9b098414d561a8173285045608",
+        "predicateNativeSex": null,
+        "whyNoSoloMaleMenhHeadingInJ2": "J2 prints general essay 鈴星 (J2:484-485) and jumps directly to 鈴星入限吉兇訣 (J2:486) and paired 火鈴二星入男命吉兇訣 (J2:489).",
+        "femaleClauseInSource": "女命性剛背六親，傷夫克子，遇吉始能豐足。",
+        "unsoftenedVietnameseParagraph": "Đối với nữ mệnh, nguyên văn Toàn Thư quyển 2 chép rằng tính cương, trái nghịch lục thân, thương chồng khắc con, gặp cát tinh mới được phong túc.",
+        "femaleHostControlKey": "unresolvedFemaleHostMatch",
+        "femaleHostControlStatusUnderRequiredDecisions": "UNRESOLVED",
+        "policyCompliance": ["OD-INTERP-01", "OD-INTERP-02"]
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "unitId": "P2:hoa_tinh:menh:1",
+      "candidateToken": "v3u-UDI6aG9hX3Rpbmg6bWVuaDox",
+      "starId": "hoa_tinh",
+      "palace": "menh",
+      "cell": "hoa_tinh:menh",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceVerification": {
+        "sourceKind": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "batchNSpanLines": "J2:478-480",
+        "batchNSpanStartLine": 478,
+        "batchNSpanEndLine": 480,
+        "batchNSpanLfSha256": "841ba938716a283770376132cae99f5033172facb69c117476887b86336ca782",
+        "cohortPrimaryLines": "J2:479-480",
+        "headingLine": 478,
+        "headingText": "火星",
+        "headingKind": "GENERAL_STAR_ESSAY_HEADING",
+        "lineBreakdown": [
+          {
+            "line": 478,
+            "role": "HEADING",
+            "text": "火星",
+            "lfSha256": "dfbd8b22727ac5f4f7a8d8eb55b20d03dcb2747e4f9114c36173ac509b9662f6"
+          },
+          {
+            "line": 479,
+            "role": "PRIMARY_ESSAY_GENERAL_AND_FEMALE",
+            "text": "火星，南鬥浮星。性剛強出眾，唇齒四肢有傷，毛發有異，形容各別。諸宮不美，惟貪狼廟旺同度，指日立邊功，為財官格， 利東南生人不利西北生人，及喜寅卯巳午生人為禍較輕，更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。 女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。",
+            "lfSha256": "98789e9d889775eaf4b4c8fbece11647d9bfbd7a053a5a596fb53f97bc89ccbc"
+          },
+          {
+            "line": 480,
+            "role": "BIRTH_YEAR_TRIAD_COMPANION_LINE",
+            "text": "寅午戌人宜，申子辰人陷災吝困頓，巳酉丑人得地吉，亥卯未人利益，吉多發福。",
+            "lfSha256": "cc4a91eb20f900012ff89062d4459fee6345d82aefb2aa1d11fdb7f52e1c98b3"
+          }
+        ],
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "genderVerification": {
+        "nativeSexOperand": null,
+        "appliesToMale": true,
+        "appliesToFemale": true,
+        "femaleNegativeControlDoesNotApply": false,
+        "unsoftenedFemaleClauseVerified": true,
+        "controls": {
+          "unresolvedHostMatch": { "gender": "nam", "branchId": 3, "branchName": "Dần", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "UNRESOLVED" },
+          "unresolvedFemaleHostMatch": { "gender": "nu", "branchId": 3, "branchName": "Dần", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "UNRESOLVED" },
+          "negative": { "gender": "nam", "branchId": 1, "branchName": "Tí", "hostPresent": false, "expectedStatusUnderRequiredDecisions": "NO_MATCH" }
+        }
+      },
+      "brightnessVerification": {
+        "inForbiddenBrightness5": true,
+        "declaresSupBrDecisionKey": false,
+        "hasBrightnessPredicateLeaf": false,
+        "sourceBrightnessTokens": ["廟旺", "陷", "得地", "利益"],
+        "ambiguityAnalysis": "J2:479 references 貪狼廟旺同度 (major-star Tham Lang brightness/co-presence) and J2:480 grades birth-year triads (寅午戌人宜, 申子辰人陷, 巳酉丑人得地, 亥卯未人利益) rather than palace branches. WQC/W1V/WS3 agree on the 9 palace branches W1V/WS3 list (卯未亥 omitted in W1V/WS3), making hoa_tinh the sole narrow Option B candidate in OD-SUPBR-EXT-01 only if Owner binds WQC/WS3 onto J2.",
+        "failClosedUnresolvedKey": "ESSAY_BEFORE_J2_553_SCOPE",
+        "failClosedUnresolvedReason": "ESSAY_BEFORE_J2_553_SCOPE_AND_BRIGHTNESS_NO_J2_TABLE_HOA_TINH"
+      },
+      "setMembershipAndSelfExclusion": {
+        "supSetGroup": "SUP-SISHA",
+        "hostMemberOfSupSetJi": false,
+        "hostMemberOfSupSetSisha": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Hỏa Tinh thuộc nhóm Tứ Sát nên không tự tính chính Hỏa Tinh (và sao đồng cung nếu có) vào tập Tứ Sát bổ trợ."
+      },
+      "unlockDecomposition": {
+        "netNewCell": "hoa_tinh:menh",
+        "requiredContracts": ["MDC-SUPCTX/1", "MDC-SUPSET/1"],
+        "requiredDecisions": ["MDC-SUPCTX/1#SUP-ZONE", "MDC-SUPSET/1#SUP-SISHA"],
+        "extraBlockerIds": ["OD-P3-COSTARS", "OD-SUP-VERB-HAO-01", "OD-SUPBR-EXT-01"],
+        "extraBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "BIRTH_REGION_DONG_NAM_XI_BEI",
+          "BIRTH_YEAR_TRIAD_J2_480",
+          "COSTAR_THAM_LANG_KINH_DUONG"
+        ],
+        "perRulingSubRequirements": {
+          "pre553MenhScope": {
+            "governingTrack": "OD-SUP-THAN-01 / VH-B3-05 (ESSAY_BEFORE_J2_553_SCOPE)",
+            "subRulingRequired": "PRE553_STAR_ESSAY_MENH_SCOPE_BINDING: Authorize binding pre-J2:553 solo star essay J2:478-480 (where J2 prints no solo 火星入男命吉兇訣) to natal hoa_tinh:menh while keeping J2:481-483 火星入限吉兇訣 and J2:489-495 火鈴二星 separate."
+          },
+          "odSupBrExt01": {
+            "decisionPackageId": "OD-SUPBR-EXT-01",
+            "targetedMatrixCellIndex": 13,
+            "subRulingRequired": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH — Under Option A, preserve fail-closed UNRESOLVED on J2:480 birth-year triad grades (寅午戌人..亥卯未人); or under Option B, rule whether J2:480 is a birth-year triad operand (BIRTH_YEAR_TRIAD_J2_480) distinct from WQC/WS3 12-branch palace brightness."
+          },
+          "odSupVerbHao01AndCostars": {
+            "decisionPackageId": "OD-SUP-VERB-HAO-01 + OD-P3-COSTARS",
+            "relatedClauseId": "VH-B3-05",
+            "subRulingRequired": "VH-1 / OD-P3-COSTARS: Rule co-star operands 貪狼廟旺同度 and 與擎羊同垣 (COSTAR_THAM_LANG_KINH_DUONG), quantifiers 吉多發福, birth-year subset 寅卯巳午生人, and extra-chart birth-region operand 東南生人/西北生人 (BIRTH_REGION_DONG_NAM_XI_BEI must remain non-evaluatable from birth time alone)."
+          }
+        }
+      },
+      "digests": {
+        "candidateDigestSha256": "a6ec4d77e0684399b9baf13d34a429fdd708ebba16191dffde3d3f09deb5670a",
+        "paragraphsSha256": "67ac6957842c8b72fff0d0dd20d64acd1b6a755168df7c9b4af29d5197bc95aa"
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:menh:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDptZW5oOjE",
+      "starId": "huu_bat",
+      "palace": "menh",
+      "cell": "huu_bat:menh",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceVerification": {
+        "sourceKind": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "batchNSpanLines": "J2:429-431",
+        "batchNSpanStartLine": 429,
+        "batchNSpanEndLine": 431,
+        "batchNSpanLfSha256": "064b98fba6553fcdc0b6ef516a71d29c26a8a676971059295a4964d9a9df34b3",
+        "cohortPrimaryLines": "J2:430-431",
+        "headingLine": 429,
+        "headingText": "右弼入男命吉兇訣",
+        "headingKind": "MALE_MENH_VERSE_HEADING",
+        "lineBreakdown": [
+          {
+            "line": 429,
+            "role": "HEADING",
+            "text": "右弼入男命吉兇訣",
+            "lfSha256": "b54f79c287c15efe3080a71aa7a04ca612f95dfceef2487276bf35ccdce84f55"
+          },
+          {
+            "line": 430,
+            "role": "MALE_MENH_PRIMARY_VERSE",
+            "text": "右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。",
+            "lfSha256": "ec8e50bb5ebbe10e308c43e7ad28287107c30bf1b1142543b4be01d702322472"
+          },
+          {
+            "line": 431,
+            "role": "MALE_MENH_COUNTER_VERSE",
+            "text": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+            "lfSha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef"
+          }
+        ],
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "genderVerification": {
+        "nativeSexOperand": "male",
+        "appliesToMale": true,
+        "appliesToFemale": false,
+        "femaleNegativeControlDoesNotApply": true,
+        "unsoftenedFemaleClauseVerified": false,
+        "controls": {
+          "unresolvedHostMatch": { "gender": "nam", "branchId": 1, "branchName": "Tí", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "UNRESOLVED" },
+          "femaleControl": { "gender": "nu", "branchId": 1, "branchName": "Tí", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "NO_MATCH", "semanticDisposition": "DOES_NOT_APPLY" },
+          "negative": { "gender": "nam", "branchId": 12, "branchName": "Hợi", "hostPresent": false, "expectedStatusUnderRequiredDecisions": "NO_MATCH" }
+        }
+      },
+      "brightnessVerification": {
+        "inForbiddenBrightness5": true,
+        "declaresSupBrDecisionKey": false,
+        "hasBrightnessPredicateLeaf": false,
+        "sourceBrightnessTokens": [],
+        "ambiguityAnalysis": "J2:430-431 contains zero brightness tokens, while general essay J2:428 mentions 入廟厚重清秀耿直 without any 12-branch table in J2, WQC, W1C, W1V, WS3, or starStatus.json (W1V/WS3 only mention 卯酉二陷宮 inside a co-star verse 右弼天相福來臨). huu_bat is strictly locked in FORBIDDEN_BRIGHTNESS_5.",
+        "failClosedUnresolvedKey": "ESSAY_BEFORE_J2_553_SCOPE",
+        "failClosedUnresolvedReason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_430_431_HUO_JI_SHA_COU"
+      },
+      "setMembershipAndSelfExclusion": {
+        "supSetGroup": "SUP-JI",
+        "hostMemberOfSupSetJi": true,
+        "hostMemberOfSupSetSisha": false,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Hữu Bật thuộc tập cát tinh bổ trợ nên không tự tính chính Hữu Bật (và sao đồng cung nếu có) vào tập cát tinh bổ trợ."
+      },
+      "unlockDecomposition": {
+        "netNewCell": "huu_bat:menh",
+        "requiredContracts": ["MDC-SUPCTX/1", "MDC-SUPSET/1"],
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "extraBlockerIds": ["OD-SUP-VERB-HAO-01", "OD-SUPBR-EXT-01"],
+        "extraBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "HAO_KY_IDENTITY",
+          "TAIL_VERB_COU_UNRESOLVED"
+        ],
+        "perRulingSubRequirements": {
+          "pre553MenhScope": {
+            "governingTrack": "OD-SUP-THAN-01 / VH-B3-05 (ESSAY_BEFORE_J2_553_SCOPE)",
+            "subRulingRequired": "PRE553_MALE_VERSE_PAIR_SCOPE: Authorize binding paired pre-J2:553 male Mệnh verses J2:430-431 under J2:429 右弼入男命吉兇訣 (命逢 / 入命宮) to natal male huu_bat:menh."
+          },
+          "odSupBrExt01": {
+            "decisionPackageId": "OD-SUPBR-EXT-01",
+            "targetedMatrixCellIndex": 11,
+            "subRulingRequired": "BRIGHTNESS_NO_J2_TABLE:HUU_BAT — Confirm Option A non-invocation of SUP-BR on huu_bat:menh (J2:430-431 prints no brightness condition; J2:428 入廟 stays in general essay scope)."
+          },
+          "odSupVerbHao01": {
+            "decisionPackageId": "OD-SUP-VERB-HAO-01",
+            "relatedClauseIds": ["VH-1", "VH-2", "VH-B3-05"],
+            "subRulingRequired": "VH-1 + VH-2: (1) Under VH-2, rule 忌 in J2:430 若無火忌羊陀會 (HAO_KY_IDENTITY -> MDC-D3/1#L-10 5-profile unanimous hoa_ky agreement with Canh/Tân/Nhâm fail-closed); (2) Under VH-1, rule bare 殺湊 and explicit 羊陀空劫三方湊 in J2:431 (TAIL_VERB_COU_UNRESOLVED)."
+          }
+        }
+      },
+      "digests": {
+        "candidateDigestSha256": "03d68aedd5e9f38afec58dc6fdf5c71fac3b46f966b2afb01c86e2bf38ddc1af",
+        "paragraphsSha256": "ea1c9c60718eb441d8c195b9998d574e528a39f1374ada29b8521f3c5029283a"
+      }
+    },
+    {
+      "unitId": "P2:kinh_duong:menh:1",
+      "candidateToken": "v3u-UDI6a2luaF9kdW9uZzptZW5oOjE",
+      "starId": "kinh_duong",
+      "palace": "menh",
+      "cell": "kinh_duong:menh",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceVerification": {
+        "sourceKind": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "batchNSpanLines": "J2:456-459",
+        "batchNSpanStartLine": 456,
+        "batchNSpanEndLine": 459,
+        "batchNSpanLfSha256": "e0f39574cbf26645289b6a3645fc901113d7d2062231e08f1b4398cee211fdfd",
+        "cohortPrimaryLines": "J2:458-459",
+        "headingLine": 456,
+        "headingText": "擎羊入男命吉兇訣",
+        "headingKind": "MALE_MENH_VERSE_HEADING",
+        "lineBreakdown": [
+          {
+            "line": 456,
+            "role": "HEADING",
+            "text": "擎羊入男命吉兇訣",
+            "lfSha256": "a0a572c95e22be3a2e1e42cd6bcd3ad1e4ed5b45777e762c8b4b554dc38c4d90"
+          },
+          {
+            "line": 457,
+            "role": "MALE_MENH_PLACEMENT_INTRO_VERSE",
+            "text": "祿前一位安擎羊，上將逢之福祿加，更得貴人相守照，兵權萬裏壯皇家。",
+            "lfSha256": "aebdebf0b65d6786956ebfb84e2e532fcafffa8fe53d80340534071ac1484150"
+          },
+          {
+            "line": 458,
+            "role": "MALE_MENH_PRIMARY_VERSE",
+            "text": "擎羊守命性剛強，四墓生人福壽長，若得紫府來會合，須知財谷富倉箱。",
+            "lfSha256": "be9b578a00fee1797c9afa90c602088332b95c8bf5738e1467106480d47550ba"
+          },
+          {
+            "line": 459,
+            "role": "MALE_MENH_COUNTER_VERSE_XIAN_GONG",
+            "text": "擎羊一曜落閑宮，陀火沖兮便是兇，更若身命同劫殺，定然夭絕在途中。",
+            "lfSha256": "8aeb0239257208df01ea9ee684ce4aa45b6c05177e1e2129820d2019862f0025"
+          }
+        ],
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "genderVerification": {
+        "nativeSexOperand": "male",
+        "appliesToMale": true,
+        "appliesToFemale": false,
+        "femaleNegativeControlDoesNotApply": true,
+        "unsoftenedFemaleClauseVerified": false,
+        "controls": {
+          "unresolvedHostMatch": { "gender": "nam", "branchId": 2, "branchName": "Sửu", "hostPresent": true, "kinhDuongGrade": "入廟", "expectedStatusUnderRequiredDecisions": "UNRESOLVED" },
+          "femaleControl": { "gender": "nu", "branchId": 2, "branchName": "Sửu", "hostPresent": true, "kinhDuongGrade": "入廟", "expectedStatusUnderRequiredDecisions": "NO_MATCH", "semanticDisposition": "DOES_NOT_APPLY" },
+          "negative": { "gender": "nam", "branchId": 1, "branchName": "Tí", "hostPresent": false, "expectedStatusUnderRequiredDecisions": "NO_MATCH" }
+        }
+      },
+      "brightnessVerification": {
+        "inForbiddenBrightness5": false,
+        "declaresSupBrDecisionKey": true,
+        "hasBrightnessPredicateLeaf": false,
+        "sourceBrightnessTokens": ["閑宮"],
+        "ambiguityAnalysis": "kinh_duong is covered in supbr-j2-wave3.v1.json for 入廟 (辰戌丑未, J2:454) and 陷地 (子午卯酉, J2:455), with 寅申巳亥 unreachable by 祿前一位 placement geometry. However, J2:459 prints 擎羊一曜落閑宮, and the J2:56-60 落閑宮 section lists only 8 major stars (紫微, 貪狼, 天相, 七殺, 天梁, 天機, 破軍, 武曲) with zero entry for 擎羊. Therefore 閑宮 is unmapped (KINH_DUONG_MENH_XIAN_GONG_GRADE_UNMAPPED / UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG) and fails closed.",
+        "failClosedUnresolvedKey": "ESSAY_BEFORE_J2_553_SCOPE",
+        "failClosedUnresolvedReason": "ESSAY_BEFORE_J2_553_SCOPE_AND_UNMAPPED_XIAN_GONG_J2_459"
+      },
+      "setMembershipAndSelfExclusion": {
+        "supSetGroup": "SUP-SISHA",
+        "hostMemberOfSupSetJi": false,
+        "hostMemberOfSupSetSisha": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Kình Dương thuộc nhóm Tứ Sát nên không tự tính chính Kình Dương (và sao đồng cung nếu có) vào tập Tứ Sát bổ trợ."
+      },
+      "unlockDecomposition": {
+        "netNewCell": "kinh_duong:menh",
+        "requiredContracts": ["MDC-SUPBR/1", "MDC-SUPCTX/1", "MDC-SUPSET/1"],
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "extraBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-THAN-01",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "extraBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG",
+          "BIRTH_YEAR_BRANCH_SI_MU",
+          "COSTAR_RELATION_SCOPE",
+          "THAN_SCOPE_SHEN_MING"
+        ],
+        "perRulingSubRequirements": {
+          "odSupThan01": {
+            "decisionPackageId": "OD-SUP-THAN-01",
+            "subRulingsRequired": [
+              "ESSAY_BEFORE_J2_553_SCOPE: Authorize binding pre-J2:553 male Mệnh verses J2:457-459 under J2:456 擎羊入男命吉兇訣 (while excluding duplicate heading J2:462 擎羊守限細推詳).",
+              "Q1b / THAN_SCOPE_SHEN_MING: Rule compound 身命 in J2:459 更若身命同劫殺 (whether Mệnh-only arm evaluates or 身命 requires dual Mệnh/Thân evaluation)."
+            ]
+          },
+          "odSupBrExt01": {
+            "decisionPackageId": "OD-SUPBR-EXT-01",
+            "subRulingRequired": "KINH_DUONG_MENH_XIAN_GONG_GRADE_UNMAPPED (UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG): Rule whether 落閑宮 in J2:459 is treated as poetic synonym for 落陷 (子午卯酉 per J2:455) or kept fail-closed UNRESOLVED because 擎羊 is absent from J2:56-60."
+          },
+          "odSupVerbHao01AndCostars": {
+            "decisionPackageId": "OD-SUP-VERB-HAO-01 + OD-P3-COSTARS",
+            "relatedClauseIds": ["VH-1", "VH-3", "VH-B3-05"],
+            "subRulingRequired": "VH-1 + VH-3 + OD-P3-COSTARS: Rule (1) 四墓生人 (BIRTH_YEAR_BRANCH_SI_MU: 辰戌丑未 birth year), (2) 貴人相守照 and 紫府來會合 (COSTAR_RELATION_SCOPE), and (3) 同劫殺 in J2:459 (dia_kiep + that_sat/kiep_sat identity under VH-3)."
+          }
+        }
+      },
+      "digests": {
+        "candidateDigestSha256": "377cd5175bb7e2529d1114bc6c7b30e6d4e13d98bf7a001a28c569875bcdbccf",
+        "paragraphsSha256": "fa740da69e2d9bea47a6d625756264e6c511458cb780efe793fd51541f547326"
+      }
+    },
+    {
+      "unitId": "P2:linh_tinh:menh:1",
+      "candidateToken": "v3u-UDI6bGluaF90aW5oOm1lbmg6MQ",
+      "starId": "linh_tinh",
+      "palace": "menh",
+      "cell": "linh_tinh:menh",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceVerification": {
+        "sourceKind": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "batchNSpanLines": "J2:484-485",
+        "batchNSpanStartLine": 484,
+        "batchNSpanEndLine": 485,
+        "batchNSpanLfSha256": "0623fe263eb5b68c1c650f10619ebe444dd0f322723d20a12b045ac27fc299ea",
+        "cohortPrimaryLines": "J2:485",
+        "headingLine": 484,
+        "headingText": "鈴星",
+        "headingKind": "GENERAL_STAR_ESSAY_HEADING",
+        "lineBreakdown": [
+          {
+            "line": 484,
+            "role": "HEADING",
+            "text": "鈴星",
+            "lfSha256": "6133daf8ef5a2905e467415b973a391f0f606e9b098414d561a8173285045608"
+          },
+          {
+            "line": 485,
+            "role": "PRIMARY_ESSAY_GENERAL_AND_FEMALE",
+            "text": "鈴星火，南鬥浮星。性毒形神破相，膽大出眾，宜寅午戌人權貴，亦利東南生人限行福厚，西北生人限行成敗，雖富貴亦不耐久， 入廟遇貪狼武曲，威鎮邊夷，更會紫府左右不貴即富， 如居陷地夭折破相延壽，或離祖重拜父母。 女命性剛背六親，傷夫克子，遇吉始能豐足。",
+            "lfSha256": "366910fc5390945fda7253ae9567812165e8b51ad9a522152a253ba415050301"
+          }
+        ],
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "genderVerification": {
+        "nativeSexOperand": null,
+        "appliesToMale": true,
+        "appliesToFemale": true,
+        "femaleNegativeControlDoesNotApply": false,
+        "unsoftenedFemaleClauseVerified": true,
+        "controls": {
+          "unresolvedHostMatch": { "gender": "nam", "branchId": 12, "branchName": "Hợi", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "UNRESOLVED" },
+          "unresolvedFemaleHostMatch": { "gender": "nu", "branchId": 12, "branchName": "Hợi", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "UNRESOLVED" },
+          "negative": { "gender": "nam", "branchId": 1, "branchName": "Tí", "hostPresent": false, "expectedStatusUnderRequiredDecisions": "NO_MATCH" }
+        }
+      },
+      "brightnessVerification": {
+        "inForbiddenBrightness5": true,
+        "declaresSupBrDecisionKey": false,
+        "hasBrightnessPredicateLeaf": false,
+        "sourceBrightnessTokens": ["入廟", "陷地"],
+        "ambiguityAnalysis": "J2:485 branches on 入廟遇貪狼武曲 vs 如居陷地夭折破相延壽, but J2 prints zero 12-branch table for linh_tinh. Across primary witnesses, Ming W1V (廟寅卯午戌 地辰巳未申 陷子丑酉亥) clashes with Qing WQC/WS3 (廟寅午戌 得地丑巳酉 利益卯未亥 落陷子辰申) on 6 of 12 branches including 5 hard polarity reversals at 丑, 辰, 申, 酉, 亥. Hence linh_tinh is strictly in FORBIDDEN_BRIGHTNESS_5.",
+        "failClosedUnresolvedKey": "ESSAY_BEFORE_J2_553_SCOPE",
+        "failClosedUnresolvedReason": "ESSAY_BEFORE_J2_553_SCOPE_AND_BRIGHTNESS_NO_J2_TABLE_LINH_TINH"
+      },
+      "setMembershipAndSelfExclusion": {
+        "supSetGroup": "SUP-SISHA",
+        "hostMemberOfSupSetJi": false,
+        "hostMemberOfSupSetSisha": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Linh Tinh thuộc nhóm Tứ Sát nên không tự tính chính Linh Tinh (và sao đồng cung nếu có) vào tập Tứ Sát bổ trợ."
+      },
+      "unlockDecomposition": {
+        "netNewCell": "linh_tinh:menh",
+        "requiredContracts": ["MDC-SUPCTX/1", "MDC-SUPSET/1"],
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "extraBlockerIds": ["OD-P3-COSTARS", "OD-SUP-VERB-HAO-01", "OD-SUPBR-EXT-01"],
+        "extraBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+          "BIRTH_YEAR_TRIAD_YIN_WU_XU",
+          "BIRTH_REGION_DONG_NAM_XI_BEI",
+          "COSTAR_THAM_VU_TU_PHU_TA_HUU"
+        ],
+        "perRulingSubRequirements": {
+          "pre553MenhScope": {
+            "governingTrack": "OD-SUP-THAN-01 / VH-B3-05 (ESSAY_BEFORE_J2_553_SCOPE)",
+            "subRulingRequired": "PRE553_STAR_ESSAY_MENH_SCOPE_BINDING: Authorize binding pre-J2:553 solo star essay J2:484-485 (where J2 prints no solo 鈴星入男命吉兇訣) to natal linh_tinh:menh while keeping J2:486-488 鈴星入限吉兇訣 and J2:489-495 火鈴二星 separate."
+          },
+          "odSupBrExt01": {
+            "decisionPackageId": "OD-SUPBR-EXT-01",
+            "targetedMatrixCellIndex": 19,
+            "subRulingRequired": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH — Keep fail-closed under Option A unless Owner explicitly selects a secondary witness profile resolving the 6-branch Ming W1V vs Qing WQC/WS3 conflict (丑, 卯, 辰, 申, 酉, 亥)."
+          },
+          "odSupVerbHao01AndCostars": {
+            "decisionPackageId": "OD-SUP-VERB-HAO-01 + OD-P3-COSTARS",
+            "relatedClauseIds": ["VH-1", "VH-B3-05"],
+            "subRulingRequired": "VH-1 + OD-P3-COSTARS: Rule verb 遇 in 遇貪狼武曲 and 遇吉始能豐足, multi-star conjunction 會紫府左右 (COSTAR_THAM_VU_TU_PHU_TA_HUU), birth-year triad 宜寅午戌人 (BIRTH_YEAR_TRIAD_YIN_WU_XU), and extra-chart birth-region operand 東南生人/西北生人."
+          }
+        }
+      },
+      "digests": {
+        "candidateDigestSha256": "10f0545a8324348991d10acb87c2387010bbd6164c3df1b778220c6a3ca0bfaa",
+        "paragraphsSha256": "7e9a950308d15d241350760ceace60062d238b282e5557e7399cf1ec255fb85f"
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:menh:1",
+      "candidateToken": "v3u-UDI6dGFfcGh1Om1lbmg6MQ",
+      "starId": "ta_phu",
+      "palace": "menh",
+      "cell": "ta_phu:menh",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceVerification": {
+        "sourceKind": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "batchNSpanLines": "J2:418-420",
+        "batchNSpanStartLine": 418,
+        "batchNSpanEndLine": 420,
+        "batchNSpanLfSha256": "dfc8f6fc6bc406c307a7e36916456650e74e1c436f912ec6ebcb6cbf559683b4",
+        "cohortPrimaryLines": "J2:419-420",
+        "headingLine": 418,
+        "headingText": "左輔入男命吉兇訣",
+        "headingKind": "MALE_MENH_VERSE_HEADING",
+        "lineBreakdown": [
+          {
+            "line": 418,
+            "role": "HEADING",
+            "text": "左輔入男命吉兇訣",
+            "lfSha256": "8d0aa5a125469ec9f5e9899acbbc21477c3275d5eb3d3969566e5681e22cc510"
+          },
+          {
+            "line": 419,
+            "role": "MALE_MENH_PRIMARY_VERSE",
+            "text": "左輔尊星能降福，風流敦厚通今古，紫府祿權貪武會，文官武職多清貴。",
+            "lfSha256": "aeb4004ba601160007c9146e504dcf09daa2694bd721a7cd636e24e9d596bc84"
+          },
+          {
+            "line": 420,
+            "role": "MALE_MENH_COUNTER_VERSE",
+            "text": "羊陀火鈴三方照，縱有財官非吉兆，廉貞破巨更來沖，若不傷殘終是夭。",
+            "lfSha256": "043764297976098ae23a2eb8ee4d281769572d9edcaea5cda41cb7dc36ce10a0"
+          }
+        ],
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "genderVerification": {
+        "nativeSexOperand": "male",
+        "appliesToMale": true,
+        "appliesToFemale": false,
+        "femaleNegativeControlDoesNotApply": true,
+        "unsoftenedFemaleClauseVerified": false,
+        "controls": {
+          "unresolvedHostMatch": { "gender": "nam", "branchId": 3, "branchName": "Dần", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "UNRESOLVED" },
+          "femaleControl": { "gender": "nu", "branchId": 3, "branchName": "Dần", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "NO_MATCH", "semanticDisposition": "DOES_NOT_APPLY" },
+          "negative": { "gender": "nam", "branchId": 1, "branchName": "Tí", "hostPresent": false, "expectedStatusUnderRequiredDecisions": "NO_MATCH" }
+        }
+      },
+      "brightnessVerification": {
+        "inForbiddenBrightness5": true,
+        "declaresSupBrDecisionKey": false,
+        "hasBrightnessPredicateLeaf": false,
+        "sourceBrightnessTokens": [],
+        "ambiguityAnalysis": "J2:419-420 contains zero brightness tokens, while general essay J2:417 mentions 旺宮有暗痣，三殺如陷地 without any 12-branch table in J2, WQC, W1C (explicitly absent at w1_juan3_K.txt#L202), W1V, WS3, or starStatus.json. ta_phu is strictly locked in FORBIDDEN_BRIGHTNESS_5.",
+        "failClosedUnresolvedKey": "ESSAY_BEFORE_J2_553_SCOPE",
+        "failClosedUnresolvedReason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_419_420_SANFANG_CHONG"
+      },
+      "setMembershipAndSelfExclusion": {
+        "supSetGroup": "SUP-JI",
+        "hostMemberOfSupSetJi": true,
+        "hostMemberOfSupSetSisha": false,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Tả Phù thuộc tập cát tinh bổ trợ nên không tự tính chính Tả Phù (và sao đồng cung nếu có) vào tập cát tinh bổ trợ."
+      },
+      "unlockDecomposition": {
+        "netNewCell": "ta_phu:menh",
+        "requiredContracts": ["MDC-SUPCTX/1", "MDC-SUPSET/1"],
+        "requiredDecisions": ["MDC-SUPCTX/1#SUP-ZONE", "MDC-SUPSET/1#SUP-JI"],
+        "extraBlockerIds": ["OD-P3-COSTARS", "OD-SUP-VERB-HAO-01", "OD-SUPBR-EXT-01"],
+        "extraBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "COSTAR_RELATION_SCOPE",
+          "QUYEN_LOC_IDENTITY",
+          "SAN_FANG_ZHAO_AND_CHONG_SCOPE"
+        ],
+        "perRulingSubRequirements": {
+          "pre553MenhScope": {
+            "governingTrack": "OD-SUP-THAN-01 / VH-B3-05 (ESSAY_BEFORE_J2_553_SCOPE)",
+            "subRulingRequired": "PRE553_MALE_VERSE_PAIR_SCOPE: Authorize binding paired pre-J2:553 male Mệnh verses J2:419-420 under J2:418 左輔入男命吉兇訣 to natal male ta_phu:menh."
+          },
+          "odSupBrExt01": {
+            "decisionPackageId": "OD-SUPBR-EXT-01",
+            "targetedMatrixCellIndex": 8,
+            "subRulingRequired": "BRIGHTNESS_NO_J2_TABLE:TA_PHU — Confirm Option A non-invocation of SUP-BR on ta_phu:menh (zero witness table exists anywhere in the repository; J2:419-420 prints no brightness condition)."
+          },
+          "odSupVerbHao01AndCostars": {
+            "decisionPackageId": "OD-SUP-VERB-HAO-01 + OD-P3-COSTARS",
+            "relatedClauseIds": ["VH-1", "VH-B3-05"],
+            "subRulingRequired": "VH-1 + OD-P3-COSTARS: Rule (1) multi-star conjunction 紫府祿權貪武會 (COSTAR_RELATION_SCOPE + QUYEN_LOC_IDENTITY whether 祿 = loc_ton | hoa_loc and 權 = hoa_quyen), and (2) explicit zone verbs 羊陀火鈴三方照 and 廉貞破巨更來沖 in J2:420 (SAN_FANG_ZHAO_AND_CHONG_SCOPE)."
+          }
+        }
+      },
+      "digests": {
+        "candidateDigestSha256": "54e66136e913d8d2e215c4ea91777254f470adb62ed66e14c0a41508504790c8",
+        "paragraphsSha256": "8103ef731519e8259eb315809d4e68cb504758845f2fd77d0962bf48bbd5e870"
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:menh:1",
+      "candidateToken": "v3u-UDI6dmFuX3h1b25nOm1lbmg6MQ",
+      "starId": "van_xuong",
+      "palace": "menh",
+      "cell": "van_xuong:menh",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceVerification": {
+        "sourceKind": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "batchNSpanLines": "J2:393-395",
+        "batchNSpanStartLine": 393,
+        "batchNSpanEndLine": 395,
+        "batchNSpanLfSha256": "f340152bc6eb21fc9883279a2265dce693ee813193fb9387fe8c7ee485af561e",
+        "cohortPrimaryLines": "J2:394-395",
+        "headingLine": 393,
+        "headingText": "文昌入男命吉兇訣",
+        "headingKind": "MALE_MENH_VERSE_HEADING",
+        "lineBreakdown": [
+          {
+            "line": 393,
+            "role": "HEADING",
+            "text": "文昌入男命吉兇訣",
+            "lfSha256": "e4a248d7b36d0ef812e796f7b86d436c50f88b68e009dbf63eb2f7cea238340d"
+          },
+          {
+            "line": 394,
+            "role": "MALE_MENH_PRIMARY_VERSE",
+            "text": "文昌坐命旺宮臨，誌大財高抵萬金，文藝精華心壯大，須教平步上青雲。",
+            "lfSha256": "6b988fff0f5e7615ab50b4912f4453ed6f54b3b100d6cfcb01341b8a2379f73d"
+          },
+          {
+            "line": 395,
+            "role": "MALE_MENH_COUNTER_VERSE",
+            "text": "文昌守命亦非常，限不夭傷福壽長，只怕限沖逢火忌，須教夭折帶刑傷。",
+            "lfSha256": "136e273ca96f6466a6bce9d780d8602bcd4a151bac02a62a88b790998a756dbd"
+          }
+        ],
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "genderVerification": {
+        "nativeSexOperand": "male",
+        "appliesToMale": true,
+        "appliesToFemale": false,
+        "femaleNegativeControlDoesNotApply": true,
+        "unsoftenedFemaleClauseVerified": false,
+        "controls": {
+          "unresolvedHostMatch": { "gender": "nam", "branchId": 11, "branchName": "Tuất", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "UNRESOLVED" },
+          "femaleControl": { "gender": "nu", "branchId": 11, "branchName": "Tuất", "hostPresent": true, "expectedStatusUnderRequiredDecisions": "NO_MATCH", "semanticDisposition": "DOES_NOT_APPLY" },
+          "negative": { "gender": "nam", "branchId": 1, "branchName": "Tí", "hostPresent": false, "expectedStatusUnderRequiredDecisions": "NO_MATCH" }
+        }
+      },
+      "brightnessVerification": {
+        "inForbiddenBrightness5": true,
+        "declaresSupBrDecisionKey": false,
+        "hasBrightnessPredicateLeaf": false,
+        "sourceBrightnessTokens": ["旺宮"],
+        "ambiguityAnalysis": "J2:394 requires 文昌坐命旺宮臨, but J2:389-392 lists only 得地 (寅午戌, 申子辰), 入廟 (巳酉丑), and 利益 (亥卯未) with ZERO 旺宮 or 陷地 branch. Moreover, WQC/W1C/W1V/WS3 grade 寅午戌 as 落陷/失陷/陷 (direct polarity reversal vs J2:389 得地) and W1C grades 卯 as 旺 vs J2/WQC 利益. Hence van_xuong is strictly in FORBIDDEN_BRIGHTNESS_5.",
+        "failClosedUnresolvedKey": "ESSAY_BEFORE_J2_553_SCOPE",
+        "failClosedUnresolvedReason": "ESSAY_BEFORE_J2_553_SCOPE_AND_VAN_XUONG_NO_J2_WANG_TABLE_AND_J2_395"
+      },
+      "setMembershipAndSelfExclusion": {
+        "supSetGroup": "SUP-JI",
+        "hostMemberOfSupSetJi": true,
+        "hostMemberOfSupSetSisha": false,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Văn Xương thuộc tập cát tinh bổ trợ nên không tự tính chính Văn Xương (và sao đồng cung nếu có) vào tập cát tinh bổ trợ."
+      },
+      "unlockDecomposition": {
+        "netNewCell": "van_xuong:menh",
+        "requiredContracts": ["MDC-SUPCTX/1", "MDC-SUPSET/1"],
+        "requiredDecisions": ["MDC-SUPCTX/1#SUP-ZONE", "MDC-SUPSET/1#SUP-JI"],
+        "extraBlockerIds": ["OD-SUP-VERB-HAO-01", "OD-SUPBR-EXT-01"],
+        "extraBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "BRIGHTNESS_NO_J2_TABLE:VAN_XUONG",
+          "TAIL_VERB_PHUNG_UNRESOLVED",
+          "HAO_KY_IDENTITY",
+          "TEMPORAL_XIAN_CHONG_SCOPE"
+        ],
+        "perRulingSubRequirements": {
+          "pre553MenhScope": {
+            "governingTrack": "OD-SUP-THAN-01 / VH-B3-05 (ESSAY_BEFORE_J2_553_SCOPE)",
+            "subRulingRequired": "PRE553_MALE_VERSE_PAIR_SCOPE: Authorize binding paired pre-J2:553 male Mệnh verses J2:394-395 under J2:393 文昌入男命吉兇訣 (文昌坐命 / 文昌守命) to natal male van_xuong:menh."
+          },
+          "odSupBrExt01": {
+            "decisionPackageId": "OD-SUPBR-EXT-01",
+            "targetedMatrixCellIndex": 1,
+            "subRulingRequired": "BRIGHTNESS_NO_J2_TABLE:VAN_XUONG — Keep fail-closed under Option A, or under Option B rule how J2:394 旺宮 maps onto J2:389-392 (which has only 入廟/得地/利益 and clashes with WQC/W1C/W1V/WS3 at 寅午戌 and 卯)."
+          },
+          "odSupVerbHao01": {
+            "decisionPackageId": "OD-SUP-VERB-HAO-01",
+            "relatedClauseIds": ["VH-1", "VH-2", "VH-B3-05"],
+            "subRulingRequired": "VH-1 + VH-2: In J2:395 只怕限沖逢火忌, rule (1) verb 逢 (TAIL_VERB_PHUNG_UNRESOLVED under VH-1), (2) 忌 in 火忌 (HAO_KY_IDENTITY under VH-2), and (3) whether transit warning 限沖 (TEMPORAL_XIAN_CHONG_SCOPE) acts as a natal exclusion or a temporal caution note."
+          }
+        }
+      },
+      "digests": {
+        "candidateDigestSha256": "282c680fc5568c32c2e3dbe3b5fe3cb87d6078be1972812f700622c393110b45",
+        "paragraphsSha256": "f9da5045fe12591f02b513808a2e7d0e2383c8d90a0adc5ed0e111d5c78a79b7"
+      }
+    }
+  ]
+}
