@@ -3,21 +3,34 @@ import assert from 'node:assert/strict';
 
 import {
     FD_P3_28_PILOT_VERSION,
+    FD_P3_28_PARITY_SCHEMA,
     FD_P3_28_DEFINITION_ID,
     FD_P3_28_FORMATION_ID,
     FD_P3_28_FORMATION_NAME,
     FD_P3_28_LOCATOR,
     FD_P3_28_CANDIDATE_ID,
+    FD_P3_28_UNIT_ID,
     FD_P3_28_SUPERSEDED_CANDIDATE_ID,
     FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1,
     FD_P3_28_EXPECTED_PASSAGE_DIGEST,
     FD_P3_28_EXPECTED_DECISION_SHA256,
+    FD_P3_28_AUTHORED_PACKAGE_PATH,
     FD_P3_28_PILOT_GOVERNANCE_LOCKS,
     FD_P3_28_PILOT_WITNESSES,
+    FD_P3_28_WITNESS_CATALOG,
     inspectFdP328PilotArtifacts,
     evaluateFdP328OnChart,
+    evaluateP3PilotStructuralMatch,
+    verifyFdP328PublicPrivateParity,
+    verifyFdP328PilotReadiness,
     runFdP328PilotDemonstration,
 } from '../private/integrationHub/fdP328Pilot.js';
+import {
+    PILOT_WITNESS_SPECS,
+    EXPECTED_J1_145_SHA256,
+    EXPECTED_J2_278_SHA256,
+    EXPECTED_D2_RECORD_SHA256,
+} from '../src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
 import {
     createInertSimulationToken,
 } from '../private/integrationHub/index.js';
@@ -503,4 +516,285 @@ test('W5-3.7: runFdP328PilotDemonstration executes end-to-end deterministically 
         ).state,
         'VIOLATED'
     );
+    assert.equal(run1.publicPrivateParity.ok, true);
+    assert.equal(run1.publicPrivateParity.parityVerified, true);
 });
+
+test('W6-WS04.1: FD_P3_28_AUTHORED_PACKAGE_PATH and verifyFdP328PublicPrivateParity verify Dimension 1 (Identity) and Dimension 2 (Definition & Source Digests)', () => {
+    assert.equal(
+        FD_P3_28_AUTHORED_PACKAGE_PATH,
+        'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json'
+    );
+    assert.equal(FD_P3_28_UNIT_ID, 'P3:formation:phiem_thuy_dao_hoa:1');
+
+    const parity1 = verifyFdP328PublicPrivateParity();
+    const parity2 = verifyFdP328PublicPrivateParity();
+
+    assertDeeplyFrozen(parity1);
+    assert.equal(parity1.ok, true);
+    assert.equal(parity1.parityVerified, true);
+    assert.equal(parity1.schema, FD_P3_28_PARITY_SCHEMA);
+    assert.equal(parity1.status, 'PARITY_VERIFIED_INERT_WITHHELD');
+    assert.equal(parity1.publication, 'WITHHELD');
+    assert.equal(parity1.editorialRelease, 'WITHHELD');
+    assert.equal(parity1.reviewStatus, 'NOT_REVIEWED');
+    assert.equal(parity1.interpretationAllowed, false);
+    assert.equal(parity1.publicExposure, false);
+    assert.equal(parity1.defaultSchoolProfileId, 'vn-tam-hop-default');
+    assert.equal(parity1.parityDigest, parity2.parityDigest);
+    assert.deepEqual(parity1, parity2);
+
+    // Dimension 1: Formation & Candidate Identity Parity
+    const dim1 = parity1.dimensions.identityParity;
+    assert.equal(dim1.ok, true);
+    assert.equal(dim1.formationId, 'FD-P3-28');
+    assert.equal(dim1.definitionId, 'FD-P3-28');
+    assert.equal(dim1.internalFormationId, 'combo_28');
+    assert.equal(dim1.candidateId, 'P3C-28-02');
+    assert.equal(dim1.unitId, 'P3:formation:phiem_thuy_dao_hoa:1');
+    assert.equal(dim1.canonicalNameVi, 'Phiếm Thủy Đào Hoa');
+    assert.equal(dim1.palaceId, 'menh');
+    assert.deepEqual(dim1.public, dim1.private);
+
+    // Dimension 2: Definition & Source Digest Parity
+    const dim2 = parity1.dimensions.digestParity;
+    assert.equal(dim2.ok, true);
+    assert.equal(dim2.definitionDigestV1.matched, true);
+    assert.equal(dim2.definitionDigestV1.expected, FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1);
+    assert.equal(dim2.definitionDigestV1.publicAuthored, FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1);
+    assert.equal(dim2.definitionDigestV1.privateWithheld, FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1);
+
+    assert.equal(dim2.passageDigest.matched, true);
+    assert.equal(dim2.passageDigest.expected, FD_P3_28_EXPECTED_PASSAGE_DIGEST);
+    assert.equal(dim2.passageDigest.publicAuthored, FD_P3_28_EXPECTED_PASSAGE_DIGEST);
+    assert.equal(dim2.passageDigest.privateWithheld, FD_P3_28_EXPECTED_PASSAGE_DIGEST);
+
+    assert.equal(dim2.j1_145.matched, true);
+    assert.equal(dim2.j1_145.spanSha256, EXPECTED_J1_145_SHA256);
+    assert.equal(
+        dim2.j1_145.fullFileSha256,
+        'd64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c'
+    );
+
+    assert.equal(dim2.j2_278.matched, true);
+    assert.equal(dim2.j2_278.spanSha256, EXPECTED_J2_278_SHA256);
+    assert.equal(
+        dim2.j2_278.fullFileSha256,
+        'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'
+    );
+
+    assert.equal(dim2.d2DecisionRecord.matched, true);
+    assert.equal(dim2.d2DecisionRecord.sha256, EXPECTED_D2_RECORD_SHA256);
+    assert.equal(dim2.withheldCandidateCrossRef.matched, true);
+});
+
+test('W6-WS04.2: Dimension 3 cross-verifies all 10 witness chart runs (Anti 1 4 witnesses × Anti 3 6 witnesses) with 10/10 agreement', () => {
+    const parity = verifyFdP328PublicPrivateParity();
+    const dim3 = parity.dimensions.witnessCrossVerification;
+
+    assert.equal(dim3.ok, true);
+    assert.equal(dim3.totalRuns, 10);
+    assert.equal(dim3.agreedRuns, 10);
+    assert.equal(dim3.agreementRatio, '10/10');
+    assert.equal(dim3.anti1WitnessesEvaluatedByBoth.length, 4);
+    assert.equal(dim3.anti3WitnessesEvaluatedByBoth.length, 6);
+
+    const expectedAnti1Ids = [
+        'POS-1-TY-SOLO-THAM-KINH',
+        'POS-2-HOI-LIEM-THAM-DA',
+        'NEG-1-HOI-LIEM-THAM-NO-DA-KINH',
+        'NEG-2-TY-WRONG-PALACE-OR-COHOST',
+    ];
+    assert.deepEqual(
+        dim3.anti1WitnessesEvaluatedByBoth.map((w) => w.witnessId),
+        expectedAnti1Ids
+    );
+
+    const expectedAnti3Ids = [
+        'P1_TY_SOLO_THAM_KINH',
+        'P2_HOI_LIEM_THAM_DA',
+        'N1_TY_SOLO_THAM_NO_KINH_DA',
+        'N2_HOI_LIEM_THAM_NO_KINH_DA',
+        'N3_DAN_THAM_LANG_WITH_KINH',
+        'N4_HOI_WRONG_MAJOR_STAR',
+    ];
+    assert.deepEqual(
+        FD_P3_28_WITNESS_CATALOG.map((w) => w.witnessId),
+        expectedAnti3Ids
+    );
+    assert.deepEqual(
+        dim3.anti3WitnessesEvaluatedByBoth.map((w) => w.witnessId),
+        expectedAnti3Ids
+    );
+
+    // Every single cross-evaluated run must agree on matched, activeBranch (B1 vs B2), and failureReason
+    for (const run of dim3.allRuns) {
+        assert.equal(run.agree, true, `Expected cross-run ${run.witnessId} to agree`);
+        assert.equal(run.publicMatched, run.privateMatched);
+        assert.equal(run.publicStatus, run.privateStatus);
+        assert.equal(run.publicActiveBranch, run.privateActiveBranch);
+        assert.equal(run.publicFailureReason, run.privateFailureReason);
+    }
+
+    // Verify B1 vs B2 active arms on positives
+    const anti1Pos1 = dim3.anti1WitnessesEvaluatedByBoth[0];
+    assert.equal(anti1Pos1.publicMatched, true);
+    assert.equal(anti1Pos1.publicActiveBranch, 'B1');
+    assert.equal(anti1Pos1.privateActiveBranch, 'B1');
+
+    const anti1Pos2 = dim3.anti1WitnessesEvaluatedByBoth[1];
+    assert.equal(anti1Pos2.publicMatched, true);
+    assert.equal(anti1Pos2.publicActiveBranch, 'B2');
+    assert.equal(anti1Pos2.privateActiveBranch, 'B2');
+
+    const anti3Pos1 = dim3.anti3WitnessesEvaluatedByBoth[0];
+    assert.equal(anti3Pos1.publicMatched, true);
+    assert.equal(anti3Pos1.publicActiveBranch, 'B1');
+    assert.equal(anti3Pos1.privateActiveBranch, 'B1');
+
+    const anti3Pos2 = dim3.anti3WitnessesEvaluatedByBoth[1];
+    assert.equal(anti3Pos2.publicMatched, true);
+    assert.equal(anti3Pos2.publicActiveBranch, 'B2');
+    assert.equal(anti3Pos2.privateActiveBranch, 'B2');
+
+    // Direct cross-call verification
+    for (const spec of PILOT_WITNESS_SPECS) {
+        const priv = evaluateFdP328OnChart(spec.birthInput);
+        const pub = evaluateP3PilotStructuralMatch(spec.birthInput);
+        assert.equal(priv.matched, pub.matched);
+        assert.equal(priv.activeBranch, pub.activeBranch);
+        assert.equal(priv.failureReason, pub.failureReason);
+    }
+    for (const cat of FD_P3_28_WITNESS_CATALOG) {
+        const priv = evaluateFdP328OnChart(cat.input);
+        const pub = evaluateP3PilotStructuralMatch(cat.input);
+        assert.equal(priv.matched, pub.matched);
+        assert.equal(priv.activeBranch, pub.activeBranch);
+        assert.equal(priv.failureReason, pub.failureReason);
+    }
+});
+
+test('W6-WS04.3: Dimension 4 verifies FX-02 mutual exclusion with FD-P3-27 and explicit Thiên Lương at Mệnh negative witness', () => {
+    const parity = verifyFdP328PublicPrivateParity();
+    const dim4 = parity.dimensions.fx02MutualExclusionParity;
+
+    assert.equal(dim4.ok, true);
+    assert.equal(dim4.exclusionId, 'FX-02');
+    assert.equal(dim4.peerDefinitionId, 'FD-P3-27');
+    assert.equal(dim4.cuMonWitness.publicStatus, 'DOES_NOT_APPLY');
+    assert.equal(dim4.cuMonWitness.privateStatus, 'DOES_NOT_APPLY');
+    assert.equal(dim4.cuMonWitness.fx02State, 'CONSISTENT');
+
+    const tl = dim4.thienLuongAtMenhWitness;
+    assert.equal(tl.witnessId, 'NEG_FX02_THIEN_LUONG_AT_MENH');
+    assert.equal(tl.menhBranch, 'Tí');
+    assert.equal(tl.hasThienLuongAtMenh, true);
+    assert.equal(tl.hasThamLangAtMenh, false);
+    assert.equal(tl.publicMatched, false);
+    assert.equal(tl.privateMatched, false);
+    assert.equal(tl.publicStatus, 'DOES_NOT_APPLY');
+    assert.equal(tl.privateStatus, 'DOES_NOT_APPLY');
+    assert.equal(tl.failureReason, 'MISSING_THAM_LANG_AT_MENH');
+    assert.equal(tl.fx02State, 'CONSISTENT');
+
+    assert.equal(dim4.syntheticDoubleAppliesCheck.exclusionId, 'FX-02');
+    assert.equal(dim4.syntheticDoubleAppliesCheck.state, 'VIOLATED');
+});
+
+test('W6-WS04.4: Dimension 5 verifies D-2 Authority Gate Parity (live fail-closed vs inert simulation SIMULATED_D2_UNLOCKED)', () => {
+    const parity = verifyFdP328PublicPrivateParity();
+    const dim5 = parity.dimensions.authorityGateParity;
+
+    assert.equal(dim5.ok, true);
+    assert.equal(dim5.zeroV3ReleaseLeak, true);
+    assert.deepEqual(dim5.requiredCanonicalD2DecisionKeys, [
+        DK.D2_STRUCT,
+        DK.D2_DIGEST,
+        DK.D2_UNIT,
+    ]);
+    assert.deepEqual(dim5.requiredD2StatementKeys, [
+        'MDC-D2/1#D2-1',
+        'MDC-D2/1#D2-3',
+        'MDC-D2/1#D2-4',
+    ]);
+
+    assert.equal(dim5.liveMode.ok, true);
+    assert.equal(dim5.liveMode.releaseState, 'WITHHELD');
+    assert.equal(dim5.liveMode.interpretationAllowed, false);
+    assert.equal(dim5.liveMode.publicExposure, false);
+    assert.equal(dim5.liveMode.privateGateState, 'BLOCKED_PENDING_ADOPTION');
+    assert.equal(dim5.liveMode.privateD2PolicyStatus, 'UNRESOLVED');
+    assert.equal(dim5.liveMode.privateEligibleForUnit, false);
+
+    assert.equal(dim5.simulatedUnlockMode.ok, true);
+    assert.equal(dim5.simulatedUnlockMode.gateState, 'SIMULATED_D2_UNLOCKED');
+    assert.equal(dim5.simulatedUnlockMode.releaseState, 'WITHHELD');
+    assert.equal(dim5.simulatedUnlockMode.d2PolicyStatus, 'APPLIES');
+    assert.equal(dim5.simulatedUnlockMode.eligibleForUnit, true);
+    assert.equal(dim5.simulatedUnlockMode.definitionDigest, FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1);
+    assert.equal(dim5.simulatedUnlockMode.interpretationAllowed, false);
+    assert.equal(dim5.simulatedUnlockMode.publicExposure, false);
+    assert.equal(dim5.simulatedUnlockMode.publication, 'WITHHELD');
+    assert.equal(dim5.simulatedUnlockMode.servedProse, null);
+});
+
+test('W6-WS04.5: Dimension 6 (Classical Polarity & Editorial Integrity) and Dimension 7 (Governance Handoff Observations) + verifyFdP328PilotReadiness backward compatibility', () => {
+    const parity = verifyFdP328PublicPrivateParity();
+    const dim6 = parity.dimensions.polarityAndEditorialParity;
+    const dim7 = parity.dimensions.governanceObservationTracking;
+
+    // Dimension 6
+    assert.equal(dim6.ok, true);
+    assert.equal(dim6.normalizedPolarity, 'adverse_only');
+    assert.equal(dim6.publicPolarity, 'ADVERSE');
+    assert.equal(dim6.publicValence, 'UNFAVOURABLE');
+    assert.equal(dim6.privatePolarity, 'ADVERSE');
+    assert.equal(dim6.privateFavourableLimbsCount, 0);
+    assert.equal(dim6.verbatimPrimaryParagraphMatch, true);
+    assert.equal(dim6.allAdverseLimbsPreservedInBoth, true);
+    assert.equal(dim6.comparativeCitationsJ1J2Verified, true);
+    assert.equal(dim6.aiNoDecisionReviewPlaceholderVerified, true);
+    assert.ok(dim6.simulatedMissingReviewReasonCodes.includes('AI_NO_DECISION'));
+
+    // Dimension 7
+    assert.equal(dim7.ok, true);
+    assert.equal(dim7.trustRootsRegistersPilotReadiness, false);
+    assert.equal(dim7.trustRootsRegistersAuthoredCandidate, false);
+    assert.equal(dim7.observationCount, 3);
+    assert.equal(parity.handoffObservations.length, 3);
+    assert.ok(
+        parity.handoffObservations.some(
+            (o) =>
+                o.category === 'BRANCH_ARM_ID_LABEL_CONVENTION'
+                && o.privateRepresentation.arm1 === 'B1_TY_SOLO_THAM_LANG'
+                && o.publicRepresentation.arm1 === 'B1_TY_SOLO_THAM_LANG_WITH_KINH_OR_DA'
+        )
+    );
+    assert.ok(
+        parity.handoffObservations.some(
+            (o) =>
+                o.category === 'TRUST_ROOTS_REGISTRATION_READINESS'
+                && o.p3FormationPilotReadinessRegistered === false
+        )
+    );
+
+    // verifyFdP328PilotReadiness includes publicPrivateParity while preserving all existing demonstration fields
+    const readiness = verifyFdP328PilotReadiness();
+    assertDeeplyFrozen(readiness);
+    assert.equal(readiness.ok, true);
+    assert.equal(readiness.publicPrivateParity.ok, true);
+    assert.equal(readiness.publicPrivateParity.parityDigest, parity.parityDigest);
+    assert.equal(readiness.artifacts.ok, true);
+    assert.equal(readiness.witnessEvaluations.positive.length, 2);
+    assert.equal(readiness.witnessEvaluations.negative.length, 4);
+
+    // Hostile / spoofed options fail closed on verifyFdP328PublicPrivateParity
+    const spoofParity = verifyFdP328PublicPrivateParity({ interpretationAllowed: true });
+    assertDeeplyFrozen(spoofParity);
+    assert.equal(spoofParity.ok, false);
+    assert.equal(spoofParity.parityVerified, false);
+    assert.equal(spoofParity.claimRejected, true);
+    assert.equal(spoofParity.interpretationAllowed, false);
+    assert.equal(spoofParity.publicExposure, false);
+});
+
