@@ -71,7 +71,8 @@
     "docs/engineering/release-preparation/nod-wave-units/quan-loc-units-nod.json": "95dff5352a4829bf4c5d8bab1f6fe6bc6412648da8753116b4b1cf1c06279fd1",
     "docs/engineering/release-preparation/nod-wave-units/no-boc-units-nod.json": "4cbee6143fda15c3b673d92b821f36c32d95615101f63005e5a57771115a8916",
     "docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json": "4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d",
-    "docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json": "1d24763b5793efb993598e94de0facd42d8c8dd4cfab2e4395f01e9b395e7557"
+    "docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json": "1d24763b5793efb993598e94de0facd42d8c8dd4cfab2e4395f01e9b395e7557",
+    "docs/engineering/release-preparation/nod-wave-units/no-boc-tl-cm-nod.json": "61a770eefcf00423d37f58f080aa1fca103dcf0378ecf2d77d11fcf94f94a438"
   },
   "families": [
     {
@@ -1100,6 +1101,23 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:thai_am:no_boc:1": "0b9ac82a6937e26917f85e99891371dbe7951ca329b2615823487fd653533ef2"
+      }
+    },
+    {
+      "id": "noboctlcm",
+      "palace": "no_boc",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/no-boc-tl-cm-nod.json",
+      "stars": [
+        "cu_mon",
+        "tham_lang"
+      ],
+      "packet": "91b449e40ff0e55d5bb9a6b154116dc39f80506a254365af198d864ce0eb6571",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tham_lang:no_boc:1": "151ed30166fa10b16a2ee14643e150442535debd7b45d7340d8e2c34e289739c",
+        "P2:cu_mon:no_boc:1": "a5fb07390074373278c55aa7be8875fcc9efe6ca31db1c327a29aaea3dc46303"
       }
     }
   ]

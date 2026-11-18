@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOm5vX2JvYzox",
+  "reviewedDigest": "7924c777d221aa0e1f16ed582ee7e163d6f019aa94fb8c6ae814c34414128c7f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-18T13:45:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph accurately quotes and translates J2:721 clause 廉貞同亦少: when Tham Lang is co-hosted with Liêm Trinh in Nô Bộc, servants/subordinates are also few. sourceExplanationVi and exclusionVi faithfully account for the J2:721 entry opener (貪狼初難招敗主之奴，陷地全無), the truncated J2:721 tail (紫微同之奴婢加羊陀火鈴空劫雖有難育), the co-host J2:718 tail (加羊陀火鈴不旺，會走), and the supporting-star entries J2:727-735.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes star_present(no_boc, tham_lang) and same_palace(no_boc, [tham_lang, liem_trinh]), and conditionVi explicitly confirms no brightness or other star conditions are added. All three exclusion arms and their encoded alternatives are explicitly disclosed: EX-1 entry-wide six-malefic exclusion from J2:721 and J2:718 vs PAIR_LEVEL attachment to the preceding Tử Vi / Thiên Đồng clauses, B3-ADJ-v1-016 opposite-palace UNRESOLVED vs HOST_ONLY (with tam hợp not evaluated), and CO-1 UNRESOLVED vs REPORT_BOTH across J2:727-735 under servedUnder MDC-P2SETS/1#P2-KIAN, #P2-KONG, and #P2-SISHA.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity of 廉貞同亦少 is preserved without softening or amplification, and the adverse opening, malefic tails, and reciprocal J2:718 貪狼同欠力 reading remain intact.",
+          "locator": "paragraphs; exclusionVi; cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese translation and classical terminology (Nô Bộc, đồng cung, diệc thiểu, sơ nan chiêu bại chủ chi nô, hãm địa toàn vô, tuy hữu nan dục) are accurate, natural, and clear.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the truncated textual witness in J2:721 after 紫微同之奴婢, the non-applied brightness-gated opener 貪狼初難招敗主之奴，陷地全無, the three open project conventions (EX-1, B3-ADJ-v1-016, CO-1) with their alternatives, and the independent reciprocal J2:718 Liêm Trinh reading without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional statement rather than a deterministic guarantee for the reader's actual subordinates or colleagues; no unsupported claims appear.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Nô Bộc, J2:721, J2:718, J2:727-735) is accurate; unverified-transcription disclosure is present; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:tham_lang:no_boc:1 faithfully renders J2:721 廉貞同亦少 with unfavourable polarity under its exact co-host condition, encodes and discloses the EX-1, B3-ADJ-v1-016, and CO-1 exclusion arms and their PAIR_LEVEL / HOST_ONLY / REPORT_BOTH alternatives under servedUnder MDC-P2SETS/1 (#P2-KIAN, #P2-KONG, #P2-SISHA), and neutrally discloses the J2:721 opener, truncated Tử Vi tail, and reciprocal J2:718 clause.",
+  "provenanceEvidence": "Independent Antigravity editorial review subagent session (conversation 18adedf900cf6077bc3d9f1001700756, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6dGhhbV9sYW5nOm5vX2JvYzox.json at digest 7924c777d221aa0e1f16ed582ee7e163d6f019aa94fb8c6ae814c34414128c7f against derived-juan2.txt locators, AST conditions/exclusions, servedUnder records, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

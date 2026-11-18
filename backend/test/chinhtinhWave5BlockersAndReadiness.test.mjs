@@ -41,18 +41,18 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all 213 V3 candidates (199 RELEASED, 14 WITHHELD) and preserves 136/168 major cells', () => {
-    assert.equal(releaseArtifact.candidates.length, 213);
-    assert.equal(V3_UNIT_IDS.length, 213);
+test('Wave 5 remediation matrix accounts for all 215 V3 candidates (204 RELEASED, 11 WITHHELD) and preserves 141/168 major cells', () => {
+    assert.equal(releaseArtifact.candidates.length, 215);
+    assert.equal(V3_UNIT_IDS.length, 215);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(released.length, 199);
-    assert.equal(withheld.length, 14);
+    assert.equal(released.length, 204);
+    assert.equal(withheld.length, 11);
 
-    assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 213);
-    assert.equal(remediationMatrix.totals.v3Released, 199);
-    assert.equal(remediationMatrix.totals.v3Withheld, 14);
+    assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
+    assert.equal(remediationMatrix.totals.v3Released, 204);
+    assert.equal(remediationMatrix.totals.v3Withheld, 11);
     assert.equal(remediationMatrix.revisions29TextOnlyEligibility.eligibleCount, 0);
 
     const matrixWithheldIds = [
@@ -180,12 +180,14 @@ test('Quan Lộc batch-1 blocked audit matches QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,
         }
     }
 
-    // Verify the 2 nod-wave-r2 withheld successors match V3_PALACE_SOURCE_SUCCESSORS
+    // Verify the 2 nod-wave-r2 released successors match V3_PALACE_SOURCE_SUCCESSORS
     for (const unitId of ['P2:liem_trinh:no_boc:1', 'P2:thien_luong:tai_bach:1']) {
         const pin = V3_PALACE_SOURCE_SUCCESSORS.find((p) => p.unitId === unitId);
-        const row = remediationMatrix.otherWithheldV3Records.find((r) => r.unitId === unitId);
+        const row = remediationMatrix.wave5ReleasedSuccessorRecords.find((r) => r.unitId === unitId);
         assert.ok(pin && row, unitId);
         assert.equal(pin.contentDigest, row.contentDigest);
+        const cand = releaseArtifact.candidates.find((c) => c.candidateId === tokenOf(unitId));
+        assert.equal(cand?.publication, 'released');
     }
 });
 

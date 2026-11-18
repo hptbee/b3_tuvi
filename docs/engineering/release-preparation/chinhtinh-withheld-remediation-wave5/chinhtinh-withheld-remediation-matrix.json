@@ -5,13 +5,13 @@
   "scope": "ENGINEERING_REMEDIATION_AUDIT_ONLY",
   "releaseAuthority": "NONE",
   "totals": {
-    "v3RegisteredCandidates": 213,
-    "v3Released": 199,
-    "v3Withheld": 14,
-    "majorRegistered": 197,
-    "majorReleased": 184,
-    "majorWithheld": 13,
-    "majorDistinctCellsReleased": 136,
+    "v3RegisteredCandidates": 215,
+    "v3Released": 204,
+    "v3Withheld": 11,
+    "majorRegistered": 199,
+    "majorReleased": 189,
+    "majorWithheld": 10,
+    "majorDistinctCellsReleased": 141,
     "majorDistinctCellsTotal": 168,
     "supportingRegistered": 16,
     "supportingReleased": 15,
@@ -19,7 +19,7 @@
   },
   "revisions29TextOnlyEligibility": {
     "eligibleCount": 0,
-    "reason": "v3Revisions.js applyV3Revisions only updates editorial prose and sentenceMap (plus addedSourceRefs on a post_release_correction with a code-listed decisionKey). None of the 14 WITHHELD records can be remediated by a text-only REVISIONS-29: the 6 OD-PP-1 Mệnh records fail conditional_applicability due to missing AST exclusions, missing peer relations, or open predicates/conventions (body_palace, SCOPE-1, DSP-61, R-PP1_RELATION); the 4 Quan Lộc batch-1 blocked units are hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS due to exclusion:null; P2:thai_duong:quan_loc:1, P2:liem_trinh:no_boc:1, and P2:thien_luong:tai_bach:1 are already on r2 source successors with AI_NO_DECISION; and P2:loc_ton:dien_trach:1 is HOLD_DO_NOT_SUBMIT with AI_NO_DECISION (superseded by prepared :2/:3/:4)."
+    "reason": "v3Revisions.js applyV3Revisions only updates editorial prose and sentenceMap (plus addedSourceRefs on a post_release_correction with a code-listed decisionKey). None of the 11 remaining WITHHELD records can be remediated by a text-only REVISIONS-29: the 6 OD-PP-1 Mệnh records fail conditional_applicability due to missing AST exclusions, missing peer relations, or open predicates/conventions (body_palace, SCOPE-1, DSP-61, R-PP1_RELATION); the 4 Quan Lộc batch-1 blocked units are hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS due to exclusion:null; and P2:loc_ton:dien_trach:1 is HOLD_DO_NOT_SUBMIT with AI_NO_DECISION (superseded by prepared :2/:3/:4). Note: P2:thai_duong:quan_loc:1, P2:liem_trinh:no_boc:1, and P2:thien_luong:tai_bach:1 were independently reviewed and released in Wave 5 alongside P2:tham_lang:no_boc:1 and P2:cu_mon:no_boc:1."
   },
   "odPp1MenhRejectedRecords": [
     {
@@ -254,33 +254,6 @@
       "blockerSummary": "Hard-blocked in QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS (exclusion:null omits J2:745 無羊陀火鈴空耗全美 / 見空劫平常, J2:738 加羊陀火鈴平常, and J2:755-763 CO-1 arms)."
     },
     {
-      "unitId": "P2:thai_duong:quan_loc:1",
-      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
-      "contentDigest": "62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4",
-      "category": "QUAN_LOC_R2_SUCCESSOR_CANDIDATE",
-      "ledgerStatus": "AI_NO_DECISION",
-      "cellAlreadyReleasedBy": [],
-      "blockerSummary": "Registered on r2 successor (V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS, quan-loc-thai-duong-r2-cohort); withheld (AI_NO_DECISION) with cell dispute CSI-D-056, OPEN:TD-DN-GRADE-P2, and J2:740 opening scope open."
-    },
-    {
-      "unitId": "P2:liem_trinh:no_boc:1",
-      "candidateId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
-      "contentDigest": "f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac",
-      "category": "NOD_WAVE_R2_SUCCESSOR",
-      "ledgerStatus": "AI_NO_DECISION",
-      "cellAlreadyReleasedBy": [],
-      "blockerSummary": "Registered on r2 source successor (V3_PALACE_SOURCE_SUCCESSORS, no-boc-nod-r2-lt1-cohort) superseding rejected base digest b6d5604cd4cd; awaits fresh independent editorial review."
-    },
-    {
-      "unitId": "P2:thien_luong:tai_bach:1",
-      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
-      "contentDigest": "2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed",
-      "category": "NOD_WAVE_R2_SUCCESSOR",
-      "ledgerStatus": "AI_NO_DECISION",
-      "cellAlreadyReleasedBy": [],
-      "blockerSummary": "Registered on r2 source successor (V3_PALACE_SOURCE_SUCCESSORS, tai-bach-nod-r2-tl1-cohort) superseding rejected base digest e25accf08959; awaits OD-P2-03 (J2:652 見蔭於身) / fresh editorial review."
-    },
-    {
       "unitId": "P2:loc_ton:dien_trach:1",
       "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
       "contentDigest": "86518ce6ba096fe292b7fb314c170d28e2a03cc6c202cddab6fd538fecbe2e96",
@@ -288,6 +261,29 @@
       "ledgerStatus": "AI_NO_DECISION",
       "cellAlreadyReleasedBy": [],
       "blockerSummary": "Held under HOLD_DO_NOT_SUBMIT in supporting-withheld-review-bundles/review-bundles.json because exclusion:null omits adverse J2:783 limb 加羊陀火鈴空劫田宅少; superseded by prepared INERT cohorts P2:loc_ton:dien_trach:2, :3, :4 under MDC-SUPCTX / MDC-SUPSET."
+    }
+  ],
+  "wave5ReleasedSuccessorRecords": [
+    {
+      "unitId": "P2:thai_duong:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+      "contentDigest": "62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4",
+      "category": "QUAN_LOC_R2_SUCCESSOR_CANDIDATE",
+      "ledgerStatus": "RELEASED"
+    },
+    {
+      "unitId": "P2:liem_trinh:no_boc:1",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+      "contentDigest": "f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac",
+      "category": "NOD_WAVE_R2_SUCCESSOR",
+      "ledgerStatus": "RELEASED"
+    },
+    {
+      "unitId": "P2:thien_luong:tai_bach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
+      "contentDigest": "2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed",
+      "category": "NOD_WAVE_R2_SUCCESSOR",
+      "ledgerStatus": "RELEASED"
     }
   ]
 }

@@ -169,7 +169,7 @@ test('committed artifact: every earlier release preserved except the six OD-PP-1
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
     // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
     // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
-    assert.equal(V3_COMMITTED_RELEASED.length, 184 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A, Wave B (REVISIONS-27), and Wave C (REVISIONS-28) major-star approvals and all earlier committed releases plus all released supporting contextual units');
+    assert.equal(V3_COMMITTED_RELEASED.length, 189 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A, Wave B (REVISIONS-27), Wave C (REVISIONS-28), and Wave 5 major-star approvals and all earlier committed releases plus all released supporting contextual units');
     const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14', 'M3:menh:that_sat:19'];
     for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);

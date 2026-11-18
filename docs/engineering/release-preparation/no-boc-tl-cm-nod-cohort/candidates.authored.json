@@ -1,0 +1,714 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "no-boc-tl-cm-nod-cohort",
+  "about": "Editorial preparation for no-boc-tl-cm-nod-cohort (P2:tham_lang:no_boc:1, P2:cu_mon:no_boc:1; docs/engineering/release-preparation/nod-wave-units/no-boc-tl-cm-nod.json). WITHHELD pending registered AI editorial review.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-argon",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/engineering/release-preparation/nod-wave-units/no-boc-tl-cm-nod.json",
+    "sha256": "61a770eefcf00423d37f58f080aa1fca103dcf0378ecf2d77d11fcf94f94a438"
+  },
+  "sources": [
+    {
+      "id": "J2-717",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 717,
+      "endLine": 717,
+      "sha256": "b800f8abe7e9756f534bdacfee7e7c5c41e47e751f87d2ecea41396d0763be90",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天同得力旺相，巨門先難後易，太陰同得力，天梁同助主，加羊陀火鈴有背主之奴，若見空劫怨主會走。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-718",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 718,
+      "endLine": 718,
+      "sha256": "ae6b7acae607787e8d7fedcd0bd1c57da874e366b7e9a30798813549640599af",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "廉貞陷地奴背主，晚年方招得，入廟一呼百諾，貪狼同欠力，七殺同背主，天同同多奴多婢，加羊陀火鈴不旺，會走。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-721",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 721,
+      "endLine": 721,
+      "sha256": "2af117988a7a4ac34934c95c725507f38f1014a75aca5491870001d882e86983",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "貪狼初難招敗主之奴，陷地全無，廉貞同亦少，紫微同之奴婢加羊陀火鈴空劫雖有難育。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-722",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 722,
+      "endLine": 722,
+      "sha256": "21d23dcec69ffa27e5571d2f523ea750742763126b25fb9a3373ee1530c1629d",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巨門入廟早年不得力，招是非，不能久居，太陽同助主衛家，天同天一心，天同同末年招得。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-727",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 727,
+      "endLine": 727,
+      "sha256": "99b21f879e3563a11e19e13f50ebcbcb9e05acd84688ab2a244ce7fd5f0fec57",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文昌入廟獨守得力助主，加羊陀火鈴空劫雖有背主。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-728",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 728,
+      "endLine": 728,
+      "sha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-729",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 729,
+      "endLine": 729,
+      "sha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-730",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 730,
+      "endLine": 730,
+      "sha256": "7c0e005758fad98243e33dba7164fbbaad8bcd90319a0d9c4e05dba8be338125",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-731",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 731,
+      "endLine": 731,
+      "sha256": "f20c80ab8065b177f2d3bd8cb6fc3165faef679e06c0131d5d97c520fe7218f1",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "祿存奴仆多，加吉星衛主起家，見羊陀火鈴耗忌欠力。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-732",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 732,
+      "endLine": 732,
+      "sha256": "f2d8f3db1b3af4346ec96c4e880f36e8d51cba5ed69bc906b7bd5a7b492f7fa0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "擎羊背主招怨不得力，有也不長久入廟晚年方可招。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-733",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 733,
+      "endLine": 733,
+      "sha256": "c05261ef3553ca815022b274a3fa71ac100eb6ab04dec0aa03115de594fd830a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "陀羅奴仆欠力怨主，入廟加吉星有分。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-734",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 734,
+      "endLine": 734,
+      "sha256": "bd8d4d5c1726a2f2193866a0e8571eb082e52fd1579263df528b5e138a4be9e2",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "火星獨守怨主不得力，加吉星入廟可招一二。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-735",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 735,
+      "endLine": 735,
+      "sha256": "a360bc62523dffa9afc4787d60bfd001fb152cf58da58da4ea519e99ddd7f46e",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "鈴星獨守不得力，恨主，會吉星入廟，助主衛家，加空劫耗忌全欠力。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P2-PACKET",
+      "path": "docs/engineering/release-preparation/nod-wave-units/no-boc-tl-cm-nod.json",
+      "sha256": "61a770eefcf00423d37f58f080aa1fca103dcf0378ecf2d77d11fcf94f94a438",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "NOD wave source unit packet"
+    },
+    {
+      "id": "P1-RELATIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "runtime relations and separate cell-dispute signals"
+    },
+    {
+      "id": "P1-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source convention registry"
+    },
+    {
+      "id": "P2-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen P2 alternatives"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "editorial qualifications"
+    },
+    {
+      "id": "P6-PRESENTATION",
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+      "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "presentation contract"
+    },
+    {
+      "id": "DECISION-RECORD:P2-SETS",
+      "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+      "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI_DELEGATED_DOMAIN_DECISION record at AUTHORITY_V2 base"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:tham_lang:no_boc:1",
+      "editorialVersion": "no-boc-tl-cm-nod-cohort-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-P2SETS/1#P2-KIAN",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, mục sao Tham Lang ghi câu “Liêm Trinh đồng diệc thiểu”. Theo nghĩa chữ của sách, khi Tham Lang đồng cung với Liêm Trinh tại cung Nô Bộc thì người giúp việc, kẻ dưới hay thuộc hạ cũng ít ỏi."
+        ],
+        "conditionVi": "Tham Lang và Liêm Trinh phải cùng đồng cung tại cung Nô Bộc (hai sao này chỉ đồng cung ở Tỵ hoặc Hợi). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng; độ sáng và các sao khác không được thêm vào vế điều kiện này.",
+        "exclusionVi": "Bản mã hóa áp dụng ba lớp quy ước dự án tách biệt khỏi chữ câu gốc J2:721: thứ nhất, quy ước EX-1 đưa vế sáu sát tinh cuối mục Tham Lang (J2:721 “Tử Vi đồng chi nô tỳ gia Dương Đà Hỏa Linh Không Kiếp tuy hữu nan dục”, gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) cùng vế bốn sát tinh cuối mục đồng cung Liêm Trinh (J2:718 “gia Dương Đà Hỏa Linh bất vượng, hội tẩu”) làm điều kiện loại trừ khi một trong sáu sát tinh có mặt ngay tại cung Nô Bộc (phương án thay thế cấp từng vế giữ các vế cuối mục gắn riêng với mệnh đề đứng ngay trước — tức vế Tử Vi đồng cung ở J2:721 và vế Thiên Đồng đồng cung ở J2:718 — nên không chi phối câu “Liêm Trinh đồng diệc thiểu”); thứ hai, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi một trong sáu sát tinh chỉ nằm ở cung đối diện mà không ở cung Nô Bộc (phương án thay thế chỉ xét chính cung Nô Bộc, bỏ vế đối cung; hai cung tam hợp không được xét ở đây); thứ ba, quy ước CO-1 giữ trạng thái chưa phân giải khi có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn trong cung Nô Bộc theo các mục phụ tinh J2:727-735 (phương án thay thế trình bày song song các câu phụ tinh thay vì chặn câu chính tinh).",
+        "cautionVi": "Đây là nhận định truyền thống bất lợi của sách cổ về số lượng người giúp việc, thuộc hạ hoặc cộng sự dưới quyền, không phải kết luận chắc chắn cho hoàn cảnh thực tế của người xem.",
+        "detailVi": "Câu “Liêm Trinh đồng diệc thiểu” trích từ mục Tham Lang (J2:721) trong phần cung Nô Bộc, quyển 2. Chữ “diệc thiểu” (cũng ít) nối tiếp mạch câu mở đầu mục Tham Lang “Tham Lang sơ nan chiêu bại chủ chi nô, hãm địa toàn vô” (vế mở đầu và vế “hãm địa toàn vô” gắn với độ sáng miếu hãm chưa được áp dụng cho cung này nên không đưa vào điều kiện và không bị bỏ qua). Ở cuối dòng J2:721 còn có mệnh đề “Tử Vi đồng chi nô tỳ gia Dương Đà Hỏa Linh Không Kiếp tuy hữu nan dục” có dấu hiệu khuyết chữ sau cụm “nô tỳ” trong bản chép; mệnh đề Tử Vi đồng cung đó được công bố rõ và không gộp vào điều kiện của câu Liêm Trinh đồng cung này.",
+        "relationNoticeVi": "Mục Liêm Trinh (J2:718) trong phần cung Nô Bộc cũng có lời luận riêng cho cặp sao này là “Tham Lang đồng khiếm lực” (cùng chiều bất lợi: kẻ dưới kém đắc lực, ít trợ giúp); hai câu thuộc hai mục chủ tinh khác nhau, được trình bày độc lập và không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc, mục Tham Lang J2:721; đối chiếu mục Liêm Trinh J2:718 và các mục phụ tinh J2:727-735).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tham_lang",
+        "functionPalaceId": "no_boc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "060f6911ea4e0b1d1a4704469daf2ceeefb1e93425c31efd319a83c6f9b54caf",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3e80aba6b82a776b10bc29d587d17580f268cf214b1cd75b5bdcd57859148bb3",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "fdc96127a004b28b2677d2f842bdd34c3fde049b906db0c8fe5f8af8389e6a73",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "cbbbadddefc86fa35a918a92c9f9db8734449be8c01cf126b609b8094d9ea685",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "455cc94156c05b82d4fbe5f92433f0d69239179bc2da83e2a2c4b1764ad724be",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "b0c94079e4766fb22bfadb7d5ae12eca68e6664cf437b355535de2274ed37298",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "22f14b9c8a4709d9ae1f44035e57e7229903b68c50de83961eede8d756782421",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:cu_mon:no_boc:1",
+      "editorialVersion": "no-boc-tl-cm-nod-cohort-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-P2SETS/1#P2-KIAN",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, mục sao Cự Môn ghi câu “Thiên Đồng đồng mạt niên chiêu đắc”. Theo nghĩa chữ của sách, khi Cự Môn đồng cung với Thiên Đồng tại cung Nô Bộc thì về cuối đời (mạt niên) mới chiêu mộ, giữ được người giúp việc hoặc thuộc hạ."
+        ],
+        "conditionVi": "Cự Môn và Thiên Đồng phải cùng đồng cung tại cung Nô Bộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng; độ sáng và các sao khác không được thêm vào vế điều kiện này.",
+        "exclusionVi": "Bản mã hóa áp dụng ba lớp quy ước dự án tách biệt khỏi chữ câu gốc J2:722: thứ nhất, mục Cự Môn (J2:722) không có vế sát tinh riêng ở cuối mục, nhưng theo quy ước EX-1, hai vế cuối của mục đồng cung Thiên Đồng (J2:717 “gia Dương Đà Hỏa Linh hữu bối chủ chi nô, nhược kiến Không Kiếp oán chủ hội tẩu”) được dùng làm điều kiện loại trừ khi một trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp có mặt ngay tại cung Nô Bộc (phương án thay thế cấp từng vế giữ hai vế cuối mục J2:717 gắn riêng với vế Thiên Lương đứng ngay trước nên không áp sang câu Cự Môn – Thiên Đồng); thứ hai, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi một trong sáu sát tinh chỉ nằm ở cung đối diện mà không ở cung Nô Bộc (phương án thay thế chỉ xét chính cung Nô Bộc, bỏ vế đối cung; hai cung tam hợp không được xét ở đây); thứ ba, quy ước CO-1 giữ trạng thái chưa phân giải khi có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn trong cung Nô Bộc theo các mục phụ tinh J2:727-735 (phương án thay thế trình bày song song các câu phụ tinh thay vì chặn câu chính tinh).",
+        "cautionVi": "Đây là nhận định truyền thống pha trộn (trước khó giữ người, về muộn mới chiêu được người giúp việc) của sách cổ, không phải lời dự đoán chắc chắn cho hoàn cảnh thực tế theo tuổi tác.",
+        "detailVi": "Câu “Thiên Đồng đồng mạt niên chiêu đắc” trích từ mục Cự Môn (J2:722) trong phần cung Nô Bộc, quyển 2. Ngay trước câu này trong dòng J2:722 có cụm chữ “Thiên Đồng thiên nhất tâm” bị chép lỗi văn bản, khó đọc (nghi vấn từ chữ “Thiên Đồng đồng bất nhất tâm” hoặc dị bản tương tự) nên cụm chữ lỗi đó được công bố rõ và không đưa vào điều kiện mã hóa. Câu mở đầu mục Cự Môn “Cự Môn nhập miếu tảo niên bất đắc lực, chiêu thị phi, bất năng cửu cư” gắn với độ sáng (nhập miếu) chưa có bảng được chấp nhận cho cung này nên cũng không được xét ở đây và không bị bỏ qua.",
+        "relationNoticeVi": "Mục Thiên Đồng (J2:717) trong phần cung Nô Bộc cũng có lời luận riêng cho cặp sao này là “Cự Môn tiên nan hậu dị” (cùng chiều ý nghĩa: lúc đầu khó, về sau mới dễ); mỗi câu là lời luận riêng của mục chủ tinh ấy, được trình bày độc lập và không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc, mục Cự Môn J2:722; đối chiếu mục Thiên Đồng J2:717 và các mục phụ tinh J2:727-735).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "no_boc",
+        "cohostStarIds": [
+          "thien_dong"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a5047d02d9cae8d819b9f51391b2a9c25f1fe1f10d0a368aef81ee2619f2f3f9",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "dfcd807ddbfc6f85359ccbe172b1baaff9c06229d27ae6eeb1a73e14f564ab4f",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d74c8a2e19e64e8bfd53b20d57e34b92c937ad070d97c7743f23cb1d023827a5",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9a15e94dd5c61f91c5e27db55ab499241e6bee6d21e3341a4c38eeede63b86fc",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "611f1b49d3a4eb3eedf431683c3091de0bf4856b3fe95e438ab8dcf163e6903d",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "0ac80c2b0a4cf51b05b43c092de6ede16641d784b4a825717fe1ccbda34b8e35",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "afdf94d8525da64e08479f8a90000473847905199c2870ff45939e4a70df821f",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    }
+  ]
+}
