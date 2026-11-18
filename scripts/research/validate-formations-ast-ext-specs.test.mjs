@@ -61,7 +61,8 @@ test('positive clean-checkout validation passes all 55 candidates, 44 MP pairs, 
   assert.equal(summary.minimalPerturbationPairsVerifiedCount, 44);
   assert.equal(summary.boundaryNegativeFixturesVerifiedCount, 14);
   assert.equal(summary.histogramsVerifiedCount, 85);
-  assert.equal(summary.definitionsJsOmitsThan, true);
+  assert.equal(summary.definitionsJsOmitsThan, false);
+  assert.equal(summary.definitionsJsSupportsThan, true);
   assert.equal(summary.pr728PalaceLinksForThanAnchorsCount, 0);
   assert.equal(Object.values(EXPECTED_55_DISPOSITIONS).reduce((a, b) => a + b, 0), 55);
 
@@ -83,6 +84,52 @@ test('inert v3-ext reference evaluator enforces EXT-01..EXT-10 fail-closed guara
   const v3Ext = createV3ExtEvaluator(rt);
   const wit = JSON.parse(fs.readFileSync(REAL_WITNESSES_PATH, 'utf8'));
   const cw01 = castChartFromBirthInput(rt, wit.chartRegistry.find((c) => c.chartWitnessId === 'CW-01').birthInput);
+
+  // Post-#741 Thân definition validation invariants: valid synthetic_test_fixture accepted, malformed/duplicate/unknown/prose rejected.
+  const validThanFixture = {
+    definitionId: 'TEST-VALID-THAN-FIXTURE',
+    formationId: 'synthetic_valid_than',
+    name: 'synthetic_Valid Thân',
+    usage: 'synthetic_test_fixture',
+    anchors: ['than'],
+    readings: [{ readingId: 'R1', origin: 'SYNTHETIC', evidenceRef: 'unit', condition: { op: 'branch', target: 'than', branches: ['Tý'] }, exclusion: null }],
+    decisionConditions: {},
+    qualifiers: [],
+    grades: [],
+    limitations: [],
+    unencodedClauses: [],
+    formulaRef: null,
+    readingRelation: null
+  };
+  assert.equal(rt.validateFormationDefinition(validThanFixture, { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }).valid, true);
+  assert.equal(v3Ext.validateFormationDefinitionV3Ext(validThanFixture, { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }).valid, true);
+
+  const dupAnchorsCheck = v3Ext.validateFormationDefinitionV3Ext({ ...validThanFixture, anchors: ['than', 'than'] });
+  assert.equal(dupAnchorsCheck.valid, false);
+  assert.ok(dupAnchorsCheck.errors.some((e) => e.code === 'ANCHORS_INVALID'));
+
+  const badAnchorCheck = v3Ext.validateFormationDefinitionV3Ext({ ...validThanFixture, anchors: ['than_invalid'] });
+  assert.equal(badAnchorCheck.valid, false);
+  assert.ok(badAnchorCheck.errors.some((e) => e.code === 'ANCHORS_INVALID'));
+  assert.equal(rt.validateFormationDefinition({ ...validThanFixture, anchors: ['than_invalid'] }).valid, false);
+
+  const badTargetDef = {
+    ...validThanFixture,
+    readings: [{ ...validThanFixture.readings[0], condition: { op: 'branch', target: 'than_invalid', branches: ['Tý'] } }]
+  };
+  const badTargetCheck = v3Ext.validateFormationDefinitionV3Ext(badTargetDef);
+  assert.equal(badTargetCheck.valid, false);
+  assert.ok(badTargetCheck.errors.some((e) => e.code === 'TARGET_INVALID'));
+  assert.equal(rt.validateFormationDefinition(badTargetDef).valid, false);
+
+  const emptyAnchorsCheck = v3Ext.validateFormationDefinitionV3Ext({ ...validThanFixture, anchors: [] });
+  assert.equal(emptyAnchorsCheck.valid, false);
+  assert.ok(emptyAnchorsCheck.errors.some((e) => e.code === 'ANCHORS_INVALID'));
+  assert.equal(rt.validateFormationDefinition({ ...validThanFixture, anchors: [] }).valid, false);
+
+  const proseThanDef = { ...validThanFixture, meaning: 'test' };
+  assert.equal(v3Ext.validateFormationDefinitionV3Ext(proseThanDef).valid, false);
+  assert.equal(rt.validateFormationDefinition(proseThanDef).valid, false);
 
   // EXT-01 rejects duplicate or absent isThan palace.
   const dupThanChart = structuredClone(cw01.chart);

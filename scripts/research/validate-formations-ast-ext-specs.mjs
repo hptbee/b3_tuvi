@@ -477,7 +477,7 @@ export function createV3ExtEvaluator(rt) {
     }
     if ('target' in node && node.target !== undefined && node.target !== null) {
       if (!TARGET_IDS_EXT.has(node.target)) {
-        errors.push({ path: `${pathStr}.target`, code: 'INVALID_TARGET', reason: `unknown target ${node.target}` });
+        errors.push({ path: `${pathStr}.target`, code: 'TARGET_INVALID', reason: `unknown target ${node.target}` });
       }
     }
     if ('at' in node && node.at !== undefined && node.at !== null) {
@@ -564,7 +564,7 @@ export function createV3ExtEvaluator(rt) {
     }
     if (node.op === 'palace_co_residence') {
       if (!TARGET_IDS_EXT.has(node.palaceA) || !TARGET_IDS_EXT.has(node.palaceB)) {
-        errors.push({ path: pathStr, code: 'INVALID_TARGET', reason: 'palaceA and palaceB must be in TARGET_IDS_EXT' });
+        errors.push({ path: pathStr, code: 'TARGET_INVALID', reason: 'palaceA and palaceB must be in TARGET_IDS_EXT' });
       }
     }
     if (node.op === 'one_per_palace') {
@@ -584,18 +584,37 @@ export function createV3ExtEvaluator(rt) {
     return errors;
   }
 
+  const FORBIDDEN_DEF_KEYS = new Set(['meaning', 'text', 'polarity', 'valence', 'score', 'fortune', 'good', 'bad', 'prose', 'summary', 'advice']);
+  function scanForbiddenDefKeys(value, pathStr, errors, allowText = false) {
+    if (Array.isArray(value)) {
+      value.forEach((item, i) => scanForbiddenDefKeys(item, `${pathStr}[${i}]`, errors, allowText));
+      return;
+    }
+    if (!value || typeof value !== 'object') return;
+    for (const [key, child] of Object.entries(value)) {
+      if (FORBIDDEN_DEF_KEYS.has(key) && !(key === 'text' && allowText)) {
+        errors.push({ path: `${pathStr}.${key}`, code: 'DEFINITION_INVALID', reason: 'interpretive key' });
+      }
+      scanForbiddenDefKeys(child, `${pathStr}.${key}`, errors, key === 'unencodedClauses');
+    }
+  }
+
   function validateFormationDefinitionV3Ext(def, { conventions = rt.TRUSTED_FORMATION_CONVENTIONS } = {}) {
     const errors = [];
     if (!def || typeof def !== 'object') {
       return { valid: false, errors: [{ path: '$', code: 'DEFINITION_INVALID', reason: 'definition must be object' }] };
     }
+    scanForbiddenDefKeys(def, '$', errors);
     const convIds = new Set((conventions ?? []).map((c) => c.id));
     if (!isNonEmptyString(def.definitionId)) errors.push({ path: '$.definitionId', code: 'DEFINITION_INVALID', reason: 'missing definitionId' });
     if (!isNonEmptyString(def.formationId)) errors.push({ path: '$.formationId', code: 'DEFINITION_INVALID', reason: 'missing formationId' });
-    if (def.anchors !== undefined) {
-      if (!Array.isArray(def.anchors) || !def.anchors.every((a) => TARGET_IDS_EXT.has(a))) {
-        errors.push({ path: '$.anchors', code: 'INVALID_ANCHOR', reason: 'anchors must belong to TARGET_IDS_EXT' });
-      }
+    if (
+      !Array.isArray(def.anchors) ||
+      def.anchors.length === 0 ||
+      new Set(def.anchors).size !== def.anchors.length ||
+      !def.anchors.every((a) => TARGET_IDS_EXT.has(a))
+    ) {
+      errors.push({ path: '$.anchors', code: 'ANCHORS_INVALID', reason: 'anchors must be a non-empty unique list in TARGET_IDS_EXT' });
     }
     if (!Array.isArray(def.readings) || def.readings.length === 0) {
       errors.push({ path: '$.readings', code: 'DEFINITION_INVALID', reason: 'readings must be non-empty array' });
@@ -1737,27 +1756,130 @@ export async function validateFormationsAstExtSpecs({
 
   const v3Ext = createV3ExtEvaluator(rt);
 
-  // 1. Confirm definitions.js:12 FUNCTION_IDS omits 'than' & #728 releasedSynthesisSections emits 0 palaceLinks for anchors: ['than'].
-  const thanDefRejection = rt.validateFormationDefinition({
+  // 1. Confirm definitions.js:12 FUNCTION_IDS & #728 releasedSynthesisSections emits 0 palaceLinks for anchors: ['than'].
+  const hasIncludeThanLine = rt.definitionsRawText.includes(
+    "FUNCTION_IDS = new Set([...Object.values(FUNCTION_ID_BY_CHART_LABEL), 'than'])"
+  );
+  const hasOmitThanLine = rt.definitionsRawText.includes(
+    'FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL))'
+  );
+  if (!hasIncludeThanLine && !hasOmitThanLine) {
+    throw new Error('Expected definitions.js FUNCTION_IDS line to define FUNCTION_IDS from FUNCTION_ID_BY_CHART_LABEL');
+  }
+
+  const validThanProbeDef = {
     definitionId: 'PROBE-THAN-ANCHOR',
-    formationId: 'probe_than',
-    name: 'Probe Thân',
+    formationId: 'synthetic_probe_than',
+    name: 'synthetic_Probe Thân',
     usage: 'synthetic_test_fixture',
     anchors: ['than'],
-    readings: [{ readingId: 'R1', origin: 'SYNTHETIC', evidenceRef: 'probe', condition: { op: 'branch', target: 'than', branches: ['Tý'] }, exclusion: null }],
+    readings: [
+      {
+        readingId: 'R1',
+        origin: 'SYNTHETIC',
+        evidenceRef: 'probe',
+        condition: { op: 'branch', target: 'than', branches: ['Tý'] },
+        exclusion: null
+      }
+    ],
+    decisionConditions: {},
     qualifiers: [],
     grades: [],
     limitations: [],
     unencodedClauses: [],
     formulaRef: null,
     readingRelation: null
-  }, { conventions: rt.TRUSTED_FORMATION_CONVENTIONS });
-  if (thanDefRejection.valid) {
-    throw new Error('Expected unmodified definitions.js FUNCTION_IDS to reject target "than"');
+  };
+  const thanDefCheck = rt.validateFormationDefinition(validThanProbeDef, {
+    conventions: rt.TRUSTED_FORMATION_CONVENTIONS
+  });
+  const thanExtCheck = v3Ext.validateFormationDefinitionV3Ext(validThanProbeDef, {
+    conventions: rt.TRUSTED_FORMATION_CONVENTIONS
+  });
+  if (hasIncludeThanLine) {
+    if (!thanDefCheck.valid || !thanExtCheck.valid) {
+      throw new Error(
+        `Expected post-#741 definitions.js FUNCTION_IDS and v3-ext validator to accept valid synthetic_test_fixture target/anchor "than": v1=${JSON.stringify(thanDefCheck.errors)} ext=${JSON.stringify(thanExtCheck.errors)}`
+      );
+    }
+  } else if (thanDefCheck.valid) {
+    throw new Error('Expected pre-#741 definitions.js FUNCTION_IDS to reject target "than"');
   }
-  const hasOmitThanLine = rt.definitionsRawText.includes('FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL))');
-  if (!hasOmitThanLine) {
-    throw new Error('Expected definitions.js FUNCTION_IDS line to reflect omission of "than"');
+
+  // Malformed, duplicate, unknown, or mismatched Thân definitions are still strictly rejected.
+  const dupThanAnchorExt = v3Ext.validateFormationDefinitionV3Ext(
+    { ...validThanProbeDef, anchors: ['than', 'than'] },
+    { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }
+  );
+  if (dupThanAnchorExt.valid || !dupThanAnchorExt.errors.some((e) => e.code === 'ANCHORS_INVALID')) {
+    throw new Error('Expected duplicate "than" anchor (anchors:["than","than"]) to be rejected with ANCHORS_INVALID');
+  }
+
+  const unknownThanAnchorV1 = rt.validateFormationDefinition(
+    { ...validThanProbeDef, anchors: ['than_invalid'] },
+    { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }
+  );
+  const unknownThanAnchorExt = v3Ext.validateFormationDefinitionV3Ext(
+    { ...validThanProbeDef, anchors: ['than_invalid'] },
+    { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }
+  );
+  if (
+    unknownThanAnchorV1.valid ||
+    unknownThanAnchorExt.valid ||
+    !unknownThanAnchorExt.errors.some((e) => e.code === 'ANCHORS_INVALID')
+  ) {
+    throw new Error('Expected unknown anchor "than_invalid" to be rejected with ANCHORS_INVALID');
+  }
+
+  const unknownThanTargetDef = {
+    ...validThanProbeDef,
+    readings: [
+      {
+        ...validThanProbeDef.readings[0],
+        condition: { op: 'branch', target: 'than_invalid', branches: ['Tý'] }
+      }
+    ]
+  };
+  const unknownThanTargetV1 = rt.validateFormationDefinition(unknownThanTargetDef, {
+    conventions: rt.TRUSTED_FORMATION_CONVENTIONS
+  });
+  const unknownThanTargetExt = v3Ext.validateFormationDefinitionV3Ext(unknownThanTargetDef, {
+    conventions: rt.TRUSTED_FORMATION_CONVENTIONS
+  });
+  if (
+    unknownThanTargetV1.valid ||
+    unknownThanTargetExt.valid ||
+    !unknownThanTargetExt.errors.some((e) => e.code === 'TARGET_INVALID')
+  ) {
+    throw new Error('Expected unknown target "than_invalid" to be rejected with TARGET_INVALID');
+  }
+
+  const emptyThanAnchorsV1 = rt.validateFormationDefinition(
+    { ...validThanProbeDef, anchors: [] },
+    { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }
+  );
+  const emptyThanAnchorsExt = v3Ext.validateFormationDefinitionV3Ext(
+    { ...validThanProbeDef, anchors: [] },
+    { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }
+  );
+  if (
+    emptyThanAnchorsV1.valid ||
+    emptyThanAnchorsExt.valid ||
+    !emptyThanAnchorsExt.errors.some((e) => e.code === 'ANCHORS_INVALID')
+  ) {
+    throw new Error('Expected empty anchors (anchors:[]) to be rejected with ANCHORS_INVALID');
+  }
+
+  const forbiddenThanProseV1 = rt.validateFormationDefinition(
+    { ...validThanProbeDef, meaning: 'test' },
+    { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }
+  );
+  const forbiddenThanProseExt = v3Ext.validateFormationDefinitionV3Ext(
+    { ...validThanProbeDef, meaning: 'test' },
+    { conventions: rt.TRUSTED_FORMATION_CONVENTIONS }
+  );
+  if (forbiddenThanProseV1.valid || forbiddenThanProseExt.valid) {
+    throw new Error('Expected forbidden prose/scoring key (meaning:"test") on a "than" definition to be rejected');
   }
 
   const cwIndex = new Map((witnesses.chartRegistry ?? []).map((c) => [c.chartWitnessId, c]));
@@ -2345,7 +2467,8 @@ export async function validateFormationsAstExtSpecs({
     minimalPerturbationPairsVerifiedCount: mpValidated.length,
     boundaryNegativeFixturesVerifiedCount: bFixtures.length,
     histogramsVerifiedCount: histograms.length,
-    definitionsJsOmitsThan: true,
+    definitionsJsOmitsThan: hasOmitThanLine,
+    definitionsJsSupportsThan: hasIncludeThanLine,
     pr728PalaceLinksForThanAnchorsCount: thanPalaceLinkCount
   };
 }
