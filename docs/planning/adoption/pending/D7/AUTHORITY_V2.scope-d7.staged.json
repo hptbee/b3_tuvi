@@ -1,0 +1,20 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "Staged (INERT) standalone scope extension template for MDC-D7/1 (decision D7-LN1: calculation-only LUU_THAI_TUE_QUANSHU_YEAR_BRANCH year-branch pointer; docs/planning/adoption/pending/D7/D7.decision-record.md). Note: pending/D2-D4-D7/AUTHORITY_V2.scope-002.staged.json drafts the combined D-2/D-4/D-7 scope extension; assign the next free scope-NNN filename and pin in V2_SCOPE_EXTENSIONS only on explicit Owner instruction.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "<OWNER_DECISION_ID: e.g. OD-D7-MIN-01>",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>",
+    "verbatim": "<OWNER_VERBATIM: the owner's comment text, copied exactly>",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-D7/1",
+      "decisions": [
+        "D7-LN1"
+      ]
+    }
+  ]
+}

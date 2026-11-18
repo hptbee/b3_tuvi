@@ -1,0 +1,22 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "Staged (INERT) standalone AUTHORITY_V2 scope extension template for MDC-D2/1 (minimal D-2 formation interpretive authority: D2-STRUCT, D2-DIGEST, D2-UNIT, unlocking FD-P3-28 unit eligibility). Note: pending/D2-D4-D7/AUTHORITY_V2.scope-002.staged.json drafts the combined D-2/D-4/D-7 scope extension; copy either the standalone or combined file to docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json and pin in V2_SCOPE_EXTENSIONS only on explicit Owner instruction.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-D2-MIN-01",
+    "url": "<OWNER_COMMENT_URL: the https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N permalink of the owner's comment>",
+    "verbatim": "<OWNER_VERBATIM: the owner's comment text, copied exactly>",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-D2/1",
+      "decisions": [
+        "D2-STRUCT",
+        "D2-DIGEST",
+        "D2-UNIT"
+      ]
+    }
+  ]
+}

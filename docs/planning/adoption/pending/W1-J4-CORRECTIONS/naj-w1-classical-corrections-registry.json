@@ -1,0 +1,430 @@
+{
+  "schema": "b3.classical-source-research.w1-corrections-disposition-registry/1",
+  "registryId": "W1-J4-CORRECTIONS-DISPOSITION-V1",
+  "generatedAt": "2026-11-18",
+  "baselineCommit": "fe40f2c88249b44b081346d83e4ba6065dc4ed43",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "modernCopyrightedTextExcluded": true,
+    "sourceFidelity": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "mutatesFrozenResearch": false
+  },
+  "forbiddenEvaluativeNumericKeysGuard": "Verified zero occurrences of forbidden evaluative keys across this registry.",
+  "summaryCounts": {
+    "auditedChinhTinhCells": 15,
+    "releasedUnitsAudited": 14,
+    "releasedUnitsRequiringWithdrawal": 0,
+    "withheldUnitsRequiringRevision": 2,
+    "unauthoredCellsWithNewW1Evidence": 5,
+    "confirmedPreDigitalBoundedSilences": 3
+  },
+  "cellDispositions": [
+    {
+      "dispositionId": "DISP-W1-J4-01",
+      "cell": "huynh_de:liem_trinh",
+      "starId": "liem_trinh",
+      "palaceId": "huynh_de",
+      "candidateRef": "RF-P2-huynh_de-liem_trinh-W1-gloss-boundary",
+      "collationRef": "w1-j4-huynh_de-liem_trinh",
+      "hwGateIds": [
+        "W1-J4-THIENDI-HUYNHDE"
+      ],
+      "expertVerified": false,
+      "j2Anchor": {
+        "sourceId": "J2-559",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 559,
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanLfSha256": "396eac041916c3d2c8c0f6098c6bd36fe700c335ec85826f6fa7df180886133a",
+        "reading": "廉貞入廟二人，貪狼同招怨天相同二人，七殺同一人，天府同加左右昌曲有三人，見羊陀火鈴空劫有克且不和。兄弟感情融洽，但兄弟不多。"
+      },
+      "najW1PlateAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0003.jpg",
+        "sha256": "52b479b0a15175a68083d5d1b0d201aac57ffc71c7388166947b97d92e6194c8",
+        "bytes": 597646,
+        "folioLocator": "Vol. 2 卷之四 兄弟 right cols 5-6 (R3-4 in handoff)",
+        "plateReading": "廉貞入廟二人貪狼同招怨天相同二人七殺同一人天府同加左右昌曲有三人見羊陀火鈴空劫有尅且不和"
+      },
+      "affectedUnits": [
+        {
+          "unitId": "P2:liem_trinh:huynh_de:1",
+          "candidateId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox",
+          "publication": "released",
+          "contentDigest": "424e09c5f581c56ba86ddccd37f91958c33d02684a99cf92594a68b5a4e7d91d",
+          "sourceRevision": "a8fa9c213aae0825f9785d7d8a60141c5b071755c88362f1114b498313e24bca",
+          "editorialVersion": "89363daffe3a017ba14ddc3ad27483e71a8a05cda1055dfe84ecf5b75cb666f7",
+          "authoredPath": "docs/engineering/release-preparation/huynh-de-e-cohort/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGllbV90cmluaDpodXluaF9kZTox-424e09c5f581.json",
+          "approvedReviewSha256": "131560238247bff2ba0cc4057891f1fe555eca1773092372333d7eeb12160f95",
+          "currentDisclosureVi": "Dòng chép mục Liêm Trinh còn có một câu văn kiểu hiện đại ở cuối, có thể là lời chú của người chép, nên không được dùng.",
+          "unitImpactDisposition": "RELEASE_SAFE_NO_RETRACT_NEEDED"
+        },
+        {
+          "unitId": "P2:liem_trinh:huynh_de:2",
+          "candidateId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy",
+          "publication": "released",
+          "contentDigest": "4e2df7ad136affa97a433157002612e936c442a1eb16c4e5145e86e67eeef9a9",
+          "sourceRevision": "f835a4df76277d8f0537f3abd08076fc489bcb49e595cdc3223688f1d2174546",
+          "editorialVersion": "7d282cc9d2a79ae1fda0da5fa0c36c3692fbcdb1c0971e4ad52b8514ae71677a",
+          "authoredPath": "docs/engineering/release-preparation/huynh-de-e-cohort/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGllbV90cmluaDpodXluaF9kZToy-4e2df7ad136a.json",
+          "approvedReviewSha256": "484d22840016ae9131f3156f1442ec63ede6302a61580795584f5486c49a3a2b",
+          "currentDisclosureVi": "Dòng chép mục Liêm Trinh còn có một câu văn kiểu hiện đại ở cuối, có thể là lời chú của người chép, nên không được dùng.",
+          "unitImpactDisposition": "RELEASE_SAFE_NO_RETRACT_NEEDED"
+        },
+        {
+          "unitId": "P2:liem_trinh:huynh_de:3",
+          "candidateId": "v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz",
+          "publication": "released",
+          "contentDigest": "5a6cfa2140ba38bd68ec91b9801be6a0d34db26af647f63f44f5456be3ac9a39",
+          "baseDigestInRevisions21": "64ed993e5597331b23d5a6b7e9f43eebdf6215245cb0acee22ea34b0b8070167",
+          "sourceRevision": "ec227bb6bbb27471b512641c4ee9f4a32bdd7edbb2a27ba20937b1f78111aa06",
+          "editorialVersion": "c3e0ca447997d003b99910588de040d8f4b67f6a8009e5f818dd3e5d91b94c9b",
+          "authoredPath": "docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-21.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGllbV90cmluaDpodXluaF9kZToz-5a6cfa2140ba.json",
+          "approvedReviewSha256": "88ea35a5d019bd08a755a9854e1cc5162471dd97437e15cfb8b610de5c4de2b9",
+          "currentDisclosureVi": "Dòng chép mục Liêm Trinh còn có một câu văn kiểu hiện đại ở cuối, có thể là lời chú của người chép, nên không được dùng.",
+          "unitImpactDisposition": "RELEASE_SAFE_NO_RETRACT_NEEDED"
+        }
+      ],
+      "disposition": "RELEASE_SAFE_NO_RETRACT_NEEDED",
+      "requiredNextStep": "Keep all three released units unchanged; treat 兄弟感情融洽，但兄弟不多。 as a W1-confirmed post-Ming interpolation (CSI-D-025) on any future revision or new huynh_de:liem_trinh unit after W1-J4-THIENDI-HUYNHDE human sign-off."
+    },
+    {
+      "dispositionId": "DISP-W1-J4-02",
+      "cell": "phuc_duc:tu_vi",
+      "starId": "tu_vi",
+      "palaceId": "phuc_duc",
+      "candidateRef": "W1-J4-PHUCDUC-TUVI",
+      "collationRef": "w1-j4-phuc_duc-tu_vi-vu_khuc",
+      "hwGateIds": [
+        "W1-J4-PHUCDUC-TUVI"
+      ],
+      "expertVerified": false,
+      "j2Anchor": {
+        "sourceId": "J2-790",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 790,
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanLfSha256": "b8baa51cf0b10f4f8afe12ddfa4c88cf81567fe795e28c6a6332427fffaf1ef4",
+        "reading": "紫微福厚享福安樂，天府天相同終身獲吉，破軍同勞心費力不安，加羊陀鈴空劫福薄，天機同享福終身。"
+      },
+      "najW1PlateAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0024.jpg",
+        "sha256": "82a49f16af47a18bd43eaa64e23a721f215eadc0a75ed3171c41ac7ff00cfc89",
+        "bytes": 608237,
+        "folioLocator": "Vol. 2 卷之四 福德 right cols 3-4 (紫微) & left col 3 (武曲)",
+        "plateReading": "紫微: 天府同享福終身 | 武曲: 加羊陀操心得財"
+      },
+      "affectedUnits": [
+        {
+          "unitId": "P2:tu_vi:phuc_duc:1",
+          "candidateId": "v3u-UDI6dHVfdmk6cGh1Y19kdWM6MQ",
+          "publication": "released",
+          "contentDigest": "847098e10b3a229f233088293d3bec76b16afa0300ffc89ca30b7798df8b76e4",
+          "sourceRevision": "d8c39e216a6bd3b9f2edc939501b857af1ffb555100a6f572804f3e511e60e56",
+          "editorialVersion": "cb02dae860882e6208a02f8422eaa2441700a34a1e0cbb785426fae63a1350ec",
+          "authoredPath": "docs/engineering/release-preparation/phuc-duc-batch2-cohort/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dHVfdmk6cGh1Y19kdWM6MQ-847098e10b3a.json",
+          "approvedReviewSha256": "61e0ffbac2980f453b9297c45cda8b6602a56ecaabf0a5a10ee91829d74047f4",
+          "currentDisclosureVi": "Câu đuôi của mục Tử Vi nằm giữa mục (sau đó còn câu về Thiên Cơ), nhưng ở đây được áp dụng cho cả mục cho thận trọng.",
+          "unitImpactDisposition": "RELEASE_SAFE_NO_RETRACT_NEEDED_OPTIONAL_PROVENANCE_NOTE"
+        },
+        {
+          "unitId": "P2:vu_khuc:phuc_duc:1",
+          "candidateId": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox",
+          "publication": "released",
+          "contentDigest": "57df168c057d9a22f8f09f0f19c7b40526a8f1cc66d13e82c7fc13828c54ea21",
+          "sourceRevision": "49ea19e23b88df5215c0b8128f18b5b787718992c8294aeb2c17b87165d5048c",
+          "editorialVersion": "4f216a0405b5bfa604d63b8bc7a45e47e2b11487641f6042722e078c5aec100a",
+          "authoredPath": "docs/engineering/release-preparation/phuc-duc-f-cohort/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzox-57df168c057d.json",
+          "approvedReviewSha256": "4cc4bebf1cf2dbad49916d4f4c314e3f17a3760216c132185a553dbdbc21827d",
+          "currentDisclosureVi": "sách ghi “kiến Hỏa Linh tinh an dật, gia Dương Đà thao tâm đắc lực”: gặp Hỏa Tinh, Linh Tinh thì an nhàn; gặp Kình Dương, Đà La thì nhọc lòng nhưng được việc.",
+          "unitImpactDisposition": "RELEASE_SAFE_NO_RETRACT_NEEDED_OPTIONAL_PROVENANCE_NOTE"
+        },
+        {
+          "unitId": "P2:vu_khuc:phuc_duc:2",
+          "candidateId": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy",
+          "publication": "released",
+          "contentDigest": "d4ccafb1ec3c915a16dbd40bb0e3870f95948c08d3b7e906ef68cb691786e200",
+          "sourceRevision": "bdd66efce2112902ec6703a0fcf1cfbb19c2e3c81e855f70e7fac290dfef8ded",
+          "editorialVersion": "699dbb355284c1b427bd64a11c76dbfff328fb524cb318929ece5bd2550353db",
+          "authoredPath": "docs/engineering/release-preparation/phuc-duc-f-cohort/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzoy-d4ccafb1ec3c.json",
+          "approvedReviewSha256": "7a4ed771f1db117added9a09479bf62e73968169f13f4d784bd48e60ae6c25dd",
+          "currentDisclosureVi": "sách ghi “kiến Hỏa Linh tinh an dật, gia Dương Đà thao tâm đắc lực”: gặp Hỏa Tinh, Linh Tinh thì an nhàn; gặp Kình Dương, Đà La thì nhọc lòng nhưng được việc.",
+          "unitImpactDisposition": "RELEASE_SAFE_NO_RETRACT_NEEDED_OPTIONAL_PROVENANCE_NOTE"
+        }
+      ],
+      "disposition": "RELEASE_SAFE_NO_RETRACT_NEEDED",
+      "requiredNextStep": "Keep P2:tu_vi:phuc_duc:1 and P2:vu_khuc:phuc_duc:1,2 released; after W1-J4-PHUCDUC-TUVI human sign-off on v2_f0024.jpg and local W1 卷之四 transcription intake, unlock authoring of Tử Vi + Thiên Phủ co-host reading (天府同享福終身) and optionally disclose W1 天府同 / 操心得財 in future revisions."
+    },
+    {
+      "dispositionId": "DISP-W1-J4-03",
+      "cell": "no_boc:liem_trinh",
+      "starId": "liem_trinh",
+      "palaceId": "no_boc",
+      "candidateRef": "RF-P2-no_boc-liem_trinh-W1-fix",
+      "collationRef": "w1-j4-no_boc-liem_trinh",
+      "hwGateIds": [
+        "W1-J4-NOBOC-LIEMTRINH"
+      ],
+      "expertVerified": false,
+      "j2Anchor": {
+        "sourceId": "J2-718",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 718,
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanLfSha256": "ae6b7acae607787e8d7fedcd0bd1c57da874e366b7e9a30798813549640599af",
+        "reading": "廉貞陷地奴背主，晚年方招得，入廟一呼百諾，貪狼同欠力，七殺同背主，天同同多奴多婢，加羊陀火鈴不旺，會走。"
+      },
+      "najW1PlateAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0017.jpg",
+        "sha256": "4c9736f1c38709e6bb63b1b4b4b7b1c89547acafc15612b0aea2b45a4c013e6c",
+        "bytes": 613512,
+        "cropRelativePath": "stream-b/naj_w1/crop_v2_f0017_liemtrinh.jpg",
+        "cropSha256": "463d7e1d8bc97563533bdee6fb499c481ce0f7e1f02bc1add5c97e9795011617",
+        "folioLocator": "Vol. 2 卷之四 奴僕 right cols 5-6 (廉貞) & left cols 6-7 (巨門)",
+        "plateReading": "廉貞: 天府同多奴多婢 | 巨門: 天机同不一心天同同末年招得"
+      },
+      "affectedUnits": [
+        {
+          "unitId": "P2:liem_trinh:no_boc:1",
+          "candidateId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+          "publication": "withheld",
+          "contentDigest": "b6d5604cd4cdcfdbe16ed2457733e0aaa3a9d8e899fe6519439fe9194215fea1",
+          "sourceRevision": "1366221f5f2529c21922ad31fa299eb0e708684c4550b1b0a0ce6a8adc2ed088",
+          "editorialVersion": "916cba854ed938fca2994298b5ef64c928a6f2ed7bf357ff2d4a2dcd65fd4663",
+          "authoredPath": "docs/engineering/release-preparation/no-boc-nod-cohort/candidates.authored.json",
+          "lastReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ-b6d5604cd4cd.json",
+          "lastReviewSha256": "52e5c81c3a5778b31d80ac3eb8ee833137e3fa8e4d16b7fffbd386479dcd7a39",
+          "lastReviewDecision": "rejected",
+          "currentDisclosureVi": "Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn hoặc sáu sát tinh ở ngay cung Nô Bộc, hoặc sáu sát tinh chỉ ở cung đối diện, lời luận chưa được đưa ra.",
+          "unitImpactDisposition": "WITHHELD_REVISE_VIA_NEXT_REVISIONS_N"
+        },
+        {
+          "unitId": "P2:thien_phu:no_boc:1",
+          "candidateId": "v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzox",
+          "publication": "released",
+          "contentDigest": "4e5914344a999f2bee88dd4288e4196aaf8b1c352c1525968b03498b7d9a53db",
+          "sourceRevision": "b6d5b3ecbdd22663aeb46889232c6ba1856daea5484183847b3b54235cb5b076",
+          "editorialVersion": "07b5f9d750933e420ee39d262aee948a2210cdaf9a5f483d18b53f05e7189f20",
+          "authoredPath": "docs/engineering/release-preparation/no-boc-batch1-cohort/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzox-4e5914344a99.json",
+          "approvedReviewSha256": "6419f5c555ec8fb61f8bacf97b78b5ab0649c61673f83288475f79763de52f18",
+          "currentDisclosureVi": "Khi Thiên Phủ đồng cung Liêm Trinh, mục Thiên Phủ không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị.",
+          "unitImpactDisposition": "RELEASE_SAFE_NO_RETRACT_NEEDED"
+        },
+        {
+          "unitId": "P2:thien_dong:no_boc:1",
+          "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ",
+          "publication": "released",
+          "contentDigest": "6b40f334f5e94422136136c71e85d9137f2d3dced9802fbf102456c36ee7e0bb",
+          "sourceRevision": "65cbd85d42cdc28f39fe7b875f9f6636f547a0f1190e2356475ac273436db82c",
+          "editorialVersion": "87b93f54c9cc7217cccaf0b324d2e7e4bcd37423a34b0d4cb7bbec2d0504bb40",
+          "authoredPath": "docs/engineering/release-preparation/no-boc-e-cohort/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6MQ-6b40f334f5e9.json",
+          "approvedReviewSha256": "3dc8ba74ce1f07f4611836bd800f7710a9ea0ac17b390c088898f8208eb4e33f",
+          "currentDisclosureVi": "câu đứng ngay trước câu ấy trong mục Cự Môn bị chép lỗi, khó đọc, nên không được dùng",
+          "unitImpactDisposition": "RELEASE_SAFE_CORROBORATED_BY_W1"
+        }
+      ],
+      "disposition": "WITHHELD_REVISE_AND_RETIRE_FABRICATED_PAIR_AFTER_HW",
+      "requiredNextStep": "Revise P2:liem_trinh:no_boc:1 via next REVISIONS-n to resolve b6d5604cd4cd rejection findings and disclose J2:718 天同同 vs W1 天府同; after W1-J4-NOBOC-LIEMTRINH human sign-off and local W1 卷之四 transcription commit, retire UNMAPPED:OTHER:FABRICATED_PAIR and unlock Liêm Trinh + Thiên Phủ (天府同多奴多婢) and Cự Môn + Thiên Cơ (天機同不一心)."
+    },
+    {
+      "dispositionId": "DISP-W1-J4-04",
+      "cell": "quan_loc:thien_dong",
+      "starId": "thien_dong",
+      "palaceId": "quan_loc",
+      "candidateRef": "RF-P2-quan_loc-thien_dong",
+      "collationRef": "w1-j4-quan_loc-thien_dong",
+      "hwGateIds": [
+        "HQ-01 / W1-J4-QUANLOC-THIENDONG"
+      ],
+      "expertVerified": false,
+      "j2Anchor": {
+        "sourceId": "J2-743",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 743,
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanLfSha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+        "reading": "天同入廟文武皆宜，無羊陀火鈴吉，巨門同先小後大，太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論。"
+      },
+      "najW1PlateAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0019.jpg",
+        "sha256": "743ff61ab9379522fc1222a541cb74de94a7a5e48036744fb660eda555dcf24a",
+        "bytes": 611419,
+        "folioLocator": "Vol. 2 卷之四 官祿 right col 10 -> left col 1 (plus R1-6 天機/太陽/武曲)",
+        "plateReading": "天同入廟文武皆宜無羊陀火鈴吉巨門同先小後太太陰同加權祿吉美天梁同權貴太陰同陷宮胥吏論 | 天機: 會文曲為良不見羊陀火鈴方宜 | 太陽: 更加科權祿一品之貴 | 武曲: 會科權祿為財賦之官"
+      },
+      "affectedUnits": [
+        {
+          "unitId": "P2:thien_luong:quan_loc:2",
+          "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6Mg",
+          "publication": "released",
+          "contentDigest": "6678d105ed5ab05923fbd55096094f9c480fe9c0a271a4ced5e4fdfc26415838",
+          "authoredPath": "docs/engineering/release-preparation/quan-loc-g-cohort/candidates.authored.json",
+          "currentDisclosureVi": "Mục Thiên Đồng trong cung Quan Lộc có một đoạn chép liền nhau, không rõ chỗ ngắt câu; một phần của đoạn ấy có thể là câu riêng của mục Thiên Đồng về cặp sao này, và theo mọi cách đọc đều cùng chiều cát lợi, nhưng ở đây không dựa vào đoạn ấy",
+          "unitImpactDisposition": "RELEASE_SAFE_CORROBORATED_BY_W1"
+        },
+        {
+          "unitId": "P2:thai_am:quan_loc:1",
+          "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
+          "publication": "withheld",
+          "contentDigest": "99d1431fb4712bd97bd64f788906cd248441e4d0343fa400b401b242a8e41fa0",
+          "authoredPath": "docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json",
+          "currentDisclosureVi": "Cùng một lá số có Thái Âm và Thiên Đồng ở Quan Lộc còn được đọc từ mục Thiên Đồng, nơi có câu “Thái Âm đồng, hãm cung thì luận riêng” (陷宮胥更論).",
+          "unitImpactDisposition": "WITHHELD_MUST_DISCLOSE_W1_V2_F0019_ON_REVISION"
+        },
+        {
+          "unitId": "P2:thien_co:quan_loc:1",
+          "candidateId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6MQ",
+          "publication": "released",
+          "contentDigest": "9a782e9cce5bdebf155e753511b4fdfbccffe24d12dbd27cdef1b13b4115394a",
+          "baseDigestInRevisions27": "61f069ced32231e4862fa24246934fe43b997cd04bc8f652be997f1f17f1b8ed",
+          "authoredPath": "docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-27.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6MQ-9a782e9cce5b.json",
+          "approvedReviewSha256": "fba9f19d50d2f148983e0659272aa8f92fc2c6fc2851fde835b01b83becaa056",
+          "currentDisclosureVi": "“hội Văn Khúc vi lương cự” (chép theo bản này; một số bản cổ khác chép “vi lương bất kiến…”, tạo dị bản phủ định cho vế sau)",
+          "unitImpactDisposition": "RELEASE_SAFE_ALREADY_DISCLOSED"
+        },
+        {
+          "unitId": "P2:thien_co:quan_loc:2",
+          "candidateId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6Mg",
+          "publication": "released",
+          "contentDigest": "b404dc086c652edffe4faeec7bbf9c035c616131d8f8842bd3e700c1e2cbd47e",
+          "baseDigestInRevisions27": "36e685ad61c45da6a261977b9ef9ab137468fd316c46aff14b78226e4ef26ece",
+          "authoredPath": "docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-27.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6Mg-b404dc086c65.json",
+          "approvedReviewSha256": "6ec95cee6e422c94fe0c0ed70a454158026fe1224209e4d162d309e6d9ec93d2",
+          "currentDisclosureVi": "“hội Văn Khúc vi lương cự” (chép theo bản này; một số bản cổ khác chép “vi lương bất kiến…”, tạo dị bản phủ định cho vế sau)",
+          "unitImpactDisposition": "RELEASE_SAFE_ALREADY_DISCLOSED"
+        }
+      ],
+      "disposition": "RECLASSIFY_SL_TO_BD1_BOD_PENDING_CSI_D_055_RULING",
+      "requiredNextStep": "Apply COVERAGE_MATRIX.md:198 proposal (SL -> BD1/BOD); complete HQ-01 / W1-J4-QUANLOC-THIENDONG human sign-off on v2_f0019.jpg; adjudicate CSI-D-055 (H4 segmentation in QUAN_743_ANALYSIS.md)."
+    },
+    {
+      "dispositionId": "DISP-W1-J4-05",
+      "cell": "thien_di:thien_phu",
+      "starId": "thien_phu",
+      "palaceId": "thien_di",
+      "candidateRef": "RF-P2-thien_di-thien_phu",
+      "collationRef": "w1-j4-thien_di-thien_phu",
+      "hwGateIds": [
+        "W1-J4-THIENDI-HUYNHDE"
+      ],
+      "expertVerified": false,
+      "j2Anchor": {
+        "sourceId": "J2-694",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 694,
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanLfSha256": "b5eff2126824f50b09289666cfd23c888f203f1184c9c6538677b7195b1169a9",
+        "reading": "天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商。"
+      },
+      "najW1PlateAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0015.jpg",
+        "sha256": "2bb7f6e5b4656bae0fea9c6290461bd2f9f3daece3165a68399f91949952096a",
+        "bytes": 632563,
+        "cropRelativePath": "stream-b/naj_w1/crop_v2_f0015_thienphu.jpg",
+        "cropSha256": "adf50d9ea85c62e87930bb4b36cd1e8223bf1ef2d6ae100eb7ce2d5f4b566e28",
+        "folioLocator": "Vol. 2 卷之四 遷移 right cols 9-10 (天府) & left cols 1-2 (太陰)",
+        "plateReading": "天府: 天府出外遇貴人扶持同紫微發福 | 太陰: 太陰入廟...太陽同極美天机同欠寧靜",
+        "independentMingVerseAnchors": [
+          {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+            "lines": "106-115",
+            "fileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+            "spanLfSha256": "b2ed7f8372507994ef2be67aa4c0a32699172f17e18dad251f4324085b817090",
+            "verse": "天府若居遷動位 平生定是作奇工"
+          },
+          {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+            "lines": "102-111",
+            "fileLfSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da",
+            "spanLfSha256": "a662c686038eb525982a96b44668586369214c890736da164166eca0db7974ec",
+            "verse": "天府若居遷動位 平生定是作奇工"
+          }
+        ]
+      },
+      "affectedUnits": [
+        {
+          "unitId": "P2:tu_vi:thien_di:1",
+          "candidateId": "v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ",
+          "publication": "released",
+          "contentDigest": "294803bfd13edb632ab4c8438fdd90152e5a280171a55d460a513c0542f0d97a",
+          "sourceRevision": "9abb5c50a9598d0662c2b5ea3c48c152ebb702d911145b89f9420f6c65d47081",
+          "editorialVersion": "dc793698859cce1fae802c6a75d3815235efdc7f120875e8d23ce149b8e4bd65",
+          "authoredPath": "docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ-294803bfd13e.json",
+          "approvedReviewSha256": "33397d15a22ccfa1df9dbf8507376c29e7c82002f55eed81da49b4a4996b6bc2",
+          "currentDisclosureVi": "Mục Thiên Phủ trong cung Thiên Di cũng có câu riêng về cặp sao này (“đồng Tử Vi phát phúc”); mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+          "unitImpactDisposition": "RELEASE_SAFE_CORROBORATED_BY_W1"
+        },
+        {
+          "unitId": "P2:thai_am:thien_di:1",
+          "candidateId": "v3u-UDI6dGhhaV9hbTp0aGllbl9kaTox",
+          "publication": "released",
+          "contentDigest": "9d43ad2401443863ad61730b5303672b7a683477c33759539158d9f21941919c",
+          "sourceRevision": "451dc41fb6f7e5d8a501af5b92b346e165cf0acebcca10ddab7adf49cb140b26",
+          "editorialVersion": "3ffd20abbbf1005da91ff27f034976c87a1a9d91f62ebd456e1c6c48411dcac0",
+          "authoredPath": "docs/engineering/release-preparation/wave-g2-br-thien-di/candidates.authored.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhaV9hbTp0aGllbl9kaTox-9d43ad240144.json",
+          "approvedReviewSha256": "3ea550e62b3113d68ce1fa4c71b736388b6d5018adc9ae3112de24dfecdd6cfd",
+          "currentDisclosureVi": "Trong mục còn có câu “Thái Âm đồng khiếm ninh tĩnh”, nhắc chính Thái Âm như một sao đồng cung; đây có thể là chỗ chép sai, có thể vốn nói về Thiên Cơ, nên không được dựa vào.",
+          "unitImpactDisposition": "RELEASE_SAFE_CORROBORATED_BY_W1"
+        }
+      ],
+      "disposition": "UNAUTHORED_DUAL_TRACK_UNLOCK_PENDING_HW_AND_LEXICAL_RULING",
+      "requiredNextStep": "After W1-J4-THIENDI-HUYNHDE human sign-off on v2_f0015.jpg, adopt OD-TEXT-J2-694-FUCHI (confirming 扶，持 is modern mis-punctuation of 貴人扶持 + 同紫微發福) to unblock P2:thien_phu:thien_di:1, and adjudicate OD-LEX-QIANDONGWEI-01 (遷動位 = Thiên Di) on w1_shisi_A:115 / B:111."
+    },
+    {
+      "dispositionId": "DISP-W1-J4-06",
+      "cell": "tai_bach:liem_trinh",
+      "starId": "liem_trinh",
+      "palaceId": "tai_bach",
+      "candidateRef": "w1-j4-tai_bach-that_sat-liem_trinh-order",
+      "collationRef": "w1-j4-tai_bach-that_sat-liem_trinh-order",
+      "hwGateIds": [
+        "W1-J4-THIENDI-HUYNHDE"
+      ],
+      "expertVerified": false,
+      "j2Anchor": {
+        "sourceId": "J2-641..642",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 642,
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanLfSha256": "25702aa8c1d8fc690900971fc7251f910fee1d06ae5b34d5a5beda6c129368ee",
+        "reading": "廉貞在申寅宮鬧中生財，陷宮先難後易，貪狼生橫發橫破，見羊火極生橫進之財， / 七殺同鬧中取，天相同富足倉箱，如耗劫天空常在官府中破財。"
+      },
+      "najW1PlateAnchor": {
+        "relativePath": "stream-b/naj_w1/v2_f0010.jpg",
+        "sha256": "a77a6d14793dec69abf0efd8ff0819b143bb11e3a70c4c2e6632f5e36bc8533c",
+        "bytes": 629038,
+        "folioLocator": "Vol. 2 卷之四 財帛 left cols 9-10",
+        "plateReading": "廉貞: 陷宮先難後遂貪狼同...天相同富足倉廂加耗劫天空常在官府中破財"
+      },
+      "affectedUnits": [
+        {
+          "unitId": "P2:liem_trinh:tai_bach:1",
+          "candidateId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDox",
+          "publication": "released",
+          "priorRejectedDigest": "0d170e6c727b239c5ca00a2690d7ab70c175a53d380df4077efcc5e349b5b843",
+          "contentDigest": "0fb18f6bd010...",
+          "authoredPath": "docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-28.json",
+          "approvedReviewReport": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDox-0fb18f6bd010.json",
+          "unitImpactDisposition": "RELEASED_VIA_REVISIONS_28_WITH_W1_VARIANT_TRACE"
+        }
+      ],
+      "disposition": "RELEASED_VIA_REVISIONS_28_WITH_W1_NOTE",
+      "requiredNextStep": "Released at REVISIONS-28 (#740); retain W1 v2_f0010 加耗劫天空 vs J2:642 如耗劫天空 note for future textual collation."
+    }
+  ]
+}

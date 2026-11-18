@@ -5,7 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildReleasedSynthesis } from '../src/interpretation/releasedSynthesis.js';
 import {
-    GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, GAP_TEXT_VI, countervailingGroup, buildEvidenceIndex, buildFormationLinkage, buildMenhThanCuc,
+    GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, GAP_TEXT_VI, countervailingGroup, buildEvidenceIndex,
+    buildAttributionSummary, buildFormationLinkage, buildMenhThanCuc, buildTamPhuongTuChinhLinkage, buildTemporalReadiness,
+    buildFourLayerLimitations,
 } from '../src/interpretation/releasedSynthesisSections.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 
@@ -50,6 +52,12 @@ test('evidence index cites each unit once and records every other mention as a c
     assert.equal(x.fullCitationCount, 1);
     assert.deepEqual(x.citedBy.map((c) => c.via).sort(), ['SECOND_SELECTION', 'SECTION:phucTaiQuan', 'TAM_PHUONG_TU_CHINH']);
     assert.deepEqual(index.find((e) => e.unitId === 'y').citedBy.map((c) => c.via), ['PAIR_PEER']);
+    assert.equal(x.attributionVi, 'nguồn x');
+    assert.equal(x.sourcePolarity, 'favourable');
+    const summary = buildAttributionSummary(index);
+    assert.equal(summary.totalReleasedUnits, 2);
+    assert.equal(summary.crossSourceMerge, 'FORBIDDEN');
+    assert.equal(summary.byAttribution.length, 2);
 });
 
 test('formation linkage is structure only and fails closed', () => {
@@ -108,4 +116,25 @@ test('built synthesis wires the sections, dedups a second surfacing and stays WI
     assert.deepEqual(out.wholeChart.countervailingGroups, []);
     assert.equal(out.publication, 'WITHHELD');
     assert.ok(!/"score"|"verdict"|"rank"/.test(JSON.stringify(out)));
+});
+
+test('tamPhuongTuChinhLinkage, temporalReadiness and fourLayerLimitations respect capability state and stay WITHHELD', () => {
+    const empty = Object.fromEntries(chart.palaces.map((p) => [p.functionId, { evidence: [], structure: p.relations ? { relations: p.relations } : p.structure }]));
+    const tp = buildTamPhuongTuChinhLinkage(empty, 'menh');
+    assert.equal(tp.focalFunctionId, 'menh');
+    assert.equal(tp.method, 'NONE');
+    assert.equal(tp.causalRelation, 'NOT_ASSERTED');
+    assert.equal(tp.geometry.relation, 'GEOMETRY_ONLY');
+    const trUnknown = buildTemporalReadiness(null);
+    assert.equal(trUnknown.luuThaiTuePointer.status, 'UNKNOWN_NO_CAPABILITY');
+    const trInactive = buildTemporalReadiness([]);
+    assert.equal(trInactive.luuThaiTuePointer.status, 'INACTIVE');
+    const trActive = buildTemporalReadiness(['MDC-D7/1#D7-LN1']);
+    assert.equal(trActive.luuThaiTuePointer.status, 'ACTIVE');
+    assert.equal(trActive.luuThaiTuePointer.meaningAuthorized, false);
+    assert.equal(trActive.publication, 'WITHHELD');
+    const lim = buildFourLayerLimitations([], { status: 'EVALUATED' }, []);
+    assert.equal(lim.fourLayerGates.layer3FormationAuthority.proseEligibility, 'WITHHELD');
+    assert.equal(lim.fourLayerGates.layer4SynthesisAndTemporal.publication, 'WITHHELD');
+    assert.equal(lim.invariants.numericScoring, 'FORBIDDEN');
 });

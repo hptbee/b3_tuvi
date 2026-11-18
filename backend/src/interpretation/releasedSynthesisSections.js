@@ -19,11 +19,15 @@ export const GROUP_LABELS_VI = Object.freeze({
 export const SECTION_LABELS_VI = Object.freeze({
     menhThanCuc: 'Mệnh, Thân và Cục',
     phucTaiQuan: 'Liên hệ Phúc Đức, Tài Bạch và Quan Lộc',
+    tamPhuongTuChinh: 'Liên hệ Tam phương Tứ chính',
     formationLinkage: 'Cách cục (chỉ ghi nhận cấu trúc, chưa có luận giải)',
     crossReferences: 'Tham chiếu chéo giữa các cung',
     countervailing: 'Các luận giải có chiều hướng trái ngược',
     gaps: 'Các mục chưa có luận giải được phát hành',
     unresolved: 'Các mục chưa xác định',
+    attributionSummary: 'Tổng hợp nguồn dẫn và quy ước áp dụng',
+    temporalReadiness: 'Trạng thái sẵn sàng tầng vận hạn',
+    limitations: 'Giới hạn và các cổng quy ước chưa mở',
     generalKnowledge: 'Kiến thức chung về sao',
     calculatedFacts: 'Dữ kiện tính toán trên lá số',
 });
@@ -71,9 +75,18 @@ export function countervailingGroup(evidence, functionId) {
  * One entry per released unit, chart-wide. `homeFunctionId` is where the unit is cited in full; every other mention
  * (tam phương tứ chính, pair peer, chart section, a second selection that surfaced the same unit) is a cross-reference.
  */
+const unitFamilyOf = (unitId) => (typeof unitId === 'string' ? unitId.split(':')[0] || 'UNKNOWN' : 'UNKNOWN');
+
 export function buildEvidenceIndex(palaces, crossPalace, sectionCitations, alsoSurfaced) {
     const index = new Map();
-    for (const p of palaces) for (const e of p.evidence) index.set(e.evidenceId, { evidenceId: e.evidenceId, unitId: e.unitId, contentDigest: e.contentDigest, homeFunctionId: p.functionId, citedBy: [] });
+    for (const p of palaces) for (const e of p.evidence) index.set(e.evidenceId, {
+        evidenceId: e.evidenceId, unitId: e.unitId, contentDigest: e.contentDigest, homeFunctionId: p.functionId,
+        starId: e.starId ?? null, hostCategory: e.hostCategory ?? null, sourcePolarity: e.sourcePolarity ?? 'UNKNOWN',
+        servedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : null, unitFamily: unitFamilyOf(e.unitId),
+        attributionVi: typeof e.content?.attributionVi === 'string' ? e.content.attributionVi : null,
+        sourceDisclosureVi: typeof e.content?.sourceDisclosureVi === 'string' ? e.content.sourceDisclosureVi : null,
+        citedBy: [],
+    });
     const cite = (evidenceId, ref) => {
         const entry = index.get(evidenceId);
         if (entry && !entry.citedBy.some((c) => c.functionId === ref.functionId && c.via === ref.via)) entry.citedBy.push(ref);
@@ -191,5 +204,155 @@ export function buildFormationLinkage(chart, evaluator, active = null) {
             proseEligibility: 'WITHHELD',
         },
         interpretationAllowed: false, interpretation: null,
+    };
+}
+
+/**
+ * Tam phương tứ chính linkage for one focal function palace (default: Mệnh).
+ * Pure reference and geometry view: cites evidenceIds of bản cung, xung chiếu and tam hợp palaces without
+ * combining, weighting or asserting causation (D4-R5, D4-R6).
+ */
+export function buildTamPhuongTuChinhLinkage(byFn, functionId = 'menh') {
+    const focal = byFn[functionId];
+    const rel = focal?.structure?.relations ?? null;
+    const xungChieuFn = rel?.xungChieu ?? null;
+    const tamHopFns = (rel?.tamHop ?? []).filter(Boolean);
+    const tamPhuongFns = (rel?.tamPhuongTuChinh ?? []).filter(Boolean);
+    const readingOrderHint = functionId === 'tu_tuc'
+        ? { sourceRef: 'J2:601-603', sequence: ['tu_tuc', ...(xungChieuFn ? [xungChieuFn] : []), ...tamHopFns], role: 'PRESENTATION_ORDER_METADATA_ONLY' }
+        : functionId === 'tat_ach'
+            ? { sourceRef: 'J2:664', sequence: ['menh', 'tat_ach'], role: 'PRESENTATION_ORDER_METADATA_ONLY' }
+            : null;
+    return {
+        labelVi: SECTION_LABELS_VI.tamPhuongTuChinh,
+        focalFunctionId: functionId,
+        banCung: slot(byFn, functionId),
+        xungChieu: xungChieuFn ? slot(byFn, xungChieuFn, { relationRole: 'XUNG_CHIEU' }) : null,
+        tamHop: tamHopFns.map((fn) => slot(byFn, fn, { relationRole: 'TAM_HOP' })),
+        tamPhuongTuChinhPalaces: [functionId, ...tamPhuongFns],
+        readingOrderHint,
+        geometry: {
+            xungChieu: xungChieuFn,
+            tamHop: tamHopFns,
+            giap: (rel?.giap ?? []).filter(Boolean),
+            relation: 'GEOMETRY_ONLY',
+        },
+        causalRelation: 'NOT_ASSERTED',
+        method: 'NONE',
+        interpretation: null,
+    };
+}
+
+/**
+ * Chart-wide attribution & convention-dependency summary over `evidenceIndex` (D4-R4, D4-CX4).
+ * Groups evidence references by verbatim `attributionVi` and by `servedUnder` decision key without merging claims.
+ */
+export function buildAttributionSummary(evidenceIndex) {
+    const byAttributionMap = new Map();
+    const byDecisionMap = new Map();
+    for (const item of evidenceIndex) {
+        const key = item.attributionVi ?? 'UNATTRIBUTED';
+        if (!byAttributionMap.has(key)) {
+            byAttributionMap.set(key, { attributionVi: item.attributionVi ?? null, sourceDisclosureVi: item.sourceDisclosureVi ?? null, evidenceIds: [] });
+        }
+        byAttributionMap.get(key).evidenceIds.push(item.evidenceId);
+        for (const dec of item.servedUnder ?? []) {
+            if (!byDecisionMap.has(dec)) byDecisionMap.set(dec, []);
+            byDecisionMap.get(dec).push(item.evidenceId);
+        }
+    }
+    return {
+        labelVi: SECTION_LABELS_VI.attributionSummary,
+        totalReleasedUnits: evidenceIndex.length,
+        byAttribution: [...byAttributionMap.values()],
+        byDecisionKey: Object.fromEntries([...byDecisionMap.entries()].sort(([a], [b]) => a.localeCompare(b))),
+        crossSourceMerge: 'FORBIDDEN',
+        method: 'NONE',
+    };
+}
+
+/**
+ * Layer 4 temporal readiness metadata (D-7 / M7 linkage).
+ * Even when MDC-D7/1#D7-LN1 is adopted, it authorizes ONLY the Lưu Thái Tuế year-branch calculation pointer,
+ * never generic Lưu Niên, Đại Vận, Tiểu Vận, dated-event claims or period prose.
+ */
+export function buildTemporalReadiness(active = null, d7DecisionKey = 'MDC-D7/1#D7-LN1') {
+    const known = Array.isArray(active);
+    const ln1Status = !known ? 'UNKNOWN_NO_CAPABILITY' : active.includes(d7DecisionKey) ? 'ACTIVE' : 'INACTIVE';
+    return {
+        labelVi: SECTION_LABELS_VI.temporalReadiness,
+        contract: 'MDC-D7/1',
+        luuThaiTuePointer: {
+            decision: d7DecisionKey,
+            conventionId: 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH',
+            status: ln1Status,
+            scope: 'CALCULATION_POINTER_ONLY',
+            meaningAuthorized: false,
+        },
+        openLayers: {
+            daiVan: 'UNRESOLVED_D7_OPEN',
+            tieuVan: 'UNRESOLVED_D7_OPEN',
+            luuNien: 'UNRESOLVED_D7_OPEN',
+            periodTuHoa: 'BLOCKED_OR_UNADOPTED',
+        },
+        natalOverlayPolicy: {
+            natalCitationMode: 'IDENTITY_ONLY_LABELLED_NATAL',
+            periodRelabel: 'FORBIDDEN',
+            datedEvents: 'FORBIDDEN',
+            natalVsHanPrecedence: 'UNRESOLVED_CROSS_SCHOOL',
+        },
+        releasedTemporalUnits: 0,
+        periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
+        publication: 'WITHHELD',
+    };
+}
+
+/**
+ * Explicit four-layer limitations and gate summary for wholeChart.limitations.
+ */
+export function buildFourLayerLimitations(palaces, formationLinkage, active = null) {
+    const known = Array.isArray(active);
+    const has = (k) => Boolean(known && active.includes(k));
+    const vcdPalaces = palaces.filter((p) => p.structure?.voChinhDieu).map((p) => p.functionId);
+    const gapPalaces = palaces.filter((p) => !p.evidence.length).map((p) => p.functionId);
+    return {
+        labelVi: SECTION_LABELS_VI.limitations,
+        fourLayerGates: {
+            layer1MajorStarContextual: {
+                servedPalaceCount: 12 - gapPalaces.length,
+                gapPalaceIds: gapPalaces,
+                voChinhDieuPalaceIds: vcdPalaces,
+                d5BorrowingStatus: 'UNRESOLVED_D5',
+            },
+            layer2SupportingStarContextual: {
+                servedUnitCount: palaces.reduce((n, p) => n + p.groups.supporting.length, 0),
+                generalKnowledgeOnlyMode: 'COLLAPSED_OPTIONAL_NEVER_SUBSTITUTED',
+            },
+            layer3FormationAuthority: {
+                contract: 'D2-FORMATION-AUTHORITY/v1',
+                evaluatedStatus: formationLinkage?.status ?? 'NOT_EVALUABLE',
+                d2StructActive: has('MDC-D2/1#D2-STRUCT'),
+                d2DigestActive: has('MDC-D2/1#D2-DIGEST'),
+                d2UnitActive: has('MDC-D2/1#D2-UNIT'),
+                proseEligibility: 'WITHHELD',
+            },
+            layer4SynthesisAndTemporal: {
+                d4Contract: 'D4-SYNTHESIS-METHOD/v1',
+                d4Active: has('MDC-D4/1#D4-A'),
+                d7Contract: 'MDC-D7/1',
+                d7Ln1Active: has('MDC-D7/1#D7-LN1'),
+                entailmentContractStatus: 'NOT_ADOPTED',
+                perClaimDigestReviewStatus: 'NOT_PERFORMED',
+                method: 'NONE',
+                publication: 'WITHHELD',
+            },
+        },
+        invariants: {
+            numericScoring: 'FORBIDDEN',
+            polarityNetting: 'FORBIDDEN',
+            crossSourceClaimMerge: 'FORBIDDEN',
+            vcdBorrowingInference: 'FORBIDDEN',
+            periodRelabelOfNatalUnits: 'FORBIDDEN',
+        },
     };
 }

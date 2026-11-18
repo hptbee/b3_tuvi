@@ -212,7 +212,30 @@ test('wholeChart.domain, palace presentationOrder, and formationLinkage d2Author
     const menh = out.palaces.find((x) => x.functionId === 'menh');
     assert.equal(tuTuc.presentationOrder.sectionIntroFirst, true);
     assert.deepEqual(tuTuc.presentationOrder.sectionIntroRefs, ['J2:601', 'J2:604']);
+    assert.deepEqual(tuTuc.presentationOrder.readingSequence, ['own_palace', 'opposite_palace', 'tam_phuong_tu_chinh']);
+    assert.equal(tuTuc.presentationOrder.precedenceEffect, 'NONE');
     assert.equal(tatAch.presentationOrder.sectionIntroFirst, true);
     assert.deepEqual(tatAch.presentationOrder.sectionIntroRefs, ['J2:663', 'J2:664']);
+    assert.deepEqual(tatAch.presentationOrder.readingSequence, ['menh_palace', 'own_palace']);
     assert.equal(menh.presentationOrder.sectionIntroFirst, false);
+    assert.deepEqual(menh.presentationOrder.readingSequence, ['own_palace']);
+    // Per-palace and whole-chart Tam Phương Tứ Chính linkage
+    assert.equal(menh.tamPhuongTuChinhLinkage.focalFunctionId, 'menh');
+    assert.equal(menh.tamPhuongTuChinhLinkage.method, 'NONE');
+    assert.equal(menh.tamPhuongTuChinhLinkage.causalRelation, 'NOT_ASSERTED');
+    assert.equal(tuTuc.tamPhuongTuChinhLinkage.readingOrderHint.sourceRef, 'J2:601-603');
+    assert.equal(tatAch.tamPhuongTuChinhLinkage.readingOrderHint.sourceRef, 'J2:664');
+    assert.equal(out.wholeChart.tamPhuongTuChinhLinkage.focalFunctionId, 'menh');
+    // Attribution summary, temporal readiness, and four-layer limitations
+    assert.equal(out.wholeChart.attributionSummary.crossSourceMerge, 'FORBIDDEN');
+    assert.equal(out.wholeChart.attributionSummary.totalReleasedUnits, 2);
+    assert.deepEqual(out.wholeChart.attributionSummary.byDecisionKey['MDC-D8/1#D8-REG'], [`unit:P2:${major.starId}:${PALACE}:1`]);
+    assert.equal(out.wholeChart.temporalReadiness.luuThaiTuePointer.status, 'INACTIVE');
+    assert.equal(out.wholeChart.temporalReadiness.luuThaiTuePointer.scope, 'CALCULATION_POINTER_ONLY');
+    assert.equal(out.wholeChart.temporalReadiness.natalOverlayPolicy.periodRelabel, 'FORBIDDEN');
+    assert.equal(out.wholeChart.limitations.fourLayerGates.layer3FormationAuthority.proseEligibility, 'WITHHELD');
+    assert.equal(out.wholeChart.limitations.fourLayerGates.layer4SynthesisAndTemporal.method, 'NONE');
+    assert.equal(out.wholeChart.limitations.invariants.numericScoring, 'FORBIDDEN');
+    assert.equal(out.publication, 'WITHHELD');
+    assert.ok(!/"score"|"verdict"|"rank"/.test(JSON.stringify(out)));
 });

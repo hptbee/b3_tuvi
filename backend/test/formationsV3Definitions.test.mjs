@@ -541,3 +541,18 @@ test('an invalid synthetic definition is NOT_EVALUABLE for itself only', () => {
     const shadow = syntheticDefinition({ definitionId: 'FD-02', condition: tuViAtMenh });
     assert.equal(evaluateFormation('FD-02', chart.prepared.handle, { sources: SOURCES, definitions: [shadow] }).status, 'NOT_EVALUABLE');
 });
+
+test('than anchor: FUNCTION_IDS admits than as a target and anchor and evaluates against the isThan palace on engine casts', () => {
+    const chart = prepEngine(1988, 6, 7, 1);
+    const thanPalace = chart.chart.palaces.find(p => p.isThan);
+    assert.ok(thanPalace, 'engine cast marks isThan');
+    const def = syntheticDefinition({
+        definitionId: 'SX-THAN',
+        anchors: ['than'],
+        condition: { op: 'branch', target: 'than', branches: [thanPalace.branchName] }
+    });
+    assert.equal(validateFormationDefinition(def, { conventions: FORMATION_CONVENTIONS_V1 }).valid, true);
+    const r = evaluateFormation('SX-THAN', chart.prepared.handle, synthOptions([def]));
+    common(r, { id: 'SX-THAN', status: 'APPLIES' });
+    assert.deepEqual(r.matchedAnchors, ['than']);
+});

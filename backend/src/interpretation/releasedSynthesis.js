@@ -22,8 +22,9 @@ import { requiredPairPeerOf } from '../knowledge/v3Release/v3Content.js';
 import { DK, P2BR_DN_PALACES } from '../knowledge/semantics/domainContracts/contracts.js';
 import { interpretChart } from './pipeline.js';
 import { publicAnalysis } from './publicAnalysis.js';
-import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, countervailingGroup, buildEvidenceIndex, buildMenhThanCuc,
-    buildPhucTaiQuanLinkage, buildFormationLinkage, defaultFormationEvaluator } from './releasedSynthesisSections.js';
+import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, countervailingGroup, buildEvidenceIndex, buildAttributionSummary,
+    buildMenhThanCuc, buildPhucTaiQuanLinkage, buildTamPhuongTuChinhLinkage, buildTemporalReadiness, buildFourLayerLimitations,
+    buildFormationLinkage, defaultFormationEvaluator } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
 /** The only Vietnamese this layer authors: a fixed gap marker, never a reading. */
@@ -312,6 +313,12 @@ export async function buildReleasedSynthesis(input, options = {}) {
                     status: status(DK.D4_A, 'ACTIVE', 'NOT_ADOPTED'),
                     sectionIntroFirst: sectionIntroRefs.length > 0,
                     sectionIntroRefs,
+                    readingSequence: functionId === 'tu_tuc'
+                        ? ['own_palace', 'opposite_palace', 'tam_phuong_tu_chinh']
+                        : functionId === 'tat_ach'
+                            ? ['menh_palace', 'own_palace']
+                            : ['own_palace'],
+                    precedenceEffect: 'NONE',
                 },
                 gaps: evidence.length ? gaps : [{ code: 'NO_RELEASED_READING_IN_PALACE', textVi: GAP_TEXT_VI }, ...gaps],
                 generalKnowledgeRefs: generalKnowledgeRefs(palace, supportingRuntime),
@@ -319,6 +326,7 @@ export async function buildReleasedSynthesis(input, options = {}) {
             };
         });
         const byFn = Object.fromEntries(palaces.map((p) => [p.functionId, p]));
+        for (const p of palaces) p.tamPhuongTuChinhLinkage = buildTamPhuongTuChinhLinkage(byFn, p.functionId);
         // Cross-palace references: evidence present in a palace's tam phương tứ chính, and declared pair peers. References only.
         const crossPalace = palaces.map((p) => ({
             functionId: p.functionId,
@@ -334,6 +342,8 @@ export async function buildReleasedSynthesis(input, options = {}) {
         const link = (fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId), hasReleasedReading: byFn[fn].evidence.length > 0 });
         const tamHopOfMenh = relationsOf(chart, menh)?.tamHop ?? [];
         const menhThanCuc = buildMenhThanCuc(chart, byFn);
+            const builtEvidenceIndex = buildEvidenceIndex(palaces, crossPalace, { menhThanCuc: [...menhThanCuc.menh.evidenceIds, ...menhThanCuc.than.evidenceIds],
+                phucTaiQuan: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].flatMap((fn) => byFn[fn].evidence.map((e) => e.evidenceId)) }, alsoSurfaced);
         const wholeChart = {
             menh: { functionId: 'menh', branchName: menh?.branchName ?? null },
             than: { functionId: than?.functionId ?? null, branchName: than?.branchName ?? null, overlay: true, coLocatedWithMenh: Boolean(than?.isMenh) },
@@ -351,14 +361,17 @@ export async function buildReleasedSynthesis(input, options = {}) {
             crossPalace,
             menhThanCuc,
             phucTaiQuanLinkage: buildPhucTaiQuanLinkage(byFn),
+            tamPhuongTuChinhLinkage: buildTamPhuongTuChinhLinkage(byFn, 'menh'),
             formationLinkage: (({ palaceLinks, ...rest }) => rest)(formationLinkage),
-            evidenceIndex: buildEvidenceIndex(palaces, crossPalace, { menhThanCuc: [...menhThanCuc.menh.evidenceIds, ...menhThanCuc.than.evidenceIds],
-                phucTaiQuan: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].flatMap((fn) => byFn[fn].evidence.map((e) => e.evidenceId)) }, alsoSurfaced),
+            evidenceIndex: builtEvidenceIndex,
+            attributionSummary: buildAttributionSummary(builtEvidenceIndex),
             countervailingGroups: palaces.flatMap((p) => p.groups.countervailing),
             sectionLabelsVi: SECTION_LABELS_VI,
             gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
             unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
             periodDependent: [], periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
+            temporalReadiness: buildTemporalReadiness(active, DK.D7_LN1),
+            limitations: buildFourLayerLimitations(palaces, formationLinkage, active),
             domain: {
                 activeDecisions: active,
                 // MDC-D4/1#D4-A is the staged AUTHORITY_V2 key for D4-SYNTHESIS-METHOD/v1 (no record or scope exists, so INACTIVE today). Metadata only.
