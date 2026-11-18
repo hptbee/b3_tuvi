@@ -1,0 +1,264 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { contractById, specOf, DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
+import { activeDecisions, adoptionRecordProblems } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { V2_SCOPE_EXTENSIONS, v2AdoptionPathFor, v2DelegatedPathFor } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
+import { d245Authority, v2ActiveStagedKeys } from '../src/knowledge/semantics/domainContracts/d245Contracts.js';
+import { applyD2Policy, definitionDigestV1 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
+import { synthesize } from '../src/knowledge/semantics/domainContracts/d4Synthesis.js';
+import { d7ConventionAdoption } from '../src/knowledge/semantics/domainContracts/d7Temporal.js';
+import { TRUSTED_FORMATION_DEFINITIONS } from '../src/knowledge/semantics/formationsV3/catalogV1.js';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
+const lfSha = (rel) => createHash('sha256').update(read(rel).replaceAll('\r\n', '\n'), 'utf8').digest('hex');
+
+const WAVE5_PACKAGES = Object.freeze([
+  {
+    order: 1,
+    contractId: 'MDC-SUPCTX/1',
+    conceptualKeys: ['#SUP-SCOPE', '#SUP-COHOST', '#SUP-TABLE-ID'],
+    runtimeKeys: [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG],
+    statementsAdopted: ['S1', 'S2', 'S3'],
+    contractDocPath: 'docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md',
+    specPath: 'docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json',
+    adoptionPath: 'docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.adoption.v2.staged.json',
+    delegatedDraftPath: 'docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.ai-delegated.draft.json',
+    scopePath: 'docs/planning/adoption/pending/MDC-SUPCTX/AUTHORITY_V2.scope-supctx.staged.json',
+  },
+  {
+    order: 2,
+    contractId: 'MDC-SUPBR/1',
+    conceptualKeys: ['#SUP-BR-PROFILE', '#SUP-BR-GATE'],
+    runtimeKeys: [DK.SUP_BR],
+    statementsAdopted: ['S1'],
+    contractDocPath: 'docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md',
+    specPath: 'docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json',
+    adoptionPath: 'docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adoption.v2.staged.json',
+    delegatedDraftPath: 'docs/planning/adoption/pending/MDC-SUPBR/SUPBR.ai-delegated.draft.json',
+    scopePath: 'docs/planning/adoption/pending/MDC-SUPBR/AUTHORITY_V2.scope-supbr.staged.json',
+  },
+  {
+    order: 3,
+    contractId: 'MDC-SUPGRP/1',
+    conceptualKeys: ['#SUP-RING-THAI-TUE', '#SUP-RING-LOC-TON', '#SUP-RING-TRANG-SINH', '#SUP-PAIR-RULE'],
+    runtimeKeys: [DK.SUP_GRP],
+    statementsAdopted: ['S1'],
+    contractDocPath: 'docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md',
+    specPath: 'docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json',
+    adoptionPath: 'docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.adoption.v2.staged.json',
+    delegatedDraftPath: 'docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.ai-delegated.draft.json',
+    scopePath: 'docs/planning/adoption/pending/MDC-SUPGRP/AUTHORITY_V2.scope-supgrp.staged.json',
+  },
+  {
+    order: 4,
+    contractId: 'MDC-SUPSET/1',
+    conceptualKeys: ['#SUP-SET-LUC-CAT', '#SUP-SET-LUC-SAT', '#SUP-SET-TU-HOA'],
+    runtimeKeys: [DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA],
+    statementsAdopted: ['S1', 'S2', 'S3'],
+    contractDocPath: 'docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md',
+    specPath: 'docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json',
+    adoptionPath: 'docs/planning/adoption/pending/MDC-SUPSET/SUPSET.adoption.v2.staged.json',
+    delegatedDraftPath: 'docs/planning/adoption/pending/MDC-SUPSET/SUPSET.ai-delegated.draft.json',
+    scopePath: 'docs/planning/adoption/pending/MDC-SUPSET/AUTHORITY_V2.scope-supset.staged.json',
+  },
+  {
+    order: 5,
+    contractId: 'MDC-D2/1',
+    conceptualKeys: ['#D2-CAT', '#D2-ELIG'],
+    runtimeKeys: [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT],
+    statementsAdopted: ['S1', 'S2', 'S3'],
+    contractDocPath: 'docs/planning/adoption/pending/D2/D2.decision-record.md',
+    underlyingContractPath: 'docs/planning/D2_FORMATION_AUTHORITY_CONTRACT.md',
+    specPath: 'backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json',
+    adoptionPath: 'docs/planning/adoption/pending/D2/D2.adoption.v2.staged.json',
+    delegatedDraftPath: 'docs/planning/adoption/pending/D2/D2.ai-delegated.draft.json',
+    scopePath: 'docs/planning/adoption/pending/D2/AUTHORITY_V2.scope-d2.staged.json',
+  },
+  {
+    order: 6,
+    contractId: 'MDC-D4/1',
+    conceptualKeys: ['#D4-SYN'],
+    runtimeKeys: [DK.D4_A],
+    statementsAdopted: ['S1'],
+    contractDocPath: 'docs/planning/adoption/pending/D4/D4.decision-record.md',
+    underlyingContractPath: 'docs/planning/D4_SYNTHESIS_METHOD_CONTRACT.md',
+    specPath: 'backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json',
+    adoptionPath: 'docs/planning/adoption/pending/D4/D4.adoption.v2.staged.json',
+    delegatedDraftPath: 'docs/planning/adoption/pending/D4/D4.ai-delegated.draft.json',
+    scopePath: 'docs/planning/adoption/pending/D4/AUTHORITY_V2.scope-d4.staged.json',
+  },
+  {
+    order: 7,
+    contractId: 'MDC-D7/1',
+    conceptualKeys: ['#D7-TEMP'],
+    runtimeKeys: [DK.D7_LN1],
+    statementsAdopted: ['S1'],
+    contractDocPath: 'docs/planning/adoption/pending/D7/D7.decision-record.md',
+    underlyingContractPath: 'docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md',
+    specPath: 'backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json',
+    adoptionPath: 'docs/planning/adoption/pending/D7/D7.adoption.v2.staged.json',
+    delegatedDraftPath: 'docs/planning/adoption/pending/D7/D7.ai-delegated.draft.json',
+    scopePath: 'docs/planning/adoption/pending/D7/AUTHORITY_V2.scope-d7.staged.json',
+  },
+]);
+
+test('OWNER_WAVE5_DECISION_PACKAGE.md exists, is indexed in OWNER_DECISION_MASTER_INDEX.md, and documents all 7 contracts in exact order', () => {
+  const pkgRel = 'docs/planning/adoption/pending/OWNER_WAVE5_DECISION_PACKAGE.md';
+  const indexRel = 'docs/planning/adoption/pending/OWNER_DECISION_MASTER_INDEX.md';
+  assert.equal(existsSync(path.join(root, pkgRel)), true, `${pkgRel} must exist`);
+  assert.equal(existsSync(path.join(root, indexRel)), true, `${indexRel} must exist`);
+
+  const pkgText = read(pkgRel);
+  const indexText = read(indexRel);
+  assert.ok(indexText.includes('OWNER_WAVE5_DECISION_PACKAGE.md'), 'master index must point to OWNER_WAVE5_DECISION_PACKAGE.md');
+  assert.ok(pkgText.includes('b3.domain-contract/1'), 'package must reference b3.domain-contract/1');
+  assert.ok(pkgText.includes('FD-P3-28') && pkgText.includes('P3C-28-02') && pkgText.includes('Phiếm Thủy Đào Hoa'), 'package must document First P3 Formation Pilot FD-P3-28 / P3C-28-02');
+  assert.ok(
+    pkgText.includes('authorizes ONLY bounded, evidence-attributed synthesis') &&
+      pkgText.includes('NEVER unrestricted synthesis prose'),
+    'package must explicitly state D-4 bounded synthesis constraint'
+  );
+  assert.ok(pkgText.includes('OD-WAVE5-ALL-01'), 'package must provide consolidated 1-click Wave 5 approval comment');
+
+  let prevSectionPos = -1;
+  for (const pkg of WAVE5_PACKAGES) {
+    const heading = `## ${pkg.order + 1}. Package ${pkg.order}: \`${pkg.contractId}\``;
+    const pos = pkgText.indexOf(heading);
+    assert.ok(pos > prevSectionPos, `Package ${pkg.order} (${pkg.contractId}) section heading must appear in exact priority order`);
+    prevSectionPos = pos;
+
+    for (const ck of pkg.conceptualKeys) {
+      assert.ok(pkgText.includes(ck), `Package ${pkg.contractId} must document conceptual key ${ck}`);
+    }
+    for (const rk of pkg.runtimeKeys) {
+      assert.ok(pkgText.includes(rk), `Package ${pkg.contractId} must document runtime key ${rk}`);
+    }
+  }
+});
+
+test('every contract file, spec file, and pending .adoption.v2.json template SHA-256 recorded in OWNER_WAVE5_DECISION_PACKAGE.md matches actual LF bytes on disk', () => {
+  const pkgText = read('docs/planning/adoption/pending/OWNER_WAVE5_DECISION_PACKAGE.md');
+
+  for (const pkg of WAVE5_PACKAGES) {
+    const c = contractById(pkg.contractId);
+    assert.ok(c, `contract ${pkg.contractId} must be registered in contracts.js`);
+    const spec = specOf(c);
+
+    assert.equal(c.docPath, pkg.contractDocPath);
+    assert.equal(spec.path, pkg.specPath);
+
+    const contractDocSha = lfSha(pkg.contractDocPath);
+    const specSha = lfSha(pkg.specPath);
+    const adoptionSha = lfSha(pkg.adoptionPath);
+    const delegatedSha = lfSha(pkg.delegatedDraftPath);
+    const scopeSha = lfSha(pkg.scopePath);
+
+    assert.equal(contractDocSha, c.docSha256, `contracts.js docSha256 must match disk for ${pkg.contractId}`);
+    assert.equal(specSha, spec.sha256, `contracts.js spec.sha256 must match disk for ${pkg.contractId}`);
+
+    for (const [label, relPath, digest] of [
+      ['contract docPath', pkg.contractDocPath, contractDocSha],
+      ['decision spec', pkg.specPath, specSha],
+      ['pending .adoption.v2.staged.json', pkg.adoptionPath, adoptionSha],
+      ['pending .ai-delegated.draft.json', pkg.delegatedDraftPath, delegatedSha],
+      ['pending scope extension', pkg.scopePath, scopeSha],
+    ]) {
+      assert.ok(pkgText.includes(relPath), `package must list path ${relPath} (${label})`);
+      assert.ok(pkgText.includes(digest), `package must record exact LF SHA-256 ${digest} for ${relPath}`);
+    }
+
+    if (pkg.underlyingContractPath) {
+      const underlyingSha = lfSha(pkg.underlyingContractPath);
+      assert.ok(pkgText.includes(pkg.underlyingContractPath), `package must list ${pkg.underlyingContractPath}`);
+      assert.ok(pkgText.includes(underlyingSha), `package must record exact LF SHA-256 ${underlyingSha} for ${pkg.underlyingContractPath}`);
+    }
+
+    const stagedAdopt = JSON.parse(read(pkg.adoptionPath));
+    assert.equal(stagedAdopt.schema, 'b3.owner-adoption/1');
+    assert.equal(stagedAdopt.decisionRef.decisionId, c.decisionId);
+    assert.equal(stagedAdopt.decisionRef.spec, spec.path);
+    assert.equal(stagedAdopt.decisionRef.specSha256, spec.sha256);
+    assert.equal(stagedAdopt.decisionRef.reviewedContract, c.docPath);
+    assert.deepEqual(stagedAdopt.statementsAdopted, pkg.statementsAdopted);
+    assert.ok(stagedAdopt.ownerStatement.url.includes('<OWNER_COMMENT_URL'), `${pkg.adoptionPath} must retain unpopulated <OWNER_COMMENT_URL placeholder`);
+  }
+
+  for (const extraRel of [
+    'docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-002.staged.json',
+    'docs/planning/adoption/pending/D2-D4-D7/AUTHORITY_V2.scope-002.staged.json',
+    'docs/planning/adoption/pending/D2/FD-P3-28.interpretation-candidate.withheld.json',
+    'backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json',
+    'docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt',
+  ]) {
+    const sha = lfSha(extraRel);
+    assert.ok(pkgText.includes(extraRel), `package must list ${extraRel}`);
+    assert.ok(pkgText.includes(sha), `package must record exact LF SHA-256 ${sha} for ${extraRel}`);
+  }
+
+  const fd28 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-P3-28');
+  assert.ok(pkgText.includes(definitionDigestV1(fd28)), 'package must record exact FD-P3-28 definitionDigestV1');
+});
+
+test('all 7 Wave 5 contracts and all 14 decision keys remain strictly INERT at runtime before genuine Owner authorization', () => {
+  const cap = loadPublishedDomainAuthority(root);
+  const active = activeDecisions(cap);
+
+  for (const pkg of WAVE5_PACKAGES) {
+    const c = contractById(pkg.contractId);
+    assert.equal(c.status, 'AI_DECISION_PENDING_OWNER_ADOPTION');
+
+    for (const rk of pkg.runtimeKeys) {
+      assert.equal(active.has(rk), false, `decision key ${rk} (${pkg.contractId}) must remain INERT before Owner adoption`);
+    }
+
+    assert.equal(existsSync(path.join(root, v2AdoptionPathFor(pkg.contractId))), false, `${v2AdoptionPathFor(pkg.contractId)} must not exist in v2/`);
+    assert.equal(existsSync(path.join(root, v2DelegatedPathFor(pkg.contractId))), false, `${v2DelegatedPathFor(pkg.contractId)} must not exist in v2/`);
+
+    const stagedText = read(pkg.adoptionPath);
+    const check = adoptionRecordProblems(c, stagedText, {
+      docText: read(c.docPath),
+      specText: read(specOf(c).path),
+      now: Date.now(),
+      trusted: [],
+    });
+    assert.deepEqual(check.decisions, [], `staged adoption template for ${pkg.contractId} must activate zero decisions`);
+    assert.ok(check.problems.some((p) => p.code === 'ADOPTION_MALFORMED'), `staged template for ${pkg.contractId} must fail closed as ADOPTION_MALFORMED`);
+  }
+
+  assert.deepEqual(
+    V2_SCOPE_EXTENSIONS.map((x) => x.path),
+    ['docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json'],
+    'only scope-001 may be pinned in V2_SCOPE_EXTENSIONS before Owner approval'
+  );
+  for (const unpinnedScope of [
+    'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json',
+    'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json',
+    'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',
+    'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json',
+  ]) {
+    assert.equal(existsSync(path.join(root, unpinnedScope)), false, `${unpinnedScope} must not exist before Owner approval`);
+  }
+
+  const pins = JSON.parse(read('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'));
+  for (const pkg of WAVE5_PACKAGES) {
+    assert.equal(pins.includes(lfSha(pkg.adoptionPath)), false, `adoptionPins.v2.json must not pin staged ${pkg.adoptionPath}`);
+  }
+
+  assert.equal(v2ActiveStagedKeys(cap).size, 0);
+  assert.equal(d245Authority(cap).adopted, false);
+  assert.equal(
+    applyD2Policy({ definition: {}, readings: [{ status: 'APPLIES' }], evidenceState: 'COMPLETE', authority: cap }).reasonCodes[0],
+    'D2_NOT_ADOPTED'
+  );
+  const syn = synthesize({ scope: 'CHART', authority: cap });
+  assert.deepEqual(syn.holds, ['D4_NOT_ADOPTED']);
+  assert.equal(syn.method, 'NONE');
+  assert.equal(syn.publication, 'WITHHELD');
+  assert.equal(d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', cap), 'NOT_ADOPTED');
+});
