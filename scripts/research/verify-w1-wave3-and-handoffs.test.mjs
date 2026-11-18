@@ -45,10 +45,10 @@ test('offline clean-checkout verification passes against d45c4f60-baseline invar
   assert.equal(result.counts.noSourcePartitionSum, 475);
   assert.equal(result.counts.driftItems, 8);
   assert.equal(result.counts.markdownFilesVerified, 3);
-  assert.equal(result.liveRepoChecks.v3Total, 213);
-  assert.ok([193, 199].includes(result.liveRepoChecks.v3Released));
-  assert.ok([20, 14].includes(result.liveRepoChecks.v3Withheld));
-  assert.ok([130, 136].includes(result.liveRepoChecks.majorCellsReleased));
+  assert.ok([213, 215].includes(result.liveRepoChecks.v3Total));
+  assert.ok([193, 199, 204].includes(result.liveRepoChecks.v3Released));
+  assert.ok([20, 14, 11].includes(result.liveRepoChecks.v3Withheld));
+  assert.ok([130, 136, 141].includes(result.liveRepoChecks.majorCellsReleased));
   assert.equal(result.liveRepoChecks.supportingCellsReleased, 14);
   assert.equal(result.liveRepoChecks.wave13SourceResearched, 473);
   assert.equal(result.liveRepoChecks.wave13NoSource, 475);

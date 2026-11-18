@@ -1,0 +1,90 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed",
+  "profileId": "carbon-medium-escalation",
+  "model": "gemini-4-carbon-medium",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-18T13:10:05Z",
+  "decision": "approved",
+  "escalationReason": "OD-P2-03 re-review of same-ID r2 source-successor tai-bach-nod-r2-tl1-cohort following prior escalation rejection v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ-e25accf08959.json on base digest e25accf089599787cb718e73e8c006ffef3a176b1b0ef7b4895e6830bbc86f05: verify strict 入廟 grade [\"M\"] alignment with J2:649 天梁富足入廟上等富貴 under MDC-P2BR/1#P2-BR and complete EX-1/CO-1/B3-ADJ-v1-016/SCOPE-1 alternative disclosures.",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph and sourceExplanationVi faithfully render J2:649 天梁富足入廟上等富貴 with strict 入廟 (\"nhập miếu\", not expanded to vượng) and note the adjacent 陷宮辛勤求財度日 clause for contrast. Exclusions accurately reflect J2:650 加羊陀火鈴空劫，先難後易僅足度日 and supporting-star lines J2:653-656.",
+          "locator": "paragraphs; sourceExplanationVi; exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes solo Thiên Lương in Tài Bạch at strict grade [\"M\"] under MDC-P2BR/1#P2-BR plus SCOPE-1 UNRESOLVED for the unaddressed Thái Dương co-host seat (with the drop-solo-gate alternative disclosed). Exclusion encodes non-M grades [\"V\",\"D\",\"B\",\"H\"] (with Nhàn/missing grades UNRESOLVED), EX-1 entry-wide J2:650 six-malefic + D-04 Thiên Không arm (with PAIR_LEVEL alternative attaching J2:650 to 天機同), B3-ADJ-v1-016 opposite-palace UNRESOLVED (with HOST_ONLY alternative), and CO-1 supporting stars J2:653-656 UNRESOLVED (with REPORT_BOTH alternative).",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 上等富貴 at 入廟 is kept at classical strength while preserving the contrast with 陷宮辛勤求財度日 and the J2:650 malefic tail 先難後易僅足度日.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and classical terms (nhập miếu, thượng đẳng phú quý, hãm cung tân cần cầu tài độ nhật, tiên nan hậu dị cận túc độ nhật) are accurate and natural.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves all defects from prior escalation rejection v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ-e25accf08959.json: narrows brightness condition from [\"M\",\"V\"] to strict [\"M\"] matching J2:649 入廟, discloses SCOPE-1 on the Thái Dương co-host gap, and discloses EX-1, B3-ADJ-v1-016, CO-1, and D-04 Thiên Không alternatives neutrally.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional statement rather than a guarantee of actual wealth or status; no unsupported claims or unreleased peer prose are included.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Tài Bạch, J2:649-650, J2:653-656) and MDC-P2BR/1 is accurate; unverified-transcription disclosure is present; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved under OD-P2-03 escalation. Same-ID r2 source-successor tai-bach-nod-r2-tl1-cohort cures the prior rejection on base digest e25accf08959 by restricting the brightness gate to strict 入廟 [\"M\"] (with non-M grades [\"V\",\"D\",\"B\",\"H\"] excluded and Nhàn/missing grades UNRESOLVED under MDC-P2BR/1#P2-BR) and by disclosing SCOPE-1, EX-1, B3-ADJ-v1-016, CO-1, and D-04 alternatives.",
+  "provenanceEvidence": "Independent Antigravity editorial review subagent session (conversation 18adedf900cf6077bc3d9f1001700756, profile carbon-medium-escalation, model gemini-4-carbon-medium) audited .b3/ai-review/v3/v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ.json at digest 2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed against derived-juan2.txt locators, AST conditions/exclusions, servedUnder records, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

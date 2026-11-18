@@ -351,17 +351,27 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     releasedMajorCells.length === 130 &&
     withheldOnlyMajorCells.length === 9;
   const isPostRev28_199 =
+    v3Decoded.length === 213 &&
     v3Decoded.filter((x) => x.publication === 'released').length === 199 &&
     v3Decoded.filter((x) => x.publication !== 'released').length === 14 &&
+    majorCands.length === 197 &&
     majorCands.filter((x) => x.publication === 'released').length === 184 &&
     majorCands.filter((x) => x.publication !== 'released').length === 13 &&
     releasedMajorCells.length === 136 &&
-    withheldOnlyMajorCells.length === 3;
+    withheldOnlyMajorCells.length === 3 &&
+    unregisteredMajorCells.length === 29;
+  const isWave5_204 =
+    v3Decoded.length === 215 &&
+    v3Decoded.filter((x) => x.publication === 'released').length === 204 &&
+    v3Decoded.filter((x) => x.publication !== 'released').length === 11 &&
+    majorCands.length === 199 &&
+    majorCands.filter((x) => x.publication === 'released').length === 189 &&
+    majorCands.filter((x) => x.publication !== 'released').length === 10 &&
+    releasedMajorCells.length === 141 &&
+    withheldOnlyMajorCells.length === 0 &&
+    unregisteredMajorCells.length === 27;
   if (
-    v3Decoded.length !== 213 ||
-    (!isBaseline193 && !isPostRev28_199) ||
-    majorCands.length !== 197 ||
-    unregisteredMajorCells.length !== 29 ||
+    (!isBaseline193 && !isPostRev28_199 && !isWave5_204) ||
     menhMajorReleased !== 14 ||
     supCands.length !== 16 ||
     supReleased.length !== 15 ||
@@ -399,19 +409,20 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
   const unregisteredClassCounts = countByClass(unregisteredMajorCells);
   const validWithheldClasses =
     (withheldOnlyClassCounts.NOD === 7 && withheldOnlyClassCounts.BOD === 2) ||
-    (withheldOnlyClassCounts.NOD === 1 && withheldOnlyClassCounts.BOD === 2);
+    (withheldOnlyClassCounts.NOD === 1 && withheldOnlyClassCounts.BOD === 2) ||
+    Object.keys(withheldOnlyClassCounts).length === 0;
   if (!validWithheldClasses) {
     throw new Error(`Unexpected withheld-only matrix class breakdown: ${JSON.stringify(withheldOnlyClassCounts)}`);
   }
-  if (
-    unregisteredClassCounts.BD1 !== 4 ||
-    unregisteredClassCounts.BD3 !== 3 ||
-    unregisteredClassCounts.NOD !== 2 ||
-    unregisteredClassCounts.BOD !== 13 ||
-    unregisteredClassCounts.SL !== 3 ||
-    unregisteredClassCounts.NS !== 4
-  ) {
-    throw new Error(`Unexpected 29 unregistered matrix class breakdown: ${JSON.stringify(unregisteredClassCounts)}`);
+  const validUnregisteredClasses =
+    unregisteredClassCounts.BD1 === 4 &&
+    unregisteredClassCounts.BD3 === 3 &&
+    (unregisteredClassCounts.NOD === 2 || !unregisteredClassCounts.NOD) &&
+    unregisteredClassCounts.BOD === 13 &&
+    unregisteredClassCounts.SL === 3 &&
+    unregisteredClassCounts.NS === 4;
+  if (!validUnregisteredClasses) {
+    throw new Error(`Unexpected unregistered matrix class breakdown: ${JSON.stringify(unregisteredClassCounts)}`);
   }
 
   // 4. Wave-13 census (473/948, 475 NO_SOURCE, 99 SOURCE_READY, 359 BLOCKED_WITH_EVIDENCE) + DRIFT-03 check

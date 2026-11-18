@@ -1,9 +1,9 @@
 # Chính Tinh Withheld Remediation Matrix & Source Audit (Wave 5)
 
-**Scope:** Source-grounded audit and remediation matrix for all **14 `WITHHELD` V3 contextual records** across the **213** registered V3 candidates (`199 RELEASED / 14 WITHHELD`; `197` major records with `184 RELEASED / 13 WITHHELD` across `136/168` cells + `16` supporting records with `15 RELEASED / 1 WITHHELD` across `14/948` cells).
+**Scope:** Source-grounded audit and remediation matrix for all **11 `WITHHELD` V3 contextual records** across the **215** registered V3 candidates (`204 RELEASED / 11 WITHHELD`; `199` major records with `189 RELEASED / 10 WITHHELD` across `141/168` cells + `16` supporting records with `15 RELEASED / 1 WITHHELD` across `14/948` cells).
 
 **Governance & Authority:**
-- Preserves all **199 `RELEASED`** V3 records byte-for-byte in [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json) and [`ai-release-ledger.json`](../../../knowledge/releases/v3-interpretation-units/ai-release-ledger.json).
+- Preserves all **204 `RELEASED`** V3 records byte-for-byte in [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json) and [`ai-release-ledger.json`](../../../knowledge/releases/v3-interpretation-units/ai-release-ledger.json).
 - Follows [`INTERPRETATION_EDITORIAL_POLICY.md`](../../../tuvi/INTERPRETATION_EDITORIAL_POLICY.md) (`OD-INTERP-01`, `OD-INTERP-02`) and [`RELEASE_GOVERNANCE_V2.md`](../../../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`).
 - Source authentication and edition rights remain `UNRESOLVED` across all records.
 

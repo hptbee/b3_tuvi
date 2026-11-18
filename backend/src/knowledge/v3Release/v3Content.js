@@ -216,8 +216,9 @@ export const PHU_MAU_NOD_UNIT_IDS=Object.freeze(['P2:tham_lang:phu_mau:1','P2:cu
 export const QUAN_LOC_NOD_UNIT_IDS=Object.freeze(['P2:tham_lang:quan_loc:1','P2:cu_mon:quan_loc:1']);
 export const NO_BOC_NOD_UNIT_IDS=Object.freeze(['P2:liem_trinh:no_boc:1']);
 export const NO_BOC_THAI_AM_NOD_UNIT_IDS=Object.freeze(['P2:thai_am:no_boc:1']);
+export const NO_BOC_TL_CM_NOD_UNIT_IDS=Object.freeze(['P2:tham_lang:no_boc:1','P2:cu_mon:no_boc:1']);
 export const TAI_BACH_NOD_UNIT_IDS=Object.freeze(['P2:liem_trinh:tai_bach:1','P2:thien_luong:tai_bach:1']);
-export const NOD_WAVE_UNIT_IDS=Object.freeze([...PHU_MAU_NOD_UNIT_IDS,...QUAN_LOC_NOD_UNIT_IDS,...NO_BOC_NOD_UNIT_IDS,...TAI_BACH_NOD_UNIT_IDS,...NO_BOC_THAI_AM_NOD_UNIT_IDS]);
+export const NOD_WAVE_UNIT_IDS=Object.freeze([...PHU_MAU_NOD_UNIT_IDS,...QUAN_LOC_NOD_UNIT_IDS,...NO_BOC_NOD_UNIT_IDS,...TAI_BACH_NOD_UNIT_IDS,...NO_BOC_THAI_AM_NOD_UNIT_IDS,...NO_BOC_TL_CM_NOD_UNIT_IDS]);
 export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS,...DECISIONS2_UNIT_IDS,...BATCH_E_UNIT_IDS,...BATCH_F_UNIT_IDS,...BATCH_G_UNIT_IDS,...BATCH_H_UNIT_IDS,...TAT_ACH_G1_UNIT_IDS,...P2BR_G2_UNIT_IDS,...P2BR_G3_UNIT_IDS,...P2BR_BR1_UNIT_IDS,...P2BR_WHB_UNIT_IDS,...P2BR_DISPUTED_COHORTS_UNIT_IDS,...NOD_WAVE_UNIT_IDS]);
 // Supporting-star contextual units are separate from the 168 major-star cell matrix. Registration is not release.
 export const SUPPORTING_CONTEXT_UNIT_IDS=Object.freeze(['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1']);
@@ -346,6 +347,7 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:tham_lang:quan_loc:1':['tham_lang','quan_loc',['tu_vi'],'favourable'],'P2:cu_mon:quan_loc:1':['cu_mon','quan_loc',['thien_co'],'favourable'],
  'P2:liem_trinh:no_boc:1':['liem_trinh','no_boc',['tham_lang'],'unfavourable'],
  'P2:thai_am:no_boc:1':['thai_am','no_boc',['thien_co'],'unfavourable'],
+ 'P2:tham_lang:no_boc:1':['tham_lang','no_boc',['liem_trinh'],'unfavourable'],'P2:cu_mon:no_boc:1':['cu_mon','no_boc',['thien_dong'],'mixed'],
  'P2:liem_trinh:tai_bach:1':['liem_trinh','tai_bach',[],'favourable'],'P2:thien_luong:tai_bach:1':['thien_luong','tai_bach',[],'favourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);

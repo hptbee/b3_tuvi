@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+  "reviewedDigest": "f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-18T13:10:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph accurately quotes and translates J2:718 clause 貪狼同，晚年方招: Liêm Trinh co-hosted with Tham Lang in Nô Bộc leads to acquiring subordinates/assistants only in later years, while also disclosing the opening 陷宮破走散 clause in context. The exclusion AST now encodes strictly the four malefics named in J2:718 (加羊陀火鈴不旺，會走: Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) and attributes Địa Không/Địa Kiếp separately to the co-host/supporting entries (J2:723, J2:728-731).",
+          "locator": "paragraphs; exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes star_present(no_boc, liem_trinh) and same_palace(no_boc, [liem_trinh, tham_lang]). All three exclusion arms and their encoded alternatives are explicitly disclosed: EX-1 entry-wide vs PAIR_LEVEL attachment of J2:718 加羊陀火鈴不旺，會走, B3-ADJ-v1-016 opposite-palace UNRESOLVED vs HOST_ONLY (with tam hợp not auto-evaluated), and CO-1 UNRESOLVED vs REPORT_BOTH across J2:723, J2:728-731 and J2:733-736 under servedUnder MDC-P2SETS/1#P2-KIAN and MDC-P2SETS/1#P2-SISHA.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable/delayed polarity of 晚年方招 is preserved without softening, and adverse clauses (破走散, 不旺，會走, 怨主背主逃走) are kept intact in exclusions and context.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese translation and classical terminology (Nô Bộc, đồng cung, vãn niên phương chiêu, hãm cung phá tẩu tán, tứ sát) are accurate, natural, and clear.",
+          "locator": "paragraphs; sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves all findings from prior rejected report v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ-b6d5604cd4cd.json: distinguishes J2:718's four-malefic tail from J2:723/728-731 Không/Kiếp entries, separates adopted MDC-P2SETS/1#P2-KIAN and MDC-P2SETS/1#P2-SISHA from open project conventions (EX-1, B3-ADJ-v1-016, CO-1), and presents sibling clauses neutrally without netting.",
+          "locator": "exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a classical tendency rather than a deterministic personal guarantee; no unverified claims or unreleased peer prose are served.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Nô Bộc, J2:718, J2:723, J2:728-731, J2:733-736) and MDC-P2SETS/1 is accurate; unverified-transcription disclosure is present; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Same-ID r2 source-successor no-boc-nod-r2-lt1-cohort resolves the prior rejection on base digest b6d5604cd4cd by restricting the J2:718 EX-1 tail to the four malefics actually named in J2:718 (Kình, Đà, Hỏa, Linh), attributing Không/Kiếp to the co-host/supporting entries under CO-1, and disclosing all EX-1, B3-ADJ-v1-016, and CO-1 alternatives alongside adopted MDC-P2SETS/1#P2-KIAN and #P2-SISHA.",
+  "provenanceEvidence": "Independent Antigravity editorial review subagent session (conversation 18adedf900cf6077bc3d9f1001700756, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ.json at digest f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac against derived-juan2.txt locators, AST conditions/exclusions, servedUnder records, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

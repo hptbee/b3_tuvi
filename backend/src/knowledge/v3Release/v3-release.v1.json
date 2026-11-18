@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "9d25c14ba816bef1430bbd9bf4371b78f40b669049aa993b82c620ad507f59bc",
-    "aiLedgerSha256": "03fd1929e159ef757c9fda16fa03fe2540b5c8d00fa57f6b242e3673c1bd15a9",
+    "packetSha256": "45ef161b0fe9daf07ab97143d85ce9abec9125acc02d89ee65ffb2095f1caa74",
+    "aiLedgerSha256": "8511e75d83b1e01674922a482f8a2c0bbf4756bb9e5ef4830f6c68a9593b4998",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "552c98991eaaa8e9671e8aeaf62d6367d0a809ffa317adc2791ab9dadf9896d8"
+    "reportsSha256": "0fbcefc1edae784f91884f2c6eb2deac6c4976c74dd765c890a790afd7496d7e"
   },
   "candidates": [
     {
@@ -1135,7 +1135,30 @@
     },
     {
       "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4",
+      "publicContent": {
+        "starId": "thai_duong",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, mục sao Thái Dương ghi câu “Thái Âm đồng, quý hiển”. Theo nghĩa chữ của câu này, khi Thái Dương và Thái Âm đồng cung tại Quan Lộc thì sách luận chủ về đường công danh hiển vinh, sang quý."
+        ],
+        "conditionVi": "Thái Dương cùng đồng cung với Thái Âm tại cung Quan Lộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng; độ sáng hai sao, cung đối chiếu hay câu mở đầu nhập miếu không được gộp làm điều kiện của vế này.",
+        "exclusionVi": "Theo quy ước CO-1 của dự án đối với nhóm phụ tinh cùng phần Quan Lộc (J2:756-758 và J2:760-763), lời luận bị loại trừ khi Hỏa Tinh có mặt tại Quan Lộc hoặc khi Văn Khúc, Tả Phù, Hữu Bật đi cùng Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp ngay tại Quan Lộc. Các nhánh có Hữu Bật, Kình Dương, Linh Tinh gắn với điều kiện hãm cung và nhánh có Đà La gắn với tập cát tinh chưa định nghĩa hiện được xếp trạng thái chưa phân giải do bảng độ sáng và tập sao tương ứng chưa được quyết định. Nếu các phụ tinh nêu trên kết hợp với sát tinh chỉ nằm ở cung đối diện (Thiên Di), việc có loại trừ hay không phụ thuộc quy ước mở rộng cung đối diện của dự án nên bản đọc giữ trạng thái chưa hiển thị công khai khi quy ước chưa có hiệu lực.",
+        "cautionVi": "Đây là nhận định truyền thống về khuynh hướng thuận lợi cho danh vị khi hai sao này đồng cung, không phải kết luận chắc chắn cho từng cá nhân cụ thể. Bản đọc không nêu cấp bậc hay thời điểm ứng nghiệm cụ thể và không thay thế cho các lời luận bất lợi hoặc điều kiện ngoại lệ khác trên cùng lá số.",
+        "sourceExplanationVi": "Câu chữ gốc gồm Thái Âm (太陰), đồng (同, cùng một cung), quý hiển (貴顯, sang quý, hiển đạt). Về mặt văn bản nguồn, câu đứng sau trong dòng J2:740 bản chép iztro chép là “Tả Hữu Xương Khúc Khôi Việt đồng canh quân Khoa Lộc Quyền” (更君科祿權), trong khi một bản khắc khác chép “canh gia Khoa Quyền Lộc” (更加科權祿), còn sổ đối chiếu khác biệt văn bản CSI-D-056 ghi nhận sự sai khác giữa Văn Xương và Văn Khúc ở một câu phụ tinh liên quan của Thái Dương tại Quan Lộc; các biến thể chữ này thuộc những vế khác của mục Thái Dương và không làm đổi nghĩa câu “Thái Âm đồng, quý hiển”.",
+        "relationNoticeVi": "Trên cùng lá số có Thái Dương và Thái Âm đồng cung tại Quan Lộc, mục sao Thái Âm (J2:746) có câu luận về thế hãm địa của Thái Âm với ý khí cao mà dễ bị ngang trái làm trở ngại khó hiển đạt, đồng thời có câu riêng về hội chiếu Thái Dương (khác với đồng cung). Bảng tra tranh luận kỹ thuật ghi nhận mã CSI-D-056 (khác biệt bản chép ở mục Thái Dương với văn tinh tại Quan Lộc); hai góc nhìn từ mục Thái Dương và mục Thái Âm được trình bày song song thay vì cộng trừ hay triệt tiêu lẫn nhau.",
+        "attributionVi": "Trích từ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc, mục Thái Dương và các mục phụ tinh J2:756-758, J2:760-763), tham chiếu đối chiếu với mục Thái Âm (J2:746).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ",
@@ -5124,7 +5147,30 @@
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "no_boc",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, mục sao Liêm Trinh ghi câu “Tham Lang đồng khiếm lực”. Theo nghĩa chữ, Liêm Trinh đồng cung với Tham Lang tại cung Nô Bộc thì thuộc hạ, người cộng sự hoặc bạn bè kém đắc lực."
+        ],
+        "conditionVi": "Liêm Trinh và Tham Lang cùng đồng cung tại cung Nô Bộc. Chỉ điều kiện đồng cung hai sao này được mã hóa ở vế áp dụng; không gán thêm hạn chế chi cung hay độ sáng.",
+        "exclusionVi": "Bản đọc tách bạch nguồn câu gốc J2:718 với các mục khác và nêu đủ các phương án quy ước còn mở: mục Liêm Trinh (J2:718) chỉ ghi bốn sát tinh ở vế cuối “gia Dương Đà Hỏa Linh bất vượng, hội tẩu” (gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh — tuyệt đối không ghi Không Kiếp), nên quy ước EX-1 chỉ dùng bốn sát tinh này tại Nô Bộc (phương án thay thế cấp từng vế giữ vế cuối tách riêng khỏi câu đồng cung Tham Lang) và quy ước mở rộng cung đối diện cũng chỉ xét bốn sát tinh đó khi ở cung đối diện (phương án thay thế chỉ xét chính cung không xét đối cung). Riêng hai sao Địa Không, Địa Kiếp cùng Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn được giữ ở trạng thái chưa phân giải riêng dưới quy ước CO-1 xuất phát từ các mục phụ tinh J2:727-735 (và mục đồng cung Tham Lang J2:721 có chép “Không Kiếp”), chứ không suy diễn vào vế J2:718; phương án thay thế CO-1 theo hướng trình bày song song các câu phụ tinh.",
+        "cautionVi": "Đây là lời luận bất lợi truyền thống về quan hệ với cấp dưới và bạn bè, không phải nhận định chắc chắn về đời sống thực tế.",
+        "sourceExplanationVi": "Câu “Tham Lang đồng khiếm lực” thuộc dòng J2:718 mục Liêm Trinh phần Nô Bộc. Vế cuối dòng J2:718 chỉ nêu tứ sát Dương Đà Hỏa Linh, khác với dòng J2:721 của mục Tham Lang (“Liêm Trinh đồng diệc thiểu ... gia Dương Đà Hỏa Linh Không Kiếp ...”); bản kế nhiệm này phân định rõ xuất xứ từng nhóm sao.",
+        "relationNoticeVi": "Mục Tham Lang (J2:721) trong phần Nô Bộc đọc riêng câu “Liêm Trinh đồng diệc thiểu” cùng vế sáu sát tinh của mục ấy; hai mục được trình bày song song và không gộp chung hay cộng trừ.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc, mục Liêm Trinh J2:718, đối chiếu Tham Lang J2:721 và phụ tinh J2:727-735).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDox",
@@ -5153,7 +5199,28 @@
     },
     {
       "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed",
+      "publicContent": {
+        "starId": "thien_luong",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, mục sao Thiên Lương ghi câu “Thiên Lương phú túc nhập miếu thượng đẳng phú quý”. Theo đúng nguyên văn, Thiên Lương đứng một mình ở vị trí nhập miếu tại cung Tài Bạch thì tiền tài sung túc, thuộc bậc phú quý thượng đẳng (còn cùng mục nêu hãm cung thì vất vả cầu tài qua ngày)."
+        ],
+        "conditionVi": "Thiên Lương là chính tinh duy nhất tại cung Tài Bạch và ở đúng vị trí nhập miếu theo bảng độ sáng quyển 2 (MDC-P2BR/1, không tự mở rộng sang vị trí vượng). Ngoài ra, theo quy ước SCOPE-1 đối với trường hợp đồng cung Thái Dương (vốn không có câu riêng trong mục Thiên Lương tại Tài Bạch), nhánh đồng cung Thái Dương được giữ trạng thái chưa phân giải với phương án thay thế thêm ngoại lệ cho phép bỏ cổng đơn tinh để xét câu bất kể đồng cung hay không.",
+        "exclusionVi": "Bản đọc loại trừ các vị trí không phải nhập miếu (Vượng, Đắc, Bình, Hãm theo bảng quyển 2) để khớp chặt chữ “nhập miếu” trong J2:649 (với các cung Nhàn hoặc thiếu dữ liệu ở trạng thái chưa phân giải), đồng thời áp dụng bốn lớp quy ước dự án: EX-1 gắn vế cuối J2:650 “gia Dương Đà Hỏa Linh Không Kiếp, tiên nan hậu dị cận túc độ nhật” cho sáu sát tinh tại Tài Bạch cùng nhánh mở dự phòng cho Thiên Không theo D-04 (phương án thay thế cấp từng vế tách J2:650 về câu Thiên Cơ đồng liền trước); quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi sáu sát tinh chỉ ở cung đối diện (phương án thay thế chỉ xét chính cung bỏ vế đối cung, và hai cung tam hợp không tự động đánh giá); CO-1 giữ trạng thái chưa phân giải khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn có mặt tại Tài Bạch theo J2:653-656 (phương án thay thế trình bày song song các câu phụ tinh).",
+        "cautionVi": "Đây là lời luận truyền thống phân biệt rất rõ giữa nhập miếu và hãm địa, không phải bảo đảm chắc chắn về thu nhập hay phú quý thực tế của người xem.",
+        "sourceExplanationVi": "Nguyên văn J2:649 chỉ viết “nhập miếu thượng đẳng phú quý” (không viết vượng cung), ngay sau đó ghi “hãm cung tân cần cầu tài độ nhật”. Các mục riêng cho Thiên Đồng đồng (J2:649) và Thiên Cơ đồng (J2:650) có câu riêng nên tách biệt khỏi bản đọc đơn tinh này; trường hợp đồng cung Thái Dương chưa có câu trong mục nên giữ ở trạng thái chưa phân giải theo SCOPE-1.",
+        "relationNoticeVi": "Các vế khác trong mục Thiên Lương tại Tài Bạch (hãm cung tân cần cầu tài, đồng cung Thiên Đồng hay Thiên Cơ) và các mục phụ tinh J2:653-656 được trình bày song song, không cộng trừ lẫn nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch, mục Thiên Lương J2:649-650 và phụ tinh J2:653-656; độ sáng theo quyển 2 trong MDC-P2BR/1).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhhaV9hbTpub19ib2M6MQ",
@@ -5176,6 +5243,60 @@
         "relationNoticeVi": "Mục Thiên Cơ trong phần Nô Bộc cũng có câu cho cặp sao này (đã được công bố riêng); mỗi câu là lời luận riêng và không được gộp hay cộng trừ với nhau.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Nô Bộc.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOm5vX2JvYzox",
+      "publication": "released",
+      "contentDigest": "7924c777d221aa0e1f16ed582ee7e163d6f019aa94fb8c6ae814c34414128c7f",
+      "publicContent": {
+        "starId": "tham_lang",
+        "palace": "no_boc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, mục sao Tham Lang ghi câu “Liêm Trinh đồng diệc thiểu”. Theo nghĩa chữ của sách, khi Tham Lang đồng cung với Liêm Trinh tại cung Nô Bộc thì người giúp việc, kẻ dưới hay thuộc hạ cũng ít ỏi."
+        ],
+        "conditionVi": "Tham Lang và Liêm Trinh phải cùng đồng cung tại cung Nô Bộc (hai sao này chỉ đồng cung ở Tỵ hoặc Hợi). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng; độ sáng và các sao khác không được thêm vào vế điều kiện này.",
+        "exclusionVi": "Bản mã hóa áp dụng ba lớp quy ước dự án tách biệt khỏi chữ câu gốc J2:721: thứ nhất, quy ước EX-1 đưa vế sáu sát tinh cuối mục Tham Lang (J2:721 “Tử Vi đồng chi nô tỳ gia Dương Đà Hỏa Linh Không Kiếp tuy hữu nan dục”, gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) cùng vế bốn sát tinh cuối mục đồng cung Liêm Trinh (J2:718 “gia Dương Đà Hỏa Linh bất vượng, hội tẩu”) làm điều kiện loại trừ khi một trong sáu sát tinh có mặt ngay tại cung Nô Bộc (phương án thay thế cấp từng vế giữ các vế cuối mục gắn riêng với mệnh đề đứng ngay trước — tức vế Tử Vi đồng cung ở J2:721 và vế Thiên Đồng đồng cung ở J2:718 — nên không chi phối câu “Liêm Trinh đồng diệc thiểu”); thứ hai, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi một trong sáu sát tinh chỉ nằm ở cung đối diện mà không ở cung Nô Bộc (phương án thay thế chỉ xét chính cung Nô Bộc, bỏ vế đối cung; hai cung tam hợp không được xét ở đây); thứ ba, quy ước CO-1 giữ trạng thái chưa phân giải khi có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn trong cung Nô Bộc theo các mục phụ tinh J2:727-735 (phương án thay thế trình bày song song các câu phụ tinh thay vì chặn câu chính tinh).",
+        "cautionVi": "Đây là nhận định truyền thống bất lợi của sách cổ về số lượng người giúp việc, thuộc hạ hoặc cộng sự dưới quyền, không phải kết luận chắc chắn cho hoàn cảnh thực tế của người xem.",
+        "sourceExplanationVi": "Câu “Liêm Trinh đồng diệc thiểu” trích từ mục Tham Lang (J2:721) trong phần cung Nô Bộc, quyển 2. Chữ “diệc thiểu” (cũng ít) nối tiếp mạch câu mở đầu mục Tham Lang “Tham Lang sơ nan chiêu bại chủ chi nô, hãm địa toàn vô” (vế mở đầu và vế “hãm địa toàn vô” gắn với độ sáng miếu hãm chưa được áp dụng cho cung này nên không đưa vào điều kiện và không bị bỏ qua). Ở cuối dòng J2:721 còn có mệnh đề “Tử Vi đồng chi nô tỳ gia Dương Đà Hỏa Linh Không Kiếp tuy hữu nan dục” có dấu hiệu khuyết chữ sau cụm “nô tỳ” trong bản chép; mệnh đề Tử Vi đồng cung đó được công bố rõ và không gộp vào điều kiện của câu Liêm Trinh đồng cung này.",
+        "relationNoticeVi": "Mục Liêm Trinh (J2:718) trong phần cung Nô Bộc cũng có lời luận riêng cho cặp sao này là “Tham Lang đồng khiếm lực” (cùng chiều bất lợi: kẻ dưới kém đắc lực, ít trợ giúp); hai câu thuộc hai mục chủ tinh khác nhau, được trình bày độc lập và không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc, mục Tham Lang J2:721; đối chiếu mục Liêm Trinh J2:718 và các mục phụ tinh J2:727-735).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6Y3VfbW9uOm5vX2JvYzox",
+      "publication": "released",
+      "contentDigest": "13daed33942d46f1650e4643e906f5677e691669b503b4ab2caf070fb815bc6f",
+      "publicContent": {
+        "starId": "cu_mon",
+        "palace": "no_boc",
+        "cohostStarIds": [
+          "thien_dong"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, mục sao Cự Môn ghi câu “Thiên Đồng đồng mạt niên chiêu đắc”. Theo nghĩa chữ của sách, khi Cự Môn đồng cung với Thiên Đồng tại cung Nô Bộc thì về cuối đời (mạt niên) mới chiêu mộ, giữ được người giúp việc hoặc thuộc hạ."
+        ],
+        "conditionVi": "Cự Môn và Thiên Đồng phải cùng đồng cung tại cung Nô Bộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng; độ sáng và các sao khác không được thêm vào vế điều kiện này.",
+        "exclusionVi": "Bản mã hóa áp dụng ba lớp quy ước dự án tách biệt khỏi chữ câu gốc J2:722: thứ nhất, mục Cự Môn (J2:722) không có vế sát tinh riêng ở cuối mục, nhưng theo quy ước EX-1, hai vế cuối của mục đồng cung Thiên Đồng (J2:717 “gia Dương Đà Hỏa Linh hữu bối chủ chi nô, nhược kiến Không Kiếp oán chủ hội tẩu”) được dùng làm điều kiện loại trừ khi một trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp có mặt ngay tại cung Nô Bộc (phương án thay thế cấp từng vế giữ hai vế cuối mục J2:717 gắn riêng với vế Thiên Lương đứng ngay trước nên không áp sang câu Cự Môn – Thiên Đồng); thứ hai, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi một trong sáu sát tinh chỉ nằm ở cung đối diện mà không ở cung Nô Bộc (phương án thay thế chỉ xét chính cung Nô Bộc, bỏ vế đối cung; hai cung tam hợp không được xét ở đây); thứ ba, quy ước CO-1 giữ trạng thái chưa phân giải khi có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn trong cung Nô Bộc theo các mục phụ tinh J2:727-735 (phương án thay thế trình bày song song các câu phụ tinh thay vì chặn câu chính tinh).",
+        "cautionVi": "Đây là nhận định truyền thống pha trộn (trước khó giữ người, về muộn mới chiêu được người giúp việc) của sách cổ, không phải lời dự đoán chắc chắn cho hoàn cảnh thực tế theo tuổi tác.",
+        "sourceExplanationVi": "Câu “Thiên Đồng đồng mạt niên chiêu đắc” trích từ mục Cự Môn (J2:722) trong phần cung Nô Bộc, quyển 2. Ngay trước câu này trong dòng J2:722 có cụm chữ “Thiên Đồng thiên nhất tâm” bị chép lỗi văn bản, khó đọc (nghi vấn từ chữ “Thiên Đồng đồng bất nhất tâm” hoặc dị bản tương tự) nên cụm chữ lỗi đó được công bố rõ và không đưa vào điều kiện mã hóa. Câu mở đầu mục Cự Môn “Cự Môn nhập miếu tảo niên bất đắc lực, chiêu thị phi, bất năng cửu cư” gắn với độ sáng (nhập miếu) chưa có bảng được chấp nhận cho cung này nên cũng không được xét ở đây và không bị bỏ qua.",
+        "relationNoticeVi": "Mục Thiên Đồng (J2:717) trong phần cung Nô Bộc cũng có lời luận riêng cho cặp sao này là “Cự Môn tiên nan hậu dị” (cùng chiều ý nghĩa: lúc đầu khó, về sau mới dễ); mỗi câu là lời luận riêng của mục chủ tinh ấy, được trình bày độc lập và không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc, mục Cự Môn J2:722; đối chiếu mục Thiên Đồng J2:717 và các mục phụ tinh J2:727-735).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {
         "sourceAuthentication": "unverified",
