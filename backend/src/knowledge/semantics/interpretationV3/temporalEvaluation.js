@@ -54,14 +54,14 @@ export const TEMPORAL_CONVENTIONS = freeze([
     { id: 'AGE_LUNAR_YEAR_DIFFERENCE_PLUS_ONE', adoption: 'PROVISIONAL_OPT_IN', decisionRefs: ['A9-06', 'E-A9-04'], alternatives: ['WESTERN_BIRTHDAY_AGE', 'LUNAR_BIRTHDAY_AGE'] },
     { id: 'NATAL_LEAP_MONTH_DAY15_SPLIT', adoption: 'ENGINE_CONVENTION', decisionRefs: ['docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md#1-leap-month-tháng-nhuận-day-15-split', 'A9-04'] },
     { id: 'LEAP_MONTH_FORTUNE', adoption: 'BLOCKED', decisionRefs: ['A9-04', 'A9-05'] },
-    { id: 'DAI_VAN_CLASSICAL_QUANSHU', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'docs/engineering/time/CLASSICAL_DAI_HAN_V1.md'], school: 'Toàn Thư (Minh/Thanh), start age classical-implied' },
+    { id: 'DAI_VAN_CLASSICAL_QUANSHU', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'docs/engineering/time/CLASSICAL_DAI_HAN_V1.md', 'HW-06', 'HW3-C-01'], school: 'Toàn Thư (Minh/Thanh), DV-1 adjacent palace, startAge = Cục in 9 W1 q.6 charts (HW-06/HW3-C-01 pending)' },
     { id: 'DAI_VAN_MODERN_IZTRO', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'docs/tuvi/MODERN_MAJOR_PROFILE.md'], school: 'iztro software convention' },
     { id: 'TIEU_VAN_MODERN_IZTRO', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'docs/tuvi/MODERN_MINOR_PROFILE.md'], school: 'iztro software convention' },
     { id: 'TIEU_VAN_CLASSICAL', adoption: 'BLOCKED', decisionRefs: ['U-12', 'docs/engineering/TIME_ANALYSIS_STATUS.md#8-update-temporal-structure-v1-branch-claudetemporal-structure-from-760c76b'] },
-    { id: 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'E-A9-04', 'P7-T01'], school: 'Toàn Thư (Minh/Thanh); Trung Châu variant not applied' },
+    { id: 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'MDC-D7/1#D7-LN1', 'E-A9-04', 'P7-T01', 'docs/planning/OD_P7_T01_SCOPE_DECISION.md'], school: 'Toàn Thư (Minh/Thanh); Trung Châu variant not applied' },
     { id: 'LUU_NIEN_GENERIC_PALACE', adoption: 'BLOCKED', decisionRefs: ['HW3-C-12', 'A9-03', 'D-7'] },
-    { id: 'DAI_VAN_TU_HOA_MODERN_IZTRO', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'docs/tuvi/INTERPRETATION_TEMPORAL_CONTEXT_V1.md'], school: 'iztro software convention; classical profile defines no decade stem (MODERN_PRACTICE_ONLY)' },
-    { id: 'ANNUAL_TU_HOA', adoption: 'BLOCKED', decisionRefs: ['TC-45', 'U-01'], school: 'Tứ Hóa is keyed to the birth-year stem in the witnesses; no witness gives a year-stem rule' },
+    { id: 'DAI_VAN_TU_HOA_MODERN_IZTRO', adoption: 'NOT_ADOPTED', decisionRefs: ['D-7', 'MDC-D3/1#L-10', 'docs/tuvi/INTERPRETATION_TEMPORAL_CONTEXT_V1.md'], school: 'iztro software convention; classical profile defines no decade stem (MODERN_PRACTICE_ONLY)' },
+    { id: 'ANNUAL_TU_HOA', adoption: 'BLOCKED', decisionRefs: ['TC-45', 'U-01', 'MDC-D3/1#L-10'], school: 'Tứ Hóa is keyed to the birth-year stem in the witnesses; no witness gives a year-stem rule' },
     { id: 'ANNUAL_THIEN_MA_T1', adoption: 'PROPOSED', decisionRefs: ['P7-T05', 'D-7', 'docs/engineering/ANNUAL_MA_PRIVATE_FOUNDATION.md'], school: 'Tân Biên working edition' },
     // Lưu tinh sit under D-7 (CURRENT_STATUS F-12). The forward direction is an engineering convention chosen because
     // reviewers disagreed (TIME_ANALYSIS_STATUS §3.9, juan2-annual-star-review.json), so the placement is a candidate only.

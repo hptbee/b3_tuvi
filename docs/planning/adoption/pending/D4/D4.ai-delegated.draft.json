@@ -1,0 +1,53 @@
+{
+  "id": "D4.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DRAFT_PENDING_LEAD_SELECTION",
+  "decisionRef": {
+    "spec": "backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json",
+    "specSha256": "ac0df917e80dd1f7b07957c9376755fe6243199098e14f02245be3e415f4bed8",
+    "decisionId": "D4-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/D4/D4.decision-record.md"
+  },
+  "statementsSelected": [],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D4/1#D4-A"
+    ],
+    "leftUnresolved": [
+      "Any synthesis prose or public synthesis publication (remains WITHHELD under D4-R7)",
+      "Claim entailment successor contract and per-claim digest-bound editorial review (D4-R7)",
+      "D4-B as a combination or precedence rule (admitted as presentationOrder metadata only)",
+      "D4-C cross-section synthesis formulas, polarity netting, numeric scoring, and natal-vs-hạn precedence"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-11-09",
+    "date": "2026-11-09",
+    "channel": "chat with Claude Code session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": null,
+      "model": null,
+      "path": "docs/planning/D4_SYNTHESIS_METHOD_CONTRACT.md",
+      "sha256": "310fa192de50682e26e5954014099c8b8e2a653dc8279f66da73769112bc7979"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": null,
+      "model": null,
+      "path": "docs/planning/adoption/pending/D4/D4.decision-record.md",
+      "sha256": "2c63c38a16fe2349ea5152d637b190cfbcfb8ec75fc48fd65d81715d48b4da22"
+    }
+  },
+  "leadSelection": null,
+  "profileApproval": null,
+  "reviewedCommit": null,
+  "recordedAt": null,
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

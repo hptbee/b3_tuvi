@@ -1,0 +1,227 @@
+# Owner Decision Master Index — Pending Contracts, Pins, Unlocks & Copy-Paste GitHub Comments
+
+> **Status: `INERT_MASTER_INDEX` (Prepared 2026-11-18 against `main` post-`#740`).**
+> This document is an executive index and decision-facilitation guide for the project Owner (`hptbee`). **It adopts nothing, activates no contract, authenticates no source, clears no rights, and releases no reading.** Under `AUTHORITY_V2` ([`authorityV2.js`](../../../../backend/src/knowledge/semantics/domainContracts/authorityV2.js)), a contract activates **only** after the Owner posts an explicit comment on a GitHub PR/issue and a reviewed PR merges the populated record, scope extension, `adoptionPins.v2.json` pin, and `V3_DOMAIN_AUTHORITY_V2_BASE` advance to `main`.
+
+---
+
+## 1. Executive Master Table — All Pending Owner Decisions & Verification Queues
+
+| Priority / Order | Contract / Queue ID | Decision Spec ID | Decision Keys (`DK.*`) | Layer | Staged Package Directory | Dependency Prerequisites | Immediate Unlock Count (Post-Adoption) |
+| :---: | --- | --- | --- | :---: | --- | --- | --- |
+| **1A** | **`MDC-SUPCTX/1`** | `SUP-CTX-DFR/1` (`S1`–`S4` or `S1`–`S3`) | `MDC-SUPCTX/1#SUP-EX1`<br>`MDC-SUPCTX/1#SUP-ZONE`<br>`MDC-SUPCTX/1#SUP-SOLO`<br>`MDC-SUPCTX/1#SUP-XIANGSHENG` | Layer 1 (Phụ Tinh) | [`pending/MDC-SUPCTX/`](MDC-SUPCTX/README.md) | `SUP-EX1` requires `SUP-ZONE` (internal). Root prerequisite for `MDC-SUPSET/1` and dual-gated `MDC-SUPBR/1` units. | **20 Wave 3/13 standalone cohorts** across `19` cells (`13` Wave 6 + `6` Wave 7 + `1` Wave 13) + Wave 14 cohorts (`supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json`, contributing toward **87 total prepared cohorts across 82 distinct cells** when adopted across all 4 `MDC-SUP*` contracts). |
+| **1B** | **`MDC-SUPBR/1`** | `SUP-BR-DFR/1` (`S1`) | `MDC-SUPBR/1#SUP-BR` (Profile `supbr-j2-wave3` v1: `van_khuc`, `kinh_duong`, `da_la`) | Layer 1 (Phụ Tinh) | [`pending/MDC-SUPBR/`](MDC-SUPBR/README.md) | Independent for standalone brightness; pairs with `MDC-SUPCTX/1` for dual-gated cohorts. | **3 standalone Wave 3/13 cohorts** (`kinh_duong:tai_bach:1`, `kinh_duong:no_boc:1`, `da_la:menh:1`) + **5 dual-gated Wave 3/13 cohorts** + Wave 14 `SUPBR` cohorts. |
+| **1C** | **`MDC-SUPGRP/1`** | `SUP-GRP-DFR/1` (`S1`) | `MDC-SUPGRP/1#SUP-GRP` (`CO_HOST_ONLY` for 10 classical pairs) | Layer 1 (Phụ Tinh) | [`pending/MDC-SUPGRP/`](MDC-SUPGRP/README.md) | Independent (`OD-SUP-KV-01` Point 2 & `DZ1485` remain hard-excluded). | **4 standalone Wave 3/13 cohorts** (`thien_khoc`/`thien_hu` × `menh`/`phu_mau`) + Wave 14 `SUPGRP` cohorts (incl. `Tả–Hữu`, `Khôi–Việt`, `Xương–Khúc`, `Lộc–Tồn` pairs). |
+| **1D** | **`MDC-SUPSET/1`** | `SUP-SET-DFR/1` (`S1`–`S3`) | `MDC-SUPSET/1#SUP-JI`<br>`MDC-SUPSET/1#SUP-SISHA`<br>`MDC-SUPSET/1#SUP-SHA` | Layer 1 (Phụ Tinh) | [`pending/MDC-SUPSET/`](MDC-SUPSET/README.md) | **Requires `MDC-SUPCTX/1#SUP-ZONE`** (`SUP-SHA` also requires `SUP-SISHA`). Enforces mandatory host & co-host self-exclusion. | **17 Wave 3/13 cohorts** across `17` cells (`49` Wave 3/13 across `47` cells) + **38 Wave 14 prepared cohorts** across `35` new cells = **87 total prepared cohorts across 82 distinct cells** combined with `1A`–`1D`. |
+| **2A** | **`MDC-D2/1`** | `D2-DFR/1` (`S1`–`S3`, in `D2-D4-D7-DFR/1`) | `MDC-D2/1#D2-STRUCT`<br>`MDC-D2/1#D2-DIGEST`<br>`MDC-D2/1#D2-UNIT` | Layer 2 (P3 Cách Cục) | [`pending/D2/`](D2/DECISION_MEMO.md)<br>[`pending/D2-D4-D7/`](D2-D4-D7/ADOPTION_STEPS.md) | `D2-UNIT` requires `D2-STRUCT` + `D2-DIGEST`. | **3 / 46** structural `APPLIES` (`FD-02`, `FD-06`, `FD-P3-28`); **46 / 46** digestible (`definitionDigestV1`); **1 unit-eligible formation (`FD-P3-28` *Phiếm Thủy Đào Hoa*, candidate `P3C-28-02`)** ready for editorial review & release wiring. |
+| **2B** | **`MDC-D4/1`** | `D4-DFR/1` (`S1`, in `D2-D4-D7-DFR/1`) | `MDC-D4/1#D4-A` (`method: NONE`, claim refs, `presentationOrder`) | Layer 4 (M6 Synthesis) | [`pending/D4/`](D4/DECISION_MEMO.md)<br>[`pending/D2-D4-D7/`](D2-D4-D7/ADOPTION_STEPS.md) | Independent metadata/method contract; public text stays `WITHHELD` pending `D4-R7` entailment contract. | Flips `wholeChart.domain.d4.status` to `ACTIVE`, removes `D4_NOT_ADOPTED` hold on **12 private palace dossiers + 5 whole-chart blocks**, and adopts **2** source-stated `presentationOrder` rules (`J2:664` Tật Ách, `J2:601–603` Tử Tức). (`0` public prose). |
+| **2C** | **`MDC-D7/1`** | `D7-DFR/1` (`S1`, in `D2-D4-D7-DFR/1`) | `MDC-D7/1#D7-LN1` (`LUU_THAI_TUE_QUANSHU_YEAR_BRANCH`) | Layer 3 (M7 Temporal) | [`pending/D7/`](D7/DECISION_MEMO.md)<br>[`pending/D2-D4-D7/`](D2-D4-D7/ADOPTION_STEPS.md) | Independent calculation-only pointer (`d7ConventionAdoption` wired in `#728`). | Resolves **1 / 4** temporal structural layers (`LUU_THAI_TUE` pointer on supported dated views) and advances `TEMPORAL_CONVENTIONS` adopted count from `2/20` to **3/20**. (`DAI_VAN`, `TIEU_VAN`, `LUU_NIEN`, and all temporal prose remain `UNRESOLVED`/`WITHHELD`). |
+| **3A** | **`NAJ W1` `HW-*` Plate Queue** | `w1-folios-and-layer23-handoffs-v2` (`#722`/`#726`/`#730`) | `HW-01`, `HW3-B-01..03`, `HW-02`, `HW-06`, `HQ-01`, `W1-J4-*`, `HW-07` | Layers 1–3 (Source Plates) | [`pending/W1-J4-CORRECTIONS/`](W1-J4-CORRECTIONS/NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md)<br>[`w1-folios-and-layer23-handoffs-v2/`](../../../engineering/classical-source-research/w1-folios-and-layer23-handoffs-v2/HANDOFF_ANTI_1_WAVE2.md) | 26 staged NAJ woodblock plates (`16` Stream W2-D + `10` Stream B) acquired & SHA-256 pinned; requires human/Owner sign-off. | Unblocks **6 Chính Tinh `卷四` cells/repairs** (`no_boc:liem_trinh`, `phuc_duc:tu_vi`, `quan_loc:thien_dong`, `thien_di:thien_phu`, `huynh_de:liem_trinh`, `tai_bach:liem_trinh`), **2 Phụ Tinh restorations** (`van_khuc:phuc_duc`, `thien_ma:phu_the`), `dao_hoa:tai_bach` Ming/Qing polarity split, and `D-3` / `D-7` primary plate evidence. |
+| **3B** | **`D-3` Disputed Stems & `S3`** | `M3-DFR-D3/1` (`S3` + `OD-D3` `L-13/L-15/L-16`) | `MDC-D3/1#D3-HUA-AGREE` (`S3`, requires `D8-L-AGREE/2`) + `Canh`/`Tân`/`Nhâm` stem rulings | Layer 1 & Layer 3 (Tứ Hóa) | [`M3_DECISION_CONTRACT_D3.md`](../../M3_DECISION_CONTRACT_D3.md)<br>[`OD_D3_TUHOA_DECISION.md`](../../OD_D3_TUHOA_DECISION.md) | `MDC-D3/1#L-10` (`S1, S2, S4`) is **ALREADY ACTIVE** on `AUTHORITY_V2`. Disputed stem resolution depends on `HW-01` / `HW31-B-03` (`冊2 f44 R`) & `T1` scan (`L-16`). | `L-10` already serves unanimous cells. Resolving `Canh` (`Khoa`/`Kỵ`), `Tân` (`Quyền`), `Nhâm` (`Khoa`) or adopting `全書`-family source-bound evaluation lifts `TU_HOA_PROFILE_DEPENDENT` across up to **57 stem-sensitive M3 units** and `quan_loc:thai_duong` / `huynh_de:thai_am`. |
+| **4 (Opt)** | **`OD-REL-HD-01` (`H-D`)** | Governance V2 revision source-ref rule | `addedSourceRefs` for `MDC-P2SETS/1#P2-J2-604` (`V3-QA-05..09`) | Layer 1 (Governance) | [`pending/HD/OD-REL-HD-01.decision-package.md`](HD/OD-REL-HD-01.decision-package.md) | `MDC-P2SETS/1#P2-J2-604` (`S8`) is already active on `AUTHORITY_V2`. | Unblocks source-bound `J2:604` lineage addition on **5 pre-S8 released Tử Tức records** (`vu_khuc`, `liem_trinh`, `thien_phu`, `cu_mon`, `thien_luong`). |
+
+---
+
+## 2. Exact LF SHA-256 Pin Ledger (Verified Against `contracts.js` & Disk)
+
+Every digest below is the lowercase hex SHA-256 of the UTF-8 file content normalized to LF (`\n`), matching `backend/src/knowledge/semantics/domainContracts/contracts.js` and `backend/test/supportingDecisionPackages.test.mjs`.
+
+### 2.1 Active `AUTHORITY_V2` Anchor Pins (Do Not Mutate)
+
+| Artifact | Repository Path | LF SHA-256 |
+| --- | --- | --- |
+| `AUTHORITY_V2` Genesis | `docs/planning/adoption/v2/AUTHORITY_V2.genesis.json` | `a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e` |
+| `AUTHORITY_V2` Scope 001 (`MDC-P2BR/1`) | `docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json` | `e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089` |
+| Bound `J2` Classical Witness | `docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt` | `b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7` |
+
+### 2.2 Pending Supporting-Star Contracts (`MDC-SUPCTX/1`, `MDC-SUPBR/1`, `MDC-SUPGRP/1`, `MDC-SUPSET/1`)
+
+| Contract | Role | Repository Path | Pinned LF SHA-256 |
+| --- | --- | --- | --- |
+| **`MDC-SUPCTX/1`** | Reviewed Contract (`docPath`) | `docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md` | `bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c` |
+| **`MDC-SUPCTX/1`** | Decision Spec (`SUP-CTX-DFR/1`) | `docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json` | `7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4` |
+| **`MDC-SUPCTX/1`** | Primary Analysis | `docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md` | `dcb9a6b3ada287e51c5ca191e030e8f8a56de9bd1a32a199b936f37b48db41bf` |
+| **`MDC-SUPCTX/1`** | Adversarial Review (`.md` / `.json`) | `docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.adversarial-review.md` | `7fc949a6f0271ebf5c1d76746b6d3163c1416e6fccd61cfaf6d51f08b0bd7b04` |
+| **`MDC-SUPCTX/1`** | Staged Owner Record (Template) | `docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.adoption.v2.staged.json` | `83113b4a4dc42418a2922097c05d06b04e771cef35bf3ad66f08ea399adde1b8` |
+| **`MDC-SUPCTX/1`** | Staged Scope Extension (Template) | `docs/planning/adoption/pending/MDC-SUPCTX/AUTHORITY_V2.scope-supctx.staged.json` | `923e91eabd0d499dbd00e53a4c1f235e2d38951336cfa50ab73d4c14e40d0051` |
+| **`MDC-SUPBR/1`** | Reviewed Contract (`docPath`) | `docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md` | `0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0` |
+| **`MDC-SUPBR/1`** | Decision Spec (`SUP-BR-DFR/1`) | `docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json` | `c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4` |
+| **`MDC-SUPBR/1`** | Brightness Profile (`supbr-j2-wave3` v1) | `backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json` (`contentSha256`) | `a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff` |
+| **`MDC-SUPBR/1`** | Staged Owner Record (Template) | `docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adoption.v2.staged.json` | `62b5358e603d099bdc51341598e4b8cfb2d2cf62a94ace38fca8eb662cc1a8cd` |
+| **`MDC-SUPBR/1`** | Staged Scope Extension (Template) | `docs/planning/adoption/pending/MDC-SUPBR/AUTHORITY_V2.scope-supbr.staged.json` | `386034d602baa40815856b087407cbea43064b1e42bd33fb39e992dab9115b37` |
+| **`MDC-SUPGRP/1`** | Reviewed Contract (`docPath`) | `docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md` | `1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d` |
+| **`MDC-SUPGRP/1`** | Decision Spec (`SUP-GRP-DFR/1`) | `docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json` | `1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86` |
+| **`MDC-SUPGRP/1`** | Staged Owner Record (Template) | `docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.adoption.v2.staged.json` | `0af7b70a30d7b50ca8f0abe2c4ee86291ee78b83c25c17e6092e7c5024b8aeee` |
+| **`MDC-SUPGRP/1`** | Staged Scope Extension (Template) | `docs/planning/adoption/pending/MDC-SUPGRP/AUTHORITY_V2.scope-supgrp.staged.json` | `7e8ae21f8406ea6f7df1c40652aa0f9cf8f45cb2b4b809aa08b724bba1ab8fb7` |
+| **`MDC-SUPSET/1`** | Reviewed Contract (`docPath`) | `docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md` | `b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3` |
+| **`MDC-SUPSET/1`** | Decision Spec (`SUP-SET-DFR/1`) | `docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json` | `cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464` |
+| **`MDC-SUPSET/1`** | Staged Owner Record (Template) | `docs/planning/adoption/pending/MDC-SUPSET/SUPSET.adoption.v2.staged.json` | `56e6a0078d5f94f12409cb9db0ff75e1fd9306f1d89d1458cdac806d505bdebf` |
+| **`MDC-SUPSET/1`** | Staged Scope Extension (Template) | `docs/planning/adoption/pending/MDC-SUPSET/AUTHORITY_V2.scope-supset.staged.json` | `c020f7e7341198aa40e4ab15ba361ae4b1da14e31165362d00ef65f5683639b5` |
+
+### 2.3 Pending Layer 2–4 Contracts (`MDC-D2/1`, `MDC-D4/1`, `MDC-D7/1`) & `D-3`
+
+| Contract | Role | Repository Path | Pinned LF SHA-256 |
+| --- | --- | --- | --- |
+| **`MDC-D2/1`, `D4/1`, `D7/1`** | Shared Decision Spec (`D2-D4-D7-DFR/1`) | `backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json` | `ac0df917e80dd1f7b07957c9376755fe6243199098e14f02245be3e415f4bed8` |
+| **`MDC-D2/1`** | Reviewed Decision Record (`docPath`) | `docs/planning/adoption/pending/D2/D2.decision-record.md` | `f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97` |
+| **`MDC-D2/1`** | Underlying Contract (`D2-FORMATION-AUTHORITY/v1`) | `docs/planning/D2_FORMATION_AUTHORITY_CONTRACT.md` | `63dd5abf4f21d5128a254bc7b154378656fd46ccb552d0aaf8dfd9a1415ffd58` |
+| **`MDC-D2/1`** | `FD-P3-28` Frozen Definition (`definitionDigestV1`) | `backend/src/knowledge/semantics/formationsV3/catalogV1.js` (`FD-P3-28`) | `3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd` |
+| **`MDC-D2/1`** | `FD-P3-28` Passage Span (`passageDigest`) | `docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt` | `82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d` |
+| **`MDC-D4/1`** | Reviewed Decision Record (`docPath`) | `docs/planning/adoption/pending/D4/D4.decision-record.md` | `2c63c38a16fe2349ea5152d637b190cfbcfb8ec75fc48fd65d81715d48b4da22` |
+| **`MDC-D4/1`** | Underlying Contract (`D4-SYNTHESIS-METHOD/v1`) | `docs/planning/D4_SYNTHESIS_METHOD_CONTRACT.md` | `310fa192de50682e26e5954014099c8b8e2a653dc8279f66da73769112bc7979` |
+| **`MDC-D7/1`** | Reviewed Decision Record (`docPath`) | `docs/planning/adoption/pending/D7/D7.decision-record.md` | `7f1d2009bf3b559d94a30fef495abc0a9822fe0dcadeaf6ae0759228ccfa7d49` |
+| **`MDC-D7/1`** | Underlying Decision Package (`MIN-1`) | `docs/planning/OD_D7_TEMPORAL_PROFILE_DECISION.md` | `1351d2761be80e50875bf1c159cee32c0659fe64b9078e59129f016f2c363ca7` |
+| **`MDC-D3/1`** | Reviewed Contract (`docPath`, `L-10` active) | `docs/planning/M3_DECISION_CONTRACT_D3.md` | `5904e9906979c947230b28c2374a8300177bb92025b4fcf19a05b847812e5b95` |
+| **`MDC-D3/1`** | M3 Decision Spec (`M3-DFR/1`) | `docs/planning/m3-domain-decisions.v1.json` | `077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a` |
+
+---
+
+## 3. Dependency Order & Exact Unlock Breakdown
+
+### 3.1 Runtime Dependency Graph (`closeDecisions` in `contracts.js`)
+
+```mermaid
+flowchart TD
+    subgraph L1["Layer 1: Supporting-Star Contextual Contracts (87 Prepared Cohorts / 82 Cells)"]
+        Z["MDC-SUPCTX/1#SUP-ZONE (S2)"]
+        EX["MDC-SUPCTX/1#SUP-EX1 (S1)"]
+        SOLO["MDC-SUPCTX/1#SUP-SOLO (S3)"]
+        XS["MDC-SUPCTX/1#SUP-XIANGSHENG (S4)"]
+        BR["MDC-SUPBR/1#SUP-BR (S1)"]
+        GRP["MDC-SUPGRP/1#SUP-GRP (S1)"]
+        JI["MDC-SUPSET/1#SUP-JI (S1)"]
+        SISHA["MDC-SUPSET/1#SUP-SISHA (S2)"]
+        SHA["MDC-SUPSET/1#SUP-SHA (S3)"]
+
+        Z --> EX
+        Z --> JI
+        Z --> SISHA
+        SISHA --> SHA
+    end
+
+    subgraph L234["Layers 2–4: Formations, Temporal Pointer & Synthesis Metadata"]
+        D2S1["MDC-D2/1#D2-STRUCT (S1)"]
+        D2S2["MDC-D2/1#D2-DIGEST (S2)"]
+        D2S3["MDC-D2/1#D2-UNIT (S3) -> FD-P3-28"]
+        D4S1["MDC-D4/1#D4-A (S1)"]
+        D7S1["MDC-D7/1#D7-LN1 (S1)"]
+
+        D2S1 --> D2S3
+        D2S2 --> D2S3
+    end
+```
+
+1. **Why `MDC-SUPCTX/1` (`S2: SUP-ZONE`) is the Root Supporting Prerequisite:**
+   - In `contracts.js:232-254`, `closeDecisions()` automatically drops any decision key whose `requires` dependency is inactive (`SUP-EX1`, `SUP-JI`, `SUP-SISHA` require `SUP-ZONE`; `SUP-SHA` requires `SUP-SISHA`).
+   - Therefore, **`MDC-SUPCTX/1` must be adopted first or simultaneously with `MDC-SUPSET/1` and `MDC-SUPBR/1`**.
+2. **Exact Breakdown of Prepared Supporting Cohorts (**49** Wave 3/13 across **47** cells + **38** Wave 14 across **35** new cells = **87 prepared cohorts across 82 distinct cells**):**
+
+| Prepared Cohort Batch File | Cohorts | Distinct Cells | Required Contract Keys | Unlocked By |
+| --- | :---: | :---: | --- | --- |
+| [`supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json`](../../../engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json) | **13** | **12** (`loc_ton:dien_trach` has `:2,:3`) | `SUP-EX1` + `SUP-ZONE` (11); `SUP-EX1` + `SUP-SOLO` + `SUP-ZONE` (2) | **`MDC-SUPCTX/1` alone** |
+| [`supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json`](../../../engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json) | **6** | **6** | `SUP-SOLO` (1); `SUP-EX1` + `SUP-SOLO` + `SUP-ZONE` (3); `SUP-EX1` + `SUP-ZONE` (2) | **`MDC-SUPCTX/1` alone** |
+| [`supporting-wave13-prepared-cohorts/wave13-prepared-cohorts.json`](../../../engineering/release-preparation/supporting-wave13-prepared-cohorts/wave13-prepared-cohorts.json) | **2** | **2** (`loc_ton:thien_di:1`, `van_khuc:phu_mau:1`) | `SUP-EX1` + `SUP-ZONE` (1); `SUP-BR` + `SUP-EX1` + `SUP-SOLO` + `SUP-ZONE` (1) | **1 by `MDC-SUPCTX/1` alone** + **1 by `MDC-SUPBR/1` + `MDC-SUPCTX/1`** |
+| [`supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json`](../../../engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json) | **7** | **7** | `SUP-BR` alone (3); `SUP-BR` + `SUP-CTX` keys (4) | **3 by `MDC-SUPBR/1` alone** + **4 by `MDC-SUPBR/1` + `MDC-SUPCTX/1`** |
+| [`supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json`](../../../engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json) | **4** | **4** (`thien_khoc`/`thien_hu` × `menh`/`phu_mau`) | `SUP-GRP` alone (4) | **`MDC-SUPGRP/1` alone** |
+| [`supporting-toan-thu-wave3-supset-prepared/supset-prepared-cohorts.json`](../../../engineering/release-preparation/supporting-toan-thu-wave3-supset-prepared/supset-prepared-cohorts.json) | **17** | **17** (incl. `loc_ton:dien_trach:4` `J2:783`) | `SUP-JI` / `SUP-SISHA` / `SUP-SHA` + `SUP-ZONE` (+ `SUP-EX1` / `SUP-SOLO`) | **`MDC-SUPSET/1` + `MDC-SUPCTX/1`** |
+| *Subtotal Wave 3/13* | *49* | *47* | All 9 `SUPPORTING_REACHABLE_DECISION_KEYS` | Wave 3/13 unlocked by `MDC-SUPCTX/1` + `SUPBR` + `SUPGRP` + `SUPSET` |
+| [`supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json`](../../../engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json) | **38** | **35** new cells | `MDC-SUPCTX/1`, `MDC-SUPBR/1`, `MDC-SUPGRP/1`, `MDC-SUPSET/1` | Wave 14 cohorts (`#737`) unlocked by the same 4 `MDC-SUP*` contracts |
+| **COMBINED TOTAL (`main` post-`#740`)** | **87** | **82** distinct cells | All 9 `SUPPORTING_REACHABLE_DECISION_KEYS` | **All 87 unlocked when `MDC-SUPCTX/1`, `MDC-SUPBR/1`, `MDC-SUPGRP/1`, `MDC-SUPSET/1` are adopted together** |
+
+---
+
+## 4. Copy-Pasteable GitHub Decision Comments for the Owner (`hptbee`)
+
+> **How to use:** Copy and paste any of the blocks below into a GitHub Issue or PR comment on `https://github.com/hptbee/b3_tuvi/...`. Replace `<MERGE_COMMIT_SHA>` with the 40-hex commit SHA on `main` being reviewed.
+> - **Option B (`b3.owner-adoption/1` Direct Owner Adoption)** is used below because all staged `*.adoption.v2.staged.json` templates are complete and require zero sub-agent session-ID backfilling.
+
+### 4.1 Batch 1 (Recommended P1): Adopt All Four Supporting-Star Contracts Together (`OD-SUP-ALL-01` — Unlocks All 87 Prepared Cohorts Across 82 Cells)
+
+```text
+OD-SUP-ALL-01: As a one-off authority-model change to the AUTHORITY_V2 lane set up under OD-AUTH-HIST-1, limited to these four supporting-star contracts and not a reusable policy, I authorize the scope extension AUTHORITY_V2.scope-002 adding contracts MDC-SUPCTX/1 (decisions SUP-EX1, SUP-ZONE, SUP-SOLO, SUP-XIANGSHENG), MDC-SUPBR/1 (decision SUP-BR), MDC-SUPGRP/1 (decision SUP-GRP), and MDC-SUPSET/1 (decisions SUP-JI, SUP-SISHA, SUP-SHA) to the AUTHORITY_V2 scope, and at commit <MERGE_COMMIT_SHA> I ADOPT:
+1. SUP-CTX-DFR/1 (spec docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json, sha256 7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4; contract sha256 bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c): S1, S2, S3, S4.
+2. SUP-BR-DFR/1 (spec docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json, sha256 c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4; contract sha256 0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0; J2 profile supbr-j2-wave3 v1 contentSha256 a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff): S1.
+3. SUP-GRP-DFR/1 (spec docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json, sha256 1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86; contract sha256 1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d): S1 (Option A: CO_HOST_ONLY; DZ1485 and OD-SUP-KV-01 Point 2 remain excluded).
+4. SUP-SET-DFR/1 (spec docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json, sha256 cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464; contract sha256 b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3): S1, S2, S3 (with mandatory host and co-host self-exclusion EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH and disclosed wider arms).
+This adoption authenticates no source, clears no rights, and releases no unit without independent AI editorial review under Release Governance V2.
+```
+
+### 4.2 Batch 2 (Recommended P2): Adopt Minimal Layer 2–4 Contracts (`OD-D247-MIN-01` — `MDC-D2/1`, `MDC-D4/1`, `MDC-D7/1`)
+
+```text
+OD-D247-MIN-01: As a one-off authority-model change to the AUTHORITY_V2 lane set up under OD-AUTH-HIST-1, limited to contracts MDC-D2/1, MDC-D4/1, and MDC-D7/1 and not a reusable policy, I authorize the scope extension AUTHORITY_V2.scope-003 (or AUTHORITY_V2.scope-002 if combined) adding MDC-D2/1 (decisions D2-STRUCT, D2-DIGEST, D2-UNIT), MDC-D4/1 (decision D4-A), and MDC-D7/1 (decision D7-LN1) to the AUTHORITY_V2 scope, and under spec D2-D4-D7-DFR/1 (backend/src/knowledge/semantics/domainContracts/d2-d4-d7-decisions.v1.json, sha256 ac0df917e80dd1f7b07957c9376755fe6243199098e14f02245be3e415f4bed8) at commit <MERGE_COMMIT_SHA> I ADOPT:
+1. D2-DFR/1 (record docs/planning/adoption/pending/D2/D2.decision-record.md, sha256 f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97): S1, S2, S3 (unblocking FD-P3-28 at definitionDigestV1 3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd for independent editorial review; conflict groups D2P-3/5/6/7/8/11 remain open).
+2. D4-DFR/1 (record docs/planning/adoption/pending/D4/D4.decision-record.md, sha256 2c63c38a16fe2349ea5152d637b190cfbcfb8ec75fc48fd65d81715d48b4da22): S1 (method: NONE, claim references, presentationOrder metadata only; synthesis text and publication stay WITHHELD).
+3. D7-DFR/1 (record docs/planning/adoption/pending/D7/D7.decision-record.md, sha256 7f1d2009bf3b559d94a30fef495abc0a9822fe0dcadeaf6ae0759228ccfa7d49): S1 (calculation-only for LUU_THAI_TUE_QUANSHU_YEAR_BRANCH; adopts no period meaning and does not resolve Lưu Niên, Đại Vận, or Tiểu Vận).
+```
+
+### 4.3 Individual Per-Contract Comments (Use Only If Adopting One by One Instead of Batches 4.1 / 4.2)
+
+- **`MDC-SUPCTX/1` only (`OD-SUPCTX-01`):**
+  > `OD-SUPCTX-01: As a one-off authority-model change to the lane set up under OD-AUTH-HIST-1, I authorize the scope extension adding contract MDC-SUPCTX/1 (decisions SUP-EX1, SUP-ZONE, SUP-SOLO, SUP-XIANGSHENG) to the AUTHORITY_V2 scope, and ADOPT SUP-CTX-DFR/1 (sha256 7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4; contract sha256 bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c) at <MERGE_COMMIT_SHA>: S1, S2, S3, S4.`
+- **`MDC-SUPBR/1` only (`OD-SUPBR-01`):**
+  > `OD-SUPBR-01: As a one-off authority-model change to the lane set up under OD-AUTH-HIST-1, I authorize the scope extension adding contract MDC-SUPBR/1 (decision SUP-BR) to the AUTHORITY_V2 scope, and ADOPT SUP-BR-DFR/1 (sha256 c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4; contract sha256 0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0; profile supbr-j2-wave3 v1 sha256 a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff) at <MERGE_COMMIT_SHA>: S1.`
+- **`MDC-SUPGRP/1` only (`OD-SUPGRP-01`):**
+  > `OD-SUPGRP-01: As a one-off authority-model change to the lane set up under OD-AUTH-HIST-1, I authorize the scope extension adding contract MDC-SUPGRP/1 (decision SUP-GRP) to the AUTHORITY_V2 scope, and ADOPT SUP-GRP-DFR/1 (sha256 1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86; contract sha256 1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d) at <MERGE_COMMIT_SHA>: S1 (Option A: CO_HOST_ONLY; DZ1485 and OD-SUP-KV-01 Point 2 remain barred).`
+- **`MDC-SUPSET/1` only (`OD-SUPSET-01` — requires `MDC-SUPCTX/1#SUP-ZONE`):**
+  > `OD-SUPSET-01: As a one-off authority-model change to the lane set up under OD-AUTH-HIST-1, I authorize the scope extension adding contract MDC-SUPSET/1 (decisions SUP-JI, SUP-SISHA, SUP-SHA) to the AUTHORITY_V2 scope, and ADOPT SUP-SET-DFR/1 (sha256 cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464; contract sha256 b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3) at <MERGE_COMMIT_SHA>: S1, S2, S3 (with mandatory host and co-host self-exclusion EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH).`
+- **`OD-REL-HD-01` (`H-D` Post-Release Revision `addedSourceRefs` for `J2:604`):**
+  > `OD-REL-HD-01: I authorize H-D (OD-REL-HD-01 Option A) for post_release_correction revisions only, limited to single-line J2 refs that an adopted decision explicitly requires (code-owned DECISION_MANDATED_LOCATORS map; first entry MDC-P2SETS/1#P2-J2-604 -> J2-604) and that the listed QA finding names in a structured requiredSourceRefs field or in the defect text of a MEDIUM-or-higher finding. Refs are stored under editorialDefinition.revision only. Fresh editorial review of each new digest remains required.`
+
+---
+
+## 5. `D-3` Disputed Stems & `NAJ W1` `HW-*` Plate Verification Queue
+
+### 5.1 Current Status of `MDC-D3/1` (Natal Tứ Hóa)
+- **Already Active on `AUTHORITY_V2`:** `MDC-D3/1#L-10` (`S1, S2, S4`, pinned via `docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json`). Evaluates all 5 pinned profiles (`quanshu-ming-w1-ai`, `quanshu-qing-ws2`, `t1-tan-bien-8-23`, `iztro-nanpai-2f00e2ab`, `RUNTIME_ENGINE`) and resolves 36/40 stem-slot cells where all 5 agree, while keeping the **4 disputed cells** fail-closed (`UNRESOLVED`, `TU_HOA_PROFILE_DEPENDENT`):
+  1. **`Canh` (`庚`) Hóa Khoa:** `Thái Âm` (`WS2`/`T1`/`iztro`/`RUNTIME_ENGINE`) vs `Thiên Đồng` (`NAJ W1` `v1_f0076 L` `庚日武同相為首` & `卷六` `孔仲尼`/`孟軻` charts).
+  2. **`Canh` (`庚`) Hóa Kỵ:** `Thiên Đồng` (`WS2`/`T1`/`iztro`/`RUNTIME_ENGINE` & `W1` `卷五` `戌` list `w1_juan5b_J.txt:177-181`) vs `Thiên Tướng` (`NAJ W1` `v1_f0076 L` `庚日武同相為首` & `卷六` `孔仲尼`/`孟軻` charts).
+  3. **`Tân` (`辛`) Hóa Quyền:** `Thái Dương` (`W1` `v1_f0076 L` `辛巨陽曲昌至臨`, `卷六` `顏亞聖`/`蘇丞相`, `WS2`, `iztro`, `RUNTIME_ENGINE`) vs `Thiên Lương` (`T1` `t1-tan-bien-8-23`).
+  4. **`Nhâm` (`壬`) Hóa Khoa:** `Tả Phù` (`T1`, `iztro`, `RUNTIME_ENGINE`) vs `Thiên Phủ` (`W1` `v1_f0076 L` `壬梁紫府武宿是`, `卷六` `子羔` chart, and `WS2`).
+
+### 5.2 Complete `NAJ W1` (`子060-0001`) `HW-*` Plate Verification Queue (`#722` / `#726` / `#730`)
+
+| Tier | `HW-*` / Queue ID | Target Plates (Committed under `w1-folios-and-layer23-handoffs-v2/`) | Plate SHA-256 (first 16 hex) | AI Visual Finding (Awaiting Human/Owner Sign-Off) | Downstream Unblock |
+| :---: | --- | --- | --- | --- | --- |
+| **P1** | **`HW-01` / `HWF-13` / `HW31-B-03` / `HWSR-07` / `HW3-B-04`** | `stream-w2-d/v1_f0076.jpg`, `stream-b/naj_w1/v2_f0064.jpg`, `stream-w2-d/v2_f0065..0068.jpg` (+ pending `冊2 f44 R`) | `1f024907e1be478e` (`f0076`)<br>`0eabfa0b2359fb67` (`f0064`) | `76L c7` prints `挨次而化`; `76L c10` prints `庚日武同相為首` (`GYWTX`), `辛巨陽曲昌至臨`, `壬梁紫府武宿是` (`天府`); `76L c6` prints `亥卯未人酉戌房` (`酉`); `卷六` charts plot these exact rules. | Settles `W1` witness for `D-3` (`Canh`/`Tân`/`Nhâm`) and `Hỏa/Linh` placement (`HW3-B-04`). |
+| **P1** | **`HW3-B-01` / `HW31-B-01` / `HW31-B-02`** | `stream-w2-d/v1_f0075.jpg`, `stream-w2-d/v1_f0076.jpg` | `03fef6ff376d29dc` (`f0075`) | `75L c7-8` prints `六辛逢馬虎` & `丙丁猪鷄位` (`鷄=Dậu`, not `WS2` `狗`); `75R c6` has `墨釘` ink block (~7 chars); `75L c2` prints `逆至生月便調停`; `75L c4` omits `戌`. | Confirms `Khôi/Việt`, `Xương/Khúc`, `Tả/Hữu` `W1` woodblock text & damage disclosures. |
+| **P1** | **`HW3-B-02` / `HW3-B-09`** | `stream-w2-d/v1_f0077.jpg`, `v2_f0064..0068.jpg`, `12865_P_1655225484912.jpg` | `e8062652cbb9965a` (`f0077`) | `77R c5` prints `亥上起子順安劫 逆回便是天空鄉` (`0` occurrences of `地空` in `W1`; `卷六` plots hour-based `天空` beside `地劫`). | Confirms `Toàn Thư` `天空` = hour-based `Địa Không` (`OD-SUP-TK` homonym guard). |
+| **P1** | **`HW-02` / `HWF-11` / `HW3-B-06`** | `stream-w2-d/v1_f0081.jpg`, `stream-w2-d/v1_f0082.jpg` (+ pending `冊1 f88-89`) | `c9cf88dff79d1e64` (`f0081`)<br>`8106dbe2f691d531` (`f0082`) | `81L c8–82R c3` verifies full 8-star `定十二宮星辰落閑宮` table (`紫微, 貪狼, 天相, 七殺, 天梁, 天機, 破軍, 武曲`). | Confirms `閑宮` table boundaries (`kinh_duong` absent -> `J2:459` `UNMAPPED_BRIGHTNESS_TOKEN`). |
+| **P1** | **`HW-06` / `HW3-C-01` / `W1-JUAN6-DAIHAN`** | `stream-w2-d/v1_f0080.jpg`, `v2_f0064..0068.jpg` | `2274bdebf1a7458a` (`f0080`) | `80R c8-10` box prints `DV-1` (`父母/兄弟`) only; `卷六` worked charts prove `startAge = Cục` (`3, 4, 5`) + `DV-1` across `8/9` charts (+1 age-64 boundary). | Grounds Layer 3 `classicalMajor.js` (`DV-1`) vs `modernMajor.js` (`DV-4`) separation. |
+| **P1** | **`HW3-B-03`** | `stream-w2-d/v1_f0078.jpg`, `v2_f0064..0068.jpg` | `c818af515a5c439e` (`f0078`) | `78L c6` prints `〔男命順 / 女命逆〕`, contradicted by all `6` `陰男` worked charts in `卷六` running `長生` counter-clockwise (`陽男陰女順 / 陰男陽女逆`). | Confirms internal `W1` contradiction and validates B3 `陽男陰女順 / 陰男陽女逆` rule. |
+| **P2** | **`HQ-01` (`quan_loc:thien_dong` +3 majors)** | `stream-b/naj_w1/v2_f0019.jpg` | `743ff61ab9379522` | Prints `太陰同加權祿吉美天梁同權貴太陰同陷宮胥吏論` + `天機不見` + `太陽更加科權祿` + `武曲財賦`. | Unblocks `quan_loc:thien_dong` (`CSI-D-055` split) and `quan_loc` sibling repairs. |
+| **P2** | **`W1-J4-NOBOC-LIEMTRINH`** | `stream-b/naj_w1/v2_f0017.jpg`, `crop_v2_f0017_liemtrinh.jpg` | `4c9736f1c38709e6`<br>`463d7e1d8bc97563` | Prints `天府同多奴多婢` (proving `J2:718` `天同同` is corruption) and `巨門 天机同不一心` (fixing `J2:722`). | Unblocks `no_boc:liem_trinh` (`E-2` corruption resolved) and `no_boc:cu_mon`. |
+| **P2** | **`W1-J4-PHUCDUC-TUVI`** | `stream-b/naj_w1/v2_f0024.jpg` | `82a49f16af47a18b` | Prints `天府同享福終身` (proving `J2:790` `天機同` is downstream drift) and `武曲 加羊陀操心得財` (`財` not `力`). | Unblocks `phuc_duc:tu_vi` and `phuc_duc:vu_khuc` successor revisions. |
+| **P2** | **`W1-J4-PHUCDUC-VANKHUC`** | `stream-b/naj_w1/v2_f0025.jpg`, `crop_v2_f0025_vankhuc.jpg` | `63a473e8936c6ead`<br>`da48e04738aa590a` | Prints standalone `文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜` (omitted in `J2:806-807`) & `女人單居福德必為娼婢`. | Restores `van_khuc:phuc_duc` standalone entry and confirms `that_sat:phuc_duc`. |
+| **P2** | **`W1-J4-PHUTHE-THIENMA`** | `stream-b/naj_w1/v2_f0006.jpg` | `470fa0ebc8bfa336` | Prints standalone `天馬坐妻宮必主得妻才加吉星同主貴美夫婦` (resolving `J2:598` fusion with `天魁天鉞`). | Unblocks clean `thien_ma:phu_the` (`W1` `:2`) and `thien_khoi`/`thien_viet:phu_the`. |
+| **P2** | **`W1-J4-THIENDI-HUYNHDE`** | `stream-b/naj_w1/v2_f0015.jpg`, `stream-b/naj_w1/v2_f0003.jpg` | `2bb7f6e5b4656bae`<br>`52b479b0a15175a6` | `v2_f0015` confirms `天府 貴人扶持` & `太陰 天机同欠寧靜`; `v2_f0003` confirms `廉貞` ends cleanly at `有尅且不和`. | Unblocks `thien_di:thien_phu`, `thien_di:thai_am`, and `huynh_de:liem_trinh`. |
+| **P2** | **`HW-07` (`W1-J5-FEMALE-POLARITY`)** | `stream-w2-d/v2_f0031.jpg`, `stream-w2-d/v2_f0032.jpg` | `c3cbe2a6d6d88ba5`<br>`804a6a3d0641bc92` | `v2_f0032 R c3-6` prints `若桃花刑殺要敗絕空亡為吉若諸吉廟旺不佳...以官祿遷移七宮為陷` (vs `WS3`/`DJ3` `為兇`/`則佳`/`七殺`). | Confirms `dao_hoa:tai_bach` / `dien_trach` Ming (`為吉`) vs Qing (`為兇`) edition split (both kept visible per `OD-INTERP-01/02`). |
+
+### 5.3 Copy-Pasteable Owner Comment for `NAJ W1` Plate Verification & `D-3` Posture (`OD-W1-PLATES-01`)
+
+```text
+OD-W1-PLATES-01: I acknowledge and accept the 26 staged National Archives of Japan (NAJ 子060-0001 W1) woodblock plate readings in docs/engineering/classical-source-research/w1-folios-and-layer23-handoffs-v2/w1-new-folios-and-reconciliation.json at commit <MERGE_COMMIT_SHA>:
+1. Priority 2 Juan 4 & Juan 5 repairs: authorize forward-only witness/unit updates for no_boc:liem_trinh (v2_f0017 天府同多奴多婢), no_boc:cu_mon (v2_f0017 天机同不一心), phuc_duc:tu_vi & vu_khuc (v2_f0024 天府同享福終身 / 操心得財), quan_loc:thien_dong & siblings (v2_f0019), thien_di:thien_phu & thai_am (v2_f0015), huynh_de:liem_trinh (v2_f0003), van_khuc:phuc_duc (v2_f0025 standalone entry), thien_ma:phu_the (v2_f0006 standalone entry), and v2_f0032 R female polarity (preserving both Ming W1 為吉/不佳/七宮 and Qing WS3/DJ3 為兇/則佳/七殺 visibly without netting).
+2. Priority 1 Juan 3 & Juan 6 mechanics: record v1_f0076 L (庚日武同相為首, 辛巨陽曲昌至臨, 壬梁紫府武宿是, 亥卯未人酉戌房), v1_f0077 R (天空 = hour-based Địa Không), v1_f0078 L vs Juan 6 (陽男陰女順 / 陰男陽女逆 長生), v1_f0080 R + Juan 6 (DV-1 + startAge = Cục), and v1_f0081-0082 (8-star 落閑宮 table). Keep MDC-D3/1#L-10 (5-profile unanimity, NATAL-only) active as the default evaluation rule while 冊2 f44 R (戌 list) and T1 physical scans remain pending.
+This instruction authenticates no physical edition and clears no third-party rights.
+```
+
+---
+
+## 6. Post-Comment Engineering Activation Checklist (Coordinator-Owned Shared Files)
+
+Once the Owner posts any of the comments in §4 on GitHub, the adoption PR performs **only** these deterministic steps:
+
+1. **Materialize V2 Scope Extension (`docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json`):**
+   - Use exact 6-key schema `b3.domain-authority-v2-scope-extension/1` (`schema`, `lane`, `purpose`, `extendsGenesisSha256`, `ownerInstruction`, `contracts`).
+   - Populate `ownerInstruction.decisionId`, `ownerInstruction.url` (exact `#issuecomment-N` or `#pullrequestreview-N` permalink), and `ownerInstruction.verbatim`.
+2. **Materialize V2 Adoption Records (`docs/planning/adoption/v2/<ADOPTION_NAME>.adoption.v2.json`):**
+   - Copy each adopted `*.adoption.v2.staged.json` (`SUPCTX`, `SUPBR`, `SUPGRP`, `SUPSET`, `D2`, `D4`, `D7`) to `docs/planning/adoption/v2/<ADOPTION_NAME>.adoption.v2.json`.
+   - Replace `<OWNER_COMMENT_CREATED_AT>`, `<REVIEWED_COMMIT>`, and `<OWNER_COMMENT_URL>`.
+3. **Pin Scope & Record Digests:**
+   - Append `{ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json', sha256: '<LF_SHA256>' }` to `V2_SCOPE_EXTENSIONS` in `backend/src/knowledge/semantics/domainContracts/authorityV2.js` and `V3_V2_SCOPE_EXTENSIONS` in `backend/src/knowledge/v3Release/v3Inputs.js`.
+   - Append the LF SHA-256 of each `*.adoption.v2.json` file to `backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json`.
+4. **Update Inertness Assertion Tests:**
+   - Update `backend/test/supportingDecisionPackages.test.mjs`, `backend/test/supCtxContractPrep.test.mjs`, `backend/test/supSetPackage.test.mjs`, `backend/test/d2d4d7AdoptionReadiness.test.mjs`, and `backend/test/domainAuthorityV2ScopeExtension.test.mjs` to assert the newly active keys.
+5. **Advance Trusted Runtime Base (Follow-Up PR After Merge):**
+   - Advance `V3_DOMAIN_AUTHORITY_V2_BASE` in `backend/src/knowledge/v3Release/v3Runtime.js` to the merge commit of the adoption PR.

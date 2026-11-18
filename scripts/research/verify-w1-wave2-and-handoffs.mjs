@@ -320,15 +320,16 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     throw new Error('Expected either pre-fix SUPSET-BUG-04 pinyin keys or resolved canonical B3 IDs in SUPSET.ai-delegated.draft.json');
   }
 
-  // 5. FUNCTION_IDS omits 'than' in definitions.js while chartQuery.js resolves 'than'
+  // 5. FUNCTION_IDS omits 'than' in palaceCatalog FUNCTION_ID_BY_CHART_LABEL (pre-fix or post-fix definitions.js) while chartQuery.js resolves 'than'
   const defsSource = readText('backend/src/knowledge/semantics/formationsV3/definitions.js');
   const functionIdsFromCatalog = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL));
   const definitionsOmitsThan =
-    defsSource.includes('const FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL))') &&
+    (defsSource.includes('const FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL))') ||
+      defsSource.includes("const FUNCTION_IDS = new Set([...Object.values(FUNCTION_ID_BY_CHART_LABEL), 'than'])")) &&
     !functionIdsFromCatalog.has('than');
   const thanResolved = getPalaceByFunction({ palaces: [{ id: '1', isThan: true }] }, 'than');
   if (!definitionsOmitsThan || !thanResolved || thanResolved.id !== '1') {
-    throw new Error('Expected definitions.js FUNCTION_IDS to omit "than" while chartQuery.getPalaceByFunction resolves "than"');
+    throw new Error('Expected FUNCTION_ID_BY_CHART_LABEL to omit "than" while chartQuery.getPalaceByFunction resolves "than"');
   }
 
   // 6. PR #719 REC-TB-01 either pre-erratum (PRESENT_IN_CHEN_2021_TABLE) OR reconciled (ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4 + errata REC-TB-01)

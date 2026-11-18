@@ -9,7 +9,7 @@ import { ZONES, TREE_LIMITS } from './leaves.js';
 
 const deepFreeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(deepFreeze); Object.freeze(x); } return x; };
 
-const FUNCTION_IDS = new Set(Object.values(FUNCTION_ID_BY_CHART_LABEL));
+const FUNCTION_IDS = new Set([...Object.values(FUNCTION_ID_BY_CHART_LABEL), 'than']);
 // capture_bound: pinned to a repository research capture (digest of an excerpt) without an accepted review; never COMPLETE.
 const USAGES = ['source_bound', 'capture_bound', 'unsourced_peer', 'synthetic_test_fixture'];
 const DISPOSITIONS = ['ENCODED', 'QUALIFIER', 'NON_GATING'];
