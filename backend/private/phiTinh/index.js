@@ -30,7 +30,11 @@ export {
 } from './flyingAndGraph.js';
 
 export {
+    CONSENSUS_TU_HOA_STEMS,
+    CROSS_SCHOOL_IDS,
+    DISPUTED_TU_HOA_STEMS,
     HOA_TYPE_TO_SLOT,
+    MAX_CHAIN_DEPTH,
     MAX_HOPS_DEFAULT,
     MAX_HOPS_MAX,
     MAX_HOPS_MIN,
@@ -42,6 +46,7 @@ export {
     detectLocTuyKyTau,
     oppositeBranch17,
     traceKyChuyenKy,
+    verifyTuHoaPhiTinhCrossSchoolMatrix,
 } from './cyclesAndRelations.js';
 
 export {

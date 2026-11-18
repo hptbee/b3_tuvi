@@ -48,7 +48,11 @@ import {
     resolvePalaceStemsAndLaiNhan,
     traceKyChuyenKyFromEdges,
     validatePhiTinhModeAndProfile,
+    CONSENSUS_TU_HOA_STEMS,
+    CROSS_SCHOOL_IDS,
+    DISPUTED_TU_HOA_STEMS,
     HOA_TYPE_TO_SLOT,
+    MAX_CHAIN_DEPTH,
     MAX_HOPS_DEFAULT,
     MAX_HOPS_MAX,
     MAX_HOPS_MIN,
@@ -60,6 +64,7 @@ import {
     detectLocTuyKyTau,
     oppositeBranch17,
     traceKyChuyenKy,
+    verifyTuHoaPhiTinhCrossSchoolMatrix,
     D5_BORROWING_HOLD,
     NON_NATAL_D3_REFUSED_LAYERS,
     PRESENTATION_LOCK,
@@ -889,3 +894,145 @@ test('Temporal & Three-Plate golden vectors (TC3P-01..14), leap-month day-1 vs d
         assert.equal(evaluateTrungChauThreePlateOverlay(sampleInput, sampleView, singleSpoof).status, 'BLOCKED');
     }
 });
+
+test('WS-05 verifyTuHoaPhiTinhCrossSchoolMatrix: 10 Stems x 4 Schools, Ngũ Hổ Độn & Lai Nhân, Tự Hóa, Hóa Kỵ Xung Đối Cung, Lộc Tùy Kỵ Tẩu, Kỵ Chuyển Kỵ, and D-3 Authority Boundary', () => {
+    const birthInput = { day: 15, month: 6, year: 1990, hour: 8, gender: 1 };
+    const birthClone = snapshotDeepClone(birthInput);
+    const cast = castLocalChart(birthInput);
+    const chart = cast.normalizedChart;
+    const chartClone = snapshotDeepClone(chart);
+
+    const resFromBirth = verifyTuHoaPhiTinhCrossSchoolMatrix(birthInput);
+    const resFromChart = verifyTuHoaPhiTinhCrossSchoolMatrix(chart);
+    assert.equal(resFromBirth.ok, true);
+    assert.equal(resFromChart.ok, true);
+    assert.deepEqual(resFromBirth, resFromChart);
+    assertDeepFrozen(resFromChart);
+    assertStrictInertNoScoringOrProse(resFromChart);
+
+    // Governance & authority locks
+    assert.equal(resFromChart.publication, 'WITHHELD');
+    assert.equal(resFromChart.editorialRelease, 'WITHHELD');
+    assert.equal(resFromChart.sourceAuthentication, 'UNRESOLVED');
+    assert.equal(resFromChart.rights, 'UNRESOLVED');
+    assert.equal(resFromChart.decisionOutcome, 'AI_NO_DECISION');
+    assert.equal(resFromChart.defaultSchool, 'vn-tam-hop-default');
+    assert.equal(resFromChart.authorityStatus, 'GATED_REQUIRE_D3_NON_NATAL_AND_SP01');
+    assert.equal(resFromChart.interpretationAllowed, false);
+    assert.equal(resFromChart.publicExposure, false);
+    assert.equal(resFromChart.proseAllowed, false);
+
+    // 1. 10 Heavenly Stems x 4 Schools
+    const matrix = resFromChart.crossSchoolTuHoaMatrix;
+    assert.deepEqual(matrix.schools, ['vn_toan_thu', 'vn_tan_bien', 'trung_chau', 'bac_phai_kham_thien']);
+    assert.deepEqual(matrix.consensusStems, ['Giáp', 'Ất', 'Bính', 'Đinh', 'Kỷ']);
+    assert.deepEqual(matrix.disputedStems, ['Mậu', 'Canh', 'Tân', 'Nhâm', 'Quý']);
+    assert.equal(matrix.allConsensusStemsUnanimous, true);
+    assert.equal(matrix.allDisputedStemsHaveNullWinner, true);
+    assert.equal(matrix.winner, null);
+    assert.equal(matrix.rows.length, 10);
+
+    for (const stem of CONSENSUS_TU_HOA_STEMS) {
+        const row = matrix.byStem[stem];
+        assert.equal(row.isConsensus, true);
+        assert.equal(row.isDisputed, false);
+        assert.equal(row.unanimousAcrossFourSchools, true);
+        assert.equal(row.winner, null);
+        for (const sch of CROSS_SCHOOL_IDS) {
+            assert.deepEqual(row.schools[sch], row.schools.vn_toan_thu);
+        }
+    }
+
+    for (const stem of DISPUTED_TU_HOA_STEMS) {
+        const div = matrix.disputedStemDivergenceMatrix[stem];
+        assert.ok(div, `Disputed stem ${stem} must be present in disputedStemDivergenceMatrix`);
+        assert.equal(div.winner, null);
+        assert.equal(div.decisionOutcome, 'AI_NO_DECISION');
+    }
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Mậu.candidatesBySlot.hoa_khoa, ['huu_bat', 'thai_am']);
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Canh.disputedSlots, ['hoa_khoa', 'hoa_ky']);
+    assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.vn_toan_thu.hoa_khoa, 'thai_am');
+    assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.vn_toan_thu.hoa_ky, 'thien_dong');
+    assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.vn_tan_bien.hoa_khoa, 'thien_dong');
+    assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.vn_tan_bien.hoa_ky, 'thai_am');
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Tân.candidatesBySlot.hoa_khoa, ['van_khuc']);
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Nhâm.candidatesBySlot.hoa_khoa, ['thien_phu', 'ta_phu']);
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Quý.candidatesBySlot.hoa_khoa, ['thai_am', 'pha_quan']);
+
+    // 2. Ngũ Hổ Độn Palace Stems & Lai Nhân Cung
+    const nhd = resFromChart.nguHoDonAndLaiNhan;
+    assert.equal(nhd.formula, '((yearStemIdx % 5) * 2 + 2) % 10');
+    assert.equal(nhd.danBranchIndex, 2);
+    assert.equal(nhd.danBranchId, 3);
+    assert.equal(nhd.allTenStemsFormulaVerified, true);
+    assert.equal(nhd.stemFormulaChecks.length, 10);
+    assert.equal(nhd.nonTySuuRepeatRuleVerified, true);
+    assert.deepEqual(nhd.tanCollisionBranches, [2, 4]);
+    assert.equal(nhd.tanLaiNhanBranchId, 4);
+    assert.deepEqual(nhd.nhamCollisionBranches, [1, 3]);
+    assert.equal(nhd.nhamLaiNhanBranchId, 3);
+    assert.equal(nhd.noiCucFunctions.length, 6);
+    assert.equal(nhd.ngoaiCucFunctions.length, 6);
+    assert.equal(nhd.tuChinhViFunctions.length, 4);
+    assert.deepEqual(nhd.tuChinhBranches, [1, 4, 7, 10]);
+    assert.deepEqual(nhd.tuSinhBranches, [3, 6, 9, 12]);
+    assert.deepEqual(nhd.tuMoBranches, [2, 5, 8, 11]);
+    assert.ok(['TU_CHINH_VI', 'TU_SINH', 'TU_MO'].includes(nhd.chartLaiNhanCung.branchGroup));
+
+    // 3. Tự Hóa (Ly Tâm vs Hướng Tâm), Hóa Kỵ Xung Đối Cung, Lộc Tùy Kỵ Tẩu, Kỵ Chuyển Kỵ
+    const gv = resFromChart.phiTinhGraphVerification;
+    assert.equal(gv.totalEdges, 48);
+    assert.equal(gv.resolvedEdgeCount, 48);
+    assert.equal(gv.tuHoa.lyTamVerified, true);
+    assert.equal(gv.tuHoa.huongTamVerified, true);
+    assert.equal(gv.hoaKyXungDoiCung.formula, '(targetBranch + 6) % 12');
+    assert.equal(gv.hoaKyXungDoiCung.formulaVerified, true);
+    assert.equal(gv.hoaKyXungDoiCung.entries.length, 12);
+    for (const entry of gv.hoaKyXungDoiCung.entries) {
+        assert.equal(entry.xungDoiCungBranchIndex, (entry.targetBranchIndex + 6) % 12);
+        assert.equal(entry.xungDoiCungBranchId, oppositeBranch17(entry.targetBranchId));
+    }
+    assert.equal(gv.locTuyKyTau.verified, true);
+    assert.equal(gv.locTuyKyTau.followChains.length, 12);
+    assert.equal(gv.kyChuyenKy.MAX_CHAIN_DEPTH, MAX_CHAIN_DEPTH);
+    assert.equal(gv.kyChuyenKy.MAX_CHAIN_DEPTH, 12);
+    assert.equal(gv.kyChuyenKy.cycleTerminationVerified, true);
+    assert.equal(gv.kyChuyenKy.depthGuardVerified, true);
+    assert.equal(gv.kyChuyenKy.syntheticCycleProbe.terminationReason, 'CYCLE_DETECTED');
+    assert.equal(gv.kyChuyenKy.syntheticDepthGuardProbe.reasonCode, 'MAX_HOP_GUARD_ABORT');
+    assert.equal(Object.keys(gv.kyChuyenKy.twoStepChainsByBranch).length, 12);
+
+    // 4. Strict Authority Boundary (MDC-D3/1#L-10 Natal vs Non-Natal D-3)
+    const ab = resFromChart.authorityBoundary;
+    assert.equal(ab.defaultSchool, 'vn-tam-hop-default');
+    assert.equal(ab.natalYearStemTuHoa.schoolId, 'vn-tam-hop-default');
+    assert.equal(ab.natalYearStemTuHoa.decisionKey, 'MDC-D3/1#L-10');
+    assert.equal(ab.natalYearStemTuHoa.activeScope, 'NATAL_ONLY');
+    assert.equal(ab.natalYearStemTuHoa.authorized, true);
+    assert.equal(ab.nonNatalAndPhiTinhGated.authorityStatus, 'GATED_REQUIRE_D3_NON_NATAL_AND_SP01');
+    assert.equal(ab.nonNatalAndPhiTinhGated.interpretationAllowed, false);
+    assert.equal(ab.nonNatalAndPhiTinhGated.publicExposure, false);
+    assert.equal(ab.nonNatalAndPhiTinhGated.allNonNatalD3HooksRefused, true);
+
+    // Adversarial & hostile inputs fail closed without mutating inputs
+    const hostile = buildHostileJsPayloads();
+    for (const [label, payload] of Object.entries(hostile.byId)) {
+        const badChartRes = verifyTuHoaPhiTinhCrossSchoolMatrix(payload);
+        assert.equal(badChartRes.ok, false, `verifyTuHoaPhiTinhCrossSchoolMatrix(input=${label}) must block`);
+        assertDeepFrozen(badChartRes);
+
+        const badOptsRes = verifyTuHoaPhiTinhCrossSchoolMatrix(chart, payload);
+        assert.equal(badOptsRes.ok, false, `verifyTuHoaPhiTinhCrossSchoolMatrix(options=${label}) must block`);
+        assertDeepFrozen(badOptsRes);
+    }
+    for (const spoof of [{ publicExposure: true }, { interpretationAllowed: true }, { d3NonNatalAuthorized: true }]) {
+        const spoofRes = verifyTuHoaPhiTinhCrossSchoolMatrix(chart, spoof);
+        assert.equal(spoofRes.ok, false);
+        assert.equal(spoofRes.status, 'BLOCKED');
+    }
+
+    assert.equal(hostile.getTrapCount(), 0);
+    assertUnmutated(birthInput, birthClone);
+    assertUnmutated(chart, chartClone);
+});
+

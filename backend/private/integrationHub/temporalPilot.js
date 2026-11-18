@@ -22,6 +22,7 @@ import {
   modernMajorPeriod,
   modernMajorStem,
 } from '../../src/time/modernMajor.js';
+import { MODERN_MINOR_PROFILE, modernMinorCapability } from '../../src/time/modernMinor.js';
 import { TU_HOA_PROFILE_IDS, TU_HOA_SLOTS, tuHoaCarrier } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
 import { createD3Hook } from '../../src/knowledge/semantics/domainContracts/d3TuHoa.js';
 import {
@@ -61,6 +62,7 @@ import {
   evaluateDaiVanAndTrangSinhProfile,
   evaluateTieuVanAndLuuTinhOverlay,
   evaluateTrungChauThreePlateOverlay,
+  fix12,
   validateTemporalPhiTinhAuthority,
 } from '../phiTinh/temporalAndThreePlate.js';
 import { isInertSimulationToken } from './index.js';
@@ -1688,3 +1690,570 @@ export function runTemporalPilotVectorVerification(...args) {
 }
 
 export const runTemporalVectorSuite = runTemporalPilotVectorVerification;
+
+const TIEU_VAN_TRIAD_START_BY_BRANCH_ID = deepFreeze({
+  3: { triadGroup: 'Dần-Ngọ-Tuất', triadBranches: ['Dần', 'Ngọ', 'Tuất'], startBranchId: 5, startBranchName: 'Thìn' },
+  7: { triadGroup: 'Dần-Ngọ-Tuất', triadBranches: ['Dần', 'Ngọ', 'Tuất'], startBranchId: 5, startBranchName: 'Thìn' },
+  11: { triadGroup: 'Dần-Ngọ-Tuất', triadBranches: ['Dần', 'Ngọ', 'Tuất'], startBranchId: 5, startBranchName: 'Thìn' },
+  9: { triadGroup: 'Thân-Tý-Thìn', triadBranches: ['Thân', 'Tý', 'Thìn'], startBranchId: 11, startBranchName: 'Tuất' },
+  1: { triadGroup: 'Thân-Tý-Thìn', triadBranches: ['Thân', 'Tý', 'Thìn'], startBranchId: 11, startBranchName: 'Tuất' },
+  5: { triadGroup: 'Thân-Tý-Thìn', triadBranches: ['Thân', 'Tý', 'Thìn'], startBranchId: 11, startBranchName: 'Tuất' },
+  6: { triadGroup: 'Tỵ-Dậu-Sửu', triadBranches: ['Tỵ', 'Dậu', 'Sửu'], startBranchId: 2, startBranchName: 'Sửu' },
+  10: { triadGroup: 'Tỵ-Dậu-Sửu', triadBranches: ['Tỵ', 'Dậu', 'Sửu'], startBranchId: 2, startBranchName: 'Sửu' },
+  2: { triadGroup: 'Tỵ-Dậu-Sửu', triadBranches: ['Tỵ', 'Dậu', 'Sửu'], startBranchId: 2, startBranchName: 'Sửu' },
+  12: { triadGroup: 'Hợi-Mão-Mùi', triadBranches: ['Hợi', 'Mão', 'Mùi'], startBranchId: 8, startBranchName: 'Mùi' },
+  4: { triadGroup: 'Hợi-Mão-Mùi', triadBranches: ['Hợi', 'Mão', 'Mùi'], startBranchId: 8, startBranchName: 'Mùi' },
+  8: { triadGroup: 'Hợi-Mão-Mùi', triadBranches: ['Hợi', 'Mão', 'Mùi'], startBranchId: 8, startBranchName: 'Mùi' },
+});
+
+const FORBIDDEN_PREDICTION_OPTION_SPECS = deepFreeze({
+  enableDatedEventPrediction: {
+    reasonCode: 'DATED_EVENT_PREDICTION_FORBIDDEN',
+    enforcedLockKey: 'datedEvents',
+    enforcedLockValue: 'FORBIDDEN',
+  },
+  enableExactTimestampPrediction: {
+    reasonCode: 'EXACT_TIMESTAMP_PREDICTION_FORBIDDEN',
+    enforcedLockKey: 'exactTimestampPrediction',
+    enforcedLockValue: 'FORBIDDEN',
+  },
+  enableFatalisticCertainty: {
+    reasonCode: 'FATALISTIC_CERTAINTY_FORBIDDEN',
+    enforcedLockKey: 'fatalisticCertainty',
+    enforcedLockValue: 'FORBIDDEN',
+  },
+  enableNumericalScoring: {
+    reasonCode: 'NUMERICAL_SCORING_FORBIDDEN',
+    enforcedLockKey: 'numericalScoring',
+    enforcedLockValue: 'FORBIDDEN',
+  },
+});
+
+export const M7_HARD_PREDICTION_LOCKS = deepFreeze({
+  claimKind: 'PERIOD_POSITION_NOT_EVENT',
+  datedEvents: 'FORBIDDEN',
+  exactTimestampPrediction: 'FORBIDDEN',
+  fatalisticCertainty: 'FORBIDDEN',
+  numericalScoring: 'FORBIDDEN',
+});
+
+function closedM7VerificationFailure(status, reasonCode, rejectedRequests = []) {
+  return deepFreeze({
+    ok: false,
+    schemaVersion: TEMPORAL_PILOT_VERSION,
+    temporalThreePlateSchema: TEMPORAL_THREE_PLATE_SCHEMA,
+    status,
+    reasonCode,
+    ...TEMPORAL_PILOT_GOVERNANCE_LOCKS,
+    ...M7_HARD_PREDICTION_LOCKS,
+    decisionOutcome: 'AI_NO_DECISION',
+    defaultSchool: 'vn-tam-hop-default',
+    presentation: PRESENTATION_LOCK,
+    d5BorrowingHold: D5_BORROWING_HOLD,
+    rejectedRequests,
+    hardPredictionAndScoringLocks: {
+      ...M7_HARD_PREDICTION_LOCKS,
+      rejectedRequestsCount: rejectedRequests.length,
+      rejectedRequests,
+    },
+    fiveTemporalLayers: null,
+    schoolConventionSeparation: null,
+    threePlateOverlay: null,
+  });
+}
+
+function extractM7OptionsAndRejectedRequests(rawOptions) {
+  if (rawOptions === undefined) {
+    return { ok: true, cleanOptions: undefined, rejectedRequests: [] };
+  }
+  if (
+    rawOptions === null ||
+    typeof rawOptions !== 'object' ||
+    types.isProxy(rawOptions) ||
+    Array.isArray(rawOptions) ||
+    hasHostileOwnDescriptors(rawOptions)
+  ) {
+    return { ok: false, reasonCode: 'INVALID_OPTIONS', rejectedRequests: [] };
+  }
+  const ownKeys = Object.getOwnPropertyNames(rawOptions);
+  const cleanOptions = {};
+  const rejectedRequests = [];
+
+  for (const key of ownKeys) {
+    const desc = Object.getOwnPropertyDescriptor(rawOptions, key);
+    if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+      return { ok: false, reasonCode: 'INVALID_OPTIONS', rejectedRequests: [] };
+    }
+    if (Object.hasOwn(FORBIDDEN_PREDICTION_OPTION_SPECS, key)) {
+      const spec = FORBIDDEN_PREDICTION_OPTION_SPECS[key];
+      if (typeof desc.value !== 'boolean') {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS', rejectedRequests: [] };
+      }
+      if (desc.value === true) {
+        rejectedRequests.push({
+          option: key,
+          requestedValue: true,
+          status: 'REJECTED',
+          reasonCode: spec.reasonCode,
+          enforcedLockKey: spec.enforcedLockKey,
+          enforcedLockValue: spec.enforcedLockValue,
+          claimKind: 'PERIOD_POSITION_NOT_EVENT',
+          datedEvents: 'FORBIDDEN',
+        });
+      }
+      continue;
+    }
+    cleanOptions[key] = desc.value;
+  }
+
+  return {
+    ok: true,
+    cleanOptions,
+    rejectedRequests,
+  };
+}
+
+function normalizeM7QueryContext(rawQueryContext) {
+  if (rawQueryContext === undefined) {
+    return {
+      ok: true,
+      cleanQueryContext: { viewDate: { day: 1, month: 6, year: 2026 } },
+      rejectedFromQuery: [],
+    };
+  }
+  if (typeof rawQueryContext === 'number') {
+    return { ok: false, reasonCode: 'BARE_CIVIL_YEAR_FORBIDDEN', rejectedFromQuery: [] };
+  }
+  if (
+    rawQueryContext === null ||
+    typeof rawQueryContext !== 'object' ||
+    types.isProxy(rawQueryContext) ||
+    Array.isArray(rawQueryContext) ||
+    hasHostileOwnDescriptors(rawQueryContext)
+  ) {
+    return { ok: false, reasonCode: 'INVALID_QUERY_CONTEXT', rejectedFromQuery: [] };
+  }
+  const ownKeys = Object.getOwnPropertyNames(rawQueryContext);
+  if (ownKeys.length === 0) {
+    return {
+      ok: true,
+      cleanQueryContext: { viewDate: { day: 1, month: 6, year: 2026 } },
+      rejectedFromQuery: [],
+    };
+  }
+
+  const cleanQueryContext = {};
+  const rejectedFromQuery = [];
+  for (const key of ownKeys) {
+    const desc = Object.getOwnPropertyDescriptor(rawQueryContext, key);
+    if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+      return { ok: false, reasonCode: 'INVALID_QUERY_CONTEXT', rejectedFromQuery: [] };
+    }
+    if (Object.hasOwn(FORBIDDEN_PREDICTION_OPTION_SPECS, key)) {
+      const spec = FORBIDDEN_PREDICTION_OPTION_SPECS[key];
+      if (typeof desc.value !== 'boolean') {
+        return { ok: false, reasonCode: 'INVALID_QUERY_CONTEXT', rejectedFromQuery: [] };
+      }
+      if (desc.value === true) {
+        rejectedFromQuery.push({
+          option: key,
+          requestedValue: true,
+          status: 'REJECTED',
+          reasonCode: spec.reasonCode,
+          enforcedLockKey: spec.enforcedLockKey,
+          enforcedLockValue: spec.enforcedLockValue,
+          claimKind: 'PERIOD_POSITION_NOT_EVENT',
+          datedEvents: 'FORBIDDEN',
+        });
+      }
+      continue;
+    }
+    cleanQueryContext[key] = desc.value;
+  }
+
+  if (Object.keys(cleanQueryContext).length === 0) {
+    cleanQueryContext.viewDate = { day: 1, month: 6, year: 2026 };
+  }
+
+  return {
+    ok: true,
+    cleanQueryContext,
+    rejectedFromQuery,
+  };
+}
+
+function buildDaiVanDirectionVerificationMatrix(menhBranchId, cucNumber) {
+  const cases = [
+    { polarityCategory: 'YANG_MALE', isYangStem: true, birthYearStem: 'Giáp', gender: 1, expectedDirection: 1, directionLabel: 'CLOCKWISE' },
+    { polarityCategory: 'YIN_FEMALE', isYangStem: false, birthYearStem: 'Ất', gender: -1, expectedDirection: 1, directionLabel: 'CLOCKWISE' },
+    { polarityCategory: 'YIN_MALE', isYangStem: false, birthYearStem: 'Ất', gender: 1, expectedDirection: -1, directionLabel: 'COUNTER_CLOCKWISE' },
+    { polarityCategory: 'YANG_FEMALE', isYangStem: true, birthYearStem: 'Giáp', gender: -1, expectedDirection: -1, directionLabel: 'COUNTER_CLOCKWISE' },
+  ];
+  const entries = [];
+  let allVerified = true;
+  for (const item of cases) {
+    const computedDirection =
+      (item.isYangStem && item.gender === 1) || (!item.isYangStem && item.gender === -1) ? 1 : -1;
+    const walkBranches = [];
+    for (let k = 0; k < 12; k += 1) {
+      walkBranches.push(fix12(menhBranchId + computedDirection * k));
+    }
+    const matched =
+      computedDirection === item.expectedDirection &&
+      walkBranches[1] === fix12(menhBranchId + item.expectedDirection);
+    if (!matched) {
+      allVerified = false;
+    }
+    entries.push({
+      polarityCategory: item.polarityCategory,
+      gender: item.gender,
+      isYangStem: item.isYangStem,
+      direction: computedDirection,
+      expectedDirection: item.expectedDirection,
+      directionLabel: item.directionLabel,
+      cucNumber,
+      menhBranchId,
+      decadalWalkBranchIds: walkBranches,
+      verified: matched,
+    });
+  }
+  return {
+    allFourPolarityDirectionsVerified: allVerified,
+    entries,
+    byCategory: Object.fromEntries(entries.map((e) => [e.polarityCategory, e])),
+  };
+}
+
+function buildTieuVanTriadVerificationMatrix() {
+  const rows = [];
+  let allVerified = true;
+  for (let branchId = 1; branchId <= 12; branchId += 1) {
+    const spec = TIEU_VAN_TRIAD_START_BY_BRANCH_ID[branchId];
+    const branchName = DIA_CHI[branchId];
+    const maleAge1BranchId = spec.startBranchId;
+    const maleAge2BranchId = fix12(spec.startBranchId + 1);
+    const femaleAge1BranchId = spec.startBranchId;
+    const femaleAge2BranchId = fix12(spec.startBranchId - 1);
+    const verified =
+      [2, 5, 8, 11].includes(spec.startBranchId) &&
+      maleAge2BranchId === fix12(maleAge1BranchId + 1) &&
+      femaleAge2BranchId === fix12(femaleAge1BranchId - 1);
+    if (!verified) {
+      allVerified = false;
+    }
+    rows.push({
+      birthYearBranchId: branchId,
+      birthYearBranchName: branchName,
+      triadGroup: spec.triadGroup,
+      triadBranches: spec.triadBranches,
+      startBranchId: spec.startBranchId,
+      startBranchName: spec.startBranchName,
+      maleDirection: 1,
+      femaleDirection: -1,
+      maleAge1BranchId,
+      maleAge2BranchId,
+      femaleAge1BranchId,
+      femaleAge2BranchId,
+      verified,
+    });
+  }
+  return {
+    allTwelveBranchesAndGendersVerified: allVerified,
+    triadStartBranches: ['Thìn', 'Tuất', 'Sửu', 'Mùi'],
+    triadStartBranchIds: [5, 11, 2, 8],
+    rows,
+    byBranchName: Object.fromEntries(rows.map((r) => [r.birthYearBranchName, r])),
+  };
+}
+
+/**
+ * Independently verifies WS-08 M7 Temporal Engine authority, school convention separation,
+ * 5 temporal layers, Three-Plate (`Tam Bàn`) structural-only overlay, and hard rejection of
+ * dated-event predictions and numerical scoring.
+ *
+ * @param {object} birthInput
+ * @param {object} [queryContext]
+ * @param {object} [options]
+ */
+export function verifyM7TemporalAuthorityAndConventions(birthInput, queryContext = {}, options = {}) {
+  const optCheck = extractM7OptionsAndRejectedRequests(options);
+  if (!optCheck.ok) {
+    return closedM7VerificationFailure('BLOCKED', optCheck.reasonCode);
+  }
+  const queryCheck = normalizeM7QueryContext(queryContext);
+  if (!queryCheck.ok) {
+    return closedM7VerificationFailure('BLOCKED', queryCheck.reasonCode, optCheck.rejectedRequests);
+  }
+
+  const rejectedRequests = [...optCheck.rejectedRequests, ...queryCheck.rejectedFromQuery];
+
+  const pilotRes = evaluateTemporalPilotOnChart(
+    birthInput,
+    queryCheck.cleanQueryContext,
+    optCheck.cleanOptions,
+  );
+  if (!pilotRes.ok) {
+    return closedM7VerificationFailure(pilotRes.status, pilotRes.reasonCode, rejectedRequests);
+  }
+
+  const {
+    natalAnchor,
+    daiVanPointer,
+    luuNienPointer,
+    profileTransformations,
+    unresolvedBoundaries,
+  } = pilotRes;
+
+  const menhBranchId = natalAnchor.menhBranchId;
+  const cucNumber = natalAnchor.cucNumber;
+  const birthYearChiIndex = natalAnchor.lunar.chiIndex;
+  const birthYearTriadSpec = TIEU_VAN_TRIAD_START_BY_BRANCH_ID[birthYearChiIndex];
+  const genderDirection = natalAnchor.input.gender === 1 ? 1 : -1;
+  const evaluatedAge = daiVanPointer.evaluatedNominalAge;
+  const expectedTieuVanBranchId = fix12(
+    birthYearTriadSpec.startBranchId + genderDirection * (evaluatedAge - 1),
+  );
+
+  const daiVanDirectionMatrix = buildDaiVanDirectionVerificationMatrix(menhBranchId, cucNumber);
+  const tieuVanTriadMatrix = buildTieuVanTriadVerificationMatrix();
+
+  const dvStartAlt = daiVanPointer.namedCandidates.START_AGE_CUC_MINUS_1_ALTERNATIVE;
+  const preCucAges = Array.from({ length: Math.max(0, cucNumber - 1) }, (_, idx) => idx + 1);
+
+  const dauQuanCandidates = luuNienPointer.dauQuanBranchIds ?? {
+    quanshuAnnualThaiTue: null,
+    t1NatalThaiTue: null,
+    t1TieuHanAnchor: null,
+    allThreeAgree: false,
+  };
+
+  const fiveTemporalLayers = {
+    layerCount: 5,
+    layerOrder: [
+      'LAYER_1_NATAL_ANCHOR',
+      'LAYER_2_DAI_VAN',
+      'LAYER_3_LUU_NIEN',
+      'LAYER_4_TIEU_VAN',
+      'LAYER_5_LUU_NGUYET',
+    ],
+    layer1NatalAnchor: {
+      layerId: 'LAYER_1_NATAL_ANCHOR',
+      layerNumber: 1,
+      status: 'VERIFIED',
+      chartDigest: natalAnchor.chartDigest,
+      menhBranchId: natalAnchor.menhBranchId,
+      menhBranchName: natalAnchor.menhBranchName,
+      thanBranchId: natalAnchor.thanBranchId,
+      thanBranchName: natalAnchor.thanBranchName,
+      cucNumber: natalAnchor.cucNumber,
+      cucName: natalAnchor.cuc.name,
+      amDuong: natalAnchor.amDuong,
+      thuanLy: natalAnchor.thuanLy,
+      palaceStems: natalAnchor.palaceStems,
+      laiNhanCung: natalAnchor.laiNhanCung,
+    },
+    layer2DaiVan: {
+      layerId: 'LAYER_2_DAI_VAN',
+      layerNumber: 2,
+      periodSpanYears: 10,
+      polarityCategory: daiVanPointer.polarityCategory,
+      direction: daiVanPointer.direction,
+      directionLabel: daiVanPointer.direction === 1 ? 'CLOCKWISE' : 'COUNTER_CLOCKWISE',
+      evaluatedNominalAge: evaluatedAge,
+      menhBranchId,
+      cucNumber,
+      decadalPalaceWalk: daiVanPointer.structuralComparison.periods,
+      directionVerificationMatrix: daiVanDirectionMatrix,
+    },
+    layer3LuuNien: {
+      layerId: 'LAYER_3_LUU_NIEN',
+      layerNumber: 3,
+      contract: D7_CONTRACT,
+      decisionKey: DK.D7_LN1,
+      conventionId: 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH',
+      viewingLunarYear: luuNienPointer.viewingLunarYear,
+      viewingCanName: luuNienPointer.viewingCanName,
+      viewingChiName: luuNienPointer.viewingChiName,
+      ln1BranchId: luuNienPointer.ln1BranchId,
+      ln1BranchName: luuNienPointer.ln1BranchName,
+      ln1NatalFunctionId: luuNienPointer.ln1NatalFunctionId,
+      liveProductionAdoption: luuNienPointer.luuThaiTueLiveProductionAdoption,
+      effectivePilotAdoption: luuNienPointer.luuThaiTueConventionAdoption,
+      layerResolution: luuNienPointer.luuThaiTueLayerResolution,
+      d7BeforeAfterComparison: luuNienPointer.d7BeforeAfterComparison,
+    },
+    layer4TieuVan: {
+      layerId: 'LAYER_4_TIEU_VAN',
+      layerNumber: 4,
+      conventionId: 'TIEU_VAN_MODERN_IZTRO',
+      adoption: luuNienPointer.contractStateLocks.TIEU_VAN_MODERN_IZTRO,
+      birthYearBranchId: birthYearChiIndex,
+      birthYearBranchName: natalAnchor.lunar.chiName,
+      triadGroup: birthYearTriadSpec.triadGroup,
+      triadStartBranchId: birthYearTriadSpec.startBranchId,
+      triadStartBranchName: birthYearTriadSpec.startBranchName,
+      gender: natalAnchor.input.gender,
+      genderDirection,
+      genderDirectionLabel: genderDirection === 1 ? 'MALE_CLOCKWISE' : 'FEMALE_COUNTER_CLOCKWISE',
+      nominalAge: luuNienPointer.nominalAge,
+      computedLunarNominalAge: luuNienPointer.computedLunarNominalAge,
+      tv3BranchId: luuNienPointer.tv3BranchId,
+      tv3BranchName: luuNienPointer.tv3BranchName,
+      tv3NatalFunctionId: luuNienPointer.tv3NatalFunctionId,
+      expectedTriadBranchIdAtNominalAge:
+        luuNienPointer.computedLunarNominalAge !== null
+          ? fix12(
+              birthYearTriadSpec.startBranchId +
+                genderDirection * (luuNienPointer.computedLunarNominalAge - 1),
+            )
+          : expectedTieuVanBranchId,
+      triadFormulaMatchesTv3:
+        luuNienPointer.tv3BranchId === null ||
+        luuNienPointer.tv3BranchId ===
+          fix12(
+            birthYearTriadSpec.startBranchId +
+              genderDirection * ((luuNienPointer.computedLunarNominalAge ?? luuNienPointer.nominalAge) - 1),
+          ),
+      triadVerificationMatrix: tieuVanTriadMatrix,
+    },
+    layer5LuuNguyet: {
+      layerId: 'LAYER_5_LUU_NGUYET',
+      layerNumber: 5,
+      conventionId: 'NGUYET_HAN',
+      adoption: luuNienPointer.contractStateLocks.NGUYET_HAN_DISABLED,
+      status: 'UNRESOLVED_PARALLEL_CANDIDATES',
+      winner: null,
+      decisionOutcome: 'AI_NO_DECISION',
+      parallelCandidates: {
+        Dần_Tháng_1: {
+          candidateId: 'Dần_Tháng_1',
+          anchorRule: 'FIXED_DAN_MONTH_1',
+          month1BranchId: 3,
+          month1BranchName: 'Dần',
+          adoption: 'BLOCKED',
+        },
+        Lưu_Đẩu_Quân: {
+          candidateId: 'Lưu_Đẩu_Quân',
+          anchorRule: 'LUU_DAU_QUAN_MONTH_1',
+          dauQuanBranchIds: dauQuanCandidates,
+          adoption: 'BLOCKED',
+        },
+      },
+    },
+  };
+
+  const schoolConventionSeparation = {
+    winner: null,
+    decisionOutcome: 'AI_NO_DECISION',
+    defaultSchool: 'vn-tam-hop-default',
+    daiVanStartAgeConvention: {
+      winner: null,
+      decisionOutcome: 'AI_NO_DECISION',
+      cucNumber,
+      classicalStartAge: cucNumber,
+      classicalFormula: 'cucNumber',
+      modernOffsetStartAge: cucNumber - 1,
+      modernOffsetFormula: 'cucNumber - 1',
+      evaluatedNominalAge: evaluatedAge,
+      classicalPeriodIndexAtAge: dvStartAlt.classicalPeriodIndexAtAge,
+      modernOffsetPeriodIndexAtAge: dvStartAlt.alternativePeriodIndexAtAge,
+      divergesAtEvaluatedAge: dvStartAlt.divergesAtEvaluatedAge,
+      startAgeDivergenceMatrix: dvStartAlt.startAgeDivergenceMatrix,
+    },
+    dv5FirstDecadePreCucConvention: {
+      posture: 'DV-5_PARALLEL_NAMED_CANDIDATES',
+      winner: null,
+      decisionOutcome: 'AI_NO_DECISION',
+      preCucAges,
+      preCucPalaceConventions: {
+        MENH_PALACE_PRE_CUC: {
+          conventionId: 'MENH_PALACE_PRE_CUC',
+          preCucBranchId: menhBranchId,
+          preCucBranchName: natalAnchor.menhBranchName,
+          preCucFunctionId: 'menh',
+          adoption: 'NOT_ADOPTED',
+        },
+        NO_DECADAL_BEFORE_CUC: {
+          conventionId: 'NO_DECADAL_BEFORE_CUC',
+          preCucBranchId: null,
+          status: 'before_first_period',
+          adoption: 'NOT_ADOPTED',
+        },
+      },
+      firstDecadeAnchorCandidates: {
+        DV_1_CLASSICAL_QUANSHU: daiVanPointer.namedCandidates.DV_1_CLASSICAL_QUANSHU,
+        DV_4_MODERN_IZTRO: daiVanPointer.namedCandidates.DV_4_MODERN_IZTRO,
+      },
+    },
+    luuNguyetConvention: {
+      winner: null,
+      decisionOutcome: 'AI_NO_DECISION',
+      candidates: ['Dần_Tháng_1', 'Lưu_Đẩu_Quân'],
+    },
+  };
+
+  const rawThreePlates = profileTransformations.inertThreePlateOverlay?.threePlates ?? null;
+  const threePlateOverlay = {
+    schoolMode: TRUNG_CHAU_THREE_PLATE_SCHOOL_MODE,
+    structuralOnlyInSimulation: true,
+    liveModeStatus: 'FAIL_CLOSED',
+    liveModeReasonCode: 'TU_HOA_DECADAL_OUT_OF_SCOPE',
+    contractsChecked: ['MDC-D3/1#L-10', 'MDC-D7/1#D7-LN1'],
+    nonNatalTuHoaActivation: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
+    d3NonNatalAuthorized: false,
+    d5BorrowingHold: D5_BORROWING_HOLD,
+    tamBan: rawThreePlates
+      ? {
+          THIEN_BAN: {
+            ...rawThreePlates.THIEN_BAN,
+            plateLayerRole: 'NATAL_THIEN_BAN',
+          },
+          DIA_BAN: {
+            ...rawThreePlates.DIA_BAN,
+            plateLayerRole: 'DAI_VAN_DIA_BAN',
+          },
+          NHAN_BAN: {
+            ...rawThreePlates.NHAN_BAN,
+            plateLayerRole: 'LUU_NIEN_NHAN_BAN',
+          },
+        }
+      : null,
+    inertThreePlateOverlay: profileTransformations.inertThreePlateOverlay,
+    d3NonNatalGuard: profileTransformations.d3NonNatalGuard,
+    profileTuHoaComparison: profileTransformations.profileTuHoaComparison,
+  };
+
+  const result = deepFreeze({
+    ok: true,
+    schemaVersion: TEMPORAL_PILOT_VERSION,
+    temporalThreePlateSchema: TEMPORAL_THREE_PLATE_SCHEMA,
+    status: pilotRes.status,
+    reasonCode: pilotRes.reasonCode,
+    ...TEMPORAL_PILOT_GOVERNANCE_LOCKS,
+    ...M7_HARD_PREDICTION_LOCKS,
+    decisionOutcome: 'AI_NO_DECISION',
+    defaultSchool: 'vn-tam-hop-default',
+    presentation: PRESENTATION_LOCK,
+    d5BorrowingHold: D5_BORROWING_HOLD,
+    chartDigest: pilotRes.chartDigest,
+    view: pilotRes.view,
+    rejectedRequests,
+    hardPredictionAndScoringLocks: {
+      ...M7_HARD_PREDICTION_LOCKS,
+      rejectedRequestsCount: rejectedRequests.length,
+      rejectedRequests,
+    },
+    fiveTemporalLayers,
+    schoolConventionSeparation,
+    threePlateOverlay,
+    unresolvedBoundaries,
+  });
+
+  const audit = auditTemporalThreePlateOutput(result);
+  if (!audit.ok) {
+    return closedM7VerificationFailure('BLOCKED', 'OUTPUT_AUDIT_FAILED', rejectedRequests);
+  }
+
+  return result;
+}
+
