@@ -1,0 +1,266 @@
+{
+  "schema": "b3.supbr-ext-primary-witness-matrix/1",
+  "decisionPackageId": "OD-SUPBR-EXT-01",
+  "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "starStatusJsonReadInEvaluator": false,
+    "supBrContractUnmodified": true
+  },
+  "parentSpec": {
+    "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+    "lfSha256": "731d3a037442f3863cc7d48226e5191e278fe360e82d416611f89057e9a0a3e6"
+  },
+  "boundSupBrProfile": {
+    "profileId": "supbr-j2-wave3",
+    "path": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+    "contentSha256": "a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff",
+    "coveredStars": [
+      "van_khuc",
+      "kinh_duong",
+      "da_la"
+    ]
+  },
+  "primaryWitnesses": [
+    {
+      "witnessId": "J2",
+      "family": "QING_TOAN_THU_JUAN2",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "description": "Toan Thu Quyen 2 seat rows (J2:389-485) and Luo Xian list (J2:56-60)"
+    },
+    {
+      "witnessId": "WQC",
+      "family": "QING_TOAN_THU_12_PALACE_TABLE",
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "fileLfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "lines": "112-160",
+      "description": "Qing 12-palace miao-wang chart (ws2-1963110.txt)"
+    },
+    {
+      "witnessId": "W1C",
+      "family": "MING_NAJ_JUAN3_12_PALACE_TABLE",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "lines": "187-202",
+      "description": "NAJ Zi 060-0001 Ming Vol.1 f88L-89R 12-palace miao-wang chart"
+    },
+    {
+      "witnessId": "W1V_D",
+      "family": "MING_NAJ_JUAN5_TONGYUAN",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "fileLfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "lines": "153-162",
+      "description": "NAJ Zi 060-0001 Ming Vol.2 f51L-52R Lun Zhu Xing Tong Wei Yuan (Wen Chang, Wen Qu)"
+    },
+    {
+      "witnessId": "W1V_E",
+      "family": "MING_NAJ_JUAN5_TONGYUAN",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "lines": "125-181",
+      "description": "NAJ Zi 060-0001 Ming Vol.2 f57L-60R Lun Zhu Xing Tong Wei Yuan (Yang, Tuo, Huo, Ling, Zuo You, Lu Cun)"
+    },
+    {
+      "witnessId": "WS3",
+      "family": "QING_TOAN_THU_JUAN3_TONGYUAN",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "lines": "348-515",
+      "description": "Qing Quyen 3 Lun Zhu Xing Tong Wei Yuan per-star brightness headers"
+    }
+  ],
+  "forbiddenBrightness5": [
+    "hoa_tinh",
+    "huu_bat",
+    "linh_tinh",
+    "ta_phu",
+    "van_xuong"
+  ],
+  "starCrossWitnessMatrix": [
+    {
+      "starId": "van_xuong",
+      "j2TableLines": [389, 390, 391, 392],
+      "j2LineShas": {
+        "389": "6a860bd568ae3ebd0f5bf89e40f69b2d5ec2789363e3927b0d060de84534635c",
+        "390": "2a3a60689287d066aef165cb21fe84f21d2c54200dd9fe26ef3d118d374757e1",
+        "391": "768a23d3a66625869256b7e1f7d69c0173bbb4e5d4e1eb9847e8e557e113c00b",
+        "392": "8edad40fb45da9ed125ef16592fce2a2299b51933ff9cd3c602a1a004677b426"
+      },
+      "witnessGradesByBranch": {
+        "1_Ti": { "J2": "得地", "WQC": "得地", "W1C": "得地", "W1V": "地", "WS3": "地", "RT_disclosureOnly": "Đ" },
+        "2_Suu": { "J2": "入廟", "WQC": "庙", "W1C": "廟", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "H" },
+        "3_Dan": { "J2": "得地", "WQC": "落陷", "W1C": "落陷", "W1V": "失陷", "WS3": "陷", "RT_disclosureOnly": "H" },
+        "4_Mao": { "J2": "利益", "WQC": "利益", "W1C": "旺", "W1V": "OMITTED", "WS3": "OMITTED", "RT_disclosureOnly": "Đ" },
+        "5_Thin": { "J2": "得地", "WQC": "得地", "W1C": "得地", "W1V": "地", "WS3": "地", "RT_disclosureOnly": "Đ" },
+        "6_Ti": { "J2": "入廟", "WQC": "庙", "W1C": "廟", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "H" },
+        "7_Ngo": { "J2": "得地", "WQC": "落陷", "W1C": "落陷", "W1V": "失陷", "WS3": "陷", "RT_disclosureOnly": "Đ" },
+        "8_Mui": { "J2": "利益", "WQC": "利益", "W1C": "利益", "W1V": "OMITTED", "WS3": "OMITTED", "RT_disclosureOnly": "H" },
+        "9_Than": { "J2": "得地", "WQC": "得地", "W1C": "得地", "W1V": "地", "WS3": "地", "RT_disclosureOnly": "Đ" },
+        "10_Dau": { "J2": "入廟", "WQC": "庙", "W1C": "廟", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "Đ" },
+        "11_Tuat": { "J2": "得地", "WQC": "落陷", "W1C": "落陷", "W1V": "失陷", "WS3": "陷", "RT_disclosureOnly": "Đ" },
+        "12_Hoi": { "J2": "利益", "WQC": "利益", "W1C": "利益", "W1V": "OMITTED", "WS3": "OMITTED", "RT_disclosureOnly": "Đ" }
+      },
+      "polarityConflictBranches": [2, 3, 6, 7, 8, 11],
+      "blockingFinding": "J2:389 grades 寅午戌 as 得地 (+) with zero 旺 or 陷 anywhere in J2:389-392, whereas WQC/W1C/W1V/WS3 grade 寅午戌 as 落陷/失陷/陷 (-); W1C grades 卯 as 旺 vs WQC/J2 利益; starStatus.json (RT) flips 丑,巳 to H (-) and 午,戌 to Đ (+). Cannot adopt without explicit Owner source-witness selection."
+    },
+    {
+      "starId": "ta_phu",
+      "j2TableLines": [],
+      "j2ProseLines": [417],
+      "j2LineShas": {
+        "417": "f047d4065326082d23b3106bab13b705a901c2b3b1d4bea63071981859d9716b"
+      },
+      "witnessGradesByBranch": {
+        "all12Branches": { "J2": "NO_TABLE", "WQC": "OMITTED", "W1C": "OMITTED", "W1V": "NO_TABLE", "WS3": "NO_TABLE", "RT_disclosureOnly": "ABSENT" }
+      },
+      "polarityConflictBranches": [],
+      "blockingFinding": "Zero 12-branch brightness table exists for ta_phu in J2, WQC, W1C (explicitly absent at w1_juan3_K.txt#L202), W1V, WS3, or starStatus.json. Prose tokens 入廟 (J2:757), 旺相 (J2:729), and 旺宮/陷地 (J2:417) have no primary tabular referent in the repository."
+    },
+    {
+      "starId": "huu_bat",
+      "j2TableLines": [],
+      "j2ProseLines": [428],
+      "j2LineShas": {
+        "428": "7c0600fa09bbaa08960da2e2486c82e9373a6ae2f56d94681c981252f5ae0692"
+      },
+      "witnessGradesByBranch": {
+        "all12Branches": { "J2": "NO_TABLE", "WQC": "OMITTED", "W1C": "OMITTED", "W1V": "NO_TABLE_PROSE_NOTE_ONLY", "WS3": "NO_TABLE_PROSE_NOTE_ONLY", "RT_disclosureOnly": "ABSENT" }
+      },
+      "polarityConflictBranches": [],
+      "blockingFinding": "Zero 12-branch brightness table exists for huu_bat in J2, WQC, W1C, W1V, WS3, or starStatus.json. W1V f60R c1 / WS3:506 mentions 卯酉二陷宮 only inside the co-star verse 右弼天相福來臨, not as a standalone右弼 table."
+    },
+    {
+      "starId": "hoa_tinh",
+      "j2TableLines": [],
+      "j2ProseLines": [479, 480],
+      "j2LineShas": {
+        "479": "98789e9d889775eaf4b4c8fbece11647d9bfbd7a053a5a596fb53f97bc89ccbc",
+        "480": "cc4a91eb20f900012ff89062d4459fee6345d82aefb2aa1d11fdb7f52e1c98b3"
+      },
+      "witnessGradesByBranch": {
+        "1_Ti": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "落陷", "W1C": "落陷", "W1V": "陷", "WS3": "陷", "RT_disclosureOnly": "ABSENT" },
+        "2_Suu": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "得地", "W1C": "得地", "W1V": "地", "WS3": "地", "RT_disclosureOnly": "ABSENT" },
+        "3_Dan": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "庙", "W1C": "OMITTED", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "ABSENT" },
+        "4_Mao": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "利益", "W1C": "利益", "W1V": "OMITTED", "WS3": "OMITTED", "RT_disclosureOnly": "ABSENT" },
+        "5_Thin": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "落陷", "W1C": "OMITTED", "W1V": "陷", "WS3": "陷", "RT_disclosureOnly": "ABSENT" },
+        "6_Ti": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "得地", "W1C": "OMITTED", "W1V": "地", "WS3": "地", "RT_disclosureOnly": "ABSENT" },
+        "7_Ngo": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "庙", "W1C": "OMITTED", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "ABSENT" },
+        "8_Mui": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "利益", "W1C": "OMITTED", "W1V": "OMITTED", "WS3": "OMITTED", "RT_disclosureOnly": "ABSENT" },
+        "9_Than": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "落陷", "W1C": "OMITTED", "W1V": "陷", "WS3": "陷", "RT_disclosureOnly": "ABSENT" },
+        "10_Dau": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "得地", "W1C": "OMITTED", "W1V": "地", "WS3": "地", "RT_disclosureOnly": "ABSENT" },
+        "11_Tuat": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "庙", "W1C": "OMITTED", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "ABSENT" },
+        "12_Hoi": { "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY", "WQC": "利益", "W1C": "OMITTED", "W1V": "OMITTED", "WS3": "OMITTED", "RT_disclosureOnly": "ABSENT" }
+      },
+      "polarityConflictBranches": [],
+      "blockingFinding": "J2:480 grades birth-year triads (寅午戌人..亥卯未人), not palace branches. WQC covers all 12 branches (寅午戌=庙, 丑巳酉=得地, 卯未亥=利益, 子辰申=落陷) and agrees with W1V/WS3 on the 9 branches W1V/WS3 list (卯未亥 omitted in W1V/WS3; 9 branches omitted in W1C). Requires an explicit cross-section witness ruling (Option B narrow candidate for hoa_tinh only if Owner authorizes WQC/WS3 binding onto J2 palace clauses)."
+    },
+    {
+      "starId": "linh_tinh",
+      "j2TableLines": [],
+      "j2ProseLines": [485],
+      "j2LineShas": {
+        "485": "366910fc5390945fda7253ae9567812165e8b51ad9a522152a253ba415050301"
+      },
+      "witnessGradesByBranch": {
+        "1_Ti": { "J2": "NO_TABLE", "WQC": "落陷", "W1C": "落陷", "W1V": "陷", "WS3": "陷", "RT_disclosureOnly": "ABSENT" },
+        "2_Suu": { "J2": "NO_TABLE", "WQC": "得地", "W1C": "OMITTED", "W1V": "陷", "WS3": "地", "RT_disclosureOnly": "ABSENT" },
+        "3_Dan": { "J2": "NO_TABLE", "WQC": "庙", "W1C": "OMITTED", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "ABSENT" },
+        "4_Mao": { "J2": "NO_TABLE", "WQC": "利益", "W1C": "廟", "W1V": "廟", "WS3": "OMITTED", "RT_disclosureOnly": "ABSENT" },
+        "5_Thin": { "J2": "NO_TABLE", "WQC": "落陷", "W1C": "OMITTED", "W1V": "地", "WS3": "陷", "RT_disclosureOnly": "ABSENT" },
+        "6_Ti": { "J2": "NO_TABLE", "WQC": "得地", "W1C": "OMITTED", "W1V": "地", "WS3": "地", "RT_disclosureOnly": "ABSENT" },
+        "7_Ngo": { "J2": "NO_TABLE", "WQC": "庙", "W1C": "OMITTED", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "ABSENT" },
+        "8_Mui": { "J2": "NO_TABLE", "WQC": "利益", "W1C": "OMITTED", "W1V": "地", "WS3": "OMITTED", "RT_disclosureOnly": "ABSENT" },
+        "9_Than": { "J2": "NO_TABLE", "WQC": "落陷", "W1C": "OMITTED", "W1V": "地", "WS3": "陷", "RT_disclosureOnly": "ABSENT" },
+        "10_Dau": { "J2": "NO_TABLE", "WQC": "得地", "W1C": "OMITTED", "W1V": "陷", "WS3": "地", "RT_disclosureOnly": "ABSENT" },
+        "11_Tuat": { "J2": "NO_TABLE", "WQC": "庙", "W1C": "廟", "W1V": "廟", "WS3": "廟", "RT_disclosureOnly": "ABSENT" },
+        "12_Hoi": { "J2": "NO_TABLE", "WQC": "利益", "W1C": "OMITTED", "W1V": "陷", "WS3": "OMITTED", "RT_disclosureOnly": "ABSENT" }
+      },
+      "polarityConflictBranches": [2, 4, 5, 9, 10, 12],
+      "blockingFinding": "Zero J2 table; Ming W1V (w1_tongyuan_E.txt#L155: 廟寅卯午戌 地辰巳未申 陷子丑酉亥) and W1C (卯=廟) clash directly with Qing WQC/WS3 (廟寅午戌 得地丑巳酉 利益卯未亥 落陷子辰申) across 6 branches including 5 hard polarity reversals (丑,辰,申,酉,亥)."
+    },
+    {
+      "starId": "loc_ton",
+      "j2TableLines": [],
+      "j2ProseLines": [436],
+      "j2LineShas": {
+        "436": "c3e421c25dfbcff37b254fd7a911e133f83d91d04ef0b41068454655b881f657"
+      },
+      "witnessGradesByBranch": {
+        "reachable8_Ti_Dan_Mao_Ti_Ngo_Than_Dau_Hoi": {
+          "J2": "NO_TABLE_PROSE_SAYS_XIAN_DI_JIAN_FU",
+          "WQC": "庙 (all 8 reachable)",
+          "W1C": "子卯午=廟, 寅=廟+得地(duplicate), 巳亥=得地, 申酉=OMITTED",
+          "W1V": "十二宮中皆入廟",
+          "WS3": "十二宮中皆入廟",
+          "RT_disclosureOnly": "M (all 12)"
+        },
+        "unreachable4_Suu_Thin_Mui_Tuat": {
+          "engineGeometry": "IMPOSSIBLE_CHART_GEOMETRY (Four Tombs)"
+        }
+      },
+      "polarityConflictBranches": [],
+      "blockingFinding": "J2:436 writes 陷地減福 (and female verse J2:442 writes 祿存入命陷宮來), yet WQC, W1V, WS3, and RT have ZERO 陷地 branch for loc_ton anywhere."
+    },
+    {
+      "starId": "kinh_duong",
+      "j2TableLines": [454, 455],
+      "j2ProseLines": [56, 57, 58, 59, 60, 459],
+      "j2LineShas": {
+        "56": "7b906a112b9bb9a3c7c4cdcaa7072e752118d73da65923fa91412b47057cb1ad",
+        "57": "1cb5f0be979a48baa40882fcf15611afd00dc4ae0d44534af70a2359aa492166",
+        "58": "0d5cbcc1378884679695ecee53d991b02552290a3718a6a1651693ed944abd27",
+        "59": "9bbefa9e1cc6450d6db8f836d7c019a50802bbf670e208e52b113b2baefe4b73",
+        "60": "c2fd4f13adea8ac3916633850e663485c5380afb4a286d1bf964c9ff8499a28e",
+        "454": "24f2b3c0cab0b73d6358b539bb49993c3dbe1a48c1f05730dfce65e8eaca5f35",
+        "455": "9b13f88b38adb6c1508d7b5216e2cd4b217064cdcd9166ab4291f3778fbe99e0",
+        "459": "8aeb0239257208df01ea9ee684ce4aa45b6c05177e1e2129820d2019862f0025"
+      },
+      "witnessGradesByBranch": {
+        "luoXianSection_J2_56_60": "Lists only 8 major stars (紫微, 貪狼, 天相, 七殺, 天梁, 天機, 破軍, 武曲); 擎羊 is absent."
+      },
+      "polarityConflictBranches": [1, 10],
+      "blockingFinding": "supbr-j2-wave3 already covers 入廟/陷地 on kinh_duong's 8 reachable branches, but J2:459 token 閑宮 has zero referent in J2:56-60 and fails closed as UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG."
+    }
+  ],
+  "targetedCellsCount": 26,
+  "targetedCells": [
+    { "index": 1, "cell": "van_xuong:menh", "starId": "van_xuong", "palace": "menh", "preparedBundle": "wave5", "unitId": "P2:van_xuong:menh:1", "j2Line": 394, "j2LineSha256": "6b988fff0f5e7615ab50b4912f4453ed6f54b3b100d6cfcb01341b8a2379f73d", "brightnessTokens": ["旺宮"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_J2_VS_MING_QING_CONFLICT_AT_YIN_WU_XU_AND_MAO" },
+    { "index": 2, "cell": "van_xuong:phu_mau", "starId": "van_xuong", "palace": "phu_mau", "preparedBundle": "wave14", "unitId": "P2:van_xuong:phu_mau:1", "j2Line": 836, "j2LineSha256": "c4e8eaf73ad4f45da3e97713ddb258426e64e2f49ccea998352049a58cafb753", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "CHINESE_WITNESSES_AGREE_MIAO_SUU_TI_DAU_CONFLICTS_WITH_RT" },
+    { "index": 3, "cell": "van_xuong:phuc_duc", "starId": "van_xuong", "palace": "phuc_duc", "preparedBundle": "wave14", "unitId": "P2:van_xuong:phuc_duc:1", "j2Line": 806, "j2LineSha256": "577e8bcb6ccf0c93d7ad007c8eeac8128bcab2f088559fa08957f200a2c72119", "brightnessTokens": ["入廟", "陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_J2_TABLE_HAS_ZERO_XIAN_DI_AND_TAIL_VERB_YU" },
+    { "index": 4, "cell": "van_xuong:quan_loc", "starId": "van_xuong", "palace": "quan_loc", "preparedBundle": "wave14", "unitId": "P2:van_xuong:quan_loc:1", "j2Line": 755, "j2LineSha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "ALSO_BLOCKED_BY_COSTAR_AND_KE_QUAN_LU" },
+    { "index": 5, "cell": "van_xuong:no_boc", "starId": "van_xuong", "palace": "no_boc", "preparedBundle": "wave14", "unitId": "P2:van_xuong:no_boc:1", "j2Line": 727, "j2LineSha256": "99b21f879e3563a11e19e13f50ebcbcb9e05acd84688ab2a244ce7fd5f0fec57", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "CHINESE_WITNESSES_AGREE_MIAO_SUU_TI_DAU_CONFLICTS_WITH_RT" },
+    { "index": 6, "cell": "van_xuong:tai_bach", "starId": "van_xuong", "palace": "tai_bach", "preparedBundle": "wave14", "unitId": "P2:van_xuong:tai_bach:1", "j2Line": 653, "j2LineSha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2", "brightnessTokens": ["陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_J2_TABLE_HAS_ZERO_XIAN_DI_AND_JIANG_TONG_KONG" },
+    { "index": 7, "cell": "van_xuong:phu_the", "starId": "van_xuong", "palace": "phu_the", "preparedBundle": "wave14", "unitId": "P2:van_xuong:phu_the:1", "j2Line": 592, "j2LineSha256": "8632653ec823f460cee8ff2b25284a8ec4a9d66b4cf05187ee0a566623e86faa", "brightnessTokens": ["陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_J2_TABLE_HAS_ZERO_XIAN_DI_AND_COSTAR" },
+    { "index": 8, "cell": "ta_phu:menh", "starId": "ta_phu", "palace": "menh", "preparedBundle": "wave5", "unitId": "P2:ta_phu:menh:1", "j2Line": 419, "j2LineSha256": "aeb4004ba601160007c9146e504dcf09daa2694bd721a7cd636e24e9d596bc84", "brightnessTokens": ["旺宮", "陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "IMPOSSIBLE_ZERO_WITNESS_TABLES_IN_REPO" },
+    { "index": 9, "cell": "ta_phu:quan_loc", "starId": "ta_phu", "palace": "quan_loc", "preparedBundle": "wave14", "unitId": "P2:ta_phu:quan_loc:1", "j2Line": 757, "j2LineSha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "IMPOSSIBLE_ZERO_WITNESS_TABLES_IN_REPO" },
+    { "index": 10, "cell": "ta_phu:no_boc", "starId": "ta_phu", "palace": "no_boc", "preparedBundle": "wave14", "unitId": "P2:ta_phu:no_boc:1", "j2Line": 729, "j2LineSha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307", "brightnessTokens": ["旺相"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "IMPOSSIBLE_ZERO_WITNESS_TABLES_IN_REPO_AND_HAO_KY" },
+    { "index": 11, "cell": "huu_bat:menh", "starId": "huu_bat", "palace": "menh", "preparedBundle": "wave5", "unitId": "P2:huu_bat:menh:1", "j2Line": 430, "j2LineSha256": "ec8e50bb5ebbe10e308c43e7ad28287107c30bf1b1142543b4be01d702322472", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "IMPOSSIBLE_ZERO_WITNESS_TABLES_IN_REPO" },
+    { "index": 12, "cell": "huu_bat:quan_loc", "starId": "huu_bat", "palace": "quan_loc", "preparedBundle": "wave14", "unitId": "P2:huu_bat:quan_loc:1", "j2Line": 758, "j2LineSha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040", "brightnessTokens": ["陷宮"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "IMPOSSIBLE_ZERO_WITNESS_TABLES_IN_REPO_AND_MEI_TUO" },
+    { "index": 13, "cell": "hoa_tinh:menh", "starId": "hoa_tinh", "palace": "menh", "preparedBundle": "wave5", "unitId": "P2:hoa_tinh:menh:1", "j2Line": 479, "j2LineSha256": "98789e9d889775eaf4b4c8fbece11647d9bfbd7a053a5a596fb53f97bc89ccbc", "brightnessTokens": ["廟旺", "陷", "得地", "利益"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_BIRTH_YEAR_TRIAD_AND_ESSAY_SCOPE" },
+    { "index": 14, "cell": "hoa_tinh:huynh_de", "starId": "hoa_tinh", "palace": "huynh_de", "preparedBundle": "wave15", "unitId": "P2:hoa_tinh:huynh_de:1", "j2Line": 573, "j2LineSha256": "ab8e3686985e2ca143f7b62129ef4fcfcb224c066ba72b7b20a6b2a3554d0869", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "WQC_W1V_WS3_AGREE_YIN_WU_XU_MIAO_BUT_BLOCKED_BY_PHUNG_YOU_LIEM_SAT" },
+    { "index": 15, "cell": "hoa_tinh:tu_tuc", "starId": "hoa_tinh", "palace": "tu_tuc", "preparedBundle": "wave14", "unitId": "P2:hoa_tinh:tu_tuc:1", "j2Line": 629, "j2LineSha256": "94a28ceae6924ef92ec77341594b484e8a913491147c567db64230387a2903bc", "brightnessTokens": ["陷宮"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "WQC_W1V_WS3_AGREE_SHEN_ZI_CHEN_XIAN_BUT_BLOCKED_BY_PHUNG_DONG" },
+    { "index": 16, "cell": "hoa_tinh:tai_bach", "starId": "hoa_tinh", "palace": "tai_bach", "preparedBundle": "wave14", "unitId": "P2:hoa_tinh:tai_bach:1", "j2Line": 659, "j2LineSha256": "7a853495728b48f0efed4a2a7e4d50f37ff34c05037ef3f8750b9b9e4be4cd6f", "brightnessTokens": ["陷宮"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "CANDIDATE_IF_OWNER_BINDS_WQC_WS3_HOA_TINH_TABLE" },
+    { "index": 17, "cell": "hoa_tinh:no_boc", "starId": "hoa_tinh", "palace": "no_boc", "preparedBundle": "wave14", "unitId": "P2:hoa_tinh:no_boc:1", "j2Line": 734, "j2LineSha256": "bd8d4d5c1726a2f2193866a0e8571eb082e52fd1579263df528b5e138a4be9e2", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_SOLO_ARM_MATCHES_MIAO_ARM_FAIL_CLOSED", "optionBFeasibility": "CANDIDATE_IF_OWNER_BINDS_WQC_WS3_HOA_TINH_TABLE" },
+    { "index": 18, "cell": "hoa_tinh:quan_loc", "starId": "hoa_tinh", "palace": "quan_loc", "preparedBundle": "wave15", "unitId": "P2:hoa_tinh:quan_loc:1", "j2Line": 762, "j2LineSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57", "brightnessTokens": ["陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "ALSO_BLOCKED_BY_COSTAR_TU_VI_THAM_LANG" },
+    { "index": 19, "cell": "linh_tinh:menh", "starId": "linh_tinh", "palace": "menh", "preparedBundle": "wave5", "unitId": "P2:linh_tinh:menh:1", "j2Line": 485, "j2LineSha256": "366910fc5390945fda7253ae9567812165e8b51ad9a522152a253ba415050301", "brightnessTokens": ["入廟", "陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_MING_W1V_VS_QING_WQC_WS3_6_BRANCH_CONFLICT" },
+    { "index": 20, "cell": "linh_tinh:huynh_de", "starId": "linh_tinh", "palace": "huynh_de", "preparedBundle": "wave14", "unitId": "P2:linh_tinh:huynh_de:1", "j2Line": 574, "j2LineSha256": "6d6b1f9a233c0e9436caa7d1063e9f53113625d1e7f65e8c21a00f8d5ef886d8", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_YIN_BRANCH_EXCLUDED_OTHER_FAIL_CLOSED", "optionBFeasibility": "BLOCKED_MING_W1V_MAO_MIAO_VS_QING_WQC_LIYI" },
+    { "index": 21, "cell": "linh_tinh:tu_tuc", "starId": "linh_tinh", "palace": "tu_tuc", "preparedBundle": "wave15", "unitId": "P2:linh_tinh:tu_tuc:1", "j2Line": 630, "j2LineSha256": "0342972269f7a78d761f79cfc59abe3520bc89c15778dfae93246f6112c1bfdf", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_MING_W1V_VS_QING_CONFLICT_AND_DUI_GONG_JI_DUO" },
+    { "index": 22, "cell": "linh_tinh:tai_bach", "starId": "linh_tinh", "palace": "tai_bach", "preparedBundle": "wave14", "unitId": "P2:linh_tinh:tai_bach:1", "j2Line": 660, "j2LineSha256": "5a22754ea95284d74412af436b9414fbd0dc0ab5d4960e55178140c9a32723ba", "brightnessTokens": ["入廟", "陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_MING_W1V_VS_QING_WQC_WS3_6_BRANCH_CONFLICT" },
+    { "index": 23, "cell": "linh_tinh:no_boc", "starId": "linh_tinh", "palace": "no_boc", "preparedBundle": "wave14", "unitId": "P2:linh_tinh:no_boc:1", "j2Line": 735, "j2LineSha256": "a360bc62523dffa9afc4787d60bfd001fb152cf58da58da4ea519e99ddd7f46e", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_MING_W1V_VS_QING_CONFLICT_AND_HAO_KY" },
+    { "index": 24, "cell": "linh_tinh:quan_loc", "starId": "linh_tinh", "palace": "quan_loc", "preparedBundle": "wave14", "unitId": "P2:linh_tinh:quan_loc:1", "j2Line": 763, "j2LineSha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8", "brightnessTokens": ["旺宮", "陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "BLOCKED_NO_WANG_IN_ANY_WITNESS_AND_MING_QING_CONFLICT" },
+    { "index": 25, "cell": "linh_tinh:dien_trach", "starId": "linh_tinh", "palace": "dien_trach", "preparedBundle": "wave14", "unitId": "P2:linh_tinh:dien_trach:1", "j2Line": 787, "j2LineSha256": "d2dac86892e100a4f716cb08546d74e2ba8a69ef4ead0db053c8f72f611e2410", "brightnessTokens": ["入廟"], "statusUnderOptionA": "PREPARED_BASE_ARM_MATCHES_MIAO_ARM_FAIL_CLOSED", "optionBFeasibility": "BLOCKED_MING_W1V_MAO_MIAO_VS_QING_WQC_LIYI" },
+    { "index": 26, "cell": "loc_ton:menh", "starId": "loc_ton", "palace": "menh", "preparedBundle": "wave15", "unitId": "P2:loc_ton:menh:1", "j2Line": 438, "j2LineSha256": "a43e54318449adb4e29f6e834e6d96b73fd589c126780f900030b75e96fabfda", "brightnessTokens": ["陷地"], "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED", "optionBFeasibility": "IMPOSSIBLE_ALL_WITNESSES_GRADE_LOC_TON_MIAO_OR_DE_DI" }
+  ],
+  "summary": {
+    "totalCells": 26,
+    "preparedInWave14": 17,
+    "preparedInWave15": 4,
+    "preparedInWave5": 5,
+    "all26PreparedFailClosed": true,
+    "recommendedOption": "A_FAIL_CLOSED_BRIGHTNESS_NO_J2_TABLE_UNTIL_PRIMARY_WITNESS_TABLE"
+  }
+}
