@@ -1,0 +1,2808 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-l-supgrp-blocked-ext",
+  "tier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
+  "status": "PENDING_CONTRACT_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "baselineCommit": "af2cc7a0",
+  "description": "Wave 5 Tier 3 BLOCKED_WITH_EVIDENCE extended-operand cohorts (6 cohorts / 4 cells): Ta Phu / Huu Bat co-host pairs at Phu The (J2:595, gated on COSTAR_RELATION_SCOPE + TAIL_VERB_DONG + geometric Dia Kiep invariant) and Tai Bach (J2:655 base :1 and middle limb :2, gated on HAO_KY_IDENTITY under OD-SUP-VERB-HAO-01).",
+  "requiredContracts": [
+    "MDC-SUPCTX/1",
+    "MDC-SUPGRP/1",
+    "MDC-SUPSET/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPCTX/1#SUP-EX1",
+    "MDC-SUPCTX/1#SUP-ZONE",
+    "MDC-SUPGRP/1#SUP-GRP",
+    "MDC-SUPSET/1#SUP-JI"
+  ],
+  "candidateCount": 6,
+  "distinctCellCount": 4,
+  "distinctCells": [
+    "huu_bat:phu_the",
+    "huu_bat:tai_bach",
+    "ta_phu:phu_the",
+    "ta_phu:tai_bach"
+  ],
+  "verifiedWitnessControlCount": 36,
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialReview": "REVIEW_NOT_PERFORMED",
+    "runtimeAuthorization": "INERT_FAIL_CLOSED",
+    "authorityPins": {
+      "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+      "v2Base": "d539bf6e1f1c0464b448273265ad5457e93b8864"
+    },
+    "singleIntegrationWriter": "Anti 1"
+  },
+  "candidates": [
+    {
+      "unitId": "P2:huu_bat:phu_the:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDpwaHVfdGhlOjE",
+      "starId": "huu_bat",
+      "palace": "phu_the",
+      "cell": "huu_bat:phu_the",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "originCohortFileSha256": "7f9239a98a5f4dd65955b4d4277c41c2d17bb13ca2f932ab8c9a9cba72f2e34f",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "huu_bat",
+        "palace": "phu_the",
+        "cohostStarIds": [
+          "ta_phu"
+        ],
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "MARRIAGE"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J2",
+        "originSourceTag": "J2",
+        "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "primaryLocator": "J2:595",
+        "lineNumber": 595,
+        "lineText": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。",
+        "lineSha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+        "clause": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。",
+        "clauseSha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN2_DERIVED",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), câu về Tả Phù và Hữu Bật nêu vế nền rằng hai sao đồng cung chủ vợ chồng hòa thuận bách niên giai lão.",
+          "Tuy nhiên sách kèm điều kiện ràng buộc: nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cùng đồng cung với Tham Lang hoặc Liêm Trinh thì nên kết hôn với người phối ngẫu lớn tuổi hơn và tính cách cứng rắn để giữ ổn định."
+        ],
+        "conditionVi": "Tả Phù và Hữu Bật phải đồng thời cùng tọa thủ ngay tại cung Phu Thê và vắng sáu sát tinh cùng Tham Lang, Liêm Trinh. Theo quy luật an sao của hệ thống, hễ Tả Phù và Hữu Bật đồng cung ở Phu Thê (tại Sửu hoặc Mùi) thì giờ sinh tương ứng luôn đưa Địa Kiếp về cung Mùi (tức ngay bản cung nếu Phu Thê ở Mùi, hoặc ở đối cung nếu Phu Thê ở Sửu), nên trên lá số thực tế không phát sinh trường hợp khớp sạch hoàn toàn.",
+        "exclusionVi": "Khi cung Phu Thê ở Mùi có Địa Kiếp hoặc sát tinh ngay tại bản cung thì vế nền giai lão bị loại trừ; khi cung Phu Thê ở Sửu và Địa Kiếp nằm ở đối cung Mùi thì giữ trạng thái chưa xác định. Ngoài ra, phần kết hợp Tham Lang hoặc Liêm Trinh đồng cung cũng đang chờ quy ước hợp sao riêng.",
+        "cautionVi": "Đây là lời sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải khẳng định chắc chắn về hôn nhân hay tính cách bạn đời của một người cụ thể.",
+        "detailVi": "Nghiên cứu đối chiếu toàn chu kỳ 60 năm cho thấy không có lá số thực tế nào có cặp Tả–Hữu ở Phu Thê mà vắng bóng Địa Kiếp ở bản cung hoặc đối cung, vì vậy vế nền giai lão luôn bị chặn bởi quy tắc loại trừ hoặc giữ chưa xác định.",
+        "relationNoticeVi": "Lời luận cặp sao đồng cung này chỉ áp dụng khi cả Tả Phù và Hữu Bật đồng thời tọa thủ ngay tại cung Phu Thê; chỉ có một sao đơn lẻ không kích hoạt. Khi xem từ một sao trong cặp vẫn giữ nguyên yêu cầu đủ cả hai sao đồng cung và giữ minh bạch giới hạn an sao Địa Kiếp nêu trên.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê, câu về Tả Phù – Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải trung thực câu Tả Phù – Hữu Bật tại cung Phu Thê trong quyển 2 dưới quy tắc cặp sao đồng cung bắt buộc cả hai sao cùng ở bản cung, đồng thời công bố rõ ràng bất biến hình học khiến Địa Kiếp luôn hiện diện ở Mùi (bản cung hoặc đối cung) và giữ phần phối Tham Lang, Liêm Trinh ở trạng thái chưa xác định."
+      },
+      "clausePolarity": {
+        "valence": "MIXED",
+        "publicPolarity": "mixed",
+        "baseSegments": [
+          "左輔右弼諧老"
+        ],
+        "exclusionSegments": [
+          "加羊陀火鈴空劫貪廉同，宜年長剛強之妻"
+        ],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), câu về Tả Phù và Hữu Bật nêu vế nền rằng hai sao đồng cung chủ vợ chồng hòa thuận bách niên giai lão.",
+          "viSha256": "87d3ca43d6ca9b8adbefe24309fbacf0128da5c7278d32d4535bbf7a584cbed7",
+          "sourceLine": "J2:595",
+          "sourceClause": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Tuy nhiên sách kèm điều kiện ràng buộc: nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cùng đồng cung với Tham Lang hoặc Liêm Trinh thì nên kết hôn với người phối ngẫu lớn tuổi hơn và tính cách cứng rắn để giữ ổn định.",
+          "viSha256": "582610f55fd85c0718ed2f694ec399cecf39ee2ae3b49491219b2208b6bdf1d8",
+          "sourceLine": "J2:595",
+          "sourceClause": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "4bbb7618997bb68d1c2d8ae70f0b35fa2423759fbeb4149dc0fafa9d1740e187",
+        "conditionVi": "411f24bd3fb7ca57bb6a3fe19324376a4a52a886549c4cf9bf3179934ed0824e",
+        "exclusionVi": "f4fa5dcb4f5bc3f5eeca7ef0c1895df3c0abd7b59ab7a0d78fc0e33701fe8c78",
+        "cautionVi": "b8b2e57552c8aa5118d5cf74db6b40684202e0d92673f47d89d1aba8414c93f7",
+        "detailVi": "d932da90a797812d79748c348ea843c02e3e4b8fe68e525a0c2818a0f6b87115",
+        "relationNoticeVi": "e1e48c9e7970c3cf3b98925508adc1c6297f64241e656c683f175e282d036b3d",
+        "attributionVi": "ff8e83cca14422f79ddfe544bd8f033955c4fd7cf64c9ba1eb10dff9d87f861c",
+        "sourceDisclosureVi": "6c571d8f5a60c33a0dc7f93405c18ba44d66b3b0b20dc1826c6b22ea3ff3f29c"
+      },
+      "paragraphSha256List": [
+        "87d3ca43d6ca9b8adbefe24309fbacf0128da5c7278d32d4535bbf7a584cbed7",
+        "582610f55fd85c0718ed2f694ec399cecf39ee2ae3b49491219b2208b6bdf1d8"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "PARTIAL_GEOMETRY_AND_EXTRA_OPERANDS",
+        "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_RULINGS",
+        "requiredContracts": [
+          "MDC-SUPCTX/1",
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [
+          "COSTAR_RELATION_SCOPE",
+          "TAIL_VERB_DONG",
+          "GEOMETRIC_DIA_KIEP_INVARIANT"
+        ],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [],
+        "geometricProofNote": "Across ALL 508 co-host charts over 60 solar years (1960..2019), Ta Phu + Huu Bat in Phu The forces Menh to Dau/Mao -> hourBranch MUST be Than (9) -> Dia Kiep is ALWAYS at Mui(8): self in 100% of Mui (anSaoMonth=4) charts [EXCLUDED] and opposite in 100% of Suu (anSaoMonth=10) charts [UNRESOLVED under SUP-ZONE gia]. Zero MATCH charts exist in B3 Tu Vi under SUP-EX1 + SUP-ZONE.",
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:huu_bat:phu_the:1",
+          "starId": "huu_bat",
+          "palace": "phu_the",
+          "encodeStatus": "PARTIAL_GEOMETRY_AND_EXTRA_OPERANDS",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_RULINGS",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "huu_bat"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_the",
+                "stars": [
+                  "ta_phu",
+                  "huu_bat"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "phu_the",
+                "hostStarId": "huu_bat",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "COSTAR_RELATION_SCOPE"
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "controlCount": 5,
+        "hasPositiveMatchUnderSim": false,
+        "expectedStatuses": {
+          "exclusionMuiGeometricDiaKiepSelf": "EXCLUDED",
+          "unresolvedSuuGeometricDiaKiepOpp": "UNRESOLVED",
+          "negativeSoloHost": "NO_MATCH",
+          "negativePartnerOnly": "NO_MATCH",
+          "negativeBothAbsent": "NO_MATCH"
+        },
+        "controls": {
+          "exclusionMuiGeometricDiaKiepSelf": {
+            "input": {
+              "name": "c",
+              "day": 3,
+              "month": 5,
+              "year": 1984,
+              "hour": 15,
+              "gender": "nu"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_tuong",
+              "hi_than",
+              "long_duc",
+              "ta_phu",
+              "huu_bat",
+              "thien_viet",
+              "duong_phu",
+              "thien_quan",
+              "dia_kiep"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "EXCLUDED",
+            "simulatedAllSupStatus": "EXCLUDED",
+            "simulatedAllSupReasons": [
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Mùi tại Phu Thê (giờ Thân bắt buộc) -> Địa Kiếp luôn nằm ngay Mùi bản cung -> EXCLUDED."
+          },
+          "unresolvedSuuGeometricDiaKiepOpp": {
+            "input": {
+              "name": "c",
+              "day": 13,
+              "month": 11,
+              "year": 1985,
+              "hour": 15,
+              "gender": "nu"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "thanh_long",
+              "ta_phu",
+              "huu_bat",
+              "hoa_cai",
+              "thai_tue",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "OPPOSITE_ONLY"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Sửu tại Phu Thê (bản cung sạch sát tinh), Địa Kiếp + Hỏa Tinh nằm tại đối cung Mùi -> UNRESOLVED (OPPOSITE_ONLY)."
+          },
+          "negativeSoloHost": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 2,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "palaceStars": [
+              "tuong_quan",
+              "quoc_an",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "dieu_khach",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Hữu Bật đơn lẻ tại Phu Thê (vắng Tả Phù) -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "negativePartnerOnly": {
+            "input": {
+              "name": "c",
+              "day": 7,
+              "month": 2,
+              "year": 1984,
+              "hour": 15,
+              "gender": "nu"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": false,
+            "palaceStars": [
+              "thai_duong",
+              "quan_phu_f9",
+              "ta_phu",
+              "long_tri",
+              "hoa_cai",
+              "phuc_binh",
+              "thien_la",
+              "hoa_ky"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "HOST_ABSENT:huu_bat@phu_the"
+            ],
+            "note": "Chỉ có Tả Phù tại Phu Thê, vắng Hữu Bật -> NO_MATCH (HOST_ABSENT)."
+          },
+          "negativeBothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 4,
+              "month": 2,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "palaceStars": [
+              "cu_mon",
+              "tam_thai",
+              "benh_phu",
+              "tue_pha",
+              "thien_khoc",
+              "thien_hu",
+              "dau_quan"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "HOST_ABSENT:huu_bat@phu_the"
+            ],
+            "note": "Vắng cả Tả Phù lẫn Hữu Bật tại cung Phu Thê -> NO_MATCH."
+          }
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "BLOCKED_ON_MDC_SUP_AND_EXTENDED_OPERAND_RULINGS",
+        "blockingGates": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "EXTRA_OPERAND:COSTAR_RELATION_SCOPE",
+          "EXTRA_OPERAND:TAIL_VERB_DONG",
+          "EXTRA_OPERAND:GEOMETRIC_DIA_KIEP_INVARIANT",
+          "EXTENDED_DECISION:OD-SUP-VERB-HAO-01",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:tai_bach:1",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDox",
+      "starId": "huu_bat",
+      "palace": "tai_bach",
+      "cell": "huu_bat:tai_bach",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "originCohortFileSha256": "7f9239a98a5f4dd65955b4d4277c41c2d17bb13ca2f932ab8c9a9cba72f2e34f",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "huu_bat",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "ta_phu"
+        ],
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "WEALTH"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J2",
+        "originSourceTag": "J2",
+        "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "primaryLocator": "J2:655",
+        "lineNumber": 655,
+        "lineText": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+        "lineSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+        "clause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+        "clauseSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN2_DERIVED",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Tả Phù và Hữu Bật đồng thời tọa thủ tại cung Tài Bạch mà không bị sát tinh hay hao kỵ xâm phạm thì chủ về tiền bạc dồi dào, tài chính sung túc.",
+          "Vế tiếp theo khi hội thêm cát tinh được quý nhân phù trợ tài lộc được tách thành đơn vị riêng; còn khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cùng hao tinh hoặc Hóa Kỵ thì sách ghi chủ về thành bại thất thường, tiền tài khó tụ."
+        ],
+        "conditionVi": "Tả Phù và Hữu Bật phải đồng thời cùng tọa thủ ngay tại cung Tài Bạch, không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, song hao hay Hóa Kỵ xâm phạm bản cung.",
+        "exclusionVi": "Khi cung Tài Bạch gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế nền sung túc bị loại trừ và chuyển sang nghĩa thành bại bất nhất, tài khó tụ; nếu sáu sát tinh này chỉ ở cung đối diện thì giữ trạng thái chưa xác định. Ngoài ra, quy ước phân định chính xác “hao” và “kỵ” ở vế loại trừ vẫn đang chờ phán quyết miền nên trường hợp đủ cặp sạch sáu sát tinh tạm giữ chưa xác định để tránh bỏ sót loại trừ.",
+        "cautionVi": "Đây là diễn giải sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về tài sản hay thu nhập của một cá nhân.",
+        "detailVi": "Câu gốc có ba lớp nghĩa: nền sung túc khi đồng cung cặp Tả–Hữu, tăng cát khi hội thêm cát tinh nhờ quý nhân, và đảo chiều thành bại không tụ khi gia lục sát cùng hao kỵ.",
+        "relationNoticeVi": "Lời luận cặp sao đồng cung này chỉ áp dụng khi cả Tả Phù và Hữu Bật đồng thời tọa thủ ngay tại cung Tài Bạch; chỉ có một sao đơn lẻ hoặc chiếu từ cung khác không kích hoạt. Khi chọn một sao trong cặp ở cung Tài Bạch vẫn giữ nguyên phạm vi đồng cung bắt buộc cả hai sao; ý nghĩa riêng của từng sao thuộc mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, câu về Tả Phù – Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng vế nền của câu Tả Phù – Hữu Bật tại cung Tài Bạch trong quyển 2 theo quy tắc cặp sao đồng cung bắt buộc cả Tả Phù và Hữu Bật cùng ở bản cung; giữ minh bạch vế bất lợi thành bại không tụ và tình trạng chưa hoàn tất quy ước cho hao kỵ."
+      },
+      "clausePolarity": {
+        "valence": "FAVOURABLE",
+        "publicPolarity": "favourable",
+        "baseSegments": [
+          "左輔右弼，諸宮富足"
+        ],
+        "exclusionSegments": [
+          "加羊陀火鈴空劫耗忌，主成敗而不聚"
+        ],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Tả Phù và Hữu Bật đồng thời tọa thủ tại cung Tài Bạch mà không bị sát tinh hay hao kỵ xâm phạm thì chủ về tiền bạc dồi dào, tài chính sung túc.",
+          "viSha256": "291dc86bfb6b32ded0031902c43ef2cfa0a50354f93606fe431139b4bf86d10a",
+          "sourceLine": "J2:655",
+          "sourceClause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Vế tiếp theo khi hội thêm cát tinh được quý nhân phù trợ tài lộc được tách thành đơn vị riêng; còn khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cùng hao tinh hoặc Hóa Kỵ thì sách ghi chủ về thành bại thất thường, tiền tài khó tụ.",
+          "viSha256": "cf16490dc1e2c7d6e2ab4fd1bbff561f9d8d4a6b07a949cae068b34edd11682e",
+          "sourceLine": "J2:655",
+          "sourceClause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "9b2c47d19cd45507e59a812481aaeec796c16d55ce3381e400831a35c8f5a3cf",
+        "conditionVi": "d2a0a52bacf010ec44385e04f6d2c51f080354f71119c0ace66f19b45aa6b350",
+        "exclusionVi": "c873de3e7c2015eb13f3cb10b34646f17b8beeb74b1caa27af3a65c4a78faec2",
+        "cautionVi": "613b92728c9bc7fbb1216b085898c2b95a2e9d3c4ef3a8c02e03f7e3c90b07af",
+        "detailVi": "3060917e0cdf1837d56eed883a1237f21323f05889fda2fb2011114b92dac0de",
+        "relationNoticeVi": "ae171ff32cc601ea92e6515e4e36f1d79418f8b0ff369e9167aa7e330bc0860e",
+        "attributionVi": "fdc815ef8a8974c795d5a57a6a6943113146b4f14b1c7f7bae0b2b4eaed7aad4",
+        "sourceDisclosureVi": "891275f16021bb6b0bf6b171a475f3353f2fabc683bb5a61e5f599b7244046d1"
+      },
+      "paragraphSha256List": [
+        "291dc86bfb6b32ded0031902c43ef2cfa0a50354f93606fe431139b4bf86d10a",
+        "cf16490dc1e2c7d6e2ab4fd1bbff561f9d8d4a6b07a949cae068b34edd11682e"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPGRP_SUPCTX_AND_HAO_KY_RULING",
+        "requiredContracts": [
+          "MDC-SUPCTX/1",
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [
+          "HAO_KY_IDENTITY"
+        ],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [],
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:huu_bat:tai_bach:1",
+          "starId": "huu_bat",
+          "palace": "tai_bach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_HAO_KY_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "huu_bat"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tai_bach",
+                "stars": [
+                  "ta_phu",
+                  "huu_bat"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "tai_bach",
+                "hostStarId": "huu_bat",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "HAO_KY_IDENTITY"
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "controlCount": 7,
+        "hasPositiveMatchUnderSim": false,
+        "expectedStatuses": {
+          "unresolvedHostMatchCleanOfHaoKy": "UNRESOLVED",
+          "unresolvedHaoKyInHost": "UNRESOLVED",
+          "negativeSoloHost": "NO_MATCH",
+          "negativePartnerOnly": "NO_MATCH",
+          "negativeBothAbsent": "NO_MATCH",
+          "exclusionMalefic6InHost": "EXCLUDED",
+          "oppositeMalefic6Unresolved": "UNRESOLVED"
+        },
+        "controls": {
+          "unresolvedHostMatchCleanOfHaoKy": {
+            "input": {
+              "name": "c",
+              "day": 25,
+              "month": 5,
+              "year": 1985,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "pha_quan",
+              "ta_phu",
+              "huu_bat",
+              "hoa_khoa",
+              "benh_phu",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "UNRESOLVED_OPERAND:HAO_KY_IDENTITY"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Mùi tại Tài Bạch; 0 lục sát tinh và 0 Đại Hao/Tiểu Hao/Hóa Kỵ trong tam phương -> UNRESOLVED chỉ vì HAO_KY_IDENTITY chưa phê chuẩn."
+          },
+          "unresolvedHaoKyInHost": {
+            "input": {
+              "name": "c",
+              "day": 20,
+              "month": 5,
+              "year": 2012,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "tham_lang",
+              "vu_khuc",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "ta_phu",
+              "huu_bat",
+              "hoa_khoa",
+              "dau_quan",
+              "hoa_ky"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "UNRESOLVED_OPERAND:HAO_KY_IDENTITY"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Mùi tại Tài Bạch cùng Hóa Kỵ (H), không có lục sát tinh -> chứng minh fail-closed ngăn dương tính giả."
+          },
+          "negativeSoloHost": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 1,
+              "year": 1989,
+              "hour": 19,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_duong",
+              "long_duc",
+              "huu_bat",
+              "hong_loan",
+              "hoa_khoa",
+              "phi_liem"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Hữu Bật đơn lẻ tại Tài Bạch (vắng Tả Phù) -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "negativePartnerOnly": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": false,
+            "palaceStars": [
+              "thai_duong",
+              "cu_mon",
+              "thieu_am",
+              "ta_phu",
+              "hoa_quyen",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "HOST_ABSENT:huu_bat@tai_bach"
+            ],
+            "note": "Chỉ có Tả Phù tại Tài Bạch, vắng Hữu Bật -> NO_MATCH (HOST_ABSENT)."
+          },
+          "negativeBothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 19,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "palaceStars": [
+              "thien_dong",
+              "thanh_long",
+              "thien_hy",
+              "thien_tru",
+              "truc_phu",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "HOST_ABSENT:huu_bat@tai_bach"
+            ],
+            "note": "Vắng cả Tả Phù lẫn Hữu Bật tại cung Tài Bạch -> NO_MATCH."
+          },
+          "exclusionMalefic6InHost": {
+            "input": {
+              "name": "c",
+              "day": 25,
+              "month": 10,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nu"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "pha_quan",
+              "luc_si",
+              "thieu_duong",
+              "ta_phu",
+              "huu_bat",
+              "thien_khoi",
+              "hoa_quyen",
+              "da_la",
+              "thien_khong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "EXCLUDED",
+            "simulatedAllSupStatus": "EXCLUDED",
+            "simulatedAllSupReasons": [
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Sửu tại Tài Bạch nhưng có Đà La ngay bản cung -> EXCLUDED."
+          },
+          "oppositeMalefic6Unresolved": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 5,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_phu",
+              "hi_than",
+              "long_duc",
+              "ta_phu",
+              "huu_bat",
+              "thien_viet",
+              "tam_thai",
+              "bat_toa",
+              "duong_phu",
+              "thien_quan"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "OPPOSITE_ONLY"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Mùi tại Tài Bạch, Đà La ở đối cung Sửu -> UNRESOLVED (OPPOSITE_ONLY)."
+          }
+        },
+        "provisionalPreHaoKyMatchVerification": {
+          "controlKey": "unresolvedHostMatchCleanOfHaoKy",
+          "statusIfHaoKyClauseWereRatifiedClean": "MATCH",
+          "note": "Evaluated on stripped predicate solely to verify zero hidden blockers on the pre-ratification clean chart; production p2Unit retains { op: \"unresolved\", operand: \"HAO_KY_IDENTITY\" } fail-closed."
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "BLOCKED_ON_MDC_SUP_AND_EXTENDED_OPERAND_RULINGS",
+        "blockingGates": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "EXTRA_OPERAND:HAO_KY_IDENTITY",
+          "EXTENDED_DECISION:OD-SUP-VERB-HAO-01",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:tai_bach:2",
+      "candidateToken": "v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDoy",
+      "starId": "huu_bat",
+      "palace": "tai_bach",
+      "cell": "huu_bat:tai_bach",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "originCohortFileSha256": "7f9239a98a5f4dd65955b4d4277c41c2d17bb13ca2f932ab8c9a9cba72f2e34f",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1",
+        "MDC-SUPSET/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "huu_bat",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "ta_phu"
+        ],
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "WEALTH"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J2",
+        "originSourceTag": "J2",
+        "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "primaryLocator": "J2:655",
+        "lineNumber": 655,
+        "lineText": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+        "lineSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+        "clause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+        "clauseSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN2_DERIVED",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Tả Phù và Hữu Bật đồng thời tọa thủ tại cung Tài Bạch và hội thêm cát tinh khác (ngoài bản thân hai sao Tả Phù, Hữu Bật) ngay tại bản cung thì chủ về được hưởng tài lộc nhờ quý nhân phù trợ.",
+          "Vế nền tự thân sung túc khi vắng sát tinh và vế bất lợi thành bại không tụ khi gia lục sát cùng hao kỵ trong cùng câu được giữ tách bạch qua các đơn vị liên quan."
+        ],
+        "conditionVi": "Tả Phù và Hữu Bật đồng thời tọa thủ ngay tại cung Tài Bạch, có thêm ít nhất một cát tinh thuộc nhóm Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Thiên Mã cùng ở bản cung (Tả Phù và Hữu Bật không tự tính cho mình), đồng thời vắng sáu sát tinh và hao kỵ.",
+        "exclusionVi": "Nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung Tài Bạch thì vế cát lợi nhờ quý nhân bị loại trừ; nếu sát tinh chỉ ở đối cung hay tam hợp, hoặc cát tinh phụ chỉ hội từ tam hợp, hoặc chỉ có chính tinh cát lợi khác ở bản cung, hoặc chưa có quy ước cho sao hao và Hóa Kỵ thì giữ trạng thái chưa xác định.",
+        "cautionVi": "Sách gốc không liệt kê tên tập cát tinh nên danh sách cát tinh phụ và việc đặt các sao khác vào nhánh chưa xác định là quy ước thận trọng. Đây là lời sách cổ tham khảo truyền thống, không phải lời khẳng định chắc chắn về tài sản hay sự giúp đỡ thực tế.",
+        "detailVi": "“Đắc quý nhân tài” chỉ tiền bạc, cơ hội tài chính đến từ sự nâng đỡ hoặc hợp tác của người có vị thế tốt; tách riêng với vế nền sung túc của chính cặp Tả–Hữu.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi cả Tả Phù và Hữu Bật đồng thời tọa thủ ngay tại cung Tài Bạch cùng cát tinh thỏa điều kiện; chỉ một sao đơn lẻ hoặc hội chiếu không kích hoạt và cặp Tả–Hữu không tự đếm chính mình là cát tinh gia hội.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, vế hội cát tinh của câu Tả Phù – Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng vế giữa (hội cát tinh được tài quý nhân) của câu Tả Phù – Hữu Bật ở cung Tài Bạch trong quyển 2 dưới quy tắc cặp sao đồng cung bắt buộc cả Tả Phù lẫn Hữu Bật cùng ở bản cung; giữ tách bạch với vế nền và vế bất lợi gia sát tinh hao kỵ."
+      },
+      "clausePolarity": {
+        "valence": "FAVOURABLE",
+        "publicPolarity": "favourable",
+        "baseSegments": [
+          "會諸吉星得貴人財"
+        ],
+        "exclusionSegments": [
+          "加羊陀火鈴空劫耗忌，主成敗而不聚"
+        ],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Tả Phù và Hữu Bật đồng thời tọa thủ tại cung Tài Bạch và hội thêm cát tinh khác (ngoài bản thân hai sao Tả Phù, Hữu Bật) ngay tại bản cung thì chủ về được hưởng tài lộc nhờ quý nhân phù trợ.",
+          "viSha256": "da67f253b54cc3e62654cfaf8412502facee71ed1b743435459e3c144bf2c3ac",
+          "sourceLine": "J2:655",
+          "sourceClause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Vế nền tự thân sung túc khi vắng sát tinh và vế bất lợi thành bại không tụ khi gia lục sát cùng hao kỵ trong cùng câu được giữ tách bạch qua các đơn vị liên quan.",
+          "viSha256": "7738fa179d7e24bd8648af54c037f194610783fd26531f3e38f7bdf1f64d6e8c",
+          "sourceLine": "J2:655",
+          "sourceClause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "c8c42fffaaed6455f4e380138087950575bc454ba38da074e099434334770a88",
+        "conditionVi": "f4fc782c42ebc9dcad2ccc9a16bcd68881afe863b6af3b179c23a35cc365bcae",
+        "exclusionVi": "2619deffbbb9a69c5167a910b64a1d9fccd8f3968618868f8b200966294bf4b5",
+        "cautionVi": "4d6f2342cf897e957ccb8ed48e4352defda8baa1755cb15325a117443929cb06",
+        "detailVi": "c734e744fb4631011d6a4ef42c5e2547118f3046ee9f6366379ef7bc988c3912",
+        "relationNoticeVi": "eea95181fe8259919f49c50c5b7271fc3bb73f386aaa525afd52acac1e2aa82d",
+        "attributionVi": "e2dcf044ea293fcf45635768ca4bdb8d8a797e88ad9fa9ab6e6a6b3418212725",
+        "sourceDisclosureVi": "83ce828eb9a64245f60a46df7297ca91f4a8da1278d81516a6ebf90b64f2a4f1"
+      },
+      "paragraphSha256List": [
+        "da67f253b54cc3e62654cfaf8412502facee71ed1b743435459e3c144bf2c3ac",
+        "7738fa179d7e24bd8648af54c037f194610783fd26531f3e38f7bdf1f64d6e8c"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPGRP_SUPSET_SUPCTX_AND_HAO_KY_RULING",
+        "requiredContracts": [
+          "MDC-SUPCTX/1",
+          "MDC-SUPGRP/1",
+          "MDC-SUPSET/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "extraBlockedOperands": [
+          "HAO_KY_IDENTITY"
+        ],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionStarIds": [
+          "huu_bat",
+          "ta_phu"
+        ],
+        "disclosedUnresolvedSubBranches": [],
+        "geometricParityNote": "60-year sexagenary parity proof: among 376 Ta+Huu in Tai Bach charts without 6-malefics/hao_ky (all at Mui, Ngọ hour), 0 lack SUPSET_JI_B_PRIME in tam phuong because clean Yang years (Mau/Binh/Nham with Than-Ty-Thin) place khoi/viet in Mui/Hoi/Mao and clean Yin years (At/Tan with Ti-Dau-Suu) place thien_ma in Hoi.",
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:huu_bat:tai_bach:2",
+          "starId": "huu_bat",
+          "palace": "tai_bach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPSET_SUPCTX_AND_HAO_KY_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPCTX/1#SUP-EX1"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "huu_bat"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tai_bach",
+                "stars": [
+                  "ta_phu",
+                  "huu_bat"
+                ]
+              },
+              {
+                "op": "supset_ji",
+                "target": "tai_bach",
+                "hostStarId": "huu_bat",
+                "cohostStarIds": [
+                  "ta_phu",
+                  "huu_bat"
+                ],
+                "verb": "hoi",
+                "mode": "condition"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "tai_bach",
+                "hostStarId": "huu_bat",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "HAO_KY_IDENTITY"
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "controlCount": 6,
+        "hasPositiveMatchUnderSim": false,
+        "expectedStatuses": {
+          "unresolvedHostMatchJiCleanOfHaoKy": "UNRESOLVED",
+          "tamPhuongJiUnresolved": "UNRESOLVED",
+          "widerArmJiUnresolved": "UNRESOLVED",
+          "noMatchCohostSelfExcluded": "NO_MATCH",
+          "negativeSoloHost": "NO_MATCH",
+          "exclusionMalefic6InHost": "EXCLUDED"
+        },
+        "controls": {
+          "unresolvedHostMatchJiCleanOfHaoKy": {
+            "input": {
+              "name": "c",
+              "day": 16,
+              "month": 5,
+              "year": 1988,
+              "hour": 11,
+              "gender": "nu"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_tuong",
+              "thieu_am",
+              "ta_phu",
+              "huu_bat",
+              "thien_viet",
+              "tam_thai",
+              "bat_toa",
+              "hoa_khoa",
+              "phuc_binh",
+              "dau_quan"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "UNRESOLVED_OPERAND:HAO_KY_IDENTITY"
+            ],
+            "note": "Tả Phù + Hữu Bật + Thiên Việt đồng cung Mùi tại Tài Bạch, 0 lục sát tinh và 0 Hao/Kỵ -> chỉ chờ HAO_KY_IDENTITY để mở MATCH."
+          },
+          "tamPhuongJiUnresolved": {
+            "input": {
+              "name": "c",
+              "day": 20,
+              "month": 5,
+              "year": 1961,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thanh_long",
+              "ta_phu",
+              "huu_bat",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "HOI_OUTSIDE_HOST"
+            ],
+            "note": "Tả Phù + Hữu Bật tại Mùi (bản cung không có cát tinh khác), Thiên Mã ở cung Hợi tam hợp -> UNRESOLVED (HOI_OUTSIDE_HOST)."
+          },
+          "widerArmJiUnresolved": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 6,
+              "year": 1961,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_am",
+              "thai_duong",
+              "thanh_long",
+              "ta_phu",
+              "huu_bat",
+              "hoa_quyen",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "JI_WIDER_ARM_UNRESOLVED"
+            ],
+            "note": "Tả Phù + Hữu Bật tại Mùi cùng Thái Dương, Thái Âm (nhánh rộng chưa chuẩn hóa), vắng 5 cát tinh phụ còn lại -> UNRESOLVED (JI_WIDER_ARM_UNRESOLVED)."
+          },
+          "noMatchCohostSelfExcluded": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 11,
+              "year": 1961,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_co",
+              "ta_phu",
+              "huu_bat",
+              "hoa_cai",
+              "benh_phu",
+              "thai_tue",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "SELF_EXCLUDED"
+            ],
+            "note": "Tả Phù + Hữu Bật tại Sửu, không có cát tinh phụ ngoài cặp Tả–Hữu (cả hai tự loại trừ khỏi SUP-JI) -> NO_MATCH (SELF_EXCLUDED)."
+          },
+          "negativeSoloHost": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 1,
+              "year": 1989,
+              "hour": 19,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_duong",
+              "long_duc",
+              "huu_bat",
+              "hong_loan",
+              "hoa_khoa",
+              "phi_liem"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Hữu Bật đơn lẻ tại Tài Bạch (vắng Tả Phù) -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "exclusionMalefic6InHost": {
+            "input": {
+              "name": "c",
+              "day": 25,
+              "month": 10,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nu"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "pha_quan",
+              "luc_si",
+              "thieu_duong",
+              "ta_phu",
+              "huu_bat",
+              "thien_khoi",
+              "hoa_quyen",
+              "da_la",
+              "thien_khong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "EXCLUDED",
+            "simulatedAllSupStatus": "EXCLUDED",
+            "simulatedAllSupReasons": [
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ],
+            "note": "Tả Phù + Hữu Bật + cát tinh phụ tại Sửu cùng Đà La ngay bản cung -> EXCLUDED."
+          }
+        },
+        "provisionalPreHaoKyMatchVerification": {
+          "controlKey": "unresolvedHostMatchJiCleanOfHaoKy",
+          "statusIfHaoKyClauseWereRatifiedClean": "MATCH",
+          "note": "Evaluated on stripped predicate solely to verify zero hidden blockers on the pre-ratification clean chart; production p2Unit retains { op: \"unresolved\", operand: \"HAO_KY_IDENTITY\" } fail-closed."
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "BLOCKED_ON_MDC_SUP_AND_EXTENDED_OPERAND_RULINGS",
+        "blockingGates": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI",
+          "EXTRA_OPERAND:HAO_KY_IDENTITY",
+          "EXTENDED_DECISION:OD-SUP-VERB-HAO-01",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:phu_the:1",
+      "candidateToken": "v3u-UDI6dGFfcGh1OnBodV90aGU6MQ",
+      "starId": "ta_phu",
+      "palace": "phu_the",
+      "cell": "ta_phu:phu_the",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "originCohortFileSha256": "7f9239a98a5f4dd65955b4d4277c41c2d17bb13ca2f932ab8c9a9cba72f2e34f",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "ta_phu",
+        "palace": "phu_the",
+        "cohostStarIds": [
+          "huu_bat"
+        ],
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "MARRIAGE"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J2",
+        "originSourceTag": "J2",
+        "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "primaryLocator": "J2:595",
+        "lineNumber": 595,
+        "lineText": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。",
+        "lineSha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+        "clause": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。",
+        "clauseSha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN2_DERIVED",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), câu về Tả Phù và Hữu Bật nêu vế nền rằng hai sao đồng cung chủ vợ chồng hòa thuận bách niên giai lão.",
+          "Tuy nhiên sách kèm điều kiện ràng buộc: nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cùng đồng cung với Tham Lang hoặc Liêm Trinh thì nên kết hôn với người phối ngẫu lớn tuổi hơn và tính cách cứng rắn để giữ ổn định."
+        ],
+        "conditionVi": "Tả Phù và Hữu Bật phải đồng thời cùng tọa thủ ngay tại cung Phu Thê và vắng sáu sát tinh cùng Tham Lang, Liêm Trinh. Theo quy luật an sao của hệ thống, hễ Tả Phù và Hữu Bật đồng cung ở Phu Thê (tại Sửu hoặc Mùi) thì giờ sinh tương ứng luôn đưa Địa Kiếp về cung Mùi (tức ngay bản cung nếu Phu Thê ở Mùi, hoặc ở đối cung nếu Phu Thê ở Sửu), nên trên lá số thực tế không phát sinh trường hợp khớp sạch hoàn toàn.",
+        "exclusionVi": "Khi cung Phu Thê ở Mùi có Địa Kiếp hoặc sát tinh ngay tại bản cung thì vế nền giai lão bị loại trừ; khi cung Phu Thê ở Sửu và Địa Kiếp nằm ở đối cung Mùi thì giữ trạng thái chưa xác định. Ngoài ra, phần kết hợp Tham Lang hoặc Liêm Trinh đồng cung cũng đang chờ quy ước hợp sao riêng.",
+        "cautionVi": "Đây là lời sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải khẳng định chắc chắn về hôn nhân hay tính cách bạn đời của một người cụ thể.",
+        "detailVi": "Nghiên cứu đối chiếu toàn chu kỳ 60 năm cho thấy không có lá số thực tế nào có cặp Tả–Hữu ở Phu Thê mà vắng bóng Địa Kiếp ở bản cung hoặc đối cung, vì vậy vế nền giai lão luôn bị chặn bởi quy tắc loại trừ hoặc giữ chưa xác định.",
+        "relationNoticeVi": "Lời luận cặp sao đồng cung này chỉ áp dụng khi cả Tả Phù và Hữu Bật đồng thời tọa thủ ngay tại cung Phu Thê; chỉ có một sao đơn lẻ không kích hoạt. Khi xem từ một sao trong cặp vẫn giữ nguyên yêu cầu đủ cả hai sao đồng cung và giữ minh bạch giới hạn an sao Địa Kiếp nêu trên.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê, câu về Tả Phù – Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải trung thực câu Tả Phù – Hữu Bật tại cung Phu Thê trong quyển 2 dưới quy tắc cặp sao đồng cung bắt buộc cả hai sao cùng ở bản cung, đồng thời công bố rõ ràng bất biến hình học khiến Địa Kiếp luôn hiện diện ở Mùi (bản cung hoặc đối cung) và giữ phần phối Tham Lang, Liêm Trinh ở trạng thái chưa xác định."
+      },
+      "clausePolarity": {
+        "valence": "MIXED",
+        "publicPolarity": "mixed",
+        "baseSegments": [
+          "左輔右弼諧老"
+        ],
+        "exclusionSegments": [
+          "加羊陀火鈴空劫貪廉同，宜年長剛強之妻"
+        ],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê), câu về Tả Phù và Hữu Bật nêu vế nền rằng hai sao đồng cung chủ vợ chồng hòa thuận bách niên giai lão.",
+          "viSha256": "87d3ca43d6ca9b8adbefe24309fbacf0128da5c7278d32d4535bbf7a584cbed7",
+          "sourceLine": "J2:595",
+          "sourceClause": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Tuy nhiên sách kèm điều kiện ràng buộc: nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cùng đồng cung với Tham Lang hoặc Liêm Trinh thì nên kết hôn với người phối ngẫu lớn tuổi hơn và tính cách cứng rắn để giữ ổn định.",
+          "viSha256": "582610f55fd85c0718ed2f694ec399cecf39ee2ae3b49491219b2208b6bdf1d8",
+          "sourceLine": "J2:595",
+          "sourceClause": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "4bbb7618997bb68d1c2d8ae70f0b35fa2423759fbeb4149dc0fafa9d1740e187",
+        "conditionVi": "411f24bd3fb7ca57bb6a3fe19324376a4a52a886549c4cf9bf3179934ed0824e",
+        "exclusionVi": "f4fa5dcb4f5bc3f5eeca7ef0c1895df3c0abd7b59ab7a0d78fc0e33701fe8c78",
+        "cautionVi": "b8b2e57552c8aa5118d5cf74db6b40684202e0d92673f47d89d1aba8414c93f7",
+        "detailVi": "d932da90a797812d79748c348ea843c02e3e4b8fe68e525a0c2818a0f6b87115",
+        "relationNoticeVi": "e1e48c9e7970c3cf3b98925508adc1c6297f64241e656c683f175e282d036b3d",
+        "attributionVi": "ff8e83cca14422f79ddfe544bd8f033955c4fd7cf64c9ba1eb10dff9d87f861c",
+        "sourceDisclosureVi": "6c571d8f5a60c33a0dc7f93405c18ba44d66b3b0b20dc1826c6b22ea3ff3f29c"
+      },
+      "paragraphSha256List": [
+        "87d3ca43d6ca9b8adbefe24309fbacf0128da5c7278d32d4535bbf7a584cbed7",
+        "582610f55fd85c0718ed2f694ec399cecf39ee2ae3b49491219b2208b6bdf1d8"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "PARTIAL_GEOMETRY_AND_EXTRA_OPERANDS",
+        "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_RULINGS",
+        "requiredContracts": [
+          "MDC-SUPCTX/1",
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [
+          "COSTAR_RELATION_SCOPE",
+          "TAIL_VERB_DONG",
+          "GEOMETRIC_DIA_KIEP_INVARIANT"
+        ],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [],
+        "geometricProofNote": "Across ALL 508 co-host charts over 60 solar years (1960..2019), Ta Phu + Huu Bat in Phu The forces Menh to Dau/Mao -> hourBranch MUST be Than (9) -> Dia Kiep is ALWAYS at Mui(8): self in 100% of Mui (anSaoMonth=4) charts [EXCLUDED] and opposite in 100% of Suu (anSaoMonth=10) charts [UNRESOLVED under SUP-ZONE gia]. Zero MATCH charts exist in B3 Tu Vi under SUP-EX1 + SUP-ZONE.",
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:ta_phu:phu_the:1",
+          "starId": "ta_phu",
+          "palace": "phu_the",
+          "encodeStatus": "PARTIAL_GEOMETRY_AND_EXTRA_OPERANDS",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_RULINGS",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_the",
+                "stars": [
+                  "ta_phu",
+                  "huu_bat"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "phu_the",
+                "hostStarId": "ta_phu",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "COSTAR_RELATION_SCOPE"
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "controlCount": 5,
+        "hasPositiveMatchUnderSim": false,
+        "expectedStatuses": {
+          "exclusionMuiGeometricDiaKiepSelf": "EXCLUDED",
+          "unresolvedSuuGeometricDiaKiepOpp": "UNRESOLVED",
+          "negativeSoloHost": "NO_MATCH",
+          "negativePartnerOnly": "NO_MATCH",
+          "negativeBothAbsent": "NO_MATCH"
+        },
+        "controls": {
+          "exclusionMuiGeometricDiaKiepSelf": {
+            "input": {
+              "name": "c",
+              "day": 3,
+              "month": 5,
+              "year": 1984,
+              "hour": 15,
+              "gender": "nu"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_tuong",
+              "hi_than",
+              "long_duc",
+              "ta_phu",
+              "huu_bat",
+              "thien_viet",
+              "duong_phu",
+              "thien_quan",
+              "dia_kiep"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "EXCLUDED",
+            "simulatedAllSupStatus": "EXCLUDED",
+            "simulatedAllSupReasons": [
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Mùi tại Phu Thê (giờ Thân bắt buộc) -> Địa Kiếp luôn nằm ngay Mùi bản cung -> EXCLUDED."
+          },
+          "unresolvedSuuGeometricDiaKiepOpp": {
+            "input": {
+              "name": "c",
+              "day": 13,
+              "month": 11,
+              "year": 1985,
+              "hour": 15,
+              "gender": "nu"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "thanh_long",
+              "ta_phu",
+              "huu_bat",
+              "hoa_cai",
+              "thai_tue",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "OPPOSITE_ONLY"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Sửu tại Phu Thê (bản cung sạch sát tinh), Địa Kiếp + Hỏa Tinh nằm tại đối cung Mùi -> UNRESOLVED (OPPOSITE_ONLY)."
+          },
+          "negativeSoloHost": {
+            "input": {
+              "name": "c",
+              "day": 7,
+              "month": 2,
+              "year": 1984,
+              "hour": 15,
+              "gender": "nu"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_duong",
+              "quan_phu_f9",
+              "ta_phu",
+              "long_tri",
+              "hoa_cai",
+              "phuc_binh",
+              "thien_la",
+              "hoa_ky"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Tả Phù đơn lẻ tại Phu Thê (vắng Hữu Bật) -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "negativePartnerOnly": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 2,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "palaceStars": [
+              "tuong_quan",
+              "quoc_an",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "dieu_khach",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "HOST_ABSENT:ta_phu@phu_the"
+            ],
+            "note": "Chỉ có Hữu Bật tại Phu Thê, vắng Tả Phù -> NO_MATCH (HOST_ABSENT)."
+          },
+          "negativeBothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 4,
+              "month": 2,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "phu_the",
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "palaceStars": [
+              "cu_mon",
+              "tam_thai",
+              "benh_phu",
+              "tue_pha",
+              "thien_khoc",
+              "thien_hu",
+              "dau_quan"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "HOST_ABSENT:ta_phu@phu_the"
+            ],
+            "note": "Vắng cả Tả Phù lẫn Hữu Bật tại cung Phu Thê -> NO_MATCH."
+          }
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "BLOCKED_ON_MDC_SUP_AND_EXTENDED_OPERAND_RULINGS",
+        "blockingGates": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "EXTRA_OPERAND:COSTAR_RELATION_SCOPE",
+          "EXTRA_OPERAND:TAIL_VERB_DONG",
+          "EXTRA_OPERAND:GEOMETRIC_DIA_KIEP_INVARIANT",
+          "EXTENDED_DECISION:OD-SUP-VERB-HAO-01",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:tai_bach:1",
+      "candidateToken": "v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjE",
+      "starId": "ta_phu",
+      "palace": "tai_bach",
+      "cell": "ta_phu:tai_bach",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "originCohortFileSha256": "7f9239a98a5f4dd65955b4d4277c41c2d17bb13ca2f932ab8c9a9cba72f2e34f",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "ta_phu",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "huu_bat"
+        ],
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "WEALTH"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J2",
+        "originSourceTag": "J2",
+        "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "primaryLocator": "J2:655",
+        "lineNumber": 655,
+        "lineText": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+        "lineSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+        "clause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+        "clauseSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN2_DERIVED",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Tả Phù và Hữu Bật đồng thời tọa thủ tại cung Tài Bạch mà không bị sát tinh hay hao kỵ xâm phạm thì chủ về tiền bạc dồi dào, tài chính sung túc.",
+          "Vế tiếp theo khi hội thêm cát tinh được quý nhân phù trợ tài lộc được tách thành đơn vị riêng; còn khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cùng hao tinh hoặc Hóa Kỵ thì sách ghi chủ về thành bại thất thường, tiền tài khó tụ."
+        ],
+        "conditionVi": "Tả Phù và Hữu Bật phải đồng thời cùng tọa thủ ngay tại cung Tài Bạch, không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, song hao hay Hóa Kỵ xâm phạm bản cung.",
+        "exclusionVi": "Khi cung Tài Bạch gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế nền sung túc bị loại trừ và chuyển sang nghĩa thành bại bất nhất, tài khó tụ; nếu sáu sát tinh này chỉ ở cung đối diện thì giữ trạng thái chưa xác định. Ngoài ra, quy ước phân định chính xác “hao” và “kỵ” ở vế loại trừ vẫn đang chờ phán quyết miền nên trường hợp đủ cặp sạch sáu sát tinh tạm giữ chưa xác định để tránh bỏ sót loại trừ.",
+        "cautionVi": "Đây là diễn giải sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về tài sản hay thu nhập của một cá nhân.",
+        "detailVi": "Câu gốc có ba lớp nghĩa: nền sung túc khi đồng cung cặp Tả–Hữu, tăng cát khi hội thêm cát tinh nhờ quý nhân, và đảo chiều thành bại không tụ khi gia lục sát cùng hao kỵ.",
+        "relationNoticeVi": "Lời luận cặp sao đồng cung này chỉ áp dụng khi cả Tả Phù và Hữu Bật đồng thời tọa thủ ngay tại cung Tài Bạch; chỉ có một sao đơn lẻ hoặc chiếu từ cung khác không kích hoạt. Khi chọn một sao trong cặp ở cung Tài Bạch vẫn giữ nguyên phạm vi đồng cung bắt buộc cả hai sao; ý nghĩa riêng của từng sao thuộc mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, câu về Tả Phù – Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng vế nền của câu Tả Phù – Hữu Bật tại cung Tài Bạch trong quyển 2 theo quy tắc cặp sao đồng cung bắt buộc cả Tả Phù và Hữu Bật cùng ở bản cung; giữ minh bạch vế bất lợi thành bại không tụ và tình trạng chưa hoàn tất quy ước cho hao kỵ."
+      },
+      "clausePolarity": {
+        "valence": "FAVOURABLE",
+        "publicPolarity": "favourable",
+        "baseSegments": [
+          "左輔右弼，諸宮富足"
+        ],
+        "exclusionSegments": [
+          "加羊陀火鈴空劫耗忌，主成敗而不聚"
+        ],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Tả Phù và Hữu Bật đồng thời tọa thủ tại cung Tài Bạch mà không bị sát tinh hay hao kỵ xâm phạm thì chủ về tiền bạc dồi dào, tài chính sung túc.",
+          "viSha256": "291dc86bfb6b32ded0031902c43ef2cfa0a50354f93606fe431139b4bf86d10a",
+          "sourceLine": "J2:655",
+          "sourceClause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Vế tiếp theo khi hội thêm cát tinh được quý nhân phù trợ tài lộc được tách thành đơn vị riêng; còn khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cùng hao tinh hoặc Hóa Kỵ thì sách ghi chủ về thành bại thất thường, tiền tài khó tụ.",
+          "viSha256": "cf16490dc1e2c7d6e2ab4fd1bbff561f9d8d4a6b07a949cae068b34edd11682e",
+          "sourceLine": "J2:655",
+          "sourceClause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "9b2c47d19cd45507e59a812481aaeec796c16d55ce3381e400831a35c8f5a3cf",
+        "conditionVi": "d2a0a52bacf010ec44385e04f6d2c51f080354f71119c0ace66f19b45aa6b350",
+        "exclusionVi": "c873de3e7c2015eb13f3cb10b34646f17b8beeb74b1caa27af3a65c4a78faec2",
+        "cautionVi": "613b92728c9bc7fbb1216b085898c2b95a2e9d3c4ef3a8c02e03f7e3c90b07af",
+        "detailVi": "3060917e0cdf1837d56eed883a1237f21323f05889fda2fb2011114b92dac0de",
+        "relationNoticeVi": "ae171ff32cc601ea92e6515e4e36f1d79418f8b0ff369e9167aa7e330bc0860e",
+        "attributionVi": "fdc815ef8a8974c795d5a57a6a6943113146b4f14b1c7f7bae0b2b4eaed7aad4",
+        "sourceDisclosureVi": "891275f16021bb6b0bf6b171a475f3353f2fabc683bb5a61e5f599b7244046d1"
+      },
+      "paragraphSha256List": [
+        "291dc86bfb6b32ded0031902c43ef2cfa0a50354f93606fe431139b4bf86d10a",
+        "cf16490dc1e2c7d6e2ab4fd1bbff561f9d8d4a6b07a949cae068b34edd11682e"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPGRP_SUPCTX_AND_HAO_KY_RULING",
+        "requiredContracts": [
+          "MDC-SUPCTX/1",
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [
+          "HAO_KY_IDENTITY"
+        ],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [],
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:ta_phu:tai_bach:1",
+          "starId": "ta_phu",
+          "palace": "tai_bach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_HAO_KY_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tai_bach",
+                "stars": [
+                  "ta_phu",
+                  "huu_bat"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "tai_bach",
+                "hostStarId": "ta_phu",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "HAO_KY_IDENTITY"
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "controlCount": 7,
+        "hasPositiveMatchUnderSim": false,
+        "expectedStatuses": {
+          "unresolvedHostMatchCleanOfHaoKy": "UNRESOLVED",
+          "unresolvedHaoKyInHost": "UNRESOLVED",
+          "negativeSoloHost": "NO_MATCH",
+          "negativePartnerOnly": "NO_MATCH",
+          "negativeBothAbsent": "NO_MATCH",
+          "exclusionMalefic6InHost": "EXCLUDED",
+          "oppositeMalefic6Unresolved": "UNRESOLVED"
+        },
+        "controls": {
+          "unresolvedHostMatchCleanOfHaoKy": {
+            "input": {
+              "name": "c",
+              "day": 25,
+              "month": 5,
+              "year": 1985,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "pha_quan",
+              "ta_phu",
+              "huu_bat",
+              "hoa_khoa",
+              "benh_phu",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "UNRESOLVED_OPERAND:HAO_KY_IDENTITY"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Mùi tại Tài Bạch; 0 lục sát tinh và 0 Đại Hao/Tiểu Hao/Hóa Kỵ trong tam phương -> UNRESOLVED chỉ vì HAO_KY_IDENTITY chưa phê chuẩn."
+          },
+          "unresolvedHaoKyInHost": {
+            "input": {
+              "name": "c",
+              "day": 20,
+              "month": 5,
+              "year": 2012,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "tham_lang",
+              "vu_khuc",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "ta_phu",
+              "huu_bat",
+              "hoa_khoa",
+              "dau_quan",
+              "hoa_ky"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "UNRESOLVED_OPERAND:HAO_KY_IDENTITY"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Mùi tại Tài Bạch cùng Hóa Kỵ (H), không có lục sát tinh -> chứng minh fail-closed ngăn dương tính giả."
+          },
+          "negativeSoloHost": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_duong",
+              "cu_mon",
+              "thieu_am",
+              "ta_phu",
+              "hoa_quyen",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Tả Phù đơn lẻ tại Tài Bạch (vắng Hữu Bật) -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "negativePartnerOnly": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 1,
+              "year": 1989,
+              "hour": 19,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": false,
+            "palaceStars": [
+              "thai_duong",
+              "long_duc",
+              "huu_bat",
+              "hong_loan",
+              "hoa_khoa",
+              "phi_liem"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "HOST_ABSENT:ta_phu@tai_bach"
+            ],
+            "note": "Chỉ có Hữu Bật tại Tài Bạch, vắng Tả Phù -> NO_MATCH (HOST_ABSENT)."
+          },
+          "negativeBothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 19,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "palaceStars": [
+              "thien_dong",
+              "thanh_long",
+              "thien_hy",
+              "thien_tru",
+              "truc_phu",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "HOST_ABSENT:ta_phu@tai_bach"
+            ],
+            "note": "Vắng cả Tả Phù lẫn Hữu Bật tại cung Tài Bạch -> NO_MATCH."
+          },
+          "exclusionMalefic6InHost": {
+            "input": {
+              "name": "c",
+              "day": 25,
+              "month": 10,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nu"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "pha_quan",
+              "luc_si",
+              "thieu_duong",
+              "ta_phu",
+              "huu_bat",
+              "thien_khoi",
+              "hoa_quyen",
+              "da_la",
+              "thien_khong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "EXCLUDED",
+            "simulatedAllSupStatus": "EXCLUDED",
+            "simulatedAllSupReasons": [
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Sửu tại Tài Bạch nhưng có Đà La ngay bản cung -> EXCLUDED."
+          },
+          "oppositeMalefic6Unresolved": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 5,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_phu",
+              "hi_than",
+              "long_duc",
+              "ta_phu",
+              "huu_bat",
+              "thien_viet",
+              "tam_thai",
+              "bat_toa",
+              "duong_phu",
+              "thien_quan"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "OPPOSITE_ONLY"
+            ],
+            "note": "Tả Phù + Hữu Bật đồng cung Mùi tại Tài Bạch, Đà La ở đối cung Sửu -> UNRESOLVED (OPPOSITE_ONLY)."
+          }
+        },
+        "provisionalPreHaoKyMatchVerification": {
+          "controlKey": "unresolvedHostMatchCleanOfHaoKy",
+          "statusIfHaoKyClauseWereRatifiedClean": "MATCH",
+          "note": "Evaluated on stripped predicate solely to verify zero hidden blockers on the pre-ratification clean chart; production p2Unit retains { op: \"unresolved\", operand: \"HAO_KY_IDENTITY\" } fail-closed."
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "BLOCKED_ON_MDC_SUP_AND_EXTENDED_OPERAND_RULINGS",
+        "blockingGates": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "EXTRA_OPERAND:HAO_KY_IDENTITY",
+          "EXTENDED_DECISION:OD-SUP-VERB-HAO-01",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:tai_bach:2",
+      "candidateToken": "v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjI",
+      "starId": "ta_phu",
+      "palace": "tai_bach",
+      "cell": "ta_phu:tai_bach",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "originCohortFileSha256": "7f9239a98a5f4dd65955b4d4277c41c2d17bb13ca2f932ab8c9a9cba72f2e34f",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1",
+        "MDC-SUPSET/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "ta_phu",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "huu_bat"
+        ],
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "WEALTH"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J2",
+        "originSourceTag": "J2",
+        "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "primaryLocator": "J2:655",
+        "lineNumber": 655,
+        "lineText": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+        "lineSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+        "clause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+        "clauseSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN2_DERIVED",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Tả Phù và Hữu Bật đồng thời tọa thủ tại cung Tài Bạch và hội thêm cát tinh khác (ngoài bản thân hai sao Tả Phù, Hữu Bật) ngay tại bản cung thì chủ về được hưởng tài lộc nhờ quý nhân phù trợ.",
+          "Vế nền tự thân sung túc khi vắng sát tinh và vế bất lợi thành bại không tụ khi gia lục sát cùng hao kỵ trong cùng câu được giữ tách bạch qua các đơn vị liên quan."
+        ],
+        "conditionVi": "Tả Phù và Hữu Bật đồng thời tọa thủ ngay tại cung Tài Bạch, có thêm ít nhất một cát tinh thuộc nhóm Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Thiên Mã cùng ở bản cung (Tả Phù và Hữu Bật không tự tính cho mình), đồng thời vắng sáu sát tinh và hao kỵ.",
+        "exclusionVi": "Nếu gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung Tài Bạch thì vế cát lợi nhờ quý nhân bị loại trừ; nếu sát tinh chỉ ở đối cung hay tam hợp, hoặc cát tinh phụ chỉ hội từ tam hợp, hoặc chỉ có chính tinh cát lợi khác ở bản cung, hoặc chưa có quy ước cho sao hao và Hóa Kỵ thì giữ trạng thái chưa xác định.",
+        "cautionVi": "Sách gốc không liệt kê tên tập cát tinh nên danh sách cát tinh phụ và việc đặt các sao khác vào nhánh chưa xác định là quy ước thận trọng. Đây là lời sách cổ tham khảo truyền thống, không phải lời khẳng định chắc chắn về tài sản hay sự giúp đỡ thực tế.",
+        "detailVi": "“Đắc quý nhân tài” chỉ tiền bạc, cơ hội tài chính đến từ sự nâng đỡ hoặc hợp tác của người có vị thế tốt; tách riêng với vế nền sung túc của chính cặp Tả–Hữu.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi cả Tả Phù và Hữu Bật đồng thời tọa thủ ngay tại cung Tài Bạch cùng cát tinh thỏa điều kiện; chỉ một sao đơn lẻ hoặc hội chiếu không kích hoạt và cặp Tả–Hữu không tự đếm chính mình là cát tinh gia hội.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, vế hội cát tinh của câu Tả Phù – Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng vế giữa (hội cát tinh được tài quý nhân) của câu Tả Phù – Hữu Bật ở cung Tài Bạch trong quyển 2 dưới quy tắc cặp sao đồng cung bắt buộc cả Tả Phù lẫn Hữu Bật cùng ở bản cung; giữ tách bạch với vế nền và vế bất lợi gia sát tinh hao kỵ."
+      },
+      "clausePolarity": {
+        "valence": "FAVOURABLE",
+        "publicPolarity": "favourable",
+        "baseSegments": [
+          "會諸吉星得貴人財"
+        ],
+        "exclusionSegments": [
+          "加羊陀火鈴空劫耗忌，主成敗而不聚"
+        ],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Tả Phù và Hữu Bật đồng thời tọa thủ tại cung Tài Bạch và hội thêm cát tinh khác (ngoài bản thân hai sao Tả Phù, Hữu Bật) ngay tại bản cung thì chủ về được hưởng tài lộc nhờ quý nhân phù trợ.",
+          "viSha256": "da67f253b54cc3e62654cfaf8412502facee71ed1b743435459e3c144bf2c3ac",
+          "sourceLine": "J2:655",
+          "sourceClause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Vế nền tự thân sung túc khi vắng sát tinh và vế bất lợi thành bại không tụ khi gia lục sát cùng hao kỵ trong cùng câu được giữ tách bạch qua các đơn vị liên quan.",
+          "viSha256": "7738fa179d7e24bd8648af54c037f194610783fd26531f3e38f7bdf1f64d6e8c",
+          "sourceLine": "J2:655",
+          "sourceClause": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "c8c42fffaaed6455f4e380138087950575bc454ba38da074e099434334770a88",
+        "conditionVi": "f4fc782c42ebc9dcad2ccc9a16bcd68881afe863b6af3b179c23a35cc365bcae",
+        "exclusionVi": "2619deffbbb9a69c5167a910b64a1d9fccd8f3968618868f8b200966294bf4b5",
+        "cautionVi": "4d6f2342cf897e957ccb8ed48e4352defda8baa1755cb15325a117443929cb06",
+        "detailVi": "c734e744fb4631011d6a4ef42c5e2547118f3046ee9f6366379ef7bc988c3912",
+        "relationNoticeVi": "eea95181fe8259919f49c50c5b7271fc3bb73f386aaa525afd52acac1e2aa82d",
+        "attributionVi": "e2dcf044ea293fcf45635768ca4bdb8d8a797e88ad9fa9ab6e6a6b3418212725",
+        "sourceDisclosureVi": "83ce828eb9a64245f60a46df7297ca91f4a8da1278d81516a6ebf90b64f2a4f1"
+      },
+      "paragraphSha256List": [
+        "da67f253b54cc3e62654cfaf8412502facee71ed1b743435459e3c144bf2c3ac",
+        "7738fa179d7e24bd8648af54c037f194610783fd26531f3e38f7bdf1f64d6e8c"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPGRP_SUPSET_SUPCTX_AND_HAO_KY_RULING",
+        "requiredContracts": [
+          "MDC-SUPCTX/1",
+          "MDC-SUPGRP/1",
+          "MDC-SUPSET/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "extraBlockedOperands": [
+          "HAO_KY_IDENTITY"
+        ],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionStarIds": [
+          "ta_phu",
+          "huu_bat"
+        ],
+        "disclosedUnresolvedSubBranches": [],
+        "geometricParityNote": "60-year sexagenary parity proof: among 376 Ta+Huu in Tai Bach charts without 6-malefics/hao_ky (all at Mui, Ngọ hour), 0 lack SUPSET_JI_B_PRIME in tam phuong because clean Yang years (Mau/Binh/Nham with Than-Ty-Thin) place khoi/viet in Mui/Hoi/Mao and clean Yin years (At/Tan with Ti-Dau-Suu) place thien_ma in Hoi.",
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:ta_phu:tai_bach:2",
+          "starId": "ta_phu",
+          "palace": "tai_bach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPSET_SUPCTX_AND_HAO_KY_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPCTX/1#SUP-EX1"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tai_bach",
+                "stars": [
+                  "ta_phu",
+                  "huu_bat"
+                ]
+              },
+              {
+                "op": "supset_ji",
+                "target": "tai_bach",
+                "hostStarId": "ta_phu",
+                "cohostStarIds": [
+                  "ta_phu",
+                  "huu_bat"
+                ],
+                "verb": "hoi",
+                "mode": "condition"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "tai_bach",
+                "hostStarId": "ta_phu",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "HAO_KY_IDENTITY"
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "controlCount": 6,
+        "hasPositiveMatchUnderSim": false,
+        "expectedStatuses": {
+          "unresolvedHostMatchJiCleanOfHaoKy": "UNRESOLVED",
+          "tamPhuongJiUnresolved": "UNRESOLVED",
+          "widerArmJiUnresolved": "UNRESOLVED",
+          "noMatchCohostSelfExcluded": "NO_MATCH",
+          "negativeSoloHost": "NO_MATCH",
+          "exclusionMalefic6InHost": "EXCLUDED"
+        },
+        "controls": {
+          "unresolvedHostMatchJiCleanOfHaoKy": {
+            "input": {
+              "name": "c",
+              "day": 16,
+              "month": 5,
+              "year": 1988,
+              "hour": 11,
+              "gender": "nu"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_tuong",
+              "thieu_am",
+              "ta_phu",
+              "huu_bat",
+              "thien_viet",
+              "tam_thai",
+              "bat_toa",
+              "hoa_khoa",
+              "phuc_binh",
+              "dau_quan"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "UNRESOLVED_OPERAND:HAO_KY_IDENTITY"
+            ],
+            "note": "Tả Phù + Hữu Bật + Thiên Việt đồng cung Mùi tại Tài Bạch, 0 lục sát tinh và 0 Hao/Kỵ -> chỉ chờ HAO_KY_IDENTITY để mở MATCH."
+          },
+          "tamPhuongJiUnresolved": {
+            "input": {
+              "name": "c",
+              "day": 20,
+              "month": 5,
+              "year": 1961,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thanh_long",
+              "ta_phu",
+              "huu_bat",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "HOI_OUTSIDE_HOST"
+            ],
+            "note": "Tả Phù + Hữu Bật tại Mùi (bản cung không có cát tinh khác), Thiên Mã ở cung Hợi tam hợp -> UNRESOLVED (HOI_OUTSIDE_HOST)."
+          },
+          "widerArmJiUnresolved": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 6,
+              "year": 1961,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_am",
+              "thai_duong",
+              "thanh_long",
+              "ta_phu",
+              "huu_bat",
+              "hoa_quyen",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "UNRESOLVED",
+            "simulatedAllSupStatus": "UNRESOLVED",
+            "simulatedAllSupReasons": [
+              "JI_WIDER_ARM_UNRESOLVED"
+            ],
+            "note": "Tả Phù + Hữu Bật tại Mùi cùng Thái Dương, Thái Âm (nhánh rộng chưa chuẩn hóa), vắng 5 cát tinh phụ còn lại -> UNRESOLVED (JI_WIDER_ARM_UNRESOLVED)."
+          },
+          "noMatchCohostSelfExcluded": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 11,
+              "year": 1961,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_co",
+              "ta_phu",
+              "huu_bat",
+              "hoa_cai",
+              "benh_phu",
+              "thai_tue",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "SELF_EXCLUDED"
+            ],
+            "note": "Tả Phù + Hữu Bật tại Sửu, không có cát tinh phụ ngoài cặp Tả–Hữu (cả hai tự loại trừ khỏi SUP-JI) -> NO_MATCH (SELF_EXCLUDED)."
+          },
+          "negativeSoloHost": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nam"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_duong",
+              "cu_mon",
+              "thieu_am",
+              "ta_phu",
+              "hoa_quyen",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "NO_MATCH",
+            "simulatedAllSupStatus": "NO_MATCH",
+            "simulatedAllSupReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Tả Phù đơn lẻ tại Tài Bạch (vắng Hữu Bật) -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "exclusionMalefic6InHost": {
+            "input": {
+              "name": "c",
+              "day": 25,
+              "month": 10,
+              "year": 1984,
+              "hour": 11,
+              "gender": "nu"
+            },
+            "targetPalace": "tai_bach",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "pha_quan",
+              "luc_si",
+              "thieu_duong",
+              "ta_phu",
+              "huu_bat",
+              "thien_khoi",
+              "hoa_quyen",
+              "da_la",
+              "thien_khong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE",
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-EX1"
+            ],
+            "simulatedMinimalSubsetStatus": "EXCLUDED",
+            "simulatedAllSupStatus": "EXCLUDED",
+            "simulatedAllSupReasons": [
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ],
+            "note": "Tả Phù + Hữu Bật + cát tinh phụ tại Sửu cùng Đà La ngay bản cung -> EXCLUDED."
+          }
+        },
+        "provisionalPreHaoKyMatchVerification": {
+          "controlKey": "unresolvedHostMatchJiCleanOfHaoKy",
+          "statusIfHaoKyClauseWereRatifiedClean": "MATCH",
+          "note": "Evaluated on stripped predicate solely to verify zero hidden blockers on the pre-ratification clean chart; production p2Unit retains { op: \"unresolved\", operand: \"HAO_KY_IDENTITY\" } fail-closed."
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "BLOCKED_ON_MDC_SUP_AND_EXTENDED_OPERAND_RULINGS",
+        "blockingGates": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI",
+          "EXTRA_OPERAND:HAO_KY_IDENTITY",
+          "EXTENDED_DECISION:OD-SUP-VERB-HAO-01",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      }
+    }
+  ]
+}
