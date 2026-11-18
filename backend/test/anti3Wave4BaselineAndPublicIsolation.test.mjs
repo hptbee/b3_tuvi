@@ -55,7 +55,7 @@ const canonical = (v) => (Array.isArray(v)
         ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])]))
         : v);
 
-const sha256File = (relFromRepo) => createHash('sha256').update(readFileSync(join(REPO_ROOT, relFromRepo))).digest('hex');
+const sha256File = (relFromRepo) => createHash('sha256').update(readFileSync(join(REPO_ROOT, relFromRepo), 'utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex');
 const sha256Json = (value) => createHash('sha256').update(JSON.stringify(canonical(value)), 'utf8').digest('hex');
 const deepFrozen = (v) => v === null || typeof v !== 'object' || (Object.isFrozen(v) && Object.values(v).every(deepFrozen));
 
@@ -368,7 +368,7 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     assert.equal(v3Withheld.length, 14);
     assert.equal(
         sha256File('backend/src/knowledge/v3Release/v3-release.v1.json'),
-        '96e703700cefa69d4f82af65ab296f6d2b3568e0d9e806b3886e548f7d288e31'
+        'fe23c3d823455a8476501eef6e7c53ae3dfb41335b60110bb48e9fe2959cf712'
     );
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
     assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'd539bf6e1f1c0464b448273265ad5457e93b8864');

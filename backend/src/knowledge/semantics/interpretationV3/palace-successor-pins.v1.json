@@ -17,11 +17,15 @@
     "docs/knowledge/research/v3-p2-batch-e-units/huynh-de-units-e.json": "5274fc7f62ff92d8d07dfe355fdadc890c268e8af71fddc0fba874c56ab77f95",
     "docs/knowledge/research/v3-p2-batch-br1-units-r2/huynh-de-units-br1r2.json": "f7d857223e9c9f74143629c0710c73188b477dac623770f4c83467eb6236be11",
     "docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json": "3424dfddb51aae3eaf0413788ef555a7de14fde3a22baea78f2395c2297d40d4",
+    "docs/engineering/release-preparation/nod-wave-units/no-boc-units-nod.json": "4cbee6143fda15c3b673d92b821f36c32d95615101f63005e5a57771115a8916",
+    "docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json": "4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d",
     "docs/knowledge/research/v3-p2-phu-the-units-d2-r2/phu-the-units-d2-r2.json": "2ce8e86d7cec47ecb98d58b4c74112f89a80a1d95988751db151abeafe3e29d4",
     "docs/knowledge/research/v3-p2-batch-e-units-r2/dien-trach-units-e-r2.json": "8dacbcb51bed99acd6787b7ce8849a97adc6ac85eb495b801c6c98f8460b6ec7",
     "docs/knowledge/research/v3-p2-batch-e-units-r2/huynh-de-units-e-r2.json": "da9ef130192073e28eb032a0e4eb3a48be4fc5518ea25978c38c3feb72489aa1",
     "docs/knowledge/research/v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json": "dcb753391d1334a330bdca172ba9be082758ce59fea7a910704193cb6e2edbbe",
-    "docs/engineering/release-preparation/no-boc-e-r3-units/no-boc-units-e-r3.json": "eb4859fe8b91b30eea18b9f4af2f533c66bebf603d0adeddcfdef463477ed05a"
+    "docs/engineering/release-preparation/no-boc-e-r3-units/no-boc-units-e-r3.json": "eb4859fe8b91b30eea18b9f4af2f533c66bebf603d0adeddcfdef463477ed05a",
+    "docs/engineering/release-preparation/nod-wave-r2-units/no-boc-units-nod-r2.json": "c9e0d1b27c9a04365663ba49c7bab8c81a11119949b14f8a20baee6ff4ff2876",
+    "docs/engineering/release-preparation/nod-wave-r2-units/tai-bach-units-nod-r2.json": "10ed293cfea4e49097a2ac23642925b1f0210ee105d57d0ce7ec0ed85eebccc1"
   },
   "families": [
     {
@@ -179,6 +183,54 @@
           "packetRef": "docs/knowledge/research/v3-p2-batch-e-units-r2/no-boc-units-e-r2.json",
           "packetFileSha256": "3424dfddb51aae3eaf0413788ef555a7de14fde3a22baea78f2395c2297d40d4",
           "unitDigest": "2d79ab295a55c8a3df0b97c53a07e5ab5c76fa2f5759bb58029fece14ac95570"
+        }
+      },
+      "notRegistered": []
+    },
+    {
+      "id": "nobocnodr2",
+      "palace": "no_boc",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-r2-units/no-boc-units-nod-r2.json",
+      "stars": [
+        "liem_trinh"
+      ],
+      "packet": "41fa576932bfbf2fa62351f09ec9767c7aeb7c5527770da19278bc7608f637fa",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:liem_trinh:no_boc:1": "4f17490ce2313b70dc18486718d9b7757de63c5eb183ae24350b6bf40a284889"
+      },
+      "supersedes": {
+        "P2:liem_trinh:no_boc:1": {
+          "familyId": "nobocnod",
+          "packetRef": "docs/engineering/release-preparation/nod-wave-units/no-boc-units-nod.json",
+          "packetFileSha256": "4cbee6143fda15c3b673d92b821f36c32d95615101f63005e5a57771115a8916",
+          "unitDigest": "24046a5eb8699ec394e9185a33700618bd34692af41a009447d9592a2d2024ac"
+        }
+      },
+      "notRegistered": []
+    },
+    {
+      "id": "taibachnodr2",
+      "palace": "tai_bach",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-r2-units/tai-bach-units-nod-r2.json",
+      "stars": [
+        "thien_luong"
+      ],
+      "packet": "9e449722359651483c2eeca644f6f03678920838c40de10e77e6918cbbc7a09c",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_luong:tai_bach:1": "2d946213469d7d5e50c255d8150a4f9b1b157d55c9b919acf193a306cc2fa840"
+      },
+      "supersedes": {
+        "P2:thien_luong:tai_bach:1": {
+          "familyId": "taibachnod",
+          "packetRef": "docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json",
+          "packetFileSha256": "4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d",
+          "unitDigest": "b22328498b870597f7922924f699fc5d44ddfa9e85c593120efb6d63d39569d3"
         }
       },
       "notRegistered": []

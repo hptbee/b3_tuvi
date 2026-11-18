@@ -35,7 +35,10 @@ export const PALACE_SUCCESSOR_REFS={
         // Batch BR1 r3 successor (v3-p2-batch-br1-units-r3): P2:thien_co:huynh_de:1, negated 廟旺 arm corrected.
         {id:'huynhdebr1r3',palace:'huynh_de',packetRef:`${R}v3-p2-batch-br1-units-r3/huynh-de-units-br1r3.json`},
         // Batch E r3 successor: P2:thien_dong:no_boc:2, retains CO-1 / J2:720 6-malefic host-presence arm under EX-1 PAIR_LEVEL.
-        {id:'noboce3',palace:'no_boc',packetRef:'docs/engineering/release-preparation/no-boc-e-r3-units/no-boc-units-e-r3.json'}],
+        {id:'noboce3',palace:'no_boc',packetRef:'docs/engineering/release-preparation/no-boc-e-r3-units/no-boc-units-e-r3.json'},
+        // NOD wave r2 successors for the 2 unapproved NOD-wave units (P2:liem_trinh:no_boc:1, P2:thien_luong:tai_bach:1).
+        {id:'nobocnodr2',palace:'no_boc',packetRef:'docs/engineering/release-preparation/nod-wave-r2-units/no-boc-units-nod-r2.json'},
+        {id:'taibachnodr2',palace:'tai_bach',packetRef:'docs/engineering/release-preparation/nod-wave-r2-units/tai-bach-units-nod-r2.json'}],
 };
 const statusOk=u=>Array.isArray(u.blockers)&&(u.encodeStatus==='READY'?u.blockers.length===0:u.encodeStatus==='READY_PENDING_DECISION'
     &&u.blockers.length>0&&new Set(u.blockers).size===u.blockers.length&&u.blockers.every(k=>P2_REACHABLE_DECISION_KEYS.includes(k)));

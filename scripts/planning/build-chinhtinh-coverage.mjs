@@ -113,8 +113,11 @@ for (const f of tracked.filter((x) => x.endsWith('candidates.authored.json'))) {
   const walk = (o) => {
     if (o && typeof o === 'object') {
       if (o.servedUnder && (o.unitId || o.id)) {
+        const id = o.unitId || o.id;
         const shas = [...(o.servedUnder.adoptionRecordSha256s ?? []), ...(o.servedUnder.adoptionRecordSha256 ? [o.servedUnder.adoptionRecordSha256] : [])];
-        served.set(o.unitId || o.id, { decisions: o.servedUnder.decisions, shas, lanes: [...new Set(shas.map(laneOf))] });
+        const next = { decisions: o.servedUnder.decisions, shas, lanes: [...new Set(shas.map(laneOf))] };
+        const prev = served.get(id);
+        if (!prev || (!next.lanes.includes(null) && next.lanes.length > 0)) served.set(id, next);
       }
       Object.values(o).forEach(walk);
     }
@@ -126,21 +129,25 @@ const D8A_ACTIVE = true;  // MDC-D8A/1 adopted in #391; the pin carries it (CURR
 const D8_BASES = new Set(['57eee2073cd44fc8c19cfb8aad15f92f2804af3f']);
 const D8_ACTIVE = D8_BASES.has(pin);
 const decisionActive = (d) => (d.startsWith('MDC-D8A/') ? D8A_ACTIVE : d.startsWith('MDC-D8/') ? D8_ACTIVE : null);
-// Runtime-served state of a released unit's servedUnder declaration.
+// Runtime-served state of a released unit's servedUnder declaration (supports single-lane V1/V2 and dual-lane V1 + AUTHORITY_V2).
 function runtimeOf(decl) {
   if (!decl) return 'yes (derived)';
-  if (decl.lanes.includes(null) || decl.lanes.length !== 1) return 'unknown (cited record not in one pinned lane)';
-  if (decl.lanes[0] === 'V2') {
+  if (decl.lanes.includes(null) || !decl.lanes.length) return 'unknown (cited record not in one pinned lane)';
+  const decisions = decl.decisions ?? [];
+  if (decl.lanes.includes('V1') && decisions.some((d) => decisionActive(d) === false)) return 'no (decision after pin)';
+  if (decl.lanes.includes('V2')) {
     if (v2Pin === null) return 'no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null)';
     if (v2Pin === 'UNKNOWN') return 'unknown (V3_DOMAIN_AUTHORITY_V2_BASE unparsed)';
-    if (!decl.shas.every((sha) => V2_SCOPE.has(sha))) return 'unknown (cited AUTHORITY_V2 record not found under docs/planning/adoption/v2/)';
-    const scoped = new Set(decl.shas.flatMap((sha) => V2_SCOPE.get(sha)));
-    const decisions = decl.decisions ?? [];
-    const outside = decisions.filter((d) => !scoped.has(d));
+    const v2Shas = decl.shas.filter((sha) => laneOf(sha) === 'V2');
+    if (!v2Shas.every((sha) => V2_SCOPE.has(sha))) return 'unknown (cited AUTHORITY_V2 record not found under docs/planning/adoption/v2/)';
+    const scoped = new Set(v2Shas.flatMap((sha) => V2_SCOPE.get(sha)));
+    const outside = decisions.filter((d) => !scoped.has(d) && !(decl.lanes.includes('V1') && decisionActive(d) === true));
     if (outside.length || !decisions.length) return `no (decision not in the cited AUTHORITY_V2 record scope: ${outside.join(', ') || 'none declared'})`;
-    return 'yes (derived, AUTHORITY_V2 lane; record presence at V3_DOMAIN_AUTHORITY_V2_BASE not checked statically)';
+    return decl.lanes.includes('V1')
+      ? 'yes (derived, V1 + AUTHORITY_V2 lanes; record presence at V3_DOMAIN_AUTHORITY_V2_BASE not checked statically)'
+      : 'yes (derived, AUTHORITY_V2 lane; record presence at V3_DOMAIN_AUTHORITY_V2_BASE not checked statically)';
   }
-  const act = decl.decisions.map(decisionActive);
+  const act = decisions.map(decisionActive);
   return act.every((x) => x === true) ? 'yes (derived)' : act.some((x) => x === null) ? 'unknown' : 'no (decision after pin)';
 }
 

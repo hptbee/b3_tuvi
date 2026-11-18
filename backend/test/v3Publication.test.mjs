@@ -45,8 +45,8 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
 // Batch-E r2 source successor rejected by independent AI review (2026-11-13) and not yet revised: withheld with AI_REJECTED. Vu Khuc / Dien Trach 3
 // and Liem Trinh / Huynh De 3 are released on their approved REVISIONS-21 text successors.
 // Batch-H Thien Co / Tu Tuc 7 was rejected at e1a4c906 and is released on its approved REVISIONS-24 text successor (ff0480aa).
- // In PR A REVISIONS-27 advances P2:thien_dong:no_boc:2 to an unreviewed successor (AI_NO_DECISION); the eight nod-wave units hold AI_REJECTED.
- const BATCH_E_REJECTED=NOD_WAVE_UNIT_IDS.map(tokenOf); // the four rejected batch-F units are released on their approved REVISIONS-22 text successors; the two rejected batch-G units are released on their approved REVISIONS-23 text successors
+ // The 8 nod-wave units are bound to their r2 source-successor definitions (V3_PALACE_SOURCE_SUCCESSORS) with #728 base rejections preserved; all 8 successors stay withheld (AI_NO_DECISION) pending fresh review.
+ const BATCH_E_REJECTED=[]; // the four rejected batch-F units are released on their approved REVISIONS-22 text successors; the two rejected batch-G units are released on their approved REVISIONS-23 text successors
 const DECISIONS2_TOKENS=DECISIONS2_UNIT_IDS.map(tokenOf); // decisions-2 palace units: WITHHELD (rejected, no decision, or regression gate)
  assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:[...PP1_REJECTED,...BATCH_E_REJECTED].includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)||DECISIONS2_TOKENS.includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  // The Quan Lộc Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh reviews of its current digests.

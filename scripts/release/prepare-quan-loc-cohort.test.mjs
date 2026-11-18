@@ -53,11 +53,15 @@ test('records derive from the pinned cohort, match the source units and keep sou
     assert.deepEqual(Object.fromEntries(prepared.map(r=>[r.definition.unitId,r.definition.lineage.cellDisputes.map(x=>x.id)])),{
         'P2:that_sat:quan_loc:1':[],'P2:that_sat:quan_loc:2':[],'P2:liem_trinh:quan_loc:1':[],'P2:liem_trinh:quan_loc:2':[],
         'P2:thai_am:quan_loc:1':['CSI-D-052'],'P2:thai_duong:quan_loc:1':['CSI-D-056'],'P2:tu_vi:quan_loc:1':['CSI-D-053']});
-    // The canonical packet carries the prepared batch-1 records, except P2:that_sat:quan_loc:2, which is replaced in place by its r2 successor
-    // (quan-loc-batch2-cohort, CO-1 supporting-star exclusion); the batch-1 record above is the superseded base and is never published.
-    const successor=V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.find(s=>s.unitId==='P2:that_sat:quan_loc:2');
-    assert.equal(prepared.find(r=>r.definition.unitId===successor.unitId).contentDigest,successor.baseDigest);
-    assert.deepEqual(quan.map(r=>r.contentDigest),prepared.map(r=>r.definition.unitId===successor.unitId?successor.contentDigest:r.contentDigest));
+    // The canonical packet carries the prepared batch-1 records, except units replaced in place by their r2 successors
+    // (CO-1 supporting-star exclusion); the batch-1 records above are the superseded bases and are never published.
+    for(const successor of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){
+        assert.equal(prepared.find(r=>r.definition.unitId===successor.unitId).contentDigest,successor.baseDigest);
+    }
+    assert.deepEqual(quan.map(r=>r.contentDigest),prepared.map(r=>{
+        const s=V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.find(x=>x.unitId===r.definition.unitId);
+        return s?s.contentDigest:r.contentDigest;
+    }));
 });
 
 test('registration is additive and withheld: every existing record is unchanged and nothing is reviewed or released', () => {
@@ -175,8 +179,9 @@ test('generated preparation and engineering verification are current, withheld a
 
 test('the published executor runs the three candidates and still never executes the four blocked units', () => {
     const execute=createPublishedP2Executor(fileURLToPath(new URL('../../',import.meta.url)));
+    const r2TdUnits=JSON.parse(read('docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json')).units;
     for(const id of QUAN_LOC_BATCH1_UNIT_IDS){
-        const unit=unitsSource.units.find(u=>u.unitId===id),positive=unit.witnesses.find(w=>w.role==='positive_a');
+        const unit=(id==='P2:thai_duong:quan_loc:1'?r2TdUnits:unitsSource.units).find(u=>u.unitId===id),positive=unit.witnesses.find(w=>w.role==='positive_a');
         assert.ok(positive);
         const result=execute(normalizedChartOf(positive.cast),id,'COMPUTED');
         if(BLOCKED_UNIT_IDS.includes(id))assert.equal(result,null,id);

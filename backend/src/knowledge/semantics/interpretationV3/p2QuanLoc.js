@@ -10,7 +10,7 @@ import {preparedP2Data,prepareV3P2Unit} from './p2Preparation.js';
 import {loadP2ExecutionCorpus} from './p2Corpus.js';
 import {createP2Integration,createP2IntegrationFromCorpus} from './p2Integration.js';
 import {effectiveQuanLocRelations,QUAN_LOC_RELATION_SUCCESSORS_PATH} from './quanLocRelations.js';
-import {applyQuanLocUnitSuccessors,quanLocR2Pins,QUAN_LOC_BASE_PINS_PATH} from './quanLocSuccessors.js';
+import {applyQuanLocUnitSuccessors,quanLocR2Pins,quanLocTdR2Pins,quanLocAllR2Pins,QUAN_LOC_BASE_PINS_PATH} from './quanLocSuccessors.js';
 import {loadMigrationInputs} from './migration.js';
 import {reviewedDigest} from './reviewedPacket.js';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
@@ -31,12 +31,17 @@ export function loadQuanLocSources(root){
     const context={source,sourceText:data[source.path],p1Conventions:json(pins.p1Ref),p2Conventions:json(pins.p2Ref)};
     return freeze({packets:pins.families.map(f=>json(f.packetRef)),context});
 }
-/** The pinned r2 successor packets (quan-loc-r2-registry-pins.v1.json), each file hash-checked; also re-checks the batch-1 pin file. */
-export function loadQuanLocR2Packets(root){
-    const r2=quanLocR2Pins(),read=p=>{const bytes=readFileSync(resolve(root,p));if(bytes.length>8<<20)fail('QUAN_LOC_SOURCE_LIMIT');return bytes.toString('utf8').replaceAll('\r\n','\n');};
-    if(r2.base.path!==QUAN_LOC_BASE_PINS_PATH||sha(read(r2.base.path))!==r2.base.fileSha256)fail('QUAN_LOC_R2_BASE_PINS_MISMATCH');
-    for(const [path,digest] of Object.entries(r2.files))if(sha(read(path))!==digest)fail('QUAN_LOC_R2_FILE_HASH_MISMATCH');
-    return freeze(r2.families.map(f=>{if(!Object.hasOwn(r2.files,f.packetRef))fail('QUAN_LOC_R2_UNPINNED_INPUT');return JSON.parse(read(f.packetRef));}));
+/** The pinned r2 successor packets, each file hash-checked; also re-checks the batch-1 pin file. */
+export function loadQuanLocR2Packets(root,{all=false}={}){
+    const r2Pins=all?[quanLocR2Pins(),quanLocTdR2Pins()]:[quanLocR2Pins()];
+    const read=p=>{const bytes=readFileSync(resolve(root,p));if(bytes.length>8<<20)fail('QUAN_LOC_SOURCE_LIMIT');return bytes.toString('utf8').replaceAll('\r\n','\n');};
+    const packets=[];
+    for(const r2 of r2Pins){
+        if(r2.base.path!==QUAN_LOC_BASE_PINS_PATH||sha(read(r2.base.path))!==r2.base.fileSha256)fail('QUAN_LOC_R2_BASE_PINS_MISMATCH');
+        for(const [path,digest] of Object.entries(r2.files))if(sha(read(path))!==digest)fail('QUAN_LOC_R2_FILE_HASH_MISMATCH');
+        for(const f of r2.families){if(!Object.hasOwn(r2.files,f.packetRef))fail('QUAN_LOC_R2_UNPINNED_INPUT');packets.push(JSON.parse(read(f.packetRef)));}
+    }
+    return freeze(packets);
 }
 /**
  * options.relationSuccessors (default false): add the reviewed SHOWN_TOGETHER relation successor. The default keeps the frozen P1
@@ -49,8 +54,8 @@ export function loadQuanLocR2Packets(root){
  */
 export function loadP2QuanLoc(root,{relationSuccessors=false,unitSuccessors=false,corpus:shared}={}){
     // `corpus`: an already-loaded execution corpus of the same root may be shared (read-only, frozen), as loadP2Palaces does.
-    const base=loadQuanLocSources(root),corpus=shared??loadP2ExecutionCorpus(root);
-    const sources=unitSuccessors?freeze({...base,packets:applyQuanLocUnitSuccessors(base.packets,loadQuanLocR2Packets(root),pins)}):base;
+    const base=loadQuanLocSources(root),corpus=shared??loadP2ExecutionCorpus(root),allR2=unitSuccessors==='all';
+    const sources=unitSuccessors?freeze({...base,packets:applyQuanLocUnitSuccessors(base.packets,loadQuanLocR2Packets(root,{all:allR2}),pins,allR2?quanLocAllR2Pins():quanLocR2Pins())}):base;
     const known=new Set(corpus.entries.map(e=>e.id)),handles=[],inventory=[];
     // Frozen P1 relations plus the reviewed additive Quan Lộc successor (pinned file and effective digest). Ref001/legacy handles keep the frozen registry.
     const successorText=readFileSync(resolve(root,QUAN_LOC_RELATION_SUCCESSORS_PATH),'utf8').replaceAll('\r\n','\n');
@@ -79,7 +84,7 @@ export function loadPublishedP2QuanLoc(root){
     const base=loadQuanLocSources(root);
     // Keep every existing source input required, without compiling/preparing the unrelated migration corpus.
     const inputs=loadMigrationInputs(root),original=loadP2EncodingInputs(root);
-    const sources=freeze({...base,packets:applyQuanLocUnitSuccessors(base.packets,loadQuanLocR2Packets(root),pins)});
+    const sources=freeze({...base,packets:applyQuanLocUnitSuccessors(base.packets,loadQuanLocR2Packets(root,{all:true}),pins,quanLocAllR2Pins())});
     const ids=new Set(sources.packets.flatMap(p=>p.units.map(u=>u.unitId)));
     if(ids.size!==7||original.packet.units.some(u=>ids.has(u.unitId))||inputs.documents.register.rows.some(r=>ids.has(r.unit)))fail('QUAN_LOC_PUBLISHED_ID_CLOSURE');
     const baseRelations=inputs.documents.relations;

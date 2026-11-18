@@ -204,6 +204,9 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
   units:{path:'docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json',sha256:'974863d4d9f1340095d9d3596d28c1b6c04a09a519b277f41d3704db17ca7ef6'},
   relationUnits:{path:'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',sha256:'8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9'},
   relationSuccessors:{path:QUAN_LOC_RELATION_SUCCESSORS_PATH,sha256:'5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f'}},
+ 'quan-loc-thai-duong-r2-cohort':{ids:['P2:thai_duong:quan_loc:1'],lines:[740,746,756,757,758,760,761,762,763],
+  disputes:{'P2:thai_duong:quan_loc:1':['CSI-D-056']},
+  units:{path:'docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json',sha256:'82c67f039a5a10cbc0247430dd156818c2b50c34bb96d3bffa32b5f4d7305b5d'}},
  // Tài Bạch batch 2: solo entry openings (no co-host; anchors NAMED_IN_CONDITION), own frozen packet. Lines: clauses, tails, CO-1 arms.
  'tai-bach-batch2-cohort':{ids:TAI_BACH_BATCH2_UNIT_IDS,lines:[634,636,640,646,647,653,654,655,656],soloIds:TAI_BACH_BATCH2_UNIT_IDS,
   units:{path:'docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json',sha256:'fb45f55a561ad3f5c8a0548208562b86663a780823331e7ecd1251cdaa00aac5'}},
@@ -403,7 +406,24 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
  'no-boc-thai-am-nod-cohort':{ids:NO_BOC_THAI_AM_NOD_UNIT_IDS,lines:[714,720],soloIds:[],
   units:{path:'docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json',sha256:'1d24763b5793efb993598e94de0facd42d8c8dd4cfab2e4395f01e9b395e7557'}},
  'tai-bach-nod-cohort':{ids:TAI_BACH_NOD_UNIT_IDS,lines:[641,642,649,650,653,654,655,656,657,658,659,660,661],soloIds:TAI_BACH_NOD_UNIT_IDS,
-  units:{path:'docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json',sha256:'4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d'}}
+  units:{path:'docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json',sha256:'4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d'}},
+ // NOD wave r2 same-ID source successors (one unit per cohort; V3_PALACE_SOURCE_SUCCESSORS below).
+ 'phu-mau-nod-r2-tl1-cohort':{ids:['P2:tham_lang:phu_mau:1'],lines:[818,822,826,829,830,836,837,838,839,840,841,842,843,844,845],soloIds:[],
+  units:{path:'docs/engineering/release-preparation/nod-wave-r2-units/phu-mau-units-nod-r2.json',sha256:'5d385b659754035efe291455e4a716d8f6ebc8375abf8033e0ba5e9ed6b98a04'}},
+ 'phu-mau-nod-r2-cm1-cohort':{ids:['P2:cu_mon:phu_mau:1'],lines:[818,822,826,829,830,836,837,838,839,840,841,842,843,844,845],soloIds:[],
+  units:{path:'docs/engineering/release-preparation/nod-wave-r2-units/phu-mau-units-nod-r2.json',sha256:'5d385b659754035efe291455e4a716d8f6ebc8375abf8033e0ba5e9ed6b98a04'}},
+ 'quan-loc-nod-r2-tl1-cohort':{ids:['P2:tham_lang:quan_loc:1'],lines:[738,747,748,749,755,756,757,758,759,760,761,762,763],soloIds:[],
+  units:{path:'docs/engineering/release-preparation/nod-wave-r2-units/quan-loc-units-nod-r2.json',sha256:'c4b0c10141878b39830cc540dbbda461161f5381a0b199688f13bc4b1f53dc4e'}},
+ 'quan-loc-nod-r2-cm1-cohort':{ids:['P2:cu_mon:quan_loc:1'],lines:[738,747,748,749,755,756,757,758,759,760,761,762,763],soloIds:[],
+  units:{path:'docs/engineering/release-preparation/nod-wave-r2-units/quan-loc-units-nod-r2.json',sha256:'c4b0c10141878b39830cc540dbbda461161f5381a0b199688f13bc4b1f53dc4e'}},
+ 'no-boc-nod-r2-lt1-cohort':{ids:['P2:liem_trinh:no_boc:1'],lines:[718,721,727,728,729,730,731,732,733,734,735],soloIds:[],
+  units:{path:'docs/engineering/release-preparation/nod-wave-r2-units/no-boc-units-nod-r2.json',sha256:'c9e0d1b27c9a04365663ba49c7bab8c81a11119949b14f8a20baee6ff4ff2876'}},
+ 'no-boc-thai-am-nod-r2-ta1-cohort':{ids:['P2:thai_am:no_boc:1'],lines:[714,720,727,728,729,730,731,732,733,734,735],soloIds:[],
+  units:{path:'docs/engineering/release-preparation/nod-wave-r2-units/no-boc-thai-am-nod-r2.json',sha256:'212a403506eefaba02d1472b7e612575894de88df182acf7e3d9ec3ac78a07bf'}},
+ 'tai-bach-nod-r2-lt1-cohort':{ids:['P2:liem_trinh:tai_bach:1'],lines:[641,642,649,650,653,654,655,656,657,658,659,660,661],soloIds:['P2:liem_trinh:tai_bach:1'],
+  units:{path:'docs/engineering/release-preparation/nod-wave-r2-units/tai-bach-units-nod-r2-lt1.json',sha256:'ab310d38c08e25c110b52f829da36f5a48d6606395a5a271f75fc705dde747d4'}},
+ 'tai-bach-nod-r2-tl1-cohort':{ids:['P2:thien_luong:tai_bach:1'],lines:[641,642,649,650,653,654,655,656,657,658,659,660,661],soloIds:['P2:thien_luong:tai_bach:1'],
+  units:{path:'docs/engineering/release-preparation/nod-wave-r2-units/tai-bach-units-nod-r2.json',sha256:'10ed293cfea4e49097a2ac23642925b1f0210ee105d57d0ce7ec0ed85eebccc1'}}
 });
 // One independently registerable record. The complete proposal file is pinned; neither its sibling nor arbitrary ids activate.
 export const V3_PREPARED_PALACE_REGISTRATION=Object.freeze({
@@ -642,6 +662,13 @@ export const V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS=Object.freeze([Object.freeze({
  unitId:'P2:that_sat:quan_loc:2',
  baseDigest:'fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0',
  contentDigest:'6349d6858c27bd2050a39c4e622fce75f751467ce029af604f8f1f719fcdc59d'
+}),Object.freeze({
+ cohortId:'quan-loc-thai-duong-r2-cohort',
+ cohort:'docs/engineering/release-preparation/quan-loc-thai-duong-r2-cohort/candidates.authored.json',
+ cohortSha256:'59dc9b1ac70767ae6eb016262f07d00704e98f7970349f158963ffabaee78a49',
+ unitId:'P2:thai_duong:quan_loc:1',
+ baseDigest:'925e1bd9c2761e3699ccb785c70a2fd0012f891debfcf7be75c272af4ded633c',
+ contentDigest:'62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4'
 })]);
 // Tài Bạch batch 2: four solo openings registered together WITHHELD, pinned the same way as batch 1.
 export const V3_TAI_BACH_BATCH2_REGISTRATION=Object.freeze({
@@ -1048,6 +1075,31 @@ Object.freeze({
  successorUnitDigest:'f5ad5abf1faa2959227daf62d8468a28ccf5bb048ffac603a3e100649ad947ed',
  baseDecisions:Object.freeze([Object.freeze({decision:'rejected',reviewedDigest:'a1a30448d1c3b4ba9440ebb6c56652b72d1ed9549e058d65358f3b2e3d89e251',reportSha256:'e0da477e59ab895053e1d7ad393184b0ef5ab051a364de37d4f0f5b889775ac4'})]),
  contentDigest:'a5607774293dfb7d43d1b62a3460dc49fab30909d31c77ad6249f952036df78b'
+}),
+ // NOD-wave r2 source-grounded successors for the 2 unapproved NOD-wave units (DRIFT-S14-01; the other 6 units already have #740 approved REVISIONS-28 on origin/main and their r2 packets stay staged under docs/engineering/release-preparation/nod-wave-r2-units/).
+ Object.freeze({
+ cohortId:'no-boc-nod-r2-lt1-cohort',
+ cohort:'docs/engineering/release-preparation/no-boc-nod-r2-lt1-cohort/candidates.authored.json',
+ cohortSha256:'422b44748aee01f6784d65ad2c93e7938ccd8b40381bfe66c516603d4677f0c7',
+ unitId:'P2:liem_trinh:no_boc:1',
+ baseCohortId:'no-boc-nod-cohort',
+ baseDigest:'b6d5604cd4cdcfdbe16ed2457733e0aaa3a9d8e899fe6519439fe9194215fea1',
+ baseUnitDigest:'24046a5eb8699ec394e9185a33700618bd34692af41a009447d9592a2d2024ac',
+ successorUnitDigest:'4f17490ce2313b70dc18486718d9b7757de63c5eb183ae24350b6bf40a284889',
+ baseDecisions:Object.freeze([Object.freeze({decision:'rejected',reviewedDigest:'b6d5604cd4cdcfdbe16ed2457733e0aaa3a9d8e899fe6519439fe9194215fea1',reportSha256:'52e5c81c3a5778b31d80ac3eb8ee833137e3fa8e4d16b7fffbd386479dcd7a39'})]),
+ contentDigest:'f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac'
+}),
+ Object.freeze({
+ cohortId:'tai-bach-nod-r2-tl1-cohort',
+ cohort:'docs/engineering/release-preparation/tai-bach-nod-r2-tl1-cohort/candidates.authored.json',
+ cohortSha256:'b3e3a858dc8a7af7078a7f4dab2971bcf198e7c90ba2012d6a93477718f42087',
+ unitId:'P2:thien_luong:tai_bach:1',
+ baseCohortId:'tai-bach-nod-cohort',
+ baseDigest:'e25accf089599787cb718e73e8c006ffef3a176b1b0ef7b4895e6830bbc86f05',
+ baseUnitDigest:'b22328498b870597f7922924f699fc5d44ddfa9e85c593120efb6d63d39569d3',
+ successorUnitDigest:'2d946213469d7d5e50c255d8150a4f9b1b157d55c9b919acf193a306cc2fa840',
+ baseDecisions:Object.freeze([Object.freeze({decision:'rejected',reviewedDigest:'e25accf089599787cb718e73e8c006ffef3a176b1b0ef7b4895e6830bbc86f05',reportSha256:'640bd227cf226eb461b8c5fcc6199cf18dfd3ee587a7caf83d2d6d56d88ab1a2'})]),
+ contentDigest:'2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed'
 })]);
 /** records: the derived packet records; returns them with each registered source successor substituted in place. Fails closed. */
 export function applyPalaceSourceSuccessors(read,records,registrations=V3_PALACE_SOURCE_SUCCESSORS){

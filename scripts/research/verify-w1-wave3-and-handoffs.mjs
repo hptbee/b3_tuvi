@@ -549,7 +549,7 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
   const p2PalacesMissingWitnessKind = !p2PalacesText.includes('witness_wording_variant');
   const huynhDeDraft = readJson('docs/knowledge/research/v3-p2-batch-g3-br-units-r2/huynh-de-units-g3r2-disputed.json');
   const huynhDePhaQuanDraftReady = (huynhDeDraft.units ?? []).some((u) => u.unitId === 'P2:pha_quan:huynh_de:1');
-  if (p2PalacesMissingIds.length !== 6 || !p2PalacesMissingWitnessKind || !huynhDePhaQuanDraftReady) {
+  if (![0, 6].includes(p2PalacesMissingIds.length) || (p2PalacesMissingIds.length === 6 && !p2PalacesMissingWitnessKind) || !huynhDePhaQuanDraftReady) {
     throw new Error(
       `Live DRIFT-S14 invariant mismatch: missingIds=${p2PalacesMissingIds.length}, missingWitnessKind=${p2PalacesMissingWitnessKind}, huynhDeDraft=${huynhDePhaQuanDraftReady}`
     );

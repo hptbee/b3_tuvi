@@ -16,7 +16,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>readFileSync(join(root,p),'utf8');
 const ms=performance.now(),bounded=loadPublishedP2QuanLoc(root),boundedMs=performance.now()-ms;
 let full,fullMs;
-const fullRegistry=()=>{if(!full){const start=performance.now();full=loadP2QuanLoc(root,{relationSuccessors:true,unitSuccessors:true});fullMs=performance.now()-start;}return full;};
+const fullRegistry=()=>{if(!full){const start=performance.now();full=loadP2QuanLoc(root,{relationSuccessors:true,unitSuccessors:'all'});fullMs=performance.now()-start;}return full;};
 
 test('fixed published Quan Lộc retains all seven exact prepared definitions, source archives, inventory and whole relation/dispute metadata',()=>{
  fullRegistry();
@@ -57,7 +57,7 @@ test('deduplicated existing ENGINE_CAST positive/negative/unknown and cohost Rul
 // Isolated filesystem fixtures copy required inputs; realpath source checks remain active.
 const fixture=(path,text)=>{
  const temp=mkdtempSync(join(tmpdir(),'quanloc-bounded-')),needed=new Set(Object.values(MIGRATION_INPUTS));
- for(const pinsPath of ['backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json','backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json']){
+ for(const pinsPath of ['backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json','backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json','backend/src/knowledge/semantics/interpretationV3/quan-loc-thai-duong-r2-registry-pins.v1.json']){
   const p=JSON.parse(read(pinsPath));Object.keys(p.files).forEach(x=>needed.add(x));needed.add(pinsPath);
  }
  for(const source of Object.values(JSON.parse(read(MIGRATION_INPUTS.specs)).sources))needed.add(source.path);
