@@ -7,6 +7,9 @@ import { createHash } from 'node:crypto';
 
 import {
     evaluatePrivateStructural,
+    createInertSimulationToken,
+    isInertSimulationToken,
+    deriveAuthorityScopeFromDecisions,
     INTEGRATION_HUB_VERSION,
     INTEGRATION_HUB_GOVERNANCE_LOCKS,
     AUTHORITY_CONTEXT,
@@ -51,7 +54,7 @@ function safeProp(obj, key) {
  * and runs the full hub pipeline.
  *
  * @param {object} birthInput - Birth data: { day, month, year, hour, gender }
- * @param {object} [options] - Options: { schoolProfileId, authorityContext }
+ * @param {object} [options] - Options: { schoolProfileId, authorityCapability, simulationToken, simulationCapability }
  * @returns {object} Frozen, deterministic structured dry-run result
  */
 export function dryRunEvaluate(birthInput, options) {
@@ -65,6 +68,8 @@ export function dryRunEvaluate(birthInput, options) {
             status: 'NOT_EVALUABLE',
             reasonCode: 'INVALID_BIRTH_INPUT',
             reasonCodes: Object.freeze(['INVALID_BIRTH_INPUT']),
+            simulated: false,
+            authorityMode: 'CLOSED_DEFAULT',
             birthInput: null,
             chart: null,
             hubResult: null,
@@ -95,6 +100,8 @@ export function dryRunEvaluate(birthInput, options) {
             status: 'NOT_EVALUABLE',
             reasonCode: 'MISSING_BIRTH_FIELDS',
             reasonCodes: Object.freeze(['MISSING_BIRTH_FIELDS']),
+            simulated: false,
+            authorityMode: 'CLOSED_DEFAULT',
             birthInput: Object.freeze({ ...safeInput }),
             chart: null,
             hubResult: null,
@@ -120,6 +127,8 @@ export function dryRunEvaluate(birthInput, options) {
             status: 'NOT_EVALUABLE',
             reasonCode: err.message || 'CHART_CAST_FAILED',
             reasonCodes: Object.freeze([err.message || 'CHART_CAST_FAILED']),
+            simulated: false,
+            authorityMode: 'CLOSED_DEFAULT',
             birthInput: Object.freeze({ ...safeInput }),
             chart: null,
             hubResult: null,
@@ -127,25 +136,9 @@ export function dryRunEvaluate(birthInput, options) {
         });
     }
 
-    // ---- Resolve options ----
-    const optSnap = snapshotData(options ?? {}, INPUT_LIMITS);
-    const opts = optSnap.ok && isPlainRecord(optSnap.value) ? optSnap.value : {};
-
-    const schoolProp = safeProp(opts, 'schoolProfileId');
-    const schoolProfileId = schoolProp.ok && schoolProp.present
-        ? schoolProp.value
-        : DEFAULT_V1_SCHOOL_PROFILE_ID;
-
-    const authProp = safeProp(opts, 'authorityContext');
-    const authorityContext = authProp.ok && authProp.present && isPlainRecord(authProp.value)
-        ? authProp.value
-        : {};
-
-    // ---- Run hub pipeline ----
-    const hubResult = evaluatePrivateStructural(castResult.normalizedChart, {
-        schoolProfileId,
-        authorityContext,
-    });
+    // ---- Run hub pipeline (evaluatePrivateStructural extracts capability/token carriers before snapshotting) ----
+    const hubResult = evaluatePrivateStructural(castResult.normalizedChart, options);
+    const schoolProfileId = hubResult.chart?.schoolProfileId ?? DEFAULT_V1_SCHOOL_PROFILE_ID;
 
     // ---- Build summary ----
     const sectionSummaries = {};
@@ -156,6 +149,7 @@ export function dryRunEvaluate(birthInput, options) {
                 status: section.status,
                 reasonCode: section.reasonCode,
                 authorityStatus: section.authorityStatus || 'UNKNOWN',
+                simulated: Boolean(section.simulated),
                 blocked: section.status === 'UNRESOLVED' || section.status === 'BLOCKED',
                 disputed: section.status === 'PARTIAL',
             };
@@ -178,9 +172,16 @@ export function dryRunEvaluate(birthInput, options) {
         ok: hubResult.ok,
         version: DRY_RUN_VERSION,
         ...INTEGRATION_HUB_GOVERNANCE_LOCKS,
-        status: hubResult.ok ? 'EVALUATED' : 'PARTIAL',
+        status: hubResult.status === 'NOT_EVALUABLE'
+            ? 'NOT_EVALUABLE'
+            : hubResult.ok
+                ? 'EVALUATED'
+                : 'PARTIAL',
         reasonCode: hubResult.reasonCode,
         reasonCodes: hubResult.reasonCodes,
+        simulated: Boolean(hubResult.simulated),
+        authorityMode: hubResult.authorityMode || 'CLOSED_DEFAULT',
+        spoofedFlags: hubResult.spoofedFlags,
         birthInput: Object.freeze({
             day: dayProp.value,
             month: monthProp.value,
@@ -202,9 +203,17 @@ export function dryRunEvaluate(birthInput, options) {
             blockedSections: Object.freeze([...blockedSections]),
             disputedSections: Object.freeze([...disputedSections]),
             sectionSummaries: Object.freeze(sectionSummaries),
+            simulated: Boolean(hubResult.simulated),
+            authorityMode: hubResult.authorityMode || 'CLOSED_DEFAULT',
             authorityContext: hubResult.authorityContext,
         }),
     });
 }
 
-export { DRY_RUN_VERSION };
+export {
+    DRY_RUN_VERSION,
+    createInertSimulationToken,
+    isInertSimulationToken,
+    deriveAuthorityScopeFromDecisions,
+};
+
