@@ -1,5 +1,7 @@
 # Tử Vi current status
 
+> **Execution plan:** [Knowledge Activation — Wave 5](MASTER_ROADMAP.md); [Three-Anti responsibilities and handoffs](THREE_ANTI_KNOWLEDGE_ACTIVATION.md). This dashboard is a checkpoint at main `c89c008f` / #758; recompute at the next main HEAD. Artifact release, runtime authorization, witnessed serving and deployment are distinct claims.
+
 <!-- BEGIN VERIFIED STATUS 2026-11-16 -->
 ## Live consolidated status — 2026-11-18 (PR #722–#756 + Wave 15 / Four-Layer Integration & `DRIFT-01`/`04`/`S14`)
 
