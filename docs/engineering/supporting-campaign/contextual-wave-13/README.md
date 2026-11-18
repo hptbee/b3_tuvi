@@ -4,7 +4,7 @@ This directory captures the operational Wave 13 census, PR #722 classical integr
 
 ## Contents
 
-- [COVERAGE_REPORT.md](./COVERAGE_REPORT.md): Verified 948-cell progression (`464 -> 473/948 SOURCE_RESEARCHED`, `+5` classical + `+4` *Tân Biên* group cells; `475 NO_SOURCE`; `359 BLOCKED_WITH_EVIDENCE`; `99 SOURCE_READY`; `49` prepared cohorts across `46` cells).
+- [COVERAGE_REPORT.md](./COVERAGE_REPORT.md): Verified 948-cell progression (`464 -> 473/948 SOURCE_RESEARCHED`, `+5` classical + `+4` *Tân Biên* group cells; `475 NO_SOURCE`; `359 BLOCKED_WITH_EVIDENCE`; `99 SOURCE_READY`; `49` prepared cohorts across `47` distinct cells [`47/45` Wave-3 per `REC-CENSUS-01` + `2/2` Wave-13]).
 - [pr722-and-semantic-audit-wave13.json](./pr722-and-semantic-audit-wave13.json): Full ledger resolving all 13 `SUPSET-BUG-01..05`, `SUPCTX-BUG-01..04`, and `SUPBR-BUG-01..04` findings alongside PR #722 `Set A` (`5`), `Set B` (`48` blocked + `31` ready/withheld/released enrichments), NAJ `W1` restorations (`van_khuc:phuc_duc` `v2_f0025 L`, `thien_ma:phu_the` `v2_f0006 L5-6`), `4` non-palace leads, `7` homonym/IP guardrails, and `12` *Tân Biên* rejections/quarantines.
 - Related artifacts:
   - [Wave 13 Research Packet](../../../knowledge/research/phutinh-sources-wave13/README.md)

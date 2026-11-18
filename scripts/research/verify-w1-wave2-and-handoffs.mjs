@@ -290,14 +290,23 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     throw new Error(`ID collision between #722 candidates and prepared Wave-3 units: ${idCollisions.join(', ')}`);
   }
 
-  // Verify REC-CENSUS-01 doc typo still exists on fe40f2c8 so reconciliation note stays truthful
-  const curStatusLines = readText('docs/planning/CURRENT_STATUS.md').split('\n');
-  const supReadmeLines = readText('docs/engineering/supporting-campaign/README.md').split('\n');
-  const recCensusDocsMatch =
+  // Verify REC-CENSUS-01 either in pre-Wave-13 44-cell state (fe40f2c8) OR post-Wave-13/14 reconciled state (45/47 distinct cells)
+  const curStatusText = readText('docs/planning/CURRENT_STATUS.md');
+  const supReadmeText = readText('docs/engineering/supporting-campaign/README.md');
+  const w13CoverageText = existsSync(resolveContainedPath(repoRoot, 'docs/engineering/supporting-campaign/contextual-wave-13/COVERAGE_REPORT.md', 'COVERAGE_REPORT.md'))
+    ? readText('docs/engineering/supporting-campaign/contextual-wave-13/COVERAGE_REPORT.md')
+    : '';
+  const curStatusLines = curStatusText.split('\n');
+  const supReadmeLines = supReadmeText.split('\n');
+  const hasPreFixTypo =
     (curStatusLines[14] ?? '').includes('47 cohort units clean across 44 cells') &&
     (supReadmeLines[13] ?? '').includes('**47** across **44** distinct cells');
-  if (!recCensusDocsMatch) {
-    throw new Error('Expected REC-CENSUS-01 44-cell typo at CURRENT_STATUS.md:15 and supporting-campaign/README.md:14');
+  const hasReconciledCensus =
+    curStatusText.includes('prepared cohorts') &&
+    supReadmeText.includes('**47** distinct cells') &&
+    w13CoverageText.includes('**49** cohorts across **47** distinct cells');
+  if (!hasPreFixTypo && !hasReconciledCensus) {
+    throw new Error('Expected either REC-CENSUS-01 44-cell typo or reconciled 47-distinct-cell tracking');
   }
 
   // 4. SUPSET-BUG-04 pinyin keys (pre-Wave-13 fe40f2c8) or canonical B3 IDs (post-Wave-13 fix) in SUPSET.ai-delegated.draft.json
@@ -322,18 +331,22 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     throw new Error('Expected definitions.js FUNCTION_IDS to omit "than" while chartQuery.getPalaceByFunction resolves "than"');
   }
 
-  // 6. PR #719 REC-TB-01 exact check in toyo-bunko-jielan-research-v2/sources.json:134
+  // 6. PR #719 REC-TB-01 either pre-erratum (PRESENT_IN_CHEN_2021_TABLE) OR reconciled (ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4 + errata REC-TB-01)
   const tbSourcesText = readText('docs/engineering/release-preparation/toyo-bunko-jielan-research-v2/sources.json');
   const tbSourcesLines = tbSourcesText.split('\n');
   const tbSources = JSON.parse(tbSourcesText);
-  if (
-    !(tbSourcesLines[133] ?? '').includes('PRESENT_IN_CHEN_2021_TABLE') ||
-    tbSources?.toyoBunkoQuanji?.luoHongxianPrefaceStatus !== 'PRESENT_IN_CHEN_2021_TABLE'
-  ) {
-    throw new Error('Expected REC-TB-01 PRESENT_IN_CHEN_2021_TABLE at toyo-bunko-jielan-research-v2/sources.json:134');
+  const hasPreFixRecTb01 =
+    (tbSourcesLines[133] ?? '').includes('PRESENT_IN_CHEN_2021_TABLE') &&
+    tbSources?.toyoBunkoQuanji?.luoHongxianPrefaceStatus === 'PRESENT_IN_CHEN_2021_TABLE';
+  const hasReconciledRecTb01 =
+    tbSources?.toyoBunkoQuanji?.luoHongxianPrefaceStatus === 'ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4' &&
+    Array.isArray(tbSources?.errata) &&
+    tbSources.errata.some((e) => e.erratumId === 'REC-TB-01');
+  if (!hasPreFixRecTb01 && !hasReconciledRecTb01) {
+    throw new Error('Expected REC-TB-01 either pre-erratum PRESENT_IN_CHEN_2021_TABLE or reconciled ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4');
   }
 
-  // 7. PR #722 README.md:34 stale companion paths vs actual merged sibling directories
+  // 7. PR #722 README.md:34 stale companion paths vs reconciled merged sibling directories
   const pr722ReadmeLines = readText('docs/engineering/classical-source-research/evidence-candidates-and-handoffs-v1/README.md').split('\n');
   const line34 = pr722ReadmeLines[33] ?? '';
   const staleStrings = [
@@ -346,10 +359,12 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     'docs/engineering/classical-source-research/external-ziwei-deep-comparison-v2',
     'docs/engineering/classical-source-research/cross-school-comparative-v1'
   ];
-  for (const s of staleStrings) {
-    if (!line34.includes(s)) {
-      throw new Error(`Expected REC-README-01 stale string "${s}" at evidence-candidates-and-handoffs-v1/README.md:34`);
-    }
+  const hasPreFixReadmeLinks = staleStrings.every((s) => line34.includes(s));
+  const hasReconciledReadmeLinks =
+    mergedDirs.every((d) => line34.includes(d.split('/').pop())) &&
+    line34.includes('REC-README-01');
+  if (!hasPreFixReadmeLinks && !hasReconciledReadmeLinks) {
+    throw new Error('Expected REC-README-01 pre-fix paths or reconciled merged sibling links at evidence-candidates-and-handoffs-v1/README.md:34');
   }
   for (const d of mergedDirs) {
     if (!existsSync(resolveContainedPath(repoRoot, d, d))) {

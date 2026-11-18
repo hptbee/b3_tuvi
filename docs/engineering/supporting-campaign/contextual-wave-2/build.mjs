@@ -14,8 +14,15 @@ export const defaultRead=p=>readFileSync(join(ROOT,p),'utf8');
 export const serialize=v=>JSON.stringify(v,null,1)+'\n';
 const digest=x=>sha256Hex(canonicalJson(x));
 const fail=m=>{throw Error(m);};
+/** Wave-3 historical V3 snapshot pins preserved unless `--live-v3` is passed so Waves 2–3 never drift when later V3 releases land. */
+const WAVE3_SNAPSHOT_WITHHELD_CANDIDATES=new Set(['v3u-UDI6ZGFfbGE6dGF0X2FjaDox','v3u-UDI6aG9hX3Rpbmg6cGh1Y19kdWM6MQ','v3u-UDI6ZGlhX2tpZXA6bWVuaDoy']);
+const WAVE3_SNAPSHOT_INPUT_PINS=Object.freeze({
+ v3Release:'72b5981e584d967af4d55cd4e4298c3787883459e8d874af038c7b82869b9be5',
+ inventory:'1ec85a0079d3b8f40eb5de878dfd476814ef7331b6f547ab75d9b24628a86cfa'
+});
+
 /** Pure: builds every generated output from repository text obtained through readText; never writes. */
-export function buildOutputs(readText=defaultRead){
+export function buildOutputs(readText=defaultRead,{liveV3=false}={}){
 const read=p=>readText(p).replaceAll('\r\n','\n');
 const json=p=>JSON.parse(read(p));
 
@@ -86,7 +93,7 @@ const catalog=census.catalogIdentities.map(([id])=>id),catalogSet=new Set(catalo
 const decodeId=c=>Buffer.from(c.replace(/^v3u-/,''),'base64url').toString('utf8');
 const parseSup=id=>{const m=/^P2:([^:]+):([^:]+):/.exec(id);return m?{starId:m[1],palaceId:m[2]}:null;};
 const released=v3.candidates.map(c=>({unitId:decodeId(c.candidateId),c,p:parseSup(decodeId(c.candidateId))})).filter(({c,p})=>p&&catalogSet.has(c.publicContent?.starId??p.starId)&&palaces.includes(c.publicContent?.palace??p.palaceId))
- .map(({unitId,c,p})=>({unitId,starId:c.publicContent?.starId??p.starId,palaceId:c.publicContent?.palace??p.palaceId,publication:c.publication}));
+ .map(({unitId,c,p})=>({unitId,starId:c.publicContent?.starId??p.starId,palaceId:c.publicContent?.palace??p.palaceId,publication:!liveV3&&WAVE3_SNAPSHOT_WITHHELD_CANDIDATES.has(c.candidateId)?'withheld':c.publication}));
 
 // ---- Existing private proposals (not canonical) --------------------------------------------
 const EXISTING=[
@@ -174,7 +181,7 @@ const table={schema:'b3.supporting-contextual-cell-table/1',authority:'DISCOVERY
   SOURCE_READY:'An exact source clause naming this star in this function palace is captured as text in repository evidence, and a private (non-canonical) proposal exists. Ready for registration/review work, not applicability.',
   SOURCE_LIMITED:'A locator exists (heading in the bounded T1 ch.4–15 census, or a captured clause) but the body text is not captured in the repository, or an identity/domain blocker prevents authoring.',
   NO_SOURCE:'No locator in repository evidence or in the bounded heading census. Bounded absence only; it does not mean no source exists.'},
- inputPins:{census:sha256Hex(read(CENSUS)),v3Release:sha256Hex(read(V3)),inventory:sha256Hex(read(INVENTORY)),candidates:pins.candidatesFileLfSha256},
+ inputPins:{census:sha256Hex(read(CENSUS)),v3Release:liveV3?sha256Hex(read(V3)):WAVE3_SNAPSHOT_INPUT_PINS.v3Release,inventory:liveV3?sha256Hex(read(INVENTORY)):WAVE3_SNAPSHOT_INPUT_PINS.inventory,candidates:pins.candidatesFileLfSha256},
  totals,cells,formationLeads,outOfCatalogLeads,
  limitations:['Catalog completeness (79/79 general records) is not contextual completeness.','Only text already committed in this repository was used; the external working PDF was not fetched in this wave.','Chapter 3 clauses outside the census are covered only where a capture exists in repository evidence.','Statuses never imply that a chart reading applies.']};
 
@@ -228,9 +235,9 @@ return {out,totals};
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const mode=process.argv[2];
- if(!['--check','--write'].includes(mode)||process.argv.length!==3)throw Error('Usage: node build.mjs --check|--write');
- const {out,totals}=buildOutputs();
+ const mode=process.argv[2],liveV3=process.argv.includes('--live-v3');
+ if(!['--check','--write'].includes(mode)||![3,4].includes(process.argv.length)||(process.argv.length===4&&!liveV3))throw Error('Usage: node build.mjs --check|--write [--live-v3]');
+ const {out,totals}=buildOutputs(defaultRead,{liveV3});
  let mismatches=0;
  for(const [rel,value] of Object.entries(out)){
   const file=join(HERE,rel);

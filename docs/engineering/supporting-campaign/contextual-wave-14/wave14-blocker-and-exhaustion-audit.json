@@ -1,0 +1,441 @@
+{
+  "schema": "b3.supporting-wave14-blocker-exhaustion-audit/1",
+  "baselineCommit": "a5fada80d1b47e08e5a7457b9a7d6be8e33381b8",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false
+  },
+  "agentIGatekeeperVerdict": {
+    "task1SourceResearchAudit": "PASS",
+    "s1TanBienNearMissesVerified": 27,
+    "s2TanBienLocatorsVerified": 48,
+    "s3ClassicalSpansVerified": 27,
+    "odSrcTb01StrictAsciiPass": true
+  },
+  "corpusExhaustionSummary": {
+    "totalCatalogCells": 948,
+    "sourceResearched": 473,
+    "totalNoSourceCells": 475,
+    "remainingBelow500Target": 27,
+    "zeroCoverageStarsCount": 7,
+    "zeroCoverageStars": [
+      "duong_phu",
+      "long_duc",
+      "nguyet_duc",
+      "thien_tai",
+      "thien_tho",
+      "thien_tru",
+      "van_tinh"
+    ],
+    "full12PalaceStarsCount": 14,
+    "p0RetractedCellsPreserved": [
+      "hoa_cai:no_boc",
+      "hong_loan:no_boc"
+    ],
+    "exhaustedPools": {
+      "nearComplete_1_2": 15,
+      "mediumPool_3_6": 52,
+      "remainingPool_7_11": 324,
+      "zeroCoverage_12": 84
+    },
+    "handoffTrackB3Invalidation": {
+      "candidateId": "RF-P3-non31-w1-untapped-minor-stars",
+      "totalTuples": 42,
+      "alreadyResearchedPreWave14": 22,
+      "remainingNoSourceTuples": 20,
+      "validNewClosures": 0,
+      "reason": "Sole cited basis w1_tongyuan_H.txt#L78 (四殺遷移父母宮身危祖蕩) names solely 四殺 (Kinh/Da/Hoa/Linh), NOT the 14 minor supporting stars."
+    }
+  },
+  "pathsToAdvancePast473WithoutFabrication": [
+    "Adopt or rule on OPEN:SAN_GONG_PALACE_REFERENT for juan1-fawei-excerpt.txt#L14 (thien_dieu 三宮)",
+    "Adopt or rule on OPEN:FIXED_SEAT_INFERENCE_AND_AC_YAO_SET for w1_tongyuan_H.txt#L24-25 (thien_thuong:no_boc)",
+    "Adopt MDC-D7/1 temporal scope for w1_juan5a_I.txt#L126,129,134-135, f79_C:27-31, and derived-juan2 鬥君 (keep annual 飛天三殺 直符 distinct from natal truc_phu)",
+    "Lawfully acquire and authenticate independent public-domain Ming woodblocks or inspect non-CC-BY-NC-SA archival witnesses (never import Renhuai123 Master Ni CC BY-NC-SA 4.0 or 2016 ISBN 9789888317127 modern annotations)"
+  ],
+  "scopeGatedAndTemporalClassicalLeads": [
+    {
+      "entryId": "LEAD-A1-THIEN-DIEU-SANGONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+      "lineStart": 14,
+      "lineEnd": 14,
+      "verbatimSnippet": "命身相克，則心亂而不閑。玄媼三宮，則邪淫而耽酒。(即天姚星)",
+      "spanLfSha256": "2abb1e6bc19a30cdb8b3b1653c0d8d54e4d8cce0501439934783fd4b8e5729db",
+      "fileLfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+      "starId": "thien_dieu",
+      "palaceId": "UNRESOLVED_PALACE",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "Toàn Thư Quyển 1 — Thái Vi Phú / Phát Vi Luận (juan1-fawei-excerpt.txt)",
+      "evidenceClass": "CLASSICAL_PHU_CLAUSE_AMBIGUOUS_PALACE",
+      "blockerCode": "OPEN:SAN_GONG_PALACE_REFERENT",
+      "scopeGate": "UNRESOLVED_PALACE_REFERENT",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_REQUIRES_DOMAIN_RULING",
+      "notes": "Tracks to thien_dieu ('玄媼三宮，則邪淫而耽酒。(即天姚星)'), which has 3 remaining NO_SOURCE cells (no_boc, phu_mau, thien_di). Because '三宮' is unresolved (3rd palace = Phu Thê vs Huynh Đệ, or 3 palaces, or 寅 misreading; note phu_the & huynh_de are already BLK via Tân Biên), it CANNOT cleanly close any specific NO_SOURCE cell without a domain ruling."
+    },
+    {
+      "entryId": "LEAD-A1-THIEN-THUONG-NO-BOC-SEAT",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "lineStart": 24,
+      "lineEnd": 25,
+      "verbatimSnippet": "3 ### 傷使\n4 天傷加惡曜仲尼絕粮鄧通亡",
+      "spanLfSha256": "e7b7d2bd8ab0ae9e87ddc9e2956d03d7bcdd846ec03d0d3df9ab29d8459a0590",
+      "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "starId": "thien_thuong",
+      "palaceId": "no_boc",
+      "matchingWave13NoSourceCells": [
+        "thien_thuong:no_boc"
+      ],
+      "sourceWitness": "NAJ W1 Toàn Thư 諸星問答/傷使 excerpt (w1_tongyuan_H.txt; mirrored at derived-juan3.txt#L537)",
+      "evidenceClass": "CLASSICAL_MING_VERSE_NO_INLINE_PALACE",
+      "blockerCode": "OPEN:FIXED_SEAT_INFERENCE_AND_AC_YAO_SET",
+      "scopeGate": "PLACEMENT_SEAT_AND_COHOST_UNRESOLVED",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_REQUIRES_DOMAIN_RULING",
+      "notes": "Verse names '天傷加惡曜仲尼絕粮鄧通亡' without an inline palace name; W1 Juan 3 / WS2:37 places 天傷 fixed at 奴僕宮 (no_boc). Audited in Wave 13 pr722Integration as LEAD-PLACEMENT-SEAT-AND-TEMPORAL-CLAMPING-THUONG-SU: requires owner/domain ruling on fixed-seat inference (natal vs temporal 歲限) and undefined set '惡曜' before closing thien_thuong:no_boc."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-THIEN-SU-TEMPORAL-CHENXU",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "lineStart": 126,
+      "lineEnd": 126,
+      "verbatimSnippet": "1 丑未卯酉遇惡殺廉貞天使羊陀火鈴空刼忌星主人酒",
+      "spanLfSha256": "c1c5801d728389bbbfb3e996d0062949d38fcca62cd94e9baafc838a9ea078f6",
+      "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "starId": "thien_su",
+      "palaceId": "TEMPORAL_BRANCH_TRANSIT",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "NAJ W1 Ming Juan 5a (w1_juan5a_I.txt; Qing equivalent derived-juan3.txt#L131)",
+      "evidenceClass": "CLASSICAL_MING_TEMPORAL_PROSE",
+      "blockerCode": "BLOCKED_D7_TEMPORAL_SCOPE",
+      "scopeGate": "TEMPORAL_LIMITED",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_TEMPORAL_ONLY",
+      "notes": "Governs 大限/小限/太歲 traveling to branches 辰戌丑未卯酉 encountering 天使 + cohosts. Temporal D-7 scope ONLY; does not attest natal palace occupancy across thien_su's 10 NO_SOURCE palaces (only menh & tat_ach are BLK)."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-THUONG-SU-FLANKING",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "lineStart": 129,
+      "lineEnd": 129,
+      "verbatimSnippet": "4 怕行天傷天使夾地怕行天空地刼之地怕行擎羊陀羅",
+      "spanLfSha256": "447315165abd049850d2583f1d312ad2627c0db27ab01ded98d352b755f887e8",
+      "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "starId": "thien_thuong|thien_su",
+      "palaceId": "TEMPORAL_FLANKING",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "NAJ W1 Ming Juan 5a (w1_juan5a_I.txt; Qing derived-juan3.txt#L133-134; ws2-1963110.txt#L37)",
+      "evidenceClass": "CLASSICAL_MING_TEMPORAL_CLAMPING",
+      "blockerCode": "BLOCKED_D7_TEMPORAL_CLAMPING",
+      "scopeGate": "TEMPORAL_CLAMPING_SCOPE",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_TEMPORAL_ONLY",
+      "notes": "Clamping rule: 二限/太歲 passing between 天傷 (Nô Bộc) and 天使 (Tật Ách) ('天傷天使夾地'). Already scoped to Layer-3 temporal research (v3-p7-temporal-domain R-P7-02 / PR #722 LEAD-PLACEMENT-SEAT-AND-TEMPORAL-CLAMPING-THUONG-SU), not natal NO_SOURCE closure."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-TAISUI-TRUC-PHU-IDENTITY",
+      "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "lineStart": 134,
+      "lineEnd": 135,
+      "verbatimSnippet": "9 湊大小歲月日時五者叅詳吉凶推斷太歲行至奏書將\n10 軍直符天使天傷羊陀火鈴空刼忌星逢一二位主人離",
+      "spanLfSha256": "6ae8188a1e884e8249222a6c5f30a796929cb4a947d7db5eeb6f43e5c31539db",
+      "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "starId": "truc_phu|tau_thu|tuong_quan|thien_su|thien_thuong",
+      "palaceId": "TEMPORAL_TAISUI",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "NAJ W1 Ming Juan 5a (w1_juan5a_I.txt; Qing derived-juan3.txt#L137)",
+      "evidenceClass": "CLASSICAL_MING_TEMPORAL_PROSE",
+      "blockerCode": "BLOCKED_D7_TEMPORAL_AND_FEITIAN_SANSHA_IDENTITY",
+      "scopeGate": "TEMPORAL_LIMITED",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_TEMPORAL_ONLY_IDENTITY_CONFLICT",
+      "notes": "Cross-checked against w1_juan3_f79_C.txt#L27-31 ('安飛天三殺訣〔即奏書將軍直符〕'): TEMPORAL_INTERPRETATION_RESEARCH.md#L116 explicitly distinguishes the annual 飛天三殺 (奏書/將軍/直符) from both the natal Bác Sĩ ring and Thái Tuế-ring Trực Phù. Consequently, this temporal transit line CANNOT close any of truc_phu's 11 natal NO_SOURCE cells."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-FEITIAN-SANSHA-F79",
+      "file": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+      "lineStart": 27,
+      "lineEnd": 31,
+      "verbatimSnippet": "7 ### ○安飛天三殺訣〔即奏書將軍直符〕\n8 寅午戌年飛入亥卯未宮　申子辰年飛入巳酉丑宮\n9 亥卯未年飛入申子辰宮　巳酉丑年飛入寅午戌宮\n10 奏書口舌禍來侵　將軍飛入悔心驚　直符官災終不免\n   (continues on frame 80 R col 1: 此是流年三殺星 — already in w1_juan3_K.txt L70)",
+      "spanLfSha256": "e321bb6d2f15cc32b74ddd52c1cde1dfca10f3c693941083dc06a29738425e9b",
+      "fileLfSha256": "ec1fc7f6aff60265a0e08e7e9eaf11bac7543b8154ba930665f3bd6e18318179",
+      "starId": "truc_phu|tau_thu|tuong_quan",
+      "palaceId": "TEMPORAL_LIUNIAN",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "NAJ W1 Ming Juan 3 (v1_f0079 L col 7-10 + v1_f0080 R col 1)",
+      "evidenceClass": "CLASSICAL_MING_ANNUAL_THREE_KILLERS",
+      "blockerCode": "BLOCKED_D7_TEMPORAL_AND_STAR_IDENTITY",
+      "scopeGate": "TEMPORAL_LIMITED",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_TEMPORAL_ONLY_NON_NATAL",
+      "notes": "Annual Three Killers verse ('奏書口舌禍來侵 將軍飛入悔心驚 直符官災終不免 此是流年三殺星'). Distinct annual-formula triad by Tri-Harmony year group; neither closes truc_phu (11 NO_SOURCE) nor closes tau_thu/tuong_quan natally."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-KHOC-TANG-FAWEI-10",
+      "file": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+      "lineStart": 10,
+      "lineEnd": 10,
+      "verbatimSnippet": "天哭喪門流年莫遇，遇之實防破害。",
+      "spanLfSha256": "af19aaf28f0ae1d7f126fa051d6c0f6d952ef2919dfb8dc0f6e6902a2ec90414",
+      "fileLfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+      "starId": "thien_khoc|tang_mon",
+      "palaceId": "TEMPORAL_LIUNIAN",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "Toàn Thư Quyển 1 (juan1-fawei-excerpt.txt)",
+      "evidenceClass": "CLASSICAL_PHU_TEMPORAL_PAIRED",
+      "blockerCode": "BLOCKED_D7_TEMPORAL_AND_PAIR_SCOPE",
+      "scopeGate": "TEMPORAL_LIMITED",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_TEMPORAL_ONLY",
+      "notes": "PR #722 LEAD-FAWEI-10-TEMPORAL-KHOC-TANG: '天哭喪門流年莫遇，遇之實防破害' is strictly annual 流年 (temporal D-7) and paired; does not close thien_khoc (huynh_de, phu_the, thien_di) or tang_mon (phu_the, thien_di) natally."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-HONG-THAM-FAWEI-13",
+      "file": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+      "lineStart": 13,
+      "lineEnd": 13,
+      "verbatimSnippet": "奸謀頻設，紫微愧遇破軍。淫奔大行，紅鸞差逢貪宿。",
+      "spanLfSha256": "0d395310c137ee9c84f09703b514012feb31e6f89b2bb343989c06dd1b351731",
+      "fileLfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+      "starId": "hong_loan",
+      "palaceId": "UNSPECIFIED_PALACE",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "Toàn Thư Quyển 1 (juan1-fawei-excerpt.txt)",
+      "evidenceClass": "CLASSICAL_PHU_COHOST_UNSPECIFIED_PALACE",
+      "blockerCode": "OPEN:UNSPECIFIED_PALACE_AND_COHOST_PAIR",
+      "scopeGate": "UNSPECIFIED_PALACE_COHOST",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_NON_PALACE_BOUND",
+      "notes": "PR #722 LEAD-FAWEI-13-UNSPECIFIED-PALACE-HONG-THAM: '紅鸞差逢貪宿' (alternate '紅鸞會於貪狼') has no palace name and preserves hong_loan:no_boc P0_RETRACTED status."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-DAU-QUAN-11-PALACES-VS-MENH-GAP",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lineStart": 846,
+      "lineEnd": 846,
+      "verbatimSnippet": "鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。遇兇則父母不利。",
+      "spanLfSha256": "06b19526fc3e542775aed0ec983b6cea4d575b7255d5ee8f88056d67453fd343",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "starId": "dau_quan",
+      "palaceId": "phu_mau",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "Toàn Thư Quyển 2 / Ming Juan 4 palace endings (derived-juan2.txt#L575,599,632,662,686,711,736,764,788,815,846)",
+      "evidenceClass": "CLASSICAL_QING_PALACE_ENDING_TEMPORAL_DOUJUN",
+      "blockerCode": "BLOCKED_D7_TEMPORAL_SCOPE",
+      "scopeGate": "TEMPORAL_LIMITED",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_ALREADY_INDEXED_W3_FOR_11_PALACES",
+      "notes": "Wave 3 already indexed all 11 鬥君 temporal palace lines (L575 huynh_de .. L846 phu_mau) as SOURCE_LIMITED / BLOCKED_WITH_EVIDENCE (and MDC-SUPCTX explicitly excludes them from natal J2 supporting rules as temporal D-7). Meanwhile dau_quan:menh (its sole NO_SOURCE cell) has 0 prose hits across W1/WS2/J2/J3 other than placement rule 安斗君訣 (w1_juan3_f79_C.txt#L15-17, ws2-1963110.txt#L57-59)."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-THIEN-HINH-FEMALE-MENH",
+      "file": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "lineStart": 99,
+      "lineEnd": 99,
+      "verbatimSnippet": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+      "spanLfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "starId": "thien_hinh",
+      "palaceId": "menh",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "Toàn Thư Quyển 3 論女命 (derived-juan3.txt#L99)",
+      "evidenceClass": "CLASSICAL_QING_PROSE_GENDER_SET",
+      "blockerCode": "FEMALE_MENH_SET_SCOPE",
+      "scopeGate": "FEMALE_MENH_SCOPE",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_ALREADY_RESEARCHED_CELL",
+      "notes": "Mentions '若桃花刑殺要敗絕空亡為兇' in female Mệnh context; thien_hinh:menh is already SOURCE_READY/AUTHORED, and thien_hinh's 2 NO_SOURCE cells (no_boc, phu_the) have 0 mentions in derived-juan2.txt L576-599 / L712-736 (bare '刑克' = inflict harm verb)."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-HOA-QUYEN-HAO-SHI",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lineStart": 528,
+      "lineEnd": 528,
+      "verbatimSnippet": "化權星木，掌判生殺之神，守身命科祿相迎，則出將入相， 會巨門武曲必專大事，掌握兵符，為人極古怪，到處欲人敬重， 小限相逢無有不吉，大限十年必遂，逢兇亦不為災，如遇羊陀耗使空劫，聽說貽累，官災貶謫。 女人得之內外稱意，僧道掌山林，有師號。",
+      "spanLfSha256": "dcf9537a83afa361e41b121f341b60725958af6fbdf418400a896e87e3a75e06",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "starId": "dai_hao|tieu_hao|thien_su",
+      "palaceId": "menh",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "Toàn Thư Quyển 2 論化權 (derived-juan2.txt#L528)",
+      "evidenceClass": "CLASSICAL_QING_GENERAL_COHOST_ABBREV",
+      "blockerCode": "ABBREVIATION_AND_EXISTING_CELL",
+      "scopeGate": "COHOST_AND_TEMPORAL_SCOPE",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_NON_CLOSING",
+      "notes": "'如遇羊陀耗使空劫': '耗使' on 化權 守身命 / 小限大限; dai_hao:menh, tieu_hao:menh, and thien_su:menh are already BLOCKED_WITH_EVIDENCE, so this provides 0 NO_SOURCE closures."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-J2-769-DAI-HAO-DIEN-TRACH",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lineStart": 769,
+      "lineEnd": 769,
+      "verbatimSnippet": "武曲單居旺地，得祖父大業，陷地退後方成，破軍大耗同破蕩家產，有也不耐久，",
+      "spanLfSha256": "1587a3b6dc2e336721d1a9a8272e534cbce8baf4469d219263eed698012520dd",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "starId": "dai_hao",
+      "palaceId": "dien_trach",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "Toàn Thư Quyển 2 田宅宮 (derived-juan2.txt#L769)",
+      "evidenceClass": "CLASSICAL_QING_PALACE_COHOST",
+      "blockerCode": "EXISTING_CELL_AND_ID_HAO_SEPARATION",
+      "scopeGate": "COHOST_MAJOR_STAR_ENTRY",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_ALREADY_RESEARCHED_CELL",
+      "notes": "'破軍大耗同破蕩家產' sits in 田宅宮 (dien_trach): dai_hao:dien_trach is already BLOCKED_WITH_EVIDENCE, dai_hao's sole NO_SOURCE (phu_mau) has 0 hits in J2:817-846, and 大耗 belongs to Bác Sĩ ring dai_hao (NOT Thái Tuế ring tue_pha under ID-HAO)."
+    },
+    {
+      "entryId": "LEAD-CLASSICAL-KIEP-SAT-WIDER-ARM",
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lineStart": 601,
+      "lineEnd": 601,
+      "verbatimSnippet": "凡看子女先看本宮星宿主有幾子。若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否。",
+      "spanLfSha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "starId": "kiep_sat",
+      "palaceId": "tu_tuc",
+      "matchingWave13NoSourceCells": [],
+      "sourceWitness": "Toàn Thư Quyển 2 子女宮 (derived-juan2.txt#L601; also #L459 身命, derived-juan3.txt#L380)",
+      "evidenceClass": "CLASSICAL_QING_LIST_AMBIGUOUS_COMPOUND",
+      "blockerCode": "SHA_WIDER_ARM_UNRESOLVED",
+      "scopeGate": "AMBIGUOUS_COMPOUND_TOKEN",
+      "usabilityDisposition": "USABLE_PUBLIC_DOMAIN_CLASSICAL_ALREADY_BLOCKED_AND_DISAMBIGUATED",
+      "notes": "'空劫殺忌': kiep_sat:tu_tuc is already BLOCKED_WITH_EVIDENCE (OD-H5-SCOPE-01 / SUPSET-BUG-02 SHA_WIDER_ARM_UNRESOLVED); kiep_sat:menh and tat_ach are RELEASED; derived-juan3.txt#L380 ('武曲劫殺會擎羊因財持刀') names no palace; kiep_sat's 7 NO_SOURCE cells (dien_trach, huynh_de, no_boc, phu_mau, phu_the, phuc_duc, quan_loc) have 0 unambiguous hits."
+    }
+  ],
+  "quarantinedAndUnusableSourcesLedger": [
+    {
+      "sourceId": "Renhuai123/nihai-tianji-corpus + lib/nihai/*",
+      "licenseOrStatus": "CC BY-NC-SA 4.0 / Ni Haixia estate rights",
+      "disposition": "STRICT_QUARANTINE_ZERO_IMPORT",
+      "reason": "HANDOFF §4 Q6 + GR-06 + OD-SUP-NHH-01 unadopted."
+    },
+    {
+      "sourceId": "hoverfu/NiShiSanJi",
+      "licenseOrStatus": "All Rights Reserved / Ni Haixia estate",
+      "disposition": "STRICT_QUARANTINE_ZERO_IMPORT",
+      "reason": "All rights reserved; excluded."
+    },
+    {
+      "sourceId": "Renhuai123/ziwei-doushu lib/classics/data/* (quanshu.ts, quanji.ts, gusuifu.ts)",
+      "licenseOrStatus": "Modern simplified-Chinese paraphrase (0/75 verbatim classical)",
+      "disposition": "EXCLUDED_NON_CLASSICAL_PARAPHRASE",
+      "reason": "patterns-and-classics-audit.json & WAVE2_RESEARCH confirm synthetic modern prose (0/17, 0/29, 0/29)."
+    },
+    {
+      "sourceId": "2016 Xinyitang Jielan ISBN 9789888317127 + shixingji.club + qiankunyoushu.com",
+      "licenseOrStatus": "Modern copyrighted punctuation/annotations; unauthenticated web mirrors",
+      "disposition": "STRICT_QUARANTINE_ZERO_IMPORT",
+      "reason": "jielan-edition-lead-v1/README.md + HANDOFF §4 Q6."
+    },
+    {
+      "sourceId": "Toyo Bunko VII-3-157 (106001887)",
+      "licenseOrStatus": "Undated manuscript (鈔本, 不分卷), hasImage=false, NO Luo preface",
+      "disposition": "DO_NOT_CITE_AS_MING_PRINT",
+      "reason": "REC-TB-01/02/03 erratum & Chen Chaoyin (2021) pp. 60-62."
+    },
+    {
+      "sourceId": "DZ1485 (1607 萬曆續道藏 十八飛星)",
+      "licenseOrStatus": "Incompatible 18-star system",
+      "disposition": "HARD_EXCLUDED_NO_TRANSFER",
+      "reason": "WAVE1/WAVE2_RESEARCH & MDC-SUPGRP: name clashes (天乙=天貴, 台輔=文昌, 死符=天刑)."
+    },
+    {
+      "sourceId": "Vương Đình Chi (Trung Châu) texts on ctext.org / bilibili",
+      "licenseOrStatus": "Modern copyrighted author + CAPTCHA / anti-bot gated",
+      "disposition": "UNUSABLE_BLOCKED_AND_RIGHTS_UNRESOLVED",
+      "reason": "WAVE1_RESEARCH#L17 & agent rules (never bypass CAPTCHA; no modern copyrighted import)."
+    },
+    {
+      "sourceId": "Vietnamese secondary authors (Vũ Tài Lục, Thiên Lương, Nguyễn Phát Lộc)",
+      "licenseOrStatus": "Rights / full-text authentication pending",
+      "disposition": "NON_CLASSICAL_OUTSIDE_PUBLIC_DOMAIN_CHINESE_TRACK",
+      "reason": "Cited only in comparative metadata; not imported as Wave 14 classical prose."
+    }
+  ],
+  "s1ChapterAuditSummary": {
+    "ch3_pp33_51": {
+      "scope": "Ch 3.1-3.85 star traits and author-defined groups (Tam Minh 3.36, Tu Linh 3.44, Tu Duc 3.63, Bai tinh 3.27-3.29, Van tinh 3.17-3.18/3.25/3.58)",
+      "newCandidates": 0,
+      "notesAscii": "All explicit functional-palace star clauses in Ch 3 are already SOURCE_RESEARCHED; Tam Minh, Tu Linh, and Tu Duc define multi-star groups with no functional palace anchor; Phuc Duc star (3.63) vs Phuc Duc palace (3.23/3.85), Quan Phu Thai Tue (3.60) vs Quan Phu Bac Si (3.73), and Thien Khong (3.22) vs Dia Khong (3.21) strictly preserved."
+    },
+    "ch11_pp181_189": {
+      "scope": "Ch 11 Tat Ach preamble (p.181 L7-17), 11.1 Cuu giai (p.181 L23-p.182 L12), and 11.2 Tac hoa (p.182 L13-p.189 L14)",
+      "newCandidates": 0,
+      "notesAscii": "All 9 supporting stars named in 11.1.3/11.1.4/11.1.7 (Thien Giai, Dia Giai, Giai Than, Bac Si, Thieu Duong, Thieu Am, Thien Duc, Phuc Duc, Thanh Long, plus Loc Ton, Ta Phu, Huu Bat) are already SOURCE_RESEARCHED at tat_ach. An Quang, Thien Quy, Thien Quan, Thien Phuc, Nguyet Duc, and Long Duc are completely absent from Ch 11. Preamble p.181 L7-13 mentions Menh/Than/Phuc Duc only with generic unnamed phuc tinh / cuu tinh and does not bind 11.1 stars to menh or phuc_duc."
+    },
+    "ch16_22_pp225_243_and_ch23_pp244_247": {
+      "scope": "Ch 16 (p.225), Ch 17 Menh/Than (pp.226-227), Ch 18 Tu Tuc (p.228), Ch 19 Phan Cuc (pp.229-233), Ch 20 Hanh Nguoi (pp.234-237), Ch 21 Tieu Nhi (pp.238-240), Ch 22 Ban Menh Ngu Hanh (pp.241-243), plus Ch 23 Hinh Tuong (pp.244-247)",
+      "newCandidates": 0,
+      "notesAscii": "Exhaustive pypdf scan across pp.225-247 found zero new NO_SOURCE supporting-star x functional-palace cells. Ch 17/19/20 explicit co-star rules at Menh, Quan Loc, Dien Trach, Tai Bach, and Thien Di are all either already SOURCE_RESEARCHED or blocked by preserved ambiguity/homonym guardrails (17.2 bare Phu, 18.2 Tu Phu OCR typo, 19.1.1/19.1.4 glosses, 19.2.22/20.2/20.9/20.14 Van tinh, 19.3.7 Hoa Cai, 19.4.8 Han, 21.1.2-21.1.3 birth hours, 23.1 Van han objects)."
+    }
+  },
+  "s2PaginationCorrections": {
+    "ch4_menh_than": {
+      "startPage": 52,
+      "endPage": 123
+    },
+    "ch5_phu_mau": {
+      "startPage": 124,
+      "endPage": 131
+    },
+    "ch6_phuc_duc": {
+      "startPage": 132,
+      "endPage": 148
+    },
+    "ch7_dien_trach": {
+      "startPage": 149,
+      "endPage": 157
+    },
+    "ch8_quan_loc": {
+      "startPage": 158,
+      "endPage": 167
+    },
+    "ch9_no_boc": {
+      "startPage": 168,
+      "endPage": 173
+    },
+    "ch10_thien_di": {
+      "startPage": 174,
+      "endPage": 180
+    },
+    "ch11_tat_ach": {
+      "startPage": 181,
+      "endPage": 189
+    },
+    "ch12_tai_bach": {
+      "startPage": 190,
+      "endPage": 197
+    },
+    "ch13_tu_tuc": {
+      "startPage": 198,
+      "endPage": 207
+    },
+    "ch14_the_thiep_phu_quan": {
+      "startPage": 208,
+      "endPage": 216
+    },
+    "ch15_huynh_de": {
+      "startPage": 217,
+      "endPage": 224
+    },
+    "part3_ch1_method": {
+      "startPage": 248,
+      "endPage": 249
+    },
+    "part3_ch2_han_analysis": {
+      "startPage": 249,
+      "endPage": 253
+    },
+    "part3_ch3_han_stars": {
+      "startPage": 254,
+      "endPage": 267
+    },
+    "part3_ch4_luu_stars": {
+      "startPage": 267,
+      "endPage": 269
+    },
+    "part3_ch5_death_funeral": {
+      "startPage": 269,
+      "endPage": 271
+    },
+    "part3_ch6_appendix_charts": {
+      "startPage": 271,
+      "endPage": 275
+    },
+    "colophon_and_end": {
+      "startPage": 276,
+      "endPage": 277
+    }
+  }
+}

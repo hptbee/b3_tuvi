@@ -32,10 +32,17 @@ test('refuses to promote sourceAuthentication, rights, or eligibility', () => {
     assert.throws(() => validateSourcesPacket({ ...packet, eligibility: 'SOURCE_READY' }, ROOT), /eligibility invalid/);
 });
 
-test('refuses to drop Toyo Bunko unverified catalog fields or promote Toyo Bunko status', () => {
+test('refuses to drop Toyo Bunko unverified catalog fields, revert REC-TB-01..03, or promote Toyo Bunko status', () => {
     const packet = loadPacket();
     assert.throws(() => validateToyoBunkoRecord({ ...packet.toyoBunkoQuanji, rights: 'CLEARED' }), /UNRESOLVED/);
-    assert.throws(() => validateToyoBunkoRecord({ ...packet.toyoBunkoQuanji, unverifiedFields: ['callNumber'] }), /unverified catalog fields/);
+    assert.throws(() => validateToyoBunkoRecord({ ...packet.toyoBunkoQuanji, unverifiedFields: ['physicalDimensionsAndColumns'] }), /unverified catalog fields/);
+    assert.throws(() => validateToyoBunkoRecord({ ...packet.toyoBunkoQuanji, luoHongxianPrefaceStatus: 'PRESENT_IN_CHEN_2021_TABLE' }), /ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4/);
+    assert.throws(() => validateToyoBunkoRecord({ ...packet.toyoBunkoQuanji, catalogRecordObserved: { ...packet.toyoBunkoQuanji.catalogRecordObserved, hasImage: true } }), /hasImage: false/);
+    assert.throws(() => validateToyoBunkoRecord({ ...packet.toyoBunkoQuanji, catalogRecordObserved: { ...packet.toyoBunkoQuanji.catalogRecordObserved, editionType: '刊本' } }), /鈔本/);
+    assert.throws(() => validateSourcesPacket({ ...packet, errata: [] }, ROOT), /REC-TB-01\.\.03/);
+    const revertedComp = structuredClone(packet);
+    revertedComp.structuralComparison.ToyoBunkoQuanji.luoPreface = 'PRESENT (per Chen Zhaoyin 2021 p. 60 table)';
+    assert.throws(() => validateSourcesPacket(revertedComp, ROOT), /ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4/);
 });
 
 test('enforces Jielan transmission dependencies and blocks counting mirrors as independent corroboration', () => {

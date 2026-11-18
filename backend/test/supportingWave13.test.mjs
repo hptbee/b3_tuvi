@@ -26,7 +26,7 @@ test('Supporting Wave 13 census adds +9 verified cells (473/948), tracks 49 prep
   assert.equal(c13.counts.SOURCE_READY, 99);
   assert.equal(c13.counts.BLOCKED_WITH_EVIDENCE, 359);
   assert.equal(c13.preparedCohortsTotal, 49);
-  assert.equal(c13.preparedCellsTotal, 46);
+  assert.equal(c13.preparedCellsTotal, 47);
   assert.equal(c13.registeredCells, 15);
   assert.equal(c13.releasedUnits, 12);
   assert.equal(c13.withheldUnits, 4);

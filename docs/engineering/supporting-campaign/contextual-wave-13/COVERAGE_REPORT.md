@@ -6,5 +6,5 @@
 - **Remaining delta below nominal 500/948 ceiling:** 27 cells
 - **`SOURCE_READY` (unregistered):** 99
 - **`BLOCKED_WITH_EVIDENCE`:** 359 (Wave 12 `350` + Wave 13 `+9`)
-- **Prepared cohorts (all `INERT` pending contract adoption):** **49** cohorts across **46** cells (Wave 12 `47/44` + Wave 13 `+2/2` [`P2:loc_ton:thien_di:1`, `P2:van_khuc:phu_mau:1`])
-- **Registered cells:** 15/948 (**12 RELEASED** in **11** cells, **4 WITHHELD** in **4** cells)
+- **Prepared cohorts (all `INERT` pending contract adoption):** **49** cohorts across **47** distinct cells (Wave 3/12 `47/45` per `REC-CENSUS-01` + Wave 13 `+2/2` [`P2:loc_ton:thien_di:1`, `P2:van_khuc:phu_mau:1`])
+- **Registered cells:** 15/948 (**12 RELEASED** in **11** cells, **4 WITHHELD** in **4** cells, preserving the Wave-13 pre-#728 snapshot)
