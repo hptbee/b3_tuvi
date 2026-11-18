@@ -6,13 +6,17 @@ import {fileURLToPath} from 'node:url';
 import {makeTrustedBase} from '../../scripts/trust/oa1-adapter.mjs';
 import {loadDomainContractAuthority} from '../src/knowledge/semantics/domainContracts/loadAuthority.js';
 import {activeDecisions,inspectAuthority} from '../src/knowledge/semantics/domainContracts/authority.js';
-import {adoptionPathFor} from '../src/knowledge/semantics/domainContracts/contracts.js';
+import {CONTRACTS,adoptionPathFor} from '../src/knowledge/semantics/domainContracts/contracts.js';
 import {delegatedPathFor} from '../src/knowledge/semantics/domainContracts/delegatedDecision.js';
 import {loadPublishedDomainAuthority} from '../src/knowledge/v3Release/v3Runtime.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const accepted='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
 const rewritten='5bd73fd9deff2c33ec8e1e59680786f94ed4c44d';
 const digest=text=>createHash('sha256').update(text.replaceAll('\r\n','\n')).digest('hex');
+
+const HISTORICAL_REWRITTEN_AT_BASE=Object.freeze(['MDC-D8/1','MDC-D1-D6/1','MDC-D3/1','MDC-D8A/1','MDC-P2SETS/1']);
+const UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE=Object.freeze(['MDC-P2BR/1','MDC-D2/1','MDC-D4/1','MDC-D7/1']);
+const UNADOPTED_SUPPORTING_AT_BASE=Object.freeze(['MDC-SUPBR/1','MDC-SUPCTX/1','MDC-SUPGRP/1','MDC-SUPSET/1']);
 
 test('accepted ancestry with rewritten record and pin history grants no active public domain decision',()=>{
  const trustedBase=makeTrustedBase({repoRoot:root,revision:rewritten});
@@ -25,15 +29,25 @@ test('accepted ancestry with rewritten record and pin history grants no active p
  }
  const loaded=loadDomainContractAuthority(root,Date.now(),{trustedBase});
  assert.equal(loaded.report.adopted,false);
+ assert.equal(activeDecisions(loaded.capability).size,0);
  assert.deepEqual([...activeDecisions(loaded.capability)],[]);
- assert.deepEqual(Object.keys(loaded.report.contracts).sort(),['MDC-D8/1','MDC-D1-D6/1','MDC-D3/1','MDC-D8A/1','MDC-P2SETS/1','MDC-P2BR/1','MDC-D2/1','MDC-D4/1','MDC-D7/1'].sort(),'all six audited contracts and the three staged ones must be present');
+ assert.deepEqual(inspectAuthority(loaded.capability).decisions,[]);
+ const allExpectedAtBase=[...HISTORICAL_REWRITTEN_AT_BASE,...UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE,...UNADOPTED_SUPPORTING_AT_BASE];
+ assert.deepEqual(Object.keys(loaded.report.contracts),CONTRACTS.map(c=>c.id),'loaded report contracts must match CONTRACTS registry order');
+ assert.deepEqual(Object.keys(loaded.report.contracts).sort(),[...allExpectedAtBase].sort(),'all five historical rewritten contracts, four unadopted major/temporal contracts, and four unadopted supporting contracts must be present');
+ const unadoptedAtBase=new Set([...UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE,...UNADOPTED_SUPPORTING_AT_BASE]);
  for(const [id,contract] of Object.entries(loaded.report.contracts)){
-  assert.equal(contract.adopted,false);
-  assert.deepEqual(contract.decisions,[]);
-  // MDC-P2BR/1 (OD-D1D6-P2-01) has no record at all, at this base or anywhere: it is simply absent, never adopted.
-  // The staged MDC-D2/1, MDC-D4/1 and MDC-D7/1 contracts (inert, D2-D4-D7-DFR/1) likewise have no record anywhere.
-  if(['MDC-P2BR/1','MDC-D2/1','MDC-D4/1','MDC-D7/1'].includes(id)){assert.deepEqual(contract.problems.map(p=>p.code),['ADOPTION_RECORD_ABSENT']);continue;}
-  assert(contract.problems.some(p=>p.code==='ADOPTION_HISTORY_INVALID'));
+  assert.equal(contract.adopted,false,`${id} must remain unadopted`);
+  assert.deepEqual(contract.decisions,[],`${id} must grant zero decisions`);
+  const problemCodes=contract.problems.map(p=>p.code);
+  // MDC-P2BR/1 (OD-D1D6-P2-01), staged MDC-D2/1, MDC-D4/1, MDC-D7/1 (D2-D4-D7-DFR/1), and draft supporting contracts
+  // MDC-SUPBR/1, MDC-SUPCTX/1, MDC-SUPGRP/1, MDC-SUPSET/1 have no adoption record at this base or anywhere.
+  if(unadoptedAtBase.has(id)){
+   assert.deepEqual(problemCodes,['ADOPTION_RECORD_ABSENT'],`${id} must fail closed with ADOPTION_RECORD_ABSENT`);
+   continue;
+  }
+  assert(HISTORICAL_REWRITTEN_AT_BASE.includes(id),`unexpected contract classification for ${id}`);
+  assert(problemCodes.includes('ADOPTION_HISTORY_INVALID'),`${id} must include ADOPTION_HISTORY_INVALID`);
  }
  assert.equal(loadPublishedDomainAuthority(root,Date.now(),rewritten),null,'public wrapper must not mint authority from this historical base');
 });
