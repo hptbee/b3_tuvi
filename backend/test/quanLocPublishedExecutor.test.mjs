@@ -18,9 +18,10 @@ import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const lf=p=>fs.readFileSync(root+p,'utf8').replaceAll('\r\n','\n');
 const packet=JSON.parse(lf('docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json'));
-// P2:that_sat:quan_loc:2 executes its r2 successor encoding (CO-1 supporting-star exclusion), so its witnesses come from the r2 packet.
+// P2:that_sat:quan_loc:2 and P2:thai_duong:quan_loc:1 execute their r2 successor encodings (CO-1 supporting-star exclusion), so their witnesses come from their r2 packets.
 const r2=JSON.parse(lf('docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json'));
-const unit=id=>r2.units.find(u=>u.unitId===id)??packet.units.find(u=>u.unitId===id);
+const r2Td=JSON.parse(lf('docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json'));
+const unit=id=>r2.units.find(u=>u.unitId===id)??r2Td.units.find(u=>u.unitId===id)??packet.units.find(u=>u.unitId===id);
 const witness=(id,role)=>unit(id).witnesses.find(w=>w.role===role);
 const chartOf=cast=>normalizedChartOf({...cast,name:''});
 const records=deriveQuanLocBatch1Records(p=>lf(p));

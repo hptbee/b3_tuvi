@@ -1,0 +1,468 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "quan-loc-nod-r2-cm1-cohort",
+  "about": "Editorial preparation for NOD-wave r2 same-ID source successor of P2:cu_mon:quan_loc:1 (docs/engineering/release-preparation/nod-wave-r2-units/quan-loc-units-nod-r2.json). Addresses #728 AI rejection findings; WITHHELD pending fresh editorial review.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-argon",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/engineering/release-preparation/nod-wave-r2-units/quan-loc-units-nod-r2.json",
+    "sha256": "c4b0c10141878b39830cc540dbbda461161f5381a0b199688f13bc4b1f53dc4e"
+  },
+  "sources": [
+    {
+      "id": "J2-738",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 738,
+      "endLine": 738,
+      "sha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯，加羊陀火鈴平常，天府同權貴名利兩全，天相加內外權貴清正，破軍同鬧中安身。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-747",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 747,
+      "endLine": 747,
+      "sha256": "3bd9d451129375f6f17f9503b042a78c1301ac8e8e30fbd47be4b73fa8f1aecf",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "貪狼入廟遇火鈴武職掌大權，紫微同文武之職權貴非小，陷宮貪汙之官，加羊陀空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-748",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 748,
+      "endLine": 748,
+      "sha256": "1dd3b02487479b28c56af886e56c56b32276e02cce49949fc8e6c4e3077f1476",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巨門入廟武職權貴，文人不耐久，太陽同有進退，入廟久長，天機同在卯宮吉美，在酉宮雖美無始終，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-749",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 749,
+      "endLine": 749,
+      "sha256": "3047f52f7baddd0a00ef7afcf000157bf833788c09e4426fe83c441684e93911",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-755",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 755,
+      "endLine": 755,
+      "sha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文昌入廟太陽同加吉科權祿，文武之材，同天府文曲富貴雙全。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-756",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 756,
+      "endLine": 756,
+      "sha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-757",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 757,
+      "endLine": 757,
+      "sha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-758",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 758,
+      "endLine": 758,
+      "sha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-759",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 759,
+      "endLine": 759,
+      "sha256": "9c78b0d67d8e01a06b956f7dd8fa088370aaa9f2edad0d095cd7eb7f323567d6",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-760",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 760,
+      "endLine": 760,
+      "sha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "擎羊入廟最利武職，同吉星權貴，陷地平常，虛名而已。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-761",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 761,
+      "endLine": 761,
+      "sha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "陀羅獨守平常，加吉星亦虛名而已。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-762",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 762,
+      "endLine": 762,
+      "sha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-763",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 763,
+      "endLine": 763,
+      "sha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "鈴星獨守旺宮吉，陷地不美，加諸吉星權貴。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P2-PACKET",
+      "path": "docs/engineering/release-preparation/nod-wave-r2-units/quan-loc-units-nod-r2.json",
+      "sha256": "c4b0c10141878b39830cc540dbbda461161f5381a0b199688f13bc4b1f53dc4e",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "NOD wave r2 source successor packet"
+    },
+    {
+      "id": "P1-RELATIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "runtime relations and separate cell-dispute signals"
+    },
+    {
+      "id": "P1-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source convention registry"
+    },
+    {
+      "id": "P2-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen P2 alternatives"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "editorial qualifications"
+    },
+    {
+      "id": "P6-PRESENTATION",
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+      "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "presentation contract"
+    },
+    {
+      "id": "DECISION-RECORD:P2-SETS",
+      "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+      "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI_DELEGATED_DOMAIN_DECISION record at AUTHORITY_V2 base"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:cu_mon:quan_loc:1",
+      "editorialVersion": "quan-loc-nod-r2-cm1-cohort-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, mục sao Cự Môn ghi câu “Thiên Cơ đồng tại Mão cung cát mỹ”. Theo nghĩa chữ, Cự Môn đồng cung với Thiên Cơ ngay tại cung Quan Lộc ở vị trí Mão thì tốt đẹp về phương diện quan lộc."
+        ],
+        "conditionVi": "Cự Môn và Thiên Cơ cùng đồng cung tại cung Quan Lộc và cung Quan Lộc đóng ở địa chi Mão (khác với vế nói về cung Dậu ngay sau đó trong J2:748).",
+        "exclusionVi": "Bản đọc phân biệt rành mạch mệnh đề J2:748 với bốn quy ước mở của dự án: theo EX-1, vế cuối đoạn mục Cự Môn (J2:749 “gia Dương Đà Hỏa Linh Không Kiếp canh bất mỹ, thoái cung tá chức”) được dùng để loại trừ khi một trong sáu sát tinh đóng tại cung Quan Lộc (phương án thay thế cấp từng vế giới hạn vế cuối ở câu hãm địa liền trước thay vì áp lên câu cung Mão). Với chữ “Không” trong vế Không Kiếp, P2-KONG chọn cặp Địa Không – Địa Kiếp nhưng vẫn công bố phương án thay thế KONG-B còn để ngỏ cách đọc Thiên Không. Khi sáu sát tinh chỉ ở cung đối diện, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải (phương án thay thế chỉ xét chính cung không xét đối cung). Khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn đồng tọa Quan Lộc, quy ước CO-1 giữ trạng thái chưa phân giải theo J2:755-763 (phương án thay thế trình bày song song các mục phụ tinh).",
+        "cautionVi": "Đây là lời luận thuận lợi theo văn bản cổ, không phải lời hứa hẹn hay dự đoán chắc chắn về công danh, chức vị thực tế.",
+        "detailVi": "Câu “Thiên Cơ đồng tại Mão cung cát mỹ” nằm ở dòng J2:748 thuộc mục Cự Môn phần Quan Lộc, đối lập với vế kế tiếp về cung Dậu (“tại Dậu cung tuy mỹ vô thủy chung”) và tách trước đoạn cuối J2:749.",
+        "relationNoticeVi": "Mục Thiên Cơ trong phần cung Quan Lộc đọc riêng về cấu hình Cơ Cự; hai lời luận được đối chiếu song song và không cộng trừ lẫn nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc, mục Cự Môn J2:748-749 và các mục phụ tinh J2:755-763).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thien_co"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b65d223caeeefd4428488fffa7817dfc8e315794ad52bd00632a6ec4ed9a029a",
+          "sourceIds": [
+            "J2-738",
+            "J2-747",
+            "J2-748",
+            "J2-749",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "46bf5d59b689cc8286776577db9c76fb21a68fd28de29bf2a5c7842ee6fb4aa7",
+          "sourceIds": [
+            "J2-738",
+            "J2-747",
+            "J2-748",
+            "J2-749",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "531946f0f39ebf1fd8c869d2ebb30d1ec879da1b2170acbd2637ccc788b899c8",
+          "sourceIds": [
+            "J2-738",
+            "J2-747",
+            "J2-748",
+            "J2-749",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "ad1de7dd8e16e075d582754dfc5705a2494171674fe49a63a2a78eefcabf1cd2",
+          "sourceIds": [
+            "J2-738",
+            "J2-747",
+            "J2-748",
+            "J2-749",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "959e12aac02e148e66e941ec47b5d287d14720f9ce472c0fc8126d34fb75609d",
+          "sourceIds": [
+            "J2-738",
+            "J2-747",
+            "J2-748",
+            "J2-749",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "21c92d5ab686ea495911c7a964d53d4e96e358f7711cd8b519f4a5c9dbdc916a",
+          "sourceIds": [
+            "J2-738",
+            "J2-747",
+            "J2-748",
+            "J2-749",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "b808705d387b365089eb7804c22c8f188e2f7ddfd6bdf6fd8393f771aeee29e4",
+          "sourceIds": [
+            "J2-738",
+            "J2-747",
+            "J2-748",
+            "J2-749",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-738",
+            "J2-747",
+            "J2-748",
+            "J2-749",
+            "J2-755",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-759",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    }
+  ]
+}

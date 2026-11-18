@@ -59,11 +59,19 @@ export function loadP2Palaces(root,{corpus:shared,unitSuccessors=false}={}){
 }
 
 const publishedDisputeIds=Object.freeze([
-    'CSI-D-022','CSI-D-024','CSI-D-025','CSI-D-027','CSI-D-028','CSI-D-029','CSI-D-030','CSI-D-031','CSI-D-032','CSI-D-033','CSI-D-034','CSI-D-035','CSI-D-036','CSI-D-037',
-    'CSI-D-038','CSI-D-039','CSI-D-040','CSI-D-041','CSI-D-043','CSI-D-045','CSI-D-047','CSI-D-048','CSI-D-049','CSI-D-052','CSI-D-053','CSI-D-054','CSI-D-057','CSI-D-058',
+    'CSI-D-022','CSI-D-023','CSI-D-024','CSI-D-025','CSI-D-027','CSI-D-028','CSI-D-029','CSI-D-030','CSI-D-031','CSI-D-032','CSI-D-033','CSI-D-034','CSI-D-035','CSI-D-036','CSI-D-037',
+    'CSI-D-038','CSI-D-039','CSI-D-040','CSI-D-041','CSI-D-043','CSI-D-045','CSI-D-047','CSI-D-048','CSI-D-049','CSI-D-050','CSI-D-051','CSI-D-052','CSI-D-053','CSI-D-054','CSI-D-055','CSI-D-056','CSI-D-057','CSI-D-058',
     'CSI-D-059','CSI-D-060','CSI-D-061','CSI-D-063','CSI-D-064','CSI-D-065','CSI-D-066','CSI-D-067','CSI-D-068',
-    'CSI-D-069','CSI-D-070','CSI-D-072'
+    'CSI-D-069','CSI-D-070','CSI-D-071','CSI-D-072'
 ]);
+const upcomingDisputeCells=Object.freeze({
+    'CSI-D-023':['vu_khuc:huynh_de','pha_quan:huynh_de'],
+    'CSI-D-050':['tham_lang:no_boc'],
+    'CSI-D-051':['cu_mon:no_boc'],
+    'CSI-D-055':['thien_dong:quan_loc'],
+    'CSI-D-056':['thai_duong:quan_loc'],
+    'CSI-D-071':['thai_duong:phu_mau','thien_luong:phu_mau']
+});
 /** Pure closure proof, never a source-registration capability. New dependencies require review. */
 export function verifyPalacesPublishedClosure(relations,rawUnits){
     const ids=new Set(rawUnits.map(u=>u.unitId)),expected=new Set(pins.families.flatMap(f=>Object.keys(f.units)));
@@ -81,9 +89,10 @@ export function verifyPalacesPublishedClosure(relations,rawUnits){
     const locatorKeys=new Set(['source','startLine','endLine','lfSha256']);
     const kinds=new Set(['reciprocal_contradiction','reciprocal_divergence','textual_corruption',
         'cross_juan_divergence','parse_dependent_contradiction','structural_impossible_cohost','suspected_modern_gloss','structural_parse_note',
-        'structural_impossible_branch']);
+        'structural_impossible_branch','witness_wording_variant']);
     const disputes=relations.cellDisputes.filter(d=>d.cells.some(cell=>cells.has(cell)));
-    if(disputes.length!==publishedDisputeIds.length||disputes.some((d,i)=>d.id!==publishedDisputeIds[i]))
+    const expectedIds=publishedDisputeIds.filter(id=>!upcomingDisputeCells[id]||upcomingDisputeCells[id].some(cell=>cells.has(cell)));
+    if(disputes.length!==expectedIds.length||disputes.some((d,i)=>d.id!==expectedIds[i]))
         fail('PALACE_PUBLISHED_DISPUTE_CLOSURE_REQUIRED');
     // evaluateV3Batch copies these whole objects as disclosure only. Their other cells
     // are never batch lookups or Rule E operands; retain every locator and other cell.

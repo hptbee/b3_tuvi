@@ -61,8 +61,8 @@ test('offline clean-checkout verification passes against d45c4f60-baseline invar
   assert.equal(result.liveRepoChecks.recTb01ReconciledInPr730, true);
   assert.equal(result.liveRepoChecks.recReadme01ReconciledInPr730, true);
   assert.equal(result.liveRepoChecks.v3RevTextOnlyEnforced, true);
-  assert.equal(result.liveRepoChecks.p2PalacesMissingIdsCount, 6);
-  assert.equal(result.liveRepoChecks.p2PalacesMissingWitnessKind, true);
+  assert.equal(result.liveRepoChecks.p2PalacesMissingIdsCount, 0);
+  assert.equal(result.liveRepoChecks.p2PalacesMissingWitnessKind, false);
   assert.equal(result.liveRepoChecks.huynhDePhaQuanDraftReady, true);
 });
 
