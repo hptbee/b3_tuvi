@@ -436,6 +436,42 @@
       "why": "runtime helpers of the generated P2 unit validator"
     },
     {
+      "path": "backend/src/knowledge/semantics/interpretationV3/palaceSuccessors.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js (P2_REACHABLE_DECISION_KEYS) to validate same-ID palace successors"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/d7Temporal.js (d7ConventionAdoption) for Layer-3 temporal convention status"
+    },
+    {
+      "path": "backend/src/interpretation/releasedSynthesis.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js (DK, P2BR_DN_PALACES) for four-layer M6 synthesis disclosure"
+    },
+    {
+      "path": "backend/scripts/registerPalaceSuccessors.mjs",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js (DK) when registering palace successor candidates"
+    },
+    {
+      "path": "scripts/planning/build-chinhtinh-coverage.mjs",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts index, loadAuthority and loadAuthorityV2 to report artifact-released vs runtime-served coverage"
+    },
+    {
+      "path": "backend/private/",
+      "kind": "dir",
+      "category": "authority",
+      "why": "private Wave-4 structural evaluators and integration hub; inspect domainContracts authority and contracts fail-closed with publication WITHHELD"
+    },
+    {
       "path": "backend/src/routes/starRoutes.js",
       "kind": "file",
       "category": "release",

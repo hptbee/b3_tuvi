@@ -185,6 +185,12 @@ backend/scripts/menhCoverageAudit.mjs
 backend/src/knowledge/semantics/interpretationV3/p2Encoding.js
 backend/src/knowledge/semantics/interpretationV3/p2UnitValidator.generated.js
 backend/src/knowledge/semantics/interpretationV3/ajvRuntime.js
+backend/src/knowledge/semantics/interpretationV3/palaceSuccessors.js
+backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js
+backend/src/interpretation/releasedSynthesis.js
+backend/scripts/registerPalaceSuccessors.mjs
+scripts/planning/build-chinhtinh-coverage.mjs
+backend/private
 backend/src/routes/starRoutes.js
 backend/src/routes/contextualRoutes.js
 backend/src/routes/v3ReleaseRoutes.js
