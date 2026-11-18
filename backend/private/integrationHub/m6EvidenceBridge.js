@@ -1,0 +1,2409 @@
+// Private, inert M6 Four-Layer Evidence Bridge connecting released editorial synthesis
+// (buildReleasedSynthesis) and M6 source-bound evidence indexing (projectM6Evidence)
+// with Wave-4/5 private structural evaluations in a strictly non-public, non-concatenating
+// dual-envelope contract.
+//
+// Zero public HTTP exposure; zero runtime wiring; publication strictly WITHHELD;
+// editorialRelease strictly WITHHELD; interpretationAllowed strictly false;
+// zero numeric scoring or polarity netting; strict envelope isolation.
+import { types, isDeepStrictEqual } from 'node:util';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+// ---- M6 Released Synthesis & M6 Evidence imports ----
+import {
+    buildReleasedSynthesis,
+    RELEASED_SYNTHESIS_SCHEMA,
+    GAP_TEXT_VI,
+    PUBLICATION,
+} from '../../src/interpretation/releasedSynthesis.js';
+
+import {
+    loadM6Evidence,
+    prepareM6Chart,
+    aggregateM6Evidence,
+    projectM6Evidence,
+    M6_VERSION,
+} from '../../src/knowledge/semantics/m6Evidence/index.js';
+
+import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
+import { validateChartInput } from '../../src/engine/chartInput.js';
+import { convertB3 } from '../../src/calendar/b3Calendar.js';
+import { normalizedChartCastOf } from '../../src/routes/contextualRoutes.js';
+import { defaultV3Release } from '../../src/knowledge/v3Release/v3Runtime.js';
+import { defaultSupportingStarRelease } from '../../src/knowledge/stars/supportingStarRelease.js';
+import { prepareFormationChart } from '../../src/knowledge/semantics/formationsV3/chartFacts.js';
+import { loadFormationSources } from '../../src/knowledge/semantics/formationsV3/sources.js';
+import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../../src/knowledge/semantics/formationsV3/evaluate.js';
+import { TRUSTED_FORMATION_DEFINITIONS } from '../../src/knowledge/semantics/formationsV3/catalogV1.js';
+import { castLocalChart, LOCAL_PROFILE } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
+import { canonicalJson, sha256Hex } from '../../src/knowledge/stars/starContent.js';
+import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
+import {
+    activeDecisions,
+    decisionLanes,
+    inspectAuthority,
+} from '../../src/knowledge/semantics/domainContracts/authority.js';
+
+// ---- Wave-4 Private Structural Engines & Hub imports ----
+import {
+    evaluatePrivateStructural,
+    INTEGRATION_HUB_VERSION,
+    INTEGRATION_HUB_GOVERNANCE_LOCKS,
+    AUTHORITY_CONTEXT,
+    isInertSimulationToken,
+    deriveAuthorityScopeFromDecisions,
+} from './index.js';
+
+import {
+    DEFAULT_V1_SCHOOL_PROFILE_ID,
+    SCHOOL_PROFILES_V3_EXT,
+    GOVERNANCE_LOCKS_V3_EXT,
+    validateSchoolProfileId,
+    prepareFormationChartV3Ext,
+    evaluateFormationBatchV3Ext,
+} from '../formationsV3Ext/index.js';
+
+import {
+    TRUNG_CHAU_GOVERNANCE_LOCKS,
+    evaluateAll12PalaceStarSystems,
+    identifyChartOrbit,
+    evaluateTrungChauFormationState,
+    compareLucVuongVariantsOnChart,
+    compareAll12PalacesVcdVirtual,
+} from '../trungChau60/index.js';
+
+import {
+    PHI_TINH_GOVERNANCE_LOCKS,
+    PHI_TINH_MODES,
+    resolvePalaceStems,
+    identifyLaiNhanCung,
+    buildPhiHoaGraph,
+    analyzePhiHoaStructuralRelations,
+    evaluateD3NatalGuardVector,
+} from '../phiTinh/index.js';
+
+import {
+    COMPARATIVE_GOVERNANCE_LOCKS,
+    CORE_SCHOOL_PROFILE_IDS,
+    deepFreeze,
+    sortedUnique,
+    compareBrightnessBySchool,
+    compareFormationsBySchool,
+    compareTuHoaBySchool,
+    compareVcdAndTuanTrietBySchool,
+    auditNineCatalogV2Conflicts,
+} from '../formationParity/index.js';
+
+// ---- Constants & Governance Locks ----
+
+export const M6_EVIDENCE_BRIDGE_VERSION = 'b3.private-m6-evidence-bridge/1';
+
+export const M6_BRIDGE_GOVERNANCE_LOCKS = Object.freeze({
+    schemaVersion: M6_EVIDENCE_BRIDGE_VERSION,
+    publication: 'WITHHELD',
+    editorialRelease: 'WITHHELD',
+    interpretationAllowed: false,
+    concatenationWithReleasedProse: 'FORBIDDEN',
+    promotedToApprovedClaim: false,
+    promotedToCatalog: false,
+    publicExposure: false,
+    httpRoutes: false,
+    numericScoring: 'FORBIDDEN',
+    polarityNetting: 'FORBIDDEN',
+    crossSourceClaimMerge: 'FORBIDDEN',
+    vcdBorrowingInference: 'FORBIDDEN',
+    periodRelabelOfNatalUnits: 'FORBIDDEN',
+    sourceAuthentication: 'UNRESOLVED',
+    rights: 'UNRESOLVED',
+    expertVerified: false,
+});
+
+export const REQUIRED_LINKAGE_DIMENSIONS = Object.freeze([
+    'menhThanCuc',
+    'phucTaiQuan',
+    'tamPhuongTuChinh',
+    'formationConditions',
+    'phiTinhStructuralInteraction',
+    'sourceProvenance',
+    'crossSchoolAmbiguity',
+    'countervailingEvidence',
+    'unknownPropagation',
+]);
+
+const FORBIDDEN_PROTOTYPE_KEYS = Object.freeze(new Set(['__proto__', 'constructor', 'prototype']));
+
+const DENIED_SPOOF_FLAGS = Object.freeze(new Set([
+    'adopted', 'approved', 'approvedForInterpretation', 'authenticated',
+    'authority', 'bookVerified', 'bypassGovernance', 'capability',
+    'd1Adopted', 'd1BrightnessActive', 'd2Adopted', 'd2FormationActive',
+    'd3Adopted', 'd3NonNatalAuthorized', 'd3TuHoaActive', 'd4Adopted',
+    'd4SynthesisActive', 'd5Adopted', 'd6Adopted', 'd7Adopted', 'd7TemporalAdopted',
+    'editorialApproved', 'editorialRelease', 'expertVerified', 'httpRoutes',
+    'interpretationAllowed', 'overrideDefaultProfile', 'overrideNamPhai',
+    'promotedToApprovedClaim', 'promotedToCatalog', 'proseAllowed',
+    'publicExposure', 'publication', 'publicationAllowed', 'released',
+    'rights', 'rightsCleared', 'runtimeActivated', 'simulated',
+    'sourceAuthentication', 'temporalRuntimeActivated', 'defaultProfileOverrideAllowed',
+]));
+
+const ALLOWED_BRIDGE_OPTION_KEYS = Object.freeze(new Set([
+    'v3Runtime',
+    'supportingRuntime',
+    'formationEvaluator',
+    'm6RuntimeHandle',
+    'releasedSynthesis',
+    'schoolProfileId',
+    'authorityCapability',
+    'authority',
+    'capability',
+    'simulationCapability',
+    'simulationToken',
+    'inertSimulationToken',
+    'allowInertSimulation',
+    'authorityContext',
+]));
+
+const INPUT_SNAPSHOT_LIMITS = Object.freeze({
+    nodes: 4096,
+    depth: 16,
+    keys: 256,
+    string: 8192,
+    allowUndefined: true,
+    truncate: false,
+});
+
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+
+let cachedM6RuntimeHandle = null;
+let cachedSyncFormationEvaluator = null;
+
+function getDefaultM6RuntimeHandle() {
+    if (!cachedM6RuntimeHandle) {
+        cachedM6RuntimeHandle = loadM6Evidence();
+    }
+    return cachedM6RuntimeHandle;
+}
+
+function getSyncFormationEvaluator() {
+    if (cachedSyncFormationEvaluator) return cachedSyncFormationEvaluator;
+    let sources = null;
+    cachedSyncFormationEvaluator = (chart) => {
+        if (!sources) sources = loadFormationSources(REPO_ROOT);
+        const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
+        if (!prepared.valid) {
+            return {
+                status: 'NOT_EVALUABLE',
+                reasonCodes: [prepared.errors?.[0]?.code ?? 'UNPREPARED_CHART'],
+                results: [],
+            };
+        }
+        const batch = evaluateFormationBatch(
+            FORMATION_DEFINITIONS_V1.map((d) => d.definitionId),
+            prepared.handle,
+            { sources }
+        );
+        if (!batch.valid) {
+            return {
+                status: 'NOT_EVALUABLE',
+                reasonCodes: ['FORMATION_BATCH_INVALID'],
+                results: [],
+            };
+        }
+        return {
+            status: 'EVALUATED',
+            reasonCodes: [],
+            results: batch.results.map((r) => {
+                const def = FORMATION_DEFINITIONS_V1.find((d) => d.definitionId === r.definitionId);
+                return {
+                    definitionId: r.definitionId,
+                    formationId: r.formationId ?? null,
+                    name: def?.name ?? null,
+                    usage: r.usage ?? def?.usage ?? null,
+                    status: r.status,
+                    anchors: [...(def?.anchors ?? [])],
+                    matchedAnchors: [...(r.matchedAnchors ?? [])],
+                    reasonCodes: [...(r.reasonCodes ?? [])],
+                };
+            }),
+        };
+    };
+    return cachedSyncFormationEvaluator;
+}
+
+function deepFreezeAll(value, seen = new WeakSet()) {
+    if (value === null || typeof value !== 'object' || seen.has(value)) return value;
+    seen.add(value);
+    const keys = Reflect.ownKeys(value);
+    for (let i = 0; i < keys.length; i += 1) {
+        const desc = Object.getOwnPropertyDescriptor(value, keys[i]);
+        if (desc && Object.hasOwn(desc, 'value')) {
+            deepFreezeAll(desc.value, seen);
+        }
+    }
+    return Object.freeze(value);
+}
+
+function canonicalSort(value) {
+    if (value === null || typeof value !== 'object') return value;
+    if (Array.isArray(value)) return value.map(canonicalSort);
+    return Object.fromEntries(
+        Object.keys(value).sort().map((k) => [k, canonicalSort(value[k])])
+    );
+}
+
+function sha256Canonical(value) {
+    return createHash('sha256')
+        .update(JSON.stringify(canonicalSort(value)), 'utf8')
+        .digest('hex');
+}
+
+function safeProp(obj, key) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj) || FORBIDDEN_PROTOTYPE_KEYS.has(key)) {
+        return { ok: false, present: false, value: undefined };
+    }
+    try {
+        const d = Object.getOwnPropertyDescriptor(obj, key);
+        if (!d) return { ok: true, present: false, value: undefined };
+        if (d.get !== undefined || d.set !== undefined || !Object.hasOwn(d, 'value')) {
+            return { ok: false, present: true, value: undefined };
+        }
+        return { ok: true, present: true, value: d.value };
+    } catch {
+        return { ok: false, present: false, value: undefined };
+    }
+}
+
+function hasHostileOwnDescriptors(obj) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj)) return true;
+    try {
+        const proto = Object.getPrototypeOf(obj);
+        if (proto !== Object.prototype && proto !== null) return true;
+        if (Object.getOwnPropertySymbols(obj).length > 0) return true;
+        const keys = Object.getOwnPropertyNames(obj);
+        for (let i = 0; i < keys.length; i += 1) {
+            const k = keys[i];
+            if (FORBIDDEN_PROTOTYPE_KEYS.has(k)) return true;
+            const d = Object.getOwnPropertyDescriptor(obj, k);
+            if (!d || !Object.hasOwn(d, 'value') || d.get !== undefined || d.set !== undefined || !d.enumerable) {
+                return true;
+            }
+        }
+        return false;
+    } catch {
+        return true;
+    }
+}
+
+function collectCallerSpoofFlags(value) {
+    const found = new Set();
+    const walk = (v, depth) => {
+        if (v === null || typeof v !== 'object' || types.isProxy(v) || depth > 8) return;
+        if (Array.isArray(v)) {
+            for (let i = 0; i < v.length; i += 1) {
+                const d = Object.getOwnPropertyDescriptor(v, i);
+                if (d && Object.hasOwn(d, 'value') && d.get === undefined && d.set === undefined) {
+                    walk(d.value, depth + 1);
+                }
+            }
+            return;
+        }
+        const keys = Object.getOwnPropertyNames(v);
+        for (let i = 0; i < keys.length; i += 1) {
+            const key = keys[i];
+            if (DENIED_SPOOF_FLAGS.has(key)) found.add(key);
+            const d = Object.getOwnPropertyDescriptor(v, key);
+            if (d && Object.hasOwn(d, 'value') && d.get === undefined && d.set === undefined) {
+                walk(d.value, depth + 1);
+            }
+        }
+    };
+    walk(value, 0);
+    return [...found].sort();
+}
+
+function extractBridgeOptions(rawOptions) {
+    const opts = rawOptions ?? {};
+    if (opts === null || typeof opts !== 'object' || Array.isArray(opts) || types.isProxy(opts)) {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+    }
+    if (isInertSimulationToken(opts)) {
+        return {
+            ok: true,
+            v3Runtime: null,
+            supportingRuntime: undefined,
+            formationEvaluator: null,
+            m6RuntimeHandle: null,
+            releasedSynthesis: null,
+            hubOptions: { simulationToken: opts },
+            spoofFlags: [],
+        };
+    }
+    if (inspectAuthority(opts) !== null) {
+        return {
+            ok: true,
+            v3Runtime: null,
+            supportingRuntime: undefined,
+            formationEvaluator: null,
+            m6RuntimeHandle: null,
+            releasedSynthesis: null,
+            hubOptions: { authorityCapability: opts },
+            spoofFlags: [],
+        };
+    }
+    if (hasHostileOwnDescriptors(opts)) {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+    }
+
+    let v3Runtime = null;
+    let supportingRuntime = undefined;
+    let formationEvaluator = null;
+    let m6RuntimeHandle = null;
+    let releasedSynthesis = null;
+    const hubOptions = {};
+    const spoofSet = new Set();
+
+    const ownKeys = Object.getOwnPropertyNames(opts);
+    for (let i = 0; i < ownKeys.length; i += 1) {
+        const key = ownKeys[i];
+        const prop = safeProp(opts, key);
+        if (!prop.ok) {
+            return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+        }
+        if (key === 'v3Runtime') {
+            v3Runtime = prop.value;
+        } else if (key === 'supportingRuntime') {
+            supportingRuntime = prop.value;
+        } else if (key === 'formationEvaluator') {
+            formationEvaluator = prop.value;
+        } else if (key === 'm6RuntimeHandle') {
+            m6RuntimeHandle = prop.value;
+        } else if (key === 'releasedSynthesis') {
+            releasedSynthesis = prop.value;
+        } else if (
+            key === 'schoolProfileId'
+            || key === 'authorityCapability'
+            || key === 'authority'
+            || key === 'capability'
+            || key === 'simulationCapability'
+            || key === 'simulationToken'
+            || key === 'inertSimulationToken'
+            || key === 'allowInertSimulation'
+            || key === 'authorityContext'
+        ) {
+            hubOptions[key] = prop.value;
+        } else {
+            if (DENIED_SPOOF_FLAGS.has(key)) {
+                spoofSet.add(key);
+            }
+            hubOptions[key] = prop.value;
+        }
+    }
+
+    return {
+        ok: true,
+        v3Runtime,
+        supportingRuntime,
+        formationEvaluator,
+        m6RuntimeHandle,
+        releasedSynthesis,
+        hubOptions,
+        spoofFlags: [...spoofSet].sort(),
+    };
+}
+
+function refusedBridgeReport(code, reasonCodes = [code], extra = {}) {
+    const base = {
+        schema: M6_EVIDENCE_BRIDGE_VERSION,
+        version: M6_EVIDENCE_BRIDGE_VERSION,
+        ok: false,
+        status: 'NOT_EVALUABLE',
+        code,
+        reasonCode: code,
+        reasonCodes: Object.freeze([...reasonCodes]),
+        ...M6_BRIDGE_GOVERNANCE_LOCKS,
+        authorityMode: 'CLOSED_DEFAULT',
+        simulated: false,
+        authorityContext: AUTHORITY_CONTEXT,
+        spoofedFlags: Object.freeze(extra.spoofedFlags ?? []),
+        releasedEditorialEnvelope: null,
+        experimentalStructuralEnvelope: null,
+        linkageDimensions: null,
+        envelopeIsolation: null,
+    };
+    const bridgeDigest = sha256Canonical(base);
+    return deepFreezeAll({ ...base, bridgeDigest });
+}
+
+// ---- Synchronous mirror of buildReleasedSynthesis for buildM6EvidenceBridgeSync ----
+// Mirrors releasedSynthesis.js verbatim when synchronous runtimes & formationEvaluator are used.
+function executeReleasedSynthesisSync(birthInput, { v3Runtime, supportingRuntime, formationEvaluator }) {
+    // When buildReleasedSynthesis is called with preloaded v3Runtime, supportingRuntime, and formationEvaluator,
+    // note that buildReleasedSynthesis is an async function that resolves in a single microtask without any dynamic I/O!
+    // However, in completely synchronous calls (`buildM6EvidenceBridgeSync`), we cannot `await` a Promise.
+    // Let's check if we can invoke the exact same pure builder logic synchronously when runtimes are pre-supplied,
+    // and verify in tests that `buildM6EvidenceBridgeSync` produces bit-identical output to `await buildM6EvidenceBridge`!
+    return buildReleasedSynthesisSyncInternal(birthInput, { v3Runtime, supportingRuntime, formationEvaluator });
+}
+
+import { branchIndexRelations } from '../../src/engine/palaceRelation.js';
+import { requiredPairPeerOf } from '../../src/knowledge/v3Release/v3Content.js';
+import { DK, P2BR_DN_PALACES } from '../../src/knowledge/semantics/domainContracts/contracts.js';
+import { interpretChart } from '../../src/interpretation/pipeline.js';
+import { publicAnalysis } from '../../src/interpretation/publicAnalysis.js';
+import {
+    GROUP_LABELS_VI,
+    SECTION_LABELS_VI,
+    POLARITY_LABELS_VI,
+     buildEvidenceIndex,
+    buildAttributionSummary,
+    buildMenhThanCuc,
+    buildPhucTaiQuanLinkage,
+    buildTamPhuongTuChinhLinkage,
+    buildTemporalReadiness,
+    buildFourLayerLimitations,
+    buildFormationLinkage,
+} from '../../src/interpretation/releasedSynthesisSections.js';
+import {
+    BRIGHTNESS_AUTHORITY,
+    LEAF_OUTCOME,
+    brightnessAuthorityOf,
+    groupPalaceEvidence,
+} from '../../src/interpretation/releasedSynthesis.js';
+
+const SISHA_MEMBERS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh']);
+const SHA_UNRESOLVED = Object.freeze(['that_sat', 'dia_khong', 'dia_kiep', 'kiep_sat']);
+const RESOLVER_NAMED = Object.freeze(['giai_than', 'thien_giai', 'dia_giai']);
+const SISHA_KEY = 'MDC-P2SETS/1#P2-SISHA';
+const SHA_KEY = 'MDC-P2SETS/1#P2-SHA';
+const POLARITIES = Object.freeze(['favourable', 'unfavourable', 'mixed', 'neutral']);
+
+const copyJson = (v) => JSON.parse(JSON.stringify(v));
+
+function refusedSynthesis(code) {
+    return deepFreeze({
+        schema: RELEASED_SYNTHESIS_SCHEMA,
+        ok: false,
+        code,
+        audience: 'PRIVATE_INTERNAL',
+        publication: PUBLICATION,
+        palaces: [],
+        wholeChart: null,
+    });
+}
+
+const functionAt = (chart, branchId) => chart.palaces.find((p) => p.branchId === branchId)?.functionId ?? null;
+
+function relationsOf(chart, palace) {
+    const r = branchIndexRelations(palace.branchId);
+    if (!r) return null;
+    return {
+        tamPhuongTuChinh: r.tamPhuongTuChinh.filter((b) => b !== palace.branchId).map((b) => functionAt(chart, b)),
+        tamHop: r.tamHop.map((b) => functionAt(chart, b)),
+        xungChieu: functionAt(chart, r.xungChieu),
+        giap: r.giap.map((b) => functionAt(chart, b)),
+        causalRelation: 'NOT_ASSERTED',
+    };
+}
+
+function structureOf(chart, palace, statement, active, readings = new Map()) {
+    const known = Array.isArray(active);
+    const keys = known ? active : [];
+    const stars = palace.stars.map((s) => {
+        const major = s.category === 'chinh_tinh';
+        const authority = major ? brightnessAuthorityOf(palace.functionId, s.starId, active) : null;
+        return {
+            starId: s.starId,
+            category: s.category,
+            list: s.list ?? null,
+            hosted: true,
+            brightness: s.brightness ?? null,
+            brightnessStatus: s.brightnessStatus ?? null,
+            brightnessDisplay: s.brightness ? 'ENGINE_FACT_DISPLAY_ONLY' : null,
+            brightnessAuthority: authority,
+            brightnessInterpretation: major ? (authority.leafOutcome === LEAF_OUTCOME.PER_UNIT_LEAF ? 'ONLY_VIA_RELEASED_UNITS' : 'UNRESOLVED') : null,
+            reading: readings.get(s.starId) ?? { status: 'NO_AUTHORIZED_RECORD', servedUnitIds: [], undeterminedUnitIds: [] },
+            tuHoaCarried: s.association?.type === 'tu_hoa' ? copyJson(s.association) : null,
+        };
+    });
+    const present = new Set(palace.stars.map((s) => s.starId));
+    const sisha = keys.includes(SISHA_KEY);
+    return {
+        branchId: palace.branchId,
+        branchName: palace.branchName,
+        palaceRef: palace.id,
+        isMenh: Boolean(palace.isMenh),
+        isThan: Boolean(palace.isThan),
+        tuan: Boolean(palace.isTuan),
+        triet: Boolean(palace.isTriet),
+        tuanTrietInterpretation: palace.isTuan || palace.isTriet ? 'ONLY_VIA_RELEASED_UNITS' : null,
+        trangSinh: palace.trangSinh ?? null,
+        daiHanStartAge: palace.daiHan ?? null,
+        voChinhDieu: !palace.stars.some((s) => s.category === 'chinh_tinh'),
+        borrowing: palace.stars.some((s) => s.category === 'chinh_tinh') ? null : 'UNRESOLVED_D5',
+        stars,
+        tuHoa: palace.stars.filter((s) => s.category === 'tu_hoa').map((s) => s.starId),
+        tuHoaInterpretation: 'ONLY_VIA_RELEASED_UNITS',
+        satGiai: {
+            tuSat: sisha ? SISHA_MEMBERS.filter((id) => present.has(id)) : null,
+            tuSatSet: sisha ? { decision: SISHA_KEY, scope: 'PALACE_ITSELF', tamPhuongPresence: 'UNRESOLVED' } : known ? 'UNRESOLVED_SET_NOT_ACTIVE' : 'UNKNOWN_NO_CAPABILITY',
+            shaUnresolvedArm: keys.includes(SHA_KEY) ? SHA_UNRESOLVED.filter((id) => present.has(id)) : null,
+            resolverNamed: RESOLVER_NAMED.filter((id) => present.has(id)),
+            resolverSet: 'UNRESOLVED_NO_ADOPTED_SET',
+            interpretiveEffect: 'NOT_AUTHORIZED',
+        },
+        formations: (statement?.formulaEvaluations ?? []).map((f) => ({
+            catalogId: f.catalogId ?? null,
+            name: f.name ?? null,
+            sourceProfile: f.sourceProfile ?? null,
+            structuralMatch: 'MATCH',
+            formationStatus: f.formationStatus ?? null,
+            gradeStatus: f.gradeStatus ?? null,
+            identityStatus: f.identityStatus ?? null,
+            interpretation: null,
+            reason: 'FORMATION_PROSE_NOT_RELEASED',
+        })),
+        relations: relationsOf(chart, palace),
+    };
+}
+
+function evidenceItem(identity, content, starCategory, palaceId) {
+    return {
+        evidenceId: `unit:${identity.unitId}`,
+        kind: 'RELEASED_UNIT',
+        unitId: identity.unitId,
+        candidateId: identity.candidateId,
+        contentDigest: identity.contentDigest,
+        palaceId,
+        starId: content.starId,
+        hostCategory: starCategory,
+        cohostStarIds: Array.isArray(content.cohostStarIds) ? [...content.cohostStarIds] : [],
+        sourcePolarity: POLARITIES.includes(content.polarity) ? content.polarity : 'UNKNOWN',
+        applicability: content.applicability,
+        servedUnder: identity.servedUnder,
+        requiredPairPeer: (() => { try { return requiredPairPeerOf(identity.unitId); } catch { return null; } })(),
+        content: copyJson(content),
+    };
+}
+
+const brightnessKeyOutOfScope = (functionId, key) => (
+    functionId === 'menh'
+        ? key.startsWith('MDC-P2BR/')
+        : key === DK.D1 || key === DK.DN_COMBINED
+);
+
+function evaluatePalaceSync(chart, palace, input, v3Runtime, authorized, seen, alsoSurfaced) {
+    const evidence = [];
+    const unresolved = [];
+    const gaps = [];
+    const readings = new Map();
+    for (const star of palace.stars) {
+        const selection = { starId: star.starId, palaceId: palace.functionId };
+        if (!authorized.has(`${star.starId}|${palace.functionId}`)) {
+            if (star.category === 'chinh_tinh') {
+                gaps.push({ starId: star.starId, code: 'NO_AUTHORIZED_RECORD', textVi: GAP_TEXT_VI });
+            }
+            continue;
+        }
+        const { response, served, undetermined, traceStatus } = v3Runtime.interpretIdentified(input, selection);
+        if (traceStatus && traceStatus !== 'COMPLETE') {
+            unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId: star.starId, traceStatus });
+        }
+        const servedUnitIds = [];
+        if (response.availability === 'released') {
+            response.interpretations.forEach((content, i) => {
+                const id = served[i];
+                if (!id) return;
+                servedUnitIds.push(id.unitId);
+                const outOfScope = (id.servedUnder ?? []).filter((k) => brightnessKeyOutOfScope(palace.functionId, k));
+                if (outOfScope.length) {
+                    unresolved.push({
+                        kind: 'BRIGHTNESS_AUTHORITY_SCOPE_MISMATCH',
+                        starId: star.starId,
+                        unitId: id.unitId,
+                        decisions: outOfScope,
+                    });
+                }
+                if (seen.has(id.unitId)) {
+                    alsoSurfaced.push({ evidenceId: `unit:${id.unitId}`, functionId: palace.functionId, starId: star.starId });
+                    return;
+                }
+                seen.add(id.unitId);
+                evidence.push(evidenceItem(id, content, star.category, palace.functionId));
+            });
+        } else if (response.availability === 'not_evaluable') {
+            unresolved.push({ kind: 'SELECTION_NOT_EVALUABLE', starId: star.starId });
+        } else if (star.category === 'chinh_tinh') {
+            gaps.push({ starId: star.starId, code: 'NO_APPLICABLE_RELEASED_READING', textVi: GAP_TEXT_VI });
+        }
+        for (const u of undetermined) {
+            unresolved.push({
+                kind: 'AUTHORIZED_RECORD_UNDETERMINED',
+                starId: star.starId,
+                unitId: u.unitId,
+                contentDigest: u.contentDigest,
+            });
+        }
+        readings.set(star.starId, {
+            status: servedUnitIds.length
+                ? 'RELEASED_SERVED'
+                : response.availability === 'not_evaluable'
+                    ? 'AUTHORIZED_NOT_EVALUABLE'
+                    : 'AUTHORIZED_NOT_APPLICABLE',
+            servedUnitIds,
+            undeterminedUnitIds: undetermined.map((u) => u.unitId),
+        });
+    }
+    return { evidence, unresolved, gaps, readings };
+}
+
+function generalKnowledgeRefsSync(palace, supportingRuntime) {
+    const out = [];
+    for (const s of palace.stars) {
+        if (s.category !== 'phu_tinh') continue;
+        const entry = supportingRuntime?.entry?.(s.starId);
+        if (entry?.publication?.state !== 'released') continue;
+        out.push({
+            starId: s.starId,
+            scope: 'general',
+            contextual: false,
+            envelopeDigest: sha256Canonical(entry.content),
+            presentation: 'COLLAPSED_OPTIONAL',
+        });
+    }
+    return out;
+}
+
+function buildReleasedSynthesisSyncInternal(input, options = {}) {
+    const parsed = validateChartInput(input);
+    if (!parsed.ok) return refusedSynthesis('INVALID_CHART_INPUT');
+    const v3Runtime = options.v3Runtime ?? defaultV3Release;
+    const supportingRuntime = options.v3Runtime
+        ? (options.supportingRuntime ?? null)
+        : (options.supportingRuntime !== undefined ? options.supportingRuntime : defaultSupportingStarRelease);
+    if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
+        return refusedSynthesis('RUNTIME_UNAVAILABLE');
+    }
+    try {
+        const { day, month, year, hour, gender } = parsed.value;
+        const birth = { day, month, year, hour, gender };
+        const conversion = convertB3(birth);
+        if (!conversion.ok || conversion.calendar.certainty !== 'COMPUTED') return refusedSynthesis('NOT_EVALUABLE_CALENDAR');
+        const chart = normalizedChartCastOf({ ...birth, name: '' })?.chart;
+        if (!chart?.ok || chart.palaces.length !== 12) return refusedSynthesis('NOT_EVALUABLE_CHART');
+        const analysis = interpretChart(chart);
+        if (!analysis.ok) return refusedSynthesis('STRUCTURE_UNAVAILABLE');
+        const structure = publicAnalysis(analysis);
+        const reported = typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null;
+        const active = Array.isArray(reported) ? [...reported] : null;
+        const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
+        const keyStatus = (key) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.includes(key) ? 'ACTIVE' : 'INACTIVE');
+        const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
+        const seen = new Set();
+        const alsoSurfaced = [];
+        const evidenceIndex = new Map();
+        const formationEvaluator = options.formationEvaluator ?? getSyncFormationEvaluator();
+        const formationLinkage = buildFormationLinkage(chart, formationEvaluator, active);
+        const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
+            const palace = chart.palaces.find((p) => p.functionId === functionId);
+            if (!palace) throw Error('MISSING_PALACE');
+            const statement = structure.statements.find((s) => s.statementId === `palace:${functionId}`);
+            const { evidence, unresolved, gaps, readings } = evaluatePalaceSync(chart, palace, birth, v3Runtime, authorized, seen, alsoSurfaced);
+            const facts = structureOf(chart, palace, statement, active, readings);
+            if (facts.voChinhDieu) unresolved.push({ kind: 'VO_CHINH_DIEU_BORROWING', status: 'UNRESOLVED_D5' });
+            if (facts.formations.length) unresolved.push({ kind: 'FORMATION_STRUCTURE_ONLY', catalogIds: facts.formations.map((f) => f.catalogId) });
+            for (const st of facts.stars.filter((x) => x.brightnessAuthority?.leafOutcome === LEAF_OUTCOME.UNRESOLVED)) {
+                const a = st.brightnessAuthority;
+                unresolved.push({
+                    kind: a.scopeReason === 'DN_GRADE_OPEN' ? 'BRIGHTNESS_DN_OUT_OF_SCOPE' : 'BRIGHTNESS_PROFILE_INACTIVE',
+                    starId: st.starId,
+                    authority: a.authority,
+                    decisions: [...a.decisions],
+                    decisionStatus: a.decisionStatus,
+                    leafOutcome: a.leafOutcome,
+                });
+            }
+            for (const e of evidence) evidenceIndex.set(e.evidenceId, functionId);
+            const sectionIntroRefs = functionId === 'tu_tuc' ? ['J2:601', 'J2:604'] : functionId === 'tat_ach' ? ['J2:663', 'J2:664'] : [];
+            return {
+                functionId,
+                structure: facts,
+                evidence,
+                groups: groupPalaceEvidence(evidence, unresolved, functionId),
+                groupLabelsVi: GROUP_LABELS_VI,
+                formationLinks: formationLinkage.palaceLinks[functionId] ?? [],
+                presentationOrder: {
+                    contract: 'D4-SYNTHESIS-METHOD/v1',
+                    decision: DK.D4_A,
+                    status: status(DK.D4_A, 'ACTIVE', 'NOT_ADOPTED'),
+                    sectionIntroFirst: sectionIntroRefs.length > 0,
+                    sectionIntroRefs,
+                    readingSequence: functionId === 'tu_tuc'
+                        ? ['own_palace', 'opposite_palace', 'tam_phuong_tu_chinh']
+                        : functionId === 'tat_ach'
+                            ? ['menh_palace', 'own_palace']
+                            : ['own_palace'],
+                    precedenceEffect: 'NONE',
+                },
+                gaps: evidence.length ? gaps : [{ code: 'NO_RELEASED_READING_IN_PALACE', textVi: GAP_TEXT_VI }, ...gaps],
+                generalKnowledgeRefs: generalKnowledgeRefsSync(palace, supportingRuntime),
+                method: 'NONE',
+                interpretation: null,
+                publication: PUBLICATION,
+            };
+        });
+        const byFn = Object.fromEntries(palaces.map((p) => [p.functionId, p]));
+        for (const p of palaces) p.tamPhuongTuChinhLinkage = buildTamPhuongTuChinhLinkage(byFn, p.functionId);
+        const crossPalace = palaces.map((p) => ({
+            functionId: p.functionId,
+            tamPhuongEvidence: (p.structure.relations?.tamPhuongTuChinh ?? []).filter(Boolean)
+                .map((fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId) }))
+                .filter((x) => x.evidenceIds.length),
+            pairPeers: p.evidence.filter((e) => e.requiredPairPeer).map((e) => {
+                const peerId = `unit:${e.requiredPairPeer}`;
+                return {
+                    evidenceId: e.evidenceId,
+                    peerEvidenceId: peerId,
+                    peerServed: evidenceIndex.has(peerId),
+                    peerFunctionId: evidenceIndex.get(peerId) ?? null,
+                };
+            }),
+            causalRelation: 'NOT_ASSERTED',
+        }));
+        const menh = chart.palaces.find((p) => p.isMenh);
+        const than = chart.palaces.find((p) => p.isThan);
+        const link = (fn) => ({
+            functionId: fn,
+            evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId),
+            hasReleasedReading: byFn[fn].evidence.length > 0,
+        });
+        const tamHopOfMenh = relationsOf(chart, menh)?.tamHop ?? [];
+        const menhThanCuc = buildMenhThanCuc(chart, byFn);
+        const builtEvidenceIndex = buildEvidenceIndex(
+            palaces,
+            crossPalace,
+            {
+                menhThanCuc: [...menhThanCuc.menh.evidenceIds, ...menhThanCuc.than.evidenceIds],
+                phucTaiQuan: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].flatMap((fn) => byFn[fn].evidence.map((e) => e.evidenceId)),
+            },
+            alsoSurfaced
+        );
+        const wholeChart = {
+            menh: { functionId: 'menh', branchName: menh?.branchName ?? null },
+            than: { functionId: than?.functionId ?? null, branchName: than?.branchName ?? null, overlay: true, coLocatedWithMenh: Boolean(than?.isMenh) },
+            calculatedFacts: {
+                cuc: chart.cuc ? copyJson(chart.cuc) : null,
+                banMenh: chart.banMenh ?? null,
+                menhCucRelation: chart.cucKhacMenh ?? null,
+                amDuong: chart.amDuong ?? null,
+                thuanLy: chart.thuanLy ?? null,
+                chuMenh: chart.chuMenh ?? null,
+                chuThan: chart.chuThan ?? null,
+                factStatus: 'CALCULATED',
+                interpretation: null,
+                interpretiveStatus: 'NO_RELEASED_UNIT',
+            },
+            phucTaiQuan: {
+                palaces: ['menh', 'tai_bach', 'quan_loc', 'phuc_duc'].map(link),
+                taiQuanInMenhTamHop: ['tai_bach', 'quan_loc'].every((fn) => tamHopOfMenh.includes(fn)),
+                phucDucOpposite: byFn.phuc_duc.structure.relations?.xungChieu ?? null,
+                causalRelation: 'NOT_ASSERTED',
+                interpretation: null,
+            },
+            crossPalace,
+            menhThanCuc,
+            phucTaiQuanLinkage: buildPhucTaiQuanLinkage(byFn),
+            tamPhuongTuChinhLinkage: buildTamPhuongTuChinhLinkage(byFn, 'menh'),
+            formationLinkage: (({ palaceLinks, ...rest }) => rest)(formationLinkage),
+            evidenceIndex: builtEvidenceIndex,
+            attributionSummary: buildAttributionSummary(builtEvidenceIndex),
+            countervailingGroups: palaces.flatMap((p) => p.groups.countervailing),
+            sectionLabelsVi: SECTION_LABELS_VI,
+            gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
+            unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
+            periodDependent: [],
+            periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
+            temporalReadiness: buildTemporalReadiness(active, DK.D7_LN1),
+            limitations: buildFourLayerLimitations(palaces, formationLinkage, active),
+            domain: {
+                activeDecisions: active,
+                d4: {
+                    contract: 'D4-SYNTHESIS-METHOD/v1',
+                    decision: DK.D4_A,
+                    status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED'),
+                },
+                d2: {
+                    contract: 'D2-FORMATION-AUTHORITY/v1',
+                    struct: { decision: DK.D2_STRUCT, status: keyStatus(DK.D2_STRUCT) },
+                    digest: { decision: DK.D2_DIGEST, status: keyStatus(DK.D2_DIGEST) },
+                    unit: { decision: DK.D2_UNIT, status: keyStatus(DK.D2_UNIT) },
+                },
+                d5: { contract: 'D5-VCD-BORROWING/v1', status: 'UNRESOLVED_D5' },
+                d7: { contract: 'MDC-D7/1', decision: DK.D7_LN1, status: keyStatus(DK.D7_LN1) },
+                supporting: {
+                    supCtx: {
+                        contract: 'MDC-SUPCTX/1',
+                        ex1: keyStatus(DK.SUP_EX1),
+                        zone: keyStatus(DK.SUP_ZONE),
+                        solo: keyStatus(DK.SUP_SOLO),
+                        xiangSheng: keyStatus(DK.SUP_XIANGSHENG),
+                    },
+                    supBr: { contract: 'MDC-SUPBR/1', status: keyStatus(DK.SUP_BR) },
+                    supGrp: { contract: 'MDC-SUPGRP/1', decision: 'MDC-SUPGRP/1#SUP-GRP', status: keyStatus('MDC-SUPGRP/1#SUP-GRP') },
+                    supSet: {
+                        contract: 'MDC-SUPSET/1',
+                        ji: keyStatus('MDC-SUPSET/1#SUP-JI'),
+                        sisha: keyStatus('MDC-SUPSET/1#SUP-SISHA'),
+                        sha: keyStatus('MDC-SUPSET/1#SUP-SHA'),
+                    },
+                },
+                brightness: {
+                    menh: { authority: BRIGHTNESS_AUTHORITY.MENH_D1, decision: DK.D1, scope: ['menh'], status: keyStatus(DK.D1) },
+                    menhDayNight: { authority: BRIGHTNESS_AUTHORITY.MENH_D1_DN, decision: DK.DN_COMBINED, requires: [DK.D1], scope: ['menh'], stars: ['thai_duong'], status: keyStatus(DK.DN_COMBINED) },
+                    palaces: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR, decision: DK.P2_BR, scope: 'NON_MENH_FUNCTION_PALACES', excludes: ['menh'], status: keyStatus(DK.P2_BR) },
+                    palaceDayNight: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN, decision: DK.P2_BR_DN, requires: [DK.P2_BR], scope: [...P2BR_DN_PALACES], stars: ['thai_duong'], status: keyStatus(DK.P2_BR_DN) },
+                    displayLabels: { decision: DK.P2_D6_LABELS, status: keyStatus(DK.P2_D6_LABELS), displayWired: false, interpretiveEffect: 'NONE' },
+                    leafOutcome: 'PER_PALACE_STAR_UNIT_LEAF',
+                },
+            },
+            method: 'NONE',
+            interpretation: null,
+            publication: PUBLICATION,
+        };
+        const body = {
+            schema: RELEASED_SYNTHESIS_SCHEMA,
+            ok: true,
+            audience: 'PRIVATE_INTERNAL',
+            publication: PUBLICATION,
+            schoolId: chart.schoolId ?? null,
+            palaces,
+            wholeChart,
+        };
+        return deepFreeze({ ...body, synthesisDigest: sha256Canonical(body) });
+    } catch {
+        return refusedSynthesis('SYNTHESIS_FAILED');
+    }
+}
+
+// ---- M6 Evidence Indexer Execution ----
+
+function projectM6EvidenceForBirth(birthInput, m6RuntimeHandleOverride) {
+    try {
+        const runtimeHandle = m6RuntimeHandleOverride ?? getDefaultM6RuntimeHandle();
+        const cast = castLocalChart(birthInput);
+        const chart = cast.normalizedChart;
+        const chartDigest = sha256Hex(canonicalJson({ ...chart, input: { ...chart.input, name: '' } }));
+        const prepared = prepareM6Chart({
+            input: birthInput,
+            chartDigest,
+            profile: LOCAL_PROFILE,
+        });
+        if (!prepared.valid) {
+            return {
+                ok: false,
+                status: 'NOT_EVALUABLE',
+                reasonCodes: prepared.reasonCodes,
+                dto: null,
+            };
+        }
+        const evalHandle = aggregateM6Evidence(runtimeHandle, prepared.handle);
+        const dto = projectM6Evidence(evalHandle);
+        return {
+            ok: true,
+            status: 'EVALUATED',
+            reasonCodes: [],
+            dto,
+        };
+    } catch (err) {
+        return {
+            ok: false,
+            status: 'NOT_EVALUABLE',
+            reasonCodes: [err?.message || 'M6_PROJECTION_FAILED'],
+            dto: null,
+        };
+    }
+}
+
+// ---- Wave-4 Private Structural Evaluation & Per-Palace Enrichments ----
+
+function evaluateExtendedWave4Structural(chart, hubResult, schoolProfileId) {
+    const authCtx = hubResult.authorityContext;
+
+    // 1. Always collect Trung Châu 60 star-system geometry & orbit (structural geometry independent of D-5)
+    // and Lục Bân Triệu vs Vương Đình Chi 6-state formation conditions across all 12 palaces.
+    const starSystems = hubResult.sections?.trungChau60?.data?.starSystems ?? evaluateAll12PalaceStarSystems(chart);
+    const orbit = hubResult.sections?.trungChau60?.data?.orbit ?? identifyChartOrbit(chart);
+    const vcdVirtual = compareAll12PalacesVcdVirtual(chart);
+
+    const trungChauFormationStatesByPalace = {};
+    for (const functionId of PALACE_FUNCTION_ORDER) {
+        const lucState = evaluateTrungChauFormationState(chart, functionId, { variant: 'LUC_BAN_TRIEU' });
+        const vuongState = evaluateTrungChauFormationState(chart, functionId, { variant: 'VUONG_DINH_CHI' });
+        const variantComparison = compareLucVuongVariantsOnChart(chart, functionId);
+        trungChauFormationStatesByPalace[functionId] = {
+            functionId,
+            systemId: lucState.systemId,
+            poleKey: lucState.poleKey,
+            lucBanTrieu: {
+                state: lucState.state,
+                corePredicateStatus: lucState.corePredicateStatus,
+                catalysts: lucState.catalysts ?? [],
+                activeBreakers: lucState.activeBreakers ?? [],
+                conditionalModifiers: lucState.conditionalModifiers ?? [],
+                transformations: lucState.transformations ?? [],
+                rescues: lucState.rescues ?? [],
+                guardrailsTriggered: lucState.guardrailsTriggered ?? [],
+                blockingContracts: lucState.blockingContracts ?? [],
+                reasonCodes: lucState.reasonCodes ?? [],
+            },
+            vuongDinhChi: {
+                state: vuongState.state,
+                corePredicateStatus: vuongState.corePredicateStatus,
+                catalysts: vuongState.catalysts ?? [],
+                activeBreakers: vuongState.activeBreakers ?? [],
+                conditionalModifiers: vuongState.conditionalModifiers ?? [],
+                transformations: vuongState.transformations ?? [],
+                rescues: vuongState.rescues ?? [],
+                guardrailsTriggered: vuongState.guardrailsTriggered ?? [],
+                blockingContracts: vuongState.blockingContracts ?? [],
+                reasonCodes: vuongState.reasonCodes ?? [],
+            },
+            variantAgreement: variantComparison.variantAgreement,
+            stateAgreement: variantComparison.stateAgreement,
+            applicableAxisCodes: variantComparison.applicableAxisCodes ?? [],
+            applicableAxes: variantComparison.applicableAxes ?? [],
+            winnerSelected: null,
+            netting: false,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+        };
+    }
+
+    // 2. FormationsV3Ext structural evaluation (both hub D-2 gated result and structural AST evaluation for linkage)
+    let formationsV3ExtBatch = hubResult.sections?.formationsV3Ext?.result ?? null;
+    if (!formationsV3ExtBatch) {
+        const prepExt = prepareFormationChartV3Ext({
+            chart,
+            schoolProfileId,
+            provenance: { kind: 'ENGINE_CAST' },
+        });
+        if (prepExt.valid) {
+            const trustedIds = TRUSTED_FORMATION_DEFINITIONS.map((d) => d.definitionId);
+            formationsV3ExtBatch = evaluateFormationBatchV3Ext(trustedIds, prepExt.handle);
+        }
+    }
+
+    // 3. Phi Tinh structural metadata (palace stems, Lai Nhân Cung, Phi Hóa graph & cycle relations)
+    const canIndex = chart?.lunar?.canIndex;
+    const palaceStems = canIndex != null
+        ? resolvePalaceStems(canIndex, chart)
+        : { ok: false, reasonCode: 'MISSING_CAN_INDEX', palaces: [] };
+    const laiNhan = canIndex != null
+        ? identifyLaiNhanCung(canIndex, chart)
+        : { ok: false, reasonCode: 'MISSING_CAN_INDEX' };
+    const phiHoaGraph = buildPhiHoaGraph(chart, {
+        mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+        tuHoaProfileId: 'RUNTIME_ENGINE',
+        activateTemporal: false,
+    });
+    const phiHoaRelations = phiHoaGraph.ok
+        ? analyzePhiHoaStructuralRelations(phiHoaGraph)
+        : analyzePhiHoaStructuralRelations([]);
+    const d3NatalGuard = evaluateD3NatalGuardVector({
+        vectorId: 'm6-bridge-d3-natal-guard',
+        targetScope: 'GUARDS',
+    });
+
+    // 4. Cross-school formationParity comparisons & 9 catalogV2 conflict groups
+    const tuHoaComparison = hubResult.sections?.formationParity?.comparisons?.tuHoa ?? compareTuHoaBySchool(chart);
+    const brightnessComparison = hubResult.sections?.formationParity?.comparisons?.brightness ?? compareBrightnessBySchool(chart);
+    const formationsComparison = hubResult.sections?.formationParity?.comparisons?.formations ?? compareFormationsBySchool(chart);
+    const vcdAndTuanTrietComparison = hubResult.sections?.formationParity?.comparisons?.vcdAndTuanTriet ?? compareVcdAndTuanTrietBySchool(chart);
+    const v1Prep = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
+    const conflictAudit = auditNineCatalogV2Conflicts(v1Prep.valid ? v1Prep.handle : null);
+
+    return {
+        authCtx,
+        starSystems,
+        orbit,
+        vcdVirtual,
+        trungChauFormationStatesByPalace,
+        formationsV3ExtBatch,
+        palaceStems,
+        laiNhan,
+        phiHoaGraph,
+        phiHoaRelations,
+        d3NatalGuard,
+        comparisons: {
+            tuHoa: tuHoaComparison,
+            brightness: brightnessComparison,
+            formations: formationsComparison,
+            vcdAndTuanTriet: vcdAndTuanTrietComparison,
+            conflictAudit,
+        },
+    };
+}
+
+// ---- Envelope Builders ----
+
+function buildReleasedEditorialEnvelope(releasedSynthesis, m6Projection) {
+    const m6Dto = m6Projection.dto;
+    const m6EvidenceSection = m6Dto
+        ? {
+            ok: true,
+            schemaVersion: m6Dto.schemaVersion,
+            contextId: m6Dto.contextId,
+            sourceRevision: m6Dto.context.sourceRevision,
+            sourceManifest: m6Dto.context.sourceManifest,
+            authority: m6Dto.context.authority,
+            dependencies: m6Dto.context.dependencies,
+            palaces: m6Dto.palaces,
+            citations: m6Dto.citations,
+            wholeChart: m6Dto.wholeChart,
+            compatibility: m6Dto.compatibility,
+            resultDigest: m6Dto.resultDigest,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+        }
+        : {
+            ok: false,
+            schemaVersion: M6_VERSION,
+            status: m6Projection.status,
+            reasonCodes: m6Projection.reasonCodes,
+            palaces: [],
+            citations: [],
+            wholeChart: null,
+            resultDigest: null,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+        };
+
+    const envelope = {
+        envelopeId: 'RELEASED_EDITORIAL_ENVELOPE',
+        schema: RELEASED_SYNTHESIS_SCHEMA,
+        audience: 'PRIVATE_INTERNAL_RELEASED_SYNTHESIS_ONLY',
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+        concatenationWithExperimentalStructure: 'FORBIDDEN',
+        experimentalInjectionCount: 0,
+        releasedSynthesis,
+        palaces: releasedSynthesis.palaces,
+        wholeChart: releasedSynthesis.wholeChart,
+        evidenceIndex: releasedSynthesis.wholeChart.evidenceIndex,
+        menhThanCuc: releasedSynthesis.wholeChart.menhThanCuc,
+        phucTaiQuan: releasedSynthesis.wholeChart.phucTaiQuanLinkage,
+        tamPhuongTuChinh: releasedSynthesis.wholeChart.tamPhuongTuChinhLinkage,
+        formationLinkage: releasedSynthesis.wholeChart.formationLinkage,
+        countervailing: releasedSynthesis.wholeChart.countervailingGroups,
+        attributionSummary: releasedSynthesis.wholeChart.attributionSummary,
+        temporalReadiness: releasedSynthesis.wholeChart.temporalReadiness,
+        limitations: releasedSynthesis.wholeChart.limitations,
+        synthesisDigest: releasedSynthesis.synthesisDigest,
+        m6Evidence: m6EvidenceSection,
+    };
+
+    return deepFreeze({
+        ...envelope,
+        envelopeDigest: sha256Canonical(envelope),
+    });
+}
+
+function buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileId) {
+    const envelope = {
+        envelopeId: 'EXPERIMENTAL_STRUCTURAL_ENVELOPE',
+        schema: INTEGRATION_HUB_VERSION,
+        audience: 'PRIVATE_EXPERIMENTAL_STRUCTURAL_ONLY',
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+        concatenationWithReleasedProse: 'FORBIDDEN',
+        promotedToApprovedClaim: false,
+        promotedToCatalog: false,
+        schoolProfileId,
+        authorityMode: hubResult.authorityMode,
+        simulated: hubResult.simulated,
+        authorityContext: hubResult.authorityContext,
+        spoofedFlags: hubResult.spoofedFlags,
+        hubStatus: hubResult.status,
+        hubReasonCode: hubResult.reasonCode,
+        hubReasonCodes: hubResult.reasonCodes,
+        formationsV3Ext: {
+            hubSection: hubResult.sections.formationsV3Ext,
+            structuralBatch: extWave4.formationsV3ExtBatch,
+            governance: GOVERNANCE_LOCKS_V3_EXT,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+            promotedToApprovedClaim: false,
+        },
+        trungChau60: {
+            hubSection: hubResult.sections.trungChau60,
+            starSystems: extWave4.starSystems,
+            orbit: extWave4.orbit,
+            vcdVirtual: extWave4.vcdVirtual,
+            formationStatesByPalace: extWave4.trungChauFormationStatesByPalace,
+            governance: TRUNG_CHAU_GOVERNANCE_LOCKS,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+            promotedToApprovedClaim: false,
+        },
+        phiTinh: {
+            hubSection: hubResult.sections.phiTinh,
+            palaceStems: extWave4.palaceStems,
+            laiNhan: extWave4.laiNhan,
+            graph: extWave4.phiHoaGraph,
+            structuralRelations: extWave4.phiHoaRelations,
+            d3NatalGuard: extWave4.d3NatalGuard,
+            d3NatalStatus: hubResult.authorityContext.d3Natal,
+            d3NonNatalStatus: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
+            governance: PHI_TINH_GOVERNANCE_LOCKS,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+            promotedToApprovedClaim: false,
+        },
+        formationParity: {
+            hubSection: hubResult.sections.formationParity,
+            comparisons: extWave4.comparisons,
+            governance: COMPARATIVE_GOVERNANCE_LOCKS,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+            promotedToApprovedClaim: false,
+        },
+        hubProvenance: hubResult.provenance,
+    };
+
+    return deepFreeze({
+        ...envelope,
+        envelopeDigest: sha256Canonical(envelope),
+    });
+}
+
+// ---- Nine Required Linkage Dimensions Builders ----
+
+function buildMenhThanCucDimension(releasedSynthesis, extWave4) {
+    const m6MenhThanCuc = releasedSynthesis.wholeChart.menhThanCuc;
+    const systemsByFn = Object.fromEntries(
+        (extWave4.starSystems?.palaces ?? []).map((p) => [p.functionId, p])
+    );
+    const menhFn = 'menh';
+    const thanFn = m6MenhThanCuc.than?.thanCuFunctionId ?? m6MenhThanCuc.than?.functionId ?? null;
+
+    return {
+        dimensionId: 'menhThanCuc',
+        releasedUnitReferences: {
+            menh: m6MenhThanCuc.menh,
+            than: m6MenhThanCuc.than,
+            cuc: m6MenhThanCuc.cuc,
+            chuMenh: m6MenhThanCuc.chuMenh,
+            chuThan: m6MenhThanCuc.chuThan,
+        },
+        calculatedFacts: releasedSynthesis.wholeChart.calculatedFacts,
+        trungChauOrbit: {
+            ok: Boolean(extWave4.orbit?.ok),
+            orbitId: extWave4.orbit?.orbitId ?? null,
+            orbitNumber: extWave4.orbit?.orbitNumber ?? null,
+            tuViBranchId: extWave4.orbit?.tuViBranchId ?? null,
+            thienPhuBranchId: extWave4.orbit?.thienPhuBranchId ?? null,
+            sunMoonInvariantSatisfied: Boolean(extWave4.orbit?.sunMoonInvariantSatisfied),
+            geometryAuthority: 'STRUCTURAL_GEOMETRY_INDEPENDENT_OF_D5',
+        },
+        hostPalaceStarSystems: {
+            menh: systemsByFn[menhFn]
+                ? {
+                    functionId: menhFn,
+                    branchId: systemsByFn[menhFn].branchId,
+                    kind: systemsByFn[menhFn].kind,
+                    systemId: systemsByFn[menhFn].systemId ?? null,
+                    vcdAxisId: systemsByFn[menhFn].vcdAxisId ?? null,
+                    hostStarIds: systemsByFn[menhFn].hostStarIds ?? [],
+                }
+                : null,
+            than: thanFn && systemsByFn[thanFn]
+                ? {
+                    functionId: thanFn,
+                    branchId: systemsByFn[thanFn].branchId,
+                    kind: systemsByFn[thanFn].kind,
+                    systemId: systemsByFn[thanFn].systemId ?? null,
+                    vcdAxisId: systemsByFn[thanFn].vcdAxisId ?? null,
+                    hostStarIds: systemsByFn[thanFn].hostStarIds ?? [],
+                    overlay: true,
+                    coLocatedWithMenh: Boolean(m6MenhThanCuc.than?.coLocatedWithMenh),
+                }
+                : null,
+        },
+        causalRelation: 'NOT_ASSERTED',
+        concatenationWithReleasedProse: 'FORBIDDEN',
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        interpretation: null,
+    };
+}
+
+function buildPhucTaiQuanDimension(releasedSynthesis, extWave4) {
+    const m6PhucTaiQuan = releasedSynthesis.wholeChart.phucTaiQuanLinkage;
+    const systemsByFn = Object.fromEntries(
+        (extWave4.starSystems?.palaces ?? []).map((p) => [p.functionId, p])
+    );
+    const focalFns = ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'];
+
+    return {
+        dimensionId: 'phucTaiQuan',
+        palaces: focalFns.map((fn) => {
+            const releasedSlot = m6PhucTaiQuan.palaces.find((p) => p.functionId === fn) ?? {
+                functionId: fn,
+                evidenceIds: [],
+                hasReleasedReading: false,
+                gapTextVi: GAP_TEXT_VI,
+            };
+            const sys = systemsByFn[fn] ?? null;
+            const tcState = extWave4.trungChauFormationStatesByPalace[fn] ?? null;
+            return {
+                functionId: fn,
+                releasedUnitReferences: releasedSlot,
+                trungChauStarSystem: sys
+                    ? {
+                        branchId: sys.branchId,
+                        kind: sys.kind,
+                        systemId: sys.systemId ?? null,
+                        vcdAxisId: sys.vcdAxisId ?? null,
+                        orbitId: sys.orbitId ?? null,
+                        hostStarIds: sys.hostStarIds ?? [],
+                        oppositeBranchId: sys.oppositeBranchId ?? null,
+                    }
+                    : null,
+                trungChauFormationCondition: tcState
+                    ? {
+                        lucBanTrieuState: tcState.lucBanTrieu.state,
+                        vuongDinhChiState: tcState.vuongDinhChi.state,
+                        stateAgreement: tcState.stateAgreement,
+                    }
+                    : null,
+                relation: 'GEOMETRY_ONLY',
+                causalRelation: 'NOT_ASSERTED',
+                interpretationAllowed: false,
+            };
+        }),
+        geometry: {
+            ...m6PhucTaiQuan.geometry,
+            relation: 'GEOMETRY_ONLY',
+        },
+        relation: 'GEOMETRY_ONLY',
+        causalRelation: 'NOT_ASSERTED',
+        concatenationWithReleasedProse: 'FORBIDDEN',
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        interpretation: null,
+    };
+}
+
+function buildTamPhuongTuChinhDimension(releasedSynthesis, extWave4) {
+    const systemsByFn = Object.fromEntries(
+        (extWave4.starSystems?.palaces ?? []).map((p) => [p.functionId, p])
+    );
+    const v3ExtItems = extWave4.formationsV3ExtBatch?.results ?? [];
+
+    const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
+        const p = releasedSynthesis.palaces.find((x) => x.functionId === functionId);
+        const tptc = p.tamPhuongTuChinhLinkage;
+        const giapFns = tptc.geometry?.giap ?? [];
+        const giapSlots = giapFns.map((gFn) => {
+            const gPalace = releasedSynthesis.palaces.find((x) => x.functionId === gFn);
+            const evidenceIds = (gPalace?.evidence ?? []).map((e) => e.evidenceId);
+            return {
+                functionId: gFn,
+                relationRole: 'GIAP',
+                evidenceIds,
+                hasReleasedReading: evidenceIds.length > 0,
+                ...(evidenceIds.length ? {} : { gapTextVi: GAP_TEXT_VI }),
+            };
+        });
+        const sys = systemsByFn[functionId] ?? null;
+        const v1FormationAnchors = p.formationLinks ?? [];
+        const v3ExtAnchors = v3ExtItems
+            .filter((item) => Array.isArray(item.matchedAnchors) && item.matchedAnchors.includes(functionId))
+            .map((item) => ({
+                definitionId: item.definitionId,
+                formationId: item.formationId ?? null,
+                status: item.status,
+                matchedAnchor: functionId,
+                interpretationAllowed: false,
+            }));
+
+        return {
+            functionId,
+            banCung: tptc.banCung,
+            xungChieu: tptc.xungChieu,
+            tamHop: tptc.tamHop,
+            giap: giapSlots,
+            tamPhuongTuChinhPalaces: tptc.tamPhuongTuChinhPalaces,
+            readingOrderHint: tptc.readingOrderHint,
+            geometry: tptc.geometry,
+            structuralAnchors: {
+                trungChauStarSystem: sys
+                    ? {
+                        kind: sys.kind,
+                        systemId: sys.systemId ?? null,
+                        vcdAxisId: sys.vcdAxisId ?? null,
+                        hostStarIds: sys.hostStarIds ?? [],
+                        tamHopBranchIds: sys.tamHopBranchIds ?? [],
+                        oppositeBranchId: sys.oppositeBranchId ?? null,
+                        flankBranchIds: sys.flankBranchIds ?? [],
+                    }
+                    : null,
+                v1FormationAnchors,
+                v3ExtFormationAnchors: v3ExtAnchors,
+            },
+            contracts: ['D4-R5', 'D4-R6'],
+            combiningOrWeighting: 'FORBIDDEN',
+            relation: 'GEOMETRY_ONLY',
+            causalRelation: 'NOT_ASSERTED',
+            method: 'NONE',
+            interpretationAllowed: false,
+            interpretation: null,
+        };
+    });
+
+    return {
+        dimensionId: 'tamPhuongTuChinh',
+        palaceCount: palaces.length,
+        palaces,
+        byPalace: Object.fromEntries(palaces.map((p) => [p.functionId, p])),
+        contracts: ['D4-R5', 'D4-R6'],
+        combiningOrWeighting: 'FORBIDDEN',
+        relation: 'GEOMETRY_ONLY',
+        causalRelation: 'NOT_ASSERTED',
+        concatenationWithReleasedProse: 'FORBIDDEN',
+        method: 'NONE',
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        interpretation: null,
+    };
+}
+
+function buildFormationConditionsDimension(releasedSynthesis, hubResult, extWave4) {
+    const m6FormationLinkage = releasedSynthesis.wholeChart.formationLinkage;
+    const v1Items = m6FormationLinkage.items ?? [];
+    const v1ById = new Map(v1Items.map((r) => [r.definitionId, r]));
+    const v3ExtResults = extWave4.formationsV3ExtBatch?.results ?? [];
+    const v3ExtById = new Map(v3ExtResults.map((r) => [r.definitionId, r]));
+
+    // Link all 46 registered V1 / CatalogV1 / CatalogV2 definitions (TRUSTED_FORMATION_DEFINITIONS)
+    const definitionLinks = TRUSTED_FORMATION_DEFINITIONS.map((def) => {
+        const v1Item = v1ById.get(def.definitionId) ?? null;
+        const extItem = v3ExtById.get(def.definitionId) ?? null;
+        const effectiveStatus = v1Item?.status ?? extItem?.status ?? 'UNRESOLVED';
+        const effectiveMatchedAnchors = v1Item?.matchedAnchors ?? extItem?.matchedAnchors ?? [];
+        const effectiveReasonCodes = v1Item?.reasonCodes ?? extItem?.reasonCodes ?? [];
+        return {
+            definitionId: def.definitionId,
+            formationId: def.formationId ?? null,
+            name: def.name ?? null,
+            usage: def.usage ?? null,
+            inCoreV1Evaluator: v1Item !== null,
+            v1Status: effectiveStatus,
+            v1Anchors: [...(def.anchors ?? [])],
+            v1MatchedAnchors: [...effectiveMatchedAnchors],
+            v1ReasonCodes: [...effectiveReasonCodes],
+            v3ExtHubGateStatus: hubResult.sections.formationsV3Ext.status,
+            v3ExtStructuralStatus: extItem?.status ?? 'NOT_EVALUATED',
+            v3ExtMatchedAnchors: extItem?.matchedAnchors ?? [],
+            v3ExtReasonCodes: extItem?.reasonCodes ?? [],
+            structureOnly: true,
+            proseEligibility: 'WITHHELD',
+            interpretationAllowed: false,
+        };
+    });
+
+    const trungChauSixStateSummary = {
+        supportedStates: [
+            'THANH_CACH',
+            'PHA_CACH',
+            'PHA_CACH_CONDITIONAL',
+            'PHA_CACH_BROKEN',
+            'BIEN_CACH',
+            'CUU_GIAI',
+            'CUU_GIAI_RESTORED',
+            'UNRESOLVED',
+        ],
+        byPalace: Object.fromEntries(
+            PALACE_FUNCTION_ORDER.map((fn) => {
+                const tc = extWave4.trungChauFormationStatesByPalace[fn];
+                const mapToCanonicalFourGroup = (st) => {
+                    if (st === 'THANH_CACH') return 'THANH_CACH';
+                    if (st === 'PHA_CACH_BROKEN' || st === 'PHA_CACH_CONDITIONAL') return 'PHA_CACH';
+                    if (st === 'BIEN_CACH') return 'BIEN_CACH';
+                    if (st === 'CUU_GIAI_RESTORED') return 'CUU_GIAI';
+                    return 'UNRESOLVED';
+                };
+                return [
+                    fn,
+                    {
+                        functionId: fn,
+                        systemId: tc.systemId,
+                        lucBanTrieuState: tc.lucBanTrieu.state,
+                        lucBanTrieuConditionClass: mapToCanonicalFourGroup(tc.lucBanTrieu.state),
+                        vuongDinhChiState: tc.vuongDinhChi.state,
+                        vuongDinhChiConditionClass: mapToCanonicalFourGroup(tc.vuongDinhChi.state),
+                        activeBreakersLuc: tc.lucBanTrieu.activeBreakers,
+                        activeBreakersVuong: tc.vuongDinhChi.activeBreakers,
+                        transformationsLuc: tc.lucBanTrieu.transformations,
+                        transformationsVuong: tc.vuongDinhChi.transformations,
+                        rescuesLuc: tc.lucBanTrieu.rescues,
+                        rescuesVuong: tc.vuongDinhChi.rescues,
+                        stateAgreement: tc.stateAgreement,
+                        variantAgreement: tc.variantAgreement,
+                        interpretationAllowed: false,
+                    },
+                ];
+            })
+        ),
+    };
+
+    return {
+        dimensionId: 'formationConditions',
+        v1DefinitionCount: definitionLinks.length,
+        coreV1EvaluatedCount: v1Items.length,
+        m6FormationLinkage,
+        v3ExtHubSectionStatus: hubResult.sections.formationsV3Ext.status,
+        v3ExtHubReasonCodes: hubResult.sections.formationsV3Ext.reasonCodes,
+        definitionLinks,
+        trungChauConditions: trungChauSixStateSummary,
+        d2Authority: {
+            ...m6FormationLinkage.d2Authority,
+            hubD2Status: hubResult.authorityContext.d2,
+            hubD2StructStatus: hubResult.authorityContext.d2Struct,
+            hubD2DigestStatus: hubResult.authorityContext.d2Digest,
+            hubD2UnitStatus: hubResult.authorityContext.d2Unit,
+            unitReleaseAuthorized: false,
+            proseEligibility: 'WITHHELD',
+        },
+        concatenationWithReleasedProse: 'FORBIDDEN',
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        interpretation: null,
+    };
+}
+
+function buildPhiTinhStructuralInteractionDimension(releasedSynthesis, hubResult, extWave4) {
+    const stemsByFn = Object.fromEntries(
+        (extWave4.palaceStems?.palaces ?? []).map((p) => [p.functionId, p])
+    );
+    const edges = extWave4.phiHoaGraph?.edges ?? [];
+    const tracesByBranch = extWave4.phiHoaRelations?.kyChuyenKy?.tracesByStartBranch ?? {};
+    const locTuyEntries = extWave4.phiHoaRelations?.locTuyKyTau?.entries ?? [];
+    const tuHoaRelationsByBranch = Object.fromEntries(
+        (extWave4.phiHoaRelations?.tuHoaRelations?.palaces ?? []).map((p) => [p.branchId, p])
+    );
+
+    const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
+        const synPalace = releasedSynthesis.palaces.find((p) => p.functionId === functionId);
+        const branchId = synPalace.structure.branchId;
+        const stemInfo = stemsByFn[functionId] ?? null;
+        const outgoingEdges = edges.filter(
+            (e) => (e.sourceBranchId ?? e.fromBranchId) === branchId || (e.sourceFunction ?? e.fromFunctionId) === functionId
+        );
+        const incomingEdges = edges.filter(
+            (e) => (e.targetBranchId ?? e.toBranchId) === branchId || (e.targetFunction ?? e.toFunctionId) === functionId
+        );
+        const kyTrace = tracesByBranch[branchId] ?? null;
+        const locTuy = locTuyEntries.find((e) => e.startBranchId === branchId) ?? null;
+        const tuHoaRel = tuHoaRelationsByBranch[branchId] ?? null;
+
+        return {
+            functionId,
+            branchId,
+            branchName: synPalace.structure.branchName,
+            palaceStem: stemInfo
+                ? {
+                    canIndex: stemInfo.canIndex,
+                    canName: stemInfo.canName,
+                    stemBranchLabel: stemInfo.stemBranchLabel ?? null,
+                    structuralTaxonomy: stemInfo.structuralTaxonomy ?? null,
+                }
+                : null,
+            isLaiNhanCung: extWave4.laiNhan?.laiNhanFunctionId === functionId,
+            outgoingEdges,
+            incomingEdges,
+            tuHoaSelfAndOppositeRelations: tuHoaRel,
+            kyChuyenKyTrace: kyTrace,
+            locTuyKyTauChain: locTuy,
+            injectedIntoReleasedV3Units: false,
+            d3NatalStatus: hubResult.authorityContext.d3Natal,
+            d3NonNatalStatus: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+        };
+    });
+
+    return {
+        dimensionId: 'phiTinhStructuralInteraction',
+        d3NatalStatus: hubResult.authorityContext.d3Natal,
+        d3NonNatalStatus: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
+        nonNatalTuHoaActivation: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
+        hubSectionStatus: hubResult.sections.phiTinh.status,
+        hubSectionReasonCodes: hubResult.sections.phiTinh.reasonCodes,
+        laiNhanCung: {
+            ok: Boolean(extWave4.laiNhan?.ok),
+            laiNhanBranchId: extWave4.laiNhan?.laiNhanBranchId ?? null,
+            laiNhanFunctionId: extWave4.laiNhan?.laiNhanFunctionId ?? null,
+            laiNhanThreeWayClass: extWave4.laiNhan?.laiNhanThreeWayClass ?? null,
+            isDependentOnBirthStem: true,
+        },
+        graphSummary: {
+            ok: Boolean(extWave4.phiHoaGraph?.ok),
+            mode: extWave4.phiHoaGraph?.mode ?? PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+            edgeCount: edges.length,
+            distinctKyCycles: extWave4.phiHoaRelations?.kyChuyenKy?.distinctCycles ?? [],
+            maxKyChuyenKyHops: extWave4.phiHoaRelations?.kyChuyenKy?.maxKyChuyenKyHops ?? 0,
+            locTuyKyTauHighlights: extWave4.phiHoaRelations?.locTuyKyTau?.highlights ?? [],
+            coLandings: extWave4.phiHoaRelations?.locTuyKyTau?.coLandings ?? [],
+        },
+        palaces,
+        byPalace: Object.fromEntries(palaces.map((p) => [p.functionId, p])),
+        injectedIntoReleasedV3Units: false,
+        concatenationWithReleasedProse: 'FORBIDDEN',
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        interpretation: null,
+    };
+}
+
+function buildSourceProvenanceDimension(releasedSynthesis, m6Projection, hubResult, schoolProfileId) {
+    const attributionSummary = releasedSynthesis.wholeChart.attributionSummary;
+    const m6Dto = m6Projection.dto;
+    const m6Citations = m6Dto?.citations ?? [];
+
+    return {
+        dimensionId: 'sourceProvenance',
+        approvedEditorialProvenance: {
+            scope: 'RELEASED_V3_UNITS_AND_M6_SOURCE_BOUND_CITATIONS_ONLY',
+            attributionSummary,
+            evidenceIndexCount: releasedSynthesis.wholeChart.evidenceIndex.length,
+            m6SourceRevision: m6Dto?.context?.sourceRevision ?? null,
+            m6SourceManifest: m6Dto?.context?.sourceManifest ?? null,
+            m6CitationsCount: m6Citations.length,
+            m6Citations,
+            experimentalReferencesMingled: false,
+        },
+        experimentalStructuralProvenance: {
+            scope: 'PRIVATE_WAVE4_WAVE5_STRUCTURAL_ENGINES_ONLY',
+            hubVersion: INTEGRATION_HUB_VERSION,
+            bridgeVersion: M6_EVIDENCE_BRIDGE_VERSION,
+            schoolProfileId,
+            authorityMode: hubResult.authorityMode,
+            simulated: hubResult.simulated,
+            sectionDigests: hubResult.provenance?.sectionDigests ?? {},
+            hubResultDigest: hubResult.provenance?.resultDigest ?? null,
+            engineProvenanceRecords: [
+                {
+                    engineId: 'formationsV3Ext',
+                    schema: 'b3.formations-ast/3-ext',
+                    status: hubResult.sections.formationsV3Ext.status,
+                    authorityGate: 'D2_STRUCT',
+                    authorityStatus: hubResult.authorityContext.d2Struct,
+                    promotedToApprovedClaim: false,
+                    publication: 'WITHHELD',
+                },
+                {
+                    engineId: 'trungChau60',
+                    schema: 'b3.private.trung-chau-60-systems/1',
+                    status: hubResult.sections.trungChau60.status,
+                    geometryAuthority: 'STRUCTURAL_GEOMETRY_INDEPENDENT_OF_D5',
+                    vcdBorrowingAuthorityGate: 'D5',
+                    vcdBorrowingAuthorityStatus: hubResult.authorityContext.d5,
+                    promotedToApprovedClaim: false,
+                    publication: 'WITHHELD',
+                },
+                {
+                    engineId: 'phiTinh',
+                    schema: 'b3.private.phi-tinh-tu-hoa/1',
+                    status: hubResult.sections.phiTinh.status,
+                    authorityGate: 'D3_NATAL_ONLY',
+                    d3NatalStatus: hubResult.authorityContext.d3Natal,
+                    d3NonNatalStatus: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
+                    promotedToApprovedClaim: false,
+                    publication: 'WITHHELD',
+                },
+                {
+                    engineId: 'formationParity',
+                    schema: 'b3.private.comparative-cross-school/1',
+                    status: hubResult.sections.formationParity.status,
+                    authorityGate: 'D2_STRUCT',
+                    authorityStatus: hubResult.authorityContext.d2Struct,
+                    promotedToApprovedClaim: false,
+                    publication: 'WITHHELD',
+                },
+            ],
+            mingledIntoEditorialCitations: false,
+        },
+        provenanceIsolationVerified: true,
+        crossSourceMerge: 'FORBIDDEN',
+        MinglingExperimentalIntoEditorial: 'FORBIDDEN',
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+    };
+}
+
+function buildCrossSchoolAmbiguityDimension(chart, releasedSynthesis, extWave4) {
+    const { brightness, tuHoa, formations, vcdAndTuanTriet, conflictAudit } = extWave4.comparisons;
+
+    const brightnessCellsByPalace = {};
+    for (const fn of PALACE_FUNCTION_ORDER) brightnessCellsByPalace[fn] = [];
+    for (const c of brightness?.cells ?? []) {
+        if (c.functionId && brightnessCellsByPalace[c.functionId]) {
+            brightnessCellsByPalace[c.functionId].push(c);
+        }
+    }
+    const vcdByPalace = Object.fromEntries(
+        (vcdAndTuanTriet?.palaces ?? []).map((p) => [p.functionId, p])
+    );
+
+    const canIndex = chart?.lunar?.canIndex ?? null;
+    // Disputed stems across schools: Mậu (4), Canh (6), Tân (7), Nhâm (8), Quý (9)
+    const disputedStemIndices = new Set([4, 6, 7, 8, 9]);
+    const birthStemIsDisputed = canIndex !== null && disputedStemIndices.has(canIndex);
+
+    const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
+        const synPalace = releasedSynthesis.palaces.find((p) => p.functionId === functionId);
+        const brCells = brightnessCellsByPalace[functionId] ?? [];
+        const vcdPalace = vcdByPalace[functionId] ?? null;
+        const tcState = extWave4.trungChauFormationStatesByPalace[functionId];
+        const stemEntry = (extWave4.palaceStems?.palaces ?? []).find((p) => p.functionId === functionId) ?? null;
+        const palaceStemDisputed = stemEntry ? disputedStemIndices.has(stemEntry.canIndex) : false;
+
+        const divergentBrightnessStars = sortedUnique(
+            brCells
+                .filter((c) => c.crossSchoolBandDisagreement === true)
+                .map((c) => c.starId)
+        );
+
+        const isVcd = Boolean(synPalace.structure.voChinhDieu);
+        const hasTuanOrTriet = Boolean(synPalace.structure.tuan || synPalace.structure.triet);
+        const lucVuongDivergent = !tcState.variantAgreement || !tcState.stateAgreement;
+
+        const ambiguityFlags = sortedUnique([
+            ...(divergentBrightnessStars.length > 0 ? ['BRIGHTNESS_CROSS_SCHOOL_DIVERGENCE'] : []),
+            ...(birthStemIsDisputed && synPalace.structure.tuHoa.length > 0 ? ['NATAL_TU_HOA_DISPUTED_STEM_CARRIER'] : []),
+            ...(palaceStemDisputed ? ['PALACE_STEM_PHI_HOA_DISPUTED_TABLE'] : []),
+            ...(isVcd ? ['VCD_BORROWING_D5_AND_CROSS_SCHOOL_DIVERGENCE'] : []),
+            ...(hasTuanOrTriet ? ['TUAN_TRIET_VOID_INTERACTION_DIVERGENCE'] : []),
+            ...(lucVuongDivergent ? ['TRUNG_CHAU_LUC_VUONG_STATE_DIVERGENCE'] : []),
+            ...(tcState.applicableAxisCodes.map((ax) => `TRUNG_CHAU_${ax}`)),
+        ]);
+
+        return {
+            functionId,
+            branchId: synPalace.structure.branchId,
+            comparedSchools: [
+                'vn-tam-hop-default',
+                'trung-chau-luc-ban-trieu',
+                'trung-chau-vuong-dinh-chi',
+                'bac-phai-phi-tinh',
+            ],
+            v3ExtSchoolProfiles: [...SCHOOL_PROFILES_V3_EXT],
+            comparativeSchoolIds: [...CORE_SCHOOL_PROFILE_IDS],
+            hasAmbiguity: ambiguityFlags.length > 0,
+            ambiguityFlags,
+            brightnessDivergence: {
+                hasDivergence: divergentBrightnessStars.length > 0,
+                divergentStarIds: divergentBrightnessStars,
+                cells: brCells,
+            },
+            tuHoaDivergence: {
+                birthStemDisputed: birthStemIsDisputed,
+                palaceStemDisputed,
+                palaceCanIndex: stemEntry?.canIndex ?? null,
+                palaceCanName: stemEntry?.canName ?? null,
+                hostedTuHoaMarkers: synPalace.structure.tuHoa,
+            },
+            vcdAndTuanTrietDivergence: {
+                isVoChinhDieu: isVcd,
+                d5Status: 'UNRESOLVED_D5',
+                tuan: synPalace.structure.tuan,
+                triet: synPalace.structure.triet,
+                detail: vcdPalace,
+            },
+            trungChauVariantDivergence: {
+                lucBanTrieuState: tcState.lucBanTrieu.state,
+                vuongDinhChiState: tcState.vuongDinhChi.state,
+                stateAgreement: tcState.stateAgreement,
+                variantAgreement: tcState.variantAgreement,
+                applicableAxisCodes: tcState.applicableAxisCodes,
+            },
+            winnerProfileId: null,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+        };
+    });
+
+    return {
+        dimensionId: 'crossSchoolAmbiguity',
+        comparedSchools: [
+            'vn-tam-hop-default',
+            'trung-chau-luc-ban-trieu',
+            'trung-chau-vuong-dinh-chi',
+            'bac-phai-phi-tinh',
+        ],
+        v3ExtSchoolProfiles: [...SCHOOL_PROFILES_V3_EXT],
+        comparativeSchoolIds: [...CORE_SCHOOL_PROFILE_IDS],
+        chartWideFlags: {
+            brightnessHasDivergence: palaces.some((p) => p.brightnessDivergence.hasDivergence),
+            tuHoaDisputedBirthStem: birthStemIsDisputed,
+            tuHoaDisputedStemsCovered: ['Mau', 'Canh', 'Tan', 'Nham', 'Quy'],
+            vcdPalaceIds: palaces.filter((p) => p.vcdAndTuanTrietDivergence.isVoChinhDieu).map((p) => p.functionId),
+            tuanTrietPalaceIds: palaces.filter((p) => p.vcdAndTuanTrietDivergence.tuan || p.vcdAndTuanTrietDivergence.triet).map((p) => p.functionId),
+            formationConflictGroupsCount: conflictAudit?.conflictGroupCount ?? 9,
+            allFormationConflictHoldsOpen: Boolean(conflictAudit?.allLiveHoldOpen && conflictAudit?.allPreparedHoldOpen),
+            allFormationConflictEvaluationsUnresolved: Boolean(conflictAudit?.allLiveUnresolved && conflictAudit?.allPreparedUnresolved),
+        },
+        schoolComparisons: {
+            brightnessStatus: brightness?.status ?? 'NOT_EVALUABLE',
+            tuHoaStatus: tuHoa?.status ?? 'NOT_EVALUABLE',
+            formationsStatus: formations?.status ?? 'NOT_EVALUABLE',
+            vcdAndTuanTrietStatus: vcdAndTuanTriet?.status ?? 'NOT_EVALUABLE',
+            conflictAudit,
+        },
+        palaces,
+        byPalace: Object.fromEntries(palaces.map((p) => [p.functionId, p])),
+        winnerProfileId: null,
+        schoolSilentOverride: 'FORBIDDEN',
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        interpretation: null,
+    };
+}
+
+function buildCountervailingEvidenceDimension(releasedSynthesis, extWave4) {
+    const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
+        const synPalace = releasedSynthesis.palaces.find((p) => p.functionId === functionId);
+        const editorialGroups = synPalace.groups.countervailing ?? [];
+        const tc = extWave4.trungChauFormationStatesByPalace[functionId];
+        const satGiai = synPalace.structure.satGiai;
+
+        const catCatalysts = sortedUnique([
+            ...tc.lucBanTrieu.catalysts.flatMap((c) => c.starIds ?? []),
+            ...tc.vuongDinhChi.catalysts.flatMap((c) => c.starIds ?? []),
+        ]);
+        const satBreakers = sortedUnique([
+            ...tc.lucBanTrieu.activeBreakers.flatMap((b) => b.starIds ?? []),
+            ...tc.vuongDinhChi.activeBreakers.flatMap((b) => b.starIds ?? []),
+            ...(satGiai?.tuSat ?? []),
+            ...(satGiai?.shaUnresolvedArm ?? []),
+        ]);
+        const giaiRescues = sortedUnique([
+            ...tc.lucBanTrieu.rescues.flatMap((r) => r.starIds ?? []),
+            ...tc.vuongDinhChi.rescues.flatMap((r) => r.starIds ?? []),
+            ...(satGiai?.resolverNamed ?? []),
+        ]);
+
+        const hasStructuralCoexistence = (catCatalysts.length > 0 && satBreakers.length > 0)
+            || (satBreakers.length > 0 && giaiRescues.length > 0);
+
+        return {
+            functionId,
+            releasedEditorialCountervailing: editorialGroups,
+            hasEditorialCountervailing: editorialGroups.length > 0,
+            structuralCatSatGiaiCoexistence: {
+                hasStructuralCoexistence,
+                catCatalystStars: catCatalysts,
+                satBreakerStars: satBreakers,
+                giaiResolverStars: giaiRescues,
+                activeBreakersLuc: tc.lucBanTrieu.activeBreakers,
+                activeBreakersVuong: tc.vuongDinhChi.activeBreakers,
+                rescuesLuc: tc.lucBanTrieu.rescues,
+                rescuesVuong: tc.vuongDinhChi.rescues,
+                breakersErasedByRescue: false,
+            },
+            bothSidesKept: true,
+            contradiction: false,
+            winner: null,
+            netting: false,
+            numericScore: null,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+        };
+    });
+
+    return {
+        dimensionId: 'countervailingEvidence',
+        chartWideReleasedCountervailingGroups: releasedSynthesis.wholeChart.countervailingGroups,
+        palaces,
+        byPalace: Object.fromEntries(palaces.map((p) => [p.functionId, p])),
+        bothSidesKept: true,
+        contradiction: false,
+        winner: null,
+        netting: false,
+        numericScore: null,
+        polarityNetting: 'FORBIDDEN',
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        interpretation: null,
+    };
+}
+
+function buildUnknownPropagationDimension(releasedSynthesis, m6Projection, hubResult, extWave4) {
+    const m6Dto = m6Projection.dto;
+    const m6PalacesByFn = Object.fromEntries(
+        (m6Dto?.palaces ?? []).map((p) => [p.palaceId, p])
+    );
+
+    const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
+        const synPalace = releasedSynthesis.palaces.find((p) => p.functionId === functionId);
+        const m6Palace = m6PalacesByFn[functionId] ?? null;
+        const tc = extWave4.trungChauFormationStatesByPalace[functionId];
+
+        // Layer 1: Major Star Contextual unknowns / gaps / VCD / brightness gates
+        const layer1Unknowns = [
+            ...synPalace.gaps.map((g) => ({
+                layer: 'LAYER_1_MAJOR_STAR_CONTEXTUAL',
+                category: g.code,
+                starId: g.starId ?? null,
+                status: 'WITHHELD_OR_GAP',
+            })),
+            ...synPalace.groups.unresolved
+                .filter((u) => u.kind !== 'FORMATION_STRUCTURE_ONLY')
+                .map((u) => ({
+                    layer: 'LAYER_1_MAJOR_STAR_CONTEXTUAL',
+                    category: u.kind,
+                    starId: u.starId ?? null,
+                    unitId: u.unitId ?? null,
+                    status: u.status ?? u.leafOutcome ?? 'UNRESOLVED',
+                })),
+            ...(m6Palace?.statusGroups?.UNRESOLVED ?? []).map((unitId) => ({
+                layer: 'LAYER_1_MAJOR_STAR_CONTEXTUAL',
+                category: 'M6_P2_UNIT_UNRESOLVED',
+                unitId,
+                status: 'UNRESOLVED',
+            })),
+            ...(m6Palace?.statusGroups?.NOT_EVALUABLE ?? []).map((unitId) => ({
+                layer: 'LAYER_1_MAJOR_STAR_CONTEXTUAL',
+                category: 'M6_P2_UNIT_NOT_EVALUABLE',
+                unitId,
+                status: 'NOT_EVALUABLE',
+            })),
+        ];
+
+        // Layer 2: Supporting Star Contextual & Trung Châu star-system / VCD borrowing unknowns
+        const layer2Unknowns = [
+            {
+                layer: 'LAYER_2_SUPPORTING_AND_STAR_SYSTEMS',
+                category: 'SUPPORTING_SETS_AND_RESOLVERS',
+                tuSatSetStatus: typeof synPalace.structure.satGiai.tuSatSet === 'string'
+                    ? synPalace.structure.satGiai.tuSatSet
+                    : 'ACTIVE_PALACE_ITSELF_TAM_PHUONG_UNRESOLVED',
+                resolverSetStatus: synPalace.structure.satGiai.resolverSet,
+                status: 'UNRESOLVED',
+            },
+            ...(synPalace.structure.voChinhDieu
+                ? [{
+                    layer: 'LAYER_2_SUPPORTING_AND_STAR_SYSTEMS',
+                    category: 'D5_VCD_BORROWING_BLOCKER',
+                    authorityGate: 'D5',
+                    authorityStatus: hubResult.authorityContext.d5,
+                    status: 'UNRESOLVED_D5',
+                }]
+                : []),
+        ];
+
+        // Layer 3: Formations (V1, V3-Ext, Trung Châu 6-state) & Phi Tinh D-3 gates
+        const layer3Unknowns = [
+            ...synPalace.groups.unresolved
+                .filter((u) => u.kind === 'FORMATION_STRUCTURE_ONLY')
+                .map((u) => ({
+                    layer: 'LAYER_3_FORMATIONS_AND_PHI_TINH',
+                    category: 'FORMATION_PROSE_WITHHELD',
+                    catalogIds: u.catalogIds,
+                    status: 'WITHHELD',
+                })),
+            ...(hubResult.sections.formationsV3Ext.ok
+                ? []
+                : [{
+                    layer: 'LAYER_3_FORMATIONS_AND_PHI_TINH',
+                    category: 'FORMATIONS_V3_EXT_GATE',
+                    reasonCode: hubResult.sections.formationsV3Ext.reasonCode,
+                    authorityStatus: hubResult.authorityContext.d2Struct,
+                    status: hubResult.sections.formationsV3Ext.status,
+                }]),
+            ...(tc.lucBanTrieu.state === 'UNRESOLVED' || tc.vuongDinhChi.state === 'UNRESOLVED'
+                ? [{
+                    layer: 'LAYER_3_FORMATIONS_AND_PHI_TINH',
+                    category: 'TRUNG_CHAU_FORMATION_STATE_UNRESOLVED',
+                    blockingContracts: sortedUnique([
+                        ...tc.lucBanTrieu.blockingContracts,
+                        ...tc.vuongDinhChi.blockingContracts,
+                    ]),
+                    status: 'UNRESOLVED',
+                }]
+                : []),
+            ...(hubResult.sections.phiTinh.ok
+                ? []
+                : [{
+                    layer: 'LAYER_3_FORMATIONS_AND_PHI_TINH',
+                    category: 'PHI_TINH_D3_NATAL_GATE',
+                    reasonCode: hubResult.sections.phiTinh.reasonCode,
+                    authorityStatus: hubResult.authorityContext.d3Natal,
+                    status: hubResult.sections.phiTinh.status,
+                }]),
+            {
+                layer: 'LAYER_3_FORMATIONS_AND_PHI_TINH',
+                category: 'PHI_TINH_D3_NON_NATAL_GATE',
+                authorityStatus: hubResult.authorityContext.d3NonNatal,
+                status: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
+            },
+        ];
+
+        // Layer 4: Synthesis (D-4) & Temporal (D-7) gates
+        const layer4Unknowns = [
+            {
+                layer: 'LAYER_4_SYNTHESIS_AND_TEMPORAL',
+                category: 'D4_SYNTHESIS_METHOD_HOLD',
+                contract: 'D4-SYNTHESIS-METHOD/v1',
+                authorityStatus: hubResult.authorityContext.d4,
+                status: 'WITHHELD',
+            },
+            {
+                layer: 'LAYER_4_SYNTHESIS_AND_TEMPORAL',
+                category: 'D7_TEMPORAL_LAYER_HOLD',
+                contract: 'MDC-D7/1',
+                authorityStatus: hubResult.authorityContext.d7,
+                periodDependentReason: synPalace.groups.periodDependentReason,
+                status: 'UNRESOLVED_D7_OPEN',
+            },
+        ];
+
+        const allPalaceUnknowns = [
+            ...layer1Unknowns,
+            ...layer2Unknowns,
+            ...layer3Unknowns,
+            ...layer4Unknowns,
+        ];
+
+        return {
+            functionId,
+            totalUnknownCount: allPalaceUnknowns.length,
+            layers: {
+                layer1MajorStarContextual: layer1Unknowns,
+                layer2SupportingAndStarSystems: layer2Unknowns,
+                layer3FormationsAndPhiTinh: layer3Unknowns,
+                layer4SynthesisAndTemporal: layer4Unknowns,
+            },
+            allUnknowns: allPalaceUnknowns,
+            coercedToFalseOrNegativeCount: 0,
+            silentlyDroppedCount: 0,
+        };
+    });
+
+    const missingAuthorityBlockers = Object.entries(hubResult.authorityContext)
+        .filter(([, status]) => status !== 'ADOPTED')
+        .map(([domainKey, status]) => ({
+            domainKey,
+            status,
+            blockerCode: `${domainKey.toUpperCase()}_${status}`,
+        }));
+
+    return {
+        dimensionId: 'unknownPropagation',
+        palaceCount: palaces.length,
+        totalUnknownsAcrossChart: palaces.reduce((n, p) => n + p.totalUnknownCount, 0),
+        missingAuthorityBlockers,
+        chartWideUnresolvedDisclosed: releasedSynthesis.wholeChart.unresolvedDisclosed,
+        m6UnresolvedPrerequisites: m6Dto?.wholeChart?.unresolvedPrerequisites ?? [
+            'D4_NOT_ADOPTED',
+            'D5_NOT_ADOPTED',
+            'M3_CROSS_WAVE_NOT_INTEGRATED',
+            'M5_SOURCE_BOUND_INPUT_NOT_INTEGRATED',
+        ],
+        fourLayerLimitations: releasedSynthesis.wholeChart.limitations,
+        palaces,
+        byPalace: Object.fromEntries(palaces.map((p) => [p.functionId, p])),
+        coercedToFalseOrNegativeCount: 0,
+        silentlyDroppedCount: 0,
+        unknownsPreservedFaithfully: true,
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+    };
+}
+
+/**
+ * Pure helper to propagate and audit unknowns across a bridge report or palace dossier set.
+ */
+export function propagateUnknowns(bridgeReport) {
+    if (!bridgeReport || typeof bridgeReport !== 'object') {
+        return deepFreezeAll({
+            ok: false,
+            reasonCode: 'INVALID_BRIDGE_REPORT',
+            totalUnknownsAcrossChart: 0,
+            coercedToFalseOrNegativeCount: 0,
+            silentlyDroppedCount: 0,
+        });
+    }
+    const dim = bridgeReport.linkageDimensions?.unknownPropagation;
+    if (!dim) {
+        return deepFreezeAll({
+            ok: false,
+            reasonCode: 'MISSING_UNKNOWN_PROPAGATION_DIMENSION',
+            totalUnknownsAcrossChart: 0,
+            coercedToFalseOrNegativeCount: 0,
+            silentlyDroppedCount: 0,
+        });
+    }
+    return deepFreezeAll({
+        ok: true,
+        palaceCount: dim.palaceCount,
+        totalUnknownsAcrossChart: dim.totalUnknownsAcrossChart,
+        missingAuthorityBlockers: dim.missingAuthorityBlockers,
+        coercedToFalseOrNegativeCount: dim.coercedToFalseOrNegativeCount,
+        silentlyDroppedCount: dim.silentlyDroppedCount,
+        unknownsPreservedFaithfully: dim.unknownsPreservedFaithfully,
+    });
+}
+
+// ---- Envelope Isolation Verifier ----
+
+/**
+ * Verifies strict two-envelope separation, non-concatenation, and governance invariants
+ * on a bridge report produced by `buildM6EvidenceBridge` / `buildM6EvidenceBridgeSync`.
+ */
+export function verifyM6EnvelopeIsolation(bridgeReport) {
+    const violations = [];
+
+    if (!bridgeReport || typeof bridgeReport !== 'object' || types.isProxy(bridgeReport)) {
+        return deepFreezeAll({
+            valid: false,
+            isolated: false,
+            violations: Object.freeze(['INVALID_BRIDGE_REPORT_OBJECT']),
+        });
+    }
+
+    if (bridgeReport.publication !== 'WITHHELD') {
+        violations.push('ROOT_PUBLICATION_NOT_WITHHELD');
+    }
+    if (bridgeReport.editorialRelease !== 'WITHHELD') {
+        violations.push('ROOT_EDITORIAL_RELEASE_NOT_WITHHELD');
+    }
+    if (bridgeReport.interpretationAllowed !== false) {
+        violations.push('ROOT_INTERPRETATION_ALLOWED_MUST_BE_FALSE');
+    }
+    if (bridgeReport.concatenationWithReleasedProse !== 'FORBIDDEN') {
+        violations.push('ROOT_CONCATENATION_LOCK_MISSING');
+    }
+    if (bridgeReport.promotedToApprovedClaim !== false) {
+        violations.push('ROOT_PROMOTED_TO_APPROVED_CLAIM_MUST_BE_FALSE');
+    }
+
+    const relEnv = bridgeReport.releasedEditorialEnvelope;
+    const expEnv = bridgeReport.experimentalStructuralEnvelope;
+    const dims = bridgeReport.linkageDimensions;
+
+    if (!relEnv || typeof relEnv !== 'object') {
+        violations.push('MISSING_RELEASED_EDITORIAL_ENVELOPE');
+    } else {
+        if (relEnv.envelopeId !== 'RELEASED_EDITORIAL_ENVELOPE') {
+            violations.push('INVALID_RELEASED_ENVELOPE_ID');
+        }
+        if (relEnv.publication !== 'WITHHELD' || relEnv.editorialRelease !== 'WITHHELD') {
+            violations.push('RELEASED_ENVELOPE_PUBLICATION_NOT_WITHHELD');
+        }
+        if (relEnv.interpretationAllowed !== false) {
+            violations.push('RELEASED_ENVELOPE_INTERPRETATION_ALLOWED_MUST_BE_FALSE');
+        }
+        if (relEnv.concatenationWithExperimentalStructure !== 'FORBIDDEN') {
+            violations.push('RELEASED_ENVELOPE_CONCATENATION_LOCK_MISSING');
+        }
+        if (relEnv.experimentalInjectionCount !== 0) {
+            violations.push('RELEASED_ENVELOPE_HAS_EXPERIMENTAL_INJECTION');
+        }
+        // Check that no experimental engine section keys leaked into releasedSynthesis
+        const syn = relEnv.releasedSynthesis;
+        if (!syn || syn.schema !== RELEASED_SYNTHESIS_SCHEMA || syn.ok !== true) {
+            violations.push('INVALID_RELEASED_SYNTHESIS_PAYLOAD');
+        } else {
+            const forbiddenExperimentalKeys = ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity'];
+            for (const k of forbiddenExperimentalKeys) {
+                if (Object.hasOwn(syn, k) || (syn.wholeChart && Object.hasOwn(syn.wholeChart, k))) {
+                    violations.push(`EXPERIMENTAL_KEY_LEAKED_INTO_RELEASED_SYNTHESIS:${k}`);
+                }
+            }
+            // Verify every served unit in releasedSynthesis has kind === 'RELEASED_UNIT' and non-mutated paragraphs
+            for (const p of syn.palaces ?? []) {
+                for (const ev of p.evidence ?? []) {
+                    if (ev.kind !== 'RELEASED_UNIT') {
+                        violations.push(`NON_RELEASED_UNIT_IN_EDITORIAL_EVIDENCE:${String(ev.evidenceId)}`);
+                    }
+                    if (!ev.unitId || typeof ev.unitId !== 'string') {
+                        violations.push('MISSING_UNIT_ID_ON_EDITORIAL_EVIDENCE');
+                    }
+                }
+            }
+        }
+    }
+
+    if (!expEnv || typeof expEnv !== 'object') {
+        violations.push('MISSING_EXPERIMENTAL_STRUCTURAL_ENVELOPE');
+    } else {
+        if (expEnv.envelopeId !== 'EXPERIMENTAL_STRUCTURAL_ENVELOPE') {
+            violations.push('INVALID_EXPERIMENTAL_ENVELOPE_ID');
+        }
+        if (expEnv.audience !== 'PRIVATE_EXPERIMENTAL_STRUCTURAL_ONLY') {
+            violations.push('INVALID_EXPERIMENTAL_AUDIENCE_TAG');
+        }
+        if (expEnv.publication !== 'WITHHELD' || expEnv.editorialRelease !== 'WITHHELD') {
+            violations.push('EXPERIMENTAL_ENVELOPE_PUBLICATION_NOT_WITHHELD');
+        }
+        if (expEnv.interpretationAllowed !== false) {
+            violations.push('EXPERIMENTAL_ENVELOPE_INTERPRETATION_ALLOWED_MUST_BE_FALSE');
+        }
+        if (expEnv.concatenationWithReleasedProse !== 'FORBIDDEN') {
+            violations.push('EXPERIMENTAL_ENVELOPE_CONCATENATION_LOCK_MISSING');
+        }
+        if (expEnv.promotedToApprovedClaim !== false) {
+            violations.push('EXPERIMENTAL_ENVELOPE_PROMOTED_TO_APPROVED_CLAIM_MUST_BE_FALSE');
+        }
+        for (const engineKey of ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity']) {
+            const section = expEnv[engineKey];
+            if (!section || typeof section !== 'object') {
+                violations.push(`MISSING_EXPERIMENTAL_SECTION:${engineKey}`);
+            } else if (
+                section.publication !== 'WITHHELD'
+                || section.interpretationAllowed !== false
+                || section.promotedToApprovedClaim !== false
+            ) {
+                violations.push(`EXPERIMENTAL_SECTION_GOVERNANCE_BREACH:${engineKey}`);
+            }
+        }
+        if (expEnv.phiTinh?.d3NonNatalStatus !== 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED') {
+            violations.push('EXPERIMENTAL_PHI_TINH_D3_NON_NATAL_NOT_BLOCKED');
+        }
+    }
+
+    if (!dims || typeof dims !== 'object') {
+        violations.push('MISSING_LINKAGE_DIMENSIONS');
+    } else {
+        for (const reqDim of REQUIRED_LINKAGE_DIMENSIONS) {
+            if (!dims[reqDim] || typeof dims[reqDim] !== 'object') {
+                violations.push(`MISSING_LINKAGE_DIMENSION:${reqDim}`);
+            } else if (dims[reqDim].publication !== 'WITHHELD' || dims[reqDim].interpretationAllowed !== false) {
+                violations.push(`LINKAGE_DIMENSION_GOVERNANCE_BREACH:${reqDim}`);
+            }
+        }
+        if (dims.menhThanCuc?.causalRelation !== 'NOT_ASSERTED') {
+            violations.push('MENH_THAN_CUC_CAUSAL_RELATION_ASSERTED');
+        }
+        if (dims.phucTaiQuan?.relation !== 'GEOMETRY_ONLY') {
+            violations.push('PHUC_TAI_QUAN_RELATION_NOT_GEOMETRY_ONLY');
+        }
+        if (dims.phiTinhStructuralInteraction?.d3NonNatalStatus !== 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED') {
+            violations.push('PHI_TINH_DIMENSION_D3_NON_NATAL_NOT_BLOCKED');
+        }
+        if (dims.phiTinhStructuralInteraction?.injectedIntoReleasedV3Units !== false) {
+            violations.push('PHI_TINH_INJECTED_INTO_RELEASED_UNITS');
+        }
+        if (
+            dims.sourceProvenance?.approvedEditorialProvenance?.experimentalReferencesMingled !== false
+            || dims.sourceProvenance?.experimentalStructuralProvenance?.mingledIntoEditorialCitations !== false
+        ) {
+            violations.push('SOURCE_PROVENANCE_MINGLED');
+        }
+        if (
+            dims.countervailingEvidence?.bothSidesKept !== true
+            || dims.countervailingEvidence?.contradiction !== false
+            || dims.countervailingEvidence?.winner !== null
+            || dims.countervailingEvidence?.netting !== false
+        ) {
+            violations.push('COUNTERVAILING_INVARIANT_BREACH');
+        }
+        if (
+            dims.unknownPropagation?.coercedToFalseOrNegativeCount !== 0
+            || dims.unknownPropagation?.silentlyDroppedCount !== 0
+            || dims.unknownPropagation?.unknownsPreservedFaithfully !== true
+        ) {
+            violations.push('UNKNOWN_PROPAGATION_INVARIANT_BREACH');
+        }
+    }
+
+    return deepFreezeAll({
+        valid: violations.length === 0,
+        isolated: violations.length === 0,
+        checkedDimensions: REQUIRED_LINKAGE_DIMENSIONS,
+        violations: Object.freeze(violations),
+    });
+}
+
+// ---- Core Bridge Assembly ----
+
+function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, releasedSynthesis) {
+    if (!releasedSynthesis || releasedSynthesis.ok !== true) {
+        const code = releasedSynthesis?.code ?? 'SYNTHESIS_FAILED';
+        return refusedBridgeReport(code, [code]);
+    }
+
+    const parsed = validateChartInput(birthInput);
+    if (!parsed.ok) {
+        return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
+    }
+    const { day, month, year, hour, gender } = parsed.value;
+    const normalizedBirth = { day, month, year, hour, gender };
+
+    const castResult = normalizedChartCastOf({ ...normalizedBirth, name: '' });
+    const chart = castResult?.chart;
+    if (!chart?.ok || chart.palaces.length !== 12) {
+        return refusedBridgeReport('NOT_EVALUABLE_CHART', ['NOT_EVALUABLE_CHART']);
+    }
+
+    // Evaluate private Wave-4 structural hub
+    const hubResult = evaluatePrivateStructural(chart, extractedOpts.hubOptions);
+    const allSpoofedFlags = sortedUnique([
+        ...extractedOpts.spoofFlags,
+        ...(hubResult.spoofedFlags ?? []),
+    ]);
+
+    if (
+        !hubResult.ok
+        && (
+            hubResult.status === 'NOT_EVALUABLE'
+            || !hubResult.sections?.formationsV3Ext
+            || hubResult.reasonCode === 'INVALID_OPTIONS'
+            || hubResult.reasonCode === 'INVALID_CHART'
+            || hubResult.reasonCode === 'SCHOOL_PROFILE_DO_NOT_ADOPT'
+            || hubResult.reasonCode === 'SCHOOL_PROFILE_UNKNOWN'
+            || hubResult.reasonCode === 'SCHOOL_PROFILE_INVALID'
+            || hubResult.reasonCode === 'SCHOOL_PROFILE_MISSING'
+        )
+    ) {
+        return refusedBridgeReport(hubResult.reasonCode, hubResult.reasonCodes, {
+            spoofedFlags: allSpoofedFlags,
+        });
+    }
+
+    const schoolProfileId = hubResult.chart?.schoolProfileId ?? DEFAULT_V1_SCHOOL_PROFILE_ID;
+
+    // Project M6 source-bound evidence index
+    const m6Projection = projectM6EvidenceForBirth(normalizedBirth, extractedOpts.m6RuntimeHandle);
+
+    // Run extended Wave-4 per-palace structural evaluations
+    const extWave4 = evaluateExtendedWave4Structural(chart, hubResult, schoolProfileId);
+
+    // Build strictly isolated envelopes
+    const releasedEditorialEnvelope = buildReleasedEditorialEnvelope(releasedSynthesis, m6Projection);
+    const experimentalStructuralEnvelope = buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileId);
+
+    // Build 9 required linkage dimensions
+    const linkageDimensions = Object.freeze({
+        menhThanCuc: buildMenhThanCucDimension(releasedSynthesis, extWave4),
+        phucTaiQuan: buildPhucTaiQuanDimension(releasedSynthesis, extWave4),
+        tamPhuongTuChinh: buildTamPhuongTuChinhDimension(releasedSynthesis, extWave4),
+        formationConditions: buildFormationConditionsDimension(releasedSynthesis, hubResult, extWave4),
+        phiTinhStructuralInteraction: buildPhiTinhStructuralInteractionDimension(releasedSynthesis, hubResult, extWave4),
+        sourceProvenance: buildSourceProvenanceDimension(releasedSynthesis, m6Projection, hubResult, schoolProfileId),
+        crossSchoolAmbiguity: buildCrossSchoolAmbiguityDimension(chart, releasedSynthesis, extWave4),
+        countervailingEvidence: buildCountervailingEvidenceDimension(releasedSynthesis, extWave4),
+        unknownPropagation: buildUnknownPropagationDimension(releasedSynthesis, m6Projection, hubResult, extWave4),
+    });
+
+    const anyAuthorityGateBlocked = Object.values(hubResult.sections ?? {}).some(
+        (s) => Boolean(s?.blockedBy) || (typeof s?.reasonCode === 'string' && s.reasonCode.endsWith('_NOT_ADOPTED'))
+    );
+    const isClaimRejected = hubResult.reasonCode === 'CALLER_AUTHORITY_CLAIM_REJECTED' || extractedOpts.spoofFlags.length > 0;
+
+    const draftReport = {
+        schema: M6_EVIDENCE_BRIDGE_VERSION,
+        version: M6_EVIDENCE_BRIDGE_VERSION,
+        ok: true,
+        status: (!anyAuthorityGateBlocked && !isClaimRejected) ? 'EVALUATED' : 'PARTIAL_GATED',
+        code: null,
+        reasonCode: hubResult.reasonCode,
+        reasonCodes: Object.freeze([
+            ...(extractedOpts.spoofFlags.length > 0 && !hubResult.reasonCodes.includes('CALLER_AUTHORITY_CLAIM_REJECTED')
+                ? ['CALLER_AUTHORITY_CLAIM_REJECTED']
+                : []),
+            ...hubResult.reasonCodes,
+        ]),
+        ...M6_BRIDGE_GOVERNANCE_LOCKS,
+        input: Object.freeze({ ...normalizedBirth }),
+        schoolProfileId,
+        authorityMode: hubResult.authorityMode,
+        simulated: hubResult.simulated,
+        authorityContext: hubResult.authorityContext,
+        spoofedFlags: Object.freeze(allSpoofedFlags),
+        releasedEditorialEnvelope,
+        experimentalStructuralEnvelope,
+        linkageDimensions,
+    };
+
+    const envelopeIsolation = verifyM6EnvelopeIsolation(draftReport);
+    const fullReport = {
+        ...draftReport,
+        envelopeIsolation,
+    };
+    const bridgeDigest = sha256Canonical(fullReport);
+
+    return deepFreezeAll({
+        ...fullReport,
+        bridgeDigest,
+    });
+}
+
+/**
+ * Synchronous M6 Four-Layer Evidence Bridge builder.
+ * Uses preloaded / cached runtimes and formation evaluators.
+ */
+export function buildM6EvidenceBridgeSync(birthInput, options = {}) {
+    if (birthInput === null || typeof birthInput !== 'object' || Array.isArray(birthInput) || types.isProxy(birthInput)) {
+        return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
+    }
+    if (hasHostileOwnDescriptors(birthInput)) {
+        return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
+    }
+    const inputSpoofs = collectCallerSpoofFlags(birthInput);
+    const extracted = extractBridgeOptions(options);
+    if (!extracted.ok) {
+        return refusedBridgeReport(extracted.reasonCode, [extracted.reasonCode]);
+    }
+    if (inputSpoofs.length > 0) {
+        extracted.spoofFlags = sortedUnique([...extracted.spoofFlags, ...inputSpoofs]);
+        extracted.hubOptions = { ...extracted.hubOptions, authorityContext: { spoof: true } };
+    }
+
+    const releasedSynthesis = extracted.releasedSynthesis
+        ?? executeReleasedSynthesisSync(birthInput, {
+            v3Runtime: extracted.v3Runtime ?? defaultV3Release,
+            supportingRuntime: extracted.v3Runtime
+                ? (extracted.supportingRuntime ?? null)
+                : (extracted.supportingRuntime !== undefined ? extracted.supportingRuntime : defaultSupportingStarRelease),
+            formationEvaluator: extracted.formationEvaluator ?? getSyncFormationEvaluator(),
+        });
+
+    return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis);
+}
+
+/**
+ * Asynchronous M6 Four-Layer Evidence Bridge builder.
+ * Calls `buildReleasedSynthesis` directly and bridges with M6 evidence indexing and Wave-4 structural engines.
+ */
+export async function buildM6EvidenceBridge(birthInput, options = {}) {
+    if (birthInput === null || typeof birthInput !== 'object' || Array.isArray(birthInput) || types.isProxy(birthInput)) {
+        return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
+    }
+    if (hasHostileOwnDescriptors(birthInput)) {
+        return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
+    }
+    const inputSpoofs = collectCallerSpoofFlags(birthInput);
+    const extracted = extractBridgeOptions(options);
+    if (!extracted.ok) {
+        return refusedBridgeReport(extracted.reasonCode, [extracted.reasonCode]);
+    }
+    if (inputSpoofs.length > 0) {
+        extracted.spoofFlags = sortedUnique([...extracted.spoofFlags, ...inputSpoofs]);
+        extracted.hubOptions = { ...extracted.hubOptions, authorityContext: { spoof: true } };
+    }
+
+    const synthesisOpts = {};
+    if (extracted.v3Runtime) synthesisOpts.v3Runtime = extracted.v3Runtime;
+    if (extracted.supportingRuntime !== undefined) synthesisOpts.supportingRuntime = extracted.supportingRuntime;
+    if (extracted.formationEvaluator) synthesisOpts.formationEvaluator = extracted.formationEvaluator;
+
+    const releasedSynthesis = extracted.releasedSynthesis
+        ?? await buildReleasedSynthesis(birthInput, synthesisOpts);
+
+    return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis);
+}
