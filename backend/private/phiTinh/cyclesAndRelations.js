@@ -3,10 +3,11 @@
 import { types } from 'node:util';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 
-function deepFreeze(value) {
-  if (value === null || typeof value !== 'object') {
+function deepFreeze(value, seen = new WeakSet()) {
+  if (value === null || typeof value !== 'object' || seen.has(value)) {
     return value;
   }
+  seen.add(value);
   if (Object.isFrozen(value)) {
     return value;
   }
@@ -15,7 +16,7 @@ function deepFreeze(value) {
     const prop = keys[i];
     const desc = Object.getOwnPropertyDescriptor(value, prop);
     if (desc && Object.hasOwn(desc, 'value')) {
-      deepFreeze(desc.value);
+      deepFreeze(desc.value, seen);
     }
   }
   return Object.freeze(value);
@@ -105,11 +106,13 @@ const AUTHORITY_SPOOF_TRUE_FLAGS = new Set([
   'd3TuHoaActive',
   'd7Adopted',
   'd7TemporalAdopted',
+  'editorialApproved',
   'expertVerified',
   'formulaCheckedAgainstSource',
   'interpretationAllowed',
   'promotedToCatalog',
   'proseAllowed',
+  'released',
   'runtimeActivated',
   'yearlyFortuneProseEmitted',
 ]);

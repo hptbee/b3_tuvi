@@ -16,10 +16,13 @@ import { TU_HOA_SLOTS, tuHoaCarrier } from '../../src/knowledge/tuHoa/tuHoaProfi
 import matrixSpec from '../../../docs/engineering/classical-source-research/trung-chau-60-systems-and-d5-v2/luc-vuong-comparison-and-d5-vcd-matrix.json' with { type: 'json' };
 import systemsSpec from '../../../docs/engineering/classical-source-research/trung-chau-60-systems-and-d5-v2/sixty-star-systems-conditional-semantics.json' with { type: 'json' };
 
-const deepFreeze = (value) => {
-    if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
-        Object.values(value).forEach(deepFreeze);
-        Object.freeze(value);
+const deepFreeze = (value, seen = new WeakSet()) => {
+    if (value !== null && typeof value === 'object' && !seen.has(value)) {
+        seen.add(value);
+        if (!Object.isFrozen(value)) {
+            Object.values(value).forEach((v) => deepFreeze(v, seen));
+            Object.freeze(value);
+        }
     }
     return value;
 };
@@ -1111,6 +1114,36 @@ export function evaluateTrungChauFormationState(rawChart, rawTargetPalaceOrBranc
         } else if (triggersForVariant && (hasCounterSatOrKy || hasHinhCounter)) {
             reasonCodes.push('TRANS_02_HOA_LINH_THAM_COUNTER_EXCLUDED');
         }
+    }
+
+    // TRANS_03: Mã Đầu Đới Tiễn / Đới Kiếm at Ngọ (branchId=7) with Kình Dương + Đồng/Tham + Bính/Mậu stem + Tam Hóa.
+    if (
+        zc.b === 7
+        && zc.targetIds.has('kinh_duong')
+        && (indexed.canIndex === 2 || indexed.canIndex === 4)
+        && (zc.tptcIds.has('thien_dong') || zc.tptcIds.has('tham_lang'))
+        && tamHoaInTptc.length > 0
+        && !['da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'hoa_ky'].some((id) => zc.targetIds.has(id))
+        && !zc.tptcIds.has('hoa_ky')
+    ) {
+        transformations.push({
+            transformId: 'TRANS_03_MA_DAU_DOI_KIEM',
+            claimClass: 'PRIMARY_VERIFIED_WITNESS',
+            sourceBreakerIds: ['BRK_01_LUC_SAT'],
+            starIds: uniqueOrdered(['kinh_duong', ...tamHoaInTptc]),
+            note: 'W1 C:108-109 / D:88 Kinh Duong at Ngo with Dong/Tham on Binh/Mau stem and auspicious Hoa transforms BRK_01_LUC_SAT into Bien Cach (retaining durability caveat)',
+        });
+        transformedBreakerIds.add('BRK_01_LUC_SAT');
+        reasonCodes.push('TRANS_03_MA_DAU_DOI_KIEM_MATCHED');
+    }
+
+    // TRANS_05: Nhật Nguyệt Phản Bối recovery (W1 G:136 / D:139) remains gated on D-1 brightness contract.
+    if (
+        (zc.targetIds.has('thai_duong') || zc.targetIds.has('thai_am'))
+        && tamHoaInTptc.length > 0
+        && tptcLucSat.length === 0
+    ) {
+        reasonCodes.push('TRANS_05_PHAN_BOI_RECOVERY_D1_GATED');
     }
 
     const untransformedHardBreaks = activeBreakers.filter((b) => !transformedBreakerIds.has(b.breakerId));

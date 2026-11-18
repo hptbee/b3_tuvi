@@ -28,6 +28,7 @@ import {
 } from '../../src/knowledge/semantics/formationsV3/leaves.js';
 import { M, N, U, kleeneAnd, kleeneOr, kleeneNot } from '../../src/knowledge/semantics/formationsV3/status.js';
 import { TU_HOA_PROFILE_IDS, TU_HOA_SLOTS, TU_HOA_STEMS, tuHoaCarrier } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
+import { TARGET_IDS_EXT, V1_LEAF_OPS } from './schemaAndAuthority.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value === null || typeof value !== 'object') return value;
@@ -49,8 +50,11 @@ const SPOOF_AUTHORITY_KEYS = Object.freeze([
     'authenticated',
     'bookVerified',
     'approvedForInterpretation',
+    'editorialApproved',
     'formulaCheckedAgainstSource',
+    'interpretationAllowed',
     'promotedToCatalog',
+    'released',
     'runtimeActivated',
     'temporalRuntimeActivated',
     'yearlyFortuneProseEmitted',
@@ -59,10 +63,8 @@ const SPOOF_AUTHORITY_KEYS = Object.freeze([
     'proseAllowed',
 ]);
 
-export const TARGET_IDS_EXT = deepFreeze([...PALACE_FUNCTION_ORDER, 'than']);
+export { TARGET_IDS_EXT, V1_LEAF_OPS };
 const TARGET_SET_EXT = new Set(TARGET_IDS_EXT);
-
-export const V1_LEAF_OPS = deepFreeze([...LEAF_OPS]);
 const V1_LEAF_OP_SET = new Set(V1_LEAF_OPS);
 
 export const GATED_EXT_LEAF_OPS = deepFreeze(['tu_hoa_on_star', 'temporal_limit']);

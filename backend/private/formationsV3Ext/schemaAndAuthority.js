@@ -26,11 +26,13 @@ import { AUTHORITY_MODES, DK } from '../../src/knowledge/semantics/domainContrac
 import { v2ActiveStagedKeys } from '../../src/knowledge/semantics/domainContracts/d245Contracts.js';
 import { d7ConventionAdoption } from '../../src/knowledge/semantics/domainContracts/d7Temporal.js';
 
-function deepFreeze(value) {
-  if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
+function deepFreeze(value, seen = new WeakSet()) {
+  if (value === null || typeof value !== 'object' || seen.has(value)) return value;
+  seen.add(value);
+  if (!Object.isFrozen(value)) {
     const keys = Object.getOwnPropertyNames(value);
     for (let i = 0; i < keys.length; i += 1) {
-      deepFreeze(value[keys[i]]);
+      deepFreeze(value[keys[i]], seen);
     }
     Object.freeze(value);
   }

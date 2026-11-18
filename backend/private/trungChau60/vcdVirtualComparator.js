@@ -956,11 +956,11 @@ export function compareAll12PalacesVcdVirtual(chart, options = {}) {
   const allPalacesRLiteralOccupied = palaceEntries.every((e) => e.readings.R_LITERAL === 'OCCUPIED');
 
   const twoVcdInTriadFunctionPalaceIds = palaceEntries
-    .filter((e) => e.evaluation.virtualComparison.schools.trung_chau_vuong_dinh_chi.step2TamPhuongTuChinhAfterStep1.twoVcdInTriadCascade)
+    .filter((e) => e.evaluation?.virtualComparison?.schools?.trung_chau_vuong_dinh_chi?.step2TamPhuongTuChinhAfterStep1?.twoVcdInTriadCascade)
     .map((e) => e.functionPalaceId);
 
   const selfReflectedOppositeFunctionPalaceIds = palaceEntries
-    .filter((e) => e.evaluation.virtualComparison.schools.trung_chau_vuong_dinh_chi.step2TamPhuongTuChinhAfterStep1.oppositeSeat.source === 'VCD_EMPTY_BORROWED_STEP1_SELF_REFLECTION')
+    .filter((e) => e.evaluation?.virtualComparison?.schools?.trung_chau_vuong_dinh_chi?.step2TamPhuongTuChinhAfterStep1?.oppositeSeat?.source === 'VCD_EMPTY_BORROWED_STEP1_SELF_REFLECTION')
     .map((e) => e.functionPalaceId);
 
   const tuTucEntry = palaceEntries.find((e) => e.functionPalaceId === 'tu_tuc');
