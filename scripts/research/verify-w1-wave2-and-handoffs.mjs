@@ -209,6 +209,50 @@ export function validateMarkdownDocument(filePath, text, { repoRoot = REPO_ROOT 
   }
 }
 
+export function checkRecCensus01Docs(curStatusText, supReadmeText) {
+  const sliceLiveSection = (text, beginMarker, endMarker, label) => {
+    const start = text.indexOf(beginMarker);
+    const end = start >= 0 ? text.indexOf(endMarker, start + beginMarker.length) : -1;
+    if (start < 0 || end < 0) {
+      throw new Error(`Missing live status section markers in ${label}`);
+    }
+    return text.slice(start, end);
+  };
+  const curLive = sliceLiveSection(
+    curStatusText,
+    '<!-- BEGIN VERIFIED STATUS',
+    '<!-- END VERIFIED STATUS',
+    'docs/planning/CURRENT_STATUS.md'
+  );
+  const supLive = sliceLiveSection(
+    supReadmeText,
+    '<!-- BEGIN SUPPORTING LIVE SNAPSHOT',
+    '<!-- END SUPPORTING LIVE SNAPSHOT',
+    'docs/engineering/supporting-campaign/README.md'
+  );
+  const curLines = curStatusText.split('\n');
+  const supLines = supReadmeText.split('\n');
+  const hasPre729Typo =
+    (curLines[14] ?? '').includes('47 cohort units clean across 44 cells') &&
+    (supLines[13] ?? '').includes('**47** across **44** distinct cells') &&
+    !curLive.includes('49 prepared cohorts') &&
+    !supLive.includes('49 prepared cohorts');
+  const hasPost729Reconciled =
+    curLive.includes('49 prepared cohorts') &&
+    supLive.includes('49 prepared cohorts') &&
+    supLive.includes('across **47** distinct cells') &&
+    supLive.includes('REC-CENSUS-01') &&
+    supLive.includes('47/45') &&
+    !curLive.includes('47 cohort units clean across 44 cells') &&
+    !supLive.includes('**47** across **44** distinct cells');
+  if (!hasPre729Typo && !hasPost729Reconciled) {
+    throw new Error(
+      'Expected either historical fe40f2c8 REC-CENSUS-01 44-cell typo or post-#729 reconciled 49 prepared cohorts (citing REC-CENSUS-01 47/45) in CURRENT_STATUS.md and supporting-campaign/README.md'
+    );
+  }
+  return hasPre729Typo ? 'PRE_PR729_44_CELL_TYPO' : 'POST_PR729_RECONCILED_49_COHORTS';
+}
+
 export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
   const readJson = (rel) => JSON.parse(readFileSync(resolveContainedPath(repoRoot, rel, rel), 'utf8'));
   const readText = (rel) => readFileSync(resolveContainedPath(repoRoot, rel, rel), 'utf8').replace(/\r\n/g, '\n');
@@ -290,15 +334,11 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     throw new Error(`ID collision between #722 candidates and prepared Wave-3 units: ${idCollisions.join(', ')}`);
   }
 
-  // Verify REC-CENSUS-01 doc typo still exists on fe40f2c8 so reconciliation note stays truthful
-  const curStatusLines = readText('docs/planning/CURRENT_STATUS.md').split('\n');
-  const supReadmeLines = readText('docs/engineering/supporting-campaign/README.md').split('\n');
-  const recCensusDocsMatch =
-    (curStatusLines[14] ?? '').includes('47 cohort units clean across 44 cells') &&
-    (supReadmeLines[13] ?? '').includes('**47** across **44** distinct cells');
-  if (!recCensusDocsMatch) {
-    throw new Error('Expected REC-CENSUS-01 44-cell typo at CURRENT_STATUS.md:15 and supporting-campaign/README.md:14');
-  }
+  // Verify REC-CENSUS-01 doc state: pre-#729 fe40f2c8 44-cell typo or post-#729 reconciled 49 prepared cohorts
+  const recCensus01DocState = checkRecCensus01Docs(
+    readText('docs/planning/CURRENT_STATUS.md'),
+    readText('docs/engineering/supporting-campaign/README.md')
+  );
 
   // 4. SUPSET-BUG-04 pinyin keys (pre-Wave-13 fe40f2c8) or canonical B3 IDs (post-Wave-13 fix) in SUPSET.ai-delegated.draft.json
   const supsetDraft = readJson('docs/planning/adoption/pending/MDC-SUPSET/SUPSET.ai-delegated.draft.json');
@@ -369,6 +409,7 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     chartQueryResolvesThan: true,
     recTb01Line134Verified: true,
     recCensus01TypoVerified: true,
+    recCensus01DocState,
     recReadme01Line34Verified: true
   };
 }

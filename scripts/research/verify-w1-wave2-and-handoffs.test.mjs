@@ -7,6 +7,7 @@ import {
   DEFAULT_PACKET_REL_DIR,
   FORBIDDEN_NUMERIC_KEYS,
   REPO_ROOT,
+  checkRecCensus01Docs,
   validateLoadedPackage,
   verifyW1Wave2External,
   verifyW1Wave2Offline
@@ -47,6 +48,11 @@ test('offline clean-checkout verification passes against fe40f2c8 repository inv
   assert.equal(result.liveRepoChecks.chartQueryResolvesThan, true);
   assert.equal(result.liveRepoChecks.recTb01Line134Verified, true);
   assert.equal(result.liveRepoChecks.recCensus01TypoVerified, true);
+  assert.ok(
+    ['PRE_PR729_44_CELL_TYPO', 'POST_PR729_RECONCILED_49_COHORTS'].includes(
+      result.liveRepoChecks.recCensus01DocState
+    )
+  );
   assert.equal(result.liveRepoChecks.recReadme01Line34Verified, true);
 });
 
@@ -191,4 +197,67 @@ test('verifyW1Wave2External rejects missing --external-root, missing JPGs, and c
   } finally {
     rmSync(tempExt, { recursive: true, force: true });
   }
+});
+
+test('checkRecCensus01Docs accepts historical fe40f2c8 and post-#729 a5fada80 census docs while rejecting corruption', () => {
+  const pre729Cur = [
+    '# Status',
+    '',
+    '<!-- BEGIN VERIFIED STATUS 2026-11-16 -->',
+    ...Array.from({ length: 11 }, (_, i) => `line ${i + 4}`),
+    '| Phụ Tinh research, Wave 3 & 6–12 | **47 proposals audited (#673); 47 cohort units clean across 44 cells** |',
+    '<!-- END VERIFIED STATUS 2026-11-16 -->',
+    ''
+  ].join('\n');
+  const pre729Sup = [
+    '# Supporting',
+    '',
+    '<!-- BEGIN SUPPORTING LIVE SNAPSHOT 2026-11-16 -->',
+    ...Array.from({ length: 10 }, (_, i) => `line ${i + 4}`),
+    '- **Staged contracts:** expanding prepared cohort units from `30` to **47** across **44** distinct cells.',
+    '<!-- END SUPPORTING LIVE SNAPSHOT 2026-11-16 -->',
+    ''
+  ].join('\n');
+  assert.equal(checkRecCensus01Docs(pre729Cur, pre729Sup), 'PRE_PR729_44_CELL_TYPO');
+
+  const post729Cur = [
+    '# Status',
+    '',
+    '<!-- BEGIN VERIFIED STATUS 2026-11-16 -->',
+    '| Phụ Tinh research, Wave 3 & 6–13 | **49 prepared cohorts (`INERT`); all `13` Wave-12 semantic bugs fixed (`#727`)** |',
+    '<!-- END VERIFIED STATUS 2026-11-16 -->',
+    ''
+  ].join('\n');
+  const post729Sup = [
+    '# Supporting',
+    '',
+    '<!-- BEGIN SUPPORTING LIVE SNAPSHOT 2026-11-16 -->',
+    '- **Reconciled 948-cell census (#727 Wave 13):** **49 prepared cohorts** (`INERT` across **47** distinct cells accounting for `REC-CENSUS-01` `47/45` Wave-3 + `2/2` Wave-13).',
+    '<!-- END SUPPORTING LIVE SNAPSHOT 2026-11-16 -->',
+    ''
+  ].join('\n');
+  assert.equal(checkRecCensus01Docs(post729Cur, post729Sup), 'POST_PR729_RECONCILED_49_COHORTS');
+
+  assert.throws(() => checkRecCensus01Docs(pre729Cur, post729Sup), /Expected either historical fe40f2c8/);
+  assert.throws(() => checkRecCensus01Docs(post729Cur, pre729Sup), /Expected either historical fe40f2c8/);
+  assert.throws(
+    () => checkRecCensus01Docs(post729Cur.replace('49 prepared cohorts', '48 prepared cohorts'), post729Sup),
+    /Expected either historical fe40f2c8/
+  );
+  assert.throws(
+    () => checkRecCensus01Docs(post729Cur, post729Sup.replace('REC-CENSUS-01', 'MISSING')),
+    /Expected either historical fe40f2c8/
+  );
+  assert.throws(
+    () => checkRecCensus01Docs(post729Cur, post729Sup.replace('47/45', '47/44')),
+    /Expected either historical fe40f2c8/
+  );
+  assert.throws(
+    () => checkRecCensus01Docs(pre729Cur.replace('across 44 cells', 'across 43 cells'), pre729Sup),
+    /Expected either historical fe40f2c8/
+  );
+  assert.throws(
+    () => checkRecCensus01Docs('# Status\n49 prepared cohorts\n', post729Sup),
+    /Missing live status section markers/
+  );
 });
