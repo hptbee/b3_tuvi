@@ -7,5 +7,5 @@
 - **Exhaustion disproof ledger:** `27` *Tân Biên* Ch 3/11/16–23 near-misses + `12` Ch 4–15/Part III trap disproofs (`48` PDF span hashes) + `27` classical repo LF-SHA-256 spans + `20` invalidated `RF-P3-non31` tuples (`H:78` names `四殺`, not minor stars)
 - **`SOURCE_READY` (unregistered):** 99
 - **`BLOCKED_WITH_EVIDENCE`:** 359
-- **Prepared cohorts (all `INERT` pending contract adoption):** **49** cohorts across **47** distinct cells
+- **Prepared cohorts (all `INERT` pending contract adoption):** **87** cohorts across **82** distinct cells
 - **Live V3 supporting contextual state (post-#728/#729):** 15/948 registered cells (**15 RELEASED** in **14** cells, **1 WITHHELD** [`P2:loc_ton:dien_trach:1`, `HOLD_DO_NOT_SUBMIT`] in **1** cell)

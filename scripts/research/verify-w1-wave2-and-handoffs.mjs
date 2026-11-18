@@ -303,7 +303,7 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     (supReadmeLines[13] ?? '').includes('**47** across **44** distinct cells');
   const hasReconciledCensus =
     curStatusText.includes('prepared cohorts') &&
-    supReadmeText.includes('**47** distinct cells') &&
+    (supReadmeText.includes('**47** distinct cells') || supReadmeText.includes('**82** distinct cells')) &&
     w13CoverageText.includes('**49** cohorts across **47** distinct cells');
   if (!hasPreFixTypo && !hasReconciledCensus) {
     throw new Error('Expected either REC-CENSUS-01 44-cell typo or reconciled 47-distinct-cell tracking');
