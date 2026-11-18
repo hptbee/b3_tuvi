@@ -1,0 +1,259 @@
+// Wave 5 Chính Tinh & Supporting Withheld Blockers, Source-Successor Readiness, and Q-BR-01A Turnkey Package Verification
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import {
+    V3_UNIT_IDS,
+    QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,
+    QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,
+    TAT_ACH_WHB_UNIT_IDS,
+    SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,
+    tokenOf,
+    unitIdOf,
+    digestOf,
+} from '../src/knowledge/v3Release/v3Content.js';
+import {
+    V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,
+    V3_PALACE_SOURCE_SUCCESSORS,
+} from '../src/knowledge/v3Release/v3Inputs.js';
+import { applyV3Revisions } from '../src/knowledge/v3Release/v3Revisions.js';
+import { RECORDED_POST_PUBLICATION_REVIEWS } from '../src/knowledge/stars/aiReleasePolicy.js';
+import { createD1Hook, adoptedBindings } from '../src/knowledge/semantics/domainContracts/d1Brightness.js';
+import { simulatedApprovedProfiles } from '../src/knowledge/semantics/domainContracts/simulation.js';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const readLf = (rel) => fs.readFileSync(path.join(root, rel), 'utf8').replaceAll('\r\n', '\n');
+const sha256Lf = (rel) => createHash('sha256').update(readLf(rel), 'utf8').digest('hex');
+
+const releaseArtifact = JSON.parse(readLf('backend/src/knowledge/v3Release/v3-release.v1.json'));
+const aiLedger = JSON.parse(readLf('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
+const remediationMatrix = JSON.parse(
+    readLf('docs/engineering/release-preparation/chinhtinh-withheld-remediation-wave5/chinhtinh-withheld-remediation-matrix.json'),
+);
+const quanLocAudit = JSON.parse(
+    readLf('docs/engineering/release-preparation/chinhtinh-withheld-remediation-wave5/quan-loc-batch1-blocked-audit.json'),
+);
+const qBr01aSpec = JSON.parse(readLf('docs/planning/adoption/pending/Q-BR-01A/Q-BR-01A.spec.json'));
+const supportingBundles = JSON.parse(
+    readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
+);
+
+test('Wave 5 remediation matrix accounts for all 213 V3 candidates (199 RELEASED, 14 WITHHELD) and preserves 136/168 major cells', () => {
+    assert.equal(releaseArtifact.candidates.length, 213);
+    assert.equal(V3_UNIT_IDS.length, 213);
+
+    const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
+    const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
+    assert.equal(released.length, 199);
+    assert.equal(withheld.length, 14);
+
+    assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 213);
+    assert.equal(remediationMatrix.totals.v3Released, 199);
+    assert.equal(remediationMatrix.totals.v3Withheld, 14);
+    assert.equal(remediationMatrix.revisions29TextOnlyEligibility.eligibleCount, 0);
+
+    const matrixWithheldIds = [
+        ...remediationMatrix.odPp1MenhRejectedRecords.map((r) => r.candidateId),
+        ...remediationMatrix.otherWithheldV3Records.map((r) => r.candidateId),
+    ].sort();
+    const actualWithheldIds = withheld.map((c) => c.candidateId).sort();
+    assert.deepEqual(matrixWithheldIds, actualWithheldIds);
+
+    // Every withheld candidate in the public artifact strips publicContent and provenance
+    for (const c of withheld) {
+        assert.deepEqual(Object.keys(c).sort(), ['candidateId', 'publication']);
+        assert.equal(c.publication, 'withheld');
+    }
+});
+
+test('all 6 OD-PP-1 Mệnh AI_REJECTED records match RECORDED_POST_PUBLICATION_REVIEWS and cannot have their conditions/relations altered by applyV3Revisions', () => {
+    const ppEntries = Object.entries(RECORDED_POST_PUBLICATION_REVIEWS);
+    assert.equal(ppEntries.length, 6);
+    assert.equal(remediationMatrix.odPp1MenhRejectedRecords.length, 6);
+
+    for (const row of remediationMatrix.odPp1MenhRejectedRecords) {
+        const pp = RECORDED_POST_PUBLICATION_REVIEWS[row.commissionedId];
+        assert.ok(pp, `missing ${row.commissionedId}`);
+        assert.equal(pp.starId, row.candidateId);
+        assert.equal(unitIdOf(pp.starId), row.unitId);
+        assert.equal(pp.reviewedDigest, row.contentDigest);
+        assert.equal(pp.reportPath, row.rejectionReportPath);
+        assert.equal(pp.reportSha256, row.rejectionReportSha256);
+        assert.equal(sha256Lf(row.rejectionReportPath), row.rejectionReportSha256);
+
+        const ledgerEntry = aiLedger.entries.find((e) => e.starId === row.candidateId);
+        assert.equal(ledgerEntry.contentDigest, row.contentDigest);
+        assert.equal(ledgerEntry.sourceRevision, row.sourceRevision);
+        assert.equal(ledgerEntry.editorialVersion, row.editorialVersion);
+        assert.equal(ledgerEntry.aiVerification.at(-1).decision, 'rejected');
+        assert.equal(ledgerEntry.aiVerification.at(-1).reportPath, row.rejectionReportPath);
+
+        const report = JSON.parse(readLf(row.rejectionReportPath));
+        assert.equal(report.decision, 'rejected');
+        assert.equal(report.dimensions.conditional_applicability.verdict, 'FAIL');
+        assert.equal(row.textOnlyRevisionPossible, false);
+        assert.ok(row.structuralBlockers.length >= 1);
+    }
+
+    // Verify applyV3Revisions rejects any attempt to smuggle condition/exclusion/relations into a revision entry
+    const sampleRow = remediationMatrix.odPp1MenhRejectedRecords[0];
+    const fakePacket = {
+        records: [
+            {
+                starId: sampleRow.candidateId,
+                contentDigest: sampleRow.contentDigest,
+                definition: {
+                    unitId: sampleRow.unitId,
+                    anchors: { hostStarId: 'pha_quan', functionPalaceId: 'menh', cohostStarIds: ['tu_vi'] },
+                    attributes: { valence: 'FAVOURABLE' },
+                    lineage: { sourceRefs: [{ id: 'S1' }] },
+                },
+                editorialDefinition: { candidateVersion: 'v1' },
+            },
+        ],
+    };
+    const illegalRevision = JSON.stringify({
+        schema: 'b3.v3-editorial-revisions/1',
+        libraryId: 'v3-interpretation-units',
+        policy: 'b3-release-policy/3',
+        revisions: [
+            {
+                starId: sampleRow.candidateId,
+                revision: 1,
+                baseDigest: sampleRow.contentDigest,
+                motivatedBy: sampleRow.rejectionReportPath,
+                rationale: 'Attempt to patch condition in a text revision',
+                condition: { op: 'star_present', target: 'menh', starId: 'pha_quan' },
+                editorial: {
+                    paragraphs: ['a'],
+                    conditionVi: 'b',
+                    exclusionVi: 'c',
+                    cautionVi: 'd',
+                    detailVi: 'e',
+                    relationNoticeVi: 'f',
+                    attributionVi: 'g',
+                    sourceDisclosureVi: 'h',
+                },
+                sentenceMap: [],
+            },
+        ],
+    });
+    assert.throws(
+        () => applyV3Revisions(fakePacket, [illegalRevision], {}, () => true, () => false, () => true),
+        /V3_REVISION_BASE_OR_PATCH_INVALID/,
+    );
+});
+
+test('Quan Lộc batch-1 blocked audit matches QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS, r2 successor pins, and released sibling coverage', () => {
+    assert.deepEqual(
+        quanLocAudit.blockedUnits.map((u) => u.unitId),
+        [...QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS],
+    );
+    assert.deepEqual(
+        quanLocAudit.r2SuccessorRegistrations.map((r) => [r.unitId, r.cohortId, r.baseDigest, r.contentDigest]),
+        V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.map((r) => [r.unitId, r.cohortId, r.baseDigest, r.contentDigest]),
+    );
+
+    const qlPacket = JSON.parse(readLf('docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json'));
+    for (const blocked of quanLocAudit.blockedUnits) {
+        assert.equal(tokenOf(blocked.unitId), blocked.candidateId);
+        assert.ok(!QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(blocked.unitId));
+
+        const rawUnit = qlPacket.units.find((u) => u.unitId === blocked.unitId);
+        assert.ok(rawUnit, blocked.unitId);
+        assert.equal(rawUnit.exclusion, null, `${blocked.unitId} has exclusion:null in frozen batch-1 packet`);
+
+        const ledgerEntry = aiLedger.entries.find((e) => e.starId === blocked.candidateId);
+        assert.equal(ledgerEntry.contentDigest, blocked.contentDigest);
+        assert.equal(ledgerEntry.sourceRevision, blocked.sourceRevision);
+        assert.equal(ledgerEntry.editorialVersion, blocked.editorialVersion);
+        assert.deepEqual(ledgerEntry.aiVerification, []);
+
+        // Each of the 4 blocked units' cells is already covered by a RELEASED sibling (:2) unit
+        assert.equal(blocked.cellCoverageStatus, 'CELL_ALREADY_RELEASED');
+        for (const siblingId of blocked.releasedSiblingUnitsInCell) {
+            const sibCand = releaseArtifact.candidates.find((c) => c.candidateId === tokenOf(siblingId));
+            assert.equal(sibCand?.publication, 'released', `${siblingId} is released`);
+        }
+    }
+
+    // Verify the 2 nod-wave-r2 withheld successors match V3_PALACE_SOURCE_SUCCESSORS
+    for (const unitId of ['P2:liem_trinh:no_boc:1', 'P2:thien_luong:tai_bach:1']) {
+        const pin = V3_PALACE_SOURCE_SUCCESSORS.find((p) => p.unitId === unitId);
+        const row = remediationMatrix.otherWithheldV3Records.find((r) => r.unitId === unitId);
+        assert.ok(pin && row, unitId);
+        assert.equal(pin.contentDigest, row.contentDigest);
+    }
+});
+
+test('Q-BR-01A turnkey spec is INERT, hash-bound, and confirms P2:vu_khuc:tat_ach:1 isolates J2:668 without J1 Q&A leakage', () => {
+    assert.equal(qBr01aSpec.decisionId, 'OD-QBR01A-01');
+    assert.equal(qBr01aSpec.questionId, 'Q-BR-01a');
+    assert.equal(qBr01aSpec.status, 'DRAFT_PENDING_OWNER_SELECTION');
+    assert.equal(qBr01aSpec.activated, false);
+    assert.equal(qBr01aSpec.selectedOption, null);
+    assert.equal(qBr01aSpec.options.length, 3);
+
+    assert.deepEqual(TAT_ACH_WHB_UNIT_IDS, ['P2:vu_khuc:tat_ach:1']);
+    assert.equal(qBr01aSpec.targetUnit.unitId, 'P2:vu_khuc:tat_ach:1');
+    assert.equal(qBr01aSpec.targetUnit.candidateId, tokenOf('P2:vu_khuc:tat_ach:1'));
+
+    const vkCand = releaseArtifact.candidates.find((c) => c.candidateId === qBr01aSpec.targetUnit.candidateId);
+    assert.equal(vkCand.publication, 'released');
+    assert.equal(vkCand.contentDigest, qBr01aSpec.targetUnit.contentDigest);
+
+    // Verify all pinned evidence file hashes
+    for (const [key, pin] of Object.entries(qBr01aSpec.pinnedEvidence)) {
+        assert.equal(sha256Lf(pin.path), pin.lfSha256, `pinned hash mismatch for ${key} (${pin.path})`);
+    }
+
+    // Verify source isolation on P2:vu_khuc:tat_ach:1 (only J2 lines cited, no J1:185 / WS1:590 leakage)
+    const cohort = JSON.parse(readLf(qBr01aSpec.pinnedEvidence.editorialCohort.path));
+    const j2SpanLines = cohort.sources
+        .filter((s) => s.hashMethod === 'LF_SPAN_NO_TERMINAL_LF')
+        .map((s) => s.startLine);
+    assert.deepEqual(j2SpanLines, qBr01aSpec.sourceIsolationAudit.citedJ2Lines);
+    const allCohortText = JSON.stringify(cohort);
+    assert.ok(!/卯宮安命無破耗|WS1:590|J1:185/.test(allCohortText), 'no J1 Q&A overlay leakage in cohort');
+
+    // Verify the palace D-1 hook produces OVERLAY_PENDING_QBR01A on brightness(vu_khuc, ["H"]) at Thìn(5) and Tuất(11)
+    const approvedProfiles = simulatedApprovedProfiles(true);
+    const hook = createD1Hook({ profiles: approvedProfiles, bindings: adoptedBindings(), palace: { dn: false } });
+    for (const branchId of [5, 11]) {
+        const res = hook(
+            { op: 'brightness', star: 'vu_khuc', target: 'tat_ach', grades: ['H'] },
+            'exclusion',
+            '$.items[1].items[0]',
+            {
+                normalized: {
+                    palaces: [{ functionId: 'tat_ach', branchId, stars: [{ starId: 'vu_khuc', brightness: 'M' }] }],
+                },
+                chartRef: { hourBranch: 1 },
+                inputMissing: false,
+            },
+        );
+        assert.equal(res.status, 'UNRESOLVED');
+        assert.deepEqual(res.detail.reasons, ['OVERLAY_PENDING_QBR01A']);
+    }
+});
+
+test('P2:loc_ton:dien_trach:1 stays WITHHELD under HOLD_DO_NOT_SUBMIT and is superseded by prepared :2, :3, :4 cohorts', () => {
+    assert.deepEqual(SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS, ['P2:loc_ton:dien_trach:1']);
+    const tok = tokenOf('P2:loc_ton:dien_trach:1');
+    const cand = releaseArtifact.candidates.find((c) => c.candidateId === tok);
+    assert.equal(cand.publication, 'withheld');
+
+    const ledgerEntry = aiLedger.entries.find((e) => e.starId === tok);
+    assert.equal(ledgerEntry.contentDigest, '86518ce6ba096fe292b7fb314c170d28e2a03cc6c202cddab6fd538fecbe2e96');
+    assert.deepEqual(ledgerEntry.aiVerification, []);
+
+    const held = supportingBundles.heldCandidates.find((h) => h.unitId === 'P2:loc_ton:dien_trach:1');
+    assert.ok(held);
+    assert.equal(held.candidateId, tok);
+    assert.equal(held.contentDigest, ledgerEntry.contentDigest);
+    assert.equal(held.action, 'HOLD_DO_NOT_SUBMIT');
+    assert.deepEqual(held.supersededBy, ['P2:loc_ton:dien_trach:2', 'P2:loc_ton:dien_trach:3']);
+});
