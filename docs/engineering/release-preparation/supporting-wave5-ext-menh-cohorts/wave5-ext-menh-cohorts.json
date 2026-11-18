@@ -1,0 +1,1440 @@
+{
+  "schema": "b3.supporting-wave5-ext-menh-cohorts/1",
+  "status": "NOT_REGISTERED_PENDING_CONTRACT_ADOPTION_INERT",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false
+  },
+  "j2SourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+  "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+  "count": 6,
+  "verifiedEngineCastControlsCount": 18,
+  "cumulativePreparedSummary": {
+    "priorPreparedCohorts": 99,
+    "priorPreparedCells": 94,
+    "priorSourceReadyPreparedCells": 81,
+    "wave5ExtMenhCohortsAdded": 6,
+    "wave5ExtMenhCellsAdded": 6,
+    "totalPreparedCohorts": 105,
+    "totalPreparedCells": 100,
+    "sourceReadyPreparedCells": 87,
+    "sourceReadyTotalCells": 99,
+    "remainingUnpreparedSourceReadyCells": 12,
+    "remainingUnpreparedBreakdown": {
+      "odSupThan01": 11,
+      "temporalD7DauQuanQuanLoc": 1,
+      "j2Remaining": 0
+    }
+  },
+  "cohorts": [
+    {
+      "unitId": "P2:van_xuong:menh:1",
+      "starId": "van_xuong",
+      "palace": "menh",
+      "tier": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+      "source": "J2",
+      "j2Line": 394,
+      "j2LineSha256": "6b988fff0f5e7615ab50b4912f4453ed6f54b3b100d6cfcb01341b8a2379f73d",
+      "extraSourceLines": [
+        {
+          "source": "J2",
+          "line": 393,
+          "text": "文昌入男命吉兇訣",
+          "j2LineSha256": "e4a248d7b36d0ef812e796f7b86d436c50f88b68e009dbf63eb2f7cea238340d"
+        },
+        {
+          "source": "J2",
+          "line": 395,
+          "text": "文昌守命亦非常，限不夭傷福壽長，只怕限沖逢火忌，須教夭折帶刑傷。",
+          "j2LineSha256": "136e273ca96f6466a6bce9d780d8602bcd4a151bac02a62a88b790998a756dbd"
+        }
+      ],
+      "clause": "文昌坐命旺宮臨，誌大財高抵萬金，文藝精華心壯大，須教平步上青雲。",
+      "baseSegments": [
+        "文昌坐命旺宮臨，誌大財高抵萬金，文藝精華心壯大，須教平步上青雲。"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "WEALTH",
+        "STATUS",
+        "LONGEVITY"
+      ],
+      "nativeSex": "male",
+      "requiredContracts": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "extraBlockedOperands": [
+        "ESSAY_BEFORE_J2_553_SCOPE",
+        "BRIGHTNESS_NO_J2_TABLE:VAN_XUONG",
+        "TAIL_VERB_PHUNG_UNRESOLVED",
+        "HAO_KY_IDENTITY",
+        "TEMPORAL_XIAN_CHONG_SCOPE"
+      ],
+      "odH5PhuMauNoticeRequired": false,
+      "odH5TuTucNoticeRequired": false,
+      "j2_604NoticeRequired": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPSET_SUPCTX_VAN_XUONG_BRIGHTNESS_AND_PRE553_RULINGS",
+      "note": "Male verse J2:394 under 文昌入男命吉兇訣 (J2:393) paired faithfully with adjacent male counter-verse J2:395 (只怕限沖逢火忌，須教夭折帶刑傷). Zero brightness op or SUP-BR key on van_xuong (J2:389-392 lists 入廟/得地/利益 with zero 旺宮 or 陷地). Male host-present charts fail closed UNRESOLVED; female and host-absent charts evaluate NO_MATCH. General essay J2:388 and female verses J2:397-398 remain separate.",
+      "engineCastControls": {
+        "unresolvedHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 25,
+            "month": 9,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 11,
+          "branchName": "Tuất",
+          "hostPresent": true,
+          "palaceStars": [
+            "cu_mon",
+            "tuong_quan",
+            "quoc_an",
+            "van_xuong",
+            "phuong_cac",
+            "giai_than",
+            "thien_tai",
+            "thien_tho",
+            "dieu_khach",
+            "linh_tinh",
+            "qua_tu",
+            "dia_vong"
+          ],
+          "oppositeBranchId": 5,
+          "oppositeStars": [
+            "thien_dong",
+            "quan_phu_f9",
+            "van_khuc",
+            "long_tri",
+            "thien_giai",
+            "hoa_cai",
+            "phuc_binh",
+            "dau_quan",
+            "thien_la"
+          ],
+          "note": "Male chart with Van Xuong in Menh -> UNRESOLVED (ESSAY_BEFORE_J2_553_SCOPE + BRIGHTNESS_NO_J2_TABLE:VAN_XUONG + J2:395 counter-verse)."
+        },
+        "femaleControl": {
+          "input": {
+            "name": "c",
+            "day": 25,
+            "month": 9,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nu"
+          },
+          "branchId": 11,
+          "branchName": "Tuất",
+          "hostPresent": true,
+          "palaceStars": [
+            "cu_mon",
+            "tuong_quan",
+            "quoc_an",
+            "van_xuong",
+            "phuong_cac",
+            "giai_than",
+            "thien_tai",
+            "thien_tho",
+            "dieu_khach",
+            "linh_tinh",
+            "qua_tu",
+            "dia_vong"
+          ],
+          "oppositeBranchId": 5,
+          "oppositeStars": [
+            "thien_dong",
+            "quan_phu_f9",
+            "van_khuc",
+            "long_tri",
+            "thien_giai",
+            "hoa_cai",
+            "phuc_binh",
+            "dau_quan",
+            "thien_la"
+          ],
+          "note": "Female chart with Van Xuong in Menh -> NO_MATCH (GENDER_MISMATCH under J2:393 男命 header)."
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": false,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "note": "Van Xuong absent from Menh -> NO_MATCH."
+        }
+      },
+      "expectedStatuses": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "femaleControl": "NO_MATCH",
+        "negative": "NO_MATCH"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2 (bài quyết cho nam mệnh), Văn Xương tọa thủ cung Mệnh ở vượng cung thì chí lớn tài cao đáng giá vạn kim, tinh hoa văn nghệ và tâm khí hùng mạnh, mở đường thẳng bước lên mây xanh.",
+          "Bài quyết kế tiếp trong Toàn Thư quyển 2 chép rằng Văn Xương thủ Mệnh vốn khác thường, hạn không thương tổn thì phúc thọ dài lâu; sách cổ đồng thời cảnh báo chỉ ngại khi hạn xung gặp Hỏa, Kỵ thì xem đây là dấu hiệu yểu chiết kèm hình thương."
+        ],
+        "conditionVi": "Nam mệnh có Văn Xương tọa thủ tại cung Mệnh theo mục bài quyết nam mệnh quyển 2.",
+        "exclusionVi": "Sách cổ nêu vế vượng cung và bài quyết kế tiếp cảnh báo trường hợp hạn xung gặp Hỏa, Kỵ có dấu hiệu yểu chiết kèm hình thương; do phạm vi bài quyết trước phần các cung, khái niệm vượng cung của Văn Xương chưa có bảng chuẩn trong quyển 2 và các yếu tố hạn xung, Hỏa, Kỵ chưa có quy ước áp dụng nên lá số nam mệnh có Văn Xương ở Mệnh giữ trạng thái chưa xác định.",
+        "cautionVi": "Đoạn văn tổng quát về Văn Xương và bài quyết riêng cho nữ mệnh được tách riêng. Đây là lời thơ quyết theo sách cổ để tham khảo truyền thống, không phải lời tiên đoán cá nhân cho một người cụ thể.",
+        "detailVi": "“Bình bộ thướng thanh vân” là hình ảnh bước thẳng lên mây xanh, chỉ đường khoa giáp công danh hiển đạt.",
+        "relationNoticeVi": "Lời luận chỉ dành cho nam mệnh có Văn Xương nằm ngay trong cung Mệnh; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần Văn Xương nhập nam mệnh cát hung quyết.",
+        "sourceDisclosureVi": "Diễn giải sát hai bài quyết nam mệnh về Văn Xương ở cung Mệnh trong quyển 2; giữ đủ cả vế văn tài hiển đạt lẫn vế cảnh báo của cổ thư khi hạn xung gặp Hỏa, Kỵ."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2 (bài quyết cho nam mệnh), Văn Xương tọa thủ cung Mệnh ở vượng cung thì chí lớn tài cao đáng giá vạn kim, tinh hoa văn nghệ và tâm khí hùng mạnh, mở đường thẳng bước lên mây xanh.",
+          "sourceLine": "J2:394",
+          "sourceClause": "文昌坐命旺宮臨，誌大財高抵萬金，文藝精華心壯大，須教平步上青雲。",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Bài quyết kế tiếp trong Toàn Thư quyển 2 chép rằng Văn Xương thủ Mệnh vốn khác thường, hạn không thương tổn thì phúc thọ dài lâu; sách cổ đồng thời cảnh báo chỉ ngại khi hạn xung gặp Hỏa, Kỵ thì xem đây là dấu hiệu yểu chiết kèm hình thương.",
+          "sourceLine": "J2:395",
+          "sourceClause": "文昌守命亦非常，限不夭傷福壽長，只怕限沖逢火忌，須教夭折帶刑傷。",
+          "valence": "MIXED"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:van_xuong:menh:1",
+        "starId": "van_xuong",
+        "palace": "menh",
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPSET_SUPCTX_VAN_XUONG_BRIGHTNESS_AND_PRE553_RULINGS",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "van_xuong"
+            },
+            {
+              "op": "native_sex",
+              "sex": "male"
+            },
+            {
+              "op": "unresolved",
+              "key": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_VAN_XUONG_NO_J2_WANG_TABLE_AND_J2_395"
+            }
+          ]
+        }
+      },
+      "selfExclusionDisclosure": {
+        "hostStarId": "van_xuong",
+        "hostMemberOfSupSetJi": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Văn Xương thuộc tập cát tinh bổ trợ nên không tự tính chính Văn Xương (và sao đồng cung nếu có) vào tập cát tinh bổ trợ."
+      },
+      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "unitId": "P2:ta_phu:menh:1",
+      "starId": "ta_phu",
+      "palace": "menh",
+      "tier": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+      "source": "J2",
+      "j2Line": 419,
+      "j2LineSha256": "aeb4004ba601160007c9146e504dcf09daa2694bd721a7cd636e24e9d596bc84",
+      "extraSourceLines": [
+        {
+          "source": "J2",
+          "line": 418,
+          "text": "左輔入男命吉兇訣",
+          "j2LineSha256": "8d0aa5a125469ec9f5e9899acbbc21477c3275d5eb3d3969566e5681e22cc510"
+        },
+        {
+          "source": "J2",
+          "line": 420,
+          "text": "羊陀火鈴三方照，縱有財官非吉兆，廉貞破巨更來沖，若不傷殘終是夭。",
+          "j2LineSha256": "043764297976098ae23a2eb8ee4d281769572d9edcaea5cda41cb7dc36ce10a0"
+        }
+      ],
+      "clause": "左輔尊星能降福，風流敦厚通今古，紫府祿權貪武會，文官武職多清貴。",
+      "baseSegments": [
+        "左輔尊星能降福，風流敦厚通今古，紫府祿權貪武會，文官武職多清貴。"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "STATUS",
+        "FORTUNE",
+        "LONGEVITY"
+      ],
+      "nativeSex": "male",
+      "requiredContracts": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "extraBlockedOperands": [
+        "ESSAY_BEFORE_J2_553_SCOPE",
+        "COSTAR_RELATION_SCOPE",
+        "QUYEN_LOC_IDENTITY",
+        "SAN_FANG_ZHAO_AND_CHONG_SCOPE"
+      ],
+      "odH5PhuMauNoticeRequired": false,
+      "odH5TuTucNoticeRequired": false,
+      "j2_604NoticeRequired": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPSET_SUPCTX_AND_PRE553_SCOPE_RULINGS",
+      "note": "Male verse J2:419 under 左輔入男命吉兇訣 (J2:418) paired faithfully with adjacent male counter-verse J2:420 (羊陀火鈴三方照 / 廉貞破巨更來沖，若不傷殘終是夭). Zero brightness op or SUP-BR key on ta_phu. Male host-present charts fail closed UNRESOLVED; female and host-absent charts evaluate NO_MATCH.",
+      "engineCastControls": {
+        "unresolvedHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 19,
+            "gender": "nam"
+          },
+          "branchId": 3,
+          "branchName": "Dần",
+          "hostPresent": true,
+          "palaceStars": [
+            "thien_co",
+            "thai_am",
+            "thieu_am",
+            "ta_phu",
+            "van_khuc",
+            "hoa_khoa",
+            "phuc_binh",
+            "co_than",
+            "luu_ha"
+          ],
+          "oppositeBranchId": 9,
+          "oppositeStars": [
+            "tuong_quan",
+            "quoc_an",
+            "phuc_duc",
+            "bat_toa",
+            "thien_duc",
+            "linh_tinh",
+            "kiep_sat"
+          ],
+          "note": "Male chart with Ta Phu in Menh -> UNRESOLVED (ESSAY_BEFORE_J2_553_SCOPE + J2:419-420 co-star & counter-verse)."
+        },
+        "femaleControl": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 19,
+            "gender": "nu"
+          },
+          "branchId": 3,
+          "branchName": "Dần",
+          "hostPresent": true,
+          "palaceStars": [
+            "thien_co",
+            "thai_am",
+            "thieu_am",
+            "ta_phu",
+            "van_khuc",
+            "hoa_khoa",
+            "phuc_binh",
+            "co_than",
+            "luu_ha"
+          ],
+          "oppositeBranchId": 9,
+          "oppositeStars": [
+            "tuong_quan",
+            "quoc_an",
+            "phuc_duc",
+            "bat_toa",
+            "thien_duc",
+            "linh_tinh",
+            "kiep_sat"
+          ],
+          "note": "Female chart with Ta Phu in Menh -> NO_MATCH (GENDER_MISMATCH under J2:418 男命 header)."
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": false,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "note": "Ta Phu absent from Menh -> NO_MATCH."
+        }
+      },
+      "expectedStatuses": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "femaleControl": "NO_MATCH",
+        "negative": "NO_MATCH"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2 (bài quyết cho nam mệnh), Tả Phù là tôn tinh giáng phúc: người có sao này ở cung Mệnh phong lưu đôn hậu, thông hiểu kim cổ; nếu hội Tử Vi, Thiên Phủ, Lộc, Quyền, Tham Lang, Vũ Khúc thì quan văn chức võ nhiều phần thanh quý.",
+          "Tuy nhiên, bài quyết kế tiếp trong Toàn Thư quyển 2 ghi nếu Kình Dương, Đà La, Hỏa Tinh, Linh Tinh từ tam phương chiếu về thì dẫu có tài quan cũng chẳng phải điềm lành, lại thêm Liêm Trinh, Phá Quân, Cự Môn xung tới thì sách cổ xem là dấu hiệu nếu không thương tật cũng chủ yểu mệnh."
+        ],
+        "conditionVi": "Nam mệnh có Tả Phù tọa thủ tại cung Mệnh theo mục bài quyết nam mệnh quyển 2.",
+        "exclusionVi": "Bài quyết nêu điều kiện hội Tử Phủ Lộc Quyền Tham Vũ và bài kế tiếp nêu Kình Đà Hỏa Linh tam phương chiếu cùng Liêm Phá Cự xung tới; do phạm vi trước phần các cung và quy ước hội chiếu nhiều sao chưa xác lập nên lá số nam mệnh có Tả Phù ở Mệnh giữ trạng thái chưa xác định.",
+        "cautionVi": "Đoạn văn tổng quát về Tả Phù và bài quyết riêng cho nữ mệnh được tách riêng. Đây là lời thơ quyết theo cổ thư để tham khảo truyền thống, không phải lời tiên đoán cá nhân cho một người cụ thể.",
+        "detailVi": "“Tôn tinh giáng phúc” chỉ vai trò trợ tinh đắc lực phò tá cung Mệnh; “văn quan võ chức đa thanh quý” chỉ đường quan chức thanh danh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho nam mệnh có Tả Phù nằm ngay trong cung Mệnh; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần Tả Phù nhập nam mệnh cát hung quyết.",
+        "sourceDisclosureVi": "Diễn giải sát hai bài quyết nam mệnh về Tả Phù ở cung Mệnh trong quyển 2; giữ đủ cả vế đôn hậu thanh quý khi hội cát lẫn vế hung hiểm của cổ thư khi tam phương tứ sát chiếu và Liêm Phá Cự xung."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2 (bài quyết cho nam mệnh), Tả Phù là tôn tinh giáng phúc: người có sao này ở cung Mệnh phong lưu đôn hậu, thông hiểu kim cổ; nếu hội Tử Vi, Thiên Phủ, Lộc, Quyền, Tham Lang, Vũ Khúc thì quan văn chức võ nhiều phần thanh quý.",
+          "sourceLine": "J2:419",
+          "sourceClause": "左輔尊星能降福，風流敦厚通今古，紫府祿權貪武會，文官武職多清貴。",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Tuy nhiên, bài quyết kế tiếp trong Toàn Thư quyển 2 ghi nếu Kình Dương, Đà La, Hỏa Tinh, Linh Tinh từ tam phương chiếu về thì dẫu có tài quan cũng chẳng phải điềm lành, lại thêm Liêm Trinh, Phá Quân, Cự Môn xung tới thì sách cổ xem là dấu hiệu nếu không thương tật cũng chủ yểu mệnh.",
+          "sourceLine": "J2:420",
+          "sourceClause": "羊陀火鈴三方照，縱有財官非吉兆，廉貞破巨更來沖，若不傷殘終是夭。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:ta_phu:menh:1",
+        "starId": "ta_phu",
+        "palace": "menh",
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPSET_SUPCTX_AND_PRE553_SCOPE_RULINGS",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "ta_phu"
+            },
+            {
+              "op": "native_sex",
+              "sex": "male"
+            },
+            {
+              "op": "unresolved",
+              "key": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_419_420_SANFANG_CHONG"
+            }
+          ]
+        }
+      },
+      "selfExclusionDisclosure": {
+        "hostStarId": "ta_phu",
+        "hostMemberOfSupSetJi": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Tả Phù thuộc tập cát tinh bổ trợ nên không tự tính chính Tả Phù (và sao đồng cung nếu có) vào tập cát tinh bổ trợ."
+      },
+      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "unitId": "P2:huu_bat:menh:1",
+      "starId": "huu_bat",
+      "palace": "menh",
+      "tier": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+      "source": "J2",
+      "j2Line": 430,
+      "j2LineSha256": "ec8e50bb5ebbe10e308c43e7ad28287107c30bf1b1142543b4be01d702322472",
+      "extraSourceLines": [
+        {
+          "source": "J2",
+          "line": 429,
+          "text": "右弼入男命吉兇訣",
+          "j2LineSha256": "b54f79c287c15efe3080a71aa7a04ca612f95dfceef2487276bf35ccdce84f55"
+        },
+        {
+          "source": "J2",
+          "line": 431,
+          "text": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+          "j2LineSha256": "c42a6bbf6dc88d722f1920cfbd61ee7c2b51d4a49061fcf1c24d74af40f160ef"
+        }
+      ],
+      "clause": "右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。",
+      "baseSegments": [
+        "右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "WEALTH",
+        "STATUS",
+        "HEALTH"
+      ],
+      "nativeSex": "male",
+      "requiredContracts": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "extraBlockedOperands": [
+        "ESSAY_BEFORE_J2_553_SCOPE",
+        "HAO_KY_IDENTITY",
+        "TAIL_VERB_COU_UNRESOLVED"
+      ],
+      "odH5PhuMauNoticeRequired": false,
+      "odH5TuTucNoticeRequired": false,
+      "j2_604NoticeRequired": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPSET_SUPCTX_AND_PRE553_SCOPE_RULINGS",
+      "note": "Male verse J2:430 under 右弼入男命吉兇訣 (J2:429) paired faithfully with adjacent male counter-verse J2:431 (若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇). Zero brightness op or SUP-BR key on huu_bat. Mandatory self-exclusion disclosed for huu_bat in SUP-JI.",
+      "engineCastControls": {
+        "unresolvedHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": true,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "note": "Male chart with Huu Bat in Menh -> UNRESOLVED (ESSAY_BEFORE_J2_553_SCOPE + J2:430-431 火忌 & 殺湊)."
+        },
+        "femaleControl": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nu"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": true,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "note": "Female chart with Huu Bat in Menh -> NO_MATCH (GENDER_MISMATCH under J2:429 男命 header)."
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 1,
+            "gender": "nam"
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hostPresent": false,
+          "palaceStars": [
+            "vu_khuc",
+            "pha_quan",
+            "luc_si",
+            "phuong_cac",
+            "thien_y",
+            "giai_than",
+            "hoa_loc",
+            "da_la",
+            "thai_tue",
+            "linh_tinh",
+            "thien_dieu"
+          ],
+          "oppositeBranchId": 6,
+          "oppositeStars": [
+            "thien_tuong",
+            "hi_than",
+            "van_khuc",
+            "thien_viet",
+            "thien_ma",
+            "dia_giai",
+            "duong_phu",
+            "thien_phuc",
+            "tue_pha",
+            "thien_hu"
+          ],
+          "note": "Huu Bat absent from Menh -> NO_MATCH."
+        }
+      },
+      "expectedStatuses": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "femaleControl": "NO_MATCH",
+        "negative": "NO_MATCH"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2 (bài quyết cho nam mệnh), Hữu Bật là bậc thượng tể tinh của cơ trời, Mệnh gặp được thì điềm đạm trọng hậu và rất thông minh; nếu không hội Hỏa Tinh, sao Kỵ, Kình Dương, Đà La mà lại thêm cát tinh thì tài quan vượt bậc anh hào trong đời.",
+          "Tuy nhiên, câu quyết kế tiếp trong Toàn Thư quyển 2 ghi Hữu Bật nhập cung Mệnh nếu có sát tinh tấu hợp thì chỉ ở mức bình thường; khi Kình Dương, Đà La, Địa Không, Địa Kiếp từ tam phương tấu về thì sách cổ ghi mang tật nhỏ mới giảm nhẹ tai hung."
+        ],
+        "conditionVi": "Nam mệnh có Hữu Bật tọa thủ tại cung Mệnh theo mục bài quyết nam mệnh quyển 2.",
+        "exclusionVi": "Bài quyết nêu điều kiện không hội Hỏa, Kỵ, Dương, Đà và bài kế tiếp nêu sát tấu hoặc Dương Đà Không Kiếp tam phương tấu hợp; do phạm vi bài quyết trước phần các cung và các khái niệm sao Kỵ, động từ “tấu” chưa có quy ước áp dụng nên lá số nam mệnh có Hữu Bật ở Mệnh giữ trạng thái chưa xác định.",
+        "cautionVi": "Đoạn văn tổng quát về Hữu Bật ở đầu phần sao được tách riêng (phần Hữu Bật trong quyển 2 không in bài quyết riêng cho nữ mệnh). Đây là lời thơ quyết cổ thư để tham khảo truyền thống, không phải lời chẩn đoán cá nhân.",
+        "detailVi": "“Thượng tể tinh” ví sao trợ tá bậc cao; “quan thế anh” chỉ bậc tài năng đứng đầu đương thời.",
+        "relationNoticeVi": "Lời luận chỉ dành cho nam mệnh có Hữu Bật nằm ngay trong cung Mệnh; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần Hữu Bật nhập nam mệnh cát hung quyết.",
+        "sourceDisclosureVi": "Diễn giải sát hai bài quyết nam mệnh về Hữu Bật ở cung Mệnh trong quyển 2; giữ đủ cả vế trọng hậu tài quan lẫn vế bình thường hoặc mang tật giảm tai hung khi sát tinh tam phương tấu hợp."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2 (bài quyết cho nam mệnh), Hữu Bật là bậc thượng tể tinh của cơ trời, Mệnh gặp được thì điềm đạm trọng hậu và rất thông minh; nếu không hội Hỏa Tinh, sao Kỵ, Kình Dương, Đà La mà lại thêm cát tinh thì tài quan vượt bậc anh hào trong đời.",
+          "sourceLine": "J2:430",
+          "sourceClause": "右弼天機上宰星，命逢重厚最聰明，若無火忌羊陀會，加吉財官冠世英。",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Tuy nhiên, câu quyết kế tiếp trong Toàn Thư quyển 2 ghi Hữu Bật nhập cung Mệnh nếu có sát tinh tấu hợp thì chỉ ở mức bình thường; khi Kình Dương, Đà La, Địa Không, Địa Kiếp từ tam phương tấu về thì sách cổ ghi mang tật nhỏ mới giảm nhẹ tai hung.",
+          "sourceLine": "J2:431",
+          "sourceClause": "右弼尊星入命宮，若還殺湊主常庸，羊陀空劫三方湊，須知帶疾免災兇。",
+          "valence": "MIXED"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:huu_bat:menh:1",
+        "starId": "huu_bat",
+        "palace": "menh",
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPSET_SUPCTX_AND_PRE553_SCOPE_RULINGS",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "native_sex",
+              "sex": "male"
+            },
+            {
+              "op": "unresolved",
+              "key": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_430_431_HUO_JI_SHA_COU"
+            }
+          ]
+        }
+      },
+      "selfExclusionDisclosure": {
+        "hostStarId": "huu_bat",
+        "hostMemberOfSupSetJi": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Hữu Bật thuộc tập cát tinh bổ trợ nên không tự tính chính Hữu Bật (và sao đồng cung nếu có) vào tập cát tinh bổ trợ."
+      },
+      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "unitId": "P2:kinh_duong:menh:1",
+      "starId": "kinh_duong",
+      "palace": "menh",
+      "tier": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+      "source": "J2",
+      "j2Line": 458,
+      "j2LineSha256": "be9b578a00fee1797c9afa90c602088332b95c8bf5738e1467106480d47550ba",
+      "extraSourceLines": [
+        {
+          "source": "J2",
+          "line": 456,
+          "text": "擎羊入男命吉兇訣",
+          "j2LineSha256": "a0a572c95e22be3a2e1e42cd6bcd3ad1e4ed5b45777e762c8b4b554dc38c4d90"
+        },
+        {
+          "source": "J2",
+          "line": 457,
+          "text": "祿前一位安擎羊，上將逢之福祿加，更得貴人相守照，兵權萬裏壯皇家。",
+          "j2LineSha256": "aebdebf0b65d6786956ebfb84e2e532fcafffa8fe53d80340534071ac1484150"
+        },
+        {
+          "source": "J2",
+          "line": 459,
+          "text": "擎羊一曜落閑宮，陀火沖兮便是兇，更若身命同劫殺，定然夭絕在途中。",
+          "j2LineSha256": "8aeb0239257208df01ea9ee684ce4aa45b6c05177e1e2129820d2019862f0025"
+        }
+      ],
+      "clause": "擎羊守命性剛強，四墓生人福壽長，若得紫府來會合，須知財谷富倉箱。",
+      "baseSegments": [
+        "擎羊守命性剛強，四墓生人福壽長，若得紫府來會合，須知財谷富倉箱。"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "WEALTH",
+        "STATUS",
+        "LONGEVITY"
+      ],
+      "nativeSex": "male",
+      "requiredContracts": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "extraBlockedOperands": [
+        "ESSAY_BEFORE_J2_553_SCOPE",
+        "UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG",
+        "BIRTH_YEAR_BRANCH_SI_MU",
+        "COSTAR_RELATION_SCOPE",
+        "THAN_SCOPE_SHEN_MING"
+      ],
+      "odH5PhuMauNoticeRequired": false,
+      "odH5TuTucNoticeRequired": false,
+      "j2_604NoticeRequired": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPBR_SUPCTX_SUPSET_AND_XIANGONG_PRE553_RULINGS",
+      "note": "Male verses J2:457-459 under 擎羊入男命吉兇訣 (J2:456): J2:458 states 擎羊守命性剛強，四墓生人福壽長，若得紫府來會合，須知財谷富倉箱 while J2:459 states 擎羊一曜落閑宮，陀火沖兮便是兇，更若身命同劫殺，定然夭絕在途中. Unmapped brightness token 閑宮 (absent from J2:56-60), 四墓生人, 身命, and 劫殺 keep male host-present charts fail-closed UNRESOLVED.",
+      "engineCastControls": {
+        "unresolvedHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 2,
+          "branchName": "Sửu",
+          "hostPresent": true,
+          "palaceStars": [
+            "tu_vi",
+            "pha_quan",
+            "hoa_loc",
+            "kinh_duong",
+            "quan_phu_1ee7",
+            "tang_mon"
+          ],
+          "oppositeBranchId": 8,
+          "oppositeStars": [
+            "thien_tuong",
+            "tau_thu",
+            "thien_giai",
+            "hoa_cai",
+            "bach_ho",
+            "thien_khoc"
+          ],
+          "kinhDuongGrade": "入廟",
+          "note": "Male chart with Kinh Duong in Menh (Suu) -> UNRESOLVED (ESSAY_BEFORE_J2_553_SCOPE + UNMAPPED_BRIGHTNESS_TOKEN:閑宮 + J2:459 counter-verse)."
+        },
+        "femaleControl": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nu"
+          },
+          "branchId": 2,
+          "branchName": "Sửu",
+          "hostPresent": true,
+          "palaceStars": [
+            "tu_vi",
+            "pha_quan",
+            "hoa_loc",
+            "kinh_duong",
+            "quan_phu_1ee7",
+            "tang_mon"
+          ],
+          "oppositeBranchId": 8,
+          "oppositeStars": [
+            "thien_tuong",
+            "tau_thu",
+            "thien_giai",
+            "hoa_cai",
+            "bach_ho",
+            "thien_khoc"
+          ],
+          "kinhDuongGrade": "入廟",
+          "note": "Female chart with Kinh Duong in Menh -> NO_MATCH (GENDER_MISMATCH under J2:456 男命 header)."
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": false,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "note": "Kinh Duong absent from Menh -> NO_MATCH."
+        }
+      },
+      "expectedStatuses": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "femaleControl": "NO_MATCH",
+        "negative": "NO_MATCH"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2 (bài quyết cho nam mệnh), Kình Dương đóng trước Lộc Tồn một cung, bậc thượng tướng gặp thêm quý nhân thủ chiếu thì nắm binh quyền lớn; người có Kình Dương thủ Mệnh tính cách cương cường, tuổi Tứ Mộ gặp được thì phúc thọ dài lâu, nếu được Tử Vi, Thiên Phủ hội hợp thì tiền của đầy kho.",
+          "Tuy nhiên, câu quyết kế tiếp trong Toàn Thư quyển 2 cảnh báo nếu Kình Dương rơi vào nhàn cung mà gặp Đà La, Hỏa Tinh xung phá thì thành hung, lại thêm Thân hoặc Mệnh đồng cung với Kiếp, Sát thì cổ thư xem là dấu hiệu yểu tuyệt giữa đường."
+        ],
+        "conditionVi": "Nam mệnh có Kình Dương tọa thủ tại cung Mệnh theo mục bài quyết nam mệnh quyển 2.",
+        "exclusionVi": "Bài quyết nêu điều kiện tuổi Tứ Mộ, hội Tử Phủ và bài kế tiếp cảnh báo rơi vào nhàn cung gặp Đà Hỏa xung cùng Thân Mệnh đồng Kiếp Sát; do mục liệt kê sao lạc nhàn ở đầu quyển 2 không ghi Kình Dương và các điều kiện tuổi sinh, Thân Mệnh, Kiếp Sát chưa có quy ước áp dụng nên lá số nam mệnh có Kình Dương ở Mệnh giữ trạng thái chưa xác định.",
+        "cautionVi": "Đoạn văn tổng quát về Kình Dương và bài quyết riêng cho nữ mệnh được tách riêng. Lưu ý quyển 2 có hai đề mục trùng chữ cho nam mệnh mà bài sau thuộc phần hạn nên không gộp vào đây. Đây là lời thơ quyết cổ thư để tham khảo truyền thống, không phải lời tiên đoán cá nhân.",
+        "detailVi": "“Tứ Mộ sinh nhân” chỉ người sinh năm Thìn, Tuất, Sửu, Mùi; “nhàn cung” là thuật ngữ độ sáng xuất hiện trong bài quyết nhưng không có mục Kình Dương ở bảng sao lạc nhàn đầu quyển 2.",
+        "relationNoticeVi": "Lời luận chỉ dành cho nam mệnh có Kình Dương nằm ngay trong cung Mệnh; Kình Dương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Kình Dương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần Kình Dương nhập nam mệnh cát hung quyết.",
+        "sourceDisclosureVi": "Diễn giải sát cụm bài quyết nam mệnh về Kình Dương thủ Mệnh trong quyển 2; giữ đủ cả vế cương cường phát phú quý lẫn vế cảnh báo của cổ thư khi rơi vào nhàn cung gặp Đà Hỏa xung và đồng Kiếp Sát."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2 (bài quyết cho nam mệnh), Kình Dương đóng trước Lộc Tồn một cung, bậc thượng tướng gặp thêm quý nhân thủ chiếu thì nắm binh quyền lớn; người có Kình Dương thủ Mệnh tính cách cương cường, tuổi Tứ Mộ gặp được thì phúc thọ dài lâu, nếu được Tử Vi, Thiên Phủ hội hợp thì tiền của đầy kho.",
+          "sourceLine": "J2:458",
+          "sourceClause": "擎羊守命性剛強，四墓生人福壽長，若得紫府來會合，須知財谷富倉箱。",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Tuy nhiên, câu quyết kế tiếp trong Toàn Thư quyển 2 cảnh báo nếu Kình Dương rơi vào nhàn cung mà gặp Đà La, Hỏa Tinh xung phá thì thành hung, lại thêm Thân hoặc Mệnh đồng cung với Kiếp, Sát thì cổ thư xem là dấu hiệu yểu tuyệt giữa đường.",
+          "sourceLine": "J2:459",
+          "sourceClause": "擎羊一曜落閑宮，陀火沖兮便是兇，更若身命同劫殺，定然夭絕在途中。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:kinh_duong:menh:1",
+        "starId": "kinh_duong",
+        "palace": "menh",
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPBR_SUPCTX_SUPSET_AND_XIANGONG_PRE553_RULINGS",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "kinh_duong"
+            },
+            {
+              "op": "native_sex",
+              "sex": "male"
+            },
+            {
+              "op": "unresolved",
+              "key": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_UNMAPPED_XIAN_GONG_J2_459"
+            }
+          ]
+        }
+      },
+      "selfExclusionDisclosure": {
+        "hostStarId": "kinh_duong",
+        "hostMemberOfSupSetSisha": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Kình Dương thuộc nhóm Tứ Sát nên không tự tính chính Kình Dương (và sao đồng cung nếu có) vào tập Tứ Sát bổ trợ."
+      },
+      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "unitId": "P2:hoa_tinh:menh:1",
+      "starId": "hoa_tinh",
+      "palace": "menh",
+      "tier": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+      "source": "J2",
+      "j2Line": 479,
+      "j2LineSha256": "98789e9d889775eaf4b4c8fbece11647d9bfbd7a053a5a596fb53f97bc89ccbc",
+      "extraSourceLines": [
+        {
+          "source": "J2",
+          "line": 478,
+          "text": "火星",
+          "j2LineSha256": "dfbd8b22727ac5f4f7a8d8eb55b20d03dcb2747e4f9114c36173ac509b9662f6"
+        },
+        {
+          "source": "J2",
+          "line": 480,
+          "text": "寅午戌人宜，申子辰人陷災吝困頓，巳酉丑人得地吉，亥卯未人利益，吉多發福。",
+          "j2LineSha256": "cc4a91eb20f900012ff89062d4459fee6345d82aefb2aa1d11fdb7f52e1c98b3"
+        }
+      ],
+      "clause": "火星，南鬥浮星。性剛強出眾，唇齒四肢有傷，毛發有異，形容各別。諸宮不美，惟貪狼廟旺同度，指日立邊功，為財官格， 利東南生人不利西北生人，及喜寅卯巳午生人為禍較輕，更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。 女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。",
+      "baseSegments": [
+        "火星，南鬥浮星。性剛強出眾，唇齒四肢有傷，毛發有異，形容各別。諸宮不美，惟貪狼廟旺同度，指日立邊功，為財官格， 利東南生人不利西北生人，及喜寅卯巳午生人為禍較輕，更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。 女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "STATUS",
+        "HEALTH",
+        "KINSHIP",
+        "MORALITY"
+      ],
+      "requiredContracts": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "extraBlockedOperands": [
+        "ESSAY_BEFORE_J2_553_SCOPE",
+        "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+        "BIRTH_REGION_DONG_NAM_XI_BEI",
+        "BIRTH_YEAR_TRIAD_J2_480",
+        "COSTAR_THAM_LANG_KINH_DUONG"
+      ],
+      "odH5PhuMauNoticeRequired": false,
+      "odH5TuTucNoticeRequired": false,
+      "j2_604NoticeRequired": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPSET_SUPCTX_HOA_TINH_BRIGHTNESS_AND_PRE553_RULINGS",
+      "note": "J2:479-480 under 火星 (J2:478; J2 has no solo 火星入男命吉兇訣, jumping to 火星入限吉兇訣 at J2:481 and joint 火鈴二星 at J2:489). Zero brightness op or SUP-BR key on hoa_tinh (J2:480 grades birth-year triads 寅午戌人..亥卯未人 rather than palace branches). Preserves both favourable Tham Lang co-host / birth-triad clauses and unsoftened adverse / female clauses per OD-INTERP-01 and OD-INTERP-02.",
+      "engineCastControls": {
+        "unresolvedHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 2,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 3,
+          "branchName": "Dần",
+          "hostPresent": true,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thien_ma",
+            "phong_cao",
+            "thien_quy",
+            "thien_tai",
+            "thien_tho",
+            "tang_mon",
+            "hoa_tinh",
+            "co_than"
+          ],
+          "oppositeBranchId": 9,
+          "oppositeStars": [
+            "liem_trinh",
+            "thien_giai",
+            "hoa_loc",
+            "phi_liem",
+            "bach_ho"
+          ],
+          "note": "Male chart with Hoa Tinh in Menh -> UNRESOLVED (ESSAY_BEFORE_J2_553_SCOPE + BRIGHTNESS_NO_J2_TABLE:HOA_TINH)."
+        },
+        "unresolvedFemaleHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 5,
+            "month": 2,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nu"
+          },
+          "branchId": 3,
+          "branchName": "Dần",
+          "hostPresent": true,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thien_ma",
+            "phong_cao",
+            "thien_quy",
+            "thien_tai",
+            "thien_tho",
+            "tang_mon",
+            "hoa_tinh",
+            "co_than"
+          ],
+          "oppositeBranchId": 9,
+          "oppositeStars": [
+            "liem_trinh",
+            "thien_giai",
+            "hoa_loc",
+            "phi_liem",
+            "bach_ho"
+          ],
+          "note": "Female chart with Hoa Tinh in Menh -> UNRESOLVED (J2:479 covers general and 女命 clauses under ESSAY_BEFORE_J2_553_SCOPE)."
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": false,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "note": "Hoa Tinh absent from Menh -> NO_MATCH."
+        }
+      },
+      "expectedStatuses": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "unresolvedFemaleHostMatch": "UNRESOLVED",
+        "negative": "NO_MATCH"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2 (mục Hỏa Tinh), Hỏa Tinh thuộc Nam Đẩu phù tinh: sách cổ mô tả tính cương cường xuất chúng, môi răng tay chân có vết thương sẹo, tóc lông và diện mạo khác lạ; đóng ở các cung phần nhiều bất mỹ, duy đồng độ với Tham Lang miếu vượng thì sớm lập công nơi biên ải mà thành Tài Quan cách.",
+          "Cổ thư chép thêm rằng sao này lợi cho người sinh phương Đông Nam, bất lợi cho người sinh phương Tây Bắc, ưa tuổi Dần, Mão, Tị, Ngọ thì họa nhẹ hơn (dòng kế tiếp phân theo tam hợp tuổi sinh Dần Ngọ Tuất hợp, Thân Tí Thìn hãm tai nguy khốn đốn, Tị Dậu Sửu đắc địa cát, Hợi Mão Mùi lợi ích thêm nhiều cát tinh thì phát phúc); nếu đồng cung với Kình Dương thì lúc nhỏ nhiều tai ách, thuộc hạ cục cô khắc, sách xưa khuyên nên quá phòng gửi nuôi bên ngoại hoặc nhận cha mẹ nuôi.",
+          "Đối với nữ mệnh, nguyên văn Toàn Thư quyển 2 ghi lời luận nặng nề theo quan niệm xã hội xưa: tâm độc, trong khắc nghiệt ngoài giả tạo giảo hoạt, lấn chồng khắc con, không giữ phụ đạo, nhiều thị phi, dâm dục hạ tiện."
+        ],
+        "conditionVi": "Lá số có Hỏa Tinh tọa thủ tại cung Mệnh theo mục luận Hỏa Tinh trong quyển 2.",
+        "exclusionVi": "Đoạn văn phân nhánh theo đồng độ Tham Lang miếu vượng, đồng cung Kình Dương, phương sinh Đông Nam hay Tây Bắc và tam hợp tuổi sinh, trong khi quyển 2 không có bảng miếu hãm theo cung địa chi cho Hỏa Tinh; vì vậy lá số có Hỏa Tinh ở Mệnh giữ trạng thái chưa xác định.",
+        "cautionVi": "Các bài quyết về hạn của Hỏa Tinh và cụm bài quyết chung hai sao Hỏa Linh được tách riêng. Lời luận giữ nguyên sắc thái cả tốt lẫn xấu của cổ thư để tham khảo học thuật, không phải phán xét đạo đức hay lời tiên đoán cá nhân.",
+        "detailVi": "“Chỉ nhật lập biên công” chỉ việc lập công trạng nhanh chóng nơi biên cương khi đi cùng Tham Lang miếu vượng; “quá phòng” là tục gửi con làm con nuôi họ khác để hóa giải cô khắc theo quan niệm xưa.",
+        "relationNoticeVi": "Lời luận xét Hỏa Tinh nằm ngay trong cung Mệnh; Hỏa Tinh chiếu hay hội về cung này không phải là tọa thủ. Phần kiến thức chung về sao được trình bày tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Hỏa Tinh.",
+        "sourceDisclosureVi": "Diễn giải sát nguyên văn mục Hỏa Tinh và câu phân tuổi kế tiếp trong quyển 2; bảo toàn đầy đủ cả cách cục thành đạt khi đồng độ Tham Lang lẫn các vế bất lợi, cô khắc và lời luận nữ mệnh không làm nhẹ đi."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2 (mục Hỏa Tinh), Hỏa Tinh thuộc Nam Đẩu phù tinh: sách cổ mô tả tính cương cường xuất chúng, môi răng tay chân có vết thương sẹo, tóc lông và diện mạo khác lạ; đóng ở các cung phần nhiều bất mỹ, duy đồng độ với Tham Lang miếu vượng thì sớm lập công nơi biên ải mà thành Tài Quan cách.",
+          "sourceLine": "J2:479",
+          "sourceClause": "火星，南鬥浮星。性剛強出眾，唇齒四肢有傷，毛發有異，形容各別。諸宮不美，惟貪狼廟旺同度，指日立邊功，為財官格，",
+          "valence": "MIXED"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Cổ thư chép thêm rằng sao này lợi cho người sinh phương Đông Nam, bất lợi cho người sinh phương Tây Bắc, ưa tuổi Dần, Mão, Tị, Ngọ thì họa nhẹ hơn (dòng kế tiếp phân theo tam hợp tuổi sinh Dần Ngọ Tuất hợp, Thân Tí Thìn hãm tai nguy khốn đốn, Tị Dậu Sửu đắc địa cát, Hợi Mão Mùi lợi ích thêm nhiều cát tinh thì phát phúc); nếu đồng cung với Kình Dương thì lúc nhỏ nhiều tai ách, thuộc hạ cục cô khắc, sách xưa khuyên nên quá phòng gửi nuôi bên ngoại hoặc nhận cha mẹ nuôi.",
+          "sourceLine": "J2:480",
+          "sourceClause": "利東南生人不利西北生人，及喜寅卯巳午生人為禍較輕，更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。寅午戌人宜，申子辰人陷災吝困頓，巳酉丑人得地吉，亥卯未人利益，吉多發福。",
+          "valence": "MIXED"
+        },
+        {
+          "sentenceIndex": 3,
+          "vi": "Đối với nữ mệnh, nguyên văn Toàn Thư quyển 2 ghi lời luận nặng nề theo quan niệm xã hội xưa: tâm độc, trong khắc nghiệt ngoài giả tạo giảo hoạt, lấn chồng khắc con, không giữ phụ đạo, nhiều thị phi, dâm dục hạ tiện.",
+          "sourceLine": "J2:479",
+          "sourceClause": "女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:hoa_tinh:menh:1",
+        "starId": "hoa_tinh",
+        "palace": "menh",
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPSET_SUPCTX_HOA_TINH_BRIGHTNESS_AND_PRE553_RULINGS",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_tinh"
+            },
+            {
+              "op": "unresolved",
+              "key": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_BRIGHTNESS_NO_J2_TABLE_HOA_TINH"
+            }
+          ]
+        }
+      },
+      "selfExclusionDisclosure": {
+        "hostStarId": "hoa_tinh",
+        "hostMemberOfSupSetSisha": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Hỏa Tinh thuộc nhóm Tứ Sát nên không tự tính chính Hỏa Tinh (và sao đồng cung nếu có) vào tập Tứ Sát bổ trợ."
+      },
+      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "unitId": "P2:linh_tinh:menh:1",
+      "starId": "linh_tinh",
+      "palace": "menh",
+      "tier": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+      "source": "J2",
+      "j2Line": 485,
+      "j2LineSha256": "366910fc5390945fda7253ae9567812165e8b51ad9a522152a253ba415050301",
+      "extraSourceLines": [
+        {
+          "source": "J2",
+          "line": 484,
+          "text": "鈴星",
+          "j2LineSha256": "6133daf8ef5a2905e467415b973a391f0f606e9b098414d561a8173285045608"
+        }
+      ],
+      "clause": "鈴星火，南鬥浮星。性毒形神破相，膽大出眾，宜寅午戌人權貴，亦利東南生人限行福厚，西北生人限行成敗，雖富貴亦不耐久， 入廟遇貪狼武曲，威鎮邊夷，更會紫府左右不貴即富， 如居陷地夭折破相延壽，或離祖重拜父母。 女命性剛背六親，傷夫克子，遇吉始能豐足。",
+      "baseSegments": [
+        "鈴星火，南鬥浮星。性毒形神破相，膽大出眾，宜寅午戌人權貴，亦利東南生人限行福厚，西北生人限行成敗，雖富貴亦不耐久， 入廟遇貪狼武曲，威鎮邊夷，更會紫府左右不貴即富， 如居陷地夭折破相延壽，或離祖重拜父母。 女命性剛背六親，傷夫克子，遇吉始能豐足。"
+      ],
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "WEALTH",
+        "STATUS",
+        "LONGEVITY",
+        "KINSHIP"
+      ],
+      "requiredContracts": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "extraBlockedOperands": [
+        "ESSAY_BEFORE_J2_553_SCOPE",
+        "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+        "BIRTH_YEAR_TRIAD_YIN_WU_XU",
+        "BIRTH_REGION_DONG_NAM_XI_BEI",
+        "COSTAR_THAM_VU_TU_PHU_TA_HUU"
+      ],
+      "odH5PhuMauNoticeRequired": false,
+      "odH5TuTucNoticeRequired": false,
+      "j2_604NoticeRequired": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "gate": "PENDING_SUPSET_SUPCTX_LINH_TINH_BRIGHTNESS_AND_PRE553_RULINGS",
+      "note": "J2:485 under 鈴星 (J2:484; J2 has no solo 鈴星入男命吉兇訣, jumping to 鈴星入限吉兇訣 at J2:486 and joint 火鈴二星 at J2:489). Zero brightness op or SUP-BR key on linh_tinh (zero standalone brightness table in J2; W1V vs WQC/WS3 disagree sharply at 丑/辰/申/酉). Preserves both favourable and adverse/female clauses faithfully.",
+      "engineCastControls": {
+        "unresolvedHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 1,
+            "gender": "nam"
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hostPresent": true,
+          "palaceStars": [
+            "vu_khuc",
+            "pha_quan",
+            "luc_si",
+            "phuong_cac",
+            "thien_y",
+            "giai_than",
+            "hoa_loc",
+            "da_la",
+            "thai_tue",
+            "linh_tinh",
+            "thien_dieu"
+          ],
+          "oppositeBranchId": 6,
+          "oppositeStars": [
+            "thien_tuong",
+            "hi_than",
+            "van_khuc",
+            "thien_viet",
+            "thien_ma",
+            "dia_giai",
+            "duong_phu",
+            "thien_phuc",
+            "tue_pha",
+            "thien_hu"
+          ],
+          "note": "Male chart with Linh Tinh in Menh -> UNRESOLVED (ESSAY_BEFORE_J2_553_SCOPE + BRIGHTNESS_NO_J2_TABLE:LINH_TINH)."
+        },
+        "unresolvedFemaleHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 1,
+            "gender": "nu"
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hostPresent": true,
+          "palaceStars": [
+            "vu_khuc",
+            "pha_quan",
+            "luc_si",
+            "phuong_cac",
+            "thien_y",
+            "giai_than",
+            "hoa_loc",
+            "da_la",
+            "thai_tue",
+            "linh_tinh",
+            "thien_dieu"
+          ],
+          "oppositeBranchId": 6,
+          "oppositeStars": [
+            "thien_tuong",
+            "hi_than",
+            "van_khuc",
+            "thien_viet",
+            "thien_ma",
+            "dia_giai",
+            "duong_phu",
+            "thien_phuc",
+            "tue_pha",
+            "thien_hu"
+          ],
+          "note": "Female chart with Linh Tinh in Menh -> UNRESOLVED (J2:485 covers general and 女命 clauses under ESSAY_BEFORE_J2_553_SCOPE)."
+        },
+        "negative": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": false,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "note": "Linh Tinh absent from Menh -> NO_MATCH."
+        }
+      },
+      "expectedStatuses": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "unresolvedFemaleHostMatch": "UNRESOLVED",
+        "negative": "NO_MATCH"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2 (mục Linh Tinh), Linh Tinh thuộc hành Hỏa, là Nam Đẩu phù tinh: sách cổ mô tả tính khắc nghiệt, hình thần phá tướng nhưng gan dạ xuất chúng; hợp người sinh tuổi Dần, Ngọ, Tuất được quyền quý, lợi người sinh phương Đông Nam khi hành hạn phúc hậu, còn người sinh phương Tây Bắc hành hạn có thành có bại, dẫu phú quý cũng khó bền.",
+          "Cổ thư ghi tiếp nếu Linh Tinh nhập miếu gặp Tham Lang, Vũ Khúc thì uy trấn biên thùy, lại hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật thì không quý cũng giàu; ngược lại nếu cư hãm địa thì sách xưa xem là dấu hiệu yểu chiết, có phá tướng mới kéo dài tuổi thọ, hoặc rời tổ nhận cha mẹ nuôi.",
+          "Đối với nữ mệnh, nguyên văn Toàn Thư quyển 2 chép rằng tính cương, trái nghịch lục thân, thương chồng khắc con, gặp cát tinh mới được phong túc."
+        ],
+        "conditionVi": "Lá số có Linh Tinh tọa thủ tại cung Mệnh theo mục luận Linh Tinh trong quyển 2.",
+        "exclusionVi": "Đoạn văn phụ thuộc độ sáng nhập miếu hay hãm địa, tuổi sinh Dần Ngọ Tuất, phương sinh Đông Nam hay Tây Bắc và các tổ hợp hội Tham Vũ, Tử Phủ Tả Hữu, trong khi quyển 2 không in bảng miếu hãm theo cung địa chi cho Linh Tinh (và các bản in cổ cũng bất đồng độ sáng của sao này); vì vậy lá số có Linh Tinh ở Mệnh giữ trạng thái chưa xác định.",
+        "cautionVi": "Các bài quyết về hạn của Linh Tinh và cụm bài quyết chung hai sao Hỏa Linh được tách riêng. Lời luận phản ánh nguyên trạng văn bản cổ thư để tham khảo truyền thống, không phải lời tiên đoán cá nhân về sức khỏe hay tuổi thọ.",
+        "detailVi": "“Uy trấn biên di” chỉ uy danh trấn giữ biên cương; “phá tướng diên thọ” là quan niệm truyền thống cho rằng có vết thương sẹo trên hình tướng thì giảm bớt tai ách.",
+        "relationNoticeVi": "Lời luận xét Linh Tinh nằm ngay trong cung Mệnh; Linh Tinh chiếu hay hội về cung này không phải là tọa thủ. Phần kiến thức chung về sao được trình bày tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Linh Tinh.",
+        "sourceDisclosureVi": "Diễn giải sát nguyên văn mục Linh Tinh trong quyển 2; giữ đủ cả vế quyền quý giàu sang khi nhập miếu hội cát lẫn vế bất lợi ở hãm địa và lời luận nữ mệnh không lược bỏ."
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2 (mục Linh Tinh), Linh Tinh thuộc hành Hỏa, là Nam Đẩu phù tinh: sách cổ mô tả tính khắc nghiệt, hình thần phá tướng nhưng gan dạ xuất chúng; hợp người sinh tuổi Dần, Ngọ, Tuất được quyền quý, lợi người sinh phương Đông Nam khi hành hạn phúc hậu, còn người sinh phương Tây Bắc hành hạn có thành có bại, dẫu phú quý cũng khó bền.",
+          "sourceLine": "J2:485",
+          "sourceClause": "鈴星火，南鬥浮星。性毒形神破相，膽大出眾，宜寅午戌人權貴，亦利東南生人限行福厚，西北生人限行成敗，雖富貴亦不耐久，",
+          "valence": "MIXED"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Cổ thư ghi tiếp nếu Linh Tinh nhập miếu gặp Tham Lang, Vũ Khúc thì uy trấn biên thùy, lại hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật thì không quý cũng giàu; ngược lại nếu cư hãm địa thì sách xưa xem là dấu hiệu yểu chiết, có phá tướng mới kéo dài tuổi thọ, hoặc rời tổ nhận cha mẹ nuôi.",
+          "sourceLine": "J2:485",
+          "sourceClause": "入廟遇貪狼武曲，威鎮邊夷，更會紫府左右不貴即富， 如居陷地夭折破相延壽，或離祖重拜父母。",
+          "valence": "MIXED"
+        },
+        {
+          "sentenceIndex": 3,
+          "vi": "Đối với nữ mệnh, nguyên văn Toàn Thư quyển 2 chép rằng tính cương, trái nghịch lục thân, thương chồng khắc con, gặp cát tinh mới được phong túc.",
+          "sourceLine": "J2:485",
+          "sourceClause": "女命性剛背六親，傷夫克子，遇吉始能豐足。",
+          "valence": "MIXED"
+        }
+      ],
+      "p2Unit": {
+        "unitId": "P2:linh_tinh:menh:1",
+        "starId": "linh_tinh",
+        "palace": "menh",
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_SUPSET_SUPCTX_LINH_TINH_BRIGHTNESS_AND_PRE553_RULINGS",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "linh_tinh"
+            },
+            {
+              "op": "unresolved",
+              "key": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_BRIGHTNESS_NO_J2_TABLE_LINH_TINH"
+            }
+          ]
+        }
+      },
+      "selfExclusionDisclosure": {
+        "hostStarId": "linh_tinh",
+        "hostMemberOfSupSetSisha": true,
+        "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+        "disclosedVi": "Linh Tinh thuộc nhóm Tứ Sát nên không tự tính chính Linh Tinh (và sao đồng cung nếu có) vào tập Tứ Sát bổ trợ."
+      },
+      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+  ]
+}

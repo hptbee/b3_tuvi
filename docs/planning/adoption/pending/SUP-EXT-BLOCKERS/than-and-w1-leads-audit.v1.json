@@ -1,0 +1,388 @@
+{
+  "schema": "b3.than-and-w1-leads-audit/1",
+  "decisionPackageIds": [
+    "OD-SUP-THAN-01",
+    "OD-SUP-W1-LEADS-01"
+  ],
+  "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "fabricatedCells": 0
+  },
+  "parentSpec": {
+    "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+    "lfSha256": "731d3a037442f3863cc7d48226e5191e278fe360e82d416611f89057e9a0a3e6"
+  },
+  "sourceReady12RemainingAudit": {
+    "totalUnpreparedSourceReadyAfterWave5": 12,
+    "odSupThan01CellsCount": 11,
+    "temporalScopeD7CellsCount": 1,
+    "j2RemainingCellsCount": 0
+  },
+  "odSupThan01Audit": {
+    "draftMemoPath": "docs/engineering/supporting-campaign/contextual-wave-2/OD-SUP-THAN-01.draft.md",
+    "totalAffectedCells": 11,
+    "subBuckets": {
+      "q1aTanBienMenhCommaThan": 4,
+      "q1bClassicalToanThuQaShenMing": 2,
+      "q2TanBienChapterIntroCautions": 5
+    },
+    "reconciliationNote": "source-ready-30-disposition.json groups all 11 cells under OD_SUP_THAN_01_AND_TAN_BIEN_LOCAL_REPRODUCTION_REQUIRED; strictly speaking, 9 cells (Q1a=4 + Q2=5) are Tan Bien (requiring OD-SRC-TB-01 local PDF page reproduction plus Q1a/Q2 ruling), whereas 2 cells (Q1b: thien_hinh:menh and thien_dieu:menh) are classical Chinese Toan Thu Zhu Xing Wen Da (守命身 / 守身命), requiring Q1b scope ruling plus a supporting TOAN_THU_QA source family registration (and thien_hinh 入廟 reversal).",
+    "cells": [
+      {
+        "cell": "tue_pha:menh",
+        "subQuestion": "Q1a",
+        "sourceTrack": "TAN_BIEN",
+        "evidencePath": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt",
+        "evidenceLfSha256": "d88ca3e9aa1d519fcd9904c62490678afa4985697664bb53f174e8addbd7ac03",
+        "wave2Proposals": ["SUP-CTX2:tue_pha:menh:T1-3.62"],
+        "textualForm": "Cung Mệnh, Thân",
+        "gates": ["OD-SUP-THAN-01#Q1a", "OD-SRC-TB-01"]
+      },
+      {
+        "cell": "thien_ma:menh",
+        "subQuestion": "Q1a",
+        "sourceTrack": "TAN_BIEN",
+        "evidencePath": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+        "evidenceLfSha256": "0c12cce3095a168f98d33040d33dabae6b41502b32c3f3fd4e2592e88d483ac1",
+        "wave2Proposals": ["SUP-CTX2:thien_ma:menh:T1-3.30"],
+        "textualForm": "Cung Mệnh Thân (no comma)",
+        "gates": ["OD-SUP-THAN-01#Q1a", "OD-SRC-TB-01"]
+      },
+      {
+        "cell": "dao_hoa:menh",
+        "subQuestion": "Q1a",
+        "sourceTrack": "TAN_BIEN",
+        "evidencePath": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+        "evidenceLfSha256": "de12dbc85d3ef0b3f39f31a3007cf4d07a079539293425f389d02166e688bbdc",
+        "wave2Proposals": [
+          "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:male",
+          "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:female",
+          "SUP-CTX2:dao_hoa:menh:T1-3.36-L11",
+          "SUP-CTX2:dao_hoa:menh:T1-3.36-L13:female"
+        ],
+        "textualForm": "Cung Mệnh, Thân (L9, L13) contrasted with Cung Mệnh (L11)",
+        "gates": ["OD-SUP-THAN-01#Q1a", "OD-SRC-TB-01"]
+      },
+      {
+        "cell": "hong_loan:menh",
+        "subQuestion": "Q1a",
+        "sourceTrack": "TAN_BIEN",
+        "evidencePath": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+        "evidenceLfSha256": "de12dbc85d3ef0b3f39f31a3007cf4d07a079539293425f389d02166e688bbdc",
+        "wave2Proposals": [
+          "SUP-CTX2:hong_loan:menh:T1-3.36-L9:male",
+          "SUP-CTX2:hong_loan:menh:T1-3.36-L9:female",
+          "SUP-CTX2:hong_loan:menh:T1-3.36-L11",
+          "SUP-CTX2:hong_loan:menh:T1-3.36-L13:female"
+        ],
+        "textualForm": "Cung Mệnh, Thân (L9, L13) contrasted with Cung Mệnh (L11)",
+        "gates": ["OD-SUP-THAN-01#Q1a", "OD-SRC-TB-01"]
+      },
+      {
+        "cell": "thien_hinh:menh",
+        "subQuestion": "Q1b",
+        "sourceTrack": "TOAN_THU_ZHU_XING_WEN_DA",
+        "evidencePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+        "evidenceLfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+        "wave2Proposals": ["SUP-CTX2:thien_hinh:menh:TT-QA"],
+        "textualForm": "天刑守命身…入廟則吉",
+        "gates": ["OD-SUP-THAN-01#Q1b", "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY", "THIEN_HINH_MIAO_REVERSAL_UNRESOLVED"]
+      },
+      {
+        "cell": "thien_dieu:menh",
+        "subQuestion": "Q1b",
+        "sourceTrack": "TOAN_THU_ZHU_XING_WEN_DA",
+        "evidencePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+        "evidenceLfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+        "wave2Proposals": ["SUP-CTX2:thien_dieu:menh:TT-QA"],
+        "textualForm": "天姚守身命…",
+        "gates": ["OD-SUP-THAN-01#Q1b", "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY"]
+      },
+      {
+        "cell": "thai_tue:phu_the",
+        "subQuestion": "Q2",
+        "sourceTrack": "TAN_BIEN_CH14",
+        "evidencePath": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/chapter.txt",
+        "evidenceLfSha256": "1ac9ce129b2cb6f10415a99256804509cf758dd843faffe82b2f4c701319c182",
+        "wave2Proposals": [],
+        "textualForm": "Ch. 14 Thê Thiếp intro (PDF p.208) T1_PHU_THE_CH14_CONTEXT",
+        "gates": ["OD-SUP-THAN-01#Q2", "OD-SRC-TB-01"]
+      },
+      {
+        "cell": "tuong_quan:phu_the",
+        "subQuestion": "Q2",
+        "sourceTrack": "TAN_BIEN_CH14",
+        "evidencePath": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+        "evidenceLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499",
+        "wave2Proposals": [
+          "SUP-CTX2:tuong_quan:phu_the:T1-14.27:male",
+          "SUP-CTX2:tuong_quan:phu_the:T1-14.27:female"
+        ],
+        "textualForm": "§14.27 + Ch. 14 Thê Thiếp intro (PDF p.208) T1_PHU_THE_CH14_CONTEXT",
+        "gates": ["OD-SUP-THAN-01#Q2", "OD-SRC-TB-01"]
+      },
+      {
+        "cell": "phuc_binh:phu_the",
+        "subQuestion": "Q2",
+        "sourceTrack": "TAN_BIEN_CH14",
+        "evidencePath": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+        "evidenceLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499",
+        "wave2Proposals": [],
+        "textualForm": "§14.26 + Ch. 14 Thê Thiếp intro (PDF p.208) T1_PHU_THE_CH14_CONTEXT",
+        "gates": ["OD-SUP-THAN-01#Q2", "OD-SRC-TB-01"]
+      },
+      {
+        "cell": "thien_khoc:tat_ach",
+        "subQuestion": "Q2",
+        "sourceTrack": "TAN_BIEN_CH11",
+        "evidencePath": null,
+        "evidenceLfSha256": null,
+        "wave2Proposals": [],
+        "textualForm": "Ch. 11 Tật Ách intro (PDF p.181 L7-17) T1_TAT_ACH_CH11_CONTEXT",
+        "gates": ["OD-SUP-THAN-01#Q2", "OD-SRC-TB-01"]
+      },
+      {
+        "cell": "thien_hu:tat_ach",
+        "subQuestion": "Q2",
+        "sourceTrack": "TAN_BIEN_CH11",
+        "evidencePath": null,
+        "evidenceLfSha256": null,
+        "wave2Proposals": [],
+        "textualForm": "Ch. 11 Tật Ách intro (PDF p.181 L7-17) T1_TAT_ACH_CH11_CONTEXT",
+        "gates": ["OD-SUP-THAN-01#Q2", "OD-SRC-TB-01"]
+      }
+    ]
+  },
+  "temporalScopeD7RemainingCell": {
+    "cell": "dau_quan:quan_loc",
+    "classicalDouJunWitness": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "j2Line": 764,
+      "j2LineSha256": "c48007d509ec1822c43f5ebccb8c90b4f6310942052844e84ae5591053216bf2",
+      "verbatimClause": "鬥君遇吉其年月財官旺，逢兇忌財官不顯達，有勞祿奔波。",
+      "gate": "MDC-D7/1 (temporal annual/monthly 鬥君 pointer, explicitly excluded from natal MDC-SUPCTX/1)"
+    },
+    "tanBienNatalWitness": {
+      "path": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-51.txt",
+      "fileLfSha256": "1842af4e321bcd855befd2260e115be9adaeaaa842c4b86d9e58ab269cdedda5",
+      "wave2Proposal": "SUP-CTX2:dau_quan:quan_loc:T1-3.51",
+      "gates": ["OD-SRC-TB-01", "AUSPICIOUS_SET_AND_QUANTITY_THRESHOLD"]
+    }
+  },
+  "odSupW1Leads01Audit": {
+    "wave14AuditPath": "docs/engineering/supporting-campaign/contextual-wave-14/wave14-blocker-and-exhaustion-audit.json",
+    "wave14AuditLfSha256": "71bb04c6807116647445eee9557d39862f92d6b108b437ae619784eaed49d5de",
+    "najW1Wave3AuditPath": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+    "najW1Wave3AuditLfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5",
+    "corpusCeiling": {
+      "totalCatalogCells": 948,
+      "sourceResearched": 473,
+      "noSourceCells": 475,
+      "fabricatedCells": 0
+    },
+    "rfNon31Invalidation": {
+      "candidateId": "RF-P3-non31-w1-untapped-minor-stars",
+      "sourcePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "sourceFileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+      "line": 78,
+      "remainingNoSourceTuples": 20,
+      "validNewClosures": 0
+    },
+    "auditedLeadsCount": 13,
+    "auditedLeads": [
+      {
+        "entryId": "LEAD-A1-THIEN-DIEU-SANGONG",
+        "file": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+        "fileLfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+        "lineStart": 14,
+        "lineEnd": 14,
+        "spanLfSha256": "2abb1e6bc19a30cdb8b3b1653c0d8d54e4d8cce0501439934783fd4b8e5729db",
+        "starId": "thien_dieu",
+        "blockerCode": "OPEN:SAN_GONG_PALACE_REFERENT",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "玄媼三宮 ambiguous referent (Phu The and Huynh De are already BLK; remaining NO_SOURCE cells no_boc/phu_mau/thien_di cannot be bound without fabrication unless 三宮 referent is proven)."
+      },
+      {
+        "entryId": "LEAD-A1-THIEN-THUONG-NO-BOC-SEAT",
+        "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+        "lineStart": 24,
+        "lineEnd": 25,
+        "spanLfSha256": "e7b7d2bd8ab0ae9e87ddc9e2956d03d7bcdd846ec03d0d3df9ab29d8459a0590",
+        "starId": "thien_thuong",
+        "blockerCode": "OPEN:FIXED_SEAT_INFERENCE_AND_AC_YAO_SET",
+        "potentialNoSourceClosureCountIfRuled": 1,
+        "note": "Sole genuine 1-cell candidate (thien_thuong:no_boc) if Owner adopts fixed-seat inference from 安天傷天使訣 onto 天傷加惡曜仲尼絕粮鄧通亡; remains HELD under Option A."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-THIEN-SU-TEMPORAL-CHENXU",
+        "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "lineStart": 126,
+        "lineEnd": 126,
+        "spanLfSha256": "c1c5801d728389bbbfb3e996d0062949d38fcca62cd94e9baafc838a9ea078f6",
+        "starId": "thien_su",
+        "blockerCode": "BLOCKED_D7_TEMPORAL_SCOPE",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "Strictly Layer-3 temporal transit to 丑未卯酉; zero natal NO_SOURCE closures."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-THUONG-SU-FLANKING",
+        "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "lineStart": 129,
+        "lineEnd": 129,
+        "spanLfSha256": "447315165abd049850d2583f1d312ad2627c0db27ab01ded98d352b755f887e8",
+        "starId": "thien_thuong|thien_su",
+        "blockerCode": "BLOCKED_D7_TEMPORAL_CLAMPING",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "Strictly Layer-3 temporal clamping 天傷天使夾地."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-TAISUI-TRUC-PHU-IDENTITY",
+        "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "lineStart": 134,
+        "lineEnd": 135,
+        "spanLfSha256": "6ae8188a1e884e8249222a6c5f30a796929cb4a947d7db5eeb6f43e5c31539db",
+        "starId": "truc_phu|tau_thu|tuong_quan|thien_su|thien_thuong",
+        "blockerCode": "BLOCKED_D7_TEMPORAL_AND_FEITIAN_SANSHA_IDENTITY",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "Annual 飛天三殺 直符 != natal Thái Tuế-ring truc_phu; zero natal closures."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-FEITIAN-SANSHA-F79",
+        "file": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+        "fileLfSha256": "ec1fc7f6aff60265a0e08e7e9eaf11bac7543b8154ba930665f3bd6e18318179",
+        "lineStart": 27,
+        "lineEnd": 31,
+        "spanLfSha256": "e321bb6d2f15cc32b74ddd52c1cde1dfca10f3c693941083dc06a29738425e9b",
+        "starId": "truc_phu|tau_thu|tuong_quan",
+        "blockerCode": "BLOCKED_D7_TEMPORAL_AND_STAR_IDENTITY",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "Annual 飛天三殺訣 triad; never conflated with natal Bác Sĩ or Thái Tuế rings."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-KHOC-TANG-FAWEI-10",
+        "file": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+        "fileLfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+        "lineStart": 10,
+        "lineEnd": 10,
+        "spanLfSha256": "af19aaf28f0ae1d7f126fa051d6c0f6d952ef2919dfb8dc0f6e6902a2ec90414",
+        "starId": "thien_khoc|tang_mon",
+        "blockerCode": "BLOCKED_D7_TEMPORAL_AND_PAIR_SCOPE",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "Annual 流年 paired verse; zero natal closures."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-HONG-THAM-FAWEI-13",
+        "file": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+        "fileLfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+        "lineStart": 13,
+        "lineEnd": 13,
+        "spanLfSha256": "0d395310c137ee9c84f09703b514012feb31e6f89b2bb343989c06dd1b351731",
+        "starId": "hong_loan",
+        "blockerCode": "OPEN:UNSPECIFIED_PALACE_AND_COHOST_PAIR",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "Names no functional palace; preserves hong_loan:no_boc P0_RETRACTED."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-DAU-QUAN-11-PALACES-VS-MENH-GAP",
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 846,
+        "lineEnd": 846,
+        "spanLfSha256": "06b19526fc3e542775aed0ec983b6cea4d575b7255d5ee8f88056d67453fd343",
+        "starId": "dau_quan",
+        "blockerCode": "BLOCKED_D7_TEMPORAL_SCOPE",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "11 鬥君 palace endings already indexed; dau_quan:menh has 0 classical prose hits."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-THIEN-HINH-FEMALE-MENH",
+        "file": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "lineStart": 99,
+        "lineEnd": 99,
+        "spanLfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+        "starId": "thien_hinh",
+        "blockerCode": "FEMALE_MENH_SET_SCOPE",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "thien_hinh:menh is already SOURCE_READY; 0 hits for no_boc or phu_the."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-HOA-QUYEN-HAO-SHI",
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 528,
+        "lineEnd": 528,
+        "spanLfSha256": "dcf9537a83afa361e41b121f341b60725958af6fbdf418400a896e87e3a75e06",
+        "starId": "dai_hao|tieu_hao|thien_su",
+        "blockerCode": "ABBREVIATION_AND_EXISTING_CELL",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "dai_hao:menh, tieu_hao:menh, thien_su:menh are already BLOCKED_WITH_EVIDENCE."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-J2-769-DAI-HAO-DIEN-TRACH",
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 769,
+        "lineEnd": 769,
+        "spanLfSha256": "1587a3b6dc2e336721d1a9a8272e534cbce8baf4469d219263eed698012520dd",
+        "starId": "dai_hao",
+        "blockerCode": "EXISTING_CELL_AND_ID_HAO_SEPARATION",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "dai_hao:dien_trach is already BLOCKED_WITH_EVIDENCE; Bác Sĩ-ring dai_hao kept separate from tue_pha."
+      },
+      {
+        "entryId": "LEAD-CLASSICAL-KIEP-SAT-WIDER-ARM",
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 601,
+        "lineEnd": 601,
+        "spanLfSha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "starId": "kiep_sat",
+        "blockerCode": "SHA_WIDER_ARM_UNRESOLVED",
+        "potentialNoSourceClosureCountIfRuled": 0,
+        "note": "kiep_sat:tu_tuc is already BLOCKED_WITH_EVIDENCE."
+      }
+    ],
+    "sixMandatoryIsolationGroups": [
+      {
+        "groupId": "GR-01",
+        "title": "Tiankong (天空 = Địa Không) != Thái Tuế-ring Thiên Không (thien_khong)",
+        "preserved": true
+      },
+      {
+        "groupId": "GR-02",
+        "title": "Liangchong Huagai (兩重華蓋 formation) != Thái Tuế-ring Hoa Cái (hoa_cai)",
+        "preserved": true
+      },
+      {
+        "groupId": "GR-03",
+        "title": "Wuqu wei Guasu (武曲為寡宿 epithet) != Quả Tú (qua_tu)",
+        "preserved": true
+      },
+      {
+        "groupId": "GR-04",
+        "title": "Bát Tọa office-rank homonym (八座) != Bát Tọa star (bat_toa)",
+        "preserved": true
+      },
+      {
+        "groupId": "GR-05",
+        "title": "Ân Quang / Thiên Quý classical Toàn Thư silence + DZ1485 天貴 exclusion",
+        "preserved": true
+      },
+      {
+        "groupId": "GROUP-06",
+        "title": "Modern / unauthenticated editions & Vietnamese provenance isolation (2016 Jielan ISBN 9789888317127, Toyo Bunko VII-3-157 manuscript erratum, Renhuai123 Master Ni CC BY-NC-SA 4.0, Nguyễn Phát Lộc vs Nguyễn Mạnh Bảo)",
+        "preserved": true
+      }
+    ]
+  }
+}
