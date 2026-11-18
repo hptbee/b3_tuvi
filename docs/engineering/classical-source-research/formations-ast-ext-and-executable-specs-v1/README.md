@@ -10,7 +10,7 @@
 | Artifact | Purpose | Link |
 | --- | --- | --- |
 | Executable Specifications | Schema `b3.formations-ast/3-ext` (`EXT-01..10`), `55`-candidate accounting, `7` pure geometry, `9` safe-gated, `7` extension exercises, `24` dual-profile disputed specs, `9` conflict replacements, `8` fail-closed temporal specs, `7` deprecations/impossibilities | [ast-v3-ext-executable-specs.json](ast-v3-ext-executable-specs.json) |
-| Witnesses & Histograms | `84` chart witnesses, `14` negative boundary fixtures (`EXT-01..10` + `#728` gap), `44` minimal-perturbation `(posChart, negChart)` pairs + `28` synthetic definitions, `85` exact Sexagenary `518,400`-state histograms | [boundary-negative-witnesses-and-histograms.json](boundary-negative-witnesses-and-histograms.json) |
+| Witnesses & Histograms | `86` chart witnesses (`CW-01..CW-86`, including `Mậu 1988` `Hữu Bật = Hóa Khoa` witnesses `CW-85`/`CW-86`), `14` negative boundary fixtures (`EXT-01..10` + `#728` gap), `44` minimal-perturbation `(posChart, negChart)` pairs + `28` synthetic definitions, `85` exact `calculateTuVi`-verified Sexagenary `518,400`-state histograms | [boundary-negative-witnesses-and-histograms.json](boundary-negative-witnesses-and-histograms.json) |
 | Reference Evaluator & Validator | Exports inert `b3.formations-ast/3-ext` evaluator + offline live validation against committed engine, `formationsV3`, and `#728` linkage | [validate-formations-ast-ext-specs.mjs](../../../../scripts/research/validate-formations-ast-ext-specs.mjs) |
 | Test Suite | Positive clean-checkout verification + negative regression tests covering governance locks, D-7 fail-closed gates, witness tampering, ID collisions, `24` evaluative tokens, `11` quarantine patterns, and link/LF hygiene | [validate-formations-ast-ext-specs.test.mjs](../../../../scripts/research/validate-formations-ast-ext-specs.test.mjs) |
 
@@ -44,13 +44,13 @@
 | `TEMPORAL_GATED_ON_D7` | 8 | 0 | 8 | Fail-closed `temporal_limit` verification (`dingza-01..08`); rejected by V1 and `UNRESOLVED` under default/forged flags |
 | `UNSUPPORTED_OR_DEPRECATE` | 4 | 4 | 0 | Documented deprecation proofs (`combo_31`, `combo_42`, `combo_51`, `combo_52`) |
 | `ASTRONOMICALLY_UNREACHABLE` | 3 | 0 | 3 | Sexagenary `0 / 518,400` proofs (`dinggui-27`, `dingfu-04`, `dingpin-07`) |
-| **Total** | **55** | **26** | **29** | Zero ID collisions against [catalogV1.js](../../../../backend/src/knowledge/semantics/formationsV3/catalogV1.js) and [catalogV2.js](../../../../backend/src/knowledge/semantics/formationsV3/catalogV2.js) |
+| **Total** | **55** | **26** | **29** | `55/55` parity vs [formation-predicate-specs.json](../classical-formations-predicates-v2/formation-predicate-specs.json) and zero ID collisions against [catalogV1.js](../../../../backend/src/knowledge/semantics/formationsV3/catalogV1.js) and [catalogV2.js](../../../../backend/src/knowledge/semantics/formationsV3/catalogV2.js) |
 
 ## Conflict Replacements, Minimal Perturbations & Histograms
 
 - **`catalogV2.js` Conflict Replacements (`9` groups / `18` clean definitions):** `combo_05`, `combo_07`, `combo_11`, `combo_12`, `combo_26`, `combo_34`, `combo_38`, `combo_48`, and `combo_55` all validate cleanly under [formationsV3/catalogV1.js](../../../../backend/src/knowledge/semantics/formationsV3/catalogV1.js) `TRUSTED_FORMATION_CONVENTIONS`, preserving `conflictHold.decided: false` and `UNRESOLVED` status.
-- **Minimal-Perturbation Negative Witnesses (`44` pairs):** `28` `CONDITION_REMOVAL_DNA` + `16` `PHA_CACH_BREAKER_EXCL` real solar-input pairs across `28` `SYNTH-*` definitions; every pair is re-cast live through `b3Calendar.js` + `tuviRules.mjs` + `normalizeChart.js` and transitions strictly from `APPLIES` (complete source) to `DOES_NOT_APPLY` or `EXCLUDED`.
-- **Sexagenary Histograms (`85` entries):** Every histogram sums across all `12` Mệnh branches and all `5` Cục values to `matchCount` within `totalStates = 518400` (exact exhaustive Sexagenary product over `60` year stems/branches x `12` lunar months x `30` lunar days x `12` hour branches x `2` genders).
+- **Minimal-Perturbation Negative Witnesses (`44` pairs):** `28` `CONDITION_REMOVAL_DNA` + `16` `PHA_CACH_BREAKER_EXCL` real solar-input pairs across `28` `SYNTH-*` definitions; every pair is re-cast live through `b3Calendar.js` + `tuviRules.mjs` + `normalizeChart.js` (checking `canYear`, `chiYear`, `menhBranch`, `thanBranch`, and `cucInfo`) and transitions strictly from `APPLIES` (complete source) to `DOES_NOT_APPLY` or `EXCLUDED`.
+- **Sexagenary Histograms (`85` entries):** Recomputed exhaustively against live `tuviRules.mjs` (`calculateTuVi`) across all `518,400` states (`60` year stems/branches x `12` lunar months x `30` lunar days x `12` hour branches x `2` genders), verifying `matchCount`, all `12` Mệnh branches, and all `5` Cục counts (`C16_ws3_loc_ton_sub = 35,232` and `C37_ws3_with_khoa_tptc = 51,816` including `Mậu = Hữu Bật` and `Nhâm = Tả Phù` `Hóa Khoa` placements, verified with live `Mậu 1988` witnesses `CW-85` and `CW-86`).
 
 ## Verification Commands
 
@@ -59,4 +59,5 @@ node scripts/research/validate-formations-ast-ext-specs.mjs
 node --test scripts/research/validate-formations-ast-ext-specs.test.mjs
 node scripts/research/validate-research.mjs
 node scripts/research/freeze-research.mjs --check
+node scripts/check-doc-links.mjs
 ```
