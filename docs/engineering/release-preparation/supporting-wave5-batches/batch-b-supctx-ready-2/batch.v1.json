@@ -1,0 +1,1933 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-b-supctx-ready-2",
+  "tier": "TIER_1_IMMEDIATE_POST_ADOPTION",
+  "status": "PENDING_CONTRACT_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "requiredContracts": [
+    "MDC-SUPCTX/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPCTX/1#SUP-EX1",
+    "MDC-SUPCTX/1#SUP-SOLO",
+    "MDC-SUPCTX/1#SUP-ZONE"
+  ],
+  "candidateCount": 9,
+  "distinctCellCount": 9,
+  "candidates": [
+    {
+      "unitId": "P2:loc_ton:thien_di:1",
+      "starId": "loc_ton",
+      "palace": "thien_di",
+      "cell": "loc_ton:thien_di",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave13-prepared-cohorts/wave13-prepared-cohorts.json",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 706,
+        "endLine": 706,
+        "clause": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。",
+        "lfSpanSha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 706); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Thiên Di chủ ra ngoài cơm áo, bổng lộc được như ý.",
+          "Sách ghi thêm rằng khi hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì khi giao thiệp với người ngoài nhiều điều không vừa ý."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Thiên Di và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp tại bản cung hoặc trong tam phương tứ chính của cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bất lợi (giao thiệp với người nhiều điều bất mãn, không vừa ý). Nếu các sát tinh này chỉ xuất hiện ở cung đối diện hoặc hai cung tam hợp mà không có tại bản cung thì giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời đoán chắc chắn về tài lộc hay quan hệ giao tế của một người cụ thể.",
+        "detailVi": "“Y lộc toại tâm” chỉ cơm áo, bổng lộc được toại nguyện, vừa lòng; vế bất lợi “dữ nhân đa bất túc ý” chỉ sự không vừa ý trong quan hệ với người ngoài.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Thiên Di; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế thuận về y lộc lẫn vế bất lợi khi hội sáu sát tinh."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Lộc Tồn tọa thủ ở cung Thiên Di chủ ra ngoài cơm áo, bổng lộc được như ý."
+        ],
+        "adverseClausesVi": [
+          "Khi hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì giao thiệp với người ngoài nhiều điều không vừa ý."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Thiên Di chủ ra ngoài cơm áo, bổng lộc được như ý.",
+          "sourceLine": "J2:706",
+          "sourceClause": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm rằng khi hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì khi giao thiệp với người ngoài nhiều điều không vừa ý.",
+          "sourceLine": "J2:706",
+          "sourceClause": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "bb5ff25dab31585a683c5024b1e168331be7eaadcd7c0fbf5ac5acd551257b5c",
+        "conditionVi": "b43b529611c682dd82f7a28de8b4d3b1a65b99b03608f1b9fafb96d77e1e05e1",
+        "exclusionVi": "a6fd2766258507f0ec4dfe322a04a301544da2d743f20ef892ab02505d695f8f",
+        "cautionVi": "a9da97380ca91f8dd5ed598ef7a066a0a2ee15b105d2cd7631fb61a6918807c2",
+        "detailVi": "4fa3649ab315b20a27370b2caec34bde15a07910f446cff3760bec18fef851a3",
+        "relationNoticeVi": "23c5deaa2c723894c1a57751c5f3eb19e71024e10b322a0f3a7ba1c0da94b452",
+        "attributionVi": "1849191205eb3812ea29a94307c317cbf36d3d3c36fe263f3f37b79856f9f2b3",
+        "sourceDisclosureVi": "d715e9b277af960ee798017a981fe5a2bcefe14c1ee9233a52442b07cd2ce0a6"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:loc_ton:thien_di:1",
+          "starId": "loc_ton",
+          "palace": "thien_di",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "loc_ton"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "thien_di",
+                "hostStarId": "loc_ton",
+                "verb": "hoi",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "thien_di",
+            "starId": "loc_ton"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "thien_di",
+            "verb": "hoi",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "loc_ton",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Lộc Tồn."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 10,
+              "year": 1984,
+              "hour": 4,
+              "gender": "nam"
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "thien_phu",
+              "loc_ton",
+              "bac_si",
+              "huu_bat",
+              "thien_ma",
+              "tang_mon",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "van_xuong",
+              "thai_phu",
+              "bat_toa",
+              "thien_tai",
+              "phi_liem",
+              "bach_ho"
+            ],
+            "hostMalefic6Matched": [],
+            "tamPhuongMalefic6Matched": [],
+            "note": "Loc Ton in Thien Di (Dan); zero of the 6 malefics in host or anywhere in tam phuong tu chinh."
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "palaceStars": [
+              "tu_vi",
+              "long_duc",
+              "thien_giai",
+              "thai_phu",
+              "tam_thai",
+              "thien_quan",
+              "phi_liem"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "tham_lang",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "huu_bat",
+              "dao_hoa",
+              "thien_khong",
+              "hoa_ky"
+            ],
+            "hostMalefic6Matched": [],
+            "tamPhuongMalefic6Matched": [
+              "linh_tinh"
+            ],
+            "note": "Loc Ton absent from Thien Di (sits in opposite Menh palace)."
+          },
+          "exclusion": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 5,
+              "year": 1984,
+              "hour": 18,
+              "gender": "nam"
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": true,
+            "palaceStars": [
+              "loc_ton",
+              "bac_si",
+              "thien_ma",
+              "thien_quy",
+              "thien_tho",
+              "tang_mon",
+              "dia_khong",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "thai_duong",
+              "cu_mon",
+              "thien_tai",
+              "phi_liem",
+              "bach_ho",
+              "dia_kiep",
+              "hoa_ky"
+            ],
+            "hostMalefic6Matched": [
+              "dia_khong"
+            ],
+            "tamPhuongMalefic6Matched": [
+              "dia_khong",
+              "dia_kiep"
+            ],
+            "note": "Loc Ton + Dia Khong in Thien Di -> EXCLUDED under SUP-EX1."
+          },
+          "tamPhuongUnresolved": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 12,
+              "gender": "nam"
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_am",
+              "thien_dong",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "huu_bat",
+              "dao_hoa",
+              "thai_phu",
+              "hoa_khoa",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeStars": [
+              "long_duc",
+              "thien_giai",
+              "tam_thai",
+              "thien_quan",
+              "phi_liem"
+            ],
+            "hostMalefic6Matched": [],
+            "tamPhuongMalefic6Matched": [
+              "linh_tinh"
+            ],
+            "note": "Loc Ton in Thien Di (Ti), zero of the 6 malefics in host, Linh Tinh in tam hop (Than) -> UNRESOLVED (HOI_OUTSIDE_HOST) under SUP-ZONE."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH",
+          "exclusion": "EXCLUDED",
+          "tamPhuongUnresolved": "UNRESOLVED"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell loc_ton:thien_di; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "76f1c256531f6b55ce0c5b21b5472696a6f2c8aacc162926577676b73610a48a",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:dien_trach:1",
+      "starId": "ta_phu",
+      "palace": "dien_trach",
+      "cell": "ta_phu:dien_trach",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 782,
+        "endLine": 782,
+        "clause": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。",
+        "lfSpanSha256": "c6e769759dd4939beeeb3d5cd61c8a606be0c6f1561a37be7a8dfc7f381e9b70",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 782); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Điền Trạch chủ có tổ nghiệp.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít; gặp cát tinh thì nhiều."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Điền Trạch.",
+        "exclusionVi": "Khi cung Điền Trạch gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế hao tán điền sản; khi không có các sao này tại bản cung thì giữ vế giữ vững tổ nghiệp, gia tăng điền sản.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế hội cát tinh thì nhiều nên vế đó chưa xác định được trên lá số; vế bất lợi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Tổ nghiệp” là ruộng đất, nhà cửa do tổ tiên để lại.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Điền Trạch; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Điền Trạch trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Tả Phù ở cung Điền Trạch chủ có tổ nghiệp; gặp cát tinh thì nhiều ruộng đất."
+        ],
+        "adverseClausesVi": [
+          "Thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù ở cung Điền Trạch chủ có tổ nghiệp.",
+          "sourceLine": "J2:782",
+          "sourceClause": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít; gặp cát tinh thì nhiều.",
+          "sourceLine": "J2:782",
+          "sourceClause": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "609ef5fa04659d3d011847143d8916b2166e39d95bb92b298435c3ec6d42ec14",
+        "conditionVi": "14c5f70b151032bbc3c696d7e988945dce05be29fe3b8cfaf2b742c6e7b5adf5",
+        "exclusionVi": "ff8b95eeec4f57e96a137cf871157b5715ce96aacea599b347eacf1d32183620",
+        "cautionVi": "ead18035db6cb7f27dcf69f7fa10557f595b1e5c84847c16b51aead37de7f4e0",
+        "detailVi": "fa7aad7cbbc1a5a4d240956c6cd5b14c9619b12a647f2ffaa35fd1106680b2e5",
+        "relationNoticeVi": "53a2a348f57fbf56541a99e71311c067691b6719ef8e84037343cba768816b4c",
+        "attributionVi": "7dbe10f320240e1306108cab2048c7ed85dc48d0d47cc85b01cb576a8c22696b",
+        "sourceDisclosureVi": "b98b486917090cfa3f902ebd1fd20012b20c7305a3c5a3fc896f68fac1014694"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:ta_phu:dien_trach:1",
+          "starId": "ta_phu",
+          "palace": "dien_trach",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "dien_trach",
+                "hostStarId": "ta_phu",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "dien_trach",
+            "starId": "ta_phu"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "dien_trach",
+            "verb": "gia",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "ta_phu",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Tả Phù."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1987,
+              "hour": 2,
+              "gender": "nam"
+            },
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 4,
+            "branchName": "Mão"
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell ta_phu:dien_trach; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "cee6e2928104dacfb900fb1f14d51c1c7f517d4c44d13100cb9c91c48206ffa0",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:huynh_de:1",
+      "starId": "ta_phu",
+      "palace": "huynh_de",
+      "cell": "ta_phu:huynh_de",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "huynh_de",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 569,
+        "endLine": 569,
+        "clause": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+        "lfSpanSha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 569); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Huynh Đệ thì sách ghi “có ba người”.",
+          "Sách ghi cùng Thiên Đồng, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, bất hòa."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Huynh Đệ.",
+        "exclusionVi": "Khi cung Huynh Đệ gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít anh em (khoảng hai người); khi không có các sao này tại bản cung thì giữ vế đông anh em, hòa thuận.",
+        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất; tuy nhiên vế cùng Thiên Đồng, Văn Xương, Văn Khúc (phạm vi đồng cung hay hội chiếu) và vế bất lợi có Địa Không, Địa Kiếp (phạm vi chữ “có”) vẫn chưa xác định được trên lá số nên vế nền không được xem là vô điều kiện.",
+        "detailVi": "“Bất hòa” là không hòa thuận.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Huynh Đệ; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Huynh Đệ trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu. Có nhắc tới trường hợp có Không Kiếp (hữu Không Kiếp) trong đoạn nguồn và giữ nguyên ghi chú minh bạch."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Tả Phù ở cung Huynh Đệ sách ghi ba người; cùng Thiên Đồng, Văn Xương, Văn Khúc thì bốn, năm người."
+        ],
+        "adverseClausesVi": [
+          "Thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì giảm còn hai người; có Địa Không, Địa Kiếp thì kém sức, bất hòa."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù ở cung Huynh Đệ thì sách ghi “có ba người”.",
+          "sourceLine": "J2:569",
+          "sourceClause": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi cùng Thiên Đồng, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, bất hòa.",
+          "sourceLine": "J2:569",
+          "sourceClause": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "4194c5a56646bb4206d81a27d582c5e4eeb3bb44431a0a8397acd63ad79c746f",
+        "conditionVi": "698dd3bed6db36378d37463ca464e802b3cdf2bc75f5fb9baa6ecdfc8d557ab0",
+        "exclusionVi": "2169b89835e5fba6c8a34c6b16e41d6935bc2d0061545741abf51d348ca2add3",
+        "cautionVi": "c5ec5090e9f3728dfd483841df9ac2001482a12cf1b0eafb42a165748b33460b",
+        "detailVi": "9d173a192a9e08d29a388c7b38a723af01552d189766e362640ddacf21362ebd",
+        "relationNoticeVi": "22dc0131980264d89ab3db5fed34aa1fe01c944ae1b0dabeb741f9ea8c7fb33c",
+        "attributionVi": "dc2acc95fd684bfe9a486813ec18da699703f4ee9e3234d28f68ffb4d955e605",
+        "sourceDisclosureVi": "c5fe7282e5f426b0dacf8f107d97e85ff5b1d131dea1e27930d0fd41d7e57970"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:ta_phu:huynh_de:1",
+          "starId": "ta_phu",
+          "palace": "huynh_de",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "huynh_de",
+                "hostStarId": "ta_phu",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh"
+                ]
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "huynh_de",
+            "starId": "ta_phu"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "huynh_de",
+            "verb": "gia",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh"
+            ]
+          },
+          {
+            "kind": "FAVOURABLE_COSTAR_BRANCH",
+            "clause": "同天同昌曲有四五人",
+            "reason": "TAIL_VERB_DONG_AND_COSTAR_SCOPE_UNRESOLVED",
+            "disclosureVi": "Vế cùng Thiên Đồng, Văn Xương, Văn Khúc có bốn, năm người chưa xác định phạm vi đồng cung hay hội chiếu nên giữ trạng thái mở."
+          },
+          {
+            "kind": "UNFAVOURABLE_LIMB",
+            "clause": "有空劫欠力不和",
+            "reason": "TAIL_VERB_HUU_UNRESOLVED",
+            "disclosureVi": "Vế bất lợi có Địa Không, Địa Kiếp thì kém sức, bất hòa dùng động từ “có” nên chưa xác định phạm vi và không làm vế nền trở thành vô điều kiện."
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "ta_phu",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Tả Phù."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 18,
+              "gender": "nam"
+            },
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 1,
+            "branchName": "Tí"
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell ta_phu:huynh_de; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "d3afb0556115324fd68ae3f2d9298125d1b0a71a0847e1a858eaebe677ce8e4b",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:phu_mau:1",
+      "starId": "ta_phu",
+      "palace": "phu_mau",
+      "cell": "ta_phu:phu_mau",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 838,
+        "endLine": 838,
+        "clause": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。",
+        "lfSpanSha256": "1a7dc4f63c216b4e55165df3e5f11374614598abc4ca27dccf8cbdf3b7cc28d4",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 838); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù độc thủ ở cung Phụ Mẫu thì không hình khắc.",
+          "Sách ghi cùng Liêm Trinh thì sớm hình khắc; thêm Văn Xương mà tương sinh thì không hình khắc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ, sống dưới hai họ thì được kéo dài sự sống."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Phụ Mẫu; câu nguồn nói Tả Phù độc thủ.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung. Khi gia Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế bất lợi đối với cha mẹ.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất; riêng vế bất lợi cùng Liêm Trinh sớm hình khắc (phạm vi chữ “cùng”) và vế thêm Văn Xương tương sinh không hình khắc vẫn chưa xác định được trên lá số nên vế nền không được xem là vô điều kiện. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Nhị tính” là sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Phụ Mẫu; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Tả Phù độc thủ ở cung Phụ Mẫu thì không hình khắc; thêm Văn Xương mà tương sinh thì không hình khắc."
+        ],
+        "adverseClausesVi": [
+          "Đi cùng Liêm Trinh thì sớm hình khắc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ, sống dưới hai họ mới được yên bền."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù độc thủ ở cung Phụ Mẫu thì không hình khắc.",
+          "sourceLine": "J2:838",
+          "sourceClause": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi cùng Liêm Trinh thì sớm hình khắc; thêm Văn Xương mà tương sinh thì không hình khắc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ, sống dưới hai họ thì được kéo dài sự sống.",
+          "sourceLine": "J2:838",
+          "sourceClause": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "80d91650cb32892a01f85adc7973425a51aa65ce094fc90dd78b2c687d7ef296",
+        "conditionVi": "da16a0d08237aca293c31692de162917393b0444ecb964610686589ce5b8abbb",
+        "exclusionVi": "77a68af23448810d7a454eaafbf23fe31d1ffc7577735d9598ba01aeb2b27630",
+        "cautionVi": "648a48af96ad10e3b7c73d1b031bb4050b33b9805191addbb4e82965e6c4df8b",
+        "detailVi": "2cc4f81397595502a0898b29811537ab8d526055bda3d5fdd753713432fd0504",
+        "relationNoticeVi": "b9aa88b2701f6ff52e3321eafc4bb401b5d079bdf006b54650e0b00fc54e586b",
+        "attributionVi": "090cf00c03352ccf3a0337031aa35b01308f29f3d053d4c457b9f7cd90978eeb",
+        "sourceDisclosureVi": "299faa1741b7a4eb2bdce1447cf20e72037cc48e19c53ab0dd02dd700e423e02"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:ta_phu:phu_mau:1",
+          "starId": "ta_phu",
+          "palace": "phu_mau",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPCTX/1#SUP-SOLO"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "phu_mau",
+                "hostStarId": "ta_phu",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "supctx_solo",
+                "target": "phu_mau",
+                "hostStarId": "ta_phu"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "phu_mau",
+            "starId": "ta_phu"
+          },
+          {
+            "kind": "SOLO_IN_PALACE",
+            "op": "supctx_solo",
+            "targetPalace": "phu_mau",
+            "hostStarId": "ta_phu"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "phu_mau",
+            "verb": "gia",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh"
+            ]
+          },
+          {
+            "kind": "UNFAVOURABLE_COSTAR_LIMB",
+            "clause": "廉貞同早刑",
+            "reason": "TAIL_VERB_DONG_AND_COSTAR_SCOPE_UNRESOLVED",
+            "disclosureVi": "Vế bất lợi cùng Liêm Trinh thì sớm hình khắc dùng động từ “cùng” chưa xác định phạm vi đồng cung hay hội chiếu (trường hợp Liêm Trinh ở bản cung cũng làm điều kiện đơn thủ không thỏa), nên được nêu kèm để vế nền không trở thành vô điều kiện."
+          },
+          {
+            "kind": "FAVOURABLE_XIANGSHENG_LIMB",
+            "clause": "加文昌相生無刑",
+            "reason": "XIANGSHENG_AND_COSTAR_RELATION_UNRESOLVED",
+            "disclosureVi": "Vế thêm Văn Xương mà tương sinh thì không hình khắc có điều kiện tương sinh ngoài phạm vi xét hiện hành nên giữ trạng thái mở."
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "ta_phu",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Tả Phù."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 4,
+              "year": 1990,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 2,
+            "branchName": "Sửu"
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell ta_phu:phu_mau; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "a7cbe4c587da9373a2ea81994c0f369bb5f7231f3479adb60fad30337b4b23a1",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:tat_ach:1",
+      "starId": "ta_phu",
+      "palace": "tat_ach",
+      "cell": "ta_phu:tat_ach",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 680,
+        "endLine": 680,
+        "clause": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。",
+        "lfSpanSha256": "209be4f6dda635472120fbde6c67bf4d74b4a8e4568d496bd4487f478a3359dc",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 680); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù độc thủ ở cung Tật Ách thì bình hòa.",
+          "Sách ghi thêm cát tinh thì ít tai ách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thường có tai ách."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Tật Ách; câu nguồn nói Tả Phù độc thủ.",
+        "exclusionVi": "Chỉ xét vế đơn thủ khi cung Tật Ách không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung xét theo chiều bất lợi.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác), và vế thêm cát tinh ít tai ách chưa xác định tập cát tinh. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Bình hòa” là yên ổn, không có gì nặng nề.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Tật Ách; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Tả Phù độc thủ ở cung Tật Ách thì bình hòa; thêm cát tinh thì ít tai ách."
+        ],
+        "adverseClausesVi": [
+          "Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thường có tai ách."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù độc thủ ở cung Tật Ách thì bình hòa.",
+          "sourceLine": "J2:680",
+          "sourceClause": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm cát tinh thì ít tai ách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thường có tai ách.",
+          "sourceLine": "J2:680",
+          "sourceClause": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "92d71991b0407986d7c23d13ca978a874297027884167b26ab06cf7fd43c63fa",
+        "conditionVi": "a6d98da34b1b6435cb04eb9f8d1e8bb5efa3eacd45255c4440316a3b5972b4ac",
+        "exclusionVi": "298db6c222b1ef2d3faca7d0bf994a3f116a803ede71e765b0157fcc6b21d367",
+        "cautionVi": "0abfa134bae9398d4d8c709b904657c919b970689a9cc9cb1f310cc8715d5e83",
+        "detailVi": "574af146c67e7b95d57f4a8092214633d34e518c43e4d329eb15afe4ecc9c5c8",
+        "relationNoticeVi": "9375357d302d1033a4e5d470560b4fe33e4ccdda684053b948a05a5e13b4e541",
+        "attributionVi": "29a2f9575e520c3ccc4362ed3343253418291bfad33da1180cc14882a557018e",
+        "sourceDisclosureVi": "757d741960ec8b2c2614e485b93d8a1c11f9af046a8c81dd4e555cc5cd82a93e"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:ta_phu:tat_ach:1",
+          "starId": "ta_phu",
+          "palace": "tat_ach",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "tat_ach",
+                "hostStarId": "ta_phu",
+                "verb": "kien",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "supctx_solo",
+                "target": "tat_ach",
+                "hostStarId": "ta_phu"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "tat_ach",
+            "starId": "ta_phu"
+          },
+          {
+            "kind": "SOLO_IN_PALACE",
+            "op": "supctx_solo",
+            "targetPalace": "tat_ach",
+            "hostStarId": "ta_phu"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "tat_ach",
+            "verb": "kien",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "ta_phu",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Tả Phù."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 6,
+              "year": 1987,
+              "hour": 10,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân"
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell ta_phu:tat_ach; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "d6068a41f2892b8fd49e8496248d48ad325d7ff3c28549c46b52511edbec8ae5",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:thien_di:1",
+      "starId": "ta_phu",
+      "palace": "thien_di",
+      "cell": "ta_phu:thien_di",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 704,
+        "endLine": 704,
+        "clause": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。",
+        "lfSpanSha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 704); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Thiên Di chủ trong lúc đi lại, bôn ba có quý nhân phù trì, phát phúc.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người dưới không đủ, nhiều thị phi."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế người dưới không đủ, nhiều thị phi; khi không có các sao này tại bản cung thì giữ vế ra ngoài thông đạt.",
+        "cautionVi": "Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phù trì” là nâng đỡ, giúp sức.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Thiên Di; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Tả Phù ở cung Thiên Di chủ trong lúc đi lại, bôn ba có quý nhân phù trì, phát phúc."
+        ],
+        "adverseClausesVi": [
+          "Thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người dưới không đủ, nhiều thị phi."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Tả Phù ở cung Thiên Di chủ trong lúc đi lại, bôn ba có quý nhân phù trì, phát phúc.",
+          "sourceLine": "J2:704",
+          "sourceClause": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người dưới không đủ, nhiều thị phi.",
+          "sourceLine": "J2:704",
+          "sourceClause": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "f815a8e224ba6d3ad61f5d036d98368e20f44222aa6d91c9d7a81af8dd66fed0",
+        "conditionVi": "c19b1321c7b3f8c6c596f8c780014bae30934e0a385364047e2ce8b873c72014",
+        "exclusionVi": "a51110a8804b194310c87c4357b2671aaacbbe8cc7fe93152b8cd404cf544058",
+        "cautionVi": "993e51d842b31925c7d65e672109d8d1637e0c5fdd59bfbdcfc5f4958ef93046",
+        "detailVi": "18e34c8706d2c8b982c15d61633d9a8d0531e368eba2283029fb1be7d1bddaec",
+        "relationNoticeVi": "c7d59d03f0d624790c0fd606bf7f65951421d46fcdb9943481a95939feacc7c7",
+        "attributionVi": "34955e54965ee069aedfd4a479e91485b2338312b02882885f8d6ca94435ff83",
+        "sourceDisclosureVi": "112a93b401ff15d3890b2f45ca528340b15dfd1bceaeb3cdea49c4a21cc61141"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:ta_phu:thien_di:1",
+          "starId": "ta_phu",
+          "palace": "thien_di",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "thien_di",
+                "hostStarId": "ta_phu",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh"
+                ]
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "thien_di",
+            "starId": "ta_phu"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "thien_di",
+            "verb": "gia",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh"
+            ]
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "ta_phu",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Tả Phù."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 8,
+              "gender": "nam"
+            },
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 8,
+            "branchName": "Mùi"
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell ta_phu:thien_di; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "541e12326fcb5fb7b2c754e1bce12087d75e1149cc7734d4a0bfcdb43638b81b",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:thien_di:1",
+      "starId": "van_khuc",
+      "palace": "thien_di",
+      "cell": "van_khuc:thien_di",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "anchors": {
+        "hostStarId": "van_khuc",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 703,
+        "endLine": 703,
+        "clause": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。",
+        "lfSpanSha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 703); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Khúc ở cung Thiên Di chủ ở ngoài gần quý nhân.",
+          "Sách ghi thêm cát tinh thì được tiền của; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít được toại chí; khi không có các sao này tại bản cung thì giữ vế ra ngoài gần quý nhân.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế thêm cát tinh được tiền của nên vế thuận đó chưa xác định được trên lá số; vế bất lợi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Toại chí” là đạt được điều mình mong muốn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Khúc nằm ngay trong cung Thiên Di; Văn Khúc chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Khúc thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Khúc ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Văn Khúc ở cung Thiên Di chủ ở ngoài gần quý nhân; thêm cát tinh thì được tiền của."
+        ],
+        "adverseClausesVi": [
+          "Thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Văn Khúc ở cung Thiên Di chủ ở ngoài gần quý nhân.",
+          "sourceLine": "J2:703",
+          "sourceClause": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm cát tinh thì được tiền của; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí.",
+          "sourceLine": "J2:703",
+          "sourceClause": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "651d32cda6d4dec691b6594c6780b861fab92c84de5d06555ee3f0ceb1c44209",
+        "conditionVi": "9e0dd1f08760a5bf6154272cd3fa4e1e779173d7bfa2de29b9ad9e1e53d0d568",
+        "exclusionVi": "e209e6e8bcaa9dd1f114d12c696b83581883a59c359e0741533720b55a6e3475",
+        "cautionVi": "b41ffc2cf336b549b5ad200da052139b44ea37088d44d9d857ef556970965d11",
+        "detailVi": "c602f1788cb3b9bf62fafd9c3003e54e6c0d04aed01e663633e38827bb79019c",
+        "relationNoticeVi": "fc31949acb67529e0122738b8636d925a664a194a9713eceae47311bc1940db6",
+        "attributionVi": "1445c81643859e573cbaf9540a1167d50473d517f3c5030fae6edba14f3fed3d",
+        "sourceDisclosureVi": "b6120c14321a1a5f3f5ebbe3755b2e75181f00b22b7512133c4ab5ff3d6460dc"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:van_khuc:thien_di:1",
+          "starId": "van_khuc",
+          "palace": "thien_di",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "thien_di",
+                "hostStarId": "van_khuc",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh"
+                ]
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "thien_di",
+            "starId": "van_khuc"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "thien_di",
+            "verb": "gia",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh"
+            ]
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "van_khuc",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Văn Khúc."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1991,
+              "hour": 2,
+              "gender": "nam"
+            },
+            "branchId": 6,
+            "branchName": "Tị"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 8,
+            "branchName": "Mùi"
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell van_khuc:thien_di; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "a8ca854b4fd3d4cf74bcd155b37da49322245b46d712a21fa398aa61a7a6dfc1",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:tat_ach:1",
+      "starId": "van_xuong",
+      "palace": "tat_ach",
+      "cell": "van_xuong:tat_ach",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json",
+      "anchors": {
+        "hostStarId": "van_xuong",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 678,
+        "endLine": 678,
+        "clause": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。",
+        "lfSpanSha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 678); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Xương độc thủ ở cung Tật Ách thì ít tai ách.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách; cùng các cát tinh thì một đời không tai ách."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Tật Ách; câu nguồn nói Văn Xương độc thủ.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Tật Ách không có chính tinh đồng cung. Khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bệnh tật bất lợi.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất; riêng vế cùng các cát tinh thì một đời không tai ách vẫn chưa xác định phạm vi chữ “cùng” và tập cát tinh. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Xương nằm ngay trong cung Tật Ách; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Văn Xương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Xương ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Văn Xương độc thủ ở cung Tật Ách thì ít tai ách; cùng các cát tinh thì một đời không tai ách."
+        ],
+        "adverseClausesVi": [
+          "Thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Văn Xương độc thủ ở cung Tật Ách thì ít tai ách.",
+          "sourceLine": "J2:678",
+          "sourceClause": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách; cùng các cát tinh thì một đời không tai ách.",
+          "sourceLine": "J2:678",
+          "sourceClause": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "8864ccc98bcf42593c1077beeb4d8234ab6ac26322e90237ee633cbeea53ff01",
+        "conditionVi": "c81ddac5d811b5bc6e624f46de9a163f095d2d3f0279114d3c720f96bb566b37",
+        "exclusionVi": "32076ef9d9818ed5cb380954b93b6ea660aa3bcfde57a456760e09390ee5acf6",
+        "cautionVi": "9b4b843153261679cc3ceaf154a5d7ee56a8291895ae2824abc3654cda44b273",
+        "detailVi": "2550fe4d544bbf4b85bae7869a26333a763228ca079bc7e52f4d5da3aa744d8b",
+        "relationNoticeVi": "507f42d53331772f151d33272b16be4f65c92a9d6b1bc101ff643cb8657b4ec4",
+        "attributionVi": "f983d38bd145d30af15cb147b6207941a4f5fa1e30304244552f7472d7920827",
+        "sourceDisclosureVi": "fdcea8979122c16c4ec66955231d6f5bcea561e685d251c205ae9449f2ba991b"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:van_xuong:tat_ach:1",
+          "starId": "van_xuong",
+          "palace": "tat_ach",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPCTX/1#SUP-SOLO"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "van_xuong"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "tat_ach",
+                "hostStarId": "van_xuong",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              },
+              {
+                "op": "supctx_solo",
+                "target": "tat_ach",
+                "hostStarId": "van_xuong"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "tat_ach",
+            "starId": "van_xuong"
+          },
+          {
+            "kind": "SOLO_IN_PALACE",
+            "op": "supctx_solo",
+            "targetPalace": "tat_ach",
+            "hostStarId": "van_xuong"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "tat_ach",
+            "verb": "gia",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          {
+            "kind": "FAVOURABLE_SET_LIMB",
+            "clause": "同諸吉星一生無災",
+            "reason": "TAIL_VERB_DONG_AND_SUP_JI_UNRESOLVED",
+            "disclosureVi": "Vế cùng các cát tinh thì một đời không tai ách vừa dùng động từ “cùng” chưa xác định vừa thuộc tập cát tinh ngoài phạm vi hợp đồng ngữ cảnh hiện hành."
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "van_xuong",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Văn Xương."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 3,
+              "year": 1993,
+              "hour": 8,
+              "gender": "nam"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 8,
+            "branchName": "Mùi"
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell van_xuong:tat_ach; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "8a6269ee84af409811f3e6ee175bb3ccc1bc3e22fe09a463f5ca0e1ff823b164",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:thien_di:1",
+      "starId": "van_xuong",
+      "palace": "thien_di",
+      "cell": "van_xuong:thien_di",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json",
+      "anchors": {
+        "hostStarId": "van_xuong",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 702,
+        "endLine": 702,
+        "clause": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。",
+        "lfSpanSha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "primaryWitnessNote": "Bound to committed Toàn Thư quyển 2 palace corpus (docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt line 702); sourceAuthentication and rights remain UNRESOLVED."
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Xương ở cung Thiên Di chủ ra ngoài gặp quý nhân mà phát đạt; sách ghi thêm “tiểu nhân bất túc”.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài kém yên ổn."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế ra ngoài kém yên ổn; khi không có các sao này tại bản cung thì giữ vế ra ngoài gặp quý nhân phát đạt.",
+        "cautionVi": "Chữ “tiểu nhân bất túc” có thể hiểu là kẻ tiểu nhân không làm hại được, hoặc là có điều không vừa ý từ kẻ tiểu nhân; sách không nói rõ. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Quý nhân” là người có địa vị, giúp đỡ mình.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Xương nằm ngay trong cung Thiên Di; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Văn Xương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Xương ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Văn Xương ở cung Thiên Di chủ ra ngoài gặp quý nhân mà phát đạt."
+        ],
+        "adverseClausesVi": [
+          "Sách ghi tiểu nhân bất túc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài kém yên ổn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Toàn Thư, Văn Xương ở cung Thiên Di chủ ra ngoài gặp quý nhân mà phát đạt; sách ghi thêm “tiểu nhân bất túc”.",
+          "sourceLine": "J2:702",
+          "sourceClause": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài kém yên ổn.",
+          "sourceLine": "J2:702",
+          "sourceClause": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "8eb85ce56ecb80c9ea4606f64d3d549d7ab8abd78fae77cc225b06f0f5070ea5",
+        "conditionVi": "d2d10be33a1a3d02565c65a55233cc4e3657f922c4927de5c06c1ccc6a24dd75",
+        "exclusionVi": "8bf7e717627e95cf5014fe23290fd00ed286bdd4c023aa70fe2cf4de0634480f",
+        "cautionVi": "320a44409b156cdcf66f42a9212f23e060f89f0a455b85adacfa95cccb00b93b",
+        "detailVi": "76a8625d18c156da50750beed9efc3ac4b0e9ade011babb17638066bd395c8a6",
+        "relationNoticeVi": "f5d3a04500b85a958102b66244686c685cd8c22d6e9b55c2fab4c5eef6672c3b",
+        "attributionVi": "426474108880940f799f417be313fa668c30c56ffb10733131fe1e8610871bb8",
+        "sourceDisclosureVi": "9be623ddee64bf3198685255e603a5f428873dcbececa27eccad36390deb940c"
+      },
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:van_xuong:thien_di:1",
+          "starId": "van_xuong",
+          "palace": "thien_di",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "van_xuong"
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "thien_di",
+                "hostStarId": "van_xuong",
+                "verb": "gia",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "kind": "HOST_OCCUPANCY",
+            "op": "star_present",
+            "targetPalace": "thien_di",
+            "starId": "van_xuong"
+          }
+        ],
+        "exceptions": [
+          {
+            "kind": "MALEFIC_TAIL_EXCLUSION",
+            "op": "supctx_zone_tail",
+            "targetPalace": "thien_di",
+            "verb": "gia",
+            "tailStars": [
+              "kinh_duong",
+              "da_la",
+              "hoa_tinh",
+              "linh_tinh",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ],
+        "unresolvedBranches": [],
+        "selfExclusionDisclosure": {
+          "hostStarId": "van_xuong",
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các điều kiện sao phụ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân sao chủ Văn Xương."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 4,
+              "year": 1990,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 11,
+            "branchName": "Tuất"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 8,
+            "branchName": "Mùi"
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "positive": "MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "hasUnresolvedLeaf": false,
+        "extraBlockerIds": [],
+        "v3SiblingOverlap": [],
+        "batchSiblingNote": "Sole prepared Tier-1 candidate for cell van_xuong:thien_di; zero V3 or Wave 5 Tier-1 sibling overlap.",
+        "candidateDigestSha256": "1db450cb8e05a4124fe7ab0e0db8d2c751b1ae27b3ebb85d039c142f860ada6f",
+        "readyForAnti1EditorialReviewAfterAdoption": true
+      }
+    }
+  ]
+}
