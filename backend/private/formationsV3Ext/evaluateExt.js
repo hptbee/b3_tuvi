@@ -107,10 +107,13 @@ function isSafeDenseArray(arr, maxLen = 1024) {
     }
 }
 
-const deepFreeze = (x) => {
-    if (x !== null && typeof x === 'object' && !Object.isFrozen(x)) {
-        Object.values(x).forEach(deepFreeze);
-        Object.freeze(x);
+const deepFreeze = (x, seen = new WeakSet()) => {
+    if (x !== null && typeof x === 'object' && !seen.has(x)) {
+        seen.add(x);
+        if (!Object.isFrozen(x)) {
+            Object.values(x).forEach((v) => deepFreeze(v, seen));
+            Object.freeze(x);
+        }
     }
     return x;
 };

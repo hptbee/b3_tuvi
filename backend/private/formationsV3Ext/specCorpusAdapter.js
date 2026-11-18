@@ -20,6 +20,7 @@ import { prepareFormationChart } from '../../src/knowledge/semantics/formationsV
 import { validateFormationDefinition } from '../../src/knowledge/semantics/formationsV3/definitions.js';
 import { evaluateFormation } from '../../src/knowledge/semantics/formationsV3/evaluate.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
+import { SCHEMA_ID_V3_EXT, EXT_EXTENSION_IDS } from './schemaAndAuthority.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value === null || typeof value !== 'object' || seen.has(value)) return value;
@@ -45,7 +46,7 @@ export const SPEC_CORPUS_ADAPTER_VERSION = 'b3.private-formations-v3-ext-spec-co
 export const SPEC_ARTIFACT_SCHEMA = 'b3.formations-ast-ext-executable-specs/1';
 export const WITNESS_ARTIFACT_SCHEMA = 'b3.formations-ast-ext-witnesses-histograms/1';
 export const UPSTREAM_PREDICATES_SCHEMA = 'b3.classical-formations-predicates/2';
-export const SCHEMA_ID_V3_EXT = 'b3.formations-ast/3-ext';
+export { SCHEMA_ID_V3_EXT, EXT_EXTENSION_IDS };
 export const SEXAGENARY_TOTAL_STATES = 518400;
 export const EXPECTED_HISTOGRAM_COUNT = 85;
 export const EXPECTED_CHART_WITNESS_COUNT = 86;
@@ -53,19 +54,6 @@ export const EXPECTED_BOUNDARY_NEGATIVE_COUNT = 14;
 export const EXPECTED_MP_TOTAL_PAIRS = 44;
 export const EXPECTED_MP_DNA_PAIRS = 28;
 export const EXPECTED_MP_EXCL_PAIRS = 16;
-
-export const EXT_EXTENSION_IDS = deepFreeze([
-    'EXT-01-than_anchor',
-    'EXT-02-sole_major',
-    'EXT-03-co_host_any_palace',
-    'EXT-04-birth_stem',
-    'EXT-05-birth_time',
-    'EXT-06-gender',
-    'EXT-07-relative_offset_branch',
-    'EXT-08-tu_hoa_on_star',
-    'EXT-09-palace_co_residence',
-    'EXT-10-temporal_limit'
-]);
 
 export const CONFLICT_REPLACEMENT_GROUPS_9 = deepFreeze([
     'combo_05', 'combo_07', 'combo_11', 'combo_12', 'combo_26',

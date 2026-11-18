@@ -405,3 +405,36 @@ test('defensive input & anti-spoofing: rejects caller authority flags, extra arg
     // Input chart was never mutated
     assert.equal(JSON.stringify(cleanChart), beforeJson);
 });
+
+test('TRANS_03_MA_DAU_DOI_KIEM transforms BRK_01_LUC_SAT at Ngo and TRANS_05_PHAN_BOI_RECOVERY_D1_GATED stays gated on D-1', () => {
+    // When Tử Vi sits at Tý (branchId=1), Ngọ (branchId=7) hosts Tham Lang (SYS_11_tham_lang_子午).
+    // On canIndex=4 (Mậu: Tham-Âm-Bật-Cơ), Tham Lang at Ngọ (7) carries Hóa Lộc!
+    const tvAtTy = findChartWithTuViAt(1);
+    const maDauChart = withSupportingStarsOnly(
+        tvAtTy,
+        { 7: ['kinh_duong', 'ta_phu', 'huu_bat'] },
+        { canIndex: 4 },
+    );
+    const maDauRes = evaluateTrungChauFormationState(maDauChart, 7, { variant: 'LUC_BAN_TRIEU' });
+    assertDeepFrozenAndClean(maDauRes);
+    assert.equal(maDauRes.reasonCodes.includes('TRANS_03_MA_DAU_DOI_KIEM_MATCHED'), true);
+    assert.equal(
+        maDauRes.transformations.some((t) => t.transformId === 'TRANS_03_MA_DAU_DOI_KIEM'),
+        true,
+    );
+
+    // TRANS_05: Luminary target (Thái Dương or Thái Âm) with Tam Hóa in TPTC and zero Lục Sát records TRANS_05_PHAN_BOI_RECOVERY_D1_GATED while staying UNRESOLVED under D-1.
+    const tvAtDan = findChartWithTuViAt(3);
+    // Under Tử Vi at Dần (3), Hợi (12) hosts Thái Dương. On canIndex=2 (Bính), put van_xuong (Hóa Khoa) at Hợi (12):
+    const phanBoiChart = withSupportingStarsOnly(
+        tvAtDan,
+        { 12: ['van_xuong', 'ta_phu', 'huu_bat'] },
+        { canIndex: 2 },
+    );
+    const phanBoiRes = evaluateTrungChauFormationState(phanBoiChart, 12, { variant: 'LUC_BAN_TRIEU' });
+    assertDeepFrozenAndClean(phanBoiRes);
+    assert.equal(phanBoiRes.state, 'UNRESOLVED');
+    assert.equal(phanBoiRes.blockingContracts.includes('D-1'), true);
+    assert.equal(phanBoiRes.reasonCodes.includes('TRANS_05_PHAN_BOI_RECOVERY_D1_GATED'), true);
+});
+

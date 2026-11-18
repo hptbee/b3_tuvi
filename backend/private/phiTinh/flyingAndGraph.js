@@ -22,11 +22,14 @@ import {
     tuHoaCarrier,
 } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
 
-function deepFreeze(value) {
-    if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
-        Object.freeze(value);
+function deepFreeze(value, seen = new WeakSet()) {
+    if (value !== null && typeof value === 'object' && !seen.has(value)) {
+        seen.add(value);
+        if (!Object.isFrozen(value)) {
+            Object.freeze(value);
+        }
         for (const key of Object.keys(value)) {
-            deepFreeze(value[key]);
+            deepFreeze(value[key], seen);
         }
     }
     return value;
@@ -92,6 +95,9 @@ export const FULL_93_NATAL_STAR_IDS = Object.freeze(
         .filter((s) => s.category === 'chinh_tinh' || s.category === 'phu_tinh')
         .map((s) => s.starId),
 );
+if (FULL_93_NATAL_STAR_IDS.length !== 93) {
+    throw new Error(`PHI_TINH_STAR_CATALOG_INCOMPLETE: expected 93 natal stars, got ${FULL_93_NATAL_STAR_IDS.length}`);
+}
 
 const KHAM_THIEN_18_SET = new Set(KHAM_THIEN_18_CORE_STAR_IDS);
 const FULL_93_NATAL_SET = new Set(FULL_93_NATAL_STAR_IDS);
@@ -124,11 +130,13 @@ const DENIED_AUTHORITY_BOOLEAN_KEYS = Object.freeze([
     'd3TuHoaActive',
     'd7Adopted',
     'd7TemporalAdopted',
+    'editorialApproved',
     'expertVerified',
     'formulaCheckedAgainstSource',
     'interpretationAllowed',
     'promotedToCatalog',
     'proseAllowed',
+    'released',
     'runtimeActivated',
     'temporalRuntimeActivated',
     'yearlyFortuneProseEmitted',

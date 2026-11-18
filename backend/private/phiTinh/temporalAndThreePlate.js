@@ -1264,15 +1264,14 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
     else if (kyAtMinus1.length > 0 || kyAtPlus1.length > 0) hinhKyGiapAnState = 'DORMANT';
   }
 
-  const cuBranch = cuAtMinus ? minus1 : plus1;
-  const locAtCu = hoaRecords
-    .filter((r) => r.mutagenId === 'hoa_loc' && r.branchId === cuBranch)
-    .map((r) => `${r.layer}:${r.sourceStarId}`);
-  const locTonAtCu = natalLocTonBranch === cuBranch || annualLocTonBranch === cuBranch;
-  const kinhInsideTuong = natalKinh === tuongBranch || annualKinhBranch === tuongBranch;
-
   let taiAmGiapAnState = 'ABSENT';
   if (hasCuLuongFlank) {
+    const cuBranch = cuAtMinus ? minus1 : plus1;
+    const locAtCu = hoaRecords
+      .filter((r) => r.mutagenId === 'hoa_loc' && r.branchId === cuBranch)
+      .map((r) => `${r.layer}:${r.sourceStarId}`);
+    const locTonAtCu = natalLocTonBranch === cuBranch || annualLocTonBranch === cuBranch;
+    const kinhInsideTuong = natalKinh === tuongBranch || annualKinhBranch === tuongBranch;
     if (locAtCu.length > 0 && kinhInsideTuong) taiAmGiapAnState = 'TRIGGERED_WITH_KINH_INSIDE_SEAL';
     else if (locAtCu.length > 0) taiAmGiapAnState = 'TRIGGERED_CLEAN_HOA_LOC';
     else if (locTonAtCu && kinhInsideTuong) taiAmGiapAnState = 'LOC_TON_AT_CU_MON_PULLS_KINH_INSIDE_TUONG';

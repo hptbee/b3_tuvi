@@ -15,18 +15,20 @@ import {
 import { M, N, U, kleeneOr } from '../../src/knowledge/semantics/formationsV3/status.js';
 import { snapshotData, ownData, isPlainRecord } from '../../src/knowledge/semantics/plainSnapshot.js';
 
-function deepFreeze(value) {
+function deepFreeze(value, seen = new WeakSet()) {
     if (value === null || (typeof value !== 'object' && typeof value !== 'function')) return value;
+    if (seen.has(value)) return value;
+    seen.add(value);
     if (Object.isFrozen(value)) {
         for (const key of Object.keys(value)) {
             const child = value[key];
-            if (child && typeof child === 'object' && !Object.isFrozen(child)) deepFreeze(child);
+            if (child && typeof child === 'object' && !Object.isFrozen(child)) deepFreeze(child, seen);
         }
         return value;
     }
     Object.freeze(value);
     for (const key of Object.keys(value)) {
-        deepFreeze(value[key]);
+        deepFreeze(value[key], seen);
     }
     return value;
 }

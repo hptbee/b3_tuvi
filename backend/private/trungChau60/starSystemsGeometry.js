@@ -14,12 +14,15 @@ import phuRing from '../../src/data/phuRing.json' with { type: 'json' };
 import tuHoaMap from '../../src/data/tuHoaMap.json' with { type: 'json' };
 import systemsDoc from '../../../docs/engineering/classical-source-research/trung-chau-60-systems-and-d5-v2/sixty-star-systems-conditional-semantics.json' with { type: 'json' };
 
-function deepFreeze(value) {
-    if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
-        for (const child of Object.values(value)) {
-            deepFreeze(child);
+function deepFreeze(value, seen = new WeakSet()) {
+    if (value !== null && typeof value === 'object' && !seen.has(value)) {
+        seen.add(value);
+        if (!Object.isFrozen(value)) {
+            for (const child of Object.values(value)) {
+                deepFreeze(child, seen);
+            }
+            Object.freeze(value);
         }
-        Object.freeze(value);
     }
     return value;
 }

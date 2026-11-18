@@ -8,11 +8,14 @@ import { PALACE_FUNCTION_ORDER, listFunctionPalaces } from '../../src/engine/pal
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { modernMajorStem } from '../../src/time/modernMajor.js';
 
-function deepFreeze(value) {
-  if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
-    Object.freeze(value);
+function deepFreeze(value, seen = new WeakSet()) {
+  if (value !== null && typeof value === 'object' && !seen.has(value)) {
+    seen.add(value);
+    if (!Object.isFrozen(value)) {
+      Object.freeze(value);
+    }
     for (const key of Object.keys(value)) {
-      deepFreeze(value[key]);
+      deepFreeze(value[key], seen);
     }
   }
   return value;
@@ -165,12 +168,16 @@ const AUTHORITY_SPOOF_FLAGS = Object.freeze([
   'approvedForInterpretation',
   'authenticated',
   'bookVerified',
+  'editorialApproved',
   'expertVerified',
   'formulaCheckedAgainstSource',
   'interpretationAllowed',
   'promotedToCatalog',
   'proseAllowed',
+  'released',
+  'rights',
   'runtimeActivated',
+  'sourceAuthentication',
   'yearlyFortuneProseEmitted',
 ]);
 
