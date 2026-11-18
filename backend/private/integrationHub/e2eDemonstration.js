@@ -298,6 +298,7 @@ export function runDemo(input, options = {}) {
         const allSystems = evaluateAll12PalaceStarSystems(chart);
         const orbit = identifyChartOrbit(chart);
         return {
+            geometryAuthority: 'STRUCTURAL_GEOMETRY_INDEPENDENT_OF_D5',
             allSystems: {
                 ok: allSystems.ok,
                 populatedSystemCount: allSystems.partition?.populatedSystemCount ?? 0,
@@ -395,6 +396,7 @@ export function runDemo(input, options = {}) {
     const phiHoaResult = runSafe(() => {
         const graph = buildPhiHoaGraph(chart, {
             mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+            activateTemporal: false,
         });
         return {
             ok: graph.ok,
@@ -422,6 +424,7 @@ export function runDemo(input, options = {}) {
             ok: guard.ok,
             status: guard.status ?? null,
             reasonCode: guard.reasonCode ?? null,
+            nonNatalTuHoaActivation: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
             publication: guard.publication,
             interpretationAllowed: guard.interpretationAllowed,
         };
