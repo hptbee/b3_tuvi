@@ -136,12 +136,12 @@ export function evalSupSetMatch({
     const baseSet = kind === 'ji' ? SUPSET_JI_B_PRIME : SUPSET_SISHA;
     const candidates = baseSet.filter((s) => !excluded.has(s));
     const selfExcludedInHost = baseSet.some((s) => excluded.has(s) && hostStars.has(s));
+    const normVerb = normalizeJiVerb(verb);
+    if (normVerb !== 'hoi' && normVerb !== 'gia' && normVerb !== 'kien') {
+        return failUnresolved(`UNSUPPORTED_SUPSET_VERB:${String(verb)}`);
+    }
 
     if (kind === 'ji') {
-        const normVerb = normalizeJiVerb(verb);
-        if (normVerb !== 'hoi' && normVerb !== 'gia' && normVerb !== 'kien') {
-            return failUnresolved(`UNSUPPORTED_SUPSET_VERB:${String(verb)}`);
-        }
         const widerArm = SUPSET_JI_WIDER_ARM_UNRESOLVED.filter(
             (s) => !excluded.has(s) && (hostStars.has(s) || oppositeStars.has(s) || tamPhuongStars.has(s)),
         );
@@ -183,6 +183,7 @@ export function evalSupSetMatch({
     }
 
     // Strict host-palace presence ONLY for SUP-SISHA and SUP-SHA; opposite or 三方 stays UNRESOLVED.
+    // SUP-SHA wider-arm (that_sat/dia_khong/dia_kiep/kiep_sat) stays strictly host-palace scoped so trine Thiên Phủ-Thất Sát charts remain evaluable.
     const shaWiderArmInHost = kind === 'sha'
         ? SUPSET_SHA_WIDER_ARM_UNRESOLVED.filter((s) => !excluded.has(s) && hostStars.has(s))
         : [];

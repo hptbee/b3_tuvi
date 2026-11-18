@@ -140,6 +140,9 @@ export function evaluateSupBrLeaf({
     if (!evalGrade) {
         return unresolved(['UNMAPPED_BRIGHTNESS_TOKEN'], { starId, branchId, cellGrade: cell.grade });
     }
+    if (!Array.isArray(grades) || grades.length === 0) {
+        return unresolved(['UNSUPPORTED_LEAF_ENCODING'], { starId, branchId });
+    }
     const wanted = new Set();
     for (const g of grades) {
         if (!Object.hasOwn(GRADE_NORMALISE, g)) {

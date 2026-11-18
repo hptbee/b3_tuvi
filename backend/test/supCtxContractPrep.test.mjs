@@ -114,3 +114,130 @@ test('supportingPendingEval wires supctx_xiangsheng fail-closed with bypass prot
     { status: 'UNRESOLVED', reasons: ['NOT_YIN_BRANCH'] },
   );
 });
+
+test('REG-S9-01: supctx_zone_tail and supctx_solo enforce active gate even if requiredDecisions is empty', () => {
+  const chart = { palaces: [{ functionId: 'menh', branchId: 1, stars: [{ starId: 'van_xuong' }, { starId: 'van_khuc' }] }] };
+  const ztRes = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_zt_bypass',
+      requiredDecisions: [],
+      predicate: { op: 'and', items: [{ op: 'supctx_zone_tail', target: 'menh', verb: 'hoi', tailStars: ['van_khuc'], hostStarId: 'van_xuong', mode: 'adverse_only' }] },
+    },
+    chart,
+    active: new Set(),
+  });
+  assert.equal(ztRes.status, 'UNRESOLVED');
+  assert.ok(ztRes.reasons.some(r => r.includes('MDC-SUPCTX/1#SUP-ZONE')));
+
+  const ztExclRes = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_zt_excl_bypass',
+      requiredDecisions: [],
+      predicate: { op: 'and', items: [{ op: 'supctx_zone_tail', target: 'menh', verb: 'hoi', tailStars: ['van_khuc'], hostStarId: 'van_xuong' }] },
+    },
+    chart,
+    active: new Set([DK.SUP_ZONE]),
+  });
+  assert.equal(ztExclRes.status, 'UNRESOLVED');
+  assert.ok(ztExclRes.reasons.some(r => r.includes('MDC-SUPCTX/1#SUP-EX1')));
+
+  const soloRes = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_solo_bypass',
+      requiredDecisions: [],
+      predicate: { op: 'and', items: [{ op: 'supctx_solo', target: 'menh', hostStarId: 'van_xuong' }] },
+    },
+    chart: { palaces: [{ functionId: 'menh', branchId: 1, stars: [{ starId: 'van_xuong' }] }] },
+    active: new Set(),
+  });
+  assert.equal(soloRes.status, 'UNRESOLVED');
+  assert.ok(soloRes.reasons.some(r => r.includes('MDC-SUPCTX/1#SUP-SOLO')));
+});
+
+test('REG-S9-02: missing or empty p2Unit.predicate fails closed UNRESOLVED', () => {
+  const chart = { palaces: [{ functionId: 'menh', branchId: 1, stars: [{ starId: 'van_xuong' }] }] };
+  for (const predicate of [undefined, null, {}, { op: 'and', items: [] }]) {
+    const res = evaluateSupportingPendingUnit({
+      p2Unit: { unitId: 'reg_empty_pred', requiredDecisions: [], ...(predicate !== undefined ? { predicate } : {}) },
+      chart,
+      active: new Set([DK.SUP_ZONE]),
+    });
+    assert.equal(res.status, 'UNRESOLVED');
+  }
+});
+
+test('REG-S9-04: supctx_solo enforces entryExtraStars and fails closed when host star is missing or hostStars is invalid', () => {
+  const chart = { palaces: [{ functionId: 'menh', branchId: 1, stars: [{ starId: 'van_xuong' }, { starId: 'thien_hinh' }] }] };
+  const res = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_solo_extra',
+      requiredDecisions: [DK.SUP_SOLO],
+      predicate: { op: 'and', items: [{ op: 'supctx_solo', target: 'menh', hostStarId: 'van_xuong', entryExtraStars: ['thien_hinh'] }] },
+    },
+    chart,
+    active: new Set([DK.SUP_SOLO]),
+  });
+  assert.equal(res.status, 'UNRESOLVED');
+  assert.ok(res.reasons.includes('OTHER_MINOR_PRESENT:thien_hinh'));
+
+  assert.notEqual(evalSupSolo({ hostStarId: 'van_xuong', hostStars: new Set() }).result, 'MATCH');
+  assert.equal(evalSupSolo({ hostStarId: 'van_xuong', hostStars: [] }).result, 'UNRESOLVED');
+});
+
+test('REG-S9-05: supctx_zone_tail fails closed on invalid branchId, unrecognized mode, null tailStars, and rejected verbs', () => {
+  for (const verb of ['見', '會', '沖', '照', '加', '夾', '同宮', '有', '逢', '同', 'huu', 'phong', 'dong', 'tau', undefined]) {
+    const r = evalSupZoneTail({
+      verb,
+      tailStars: ['ta_phu'],
+      hostStarId: 'van_xuong',
+      hostStars: new Set(['ta_phu']),
+      oppositeStars: new Set(['ta_phu']),
+      tamPhuongStars: new Set(['ta_phu']),
+    });
+    assert.equal(r.result, 'UNRESOLVED');
+    assert.ok(r.reason.startsWith('UNSUPPORTED_TAIL_VERB:'));
+  }
+  assert.equal(evalSupZoneTail({
+    verb: 'hoi', tailStars: null, hostStarId: 'van_xuong', hostStars: new Set(), oppositeStars: new Set(), tamPhuongStars: new Set(),
+  }).result, 'UNRESOLVED');
+
+  const badBranchRes = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_zt_bad_branch',
+      requiredDecisions: [DK.SUP_ZONE],
+      predicate: { op: 'and', items: [{ op: 'supctx_zone_tail', target: 'menh', verb: 'hoi', tailStars: ['hoa_ky'], hostStarId: 'van_xuong', mode: 'adverse_only' }] },
+    },
+    chart: { palaces: [{ functionId: 'menh', branchId: 'bad', stars: [{ starId: 'van_xuong' }] }, { functionId: 'thien_di', branchId: 7, stars: [{ starId: 'hoa_ky' }] }] },
+    active: new Set([DK.SUP_ZONE]),
+  });
+  assert.equal(badBranchRes.status, 'UNRESOLVED');
+
+  const badModeRes = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_zt_bad_mode',
+      requiredDecisions: [DK.SUP_ZONE],
+      predicate: { op: 'and', items: [{ op: 'supctx_zone_tail', target: 'menh', verb: 'hoi', tailStars: ['van_khuc'], hostStarId: 'van_xuong', mode: 'bogus_mode' }] },
+    },
+    chart: { palaces: [{ functionId: 'menh', branchId: 1, stars: [{ starId: 'van_xuong' }, { starId: 'van_khuc' }] }] },
+    active: new Set([DK.SUP_ZONE]),
+  });
+  assert.equal(badModeRes.status, 'UNRESOLVED');
+});
+
+test('REG-S9-06: supctx_xiangsheng verifies host star presence at Yin and rejects invalid branchId', () => {
+  assert.equal(evalSupXiangSheng({ starId: 'huu_bat', branchId: 3 }).result, 'UNRESOLVED');
+  const badBranch = evalSupXiangSheng({ starId: 'loc_ton', branchId: 99 });
+  assert.equal(badBranch.result, 'UNRESOLVED');
+  assert.notEqual(badBranch.reason, 'NOT_YIN_BRANCH');
+
+  const absentRes = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_xs_absent_host',
+      requiredDecisions: [DK.SUP_XIANGSHENG],
+      predicate: { op: 'and', items: [{ op: 'supctx_xiangsheng', target: 'phu_mau', starId: 'hoa_tinh' }] },
+    },
+    chart: { palaces: [{ functionId: 'phu_mau', branchId: 3, stars: [{ starId: 'ta_phu' }] }] },
+    active: new Set([DK.SUP_XIANGSHENG]),
+  });
+  assert.equal(absentRes.status, 'NO_MATCH');
+});

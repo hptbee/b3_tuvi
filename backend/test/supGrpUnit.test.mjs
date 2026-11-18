@@ -69,3 +69,19 @@ test('supGrp.js enforces active authority, allowed-pair validation, duplicate re
   const fakeChart = { palaces: [{ functionId: 'menh', branchId: 1, stars: [{ starId: 'thien_khoc' }, { starId: 'thien_hu' }] }] };
   assert.equal(evaluateSupportingPendingUnit({ p2Unit: bypassUnit, chart: fakeChart, active: new Set() }).status, 'UNRESOLVED');
 });
+
+test('REG-S9-10: supgrp_cohost refuses mismatch between unit.starId/hostStarId and leaf.stars', () => {
+  const chart = { palaces: [{ functionId: 'dien_trach', branchId: 4, stars: [{ starId: 'thien_khoc' }, { starId: 'thien_hu' }] }] };
+  const res = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_grp_mismatch',
+      starId: 'loc_ton',
+      requiredDecisions: [SUPGRP_DECISION_KEY],
+      predicate: { op: 'and', items: [{ op: 'supgrp_cohost', target: 'dien_trach', stars: ['thien_khoc', 'thien_hu'] }] },
+    },
+    chart,
+    active,
+  });
+  assert.equal(res.status, 'UNRESOLVED');
+  assert.ok(res.reasons.includes('HOST_NOT_IN_GROUP_PAIR'));
+});

@@ -205,9 +205,8 @@ test('simulated capability is labelled SIMULATED_ADOPTION_TEST_ONLY, adopted:fal
     assert.equal(rep.simulated, true);
     assert.equal(authorityMode(sim), 'SIMULATED_ADOPTION_TEST_ONLY');
     assert.deepEqual([...activeDecisions(sim)].sort(), [...ALL_DECISION_KEYS].sort());
-    // 8 M3 decision keys plus the 9 MDC-P2SETS/1 keys (P2-DFR/1), the 3 MDC-P2BR/1 keys (P2-BR-DFR/1) and the 5 staged, inert
-    // MDC-D2/1 + MDC-D4/1 + MDC-D7/1 keys (D2-D4-D7-DFR/1), each additive
-    assert.equal(ALL_DECISION_KEYS.length, 25);
+    // 8 M3 decision keys plus 9 MDC-P2SETS/1, 3 MDC-P2BR/1, 5 MDC-D2/D4/D7 and 9 MDC-SUP* keys (SUPCTX, SUPBR, SUPGRP, SUPSET), each additive
+    assert.equal(ALL_DECISION_KEYS.length, 34);
     for (const c of CONTRACTS) { assert.equal(rep.contracts[c.id].adopted, false); assert.ok(rep.contracts[c.id].problems.some((p) => p.code === 'SIMULATED_ADOPTION_TEST_ONLY')); }
     // dependencies close: DN-COMBINED needs D1, D3-HUA-AGREE needs L-10 and D8-L-AGREE/2
     assert.equal(activeDecisions(createSimulatedAdoption({ decisions: [DK.DN_COMBINED] })).size, 0);
@@ -1019,9 +1018,9 @@ test('static isolation: no domain-contract module reads process.env, writes a fi
         assert.ok(!/process\s*\.\s*env|import\.meta\.env|\bDeno\.env\b/.test(code), `${rel(f)} must not read the environment`);
         assert.ok(!/writeFile|appendFile|mkdirSync|mkdir\(|unlinkSync|rmSync|renameSync|copyFile|createWriteStream|child_process|\bspawn(?:Sync)?\(|(?<![.\w])exec(?:Sync|File)?\(/.test(code), `${rel(f)} must not write or spawn`);
     }
-    // only the two thin loaders touch fs, read-only
+    // only the three read-only loaders touch fs (loadAuthority, m3Units, supBr)
     const fsUsers = files.filter((f) => /from\s+['"]node:fs['"]/.test(readFileSync(f, 'utf8'))).map(rel).sort();
-    assert.deepEqual(fsUsers, ['backend/src/knowledge/semantics/domainContracts/loadAuthority.js', 'backend/src/knowledge/semantics/domainContracts/m3Units.js']);
+    assert.deepEqual(fsUsers, ['backend/src/knowledge/semantics/domainContracts/loadAuthority.js', 'backend/src/knowledge/semantics/domainContracts/m3Units.js', 'backend/src/knowledge/semantics/domainContracts/supBr.js']);
     // authority.js is pure: no fs, no clock
     const authority = readFileSync(join(srcRoot, 'knowledge/semantics/domainContracts/authority.js'), 'utf8').replace(/\/\/.*$/gm, '');
     assert.ok(!/node:fs|Date\.now\(|new Date\(\)/.test(authority));

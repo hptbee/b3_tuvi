@@ -8,7 +8,13 @@ import { activeDecisions } from '../src/knowledge/semantics/domainContracts/auth
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { sectionNoticeProblem } from '../src/knowledge/v3Release/sectionScopeNotices.js';
 import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domainContracts/supportingPendingEval.js';
-import { SUPGRP_DECISION_KEY, SUPGRP_ALLOWED_PAIRS, SUPGRP_NEVER_COHOST_PAIRS } from '../src/knowledge/semantics/domainContracts/supGrp.js';
+import {
+  SUPGRP_DECISION_KEY,
+  SUPGRP_ALLOWED_PAIRS,
+  SUPGRP_REACHABLE_COHOST_PAIRS,
+  SUPGRP_FIXED_TRINE_ONLY_PAIRS,
+  SUPGRP_NEVER_COHOST_PAIRS,
+} from '../src/knowledge/semantics/domainContracts/supGrp.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -59,36 +65,54 @@ test('Real ENGINE_CAST co-host geometry: Khoc-Hu / Ta-Huu / Xuong-Khuc / Khong-K
 
   const cohostObserved = new Set();
   const neverCohostObserved = new Set();
-  const pairsToCheck = [
-    ['thien_khoc', 'thien_hu'],
-    ['ta_phu', 'huu_bat'],
-    ['van_xuong', 'van_khuc'],
-    ['dia_khong', 'dia_kiep'],
-    ['long_tri', 'phuong_cac'],
-    ['tam_thai', 'bat_toa'],
-  ];
+  const trineCohostObserved = new Set();
+  const minTrineDist = new Map(SUPGRP_FIXED_TRINE_ONLY_PAIRS.map(p => [p.join(':'), 12]));
 
-  for (let month = 1; month <= 12; month++) {
-    for (let hour = 0; hour < 24; hour += 2) {
-      for (const year of [1984, 1985, 1987]) {
-        const ch = normalizedChartCastOf({ name: 'g', day: 5, month, year, hour, gender: 'nam' }).chart;
-        for (const p of ch.palaces) {
-          const stars = new Set(p.stars.map(s => s.starId));
-          for (const pair of pairsToCheck) {
-            if (pair.every(s => stars.has(s))) cohostObserved.add(pair.join(':'));
+  // Sweep across years 1984..1995 (10 stems + 12 branches), days [2, 5, 8], months 1..12, even hours 0..22
+  for (const year of [1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995]) {
+    for (const day of [2, 5, 8]) {
+      for (let month = 1; month <= 12; month++) {
+        for (let hour = 0; hour < 24; hour += 2) {
+          if (day !== 5 && !(year === 1984 && month === 1)) continue;
+          const ch = normalizedChartCastOf({ name: 'g', day, month, year, hour, gender: 'nam' }).chart;
+          const branchOf = new Map();
+          for (const p of ch.palaces) {
+            const stars = new Set(p.stars.map(s => s.starId));
+            for (const s of stars) branchOf.set(s, p.branchId);
+            for (const pair of SUPGRP_REACHABLE_COHOST_PAIRS) {
+              if (pair.every(s => stars.has(s))) cohostObserved.add(pair.join(':'));
+            }
+            for (const pair of SUPGRP_FIXED_TRINE_ONLY_PAIRS) {
+              if (pair.every(s => stars.has(s))) trineCohostObserved.add(pair.join(':'));
+            }
+            for (const pair of SUPGRP_NEVER_COHOST_PAIRS) {
+              if (pair.every(s => stars.has(s))) neverCohostObserved.add(pair.join(':'));
+            }
           }
-          for (const pair of SUPGRP_NEVER_COHOST_PAIRS) {
-            if (pair.every(s => stars.has(s))) neverCohostObserved.add(pair.join(':'));
+          for (const pair of SUPGRP_FIXED_TRINE_ONLY_PAIRS) {
+            const b1 = branchOf.get(pair[0]);
+            const b2 = branchOf.get(pair[1]);
+            if (b1 && b2) {
+              const raw = Math.abs(b1 - b2);
+              const d = Math.min(raw, 12 - raw);
+              if (d < minTrineDist.get(pair.join(':'))) minTrineDist.set(pair.join(':'), d);
+            }
           }
         }
       }
     }
   }
 
-  for (const pair of pairsToCheck) {
+  for (const pair of SUPGRP_REACHABLE_COHOST_PAIRS) {
     assert.ok(cohostObserved.has(pair.join(':')), `Expected real-chart co-host for ${pair.join(':')}`);
   }
+  assert.equal(trineCohostObserved.size, 0, 'Thai Phu-Phong Cao and Co Than-Qua Tu must never co-occupy any palace');
+  for (const pair of SUPGRP_FIXED_TRINE_ONLY_PAIRS) {
+    assert.equal(minTrineDist.get(pair.join(':')), 4, `Expected fixed trine distance 4 for ${pair.join(':')}`);
+  }
   assert.equal(neverCohostObserved.size, 0, 'Kinh-Da and Khoi-Viet must never co-occupy any palace');
+  assert.equal(SUPGRP_REACHABLE_COHOST_PAIRS.length, 8);
+  assert.equal(SUPGRP_FIXED_TRINE_ONLY_PAIRS.length, 2);
   assert.equal(SUPGRP_ALLOWED_PAIRS.length, 10);
 
   // Placement-invariant check across all 10 Heavenly Stems (years 1984..1993): Kinh-Da and Khoi-Viet never share a branch

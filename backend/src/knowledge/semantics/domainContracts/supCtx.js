@@ -31,6 +31,12 @@ export function evalSupZoneTail({ verb, tailStars, hostStarId, hostStars, opposi
     if (normVerb !== 'gia' && normVerb !== 'kien' && normVerb !== 'hoi') {
         return { result: 'UNRESOLVED', reason: `UNSUPPORTED_TAIL_VERB:${String(verb)}` };
     }
+    if (!Array.isArray(tailStars)) {
+        return { result: 'UNRESOLVED', reason: 'INVALID_TAIL_STARS' };
+    }
+    if (!(hostStars instanceof Set) || !(oppositeStars instanceof Set) || !(tamPhuongStars instanceof Set)) {
+        return { result: 'UNRESOLVED', reason: 'INVALID_ZONE_STARS' };
+    }
     // Guard against self-referential tokens (e.g. 鈴 in linh_tinh:thien_di J2:710).
     const effective = tailStars.filter((s) => s !== hostStarId);
     if (!effective.length) return { result: 'UNRESOLVED', reason: 'SELF_REFERENTIAL_TAIL' };
@@ -48,6 +54,12 @@ export function evalSupZoneTail({ verb, tailStars, hostStarId, hostStars, opposi
 
 /** S3 獨守 / 單居 3-way check across 14 main + 13 named minor + entry-named stars. */
 export function evalSupSolo({ hostStarId, hostStars, entryExtraStars = [] }) {
+    if (typeof hostStarId !== 'string' || !hostStarId.trim() || !(hostStars instanceof Set) || !Array.isArray(entryExtraStars)) {
+        return { result: 'UNRESOLVED', reason: 'INVALID_SOLO_INPUT' };
+    }
+    if (!hostStars.has(hostStarId)) {
+        return { result: 'NO_MATCH', reason: `HOST_ABSENT:${hostStarId}` };
+    }
     if (SUPCTX_MAIN_STARS.some((s) => hostStars.has(s))) return { result: 'NO_MATCH', reason: null };
     const watch = new Set([...SUPCTX_MINOR_STARS, ...entryExtraStars]);
     watch.delete(hostStarId);
@@ -59,6 +71,12 @@ export function evalSupSolo({ hostStarId, hostStars, entryExtraStars = [] }) {
 
 /** S4 相生 at 寅 (branchId === 3) for single-element J2 stars. */
 export function evalSupXiangSheng({ starId, branchId }) {
+    if (typeof starId !== 'string' || !starId.trim()) {
+        return { result: 'UNRESOLVED', reason: 'INVALID_STAR_ID' };
+    }
+    if (!Number.isInteger(branchId) || branchId < 1 || branchId > 12) {
+        return { result: 'UNRESOLVED', reason: 'INVALID_BRANCH' };
+    }
     if (branchId !== 3) return { result: 'UNRESOLVED', reason: 'NOT_YIN_BRANCH' };
     const r = Object.hasOwn(S4_YIN_RESULT, starId) ? S4_YIN_RESULT[starId] : 'UNRESOLVED';
     return { result: r, reason: r === 'UNRESOLVED' ? 'XIANGSHENG_OPEN' : null };
