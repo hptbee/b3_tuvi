@@ -1,5 +1,7 @@
 # Tử Vi interpretation-first roadmap V3
 
+> **Current execution and roles:** [MASTER_ROADMAP — Wave 5](MASTER_ROADMAP.md) and [Three-Anti coordination](THREE_ANTI_KNOWLEDGE_ACTIVATION.md); [CURRENT_STATUS](CURRENT_STATUS.md) owns current figures. The original role assignment and active-roadmap reference below are historical OD-IR-01 provenance, not current orchestrator assignments. Phase scope and acceptance remain intact.
+
 **Date:** 2026-10-25. **Status:** active for the **interpretation domain plan**. It records the owner's 2026-10-25 instruction "Interpretation-First Roadmap V3" as owner decision **OD-IR-01**.
 - The [active roadmap](TUVI_ACTIVE_ROADMAP.md) remains the single owner of **current status and release gates**.
 - This file owns **interpretation sequencing, phase scope and acceptance criteria**. It does not duplicate status.

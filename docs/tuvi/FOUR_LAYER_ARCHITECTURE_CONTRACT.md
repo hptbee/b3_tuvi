@@ -1,5 +1,7 @@
 # Four-Layer Interpretation Architecture Contract (B3 Tử Vi)
 
+> **Implementation checkpoint:** At main `c89c008f`, natal calculation and eligible released V3 units have runtime paths; the `backend/private/formationsV3Ext`, `trungChau60`, `phiTinh` and `integrationHub` implementations are private structural work, not public interpretation. Research packages and prepared supporting cohorts do not establish source authentication, rights clearance or approval. D-2/D-4/D-7 and four pending MDC-SUP contracts remain adoption-blocked. See [current status](../planning/CURRENT_STATUS.md) and [Wave 5](../planning/MASTER_ROADMAP.md) for evidence and dependencies. Release, runtime authorization, actual serving and deployment must be verified separately.
+
 - **Schema:** `b3.four-layer-architecture-contract/1`
 - **Status:** Normative architecture & integration contract (preserves fail-closed runtime boundaries; adopts no school convention or private decision).
 - **Governance:** [Interpretation Editorial Policy](INTERPRETATION_EDITORIAL_POLICY.md) · [Interpretation Domain Contract](INTERPRETATION_DOMAIN_CONTRACT.md) · [Release Governance V2](RELEASE_GOVERNANCE_V2.md) · [Antigravity Agent Workflow](../engineering/ANTIGRAVITY_AGENT_WORKFLOW.md)

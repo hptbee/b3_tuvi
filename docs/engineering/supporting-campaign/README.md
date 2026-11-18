@@ -1,5 +1,7 @@
 # Supporting-star completion campaign tracker
 
+> **Wave 5 handoff:** Anti 2 prepares evidence and eligible review batches; Anti 1 integrates canonical authority and releases. See the [workstream matrix](../../planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md) and [master roadmap](../../planning/MASTER_ROADMAP.md). Prepared cohorts remain inert until their applicable gates are met.
+
 <!-- BEGIN SUPPORTING LIVE SNAPSHOT 2026-11-16 -->
 ## Supporting-star live status — 2026-11-18 (Wave 13–15 `#730`, `#735`, `#737`, & `99` `INERT` Prepared Cohorts / `94` Cells)
 
