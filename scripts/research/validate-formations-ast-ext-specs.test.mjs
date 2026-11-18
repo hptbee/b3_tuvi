@@ -48,12 +48,13 @@ test('positive clean-checkout validation passes all 55 candidates, 44 MP pairs, 
   const summary = await validateFormationsAstExtSpecs({ repoRoot: REPO_ROOT });
   assert.equal(summary.ok, true);
   assert.equal(summary.extensionsCount, 10);
+  assert.equal(summary.chartRegistryVerifiedCount, 86);
   assert.equal(summary.totalCandidatesAccounted, 55);
   assert.equal(summary.p1aCount, 26);
   assert.equal(summary.p1bCount, 29);
   assert.equal(summary.pureGeometryVerifiedCount, 7);
   assert.equal(summary.gatedVectorsVerifiedCount, 54);
-  assert.equal(summary.disputedProbesVerifiedCount, 50);
+  assert.equal(summary.disputedProbesVerifiedCount, 51);
   assert.equal(summary.cleanReplacementDefsVerifiedCount, 18);
   assert.equal(summary.temporalFailClosedVerifiedCount, 8);
   assert.equal(summary.deprecatedAndUnreachableCount, 7);
@@ -101,6 +102,32 @@ test('inert v3-ext reference evaluator enforces EXT-01..EXT-10 fail-closed guara
   assert.equal(dupRes.status, 'UNRESOLVED');
   assert.equal(dupRes.readingOutcome, 'UNRESOLVED');
   assert.ok(dupRes.reasonCodes.includes('FUNCTION_PALACE_UNKNOWN'));
+
+  // APPLIES_UNDER_CONVENTION caps cleanly to UNRESOLVED when D-2 is inactive and surfaces when trusted D-2 + source evidence are explicitly set.
+  const convDef = {
+    definitionId: 'TEST-CONV-POSITIVE',
+    formationId: 'test_conv_positive',
+    name: 'Test Convention Positive',
+    usage: 'source_bound',
+    anchors: ['menh'],
+    readings: [{
+      readingId: 'R1',
+      origin: 'SYNTHETIC',
+      evidenceRef: 'unit',
+      condition: { op: 'stars_in_zone', target: 'menh', starIds: ['thai_am'], at: { convention: 'CONV-TEST' }, quantifier: 'all' },
+      exclusion: null
+    }],
+    qualifiers: []
+  };
+  const cw02 = castChartFromBirthInput(rt, wit.chartRegistry.find((c) => c.chartWitnessId === 'CW-02').birthInput);
+  const approvedConv = [{ id: 'CONV-TEST', status: 'APPROVED', approved: 'tam_phuong_tu_chinh', alternatives: ['target', 'tam_phuong_tu_chinh'] }];
+  const convNoD2 = v3Ext.evaluateFormationV3Ext(convDef, cw02.handle, { conventions: approvedConv, contracts: { trustedD2Adopted: false } });
+  const convWithD2 = v3Ext.evaluateFormationV3Ext(convDef, cw02.handle, { conventions: approvedConv, contracts: { trustedD2Adopted: true, trustedSourceEvidence: true } });
+  if (convNoD2.readingOutcome === 'APPLIES_UNDER_CONVENTION') {
+    assert.equal(convNoD2.status, 'UNRESOLVED');
+    assert.ok(convNoD2.reasonCodes.includes('D2_STRUCTURAL_NOT_ADOPTED'));
+    assert.equal(convWithD2.status, 'APPLIES_UNDER_CONVENTION');
+  }
 
   // EXT-10 temporal_limit stays UNRESOLVED under forged / non-boolean flags and resolves readingOutcome only under strict d7TemporalAdopted===true + valid temporalContext.
   const tempDef = {
@@ -337,5 +364,61 @@ test('negative: rejects CRLF, trailing whitespace, missing/double EOF LF, broken
       /Forbidden URI scheme|Forbidden quarantined pattern/
     );
     void readmePath;
+  });
+});
+
+test('negative: non-tautological Sexagenary verifier rejects stale Mậu/Nhâm Hóa Khoa histogram counts even when branch/cuc sums match', async () => {
+  await withTempCopy(async ({ specsPath, witnessesPath }) => {
+    const baseWit = JSON.parse(fs.readFileSync(witnessesPath, 'utf8'));
+
+    // Tamper C16_ws3_loc_ton_sub back to stale 31392 with consistent branch & cuc sums (would pass a tautological sum-only check!).
+    const staleC16 = structuredClone(baseWit);
+    const h16 = staleC16.sexagenaryHistograms.find((h) => h.histogramKey === 'C16_ws3_loc_ton_sub');
+    h16.matchCount = 31392;
+    h16.menhBranches = { 'Tý': 2736, 'Sửu': 2304, 'Dần': 2688, 'Mão': 2064, 'Thìn': 3024, 'Tỵ': 2592, 'Ngọ': 3600, 'Mùi': 2304, 'Thân': 3312, 'Dậu': 2448, 'Tuất': 2448, 'Hợi': 1872 };
+    h16.cucCounts = { 'Thủy nhị cục': 4608, 'Mộc tam cục': 6912, 'Kim tứ cục': 6480, 'Thổ ngũ cục': 5904, 'Hỏa lục cục': 7488 };
+    fs.writeFileSync(witnessesPath, `${JSON.stringify(staleC16, null, 2)}\n`, 'utf8');
+    await assert.rejects(
+      () => validateFormationsAstExtSpecs({ repoRoot: REPO_ROOT, specsPath: REAL_SPECS_PATH, witnessesPath, readmePath: REAL_README_PATH }),
+      /Non-tautological Sexagenary histogram mismatch on C16_ws3_loc_ton_sub: live=35232 vs artifact=31392/
+    );
+
+    // Tamper C37_ws3_with_khoa_tptc back to stale 46416 with consistent branch & cuc sums.
+    const staleC37 = structuredClone(baseWit);
+    const h37 = staleC37.sexagenaryHistograms.find((h) => h.histogramKey === 'C37_ws3_with_khoa_tptc');
+    h37.matchCount = 46416;
+    h37.menhBranches = { 'Tý': 2880, 'Sửu': 5664, 'Dần': 2856, 'Mão': 4248, 'Thìn': 2808, 'Tỵ': 4356, 'Ngọ': 2928, 'Mùi': 5904, 'Thân': 2952, 'Dậu': 4464, 'Tuất': 3000, 'Hợi': 4356 };
+    h37.cucCounts = { 'Thủy nhị cục': 8376, 'Mộc tam cục': 11148, 'Kim tứ cục': 8520, 'Thổ ngũ cục': 9612, 'Hỏa lục cục': 8760 };
+    fs.writeFileSync(witnessesPath, `${JSON.stringify(staleC37, null, 2)}\n`, 'utf8');
+    await assert.rejects(
+      () => validateFormationsAstExtSpecs({ repoRoot: REPO_ROOT, specsPath: REAL_SPECS_PATH, witnessesPath, readmePath: REAL_README_PATH }),
+      /Non-tautological Sexagenary histogram mismatch on C37_ws3_with_khoa_tptc: live=51816 vs artifact=46416/
+    );
+
+    // Tamper chartRegistry live metadata & MP cucInfo metadata.
+    const badReg = structuredClone(baseWit);
+    badReg.chartRegistry[0].expectedMenhBranch = 'Ngọ';
+    fs.writeFileSync(witnessesPath, `${JSON.stringify(badReg, null, 2)}\n`, 'utf8');
+    await assert.rejects(
+      () => validateFormationsAstExtSpecs({ repoRoot: REPO_ROOT, specsPath: REAL_SPECS_PATH, witnessesPath, readmePath: REAL_README_PATH }),
+      /Chart registry CW-01 menhBranch expected Ngọ/
+    );
+
+    const badMpCuc = structuredClone(baseWit);
+    badMpCuc.minimalPerturbationWitnesses.pairs[0].posCastMeta.cucInfo = 'Thủy nhị cục';
+    fs.writeFileSync(witnessesPath, `${JSON.stringify(badMpCuc, null, 2)}\n`, 'utf8');
+    await assert.rejects(
+      () => validateFormationsAstExtSpecs({ repoRoot: REPO_ROOT, specsPath: REAL_SPECS_PATH, witnessesPath, readmePath: REAL_README_PATH }),
+      /MP-V05-DNA posChart live cast metadata mismatch/
+    );
+
+    // Tamper complete55CandidateAccounting parity against formation-predicate-specs.json.
+    const bad55 = JSON.parse(fs.readFileSync(REAL_SPECS_PATH, 'utf8'));
+    bad55.complete55CandidateAccounting.candidatesByDisposition.SAFE_PURE_GEOMETRY_NOW[0].researchSpecId = 'RESEARCH-SPEC-tampered';
+    fs.writeFileSync(specsPath, `${JSON.stringify(bad55, null, 2)}\n`, 'utf8');
+    await assert.rejects(
+      () => validateFormationsAstExtSpecs({ repoRoot: REPO_ROOT, specsPath, witnessesPath: REAL_WITNESSES_PATH, readmePath: REAL_README_PATH }),
+      /55-candidate parity mismatch vs formation-predicate-specs\.json/
+    );
   });
 });

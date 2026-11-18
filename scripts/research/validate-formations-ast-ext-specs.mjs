@@ -224,6 +224,7 @@ export async function loadLiveRuntime(repoRoot = REPO_ROOT) {
   ]);
 
   const starStatus = JSON.parse(fs.readFileSync(path.join(absRoot, 'backend', 'src', 'data', 'starStatus.json'), 'utf8'));
+  const tuHoaMap = JSON.parse(fs.readFileSync(path.join(absRoot, 'backend', 'src', 'data', 'tuHoaMap.json'), 'utf8'));
   const definitionsRawText = fs.readFileSync(path.join(absRoot, 'backend', 'src', 'knowledge', 'semantics', 'formationsV3', 'definitions.js'), 'utf8');
 
   const rt = {
@@ -234,6 +235,7 @@ export async function loadLiveRuntime(repoRoot = REPO_ROOT) {
     hourBranchIndex: hourMod.hourBranchIndex,
     THIEN_CAN: constMod.THIEN_CAN,
     DIA_CHI: constMod.DIA_CHI,
+    CUC_SO_MAP: constMod.CUC_SO_MAP,
     FUNCTION_ID_BY_CHART_LABEL: palaceMod.FUNCTION_ID_BY_CHART_LABEL,
     PALACE_FUNCTION_ORDER: palaceMod.PALACE_FUNCTION_ORDER,
     getStarById: starCatMod.getStarById,
@@ -260,6 +262,7 @@ export async function loadLiveRuntime(repoRoot = REPO_ROOT) {
     M: statusMod.M,
     N: statusMod.N,
     U: statusMod.U,
+    isPositive: statusMod.isPositive,
     kleeneAnd: statusMod.kleeneAnd,
     kleeneOr: statusMod.kleeneOr,
     kleeneNot: statusMod.kleeneNot,
@@ -274,6 +277,7 @@ export async function loadLiveRuntime(repoRoot = REPO_ROOT) {
     defaultFormationEvaluator: synthMod.defaultFormationEvaluator,
     runDocLinkCheck: docLinksMod.runDocLinkCheck,
     starStatus,
+    tuHoaMap,
     definitionsRawText
   };
   runtimeCache.set(absRoot, rt);
@@ -1266,7 +1270,8 @@ export function createV3ExtEvaluator(rt) {
     // Top status respects evidence/D-2 gating (APPLIES caps to UNRESOLVED unless explicit trusted D-2 + source evidence).
     const cap = rt.capBySource(readingOutcome, contracts?.trustedSourceEvidence ? 'COMPLETE' : 'MISSING', def.usage ?? 'unsourced_peer');
     const conflictOpen = Boolean(def.conflictHold) && def.conflictHold.decided !== true;
-    const status = conflictOpen ? 'UNRESOLVED' : (contracts?.trustedD2Adopted === true ? cap.status : (readingOutcome === 'APPLIES' ? 'UNRESOLVED' : readingOutcome));
+    const isPosOutcome = rt.isPositive(readingOutcome);
+    const status = conflictOpen ? 'UNRESOLVED' : (contracts?.trustedD2Adopted === true ? cap.status : (isPosOutcome ? 'UNRESOLVED' : readingOutcome));
     const anchorsFilter = Array.isArray(def.anchors) && def.anchors.length > 0 ? def.anchors : null;
     const matchedAnchors = uniq(readingResults.flatMap((r) => r.matchedAnchors)).filter((a) => !anchorsFilter || anchorsFilter.includes(a));
     const reasonCodes = uniq([
@@ -1275,9 +1280,9 @@ export function createV3ExtEvaluator(rt) {
       ...(readingOutcome === 'DOES_NOT_APPLY' ? ['CONDITION_NOT_MET'] : []),
       ...(readingOutcome === 'EXCLUDED' ? ['BREAKING_CONDITION_MET'] : []),
       ...(readingOutcome === 'UNRESOLVED' ? [...missingCodes, ...blockedOperands] : []),
-      ...(status === 'UNRESOLVED' && readingOutcome === 'APPLIES' && contracts?.trustedD2Adopted !== true ? ['D2_STRUCTURAL_NOT_ADOPTED'] : [])
+      ...(status === 'UNRESOLVED' && isPosOutcome && contracts?.trustedD2Adopted !== true ? ['D2_STRUCTURAL_NOT_ADOPTED'] : [])
     ]);
-    const cachState = readingOutcome === 'APPLIES'
+    const cachState = isPosOutcome
       ? 'THANH_CACH_STRUCTURAL'
       : readingOutcome === 'EXCLUDED'
         ? 'PHA_CACH'
@@ -1343,7 +1348,7 @@ export function castChartFromBirthInput(rt, input) {
       menhBranchName: menhP.branchName,
       thanBranchId: Number(thanP.branchId),
       thanBranchName: thanP.branchName,
-      cucName: tv.cucInfo?.name ?? null
+      cucName: typeof tv.cucInfo === 'string' ? tv.cucInfo : (tv.cucInfo?.name ?? null)
     }
   };
 }
@@ -1361,6 +1366,331 @@ function toV1SyntheticEvalDef(def) {
 
 function makeCompleteSourcePool(def) {
   return new Map([[def.definitionId, { state: 'COMPLETE', digestVerified: true, literalFound: true }]]);
+}
+
+export function verifyAll85HistogramsLive(rt, histograms) {
+  const CHI_DOC = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+  const CUC_NAME_TO_ID = { 'Thủy nhị cục': 2, 'Mộc tam cục': 3, 'Kim tứ cục': 4, 'Thổ ngũ cục': 5, 'Hỏa lục cục': 6 };
+  const fix12 = (x) => ((x - 1) % 12 + 12) % 12 + 1;
+  const stripBr = (s) => { const idx = s.indexOf(' ('); return idx >= 0 ? s.slice(0, idx) : s; };
+  const boxStars = (box) => [...box.majorStars, ...box.goodStars, ...box.badStars].map(stripBr);
+
+  const ALL_MAJORS = [
+    'Tử Vi', 'Thiên Cơ', 'Thái Dương', 'Vũ Khúc', 'Thiên Đồng', 'Liêm Trinh',
+    'Thiên Phủ', 'Thái Âm', 'Tham Lang', 'Cự Môn', 'Thiên Tướng', 'Thiên Lương', 'Thất Sát', 'Phá Quân'
+  ];
+
+  // Build factored orbit tables directly from live rt.calculateTuVi calls.
+  const byMonthHb = Array.from({ length: 13 }, () => Array(13));
+  for (let m = 1; m <= 12; m += 1) {
+    for (let hb = 1; hb <= 12; hb += 1) {
+      const tv = rt.calculateTuVi(0, 1, 1, m, hb, 1, false);
+      const find = (n) => { for (let b = 1; b <= 12; b += 1) if (boxStars(tv.boxes[b]).includes(n)) return b; return 0; };
+      byMonthHb[m][hb] = {
+        menh: tv.menh, than: tv.than,
+        taPhu: find('Tả Phù'), huuBat: find('Hữu Bật'), thienHinh: find('Thiên Hình'),
+        vanXuong: find('Văn Xương'), vanKhuc: find('Văn Khúc'), diaKhong: find('Địa Không'), diaKiep: find('Địa Kiếp')
+      };
+    }
+  }
+
+  const cucByCanMenh = Array.from({ length: 10 }, () => Array(13).fill(0));
+  const sampleMH = Array(13).fill(null);
+  for (let m = 1; m <= 12; m += 1) {
+    for (let hb = 1; hb <= 12; hb += 1) if (!sampleMH[byMonthHb[m][hb].menh]) sampleMH[byMonthHb[m][hb].menh] = [m, hb];
+  }
+  for (let can = 0; can < 10; can += 1) {
+    const chi = can % 2 === 0 ? 1 : 2;
+    for (let menh = 1; menh <= 12; menh += 1) {
+      const [m, hb] = sampleMH[menh];
+      cucByCanMenh[can][menh] = CUC_NAME_TO_ID[rt.calculateTuVi(can, chi, 1, m, hb, 1, false).cucInfo];
+    }
+  }
+
+  const sampleCanMenhForCuc = {};
+  for (let can = 0; can < 10; can += 1) {
+    for (let menh = 1; menh <= 12; menh += 1) {
+      const c = cucByCanMenh[can][menh];
+      if (!sampleCanMenhForCuc[c]) sampleCanMenhForCuc[c] = [can, ...sampleMH[menh]];
+    }
+  }
+  const majorByCucDay = { 2: [], 3: [], 4: [], 5: [], 6: [] };
+  for (const cucId of [2, 3, 4, 5, 6]) {
+    const [can, m, hb] = sampleCanMenhForCuc[cucId];
+    const chi = can % 2 === 0 ? 1 : 2;
+    for (let day = 1; day <= 30; day += 1) {
+      const tv = rt.calculateTuVi(can, chi, day, m, hb, 1, false);
+      const pos = {};
+      const majorCount = Array(13).fill(0);
+      for (let b = 1; b <= 12; b += 1) {
+        const mList = tv.boxes[b].majorStars.map(stripBr);
+        majorCount[b] = mList.length;
+        for (const st of mList) pos[st] = b;
+      }
+      majorByCucDay[cucId][day] = { pos, majorCount };
+    }
+  }
+
+  const stemInfo = [];
+  for (let can = 0; can < 10; can += 1) {
+    const chi = can % 2 === 0 ? 1 : 2;
+    const tvM = rt.calculateTuVi(can, chi, 1, 1, 1, 1, false);
+    const tvF = rt.calculateTuVi(can, chi, 1, 1, 1, -1, false);
+    const find = (tv, n) => { for (let b = 1; b <= 12; b += 1) if (boxStars(tv.boxes[b]).includes(n)) return b; return 0; };
+    let trietMask = 0;
+    for (let b = 1; b <= 12; b += 1) if (tvM.boxes[b].isTriet) trietMask |= 1 << b;
+    stemInfo[can] = {
+      locTon: find(tvM, 'Lộc Tồn'), kinhDuong: find(tvM, 'Kình Dương'), daLa: find(tvM, 'Đà La'),
+      thienKhoi: find(tvM, 'Thiên Khôi'), thienViet: find(tvM, 'Thiên Việt'), quocAn: find(tvM, 'Quốc Ấn'),
+      trietMask,
+      daiHao: { 1: find(tvM, 'Đại Hao'), '-1': find(tvF, 'Đại Hao') },
+      tieuHao: { 1: find(tvM, 'Tiểu Hao'), '-1': find(tvF, 'Tiểu Hao') }
+    };
+  }
+
+  const branchInfo = Array(13);
+  for (let chi = 1; chi <= 12; chi += 1) {
+    const tv = rt.calculateTuVi((chi - 1) % 2, chi, 1, 1, 1, 1, false);
+    const find = (n) => { for (let b = 1; b <= 12; b += 1) if (boxStars(tv.boxes[b]).includes(n)) return b; return 0; };
+    branchInfo[chi] = { thienMa: find('Thiên Mã') };
+  }
+
+  const sexagenaryPairs = [];
+  const tuanMaskByCanChi = Array.from({ length: 10 }, () => Array(13).fill(0));
+  const hoaLinh = Array.from({ length: 2 }, () => Array.from({ length: 13 }, () => Array.from({ length: 13 }, () => ({}))));
+  for (let can = 0; can < 10; can += 1) {
+    for (let chi = 1; chi <= 12; chi += 1) {
+      if (can % 2 !== (chi - 1) % 2) continue;
+      sexagenaryPairs.push([can, chi]);
+      const tv = rt.calculateTuVi(can, chi, 1, 1, 1, 1, false);
+      let mask = 0;
+      for (let b = 1; b <= 12; b += 1) if (tv.boxes[b].isTuan) mask |= 1 << b;
+      tuanMaskByCanChi[can][chi] = mask;
+      if (can < 2) {
+        for (let hb = 1; hb <= 12; hb += 1) {
+          for (const g of [1, -1]) {
+            const tvHL = rt.calculateTuVi(can, chi, 1, 1, hb, g, false);
+            const find = (n) => { for (let b = 1; b <= 12; b += 1) if (boxStars(tvHL.boxes[b]).includes(n)) return b; return 0; };
+            hoaLinh[can][chi][hb][g] = { hoaTinh: find('Hỏa Tinh'), linhTinh: find('Linh Tinh') };
+          }
+        }
+      }
+    }
+  }
+
+  // Spot-check 50 deterministic Sexagenary states (including Mậu and Nhâm) directly against full rt.calculateTuVi outputs.
+  for (let i = 0; i < 50; i += 1) {
+    const [can, chi] = sexagenaryPairs[(i * 7 + 4) % 60];
+    const day = ((i * 11) % 30) + 1;
+    const month = ((i * 5) % 12) + 1;
+    const hb = ((i * 3) % 12) + 1;
+    const g = i % 2 === 0 ? 1 : -1;
+    const tv = rt.calculateTuVi(can, chi, day, month, hb, g, false);
+    const mh = byMonthHb[month][hb];
+    const cucId = cucByCanMenh[can][mh.menh];
+    const maj = majorByCucDay[cucId][day].pos;
+    const st = stemInfo[can];
+    const th = rt.tuHoaMap[can];
+    const hl = hoaLinh[can % 2][chi][hb][g];
+    const posOf = (n) => maj[n] ?? (n === 'Tả Phù' ? mh.taPhu : n === 'Hữu Bật' ? mh.huuBat : n === 'Văn Xương' ? mh.vanXuong : n === 'Văn Khúc' ? mh.vanKhuc : n === 'Địa Không' ? mh.diaKhong : n === 'Địa Kiếp' ? mh.diaKiep : n === 'Thiên Hình' ? mh.thienHinh : n === 'Lộc Tồn' ? st.locTon : n === 'Kình Dương' ? st.kinhDuong : n === 'Đà La' ? st.daLa : n === 'Thiên Khôi' ? st.thienKhoi : n === 'Thiên Việt' ? st.thienViet : n === 'Quốc Ấn' ? st.quocAn : n === 'Đại Hao' ? st.daiHao[g] : n === 'Tiểu Hao' ? st.tieuHao[g] : n === 'Thiên Mã' ? branchInfo[chi].thienMa : n === 'Hỏa Tinh' ? hl.hoaTinh : n === 'Linh Tinh' ? hl.linhTinh : posOf(th[['Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'].indexOf(n)]));
+    if (tv.menh !== mh.menh || tv.than !== mh.than || CUC_NAME_TO_ID[tv.cucInfo] !== cucId) {
+      throw new Error(`Factored calculateTuVi parity failed on state #${i}`);
+    }
+    for (const sName of [...ALL_MAJORS, 'Tả Phù', 'Hữu Bật', 'Văn Xương', 'Văn Khúc', 'Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ']) {
+      if (!boxStars(tv.boxes[posOf(sName)]).includes(sName)) {
+        throw new Error(`Factored calculateTuVi star mismatch on ${sName}`);
+      }
+    }
+  }
+
+  const trineMask = Array(13).fill(0);
+  const tptcMask = Array(13).fill(0);
+  const aspectMask = Array(13).fill(0);
+  const oppOf = Array(13).fill(0);
+  const prevOf = Array(13).fill(0);
+  const nextOf = Array(13).fill(0);
+  const nhiHopOf = [0, 2, 1, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3];
+  for (let b = 1; b <= 12; b += 1) {
+    const o = fix12(b + 6), t1 = fix12(b + 4), t2 = fix12(b + 8);
+    oppOf[b] = o; prevOf[b] = fix12(b - 1); nextOf[b] = fix12(b + 1);
+    trineMask[b] = (1 << b) | (1 << t1) | (1 << t2);
+    tptcMask[b] = trineMask[b] | (1 << o);
+    aspectMask[b] = (1 << o) | (1 << t1) | (1 << t2);
+  }
+
+  const M_MASK = {}, MVD_MASK = {}, H_MASK = {};
+  for (const [k, tbl] of Object.entries(rt.starStatus)) {
+    let m = 0, mvd = 0, h = 0;
+    for (let b = 1; b <= 12; b += 1) {
+      const g = tbl[String(b)];
+      if (g === 'M') m |= 1 << b;
+      if (g === 'M' || g === 'V' || g === 'Đ') mvd |= 1 << b;
+      if (g === 'H') h |= 1 << b;
+    }
+    M_MASK[k] = m; MVD_MASK[k] = mvd; H_MASK[k] = h;
+  }
+  const NONHUA_17 = Object.keys(rt.starStatus).filter((k) => !k.startsWith('Hóa ') && k !== 'Lộc Tồn');
+  const BENEFIC_12 = ['Thái Dương', 'Thái Âm', 'Thiên Cơ', 'Thiên Đồng', 'Thiên Lương', 'Thiên Phủ', 'Tử Vi', 'Vũ Khúc', 'Thiên Tướng', 'Văn Xương', 'Văn Khúc', 'Thiên Mã'];
+
+  const acc = Object.fromEntries(histograms.map((h) => [h.histogramKey, { total: 0, menh: Array(13).fill(0), cuc: { 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 } }]));
+  const hit = (k, menh, cucId, n = 1) => { const r = acc[k]; if (r) { r.total += n; r.menh[menh] += n; r.cuc[cucId] += n; } };
+  const flank = (center, a, b) => (a === prevOf[center] && b === nextOf[center]) || (a === nextOf[center] && b === prevOf[center]);
+  const inMask = (mask, b) => (mask & (1 << b)) !== 0;
+  const B = { TY: 1, SUU: 2, DAN: 3, MAO: 4, THIN: 5, TY2: 6, NGO: 7, MUI: 8, THAN: 9, DAU: 10, TUAT: 11, HOI: 12 };
+  const TUMO_MASK = (1 << B.THIN) | (1 << B.TUAT) | (1 << B.SUU) | (1 << B.MUI);
+  const DAN_THAN = (1 << B.DAN) | (1 << B.THAN);
+  const DAN_THAN_TY_NGO = DAN_THAN | (1 << B.TY) | (1 << B.NGO);
+  const SUU_MUI = (1 << B.SUU) | (1 << B.MUI);
+  const MAO_DAU = (1 << B.MAO) | (1 << B.DAU);
+  const TY_HOI = (1 << B.TY2) | (1 << B.HOI);
+
+  for (const [can, chi] of sexagenaryPairs) {
+    const st = stemInfo[can], th = rt.tuHoaMap[can], par = can % 2;
+    const loc = st.locTon, kinh = st.kinhDuong, da = st.daLa, khoi = st.thienKhoi, viet = st.thienViet, quocAn = st.quocAn;
+    const triet = st.trietMask, tuan = tuanMaskByCanChi[can][chi], ma = branchInfo[chi].thienMa;
+
+    for (let m = 1; m <= 12; m += 1) {
+      for (let hb = 1; hb <= 12; hb += 1) {
+        const mh = byMonthHb[m][hb];
+        const menh = mh.menh, than = mh.than, cucId = cucByCanMenh[can][menh];
+        const tai = fix12(menh + 8), quan = fix12(menh + 4), di = oppOf[menh];
+        const mTrine = trineMask[menh], mTptc = tptcMask[menh], mAsp = aspectMask[menh], taiTptc = tptcMask[tai];
+        const taPhu = mh.taPhu, huuBat = mh.huuBat, hinh = mh.thienHinh, xuong = mh.vanXuong, khuc = mh.vanKhuc, khong = mh.diaKhong, kiep = mh.diaKiep;
+        const isDay = hb >= 4 && hb <= 9;
+        const mtMask = (1 << menh) | (1 << than);
+
+        for (let day = 1; day <= 30; day += 1) {
+          const { pos, majorCount } = majorByCucDay[cucId][day];
+          const getP = (n) => pos[n] ?? (n === 'Tả Phù' ? taPhu : n === 'Hữu Bật' ? huuBat : n === 'Văn Xương' ? xuong : n === 'Văn Khúc' ? khuc : n === 'Địa Không' ? khong : n === 'Địa Kiếp' ? kiep : n === 'Thiên Hình' ? hinh : n === 'Lộc Tồn' ? loc : n === 'Thiên Mã' ? ma : 0);
+          const tuVi = pos['Tử Vi'], co = pos['Thiên Cơ'], sun = pos['Thái Dương'], vu = pos['Vũ Khúc'], dong = pos['Thiên Đồng'], liem = pos['Liêm Trinh'],
+            phu = pos['Thiên Phủ'], moon = pos['Thái Âm'], tham = pos['Tham Lang'], cu = pos['Cự Môn'], tuong = pos['Thiên Tướng'], luong = pos['Thiên Lương'],
+            sat = pos['Thất Sát'], pha = pos['Phá Quân'];
+          const hLoc = getP(th[0]), hQuyen = getP(th[1]), hKhoa = getP(th[2]), hKy = getP(th[3]);
+
+          if (menh === B.SUU && sun === B.TY && moon === B.HOI) hit('V05_impossible_suu_ty_hoi', menh, cucId, 2);
+          if (menh === B.SUU && sun === B.TY2 && moon === B.DAU) hit('V05_w1_ps03_suu_ty_dau', menh, cucId, 2);
+          if ((menh === B.MUI || quan === B.MUI) && sun === B.MAO && moon === B.HOI) hit('V05_mui_mao_hoi_combo06_overlap', menh, cucId, 2);
+          if (cu === menh && sun === menh) hit('V07_menh_cu_nhat', menh, cucId, 2);
+          if ((cu === menh && sun === menh) || (cu === quan && sun === quan)) hit('V07_menh_quan_cu_nhat', menh, cucId, 2);
+          if (menh === B.DAN && cu === menh && sun === menh) hit('V07_menh_dan_only', menh, cucId, 2);
+          if ((inMask(DAN_THAN, menh) && sat === menh && tuVi === di && phu === di) || (inMask(DAN_THAN, quan) && sat === quan && tuVi === oppOf[quan] && phu === oppOf[quan])) hit('V11_tan_bien_dan_than_menh_quan', menh, cucId, 2);
+          if ((inMask(DAN_THAN_TY_NGO, menh) && sat === menh) || (inMask(DAN_THAN_TY_NGO, than) && sat === than)) hit('V11_w1_dan_than_ty_ngo_menh_than', menh, cucId, 2);
+          if (inMask(SUU_MUI, menh) && tham === menh && vu === menh) hit('V12A_suu_mui_menh', menh, cucId, 2);
+          if (menh === B.SUU && tham === menh && vu === menh) hit('V12B_suu_only_bug', menh, cucId, 2);
+          if (inMask(TUMO_MASK, menh) && ((tham === menh && (vu === menh || vu === di)) || (vu === menh && (tham === menh || tham === di)))) hit('V12_w1_tumo_thuzo', menh, cucId, 2);
+          if ((menh === B.THIN || menh === B.TUAT) && vu === menh && tham === di) hit('V12_108s_thin_tuat_opp', menh, cucId, 2);
+          if (ma === menh && inMask(tuan | triet, menh)) hit('V26_t1_tuan_triet', menh, cucId, 2);
+          if (ma === menh && (khong === menh || kiep === menh || khong === di || kiep === di)) hit('V26_108s_khong_kiep', menh, cucId, 2);
+          if (inMask(DAN_THAN, menh) && inMask((1 << tai) | (1 << quan), tuVi) && inMask((1 << tai) | (1 << quan), phu)) hit('V34_w1_ps26_dan_than_trine', menh, cucId, 2);
+          if (((tuVi === menh || phu === menh) && inMask(mAsp, tuVi === menh ? phu : tuVi)) || ((tuVi === quan || phu === quan) && inMask(aspectMask[quan], tuVi === quan ? phu : tuVi))) hit('V34_t1_menh_quan_aspect', menh, cucId, 2);
+          if (menh === B.SUU && sun === B.TY && moon === B.HOI) hit('V38A_suu_ty_hoi_only_impossible', menh, cucId, 2);
+          if ((inMask(SUU_MUI, menh) && sun === di && moon === di) || (inMask(SUU_MUI, quan) && sun === oppOf[quan] && moon === oppOf[quan])) hit('V38B_menh_quan_opp', menh, cucId, 2);
+          if (inMask(SUU_MUI, menh) && sun === di && moon === di) hit('V38B_menh_only_opp', menh, cucId, 2);
+          if (inMask(SUU_MUI, menh) && sun === menh && moon === menh) hit('V38_108s_same_suu_mui', menh, cucId, 2);
+          if (flank(tuong, kinh, liem)) hit('V48A_tuong_flank_impossible', menh, cucId, 2);
+          if (flank(quocAn, kinh, liem)) hit('V48B_quoc_an_flank_impossible', menh, cucId, 2);
+          if ((hinh === menh && liem === menh) || (hinh === than && liem === than)) hit('V48_w1_ps35_hinh_liem_menh_than', menh, cucId, 2);
+          if (hinh === menh && liem === menh) hit('V48_w1_ps35_hinh_liem_menh_only', menh, cucId, 2);
+          if ((menh === B.TY || menh === B.NGO) && liem === menh && tuong === menh && kinh === menh) hit('V48_tc_108s_liem_tuong_kinh_ty_ngo', menh, cucId, 2);
+          if (menh === B.NGO && sun === menh) hit('V55_menh_ngo_sun', menh, cucId, 2);
+          if (inMask(mTptc, tuVi) && inMask(mTptc, phu) && inMask(mTptc, vu) && inMask(mTptc, tuong)) hit('C02_108s_menh_tptc', menh, cucId, 2);
+          if (inMask(taiTptc, tuVi) && inMask(taiTptc, phu) && inMask(taiTptc, vu) && inMask(taiTptc, hQuyen) && inMask(taiTptc, hLoc)) hit('C02_w1_tai_quyen_loc', menh, cucId, 2);
+          if (inMask(mTrine, sat) && inMask(mTrine, pha) && inMask(mTrine, tham)) {
+            hit('C04_triad_menh_th', menh, cucId, 2);
+            if (inMask(M_MASK['Thất Sát'], sat) && inMask(M_MASK['Phá Quân'], pha) && inMask(M_MASK['Tham Lang'], tham)) hit('C04_all_miao_impossible', menh, cucId, 2);
+            if (inMask(MVD_MASK['Thất Sát'], sat) && inMask(MVD_MASK['Phá Quân'], pha) && inMask(MVD_MASK['Tham Lang'], tham)) hit('C04_all_mvd', menh, cucId, 2);
+          }
+          if (menh === B.MAO && sun === menh) { hit('C10_menh_mao', menh, cucId, 2); if (isDay) hit('C10_menh_mao_day', menh, cucId, 2); }
+          if ((menh === B.MAO && sun === menh) || (quan === B.MAO && sun === quan)) hit('C10_menh_quan_mao', menh, cucId, 2);
+          const set3 = new Set([hLoc, hQuyen, hKhoa]);
+          if (set3.size === 3 && set3.has(menh) && set3.has(tai) && set3.has(quan) && !inMask(mTptc, kinh) && !inMask(mTptc, hKy)) hit('C16_ps13_strict_1_1_1_clean', menh, cucId, 2);
+          if (inMask(mTptc, hLoc) && inMask(mTptc, hQuyen) && inMask(mTptc, hKhoa)) hit('C16_tptc_3hoa_all', menh, cucId, 2);
+          if ((inMask(mTptc, hLoc) || inMask(mTptc, loc)) && inMask(mTptc, hQuyen) && inMask(mTptc, hKhoa)) hit('C16_ws3_loc_ton_sub', menh, cucId, 2);
+          if (loc === menh && hLoc === menh) { hit('C17_ps14_both_menh', menh, cucId, 2); if (khong !== menh && kiep !== menh && hKy !== di) hit('C17_ps14_clean_no_kk_ky', menh, cucId, 2); }
+          if (loc !== menh && hLoc !== menh && ((loc === tai && hLoc === quan) || (loc === quan && hLoc === tai))) hit('C17_ps15a_108s_split_tai_quan', menh, cucId, 2);
+          if ((loc === menh && hLoc === di) || (hLoc === menh && loc === di)) hit('C17_ps15b_menh_opp', menh, cucId, 2);
+          if (tuong === menh && flank(menh, kinh, da)) hit('C22_kinh_da_flank_tuong', menh, cucId, 2);
+          if (tuong === menh && (flank(menh, hinh, hKy) || flank(menh, kinh, hKy))) {
+            hit('C22_hinh_or_kinh_with_any_ky_flank_tuong', menh, cucId, 2);
+            if (th[3] === 'Cự Môn') hit('C22_tc_tuong_flank_hinh_or_kinh_with_cu_ky', menh, cucId, 2);
+          }
+          if (majorCount[menh] === 0 && khong === menh) hit('C23_ps18_vcd_khong', menh, cucId, 2);
+          if (khong === menh && kiep === menh) hit('C23_108s_khong_kiep_menh', menh, cucId, 2);
+          if ((inMask((1 << B.HOI) | (1 << B.TY) | (1 << B.SUU), menh) && sun === menh && cu === menh) || (inMask((1 << B.TY2) | (1 << B.NGO) | (1 << B.MUI), menh) && moon === menh && cu === menh)) hit('C30_b3_default_impossible', menh, cucId, 2);
+          if (inMask((1 << B.DAU) | (1 << B.TUAT) | (1 << B.HOI) | (1 << B.TY) | (1 << B.SUU), sun) && inMask((1 << B.MAO) | (1 << B.THIN) | (1 << B.TY2) | (1 << B.NGO) | (1 << B.MUI), moon) && inMask(mTptc, cu)) hit('C30_ps24_fan_bei_cu_tptc', menh, cucId, 2);
+          if ((khoi === menh && viet === di) || (viet === menh && khoi === di)) hit('C35_ps27_opp_menh', menh, cucId, 2);
+          if (inMask(mTptc, khoi) && inMask(mTptc, viet)) hit('C35_108s_tptc_menh', menh, cucId, 2);
+          if (inMask(mTptc, xuong) && inMask(mTptc, khuc)) { hit('C37_ps44_xuong_khuc_tptc', menh, cucId, 2); if (inMask(mTptc, hKhoa)) hit('C37_ws3_with_khoa_tptc', menh, cucId, 2); }
+          if (khuc === menh && cu === menh) hit('C46_menh_khuc_cu', menh, cucId, 2);
+          if (khuc === cu) hit('C46_any_palace_khuc_cu', menh, cucId, 2);
+          if (inMask(TY_HOI, menh) && majorCount[menh] === 1 && co === menh && moon === di) hit('C47_co_ty_hoi_sole', menh, cucId, 2);
+          if ((menh === B.TY2 || menh === B.DAU) && co === menh) hit('C47_w1_co_ty_dau', menh, cucId, 2);
+          if (inMask(SUU_MUI, menh) && liem === menh && sat === menh) hit('C50_ps45_liem_sat_menh', menh, cucId, 2);
+          if (inMask(mTrine, loc) && hKy === di) hit('C53_w1_loc_ky_opp_menh_or_th', menh, cucId, 2);
+          if (inMask(TY_HOI, menh) && ((dong === menh && luong === di) || (luong === menh && dong === di))) hit('C62_ps43_dong_luong_ty_hoi', menh, cucId, 2);
+          if (inMask(TY_HOI, menh) && dong === menh && luong === di) hit('C62_only_dong_menh_ty_hoi', menh, cucId, 2);
+          if (flank(menh, khoi, viet)) hit('P21_khoi_viet_flank_menh', menh, cucId, 2);
+          if (ma === menh && tuong === menh && (loc === menh || loc === nextOf[menh] || hLoc === menh || hLoc === nextOf[menh])) hit('DG08_ma_tuong_loc_next_or_same', menh, cucId, 2);
+          if (ma === menh && tuong === menh && (loc === prevOf[menh] || hLoc === prevOf[menh])) hit('DG08_ma_tuong_loc_prev', menh, cucId, 2);
+          if ((loc === menh && hLoc === nhiHopOf[menh]) || (hLoc === menh && loc === nhiHopOf[menh])) hit('DG25_nhi_hop_loc_hoa', menh, cucId, 2);
+          if (loc === menh && hLoc === menh) hit('DG25_same_palace_loc_hoa', menh, cucId, 2);
+          if ((loc === menh && hLoc === di) || (hLoc === menh && loc === di)) hit('DG25_ext_opp_loc_hoa', menh, cucId, 2);
+          if ((vu === menh && flank(menh, sun, moon)) || (vu === tai && flank(tai, sun, moon))) hit('DF02_w1_vukhu_flank', menh, cucId, 2);
+          if (tai === B.MUI && phu === B.MUI && sun === B.NGO && moon === B.THAN) hit('DF02_w1_phu_mui_tai', menh, cucId, 2);
+
+          for (const g of [1, -1]) {
+            const { hoaTinh: hoa, linhTinh: linh } = hoaLinh[par][chi][hb][g];
+            const dai = st.daiHao[g], tieu = st.tieuHao[g];
+            if (tham === menh && hoa === menh) {
+              hit('C13_same_menh', menh, cucId, 1);
+              if (kinh !== menh && da !== menh && khong !== menh && kiep !== menh) hit('C13_same_menh_clean', menh, cucId, 1);
+            }
+            if (inMask(mTrine, tham) && inMask(mTrine, hoa) && !inMask(mTptc, kinh) && !inMask(mTptc, da) && !inMask(mTptc, linh) && !inMask(mTptc, khong) && !inMask(mTptc, kiep)) hit('C13_tam_hop_no_sat', menh, cucId, 1);
+            if (tham === menh && linh === menh) {
+              hit('C14_same_menh', menh, cucId, 1);
+              if (kinh !== menh && da !== menh && khong !== menh && kiep !== menh) hit('C14_same_menh_clean', menh, cucId, 1);
+              if (vu === menh) hit('C14_vukhu_cohost', menh, cucId, 1);
+            }
+            const t21 = menh === B.THIN || menh === B.TUAT;
+            if (t21 && linh === menh && xuong === menh && da === menh && vu === menh) hit('C21_w1_same_thin_tuat', menh, cucId, 1);
+            if (t21 && inMask(mTptc, linh) && inMask(mTptc, xuong) && inMask(mTptc, da) && inMask(mTptc, vu)) hit('C21_w1_tptc_thin_tuat', menh, cucId, 1);
+            if (t21 && vu === menh && majorCount[menh] === 1 && tham === di && inMask(mTptc, linh) && inMask(mTptc, xuong) && inMask(mTptc, da)) hit('C21_108s_sole_vu_tham_opp', menh, cucId, 1);
+            if (liem === di && (dai === di || tieu === di)) hit('C50_w1_thien_di_liem_hao', menh, cucId, 1);
+            if (inMask(MAO_DAU, menh) && dai === menh && tieu === menh) hit('C56_b3_same_impossible', menh, cucId, 1);
+            if (inMask(MAO_DAU, menh) && inMask(MAO_DAU, dai) && inMask(MAO_DAU, tieu)) hit('C56_t1_song_hao_mao_dau', menh, cucId, 1);
+            if ((menh === B.DAN || menh === B.MAO) && (xuong === menh || khuc === menh) && (dai === menh || tieu === menh || dai === di || tieu === di)) hit('C56_w1_wenhao_dan_mao', menh, cucId, 1);
+            if (flank(menh, hoa, linh)) hit('P27_hoa_linh_flank_menh', menh, cucId, 1);
+            if (inMask(mtMask, kinh) && inMask(mtMask, da) && inMask(mtMask, hoa) && inMask(mtMask, linh)) hit('DP07_literal_4sat_impossible', menh, cucId, 1);
+            const satInMt = (inMask(mtMask, kinh) ? 1 : 0) + (inMask(mtMask, da) ? 1 : 0) + (inMask(mtMask, hoa) ? 1 : 0) + (inMask(mtMask, linh) ? 1 : 0);
+            if (satInMt >= 2) {
+              if (NONHUA_17.some((sk) => { const b = getP(sk); return inMask(mtMask, b) && inMask(H_MASK[sk], b); })) hit('DP07_relaxed_ge2_nonhua17_ham', menh, cucId, 1);
+              if (BENEFIC_12.some((sk) => { const b = getP(sk); return inMask(mtMask, b) && inMask(H_MASK[sk], b); })) hit('DP07_relaxed_ge2_benefic12_ham', menh, cucId, 1);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  for (const h of histograms) {
+    const live = acc[h.histogramKey];
+    if (!live) throw new Error(`Missing live histogram evaluator for ${h.histogramKey}`);
+    if (live.total !== h.matchCount) {
+      throw new Error(`Non-tautological Sexagenary histogram mismatch on ${h.histogramKey}: live=${live.total} vs artifact=${h.matchCount}`);
+    }
+    for (let i = 0; i < 12; i += 1) {
+      const bName = CHI_DOC[i];
+      if (live.menh[i + 1] !== h.menhBranches?.[bName]) {
+        throw new Error(`Sexagenary branch mismatch on ${h.histogramKey}.${bName}: live=${live.menh[i + 1]} vs artifact=${h.menhBranches?.[bName]}`);
+      }
+    }
+    for (const cid of [2, 3, 4, 5, 6]) {
+      const cName = rt.CUC_SO_MAP[cid];
+      if (live.cuc[cid] !== h.cucCounts?.[cName]) {
+        throw new Error(`Sexagenary cuc mismatch on ${h.histogramKey}.${cName}: live=${live.cuc[cid]} vs artifact=${h.cucCounts?.[cName]}`);
+      }
+    }
+  }
 }
 
 // ---------- Full Packet & Live Runtime Validation ----------
@@ -1472,13 +1802,49 @@ export async function validateFormationsAstExtSpecs({
     throw new Error('Expected default #728 buildFormationLinkage to stay WITHHELD with interpretationAllowed:false');
   }
 
-  // 2. Check 10 EXT-01..EXT-10 specs & 0 ID collisions + exact 55-candidate coverage (26 P1A + 29 P1B).
+  // Verify all >= 84 chartRegistry entries via live engine cast.
+  const registry = witnesses.chartRegistry ?? [];
+  if (registry.length < 84) {
+    throw new Error(`Expected >= 84 chartRegistry entries, got ${registry.length}`);
+  }
+  for (const cw of registry) {
+    const c = getChartCast(cw.chartWitnessId);
+    if (cw.expectedCanYear && c.meta.canName !== cw.expectedCanYear) {
+      throw new Error(`Chart registry ${cw.chartWitnessId} canYear expected ${cw.expectedCanYear}, got ${c.meta.canName}`);
+    }
+    if (cw.expectedMenhBranch && rt.normalizeChi(c.meta.menhBranchName) !== rt.normalizeChi(cw.expectedMenhBranch)) {
+      throw new Error(`Chart registry ${cw.chartWitnessId} menhBranch expected ${cw.expectedMenhBranch}, got ${c.meta.menhBranchName}`);
+    }
+    if (cw.expectedThanBranch && rt.normalizeChi(c.meta.thanBranchName) !== rt.normalizeChi(cw.expectedThanBranch)) {
+      throw new Error(`Chart registry ${cw.chartWitnessId} thanBranch expected ${cw.expectedThanBranch}, got ${c.meta.thanBranchName}`);
+    }
+    if (cw.expectedCuc && c.meta.cucName !== cw.expectedCuc) {
+      throw new Error(`Chart registry ${cw.chartWitnessId} cuc expected ${cw.expectedCuc}, got ${c.meta.cucName}`);
+    }
+  }
+
+  // 2. Check 10 EXT-01..EXT-10 specs, EXT-10 allowedKeys parity, 0 ID collisions, and exact 55-candidate parity vs formation-predicate-specs.json.
   const extList = specs.extensions ?? [];
   if (extList.length !== 10) throw new Error(`Expected 10 extensions, got ${extList.length}`);
   for (let i = 0; i < EXT_EXTENSION_IDS.length; i += 1) {
     if (extList[i]?.extensionId !== EXT_EXTENSION_IDS[i]) {
       throw new Error(`Extension index ${i} expected ${EXT_EXTENSION_IDS[i]}, got ${extList[i]?.extensionId}`);
     }
+  }
+  const ext10SchemaKeys = new Set(extList[9]?.schema?.allowedKeys ?? []);
+  const ext10EvalKeys = new Set(ALLOWED_LEAF_KEYS_EXT.temporal_limit);
+  if (ext10SchemaKeys.size !== ext10EvalKeys.size || [...ext10EvalKeys].some((k) => !ext10SchemaKeys.has(k))) {
+    throw new Error(`EXT-10 schema.allowedKeys mismatch vs ALLOWED_LEAF_KEYS_EXT.temporal_limit`);
+  }
+
+  const upstreamSpecsPath = path.join(absRoot, 'docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-predicate-specs.json');
+  const upstreamSpecs = JSON.parse(fs.readFileSync(upstreamSpecsPath, 'utf8'));
+  const upstreamByFid = new Map([
+    ...(upstreamSpecs.priority1Unencoded26 ?? []).map((x) => [x.combinationId ?? x.upstreamRuleId, { bucket: 'P1A_UNENCODED_26', disp: x.disposition, spec: x.researchSpecId }]),
+    ...(upstreamSpecs.priority1W1Missing29 ?? []).map((x) => [x.combinationId ?? x.upstreamRuleId, { bucket: 'P1B_W1_MISSING_29', disp: x.disposition, spec: x.researchSpecId }])
+  ]);
+  if (upstreamByFid.size !== 55) {
+    throw new Error(`Expected 55 upstream candidates in formation-predicate-specs.json, got ${upstreamByFid.size}`);
   }
 
   const existingDefIds = new Set(rt.TRUSTED_FORMATION_DEFINITIONS.map((d) => d.definitionId));
@@ -1500,6 +1866,10 @@ export async function validateFormationsAstExtSpecs({
       seen55Ids.add(item.formationId);
       if (existingFormIds.has(item.formationId) || existingDefIds.has(item.formationId)) {
         throw new Error(`Candidate formationId collides with committed catalogV1/V2: ${item.formationId}`);
+      }
+      const up = upstreamByFid.get(item.formationId);
+      if (!up || up.bucket !== item.bucket || up.disp !== disp || up.spec !== item.researchSpecId) {
+        throw new Error(`55-candidate parity mismatch vs formation-predicate-specs.json on ${item.formationId}`);
       }
       if (item.bucket === 'P1A_UNENCODED_26') p1aSeen += 1;
       else if (item.bucket === 'P1B_W1_MISSING_29') p1bSeen += 1;
@@ -1645,6 +2015,13 @@ export async function validateFormationsAstExtSpecs({
       if (resDefault.status === 'NOT_EVALUABLE' || resDefault.interpretationAllowed !== false) {
         throw new Error(`Profile AST execution error on ${d.formationId}/${pname}`);
       }
+      if (d.formationId === 'combo_16' && pname === 'W1_QUANSHU') {
+        const cw31Cast = getChartCast('CW-31');
+        const resD3 = v3Ext.evaluateFormationV3Ext(pDef, cw31Cast.handle, { contracts: contractsFromMode('TEST_FLAG_D3_ACTIVE') });
+        if (resD3.blockedOperands.includes('UNDEFINED_SOURCE_SET') || resD3.readingOutcome !== 'APPLIES') {
+          throw new Error(`Expected combo_16 W1_QUANSHU one_per_palace to evaluate cleanly with starIds on CW-31, got ${JSON.stringify(resD3)}`);
+        }
+      }
     }
     const probe = d.v3ExecutableProbe;
     const draftDef = probe?.v3DraftDefinition;
@@ -1654,7 +2031,7 @@ export async function validateFormationsAstExtSpecs({
     const valV1 = rt.validateFormationDefinition(draftDef, { conventions: rt.TRUSTED_FORMATION_CONVENTIONS });
     if (!valV1.valid) throw new Error(`Disputed probe ${draftDef.definitionId} failed V1 validation`);
     const v1ProbeDef = toV1SyntheticEvalDef(draftDef);
-    for (const evalKey of ['positiveChartEval', 'negativeChartEval', 'trineOnlyWideningProbeEval', 'alternateCcwChartEval']) {
+    for (const evalKey of ['positiveChartEval', 'negativeChartEval', 'trineOnlyWideningProbeEval', 'alternateCcwChartEval', 'mau1988ProbeEval']) {
       if (!probe[evalKey]) continue;
       const pe = probe[evalKey];
       const cast = getChartCast(pe.cwId ?? pe.birthInput);
@@ -1748,15 +2125,20 @@ export async function validateFormationsAstExtSpecs({
     const posCast = castChartFromBirthInput(rt, pair.posChart);
     const negCast = castChartFromBirthInput(rt, pair.negChart);
 
-    // Confirm cached cast metadata if declared on the pair matches live cast.
-    if (pair.posCastMeta) {
-      if (posCast.meta.canName !== pair.posCastMeta.canYear || posCast.meta.menhBranchName !== pair.posCastMeta.menhBranch) {
-        throw new Error(`MP ${pair.pairId} posChart live cast metadata mismatch`);
-      }
-    }
-    if (pair.negCastMeta) {
-      if (negCast.meta.canName !== pair.negCastMeta.canYear || negCast.meta.menhBranchName !== pair.negCastMeta.menhBranch) {
-        throw new Error(`MP ${pair.pairId} negChart live cast metadata mismatch`);
+    // Confirm cached cast metadata if declared on the pair matches live cast across all 5 fields.
+    for (const [side, liveMeta, cachedMeta] of [
+      ['posChart', posCast.meta, pair.posCastMeta],
+      ['negChart', negCast.meta, pair.negCastMeta]
+    ]) {
+      if (!cachedMeta) continue;
+      if (
+        liveMeta.canName !== cachedMeta.canYear ||
+        rt.normalizeChi(liveMeta.chiName) !== rt.normalizeChi(cachedMeta.chiYear) ||
+        rt.normalizeChi(liveMeta.menhBranchName) !== rt.normalizeChi(cachedMeta.menhBranch) ||
+        rt.normalizeChi(liveMeta.thanBranchName) !== rt.normalizeChi(cachedMeta.thanBranch) ||
+        liveMeta.cucName !== cachedMeta.cucInfo
+      ) {
+        throw new Error(`MP ${pair.pairId} ${side} live cast metadata mismatch: live=${JSON.stringify(liveMeta)} vs cached=${JSON.stringify(cachedMeta)}`);
       }
     }
 
@@ -1855,7 +2237,7 @@ export async function validateFormationsAstExtSpecs({
     }
   }
 
-  // 7. Verify all 85 Sexagenary 518,400-state histograms & internal branch/cuc arithmetic invariants.
+  // 7. Verify all 85 Sexagenary 518,400-state histograms non-tautologically via live calculateTuVi + cross-check specs exactMatchCount.
   const histograms = witnesses.sexagenaryHistograms ?? [];
   if (histograms.length !== 85) throw new Error(`Expected 85 sexagenaryHistograms, got ${histograms.length}`);
   const seenHistKeys = new Set();
@@ -1879,12 +2261,78 @@ export async function validateFormationsAstExtSpecs({
       throw new Error(`Histogram ${h.histogramKey} cucSum=${cucSum} !== matchCount=${h.matchCount}`);
     }
   }
+  verifyAll85HistogramsLive(rt, histograms);
+
+  // Cross-check exactMatchCount / histogramMatchCounts in ast-v3-ext-executable-specs.json against verified histograms.
+  const histMap = new Map(histograms.map((h) => [h.histogramKey, h.matchCount]));
+  for (const d of specs.disputedDualProfileSpecs24) {
+    for (const [pname, prof] of Object.entries(d.schoolProfiles ?? {})) {
+      if (prof?.present && prof.histogramKey) {
+        const expected = histMap.get(prof.histogramKey);
+        if (expected === undefined || prof.exactMatchCount !== expected) {
+          throw new Error(`Specs exactMatchCount drift on ${d.formationId}.${pname} (${prof.histogramKey}): spec=${prof.exactMatchCount} vs verified=${expected}`);
+        }
+      }
+    }
+  }
+  for (const grp of specs.catalogV2ConflictReplacements9) {
+    for (const [hk, cnt] of Object.entries(grp.histogramMatchCounts ?? {})) {
+      const expected = histMap.get(hk);
+      if (expected === undefined || cnt !== expected) {
+        throw new Error(`Repl9 histogramMatchCounts drift on ${grp.conflictGroup}.${hk}: spec=${cnt} vs verified=${expected}`);
+      }
+    }
+  }
+
+  // Spot-check Mậu 1988 live charts (Hữu Bật = Hóa Khoa) directly through calculateTuVi + formationsV3!
+  const cw85 = getChartCast('CW-85');
+  const cw86 = getChartCast('CW-86');
+  if (cw85.meta.canName !== 'Mậu' || cw86.meta.canName !== 'Mậu') {
+    throw new Error('Expected CW-85 and CW-86 to cast as Mậu birth stem');
+  }
+  const c37SpecDef = toV1SyntheticEvalDef(specs.disputedDualProfileSpecs24.find((d) => d.formationId === 'combo_37').v3ExecutableProbe.v3DraftDefinition);
+  const c37Cw85Res = rt.evaluateFormation(c37SpecDef.definitionId, cw85.handle, { definitions: [c37SpecDef], sources: makeCompleteSourcePool(c37SpecDef) });
+  if (c37Cw85Res.status !== 'APPLIES') {
+    throw new Error(`Expected CW-85 (Mậu Hữu Bật = Hóa Khoa) to evaluate APPLIES on C37, got ${c37Cw85Res.status}`);
+  }
+  const c16Ws3SpotDef = toV1SyntheticEvalDef({
+    definitionId: 'SPOT-C16-WS3-MAU-1988',
+    formationId: 'combo_16',
+    name: 'C16 WS3 Loc Ton Sub',
+    usage: 'unsourced_peer',
+    researchRef: `${PACKET_REL_DIR}/${SPECS_FILENAME}#combo_16`,
+    formulaRef: null,
+    readings: [{
+      readingId: 'R_WS3_SUB',
+      origin: 'SYNTHETIC',
+      evidenceRef: 'WS3:607 Mậu Hữu Bật = Hóa Khoa + Lộc Tồn + Quyền',
+      condition: {
+        op: 'and',
+        items: [
+          { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_khoa', 'hoa_quyen'], at: 'tam_phuong_tu_chinh', quantifier: 'all' },
+          { op: 'stars_in_zone', target: 'menh', starIds: ['hoa_loc', 'loc_ton'], at: 'tam_phuong_tu_chinh', quantifier: 'any' }
+        ]
+      },
+      exclusion: null
+    }],
+    limitations: [],
+    readingRelation: null,
+    qualifiers: [],
+    grades: [],
+    anchors: ['menh'],
+    unencodedClauses: []
+  });
+  const c16Cw86Res = rt.evaluateFormation(c16Ws3SpotDef.definitionId, cw86.handle, { definitions: [c16Ws3SpotDef], sources: makeCompleteSourcePool(c16Ws3SpotDef) });
+  if (c16Cw86Res.status !== 'APPLIES') {
+    throw new Error(`Expected CW-86 (Mậu Hữu Bật = Hóa Khoa + Lộc Tồn) to evaluate APPLIES on C16 WS3:607, got ${c16Cw86Res.status}`);
+  }
 
   return {
     ok: true,
     schema: SPEC_ARTIFACT_SCHEMA,
     astExtSchemaId: SCHEMA_ID_V3_EXT,
     extensionsCount: extList.length,
+    chartRegistryVerifiedCount: registry.length,
     totalCandidatesAccounted: seen55Ids.size,
     p1aCount: p1aSeen,
     p1bCount: p1bSeen,

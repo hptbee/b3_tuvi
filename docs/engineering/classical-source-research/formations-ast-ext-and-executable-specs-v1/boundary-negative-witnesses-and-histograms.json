@@ -96,7 +96,9 @@
     {"chartWitnessId":"CW-81","epistemicTag":"PRIMARY_VERIFIED_WITNESS","birthInput":{"year":1987,"month":8,"day":15,"hour":2,"gender":1},"expectedCanYear":"Đinh","expectedMenhBranch":"Mùi","expectedThanBranch":"Dậu"},
     {"chartWitnessId":"CW-82","epistemicTag":"PRIMARY_VERIFIED_WITNESS","birthInput":{"year":1985,"month":2,"day":15,"hour":6,"gender":1},"expectedCanYear":"Ất","expectedMenhBranch":"Hợi","expectedThanBranch":"Tị"},
     {"chartWitnessId":"CW-83","epistemicTag":"PRIMARY_VERIFIED_WITNESS","birthInput":{"year":1986,"month":11,"day":15,"hour":8,"gender":1},"expectedCanYear":"Bính","expectedMenhBranch":"Mùi","expectedThanBranch":"Mão"},
-    {"chartWitnessId":"CW-84","epistemicTag":"PRIMARY_VERIFIED_WITNESS","birthInput":{"year":1985,"month":2,"day":15,"hour":16,"gender":1},"expectedCanYear":"Ất","expectedMenhBranch":"Ngọ","expectedThanBranch":"Tuất"}
+    {"chartWitnessId":"CW-84","epistemicTag":"PRIMARY_VERIFIED_WITNESS","birthInput":{"year":1985,"month":2,"day":15,"hour":16,"gender":1},"expectedCanYear":"Ất","expectedMenhBranch":"Ngọ","expectedThanBranch":"Tuất"},
+    {"chartWitnessId":"CW-85","epistemicTag":"PRIMARY_VERIFIED_WITNESS","birthInput":{"year":1988,"month":3,"day":15,"hour":16,"gender":1},"expectedCanYear":"Mậu","expectedMenhBranch":"Ngọ","expectedThanBranch":"Tuất"},
+    {"chartWitnessId":"CW-86","epistemicTag":"PRIMARY_VERIFIED_WITNESS","birthInput":{"year":1988,"month":4,"day":15,"hour":20,"gender":1},"expectedCanYear":"Mậu","expectedMenhBranch":"Tị","expectedThanBranch":"Sửu"}
   ],
   "boundaryNegativeFixtures": [
     {
@@ -2057,10 +2059,10 @@
       "epistemicTag": "PRIMARY_VERIFIED_WITNESS",
       "description": "combo_16 WS3:607: Khoa+Quyền+(Hóa Lộc or Lộc Tồn) in Mệnh TPTC",
       "totalStates": 518400,
-      "matchCount": 31392,
-      "shareFormatted": "6.06%",
-      "menhBranches": {"Tý":2736,"Sửu":2304,"Dần":2688,"Mão":2064,"Thìn":3024,"Tỵ":2592,"Ngọ":3600,"Mùi":2304,"Thân":3312,"Dậu":2448,"Tuất":2448,"Hợi":1872},
-      "cucCounts": {"Thủy nhị cục":4608,"Mộc tam cục":6912,"Kim tứ cục":6480,"Thổ ngũ cục":5904,"Hỏa lục cục":7488}
+      "matchCount": 35232,
+      "shareFormatted": "6.80%",
+      "menhBranches": {"Tý":2736,"Sửu":2688,"Dần":2688,"Mão":2496,"Thìn":3024,"Tỵ":3600,"Ngọ":3600,"Mùi":2832,"Thân":3312,"Dậu":2880,"Tuất":2448,"Hợi":2928},
+      "cucCounts": {"Thủy nhị cục":5616,"Mộc tam cục":7344,"Kim tứ cục":7872,"Thổ ngũ cục":6432,"Hỏa lục cục":7968}
     },
     {
       "histogramKey": "C17_ps14_both_menh",
@@ -2237,10 +2239,10 @@
       "epistemicTag": "PRIMARY_VERIFIED_WITNESS",
       "description": "combo_37 WS3:412 文科: Xương + Khúc + Hóa Khoa in Mệnh TPTC",
       "totalStates": 518400,
-      "matchCount": 46416,
-      "shareFormatted": "8.95%",
-      "menhBranches": {"Tý":2880,"Sửu":5664,"Dần":2856,"Mão":4248,"Thìn":2808,"Tỵ":4356,"Ngọ":2928,"Mùi":5904,"Thân":2952,"Dậu":4464,"Tuất":3000,"Hợi":4356},
-      "cucCounts": {"Thủy nhị cục":8376,"Mộc tam cục":11148,"Kim tứ cục":8520,"Thổ ngũ cục":9612,"Hỏa lục cục":8760}
+      "matchCount": 51816,
+      "shareFormatted": "10.00%",
+      "menhBranches": {"Tý":3960,"Sửu":5664,"Dần":4296,"Mão":4248,"Thìn":3528,"Tỵ":4356,"Ngọ":3648,"Mùi":5904,"Thân":3672,"Dậu":4464,"Tuất":3720,"Hợi":4356},
+      "cucCounts": {"Thủy nhị cục":9816,"Mộc tam cục":12228,"Kim tứ cục":9960,"Thổ ngũ cục":10332,"Hỏa lục cục":9480}
     },
     {
       "histogramKey": "C46_menh_khuc_cu",
