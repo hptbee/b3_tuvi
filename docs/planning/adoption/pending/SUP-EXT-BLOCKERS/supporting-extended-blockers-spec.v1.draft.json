@@ -1,0 +1,188 @@
+{
+  "schema": "b3.supporting-extended-blockers-spec/1",
+  "status": "DRAFT_PENDING_OWNER_ADOPTION_INERT",
+  "baseline": "e7b56d3bb8078720c29eeb22b4769848d7ce2476",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "modernCopyrightedTextExcluded": true
+  },
+  "empiricalCeilingPreserved": {
+    "totalCatalogCells": 948,
+    "sourceResearchedCells": 473,
+    "noSourceCells": 475,
+    "corpusExhaustedAtCurrentBaseline": true,
+    "wave14AddedResearched": 0,
+    "preparedCohortsTotal": 99,
+    "preparedDistinctCells": 94,
+    "sourceReadyPreparedCells": 81,
+    "sourceReadyUnpreparedCells": 18
+  },
+  "decisionPackages": [
+    {
+      "id": "OD-SUPBR-EXT-01",
+      "title": "Non-J2 Brightness Profile Extension Gaps (5 High-Frequency Supporting Stars + Pre-553 loc_ton:menh)",
+      "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+      "totalAffectedCells": 26,
+      "excludedFiveStarsWithoutJ2Table": [
+        "hoa_tinh",
+        "linh_tinh",
+        "ta_phu",
+        "huu_bat",
+        "van_xuong"
+      ],
+      "alreadyPreparedFailClosedInWave14And15Count": 20,
+      "alreadyPreparedFailClosedCells": [
+        "van_xuong:phu_mau",
+        "van_xuong:no_boc",
+        "van_xuong:phu_the",
+        "van_xuong:phuc_duc",
+        "van_xuong:tai_bach",
+        "van_xuong:quan_loc",
+        "ta_phu:quan_loc",
+        "ta_phu:no_boc",
+        "huu_bat:quan_loc",
+        "hoa_tinh:no_boc",
+        "hoa_tinh:tai_bach",
+        "hoa_tinh:tu_tuc",
+        "hoa_tinh:huynh_de",
+        "hoa_tinh:quan_loc",
+        "linh_tinh:dien_trach",
+        "linh_tinh:no_boc",
+        "linh_tinh:huynh_de",
+        "linh_tinh:quan_loc",
+        "linh_tinh:tai_bach",
+        "linh_tinh:tu_tuc"
+      ],
+      "additionalOutsideJ2TableCellsCount": 6,
+      "additionalOutsideJ2TableCells": [
+        "van_xuong:menh",
+        "ta_phu:menh",
+        "huu_bat:menh",
+        "hoa_tinh:menh",
+        "linh_tinh:menh",
+        "loc_ton:menh"
+      ],
+      "recommendedOption": "A_FAIL_CLOSED_BRIGHTNESS_NO_J2_TABLE_UNTIL_PRIMARY_WITNESS_TABLE",
+      "options": [
+        {
+          "option": "A_FAIL_CLOSED_BRIGHTNESS_NO_J2_TABLE_UNTIL_PRIMARY_WITNESS_TABLE",
+          "summary": "Preserve { op: 'unresolved', key: 'BRIGHTNESS_NO_J2_TABLE' } across all 26 non-J2 cells; never read starStatus.json."
+        },
+        {
+          "option": "B_PRIMARY_WITNESS_SECONDARY_PROFILE_PINNED",
+          "summary": "Create a separate SHA-256 pinned secondary brightness profile derived from primary Ming/Qing woodblocks with mandatory school-conflict disclosure."
+        },
+        {
+          "option": "C_DEFER",
+          "summary": "Defer non-J2 brightness scope permanently."
+        }
+      ]
+    },
+    {
+      "id": "OD-SUP-VERB-HAO-01",
+      "title": "Non-SUP-ZONE Verbs, Hao-Ky Compounds, Open Punctuation & Co-Star Leaves",
+      "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+      "totalBlockerCount": 18,
+      "breakdown": {
+        "unsupportedVerbOrTokenBeyondMdcSup": 8,
+        "haoKyOrCostarBeyondMdcSup": 5,
+        "preparedSupSetExtraUnresolvedOrPunctuation": 5
+      },
+      "representativePreparedCells": [
+        "van_xuong:tu_tuc",
+        "hoa_tinh:huynh_de",
+        "loc_ton:phu_the",
+        "ta_phu:tu_tuc",
+        "loc_ton:tai_bach",
+        "huu_bat:no_boc",
+        "loc_ton:no_boc",
+        "ta_phu:phuc_duc",
+        "van_khuc:menh",
+        "loc_ton:menh"
+      ],
+      "subQuestions": [
+        {
+          "subId": "VH-1",
+          "topic": "Non-SUP-ZONE tail verbs (有, 逢, 遇, 同) e.g. J2:625 有擎陀火鈴空劫, J2:573 逢有吉星"
+        },
+        {
+          "subId": "VH-2",
+          "topic": "耗忌 compound identity (HAO_KY_IDENTITY) at J2:593, 655, 656, 730, 731"
+        },
+        {
+          "subId": "VH-3",
+          "topic": "Odd tokens (破殺 J2:623, 截路空亡 J2:594, 羅陀 J2:626) & J2:807 open 獨守 punctuation"
+        }
+      ],
+      "recommendedOption": "A_PRESERVE_UNRESOLVED_UNTIL_PER_TOKEN_ADJUDICATION"
+    },
+    {
+      "id": "OD-SUP-THAN-01",
+      "title": "Menh-Than Comma / Fixed Compound Scope & Chapter-Intro Caution Extension (Q1 + Q2)",
+      "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+      "totalAffectedCells": 11,
+      "q1MenhThanCellsCount": 6,
+      "q1aTanBienCells": [
+        "tue_pha:menh",
+        "thien_ma:menh",
+        "dao_hoa:menh",
+        "hong_loan:menh"
+      ],
+      "q1bClassicalToanThuQaCells": [
+        "thien_hinh:menh",
+        "thien_dieu:menh"
+      ],
+      "q2ChapterIntroCautionCellsCount": 5,
+      "q2TanBienCh14AndCh11Cells": [
+        "thai_tue:phu_the",
+        "tuong_quan:phu_the",
+        "phuc_binh:phu_the",
+        "thien_khoc:tat_ach",
+        "thien_hu:tat_ach"
+      ],
+      "requiresAdditionalSourcePolicy": "OD-SRC-TB-01 local PDF reproduction for protected Tân Biên cells and classical family support for Toàn Thư Q&A",
+      "recommendedOption": "Q1A_OPTION_A_DISCLOSED_OR_C_HOLD; Q1B_SEPARATE_CLASSICAL; Q2_OPTION_A_OD_H5_EXTENSION"
+    },
+    {
+      "id": "OD-SUP-W1-LEADS-01",
+      "title": "Bounded Classical W1 & Scope-Gated Leads Toward 500/948 Without Fabricating 475 NO_SOURCE Cells",
+      "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+      "auditedLeadsCount": 13,
+      "nonFabricatedCeilingPreserved": 473,
+      "noSourceCellsPreserved": 475,
+      "leadCategories": [
+        {
+          "blockerKey": "OPEN:SAN_GONG_PALACE_REFERENT",
+          "source": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt#L14",
+          "starId": "thien_dieu",
+          "note": "玄媼三宮 ambiguous palace referent (no_boc, phu_mau, thien_di remain NO_SOURCE)."
+        },
+        {
+          "blockerKey": "OPEN:FIXED_SEAT_INFERENCE_AND_AC_YAO_SET",
+          "source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt#L24-25",
+          "starId": "thien_thuong",
+          "cell": "thien_thuong:no_boc",
+          "note": "Requires ruling on fixed-seat inference (natal vs temporal) and undefined 惡曜 set."
+        },
+        {
+          "blockerKey": "BLOCKED_D7_TEMPORAL_SCOPE",
+          "sources": [
+            "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L126,129,134-135",
+            "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt#L27-31",
+            "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt#L10",
+            "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (11 鬥君 endings incl. J2:764 dau_quan:quan_loc)"
+          ],
+          "note": "Temporal 大限/小限/流年/鬥君 rules kept strictly isolated under MDC-D7/1; 飛天三殺 直符 distinct from natal truc_phu."
+        }
+      ],
+      "invalidatedNonClosuresPreserved": {
+        "candidateId": "RF-P3-non31-w1-untapped-minor-stars",
+        "invalidatedNoSourceTuples": 20,
+        "validNewClosures": 0
+      }
+    }
+  ]
+}

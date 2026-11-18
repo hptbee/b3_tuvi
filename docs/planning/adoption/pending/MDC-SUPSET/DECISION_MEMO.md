@@ -1,6 +1,6 @@
 # Decision Memo — `MDC-SUPSET/1` (Supporting Star Operand Sets: `吉星` & `煞星`)
 
-- **Status:** `DRAFT_PENDING_LEAD_SELECTION` / **`INERT`** (not registered in `contracts.js`, no pin in `adoptionPins.json`, inactive on trusted `AUTHORITY_V2` base).
+- **Status:** `DRAFT_PENDING_LEAD_SELECTION` / **`INERT`** (staged `contractSpec` wired in `contracts.js` [`S9-12`]; not in `AUTHORITY_V2.genesis.json` or `V2_SCOPE_EXTENSIONS`, no pin in `adoptionPins.v2.json`, inactive on trusted `AUTHORITY_V2` base).
 
 ## 1. Problem Statement
 `MDC-P2SETS/1` (`backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md`) defines `P2-JI`, `P2-SISHA`, and `P2-SHA` exclusively for Wave 5 major-star P2 units (`contracts.js`). Likewise, `MDC-SUPCTX/1` explicitly leaves `吉`/`吉星`/`諸吉`/`會吉` and bare `殺`/`諸殺` `UNRESOLVED`.

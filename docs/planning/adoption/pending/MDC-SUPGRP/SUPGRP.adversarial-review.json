@@ -1,0 +1,47 @@
+{
+  "schema": "b3.adversarial-domain-review/1",
+  "id": "SUPGRP.adversarial-review",
+  "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+  "reviewedAt": "2026-11-18T10:30:00.000Z",
+  "reviewer": {
+    "kind": "ai-agent",
+    "model": "gemini-4-carbon-medium",
+    "provenance": "repository analysis record; not a human approval",
+    "independence": "Independent technical and textual audit of MDC-SUPGRP/1."
+  },
+  "disclaimer": "AI adversarial review. Not an owner decision. Records no human review, approval, source authentication or rights clearance.",
+  "target": {
+    "baseline": "e7b56d3bb8078720c29eeb22b4769848d7ce2476",
+    "folder": "docs/planning/adoption/pending/MDC-SUPGRP/",
+    "contract": "MDC-SUPGRP/1",
+    "contractSha256": "1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d",
+    "specPath": "docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json",
+    "specSha256": "1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86"
+  },
+  "inputsRead": [
+    "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md",
+    "docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json",
+    "docs/planning/adoption/pending/MDC-SUPGRP/DECISION_MEMO.md",
+    "docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.ai-delegated.draft.json",
+    "docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.primary-analysis.md",
+    "docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.adversarial-review.md",
+    "backend/src/knowledge/semantics/domainContracts/supGrp.js",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (J2:568, 595, 655)"
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "decision": "SUP-GRP",
+      "attack": [
+        "Verified single-star leakage is blocked by evalSupGrpCohost (requires 2 distinct canonical stars both in hostStars).",
+        "Verified BARRED_COHOST_PAIR fails closed UNRESOLVED for kinh_duong+da_la and thien_khoi+thien_viet (OD-SUP-KV-01 Point 2 preserved).",
+        "Confirmed 8 reachable co-host pairs vs 2 fixed-trine-only pairs (thai_phu+phong_cao, co_than+qua_tu) never false-fire under CO_HOST_ONLY.",
+        "Confirmed DZ1485 18-star system remains hard-excluded with zero transfer."
+      ],
+      "disposition": "ACCEPT-WITH-NOTES",
+      "note": "thai_phu+phong_cao and co_than+qua_tu have 0/518,400 co-host charts in B3 placement and therefore determinately yield NO_MATCH under CO_HOST_ONLY."
+    }
+  ],
+  "overallVerdict": "ACCEPT_WITH_NOTES_INERT",
+  "ownerActionRequired": "Explicit Owner adoption comment (OD-SUPGRP-01 or OD-SUP-ALL-01) plus Lead selection if delegated flow is used."
+}

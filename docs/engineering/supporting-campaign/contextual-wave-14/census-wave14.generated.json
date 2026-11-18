@@ -8,8 +8,8 @@
   "registeredUnits": 16,
   "releasedUnits": 15,
   "withheldUnits": 1,
-  "preparedCohortsTotal": 87,
-  "preparedCellsTotal": 82,
+  "preparedCohortsTotal": 99,
+  "preparedCellsTotal": 94,
   "wave13BaselineResearched": 473,
   "wave14AddedResearched": 0,
   "p0RetractedCount": 2,
@@ -40,7 +40,7 @@
     "CHART_WITNESSED": 14,
     "BLOCKED_WITH_EVIDENCE": 359,
     "EXHAUSTED_IN_CURRENT_CORPUS": 475,
-    "PREPARED_COHORT": 82
+    "PREPARED_COHORT": 94
   },
   "cells": [
     {
@@ -1240,7 +1240,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -1256,7 +1256,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:hoa_tinh:quan_loc:1"
+      ]
     },
     {
       "cell": "hoa_tinh:no_boc",
@@ -1528,7 +1530,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -1544,7 +1546,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:hoa_tinh:huynh_de:1"
+      ]
     },
     {
       "cell": "linh_tinh:menh",
@@ -1947,7 +1951,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -1963,7 +1967,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:linh_tinh:tu_tuc:1"
+      ]
     },
     {
       "cell": "linh_tinh:phu_the",
@@ -10254,7 +10260,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -10270,7 +10276,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:loc_ton:menh:1"
+      ]
     },
     {
       "cell": "loc_ton:phu_mau",
@@ -10471,7 +10479,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -10487,7 +10495,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:loc_ton:no_boc:1"
+      ]
     },
     {
       "cell": "loc_ton:thien_di",
@@ -10596,7 +10606,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -10612,7 +10622,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:loc_ton:tai_bach:1"
+      ]
     },
     {
       "cell": "loc_ton:tu_tuc",
@@ -10678,7 +10690,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -10694,7 +10706,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:loc_ton:phu_the:1"
+      ]
     },
     {
       "cell": "loc_ton:huynh_de",
@@ -16903,7 +16917,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -16919,7 +16933,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:van_xuong:tu_tuc:1"
+      ]
     },
     {
       "cell": "van_xuong:phu_the",
@@ -17027,7 +17043,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -17043,7 +17059,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:van_khuc:menh:1"
+      ]
     },
     {
       "cell": "van_khuc:phu_mau",
@@ -17612,7 +17630,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -17628,7 +17646,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:ta_phu:phuc_duc:1"
+      ]
     },
     {
       "cell": "ta_phu:dien_trach",
@@ -17905,7 +17925,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -17921,7 +17941,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:ta_phu:tu_tuc:1"
+      ]
     },
     {
       "cell": "ta_phu:phu_the",
@@ -18235,7 +18257,7 @@
         "BLOCKED_WITH_EVIDENCE": false,
         "WAVE4_PREPARED": false,
         "EXHAUSTED_IN_CURRENT_CORPUS": false,
-        "PREPARED_COHORT": false
+        "PREPARED_COHORT": true
       },
       "wave4Status": null,
       "wave5Status": null,
@@ -18251,7 +18273,9 @@
       "wave13PreparedCohort": null,
       "wave14Status": "SOURCE_RESEARCHED",
       "wave14Pool": null,
-      "wave14PreparedCohorts": []
+      "wave14PreparedCohorts": [
+        "P2:huu_bat:no_boc:1"
+      ]
     },
     {
       "cell": "huu_bat:thien_di",

@@ -1,0 +1,49 @@
+{
+  "schema": "b3.adversarial-domain-review/1",
+  "id": "SUPBR.adversarial-review",
+  "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+  "reviewedAt": "2026-11-18T10:30:00.000Z",
+  "reviewer": {
+    "kind": "ai-agent",
+    "model": "gemini-4-carbon-medium",
+    "provenance": "repository analysis record; not a human approval",
+    "independence": "Independent technical and textual audit mirroring SUPBR.adversarial-review.md."
+  },
+  "disclaimer": "AI adversarial review. Not an owner decision. Records no human review, approval, source authentication or rights clearance.",
+  "target": {
+    "baseline": "e7b56d3bb8078720c29eeb22b4769848d7ce2476",
+    "folder": "docs/planning/adoption/pending/MDC-SUPBR/",
+    "contract": "MDC-SUPBR/1",
+    "contractSha256": "0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0",
+    "specPath": "docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json",
+    "specSha256": "c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4",
+    "profilePath": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+    "profileContentSha256": "a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff",
+    "primaryAnalysisSha256": "182a6ea729df806db85aef8f90d1317a272485be00218940341486478c6d43d4",
+    "adversarialMarkdownSha256": "fa7f15f95821331e2e8bcda22acb87e54c663fd5c1ebb8e7906513dc667d35cf"
+  },
+  "inputsRead": [
+    "docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md",
+    "docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json",
+    "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.primary-analysis.md",
+    "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adversarial-review.md",
+    "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.ai-delegated.draft.json",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (J2:404-407, 454-455, 459, 468-469, 472, 657, 658, 728, 732, 756, 784)"
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "decision": "SUP-BR",
+      "findings": [
+        "van_khuc (J2:404-407): all 12 branches partitioned cleanly (Mieu: Suu/Ti/Dau; Vuong: Mao/Mui/Hoi; Dac: Ti/Thin/Than; Binh: Dan; Ham: Ngo/Tuat). Dac Dia and Hoa Binh branches return NO_MATCH against 入廟/旺地/廟旺/陷地 rules.",
+        "kinh_duong (J2:454-455, 459): 8 reachable branches verified (Mieu: Thin/Tuat/Suu/Mui; Ham: Ti/Ngo/Mao/Dau); Four Sheng branches (Dan/Ti/Than/Hoi) structurally unreachable under fixChi(locPos + 1); 閑宮 at J2:459 has zero entry in J2:56-60 and fails closed UNRESOLVED.",
+        "da_la (J2:468-469): 8 reachable branches verified (Mieu: Thin/Tuat/Suu/Mui; Ham: Dan/Than/Ti/Hoi); Four Zheng branches (Ti/Ngo/Mao/Dau) structurally unreachable under fixChi(locPos - 1).",
+        "Cross-school conflicts vs starStatus.json (RT), W1V, W1C, WS3 stay disclosed without silently mutating starStatus.json; 26 non-J2 brightness cells (hoa_tinh, linh_tinh, ta_phu, huu_bat, van_xuong, loc_ton:menh) stay excluded from supbr-j2-wave3."
+      ],
+      "disposition": "ACCEPT_AS_SCOPED",
+      "inertStatus": "DRAFT_PENDING_LEAD_SELECTION"
+    }
+  ],
+  "overallVerdict": "ACCEPT_AS_SCOPED_TECHNICAL_ANALYSIS_INERT",
+  "ownerActionRequired": "Explicit Owner adoption comment (OD-SUPBR-01 or OD-SUP-ALL-01) plus reviewed scope extension and adoptionPins.v2.json update."
+}
