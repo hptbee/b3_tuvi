@@ -40,10 +40,20 @@ export const POLARITY_LABELS_VI = Object.freeze({
     neutral: 'Sách ghi không nêu chiều thuận hay bất lợi',
 });
 
+const sourceAttributionOf = (e) => {
+    const c = e?.content;
+    if (typeof c?.attributionVi === 'string' && c.attributionVi.length > 0) return c.attributionVi;
+    if (typeof e?.attributionVi === 'string' && e.attributionVi.length > 0) return e.attributionVi;
+    if (typeof c?.sourceDisclosureVi === 'string' && c.sourceDisclosureVi.length > 0) return c.sourceDisclosureVi;
+    if (typeof e?.sourceDisclosureVi === 'string' && e.sourceDisclosureVi.length > 0) return e.sourceDisclosureVi;
+    if (typeof c?.provenance?.noteVi === 'string' && c.provenance.noteVi.length > 0) return c.provenance.noteVi;
+    return 'UNSPECIFIED_SOURCE';
+};
+
 const attributionOf = (e) => ({
     evidenceId: e.evidenceId, unitId: e.unitId ?? null, contentDigest: e.contentDigest ?? null, starId: e.starId ?? null,
-    attributionVi: typeof e.content?.attributionVi === 'string' ? e.content.attributionVi : null,
-    sourceDisclosureVi: typeof e.content?.sourceDisclosureVi === 'string' ? e.content.sourceDisclosureVi : null,
+    attributionVi: typeof e.content?.attributionVi === 'string' ? e.content.attributionVi : (typeof e?.attributionVi === 'string' ? e.attributionVi : null),
+    sourceDisclosureVi: typeof e.content?.sourceDisclosureVi === 'string' ? e.content.sourceDisclosureVi : (typeof e?.sourceDisclosureVi === 'string' ? e.sourceDisclosureVi : null),
 });
 
 /**
@@ -80,11 +90,15 @@ const unitFamilyOf = (unitId) => (typeof unitId === 'string' ? unitId.split(':')
 export function buildEvidenceIndex(palaces, crossPalace, sectionCitations, alsoSurfaced) {
     const index = new Map();
     for (const p of palaces) for (const e of p.evidence) index.set(e.evidenceId, {
-        evidenceId: e.evidenceId, unitId: e.unitId, contentDigest: e.contentDigest, homeFunctionId: p.functionId,
+        evidenceId: e.evidenceId, unitId: e.unitId, candidateId: e.candidateId ?? null, contentDigest: e.contentDigest,
+        homeFunctionId: p.functionId, palace: p.functionId, palaceId: p.functionId,
         starId: e.starId ?? null, hostCategory: e.hostCategory ?? null, sourcePolarity: e.sourcePolarity ?? 'UNKNOWN',
-        servedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : null, unitFamily: unitFamilyOf(e.unitId),
-        attributionVi: typeof e.content?.attributionVi === 'string' ? e.content.attributionVi : null,
-        sourceDisclosureVi: typeof e.content?.sourceDisclosureVi === 'string' ? e.content.sourceDisclosureVi : null,
+        servedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : null,
+        decisionsServedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : [],
+        unitFamily: unitFamilyOf(e.unitId),
+        sourceAttribution: sourceAttributionOf(e),
+        attributionVi: typeof e.content?.attributionVi === 'string' ? e.content.attributionVi : (typeof e?.attributionVi === 'string' ? e.attributionVi : null),
+        sourceDisclosureVi: typeof e.content?.sourceDisclosureVi === 'string' ? e.content.sourceDisclosureVi : (typeof e?.sourceDisclosureVi === 'string' ? e.sourceDisclosureVi : null),
         citedBy: [],
     });
     const cite = (evidenceId, ref) => {
@@ -100,53 +114,163 @@ export function buildEvidenceIndex(palaces, crossPalace, sectionCitations, alsoS
     return [...index.values()].map((e) => ({ ...e, citedBy: e.citedBy.sort((a, b) => `${a.via}|${a.functionId}`.localeCompare(`${b.via}|${b.functionId}`)), fullCitationCount: 1 }));
 }
 
-const evidenceIdsOf = (byFn, fn) => (byFn[fn]?.evidence ?? []).map((e) => e.evidenceId);
+const evidenceOf = (byFn, fn) => byFn?.[fn]?.evidence ?? [];
+const evidenceIdsOf = (byFn, fn) => evidenceOf(byFn, fn).map((e) => e.evidenceId);
+const citedUnitOf = (e, fn, extra = {}) => ({
+    unitId: e.unitId ?? null,
+    evidenceId: e.evidenceId ?? null,
+    starId: e.starId ?? null,
+    palace: fn,
+    palaceId: fn,
+    contentDigest: e.contentDigest ?? null,
+    sourcePolarity: e.sourcePolarity ?? 'UNKNOWN',
+    sourceAttribution: sourceAttributionOf(e),
+    decisionsServedUnder: Array.isArray(e.servedUnder) ? [...e.servedUnder] : [],
+    ...extra,
+});
 const slot = (byFn, fn, extra = {}) => {
-    const evidenceIds = evidenceIdsOf(byFn, fn);
-    return { functionId: fn, evidenceIds, hasReleasedReading: evidenceIds.length > 0, ...(evidenceIds.length ? {} : { gapTextVi: GAP_TEXT_VI }), ...extra };
+    const ev = evidenceOf(byFn, fn);
+    const evidenceIds = ev.map((e) => e.evidenceId);
+    const citedUnitIds = ev.map((e) => e.unitId).filter(Boolean);
+    const contentDigests = ev.map((e) => e.contentDigest).filter(Boolean);
+    const citedUnits = ev.map((e) => citedUnitOf(e, fn));
+    return {
+        functionId: fn,
+        evidenceIds,
+        citedUnitIds,
+        contentDigests,
+        citedUnits,
+        hasReleasedReading: evidenceIds.length > 0,
+        coverageStatus: evidenceIds.length > 0 ? 'RELEASED_CITED' : 'UNRELEASED_GAP',
+        ...(evidenceIds.length ? {} : { gapTextVi: GAP_TEXT_VI }),
+        ...extra,
+    };
+};
+
+const hostedStarsOf = (chartPalace, byFnPalace, category) => {
+    const stars = Array.isArray(byFnPalace?.structure?.stars) ? byFnPalace.structure.stars : (Array.isArray(chartPalace?.stars) ? chartPalace.stars : []);
+    return stars.filter((s) => s.category === category && s.hosted !== false).map((s) => s.starId);
 };
 
 /** Mệnh–Thân–Cục: calculated facts and references to released units of the Mệnh and Thân host palaces only. */
 export function buildMenhThanCuc(chart, byFn) {
-    const menh = chart.palaces.find((p) => p.isMenh), than = chart.palaces.find((p) => p.isThan);
+    const menh = chart?.palaces?.find((p) => p.isMenh || p.functionId === 'menh') ?? null;
+    const than = chart?.palaces?.find((p) => p.isThan) ?? null;
+    const menhSlot = slot(byFn, 'menh', {
+        branchId: menh?.branchId ?? null,
+        branchName: menh?.branchName ?? null,
+        hostedMajorStarIds: hostedStarsOf(menh, byFn?.menh, 'chinh_tinh'),
+        hostedSupportingStarIds: hostedStarsOf(menh, byFn?.menh, 'phu_tinh'),
+    });
+    const thanSlot = than
+        ? slot(byFn, than.functionId, {
+            branchId: than.branchId ?? null,
+            branchName: than.branchName ?? null,
+            overlay: true,
+            coLocatedWithMenh: Boolean(than.isMenh),
+            thanCuFunctionId: than.functionId,
+            hostedMajorStarIds: hostedStarsOf(than, byFn?.[than.functionId], 'chinh_tinh'),
+            hostedSupportingStarIds: hostedStarsOf(than, byFn?.[than.functionId], 'phu_tinh'),
+        })
+        : {
+            functionId: null, thanCuFunctionId: null, branchId: null, branchName: null,
+            evidenceIds: [], citedUnitIds: [], contentDigests: [], citedUnits: [],
+            hostedMajorStarIds: [], hostedSupportingStarIds: [],
+            hasReleasedReading: false, coverageStatus: 'UNRELEASED_GAP', gapTextVi: GAP_TEXT_VI, overlay: true, coLocatedWithMenh: false,
+        };
+    const citedUnitMap = new Map();
+    for (const u of menhSlot.citedUnits) citedUnitMap.set(u.unitId, { ...u, roles: ['MENH'] });
+    for (const u of thanSlot.citedUnits) {
+        if (citedUnitMap.has(u.unitId)) citedUnitMap.get(u.unitId).roles.push('THAN');
+        else citedUnitMap.set(u.unitId, { ...u, roles: ['THAN'] });
+    }
     return {
         labelVi: SECTION_LABELS_VI.menhThanCuc,
-        menh: slot(byFn, 'menh', { branchName: menh?.branchName ?? null }),
-        than: than ? slot(byFn, than.functionId, { branchName: than.branchName, overlay: true, coLocatedWithMenh: Boolean(than.isMenh),
-            thanCuFunctionId: than.functionId }) : { functionId: null, evidenceIds: [], hasReleasedReading: false, gapTextVi: GAP_TEXT_VI, overlay: true },
+        governsIsNeverOccupies: true,
+        hostingPolicy: 'OCCUPIES_ONLY_GOVERNS_NEVER_OCCUPIES',
+        menh: menhSlot,
+        than: thanSlot,
         cuc: {
-            cuc: chart.cuc ? { name: chart.cuc.name ?? null, number: chart.cuc.number ?? null } : null,
-            banMenh: chart.banMenh ?? null, menhCucRelation: chart.cucKhacMenh ?? null,
-            factStatus: 'CALCULATED', evidenceIds: [], hasReleasedReading: false, gapTextVi: GAP_TEXT_VI,
+            cuc: chart?.cuc ? { name: chart.cuc.name ?? null, number: chart.cuc.number ?? null } : null,
+            banMenh: chart?.banMenh ?? null, menhCucRelation: chart?.cucKhacMenh ?? null,
+            factStatus: 'CALCULATED', evidenceIds: [], citedUnitIds: [], contentDigests: [],
+            hasReleasedReading: false, gapTextVi: GAP_TEXT_VI,
             interpretation: null, interpretiveStatus: 'NO_RELEASED_UNIT',
         },
         // Thân cư, Mệnh–Cục and Chủ Mệnh/Chủ Thân have no released unit: facts only, never a reading.
-        chuMenh: chart.chuMenh ?? null, chuThan: chart.chuThan ?? null,
+        governingStars: {
+            chuMenh: chart?.chuMenh ?? null,
+            chuThan: chart?.chuThan ?? null,
+            occupiesPalace: false,
+            policy: 'GOVERNS_IS_NEVER_OCCUPIES',
+            interpretiveStatus: 'CALCULATED_FACT_ONLY_NOT_HOSTED_STAR',
+        },
+        chuMenh: chart?.chuMenh ?? null, chuThan: chart?.chuThan ?? null,
+        structuralAlignment: {
+            menhFunctionId: 'menh',
+            thanCuFunctionId: than?.functionId ?? null,
+            coLocatedWithMenh: Boolean(than?.isMenh),
+            cucName: chart?.cuc?.name ?? null,
+            cucNumber: chart?.cuc?.number ?? null,
+            menhCucRelation: chart?.cucKhacMenh ?? null,
+            governsNeverOccupiesEnforced: true,
+        },
+        citedUnitIds: [...citedUnitMap.keys()],
+        citedUnits: [...citedUnitMap.values()],
         causalRelation: 'NOT_ASSERTED', interpretation: null,
     };
 }
 
 /** Phúc–Tài–Quan: released-unit references per palace and computed geometry only. */
 export function buildPhucTaiQuanLinkage(byFn) {
-    const rel = (fn) => byFn[fn]?.structure?.relations ?? null;
+    const rel = (fn) => byFn?.[fn]?.structure?.relations ?? null;
     const menhTamHop = rel('menh')?.tamHop ?? [];
+    const triadPalaceIds = ['phuc_duc', 'tai_bach', 'quan_loc'];
+    const frameIds = ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'];
+    const palaces = frameIds.map((fn) => slot(byFn, fn));
+    const byPalace = Object.fromEntries(palaces.map((s) => [s.functionId, s]));
+    const triadPalaces = triadPalaceIds.map((fn) => byPalace[fn]);
+    const coveredTriadPalaceIds = triadPalaces.filter((p) => p.hasReleasedReading).map((p) => p.functionId);
+    const uncoveredTriadPalaceIds = triadPalaces.filter((p) => !p.hasReleasedReading).map((p) => p.functionId);
+    const triadCitedUnits = triadPalaces.flatMap((p) => p.citedUnits);
+    const allFrameCitedUnits = palaces.flatMap((p) => p.citedUnits);
     return {
         labelVi: SECTION_LABELS_VI.phucTaiQuan,
-        palaces: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].map((fn) => slot(byFn, fn)),
+        palaces,
+        triadPalaceIds,
+        triadPalaces,
+        byPalace,
+        coverageSummary: {
+            coveredTriadPalaceIds,
+            uncoveredTriadPalaceIds,
+            triadCoveredCount: coveredTriadPalaceIds.length,
+            triadTotalPalaces: 3,
+            triadCoverageStatus: coveredTriadPalaceIds.length === 3
+                ? 'FULL_TRIAD_COVERED'
+                : coveredTriadPalaceIds.length > 0
+                    ? 'PARTIAL_TRIAD_COVERED'
+                    : 'NO_TRIAD_RELEASED_UNITS',
+        },
+        citedUnitIds: [...new Set(triadCitedUnits.map((u) => u.unitId))],
+        contentDigests: [...new Set(triadCitedUnits.map((u) => u.contentDigest))],
+        citedUnits: triadCitedUnits,
+        allFrameCitedUnitIds: [...new Set(allFrameCitedUnits.map((u) => u.unitId))],
         geometry: {
             taiQuanInMenhTamHop: ['tai_bach', 'quan_loc'].every((fn) => menhTamHop.includes(fn)),
             phucDucOpposite: rel('phuc_duc')?.xungChieu ?? null,
             phucDucTamHop: rel('phuc_duc')?.tamHop ?? [],
             relation: 'GEOMETRY_ONLY',
         },
-        causalRelation: 'NOT_ASSERTED', interpretation: null,
+        causalRelation: 'NOT_ASSERTED', method: 'NONE', interpretation: null,
     };
 }
 
 // ---- formationsV3 structural linkage ------------------------------------------------------------------------------
 const LIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED', 'CONTESTED']);
+const D2_REQUIRED_KEYS = Object.freeze(['MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT']);
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 let cached = null;
+export const getCachedFormationEvaluator = () => cached;
 /** Default evaluator: the registered formationsV3 V1 definitions on an engine-cast chart. Loaded lazily and once. */
 export async function defaultFormationEvaluator() {
     if (cached) return cached;
@@ -175,6 +299,52 @@ export async function defaultFormationEvaluator() {
 }
 
 /**
+ * Deterministic linkage hook for authorized released formations.
+ * Fails closed (`status: 'INACTIVE_PENDING_D2_AND_RELEASE', releasedFormationIds: [], citedUnitIds: []`)
+ * whenever any D-2 decision key (`D2-STRUCT`, `D2-DIGEST`, `D2-UNIT`) is inactive or no authorized digest-bound
+ * released formations match the chart's served units. Never emits unsourced formation prose.
+ */
+export function buildControlledFormationLinkage(formationLinkage, active = null, evidenceIndex = [], releasedFormations = []) {
+    const keys = Array.isArray(active) ? new Set(active) : null;
+    const d2Active = Boolean(keys && D2_REQUIRED_KEYS.every((k) => keys.has(k)));
+    const servedUnitIds = new Set((evidenceIndex ?? []).map((e) => e.unitId).filter(Boolean));
+    const appliedDefinitions = new Set((formationLinkage?.items ?? []).filter((f) => f.status === 'APPLIES').map((f) => f.definitionId));
+    const linkedFormations = [];
+    if (d2Active && Array.isArray(releasedFormations) && releasedFormations.length > 0) {
+        for (const candidate of releasedFormations) {
+            if (!candidate || typeof candidate.formationId !== 'string' || !candidate.formationId.length) continue;
+            if (typeof candidate.contentDigest !== 'string' || !candidate.contentDigest.length) continue;
+            if (candidate.publication && candidate.publication !== 'released') continue;
+            if (candidate.definitionId && appliedDefinitions.size > 0 && !appliedDefinitions.has(candidate.definitionId)) continue;
+            const unitIds = Array.isArray(candidate.citedUnitIds) ? candidate.citedUnitIds.filter((u) => typeof u === 'string' && servedUnitIds.has(u)) : [];
+            if (!unitIds.length || unitIds.length !== (candidate.citedUnitIds?.length ?? 0)) continue;
+            linkedFormations.push({
+                formationId: candidate.formationId,
+                definitionId: candidate.definitionId ?? null,
+                contentDigest: candidate.contentDigest,
+                citedUnitIds: [...unitIds],
+                sourceAttribution: typeof candidate.sourceAttribution === 'string' ? candidate.sourceAttribution : 'RELEASED_FORMATION_RECORD',
+                unsourcedProseAllowed: false,
+            });
+        }
+    }
+    const releasedFormationIds = linkedFormations.map((f) => f.formationId);
+    const citedUnitIds = [...new Set(linkedFormations.flatMap((f) => f.citedUnitIds))];
+    return {
+        status: linkedFormations.length > 0 ? 'ACTIVE_LINKED' : 'INACTIVE_PENDING_D2_AND_RELEASE',
+        releasedFormationIds,
+        citedUnitIds,
+        d2Active,
+        linkedFormations,
+        structuralEvaluationStatus: formationLinkage?.status ?? 'NOT_EVALUABLE',
+        d2Authority: formationLinkage?.d2Authority ?? null,
+        unsourcedProseAllowed: false,
+        interpretationAllowed: false,
+        interpretation: null,
+    };
+}
+
+/**
  * Structure only: each registered definition with its status and anchor palaces, interpretationAllowed false. Any failure
  * is NOT_EVALUABLE, never a negative. `palaceLinks` lists, per function palace, the live definitions anchored there.
  */
@@ -187,23 +357,99 @@ export function buildFormationLinkage(chart, evaluator, active = null) {
         anchors: [...(r.anchors ?? [])], matchedAnchors: [...(r.matchedAnchors ?? [])], reasonCodes: [...(r.reasonCodes ?? [])],
         structureOnly: true, interpretationAllowed: false, interpretation: null,
     }));
-    const palaceLinks = Object.fromEntries(chart.palaces.map((p) => [p.functionId, items.filter((f) => LIVE.has(f.status) && f.anchors.includes(p.functionId))
+    const palaceLinks = Object.fromEntries((chart?.palaces ?? []).map((p) => [p.functionId, items.filter((f) => LIVE.has(f.status) && f.anchors.includes(p.functionId))
         .map((f) => ({ definitionId: f.definitionId, usage: f.usage, status: f.status, anchorMatched: f.matchedAnchors.includes(p.functionId), interpretationAllowed: false }))]));
     const keys = Array.isArray(active) ? new Set(active) : null;
     const d2Status = (key) => (!keys ? 'UNKNOWN_NO_CAPABILITY' : keys.has(key) ? 'ACTIVE' : 'NOT_ADOPTED');
+    const d2Authority = {
+        contract: 'D2-FORMATION-AUTHORITY/v1',
+        decisions: {
+            struct: { decision: 'MDC-D2/1#D2-STRUCT', status: d2Status('MDC-D2/1#D2-STRUCT') },
+            digest: { decision: 'MDC-D2/1#D2-DIGEST', status: d2Status('MDC-D2/1#D2-DIGEST') },
+            unit: { decision: 'MDC-D2/1#D2-UNIT', status: d2Status('MDC-D2/1#D2-UNIT') },
+        },
+        proseEligibility: 'WITHHELD',
+    };
     return {
         labelVi: SECTION_LABELS_VI.formationLinkage, status: raw.status, reasonCodes: [...(raw.reasonCodes ?? [])],
         scope: 'REGISTERED_V1_DEFINITIONS_NATAL', items, palaceLinks,
-        d2Authority: {
-            contract: 'D2-FORMATION-AUTHORITY/v1',
-            decisions: {
-                struct: { decision: 'MDC-D2/1#D2-STRUCT', status: d2Status('MDC-D2/1#D2-STRUCT') },
-                digest: { decision: 'MDC-D2/1#D2-DIGEST', status: d2Status('MDC-D2/1#D2-DIGEST') },
-                unit: { decision: 'MDC-D2/1#D2-UNIT', status: d2Status('MDC-D2/1#D2-UNIT') },
-            },
-            proseEligibility: 'WITHHELD',
+        d2Authority,
+        releaseLinkage: {
+            status: 'INACTIVE_PENDING_D2_AND_RELEASE',
+            releasedFormationIds: [],
+            citedUnitIds: [],
         },
+        releasedFormationIds: [],
+        citedUnitIds: [],
         interpretationAllowed: false, interpretation: null,
+    };
+}
+
+/**
+ * Helper to compute explicit countervailing polarity pairs across a set of cited units (e.g., within a multi-palace section).
+ * Surfaces every pair where a `favourable` unit coexists with an `unfavourable` or `mixed` unit, without netting or scoring.
+ */
+export function buildSectionCountervailingPairs(sectionName, citedUnits) {
+    const dedup = [];
+    const seen = new Set();
+    for (const u of citedUnits ?? []) {
+        if (!u?.unitId || seen.has(u.unitId)) continue;
+        seen.add(u.unitId);
+        dedup.push(u);
+    }
+    const byPolarity = {
+        favourable: dedup.filter((u) => u.sourcePolarity === 'favourable').map((u) => u.unitId),
+        unfavourable: dedup.filter((u) => u.sourcePolarity === 'unfavourable').map((u) => u.unitId),
+        mixed: dedup.filter((u) => u.sourcePolarity === 'mixed').map((u) => u.unitId),
+        neutral: dedup.filter((u) => u.sourcePolarity === 'neutral').map((u) => u.unitId),
+    };
+    const favs = dedup.filter((u) => u.sourcePolarity === 'favourable');
+    const counters = dedup.filter((u) => u.sourcePolarity === 'unfavourable' || u.sourcePolarity === 'mixed');
+    const pairs = [];
+    for (const f of favs) {
+        for (const c of counters) {
+            if (f.unitId === c.unitId) continue;
+            pairs.push({
+                pairId: `cv:${sectionName}:${f.unitId}|${c.unitId}`,
+                section: sectionName,
+                favourable: {
+                    unitId: f.unitId,
+                    evidenceId: f.evidenceId,
+                    starId: f.starId,
+                    palace: f.palace ?? f.palaceId,
+                    sourcePolarity: f.sourcePolarity,
+                    contentDigest: f.contentDigest,
+                    sourceAttribution: f.sourceAttribution,
+                },
+                countervailing: {
+                    unitId: c.unitId,
+                    evidenceId: c.evidenceId,
+                    starId: c.starId,
+                    palace: c.palace ?? c.palaceId,
+                    sourcePolarity: c.sourcePolarity,
+                    contentDigest: c.contentDigest,
+                    sourceAttribution: c.sourceAttribution,
+                },
+                polarities: [f.sourcePolarity, c.sourcePolarity],
+                crossPalace: (f.palace ?? f.palaceId) !== (c.palace ?? c.palaceId),
+                contradiction: false,
+                netted: false,
+                winner: null,
+                bothSidesPreserved: true,
+            });
+        }
+    }
+    const polaritiesPresent = Object.entries(byPolarity).filter(([, ids]) => ids.length > 0).map(([k]) => k);
+    return {
+        section: sectionName,
+        hasCountervailingPolarity: pairs.length > 0,
+        hasStrictOppositePolarity: byPolarity.favourable.length > 0 && byPolarity.unfavourable.length > 0,
+        polaritiesPresent,
+        byPolarity,
+        countervailingPairs: pairs,
+        netting: false,
+        bothSidesKept: true,
+        winner: null,
     };
 }
 
@@ -213,7 +459,7 @@ export function buildFormationLinkage(chart, evaluator, active = null) {
  * combining, weighting or asserting causation (D4-R5, D4-R6).
  */
 export function buildTamPhuongTuChinhLinkage(byFn, functionId = 'menh') {
-    const focal = byFn[functionId];
+    const focal = byFn?.[functionId];
     const rel = focal?.structure?.relations ?? null;
     const xungChieuFn = rel?.xungChieu ?? null;
     const tamHopFns = (rel?.tamHop ?? []).filter(Boolean);
@@ -223,13 +469,26 @@ export function buildTamPhuongTuChinhLinkage(byFn, functionId = 'menh') {
         : functionId === 'tat_ach'
             ? { sourceRef: 'J2:664', sequence: ['menh', 'tat_ach'], role: 'PRESENTATION_ORDER_METADATA_ONLY' }
             : null;
+    const banCung = slot(byFn, functionId, { relationRole: 'BAN_CUNG' });
+    const xungChieu = xungChieuFn ? slot(byFn, xungChieuFn, { relationRole: 'XUNG_CHIEU' }) : null;
+    const tamHop = tamHopFns.map((fn) => slot(byFn, fn, { relationRole: 'TAM_HOP' }));
+    const frameSlots = [banCung, ...tamHop, ...(xungChieu ? [xungChieu] : [])];
+    const byPalace = Object.fromEntries(frameSlots.map((s) => [s.functionId, s]));
+    const citedUnits = frameSlots.flatMap((s) => s.citedUnits.map((u) => ({ ...u, relationRole: s.relationRole })));
+    const countervailingPolarity = buildSectionCountervailingPairs('tamPhuongTuChinh', citedUnits);
     return {
         labelVi: SECTION_LABELS_VI.tamPhuongTuChinh,
         focalFunctionId: functionId,
-        banCung: slot(byFn, functionId),
-        xungChieu: xungChieuFn ? slot(byFn, xungChieuFn, { relationRole: 'XUNG_CHIEU' }) : null,
-        tamHop: tamHopFns.map((fn) => slot(byFn, fn, { relationRole: 'TAM_HOP' })),
+        framePalaceIds: [functionId, ...tamPhuongFns],
+        banCung,
+        xungChieu,
+        tamHop,
+        byPalace,
         tamPhuongTuChinhPalaces: [functionId, ...tamPhuongFns],
+        citedUnitIds: [...new Set(citedUnits.map((u) => u.unitId))],
+        contentDigests: [...new Set(citedUnits.map((u) => u.contentDigest))],
+        citedUnits,
+        countervailingPolarity,
         readingOrderHint,
         geometry: {
             xungChieu: xungChieuFn,
@@ -268,6 +527,170 @@ export function buildAttributionSummary(evidenceIndex) {
         byDecisionKey: Object.fromEntries([...byDecisionMap.entries()].sort(([a], [b]) => a.localeCompare(b))),
         crossSourceMerge: 'FORBIDDEN',
         method: 'NONE',
+    };
+}
+
+/**
+ * Complete digest-bound evidence attribution record for every released unit cited in the synthesis.
+ * Explicitly binds `unitId`, `starId`, `palace`, `contentDigest`, `sourceAttribution`, and `decisionsServedUnder`.
+ */
+export function buildEvidenceAttribution(evidenceIndex, sectionUnitIds = {}) {
+    const entries = (evidenceIndex ?? []).map((item) => {
+        const citedInSections = Object.entries(sectionUnitIds)
+            .filter(([, ids]) => Array.isArray(ids) && ids.includes(item.unitId))
+            .map(([sec]) => sec)
+            .sort();
+        const decisionsServedUnder = Array.isArray(item.decisionsServedUnder)
+            ? [...item.decisionsServedUnder]
+            : (Array.isArray(item.servedUnder) ? [...item.servedUnder] : []);
+        return {
+            unitId: item.unitId,
+            evidenceId: item.evidenceId,
+            candidateId: item.candidateId ?? null,
+            starId: item.starId ?? null,
+            palace: item.homeFunctionId ?? item.palace ?? null,
+            palaceId: item.homeFunctionId ?? item.palaceId ?? null,
+            homeFunctionId: item.homeFunctionId ?? null,
+            hostCategory: item.hostCategory ?? null,
+            sourcePolarity: item.sourcePolarity ?? 'UNKNOWN',
+            contentDigest: item.contentDigest ?? null,
+            sourceAttribution: item.sourceAttribution ?? item.attributionVi ?? item.sourceDisclosureVi ?? 'UNSPECIFIED_SOURCE',
+            attributionVi: item.attributionVi ?? null,
+            sourceDisclosureVi: item.sourceDisclosureVi ?? null,
+            decisionsServedUnder,
+            servedUnder: Array.isArray(item.servedUnder) ? [...item.servedUnder] : null,
+            citedInSections,
+            citedBy: Array.isArray(item.citedBy) ? [...item.citedBy] : [],
+        };
+    });
+    const byUnitId = Object.fromEntries(entries.map((e) => [e.unitId, e]));
+    const byPalace = {};
+    const byDecisionKey = {};
+    for (const e of entries) {
+        if (e.palace) {
+            if (!byPalace[e.palace]) byPalace[e.palace] = [];
+            byPalace[e.palace].push(e.unitId);
+        }
+        for (const dec of e.decisionsServedUnder) {
+            if (!byDecisionKey[dec]) byDecisionKey[dec] = [];
+            byDecisionKey[dec].push(e.unitId);
+        }
+    }
+    return {
+        totalCitedUnits: entries.length,
+        allDigestBound: entries.every((e) => typeof e.contentDigest === 'string' && e.contentDigest.length > 0),
+        crossSourceMerge: 'FORBIDDEN',
+        entries,
+        units: entries,
+        byUnitId,
+        byPalace,
+        byDecisionKey,
+    };
+}
+
+/**
+ * Unresolved and countervailing conditions across Mệnh–Thân–Cục, Phúc–Tài–Quan, Tam Phương Tứ Chính, and all 12 palaces.
+ * Surfaces both favourable and unfavourable/mixed polarities without netting or numerical scoring, plus unresolved/unreleased notices.
+ */
+export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQuan, tamPhuongTuChinh) {
+    const mtcPairs = buildSectionCountervailingPairs('menhThanCuc', menhThanCuc?.citedUnits ?? []);
+    const ptqFrameUnits = (phucTaiQuan?.palaces ?? []).flatMap((p) => p.citedUnits ?? []);
+    const ptqPairs = buildSectionCountervailingPairs('phucTaiQuan', ptqFrameUnits);
+    const tptcPairs = buildSectionCountervailingPairs('tamPhuongTuChinh', tamPhuongTuChinh?.citedUnits ?? []);
+    const bySection = {
+        menhThanCuc: mtcPairs,
+        phucTaiQuan: ptqPairs,
+        tamPhuongTuChinh: tptcPairs,
+    };
+    const countervailingPairs = [
+        ...mtcPairs.countervailingPairs,
+        ...ptqPairs.countervailingPairs,
+        ...tptcPairs.countervailingPairs,
+    ];
+    const palaceCountervailingGroups = (palaces ?? []).flatMap((p) => p.groups?.countervailing ?? []);
+    const unresolvedConditions = (palaces ?? []).flatMap((p) => (p.groups?.unresolved ?? []).map((u) => ({
+        palace: p.functionId,
+        functionId: p.functionId,
+        ...u,
+    })));
+    const undeterminedUnits = unresolvedConditions.filter((u) => u.kind === 'AUTHORIZED_RECORD_UNDETERMINED');
+    const unreleasedPalaceNotices = (palaces ?? []).filter((p) => !(p.evidence?.length > 0)).map((p) => ({
+        palace: p.functionId,
+        functionId: p.functionId,
+        status: 'UNRELEASED_OR_NO_APPLICABLE_UNIT',
+        textVi: GAP_TEXT_VI,
+        voChinhDieu: Boolean(p.structure?.voChinhDieu),
+    }));
+    return {
+        hasCountervailingPairs: countervailingPairs.length > 0 || palaceCountervailingGroups.length > 0,
+        countervailingPairs,
+        bySection,
+        palaceCountervailingGroups,
+        unresolvedConditions,
+        undeterminedUnits,
+        unreleasedPalaceNotices,
+        netting: false,
+        polarityNetting: 'FORBIDDEN',
+        numericScoring: 'FORBIDDEN',
+        bothSidesKept: true,
+        winner: null,
+    };
+}
+
+export const D4_GOVERNANCE_GUARD = Object.freeze({
+    unrestrictedProseAllowed: false,
+    numericScoringAllowed: false,
+    polarityNettingAllowed: false,
+    requiresReleasedDigestBoundEvidence: true,
+});
+
+export function buildD4ContractBoundary(active = null) {
+    const known = Array.isArray(active);
+    const d4Active = Boolean(known && (active.includes('MDC-D4/1#D4-A') || active.some((k) => k.startsWith('D4-SYNTHESIS-METHOD/'))));
+    return {
+        contract: 'D4-SYNTHESIS-METHOD/v1',
+        decision: 'MDC-D4/1#D4-A',
+        status: !known ? 'UNKNOWN_NO_CAPABILITY' : d4Active ? 'ACTIVE' : 'NOT_ADOPTED',
+        d4Active,
+        ...D4_GOVERNANCE_GUARD,
+        crossSourceMergeAllowed: false,
+        entailmentContractStatus: 'NOT_ADOPTED',
+        perClaimDigestReviewStatus: 'NOT_PERFORMED',
+        method: 'NONE',
+        interpretation: null,
+        publication: 'WITHHELD',
+    };
+}
+
+/**
+ * Wave 5 Minimal Controlled M6 Synthesis builder over authorized released units.
+ */
+export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, formationLinkage = null, evidenceIndex = [], active = null, releasedFormations = [] } = {}) {
+    const menhThanCuc = buildMenhThanCuc(chart, byFn);
+    const phucTaiQuan = buildPhucTaiQuanLinkage(byFn);
+    const tamPhuongTuChinh = buildTamPhuongTuChinhLinkage(byFn, 'menh');
+    const controlledFormationLinkage = buildControlledFormationLinkage(formationLinkage, active, evidenceIndex, releasedFormations);
+    const evidenceAttribution = buildEvidenceAttribution(evidenceIndex, {
+        menhThanCuc: menhThanCuc.citedUnitIds,
+        phucTaiQuan: phucTaiQuan.allFrameCitedUnitIds,
+        tamPhuongTuChinh: tamPhuongTuChinh.citedUnitIds,
+    });
+    const unresolvedAndCountervailing = buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQuan, tamPhuongTuChinh);
+    const d4GovernanceGuard = { ...D4_GOVERNANCE_GUARD };
+    const d4ContractBoundary = buildD4ContractBoundary(active);
+    return {
+        menhThanCuc,
+        phucTaiQuan,
+        tamPhuongTuChinh,
+        formationLinkage: controlledFormationLinkage,
+        evidenceAttribution,
+        unresolvedAndCountervailing,
+        d4GovernanceGuard,
+        d4ContractBoundary,
+        controlledSynthesisPolicy: d4ContractBoundary,
+        method: 'NONE',
+        interpretation: null,
+        publication: 'WITHHELD',
     };
 }
 
@@ -356,3 +779,4 @@ export function buildFourLayerLimitations(palaces, formationLinkage, active = nu
         },
     };
 }
+

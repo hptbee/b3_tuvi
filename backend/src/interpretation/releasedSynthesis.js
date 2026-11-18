@@ -22,14 +22,19 @@ import { requiredPairPeerOf } from '../knowledge/v3Release/v3Content.js';
 import { DK, P2BR_DN_PALACES } from '../knowledge/semantics/domainContracts/contracts.js';
 import { interpretChart } from './pipeline.js';
 import { publicAnalysis } from './publicAnalysis.js';
-import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, countervailingGroup, buildEvidenceIndex, buildAttributionSummary,
+import { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, D4_GOVERNANCE_GUARD, countervailingGroup, buildEvidenceIndex, buildAttributionSummary,
     buildMenhThanCuc, buildPhucTaiQuanLinkage, buildTamPhuongTuChinhLinkage, buildTemporalReadiness, buildFourLayerLimitations,
-    buildFormationLinkage, defaultFormationEvaluator } from './releasedSynthesisSections.js';
+    buildFormationLinkage, buildControlledFormationLinkage, buildEvidenceAttribution, buildUnresolvedAndCountervailing,
+    buildD4ContractBoundary, buildWave5ControlledSynthesis, defaultFormationEvaluator, getCachedFormationEvaluator } from './releasedSynthesisSections.js';
 
 export const RELEASED_SYNTHESIS_SCHEMA = 'b3.private-released-synthesis/1';
 /** The only Vietnamese this layer authors: a fixed gap marker, never a reading. */
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
-export { GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI };
+export {
+    GROUP_LABELS_VI, SECTION_LABELS_VI, POLARITY_LABELS_VI, D4_GOVERNANCE_GUARD,
+    buildControlledFormationLinkage, buildEvidenceAttribution, buildUnresolvedAndCountervailing,
+    buildD4ContractBoundary, buildWave5ControlledSynthesis,
+};
 export const GROUPS = Object.freeze(['majorStarHosted', 'supporting', 'countervailing', 'conditional', 'unresolved', 'periodDependent']);
 /** MDC-P2SETS/1 S2 (P2-SISHA): 擎羊, 陀羅, 火星, 鈴星, presence in the palace itself. */
 const SISHA_MEMBERS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh']);
@@ -50,15 +55,18 @@ const deepFreeze = (v) => { if (v && typeof v === 'object' && !Object.isFrozen(v
 const copy = (v) => JSON.parse(JSON.stringify(v));
 
 function refused(code) {
-    return deepFreeze({ schema: RELEASED_SYNTHESIS_SCHEMA, ok: false, code, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION, palaces: [], wholeChart: null });
+    return deepFreeze({ schema: RELEASED_SYNTHESIS_SCHEMA, ok: false, code, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION, palaces: [], wholeChart: null, wave5ControlledSynthesis: null });
 }
 
+let cachedDefaultRuntimes = null;
 async function defaultRuntimes() {
+    if (cachedDefaultRuntimes) return cachedDefaultRuntimes;
     const [{ defaultV3Release }, { defaultSupportingStarRelease }] = await Promise.all([
         import('../knowledge/v3Release/v3Runtime.js'),
         import('../knowledge/stars/supportingStarRelease.js'),
     ]);
-    return { v3Runtime: defaultV3Release, supportingRuntime: defaultSupportingStarRelease };
+    cachedDefaultRuntimes = { v3Runtime: defaultV3Release, supportingRuntime: defaultSupportingStarRelease };
+    return cachedDefaultRuntimes;
 }
 
 /** Function-palace id of a branch on this chart, or null. */
@@ -257,6 +265,247 @@ function generalKnowledgeRefs(palace, supportingRuntime) {
     return out;
 }
 
+function inertV3Runtime(activeDecisions = []) {
+    const active = Array.isArray(activeDecisions) ? [...activeDecisions] : null;
+    return {
+        activeDecisionIds: () => active,
+        authorizedSelections: () => [],
+        interpretIdentified: () => ({
+            response: { availability: 'none_released', interpretations: [] },
+            served: [],
+            undetermined: [],
+            traceStatus: 'COMPLETE',
+        }),
+    };
+}
+
+function evaluateChartSynthesisSync(chart, birth, { v3Runtime, supportingRuntime = null, formationEvaluator = null, releasedFormations = [] } = {}) {
+    const analysis = interpretChart(chart);
+    if (!analysis.ok) return refused('STRUCTURE_UNAVAILABLE');
+    const structure = publicAnalysis(analysis);
+    const reported = typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null;
+    const active = Array.isArray(reported) ? [...reported] : null;
+    const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
+    const keyStatus = (key) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.includes(key) ? 'ACTIVE' : 'INACTIVE');
+    const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
+    const seen = new Set(), alsoSurfaced = [];
+    const evidenceIndex = new Map();
+    const formationLinkage = buildFormationLinkage(chart, formationEvaluator, active);
+    const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
+        const palace = chart.palaces.find((p) => p.functionId === functionId);
+        if (!palace) throw Error('MISSING_PALACE');
+        const statement = structure.statements.find((s) => s.statementId === `palace:${functionId}`);
+        const { evidence, unresolved, gaps, readings } = evaluatePalace(chart, palace, birth, v3Runtime, authorized, seen, alsoSurfaced);
+        const facts = structureOf(chart, palace, statement, active, readings);
+        if (facts.voChinhDieu) unresolved.push({ kind: 'VO_CHINH_DIEU_BORROWING', status: 'UNRESOLVED_D5' });
+        if (facts.formations.length) unresolved.push({ kind: 'FORMATION_STRUCTURE_ONLY', catalogIds: facts.formations.map((f) => f.catalogId) });
+        // One disclosure per chính tinh whose applicable brightness authority leaves its leaves UNRESOLVED, naming that authority.
+        for (const st of facts.stars.filter((x) => x.brightnessAuthority?.leafOutcome === LEAF_OUTCOME.UNRESOLVED)) {
+            const a = st.brightnessAuthority;
+            unresolved.push({ kind: a.scopeReason === 'DN_GRADE_OPEN' ? 'BRIGHTNESS_DN_OUT_OF_SCOPE' : 'BRIGHTNESS_PROFILE_INACTIVE',
+                starId: st.starId, authority: a.authority, decisions: [...a.decisions], decisionStatus: a.decisionStatus, leafOutcome: a.leafOutcome });
+        }
+        for (const e of evidence) evidenceIndex.set(e.evidenceId, functionId);
+        const sectionIntroRefs = functionId === 'tu_tuc' ? ['J2:601', 'J2:604'] : functionId === 'tat_ach' ? ['J2:663', 'J2:664'] : [];
+        return {
+            functionId, structure: facts, evidence,
+            groups: groupPalaceEvidence(evidence, unresolved, functionId),
+            groupLabelsVi: GROUP_LABELS_VI,
+            formationLinks: formationLinkage.palaceLinks[functionId] ?? [],
+            presentationOrder: {
+                contract: 'D4-SYNTHESIS-METHOD/v1',
+                decision: DK.D4_A,
+                status: status(DK.D4_A, 'ACTIVE', 'NOT_ADOPTED'),
+                sectionIntroFirst: sectionIntroRefs.length > 0,
+                sectionIntroRefs,
+                readingSequence: functionId === 'tu_tuc'
+                    ? ['own_palace', 'opposite_palace', 'tam_phuong_tu_chinh']
+                    : functionId === 'tat_ach'
+                        ? ['menh_palace', 'own_palace']
+                        : ['own_palace'],
+                precedenceEffect: 'NONE',
+            },
+            gaps: evidence.length ? gaps : [{ code: 'NO_RELEASED_READING_IN_PALACE', textVi: GAP_TEXT_VI }, ...gaps],
+            generalKnowledgeRefs: generalKnowledgeRefs(palace, supportingRuntime),
+            method: 'NONE', interpretation: null, publication: PUBLICATION,
+        };
+    });
+    const byFn = Object.fromEntries(palaces.map((p) => [p.functionId, p]));
+    for (const p of palaces) p.tamPhuongTuChinhLinkage = buildTamPhuongTuChinhLinkage(byFn, p.functionId);
+    // Cross-palace references: evidence present in a palace's tam phương tứ chính, and declared pair peers. References only.
+    const crossPalace = palaces.map((p) => ({
+        functionId: p.functionId,
+        tamPhuongEvidence: (p.structure.relations?.tamPhuongTuChinh ?? []).filter(Boolean)
+            .map((fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId) })).filter((x) => x.evidenceIds.length),
+        pairPeers: p.evidence.filter((e) => e.requiredPairPeer).map((e) => {
+            const peerId = `unit:${e.requiredPairPeer}`;
+            return { evidenceId: e.evidenceId, peerEvidenceId: peerId, peerServed: evidenceIndex.has(peerId), peerFunctionId: evidenceIndex.get(peerId) ?? null };
+        }),
+        causalRelation: 'NOT_ASSERTED',
+    }));
+    const menh = chart.palaces.find((p) => p.isMenh), than = chart.palaces.find((p) => p.isThan);
+    const link = (fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId), hasReleasedReading: byFn[fn].evidence.length > 0 });
+    const tamHopOfMenh = relationsOf(chart, menh)?.tamHop ?? [];
+    const menhThanCuc = buildMenhThanCuc(chart, byFn);
+    const builtEvidenceIndex = buildEvidenceIndex(palaces, crossPalace, { menhThanCuc: [...menhThanCuc.menh.evidenceIds, ...menhThanCuc.than.evidenceIds],
+        phucTaiQuan: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].flatMap((fn) => byFn[fn].evidence.map((e) => e.evidenceId)) }, alsoSurfaced);
+    const wave5ControlledSynthesis = buildWave5ControlledSynthesis({
+        chart,
+        palaces,
+        byFn,
+        formationLinkage,
+        evidenceIndex: builtEvidenceIndex,
+        active,
+        releasedFormations,
+    });
+    const wholeChart = {
+        menh: { functionId: 'menh', branchName: menh?.branchName ?? null },
+        than: { functionId: than?.functionId ?? null, branchName: than?.branchName ?? null, overlay: true, coLocatedWithMenh: Boolean(than?.isMenh) },
+        calculatedFacts: {
+            cuc: chart.cuc ? copy(chart.cuc) : null, banMenh: chart.banMenh ?? null, menhCucRelation: chart.cucKhacMenh ?? null,
+            amDuong: chart.amDuong ?? null, thuanLy: chart.thuanLy ?? null, chuMenh: chart.chuMenh ?? null, chuThan: chart.chuThan ?? null,
+            factStatus: 'CALCULATED', interpretation: null, interpretiveStatus: 'NO_RELEASED_UNIT',
+        },
+        phucTaiQuan: {
+            palaces: ['menh', 'tai_bach', 'quan_loc', 'phuc_duc'].map(link),
+            taiQuanInMenhTamHop: ['tai_bach', 'quan_loc'].every((fn) => tamHopOfMenh.includes(fn)),
+            phucDucOpposite: byFn.phuc_duc.structure.relations?.xungChieu ?? null,
+            causalRelation: 'NOT_ASSERTED', interpretation: null,
+        },
+        crossPalace,
+        menhThanCuc,
+        phucTaiQuanLinkage: wave5ControlledSynthesis.phucTaiQuan,
+        tamPhuongTuChinhLinkage: wave5ControlledSynthesis.tamPhuongTuChinh,
+        formationLinkage: (({ palaceLinks, ...rest }) => rest)(formationLinkage),
+        evidenceIndex: builtEvidenceIndex,
+        attributionSummary: buildAttributionSummary(builtEvidenceIndex),
+        evidenceAttribution: wave5ControlledSynthesis.evidenceAttribution,
+        countervailingGroups: palaces.flatMap((p) => p.groups.countervailing),
+        unresolvedAndCountervailing: wave5ControlledSynthesis.unresolvedAndCountervailing,
+        d4GovernanceGuard: wave5ControlledSynthesis.d4GovernanceGuard,
+        d4ContractBoundary: wave5ControlledSynthesis.d4ContractBoundary,
+        controlledSynthesisPolicy: wave5ControlledSynthesis.controlledSynthesisPolicy,
+        wave5ControlledSynthesis,
+        sectionLabelsVi: SECTION_LABELS_VI,
+        gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
+        unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
+        periodDependent: [], periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
+        temporalReadiness: buildTemporalReadiness(active, DK.D7_LN1),
+        limitations: buildFourLayerLimitations(palaces, formationLinkage, active),
+        domain: {
+            activeDecisions: active,
+            // MDC-D4/1#D4-A is the staged AUTHORITY_V2 key for D4-SYNTHESIS-METHOD/v1 (no record or scope exists, so INACTIVE today). Metadata only.
+            d4: { contract: 'D4-SYNTHESIS-METHOD/v1', decision: DK.D4_A, status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED') },
+            d2: {
+                contract: 'D2-FORMATION-AUTHORITY/v1',
+                struct: { decision: DK.D2_STRUCT, status: keyStatus(DK.D2_STRUCT) },
+                digest: { decision: DK.D2_DIGEST, status: keyStatus(DK.D2_DIGEST) },
+                unit: { decision: DK.D2_UNIT, status: keyStatus(DK.D2_UNIT) },
+            },
+            d5: { contract: 'D5-VCD-BORROWING/v1', status: 'UNRESOLVED_D5' },
+            d7: { contract: 'MDC-D7/1', decision: DK.D7_LN1, status: keyStatus(DK.D7_LN1) },
+            supporting: {
+                supCtx: {
+                    contract: 'MDC-SUPCTX/1',
+                    ex1: keyStatus(DK.SUP_EX1),
+                    zone: keyStatus(DK.SUP_ZONE),
+                    solo: keyStatus(DK.SUP_SOLO),
+                    xiangSheng: keyStatus(DK.SUP_XIANGSHENG),
+                },
+                supBr: { contract: 'MDC-SUPBR/1', status: keyStatus(DK.SUP_BR) },
+                supGrp: { contract: 'MDC-SUPGRP/1', decision: 'MDC-SUPGRP/1#SUP-GRP', status: keyStatus('MDC-SUPGRP/1#SUP-GRP') },
+                supSet: {
+                    contract: 'MDC-SUPSET/1',
+                    ji: keyStatus('MDC-SUPSET/1#SUP-JI'),
+                    sisha: keyStatus('MDC-SUPSET/1#SUP-SISHA'),
+                    sha: keyStatus('MDC-SUPSET/1#SUP-SHA'),
+                },
+            },
+            // Scoped: each authority has its own key and scope. A key being active never decides a chart-dependent leaf (leafOutcome).
+            brightness: {
+                menh: { authority: BRIGHTNESS_AUTHORITY.MENH_D1, decision: DK.D1, scope: ['menh'], status: keyStatus(DK.D1) },
+                menhDayNight: { authority: BRIGHTNESS_AUTHORITY.MENH_D1_DN, decision: DK.DN_COMBINED, requires: [DK.D1], scope: ['menh'], stars: ['thai_duong'], status: keyStatus(DK.DN_COMBINED) },
+                palaces: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR, decision: DK.P2_BR, scope: 'NON_MENH_FUNCTION_PALACES', excludes: ['menh'], status: keyStatus(DK.P2_BR) },
+                palaceDayNight: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN, decision: DK.P2_BR_DN, requires: [DK.P2_BR], scope: [...P2BR_DN_PALACES], stars: ['thai_duong'], status: keyStatus(DK.P2_BR_DN) },
+                displayLabels: { decision: DK.P2_D6_LABELS, status: keyStatus(DK.P2_D6_LABELS), displayWired: false, interpretiveEffect: 'NONE' },
+                leafOutcome: 'PER_PALACE_STAR_UNIT_LEAF',
+            },
+        },
+        method: 'NONE', interpretation: null, publication: PUBLICATION,
+    };
+    const body = {
+        schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION,
+        schoolId: chart.schoolId ?? null, palaces, wholeChart, wave5ControlledSynthesis,
+    };
+    return deepFreeze({ ...body, synthesisDigest: sha256(body) });
+}
+
+/**
+ * Deterministic Wave 5 helper returning the controlled M6 synthesis readiness structure for a cast chart,
+ * a birth input, or an already-built synthesis DTO.
+ */
+export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) {
+    if (chartOrInput?.wholeChart?.wave5ControlledSynthesis) return chartOrInput.wholeChart.wave5ControlledSynthesis;
+    if (chartOrInput?.wave5ControlledSynthesis) return chartOrInput.wave5ControlledSynthesis;
+    const rawChart = Array.isArray(chartOrInput?.palaces)
+        ? chartOrInput
+        : (Array.isArray(chartOrInput?.chart?.palaces) ? chartOrInput.chart : null);
+    let chart = rawChart;
+    let birth = { day: 15, month: 6, year: 1990, hour: 10, gender: 1 };
+    const candidateInput = options.input ?? (rawChart?.input && typeof rawChart.input === 'object' ? rawChart.input : (!rawChart ? chartOrInput : null));
+    if (candidateInput && typeof candidateInput === 'object') {
+        const parsed = validateChartInput(candidateInput);
+        if (parsed.ok) {
+            const { day, month, year, hour, gender } = parsed.value;
+            birth = { day, month, year, hour, gender };
+            if (!chart) {
+                const conversion = convertB3(birth);
+                if (conversion.ok && conversion.calendar.certainty === 'COMPUTED') {
+                    chart = normalizedChartCastOf({ ...birth, name: '' })?.chart ?? null;
+                }
+            }
+        }
+    }
+    if (!chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
+        return deepFreeze(buildWave5ControlledSynthesis({
+            chart: { palaces: [] },
+            palaces: [],
+            byFn: {},
+            formationLinkage: null,
+            evidenceIndex: [],
+            active: Array.isArray(options.activeDecisions) ? options.activeDecisions : [],
+            releasedFormations: options.releasedFormations ?? [],
+        }));
+    }
+    const v3Runtime = options.v3Runtime ?? cachedDefaultRuntimes?.v3Runtime ?? inertV3Runtime(options.activeDecisions);
+    if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
+        return deepFreeze(buildWave5ControlledSynthesis({
+            chart,
+            palaces: [],
+            byFn: {},
+            formationLinkage: null,
+            evidenceIndex: [],
+            active: Array.isArray(options.activeDecisions) ? options.activeDecisions : null,
+            releasedFormations: options.releasedFormations ?? [],
+        }));
+    }
+    const evaluated = evaluateChartSynthesisSync(chart, birth, {
+        v3Runtime,
+        supportingRuntime: options.supportingRuntime ?? cachedDefaultRuntimes?.supportingRuntime ?? null,
+        formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
+        releasedFormations: options.releasedFormations ?? [],
+    });
+    return evaluated.ok ? evaluated.wave5ControlledSynthesis : deepFreeze(buildWave5ControlledSynthesis({
+        chart,
+        palaces: [],
+        byFn: {},
+        formationLinkage: null,
+        evidenceIndex: [],
+        active: typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null,
+        releasedFormations: options.releasedFormations ?? [],
+    }));
+}
+
 /**
  * Builds the private synthesis for one birth input. Options inject runtimes (tests, alternative release sets); the defaults
  * are the server's own runtime-authorized loaders. Returns a deep-frozen DTO; never throws for chart or runtime problems.
@@ -274,148 +523,15 @@ export async function buildReleasedSynthesis(input, options = {}) {
         if (!conversion.ok || conversion.calendar.certainty !== 'COMPUTED') return refused('NOT_EVALUABLE_CALENDAR');
         const chart = normalizedChartCastOf({ ...birth, name: '' })?.chart;
         if (!chart?.ok || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
-        const analysis = interpretChart(chart);
-        if (!analysis.ok) return refused('STRUCTURE_UNAVAILABLE');
-        const structure = publicAnalysis(analysis);
-        const reported = typeof v3Runtime.activeDecisionIds === 'function' ? v3Runtime.activeDecisionIds() : null;
-        const active = Array.isArray(reported) ? [...reported] : null;
-        const status = (prefix, on, off) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.some((k) => k.startsWith(prefix)) ? on : off);
-        const keyStatus = (key) => (active === null ? 'UNKNOWN_NO_CAPABILITY' : active.includes(key) ? 'ACTIVE' : 'INACTIVE');
-        const authorized = new Set(v3Runtime.authorizedSelections().map((s) => `${s.starId}|${s.palaceId}`));
-        const seen = new Set(), alsoSurfaced = [];
-        const evidenceIndex = new Map();
         const formationEvaluator = options.formationEvaluator ?? await defaultFormationEvaluator().catch(() => null);
-        const formationLinkage = buildFormationLinkage(chart, formationEvaluator, active);
-        const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
-            const palace = chart.palaces.find((p) => p.functionId === functionId);
-            if (!palace) throw Error('MISSING_PALACE');
-            const statement = structure.statements.find((s) => s.statementId === `palace:${functionId}`);
-            const { evidence, unresolved, gaps, readings } = evaluatePalace(chart, palace, birth, v3Runtime, authorized, seen, alsoSurfaced);
-            const facts = structureOf(chart, palace, statement, active, readings);
-            if (facts.voChinhDieu) unresolved.push({ kind: 'VO_CHINH_DIEU_BORROWING', status: 'UNRESOLVED_D5' });
-            if (facts.formations.length) unresolved.push({ kind: 'FORMATION_STRUCTURE_ONLY', catalogIds: facts.formations.map((f) => f.catalogId) });
-            // One disclosure per chính tinh whose applicable brightness authority leaves its leaves UNRESOLVED, naming that authority.
-            for (const st of facts.stars.filter((x) => x.brightnessAuthority?.leafOutcome === LEAF_OUTCOME.UNRESOLVED)) {
-                const a = st.brightnessAuthority;
-                unresolved.push({ kind: a.scopeReason === 'DN_GRADE_OPEN' ? 'BRIGHTNESS_DN_OUT_OF_SCOPE' : 'BRIGHTNESS_PROFILE_INACTIVE',
-                    starId: st.starId, authority: a.authority, decisions: [...a.decisions], decisionStatus: a.decisionStatus, leafOutcome: a.leafOutcome });
-            }
-            for (const e of evidence) evidenceIndex.set(e.evidenceId, functionId);
-            const sectionIntroRefs = functionId === 'tu_tuc' ? ['J2:601', 'J2:604'] : functionId === 'tat_ach' ? ['J2:663', 'J2:664'] : [];
-            return {
-                functionId, structure: facts, evidence,
-                groups: groupPalaceEvidence(evidence, unresolved, functionId),
-                groupLabelsVi: GROUP_LABELS_VI,
-                formationLinks: formationLinkage.palaceLinks[functionId] ?? [],
-                presentationOrder: {
-                    contract: 'D4-SYNTHESIS-METHOD/v1',
-                    decision: DK.D4_A,
-                    status: status(DK.D4_A, 'ACTIVE', 'NOT_ADOPTED'),
-                    sectionIntroFirst: sectionIntroRefs.length > 0,
-                    sectionIntroRefs,
-                    readingSequence: functionId === 'tu_tuc'
-                        ? ['own_palace', 'opposite_palace', 'tam_phuong_tu_chinh']
-                        : functionId === 'tat_ach'
-                            ? ['menh_palace', 'own_palace']
-                            : ['own_palace'],
-                    precedenceEffect: 'NONE',
-                },
-                gaps: evidence.length ? gaps : [{ code: 'NO_RELEASED_READING_IN_PALACE', textVi: GAP_TEXT_VI }, ...gaps],
-                generalKnowledgeRefs: generalKnowledgeRefs(palace, supportingRuntime),
-                method: 'NONE', interpretation: null, publication: PUBLICATION,
-            };
+        return evaluateChartSynthesisSync(chart, birth, {
+            v3Runtime,
+            supportingRuntime,
+            formationEvaluator,
+            releasedFormations: options.releasedFormations ?? [],
         });
-        const byFn = Object.fromEntries(palaces.map((p) => [p.functionId, p]));
-        for (const p of palaces) p.tamPhuongTuChinhLinkage = buildTamPhuongTuChinhLinkage(byFn, p.functionId);
-        // Cross-palace references: evidence present in a palace's tam phương tứ chính, and declared pair peers. References only.
-        const crossPalace = palaces.map((p) => ({
-            functionId: p.functionId,
-            tamPhuongEvidence: (p.structure.relations?.tamPhuongTuChinh ?? []).filter(Boolean)
-                .map((fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId) })).filter((x) => x.evidenceIds.length),
-            pairPeers: p.evidence.filter((e) => e.requiredPairPeer).map((e) => {
-                const peerId = `unit:${e.requiredPairPeer}`;
-                return { evidenceId: e.evidenceId, peerEvidenceId: peerId, peerServed: evidenceIndex.has(peerId), peerFunctionId: evidenceIndex.get(peerId) ?? null };
-            }),
-            causalRelation: 'NOT_ASSERTED',
-        }));
-        const menh = chart.palaces.find((p) => p.isMenh), than = chart.palaces.find((p) => p.isThan);
-        const link = (fn) => ({ functionId: fn, evidenceIds: byFn[fn].evidence.map((e) => e.evidenceId), hasReleasedReading: byFn[fn].evidence.length > 0 });
-        const tamHopOfMenh = relationsOf(chart, menh)?.tamHop ?? [];
-        const menhThanCuc = buildMenhThanCuc(chart, byFn);
-            const builtEvidenceIndex = buildEvidenceIndex(palaces, crossPalace, { menhThanCuc: [...menhThanCuc.menh.evidenceIds, ...menhThanCuc.than.evidenceIds],
-                phucTaiQuan: ['menh', 'phuc_duc', 'tai_bach', 'quan_loc'].flatMap((fn) => byFn[fn].evidence.map((e) => e.evidenceId)) }, alsoSurfaced);
-        const wholeChart = {
-            menh: { functionId: 'menh', branchName: menh?.branchName ?? null },
-            than: { functionId: than?.functionId ?? null, branchName: than?.branchName ?? null, overlay: true, coLocatedWithMenh: Boolean(than?.isMenh) },
-            calculatedFacts: {
-                cuc: chart.cuc ? copy(chart.cuc) : null, banMenh: chart.banMenh ?? null, menhCucRelation: chart.cucKhacMenh ?? null,
-                amDuong: chart.amDuong ?? null, thuanLy: chart.thuanLy ?? null, chuMenh: chart.chuMenh ?? null, chuThan: chart.chuThan ?? null,
-                factStatus: 'CALCULATED', interpretation: null, interpretiveStatus: 'NO_RELEASED_UNIT',
-            },
-            phucTaiQuan: {
-                palaces: ['menh', 'tai_bach', 'quan_loc', 'phuc_duc'].map(link),
-                taiQuanInMenhTamHop: ['tai_bach', 'quan_loc'].every((fn) => tamHopOfMenh.includes(fn)),
-                phucDucOpposite: byFn.phuc_duc.structure.relations?.xungChieu ?? null,
-                causalRelation: 'NOT_ASSERTED', interpretation: null,
-            },
-            crossPalace,
-            menhThanCuc,
-            phucTaiQuanLinkage: buildPhucTaiQuanLinkage(byFn),
-            tamPhuongTuChinhLinkage: buildTamPhuongTuChinhLinkage(byFn, 'menh'),
-            formationLinkage: (({ palaceLinks, ...rest }) => rest)(formationLinkage),
-            evidenceIndex: builtEvidenceIndex,
-            attributionSummary: buildAttributionSummary(builtEvidenceIndex),
-            countervailingGroups: palaces.flatMap((p) => p.groups.countervailing),
-            sectionLabelsVi: SECTION_LABELS_VI,
-            gaps: palaces.filter((p) => !p.evidence.length).map((p) => ({ functionId: p.functionId, textVi: GAP_TEXT_VI })),
-            unresolvedDisclosed: palaces.flatMap((p) => p.groups.unresolved.map((u) => ({ functionId: p.functionId, ...u }))),
-            periodDependent: [], periodDependentReason: 'NO_RELEASED_TEMPORAL_UNIT',
-            temporalReadiness: buildTemporalReadiness(active, DK.D7_LN1),
-            limitations: buildFourLayerLimitations(palaces, formationLinkage, active),
-            domain: {
-                activeDecisions: active,
-                // MDC-D4/1#D4-A is the staged AUTHORITY_V2 key for D4-SYNTHESIS-METHOD/v1 (no record or scope exists, so INACTIVE today). Metadata only.
-                d4: { contract: 'D4-SYNTHESIS-METHOD/v1', decision: DK.D4_A, status: active !== null && active.includes(DK.D4_A) ? 'ACTIVE' : status('D4-SYNTHESIS-METHOD/', 'ACTIVE', 'NOT_ADOPTED') },
-                d2: {
-                    contract: 'D2-FORMATION-AUTHORITY/v1',
-                    struct: { decision: DK.D2_STRUCT, status: keyStatus(DK.D2_STRUCT) },
-                    digest: { decision: DK.D2_DIGEST, status: keyStatus(DK.D2_DIGEST) },
-                    unit: { decision: DK.D2_UNIT, status: keyStatus(DK.D2_UNIT) },
-                },
-                d5: { contract: 'D5-VCD-BORROWING/v1', status: 'UNRESOLVED_D5' },
-                d7: { contract: 'MDC-D7/1', decision: DK.D7_LN1, status: keyStatus(DK.D7_LN1) },
-                supporting: {
-                    supCtx: {
-                        contract: 'MDC-SUPCTX/1',
-                        ex1: keyStatus(DK.SUP_EX1),
-                        zone: keyStatus(DK.SUP_ZONE),
-                        solo: keyStatus(DK.SUP_SOLO),
-                        xiangSheng: keyStatus(DK.SUP_XIANGSHENG),
-                    },
-                    supBr: { contract: 'MDC-SUPBR/1', status: keyStatus(DK.SUP_BR) },
-                    supGrp: { contract: 'MDC-SUPGRP/1', decision: 'MDC-SUPGRP/1#SUP-GRP', status: keyStatus('MDC-SUPGRP/1#SUP-GRP') },
-                    supSet: {
-                        contract: 'MDC-SUPSET/1',
-                        ji: keyStatus('MDC-SUPSET/1#SUP-JI'),
-                        sisha: keyStatus('MDC-SUPSET/1#SUP-SISHA'),
-                        sha: keyStatus('MDC-SUPSET/1#SUP-SHA'),
-                    },
-                },
-                // Scoped: each authority has its own key and scope. A key being active never decides a chart-dependent leaf (leafOutcome).
-                brightness: {
-                    menh: { authority: BRIGHTNESS_AUTHORITY.MENH_D1, decision: DK.D1, scope: ['menh'], status: keyStatus(DK.D1) },
-                    menhDayNight: { authority: BRIGHTNESS_AUTHORITY.MENH_D1_DN, decision: DK.DN_COMBINED, requires: [DK.D1], scope: ['menh'], stars: ['thai_duong'], status: keyStatus(DK.DN_COMBINED) },
-                    palaces: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR, decision: DK.P2_BR, scope: 'NON_MENH_FUNCTION_PALACES', excludes: ['menh'], status: keyStatus(DK.P2_BR) },
-                    palaceDayNight: { authority: BRIGHTNESS_AUTHORITY.PALACE_P2BR_DN, decision: DK.P2_BR_DN, requires: [DK.P2_BR], scope: [...P2BR_DN_PALACES], stars: ['thai_duong'], status: keyStatus(DK.P2_BR_DN) },
-                    displayLabels: { decision: DK.P2_D6_LABELS, status: keyStatus(DK.P2_D6_LABELS), displayWired: false, interpretiveEffect: 'NONE' },
-                    leafOutcome: 'PER_PALACE_STAR_UNIT_LEAF',
-                },
-            },
-            method: 'NONE', interpretation: null, publication: PUBLICATION,
-        };
-        const body = { schema: RELEASED_SYNTHESIS_SCHEMA, ok: true, audience: 'PRIVATE_INTERNAL', publication: PUBLICATION, schoolId: chart.schoolId ?? null, palaces, wholeChart };
-        return deepFreeze({ ...body, synthesisDigest: sha256(body) });
     } catch {
         return refused('SYNTHESIS_FAILED');
     }
 }
+
