@@ -1,0 +1,92 @@
+// Barrel entrypoint for private, inert Formation AST V3-ext capabilities (`b3.formations-ast/3-ext`).
+// Zero public HTTP exposure; zero runtime wiring; publication strictly WITHHELD; interpretationAllowed strictly false.
+
+export {
+    SCHEMA_ID_V3_EXT,
+    SCHEMA_ID_V1,
+    TREE_LIMITS_V3_EXT,
+    EXT_EXTENSION_IDS,
+    V1_LEAF_OPS,
+    EXT_LEAF_OPS,
+    LEAF_OPS_V3_EXT,
+    TARGET_IDS_EXT,
+    SCHOOL_PROFILES_V3_EXT,
+    QUARANTINED_SCHOOL_PROFILE_ID,
+    DEFAULT_V1_SCHOOL_PROFILE_ID,
+    ALLOWED_LEAF_KEYS_EXT,
+    GOVERNANCE_LOCKS_V3_EXT,
+    FORBIDDEN_EVALUATIVE_TOKENS,
+    guardSafePlainData,
+    validateSchoolProfileId,
+    conventionIdsOfV3Ext,
+    validateTreeV3Ext,
+    validateDefinitionV3Ext,
+    createInertSpecProbeToken,
+    isInertSpecProbeToken,
+    resolveV3ExtAuthorityGates,
+} from './schemaAndAuthority.js';
+
+export {
+    DEFAULT_SCHOOL_PROFILE_ID,
+    KNOWN_SCHOOL_PROFILES_V3_EXT,
+    FORBIDDEN_SCHOOL_PROFILES_V3_EXT,
+    TARGET_IDS_V3_EXT,
+    BASIC_EXT_LEAF_OPS,
+    ALLOWED_BASIC_EXT_LEAF_KEYS,
+    prepareFormationChartV3Ext,
+    inspectFormationChartV3Ext,
+    formationChartRecordV3Ext,
+    resolveTargetPalaceV3Ext,
+    evaluateSoleMajorLeaf,
+    evaluateCoHostAnyPalaceLeaf,
+    evaluateBirthStemLeaf,
+    evaluateBirthTimeLeaf,
+    evaluateGenderLeaf,
+    evaluateRelativeOffsetBranchLeaf,
+    evaluatePalaceCoResidenceLeaf,
+    evaluateBasicExtLeaf,
+} from './operatorsBasicExt.js';
+
+export {
+    GATED_EXT_LEAF_OPS,
+    TEMPORAL_SCOPES_EXT,
+    LAYER2_SCHOOL_ISOLATION,
+    INERT_TEMPORAL_ACTIVATION,
+    INACTIVE_EXT_GATES,
+    createSpecProbeGates,
+    resolveExtGates,
+    evaluateTuHoaOnStarLeaf,
+    evaluateTemporalLimitLeaf,
+    evaluateV1LeafInExtContext,
+    verifyExt01ThanAnchorIntegration,
+} from './operatorsGatedExt.js';
+
+export {
+    SPEC_CORPUS_ADAPTER_VERSION,
+    SPEC_ARTIFACT_SCHEMA,
+    WITNESS_ARTIFACT_SCHEMA,
+    UPSTREAM_PREDICATES_SCHEMA,
+    SEXAGENARY_TOTAL_STATES,
+    EXPECTED_HISTOGRAM_COUNT,
+    EXPECTED_CHART_WITNESS_COUNT,
+    EXPECTED_BOUNDARY_NEGATIVE_COUNT,
+    EXPECTED_MP_TOTAL_PAIRS,
+    EXPECTED_MP_DNA_PAIRS,
+    EXPECTED_MP_EXCL_PAIRS,
+    CONFLICT_REPLACEMENT_GROUPS_9,
+    EXPECTED_55_DISPOSITIONS,
+    validateFormationsAstExtBundle,
+    loadFormationsAstExtCorpus,
+    castWitnessChart,
+    verifyMinimalPerturbationPairs,
+    verifySexagenaryHistogramMetadata,
+} from './specCorpusAdapter.js';
+
+export {
+    evaluateOnePerPalaceLeaf,
+    evaluateTreeV3Ext,
+    evaluateFormationV3Ext,
+    evaluateFormationBatchV3Ext,
+    evaluateFormationV3ExtSpecProbe,
+    createMinimalPerturbationEvaluatorV3Ext,
+} from './evaluateExt.js';
