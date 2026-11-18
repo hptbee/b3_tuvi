@@ -584,3 +584,80 @@ test('supportingPendingEval wires MDC-SUPSET/1 fail-closed gating, bypass preven
     'NO_MATCH',
   );
 });
+
+test('REG-S9-08: SUP-SISHA and SUP-SHA reject unsupported verbs and enforce host-only SHA wider-arm policy', () => {
+  const active = new Set([DK.SUP_ZONE, SUP_SISHA, SUP_SHA]);
+  for (const kind of ['sisha', 'sha']) {
+    for (const verb of ['huu', 'dong', 'tau', 'bogus', null]) {
+      const r = evalSupSetMatch({
+        kind, verb, hostStarId: 'van_xuong',
+        hostStars: new Set(['kinh_duong', 'hoa_tinh']),
+        oppositeStars: new Set(), tamPhuongStars: new Set(), active,
+      });
+      assert.equal(r.result, 'UNRESOLVED');
+      assert.ok(r.reason.startsWith('UNSUPPORTED_SUPSET_VERB:'));
+    }
+  }
+  const shaTrine = evalSupSetMatch({
+    kind: 'sha', verb: 'hoi', hostStarId: 'van_khuc',
+    hostStars: new Set(), oppositeStars: new Set(['that_sat']), tamPhuongStars: new Set(['that_sat']), active,
+  });
+  assert.equal(shaTrine.result, 'NO_MATCH');
+
+  const shaHostWider = evalSupSetMatch({
+    kind: 'sha', verb: 'hoi', hostStarId: 'van_khuc',
+    hostStars: new Set(['that_sat']), oppositeStars: new Set(), tamPhuongStars: new Set(['that_sat']), active,
+  });
+  assert.equal(shaHostWider.result, 'UNRESOLVED');
+  assert.equal(shaHostWider.reason, 'SHA_WIDER_ARM_UNRESOLVED');
+  assert.deepEqual(shaHostWider.disclosedWiderArm, ['that_sat']);
+
+  // Top-level disclosedWiderArm is also preserved when supset_sha excludes with a wider-arm co-star in host
+  const exclWithWider = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_sha_excl_wider',
+      requiredDecisions: [SUP_SHA, SUP_SISHA, DK.SUP_ZONE],
+      predicate: { op: 'and', items: [{ op: 'supset_sha', target: 'quan_loc', mode: 'exclusion', hostStarId: 'van_xuong' }] },
+    },
+    chart: makeChart({ target: 'quan_loc', host: ['van_xuong', 'kinh_duong', 'that_sat'] }),
+    active,
+  });
+  assert.equal(exclWithWider.status, 'EXCLUDED');
+  assert.deepEqual(exclWithWider.disclosedWiderArm, ['that_sat']);
+});
+
+test('REG-S9-09: or combinator fails closed on empty items and does not escalate NO_MATCH + unrelated EXCLUDED to EXCLUDED', () => {
+  const active = new Set([DK.SUP_ZONE, SUP_JI]);
+  const chart = {
+    palaces: [
+      { functionId: 'menh', branchId: 1, stars: [] },
+      { functionId: 'tai_bach', branchId: 9, stars: [{ starId: 'loc_ton' }, { starId: 'ta_phu' }] },
+    ],
+  };
+  const emptyOr = evaluateSupportingPendingUnit({
+    p2Unit: { unitId: 'reg_or_empty', requiredDecisions: [], predicate: { op: 'and', items: [{ op: 'or', items: [] }] } },
+    chart,
+    active,
+  });
+  assert.equal(emptyOr.status, 'UNRESOLVED');
+
+  const mixedOr = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_or_nomatch_excl',
+      requiredDecisions: [DK.SUP_ZONE, SUP_JI],
+      predicate: {
+        op: 'and',
+        items: [{
+          op: 'or',
+          items: [
+            { op: 'star_present', target: 'menh', starId: 'loc_ton' },
+            { op: 'supset_ji', target: 'tai_bach', verb: 'hoi', mode: 'exclusion', hostStarId: 'loc_ton' },
+          ],
+        }],
+      },
+    },
+    chart,
+    active,
+  });
+  assert.equal(mixedOr.status, 'NO_MATCH');
+});

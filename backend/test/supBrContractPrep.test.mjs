@@ -9,6 +9,7 @@ import { activeDecisions } from '../src/knowledge/semantics/domainContracts/auth
 import { loadSourceProfiles } from '../src/knowledge/semantics/sourceBrightness/sourceBrightness.js';
 import { makeLeafContext } from '../src/knowledge/semantics/contextualLeaves.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 import {
   SUPBR_CONTRACT,
   SUPBR_CONTRACT_STARS,
@@ -150,4 +151,65 @@ test('real ENGINE_CAST chart witnesses for van_khuc, kinh_duong, and da_la (posi
   // Đà La: 1985 h=0 -> Mệnh at Sửu(2) 入廟; 1984 h=0 -> Huynh Đệ at Hợi(12) 陷地
   checkCast({ year: 1985, hour: 0 }, 'da_la', 'menh', ['陷地'], 'NO_MATCH');
   checkCast({ year: 1984, hour: 0 }, 'da_la', 'huynh_de', ['陷地'], 'MATCH');
+});
+
+test('REG-S9-03: brightness leaf enforces J2 source, active gate before host-absent, and star vs starId schema', () => {
+  const chart = {
+    palaces: [
+      { functionId: 'quan_loc', branchId: 5, stars: [{ starId: 'kinh_duong' }] },
+      { functionId: 'thien_di', branchId: 7, stars: [] },
+    ],
+  };
+  const nonJ2 = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_br_nonj2',
+      source: 'NON_J2',
+      requiredDecisions: [DK.SUP_BR],
+      predicate: { op: 'and', items: [{ op: 'brightness', target: 'quan_loc', star: 'kinh_duong', grades: ['廟', '得地', '旺', '平和', '陷'] }] },
+    },
+    chart,
+    active: new Set([DK.SUP_BR]),
+  });
+  assert.equal(nonJ2.status, 'UNRESOLVED');
+  assert.ok(nonJ2.reasons.includes('PROFILE_NOT_BOUND'));
+
+  const inactiveAbsent = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_br_inactive_absent',
+      source: 'J2',
+      requiredDecisions: [],
+      predicate: { op: 'or', items: [{ op: 'brightness', target: 'thien_di', star: 'kinh_duong', grades: ['廟'] }] },
+    },
+    chart,
+    active: new Set(),
+  });
+  assert.equal(inactiveAbsent.status, 'UNRESOLVED');
+
+  const wrongKey = evaluateSupportingPendingUnit({
+    p2Unit: {
+      unitId: 'reg_br_starId_key',
+      source: 'J2',
+      requiredDecisions: [DK.SUP_BR],
+      predicate: { op: 'and', items: [{ op: 'brightness', target: 'quan_loc', starId: 'kinh_duong', grades: ['廟'] }] },
+    },
+    chart,
+    active: new Set([DK.SUP_BR]),
+  });
+  assert.equal(wrongKey.status, 'UNRESOLVED');
+});
+
+test('REG-S9-07: evaluateSupBrLeaf rejects non-array grades and isolates out-of-scope stars', () => {
+  const profile = loadSupportingBrightnessProfile();
+  const active = new Set([DK.SUP_BR]);
+  const unit = { source: 'J2' };
+  for (const starId of ['hoa_tinh', 'linh_tinh', 'ta_phu', 'tu_vi']) {
+    const r = evaluateSupBrLeaf({ starId, branchId: 3, grades: ['廟'], profile, active, unit, starPresentAtTarget: true });
+    assert.equal(r.status, 'UNRESOLVED');
+    assert.ok(r.detail.reasons.includes('STAR_NOT_IN_SUPBR_CONTRACT'));
+  }
+  for (const badGrades of ['廟', '得地', null, undefined, []]) {
+    const r = evaluateSupBrLeaf({ starId: 'van_khuc', branchId: 1, grades: badGrades, profile, active, unit, starPresentAtTarget: true });
+    assert.equal(r.status, 'UNRESOLVED');
+    assert.ok(r.detail.reasons.includes('UNSUPPORTED_LEAF_ENCODING'));
+  }
 });

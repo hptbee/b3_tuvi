@@ -1,7 +1,7 @@
 // Fail-closed evaluator for READY_PENDING_DECISION supporting-star cohorts (MDC-SUPCTX/1, MDC-SUPBR/1, MDC-SUPGRP/1, MDC-SUPSET/1).
 // Never activates unapproved contracts; returns UNRESOLVED whenever any required decision key is absent from `active`.
 import { checkSupCtxGate, evalSupZoneTail, evalSupSolo, evalSupXiangSheng } from './supCtx.js';
-import { checkSupportingDualGates, evaluateSupBrLeaf, loadSupportingBrightnessProfile } from './supBr.js';
+import { checkSupportingDualGates, evaluateSupBrLeaf, isSupBrJ2BoundUnit, loadSupportingBrightnessProfile } from './supBr.js';
 import { checkSupGrpGate, evalSupGrpCohost, SUPGRP_DECISION_KEY, VALID_FUNCTIONAL_PALACES } from './supGrp.js';
 import { checkSupSetGate, evalSupSetMatch, SUPSET_DECISION_KEYS } from './supSet.js';
 import { DK } from './contracts.js';
@@ -57,7 +57,7 @@ function evalSupSetLeaf(leaf, { byFunc, byBranch, active, results }) {
     const { hostStars, oppositeStars, tamPhuongStars } = zoneStars(p, byBranch);
     const setRes = evalSupSetMatch({
         kind: SUPSET_LEAF_KIND[leaf.op],
-        verb: leaf.verb,
+        ...(leaf.verb !== undefined ? { verb: leaf.verb } : {}),
         hostStarId: leaf.hostStarId,
         cohostStarIds: leaf.cohostStarIds,
         hostStars,
@@ -97,6 +97,7 @@ function evalSupSetLeaf(leaf, { byFunc, byBranch, active, results }) {
             done: Object.freeze({
                 status: 'EXCLUDED',
                 reasons: Object.freeze([reason]),
+                ...widerExtra,
                 leaves: Object.freeze([
                     ...results,
                     { op: leaf.op, status: 'EXCLUDED', reason: setRes.reason, matchedStars: setRes.matchedStars, ...widerExtra },
@@ -115,12 +116,15 @@ function normalizeGender(raw) {
     return null;
 }
 
-function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
+function evalLeaves(items, { byFunc, byBranch, chart, active, profile, p2Unit }) {
     const results = [];
     for (const leaf of items) {
         if (leaf.op === 'or') {
-            const branchOutcomes = (leaf.items ?? []).map((sub) =>
-                evalLeaves(sub.op === 'and' ? sub.items : [sub], { byFunc, byBranch, chart, active, profile }),
+            if (!Array.isArray(leaf.items) || leaf.items.length === 0) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze(['EMPTY_OR_PREDICATE']) });
+            }
+            const branchOutcomes = leaf.items.map((sub) =>
+                evalLeaves(sub.op === 'and' ? sub.items : [sub], { byFunc, byBranch, chart, active, profile, p2Unit }),
             );
             const matched = branchOutcomes.find((o) => o.status === 'MATCH');
             if (matched) {
@@ -129,9 +133,15 @@ function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
             }
             const unresolved = branchOutcomes.find((o) => o.status === 'UNRESOLVED');
             if (unresolved) return unresolved;
+            const triggeredExcluded = branchOutcomes.find(
+                (o) => o.status === 'EXCLUDED' && Array.isArray(o.leaves) && o.leaves.length > 1,
+            );
+            if (triggeredExcluded) return triggeredExcluded;
+            const noMatch = branchOutcomes.find((o) => o.status === 'NO_MATCH');
+            if (noMatch) return noMatch;
             const excluded = branchOutcomes.find((o) => o.status === 'EXCLUDED');
             if (excluded) return excluded;
-            return branchOutcomes[0] ?? Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze(['OR_NO_MATCH']) });
+            return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze(['EMPTY_OR_PREDICATE']) });
         }
 
         if (leaf.op === 'star_present') {
@@ -148,8 +158,30 @@ function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
             if (g !== leaf.sex) return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze([`GENDER_MISMATCH:${g}`]) });
             results.push({ op: leaf.op, status: 'MATCH' });
         } else if (leaf.op === 'brightness') {
+            if (!active?.has(DK.SUP_BR)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`P2_DECISION_NOT_ACTIVE:${DK.SUP_BR}`]) });
+            }
+            if (typeof leaf.target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(leaf.target)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`INVALID_TARGET_PALACE:${String(leaf.target)}`]) });
+            }
             const p = byFunc.get(leaf.target);
-            const present = p ? starSet(p).has(leaf.star) : false;
+            if (!p) return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`PALACE_NOT_FOUND:${leaf.target}`]) });
+            if (typeof leaf.star !== 'string' || !leaf.star.trim() || leaf.starId !== undefined) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze(['UNSUPPORTED_LEAF_ENCODING']) });
+            }
+            const hasExplicitSource = Boolean(
+                p2Unit && (
+                    p2Unit.source !== undefined
+                    || p2Unit.locator?.source !== undefined
+                    || p2Unit.binding?.clauseSource !== undefined
+                    || Array.isArray(p2Unit.binding?.sources)
+                ),
+            );
+            const unitForBr = hasExplicitSource ? p2Unit : { source: 'J2' };
+            if (!isSupBrJ2BoundUnit(unitForBr)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze(['PROFILE_NOT_BOUND']) });
+            }
+            const present = starSet(p).has(leaf.star);
             if (!present) return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze([`HOST_ABSENT:${leaf.star}@${leaf.target}`]) });
             const r = evaluateSupBrLeaf({
                 starId: leaf.star,
@@ -157,7 +189,7 @@ function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
                 grades: leaf.grades,
                 profile: profile ?? getProfile(),
                 active,
-                unit: { source: 'J2' },
+                unit: unitForBr,
                 starPresentAtTarget: true,
             });
             if (r.status === 'UNRESOLVED') {
@@ -168,8 +200,23 @@ function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
             }
             results.push({ op: leaf.op, status: 'MATCH', grade: r.detail.evaluatedGrade.grade });
         } else if (leaf.op === 'supctx_zone_tail') {
+            if (!active?.has(DK.SUP_ZONE)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`P2_DECISION_NOT_ACTIVE:${DK.SUP_ZONE}`]) });
+            }
+            if (leaf.mode !== undefined && leaf.mode !== 'exclusion' && leaf.mode !== 'adverse_only') {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`UNSUPPORTED_SUPCTX_MODE:${String(leaf.mode)}`]) });
+            }
+            if (leaf.mode !== 'adverse_only' && !active?.has(DK.SUP_EX1)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`P2_DECISION_NOT_ACTIVE:${DK.SUP_EX1}`]) });
+            }
+            if (typeof leaf.target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(leaf.target)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`INVALID_TARGET_PALACE:${String(leaf.target)}`]) });
+            }
             const p = byFunc.get(leaf.target);
             if (!p) return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`PALACE_NOT_FOUND:${leaf.target}`]) });
+            if (!Number.isInteger(p.branchId) || p.branchId < 1 || p.branchId > 12) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`INVALID_PALACE_BRANCH:${leaf.target}`]) });
+            }
             const { hostStars, oppositeStars, tamPhuongStars } = zoneStars(p, byBranch);
             const tail = evalSupZoneTail({
                 verb: leaf.verb,
@@ -198,14 +245,24 @@ function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
                 results.push({ op: leaf.op, status: tail.result, reason: tail.reason });
             }
         } else if (leaf.op === 'supctx_solo') {
+            if (!active?.has(DK.SUP_SOLO)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`P2_DECISION_NOT_ACTIVE:${DK.SUP_SOLO}`]) });
+            }
+            if (typeof leaf.target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(leaf.target)) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`INVALID_TARGET_PALACE:${String(leaf.target)}`]) });
+            }
             const p = byFunc.get(leaf.target);
             if (!p) return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`PALACE_NOT_FOUND:${leaf.target}`]) });
-            const solo = evalSupSolo({ hostStarId: leaf.hostStarId, hostStars: starSet(p) });
+            const solo = evalSupSolo({
+                hostStarId: leaf.hostStarId,
+                hostStars: starSet(p),
+                entryExtraStars: leaf.entryExtraStars ?? [],
+            });
             if (solo.result === 'UNRESOLVED') {
                 return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([solo.reason]) });
             }
             if (solo.result === 'NO_MATCH') {
-                return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze(['NOT_SOLO']) });
+                return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze([solo.reason ?? 'NOT_SOLO']) });
             }
             results.push({ op: leaf.op, status: 'MATCH', reason: solo.reason });
         } else if (leaf.op === 'supctx_xiangsheng') {
@@ -221,6 +278,12 @@ function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
                 return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`INVALID_PALACE_BRANCH:${leaf.target}`]) });
             }
             const starId = leaf.starId ?? leaf.hostStarId;
+            if (typeof starId !== 'string' || !starId.trim()) {
+                return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze(['INVALID_STAR_ID']) });
+            }
+            if (!starSet(p).has(starId)) {
+                return Object.freeze({ status: 'NO_MATCH', reasons: Object.freeze([`HOST_ABSENT:${starId}@${leaf.target}`]) });
+            }
             const xs = evalSupXiangSheng({ starId, branchId: p.branchId });
             if (xs.result === 'UNRESOLVED') {
                 return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([xs.reason ?? 'XIANGSHENG_OPEN']) });
@@ -238,7 +301,13 @@ function evalLeaves(items, { byFunc, byBranch, chart, active, profile }) {
             }
             const p = byFunc.get(leaf.target);
             if (!p) return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([`PALACE_NOT_FOUND:${leaf.target}`]) });
-            const grp = evalSupGrpCohost({ stars: leaf.stars, hostStars: starSet(p), target: leaf.target, active });
+            const grp = evalSupGrpCohost({
+                stars: leaf.stars,
+                hostStars: starSet(p),
+                target: leaf.target,
+                hostStarId: leaf.hostStarId ?? p2Unit?.starId ?? null,
+                active,
+            });
             if (grp.result === 'UNRESOLVED') {
                 return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze([grp.reason]) });
             }
@@ -304,12 +373,23 @@ export function evaluateSupportingPendingUnit({ p2Unit, chart, active = new Set(
         }
     }
 
+    const pred = p2Unit?.predicate;
+    if (!pred || typeof pred !== 'object' || Array.isArray(pred) || typeof pred.op !== 'string' || !pred.op) {
+        return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze(['MISSING_PREDICATE']) });
+    }
+    let items;
+    if (pred.op === 'and') {
+        if (!Array.isArray(pred.items) || pred.items.length === 0) {
+            return Object.freeze({ status: 'UNRESOLVED', reasons: Object.freeze(['EMPTY_PREDICATE']) });
+        }
+        items = pred.items;
+    } else {
+        items = [pred];
+    }
+
     const palaces = chart?.palaces ?? [];
     const byFunc = new Map(palaces.map((p) => [p.functionId, p]));
     const byBranch = new Map(palaces.map((p) => [p.branchId, p]));
-    const items = p2Unit?.predicate?.op && p2Unit.predicate.op !== 'and'
-        ? [p2Unit.predicate]
-        : (p2Unit?.predicate?.items ?? []);
 
-    return evalLeaves(items, { byFunc, byBranch, chart, active: effectiveActive, profile });
+    return evalLeaves(items, { byFunc, byBranch, chart, active: effectiveActive, profile, p2Unit });
 }
