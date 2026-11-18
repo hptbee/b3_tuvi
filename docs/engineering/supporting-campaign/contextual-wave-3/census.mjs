@@ -37,6 +37,14 @@ const CHART_WITNESSED_CELLS = new Set([
   'giai_than:dien_trach', 'giai_than:tai_bach'
 ]);
 
+// Wave-3 historical V3 supporting snapshot preserved unless `--live-v3` is passed so Waves 3–13 keep stable checkpoint provenance after PR #728.
+const liveV3 = process.argv.includes('--live-v3');
+const WAVE3_SNAPSHOT_WITHHELD_UNITS = new Set([
+  'P2:da_la:tat_ach:1',
+  'P2:hoa_tinh:phuc_duc:1',
+  'P2:dia_kiep:menh:2',
+]);
+
 const v3ByCell = new Map();
 for (const cand of v3.candidates) {
   const unitId = decodeId(cand.candidateId);
@@ -47,13 +55,14 @@ for (const cand of v3.candidates) {
   if (!catalogSet.has(starId) || !palaceSet.has(palaceId)) continue;
   const k = `${starId}:${palaceId}`;
   if (!v3ByCell.has(k)) v3ByCell.set(k, []);
+  const isSnapWithheld = !liveV3 && WAVE3_SNAPSHOT_WITHHELD_UNITS.has(unitId);
   const le = ledgerByStar.get(cand.candidateId);
   const lastVer = le?.aiVerification?.at(-1) ?? null;
-  const currentDecision = lastVer && lastVer.reviewedDigest === le?.contentDigest ? lastVer.decision : 'none';
+  const currentDecision = isSnapWithheld ? 'none' : (lastVer && lastVer.reviewedDigest === le?.contentDigest ? lastVer.decision : 'none');
   v3ByCell.get(k).push({
     unitId,
     candidateId: cand.candidateId,
-    publication: cand.publication,
+    publication: isSnapWithheld ? 'withheld' : cand.publication,
     currentDecision
   });
 }

@@ -1,0 +1,3732 @@
+{
+  "schema": "b3.supporting-identity-placement-audit/1",
+  "baselineCommit": "a5fada80d1b47e08e5a7457b9a7d6be8e33381b8",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "traditionalValidation": "NONE",
+    "licenseQuarantine": "STRICT_NO_SB_ZZ_PROSE_OR_TABLES_IN_RUNTIME_OR_AUDIT",
+    "note": "Diagnostic identity, placement, homonym, and brightness quarantine ledger extending vn-tam-hop-foundation-audit-v1. Confirms vn-tam-hop-default stays unchanged unless an explicit owner adoption approves a variant."
+  },
+  "identityAndHomonymRegistry": {
+    "summaryCounts": {
+      "totalCatalogEntries": 99,
+      "catalogByCategory": {
+        "chinh_tinh": 14,
+        "tu_hoa": 4,
+        "phu_tinh": 79,
+        "marker": 2
+      },
+      "canonicalSupportingCount": 79,
+      "coreCohortCount": 12,
+      "additionCohortCount": 67,
+      "canonicalVsCatalogPhuTinhMissing": [],
+      "canonicalVsCatalogPhuTinhExtra": [],
+      "zeroStarIdCollisions": true,
+      "zeroDisplayNameCollisions": true,
+      "starColorsCount": 98,
+      "starColorsMissingEngineOnly": [
+        "Thiên Trù"
+      ],
+      "supportingStarReleaseV1Total": 79,
+      "supportingStarReleaseV1ByPub": {
+        "released": 79
+      },
+      "supportingStarReleaseV1UniqueDigests": 73,
+      "supportingStarReleaseV1SharedTwinDigests": [
+        {
+          "digestPrefix": "420916f4bbaf",
+          "starIds": [
+            "thien_khoi",
+            "thien_viet"
+          ]
+        },
+        {
+          "digestPrefix": "ab860e0b1ebb",
+          "starIds": [
+            "thien_khoc",
+            "thien_hu"
+          ]
+        },
+        {
+          "digestPrefix": "2f01f22be9c2",
+          "starIds": [
+            "thien_duc",
+            "nguyet_duc"
+          ]
+        },
+        {
+          "digestPrefix": "630a7db60dbd",
+          "starIds": [
+            "co_than",
+            "qua_tu"
+          ]
+        },
+        {
+          "digestPrefix": "167e627b8a51",
+          "starIds": [
+            "thien_la",
+            "dia_vong"
+          ]
+        },
+        {
+          "digestPrefix": "14dc3d55b0b3",
+          "starIds": [
+            "tu_phu",
+            "truc_phu"
+          ]
+        }
+      ],
+      "supportingStarReleaseV1HanCharacterLeaks": 0,
+      "supportingSecondaryRecords": {
+        "tuong_quan.toan_thu": "tuong_quan"
+      },
+      "inventoryVerifiedNameHanCount": 35,
+      "inventoryNullNameHanCount": 44,
+      "starCatalogElementKnownCount": 1,
+      "starCatalogElementUnknownCount": 78,
+      "supportingReleasePopulatedElementCount": 63,
+      "supportingReleaseUnpopulatedElementStarIds": [
+        "dia_khong",
+        "thien_thuong",
+        "thien_su",
+        "thieu_duong",
+        "thien_hinh",
+        "thien_dieu",
+        "benh_phu",
+        "thai_tue",
+        "quan_phu_f9",
+        "thieu_am",
+        "thien_quan",
+        "phuong_cac",
+        "long_tri",
+        "thien_phuc",
+        "thien_khong",
+        "dao_hoa"
+      ],
+      "catalogKnownVsReleasedElementMismatches": 0,
+      "catalogUnknownWithReleasedElementCount": 62,
+      "placedPerChartInTuviRules": {
+        "minTotalPlaced": 97,
+        "maxTotalPlaced": 97,
+        "distinctMajorNamesCount": 14,
+        "distinctGoodStarNamesCount": 48,
+        "distinctBadStarNamesCount": 35,
+        "distinctAllPlacedCount": 97,
+        "unplacedSupportingStarsInChart": [],
+        "leapSensitiveSupportingStars": [
+          "ta_phu",
+          "huu_bat",
+          "thien_thuong",
+          "thien_su",
+          "thien_tho",
+          "thien_hinh",
+          "thien_dieu",
+          "thien_y",
+          "thien_tai",
+          "dau_quan",
+          "tam_thai",
+          "bat_toa",
+          "thien_giai",
+          "dia_giai"
+        ]
+      },
+      "supportingBucketsInTuviRules": {
+        "goodStars": 45,
+        "badStars": 34
+      },
+      "leapSensitiveSupportingStarCount": 14,
+      "leapSensitiveSupportingStarIds": [
+        "ta_phu",
+        "huu_bat",
+        "thien_thuong",
+        "thien_su",
+        "thien_tho",
+        "thien_hinh",
+        "thien_dieu",
+        "thien_y",
+        "thien_tai",
+        "dau_quan",
+        "tam_thai",
+        "bat_toa",
+        "thien_giai",
+        "dia_giai"
+      ],
+      "placementCoverageSummary": {
+        "identities": 79,
+        "archivedSourceComparisonIdentities": 68,
+        "writtenRuleOnlyIdentities": 11,
+        "indexedExecutableOracleScopeIdentities": 53,
+        "unresolvedQuyIdentities": 1,
+        "newFormulas": 0,
+        "newExpertGoldens": 0
+      },
+      "contextualReleaseV1SupportingCount": 0,
+      "v3ReleaseV1SupportingSummary": {
+        "releasedUnits": 15,
+        "releasedCells": 14,
+        "withheldUnits": 1,
+        "deltaVsCensusWave13": {
+          "censusWave13ReleasedCells": 11,
+          "censusWave13RegisteredWithheldCells": 4,
+          "postWave13NewlyReleasedInV3Release": [
+            "da_la:tat_ach:1",
+            "hoa_tinh:phuc_duc:1",
+            "dia_kiep:menh:2"
+          ],
+          "explanation": "census-wave13.generated.json was frozen at PR #727 (8177c6b2); PR #728/#729 subsequently released those 3 units in v3-release.v1.json while luu_ha:menh holds 2 released units in 1 cell."
+        }
+      }
+    },
+    "aliasAndCatalogGaps": {
+      "wiredNameAliasesInStarNamesJs": {
+        "Hỏa tinh": "Hỏa Tinh",
+        "Linh tinh": "Linh Tinh",
+        "Tả Phụ": "Tả Phù"
+      },
+      "newlyAuditedUnwiredAliases": [
+        {
+          "probeString": "Thái Phụ",
+          "expectedCanonical": "Thai Phụ (thai_phu)",
+          "actualResolveStar": {
+            "cleanStarName": "Thái Phụ",
+            "status": "unknown",
+            "starId": null,
+            "canonicalName": null,
+            "category": "unknown"
+          },
+          "impact": "Catalog/constants/tuviRules use unmarked \"Thai Phụ\" (thai_phu); passing standard Vietnamese spelling \"Thái Phụ\" (with sắc, even used in task briefs) resolves status=\"unknown\", starId=null.",
+          "supportingReleaseCountWithThaiPhuSpelling": 0
+        },
+        {
+          "probeString": "Thiên Riêu",
+          "expectedCanonical": "Thiên Diêu (thien_dieu)",
+          "actualNote": "Declared in supporting-star-release.v1.json facts.aliases for thien_dieu, yet resolveStar(\"Thiên Riêu\") returns status=\"unknown\", starId=null because NAME_ALIASES omits it."
+        },
+        {
+          "probeString": "Dương Nhận",
+          "expectedCanonical": "Kình Dương (kinh_duong)",
+          "actualNote": "Declared as historical alias in supporting-star-release.v1.json and inventory.generated.json for kinh_duong, yet resolveStar(\"Dương Nhận\") returns status=\"unknown\", starId=null."
+        }
+      ],
+      "seededElementLagInStarCatalog": {
+        "onlyKnownSupportingStarInCatalog": "loc_ton",
+        "unknownSupportingStarsInCatalog": 78,
+        "releasedElementsMissingFromCatalogSeed": 62,
+        "sampleStarIdsMissingInCatalogSeed": [
+          {
+            "starId": "kinh_duong",
+            "releasedElements": [
+              "Kim"
+            ],
+            "disputed": true
+          },
+          {
+            "starId": "da_la",
+            "releasedElements": [
+              "Kim"
+            ],
+            "disputed": true
+          },
+          {
+            "starId": "hoa_tinh",
+            "releasedElements": [
+              "Hỏa"
+            ],
+            "disputed": false
+          },
+          {
+            "starId": "linh_tinh",
+            "releasedElements": [
+              "Hỏa"
+            ],
+            "disputed": false
+          },
+          {
+            "starId": "dia_kiep",
+            "releasedElements": [
+              "Hỏa"
+            ],
+            "disputed": false
+          },
+          {
+            "starId": "van_xuong",
+            "releasedElements": [
+              "Kim"
+            ],
+            "disputed": false
+          },
+          {
+            "starId": "van_khuc",
+            "releasedElements": [
+              "Thủy"
+            ],
+            "disputed": false
+          },
+          {
+            "starId": "thien_ma",
+            "releasedElements": [
+              "Hỏa"
+            ],
+            "disputed": false
+          },
+          {
+            "starId": "ta_phu",
+            "releasedElements": [
+              "Thổ"
+            ],
+            "disputed": false
+          },
+          {
+            "starId": "huu_bat",
+            "releasedElements": [
+              "Thủy"
+            ],
+            "disputed": true
+          },
+          {
+            "starId": "quoc_an",
+            "releasedElements": [
+              "Thổ"
+            ],
+            "disputed": false
+          },
+          {
+            "starId": "thien_tru",
+            "releasedElements": [
+              "Thổ"
+            ],
+            "disputed": false
+          }
+        ]
+      },
+      "legacyDataFilesAudit": {
+        "rulesV2NonStarFormationsAndPalaceTagsCount": 61,
+        "combinationsUnknownStarsCount": 0,
+        "legacyStarsMissingCount": 0,
+        "dataTokenOccurrences": {
+          "Quan Phủ": {
+            "rulesV2": 0,
+            "combinations": 0,
+            "formulaV1": 0,
+            "bsArray": true,
+            "starStatus": false
+          },
+          "Quan Phù": {
+            "rulesV2": 0,
+            "combinations": 0,
+            "formulaV1": 0,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Thai Phụ": {
+            "rulesV2": 0,
+            "combinations": 0,
+            "formulaV1": 0,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Thái Phụ": {
+            "rulesV2": 0,
+            "combinations": 0,
+            "formulaV1": 0,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Tả Phù": {
+            "rulesV2": 2,
+            "combinations": 3,
+            "formulaV1": 3,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Tả Phụ": {
+            "rulesV2": 0,
+            "combinations": 0,
+            "formulaV1": 0,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Hỏa Tinh": {
+            "rulesV2": 5,
+            "combinations": 9,
+            "formulaV1": 6,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Hỏa tinh": {
+            "rulesV2": 0,
+            "combinations": 0,
+            "formulaV1": 0,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Linh Tinh": {
+            "rulesV2": 4,
+            "combinations": 6,
+            "formulaV1": 5,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Linh tinh": {
+            "rulesV2": 0,
+            "combinations": 0,
+            "formulaV1": 0,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Thiên Không": {
+            "rulesV2": 1,
+            "combinations": 1,
+            "formulaV1": 2,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Địa Không": {
+            "rulesV2": 7,
+            "combinations": 11,
+            "formulaV1": 10,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Thiên Trù": {
+            "rulesV2": 0,
+            "combinations": 0,
+            "formulaV1": 0,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Văn Khúc": {
+            "rulesV2": 2,
+            "combinations": 4,
+            "formulaV1": 5,
+            "bsArray": false,
+            "starStatus": true
+          },
+          "Kình Dương": {
+            "rulesV2": 12,
+            "combinations": 20,
+            "formulaV1": 20,
+            "bsArray": false,
+            "starStatus": false
+          },
+          "Đà La": {
+            "rulesV2": 7,
+            "combinations": 12,
+            "formulaV1": 13,
+            "bsArray": false,
+            "starStatus": false
+          }
+        }
+      }
+    },
+    "homonymAndBoundedSilenceMatrix": [
+      {
+        "auditTopic": "Quan Phủ (Bác Sĩ ring) vs Quan Phù (Thái Tuế ring)",
+        "starIds": [
+          "quan_phu_1ee7",
+          "quan_phu_f9"
+        ],
+        "machineVerification": {
+          "quanPhu1ee7": {
+            "cleanStarName": "Quan Phủ",
+            "status": "known",
+            "starId": "quan_phu_1ee7",
+            "canonicalName": "Quan Phủ",
+            "category": "phu_tinh"
+          },
+          "quanPhuF9": {
+            "cleanStarName": "Quan Phù",
+            "status": "known",
+            "starId": "quan_phu_f9",
+            "canonicalName": "Quan Phù",
+            "category": "phu_tinh"
+          },
+          "toneSuffixMechanism": "starCatalog.js slug() maps both to baseId \"quan_phu\"; toneSuffix() appends UTF-16 hex of non-ASCII chars: \"ủ\" (U+1EE7 -> _1ee7) vs \"ù\" (U+00F9 -> _f9).",
+          "engineBucketSplit": {
+            "quan_phu_1ee7": "bsArray.json[11] (\"Quan Phủ\") -> tuviRules.mjs:146 addBad() (badStars); Chinese 官府",
+            "quan_phu_f9": "tuviRules.mjs:152 tueArray[4] (\"Quan Phù\") -> tuviRules.mjs:156 addGood() (goodStars); Chinese 官符"
+          },
+          "inventoryNameHanStatus": "Both quan_phu_1ee7 and quan_phu_f9 still have identity.nameHan=null in inventory.generated.json.",
+          "editorialAndLexicalGuards": [
+            "T1 §3.73 literally misprints \"Quan Phù\" in Bác Sĩ position 12 (resolved to quan_phu_1ee7 by ring order under OD-SUP-QPHU-01).",
+            "Wave-12 agentI rejected ambiguous Tân Biên 4.2.22/4.2.24 \"Phu\" from quan_phu_1ee7:menh; Wave-13 W13_Q_03 rejected ambiguous \"Phu\" vs Bệnh Phù for tat_ach.",
+            "pr722-and-semantic-audit-wave13.json guards derived-juan2:642 \"在官府中破財\" as ordinary noun \"law-court/yamen\", not star quan_phu_1ee7."
+          ]
+        }
+      },
+      {
+        "auditTopic": "Thiên Không (year-based) vs Địa Không (hour-based) vs Toàn Thư 天空",
+        "starIds": [
+          "thien_khong",
+          "dia_khong"
+        ],
+        "machineVerification": {
+          "thienKhong": {
+            "cleanStarName": "Thiên Không",
+            "status": "known",
+            "starId": "thien_khong",
+            "canonicalName": "Thiên Không",
+            "category": "phu_tinh",
+            "formula": "fixChi(thaiTuePos + 1) [tuviRules.mjs:228 -> addBad]"
+          },
+          "diaKhong": {
+            "cleanStarName": "Địa Không",
+            "status": "known",
+            "starId": "dia_khong",
+            "canonicalName": "Địa Không",
+            "category": "phu_tinh",
+            "formula": "fixChi(12 - hour + 1) [tuviRules.mjs:165 -> addBad]"
+          },
+          "exhaustiveColocation144": {
+            "totalYearChiByHour": 144,
+            "colocatedPairs": 12,
+            "nonColocatedPairs": 132
+          },
+          "classicalToanThuWitness": {
+            "folio": "v1_f0077 R c5 (w1_juan3_K.txt:60-61)",
+            "verse": "亥上起子順安劫 逆回便是天空鄉",
+            "w1TermCounts": {
+              "tianKong": 5,
+              "diKong": 0
+            },
+            "homonymGuard": "RF-P3-thien_khong-vs-dia_khong-homonym: ALL W1/WS1/J2/J3 天空 occurrences denote hour-based Địa Không (dia_khong), NEVER pre-Thái-Tuế Thiên Không (thien_khong)."
+          },
+          "contextualCampaignState": {
+            "thien_khong": {
+              "starId": "thien_khong",
+              "displayName": "Thiên Không",
+              "nameHan": "天空",
+              "catalogElement": null,
+              "catalogElementStatus": "unknown",
+              "releasedElements": [],
+              "releasedElementDisputed": false,
+              "releasedClassification": "unclassified",
+              "releasedAliases": [],
+              "inStarColors": true,
+              "generalReleaseStatus": "released",
+              "generalContentDigestPrefix": "1c32eb4b36e4",
+              "secondaryRecord": [],
+              "tuviRulesBucket": "badStars",
+              "leapSensitive": false,
+              "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+              "inStarStatusJson": false,
+              "inD6Unsourced": false,
+              "inSupBrContract": false,
+              "contextualReleasedCount": 1,
+              "contextualWithheldRegisteredCount": 0,
+              "contextualAuthoredCount": 0,
+              "contextualSourceReadyCount": 0,
+              "contextualBlockedWithEvidenceCount": 3,
+              "contextualNoSourceCount": 8
+            },
+            "dia_khong": {
+              "starId": "dia_khong",
+              "displayName": "Địa Không",
+              "nameHan": "地空",
+              "catalogElement": null,
+              "catalogElementStatus": "unknown",
+              "releasedElements": [],
+              "releasedElementDisputed": false,
+              "releasedClassification": "sat_tinh",
+              "releasedAliases": [],
+              "inStarColors": true,
+              "generalReleaseStatus": "released",
+              "generalContentDigestPrefix": "b74b490e2050",
+              "secondaryRecord": [],
+              "tuviRulesBucket": "badStars",
+              "leapSensitive": false,
+              "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+              "inStarStatusJson": false,
+              "inD6Unsourced": false,
+              "inSupBrContract": false,
+              "contextualReleasedCount": 0,
+              "contextualWithheldRegisteredCount": 0,
+              "contextualAuthoredCount": 1,
+              "contextualSourceReadyCount": 1,
+              "contextualBlockedWithEvidenceCount": 11,
+              "contextualNoSourceCount": 0
+            }
+          }
+        }
+      },
+      {
+        "auditTopic": "Hoa Cái vs 兩重華蓋",
+        "starIds": [
+          "hoa_cai"
+        ],
+        "machineVerification": {
+          "catalogEntry": {
+            "cleanStarName": "Hoa Cái",
+            "status": "known",
+            "starId": "hoa_cai",
+            "canonicalName": "Hoa Cái",
+            "category": "phu_tinh"
+          },
+          "formula": "fixChi(isDanNgoTuat?11 : isThanTiThin?5 : isTyDauSuu?2 : 8) -> addGood [tuviRules.mjs:209]",
+          "homonymGuard": "RF-P3-hoa_cai-qua_tu-homonyms (w1_dingju_C.txt:55): 兩重華蓋 is explicitly glossed as Lộc Tồn + Hóa Lộc in Mệnh meeting Không Kiếp, NOT minor star hoa_cai.",
+          "contextualCampaignState": {
+            "starId": "hoa_cai",
+            "displayName": "Hoa Cái",
+            "nameHan": null,
+            "catalogElement": null,
+            "catalogElementStatus": "unknown",
+            "releasedElements": [
+              "Kim"
+            ],
+            "releasedElementDisputed": false,
+            "releasedClassification": "unclassified",
+            "releasedAliases": [],
+            "inStarColors": true,
+            "generalReleaseStatus": "released",
+            "generalContentDigestPrefix": "96a6ed2fd4cb",
+            "secondaryRecord": [],
+            "tuviRulesBucket": "goodStars",
+            "leapSensitive": false,
+            "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+            "inStarStatusJson": false,
+            "inD6Unsourced": false,
+            "inSupBrContract": false,
+            "contextualReleasedCount": 0,
+            "contextualWithheldRegisteredCount": 0,
+            "contextualAuthoredCount": 0,
+            "contextualSourceReadyCount": 0,
+            "contextualBlockedWithEvidenceCount": 6,
+            "contextualNoSourceCount": 6
+          }
+        }
+      },
+      {
+        "auditTopic": "Cô Thần / Quả Tú vs 武曲寡宿 (+ supGrp co-host impossibility)",
+        "starIds": [
+          "co_than",
+          "qua_tu"
+        ],
+        "machineVerification": {
+          "coThan": {
+            "cleanStarName": "Cô Thần",
+            "status": "known",
+            "starId": "co_than",
+            "canonicalName": "Cô Thần",
+            "category": "phu_tinh"
+          },
+          "quaTu": {
+            "cleanStarName": "Quả Tú",
+            "status": "known",
+            "starId": "qua_tu",
+            "canonicalName": "Quả Tú",
+            "category": "phu_tinh"
+          },
+          "sharedGeneralContentDigest": "Both stars share exact general contentDigest prefix 630a7db60dbd in supporting-star-release.v1.json.",
+          "homonymGuard": "RF-P3-hoa_cai-qua_tu-homonyms (w1_tongyuan_E.txt:26; derived-juan3.txt:386): 武曲之星為寡宿 uses 寡宿 as a classical epithet for major star Vũ Khúc, NOT minor star qua_tu.",
+          "supGrpGeometryBug": {
+            "pair": [
+              "co_than",
+              "qua_tu"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 0,
+            "checkedCharts": 8640,
+            "minBranchDistance": 4
+          },
+          "contextualCampaignState": {
+            "co_than": {
+              "starId": "co_than",
+              "displayName": "Cô Thần",
+              "nameHan": null,
+              "catalogElement": null,
+              "catalogElementStatus": "unknown",
+              "releasedElements": [
+                "Thổ"
+              ],
+              "releasedElementDisputed": false,
+              "releasedClassification": "unclassified",
+              "releasedAliases": [],
+              "inStarColors": true,
+              "generalReleaseStatus": "released",
+              "generalContentDigestPrefix": "630a7db60dbd",
+              "secondaryRecord": [],
+              "tuviRulesBucket": "badStars",
+              "leapSensitive": false,
+              "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+              "inStarStatusJson": false,
+              "inD6Unsourced": false,
+              "inSupBrContract": false,
+              "contextualReleasedCount": 0,
+              "contextualWithheldRegisteredCount": 0,
+              "contextualAuthoredCount": 0,
+              "contextualSourceReadyCount": 0,
+              "contextualBlockedWithEvidenceCount": 9,
+              "contextualNoSourceCount": 3
+            },
+            "qua_tu": {
+              "starId": "qua_tu",
+              "displayName": "Quả Tú",
+              "nameHan": null,
+              "catalogElement": null,
+              "catalogElementStatus": "unknown",
+              "releasedElements": [
+                "Thổ"
+              ],
+              "releasedElementDisputed": false,
+              "releasedClassification": "unclassified",
+              "releasedAliases": [],
+              "inStarColors": true,
+              "generalReleaseStatus": "released",
+              "generalContentDigestPrefix": "630a7db60dbd",
+              "secondaryRecord": [],
+              "tuviRulesBucket": "badStars",
+              "leapSensitive": false,
+              "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+              "inStarStatusJson": false,
+              "inD6Unsourced": false,
+              "inSupBrContract": false,
+              "contextualReleasedCount": 0,
+              "contextualWithheldRegisteredCount": 0,
+              "contextualAuthoredCount": 0,
+              "contextualSourceReadyCount": 0,
+              "contextualBlockedWithEvidenceCount": 9,
+              "contextualNoSourceCount": 3
+            }
+          }
+        }
+      },
+      {
+        "auditTopic": "Thai Phụ / Phong Cáo / Tam Thai / Bát Tọa vs Office-Title & 6-Palace Homonyms (+ Thái Phụ accent gap)",
+        "starIds": [
+          "thai_phu",
+          "phong_cao",
+          "tam_thai",
+          "bat_toa"
+        ],
+        "machineVerification": {
+          "catalogResolution": {
+            "thai_phu": {
+              "cleanStarName": "Thai Phụ",
+              "status": "known",
+              "starId": "thai_phu",
+              "canonicalName": "Thai Phụ",
+              "category": "phu_tinh"
+            },
+            "thái_phụ_with_accent": {
+              "cleanStarName": "Thái Phụ",
+              "status": "unknown",
+              "starId": null,
+              "canonicalName": null,
+              "category": "unknown"
+            },
+            "phong_cao": {
+              "cleanStarName": "Phong Cáo",
+              "status": "known",
+              "starId": "phong_cao",
+              "canonicalName": "Phong Cáo",
+              "category": "phu_tinh"
+            },
+            "tam_thai": {
+              "cleanStarName": "Tam Thai",
+              "status": "known",
+              "starId": "tam_thai",
+              "canonicalName": "Tam Thai",
+              "category": "phu_tinh"
+            },
+            "bat_toa": {
+              "cleanStarName": "Bát Tọa",
+              "status": "known",
+              "starId": "bat_toa",
+              "canonicalName": "Bát Tọa",
+              "category": "phu_tinh"
+            }
+          },
+          "homonymGuards": [
+            "位居台輔 / 台輔貴 (w1_tongyuan_E:161, w1_dingju_C:106) = ministerial rank epithet, NOT thai_phu.",
+            "位列三台 (w1_gusui_F:88) = Three Dukes rank epithet, NOT tam_thai.",
+            "尊居八座 (w1_gusui_F:150) & 身命遷移財官福德六宮名曰八座 (w1_juan5a_I:12, derived-juan3:54) = rank / 6-palace group, NOT bat_toa.",
+            "W1 frame 78 R-L TOC lists 安三台八座 / 安台輔 / 安封誥 placement verses only."
+          ],
+          "supGrpGeometryBug": {
+            "pair": [
+              "thai_phu",
+              "phong_cao"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 0,
+            "checkedCharts": 8640,
+            "minBranchDistance": 4
+          },
+          "contextualCampaignState": {
+            "thai_phu": {
+              "starId": "thai_phu",
+              "displayName": "Thai Phụ",
+              "nameHan": null,
+              "catalogElement": null,
+              "catalogElementStatus": "unknown",
+              "releasedElements": [
+                "Kim đới Thổ"
+              ],
+              "releasedElementDisputed": false,
+              "releasedClassification": "unclassified",
+              "releasedAliases": [],
+              "inStarColors": true,
+              "generalReleaseStatus": "released",
+              "generalContentDigestPrefix": "c6b426e0e304",
+              "secondaryRecord": [],
+              "tuviRulesBucket": "goodStars",
+              "leapSensitive": false,
+              "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+              "inStarStatusJson": false,
+              "inD6Unsourced": false,
+              "inSupBrContract": false,
+              "contextualReleasedCount": 0,
+              "contextualWithheldRegisteredCount": 0,
+              "contextualAuthoredCount": 0,
+              "contextualSourceReadyCount": 0,
+              "contextualBlockedWithEvidenceCount": 2,
+              "contextualNoSourceCount": 10
+            },
+            "phong_cao": {
+              "starId": "phong_cao",
+              "displayName": "Phong Cáo",
+              "nameHan": null,
+              "catalogElement": null,
+              "catalogElementStatus": "unknown",
+              "releasedElements": [
+                "Thổ đới Thủy"
+              ],
+              "releasedElementDisputed": false,
+              "releasedClassification": "unclassified",
+              "releasedAliases": [],
+              "inStarColors": true,
+              "generalReleaseStatus": "released",
+              "generalContentDigestPrefix": "727083c97234",
+              "secondaryRecord": [],
+              "tuviRulesBucket": "goodStars",
+              "leapSensitive": false,
+              "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+              "inStarStatusJson": false,
+              "inD6Unsourced": false,
+              "inSupBrContract": false,
+              "contextualReleasedCount": 0,
+              "contextualWithheldRegisteredCount": 0,
+              "contextualAuthoredCount": 0,
+              "contextualSourceReadyCount": 0,
+              "contextualBlockedWithEvidenceCount": 2,
+              "contextualNoSourceCount": 10
+            },
+            "tam_thai": {
+              "starId": "tam_thai",
+              "displayName": "Tam Thai",
+              "nameHan": null,
+              "catalogElement": null,
+              "catalogElementStatus": "unknown",
+              "releasedElements": [
+                "Thủy"
+              ],
+              "releasedElementDisputed": false,
+              "releasedClassification": "unclassified",
+              "releasedAliases": [],
+              "inStarColors": true,
+              "generalReleaseStatus": "released",
+              "generalContentDigestPrefix": "fdbc9f875c37",
+              "secondaryRecord": [],
+              "tuviRulesBucket": "goodStars",
+              "leapSensitive": true,
+              "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+              "inStarStatusJson": false,
+              "inD6Unsourced": false,
+              "inSupBrContract": false,
+              "contextualReleasedCount": 0,
+              "contextualWithheldRegisteredCount": 0,
+              "contextualAuthoredCount": 0,
+              "contextualSourceReadyCount": 0,
+              "contextualBlockedWithEvidenceCount": 4,
+              "contextualNoSourceCount": 8
+            },
+            "bat_toa": {
+              "starId": "bat_toa",
+              "displayName": "Bát Tọa",
+              "nameHan": null,
+              "catalogElement": null,
+              "catalogElementStatus": "unknown",
+              "releasedElements": [
+                "Mộc"
+              ],
+              "releasedElementDisputed": false,
+              "releasedClassification": "unclassified",
+              "releasedAliases": [],
+              "inStarColors": true,
+              "generalReleaseStatus": "released",
+              "generalContentDigestPrefix": "fff4af20b75b",
+              "secondaryRecord": [],
+              "tuviRulesBucket": "goodStars",
+              "leapSensitive": true,
+              "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+              "inStarStatusJson": false,
+              "inD6Unsourced": false,
+              "inSupBrContract": false,
+              "contextualReleasedCount": 0,
+              "contextualWithheldRegisteredCount": 0,
+              "contextualAuthoredCount": 0,
+              "contextualSourceReadyCount": 0,
+              "contextualBlockedWithEvidenceCount": 4,
+              "contextualNoSourceCount": 8
+            }
+          }
+        }
+      }
+    ],
+    "all79SupportingStars": [
+      {
+        "starId": "loc_ton",
+        "displayName": "Lộc Tồn",
+        "nameHan": "祿存",
+        "catalogElement": "Thổ",
+        "catalogElementStatus": "known",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "cat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "80f6d4d1ddc4",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": true,
+        "inD6Unsourced": true,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 1,
+        "contextualAuthoredCount": 9,
+        "contextualSourceReadyCount": 11,
+        "contextualBlockedWithEvidenceCount": 0,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "kinh_duong",
+        "displayName": "Kình Dương",
+        "nameHan": "擎羊",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Kim"
+        ],
+        "releasedElementDisputed": true,
+        "releasedClassification": "sat_tinh",
+        "releasedAliases": [
+          "Dương Nhận"
+        ],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "49e06c97ec45",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": true,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 2,
+        "contextualSourceReadyCount": 9,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "da_la",
+        "displayName": "Đà La",
+        "nameHan": "陀羅",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Kim"
+        ],
+        "releasedElementDisputed": true,
+        "releasedClassification": "sat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "23012ec37569",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": true,
+        "contextualReleasedCount": 1,
+        "contextualWithheldRegisteredCount": 1,
+        "contextualAuthoredCount": 2,
+        "contextualSourceReadyCount": 7,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "hoa_tinh",
+        "displayName": "Hỏa Tinh",
+        "nameHan": "火星",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "sat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "59da670ffa31",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 1,
+        "contextualAuthoredCount": 3,
+        "contextualSourceReadyCount": 9,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "linh_tinh",
+        "displayName": "Linh Tinh",
+        "nameHan": "鈴星",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "sat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "9d0b566fc988",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 1,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 2,
+        "contextualSourceReadyCount": 9,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "dia_khong",
+        "displayName": "Địa Không",
+        "nameHan": "地空",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "sat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "b74b490e2050",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 11,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "dia_kiep",
+        "displayName": "Địa Kiếp",
+        "nameHan": "地劫",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "sat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "92ea88479ccb",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 1,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 11,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "van_xuong",
+        "displayName": "Văn Xương",
+        "nameHan": "文昌",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Kim"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "cat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "8fdf0ba192b2",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": true,
+        "inD6Unsourced": true,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 4,
+        "contextualSourceReadyCount": 11,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "van_khuc",
+        "displayName": "Văn Khúc",
+        "nameHan": "文曲",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "cat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "bc69d9fa93e5",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": true,
+        "inD6Unsourced": true,
+        "inSupBrContract": true,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 2,
+        "contextualSourceReadyCount": 10,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "thien_ma",
+        "displayName": "Thiên Mã",
+        "nameHan": "天馬",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "cat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "4544aff45703",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": true,
+        "inD6Unsourced": true,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 2,
+        "contextualSourceReadyCount": 2,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 2
+      },
+      {
+        "starId": "ta_phu",
+        "displayName": "Tả Phù",
+        "nameHan": "左輔",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "cat_tinh",
+        "releasedAliases": [
+          "Tả Phụ"
+        ],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "76a1cfe27c35",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 7,
+        "contextualSourceReadyCount": 10,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "huu_bat",
+        "displayName": "Hữu Bật",
+        "nameHan": "右弼",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": true,
+        "releasedClassification": "cat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "87e38fc9f97f",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 7,
+        "contextualSourceReadyCount": 9,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "quoc_an",
+        "displayName": "Quốc Ấn",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "c4a5857b0186",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 10
+      },
+      {
+        "starId": "thien_thuong",
+        "displayName": "Thiên Thương",
+        "nameHan": "天傷",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "b3e4c93dcad5",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "thien_su",
+        "displayName": "Thiên Sứ",
+        "nameHan": "天使",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "9641fe2a0e17",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 10
+      },
+      {
+        "starId": "thien_tru",
+        "displayName": "Thiên Trù",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": false,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "f4b35f63f584",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 0,
+        "contextualNoSourceCount": 12
+      },
+      {
+        "starId": "thien_tho",
+        "displayName": "Thiên Thọ",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "e71619070c76",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 0,
+        "contextualNoSourceCount": 12
+      },
+      {
+        "starId": "dai_hao",
+        "displayName": "Đại Hao",
+        "nameHan": "大耗",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "27031ad97740",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 11,
+        "contextualNoSourceCount": 1
+      },
+      {
+        "starId": "duong_phu",
+        "displayName": "Đường Phù",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Mộc"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "b4c563be697b",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 0,
+        "contextualNoSourceCount": 12
+      },
+      {
+        "starId": "hoa_cai",
+        "displayName": "Hoa Cái",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Kim"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "96a6ed2fd4cb",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 6,
+        "contextualNoSourceCount": 6
+      },
+      {
+        "starId": "thieu_duong",
+        "displayName": "Thiếu Dương",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "5753981248f6",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 9
+      },
+      {
+        "starId": "tue_pha",
+        "displayName": "Tuế Phá",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "bb058837701f",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 10
+      },
+      {
+        "starId": "dieu_khach",
+        "displayName": "Điếu Khách",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "a78a0216f929",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 9
+      },
+      {
+        "starId": "thien_hinh",
+        "displayName": "Thiên Hình",
+        "nameHan": "天刑",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "30904f2884e5",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 9,
+        "contextualNoSourceCount": 2
+      },
+      {
+        "starId": "thien_dieu",
+        "displayName": "Thiên Diêu",
+        "nameHan": "天姚",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [
+          "Thiên Riêu"
+        ],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "110825813129",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 3
+      },
+      {
+        "starId": "thien_hy",
+        "displayName": "Thiên Hỷ",
+        "nameHan": "天喜",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "ef975ae38ec9",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 7,
+        "contextualNoSourceCount": 5
+      },
+      {
+        "starId": "bac_si",
+        "displayName": "Bác Sĩ",
+        "nameHan": "博士",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "e3489ded4975",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 10
+      },
+      {
+        "starId": "luc_si",
+        "displayName": "Lực Sĩ",
+        "nameHan": "力士",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "8fa27d6fba1e",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 9
+      },
+      {
+        "starId": "thanh_long",
+        "displayName": "Thanh Long",
+        "nameHan": "青龍",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Mộc"
+        ],
+        "releasedElementDisputed": true,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "fce95bb3d5b4",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 5,
+        "contextualNoSourceCount": 7
+      },
+      {
+        "starId": "tau_thu",
+        "displayName": "Tấu Thư",
+        "nameHan": "奏書",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Kim"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "7f0220ed51cd",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 6,
+        "contextualNoSourceCount": 6
+      },
+      {
+        "starId": "phi_liem",
+        "displayName": "Phi Liêm",
+        "nameHan": "飛廉",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "c616ab915f9a",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 5,
+        "contextualNoSourceCount": 7
+      },
+      {
+        "starId": "hi_than",
+        "displayName": "Hỉ Thần",
+        "nameHan": "喜神",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "0b93558c8bf3",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 4,
+        "contextualNoSourceCount": 8
+      },
+      {
+        "starId": "phuc_binh",
+        "displayName": "Phục Binh",
+        "nameHan": "伏兵",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "2399146777d3",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 10,
+        "contextualNoSourceCount": 1
+      },
+      {
+        "starId": "benh_phu",
+        "displayName": "Bệnh Phù",
+        "nameHan": "病符",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "39230a0ba1b4",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 9
+      },
+      {
+        "starId": "thien_y",
+        "displayName": "Thiên Y",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "ba7fc1632f2c",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 9
+      },
+      {
+        "starId": "kiep_sat",
+        "displayName": "Kiếp Sát",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "ab4998e2f959",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 2,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 7
+      },
+      {
+        "starId": "van_tinh",
+        "displayName": "Văn Tinh",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "b79b99b4c360",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 0,
+        "contextualNoSourceCount": 12
+      },
+      {
+        "starId": "thien_tai",
+        "displayName": "Thiên Tài",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "60812176966f",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 0,
+        "contextualNoSourceCount": 12
+      },
+      {
+        "starId": "giai_than",
+        "displayName": "Giải Thần",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Mộc"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "3ccf2906e169",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 2,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 8
+      },
+      {
+        "starId": "thai_tue",
+        "displayName": "Thái Tuế",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "016389f89bf3",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 1,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 2
+      },
+      {
+        "starId": "quan_phu_f9",
+        "displayName": "Quan Phù",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "26162296f8d6",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 4,
+        "contextualNoSourceCount": 8
+      },
+      {
+        "starId": "thieu_am",
+        "displayName": "Thiếu Âm",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "805a502ea216",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 9
+      },
+      {
+        "starId": "tuong_quan",
+        "displayName": "Tướng Quân",
+        "nameHan": "將軍",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Mộc"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "cc66ec53bd76",
+        "secondaryRecord": [
+          "tuong_quan.toan_thu"
+        ],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 1,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 2
+      },
+      {
+        "starId": "dau_quan",
+        "displayName": "Đẩu Quân",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "416acc041464",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 10,
+        "contextualNoSourceCount": 1
+      },
+      {
+        "starId": "pha_toai",
+        "displayName": "Phá Toái",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa",
+          "Kim"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "4b7e65306095",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 1,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 9
+      },
+      {
+        "starId": "thien_quan",
+        "displayName": "Thiên Quan",
+        "nameHan": "天官",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "c9d25cf6a38d",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 4,
+        "contextualNoSourceCount": 8
+      },
+      {
+        "starId": "phuong_cac",
+        "displayName": "Phượng Các",
+        "nameHan": "鳳閣",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "866bd78d1193",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 4
+      },
+      {
+        "starId": "long_tri",
+        "displayName": "Long Trì",
+        "nameHan": "龍池",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "8a32b94e3149",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 4
+      },
+      {
+        "starId": "thien_phuc",
+        "displayName": "Thiên Phúc",
+        "nameHan": "天福",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "13be7cc98ae0",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 5,
+        "contextualNoSourceCount": 7
+      },
+      {
+        "starId": "thien_khong",
+        "displayName": "Thiên Không",
+        "nameHan": "天空",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "1c32eb4b36e4",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 1,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 8
+      },
+      {
+        "starId": "dao_hoa",
+        "displayName": "Đào Hoa",
+        "nameHan": "桃花殺",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "4e3d76201f96",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 11,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "luu_ha",
+        "displayName": "Lưu Hà",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "8f703d3dd633",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 1,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 3,
+        "contextualNoSourceCount": 8
+      },
+      {
+        "starId": "thien_khoi",
+        "displayName": "Thiên Khôi",
+        "nameHan": "天魁",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "cat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "420916f4bbaf",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 12,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "thien_viet",
+        "displayName": "Thiên Việt",
+        "nameHan": "天鉞",
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "cat_tinh",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "420916f4bbaf",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 12,
+        "contextualNoSourceCount": 0
+      },
+      {
+        "starId": "tieu_hao",
+        "displayName": "Tiểu Hao",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "7d31b6dab6f5",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 11,
+        "contextualNoSourceCount": 1
+      },
+      {
+        "starId": "tang_mon",
+        "displayName": "Tang Môn",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Mộc"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "66b84bdbb649",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 10,
+        "contextualNoSourceCount": 2
+      },
+      {
+        "starId": "bach_ho",
+        "displayName": "Bạch Hổ",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Kim"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "dd4d6b444944",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 4
+      },
+      {
+        "starId": "thien_khoc",
+        "displayName": "Thiên Khốc",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "ab860e0b1ebb",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 3
+      },
+      {
+        "starId": "thien_hu",
+        "displayName": "Thiên Hư",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "ab860e0b1ebb",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 3
+      },
+      {
+        "starId": "tam_thai",
+        "displayName": "Tam Thai",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "fdbc9f875c37",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 4,
+        "contextualNoSourceCount": 8
+      },
+      {
+        "starId": "bat_toa",
+        "displayName": "Bát Tọa",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Mộc"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "fff4af20b75b",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 4,
+        "contextualNoSourceCount": 8
+      },
+      {
+        "starId": "an_quang",
+        "displayName": "Ân Quang",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Mộc"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "6b4d4417784c",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 4
+      },
+      {
+        "starId": "thien_quy",
+        "displayName": "Thiên Quý",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "d9ccfe7e8dce",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 8,
+        "contextualNoSourceCount": 4
+      },
+      {
+        "starId": "hong_loan",
+        "displayName": "Hồng Loan",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy đới Kim"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "09129f533d37",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 1,
+        "contextualSourceReadyCount": 1,
+        "contextualBlockedWithEvidenceCount": 10,
+        "contextualNoSourceCount": 1
+      },
+      {
+        "starId": "thai_phu",
+        "displayName": "Thai Phụ",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Kim đới Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "c6b426e0e304",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 10
+      },
+      {
+        "starId": "phong_cao",
+        "displayName": "Phong Cáo",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ đới Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "727083c97234",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 10
+      },
+      {
+        "starId": "thien_giai",
+        "displayName": "Thiên Giải",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "8390ed5b806d",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "dia_giai",
+        "displayName": "Địa Giải",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "50bbb403745b",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": true,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "thien_duc",
+        "displayName": "Thiên Đức",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "2f01f22be9c2",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "nguyet_duc",
+        "displayName": "Nguyệt Đức",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "2f01f22be9c2",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 0,
+        "contextualNoSourceCount": 12
+      },
+      {
+        "starId": "co_than",
+        "displayName": "Cô Thần",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "630a7db60dbd",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 9,
+        "contextualNoSourceCount": 3
+      },
+      {
+        "starId": "qua_tu",
+        "displayName": "Quả Tú",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "630a7db60dbd",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 9,
+        "contextualNoSourceCount": 3
+      },
+      {
+        "starId": "thien_la",
+        "displayName": "Thiên La",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "167e627b8a51",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "dia_vong",
+        "displayName": "Địa Võng",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "167e627b8a51",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "tu_phu",
+        "displayName": "Tử Phù",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "14dc3d55b0b3",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "truc_phu",
+        "displayName": "Trực Phù",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "14dc3d55b0b3",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "long_duc",
+        "displayName": "Long Đức",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thủy"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "56535c2d6ce6",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 0,
+        "contextualNoSourceCount": 12
+      },
+      {
+        "starId": "phuc_duc",
+        "displayName": "Phúc Đức",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Thổ"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "9d3cd21c7e42",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "goodStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 1,
+        "contextualNoSourceCount": 11
+      },
+      {
+        "starId": "quan_phu_1ee7",
+        "displayName": "Quan Phủ",
+        "nameHan": null,
+        "catalogElement": null,
+        "catalogElementStatus": "unknown",
+        "releasedElements": [
+          "Hỏa"
+        ],
+        "releasedElementDisputed": false,
+        "releasedClassification": "unclassified",
+        "releasedAliases": [],
+        "inStarColors": true,
+        "generalReleaseStatus": "released",
+        "generalContentDigestPrefix": "033398efbfb3",
+        "secondaryRecord": [],
+        "tuviRulesBucket": "badStars",
+        "leapSensitive": false,
+        "placementEvidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+        "inStarStatusJson": false,
+        "inD6Unsourced": false,
+        "inSupBrContract": false,
+        "contextualReleasedCount": 0,
+        "contextualWithheldRegisteredCount": 0,
+        "contextualAuthoredCount": 0,
+        "contextualSourceReadyCount": 0,
+        "contextualBlockedWithEvidenceCount": 2,
+        "contextualNoSourceCount": 10
+      }
+    ]
+  },
+  "placementDivergencesAndWoodblockWitnesses": {
+    "thienQuyAndAnQuang360": {
+      "anQuang": {
+        "total": 360,
+        "matchCount": 360,
+        "diffCount": 0
+      },
+      "thienQuy": {
+        "total": 360,
+        "b3Formula": "fixChi(vanKhuc - day + 2)",
+        "fwdFormula": "fixChi(vanKhuc + day - 2)",
+        "b3VsFwdMatchCount": 60,
+        "b3VsFwdDiffCount": 300,
+        "b3VsFwdMatchDays": [
+          2,
+          8,
+          14,
+          20,
+          26
+        ],
+        "candBFormula": "fixChi(vanKhuc - day)",
+        "candBVsFwdMatchCount": 60,
+        "candBVsFwdMatchDays": [
+          1,
+          7,
+          13,
+          19,
+          25
+        ],
+        "noRetreatRevVsFwdMatchCount": 60
+      },
+      "verifiedErrataDiagnosis": {
+        "targetDocsWithErratum": [
+          "docs/engineering/classical-source-research/external-ziwei-deep-comparison-v2/engine-comparison-matrix.json (keyDiscrepanciesAndWitnesses Thiên Quý entry)",
+          "docs/engineering/classical-source-research/w1-folios-and-layer23-handoffs-v2/HANDOFF_ANTI_2_WAVE2.md (§3.2 L72)"
+        ],
+        "whatWasMisstated": "ECM wrote \"matches only on days 1, 7, 13, 19, 25\"; HANDOFF_ANTI_2_WAVE2 §3.2 L72 echoed days 1, 7, 13, 19, 25 and phrased \"60 / 360\" as if it were the divergence count rather than the match count (while foundation-consistency-audit.json DIFF-THIEN-QUY-REVERSE had already corrected days to 2, 8, 14, 20, 26).",
+        "exactAlgebraicProof": {
+          "b3ReverseFormula": "fixChi(vanKhuc - day + 2)",
+          "forwardFormula": "fixChi(vanKhuc + day - 2)",
+          "equivalenceCondition": "-day + 2 ≡ day - 2 (mod 12) <=> 2*day ≡ 4 (mod 12) <=> day ≡ 2 (mod 6)",
+          "b3ActualMatchDays": [
+            2,
+            8,
+            14,
+            20,
+            26
+          ],
+          "b3MatchCount": 60,
+          "b3DiffCount": 300,
+          "whyDocAuthorsSaw1_7_13_19_25": "Candidate B fixChi(vanKhuc - day) without +1 retreat equals forward fixChi(vanKhuc + day - 2) iff 2*day ≡ 2 (mod 12) <=> day in {1, 7, 13, 19, 25} (also 60/360 matches)."
+        },
+        "governanceStatus": "SOURCE_AMBIGUOUS in THIEN_QUY_SOURCE_AUDIT.md; placement/coverage.generated.json records unresolvedQuyIdentities: 1 (96/97 F-01 coverage withheld on thien_quy)."
+      }
+    },
+    "thienTru10Stems": {
+      "total": 10,
+      "matchCount": 9,
+      "diffCount": 1,
+      "diffs": [
+        {
+          "canIndex": 9,
+          "canName": "Quý",
+          "b3Pos": 11,
+          "b3Chi": "Tuất",
+          "quanshuPos": 12,
+          "quanshuChi": "Hợi"
+        }
+      ],
+      "starColorsStatus": "Omitted from STAR_COLORS in constants.js; explicitly listed in ENGINE_ONLY_STARS = [\"Thiên Trù\"] in starCatalog.js.",
+      "classification": "SOURCE_VARIANT (T1 §8.32 Quý->Tuất vs Quanshu/iztro/WS2 癸豬堂 Quý->Hợi)."
+    },
+    "hoaTinhLinhTinh288And1440": {
+      "tuviRulesLines": "backend/src/engine/tuviRules.mjs#L170-L179",
+      "exactEngineMechanics": {
+        "startsByTriad": {
+          "dan_ngo_tuat": {
+            "hoaStart": "Sửu (2)",
+            "linhStart": "Mão (4)"
+          },
+          "than_ti_thin": {
+            "hoaStart": "Dần (3)",
+            "linhStart": "Tuất (11)"
+          },
+          "ti_dau_suu": {
+            "hoaStart": "Mão (4)",
+            "linhStart": "Tuất (11)"
+          },
+          "hoi_mao_mui": {
+            "hoaStart": "Dậu (10)",
+            "linhStart": "Tuất (11)",
+            "note": "Hybrid vs T1 §3.32 literal Dần (3) / Tuất (11); matches W1 v1_f0076 L c6 亥卯未人酉戌房"
+          }
+        },
+        "steppingDirectionByIsThuan": "isThuan=true (Dương Nam / Âm Nữ): Hỏa forward (+hour-1), Linh reverse (-hour+1). isThuan=false (Âm Nam / Dương Nữ): Hỏa reverse (-hour+1), Linh forward (+hour-1).",
+        "deadCodeNote": "tuviRules.mjs#L172-L176 has an if (isDuong) { ... } else { ... } branch with identical assignments in both blocks."
+      },
+      "verifiedCounts": {
+        "total288": 288,
+        "hoaMatchVsBothFwd288": 168,
+        "hoaDiffVsBothFwd288": 120,
+        "linhMatchVsBothFwd288": 168,
+        "linhDiffVsBothFwd288": 120,
+        "bothMatchVsBothFwd288": 48,
+        "atLeastOneDiffVsBothFwd288": 240,
+        "hoaMatchVsT1SameDir288": 216,
+        "hoaDiffVsT1SameDir288": 72,
+        "linhMatchVsT1SameDir288": 288,
+        "bothMatchVsT1SameDir288": 216,
+        "hoaMatchVsT1BothFwd288": 126,
+        "linhMatchVsT1BothFwd288": 168,
+        "bothMatchVsT1BothFwd288": 36,
+        "formulaExactVsCalculateTuVi1440": 1440,
+        "hoaMatchVsFwd1440": 840,
+        "linhMatchVsFwd1440": 840,
+        "bothMatchVsFwd1440": 240
+      },
+      "verifiedAuditErratumInFoundationAudit": {
+        "file": "docs/engineering/supporting-campaign/vn-tam-hop-foundation-audit-v1/foundation-consistency-audit.json",
+        "erratumId": "DIFF-HOA-LINH-HYBRID",
+        "whatFcaWrote": "diverges from always-forward engines on 168/288 year-triad x hour x gender states",
+        "exactMachineCheckedTruth": "168/288 is the per-star MATCH count against always-forward iztro (120/288 per-star DIFF count; 840/1440 match / 600/1440 diff). On the joint (Hỏa, Linh) pair, B3 matches on 48/288 states (hour in {1 Tí, 7 Ngọ}) and diverges on at least one star on 240/288 states (240/1440 match, 1200/1440 diff).",
+        "vsT1LiteralHoiMaoMuiDanTuat": "Holding B3 isThuan direction constant, changing Hợi-Mão-Mùi starts to T1 literal Dần/Tuất affects 3/12 branches = 72/288 states on Hỏa (216/288 match) and 0/288 on Linh (288/288 match)."
+      }
+    },
+    "chuThanNgoAndChuMenh": {
+      "chuThan12Branches": {
+        "total": 12,
+        "matchCount": 11,
+        "diffCount": 1,
+        "diffs": [
+          {
+            "chiIdx": 7,
+            "chiName": "Ngọ",
+            "b3": "Linh Tinh",
+            "upstream": "Hỏa Tinh"
+          }
+        ]
+      },
+      "chuMenh144Pairs": {
+        "totalPairs": 144,
+        "matchMenhChiVsYearChi": 22,
+        "diffPairs": 122,
+        "defaultSchoolChuMenhBy": "yearChi"
+      },
+      "note": "tuviRules.mjs#L269 hardcodes Ngọ(7)->\"Linh Tinh\" (P0 cleanup; upstream SHEN_ZHU_TABLE uses \"Hỏa Tinh\"), driving all 8,136 Canh-Ngọ 1990 diffs in 26,328-chart dataset. schoolProfile.js wires DEFAULT_SCHOOL.chuMenhBy=\"yearChi\" (accepting opt-in \"menhChi\" at tuviRules.mjs#L270), while upstream agrees with \"menhChi\" (22/144 branch-pair overlap via 5 symmetric star pairs + Tí/Ngọ, 122/144 diffs; 2,364/26,328 dataset matches)."
+    },
+    "supGrpImpossibleCoHostDefect": {
+      "contractFile": "backend/src/knowledge/semantics/domainContracts/supGrp.js",
+      "exhaustiveDomainResult": {
+        "totalCheckedCharts": 8640,
+        "exhaustiveDayChecks4320": {
+          "anQuangThienQuyCohost": 720,
+          "tamThaiBatToaCohost": 720
+        },
+        "pairs": {
+          "ta_phu+huu_bat": {
+            "pair": [
+              "ta_phu",
+              "huu_bat"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 1440,
+            "checkedCharts": 8640,
+            "minBranchDistance": 0
+          },
+          "van_xuong+van_khuc": {
+            "pair": [
+              "van_xuong",
+              "van_khuc"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 1440,
+            "checkedCharts": 8640,
+            "minBranchDistance": 0
+          },
+          "thien_khoc+thien_hu": {
+            "pair": [
+              "thien_khoc",
+              "thien_hu"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 1440,
+            "checkedCharts": 8640,
+            "minBranchDistance": 0
+          },
+          "hoa_tinh+linh_tinh": {
+            "pair": [
+              "hoa_tinh",
+              "linh_tinh"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 720,
+            "checkedCharts": 8640,
+            "minBranchDistance": 0
+          },
+          "dia_khong+dia_kiep": {
+            "pair": [
+              "dia_khong",
+              "dia_kiep"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 1440,
+            "checkedCharts": 8640,
+            "minBranchDistance": 0
+          },
+          "tam_thai+bat_toa": {
+            "pair": [
+              "tam_thai",
+              "bat_toa"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 1440,
+            "checkedCharts": 8640,
+            "minBranchDistance": 0
+          },
+          "an_quang+thien_quy": {
+            "pair": [
+              "an_quang",
+              "thien_quy"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 1440,
+            "checkedCharts": 8640,
+            "minBranchDistance": 0
+          },
+          "thai_phu+phong_cao": {
+            "pair": [
+              "thai_phu",
+              "phong_cao"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 0,
+            "checkedCharts": 8640,
+            "minBranchDistance": 4
+          },
+          "long_tri+phuong_cac": {
+            "pair": [
+              "long_tri",
+              "phuong_cac"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 1440,
+            "checkedCharts": 8640,
+            "minBranchDistance": 0
+          },
+          "co_than+qua_tu": {
+            "pair": [
+              "co_than",
+              "qua_tu"
+            ],
+            "listType": "SUPGRP_ALLOWED_PAIRS",
+            "coHostCount": 0,
+            "checkedCharts": 8640,
+            "minBranchDistance": 4
+          },
+          "kinh_duong+da_la": {
+            "pair": [
+              "kinh_duong",
+              "da_la"
+            ],
+            "listType": "SUPGRP_NEVER_COHOST_PAIRS",
+            "coHostCount": 0,
+            "checkedCharts": 8640,
+            "minBranchDistance": 2
+          },
+          "thien_khoi+thien_viet": {
+            "pair": [
+              "thien_khoi",
+              "thien_viet"
+            ],
+            "listType": "SUPGRP_NEVER_COHOST_PAIRS",
+            "coHostCount": 0,
+            "checkedCharts": 8640,
+            "minBranchDistance": 2
+          }
+        }
+      },
+      "findingSummary": "SUPGRP_ALLOWED_PAIRS lists 10 CO_HOST_ONLY pairs, yet supGrpGeometry.test.mjs only verified 6 of those 10 on real ENGINE_CAST charts. Exhaustive checks across 8,640 (60 Giáp Tý x 12 months x 12 hours) + 4,320 (12 months x 30 days x 12 hours) charts prove 2 pairs listed as CO_HOST_ONLY can NEVER co-host: thai_phu+phong_cao (vanKhuc+2 vs vanKhuc-2, always distance 4 Tam Hợp) and co_than+qua_tu ({6,9,12,3} vs {2,5,8,11}, always distance 4 Tam Hợp)."
+    },
+    "w1WoodblockPlacementAnomalies": {
+      "sourcePacket": "docs/engineering/classical-source-research/w1-folios-and-layer23-handoffs-v2/w1-new-folios-and-reconciliation.json",
+      "verifiedFrames": [
+        {
+          "frame": "v1_f0075 R c6, c9",
+          "starGroup": "Văn Xương / Văn Khúc",
+          "anomaly": "Solid black ink block (墨釘) occludes ~7 character slots where 順到生時是本鄉 would sit; col 9 ends 餘宮[星?]此."
+        },
+        {
+          "frame": "v1_f0075 L c1, c2, c4",
+          "starGroup": "Tả Phù / Hữu Bật",
+          "anomaly": "Col 1 ends 是貴[做/倣?]; col 2 literally prints 逆至生月便調停 (生月 instead of WS2 正月); col 4 omits 戌 in 辰戌丑未."
+        },
+        {
+          "frame": "v1_f0075 L c7-8",
+          "starGroup": "Thiên Khôi / Thiên Việt",
+          "anomaly": "Prints 六辛逢馬虎 and 丙丁猪鷄位 (鷄 = Dậu, vs WS2 狗 = Tuất); modern B3 khoiMap/vietMap already follow Dậu."
+        },
+        {
+          "frame": "v1_f0076 L c6",
+          "starGroup": "Hỏa Tinh / Linh Tinh",
+          "anomaly": "Literally prints 亥卯未人酉戌房 (Dậu/Tuất, agreeing with B3 start branches rather than T1 Dần/Tuất), with no 順/逆 direction clause printed."
+        },
+        {
+          "frame": "v1_f0077 R c5",
+          "starGroup": "Thiên Không / Địa Không",
+          "anomaly": "Prints 亥上起子順安劫 逆回便是天空鄉; 0 occurrences of 地空 across v1_f0074–0083 / w1_*.txt and 5 hour-based 天空 occurrences."
+        },
+        {
+          "frame": "v1_f0077 L c1-2",
+          "starGroup": "Thiên Thương / Thiên Sứ",
+          "anomaly": "Prints 奴夾地 with 命 inserted (身與命歲限夾在傷使中間謂之奴夾地) vs WS2 加夾地."
+        },
+        {
+          "frame": "v1_f0078 L c6",
+          "starGroup": "Trường Sinh 12",
+          "anomaly": "Interlinear gloss prints 〔男命順 / 女命逆〕, directly contradicted by all 6 陰男 worked charts in W1 卷之六 which run 長生 counter-clockwise."
+        }
+      ]
+    }
+  },
+  "brightnessAndQuarantineAudit": {
+    "starStatusAndD6Labels": {
+      "starStatusTotalKeys": 22,
+      "t1MajorKeys": [
+        "Tử Vi",
+        "Thiên Cơ",
+        "Thái Dương",
+        "Vũ Khúc",
+        "Thiên Đồng",
+        "Liêm Trinh",
+        "Thiên Phủ",
+        "Thái Âm",
+        "Tham Lang",
+        "Cự Môn",
+        "Thiên Tướng",
+        "Thiên Lương",
+        "Thất Sát",
+        "Phá Quân"
+      ],
+      "unsourcedNonMajorKeys": [
+        "Văn Khúc",
+        "Văn Xương",
+        "Thiên Mã",
+        "Lộc Tồn",
+        "Hóa Lộc",
+        "Hóa Khoa",
+        "Hóa Quyền",
+        "Hóa Kỵ"
+      ],
+      "unknownKeys": [],
+      "d6FrontendWiring": {
+        "file": "frontend/src/tuvi/brightnessProvenance.js",
+        "d6LabelsActive": false,
+        "d6NoSourceLabel": "chưa có nguồn",
+        "inactiveSampleReturn": null,
+        "activeSampleReturn": "chưa có nguồn",
+        "note": "MDC-P2BR/1#P2-D6-LABELS is adopted in AUTHORITY_V2, but D6_LABELS_ACTIVE remains false in brightnessProvenance.js pending reviewed UI flip; the 8 non-major starStatus.json rows remain unsourced."
+      }
+    },
+    "supBrContractVsStarStatus": {
+      "contract": "MDC-SUPBR/1 (backend/src/knowledge/semantics/domainContracts/supBr.js)",
+      "coveredStarIds": [
+        "van_khuc",
+        "kinh_duong",
+        "da_la"
+      ],
+      "pinnedProfile": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+      "pinnedProfileSha256": "a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff",
+      "vanKhucComparisonVsStarStatusJson": {
+        "matchingBranchesCount": 3,
+        "matchingBranches": [
+          {
+            "branchId": 1,
+            "chiName": "Tí",
+            "starStatusCode": "Đ",
+            "supBrJ2Han": "得地"
+          },
+          {
+            "branchId": 7,
+            "chiName": "Ngọ",
+            "starStatusCode": "H",
+            "supBrJ2Han": "陷地"
+          },
+          {
+            "branchId": 9,
+            "chiName": "Thân",
+            "starStatusCode": "Đ",
+            "supBrJ2Han": "得地"
+          }
+        ],
+        "differingBranchesCount": 9,
+        "differingBranches": [
+          {
+            "branchId": 2,
+            "chiName": "Sửu",
+            "starStatusCode": "H",
+            "supBrJ2Code": "M",
+            "supBrJ2Raw": "入廟",
+            "supBrJ2Folded": "廟"
+          },
+          {
+            "branchId": 3,
+            "chiName": "Dần",
+            "starStatusCode": "Đ",
+            "supBrJ2Code": "B",
+            "supBrJ2Raw": "和平",
+            "supBrJ2Folded": "平和"
+          },
+          {
+            "branchId": 4,
+            "chiName": "Mão",
+            "starStatusCode": "Đ",
+            "supBrJ2Code": "V",
+            "supBrJ2Raw": "旺地",
+            "supBrJ2Folded": "旺"
+          },
+          {
+            "branchId": 5,
+            "chiName": "Thìn",
+            "starStatusCode": "H",
+            "supBrJ2Code": "Đ",
+            "supBrJ2Raw": "得地",
+            "supBrJ2Folded": "得地"
+          },
+          {
+            "branchId": 6,
+            "chiName": "Tị",
+            "starStatusCode": "H",
+            "supBrJ2Code": "M",
+            "supBrJ2Raw": "入廟",
+            "supBrJ2Folded": "廟"
+          },
+          {
+            "branchId": 8,
+            "chiName": "Mùi",
+            "starStatusCode": "Đ",
+            "supBrJ2Code": "V",
+            "supBrJ2Raw": "旺地",
+            "supBrJ2Folded": "旺"
+          },
+          {
+            "branchId": 10,
+            "chiName": "Dậu",
+            "starStatusCode": "Đ",
+            "supBrJ2Code": "M",
+            "supBrJ2Raw": "入廟",
+            "supBrJ2Folded": "廟"
+          },
+          {
+            "branchId": 11,
+            "chiName": "Tuất",
+            "starStatusCode": "Đ",
+            "supBrJ2Code": "H",
+            "supBrJ2Raw": "陷地",
+            "supBrJ2Folded": "陷"
+          },
+          {
+            "branchId": 12,
+            "chiName": "Hợi",
+            "starStatusCode": "H",
+            "supBrJ2Code": "V",
+            "supBrJ2Raw": "旺地",
+            "supBrJ2Folded": "旺"
+          }
+        ],
+        "note": "6 of the 9 diffs (Sửu, Dần, Thìn, Tị, Tuất, Hợi) match BRIGHTNESS_PROVENANCE.json runtimeCellsInConflict (丑寅辰巳戌亥); Mão, Mùi, Dậu add 3 positive-tier diffs (Đ vs V/旺)."
+      },
+      "kinhDuongAndDaLa": {
+        "presentInStarStatusJson": {
+          "kinh_duong": false,
+          "da_la": false
+        },
+        "kinhDuongDocumentedAndImpossible": {
+          "documented": 8,
+          "impossibleFourSheng": [
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "daLaDocumentedAndImpossible": {
+          "documented": 8,
+          "impossibleFourZheng": [
+            1,
+            4,
+            7,
+            10
+          ]
+        }
+      },
+      "otherBrightnessProfilesSupportingCount": {
+        "w2IztroJuan2Stars": 14,
+        "wqcQingWs2Stars": 14,
+        "rtEngineConventionStars": 14,
+        "notes": "All 3 main brightness profiles cover only 14 major stars (0 supporting rows)."
+      },
+      "brightnessProvenanceReportSummary": {
+        "supportingRowsInReport": [
+          {
+            "runtimeKey": "Văn Xương",
+            "verdict": "UNSOURCED_CONFLICTING",
+            "cellsInConflict": "丑寅巳午未戌"
+          },
+          {
+            "runtimeKey": "Văn Khúc",
+            "verdict": "UNSOURCED_CONFLICTING",
+            "cellsInConflict": "丑寅辰巳戌亥"
+          },
+          {
+            "runtimeKey": "Thiên Mã",
+            "verdict": "PARTIAL_T1",
+            "cellsInConflict": ""
+          },
+          {
+            "runtimeKey": "Lộc Tồn",
+            "verdict": "GENERIC_STATEMENT",
+            "cellsInConflict": ""
+          },
+          {
+            "runtimeKey": "Hóa Kỵ",
+            "verdict": "UNSOURCED_CONFLICTING",
+            "cellsInConflict": "子丑寅卯辰未申酉戌亥"
+          },
+          {
+            "runtimeKey": "Hóa Lộc",
+            "verdict": "UNSOURCED_CONFLICTING",
+            "cellsInConflict": "子辰午申酉戌"
+          },
+          {
+            "runtimeKey": "Hóa Quyền",
+            "verdict": "UNSOURCED_CONFLICTING",
+            "cellsInConflict": "丑寅未申酉"
+          },
+          {
+            "runtimeKey": "Hóa Khoa",
+            "verdict": "UNSOURCED_PARTIAL",
+            "cellsInConflict": ""
+          }
+        ],
+        "omittedSupportingClustersInReport": [
+          "Kình Dương / Đà La",
+          "Hỏa Tinh / Linh Tinh",
+          "Địa Không / Địa Kiếp",
+          "Đại Hao / Tiểu Hao",
+          "Tang Môn / Bạch Hổ",
+          "Thiên Khốc / Thiên Hư",
+          "Thiên Hình",
+          "Thiên Riêu"
+        ]
+      }
+    },
+    "sbQsBugAndSbZzQuarantine": {
+      "sbQsLinhTinhCopyBug": "In comparator SB_QS, row #24 鈴星 duplicates row #23 火星 verbatim across all 12 branches ([7,3,1,4] x 3 in 1..7 encoding = 0 branch diffs between 火星 and 鈴星).",
+      "sbZzRuntimeIsolationVerified": {
+        "gitGrepMatchesInBackendAndFrontend": 0,
+        "license": "CC BY-NC-SA 4.0 (Renhuai123/ziwei-doushu)",
+        "quarantineStatus": "STRICTLY_QUARANTINED_ABSENT_FROM_ALL_RUNTIME_DEFAULTS",
+        "numericSummaryFromStreamW2AOnly": {
+          "majorTotalCells": 168,
+          "vsSbQsExact": 105,
+          "vsSbQsPolarityReversal": 8,
+          "vsWqcExact": 106,
+          "vsWqcPolarityReversal": 7,
+          "vsStarStatusT1Exact": 58,
+          "vsStarStatusT1PolarityReversal": 14,
+          "supportingNamedIds": 47,
+          "supportingNonZeroCount": 44,
+          "supportingAllZeroCount": 3,
+          "supportingAllZeroZh": [
+            "蜚廉",
+            "阴煞",
+            "龙德"
+          ],
+          "supportingTotalCells": 528,
+          "supportingVsSbQsExact": 479,
+          "supportingVsSbQsDiff": 49,
+          "supportingPolarityReversal": 6
+        }
+      }
+    }
+  }
+}

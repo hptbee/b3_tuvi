@@ -13,7 +13,7 @@ const TUE=find('SUP-CTX2:tue_pha:menh:T1-3.62'),TQ=find('SUP-CTX2:tuong_quan:phu
 const dropOperand=(rec,operand)=>{rec.predicateProposal.items=rec.predicateProposal.items.filter(n=>n.operand!==operand);};
 
 test('exact regeneration, private status and unresolved gates are deterministic',()=>{
- assert.deepEqual(validate(),{privateProposals:17,cells:948,sourceReadyCells:14,thanScopeGated:10,ch14ContextGated:2,canonicalRegistrations:0,editorialApprovals:0,released:0});
+ assert.deepEqual(validate(),{privateProposals:17,cells:948,sourceReadyCells:12,thanScopeGated:10,ch14ContextGated:2,canonicalRegistrations:0,editorialApprovals:0,released:0});
  assert.equal(validate(p=>read(p).replaceAll('\n','\r\n')).privateProposals,17);
 });
 

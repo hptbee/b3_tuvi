@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Cross-source-family 948-cell operational census for Supporting Stars (Wave 13: +9 verified cells -> 473/948; preserves P0 retractions; tracks 49 prepared cohorts across 46 cells).
+// Cross-source-family 948-cell operational census for Supporting Stars (Wave 13: +9 verified cells -> 473/948; preserves P0 retractions; dynamically counts 49 prepared cohorts across 47 distinct cells per REC-CENSUS-01).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,18 @@ const w12Census = json('docs/engineering/supporting-campaign/contextual-wave-12/
 const audit = json('docs/knowledge/research/phutinh-wave9-10-audit/audit-matrix.json');
 const w13Cells = json('docs/knowledge/research/phutinh-sources-wave13/cells.generated.json');
 const w13Cohorts = json('docs/engineering/release-preparation/supporting-wave13-prepared-cohorts/wave13-prepared-cohorts.json');
+const PREPARED_COHORT_FILES = [
+  'docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-prepared/supctx-prepared-cohorts.json',
+  'docs/engineering/release-preparation/supporting-toan-thu-wave3-supctx-next-prepared/supctx-next-6-cohorts.json',
+  'docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json',
+  'docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json',
+  'docs/engineering/release-preparation/supporting-toan-thu-wave3-supset-prepared/supset-prepared-cohorts.json',
+  'docs/engineering/release-preparation/supporting-toan-thu-wave4-prepared/wave4-prepared-cohorts.json',
+  'docs/engineering/release-preparation/supporting-wave13-prepared-cohorts/wave13-prepared-cohorts.json',
+];
+const allPreparedRows = PREPARED_COHORT_FILES.flatMap((rel) => json(rel).cohorts ?? []);
+const allPreparedUnits = new Set(allPreparedRows.map((c) => c.unitId));
+const allPreparedCells = new Set(allPreparedRows.map((c) => c.cell || `${c.starId}:${c.palaceId || c.palace}`));
 
 const retractedSet = new Set(audit.summary.retractionsRequired);
 const w13Map = new Map(w13Cells.cells.map((c) => [c.cell, c]));
@@ -84,8 +96,8 @@ const out = {
   registeredCells: w12Census.registeredCells,
   releasedUnits: w12Census.releasedUnits,
   withheldUnits: w12Census.withheldUnits,
-  preparedCohortsTotal: 47 + w13Cohorts.count,
-  preparedCellsTotal: 44 + new Set(w13Cohorts.cohorts.map((c) => `${c.starId}:${c.palace}`)).size,
+  preparedCohortsTotal: allPreparedUnits.size,
+  preparedCellsTotal: allPreparedCells.size,
   wave12BaselineResearched: w12Census.counts.SOURCE_RESEARCHED,
   p0RetractedCount: retractedSet.size,
   p0RetractedCells: [...retractedSet],
@@ -104,8 +116,8 @@ const md = `# Supporting Stars Wave 13 — 948-Cell Operational Census
 - **Remaining delta below nominal 500/948 ceiling:** ${out.remainingTo500Target} cells
 - **\`SOURCE_READY\` (unregistered):** ${counts.SOURCE_READY}
 - **\`BLOCKED_WITH_EVIDENCE\`:** ${counts.BLOCKED_WITH_EVIDENCE} (Wave 12 \`350\` + Wave 13 \`+${out.wave13AddedResearched}\`)
-- **Prepared cohorts (all \`INERT\` pending contract adoption):** **${out.preparedCohortsTotal}** cohorts across **${out.preparedCellsTotal}** cells (Wave 12 \`47/44\` + Wave 13 \`+2/2\` [\`P2:loc_ton:thien_di:1\`, \`P2:van_khuc:phu_mau:1\`])
-- **Registered cells:** ${out.registeredCells}/948 (**${out.releasedUnits} RELEASED** in **${counts.RELEASED}** cells, **${out.withheldUnits} WITHHELD** in **${counts.REGISTERED_WITHHELD}** cells)
+- **Prepared cohorts (all \`INERT\` pending contract adoption):** **${out.preparedCohortsTotal}** cohorts across **${out.preparedCellsTotal}** distinct cells (Wave 3/12 \`47/45\` per \`REC-CENSUS-01\` + Wave 13 \`+2/2\` [\`P2:loc_ton:thien_di:1\`, \`P2:van_khuc:phu_mau:1\`])
+- **Registered cells:** ${out.registeredCells}/948 (**${out.releasedUnits} RELEASED** in **${counts.RELEASED}** cells, **${out.withheldUnits} WITHHELD** in **${counts.REGISTERED_WITHHELD}** cells, preserving the Wave-13 pre-#728 snapshot)
 `;
 
 const jsonOut = JSON.stringify(out, null, 2) + '\n';

@@ -5,6 +5,32 @@
   "sourceAuthentication": "UNRESOLVED",
   "rights": "UNRESOLVED",
   "eligibility": "BIBLIOGRAPHIC_RESEARCH_ONLY_NOT_SOURCE_READY",
+  "errata": [
+    {
+      "erratumId": "REC-TB-01",
+      "recordedInPr": 719,
+      "reconciledByPrs": [718, 726],
+      "field": "toyoBunkoQuanji.luoHongxianPrefaceStatus",
+      "priorValue": "PRESENT_IN_CHEN_2021_TABLE",
+      "correctedValue": "ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4",
+      "evidence": "Direct layout extraction of 7502.pdf (Chen Chao-Yin 2021, SHA-256 17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e): Chen p. 36 fn. 7 asserts Tang Qian 全集 has Luo's preface, whereas pp. 60-61 Table Rows 3-4 explicitly classify both Toyo Bunko 1942-06 全集 and merged 6-juan 金陵益軒唐謙 策天全集 under 無〈序〉 (NO PREFACE), and p. 62 prose reiterates both Baohetang and Jinling Tang Qian prints lack Luo's preface."
+    },
+    {
+      "erratumId": "REC-TB-02",
+      "recordedInPr": 719,
+      "reconciledByPrs": [718, 726],
+      "field": "toyoBunkoQuanji.catalogRecordObserved",
+      "priorValue": "Catalog record unlocated in search; callNumber/printVsManuscriptStatus/exactJuanCount/exactCeCount unverified.",
+      "correctedValue": "Resolved Toyo Bunko Kanseki API item 106001887 & NII record 7031: callNumber='VII-3-157', extent='不分卷', volumes='1冊', editionType='鈔本' (manuscript copy, NOT woodblock 刊本), hasImage=false, collection='前閒', publisherInMetadata='', yearInMetadata=''. Physical linkage between MS VII-3-157 and Chen (2021) p. 60 Row 3 remains UNVERIFIED."
+    },
+    {
+      "erratumId": "REC-TB-03",
+      "recordedInPr": 719,
+      "reconciledByPrs": [718, 726],
+      "field": "toyoBunkoQuanji.unverifiedFields",
+      "summary": "Retains explicit open Class D archival/print gaps: Tagawa (1970) pp. 57-69 microfilm reel ID (records/7031 lacks PDF), physicalDimensionsAndColumns, internal folio text & preface leaves of VII-3-157, chen2021Row3VsVii3157IdentityLink, 1581 捷覽 Wanli 9 colophon & Anhui holding split, and Luo preface presence in the 2016 2-vol hybrid edition (ISBN 9789888317127)."
+    }
+  ],
   "preservesHistoricalVersions": [
     {
       "pr": 711,
@@ -130,8 +156,27 @@
     "attributedCredit": "大宋華山希夷陳圖南著；隱逸玉蟾白先生增；十八代孫了然陳道校；金陵益軒唐謙梓",
     "institution": "公益財團法人東洋文庫 (The Toyo Bunko)",
     "reportedAccession": "1942-06 (昭和17年6月)",
-    "reportedProvenanceNote": "Chen Zhaoyin (2021, p. 60) records June 1942 Toyo Bunko accession with 金陵益軒唐謙梓 attribution and 罗洪先 preface (有〈序〉); secondary bibliographies also describe a Toyo Bunko 《新刊希夷陳先生紫微斗數全集》 (不分卷, 鈔本) linked to 前間恭作 (Maema Kyōsaku, 1868–1942, 在山樓), whose remaining collection entered Toyo Bunko in 1942 after his 1924 donation.",
-    "luoHongxianPrefaceStatus": "PRESENT_IN_CHEN_2021_TABLE",
+    "reportedProvenanceNote": "Chen Chao-Yin (2021) records a June 1942 Toyo Bunko accession with 金陵益軒唐謙梓 attribution under an unresolved internal contradiction: p. 36 fn. 7 asserts Tang Qian 全集 has Luo's preface, whereas pp. 60-61 Table Rows 3-4 explicitly classify both Toyo Bunko 1942-06 全集 and merged 6-juan 金陵益軒唐謙 策天全集 under 無〈序〉 (NO PREFACE), and p. 62 reiterates that Jinling Tang Qian prints lack Luo's preface. Toyo Bunko Kanseki DB (item 106001887, callNumber VII-3-157) catalogs 《新刊希夷陳先生紫微斗數全集》 as 不分卷, 1冊, 鈔本 (manuscript, hasImage: false, empty publisher/year fields) in the 前閒 (Maema Kyōsaku, 1868-1942, 在山樓) collection; whether MS VII-3-157 is the physical item cited by Chen (2021) p. 60 Row 3 remains UNVERIFIED.",
+    "luoHongxianPrefaceStatus": "ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4",
+    "luoHongxianPrefaceNote": "Chen (2021) pp. 60-61 Table Rows 3-4 place Toyo Bunko 1942-06 全集 and 6-juan 金陵益軒唐謙 策天全集 under 無〈序〉 and p. 62 confirms Jinling Tang Qian prints lack Luo's preface (contradicting p. 36 fn. 7); actual leaves of VII-3-157 (hasImage: false) remain uninspected.",
+    "catalogRecordObserved": {
+      "itemId": "106001887",
+      "oldDbId": "471894",
+      "itemUrl": "https://kanseki.toyobunko-lab.jp/item/106001887",
+      "apiUrl": "https://kanseki.toyobunko-lab.jp/api/item/106001887",
+      "callNumber": "VII-3-157",
+      "classification": "子 › 術數",
+      "extent": "不分卷",
+      "volumes": "1冊",
+      "editionType": "鈔本",
+      "hasImage": false,
+      "publisherInMetadata": "",
+      "yearInMetadata": "",
+      "collection": "前閒",
+      "microfilmLeadUrl": "https://toyo-bunko.repo.nii.ac.jp/api/records/7031",
+      "microfilmCitation": "田川孝三 (1970-03), 《東洋文庫書報》1, pp. 57-69 (metadata-only; no PDF)",
+      "reconciledFromPr": 718
+    },
     "sourceAuthentication": "UNRESOLVED",
     "rights": "UNRESOLVED",
     "catalogSearchCoverage": [
@@ -142,13 +187,13 @@
       },
       {
         "system": "Toyo Bunko Chinese Classics DB",
-        "status": "NOT_INDEXED_BY_SEARCH",
-        "locator": "https://kanseki.toyobunko-lab.jp/"
+        "status": "CATALOG_ITEM_RESOLVED_API_106001887_NO_IMAGES",
+        "locator": "https://kanseki.toyobunko-lab.jp/item/106001887 ; https://kanseki.toyobunko-lab.jp/api/item/106001887"
       },
       {
         "system": "Toyo Bunko Academic Repository (NII)",
-        "status": "NO_MATCHING_ITEM_FOUND",
-        "locator": "https://toyo-bunko.repo.nii.ac.jp/"
+        "status": "MICROFILM_CATALOG_METADATA_ONLY_NO_PDF",
+        "locator": "https://toyo-bunko.repo.nii.ac.jp/api/records/7031"
       },
       {
         "system": "Toyo Bunko Media Repository / NII Digital Silk Road IIIF",
@@ -167,12 +212,12 @@
       }
     ],
     "unverifiedFields": [
-      "callNumber",
-      "printVsManuscriptStatus",
-      "exactJuanCount",
-      "exactCeCount",
+      "chen2021Row3VsVii3157IdentityLink",
+      "chen2021TangQianImprintCopyIfDistinctFromVii3157",
+      "internalFolioTextOfVii3157",
+      "luoPrefacePresenceInVii3157Leaves",
       "physicalDimensionsAndColumns",
-      "microfilmHoldingId"
+      "tagawa1970MicrofilmReelId"
     ],
     "reproductionAndAccessRules": {
       "libraryAccess": "Closed-stack research library (generally 18+ with ID; advance reservation required for rare/special books).",
@@ -186,7 +231,7 @@
       "journal": "成大中文學報",
       "issue": 75,
       "date": "2021-12",
-      "pages": "57-62 (table p. 60)",
+      "pages": "33-74 (relevant 57-62; 7-edition table pp. 60-61 Rows 1-7; conflicting fn. 7 p. 36)",
       "publisherUrl": "https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf",
       "pinnedByPr712Sha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e"
     }
@@ -363,11 +408,12 @@
       "independentOfQingFamily": false
     },
     "ToyoBunkoQuanji": {
-      "witness": "Toyo Bunko 1942 accession (金陵益軒唐謙 attribution)",
+      "witness": "Toyo Bunko VII-3-157 (Kanseki API 106001887, 前閒 collection) vs Chen (2021) p. 60 Row 3 1942-06 accession (金陵益軒唐謙 attribution; physical identity link unverified)",
       "title": "新刊希夷陳先生紫微斗數全集",
-      "juanCount": "UNVERIFIED (secondary listings note 不分卷; related 合併十八飛星策天紫微斗數全集 is 6 juan: juan 1-2 十八飛星, juan 3-6 紫微斗數)",
-      "luoPreface": "PRESENT (per Chen Zhaoyin 2021 p. 60 table)",
-      "independentFromW1": "UNVERIFIED_PENDING_CATALOG_AND_LEAF_INSPECTION"
+      "editionType": "鈔本 (manuscript, hasImage: false; NOT verified as Ming woodblock 刊本)",
+      "juanCount": "VII-3-157 cataloged 不分卷, 1冊; Chen 2021 Row 4 merged 合併十八飛星策天紫微斗數全集 is 6 juan (juan 1-2 十八飛星, juan 3-6 紫微斗數)",
+      "luoPreface": "ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4 (無〈序〉 on pp. 60-61 Rows 3-4 & p. 62 prose; conflicting p. 36 fn. 7 assertion; VII-3-157 leaves uninspected)",
+      "independentFromW1": "UNVERIFIED_PENDING_ARCHIVAL_LEAF_AND_MICROFILM_INSPECTION"
     },
     "Jielan": {
       "witness": "新刻纂集紫微斗數捷覽 (1581 Wanli 9 claim; 心一堂 2016 + online layers)",

@@ -23,8 +23,8 @@
     },
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 13,
-    "contextualCanonicalUnits": 13,
-    "contextualReleasedUnits": 12,
+    "contextualCanonicalUnits": 16,
+    "contextualReleasedUnits": 15,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -5243,7 +5243,9 @@
       "canonicalUnitIds": [
         "P2:da_la:tat_ach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:da_la:tat_ach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5354,9 +5356,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:hoa_tinh:phuc_duc:1"
+      ],
+      "releasedUnitIds": [
+        "P2:hoa_tinh:phuc_duc:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "hoa_tinh",
@@ -5904,9 +5910,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:dia_kiep:menh:2"
+      ],
+      "releasedUnitIds": [
+        "P2:dia_kiep:menh:2"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "dia_kiep",
@@ -9082,9 +9092,11 @@
           "T1:156:18:7.49"
         ]
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:loc_ton:dien_trach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "loc_ton",
@@ -20348,7 +20360,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "a7e03a28ff274b477294248509cb66d2e82bf53680f3158ee595a6eeb0d3b586",
+    "effectiveV3PacketSha256": "739d23edeb0f65b7548e2f7c37bb3af430d4a2b035ab98b24ff1cb0392525f1c",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20380,11 +20392,11 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "d5e0c6e11ea57c45b26b9e83f778cd83718816579aba2cbcfe3306163871a80a"
+        "sha256": "d2b0e1f2585fdbddbf6bc3d8543613892b2e0cc6251dbc8518131afffb2675a5"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "ad4f6a5504dd3a7a60181cfe4207b2e053d258203fc3216854fbb29504b005a5"
+        "sha256": "23223282ff572fa1127cb04cbf5fd57a634b8f5f529af3c4cb1389be41d6d5d0"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
@@ -20416,7 +20428,7 @@
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
-        "sha256": "f928e27e25f44edf26d7ce32dd340b5e302ceb50d6ba888c4903ee588cdd4aa6"
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0"
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",
@@ -20432,7 +20444,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "0e6ab2b020a48ff35d9c487c6cc453c10b31448cc968602c213600968e2883dd"
+        "sha256": "e444d1d0d5cea69832b96655af0fadeef9d90a94f5c5084775f9689688061ce5"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",

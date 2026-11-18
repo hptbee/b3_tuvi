@@ -62,7 +62,19 @@ export function validateToyoBunkoRecord(record) {
     if (record.scholarlyLead?.pinnedByPr712Sha256 !== '17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e') {
         throw new Error('PR #712 PDF SHA-256 pin mismatch');
     }
-    const requiredUnverified = ['callNumber', 'printVsManuscriptStatus', 'exactJuanCount', 'exactCeCount'];
+    if (record.luoHongxianPrefaceStatus !== 'ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4') {
+        throw new Error(`Toyo Bunko luoHongxianPrefaceStatus must be ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4 (got ${record.luoHongxianPrefaceStatus})`);
+    }
+    const obs = record.catalogRecordObserved;
+    if (!obs || obs.itemId !== '106001887' || obs.callNumber !== 'VII-3-157' || !String(obs.editionType).includes('鈔本') || obs.hasImage !== false) {
+        throw new Error('Toyo Bunko catalogRecordObserved must keep resolved VII-3-157 鈔本 manuscript metadata with hasImage: false');
+    }
+    const requiredUnverified = [
+        'chen2021Row3VsVii3157IdentityLink',
+        'physicalDimensionsAndColumns',
+        'tagawa1970MicrofilmReelId',
+        'internalFolioTextOfVii3157',
+    ];
     if (!Array.isArray(record.unverifiedFields) || !requiredUnverified.every((field) => record.unverifiedFields.includes(field))) {
         throw new Error('Toyo Bunko record must keep unverified catalog fields explicit');
     }
@@ -124,6 +136,12 @@ export function validateSourcesPacket(packet, localRoot = ROOT, readText = null)
     const jielanSummary = validateJielanRecord(packet.jielan);
     if (!packet.structuralComparison?.W1 || !packet.structuralComparison?.J2 || !packet.structuralComparison?.J3) {
         throw new Error('Missing W1/J2/J3 structural comparison entries');
+    }
+    if (!Array.isArray(packet.errata) || !['REC-TB-01', 'REC-TB-02', 'REC-TB-03'].every((id) => packet.errata.some((e) => e.erratumId === id))) {
+        throw new Error('Missing required REC-TB-01..03 errata reconciliation entries');
+    }
+    if (!String(packet.structuralComparison?.ToyoBunkoQuanji?.luoPreface ?? '').startsWith('ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4')) {
+        throw new Error('structuralComparison.ToyoBunkoQuanji.luoPreface must keep ABSENT_IN_CHEN_2021_TABLE_ROWS_3_4');
     }
     if (packet.structuralComparison.J2.independentOfQingFamily !== false || packet.structuralComparison.J3.independentOfQingFamily !== false) {
         throw new Error('J2 and J3 must remain marked non-independent of Qing Quanshu family');
