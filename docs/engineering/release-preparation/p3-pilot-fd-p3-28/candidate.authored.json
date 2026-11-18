@@ -1,0 +1,267 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-pilot-fd-p3-28",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Pre-adoption release-preparation package for the first unit-eligible P3 formation pilot FD-P3-28 (Phiếm Thủy Đào Hoa, candidate P3C-28-02). WITHHELD and INERT until MDC-D2/1 is adopted and an independent registered AI editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-P3-28",
+    "formationId": "combo_28",
+    "formationName": "Phiếm Thủy Đào Hoa",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd",
+    "withheldCandidatePath": "docs/planning/adoption/pending/D2/FD-P3-28.interpretation-candidate.withheld.json",
+    "withheldCandidateSha256": "bba03960df28ab34428463e1a46259195ebbbf79fd179716be0a946b2b1bc766"
+  },
+  "sources": [
+    {
+      "id": "T1-PHU-GIAI-84",
+      "path": "docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d",
+      "fullFileSha256": "69ef84d68075e47aa87683d09eaf61cf0fa64b498ae4e94b0cd216a4b8202337",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Tham ngộ Dương, Đà, cư Hợi, Tý, danh vi phiếm thủy đào hoa\nCung Mệnh an tại Hợi, Tý có Tham tọa thủ, gặp Kình đồng cung, hay gặp Đà đồng cung, nên rất mờ ám xấu xa. Tham ở đây ví như hoa đào nổi trôi trên dòng nước. Có cách này, là người chơi bời, hoang đàng, thường lang thang nay đây mai đó.",
+      "role": "primary source-bound span (Tử Vi Đẩu Số Tân Biên, Phú giải p.84)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "T1-DECISION-28",
+      "path": "docs/knowledge/decisions/phiem-thuy-dao-hoa.json",
+      "sha256": "b335b81b52e2b264eaf8d7d243c3dd2308a0f8d6853f4fd2ce401d46664ff6fb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "dual-AI source review decision for combo_28 (AI_ACCEPTED, PARTIAL)"
+    },
+    {
+      "id": "J1:145",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "startLine": 145,
+      "endLine": 145,
+      "sha256": "0f03f83c2a270c04ba9411204ab7aee540145a3db4327fdde3fe46b77fdcc77a",
+      "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "9 命實運堅槁苗得雨命衰限弱嫩草遭霜",
+      "role": "Juan 1 / W1 斗數骨髓賦 — 太微賦 classical comparative witness",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2:278",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 278,
+      "endLine": 278,
+      "sha256": "b6d230e17c6adf95244ea5388b1ab963f41da69ca3f3edd8a1423ee3fff2e4cd",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "丑未宮入廟，與武曲同度，見火星，戊己庚生人貴格。",
+      "role": "Juan 2 貪狼 section branch-table comparative witness",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D8A-ADOPTION",
+      "path": "docs/planning/adoption/M3-D8A.adoption.json",
+      "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "owner adoption record of D-8a (MDC-D8A/1#D8A-SOLO)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P3C-28-02",
+      "unitId": "P3:formation:phiem_thuy_dao_hoa:1",
+      "definitionId": "FD-P3-28",
+      "formationId": "combo_28",
+      "formationName": "Phiếm Thủy Đào Hoa",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "tham_lang",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "kinh_duong",
+          "da_la"
+        ],
+        "cohostMode": "ANY_IN_TARGET_PALACE",
+        "palaceBranches": [
+          "Tý",
+          "Hợi"
+        ],
+        "palaceBranchIds": [
+          1,
+          12
+        ]
+      },
+      "polarity": "ADVERSE",
+      "valence": "UNFAVOURABLE",
+      "passageDigest": "82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d",
+      "definitionDigestV1": "3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd",
+      "editorialVersion": "p3-fd-p3-28-phiem-thuy-dao-hoa-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT"
+        ],
+        "pilotDecisionKeys": [
+          "MDC-D2/1#D2-CAT",
+          "MDC-D2/1#D2-ELIG",
+          "MDC-D8A/1#D8A-SOLO"
+        ],
+        "keyMapping": {
+          "MDC-D2/1#D2-CAT": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST"
+          ],
+          "MDC-D2/1#D2-ELIG": [
+            "MDC-D2/1#D2-UNIT"
+          ],
+          "MDC-D8A/1#D8A-SOLO": [
+            "MDC-D8A/1#D8A-SOLO"
+          ]
+        },
+        "d2DecisionRecordSha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+        "d8aAdoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo sách ghi, cung Mệnh an tại Hợi hoặc Tý có Tham Lang tọa thủ, gặp Kình Dương hoặc Đà La đồng cung, gọi là cách Phiếm Thủy Đào Hoa; sách chê cách này là rất mờ ám, xấu xa. Sách ví Tham Lang ở đây như hoa đào trôi nổi trên dòng nước, và ghi rằng người có cách này là người chơi bời, hoang đàng, thường lang thang nay đây mai đó."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh an tại Hợi hoặc Tý có Tham Lang tọa thủ và gặp Kình Dương hoặc Đà La đồng cung. Tại cung Tý, Tham Lang độc thủ đồng cung Kình Dương (tuổi Nhâm); tại cung Hợi, Tham Lang đồng độ Liêm Trinh và đồng cung Đà La (tuổi Quý).",
+        "exclusionVi": "Nguồn trích dẫn không ghi điều kiện phá cách riêng hay ngoại lệ miễn trừ trong đoạn Phú giải mục 84; các dị bản ngoài phạm vi đoạn nguồn không tự động áp dụng để làm giảm hay hủy cách này.",
+        "cautionVi": "Đây là lời cổ thư mô tả tính cách và xu hướng sinh hoạt theo một cách cục truyền thống, giữ nguyên sắc thái chê trách của nguồn cổ, hoàn toàn không phải lời phán đoán chắc chắn về phẩm hạnh hay số phận của một cá nhân cụ thể.",
+        "detailVi": "Đoạn Phú giải mục 84 chép câu phú “Tham ngộ Dương, Đà, cư Hợi, Tý, danh vi phiếm thủy đào hoa” và giải nghĩa rõ cung Mệnh tại Hợi hoặc Tý có Tham Lang tọa thủ gặp Kình Dương hoặc Đà La đồng cung. Do Kình Dương và Đà La luôn cách nhau hai cung xung quanh Lộc Tồn nên không bao giờ đồng cung với nhau; chỉ một trong hai sao có thể đồng cung với Tham Lang tại Hợi hoặc Tý.",
+        "relationNoticeVi": "Lời luận cách cục này đứng độc lập bên cạnh các lời luận đơn tinh của Tham Lang, Liêm Trinh tại cung Mệnh; hệ thống hiển thị song song theo đúng nguồn mà không cộng trừ điểm số hay triệt tiêu tính chất cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), phần Phú giải, mục 84, trang 84; đối chiếu mục Tham Lang và Thái Vi Phú trong Tử Vi Đẩu Số Toàn Thư.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "80b7caeabd45abf668acace1a99b242097bc20cb6bdf1f95c45928c6141a4ba3",
+          "sourceIds": [
+            "T1-PHU-GIAI-84",
+            "T1-DECISION-28",
+            "J1:145",
+            "J2:278",
+            "D2-CONTRACT",
+            "D8A-ADOPTION",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0a336b95573224d03c20b4af8c522ee5a43bd6f2ff6e0bd773ea04df644a97d1",
+          "sourceIds": [
+            "T1-PHU-GIAI-84",
+            "T1-DECISION-28",
+            "J1:145",
+            "J2:278",
+            "D2-CONTRACT",
+            "D8A-ADOPTION",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ea5dc5793c1eaebdec527105bc27d63f8aeae0d626502c30efa5fc7ae95aa69d",
+          "sourceIds": [
+            "T1-PHU-GIAI-84",
+            "T1-DECISION-28",
+            "J1:145",
+            "J2:278",
+            "D2-CONTRACT",
+            "D8A-ADOPTION",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "20a9004f563a0e8e2da8bde2819e3db8454f6c5e35a05400e69861674aa11cae",
+          "sourceIds": [
+            "T1-PHU-GIAI-84",
+            "T1-DECISION-28",
+            "J1:145",
+            "J2:278",
+            "D2-CONTRACT",
+            "D8A-ADOPTION",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2a74754337b29d688cca0a1682c80d53aa90e1fe46cad0fedb535c647dfacb61",
+          "sourceIds": [
+            "T1-PHU-GIAI-84",
+            "T1-DECISION-28",
+            "J1:145",
+            "J2:278",
+            "D2-CONTRACT",
+            "D8A-ADOPTION",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c6066aa5529223c75afbddd57b665c2428aa6f396277c0495e62602e3e4c0d83",
+          "sourceIds": [
+            "T1-PHU-GIAI-84",
+            "T1-DECISION-28",
+            "J1:145",
+            "J2:278",
+            "D2-CONTRACT",
+            "D8A-ADOPTION",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "87fb5b5bfabb6ab1bb7143aa1983f0d641d56fccdef6d93fdaa950bdac35c642",
+          "sourceIds": [
+            "T1-PHU-GIAI-84",
+            "T1-DECISION-28",
+            "J1:145",
+            "J2:278",
+            "D2-CONTRACT",
+            "D8A-ADOPTION",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "T1-PHU-GIAI-84",
+            "T1-DECISION-28",
+            "J1:145",
+            "J2:278",
+            "D2-CONTRACT",
+            "D8A-ADOPTION",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}
