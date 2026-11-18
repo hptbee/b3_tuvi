@@ -1,0 +1,36 @@
+// Private, inert Trung Châu 60-Star-System, 6-State Machine, Lục/Vương Comparator, and Virtual VCD barrel.
+// Zero public HTTP exposure; natal star occupancy never mutated; Vietnamese Tam Hợp default preserved.
+
+export {
+    ORBIT_6_SELF_REFLECTED_SYSTEM_IDS,
+    SIXTY_STAR_SYSTEM_IDS,
+    SYS_55_UNIQUE_VACUUM_SYSTEM_ID,
+    TRUNG_CHAU_60_SCHEMA,
+    TRUNG_CHAU_GOVERNANCE_LOCKS,
+    TRUNG_CHAU_ORBITS,
+    TWELVE_VCD_AXIS_IDS,
+    evaluateAll12PalaceStarSystems,
+    evaluatePalaceGeometry,
+    identifyChartOrbit,
+    identifyPalaceStarSystem,
+} from './starSystemsGeometry.js';
+
+export {
+    TRUNG_CHAU_BREAKER_IDS,
+    TRUNG_CHAU_FORMATION_STATES,
+    TRUNG_CHAU_PIPELINE_STEPS,
+    TRUNG_CHAU_RESCUE_IDS,
+    TRUNG_CHAU_SCHOOL_VARIANTS,
+    TRUNG_CHAU_TRANSFORM_IDS,
+    compareLucVuongVariantsOnChart,
+    evaluateTrungChauFormationState,
+    getLucVuongDivergenceCatalog,
+} from './formationStatesAndVariants.js';
+
+export {
+    SPEC_VECTOR_MODE_MAP,
+    VCD_COMPARATOR_LIMITS,
+    VCD_VIRTUAL_MODES,
+    compareAll12PalacesVcdVirtual,
+    evaluateTrungChauVcdVirtualLayer,
+} from './vcdVirtualComparator.js';
