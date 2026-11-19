@@ -32,3 +32,11 @@ in force; the absence of a prepared candidate is not permission to invent one.
 
 The matrix is a resumable index, not completion of the 360 source investigations.
 No new candidate, approval or release is claimed by this checkpoint.
+
+The separate [discovery leads](./source-leads.json) record an unattributed
+secondary transcription mentioning Hỏa Tinh and the Hao pair at Tật Ách. The
+passages are not verified classical witnesses and are not candidate evidence;
+the group attribution, edition and reuse questions remain unresolved. A separate
+online edition attributed to 《紫微斗數捷覽》 has individual Hữu Bật, Khôi and
+Việt leads; its claimed source edition, modern editing and reuse rights require
+independent verification before authoring.
