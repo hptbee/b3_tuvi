@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "d99c56b7daa31d8683a0e399905577c40a5e7bc291dc16a7f5f88bec7fb787f0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T01:12:08Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph accurately quotes and translates J2:774 clause 天機同自創置: when Thái Âm is co-hosted with Thiên Cơ in Điền Trạch, the classical text states self-acquired property. sourceExplanationVi and exclusionVi faithfully account for the J2:774 opener (太陰入廟田多), the J2:774 adverse limb (陷地加忌及羊陀火鈴空劫田全無), the Tả Hữu Quyền Lộc / Lộc Tồn clause (同左右權祿及祿存主多田產), the reciprocal J2:767 clause (太陰同自置旺相), and the supporting-star entries J2:780-787 (noting Điền Trạch has no separate Hữu Bật entry).",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes star_present(dien_trach, thai_am) and same_palace(dien_trach, [thai_am, thien_co]), and conditionVi explicitly confirms no brightness or branch condition is added. All three exclusion arms and their encoded alternatives are explicitly disclosed: EX-1 entry-wide six-malefic exclusion from J2:774 vs PAIR_LEVEL attachment (with unactivated hãm địa and Kỵ in J2:774 disclosed as not encoded), B3-ADJ-v1-016 opposite-palace UNRESOLVED vs HOST_ONLY, and CO-1 UNRESOLVED vs REPORT_BOTH across the four Điền Trạch auspicious supporting stars (van_xuong, van_khuc, ta_phu, loc_ton) in J2:780-787 under servedUnder MDC-P2SETS/1#P2-KONG (with KONG-B alternative) and #P2-SISHA.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 天機同自創置 is preserved without exaggeration, while the severe adverse J2:774 limb (điền toàn vô) and reciprocal J2:767 clause (tự trí vượng tướng) are disclosed intact.",
+          "locator": "paragraphs; exclusionVi; cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese translation and classical terminology (Điền Trạch, đồng cung, tự sáng trí, nhập miếu, hãm địa, điền toàn vô, tự trí vượng tướng) are accurate, natural, and clear.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the non-applied brightness opener and Tả Hữu Quyền Lộc / Lộc Tồn clause in J2:774, the unactivated hãm địa and Kỵ tokens in the J2:774 adverse limb, the absence of a standalone Hữu Bật entry in Điền Trạch J2:780-787, the three open project conventions (EX-1, B3-ADJ-v1-016, CO-1) with their PAIR_LEVEL / HOST_ONLY / REPORT_BOTH alternatives and P2-KONG / KONG-B scope, and the independent reciprocal J2:767 Thiên Cơ reading without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional statement on self-built property inclination from the classical text rather than a deterministic guarantee about the reader's actual assets; no unsupported claims appear.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Điền Trạch, J2:774, J2:767, J2:780-787) is accurate; unverified-transcription disclosure is present; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:thai_am:dien_trach:1 faithfully renders J2:774 天機同自創置 with favourable polarity under its exact co-host condition, encodes and discloses the EX-1, B3-ADJ-v1-016, and CO-1 exclusion arms and their PAIR_LEVEL / HOST_ONLY / REPORT_BOTH alternatives under servedUnder MDC-P2SETS/1 (#P2-KONG, #P2-SISHA), and neutrally discloses the unactivated hãm địa / Kỵ tokens, J2:774 opener, and reciprocal J2:767 Thiên Cơ clause.",
+  "provenanceEvidence": "Independent Antigravity editorial review subagent session (conversation d9739534b5897126548e6c7415133fda, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE.json at digest d99c56b7daa31d8683a0e399905577c40a5e7bc291dc16a7f5f88bec7fb787f0 against derived-juan2.txt locators, AST conditions/exclusions, servedUnder records, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
