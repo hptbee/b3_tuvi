@@ -51,6 +51,7 @@ import {
     getLucVuongDivergenceCatalog,
     identifyChartOrbit,
     identifyPalaceStarSystem,
+    verifyAll60StarSystemsCatalogAndOrbits,
 } from '../private/trungChau60/index.js';
 
 import { buildPhiHoaGraph, PHI_TINH_MODES } from '../private/phiTinh/index.js';
@@ -852,3 +853,114 @@ test('Zero public exposure & vn-tam-hop-default / V3 runtime zero-regression aud
     assert.deepEqual(defaultV3Release.activeDecisionIds(), v3DecisionsBefore);
     assert.deepEqual(defaultV3Release.interpret(sampleInput, sampleSelection), v3InterpBefore);
 });
+
+test('WS-02 verifyAll60StarSystemsCatalogAndOrbits: 60 systems (SYS-01..SYS-60), 144 states, reflection & triad math, and side-by-side school variants with winner: null', () => {
+    const report = verifyAll60StarSystemsCatalogAndOrbits();
+    assert.equal(report.ok, true);
+    assert.equal(report.status, 'VERIFIED');
+    assert.equal(report.publication, 'WITHHELD');
+    assert.equal(report.editorialRelease, 'WITHHELD');
+    assert.equal(report.interpretationAllowed, false);
+    assert.equal(report.publicExposure, false);
+    assert.equal(report.schoolProfileId, 'vn-tam-hop-default');
+    assert.equal(report.winner, null);
+    assertDeepFrozen(report);
+
+    // 1. All 60 star systems & 144 state bijection
+    assert.equal(report.catalogVerification.exactSystemCount, 60);
+    assert.equal(report.catalogVerification.uniqueSystemIdsVerified, true);
+    assert.equal(report.catalogVerification.firstSystemCode, 'SYS-01');
+    assert.equal(report.catalogVerification.lastSystemCode, 'SYS-60');
+    assert.equal(report.catalogVerification.orbitGroupCount, 6);
+    assert.equal(report.catalogVerification.averageSystemsPerOrbit, 10);
+    assert.equal(report.catalogVerification.vcdAxisCount, 12);
+    assert.equal(report.catalogVerification.totalStates12x12, 144);
+    assert.equal(report.catalogVerification.populatedStatesCount, 120);
+    assert.equal(report.catalogVerification.vcdStatesCount, 24);
+    assert.equal(report.catalogVerification.bijective144CoverageVerified, true);
+    assert.equal(report.stateMatrix.length, 144);
+
+    // 2. Mathematical consistency across all 12 × 12 = 144 states
+    assert.equal(report.mathematicalConsistency.reflectionFormulaZeroBased, '(4 - tuViBranch + 12) % 12');
+    assert.equal(report.mathematicalConsistency.all144HostMajorStarsMatchFormula, true);
+    assert.equal(report.mathematicalConsistency.all144OppositeMajorStarsMatchFormula, true);
+    assert.equal(report.mathematicalConsistency.all24VcdCellsMatchOppositeDonor, true);
+    assert.equal(report.mathematicalConsistency.all144TriadCyclesClosed, true);
+    assert.equal(report.mathematicalConsistency.mathConsistentCount, 144);
+    assert.equal(report.mathematicalConsistency.oppositeConsistentCount, 144);
+    assert.equal(report.mathematicalConsistency.triadCycleConsistentCount, 144);
+
+    for (const cell of report.stateMatrix) {
+        assert.equal(cell.thienPhuBranchIndex, (4 - cell.tuViBranchIndex + 12) % 12);
+        assert.equal(cell.oppositeBranchIndex, (cell.targetBranchIndex + 6) % 12);
+        assert.deepEqual(cell.triadBranchIndices, [
+            cell.targetBranchIndex,
+            (cell.targetBranchIndex + 4) % 12,
+            (cell.targetBranchIndex + 8) % 12,
+        ]);
+        assert.equal(cell.hostMatchesCatalog, true);
+        assert.equal(cell.oppMatchesCatalog, true);
+        assert.equal(cell.triadClosedCycle, true);
+        if (cell.isVoChinhDieu) {
+            assert.equal(cell.hostMajorStars.length, 0);
+            assert.ok(cell.oppositeMajorStars.length >= 1, 'every VCD cell must have a populated opposite donor');
+        }
+    }
+
+    // 3. Source evidence audit & side-by-side school variants (winner: null)
+    assert.equal(report.sourceEvidenceAudit.winner, null);
+    assert.equal(report.sourceEvidenceAudit.systems.length, 60);
+    assert.equal(report.sourceEvidenceAudit.vcdAxes.length, 12);
+    const conventionIds = report.sourceEvidenceAudit.schoolVariantConventions.map((c) => c.conventionId);
+    for (const expectedConv of [
+        'VCD_BORROWING_AND_WEIGHTS',
+        'CO_NGUYET_DONG_LUONG',
+        'THAT_SAT_TRIEU_DAU_NGUONG_DAU',
+        'MINH_CHAU_XUAT_HAI',
+        'NHAT_CHIEU_LOI_MON',
+        'NGUYET_LANG_THIEN_MON',
+        'TU_PHU_TRIEU_VIEN',
+        'PHU_TUONG_TRIEU_VIEN',
+    ]) {
+        assert.ok(conventionIds.includes(expectedConv), `missing convention ${expectedConv}`);
+    }
+    for (const conv of report.sourceEvidenceAudit.schoolVariantConventions) {
+        assert.equal(conv.winner, null);
+        assert.ok(conv.variants.luc_ban_trieu);
+        assert.ok(conv.variants.vuong_dinh_chi);
+    }
+    for (const sys of report.sourceEvidenceAudit.systems) {
+        assert.ok(
+            ['SOURCE_EVIDENCED', 'SCHOOL_VARIANT_DISPUTED', 'STRUCTURAL_GEOMETRY_ONLY'].includes(
+                sys.sourceEvidenceStatus,
+            ),
+        );
+        assert.equal(sys.schoolVariants.winner, null);
+        assert.equal(sys.functionalPalaceAssociations.supportedPalaces.length, 12);
+    }
+
+    // Compact mode (includeStateMatrix: false) and hostile/spoofed option rejection
+    const compact = verifyAll60StarSystemsCatalogAndOrbits({ includeStateMatrix: false });
+    assert.equal(compact.ok, true);
+    assert.equal(compact.stateMatrix.length, 0);
+    assertDeepFrozen(compact);
+
+    for (const badOpt of [
+        null,
+        [],
+        new Proxy({}, {}),
+        { approved: true },
+        { includeStateMatrix: 'yes' },
+    ]) {
+        const badRes = verifyAll60StarSystemsCatalogAndOrbits(badOpt);
+        assert.equal(badRes.ok, false);
+        assert.equal(badRes.status, 'NOT_EVALUABLE');
+        assert.equal(badRes.interpretationAllowed, false);
+        assert.equal(badRes.publicExposure, false);
+        assertDeepFrozen(badRes);
+    }
+    const extraArgRes = verifyAll60StarSystemsCatalogAndOrbits({}, { approved: true });
+    assert.equal(extraArgRes.ok, false);
+    assert.equal(extraArgRes.reasonCode, 'CALLER_AUTHORITY_BYPASS_REJECTED');
+});
+

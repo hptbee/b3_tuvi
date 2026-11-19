@@ -1779,4 +1779,843 @@ export function createMinimalPerturbationEvaluatorV3Ext() {
     };
 }
 
+// ---------- WS-03: 5-State Non-Netted Formation AST (Thành / Phá / Cứu Giải / Biến / Unresolved) ----------
+
+export const THANH_PHA_BIEN_APPLICABILITY_STATES = Object.freeze([
+    'APPLICABLE_MATCH',
+    'NOT_APPLICABLE',
+    'UNRESOLVED_PREREQUISITE',
+]);
+
+export const THANH_PHA_BIEN_BREAKING_STATES = Object.freeze([
+    'BROKEN',
+    'INTACT',
+    'UNRESOLVED_BREAK',
+]);
+
+export const THANH_PHA_BIEN_RESCUE_STATES = Object.freeze([
+    'RESCUED',
+    'NO_RESCUE_PRESENT',
+    'NOT_NEEDED',
+    'UNRESOLVED_RESCUE',
+]);
+
+export const THANH_PHA_BIEN_VARIATION_STATES = Object.freeze([
+    'CAT_HOA_ENHANCED',
+    'HUNG_HOA_DEGRADED',
+    'MIXED_COUNTERVAILING',
+    'NONE',
+]);
+
+export const THANH_PHA_BIEN_COMPOSITE_STATES = Object.freeze([
+    'THANH_CACH',
+    'PHA_CACH',
+    'CUU_GIAI',
+    'BIEN_CACH_CAT_HOA',
+    'BIEN_CACH_HUNG_HOA',
+    'KHONG_THANH_CACH',
+    'UNRESOLVED',
+]);
+
+const MALEFIC_INTRUSION_STAR_IDS = Object.freeze([
+    'kinh_duong',
+    'da_la',
+    'hoa_tinh',
+    'linh_tinh',
+    'dia_khong',
+    'dia_kiep',
+    'hoa_ky',
+]);
+
+const LUC_CAT_RESCUE_STAR_IDS = Object.freeze([
+    'ta_phu',
+    'huu_bat',
+    'van_xuong',
+    'van_khuc',
+    'thien_khoi',
+    'thien_viet',
+]);
+
+const TAM_HOA_RESCUE_STAR_IDS = Object.freeze([
+    'hoa_khoa',
+    'hoa_quyen',
+    'hoa_loc',
+]);
+
+const MAJOR_STAR_SET_FOR_TPB = new Set(
+    listCatalogStars()
+        .filter((s) => s.category === 'chinh_tinh')
+        .map((s) => s.starId),
+);
+
+function wrapBranchOneBased(x) {
+    return ((((x - 1) % 12) + 12) % 12) + 1;
+}
+
+function collectAnchorZoneEvidence(chartEnv, anchorTargets) {
+    const chart = chartEnv?.record?.chart;
+    if (!chart || !Array.isArray(chart.palaces)) {
+        return {
+            resolvedAnchorPalaces: [],
+            targetMalefics: [],
+            triadMalefics: [],
+            targetLucCat: [],
+            triadLucCat: [],
+            targetTamHoa: [],
+            triadTamHoa: [],
+            locTonPresent: false,
+            tuanTrietOnAnchor: false,
+            hostBrightnessEvidence: [],
+            hasMieuVuongHost: false,
+            hasHamHost: false,
+        };
+    }
+
+    const byBranch = new Map();
+    for (const p of chart.palaces) {
+        if (p && Number.isInteger(Number(p.branchId))) {
+            byBranch.set(Number(p.branchId), p);
+        }
+    }
+
+    const resolvedAnchorPalaces = [];
+    const anchorBranchIds = new Set();
+    const triadBranchIds = new Set();
+
+    const targetsToInspect = Array.isArray(anchorTargets) && anchorTargets.length > 0 ? anchorTargets : ['menh'];
+    for (const t of targetsToInspect) {
+        const pal = resolveTargetPalaceV3Ext(chartEnv.handle, t);
+        if (pal && Number.isInteger(Number(pal.branchId))) {
+            const b = Number(pal.branchId);
+            if (!anchorBranchIds.has(b)) {
+                anchorBranchIds.add(b);
+                resolvedAnchorPalaces.push({ target: t, branchId: b, functionId: pal.functionId, palace: pal });
+            }
+            triadBranchIds.add(b);
+            triadBranchIds.add(wrapBranchOneBased(b + 6));
+            triadBranchIds.add(wrapBranchOneBased(b + 4));
+            triadBranchIds.add(wrapBranchOneBased(b + 8));
+        }
+    }
+
+    const targetMalefics = [];
+    const triadMalefics = [];
+    const targetLucCat = [];
+    const triadLucCat = [];
+    const targetTamHoa = [];
+    const triadTamHoa = [];
+    let locTonPresent = false;
+    let tuanTrietOnAnchor = false;
+    const hostBrightnessEvidence = [];
+    let hasMieuVuongHost = false;
+    let hasHamHost = false;
+
+    for (const b of triadBranchIds) {
+        const pal = byBranch.get(b);
+        if (!pal || !Array.isArray(pal.stars)) continue;
+        const isAnchor = anchorBranchIds.has(b);
+        if (isAnchor && (pal.isTuan === true || pal.isTriet === true)) {
+            tuanTrietOnAnchor = true;
+        }
+        for (const star of pal.stars) {
+            if (!star || typeof star.starId !== 'string') continue;
+            const sid = star.starId;
+            const rec = {
+                starId: sid,
+                branchId: b,
+                functionId: pal.functionId ?? null,
+                zone: isAnchor ? 'anchor_target' : 'tam_phuong_tu_chinh',
+            };
+            if (MALEFIC_INTRUSION_STAR_IDS.includes(sid)) {
+                if (isAnchor) targetMalefics.push(rec);
+                triadMalefics.push(rec);
+            }
+            if (LUC_CAT_RESCUE_STAR_IDS.includes(sid)) {
+                if (isAnchor) targetLucCat.push(rec);
+                triadLucCat.push(rec);
+            }
+            if (TAM_HOA_RESCUE_STAR_IDS.includes(sid)) {
+                if (isAnchor) targetTamHoa.push(rec);
+                triadTamHoa.push(rec);
+            }
+            if (sid === 'loc_ton') {
+                locTonPresent = true;
+            }
+            if (isAnchor && MAJOR_STAR_SET_FOR_TPB.has(sid)) {
+                const br = typeof star.brightness === 'string' ? star.brightness : null;
+                hostBrightnessEvidence.push({
+                    starId: sid,
+                    branchId: b,
+                    functionId: pal.functionId ?? null,
+                    brightness: br,
+                });
+                if (br === 'M' || br === 'V' || br === 'Miếu' || br === 'Vượng') {
+                    hasMieuVuongHost = true;
+                }
+                if (br === 'H' || br === 'Hãm') {
+                    hasHamHost = true;
+                }
+            }
+        }
+    }
+
+    return {
+        resolvedAnchorPalaces,
+        targetMalefics,
+        triadMalefics,
+        targetLucCat,
+        triadLucCat,
+        targetTamHoa,
+        triadTamHoa,
+        locTonPresent,
+        tuanTrietOnAnchor,
+        hostBrightnessEvidence,
+        hasMieuVuongHost,
+        hasHamHost,
+    };
+}
+
+function mapBlockedCodeToGateIds(reasonCode) {
+    const code = String(reasonCode ?? '');
+    const gates = [];
+    if (code.includes('brightness') || code.includes('BRIGHTNESS') || code.includes('D1') || code.includes('D-1')) gates.push('D-1');
+    if (code.includes('QUALIFIER_EFFECT_REQUIRES_D2') || code.includes('D2') || code.includes('D-2')) gates.push('D-2');
+    if (code.includes('tu_hoa') || code.includes('D3') || code.includes('D-3') || code.includes('TU_HOA')) gates.push('D-3');
+    if (code.includes('D4') || code.includes('D-4')) gates.push('D-4');
+    if (code.includes('D5') || code.includes('D-5') || code.includes('VCD')) gates.push('D-5');
+    if (code.includes('marker') || code.includes('MARKER') || code.includes('SP01') || code.includes('SP-01')) gates.push('SP-01');
+    if (code.includes('temporal_limit') || code.includes('TEMPORAL') || code.includes('D7') || code.includes('D-7')) gates.push('D-7');
+    return gates;
+}
+
+function buildThanhPhaBienEnvelope({
+    definitionId,
+    formationId,
+    schoolProfileId,
+    baseEvaluation,
+    applicabilityStatus,
+    applicabilityDetail,
+    breakingStatus,
+    breakingDetail,
+    rescueStatus,
+    rescueDetail,
+    variationStatus,
+    variationDetail,
+    unresolvedDetail,
+    compositeState,
+}) {
+    return deepFreeze({
+        schema: 'b3.formations-ast.thanh-pha-bien/1',
+        schemaVersion: SCHEMA_ID_V3_EXT,
+        definitionId: definitionId ?? 'UNKNOWN',
+        formationId: formationId ?? null,
+        schoolProfileId: schoolProfileId ?? DEFAULT_V1_SCHOOL_PROFILE_ID,
+        compositeState,
+        states: {
+            applicability: {
+                status: applicabilityStatus,
+                ...applicabilityDetail,
+            },
+            breakingConditions: {
+                status: breakingStatus,
+                ...breakingDetail,
+            },
+            rescueConditions: {
+                status: rescueStatus,
+                ...rescueDetail,
+            },
+            variation: {
+                status: variationStatus,
+                ...variationDetail,
+            },
+            unresolvedEvidence: {
+                hasUnresolvedGatesOrEvidence: unresolvedDetail.hasUnresolvedGatesOrEvidence,
+                ...unresolvedDetail,
+            },
+        },
+        applicability: {
+            status: applicabilityStatus,
+            ...applicabilityDetail,
+        },
+        breakingConditions: {
+            status: breakingStatus,
+            ...breakingDetail,
+        },
+        rescueConditions: {
+            status: rescueStatus,
+            ...rescueDetail,
+        },
+        variation: {
+            status: variationStatus,
+            ...variationDetail,
+        },
+        unresolvedEvidence: {
+            hasUnresolvedGatesOrEvidence: unresolvedDetail.hasUnresolvedGatesOrEvidence,
+            ...unresolvedDetail,
+        },
+        baseEvaluation,
+        nonNetted: true,
+        nettingApplied: false,
+        numericalScore: null,
+        publicExposure: false,
+        ...GOVERNANCE_LOCKS_V3_EXT,
+    });
+}
+
+/**
+ * Evaluates a single formation (by `definitionId` string or candidate definition/spec object)
+ * into 5 distinct, non-netted structural states:
+ *   1. `applicability`: `APPLICABLE_MATCH` | `NOT_APPLICABLE` | `UNRESOLVED_PREREQUISITE`
+ *   2. `breakingConditions`: `BROKEN` | `INTACT` | `UNRESOLVED_BREAK`
+ *   3. `rescueConditions`: `RESCUED` | `NO_RESCUE_PRESENT` | `NOT_NEEDED` | `UNRESOLVED_RESCUE`
+ *   4. `variation`: `CAT_HOA_ENHANCED` | `HUNG_HOA_DEGRADED` | `MIXED_COUNTERVAILING` | `NONE`
+ *   5. `unresolvedEvidence`: missing authority gates (`D-1`, `D-2`, `D-3` non-natal, `D-4`, `D-5`, `SP-01`),
+ *      brightness overlay disputes (`Q-BR-01A`), and source evidence holds, plus fail-closed `compositeState`.
+ */
+export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedHandle, options = {}) {
+    const extractGatesFromRawDef = (rawDef) => {
+        const gSet = new Set();
+        const visit = (n) => {
+            if (!n || typeof n !== 'object' || Array.isArray(n)) return;
+            for (const g of mapBlockedCodeToGateIds(n.op)) gSet.add(g);
+            if (Array.isArray(n.items)) n.items.forEach(visit);
+            if (n.item) visit(n.item);
+            if (n.starCondition) visit(n.starCondition);
+        };
+        if (rawDef && typeof rawDef === 'object' && !types.isProxy(rawDef) && Array.isArray(rawDef.readings)) {
+            for (const r of rawDef.readings) {
+                if (r && typeof r === 'object') {
+                    visit(r.condition);
+                    visit(r.exclusion);
+                }
+            }
+        }
+        return [...gSet].sort();
+    };
+    const failClosedEnvelope = (defId, formId, reasonCode, rawDef = null) => {
+        const gates = extractGatesFromRawDef(rawDef);
+        const disputes = gates.includes('D-1') ? ['Q-BR-01A'] : [];
+        return buildThanhPhaBienEnvelope({
+            definitionId: defId,
+            formationId: formId,
+            schoolProfileId: DEFAULT_V1_SCHOOL_PROFILE_ID,
+            baseEvaluation: notEvaluableEntry(defId, formId, reasonCode).result,
+            applicabilityStatus: 'UNRESOLVED_PREREQUISITE',
+            applicabilityDetail: {
+                conditionStatuses: [U],
+                matchedAnchors: [],
+                matchedFacts: [],
+                reasonCodes: [reasonCode],
+            },
+            breakingStatus: 'UNRESOLVED_BREAK',
+            breakingDetail: {
+                exclusionTreeTriggered: false,
+                exclusionStatus: U,
+                maleficIntrusionOnAnchor: [],
+                maleficIntrusionInTriad: [],
+                offendingStars: [],
+                offendingPalaces: [],
+                reasonCodes: [reasonCode],
+            },
+            rescueStatus: 'UNRESOLVED_RESCUE',
+            rescueDetail: {
+                lucCatStars: [],
+                tamHoaStars: [],
+                locTonPresent: false,
+                tuanTrietOnAnchor: false,
+                mieuVuongHostStars: [],
+                rescueFactors: [],
+                reasonCodes: [reasonCode],
+            },
+            variationStatus: 'NONE',
+            variationDetail: {
+                auspiciousSignals: [],
+                adverseSignals: [],
+                qualifierEffects: [],
+                polarityNetted: false,
+            },
+            unresolvedDetail: {
+                hasUnresolvedGatesOrEvidence: true,
+                missingAuthorityGates: gates,
+                brightnessOverlayDisputes: disputes,
+                unauthenticatedSourcePrerequisites: [reasonCode],
+                blockedOperands: [],
+                missingFacts: [],
+                reasonCodes: [reasonCode],
+            },
+            compositeState: 'UNRESOLVED',
+        });
+    };
+
+    if (
+        options !== undefined &&
+        (options === null ||
+            typeof options !== 'object' ||
+            types.isProxy(options) ||
+            Array.isArray(options) ||
+            hasHostileOwnProps(options))
+    ) {
+        const fallbackId = typeof definitionIdOrSpec === 'string' && definitionIdOrSpec.length > 0 ? definitionIdOrSpec : 'UNKNOWN';
+        return failClosedEnvelope(fallbackId, null, 'INVALID_OPTIONS');
+    }
+
+    if (
+        definitionIdOrSpec === null ||
+        definitionIdOrSpec === undefined ||
+        types.isProxy(definitionIdOrSpec) ||
+        Array.isArray(definitionIdOrSpec) ||
+        (typeof definitionIdOrSpec !== 'string' && typeof definitionIdOrSpec !== 'object')
+    ) {
+        return failClosedEnvelope('UNKNOWN', null, 'DEFINITION_INVALID');
+    }
+
+    // Resolve candidate definition if an object or Wave-3 spec wrapper was passed
+    let resolvedDefInput = definitionIdOrSpec;
+    if (typeof definitionIdOrSpec === 'object') {
+        if (hasHostileOwnProps(definitionIdOrSpec)) {
+            return failClosedEnvelope('UNKNOWN', null, 'DEFINITION_INVALID');
+        }
+        const v3ProbeProp = safeProp(definitionIdOrSpec, 'v3ExecutableProbe');
+        const draftProp = v3ProbeProp.ok && v3ProbeProp.present ? safeProp(v3ProbeProp.value, 'v3DraftDefinition') : { ok: false };
+        if (draftProp.ok && draftProp.present && draftProp.value && typeof draftProp.value === 'object') {
+            resolvedDefInput = draftProp.value;
+        }
+    }
+
+    const baseEval = evaluateFormationV3Ext(resolvedDefInput, preparedHandle, options);
+    if (!baseEval || baseEval.status === 'NOT_EVALUABLE') {
+        const rc = baseEval?.reasonCodes?.[0] ?? 'NOT_EVALUABLE';
+        return failClosedEnvelope(baseEval?.definitionId ?? 'UNKNOWN', baseEval?.formationId ?? null, rc, resolvedDefInput);
+    }
+
+    const chartEnv = normalizeChartHandleForExt(
+        preparedHandle,
+        typeof options?.schoolProfileId === 'string' ? options.schoolProfileId : DEFAULT_V1_SCHOOL_PROFILE_ID,
+    );
+    if (!chartEnv.ok) {
+        return failClosedEnvelope(baseEval.definitionId, baseEval.formationId, chartEnv.reasonCode);
+    }
+
+    const defObj =
+        typeof resolvedDefInput === 'string'
+            ? TRUSTED_V1_DEF_MAP.get(resolvedDefInput) ??
+              (Array.isArray(options?.definitions)
+                  ? options.definitions.find((d) => d && d.definitionId === resolvedDefInput)
+                  : null)
+            : resolvedDefInput;
+
+    const anchorTargets =
+        baseEval.matchedAnchors?.length > 0
+            ? baseEval.matchedAnchors
+            : Array.isArray(defObj?.anchors) && defObj.anchors.length > 0
+                ? defObj.anchors
+                : ['menh'];
+
+    const zoneEv = collectAnchorZoneEvidence(chartEnv, anchorTargets);
+
+    // 1. Evaluate `applicability` (Thành cách / Base Structural Match)
+    const condStatuses = (baseEval.readings ?? []).map((r) => r.condition?.status ?? U);
+    let applicabilityStatus;
+    if (condStatuses.includes(M)) {
+        applicabilityStatus = 'APPLICABLE_MATCH';
+    } else if (condStatuses.length > 0 && condStatuses.every((s) => s === N)) {
+        applicabilityStatus = 'NOT_APPLICABLE';
+    } else {
+        applicabilityStatus = 'UNRESOLVED_PREREQUISITE';
+    }
+
+    const applicabilityDetail = {
+        conditionStatuses: condStatuses,
+        matchedAnchors: [...(baseEval.matchedAnchors ?? [])],
+        matchedFacts: [...(baseEval.matchedFacts ?? [])],
+        reasonCodes: baseEval.reasonCodes.filter((c) => c === 'CONDITION_NOT_MET' || c.startsWith('BLOCKED_OPERAND')),
+    };
+
+    // 2. Evaluate `breakingConditions` (Phá cách)
+    const exclStatuses = (baseEval.readings ?? [])
+        .map((r) => (r.exclusion ? r.exclusion.status : null))
+        .filter((s) => s !== null);
+    const exclusionTreeTriggered = exclStatuses.includes(M) || baseEval.intrinsicResult === 'EXCLUDED';
+    const exclusionTreeUnresolved = exclStatuses.includes(U);
+    const hasAnchorMalefic = zoneEv.targetMalefics.length > 0;
+    const hasTriadMalefic = zoneEv.triadMalefics.length > 0;
+    const qualifierDiminishes = (baseEval.readings ?? []).some((r) =>
+        (r.qualifiers ?? []).some((q) => q.effect === 'DIMINISHES' && q.status === M),
+    );
+
+    let breakingStatus;
+    if (exclusionTreeTriggered || (applicabilityStatus === 'APPLICABLE_MATCH' && hasAnchorMalefic)) {
+        breakingStatus = 'BROKEN';
+    } else if (exclusionTreeUnresolved) {
+        breakingStatus = 'UNRESOLVED_BREAK';
+    } else {
+        breakingStatus = 'INTACT';
+    }
+
+    const offendingStars = uniq([
+        ...zoneEv.targetMalefics.map((m) => m.starId),
+        ...(exclusionTreeTriggered ? zoneEv.triadMalefics.map((m) => m.starId) : []),
+    ]);
+    const offendingPalaces = uniq([
+        ...zoneEv.targetMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`),
+        ...(exclusionTreeTriggered ? zoneEv.triadMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`) : []),
+    ]);
+
+    const breakingDetail = {
+        exclusionTreeTriggered,
+        exclusionStatus: exclStatuses.length > 0 ? exclStatuses[0] : null,
+        qualifierDiminishes,
+        maleficIntrusionOnAnchor: zoneEv.targetMalefics,
+        maleficIntrusionInTriad: zoneEv.triadMalefics,
+        offendingStars,
+        offendingPalaces,
+        reasonCodes: [
+            ...(exclusionTreeTriggered ? ['BREAKING_CONDITION_MET'] : []),
+            ...(hasAnchorMalefic ? ['ANCHOR_MALEFIC_INTRUSION'] : []),
+            ...(exclusionTreeUnresolved ? ['EXCLUSION_TREE_UNRESOLVED'] : []),
+        ],
+    };
+
+    // 3. Evaluate `rescueConditions` (Cứu giải)
+    const rescueFactors = [];
+    if (zoneEv.triadLucCat.length > 0) {
+        rescueFactors.push({
+            factorType: 'LUC_CAT_SUPPORT',
+            stars: uniq(zoneEv.triadLucCat.map((s) => s.starId)),
+        });
+    }
+    if (zoneEv.triadTamHoa.length > 0) {
+        rescueFactors.push({
+            factorType: 'KHOA_QUYEN_LOC_SUPPORT',
+            stars: uniq(zoneEv.triadTamHoa.map((s) => s.starId)),
+        });
+    }
+    if (zoneEv.locTonPresent) {
+        rescueFactors.push({
+            factorType: 'LOC_TON_SUPPORT',
+            stars: ['loc_ton'],
+        });
+    }
+    if (zoneEv.hasMieuVuongHost) {
+        rescueFactors.push({
+            factorType: 'MIEU_VUONG_HOST_STRENGTH',
+            stars: zoneEv.hostBrightnessEvidence
+                .filter((h) => h.brightness === 'M' || h.brightness === 'V' || h.brightness === 'Miếu' || h.brightness === 'Vượng')
+                .map((h) => h.starId),
+        });
+    }
+
+    const markerBlockedInEval = (baseEval.blockedOperands ?? []).some((b) => String(b.reasonCode).includes('marker'));
+    let rescueStatus;
+    if (zoneEv.tuanTrietOnAnchor && markerBlockedInEval) {
+        rescueStatus = 'UNRESOLVED_RESCUE';
+    } else if (breakingStatus === 'UNRESOLVED_BREAK') {
+        rescueStatus = 'UNRESOLVED_RESCUE';
+    } else if (breakingStatus === 'BROKEN') {
+        rescueStatus = rescueFactors.length > 0 ? 'RESCUED' : 'NO_RESCUE_PRESENT';
+    } else if (applicabilityStatus === 'APPLICABLE_MATCH') {
+        rescueStatus = 'NOT_NEEDED';
+    } else {
+        rescueStatus = rescueFactors.length > 0 ? 'NOT_NEEDED' : 'NO_RESCUE_PRESENT';
+    }
+
+    const rescueDetail = {
+        lucCatStars: uniq(zoneEv.triadLucCat.map((s) => s.starId)),
+        tamHoaStars: uniq(zoneEv.triadTamHoa.map((s) => s.starId)),
+        locTonPresent: zoneEv.locTonPresent,
+        tuanTrietOnAnchor: zoneEv.tuanTrietOnAnchor,
+        mieuVuongHostStars: zoneEv.hostBrightnessEvidence,
+        rescueFactors,
+        bothBreakAndRescuePreserved: breakingStatus === 'BROKEN' && rescueFactors.length > 0,
+        reasonCodes: [
+            ...(rescueStatus === 'RESCUED' ? ['RESCUE_FACTORS_PRESENT_NON_NETTED'] : []),
+            ...(rescueStatus === 'UNRESOLVED_RESCUE' ? ['RESCUE_GATED_OR_UNRESOLVED'] : []),
+        ],
+    };
+
+    // 4. Evaluate `variation` (Biến cách — Cát Hóa vs Hung Hóa vs Mixed Countervailing)
+    const auspiciousSignals = [];
+    if (zoneEv.triadTamHoa.length > 0) {
+        auspiciousSignals.push(...uniq(zoneEv.triadTamHoa.map((s) => `tu_hoa:${s.starId}`)));
+    }
+    if (zoneEv.triadLucCat.length > 0) {
+        auspiciousSignals.push(...uniq(zoneEv.triadLucCat.map((s) => `luc_cat:${s.starId}`)));
+    }
+    if (zoneEv.locTonPresent) {
+        auspiciousSignals.push('loc_ton:present');
+    }
+
+    const adverseSignals = [];
+    if (hasTriadMalefic) {
+        adverseSignals.push(...uniq(zoneEv.triadMalefics.map((s) => `malefic:${s.starId}`)));
+    }
+    if (qualifierDiminishes) {
+        adverseSignals.push('qualifier:DIMINISHES');
+    }
+    if (exclusionTreeTriggered) {
+        adverseSignals.push('exclusion:TRIGGERED');
+    }
+
+    let variationStatus;
+    if (auspiciousSignals.length > 0 && adverseSignals.length > 0) {
+        variationStatus = 'MIXED_COUNTERVAILING';
+    } else if (auspiciousSignals.length > 0) {
+        variationStatus = 'CAT_HOA_ENHANCED';
+    } else if (adverseSignals.length > 0) {
+        variationStatus = 'HUNG_HOA_DEGRADED';
+    } else {
+        variationStatus = 'NONE';
+    }
+
+    const variationDetail = {
+        auspiciousSignals,
+        adverseSignals,
+        qualifierEffects: (baseEval.readings ?? []).flatMap((r) => r.qualifiers ?? []),
+        polarityNetted: false,
+    };
+
+    // 5. Evaluate `unresolvedEvidence` & synthesized `compositeState`
+    const missingGatesSet = new Set();
+    for (const b of baseEval.blockedOperands ?? []) {
+        for (const g of mapBlockedCodeToGateIds(b.reasonCode)) {
+            missingGatesSet.add(g);
+        }
+    }
+    for (const rc of baseEval.reasonCodes ?? []) {
+        for (const g of mapBlockedCodeToGateIds(rc)) {
+            missingGatesSet.add(g);
+        }
+    }
+    for (const clause of baseEval.unencodedClauses ?? []) {
+        for (const g of mapBlockedCodeToGateIds(clause.gating)) {
+            missingGatesSet.add(g);
+        }
+    }
+    for (const r of baseEval.readings ?? []) {
+        for (const traceRow of [
+            ...(r.condition?.trace ?? []),
+            ...(r.exclusion?.trace ?? []),
+        ]) {
+            if (traceRow.status === U) {
+                for (const g of mapBlockedCodeToGateIds(traceRow.op)) {
+                    missingGatesSet.add(g);
+                }
+                for (const g of mapBlockedCodeToGateIds(traceRow.reasonCode)) {
+                    missingGatesSet.add(g);
+                }
+            }
+        }
+    }
+    const scanTreeGates = (node) => {
+        if (!node || typeof node !== 'object' || Array.isArray(node)) return;
+        for (const g of mapBlockedCodeToGateIds(node.op)) {
+            missingGatesSet.add(g);
+        }
+        if (Array.isArray(node.items)) node.items.forEach(scanTreeGates);
+        if (node.item) scanTreeGates(node.item);
+        if (node.starCondition) scanTreeGates(node.starCondition);
+    };
+    if (baseEval.status === 'UNRESOLVED' || baseEval.status === 'NOT_EVALUABLE') {
+        for (const r of defObj?.readings ?? []) {
+            scanTreeGates(r.condition);
+            scanTreeGates(r.exclusion);
+        }
+    }
+
+    const brightnessOverlayDisputes = [];
+    if (missingGatesSet.has('D-1') || (baseEval.reasonCodes ?? []).some((c) => String(c).includes('brightness'))) {
+        brightnessOverlayDisputes.push('Q-BR-01A');
+    }
+
+    const unauthenticatedSourcePrerequisites = [];
+    if (baseEval.evidence && baseEval.evidence.state !== 'COMPLETE' && baseEval.usage !== SYNTHETIC) {
+        unauthenticatedSourcePrerequisites.push(`SOURCE_${baseEval.evidence.state}`);
+    }
+    if (baseEval.conventions?.unapproved?.length > 0) {
+        unauthenticatedSourcePrerequisites.push(
+            ...baseEval.conventions.unapproved.map((cid) => `UNAPPROVED_CONVENTION:${cid}`),
+        );
+    }
+    if (baseEval.variantHold) {
+        unauthenticatedSourcePrerequisites.push(`VARIANT_CONFLICT_OPEN:${baseEval.variantHold.conflictId}`);
+    }
+
+    const hasUnresolvedGatesOrEvidence =
+        baseEval.status === 'UNRESOLVED' ||
+        baseEval.status === 'CONTESTED' ||
+        applicabilityStatus === 'UNRESOLVED_PREREQUISITE' ||
+        breakingStatus === 'UNRESOLVED_BREAK' ||
+        rescueStatus === 'UNRESOLVED_RESCUE' ||
+        missingGatesSet.size > 0 ||
+        unauthenticatedSourcePrerequisites.length > 0;
+
+    const unresolvedDetail = {
+        hasUnresolvedGatesOrEvidence,
+        missingAuthorityGates: [...missingGatesSet].sort(),
+        brightnessOverlayDisputes,
+        unauthenticatedSourcePrerequisites,
+        blockedOperands: [...(baseEval.blockedOperands ?? [])],
+        missingFacts: [...(baseEval.missingFacts ?? [])],
+        reasonCodes: [...(baseEval.reasonCodes ?? [])],
+    };
+
+    let compositeState;
+    if (applicabilityStatus === 'NOT_APPLICABLE') {
+        compositeState = 'KHONG_THANH_CACH';
+    } else if (hasUnresolvedGatesOrEvidence) {
+        compositeState = 'UNRESOLVED';
+    } else if (breakingStatus === 'BROKEN') {
+        compositeState = rescueStatus === 'RESCUED' ? 'CUU_GIAI' : 'PHA_CACH';
+    } else if (variationStatus === 'CAT_HOA_ENHANCED') {
+        compositeState = 'BIEN_CACH_CAT_HOA';
+    } else if (variationStatus === 'HUNG_HOA_DEGRADED' || variationStatus === 'MIXED_COUNTERVAILING') {
+        compositeState = 'BIEN_CACH_HUNG_HOA';
+    } else {
+        compositeState = 'THANH_CACH';
+    }
+
+    return buildThanhPhaBienEnvelope({
+        definitionId: baseEval.definitionId,
+        formationId: baseEval.formationId,
+        schoolProfileId: baseEval.schoolProfileId,
+        baseEvaluation: baseEval,
+        applicabilityStatus,
+        applicabilityDetail,
+        breakingStatus,
+        breakingDetail,
+        rescueStatus,
+        rescueDetail,
+        variationStatus,
+        variationDetail,
+        unresolvedDetail,
+        compositeState,
+    });
+}
+
+/**
+ * Evaluates a catalog or subset of formations into 5-state non-netted Thành–Phá–Biến envelopes.
+ * Preserves 100% fail-closed governance (`interpretationAllowed: false`, `publicExposure: false`, `publication: 'WITHHELD'`).
+ */
+export function evaluateCatalogThanhPhaBienV3Ext(preparedHandle, options = {}) {
+    const failCatalog = (code) =>
+        deepFreeze({
+            valid: false,
+            status: 'NOT_EVALUABLE',
+            schema: 'b3.formations-ast.thanh-pha-bien-catalog/1',
+            schemaVersion: SCHEMA_ID_V3_EXT,
+            errors: [{ code }],
+            totalEvaluated: 0,
+            countsByCompositeState: {
+                THANH_CACH: 0,
+                PHA_CACH: 0,
+                CUU_GIAI: 0,
+                BIEN_CACH_CAT_HOA: 0,
+                BIEN_CACH_HUNG_HOA: 0,
+                KHONG_THANH_CACH: 0,
+                UNRESOLVED: 0,
+            },
+            results: [],
+            byDefinitionId: {},
+            nonNetted: true,
+            publicExposure: false,
+            ...GOVERNANCE_LOCKS_V3_EXT,
+        });
+
+    if (
+        options !== undefined &&
+        (options === null ||
+            typeof options !== 'object' ||
+            types.isProxy(options) ||
+            Array.isArray(options) ||
+            hasHostileOwnProps(options))
+    ) {
+        return failCatalog('INVALID_OPTIONS');
+    }
+
+    const chartEnv = normalizeChartHandleForExt(
+        preparedHandle,
+        typeof options?.schoolProfileId === 'string' ? options.schoolProfileId : DEFAULT_V1_SCHOOL_PROFILE_ID,
+    );
+    if (!chartEnv.ok) {
+        return failCatalog(chartEnv.reasonCode);
+    }
+
+    const rawDefIds = options ? safeProp(options, 'definitionIds').value : undefined;
+    let targetSpecs;
+    if (rawDefIds !== undefined) {
+        if (
+            !isSafeDenseArray(rawDefIds, MAX_BATCH_DEFINITIONS) ||
+            rawDefIds.length < 1 ||
+            rawDefIds.some((id) => typeof id !== 'string' || id.length === 0)
+        ) {
+            return failCatalog('BATCH_SIZE');
+        }
+        if (new Set(rawDefIds).size !== rawDefIds.length) {
+            return failCatalog('DUPLICATE_DEFINITION');
+        }
+        targetSpecs = rawDefIds;
+    } else if (options && safeProp(options, 'definitions').present) {
+        const customDefs = safeProp(options, 'definitions').value;
+        if (!isSafeDenseArray(customDefs, MAX_BATCH_DEFINITIONS) || customDefs.length < 1) {
+            return failCatalog('DEFINITION_INVALID');
+        }
+        targetSpecs = customDefs;
+    } else {
+        targetSpecs = TRUSTED_FORMATION_DEFINITIONS.map((d) => d.definitionId);
+    }
+
+    const countsByCompositeState = {
+        THANH_CACH: 0,
+        PHA_CACH: 0,
+        CUU_GIAI: 0,
+        BIEN_CACH_CAT_HOA: 0,
+        BIEN_CACH_HUNG_HOA: 0,
+        KHONG_THANH_CACH: 0,
+        UNRESOLVED: 0,
+    };
+
+    const results = [];
+    const byDefinitionId = {};
+    for (const spec of targetSpecs) {
+        const item = evaluateFormationThanhPhaBienV3Ext(spec, chartEnv.handle, options);
+        results.push(item);
+        byDefinitionId[item.definitionId] = item;
+        if (Object.hasOwn(countsByCompositeState, item.compositeState)) {
+            countsByCompositeState[item.compositeState] += 1;
+        }
+    }
+
+    return deepFreeze({
+        valid: true,
+        status: 'EVALUATED',
+        schema: 'b3.formations-ast.thanh-pha-bien-catalog/1',
+        schemaVersion: SCHEMA_ID_V3_EXT,
+        errors: [],
+        totalEvaluated: results.length,
+        countsByCompositeState,
+        results,
+        byDefinitionId,
+        nonNetted: true,
+        publicExposure: false,
+        ...GOVERNANCE_LOCKS_V3_EXT,
+    });
+}
+
+/**
+ * Backward-compatible alias for `evaluateFormationBatchV3Ext` when evaluating the V1 trusted catalog or a definition list.
+ */
+export function evaluateCatalogV3Ext(preparedHandle, options = {}) {
+    if (
+        options !== undefined &&
+        (options === null || typeof options !== 'object' || types.isProxy(options) || Array.isArray(options) || hasHostileOwnProps(options))
+    ) {
+        return batchFailure('INVALID_OPTIONS', null);
+    }
+    const rawIds = options ? safeProp(options, 'definitionIds').value : undefined;
+    const ids = Array.isArray(rawIds) ? rawIds : TRUSTED_FORMATION_DEFINITIONS.map((d) => d.definitionId);
+    return evaluateFormationBatchV3Ext(ids, preparedHandle, options);
+}
+
+export { prepareFormationChartV3Ext as prepareChartForFormationsV3Ext };
 export { FORMATION_DEFINITIONS_V1, FORMATION_CONVENTIONS_V1, FORMATION_RELATIONS_V1 };
+

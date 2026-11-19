@@ -13,6 +13,7 @@ export {
     evaluatePalaceGeometry,
     identifyChartOrbit,
     identifyPalaceStarSystem,
+    verifyAll60StarSystemsCatalogAndOrbits,
 } from './starSystemsGeometry.js';
 
 export {
