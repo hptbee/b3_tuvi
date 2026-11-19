@@ -1,0 +1,1855 @@
+{
+  "schema": "b3.wave6-sa11-brightness-placement-dossiers/1",
+  "wave": "wave6-sa11",
+  "status": "PRIVATE_SA11_DISPUTE_DOSSIER_INERT",
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "interpretationAllowed": false,
+    "publicServingAllowed": false,
+    "registeredInV3Release": false,
+    "vnTamHopDefaultPreserved": true,
+    "starStatusJsonReadInEvaluator": false,
+    "supBrContractUnmodified": true
+  },
+  "sourceReferences": {
+    "identityPlacementAudit": "docs/engineering/supporting-campaign/supporting-identity-placement-audit-v1/identity-placement-audit.json",
+    "crossSchoolAndWitnesses": "docs/engineering/supporting-campaign/supporting-identity-placement-audit-v1/cross-school-and-witnesses.json",
+    "supBrExtPrimaryWitnessMatrix": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supbr-ext-primary-witness-matrix.v1.json",
+    "supBrDomainContract": "backend/src/knowledge/semantics/domainContracts/supBr.js",
+    "supportingBridge": "backend/private/supportingBridge/index.js",
+    "supBrJ2Wave3Profile": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+    "supBrJ2Wave3Sha256": "a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff",
+    "derivedJuan2Sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  "schoolsCompared": [
+    "vn-tam-hop-default",
+    "ming-w1-w1c-w1v",
+    "qing-j2-wqc-ws3",
+    "trung-chau-luc-ban-trieu-vuong-dinh-chi",
+    "bac-phai-phi-tinh"
+  ],
+  "forbiddenBrightness5": [
+    "hoa_tinh",
+    "huu_bat",
+    "linh_tinh",
+    "ta_phu",
+    "van_xuong"
+  ],
+  "supBrContractStars": [
+    "van_khuc",
+    "kinh_duong",
+    "da_la"
+  ],
+  "focusStars": [
+    {
+      "starId": "van_xuong",
+      "displayName": "Văn Xương",
+      "nameHan": "文昌",
+      "inSupBrContract": false,
+      "inForbiddenBrightness5": true,
+      "inStarStatusJson": true,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L162",
+        "b3Formula": "fixChi(11 - hour + 1)",
+        "anchorAndDirection": "Start at Tuất (11) on hour Tí (1), count counter-clockwise by birth hour",
+        "reachableBranches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "impossibleBranches": [],
+        "schoolComparison": {
+          "vnTamHopDefault": "Hour-based from Tuất (11) counter-clockwise: fixChi(11 - hour + 1)",
+          "mingW1": "W1 v1_f0075 R c6: 戌上起子逆安昌 (hour-based from Tuất counter-clockwise; ~7 chars occluded by 墨釘)",
+          "qingToanThu": "WS2/J2: 戌上起子時逆數 (identical hour-based placement across 12 hours)",
+          "trungChau": "Hour-based from Tuất counter-clockwise (Lục Bân Triệu / Vương Đình Chi identical for birth-chart Văn Xương)",
+          "bacPhai": "Variant stem-based 文昌 / Lưu Xương (BaZi WenChang GuiRen by birth/annual stem; in B3 stem-based WenChang is separated as Lưu Niên Văn Tinh via vTinhMap)"
+        },
+        "combinatorialMatch": "12/12 birth hours identical across vn-tam-hop-default, Ming W1, Qing J2/WS2, and Trung Châu; diverges from stem-based Bắc Phái/BaZi 文昌 paradigm",
+        "disputeClassification": "HOUR_VS_STEM_PARADIGM_SEPARATED"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "LOCKED_FORBIDDEN_BRIGHTNESS_5",
+        "supBrEvaluatorReason": "STAR_NOT_IN_SUPBR_CONTRACT",
+        "j2HeaderRange": "J2:389-392",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": "得地",
+            "WQC": "得地",
+            "W1C": "得地",
+            "W1V": "地",
+            "WS3": "地",
+            "RT": "Đ"
+          },
+          "2_Suu": {
+            "J2": "入廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": "H"
+          },
+          "3_Dan": {
+            "J2": "得地",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": "H"
+          },
+          "4_Mao": {
+            "J2": "利益",
+            "WQC": "利益",
+            "W1C": "旺",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": "Đ"
+          },
+          "5_Thin": {
+            "J2": "得地",
+            "WQC": "得地",
+            "W1C": "得地",
+            "W1V": "地",
+            "WS3": "地",
+            "RT": "H"
+          },
+          "6_Ti": {
+            "J2": "入廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": "H"
+          },
+          "7_Ngo": {
+            "J2": "得地",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": "Đ"
+          },
+          "8_Mui": {
+            "J2": "利益",
+            "WQC": "利益",
+            "W1C": "利益",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": "H"
+          },
+          "9_Than": {
+            "J2": "得地",
+            "WQC": "得地",
+            "W1C": "得地",
+            "W1V": "地",
+            "WS3": "地",
+            "RT": "Đ"
+          },
+          "10_Dau": {
+            "J2": "入廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": "Đ"
+          },
+          "11_Tuat": {
+            "J2": "得地",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": "Đ"
+          },
+          "12_Hoi": {
+            "J2": "利益",
+            "WQC": "利益",
+            "W1C": "利益",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": "Đ"
+          }
+        },
+        "polarityConflictBranches": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          11
+        ],
+        "rtFlipBranchesVsChineseTables": [
+          2,
+          6,
+          7,
+          11
+        ],
+        "j2VsWqcW1PolarityFlipBranches": [
+          3,
+          7,
+          11
+        ],
+        "targetedBlockedCells": [
+          "van_xuong:menh",
+          "van_xuong:phu_mau",
+          "van_xuong:phuc_duc",
+          "van_xuong:quan_loc",
+          "van_xuong:no_boc",
+          "van_xuong:tai_bach",
+          "van_xuong:phu_the"
+        ],
+        "blockingFinding": "J2:389 grades 寅午戌 [3,7,11] as 得地 (+) with zero 旺 or 陷 anywhere, whereas WQC/W1C/W1V/WS3 grade 寅午戌 as 落陷/失陷/陷 (-), W1C grades 卯 (4) as 旺 vs J2/WQC 利益, and starStatus.json (RT) flips polarity at 丑 (2), 巳 (6), 午 (7), 戌 (11) (plus 未 (8)). Locked in FORBIDDEN_BRIGHTNESS_5."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_VAN_XUONG",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 11,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    },
+    {
+      "starId": "van_khuc",
+      "displayName": "Văn Khúc",
+      "nameHan": "文曲",
+      "inSupBrContract": true,
+      "inForbiddenBrightness5": false,
+      "inStarStatusJson": true,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L162",
+        "b3Formula": "fixChi(5 + hour - 1)",
+        "anchorAndDirection": "Start at Thìn (5) on hour Tí (1), count clockwise by birth hour",
+        "reachableBranches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "impossibleBranches": [],
+        "schoolComparison": {
+          "vnTamHopDefault": "Hour-based from Thìn (5) clockwise: fixChi(5 + hour - 1)",
+          "mingW1": "W1 v1_f0075 R c5: 辰上起子順安曲 (hour-based from Thìn clockwise)",
+          "qingToanThu": "WS2/J2: 辰上起子時順數 (identical across all 12 birth hours)",
+          "trungChau": "Hour-based from Thìn clockwise (co-hosts with Văn Xương at Sửu on hour Mão and at Mùi on hour Dậu)",
+          "bacPhai": "Hour-based from Thìn clockwise for birth-chart Văn Khúc"
+        },
+        "combinatorialMatch": "12/12 birth hours identical across vn-tam-hop-default, Ming W1, Qing J2/WS2, Trung Châu, and Bắc Phai",
+        "disputeClassification": "PLACEMENT_CONSENSUS_12_OF_12"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "COVERED_IN_SUPBR_J2_WAVE3_WITH_P2_AUTHORITY_GATE",
+        "supBrEvaluatorReason": "P2_DECISION_NOT_ACTIVE:MDC-SUPBR/1#SUP-BR",
+        "j2HeaderRange": "J2:404-407",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": "得地",
+            "foldedJ2": "得地",
+            "WQC": "得地",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "地",
+            "RT": "Đ"
+          },
+          "2_Suu": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": "H"
+          },
+          "3_Dan": {
+            "J2": "和平",
+            "foldedJ2": "平和",
+            "WQC": "和平",
+            "W1C": "平和",
+            "W1V": "OMITTED",
+            "WS3": "陷",
+            "RT": "Đ"
+          },
+          "4_Mao": {
+            "J2": "旺地",
+            "foldedJ2": "旺",
+            "WQC": "旺",
+            "W1C": "利益",
+            "W1V": "旺",
+            "WS3": "旺",
+            "RT": "Đ"
+          },
+          "5_Thin": {
+            "J2": "得地",
+            "foldedJ2": "得地",
+            "WQC": "得地",
+            "W1C": "得地",
+            "W1V": "廟",
+            "WS3": "地",
+            "RT": "H"
+          },
+          "6_Ti": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": "H"
+          },
+          "7_Ngo": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": "H"
+          },
+          "8_Mui": {
+            "J2": "旺地",
+            "foldedJ2": "旺",
+            "WQC": "旺",
+            "W1C": "旺",
+            "W1V": "旺",
+            "WS3": "旺",
+            "RT": "Đ"
+          },
+          "9_Than": {
+            "J2": "得地",
+            "foldedJ2": "得地",
+            "WQC": "得地",
+            "W1C": "得地",
+            "W1V": "地",
+            "WS3": "地",
+            "RT": "Đ"
+          },
+          "10_Dau": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": "Đ"
+          },
+          "11_Tuat": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": "Đ"
+          },
+          "12_Hoi": {
+            "J2": "旺地",
+            "foldedJ2": "旺",
+            "WQC": "旺",
+            "W1C": "旺",
+            "W1V": "旺",
+            "WS3": "旺",
+            "RT": "H"
+          }
+        },
+        "polarityConflictBranches": [
+          2,
+          3,
+          5,
+          6,
+          11,
+          12
+        ],
+        "rtAgreementBranchesWithJ2": [
+          1,
+          7,
+          9
+        ],
+        "rtDivergenceBranchesFromJ2": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          11,
+          12
+        ],
+        "targetedBlockedCells": [
+          "van_khuc:menh",
+          "van_khuc:huynh_de",
+          "van_khuc:phu_the",
+          "van_khuc:tu_tuc",
+          "van_khuc:tai_bach",
+          "van_khuc:tat_ach",
+          "van_khuc:thien_di",
+          "van_khuc:no_boc",
+          "van_khuc:quan_loc",
+          "van_khuc:dien_trach",
+          "van_khuc:phuc_duc",
+          "van_khuc:phu_mau"
+        ],
+        "blockingFinding": "supbr-j2-wave3 encodes all 12 J2:404-407 branches (including 寅=和平->平和 and 午/戌=陷地->陷), whereas WS3 grades 寅 (3) as 陷, W1C grades 卯 (4) as 利益 and 子 (1) as 廟, W1V grades 子/辰 as 廟 and omits 寅, and starStatus.json (RT) diverges on 9/12 branches with 5 hard polarity inversions at Sửu (2), Thìn (5), Tị (6), Tuất (11), and Hợi (12) while grading Ngọ (7) as H."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_VAN_KHUC",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 5,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    },
+    {
+      "starId": "kinh_duong",
+      "displayName": "Kình Dương",
+      "nameHan": "擎羊",
+      "inSupBrContract": true,
+      "inForbiddenBrightness5": false,
+      "inStarStatusJson": false,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L140",
+        "b3Formula": "fixChi(locPos + 1)",
+        "anchorAndDirection": "One branch clockwise ahead of Lộc Tồn (Lộc Tồn + 1) by birth-year stem",
+        "reachableBranches": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11
+        ],
+        "impossibleBranches": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "schoolComparison": {
+          "vnTamHopDefault": "Stem-based at Lộc Tồn + 1; reaches 辰戌丑未 [2,5,8,11] and 子午卯酉 [1,4,7,10]; never enters 寅申巳亥 [3,6,9,12]",
+          "mingW1": "W1 v1_f0075 L: 羊陀在祿前祿後 (identical stem-based Lộc Tồn + 1)",
+          "qingToanThu": "WS2/J2:454: 祿前一位是擎羊 (identical stem-based Lộc Tồn + 1)",
+          "trungChau": "Stem-based Lộc Tồn + 1 (identical 10-stem mapping)",
+          "bacPhai": "Omitted from core 18-star Bắc Phái flying-star matrix; when included uses Lộc Tồn + 1"
+        },
+        "combinatorialMatch": "10/10 birth stems identical across vn-tam-hop-default, Ming W1, Qing J2, and Trung Châu; 4 Four-Sheng branches [3,6,9,12] mathematically unreachable",
+        "disputeClassification": "PLACEMENT_CONSENSUS_FOUR_SHENG_IMPOSSIBLE"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "COVERED_IN_SUPBR_J2_WAVE3_WITH_IMPOSSIBLE_GEOMETRY_AND_UNMAPPED_XIAN_GONG",
+        "supBrEvaluatorReason": "P2_DECISION_NOT_ACTIVE:MDC-SUPBR/1#SUP-BR",
+        "j2HeaderRange": "J2:454-455",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "旺",
+            "W1V": "旺",
+            "WS3": "陷",
+            "RT": null
+          },
+          "2_Suu": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "3_Dan": {
+            "J2": "UNRESOLVED",
+            "foldedJ2": null,
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "4_Mao": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "5_Thin": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "6_Ti": {
+            "J2": "UNRESOLVED",
+            "foldedJ2": null,
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "7_Ngo": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "平和",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "8_Mui": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "9_Than": {
+            "J2": "UNRESOLVED",
+            "foldedJ2": null,
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "10_Dau": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "旺",
+            "WS3": "陷",
+            "RT": null
+          },
+          "11_Tuat": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "12_Hoi": {
+            "J2": "UNRESOLVED",
+            "foldedJ2": null,
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          }
+        },
+        "polarityConflictBranches": [
+          1,
+          7,
+          10
+        ],
+        "maskedUnresolvedBranches": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "unmappedTokens": [
+          "閑宮"
+        ],
+        "targetedBlockedCells": [
+          "kinh_duong:menh",
+          "kinh_duong:huynh_de",
+          "kinh_duong:phu_the",
+          "kinh_duong:tu_tuc",
+          "kinh_duong:tai_bach",
+          "kinh_duong:tat_ach",
+          "kinh_duong:thien_di",
+          "kinh_duong:no_boc",
+          "kinh_duong:quan_loc",
+          "kinh_duong:dien_trach",
+          "kinh_duong:phuc_duc",
+          "kinh_duong:phu_mau"
+        ],
+        "blockingFinding": "Four Graves 辰戌丑未 [2,5,8,11] are 入廟 and Four Zheng 子午卯酉 [1,4,7,10] are 陷地 in J2:454-455 (with Ming W1C/W1V grading 子 [1] and 酉 [10] as 旺 and W1C grading 午 [7] as 平和), while Four Sheng 寅申巳亥 [3,6,9,12] are maskedUnresolved (NOT_LISTED / IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG) and J2:459 kinh_duong:menh token 閑宮 is rejected as UNMAPPED_BRIGHTNESS_TOKEN."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_KINH_DUONG",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 10,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    },
+    {
+      "starId": "da_la",
+      "displayName": "Đà La",
+      "nameHan": "陀羅",
+      "inSupBrContract": true,
+      "inForbiddenBrightness5": false,
+      "inStarStatusJson": false,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L140",
+        "b3Formula": "fixChi(locPos - 1)",
+        "anchorAndDirection": "One branch counter-clockwise behind Lộc Tồn (Lộc Tồn - 1) by birth-year stem",
+        "reachableBranches": [
+          2,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          12
+        ],
+        "impossibleBranches": [
+          1,
+          4,
+          7,
+          10
+        ],
+        "schoolComparison": {
+          "vnTamHopDefault": "Stem-based at Lộc Tồn - 1; reaches 辰戌丑未 [2,5,8,11] and 寅申巳亥 [3,6,9,12]; never enters 子午卯酉 [1,4,7,10]; never co-hosts with Kình Dương",
+          "mingW1": "W1 v1_f0075 L: 祿後一位是陀羅 (identical stem-based Lộc Tồn - 1)",
+          "qingToanThu": "WS2/J2:468: 祿後一位是陀羅 (identical stem-based Lộc Tồn - 1)",
+          "trungChau": "Stem-based Lộc Tồn - 1 (identical 10-stem mapping)",
+          "bacPhai": "Omitted from core 18-star Bắc Phái flying-star matrix; when included uses Lộc Tồn - 1"
+        },
+        "combinatorialMatch": "10/10 birth stems identical across vn-tam-hop-default, Ming W1, Qing J2, and Trung Châu; 4 Four-Zheng branches [1,4,7,10] mathematically unreachable",
+        "disputeClassification": "PLACEMENT_CONSENSUS_FOUR_ZHENG_IMPOSSIBLE"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "COVERED_IN_SUPBR_J2_WAVE3_WITH_IMPOSSIBLE_GEOMETRY_AND_MING_HAI_CONFLICT",
+        "supBrEvaluatorReason": "P2_DECISION_NOT_ACTIVE:MDC-SUPBR/1#SUP-BR",
+        "j2HeaderRange": "J2:468-469",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": "UNRESOLVED",
+            "foldedJ2": null,
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "2_Suu": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "旺",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "3_Dan": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "4_Mao": {
+            "J2": "UNRESOLVED",
+            "foldedJ2": null,
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "5_Thin": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "6_Ti": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "7_Ngo": {
+            "J2": "UNRESOLVED",
+            "foldedJ2": null,
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "8_Mui": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "9_Than": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "10_Dau": {
+            "J2": "UNRESOLVED",
+            "foldedJ2": null,
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "11_Tuat": {
+            "J2": "入廟",
+            "foldedJ2": "廟",
+            "WQC": "庙",
+            "W1C": "旺",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "12_Hoi": {
+            "J2": "陷地",
+            "foldedJ2": "陷",
+            "WQC": "落陷",
+            "W1C": "失陷",
+            "W1V": "地",
+            "WS3": "陷",
+            "RT": null
+          }
+        },
+        "polarityConflictBranches": [
+          12
+        ],
+        "maskedUnresolvedBranches": [
+          1,
+          4,
+          7,
+          10
+        ],
+        "fourShengInversionBranches": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "targetedBlockedCells": [
+          "da_la:menh",
+          "da_la:huynh_de",
+          "da_la:phu_the",
+          "da_la:tu_tuc",
+          "da_la:tai_bach",
+          "da_la:tat_ach",
+          "da_la:thien_di",
+          "da_la:no_boc",
+          "da_la:quan_loc",
+          "da_la:dien_trach",
+          "da_la:phuc_duc",
+          "da_la:phu_mau"
+        ],
+        "blockingFinding": "Four Graves 辰戌丑未 [2,5,8,11] are 入廟 (W1C 丑/戌=旺) and Four Sheng 寅申巳亥 [3,6,9,12] are 陷地 in J2:468-469 (with Ming W1V grading 亥 [12] as 地 and 寅申巳亥 maskedUnresolved when confused with Kình Dương geometry), while Four Zheng 子午卯酉 [1,4,7,10] are NOT_LISTED / IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_DA_LA",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 8,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    },
+    {
+      "starId": "hoa_tinh",
+      "displayName": "Hỏa Tinh",
+      "nameHan": "火星",
+      "inSupBrContract": false,
+      "inForbiddenBrightness5": true,
+      "inStarStatusJson": false,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L170-179",
+        "b3Formula": "fixChi(startHoa + (isThuan ? hour - 1 : -hour + 1)) where startHoa = {DanNgoTuat:2, ThanTiThin:3, TiDauSuu:4, HoiMaoMui:10}",
+        "anchorAndDirection": "Year-branch triad starting branch (Sửu=2, Dần=3, Mão=4, Dậu=10), stepping clockwise for Dương Nam / Âm Nữ (isThuan=true) and counter-clockwise for Âm Nam / Dương Nữ (isThuan=false)",
+        "reachableBranches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "impossibleBranches": [],
+        "schoolComparison": {
+          "vnTamHopDefault": "Starts {Dần-Ngọ-Tuất: Sửu(2), Thân-Tí-Thìn: Dần(3), Tị-Dậu-Sửu: Mão(4), Hợi-Mão-Mùi: Dậu(10)}, bi-directional by isThuan (T1 §3.32 prints Dần(3) for Hợi-Mão-Mùi -> 216/288 match, 72/288 diff)",
+          "mingW1": "W1 v1_f0076 L c6: 寅午戌人丑卯方 申子辰人寅戌場 巳酉丑人卯戌位 亥卯未人酉戌房 (same 4 starting branches 2,3,4,10; always clockwise)",
+          "qingToanThu": "WS2/J2:480: same 4 triad starts (丑,寅,卯,酉), always clockwise by hour regardless of gender/stem polarity",
+          "trungChau": "Lục Bân Triệu / Vương Đình Chi / iztro: same 4 triad starts (丑,寅,卯,酉), always clockwise (+hour-1) -> 168/288 match, 120/288 diff vs vn-tam-hop-default",
+          "bacPhai": "Omitted from core 18-star Bắc Phái flying-star matrix; when included follows Toàn Thư clockwise rule"
+        },
+        "combinatorialMatch": "168/288 match (120/288 diff) across (12 yearChi x 12 hour x 2 isThuan) vs Toàn Thư / Trung Châu always-forward rule; 216/288 match (72/288 diff) vs T1 literal Hợi-Mão-Mùi=Dần start",
+        "disputeClassification": "DIRECTION_AND_HOIMAOMUI_START_SPLIT"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "LOCKED_FORBIDDEN_BRIGHTNESS_5_BIRTH_YEAR_ONLY_IN_J2",
+        "supBrEvaluatorReason": "STAR_NOT_IN_SUPBR_CONTRACT",
+        "j2HeaderRange": "J2:480",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "落陷",
+            "W1C": "OMITTED",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "2_Suu": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "得地",
+            "W1C": "OMITTED",
+            "W1V": "地",
+            "WS3": "地",
+            "RT": null
+          },
+          "3_Dan": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "4_Mao": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "利益",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "5_Thin": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "落陷",
+            "W1C": "OMITTED",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "6_Ti": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "得地",
+            "W1C": "OMITTED",
+            "W1V": "地",
+            "WS3": "地",
+            "RT": null
+          },
+          "7_Ngo": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "8_Mui": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "利益",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "9_Than": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "落陷",
+            "W1C": "OMITTED",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "10_Dau": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "得地",
+            "W1C": "OMITTED",
+            "W1V": "地",
+            "WS3": "地",
+            "RT": null
+          },
+          "11_Tuat": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "12_Hoi": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+            "WQC": "利益",
+            "W1C": "OMITTED",
+            "W1V": "OMITTED",
+            "WS3": "OMITTED",
+            "RT": null
+          }
+        },
+        "polarityConflictBranches": [],
+        "wqcW1vWs3Consensus9Branches": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "w1vWs3OmittedBranches": [
+          4,
+          8,
+          12
+        ],
+        "targetedBlockedCells": [
+          "hoa_tinh:phu_mau",
+          "hoa_tinh:phuc_duc",
+          "hoa_tinh:dien_trach",
+          "hoa_tinh:quan_loc",
+          "hoa_tinh:no_boc",
+          "hoa_tinh:thien_di"
+        ],
+        "blockingFinding": "J2:480 grades birth-year triads (寅午戌人..亥卯未人) rather than palace branches, while WQC covers all 12 branches and agrees with W1V/WS3 on the 9 branches W1V/WS3 list (卯未亥 [4,8,12] omitted in W1V/WS3). Locked in FORBIDDEN_BRIGHTNESS_5 pending explicit Owner Option B decision."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_HOA_TINH",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 2,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    },
+    {
+      "starId": "linh_tinh",
+      "displayName": "Linh Tinh",
+      "nameHan": "鈴星",
+      "inSupBrContract": false,
+      "inForbiddenBrightness5": true,
+      "inStarStatusJson": false,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L170-179",
+        "b3Formula": "fixChi(startLinh + (isThuan ? -hour + 1 : hour - 1)) where startLinh = {DanNgoTuat:4, ThanTiThin:11, TiDauSuu:11, HoiMaoMui:11}",
+        "anchorAndDirection": "Year-branch triad starting branch (Dần-Ngọ-Tuất -> Mão=4; other three triads -> Tuất=11), stepping counter-clockwise for Dương Nam / Âm Nữ (isThuan=true) and clockwise for Âm Nam / Dương Nữ (isThuan=false)",
+        "reachableBranches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "impossibleBranches": [],
+        "schoolComparison": {
+          "vnTamHopDefault": "Dần-Ngọ-Tuất starts at Mão (4), other three triads at Tuất (11); counter-clockwise for isThuan=true, clockwise for isThuan=false (vs folk variant starting Dần-Ngọ-Tuất at Tuất)",
+          "mingW1": "W1 v1_f0076 L c6: 寅午戌人丑卯方 申子辰人寅戌場 巳酉丑人卯戌位 亥卯未人酉戌房 (same Mão=4 / Tuất=11 starts)",
+          "qingToanThu": "WS2/J2:485: Dần-Ngọ-Tuất starts Mão (4), others Tuất (11), single-direction counting across gender/polarity",
+          "trungChau": "Lục Bân Triệu / Vương Đình Chi: starts Mão (4) / Tuất (11) without gender/polarity reversal (iztro counts always clockwise -> 168/288 match, 120/288 diff per star; 48/288 joint Hỏa+Linh match)",
+          "bacPhai": "Omitted from core 18-star Bắc Phái flying-star matrix"
+        },
+        "combinatorialMatch": "168/288 match (120/288 diff) per star and 48/288 joint (Hỏa, Linh) match (240/288 diff) vs always-forward iztro/Toàn Thư rule",
+        "disputeClassification": "DIRECTION_AND_DANNGOTUAT_START_VARIANT"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "LOCKED_FORBIDDEN_BRIGHTNESS_5_MING_VS_QING_6_BRANCH_CONFLICT",
+        "supBrEvaluatorReason": "STAR_NOT_IN_SUPBR_CONTRACT",
+        "j2HeaderRange": "J2:485",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "落陷",
+            "W1C": "OMITTED",
+            "W1V": "陷",
+            "WS3": "陷",
+            "RT": null
+          },
+          "2_Suu": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "得地",
+            "W1C": "OMITTED",
+            "W1V": "陷",
+            "WS3": "地",
+            "RT": null
+          },
+          "3_Dan": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "4_Mao": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "利益",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "5_Thin": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "落陷",
+            "W1C": "OMITTED",
+            "W1V": "地",
+            "WS3": "陷",
+            "RT": null
+          },
+          "6_Ti": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "得地",
+            "W1C": "OMITTED",
+            "W1V": "地",
+            "WS3": "地",
+            "RT": null
+          },
+          "7_Ngo": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "8_Mui": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "利益",
+            "W1C": "OMITTED",
+            "W1V": "地",
+            "WS3": "OMITTED",
+            "RT": null
+          },
+          "9_Than": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "落陷",
+            "W1C": "OMITTED",
+            "W1V": "地",
+            "WS3": "陷",
+            "RT": null
+          },
+          "10_Dau": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "得地",
+            "W1C": "OMITTED",
+            "W1V": "陷",
+            "WS3": "地",
+            "RT": null
+          },
+          "11_Tuat": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "廟",
+            "WS3": "廟",
+            "RT": null
+          },
+          "12_Hoi": {
+            "J2": "NO_J2_TABLE",
+            "WQC": "利益",
+            "W1C": "OMITTED",
+            "W1V": "陷",
+            "WS3": "OMITTED",
+            "RT": null
+          }
+        },
+        "polarityConflictBranches": [
+          2,
+          4,
+          5,
+          9,
+          10,
+          12
+        ],
+        "hardPolarityReversal5Branches": [
+          2,
+          5,
+          9,
+          10,
+          12
+        ],
+        "targetedBlockedCells": [
+          "linh_tinh:menh",
+          "linh_tinh:phu_mau",
+          "linh_tinh:phuc_duc",
+          "linh_tinh:dien_trach",
+          "linh_tinh:quan_loc",
+          "linh_tinh:no_boc",
+          "linh_tinh:thien_di"
+        ],
+        "blockingFinding": "Zero J2 table at J2:485, and Ming W1V (w1_tongyuan_E.txt#L155) clashes directly with Qing WQC/WS3 on 6 of 12 branches [2,4,5,9,10,12] with 5 hard polarity reversals at 丑 (2), 辰 (5), 申 (9), 酉 (10), and 亥 (12) plus 卯 (4) grade tier split (W1V/W1C 廟 vs WQC 利益). Locked in FORBIDDEN_BRIGHTNESS_5."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_LINH_TINH",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 4,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    },
+    {
+      "starId": "loc_ton",
+      "displayName": "Lộc Tồn",
+      "nameHan": "祿存",
+      "inSupBrContract": false,
+      "inForbiddenBrightness5": false,
+      "inStarStatusJson": true,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L139-140",
+        "b3Formula": "locMap[yearCan] -> [3, 4, 6, 7, 6, 7, 9, 10, 12, 1]",
+        "anchorAndDirection": "10-stem祿 placement: Giáp->Dần(3), Ất->Mão(4), Bính->Tị(6), Đinh->Ngọ(7), Mậu->Tị(6), Kỷ->Ngọ(7), Canh->Thân(9), Tân->Dậu(10), Nhâm->Hợi(12), Quý->Tí(1)",
+        "reachableBranches": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12
+        ],
+        "impossibleBranches": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "schoolComparison": {
+          "vnTamHopDefault": "10-stem mapping [3,4,6,7,6,7,9,10,12,1]; never enters Four Graves 辰戌丑未 [2,5,8,11]",
+          "mingW1": "W1 v1_f0075 L: 甲祿到寅宮..癸祿居子位 (identical 10-stem mapping; never enters 辰戌丑未)",
+          "qingToanThu": "WS2/J2:436: identical 10-stem mapping; never enters 辰戌丑未",
+          "trungChau": "Identical 10-stem mapping; never enters 辰戌丑未",
+          "bacPhai": "Omitted from core 18-star Bắc Phái flying-star matrix; when included uses identical 10-stem祿 mapping"
+        },
+        "combinatorialMatch": "10/10 birth stems identical across vn-tam-hop-default, Ming W1, Qing J2/WS2, and Trung Châu; Four Graves 辰戌丑未 [2,5,8,11] mathematically unreachable",
+        "disputeClassification": "PLACEMENT_CONSENSUS_FOUR_GRAVES_IMPOSSIBLE"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "FAIL_CLOSED_ZERO_XIAN_DI_BRANCH_ANYWHERE",
+        "supBrEvaluatorReason": "STAR_NOT_IN_SUPBR_CONTRACT",
+        "j2HeaderRange": "J2:436-442",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": "NO_12_BRANCH_TABLE",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "十二宮中皆入廟",
+            "WS3": "十二宮中皆入廟",
+            "RT": "M"
+          },
+          "2_Suu": {
+            "J2": "UNREACHABLE_FOUR_GRAVES",
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "UNREACHABLE",
+            "WS3": "UNREACHABLE",
+            "RT": "M"
+          },
+          "3_Dan": {
+            "J2": "NO_12_BRANCH_TABLE",
+            "WQC": "庙",
+            "W1C": "廟/得地",
+            "W1V": "十二宮中皆入廟",
+            "WS3": "十二宮中皆入廟",
+            "RT": "M"
+          },
+          "4_Mao": {
+            "J2": "NO_12_BRANCH_TABLE",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "十二宮中皆入廟",
+            "WS3": "十二宮中皆入廟",
+            "RT": "M"
+          },
+          "5_Thin": {
+            "J2": "UNREACHABLE_FOUR_GRAVES",
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "UNREACHABLE",
+            "WS3": "UNREACHABLE",
+            "RT": "M"
+          },
+          "6_Ti": {
+            "J2": "NO_12_BRANCH_TABLE",
+            "WQC": "庙",
+            "W1C": "得地",
+            "W1V": "十二宮中皆入廟",
+            "WS3": "十二宮中皆入廟",
+            "RT": "M"
+          },
+          "7_Ngo": {
+            "J2": "NO_12_BRANCH_TABLE",
+            "WQC": "庙",
+            "W1C": "廟",
+            "W1V": "十二宮中皆入廟",
+            "WS3": "十二宮中皆入廟",
+            "RT": "M"
+          },
+          "8_Mui": {
+            "J2": "UNREACHABLE_FOUR_GRAVES",
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "UNREACHABLE",
+            "WS3": "UNREACHABLE",
+            "RT": "M"
+          },
+          "9_Than": {
+            "J2": "NO_12_BRANCH_TABLE",
+            "WQC": "庙",
+            "W1C": "OMITTED",
+            "W1V": "十二宮中皆入廟",
+            "WS3": "十二宮中皆入廟",
+            "RT": "M"
+          },
+          "10_Dau": {
+            "J2": "NO_12_BRANCH_TABLE",
+            "WQC": "庙",
+            "W1C": "OMITTED",
+            "W1V": "十二宮中皆入廟",
+            "WS3": "十二宮中皆入廟",
+            "RT": "M"
+          },
+          "11_Tuat": {
+            "J2": "UNREACHABLE_FOUR_GRAVES",
+            "WQC": "UNREACHABLE",
+            "W1C": "OMITTED",
+            "W1V": "UNREACHABLE",
+            "WS3": "UNREACHABLE",
+            "RT": "M"
+          },
+          "12_Hoi": {
+            "J2": "NO_12_BRANCH_TABLE",
+            "WQC": "庙",
+            "W1C": "得地",
+            "W1V": "十二宮中皆入廟",
+            "WS3": "十二宮中皆入廟",
+            "RT": "M"
+          }
+        },
+        "polarityConflictBranches": [],
+        "impossibleBranches": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "targetedBlockedCells": [
+          "loc_ton:menh"
+        ],
+        "blockingFinding": "J2:436 writes 陷地減福 (and J2:438/442 祿存入命陷宮來), yet WQC, W1C, W1V (十二宮中皆入廟), WS3 (十二宮中皆入廟), and starStatus.json (RT=M on all 12 branches including impossible marks on 辰戌丑未) define zero 陷地 branch for Lộc Tồn anywhere. P2:loc_ton:menh:1 stays fail-closed UNRESOLVED."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_LOC_TON",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 9,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    },
+    {
+      "starId": "thien_khoi",
+      "displayName": "Thiên Khôi",
+      "nameHan": "天魁",
+      "inSupBrContract": false,
+      "inForbiddenBrightness5": false,
+      "inStarStatusJson": false,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L168",
+        "b3Formula": "khoiMap[yearCan] -> [2, 1, 12, 12, 2, 1, 2, 7, 4, 4]",
+        "anchorAndDirection": "10-stem Dương Quý Nhân placement: Giáp/Mậu/Canh->Sửu(2), Ất/Kỷ->Tí(1), Bính/Đinh->Hợi(12), Tân->Ngọ(7), Nhâm/Quý->Mão(4); never co-hosts with Thiên Việt (0/10 stems)",
+        "reachableBranches": [
+          1,
+          2,
+          4,
+          7,
+          12
+        ],
+        "impossibleBranches": [
+          3,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "schoolComparison": {
+          "vnTamHopDefault": "khoiMap.json: Giáp/Mậu/Canh->Sửu(2), Ất/Kỷ->Tí(1), Bính/Đinh->Hợi(12), Tân->Ngọ(7), Nhâm/Quý->Mão(4) (note: T1 §8.10 prints Canh->Ngọ(7))",
+          "mingW1": "W1 v1_f0075 L c7-8: 甲戊庚牛羊 乙己鼠猴鄉 丙丁猪鷄位 壬癸兔蛇藏 六辛逢馬虎 (matches khoiMap.json on all 10 stems)",
+          "qingToanThu": "WS2/J2:419: 甲戊庚牛羊..六辛逢馬虎 (matches khoiMap.json on all 10 stems for Thiên Khôi)",
+          "trungChau": "Agrees on Giáp/Mậu/Canh->Sửu(2); variant 辛逢虎馬 (qs1) swaps Tân Thiên Khôi to Dần(3), and BaZi 壬癸蛇兔藏 variant swaps Nhâm/Quý Thiên Khôi to Tị(6)",
+          "bacPhai": "Omitted from core 18-star Bắc Phái flying-star matrix"
+        },
+        "disputedStems": {
+          "Canh_6": {
+            "vnTamHopDefault_W1_WS2_TrungChau": 2,
+            "vnTanBien_T1": 7
+          },
+          "Tan_7": {
+            "vnTamHopDefault_W1_WS2_T1": 7,
+            "trungChau_qs1_XinFengHuMa": 3
+          },
+          "Nham_8_Quy_9": {
+            "vnTamHopDefault_W1_WS2": 4,
+            "swappedGuiRen_SheTuCang": 6
+          }
+        },
+        "combinatorialMatch": "10/10 stems match between vn-tam-hop-default (khoiMap.json) and Ming W1 / Qing WS2; 9/10 vs T1 (Canh diff) and 9/10 vs Trung Châu qs1 (Tân diff); 0/10 co-location with thien_viet",
+        "disputeClassification": "STEM_GUI_REN_CANH_TAN_NHAM_QUY_SPLIT"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "NO_12_BRANCH_BRIGHTNESS_TABLE_IN_ANY_WITNESS",
+        "supBrEvaluatorReason": "STAR_NOT_IN_SUPBR_CONTRACT",
+        "j2HeaderRange": "J2:419-435",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "2_Suu": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "3_Dan": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "4_Mao": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "5_Thin": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "6_Ti": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "7_Ngo": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "8_Mui": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "9_Than": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "10_Dau": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "11_Tuat": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "12_Hoi": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          }
+        },
+        "polarityConflictBranches": [],
+        "targetedBlockedCells": [],
+        "blockingFinding": "Zero 12-branch brightness table exists for Thiên Khôi in J2, WQC, W1C, W1V, WS3, or starStatus.json. Palace readings are governed by OD-SUP-KV-01 (joint 魁鉞 subject, impossible co-hosting)."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_THIEN_KHOI",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 2,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    },
+    {
+      "starId": "thien_viet",
+      "displayName": "Thiên Việt",
+      "nameHan": "天鉞",
+      "inSupBrContract": false,
+      "inForbiddenBrightness5": false,
+      "inStarStatusJson": false,
+      "placementAudit": {
+        "b3RuleRef": "backend/src/engine/tuviRules.mjs#L168",
+        "b3Formula": "vietMap[yearCan] -> [8, 9, 10, 10, 8, 9, 8, 3, 6, 6]",
+        "anchorAndDirection": "10-stem Âm Quý Nhân placement: Giáp/Mậu/Canh->Mùi(8), Ất/Kỷ->Thân(9), Bính/Đinh->Dậu(10), Tân->Dần(3), Nhâm/Quý->Tị(6); never co-hosts with Thiên Khôi (0/10 stems)",
+        "reachableBranches": [
+          3,
+          6,
+          8,
+          9,
+          10
+        ],
+        "impossibleBranches": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          11,
+          12
+        ],
+        "schoolComparison": {
+          "vnTamHopDefault": "vietMap.json: Giáp/Mậu/Canh->Mùi(8), Ất/Kỷ->Thân(9), Bính/Đinh->Dậu(10), Tân->Dần(3), Nhâm/Quý->Tị(6) (note: T1 §8.10 prints Canh->Dần(3))",
+          "mingW1": "W1 v1_f0075 L c7-8: 甲戊庚牛羊 乙己鼠猴鄉 丙丁猪鷄位 壬癸兔蛇藏 六辛逢馬虎 (matches vietMap.json on all 10 stems, printing 鷄=Dậu(10) on Bính/Đinh)",
+          "qingToanThu": "WS2 prints 丙丁猪狗位 (Tuất=11 on Bính/Đinh, OCR/print variant of 鷄=Dậu=10) while matching on the other 8 stems",
+          "trungChau": "Agrees on Giáp/Mậu/Canh->Mùi(8) and Bính/Đinh->Dậu(10); variant 辛逢虎馬 (qs1) swaps Tân Thiên Việt to Ngọ(7), and BaZi 壬癸蛇兔藏 variant swaps Nhâm/Quý Thiên Việt to Mão(4)",
+          "bacPhai": "Omitted from core 18-star Bắc Phái flying-star matrix"
+        },
+        "disputedStems": {
+          "Canh_6": {
+            "vnTamHopDefault_W1_WS2_TrungChau": 8,
+            "vnTanBien_T1": 3
+          },
+          "Tan_7": {
+            "vnTamHopDefault_W1_WS2_T1": 3,
+            "trungChau_qs1_XinFengHuMa": 7
+          },
+          "Nham_8_Quy_9": {
+            "vnTamHopDefault_W1_WS2": 6,
+            "swappedGuiRen_SheTuCang": 4
+          },
+          "Binh_2_Dinh_3": {
+            "vnTamHopDefault_W1_TrungChau": 10,
+            "qingWS2_literalGou": 11
+          }
+        },
+        "combinatorialMatch": "10/10 stems match between vn-tam-hop-default (vietMap.json) and Ming W1; 9/10 vs T1 (Canh diff), 9/10 vs Trung Châu qs1 (Tân diff), 8/10 vs literal Qing WS2 (Bính/Đinh 鷄/狗 diff); 0/10 co-location with thien_khoi",
+        "disputeClassification": "STEM_GUI_REN_CANH_TAN_NHAM_QUY_AND_WS2_GOU_SPLIT"
+      },
+      "brightnessAudit": {
+        "supBrStatus": "NO_12_BRANCH_BRIGHTNESS_TABLE_IN_ANY_WITNESS",
+        "supBrEvaluatorReason": "STAR_NOT_IN_SUPBR_CONTRACT",
+        "j2HeaderRange": "J2:419-435",
+        "witnessGradesByBranch": {
+          "1_Ti": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "2_Suu": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "3_Dan": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "4_Mao": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "5_Thin": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "6_Ti": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "7_Ngo": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "8_Mui": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "9_Than": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "10_Dau": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "11_Tuat": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          },
+          "12_Hoi": {
+            "J2": null,
+            "WQC": null,
+            "W1C": null,
+            "W1V": null,
+            "WS3": null,
+            "RT": null
+          }
+        },
+        "polarityConflictBranches": [],
+        "targetedBlockedCells": [
+          "thien_viet:menh",
+          "thien_viet:huynh_de",
+          "thien_viet:phu_the",
+          "thien_viet:tu_tuc",
+          "thien_viet:tai_bach",
+          "thien_viet:tat_ach",
+          "thien_viet:thien_di",
+          "thien_viet:no_boc",
+          "thien_viet:quan_loc",
+          "thien_viet:dien_trach",
+          "thien_viet:phuc_duc",
+          "thien_viet:phu_mau"
+        ],
+        "blockingFinding": "Zero 12-branch brightness table exists for Thiên Việt in J2, WQC, W1C, W1V, WS3, or starStatus.json, and all 12 contextual cells remain blocked under OD-SUP-KV-01 Point 2 because J2:422-435 provides only joint 魁鉞 clauses without a solo 天鉞 reading."
+      },
+      "engineCastWitness": {
+        "birthInput": {
+          "name": "SA11_THIEN_VIET",
+          "day": 15,
+          "month": 6,
+          "year": 1990,
+          "hour": 0,
+          "gender": "Nam"
+        },
+        "expectedHostBranchId": 8,
+        "expectedV3Status": "UNRESOLVED"
+      }
+    }
+  ],
+  "quarantineDossiers": [
+    {
+      "quarantineId": "Q-734-01",
+      "groupId": "G1_THIEN_KHONG_VS_DIA_KHONG",
+      "title": "天空 in Toàn Thư = dia_khong (hour-based), never thien_khong (Thái Tuế + 1)",
+      "starIds": [
+        "dia_khong",
+        "thien_khong"
+      ],
+      "classicalTokenOrEpithet": "天空",
+      "confusedWithStarIdOrConcept": "thien_khong (Thái Tuế + 1 year-branch ring star)",
+      "b3FormulasAndMechanics": {
+        "dia_khong": "fixChi(12 - hour + 1) (backend/src/engine/tuviRules.mjs#L165, hour-based counter-clockwise from Hợi)",
+        "thien_khong": "fixChi(thaiTuePos + 1) (backend/src/engine/tuviRules.mjs#L228, year-branch Thái Tuế + 1)"
+      },
+      "classicalWitnesses": [
+        "W1 v1_f0077 R c5 (w1_juan3_K.txt:60-61): 亥上起子順安劫 逆回便是天空鄉",
+        "WS1/J2:492-510: 天空地劫專論 and 12-palace 天空地劫 lines (5 天空 occurrences, 0 地空 occurrences in W1 v1_f0074-0083)"
+      ],
+      "combinatorialProof": "Across 144 (yearChi x hour) combinations, hour-based dia_khong and year-branch thien_khong co-locate on only 12/144 pairs and diverge on 132/144 pairs.",
+      "enforcementRule": "RF-P3-thien_khong-vs-dia_khong-homonym / OD-SUP-TK / GR-01: Map Toàn Thư 天空 exclusively to hour-based dia_khong; never bind Toàn Thư 天空 verses to year-branch thien_khong.",
+      "preserved": true
+    },
+    {
+      "quarantineId": "Q-734-02",
+      "groupId": "G2_LIANG_CHONG_HUA_GAI_VS_HOA_CAI",
+      "title": "兩重華蓋 != hoa_cai",
+      "starIds": [
+        "hoa_cai"
+      ],
+      "classicalTokenOrEpithet": "兩重華蓋",
+      "confusedWithStarIdOrConcept": "hoa_cai (year-triad minor star Hoa Cái)",
+      "b3FormulasAndMechanics": {
+        "hoa_cai": "Year-branch triad placement: Dần-Ngọ-Tuất->Tuất(11), Thân-Tí-Thìn->Thìn(5), Tị-Dậu-Sửu->Sửu(2), Hợi-Mão-Mùi->Mùi(8) (backend/src/engine/tuviRules.mjs#L209)",
+        "liangChongHuaGaiFormation": "Lộc Tồn + Hóa Lộc sitting at Mệnh encountering Không Kiếp (祿存化祿坐命遇空劫)"
+      },
+      "classicalWitnesses": [
+        "W1 w1_dingju_C.txt:55: 兩重華蓋格（祿存化祿坐命遇空劫）",
+        "J3 derived-juan3.txt:431: 假如有兩重華蓋 每一吉星遇空劫 轉吉為凶"
+      ],
+      "combinatorialProof": "兩重華蓋 is a multi-star formation predicate (loc_ton + hoa_loc at Mệnh meeting dia_khong/dia_kiep), structurally independent of the 4-grave year-triad minor star hoa_cai.",
+      "enforcementRule": "RF-P3-hoa_cai-qua_tu-homonyms / GR-02: Never bind 兩重華蓋 formation verses to minor star hoa_cai.",
+      "preserved": true
+    },
+    {
+      "quarantineId": "Q-734-03",
+      "groupId": "G2_WU_QU_GUA_SU_VS_QUA_TU",
+      "title": "武曲寡宿 != qua_tu",
+      "starIds": [
+        "qua_tu",
+        "co_than"
+      ],
+      "classicalTokenOrEpithet": "武曲之星為寡宿 / 號曰寡宿",
+      "confusedWithStarIdOrConcept": "qua_tu (seasonal year-branch minor star Quả Tú)",
+      "b3FormulasAndMechanics": {
+        "qua_tu": "Seasonal year-branch placement: Xuân [3,4,5]->Sửu(2), Hạ [6,7,8]->Thìn(5), Thu [9,10,11]->Mùi(8), Đông [12,1,2]->Tuất(11) (backend/src/engine/tuviRules.mjs#L187-190)",
+        "co_than_qua_tu_distance": "co_than [6,9,12,3] and qua_tu [2,5,8,11] maintain fixed Tam Hợp distance 4 across all 12 year branches (0/8,640 co-host charts)"
+      },
+      "classicalWitnesses": [
+        "W1 w1_tongyuan_E.txt:26: 武曲之星為寡宿",
+        "J3 derived-juan3.txt:386: 夫星柔弱婦奪夫權號曰寡宿 / 武曲之星為寡宿"
+      ],
+      "combinatorialProof": "In Toàn Thư, 武曲為寡宿 is a major-star epithet for vu_khuc (Vũ Khúc), whereas minor star qua_tu is placed on the Four Graves [2,5,8,11] at fixed distance 4 from co_than [6,9,12,3] (0 co-host charts).",
+      "enforcementRule": "RF-P3-hoa_cai-qua_tu-homonyms / GR-03: Never attribute 武曲為寡宿 clauses to minor star qua_tu.",
+      "preserved": true
+    },
+    {
+      "quarantineId": "Q-734-04",
+      "groupId": "G3_OFFICE_TERMS_VS_THAI_PHU_TAM_THAI_BAT_TOA",
+      "title": "台輔/三台/八座 office terms != thai_phu/tam_thai/bat_toa",
+      "starIds": [
+        "thai_phu",
+        "phong_cao",
+        "tam_thai",
+        "bat_toa"
+      ],
+      "classicalTokenOrEpithet": "位居台輔 / 位列三台 / 尊居八座 / 六宮名曰八座",
+      "confusedWithStarIdOrConcept": "thai_phu, tam_thai, bat_toa minor stars",
+      "b3FormulasAndMechanics": {
+        "thai_phu": "fixChi(vanKhuc + 2) (hour-based, fixed distance 4 from phong_cao = fixChi(vanKhuc - 2); 0/8,640 co-host charts)",
+        "tam_thai": "fixChi(taPhu + day - 1) (month+day based from Tả Phù)",
+        "bat_toa": "fixChi(huuBat - day + 1) (month+day based from Hữu Bật)"
+      },
+      "classicalWitnesses": [
+        "W1 v1_f0078 R-L (w1_juan3_K.txt:81-94): prints only placement rhymes 安三台八座 / 安台輔 / 安封誥 with zero standalone palace interpretation prose",
+        "W1 w1_tongyuan_E.txt:161 (位居台輔), w1_gusui_F.txt:88 (位列三台), w1_gusui_F.txt:150 (尊居八座), w1_juan5a_I.txt:12 & J3 derived-juan3.txt:54 (身命遷移財官福德六宮名曰八座)"
+      ],
+      "combinatorialProof": "All Toàn Thư prose occurrences of 台輔, 三台, and 八座 denote imperial court rank nouns or the 6-palace group 身命遷移財官福德; additionally thai_phu and phong_cao maintain fixed distance 4 across all 12 hours (0 co-host charts).",
+      "enforcementRule": "GR-04: Never bind ministerial office-rank nouns or the 6-palace 八座 group term to minor stars thai_phu, tam_thai, or bat_toa.",
+      "preserved": true
+    },
+    {
+      "quarantineId": "Q-734-05",
+      "groupId": "G4_AN_QUANG_THIEN_QUY_TOAN_THU_SILENCE",
+      "title": "an_quang/thien_quy Toàn Thư prose silence",
+      "starIds": [
+        "an_quang",
+        "thien_quy"
+      ],
+      "classicalTokenOrEpithet": "恩光 / 天貴 (0 occurrences in Ming W1 and Qing J2/J3)",
+      "confusedWithStarIdOrConcept": "Daozang DZ1485 18-Flying-Star 天貴 or fabricated Toàn Thư palace prose",
+      "b3FormulasAndMechanics": {
+        "an_quang": "fixChi(vanXuong + day - 2) (backend/src/engine/tuviRules.mjs#L206)",
+        "thien_quy": "fixChi(vanKhuc - day + 2) reverse formula in vn-tam-hop-default (backend/src/engine/tuviRules.mjs#L207) vs forward variant fixChi(vanKhuc + day - 2)"
+      },
+      "classicalWitnesses": [
+        "Ming W1 v1_f0074-0083 (w1_*.txt) and Qing J2/J3: 0 occurrences of 恩光 or 天貴 (enGuangTianGuiCount = 0)",
+        "Daozang DZ1485 十八飛星策天紫微星度經: 天貴 belongs to an unrelated 18-flying-star system (DZ1485_SHIBA_FEIXING_SYSTEM)"
+      ],
+      "combinatorialProof": "Across 360 (12 hour x 30 lunar day) states, reverse thien_quy fixChi(vanKhuc - day + 2) and forward fixChi(vanKhuc + day - 2) coincide on exactly 60/360 states (lunar days [2, 8, 14, 20, 26]) and diverge on 300/360 states.",
+      "enforcementRule": "GR-05 / SCH-05: Preserve Toàn Thư classical silence on an_quang and thien_quy, keep thien_quy SOURCE_AMBIGUOUS, and reject DZ1485 天貴 cross-system contamination.",
+      "preserved": true
+    },
+    {
+      "quarantineId": "Q-734-06",
+      "groupId": "G6_DAI_HAO_BAC_SI_RING_VS_TUE_PHA",
+      "title": "dai_hao (Bác Sĩ ring) != tue_pha (Thái Tuế + 6)",
+      "starIds": [
+        "dai_hao",
+        "tue_pha"
+      ],
+      "classicalTokenOrEpithet": "大耗 vs 歲破 (歲破大耗)",
+      "confusedWithStarIdOrConcept": "tue_pha (Thái Tuế + 6 year-branch ring star aliased as 歲破大耗 in folk/almanac tables)",
+      "b3FormulasAndMechanics": {
+        "dai_hao": "Position 10 (0-based index 9) of the 12-star Bác Sĩ ring anchored at Lộc Tồn: fixChi(isThuan ? locPos + 9 : locPos - 9) (backend/src/engine/tuviRules.mjs#L143-146)",
+        "tue_pha": "Position 7 (0-based index 6) of the 12-star Thái Tuế ring anchored at birth-year branch: fixChi(thaiTuePos + 6) (backend/src/engine/tuviRules.mjs#L152-155)"
+      },
+      "classicalWitnesses": [
+        "J2:769 (LEAD-CLASSICAL-J2-769-DAI-HAO-DIEN-TRACH): 大耗星入田宅 clause bound exclusively to dai_hao:dien_trach",
+        "T1 §3.62 & §8.41: separates Bác Sĩ ring Đại Hao (Song Hao with Tiểu Hao) from Thái Tuế ring Tuế Phá (Thái Tuế + 6)"
+      ],
+      "combinatorialProof": "dai_hao depends on (yearCan, isThuan) via Lộc Tồn ± 9 (only 8 reachable branches [1,3,4,6,7,9,10,12] because locPos never enters Four Graves), whereas tue_pha depends on yearChi via Thái Tuế + 6 (all 12 branches reachable); they belong to two independent rings.",
+      "enforcementRule": "EXISTING_CELL_AND_ID_HAO_SEPARATION: Never merge Bác Sĩ-ring dai_hao with Thái Tuế-ring tue_pha or cross-bind J2:769 with T1 §3.62.",
+      "preserved": true
+    }
+  ],
+  "handoffs": {
+    "anti2ToAnti3": {
+      "fromSwarm": "Anti 2 (Supporting-Star Knowledge Expansion Swarm — SA-11)",
+      "toSwarm": "Anti 3 (Phụ Tinh Engine, Cross-School Overlay & Structural Formation Bridge)",
+      "rules": [
+        "Preserve vn-tam-hop-default in backend/src/engine/tuviRules.mjs as the immutable default Layer-1 placement profile.",
+        "Keep FORBIDDEN_BRIGHTNESS_5 (hoa_tinh, huu_bat, linh_tinh, ta_phu, van_xuong) and non-contract stars (loc_ton, thien_khoi, thien_viet) fail-closed in supBr.js; never read backend/src/data/starStatus.json in any V3 brightness or bridge evaluator.",
+        "Enforce KINH_DUONG_IMPOSSIBLE_BRANCHES [3,6,9,12], DA_LA_IMPOSSIBLE_BRANCHES [1,4,7,10], and LOC_TON unreachable Four Graves [2,5,8,11] as IMPOSSIBLE_CHART_GEOMETRY guards in private bridge evaluation.",
+        "Preserve all 6 #734 identity quarantines (Q-734-01..Q-734-06) inside backend/private/supportingBridge/index.js without emitting prose or Han glyphs."
+      ]
+    },
+    "anti2ToAnti1": {
+      "fromSwarm": "Anti 2 (Supporting-Star Knowledge Expansion Swarm — SA-11)",
+      "toSwarm": "Anti 1 (Chính Tinh & Synthesis Consumer Swarm)",
+      "rules": [
+        "Consume supporting-star brightness and placement signals strictly through backend/private/supportingBridge/index.js structural outputs; never infer supporting-star brightness from starStatus.json.",
+        "Treat all 20 brightness-gated contextual cells across van_xuong (7), hoa_tinh (6), linh_tinh (7), plus P2:loc_ton:menh:1 and P2:kinh_duong:menh:1 (閑宮), as fail-closed UNRESOLVED until an explicit Owner decision is adopted.",
+        "Respect OD-SUP-KV-01 non-cohosting of thien_khoi and thien_viet (0/10 stems) and the 6 #734 homonym quarantines when synthesizing Mệnh / Thân / Tài Bạch / Quan Lộc / Thiên Di formations."
+      ]
+    }
+  }
+}
