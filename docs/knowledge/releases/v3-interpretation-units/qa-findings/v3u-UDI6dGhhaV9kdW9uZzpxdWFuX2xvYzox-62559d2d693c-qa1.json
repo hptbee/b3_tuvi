@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_duong:quan_loc:1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+  "reviewedDigest": "62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4",
+  "bundleSha256": "1d28a72d7dd545697fd9d816f95ea90bed0f2a6681227bed2bb0dee7aab0a5ff",
+  "allegedDefect": "Alleged: served publicContent.sourceExplanationVi and publicContent.relationNoticeVi of P2:thai_duong:quan_loc:1 (digest 62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4) expose the internal technical dispute identifier CSI-D-056 and internal technical-table vocabulary (sổ đối chiếu khác biệt văn bản CSI-D-056, Bảng tra tranh luận kỹ thuật ghi nhận mã CSI-D-056) to public readers.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.sourceExplanationVi (backed by editorialDefinition.editorial.detailVi) exposes the internal cell-dispute identifier 'CSI-D-056' and internal technical-table phrasing 'sổ đối chiếu khác biệt văn bản CSI-D-056' to public readers, violating RELEASE_GOVERNANCE_V2.md §2.2 ('no raw internal id', matching currentEvaluation.reasons = ['REGRESSION_RAW_ID']) and INTERPRETATION_EDITORIAL_POLICY.md Rules D and H on public source-dispute attribution.",
+      "evidence": "Verbatim substring in publicContent.sourceExplanationVi and editorialDefinition.editorial.detailVi: 'còn sổ đối chiếu khác biệt văn bản CSI-D-056 ghi nhận sự sai khác giữa Văn Xương và Văn Khúc ở một câu phụ tinh liên quan của Thái Dương tại Quan Lộc'. In definition.lineage.cellDisputes[0] and citations (P1-RELATIONS), CSI-D-056 is an internal witness_wording_variant signal id logged in docs/knowledge/research/v3-domain-rulings-p1/relations.json. currentEvaluation reports checks.integrity = true, checks.aiVerification = true, checks.regression = false, and reasons = ['REGRESSION_RAW_ID'].",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.relationNoticeVi (backed by editorialDefinition.editorial.relationNoticeVi) exposes the internal technical-table vocabulary and dispute identifier 'Bảng tra tranh luận kỹ thuật ghi nhận mã CSI-D-056' (including raw ID 'CSI-D-056') to public readers, violating RELEASE_GOVERNANCE_V2.md §2.2 ('no raw internal id', consistent with currentEvaluation.reasons = ['REGRESSION_RAW_ID']) and INTERPRETATION_EDITORIAL_POLICY.md Rules D and H.",
+      "evidence": "Verbatim substring in publicContent.relationNoticeVi and editorialDefinition.editorial.relationNoticeVi: 'Bảng tra tranh luận kỹ thuật ghi nhận mã CSI-D-056 (khác biệt bản chép ở mục Thái Dương với văn tinh tại Quan Lộc);'. CSI-D-056 is an internal tracking identifier in definition.lineage.cellDisputes[0] and P1-RELATIONS. Meanwhile definition conditions/exclusions/valence, publicContent.paragraphs, conditionVi, exclusionVi, cautionVi, attributionVi, sourceDisclosureVi, Rule G non-certainty, SCOPE-1 peer isolation, and OD-REL-03 rights secrecy remain intact.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a post_release_correction text revision (b3.v3-editorial-revisions/1, no condition change or addedSourceRefs) updating both fields to preserve classical meaning, J2:740 更君科祿權 vs 更加科權祿 variants, Văn Xương vs Văn Khúc disclosure, and J2:746 Thái Âm reciprocal disclosure without CSI-D-056 or internal table vocabulary. Patched detailVi (publicContent.sourceExplanationVi): Câu chữ gốc gồm Thái Âm (太陰), đồng (同, cùng một cung), quý hiển (貴顯, sang quý, hiển đạt). Về mặt văn bản nguồn, câu đứng sau trong dòng J2:740 bản chép iztro chép là “Tả Hữu Xương Khúc Khôi Việt đồng canh quân Khoa Lộc Quyền” (更君科祿權), trong khi một bản khắc khác chép “canh gia Khoa Quyền Lộc” (更加科權祿), còn khi đối chiếu các bản chép khác nhau, có sự sai khác giữa Văn Xương và Văn Khúc ở một câu phụ tinh liên quan của Thái Dương tại Quan Lộc; các biến thể chữ này thuộc những vế khác của mục Thái Dương và không làm đổi nghĩa câu “Thái Âm đồng, quý hiển”. Patched relationNoticeVi (publicContent.relationNoticeVi): Trên cùng lá số có Thái Dương và Thái Âm đồng cung tại Quan Lộc, mục sao Thái Âm (J2:746) có câu luận về thế hãm địa của Thái Âm với ý khí cao mà dễ bị ngang trái làm trở ngại khó hiển đạt, đồng thời có câu riêng về hội chiếu Thái Dương (khác với đồng cung). Ngoài ra, các bản chép có ghi nhận khác biệt về văn tinh (Văn Xương và Văn Khúc) ở mục Thái Dương tại Quan Lộc; hai góc nhìn từ mục Thái Dương và mục Thái Âm được trình bày song song thay vì cộng trừ hay triệt tiêu lẫn nhau.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "87d558c9-a474-403e-8b9a-55e4913218ef"
+  },
+  "reviewedAt": "2026-11-19T15:16:00Z"
+}

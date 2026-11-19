@@ -109,7 +109,7 @@ export const STEM_UNIVERSALISERS = Object.freeze(['không phân biệt can năm'
 const STEM_EXCEPT = new RegExp(`(?<![\\p{L}\\p{N}])kể cả\\s+(?:(?:các|những)\\s+)?(?:(?:năm|can|tuổi)\\s+)?ngoài\\s+(?:(?:can|năm|tuổi)\\s+)?(?:${[...THIEN_CAN, 'Kỉ', 'Quí'].map((s) => s.normalize('NFC').toLowerCase()).join('|')})(?![\\p{L}\\p{N}])`, 'gu');
 const STEM_UNIVERSALISER_NEGATORS = Object.freeze(['không phải', 'chứ không', 'không áp dụng cho', 'không']);
 /** A raw engine id in reader text (snake_case star / palace ids, CSI- / CLM- ids). */
-const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|CSI-v\d-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/gu;
+const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|CSI-(?:v\d|D)-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/gu;
 
 const SEVERITY = Object.freeze({
     GENERIC_REPETITION: 'WARNING', FAVOURABLE_IGNORES_MALEFIC: 'BLOCKER', BRIGHTNESS_ONLY_CONDITION: 'BLOCKER', MISSING_TU_HOA_QUALIFIER: 'BLOCKER',

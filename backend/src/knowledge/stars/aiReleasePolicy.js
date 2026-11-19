@@ -331,7 +331,7 @@ function parseFile(source, missing, malformed) {
 
 // Raw internal ids: snake_case tokens in either case (star, palace, theme and claim keys, upper-case codes) and the
 // project id families; a superset of the contextual linter's RAW_ID_IN_TEXT families.
-export const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|[A-Z][A-Z0-9]*_[A-Z0-9_]+|CSI-v\d-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/u;
+export const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|[A-Z][A-Z0-9]*_[A-Z0-9_]+|CSI-(?:v\d|D)-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/u;
 // Markup: angle brackets, HTML entities, Markdown code, emphasis and links.
 export const MARKUP = /[<>`]|&(?:[a-z][a-z0-9]*|#\d+|#x[0-9a-f]+);|\*\*|\]\(/iu;
 // Control characters other than tab, LF and CR (C0, DEL, C1), every format character (\p{Cf}: soft hyphen U+00AD,
