@@ -1,6 +1,20 @@
 # Tử Vi master roadmap
 
-## Active execution roadmap — Knowledge Activation, Wave 5
+## Active execution roadmap — Knowledge Activation, Wave 7
+
+Baseline `1b85149418cd86b6eba31e4d691430bdb23a0a3a` (#810); [current status](CURRENT_STATUS.md) and [coordination](THREE_ANTI_KNOWLEDGE_ACTIVATION.md) give evidence and ownership. Prior Wave 5/6 plans below are historical.
+
+| Priority / owner | Dependencies and acceptance |
+| --- | --- |
+| Owner readiness / Anti 1 | Prepare actionable MDC-SUPCTX/1 decision first; verify actual Owner instruction, exact approved scope, reviewed pins, authority and regressions before activation. All seven pending contracts remain inert. |
+| Supporting pipeline / Anti 1 with Anti 2 on resumption | After applicable adoption, preflight independent batches with exact dependencies, witnesses, source and rights eligibility; release only after independent editorial and runtime gates. SUPBR, SUPSET and SUPGRP follow their own decisions; no adoption is implied. |
+| Major-star coverage / Anti 1 | Address 21 remaining cells using source, expert and applicable decision evidence; no fabricated coverage or releases. |
+| Formation / Anti 3 on resumption, Anti 1 release | FD-P3-28 requires D-2, fixed source/definition digests, witnesses and independent editorial review. Structural matching is not publication. |
+| M6/M7 / Anti 1 and Anti 3 on resumption | Preserve uncertainty and school attribution; D-4 and D-3/D-7 respectively gate eligible integration. No public synthesis or temporal prose without authorization. |
+| Product QA / Anti 1, Codex support | Verify chart-to-authorized-reading, API/frontend, security and public/private boundaries with exact-SHA evidence. Deployment, Docker and mandatory hosted CI remain deferred; unrun checks remain NOT_RUN. |
+
+
+## Historical execution roadmap — Knowledge Activation, Wave 5
 
 Baseline: `origin/main` `c89c008f` (PR #758, 2026-11-18). [CURRENT_STATUS](CURRENT_STATUS.md) is the evidence dashboard; the [Three-Anti coordination reference](THREE_ANTI_KNOWLEDGE_ACTIVATION.md) owns workstream assignments, handoffs and file serialization. The [V3 phase contract](TUVI_INTERPRETATION_ROADMAP_V3.md) remains the scope/acceptance specification. The earlier sections below are historical snapshots, not concurrent plans. Recheck artifacts and main before acting.
 
