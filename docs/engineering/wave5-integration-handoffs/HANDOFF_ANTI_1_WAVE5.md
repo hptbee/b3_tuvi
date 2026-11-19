@@ -202,6 +202,7 @@ In `#774` ([`docs/engineering/release-preparation/chinhtinh-withheld-remediation
 node --test \
   backend/test/p3FormationPilotFdP328.test.mjs \
   backend/test/releasedSynthesisWave5.test.mjs \
+  backend/test/wave6ProductIntegration.test.mjs \
   backend/test/anti3Wave5FourLayerPipeline.test.mjs \
   backend/test/anti3Wave5FdP328Pilot.test.mjs \
   backend/test/anti3Wave5M6EvidenceBridge.test.mjs \
@@ -210,3 +211,18 @@ node --test \
   backend/test/anti3Wave5HandoffsAndIntegration.test.mjs \
   && node scripts/check-doc-links.mjs
 ```
+
+---
+
+## 7. Wave 6 Integration & Live Parity Update (`PRs #782, #797, #798, #800, #802–#808`)
+
+1. **Wave 5 Downstream Actions Resolved by Anti 1 (`#782`, `#797`, `#798`, `#800`):**
+   - **Canonical V3 Release Baseline (`#782`):** Expanded from `199/213` to **`204/215` `RELEASED` (`11` `WITHHELD`)** across **`155` distinct cells** (`141/168` Chính Tinh + `14/948` Phụ Tinh) after releasing the 5 Wave 5 Batch-1 Chính Tinh units (`P2:thien_co:quan_loc:1`, `P2:thai_duong:quan_loc:1`, `P2:liem_trinh:no_boc:1`, `P2:thien_luong:tai_bach:1`, `P2:pha_quan:menh:12_2`).
+   - **Trust Boundary & Doc Link Fixes (`#797`):** Registered `p3FormationPilotReadiness.js` in `backend/test/domainContractsTrust.test.mjs` (`EXPECTED_AUTHORITY_IMPORTERS`) and fixed the relative Markdown links in [`Q-BR-01A/DECISION_MEMO.md`](../../planning/adoption/pending/Q-BR-01A/DECISION_MEMO.md).
+   - **Product-Side Four-Layer Isolation & Diagnostics (`#798`):** Added `buildFourLayerIsolationSummary`, `buildTemporalBoundaryDisclosure`, and `attachVerifiedStructuralDiagnostics` in [`releasedSynthesis.js`](../../../backend/src/interpretation/releasedSynthesis.js) / [`releasedSynthesisSections.js`](../../../backend/src/interpretation/releasedSynthesisSections.js) paired with `buildFourLayerEvidenceEnvelope` in [`m6EvidenceBridge.js`](../../../backend/private/integrationHub/m6EvidenceBridge.js).
+   - **Decision Package & Cross-Anti Parity (`#800`):** Reconciled [`OWNER_WAVE5_DECISION_PACKAGE.md`](../../planning/adoption/pending/OWNER_WAVE5_DECISION_PACKAGE.md) for the 14-batch (`105` cohorts / `100` cells) queue and added `FD-P3-28` cross-verifier witness tests to `anti3Wave5HandoffsAndIntegration.test.mjs`.
+2. **Anti 3 Wave 6 Verifiers for Anti 1 (`#802`–`#808`):**
+   - **`verifyFdP328PublicPrivateParity()` (`#804`, [`fdP328Pilot.js`](../../../backend/private/integrationHub/fdP328Pilot.js)):** Programmatically verifies 100% parity between Anti 1's [`p3FormationPilotReadiness.js`](../../../backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js) and Anti 3's `fdP328Pilot.js` across 7 parity dimensions and all 10 cross-evaluated witness runs (`4` public × `6` private).
+   - **`verifyM6BridgeLiveReleaseParity()` (`#807`, [`m6EvidenceBridge.js`](../../../backend/private/integrationHub/m6EvidenceBridge.js)):** Verifies live `v3-release.v1.json` counts (`215` registered, `204` released, `11` withheld, `155` distinct cells), `experimentalInjectionCount === 0`, `silentlyDroppedCount === 0`, and SHA-256 `contentDigest` integrity across a 3-chart real-cast cohort (`parityDigest: 421cc5ff533a8307ab7e147fc6cec82243f7da4cc1d8046c57ba2eee2703649e`).
+   - **`verifyM7TemporalAuthorityAndConventions()` (`#805`, [`temporalPilot.js`](../../../backend/private/integrationHub/temporalPilot.js)):** Verifies `2/20` live vs `3/20` simulated (`MDC-D7/1#D7-LN1`) temporal convention counts, `DV-5` parallel candidates, and unconditional `TU_HOA_DECADAL_OUT_OF_SCOPE` refusal across all 4 non-natal D-3 layers.
+
