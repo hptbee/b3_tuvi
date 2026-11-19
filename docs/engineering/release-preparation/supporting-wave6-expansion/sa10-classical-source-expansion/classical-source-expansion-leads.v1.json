@@ -1,0 +1,2997 @@
+{
+  "schema": "b3.wave6-sa10-classical-source-expansion/1",
+  "wave": "supporting-wave6-expansion",
+  "subAgent": "SA-10",
+  "title": "Classical Source Expansion Leads & 9-Field Provenance Audit (NAJ W1 Wave 3 Folios, Juan 4 Restorations, and Toan Thu J1 Q&A)",
+  "generatedAt": "2026-11-19",
+  "governanceLocks": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "registeredInV3Release": false,
+    "modernCopyrightedTextExcluded": true,
+    "odSrcTb01RawTanBienProseExcluded": true,
+    "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+    "note": "Research and provenance registry only. Every lead preserves classical provenance with sourceAuthentication=UNRESOLVED and rights=UNRESOLVED. No raw Tan Bien prose is reproduced (OD-SRC-TB-01), and all six #734 identity/source quarantines (GR-01..GR-05 + GROUP-06 Class D IP / xiaoer-ID / hao retractions) remain enforced."
+  },
+  "censusBaseline": {
+    "sourceArtifact": "docs/engineering/supporting-campaign/contextual-wave-14/census-wave14.generated.json",
+    "blockerAndExhaustionArtifact": "docs/engineering/supporting-campaign/contextual-wave-14/wave14-blocker-and-exhaustion-audit.json",
+    "totalSupportingStars": 79,
+    "totalFunctionalPalaces": 12,
+    "totalCells": 948,
+    "sourceResearchedCells": 473,
+    "noSourceCells": 475,
+    "corpusExhaustedAtCurrentBaseline": true,
+    "sourceResearchedBreakdown": {
+      "registeredInV3Cells": 15,
+      "registeredInV3Units": 16,
+      "releasedInV3Cells": 14,
+      "releasedInV3Units": 15,
+      "withheldInV3Cells": 1,
+      "withheldInV3Units": 1,
+      "withheldInV3CellKeys": [
+        "loc_ton:dien_trach"
+      ],
+      "withheldInV3UnitIds": [
+        "P2:loc_ton:dien_trach:1"
+      ],
+      "sourceReadyCells": 99,
+      "sourceReadySubBreakdown": {
+        "authoredInWave1To3Bundles": 52,
+        "preparedWave5QueueCells": 94,
+        "preparedWave5QueueCohorts": 99,
+        "preparedWithWave5BatchNCells": 100,
+        "preparedWithWave5BatchNCohorts": 105
+      },
+      "blockedWithEvidenceCells": 359
+    },
+    "verifiedNajW1Folios": {
+      "count": 16,
+      "witnessId": "NAJ_子060-0001_W1",
+      "shelfmark": "子060-0001",
+      "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+      "auditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+      "provenanceMatrixFile": "docs/engineering/classical-source-research/w1-folios-provenance-and-handoffs-v3/w1-wave3-folios-and-provenance-matrix.json",
+      "folioIds": [
+        "W1-W3-P01",
+        "W1-W3-P02",
+        "W1-W3-P03",
+        "W1-W3-P04",
+        "W1-W3-P05",
+        "W1-W3-P06",
+        "W1-W3-P07",
+        "W1-W3-P08",
+        "W1-W3-P09",
+        "W1-W3-P10",
+        "W1-W3-P11",
+        "W1-W3-P12",
+        "W1-W3-P13",
+        "W1-W3-P14",
+        "W1-W3-P15",
+        "W1-W3-P16"
+      ],
+      "streamBVisualFollowUpPlates": [
+        "v2_f0007.jpg",
+        "v2_f0010.jpg",
+        "v2_f0012.jpg",
+        "v2_f0028.jpg"
+      ]
+    },
+    "leadCountsSummary": {
+      "totalLeads": 24,
+      "setAPromotionLeadsCount": 12,
+      "setBEnrichmentLeadsCount": 8,
+      "toanThuJ1LeadsCount": 4,
+      "remainingNoSourceCellsAfterSetA": 463
+    }
+  },
+  "pr734QuarantineRegistry": {
+    "auditArtifact": "docs/engineering/supporting-campaign/supporting-identity-placement-audit-v1/identity-placement-audit.json",
+    "quarantineCount": 6,
+    "allSixExcludedFromLeads": true,
+    "quarantineGroups": [
+      {
+        "quarantineId": "GR-01",
+        "code": "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+        "affectedStarIds": [
+          "thien_khong",
+          "dia_khong"
+        ],
+        "rule": "Hour-branch Địa Không (地空/天空 in J1/J2/W1 空劫 pairings) must never be conflated with year-branch Thiên Không (before Thái Tuế). Only explicit 駕前天空 (`w1_juan3_K.txt:167`) belongs to year-branch `thien_khong`."
+      },
+      {
+        "quarantineId": "GR-02",
+        "code": "GR-02_LIANGCHONG_HUAGAI",
+        "affectedStarIds": [
+          "hoa_cai"
+        ],
+        "rule": "In `太微賦` (`w1_taiwei_B.txt:153`) `華蓋` denotes the Emperor's canopy / Tử Vi court imagery (`兩重華蓋`), not the `寅午戌->戌` supporting star `hoa_cai`."
+      },
+      {
+        "quarantineId": "GR-03",
+        "code": "GR-03_WUQU_GUASU",
+        "affectedStarIds": [
+          "qua_tu"
+        ],
+        "rule": "`武曲之星為寡宿` (`w1_taiwei_B.txt:81`, `w1_nvming_J.txt:13`, `derived-juan1.txt:81`) is a sobriquet for major star `vu_khuc` (Vũ Khúc), not the seasonal supporting star `qua_tu` (Quả Tú)."
+      },
+      {
+        "quarantineId": "GR-04",
+        "code": "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+        "affectedStarIds": [
+          "thai_phu",
+          "phong_cao",
+          "tam_thai",
+          "bat_toa"
+        ],
+        "rule": "`台輔`/`三台`/`八座` ministerial honorifics in `W1` (`w1_taiwei_B.txt:26`, `w1_xing垣_A.txt:9`, `w1_tongyuan_D.txt:17`) are court-rank metaphors unless explicitly anchored to the supporting stars placed from Văn Khúc / Tả Hữu."
+      },
+      {
+        "quarantineId": "GR-05",
+        "code": "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+        "affectedStarIds": [
+          "an_quang",
+          "thien_quy"
+        ],
+        "rule": "`恩光` (`an_quang`) and `天貴` (`thien_quy`) are completely absent from Ming `NAJ W1` `卷之三` (`v1_f0074`–`v1_f0083`); only late Qing *Toàn Thư* `卷二` `J2:664,665` (`財帛宮`) carries entries."
+      },
+      {
+        "quarantineId": "GROUP-06",
+        "code": "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP",
+        "affectedStarIds": [
+          "tieu_hao",
+          "dai_hao",
+          "song_hao"
+        ],
+        "rule": "Excludes retracted `論小兒命` Bác Sĩ ring misattributions (`XIAOER-ID-01..06`), bare `耗` Song Hao conflations (`HAO-01..03`, `OD-SUP-VERB-HAO-01`), out-of-domain `DZ1485` Daozang spirit-star rituals (`OD-CLASSICAL-SCOPE-DZ1485-01`), and Class D modern copyrighted prose (`OD-SRC-TB-01` raw *Tân Biên* / modern web corpora)."
+      }
+    ]
+  },
+  "leadSets": {
+    "setAPromotionCellKeys": [
+      "kinh_duong:huynh_de",
+      "da_la:huynh_de",
+      "hoa_tinh:phu_the",
+      "linh_tinh:phu_the",
+      "ta_phu:no_boc",
+      "huu_bat:no_boc",
+      "van_xuong:no_boc",
+      "van_khuc:no_boc",
+      "loc_ton:tat_ach",
+      "kinh_duong:tat_ach",
+      "da_la:tat_ach",
+      "hoa_tinh:phu_mau"
+    ],
+    "setBEnrichmentCellKeys": [
+      "van_khuc:phuc_duc",
+      "thien_ma:phu_the",
+      "van_xuong:phuc_duc",
+      "ta_phu:phuc_duc",
+      "huu_bat:phuc_duc",
+      "kinh_duong:dien_trach",
+      "da_la:dien_trach",
+      "linh_tinh:phu_mau"
+    ],
+    "toanThuJ1CellKeys": [
+      "thien_khoc:menh",
+      "thien_hu:menh",
+      "thien_hinh:menh",
+      "thien_dieu:menh"
+    ]
+  },
+  "leads": [
+    {
+      "leadId": "SA10-SETA-01",
+      "cellKey": "kinh_duong:huynh_de",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷之四〈十二宮諸星得地合格訣·兄弟宮〉 collated with 卷二〈兄弟宮〉",
+        "editionOrShelfmark": "Ming woodblock 4-ce 5-juan edition, Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1) collated with Qing 紫微斗數全書 J2",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0004.jpg, right half-leaf column 10 (collated with J2 卷二 兄弟宮)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷之四〈十二宮諸星得地合格訣·兄弟〉 / 卷二〈兄弟宮〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0004.jpg right half-leaf col 10",
+        "lineRange": "L572",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:572 (collated in primary-passage-collations.json:529-559 against NAJ W1 v2_f0004.jpg R col 10)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。",
+        "collatedW1PlateQuoteHan": "羊陀尅害入廟一人眾吉星加有二三人陷地全無",
+        "scopedTranscriptNote": "Qing J2 printed `羊玲克害...` (`derived-juan2.txt:572`), which earlier waves quarantined as a corrupt `羊鈴` heading; direct collation against Ming NAJ W1 `v2_f0004.jpg` right col 10 confirms the woodblock reads `羊陀尅害入廟一人眾吉星加有二三人陷地全無`, restoring the joint `羊陀` (Kình Dương / Đà La) entry at Huynh Đệ.",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 572,
+        "lineEnd": 572,
+        "passageLfSha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+        "secondaryAuditFile": "docs/engineering/classical-source-research/historical-editions-witness-v1/primary-passage-collations.json",
+        "secondaryAuditFileLfSha256": "7f4811ea3897edcf72e0d5c529a29d8f6f81107e8b6db01f0c425b7d72c52ac2"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "kinh_duong",
+        "canonicalVietnameseName": "Kình Dương",
+        "traditionalHanToken": "擎羊 (paired heading 羊陀)",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Year-stem Lục Sát star Kình Dương (`擎羊`); NAJ W1 `v2_f0004.jpg` resolves `羊玲` OCR corruption to `羊陀`."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "huynh_de",
+        "canonicalVietnameseName": "Huynh Đệ",
+        "traditionalHanPalaceHeading": "兄弟宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUPGRP-YANG-TUO-SINGLE-HOST-01"
+        ],
+        "predicateSummary": "Joint `羊陀` heading with brightness (`入廟` vs `陷地`) and auspicious co-presence (`眾吉星加`). Because `kinh_duong` and `da_la` belong to `SUPGRP_NEVER_COHOST_PAIRS` (always 2 branches apart around Lộc Tồn), individual host firing requires a single-host `羊陀` split rule rather than `CO_HOST_ONLY`.",
+        "cohostOrGroupPredicates": [
+          "SUP-GRP:joint_heading_yang_tuo_never_cohost_pair(kinh_duong,da_la)"
+        ],
+        "brightnessPredicates": [
+          "SUP-BR:kinh_duong_miao_vs_ham"
+        ],
+        "setPredicates": [
+          "SUP-JI:zhong_ji_xing_jia(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": [
+          "TEXTUAL_CORRUPTION_YANG_LING_TO_YANG_TUO_RESOLVED_PENDING_SINGLE_HOST_RULE",
+          "SUPGRP_NEVER_COHOST_PAIRS_KINH_DUONG_DA_LA"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Pending single-host `羊陀` split ruling under `MDC-SUPGRP/1` (cannot use `CO_HOST_ONLY` because `kinh_duong` and `da_la` never co-occupy the same palace).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-02",
+      "cellKey": "da_la:huynh_de",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷之四〈十二宮諸星得地合格訣·兄弟宮〉 collated with 卷二〈兄弟宮〉",
+        "editionOrShelfmark": "Ming woodblock 4-ce 5-juan edition, Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1) collated with Qing 紫微斗數全書 J2",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0004.jpg, right half-leaf column 10 (collated with J2 卷二 兄弟宮)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷之四〈十二宮諸星得地合格訣·兄弟〉 / 卷二〈兄弟宮〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0004.jpg right half-leaf col 10",
+        "lineRange": "L572",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:572 (collated in primary-passage-collations.json:529-559 against NAJ W1 v2_f0004.jpg R col 10)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。",
+        "collatedW1PlateQuoteHan": "羊陀尅害入廟一人眾吉星加有二三人陷地全無",
+        "scopedTranscriptNote": "NAJ W1 `v2_f0004.jpg` right col 10 restores `羊陀尅害入廟一人眾吉星加有二三人陷地全無` in place of the corrupt J2 OCR `羊玲`, providing the primary classical witness for `da_la:huynh_de`.",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 572,
+        "lineEnd": 572,
+        "passageLfSha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+        "secondaryAuditFile": "docs/engineering/classical-source-research/historical-editions-witness-v1/primary-passage-collations.json",
+        "secondaryAuditFileLfSha256": "7f4811ea3897edcf72e0d5c529a29d8f6f81107e8b6db01f0c425b7d72c52ac2"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "da_la",
+        "canonicalVietnameseName": "Đà La",
+        "traditionalHanToken": "陀羅 (paired heading 羊陀)",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Year-stem Lục Sát star Đà La (`陀羅`) restored by NAJ W1 `v2_f0004.jpg` right col 10 (`羊陀`)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "huynh_de",
+        "canonicalVietnameseName": "Huynh Đệ",
+        "traditionalHanPalaceHeading": "兄弟宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUPGRP-YANG-TUO-SINGLE-HOST-01"
+        ],
+        "predicateSummary": "Joint `羊陀` heading with brightness (`入廟` vs `陷地`) and auspicious co-presence (`眾吉星加`). Requires single-host `羊陀` split authorization because `kinh_duong` and `da_la` are in `SUPGRP_NEVER_COHOST_PAIRS`.",
+        "cohostOrGroupPredicates": [
+          "SUP-GRP:joint_heading_yang_tuo_never_cohost_pair(kinh_duong,da_la)"
+        ],
+        "brightnessPredicates": [
+          "SUP-BR:da_la_miao_vs_ham"
+        ],
+        "setPredicates": [
+          "SUP-JI:zhong_ji_xing_jia(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": [
+          "TEXTUAL_CORRUPTION_YANG_LING_TO_YANG_TUO_RESOLVED_PENDING_SINGLE_HOST_RULE",
+          "SUPGRP_NEVER_COHOST_PAIRS_KINH_DUONG_DA_LA"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Pending single-host `羊陀` split ruling under `MDC-SUPGRP/1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-03",
+      "cellKey": "hoa_tinh:phu_the",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈妻妾宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·妻妾〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0006.jpg left half-leaf (collated with J2 卷二 妻妾宮 L597)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈妻妾宮〉 / 卷之四〈妻妾〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0006.jpg left half-leaf",
+        "lineRange": "L597",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:597"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "火星鈴星入廟加吉無刑，陷地刑克。",
+        "scopedTranscriptNote": "Paired `火星鈴星` entry in the Phu Thê (`妻妾宮`) section (`derived-juan2.txt:597`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` (`BLOCKED_WITH_EVIDENCE` pending `OD-SUPBR-EXT-01` brightness table for Hỏa/Linh).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 597,
+        "lineEnd": 597,
+        "passageLfSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "hoa_tinh",
+        "canonicalVietnameseName": "Hỏa Tinh",
+        "traditionalHanToken": "火星",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `火星` token in `火星鈴星`; free of all 6 `#734` identity quarantines."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phu_the",
+        "canonicalVietnameseName": "Phu Thê",
+        "traditionalHanPalaceHeading": "妻妾宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "predicateSummary": "Joint `火星鈴星` pair with `入廟加吉無刑` vs `陷地刑克`. `hoa_tinh` is in `FORBIDDEN_BRIGHTNESS_5` under `MDC-SUPBR/1` because classical J2 lacks a 12-branch brightness table for `火星` (`OD-SUPBR-EXT-01`).",
+        "cohostOrGroupPredicates": [
+          "SUP-GRP:co_host_or_pair_heading(hoa_tinh,linh_tinh)"
+        ],
+        "brightnessPredicates": [
+          "OD-SUPBR-EXT-01:hoa_tinh_miao_vs_ham_no_j2_table"
+        ],
+        "setPredicates": [
+          "SUP-JI:jia_ji(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": [
+          "HOA_TINH_BRIGHTNESS_NOT_IN_SUPBR",
+          "OD-SUPBR-EXT-01"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Gated on `OD-SUPBR-EXT-01` (`hoa_tinh` brightness table ruling).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-04",
+      "cellKey": "linh_tinh:phu_the",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈妻妾宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·妻妾〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0006.jpg left half-leaf (collated with J2 卷二 妻妾宮 L597)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈妻妾宮〉 / 卷之四〈妻妾〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0006.jpg left half-leaf",
+        "lineRange": "L597",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:597"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "火星鈴星入廟加吉無刑，陷地刑克。",
+        "scopedTranscriptNote": "Paired `火星鈴星` entry in the Phu Thê (`妻妾宮`) section (`derived-juan2.txt:597`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` (`BLOCKED_WITH_EVIDENCE` pending `OD-SUPBR-EXT-01` brightness table for Hỏa/Linh).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 597,
+        "lineEnd": 597,
+        "passageLfSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "linh_tinh",
+        "canonicalVietnameseName": "Linh Tinh",
+        "traditionalHanToken": "鈴星",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `鈴星` token in `火星鈴星`; free of all 6 `#734` identity quarantines."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phu_the",
+        "canonicalVietnameseName": "Phu Thê",
+        "traditionalHanPalaceHeading": "妻妾宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "predicateSummary": "Joint `火星鈴星` pair with `入廟加吉無刑` vs `陷地刑克`. `linh_tinh` is in `FORBIDDEN_BRIGHTNESS_5` under `MDC-SUPBR/1` pending `OD-SUPBR-EXT-01`.",
+        "cohostOrGroupPredicates": [
+          "SUP-GRP:co_host_or_pair_heading(hoa_tinh,linh_tinh)"
+        ],
+        "brightnessPredicates": [
+          "OD-SUPBR-EXT-01:linh_tinh_miao_vs_ham_no_j2_table"
+        ],
+        "setPredicates": [
+          "SUP-JI:jia_ji(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": [
+          "LINH_TINH_BRIGHTNESS_NOT_IN_SUPBR",
+          "OD-SUPBR-EXT-01"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Gated on `OD-SUPBR-EXT-01` (`linh_tinh` brightness table ruling).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-05",
+      "cellKey": "ta_phu:no_boc",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈奴僕宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·奴僕〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0017.jpg–v2_f0018.jpg (collated with J2 卷二 奴仆宮 L729)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈奴僕宮〉 / 卷之四〈奴僕〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0017.jpg–v2_f0018.jpg",
+        "lineRange": "L729",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:729"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+        "scopedTranscriptNote": "Individual `左輔` entry in the Nô Bộc (`奴僕宮`) section (`derived-juan2.txt:729`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` in Wave 13 (`#722`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 729,
+        "lineEnd": 729,
+        "passageLfSha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "ta_phu",
+        "canonicalVietnameseName": "Tả Phụ",
+        "traditionalHanToken": "左輔",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `左輔` heading (`Lục Cát` month-based star); compound `耗忌` governed by `OD-SUP-VERB-HAO-01`."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "no_boc",
+        "canonicalVietnameseName": "Nô Bộc",
+        "traditionalHanPalaceHeading": "奴僕宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUPBR-EXT-01",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "predicateSummary": "`獨守旺相` (`SUP-SOLO` + `旺相` brightness modifier for `ta_phu`, which lacks a J2 brightness table under `OD-SUPBR-EXT-01`) vs adverse `加羊陀火鈴空劫耗忌` (`SUP-EX1` explicit 6-sha list plus `耗忌` compound under `OD-SUP-VERB-HAO-01`).",
+        "cohostOrGroupPredicates": [
+          "SUP-SOLO:du_shou_no_14_major_stars_in_palace",
+          "SUP-EX1:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [
+          "OD-SUPBR-EXT-01:ta_phu_wang_xiang_no_repo_table"
+        ],
+        "setPredicates": [],
+        "unresolvedBlockerTags": [
+          "TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+          "HAO_KY_IDENTITY"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Packaged in Wave 5 `batch-f-supctx-ext-gated` as `P2:ta_phu:no_boc:1` (gated on `OD-SUPBR-EXT-01` and `OD-SUP-VERB-HAO-01`).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-06",
+      "cellKey": "huu_bat:no_boc",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈奴僕宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·奴僕〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0018.jpg (collated with J2 卷二 奴仆宮 L730)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈奴僕宮〉 / 卷之四〈奴僕〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0018.jpg",
+        "lineRange": "L730",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:730 (collated in primary-passage-collations.json against NAJ W1 v2_f0018)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走。",
+        "scopedTranscriptNote": "Individual `右弼` entry in the Nô Bộc (`奴僕宮`) section (`derived-juan2.txt:730`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` in Wave 13 (`#722`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 730,
+        "lineEnd": 730,
+        "passageLfSha256": "7c0e005758fad98243e33dba7164fbbaad8bcd90319a0d9c4e05dba8be338125",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "huu_bat",
+        "canonicalVietnameseName": "Hữu Bật",
+        "traditionalHanToken": "右弼",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `右弼` heading (`Lục Cát` month-based star); compound `耗忌` governed by `OD-SUP-VERB-HAO-01`."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "no_boc",
+        "canonicalVietnameseName": "Nô Bộc",
+        "traditionalHanPalaceHeading": "奴僕宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "predicateSummary": "`獨守成行` (`SUP-SOLO` absence of 14 major stars in `no_boc`) vs adverse `加羊陀火鈴空劫耗忌` (`SUP-EX1` explicit 6-sha list plus `耗忌` compound under `OD-SUP-VERB-HAO-01`).",
+        "cohostOrGroupPredicates": [
+          "SUP-SOLO:du_shou_no_14_major_stars_in_palace",
+          "SUP-EX1:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [],
+        "setPredicates": [],
+        "unresolvedBlockerTags": [
+          "HAO_KY_IDENTITY"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Packaged in Wave 5 `batch-f-supctx-ext-gated` as `P2:huu_bat:no_boc:1` (gated on `OD-SUP-VERB-HAO-01`).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-07",
+      "cellKey": "van_xuong:no_boc",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈奴僕宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·奴僕〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0017.jpg (collated with J2 卷二 奴仆宮 L727)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈奴僕宮〉 / 卷之四〈奴僕〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0017.jpg",
+        "lineRange": "L727",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:727"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "文昌入廟獨守得力助主，加羊陀火鈴空劫雖有背主。",
+        "scopedTranscriptNote": "Individual `文昌` entry in the Nô Bộc (`奴僕宮`) section (`derived-juan2.txt:727`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` in Wave 13 (`#722`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 727,
+        "lineEnd": 727,
+        "passageLfSha256": "99b21f879e3563a11e19e13f50ebcbcb9e05acd84688ab2a244ce7fd5f0fec57",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "van_xuong",
+        "canonicalVietnameseName": "Văn Xương",
+        "traditionalHanToken": "文昌",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `文昌` heading (`Lục Cát` hour-based star); free of all 6 `#734` identity quarantines."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "no_boc",
+        "canonicalVietnameseName": "Nô Bộc",
+        "traditionalHanPalaceHeading": "奴僕宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "predicateSummary": "`入廟獨守` (`SUP-SOLO` + `入廟` brightness for `van_xuong`, which is in `FORBIDDEN_BRIGHTNESS_5` under `MDC-SUPBR/1` pending `OD-SUPBR-EXT-01`) vs `加羊陀火鈴空劫` (`SUP-EX1` explicit 6-sha list in `PALACE_ONLY`).",
+        "cohostOrGroupPredicates": [
+          "SUP-SOLO:du_shou_no_14_major_stars_in_palace",
+          "SUP-EX1:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [
+          "OD-SUPBR-EXT-01:van_xuong_nhap_mieu_no_j2_table"
+        ],
+        "setPredicates": [],
+        "unresolvedBlockerTags": [
+          "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Packaged in Wave 5 `batch-f-supctx-ext-gated` as `P2:van_xuong:no_boc:1` (gated on `OD-SUPBR-EXT-01`).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-08",
+      "cellKey": "van_khuc:no_boc",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈奴僕宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·奴僕〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0017.jpg (collated with J2 卷二 奴仆宮 L728)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈奴僕宮〉 / 卷之四〈奴僕〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0017.jpg",
+        "lineRange": "L728",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:728"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。",
+        "scopedTranscriptNote": "Individual `文曲` entry in the Nô Bộc (`奴僕宮`) section (`derived-juan2.txt:728`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` (`SOURCE_READY`) in Wave 13 (`#722`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 728,
+        "lineEnd": 728,
+        "passageLfSha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "van_khuc",
+        "canonicalVietnameseName": "Văn Khúc",
+        "traditionalHanToken": "文曲",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `文曲` heading (`Lục Cát` hour-based star) with adopted 12-branch brightness profile under `MDC-SUPBR/1`."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "no_boc",
+        "canonicalVietnameseName": "Nô Bộc",
+        "traditionalHanPalaceHeading": "奴僕宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Clean Tier-1 predicates under adopted `MDC-SUPBR/1` (`文曲入廟` vs `陷宮`) and `MDC-SUPCTX/1` (`加羊陀火鈴空劫` explicit 6-sha list in `PALACE_ONLY`).",
+        "cohostOrGroupPredicates": [
+          "SUP-EX1:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [
+          "SUP-BR:van_khuc_miao_vs_ham"
+        ],
+        "setPredicates": [],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Clean Tier-1 candidate packaged in Wave 5 `batch-c-supbr-ready` as `P2:van_khuc:no_boc:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-09",
+      "cellKey": "loc_ton:tat_ach",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈疾厄宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·疾厄〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0013.jpg–v2_f0014.jpg (collated with J2 卷二 疾厄宮 L682)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈疾厄宮〉 / 卷之四〈疾厄〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0013.jpg–v2_f0014.jpg",
+        "lineRange": "L682",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:682 (collated in primary-passage-collations.json against NAJ W1 v2_f0013/v2_f0014)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。",
+        "scopedTranscriptNote": "Individual `祿存` entry in the Tật Ách (`疾厄宮`) section (`derived-juan2.txt:682`; NAJ W1 collation notes `玫暗疾` is an OCR graphic error for `致暗疾`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` (`SOURCE_READY`) in Wave 13 (`#722`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 682,
+        "lineEnd": 682,
+        "passageLfSha256": "07530b69ff978a732dddbdbbe8f91b9eaf46013ed96253ed4c38122dc002df04",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "loc_ton",
+        "canonicalVietnameseName": "Lộc Tồn",
+        "traditionalHanToken": "祿存",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `祿存` heading; `加空劫` denotes hour-based Địa Không / Địa Kiếp (`GR-01` respected)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "tat_ach",
+        "canonicalVietnameseName": "Tật Ách",
+        "traditionalHanPalaceHeading": "疾厄宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Clean Tier-1 predicates under adopted `MDC-SUPSET/1#SUP-JI` (`加吉星災少`) and explicit four-sha (`見羊陀火鈴`) / two-void (`加空劫`) clauses in `PALACE_ONLY` (`MDC-SUPCTX/1#SUP-ZONE`).",
+        "cohostOrGroupPredicates": [
+          "EXPLICIT_FOUR_SHA:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh)",
+          "EXPLICIT_KHONG_KIEP:any_of(dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Clean Tier-1 candidate packaged in Wave 5 `batch-d-supset-ready-1` as `P2:loc_ton:tat_ach:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-10",
+      "cellKey": "kinh_duong:tat_ach",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈疾厄宮〉 / NAJ W1 卷之四〈疾厄〉 & 卷之二〈斗數通玄賦〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0014.jpg & 冊1, 卷之二 v1_f0047.jpg L col 7 / v1_f0059.jpg R col 10 (W1-W3-P08, W1-W3-P15)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈疾厄宮〉 / 卷之四〈疾厄〉 (enriched by W1 卷之二 斗數通玄賦)",
+        "folioOrPage": "NAJ W1 冊2 v2_f0014.jpg & 冊1 v1_f0047.jpg L col 7 (W1-W3-P08), v1_f0059.jpg R col 10 (W1-W3-P15)",
+        "lineRange": "L684",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:684 (enriched by w1_tongyuan_E.txt:89, w1_tongyuan_H.txt:92, juan1-fawei-excerpt.txt:17)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。",
+        "scopedTranscriptNote": "Individual `擎羊` entry in the Tật Ách (`疾厄宮`) section (`derived-juan2.txt:684`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` (`SOURCE_READY`) in Wave 13 (`#722`) and corroborated by NAJ W1 `W1-W3-P08` (`巨門羊陀於身命疾厄羸黃困弱盜而娼`, `w1_tongyuan_E.txt:89`) and `W1-W3-P15` (`巨門羊陀于疾厄羸黃貧[乏/之]`, `w1_tongyuan_H.txt:92`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 684,
+        "lineEnd": 684,
+        "passageLfSha256": "c0c385b451733b33967ec3fbc2356cb1eed69bc515173a132a802bd907f5eb49",
+        "secondaryAuditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+        "secondaryAuditFileLfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "kinh_duong",
+        "canonicalVietnameseName": "Kình Dương",
+        "traditionalHanToken": "擎羊",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `擎羊` heading; free of all 6 `#734` identity quarantines."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "tat_ach",
+        "canonicalVietnameseName": "Tật Ách",
+        "traditionalHanPalaceHeading": "疾厄宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Clean Tier-1 predicate under adopted `MDC-SUPSET/1#SUP-JI` (`加吉星災少`, `clauseMode: \"ADVERSE_BASE_SOFTENED_BY_JI\"`, fixed in Wave 13 `SUPSET-BUG-04`) and `MDC-SUPCTX/1#SUP-ZONE` (`PALACE_ONLY`).",
+        "cohostOrGroupPredicates": [],
+        "brightnessPredicates": [],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing_adverse_base_softened_by_ji(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Clean Tier-1 candidate packaged in Wave 5 `batch-d-supset-ready-1` as `P2:kinh_duong:tat_ach:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-11",
+      "cellKey": "da_la:tat_ach",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈疾厄宮〉 / NAJ W1 卷之四〈疾厄〉 & 卷之二〈斗數通玄賦〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0014.jpg & 冊1, 卷之二 v1_f0047.jpg L col 7 / v1_f0059.jpg R col 10 (W1-W3-P08, W1-W3-P15)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈疾厄宮〉 / 卷之四〈疾厄〉 (enriched by W1 卷之二 斗數通玄賦)",
+        "folioOrPage": "NAJ W1 冊2 v2_f0014.jpg & 冊1 v1_f0047.jpg L col 7 (W1-W3-P08), v1_f0059.jpg R col 10 (W1-W3-P15)",
+        "lineRange": "L683",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:683 (enriched by w1_tongyuan_E.txt:89, w1_tongyuan_H.txt:92, juan1-fawei-excerpt.txt:17)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "陀羅幼年災，磨唇齒頭面，有傷破方可延壽。",
+        "scopedTranscriptNote": "Individual `陀羅` entry in the Tật Ách (`疾厄宮`) section (`derived-juan2.txt:683`), promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` in Wave 13 (`#722`), editorially verified and `RELEASED` in `#728` (`P2:da_la:tat_ach:1`), and enriched by NAJ W1 `W1-W3-P08` and `W1-W3-P15`.",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 683,
+        "lineEnd": 683,
+        "passageLfSha256": "3df0d82dbdeace5c170a8e1aa6b4558bd4bd6653ad048eede37c39f47fad5dc6",
+        "secondaryAuditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+        "secondaryAuditFileLfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "da_la",
+        "canonicalVietnameseName": "Đà La",
+        "traditionalHanToken": "陀羅",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `陀羅` heading; free of all 6 `#734` identity quarantines."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "tat_ach",
+        "canonicalVietnameseName": "Tật Ách",
+        "traditionalHanPalaceHeading": "疾厄宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Unconditional host-only palace placement (`da_la` in `tat_ach`); requires no auxiliary `MDC-SUP*` contract.",
+        "cohostOrGroupPredicates": [],
+        "brightnessPredicates": [],
+        "setPredicates": [],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Promoted in Wave 13 (`#722`) and `RELEASED` in V3 (`#728`) as `P2:da_la:tat_ach:1` (`v3u-UDI6ZGFfbGE6dGF0X2FjaDox`); multi-verse enrichment (`w1_tongyuan_E.txt:89`, `w1_tongyuan_H.txt:92`) requires `MDC-SUPGRP/1` + `cu_mon` co-host.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETA-12",
+      "cellKey": "hoa_tinh:phu_mau",
+      "leadSet": "SET_A_W1_PROMOTION",
+      "transitionType": "NO_SOURCE_TO_SOURCE_RESEARCHED",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈父母宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·父母〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0029.jpg right half-leaf col 1 (W1-W3-P12) & 冊1 v1_f0058.jpg R col 8 (W1-W3-P11)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈父母宮〉 / 卷之四〈父母〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0029.jpg right half-leaf col 1 (W1-W3-P12)",
+        "lineRange": "L843",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:843 (collated with w1_juan4_restorations_wave13.txt:46 and w1_tongyuan_H.txt:78)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "火星獨守孤克，二姓延生，加吉星平和。",
+        "collatedW1PlateQuoteHan": "火星獨守孤尅二姓延生加吉星平和",
+        "scopedTranscriptNote": "Individual `火星` entry in the Phụ Mẫu (`父母宮`) section (`derived-juan2.txt:843`), verified word-for-word on NAJ W1 `v2_f0029.jpg` right col 1 (`W1-W3-P12`, `w1_juan4_restorations_wave13.txt:46`) and promoted from `NO_SOURCE` to `SOURCE_RESEARCHED` (`SOURCE_READY`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 843,
+        "lineEnd": 843,
+        "passageLfSha256": "65dd16a6e8adcb32ced19566a24818580e919d28dc897a646dcd5d706b0c2b13",
+        "secondaryAuditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+        "secondaryAuditFileLfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "hoa_tinh",
+        "canonicalVietnameseName": "Hỏa Tinh",
+        "traditionalHanToken": "火星",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `火星` heading confirmed on NAJ W1 `v2_f0029.jpg` right col 1 (`W1-W3-P12`)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phu_mau",
+        "canonicalVietnameseName": "Phụ Mẫu",
+        "traditionalHanPalaceHeading": "父母宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Clean Tier-1 predicates under adopted `MDC-SUPCTX/1#SUP-SOLO` (`獨守` absence of 14 major stars in `phu_mau`), `MDC-SUPSET/1#SUP-JI` (`加吉星平和`), and `MDC-SUPCTX/1#SUP-ZONE` (`PALACE_ONLY`).",
+        "cohostOrGroupPredicates": [
+          "SUP-SOLO:du_shou_no_14_major_stars_in_palace"
+        ],
+        "brightnessPredicates": [],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Clean Tier-1 candidate packaged in Wave 5 `batch-d-supset-ready-1` as `P2:hoa_tinh:phu_mau:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETB-01",
+      "cellKey": "van_khuc:phuc_duc",
+      "leadSet": "SET_B_W1_ENRICHMENT",
+      "transitionType": "BLOCKED_WITH_EVIDENCE_W1_MULTI_SOURCE_RESTORATION_AND_ENRICHMENT",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — NAJ W1 卷之四〈十二宮諸星得地合格訣·福德〉 (restoring J2 omitted line) & 卷之二〈斗數通玄賦〉 vs 〈斗數骨髓賦註解〉",
+        "editionOrShelfmark": "Ming woodblock 4-ce 5-juan edition, Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0025.jpg left half-leaf cols 4–5 (plus 冊1 卷之二 v1_f0043.jpg R col 9 [W1-W3-P09] & v1_f0066.jpg L cols 3–4 [W1-W3-P10])"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷之四〈十二宮諸星得地合格訣·福德〉 (restored entry omitted between derived-juan2.txt:806 and 807)",
+        "folioOrPage": "NAJ W1 冊2 v2_f0025.jpg left half-leaf cols 4–5 (crop_v2_f0025_vankhuc.jpg)",
+        "lineRange": "L13",
+        "repoFile": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "primaryLocator": "w1_juan4_restorations_wave13.txt:13 (with secondary verse witnesses w1_tongyuan_D.txt:169 and w1_gusui_G.txt:219-222)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "1 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜",
+        "scopedTranscriptNote": "Qing J2 (`derived-juan2.txt:806-807`) suffered an eyeskip omission dropping `文曲` between `文昌` and `左輔` in Phúc Đức (`福德宮`). NAJ W1 `v2_f0025.jpg` left cols 4–5 restores the primary entry verbatim. Secondary W1 verse folios `W1-W3-P09` (`昌曲吉星居福德謂之玉袖天香`, `w1_tongyuan_D.txt:169`) and `W1-W3-P10` (`昌曲陷於天傷顏回夭折...命有劫空羊陀`, `w1_gusui_G.txt:219-222`) remain quarantined for internal polarity/scope reconciliation.",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "fileLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+        "lineStart": 13,
+        "lineEnd": 13,
+        "passageLfSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+        "secondaryAuditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+        "secondaryAuditFileLfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_RESTORATION"
+      },
+      "starIdentityMapping": {
+        "starId": "van_khuc",
+        "canonicalVietnameseName": "Văn Khúc",
+        "traditionalHanToken": "文曲",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `文曲` heading restored from NAJ W1 `v2_f0025.jpg` left cols 4–5."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phuc_duc",
+        "canonicalVietnameseName": "Phúc Đức",
+        "traditionalHanPalaceHeading": "福德宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "`文曲廟旺` (`SUP-BR` positive tiers `mieu`/`vuong`), `加吉星` (`SUP-JI` in `PALACE_ONLY`), and `見羊陀火鈴空劫` (`SUP-EX1` explicit 6-sha list in `PALACE_ONLY`).",
+        "cohostOrGroupPredicates": [
+          "SUP-EX1:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [
+          "SUP-BR:van_khuc_mieu_vuong"
+        ],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": [
+          "W1_V2_F0025_PRIMARY_RESTORATION_PACKAGED_IN_BATCH_K",
+          "W1_INTERNAL_CONFLICT_TONGYUAN_D169_VS_GUSUI_G219_SECONDARY_ONLY"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ALREADY_PACKAGED_IN_BATCH_E_K_O",
+        "wave5Or6PackagingRef": "Already promoted and packaged in Wave 5 Batch K (`batch-k-supgrp-and-w1-restoration`) as cohort `P2:van_khuc:phuc_duc:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETB-02",
+      "cellKey": "thien_ma:phu_the",
+      "leadSet": "SET_B_W1_ENRICHMENT",
+      "transitionType": "BLOCKED_WITH_EVIDENCE_W1_MULTI_SOURCE_RESTORATION_AND_ENRICHMENT",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — NAJ W1 卷之四〈十二宮諸星得地合格訣·妻妾〉 (separating fused DJ2:598) & 卷之二〈斗數通玄賦〉 / 卷三〈談星要論〉",
+        "editionOrShelfmark": "Ming woodblock 4-ce 5-juan edition, Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1) collated with Qing J2/J3",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0006.jpg left half-leaf col 6 & 冊1, 卷之二 v1_f0059.jpg R col 5 (W1-W3-P13, paired with derived-juan3.txt:518)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷之四〈十二宮諸星得地合格訣·妻妾〉 & 卷之二〈斗數通玄賦〉 / 卷三〈談星要論〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0006.jpg left col 6 & 冊1 v1_f0059.jpg right col 5 (W1-W3-P13)",
+        "lineRange": "L35",
+        "repoFile": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "primaryLocator": "w1_juan4_restorations_wave13.txt:35 (paired with derived-juan3.txt:518 and w1_tongyuan_H.txt:87)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "6 天馬坐妻宮必主得妻才加吉星同主貴美夫婦",
+        "secondaryVerseQuoteHan": "天馬四生妻宮，富貴，還當封贈。",
+        "scopedTranscriptNote": "In Qing J2 (`derived-juan2.txt:598`), `天魁天鉞...天馬坐妻宮必主得妻財，加吉星同主貴美夫婦。` was printed as a single fused line. NAJ W1 `v2_f0006.jpg` left col 6 separates `天馬坐妻宮...` as its own column with a `○` circle delimiter (`w1_juan4_restorations_wave13.txt:35`). Paired with J3 (`derived-juan3.txt:518`) and NAJ W1 `W1-W3-P13` (`5 天馬四生妻宮富貴還當封贈`, `w1_tongyuan_H.txt:87`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "fileLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+        "lineStart": 35,
+        "lineEnd": 35,
+        "passageLfSha256": "849eea2f566c8805e2534dffefea69ca5fa4d072d752e47ba021b90397720613",
+        "secondaryAuditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+        "secondaryAuditFileLfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_RESTORATION_AND_J3_CORROBORATION"
+      },
+      "starIdentityMapping": {
+        "starId": "thien_ma",
+        "canonicalVietnameseName": "Thiên Mã",
+        "traditionalHanToken": "天馬",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Year-branch Thiên Mã (`天馬`, naturally placed at the Four Sinh branches `寅申巳亥`)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phu_the",
+        "canonicalVietnameseName": "Phu Thê",
+        "traditionalHanPalaceHeading": "妻妾宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Cohort 1 (`P2:thien_ma:phu_the:1` from `w1_juan4_restorations_wave13.txt:35`) uses `thien_ma` in `phu_the` plus `SUP-JI` (`加吉星同`); Cohort 2 (`P2:thien_ma:phu_the:2` from `derived-juan3.txt:518` / `w1_tongyuan_H.txt:87`) uses `thien_ma` at Four Sinh (`寅申巳亥`, invariant for Thiên Mã) in `phu_the`.",
+        "cohostOrGroupPredicates": [],
+        "brightnessPredicates": [
+          "FOUR_SHENG_BRANCHES:in(DAN,THAN,TY_4,HOI)"
+        ],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing_tong(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": [
+          "W1_PRIMARY_PLATE_V2_F0006_PACKAGED_IN_BATCH_E",
+          "J3_LOCATOR_SUPPORT_PACKAGED_IN_BATCH_E"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ALREADY_PACKAGED_IN_BATCH_E_K_O",
+        "wave5Or6PackagingRef": "Already packaged in Wave 5 Batch E (`batch-e-supset-ready-2`) as cohorts `P2:thien_ma:phu_the:1` and `P2:thien_ma:phu_the:2`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETB-03",
+      "cellKey": "van_xuong:phuc_duc",
+      "leadSet": "SET_B_W1_ENRICHMENT",
+      "transitionType": "BLOCKED_WITH_EVIDENCE_W1_MULTI_SOURCE_RESTORATION_AND_ENRICHMENT",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈福德宮〉 / NAJ W1 卷之四〈福德〉 & 卷之二〈斗數通玄賦〉 vs 〈斗數骨髓賦註解〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0025.jpg left col 3 & 冊1, 卷之二 v1_f0043.jpg R col 9 (W1-W3-P09), v1_f0066.jpg L cols 3–4 (W1-W3-P10)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈福德宮〉 / 卷之四〈福德〉 (enriched by W1 卷之二 通玄賦 vs 骨髓賦)",
+        "folioOrPage": "NAJ W1 冊2 v2_f0025.jpg left col 3 & 冊1 v1_f0043.jpg R col 9 (W1-W3-P09), v1_f0066.jpg L cols 3–4 (W1-W3-P10)",
+        "lineRange": "L806",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:806 (collated with w1_juan4_restorations_wave13.txt:12, w1_tongyuan_D.txt:169, and w1_gusui_G.txt:219-222)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫，心身俱不得安靜。",
+        "scopedTranscriptNote": "Primary `文昌` entry in Phúc Đức (`derived-juan2.txt:806`, confirmed on NAJ W1 `v2_f0025.jpg` left col 3). Enriched by NAJ W1 `W1-W3-P09` (`9 昌曲吉星居福德謂之玉袖天香〔更得紫微居午妙〕`, `w1_tongyuan_D.txt:169`) and contrasted with `W1-W3-P10` (`昌曲陷於天傷顏回夭折...`, `w1_gusui_G.txt:219-222`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 806,
+        "lineEnd": 806,
+        "passageLfSha256": "577e8bcb6ccf0c93d7ad007c8eeac8128bcab2f088559fa08957f200a2c72119",
+        "secondaryAuditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+        "secondaryAuditFileLfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "van_xuong",
+        "canonicalVietnameseName": "Văn Xương",
+        "traditionalHanToken": "文昌",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `文昌` heading; free of all 6 `#734` identity quarantines."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phuc_duc",
+        "canonicalVietnameseName": "Phúc Đức",
+        "traditionalHanPalaceHeading": "福德宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "predicateSummary": "`加吉星入廟` (`SUP-JI` + `入廟` brightness for `van_xuong` gated on `OD-SUPBR-EXT-01`) vs `陷地遇羊陀火鈴空劫` (`陷地` brightness + `SUP-EX1` explicit 6-sha list in `PALACE_ONLY`).",
+        "cohostOrGroupPredicates": [
+          "SUP-EX1:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [
+          "OD-SUPBR-EXT-01:van_xuong_nhap_mieu_vs_ham_dia_no_j2_table"
+        ],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": [
+          "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+          "W1_INTERNAL_CONFLICT_TONGYUAN_D169_VS_GUSUI_G219_SECONDARY_ONLY"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Packaged in Wave 5 `batch-j-supset-ext-gated-3` as `P2:van_xuong:phuc_duc:1` (gated on `OD-SUPBR-EXT-01`).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETB-04",
+      "cellKey": "ta_phu:phuc_duc",
+      "leadSet": "SET_B_W1_ENRICHMENT",
+      "transitionType": "BLOCKED_WITH_EVIDENCE_W1_MULTI_SOURCE_RESTORATION_AND_ENRICHMENT",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈福德宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·福德〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0025.jpg left half-leaf col 5 (collated with J2 卷二 福德宮 L807)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈福德宮〉 / 卷之四〈福德〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0025.jpg left half-leaf col 5",
+        "lineRange": "L807",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:807 (collated with w1_juan4_restorations_wave13.txt:14)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。",
+        "collatedW1PlateQuoteHan": "左輔加吉星享福獨守晚年安寧加羊陀火鈴空劫辛勤",
+        "scopedTranscriptNote": "Unpunctuated NAJ W1 `v2_f0025.jpg` left col 5 (`左輔加吉星享福獨守晚年安寧加羊陀火鈴空劫辛勤`) confirms the exact character sequence after the restored `文曲` entry and isolates the `OPEN_PUNCTUATION_SOLO_ATTACHMENT` segmentation (`加吉星享福，獨守晚年安寧` vs `加吉星享福獨守，晚年安寧`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 807,
+        "lineEnd": 807,
+        "passageLfSha256": "89a5e37c54e26002da67427c5f4bfca510e8a1c127e81488cd29a1dbc1365246",
+        "secondaryAuditFile": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "secondaryAuditFileLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "ta_phu",
+        "canonicalVietnameseName": "Tả Phụ",
+        "traditionalHanToken": "左輔",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `左輔` heading confirmed on NAJ W1 `v2_f0025.jpg` left col 5."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phuc_duc",
+        "canonicalVietnameseName": "Phúc Đức",
+        "traditionalHanPalaceHeading": "福德宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "`加吉星` (`SUP-JI`), `獨守` (`SUP-SOLO`), and `加羊陀火鈴空劫` (`SUP-EX1` in `PALACE_ONLY`), with punctuation segmentation note `OPEN_PUNCTUATION_SOLO_ATTACHMENT`.",
+        "cohostOrGroupPredicates": [
+          "SUP-SOLO:du_shou_no_14_major_stars_in_palace",
+          "SUP-EX1:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": [
+          "OPEN_PUNCTUATION_SOLO_ATTACHMENT"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Packaged in Wave 5 `batch-i-supset-ext-gated-2` as `P2:ta_phu:phuc_duc:1` (pending `OPEN_PUNCTUATION_SOLO_ATTACHMENT` clause segmentation sign-off).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETB-05",
+      "cellKey": "huu_bat:phuc_duc",
+      "leadSet": "SET_B_W1_ENRICHMENT",
+      "transitionType": "BLOCKED_WITH_EVIDENCE_W1_MULTI_SOURCE_RESTORATION_AND_ENRICHMENT",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈福德宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·福德〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0025.jpg left half-leaf col 6 (collated with J2 卷二 福德宮 L808)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈福德宮〉 / 卷之四〈福德〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0025.jpg left half-leaf col 6",
+        "lineRange": "L808",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:808 (collated with w1_juan4_restorations_wave13.txt:15)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。",
+        "collatedW1PlateQuoteHan": "右弼生平福祿雙全加吉星一生少憂見羊陀火鈴空劫湊勞心欠安",
+        "scopedTranscriptNote": "Individual `右弼` entry in Phúc Đức (`derived-juan2.txt:808`), collated against NAJ W1 `v2_f0025.jpg` left col 6 (`右弼生平福祿雙全加吉星一生少憂見羊陀火鈴空劫湊勞心欠安`, `w1_juan4_restorations_wave13.txt:15`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 808,
+        "lineEnd": 808,
+        "passageLfSha256": "4498813a4e9f833cf42bb382c7ebb89426634c2a13b835df062ee919f6596daf",
+        "secondaryAuditFile": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "secondaryAuditFileLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "huu_bat",
+        "canonicalVietnameseName": "Hữu Bật",
+        "traditionalHanToken": "右弼",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `右弼` heading confirmed on NAJ W1 `v2_f0025.jpg` left col 6."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phuc_duc",
+        "canonicalVietnameseName": "Phúc Đức",
+        "traditionalHanPalaceHeading": "福德宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Clean Tier-1 predicates under adopted `MDC-SUPCTX/1#SUP-EX1` (`見羊陀火鈴空劫` explicit 6-sha list in `PALACE_ONLY`) and `MDC-SUPSET/1#SUP-JI` (`加吉星一生少憂`).",
+        "cohostOrGroupPredicates": [
+          "SUP-EX1:any_of(kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Clean Tier-1 candidate packaged in Wave 5 `batch-a-supctx-ready-1` as `P2:huu_bat:phuc_duc:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETB-06",
+      "cellKey": "kinh_duong:dien_trach",
+      "leadSet": "SET_B_W1_ENRICHMENT",
+      "transitionType": "BLOCKED_WITH_EVIDENCE_W1_MULTI_SOURCE_RESTORATION_AND_ENRICHMENT",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈田宅宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·田宅〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0023.jpg (collated with J2 卷二 田宅宮 L784)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈田宅宮〉 / 卷之四〈田宅〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0023.jpg",
+        "lineRange": "L784",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:784 (collated in primary-passage-collations.json against NAJ W1 v2_f0023)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "擎羊入廟先破後成陷地加空劫退祖業。",
+        "scopedTranscriptNote": "Individual `擎羊` entry in Điền Trạch (`derived-juan2.txt:784`), collated with NAJ W1 `v2_f0023` and resolved in Wave 13 via `SUPBR-BUG-01` (compound `陥地加空劫` split cleanly into `陷地` brightness + `加空劫` explicit Địa Không / Địa Kiếp pair).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 784,
+        "lineEnd": 784,
+        "passageLfSha256": "d6070a1c0f87834ae1c5c5de92fbd9a4c4ef89cd1d52c62f4c2e2b24e0672e43",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "kinh_duong",
+        "canonicalVietnameseName": "Kình Dương",
+        "traditionalHanToken": "擎羊",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `擎羊` heading; `加空劫` denotes hour-based Địa Không / Địa Kiếp (`GR-01` respected)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "dien_trach",
+        "canonicalVietnameseName": "Điền Trạch",
+        "traditionalHanPalaceHeading": "田宅宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Clean Tier-1 predicates under adopted `MDC-SUPBR/1#SUP-BR` (`擎羊入廟` vs `陷地`, fixed in `SUPBR-BUG-01`) and explicit `加空劫` (`dia_khong`, `dia_kiep`) in `PALACE_ONLY` (`MDC-SUPCTX/1#SUP-ZONE`).",
+        "cohostOrGroupPredicates": [
+          "EXPLICIT_KHONG_KIEP:any_of(dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [
+          "SUP-BR:kinh_duong_miao_vs_ham"
+        ],
+        "setPredicates": [],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Clean Tier-1 candidate packaged in Wave 5 `batch-c-supbr-ready` as `P2:kinh_duong:dien_trach:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETB-07",
+      "cellKey": "da_la:dien_trach",
+      "leadSet": "SET_B_W1_ENRICHMENT",
+      "transitionType": "BLOCKED_WITH_EVIDENCE_W1_MULTI_SOURCE_RESTORATION_AND_ENRICHMENT",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈田宅宮〉 / NAJ W1 卷之四〈十二宮諸星得地合格訣·田宅〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0023.jpg (collated with J2 卷二 田宅宮 L785)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈田宅宮〉 / 卷之四〈田宅〉",
+        "folioOrPage": "NAJ W1 冊2 v2_f0023.jpg",
+        "lineRange": "L785",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:785 (collated in primary-passage-collations.json against NAJ W1 v2_f0023)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "陀羅退祖辛勤度日，加吉星先無後有，加空劫全無。",
+        "scopedTranscriptNote": "Individual `陀羅` entry in Điền Trạch (`derived-juan2.txt:785`), collated with NAJ W1 `v2_f0023` and resolved in Wave 13 via `SUPSET-BUG-05` (`clauseMode: \"ADVERSE_BASE_SOFTENED_BY_JI\"`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 785,
+        "lineEnd": 785,
+        "passageLfSha256": "e1c49993be2b533778ebb5a4c2d06cb15a4246f0d9c437fff584b2b751f57966",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-13/pr722-and-semantic-audit-wave13.json",
+        "secondaryAuditFileLfSha256": "c8d37648c4d988e99ace2c25e20b97cfc1c2dfaf85986f5248b33c6192fe4e54"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "da_la",
+        "canonicalVietnameseName": "Đà La",
+        "traditionalHanToken": "陀羅",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `陀羅` heading; `加空劫` denotes hour-based Địa Không / Địa Kiếp (`GR-01` respected)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "dien_trach",
+        "canonicalVietnameseName": "Điền Trạch",
+        "traditionalHanPalaceHeading": "田宅宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Clean Tier-1 predicates under adopted `MDC-SUPSET/1#SUP-JI` (`加吉星先無後有`, `clauseMode: \"ADVERSE_BASE_SOFTENED_BY_JI\"`) and explicit `加空劫` (`dia_khong`, `dia_kiep`) in `PALACE_ONLY` (`MDC-SUPCTX/1#SUP-ZONE`).",
+        "cohostOrGroupPredicates": [
+          "EXPLICIT_KHONG_KIEP:any_of(dia_khong,dia_kiep)"
+        ],
+        "brightnessPredicates": [],
+        "setPredicates": [
+          "SUP-JI:jia_ji_xing_adverse_base_softened_by_ji(PALACE_ONLY)"
+        ],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Clean Tier-1 candidate packaged in Wave 5 `batch-d-supset-ready-1` as `P2:da_la:dien_trach:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-SETB-08",
+      "cellKey": "linh_tinh:phu_mau",
+      "leadSet": "SET_B_W1_ENRICHMENT",
+      "transitionType": "BLOCKED_WITH_EVIDENCE_W1_MULTI_SOURCE_RESTORATION_AND_ENRICHMENT",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷二〈父母宮〉 / NAJ W1 卷之四〈父母〉 & 卷之二〈斗數通玄賦〉",
+        "editionOrShelfmark": "Qing 紫微斗數全書 J2 collated with Ming NAJ W1 Shelfmark 子060-0001 (Witness NAJ_子060-0001_W1)",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫)",
+        "volumeOrFolio": "冊2, 卷之四 (Juan 4), Folio v2_f0029.jpg right half-leaf col 2 (W1-W3-P12) & 冊1 v1_f0058.jpg R col 8 (W1-W3-P11)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷二〈父母宮〉 / 卷之四〈父母〉 (enriched by W1 卷之二 斗數通玄賦)",
+        "folioOrPage": "NAJ W1 冊2 v2_f0029.jpg right col 2 (W1-W3-P12) & 冊1 v1_f0058.jpg R col 8 (W1-W3-P11)",
+        "lineRange": "L844",
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "primaryLocator": "derived-juan2.txt:844 (collated with w1_juan4_restorations_wave13.txt:47 and w1_tongyuan_H.txt:78)"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "鈴星刑克孤單，二姓安居，重拜父母，入贅過房。",
+        "collatedW1PlateQuoteHan": "鈴星刑尅孤單二姓安居重拜父母入贅過房",
+        "scopedTranscriptNote": "Individual `鈴星` entry in Phụ Mẫu (`derived-juan2.txt:844`), verified verbatim on NAJ W1 `v2_f0029.jpg` right col 2 (`W1-W3-P12`, `w1_juan4_restorations_wave13.txt:47`), already `RELEASED` in V3 as `P2:linh_tinh:phu_mau:1`, and enriched by cross-palace `四殺遷移父母宮身危祖蕩` (`W1-W3-P11`, `w1_tongyuan_H.txt:78`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineStart": 844,
+        "lineEnd": 844,
+        "passageLfSha256": "7d419175bb91a753baa9d9b99d7f7b4a06cec65d2f54774a93ee927b672be527",
+        "secondaryAuditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+        "secondaryAuditFileLfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_juan2_palace_prose_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_WOODBLOCK_AND_COLLATED_TRANSCRIPT"
+      },
+      "starIdentityMapping": {
+        "starId": "linh_tinh",
+        "canonicalVietnameseName": "Linh Tinh",
+        "traditionalHanToken": "鈴星",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Explicit `鈴星` heading confirmed on NAJ W1 `v2_f0029.jpg` right col 2 (`W1-W3-P12`)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "phu_mau",
+        "canonicalVietnameseName": "Phụ Mẫu",
+        "traditionalHanPalaceHeading": "父母宮"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Primary J2/W1 Juan 4 clause (`derived-juan2.txt:844`) is unconditional host-only (`linh_tinh` in `phu_mau`); secondary verse enrichment (`w1_tongyuan_H.txt:78` `四殺遷移父母宮身危祖蕩`) is a cross-palace `四殺` (`SUP-SISHA` + `遷移/父母`) formation witness.",
+        "cohostOrGroupPredicates": [],
+        "brightnessPredicates": [],
+        "setPredicates": [],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ELIGIBLE_FOR_CANDIDATE_PACKAGING",
+        "wave5Or6PackagingRef": "Primary clause already `RELEASED` in V3 as `P2:linh_tinh:phu_mau:1` (`v3u-UDI6bGluaF90aW5oOnBodV9tYXU6MQ`); W1 `v2_f0029` plate collation and `w1_tongyuan_H.txt:78` recorded as multi-source witness enrichment.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-J1-01",
+      "cellKey": "thien_khoc:menh",
+      "leadSet": "TOAN_THU_J1_ZHU_XING_WEN_DA",
+      "transitionType": "TOAN_THU_J1_ZHU_XING_WEN_DA_CONTEXTUAL_LEAD",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷一〈諸星問答論·問天哭天虛二星所主若何〉",
+        "editionOrShelfmark": "Qing woodblock edition 紫微斗數全書 Juan 1 (J1:KHOC_HU), collated with Ming NAJ W1 卷之一 v1_f0029.jpg left cols 2–5",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫) / Repo Classical Evidence Corpus",
+        "volumeOrFolio": "卷一〈諸星問答論〉 J1:KHOC_HU#L3 (NAJ W1 冊1 卷之一 v1_f0029.jpg left cols 2–5)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷一〈諸星問答論·問天哭天虛二星所主若何〉",
+        "folioOrPage": "J1:KHOC_HU#L3 (NAJ W1 冊1 v1_f0029.jpg left cols 2–5)",
+        "lineRange": "L3",
+        "repoFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "primaryLocator": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt:3"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "哭虛為惡曜，臨命最非常。加臨父母內，破蕩賣田莊。若教身命陷，窮獨帶刑傷。",
+        "scopedOpeningClauseHan": "哭虛為惡曜，臨命最非常。",
+        "scopedTranscriptNote": "Opening clause `哭虛為惡曜，臨命最非常。` from `qing-ku-xu.txt:3` (`J1:KHOC_HU#L3`) names the joint pair `哭虛` (`天哭` + `天虛`) explicitly at Mệnh (`臨命`), clean of the subsequent `身命陷` compound on the third sentence.",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "fileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "lineStart": 3,
+        "lineEnd": 3,
+        "passageLfSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+        "secondaryAuditFile": "docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json",
+        "secondaryAuditFileLfSha256": "68e3c4fa04998ad96f3f7e26cb80dd818c97872c633a29b251de14a36a97d818"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_toan_thu_qa_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_CLASSICAL_QA_DIALOGUE"
+      },
+      "starIdentityMapping": {
+        "starId": "thien_khoc",
+        "canonicalVietnameseName": "Thiên Khốc",
+        "traditionalHanToken": "天哭 (jointly 哭虛)",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Year-branch Thiên Khốc (`天哭`), counted backward from `午`; co-hosts with Thiên Hư (`天虛`) at `子` (year `Tý`) and `午` (year `Ngọ`)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "menh",
+        "canonicalVietnameseName": "Mệnh",
+        "traditionalHanPalaceHeading": "命宮 (臨命)"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Under adopted `MDC-SUPGRP/1#SUP-GRP` (`CO_HOST_ONLY` default rule), the joint shorthand `哭虛` fires conservatively for `thien_khoc` in `menh` when co-hosted with `thien_hu` in `menh` (achievable in `Tý` and `Ngọ` birth years when `menh` is at `子` or `午`).",
+        "cohostOrGroupPredicates": [
+          "SUP-GRP:co_host_only_in_same_palace(thien_khoc,thien_hu)"
+        ],
+        "brightnessPredicates": [],
+        "setPredicates": [],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ALREADY_PACKAGED_IN_BATCH_E_K_O",
+        "wave5Or6PackagingRef": "Already packaged in Wave 5 Batch K (`batch-k-supgrp-and-w1-restoration`) as cohort `P2:thien_khoc:menh:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-J1-02",
+      "cellKey": "thien_hu:menh",
+      "leadSet": "TOAN_THU_J1_ZHU_XING_WEN_DA",
+      "transitionType": "TOAN_THU_J1_ZHU_XING_WEN_DA_CONTEXTUAL_LEAD",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷一〈諸星問答論·問天哭天虛二星所主若何〉",
+        "editionOrShelfmark": "Qing woodblock edition 紫微斗數全書 Juan 1 (J1:KHOC_HU), collated with Ming NAJ W1 卷之一 v1_f0029.jpg left cols 2–5",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫) / Repo Classical Evidence Corpus",
+        "volumeOrFolio": "卷一〈諸星問答論〉 J1:KHOC_HU#L3 (NAJ W1 冊1 卷之一 v1_f0029.jpg left cols 2–5)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷一〈諸星問答論·問天哭天虛二星所主若何〉",
+        "folioOrPage": "J1:KHOC_HU#L3 (NAJ W1 冊1 v1_f0029.jpg left cols 2–5)",
+        "lineRange": "L3",
+        "repoFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "primaryLocator": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt:3"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "哭虛為惡曜，臨命最非常。加臨父母內，破蕩賣田莊。若教身命陷，窮獨帶刑傷。",
+        "scopedOpeningClauseHan": "哭虛為惡曜，臨命最非常。",
+        "scopedTranscriptNote": "Opening clause `哭虛為惡曜，臨命最非常。` from `qing-ku-xu.txt:3` (`J1:KHOC_HU#L3`) names the joint pair `哭虛` (`天哭` + `天虛`) explicitly at Mệnh (`臨命`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "fileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "lineStart": 3,
+        "lineEnd": 3,
+        "passageLfSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+        "secondaryAuditFile": "docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json",
+        "secondaryAuditFileLfSha256": "68e3c4fa04998ad96f3f7e26cb80dd818c97872c633a29b251de14a36a97d818"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_toan_thu_qa_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_CLASSICAL_QA_DIALOGUE"
+      },
+      "starIdentityMapping": {
+        "starId": "thien_hu",
+        "canonicalVietnameseName": "Thiên Hư",
+        "traditionalHanToken": "天虛 (jointly 哭虛)",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Year-branch Thiên Hư (`天虛`), counted forward from `午`; co-hosts with Thiên Khốc (`天哭`) at `子` and `午`."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "menh",
+        "canonicalVietnameseName": "Mệnh",
+        "traditionalHanPalaceHeading": "命宮 (臨命)"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "requiredDecisionKeys": [],
+        "predicateSummary": "Under adopted `MDC-SUPGRP/1#SUP-GRP` (`CO_HOST_ONLY` default rule), the joint shorthand `哭虛` fires conservatively for `thien_hu` in `menh` when co-hosted with `thien_khoc` in `menh`.",
+        "cohostOrGroupPredicates": [
+          "SUP-GRP:co_host_only_in_same_palace(thien_hu,thien_khoc)"
+        ],
+        "brightnessPredicates": [],
+        "setPredicates": [],
+        "unresolvedBlockerTags": []
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "ALREADY_PACKAGED_IN_BATCH_E_K_O",
+        "wave5Or6PackagingRef": "Already packaged in Wave 5 Batch K (`batch-k-supgrp-and-w1-restoration`) as cohort `P2:thien_hu:menh:1`.",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-J1-03",
+      "cellKey": "thien_hinh:menh",
+      "leadSet": "TOAN_THU_J1_ZHU_XING_WEN_DA",
+      "transitionType": "TOAN_THU_J1_ZHU_XING_WEN_DA_CONTEXTUAL_LEAD",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷一〈諸星問答論·問天刑星所主若何〉",
+        "editionOrShelfmark": "Qing woodblock edition 紫微斗數全書 Juan 1 (J1:THIEN_HINH), collated with Ming NAJ W1 卷之一 v1_f0026.jpg left cols 3–8",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫) / Repo Classical Evidence Corpus",
+        "volumeOrFolio": "卷一〈諸星問答論〉 J1:THIEN_HINH#L3 (NAJ W1 冊1 卷之一 v1_f0026.jpg left cols 3–8)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷一〈諸星問答論·問天刑星所主若何〉",
+        "folioOrPage": "J1:THIEN_HINH#L3 (NAJ W1 冊1 v1_f0026.jpg left cols 3–8)",
+        "lineRange": "L3",
+        "repoFile": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+        "primaryLocator": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt:3"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "天刑守命身，不為僧道定主孤刑，不夭則貧。父母兄弟不得全，二限逢之主出家，官事牢獄失財，入廟則吉。",
+        "scopedTranscriptNote": "Classical *Toàn Thư* `卷一` `諸星問答論` dialogue on Thiên Hình (`qing-hinh.txt:3`). Preceded on `L2` by `天刑守身命，不為僧道定主孤克，不夭則貧，父母兄弟不完全。` and corroborated by NAJ W1 `w1_dingju_C.txt:42,110` (`刑囚夾印，刑杖惟司〔天刑廉貞同臨身命主武勇之人〕`).",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+        "fileLfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+        "lineStart": 3,
+        "lineEnd": 3,
+        "passageLfSha256": "5038ef9cbaa6454ed7c639838fd9dbe71d60ca967cf65009d04de53c5ffc9e69",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-2/review-bundles/thien_hinh__menh__TT-QA.json",
+        "secondaryAuditFileLfSha256": "e40ff81110dbba5e7095f298b937f363d855fc82efd7aff99016df07957bd3b8"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_toan_thu_qa_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_CLASSICAL_QA_DIALOGUE"
+      },
+      "starIdentityMapping": {
+        "starId": "thien_hinh",
+        "canonicalVietnameseName": "Thiên Hình",
+        "traditionalHanToken": "天刑",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Month-based supporting star Thiên Hình (`天刑`, placed starting from `酉` for month 1); distinct from general judicial prose."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "menh",
+        "canonicalVietnameseName": "Mệnh",
+        "traditionalHanPalaceHeading": "命宮 (守命身)"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUP-THAN-01#Q1b",
+          "OD-SUPBR-EXT-01"
+        ],
+        "predicateSummary": "`天刑守命身` compound Mệnh/Thân heading (`OD-SUP-THAN-01#Q1b`) plus terminal polarity reversal `入廟則吉` (`thien_hinh`廟旺 at `寅卯酉戌`, requiring `OD-SUPBR-EXT-01` brightness table authorization and separation of temporal `二限逢之` clauses).",
+        "cohostOrGroupPredicates": [],
+        "brightnessPredicates": [
+          "OD-SUPBR-EXT-01:thien_hinh_nhap_mieu_ze_ji(DAN,MAO,DAU,TUAT)"
+        ],
+        "setPredicates": [],
+        "unresolvedBlockerTags": [
+          "OD-SUP-THAN-01#Q1b",
+          "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY",
+          "THIEN_HINH_MIAO_REVERSAL_UNRESOLVED"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Authored in Wave 2 review bundle `docs/engineering/supporting-campaign/contextual-wave-2/review-bundles/thien_hinh__menh__TT-QA.json`; gated on `OD-SUP-THAN-01#Q1b` (`守命身`) and `OD-SUPBR-EXT-01` (`入廟則吉`).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    },
+    {
+      "leadId": "SA10-J1-04",
+      "cellKey": "thien_dieu:menh",
+      "leadSet": "TOAN_THU_J1_ZHU_XING_WEN_DA",
+      "transitionType": "TOAN_THU_J1_ZHU_XING_WEN_DA_CONTEXTUAL_LEAD",
+      "bibliographicMetadata": {
+        "title": "紫微斗數全書 (Tử Vi Đẩu Số Toàn Thư) — 卷一〈諸星問答論·問天姚星所主若何〉",
+        "editionOrShelfmark": "Qing woodblock edition 紫微斗數全書 Juan 1 (J1:THIEN_DIEU), collated with Ming NAJ W1 卷之一 v1_f0026.jpg left col 9 – right col 6",
+        "holdingInstitution": "National Archives of Japan (国立公文書館, Naikaku Bunko 内閣文庫) / Repo Classical Evidence Corpus",
+        "volumeOrFolio": "卷一〈諸星問答論〉 J1:THIEN_DIEU#L3-L6 (NAJ W1 冊1 卷之一 v1_f0026.jpg–v1_f0027.jpg)"
+      },
+      "pageFolioSectionLocator": {
+        "section": "卷一〈諸星問答論·問天姚星所主若何〉",
+        "folioOrPage": "J1:THIEN_DIEU#L3-L6 (NAJ W1 冊1 v1_f0026.jpg–v1_f0027.jpg)",
+        "lineRange": "L3-L6",
+        "repoFile": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+        "primaryLocator": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt:3-6"
+      },
+      "exactQuoteOrScopedTranscript": {
+        "quoteHan": "天姚守身命，心性陰毒，多疑恐、善顏色、風流多婢、主淫。\n入廟旺主富貴多奴，居亥有學識。會惡星破家敗產，因色犯刑。\n六合重逢，少年夭折。若臨限不用媒妁，招手成婚。或紫微吉星加，\n剛柔相濟，主風騷，加紅鸞愈淫，加刑刃主夭。",
+        "scopedTranscriptNote": "Classical *Toàn Thư* `卷一` `諸星問答論` dialogue on Thiên Diêu (`qing-dieu.txt:3-6`), preserving full classical polarity (both unfavourable `心性陰毒...主淫` / `會惡星破家敗產` / `加紅鸞愈淫，加刑刃主夭` and favourable `入廟旺主富貴多奴，居亥有學識` / `紫微吉星加，剛柔相濟`) per `OD-INTERP-01` and `OD-INTERP-02`.",
+        "rawTanBienProseReproduced": false,
+        "odSrcTb01Compliant": true
+      },
+      "sha256Digest": {
+        "repoFile": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+        "fileLfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+        "lineStart": 3,
+        "lineEnd": 6,
+        "passageLfSha256": "4efec789d5baa3e27e8e761263ce1f45b27dcf3d00332df986d620b596ee97a3",
+        "secondaryAuditFile": "docs/engineering/supporting-campaign/contextual-wave-2/review-bundles/thien_dieu__menh__TT-QA.json",
+        "secondaryAuditFileLfSha256": "bf5f6b0180b5f1ad93d5f8532d41b9a4ac21d8ebbb50b4454bad5faab1a0a57a"
+      },
+      "rightsAndAuthenticationClassification": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "sourceFamily": "supporting_toan_thu_qa_v1",
+        "sourceFamilyStatus": "CLASSICAL_PRE_1900_PUBLIC_DOMAIN_CANDIDATE_UNAUTHENTICATED",
+        "epistemicClass": "CLASS_A_PRIMARY_CLASSICAL_QA_DIALOGUE"
+      },
+      "starIdentityMapping": {
+        "starId": "thien_dieu",
+        "canonicalVietnameseName": "Thiên Diêu",
+        "traditionalHanToken": "天姚",
+        "pr734QuarantineCheck": {
+          "passed": true,
+          "collisionDetected": false,
+          "checkedQuarantineGroups": [
+            "GR-01",
+            "GR-02",
+            "GR-03",
+            "GR-04",
+            "GR-05",
+            "GROUP-06"
+          ],
+          "verificationNote": "Month-based supporting star Thiên Diêu (`天姚`, placed starting from `丑` for month 1)."
+        }
+      },
+      "palaceMapping": {
+        "palaceId": "menh",
+        "canonicalVietnameseName": "Mệnh",
+        "traditionalHanPalaceHeading": "命宮 (守身命)"
+      },
+      "conditionAndPredicateRequirements": {
+        "requiredDomainContracts": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-EXING"
+        ],
+        "requiredDecisionKeys": [
+          "OD-SUP-THAN-01#Q1b",
+          "OD-SUPBR-EXT-01"
+        ],
+        "predicateSummary": "`天姚守身命` compound Thân/Mệnh heading (`OD-SUP-THAN-01#Q1b`), `入廟旺` (`OD-SUPBR-EXT-01` brightness table for `thien_dieu`), branch condition `居亥`, `會惡星` (`SUP-EXING`), `紫微吉星加` (`tu_vi` + `SUP-JI`), `加紅鸞` (`hong_loan`), and `加刑刃` (`thien_hinh` + `kinh_duong`).",
+        "cohostOrGroupPredicates": [
+          "COHOST:tu_vi",
+          "COHOST:hong_loan",
+          "COHOST:any_of(thien_hinh,kinh_duong)"
+        ],
+        "brightnessPredicates": [
+          "OD-SUPBR-EXT-01:thien_dieu_mieu_vuong",
+          "BRANCH_EQUALS:HOI"
+        ],
+        "setPredicates": [
+          "SUP-EXING:hui_e_xing",
+          "SUP-JI:zi_wei_ji_xing_jia"
+        ],
+        "unresolvedBlockerTags": [
+          "OD-SUP-THAN-01#Q1b",
+          "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY",
+          "THIEN_DIEU_BRIGHTNESS_AND_XING_REN_PREDICATE_UNRESOLVED"
+        ]
+      },
+      "quarantineOrEligibilityStatus": {
+        "status": "BLOCKED_PENDING_PLATE_OR_DECISION",
+        "wave5Or6PackagingRef": "Authored in Wave 2 review bundle `docs/engineering/supporting-campaign/contextual-wave-2/review-bundles/thien_dieu__menh__TT-QA.json`; gated on `OD-SUP-THAN-01#Q1b` (`守身命`) and `OD-SUPBR-EXT-01` (`入廟旺`).",
+        "pr734SixQuarantinedSourcesAndCollisionsExcluded": true,
+        "excludedQuarantineGroups": [
+          "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+          "GR-02_LIANGCHONG_HUAGAI",
+          "GR-03_WUQU_GUASU",
+          "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+          "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+          "GROUP-06_XIAOER_ID_HAO_RETRACTIONS_DZ1485_CLASS_D_IP"
+        ]
+      }
+    }
+  ],
+  "remainingNoSourceStarGroupBreakdown": {
+    "wave14TotalNoSourceCells": 475,
+    "setAPromotionLeadsCount": 12,
+    "netRemainingNoSourceAfterSetAPromotion": 463,
+    "arithmeticExplanation": "At the pre-Wave-13/W1 baseline there were 485 NO_SOURCE gaps (463 untouched minor/ring cells + 10 Wave-13 #722 J2/W1 promotions + 2 W1 v2_f0004 `kinh_duong/da_la:huynh_de` repairs). In the Wave 14 census (`census-wave14.generated.json`), `noSourceCells` is 475 (`948 - 473 = 475`). Subtracting the 12 Set A W1 promotion leads (`475 - 12 = 463`) yields the 463 net remaining NO_SOURCE cells.",
+    "classicalStructuralReasonForAbsence": "Both Ming *Tử Vi Đẩu Số Toàn Thư* (`NAJ W1` `卷之四` `十二宮諸星得地合格訣`, `v2_f0001`–`v2_f0030`) and Qing *Đẩu Số Toàn Thư* (`卷二` `十二宮諸星得地合格訣`, `derived-juan2.txt:553–846`) structure every non-Mệnh palace section around a fixed two-tier template: (1) the 14 Chính Tinh (`紫微`..`破軍`), followed by (2) the core 8–10 Lục Cát / Lục Sát / Lộc Mã stars (`文昌`, `文曲`, `左輔`, `右弼`, `祿存`, `擎羊`, `陀羅`, `火星`, `鈴星`, plus occasional `天魁天鉞` / `天馬` and closing temporal `鬥君`). Neither edition contains 12-palace prose catalogs for the Ring-3 Bác Sĩ cycle (`12` stars), the Thái Tuế cycle (`12` stars), the Trường Sinh cycle (`12` stages), or the minor month/day/hour/stem/branch stars.",
+    "groups": [
+      {
+        "groupId": "RING_3_BAC_SI_12_STARS",
+        "groupName": "Ring-3 Vòng Bác Sĩ (博士十二神)",
+        "starCount": 12,
+        "totalPossibleCells": 144,
+        "sourceResearchedCellsInWave14": 73,
+        "noSourceCellsInWave14": 71,
+        "setALeadsInGroup": 0,
+        "netRemainingNoSourceCells": 71,
+        "stars": [
+          {
+            "starId": "bac_si",
+            "vietnameseName": "Bác Sĩ",
+            "han": "博士",
+            "sourceResearchedCells": 2,
+            "noSourceCells": 10
+          },
+          {
+            "starId": "luc_si",
+            "vietnameseName": "Lực Sĩ",
+            "han": "力士",
+            "sourceResearchedCells": 3,
+            "noSourceCells": 9
+          },
+          {
+            "starId": "thanh_long",
+            "vietnameseName": "Thanh Long",
+            "han": "青龍",
+            "sourceResearchedCells": 5,
+            "noSourceCells": 7
+          },
+          {
+            "starId": "tieu_hao",
+            "vietnameseName": "Tiểu Hao",
+            "han": "小耗",
+            "sourceResearchedCells": 11,
+            "noSourceCells": 1
+          },
+          {
+            "starId": "tuong_quan",
+            "vietnameseName": "Tướng Quân",
+            "han": "將軍",
+            "sourceResearchedCells": 10,
+            "noSourceCells": 2
+          },
+          {
+            "starId": "tau_thu",
+            "vietnameseName": "Tấu Thư",
+            "han": "奏書",
+            "sourceResearchedCells": 6,
+            "noSourceCells": 6
+          },
+          {
+            "starId": "phi_liem",
+            "vietnameseName": "Phi Liêm",
+            "han": "飛廉",
+            "sourceResearchedCells": 5,
+            "noSourceCells": 7
+          },
+          {
+            "starId": "hi_than",
+            "vietnameseName": "Hỷ Thần",
+            "han": "喜神",
+            "sourceResearchedCells": 4,
+            "noSourceCells": 8
+          },
+          {
+            "starId": "benh_phu",
+            "vietnameseName": "Bệnh Phù",
+            "han": "病符",
+            "sourceResearchedCells": 3,
+            "noSourceCells": 9
+          },
+          {
+            "starId": "dai_hao",
+            "vietnameseName": "Đại Hao",
+            "han": "大耗",
+            "sourceResearchedCells": 11,
+            "noSourceCells": 1
+          },
+          {
+            "starId": "phuc_binh",
+            "vietnameseName": "Phục Binh",
+            "han": "伏兵",
+            "sourceResearchedCells": 11,
+            "noSourceCells": 1
+          },
+          {
+            "starId": "quan_phu_1ee7",
+            "vietnameseName": "Quan Phủ",
+            "han": "官府",
+            "sourceResearchedCells": 2,
+            "noSourceCells": 10
+          }
+        ],
+        "classicalAbsenceReason": "In Ming `NAJ W1` `卷之三` (`w1_juan3_K.txt`) and Qing `J1`/`J3`, the 12 Bác Sĩ stars are defined solely by their placement mnemonic `○安博士十二神訣` (starting from `祿存` forward for Yang Male/Yin Female and backward for Yin Male/Yang Female) plus short pediatric (`論小兒命` `I:72–75`, quarantined by `XIAOER-ID-01..06` where `流年即太歲十二神也`) and `安飛天三殺訣` (`奏書`/`將軍`/`直符`) verses. `卷之四` (`十二宮諸星得地合格訣`) omits all 12 Bác Sĩ stars from every palace catalog."
+      },
+      {
+        "groupId": "RING_THAI_TUE_12_STARS",
+        "groupName": "Vòng Thái Tuế (太歲十二神)",
+        "starCount": 12,
+        "totalPossibleCells": 144,
+        "sourceResearchedCellsInWave14": 46,
+        "noSourceCellsInWave14": 98,
+        "setALeadsInGroup": 0,
+        "netRemainingNoSourceCells": 98,
+        "stars": [
+          {
+            "starId": "thai_tue",
+            "vietnameseName": "Thái Tuế",
+            "han": "太歲",
+            "sourceResearchedCells": 10,
+            "noSourceCells": 2
+          },
+          {
+            "starId": "thieu_duong",
+            "vietnameseName": "Thiếu Dương",
+            "han": "太陽/少陽",
+            "sourceResearchedCells": 3,
+            "noSourceCells": 9
+          },
+          {
+            "starId": "tang_mon",
+            "vietnameseName": "Tang Môn",
+            "han": "喪門",
+            "sourceResearchedCells": 10,
+            "noSourceCells": 2
+          },
+          {
+            "starId": "thieu_am",
+            "vietnameseName": "Thiếu Âm",
+            "han": "太陰/少陰",
+            "sourceResearchedCells": 3,
+            "noSourceCells": 9
+          },
+          {
+            "starId": "quan_phu_f9",
+            "vietnameseName": "Quan Phù",
+            "han": "官符",
+            "sourceResearchedCells": 4,
+            "noSourceCells": 8
+          },
+          {
+            "starId": "tu_phu",
+            "vietnameseName": "Tử Phù",
+            "han": "死符",
+            "sourceResearchedCells": 1,
+            "noSourceCells": 11
+          },
+          {
+            "starId": "tue_pha",
+            "vietnameseName": "Tuế Phá",
+            "han": "歲破",
+            "sourceResearchedCells": 2,
+            "noSourceCells": 10
+          },
+          {
+            "starId": "long_duc",
+            "vietnameseName": "Long Đức",
+            "han": "龍德",
+            "sourceResearchedCells": 0,
+            "noSourceCells": 12
+          },
+          {
+            "starId": "bach_ho",
+            "vietnameseName": "Bạch Hổ",
+            "han": "白虎",
+            "sourceResearchedCells": 8,
+            "noSourceCells": 4
+          },
+          {
+            "starId": "phuc_duc",
+            "vietnameseName": "Phúc Đức",
+            "han": "福德",
+            "sourceResearchedCells": 1,
+            "noSourceCells": 11
+          },
+          {
+            "starId": "dieu_khach",
+            "vietnameseName": "Điếu Khách",
+            "han": "弔客/吊客",
+            "sourceResearchedCells": 3,
+            "noSourceCells": 9
+          },
+          {
+            "starId": "truc_phu",
+            "vietnameseName": "Trực Phù",
+            "han": "直符",
+            "sourceResearchedCells": 1,
+            "noSourceCells": 11
+          }
+        ],
+        "classicalAbsenceReason": "In `NAJ W1` `卷之三` (`○安太歲十二神訣`), the Thái Tuế ring is treated primarily as an annual transit cycle (`流年太歲十二神`). Apart from `太歲`, `喪門`, `白虎`, `弔客`, and `官符` appearing in `太微賦`/`骨髓賦` formation lines or temporal limit verses, the benevolent/minor ring members (`龍德` 0/12, `死符` 1/12, `福德` 1/12, `直符` 1/12, `歲破` 2/12, `少陽` 3/12, `少陰` 3/12) have no 12-palace sections in `J1`–`J4` or `W1`."
+      },
+      {
+        "groupId": "RING_TRUONG_SINH_12_STAGES",
+        "groupName": "Vòng Trường Sinh (長生十二神 — Layer-1 Palace Stage Attribute)",
+        "starCount": 12,
+        "totalPossibleCells": 0,
+        "sourceResearchedCellsInWave14": 0,
+        "noSourceCellsInWave14": 0,
+        "setALeadsInGroup": 0,
+        "netRemainingNoSourceCells": 0,
+        "stages": [
+          "Trường Sinh (長生)",
+          "Mộc Dục (沐浴)",
+          "Quan Đới (冠帶)",
+          "Lâm Quan (臨官)",
+          "Đế Vượng (帝旺)",
+          "Suy (衰)",
+          "Bệnh (病)",
+          "Tử (死)",
+          "Mộ (墓)",
+          "Tuyệt (絕)",
+          "Thai (胎)",
+          "Dưỡng (養)"
+        ],
+        "classicalAbsenceReason": "In B3 Layer-1 (`backend/src/services/tuviRules.mjs:137`, `tsArray.json`), the 12 *Vòng Trường Sinh* stages are stored on `boxes[i].trangSinh` (computed from Five-Element Bureau `cucId`) rather than as `79`-catalog `phu_tinh` star IDs. In classical `W1 卷之三` (`○安長生十二神訣`) and `卷之二` (`骨髓賦註解` `本宮生旺死絕`), they operate as palace-vitality modifiers (`生鄉`, `旺宮`, `沐浴敗地`, `死絕`) rather than individual star headings in the 12-palace chapters."
+      },
+      {
+        "groupId": "CORE_14_LUC_CAT_LUC_SAT_LOC_MA",
+        "groupName": "Core-14 Lục Cát / Lục Sát / Lộc Tồn / Thiên Mã (六吉六煞祿馬)",
+        "starCount": 14,
+        "totalPossibleCells": 168,
+        "sourceResearchedCellsInWave14": 166,
+        "noSourceCellsInWave14": 2,
+        "setALeadsInGroup": 12,
+        "netRemainingNoSourceCells": -10,
+        "wave14NoSourceCellsInGroup": [
+          "thien_ma:no_boc",
+          "thien_ma:tat_ach"
+        ],
+        "classicalAbsenceReason": "All 12 Set A W1 promotion leads belong to this Core-14 group (`kinh_duong:huynh_de`, `da_la:huynh_de`, `hoa_tinh:phu_the`, `linh_tinh:phu_the`, `ta_phu:no_boc`, `huu_bat:no_boc`, `van_xuong:no_boc`, `van_khuc:no_boc`, `loc_ton:tat_ach`, `kinh_duong:tat_ach`, `da_la:tat_ach`, `hoa_tinh:phu_mau`). In the Wave 14 census (`census-wave14.generated.json`), 10 of those 12 were already promoted into `SOURCE_RESEARCHED` (`166/168`), leaving only `thien_ma:no_boc` and `thien_ma:tat_ach` (`2` cells) without a dedicated palace entry in `J2`/`W1 卷之四`."
+      },
+      {
+        "groupId": "MINOR_MONTH_HOUR_SEASONAL_AND_FIXED_SEAT_41_STARS",
+        "groupName": "Minor Month/Hour/Stem/Branch/Seasonal & Fixed-Seat Stars (41 Catalog Stars)",
+        "starCount": 41,
+        "totalPossibleCells": 492,
+        "sourceResearchedCellsInWave14": 188,
+        "noSourceCellsInWave14": 304,
+        "setALeadsInGroup": 0,
+        "netRemainingNoSourceCells": 304,
+        "subcategories": [
+          {
+            "subcategoryId": "ZERO_COVERAGE_6_NON_THAI_TUE_STARS",
+            "description": "6 non-Thái-Tuế catalog stars with 0/12 classical palace entries (plus `long_duc` 0/12 in Thái Tuế above = 7 zero-coverage stars / 84 cells total)",
+            "starCount": 6,
+            "noSourceCells": 72,
+            "stars": [
+              {
+                "starId": "duong_phu",
+                "vietnameseName": "Đường Phù",
+                "noSourceCells": 12
+              },
+              {
+                "starId": "nguyet_duc",
+                "vietnameseName": "Nguyệt Đức",
+                "noSourceCells": 12
+              },
+              {
+                "starId": "thien_tai",
+                "vietnameseName": "Thiên Tài",
+                "noSourceCells": 12
+              },
+              {
+                "starId": "thien_tho",
+                "vietnameseName": "Thiên Thọ",
+                "noSourceCells": 12
+              },
+              {
+                "starId": "thien_tru",
+                "vietnameseName": "Thiên Trù",
+                "noSourceCells": 12
+              },
+              {
+                "starId": "van_tinh",
+                "vietnameseName": "Văn Tinh (Lưu Niên Văn Tinh)",
+                "noSourceCells": 12
+              }
+            ]
+          },
+          {
+            "subcategoryId": "HOMONYM_AND_SILENCE_QUARANTINED_6_STARS",
+            "description": "6 stars absent from Ming NAJ W1 v1_f0074–0083 placement tables or restricted by #734 GR-04 / GR-05",
+            "starCount": 6,
+            "noSourceCells": 44,
+            "stars": [
+              {
+                "starId": "an_quang",
+                "vietnameseName": "Ân Quang",
+                "noSourceCells": 4
+              },
+              {
+                "starId": "thien_quy",
+                "vietnameseName": "Thiên Quý",
+                "noSourceCells": 4
+              },
+              {
+                "starId": "tam_thai",
+                "vietnameseName": "Tam Thai",
+                "noSourceCells": 8
+              },
+              {
+                "starId": "bat_toa",
+                "vietnameseName": "Bát Tọa",
+                "noSourceCells": 8
+              },
+              {
+                "starId": "thai_phu",
+                "vietnameseName": "Thai Phụ",
+                "noSourceCells": 10
+              },
+              {
+                "starId": "phong_cao",
+                "vietnameseName": "Phong Cáo",
+                "noSourceCells": 10
+              }
+            ]
+          },
+          {
+            "subcategoryId": "FIXED_PALACE_OR_FIXED_BRANCH_4_STARS",
+            "description": "4 structural net/messenger stars fixed to Nô Bộc/Tật Ách (`Thiên Thương`/`Thiên Sứ`) or Thìn/Tuất (`Thiên La`/`Địa Võng`)",
+            "starCount": 4,
+            "noSourceCells": 43,
+            "stars": [
+              {
+                "starId": "thien_thuong",
+                "vietnameseName": "Thiên Thương",
+                "noSourceCells": 11
+              },
+              {
+                "starId": "thien_su",
+                "vietnameseName": "Thiên Sứ",
+                "noSourceCells": 10
+              },
+              {
+                "starId": "thien_la",
+                "vietnameseName": "Thiên La",
+                "noSourceCells": 11
+              },
+              {
+                "starId": "dia_vong",
+                "vietnameseName": "Địa Võng",
+                "noSourceCells": 11
+              }
+            ]
+          },
+          {
+            "subcategoryId": "REMAINING_25_MONTH_HOUR_SEASONAL_STARS",
+            "description": "25 month/hour/stem/branch/seasonal stars mentioned in J1/J3/W1赋 verses or selective palace lines but lacking full 12-palace J2/W1 Juan 4 tables",
+            "starCount": 25,
+            "noSourceCells": 145,
+            "stars": [
+              {
+                "starId": "thien_giai",
+                "vietnameseName": "Thiên Giải",
+                "noSourceCells": 11
+              },
+              {
+                "starId": "dia_giai",
+                "vietnameseName": "Địa Giải",
+                "noSourceCells": 11
+              },
+              {
+                "starId": "thien_duc",
+                "vietnameseName": "Thiên Đức",
+                "noSourceCells": 11
+              },
+              {
+                "starId": "quoc_an",
+                "vietnameseName": "Quốc Ấn",
+                "noSourceCells": 10
+              },
+              {
+                "starId": "thien_y",
+                "vietnameseName": "Thiên Y",
+                "noSourceCells": 9
+              },
+              {
+                "starId": "pha_toai",
+                "vietnameseName": "Phá Toái",
+                "noSourceCells": 9
+              },
+              {
+                "starId": "giai_than",
+                "vietnameseName": "Giải Thần",
+                "noSourceCells": 8
+              },
+              {
+                "starId": "thien_quan",
+                "vietnameseName": "Thiên Quan",
+                "noSourceCells": 8
+              },
+              {
+                "starId": "thien_khong",
+                "vietnameseName": "Thiên Không",
+                "noSourceCells": 8
+              },
+              {
+                "starId": "luu_ha",
+                "vietnameseName": "Lưu Hà",
+                "noSourceCells": 8
+              },
+              {
+                "starId": "thien_phuc",
+                "vietnameseName": "Thiên Phúc",
+                "noSourceCells": 7
+              },
+              {
+                "starId": "kiep_sat",
+                "vietnameseName": "Kiếp Sát",
+                "noSourceCells": 7
+              },
+              {
+                "starId": "hoa_cai",
+                "vietnameseName": "Hoa Cái",
+                "noSourceCells": 6
+              },
+              {
+                "starId": "thien_hy",
+                "vietnameseName": "Thiên Hỷ",
+                "noSourceCells": 5
+              },
+              {
+                "starId": "long_tri",
+                "vietnameseName": "Long Trì",
+                "noSourceCells": 4
+              },
+              {
+                "starId": "phuong_cac",
+                "vietnameseName": "Phượng Các",
+                "noSourceCells": 4
+              },
+              {
+                "starId": "thien_dieu",
+                "vietnameseName": "Thiên Diêu",
+                "noSourceCells": 3
+              },
+              {
+                "starId": "thien_khoc",
+                "vietnameseName": "Thiên Khốc",
+                "noSourceCells": 3
+              },
+              {
+                "starId": "thien_hu",
+                "vietnameseName": "Thiên Hư",
+                "noSourceCells": 3
+              },
+              {
+                "starId": "co_than",
+                "vietnameseName": "Cô Thần",
+                "noSourceCells": 3
+              },
+              {
+                "starId": "qua_tu",
+                "vietnameseName": "Quả Tú",
+                "noSourceCells": 3
+              },
+              {
+                "starId": "thien_hinh",
+                "vietnameseName": "Thiên Hình",
+                "noSourceCells": 2
+              },
+              {
+                "starId": "hong_loan",
+                "vietnameseName": "Hồng Loan",
+                "noSourceCells": 1
+              },
+              {
+                "starId": "dau_quan",
+                "vietnameseName": "Đẩu Quân",
+                "noSourceCells": 1
+              },
+              {
+                "starId": "dao_hoa",
+                "vietnameseName": "Đào Hoa",
+                "noSourceCells": 0
+              }
+            ]
+          }
+        ],
+        "classicalAbsenceReason": "Minor month/hour/stem/branch/seasonal stars (`天德`, `月德`, `天解`, `地解`, `天巫/天醫`, `天廚`, `天才`, `天壽`, `流年文星`, `唐符`, `國印`, `破碎`, `解神`, `天官`, `天福`, `劫殺`, `流霞`, etc.) were introduced in late Ming/Qing placement tables (`安諸星訣`) or scattered aphorisms (`太微賦`, `骨髓賦`, `女命骨髓賦`), without systematic 12-palace prose subsections in `J2` or `W1 卷之四`."
+      }
+    ]
+  }
+}
