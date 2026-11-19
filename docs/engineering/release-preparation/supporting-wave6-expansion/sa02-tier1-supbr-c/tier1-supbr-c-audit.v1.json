@@ -1,0 +1,393 @@
+{
+  "schema": "b3.wave6-sa02-supbr-c-audit/1",
+  "auditId": "SA-02_TIER1_SUPBR_BATCH_C",
+  "status": "PENDING_CONTRACT_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "baselineRevision": "44800b32",
+  "batchManifest": {
+    "batchId": "batch-c-supbr-ready",
+    "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-c-supbr-ready/batch.v1.json",
+    "schema": "b3.supporting-wave5-release-batch/1",
+    "tier": "TIER_1_IMMEDIATE_POST_ADOPTION",
+    "candidateCount": 8,
+    "distinctCellCount": 8,
+    "requiredContracts": [
+      "MDC-SUPBR/1",
+      "MDC-SUPCTX/1"
+    ],
+    "requiredDecisionKeys": [
+      "MDC-SUPBR/1#SUP-BR",
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ]
+  },
+  "supBrProfileValidation": {
+    "contract": "MDC-SUPBR/1",
+    "decisionKey": "MDC-SUPBR/1#SUP-BR",
+    "profileId": "supbr-j2-wave3",
+    "profileVersion": 1,
+    "profilePath": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+    "contentSha256": "a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff",
+    "sourceCorpusPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "sourceCorpusLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "coveredStars": [
+      "van_khuc",
+      "kinh_duong",
+      "da_la"
+    ],
+    "permittedGradeMappings": {
+      "normalizedInEvaluator": {
+        "入廟": "廟",
+        "廟": "廟",
+        "廟地": "廟",
+        "旺地": "旺",
+        "旺宮": "旺",
+        "旺": "旺",
+        "得地": "得地",
+        "和平": "平和",
+        "平和": "平和",
+        "陷地": "陷",
+        "陷宮": "陷",
+        "陷": "陷"
+      },
+      "disputedOrUnmappedTokensFailClosed": [
+        "利益",
+        "失陷",
+        "落陷",
+        "閑宮",
+        "旺相",
+        "廟旺"
+      ]
+    },
+    "starProfiles": {
+      "van_khuc": {
+        "j2Lines": "404-407",
+        "reachableBranches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "impossibleBranches": [],
+        "j2GradesByBranch": {
+          "1": { "raw": "得地", "folded": "得地" },
+          "2": { "raw": "入廟", "folded": "廟" },
+          "3": { "raw": "和平", "folded": "平和" },
+          "4": { "raw": "旺地", "folded": "旺" },
+          "5": { "raw": "得地", "folded": "得地" },
+          "6": { "raw": "入廟", "folded": "廟" },
+          "7": { "raw": "陷地", "folded": "陷" },
+          "8": { "raw": "旺地", "folded": "旺" },
+          "9": { "raw": "得地", "folded": "得地" },
+          "10": { "raw": "入廟", "folded": "廟" },
+          "11": { "raw": "陷地", "folded": "陷" },
+          "12": { "raw": "旺地", "folded": "旺" }
+        },
+        "crossWitnessDisputes": "RT (starStatus.json) conflicts on 6 branches (丑,寅,辰,巳,戌,亥); WS3 differs at 寅; W1V/W1C/WQC/J2 agree on overall polarity."
+      },
+      "kinh_duong": {
+        "j2Lines": "454-455",
+        "reachableBranches": [1, 2, 4, 5, 7, 8, 10, 11],
+        "impossibleBranches": [3, 6, 9, 12],
+        "impossibleBranchNames": ["Dần", "Tị", "Thân", "Hợi"],
+        "impossibleReasonCode": "IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG",
+        "j2GradesByBranch": {
+          "1": { "raw": "陷地", "folded": "陷" },
+          "2": { "raw": "入廟", "folded": "廟" },
+          "3": { "raw": null, "folded": null, "status": "UNRESOLVED", "reason": "IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG" },
+          "4": { "raw": "陷地", "folded": "陷" },
+          "5": { "raw": "入廟", "folded": "廟" },
+          "6": { "raw": null, "folded": null, "status": "UNRESOLVED", "reason": "IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG" },
+          "7": { "raw": "陷地", "folded": "陷" },
+          "8": { "raw": "入廟", "folded": "廟" },
+          "9": { "raw": null, "folded": null, "status": "UNRESOLVED", "reason": "IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG" },
+          "10": { "raw": "陷地", "folded": "陷" },
+          "11": { "raw": "入廟", "folded": "廟" },
+          "12": { "raw": null, "folded": null, "status": "UNRESOLVED", "reason": "IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG" }
+        },
+        "crossWitnessDisputes": "Ming W1V/W1C grade 子(1) and 酉(10) as 旺, whereas Qing WQC/WS3/J2 grade 子午卯酉 as 陷地; J2:459 token 閑宮 has zero referent in J2:56-60."
+      },
+      "da_la": {
+        "j2Lines": "468-469",
+        "reachableBranches": [2, 3, 5, 6, 8, 9, 11, 12],
+        "impossibleBranches": [1, 4, 7, 10],
+        "impossibleBranchNames": ["Tí", "Mão", "Ngọ", "Dậu"],
+        "impossibleReasonCode": "IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG",
+        "j2GradesByBranch": {
+          "1": { "raw": null, "folded": null, "status": "UNRESOLVED", "reason": "IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG" },
+          "2": { "raw": "入廟", "folded": "廟" },
+          "3": { "raw": "陷地", "folded": "陷" },
+          "4": { "raw": null, "folded": null, "status": "UNRESOLVED", "reason": "IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG" },
+          "5": { "raw": "入廟", "folded": "廟" },
+          "6": { "raw": "陷地", "folded": "陷" },
+          "7": { "raw": null, "folded": null, "status": "UNRESOLVED", "reason": "IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG" },
+          "8": { "raw": "入廟", "folded": "廟" },
+          "9": { "raw": "陷地", "folded": "陷" },
+          "10": { "raw": null, "folded": null, "status": "UNRESOLVED", "reason": "IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG" },
+          "11": { "raw": "入廟", "folded": "廟" },
+          "12": { "raw": "陷地", "folded": "陷" }
+        },
+        "crossWitnessDisputes": "Ming W1V/W1C differ at 寅(3), 申(9), 亥(12) vs Qing WQC/WS3/J2 (寅申巳亥 = 陷地, 辰戌丑未 = 入廟)."
+      }
+    },
+    "maskedUnresolvedFourShengAudit": {
+      "testedBranches": [3, 6, 9, 12],
+      "testedBranchNames": ["Dần", "Tị", "Thân", "Hợi"],
+      "kinhDuongOutcome": "Evaluates to UNRESOLVED with IMPOSSIBLE_CHART_GEOMETRY:KINH_DUONG_FOUR_SHENG on all 4 Four-Sheng branches (3, 6, 9, 12).",
+      "daLaOutcome": "In J2 (supbr-j2-wave3), Dần/Tị/Thân/Hợi (3, 6, 9, 12) are Đà La's 4 reachable 陷地 branches, whereas Tí/Mão/Ngọ/Dậu (1, 4, 7, 10) fail closed as IMPOSSIBLE_CHART_GEOMETRY:DA_LA_FOUR_ZHENG; when Dần/Tị/Thân/Hợi are masked as UNRESOLVED in a masked-branch profile or when Đà La is tested on its impossible branches (1, 4, 7, 10), evaluateSupBrLeaf and evaluateSupportingPendingUnit fail closed to UNRESOLVED."
+    }
+  },
+  "subWavePartition": {
+    "subWaveC1": {
+      "subWaveId": "SUB_WAVE_C1_SUPBR_ONLY",
+      "description": "4 cohorts / 4 net-new cells eligible immediately upon MDC-SUPBR/1 (MDC-SUPBR/1#SUP-BR) adoption alone",
+      "requiredContracts": ["MDC-SUPBR/1"],
+      "requiredDecisionKeys": ["MDC-SUPBR/1#SUP-BR"],
+      "cohortCount": 4,
+      "distinctCellCount": 4,
+      "unitIds": [
+        "P2:da_la:menh:1",
+        "P2:kinh_duong:no_boc:1",
+        "P2:kinh_duong:quan_loc:1",
+        "P2:kinh_duong:tai_bach:1"
+      ],
+      "cells": [
+        "da_la:menh",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach"
+      ]
+    },
+    "subWaveC2": {
+      "subWaveId": "SUB_WAVE_C2_SUPBR_PLUS_SUPCTX",
+      "description": "4 cohorts / 4 net-new cells requiring dual MDC-SUPBR/1 + MDC-SUPCTX/1 adoption",
+      "requiredContracts": ["MDC-SUPBR/1", "MDC-SUPCTX/1"],
+      "requiredDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "cohortCount": 4,
+      "distinctCellCount": 4,
+      "unitIds": [
+        "P2:da_la:tai_bach:1",
+        "P2:kinh_duong:dien_trach:1",
+        "P2:van_khuc:no_boc:1",
+        "P2:van_khuc:phu_mau:1"
+      ],
+      "cells": [
+        "da_la:tai_bach",
+        "kinh_duong:dien_trach",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau"
+      ]
+    }
+  },
+  "cohorts": [
+    {
+      "unitId": "P2:da_la:menh:1",
+      "candidateToken": "v3u-UDI6ZGFfbGE6bWVuaDox",
+      "starId": "da_la",
+      "palace": "menh",
+      "cell": "da_la:menh",
+      "subWave": "C1",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json",
+      "j2Line": 472,
+      "lfSpanSha256": "dbe4e5b312d6bb246329a1b1cdb0b79154b3ad8e7ce331cfff8116c27a60860b",
+      "requiredDecisions": ["MDC-SUPBR/1#SUP-BR"],
+      "brightnessGrades": ["陷地"],
+      "extraPredicates": ["native_sex:male"],
+      "overallValence": "UNFAVOURABLE",
+      "witnessControlCount": 3,
+      "candidateDigestSha256": "52c046bebd63ca5a734dc52aabf5a2697e4e0145178c3e4f0bd8f9fdf1e363f3",
+      "unlockedUnderSupBrAlone": true,
+      "unlockedUnderSupBrPlusSupCtx": true
+    },
+    {
+      "unitId": "P2:da_la:tai_bach:1",
+      "candidateToken": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ",
+      "starId": "da_la",
+      "palace": "tai_bach",
+      "cell": "da_la:tai_bach",
+      "subWave": "C2",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json",
+      "j2Line": 658,
+      "lfSpanSha256": "36d60b6171b65c7af2492afaed0ec7837e12c1ff8af67cfdc0cd79ce0999e5f8",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "brightnessGrades": ["陷地", "入廟"],
+      "extraPredicates": ["supctx_zone_tail:gia(dia_khong,dia_kiep)"],
+      "overallValence": "MIXED",
+      "witnessControlCount": 6,
+      "candidateDigestSha256": "39726a3e2254909e240b8c455e54d8dd00c463542fa54d2aaeb1b7615261e34d",
+      "unlockedUnderSupBrAlone": false,
+      "unlockedUnderSupBrPlusSupCtx": true
+    },
+    {
+      "unitId": "P2:kinh_duong:dien_trach:1",
+      "candidateToken": "v3u-UDI6a2luaF9kdW9uZzpkWVuX3RyYWNoOjE",
+      "starId": "kinh_duong",
+      "palace": "dien_trach",
+      "cell": "kinh_duong:dien_trach",
+      "subWave": "C2",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json",
+      "j2Line": 784,
+      "lfSpanSha256": "d6070a1c0f87834ae1c5c5de92fbd9a4c4ef89cd1d52c62f4c2e2b24e0672e43",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "brightnessGrades": ["入廟", "陷地"],
+      "extraPredicates": ["supctx_zone_tail:gia(dia_khong,dia_kiep,adverse_only)"],
+      "overallValence": "MIXED",
+      "witnessControlCount": 5,
+      "candidateDigestSha256": "e72743729c0dfff71ffe0b0549267b0f15a08e580dbfa2f7937194e875a7cae5",
+      "unlockedUnderSupBrAlone": false,
+      "unlockedUnderSupBrPlusSupCtx": true
+    },
+    {
+      "unitId": "P2:kinh_duong:no_boc:1",
+      "candidateToken": "v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ",
+      "starId": "kinh_duong",
+      "palace": "no_boc",
+      "cell": "kinh_duong:no_boc",
+      "subWave": "C1",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json",
+      "j2Line": 732,
+      "lfSpanSha256": "f2d8f3db1b3af4346ec96c4e880f36e8d51cba5ed69bc906b7bd5a7b492f7fa0",
+      "requiredDecisions": ["MDC-SUPBR/1#SUP-BR"],
+      "brightnessGrades": ["入廟", "陷地"],
+      "extraPredicates": [],
+      "overallValence": "MIXED",
+      "witnessControlCount": 3,
+      "candidateDigestSha256": "03071f8ca420e614292fec9b37ecc291117954e4cc151ef1e96dc506f7518d4c",
+      "unlockedUnderSupBrAlone": true,
+      "unlockedUnderSupBrPlusSupCtx": true
+    },
+    {
+      "unitId": "P2:kinh_duong:quan_loc:1",
+      "candidateToken": "v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox",
+      "starId": "kinh_duong",
+      "palace": "quan_loc",
+      "cell": "kinh_duong:quan_loc",
+      "subWave": "C1",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "j2Line": 760,
+      "lfSpanSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075",
+      "requiredDecisions": ["MDC-SUPBR/1#SUP-BR"],
+      "brightnessGrades": ["入廟", "陷地"],
+      "extraPredicates": [],
+      "overallValence": "MIXED",
+      "witnessControlCount": 3,
+      "candidateDigestSha256": "82b2672b4030a77c9843ccda1d9f4cc0bc020aa8df3d96bed3725df1f6af340f",
+      "unlockedUnderSupBrAlone": true,
+      "unlockedUnderSupBrPlusSupCtx": true
+    },
+    {
+      "unitId": "P2:kinh_duong:tai_bach:1",
+      "candidateToken": "v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox",
+      "starId": "kinh_duong",
+      "palace": "tai_bach",
+      "cell": "kinh_duong:tai_bach",
+      "subWave": "C1",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json",
+      "j2Line": 657,
+      "lfSpanSha256": "e2df468e7618cbc4d04f6ccbee45fbfb15cba2401364bdf7f484c9a70b597d45",
+      "requiredDecisions": ["MDC-SUPBR/1#SUP-BR"],
+      "brightnessGrades": ["入廟", "陷地"],
+      "extraPredicates": [],
+      "overallValence": "MIXED",
+      "witnessControlCount": 3,
+      "candidateDigestSha256": "ec3838a4c4dc7090d9ecd06d322f3f4ff510a09b3ecb9331f50a5ea9cd6e4001",
+      "unlockedUnderSupBrAlone": true,
+      "unlockedUnderSupBrPlusSupCtx": true
+    },
+    {
+      "unitId": "P2:van_khuc:no_boc:1",
+      "candidateToken": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE",
+      "starId": "van_khuc",
+      "palace": "no_boc",
+      "cell": "van_khuc:no_boc",
+      "subWave": "C2",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json",
+      "j2Line": 728,
+      "lfSpanSha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "brightnessGrades": ["入廟", "陷地"],
+      "extraPredicates": ["supctx_zone_tail:gia(6_malefics)"],
+      "overallValence": "MIXED",
+      "witnessControlCount": 5,
+      "candidateDigestSha256": "fe896c4a95ba44f1613e0416cb135a9793fa7e164d023b13a4ceec7b042ab937",
+      "unlockedUnderSupBrAlone": false,
+      "unlockedUnderSupBrPlusSupCtx": true
+    },
+    {
+      "unitId": "P2:van_khuc:phu_mau:1",
+      "candidateToken": "v3u-UDI6dmFuX2todWM6cGh1X21hdTox",
+      "starId": "van_khuc",
+      "palace": "phu_mau",
+      "cell": "van_khuc:phu_mau",
+      "subWave": "C2",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave13-prepared-cohorts/wave13-prepared-cohorts.json",
+      "j2Line": 837,
+      "lfSpanSha256": "b9ecfcadd2eb48dc8a41c1518896bd5ce84aba60a1f2d361a3064c617c31357f",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "brightnessGrades": ["入廟"],
+      "extraPredicates": ["supctx_zone_tail:gia(6_malefics)", "supctx_solo"],
+      "overallValence": "MIXED",
+      "witnessControlCount": 5,
+      "candidateDigestSha256": "cb1fec8a8243e34b07b07cd0f4c986f640cb66799cd108fb187ffc88454aafd2",
+      "unlockedUnderSupBrAlone": false,
+      "unlockedUnderSupBrPlusSupCtx": true
+    }
+  ],
+  "contrastWithOdSupbrExt01": {
+    "decisionPackageId": "OD-SUPBR-EXT-01",
+    "witnessMatrixPath": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supbr-ext-primary-witness-matrix.v1.json",
+    "blockedNonSupbrJ2Wave3CellCount": 26,
+    "forbiddenBrightness5Stars": [
+      "hoa_tinh",
+      "huu_bat",
+      "linh_tinh",
+      "ta_phu",
+      "van_xuong"
+    ],
+    "countsByStar": {
+      "van_xuong": 7,
+      "ta_phu": 3,
+      "huu_bat": 2,
+      "hoa_tinh": 6,
+      "linh_tinh": 7,
+      "loc_ton": 1
+    },
+    "kinhDuongMenhXianGongBlocker": {
+      "cell": "kinh_duong:menh",
+      "unitId": "P2:kinh_duong:menh:1",
+      "j2Line": 459,
+      "unmappedToken": "閑宮",
+      "evaluatorErrorCode": "UNMAPPED_BRIGHTNESS_TOKEN",
+      "note": "supbr-j2-wave3 covers 入廟/陷地 on kinh_duong's 8 reachable branches, but J2:459 token 閑宮 has zero referent in J2:56-60 and fails closed as UNMAPPED_BRIGHTNESS_TOKEN."
+    },
+    "locTonMenhXianDiBlocker": {
+      "cell": "loc_ton:menh",
+      "unitId": "P2:loc_ton:menh:1",
+      "j2Line": 438,
+      "unmappedToken": "陷地",
+      "evaluatorErrorCode": "STAR_NOT_IN_SUPBR_CONTRACT",
+      "note": "J2:436/438/442 mention 陷地/陷宮 for Lộc Tồn at Mệnh, whereas WQC/W1V/WS3/RT have zero 陷地 branch for loc_ton anywhere."
+    }
+  }
+}
