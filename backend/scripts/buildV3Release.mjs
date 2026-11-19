@@ -47,7 +47,9 @@ export function palaceSourceSuccessorProblem(ledger,registrations=V3_PALACE_SOUR
  return null;
 }
 export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
- const read=options.read??(p=>readV3Text(root,p)),reports=options.reports??readReports(library,root),revisions=options.revisions??readRevisions(library,root),derivation=deriveV3Packet(read);
+ const cache=options.read?null:new Map();
+ const read=options.read??(p=>{if(!cache.has(p))cache.set(p,readV3Text(root,p));return cache.get(p);});
+ const reports=options.reports??readReports(library,root),revisions=options.revisions??readRevisions(library,root),derivation=deriveV3Packet(read);
  const registrations=options.sourceSuccessors??V3_PALACE_SOURCE_SUCCESSORS;
  let packet=derivation.packet,revisionProblem=null,superseded=new Set(),supersededByRecord=new Map(),postReleaseBases=new Map();
  try{if(symlinkedUnder(root,library.revisionsDir)||symlinkedUnder(root,library.reviewsDir))throw Error('V3_SYMLINKED_INPUT');
