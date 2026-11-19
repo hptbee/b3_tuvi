@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { canonicalJson } from '../src/knowledge/stars/starContent.js';
 import { checkMarkdownFile } from '../../scripts/check-doc-links.mjs';
 import {
   CANONICAL_14_BATCH_MANIFEST_PATHS,
@@ -122,7 +125,18 @@ test('computeSupportingReleaseOptimization deterministically evaluates all 14 ba
   const rawCommitted = fs.readFileSync(path.join(ROOT, ARTIFACT_REL), 'utf8');
   assert.equal(rawCommitted.includes('\r\n'), false, 'optimized-release-waves.v1.json must use LF-only line endings');
   assert.equal(rawCommitted.endsWith('\n'), true, 'optimized-release-waves.v1.json must end with a trailing newline');
-  assert.equal(rawCommitted, `${JSON.stringify(result, null, 2)}\n`);
+  // SA-14 records a historical V3 input, while the optimizer reads the current one.
+  // Verify the historical bytes independently; compare every other field to live output.
+  const committed = JSON.parse(rawCommitted);
+  const historical = execFileSync('git', ['show', '44800b3285c63ea6795ba9c40c4e77f60150b6a2:backend/src/knowledge/v3Release/v3-release.v1.json'], { cwd: ROOT, maxBuffer: 4 * 1024 * 1024 }).toString('utf8').replaceAll('\r\n', '\n');
+  assert.equal(crypto.createHash('sha256').update(historical).digest('hex'), committed.v3ReleaseBaseline.v3ReleaseLfSha256);
+  const current = fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8').replaceAll('\r\n', '\n');
+  assert.equal(crypto.createHash('sha256').update(current).digest('hex'), result.v3ReleaseBaseline.v3ReleaseLfSha256);
+  for (const snapshot of [committed, result]) {
+    const { optimizerSha256, ...payload } = snapshot;
+    assert.equal(crypto.createHash('sha256').update(canonicalJson(payload)).digest('hex'), optimizerSha256);
+  }
+  assert.deepEqual({ ...committed, optimizerSha256: result.optimizerSha256, v3ReleaseBaseline: { ...committed.v3ReleaseBaseline, v3ReleaseLfSha256: result.v3ReleaseBaseline.v3ReleaseLfSha256 } }, result);
 });
 
 test('All 16 contract subsets (mask 0..15) and Wave 6.1..6.6 progression (14 -> 33 -> 41 -> 55 -> 61 -> 63 -> 113) match exact specification', () => {
