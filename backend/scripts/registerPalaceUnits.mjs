@@ -50,7 +50,13 @@ export const PALACE_REFS={
         {id:'huynhdew6nod',palace:'huynh_de',packetRef:'docs/engineering/release-preparation/nod-wave-units/huynh-de-w6-nod.json'},
         {id:'quanlocw6nod',palace:'quan_loc',packetRef:'docs/engineering/release-preparation/nod-wave-units/quan-loc-w6-nod.json'},
         {id:'tutucw6nod',palace:'tu_tuc',packetRef:'docs/engineering/release-preparation/nod-wave-units/tu-tuc-w6-nod.json'},
-        {id:'dientrachw6nod',palace:'dien_trach',packetRef:'docs/engineering/release-preparation/nod-wave-units/dien-trach-w6-nod.json'}],
+        {id:'dientrachw6nod',palace:'dien_trach',packetRef:'docs/engineering/release-preparation/nod-wave-units/dien-trach-w6-nod.json'},
+        // NOD wave 7 packets (docs/engineering/release-preparation/nod-wave-units, 5 actionable Chính Tinh cells under active AUTHORITY_V2).
+        {id:'huynhdew7nod',palace:'huynh_de',packetRef:'docs/engineering/release-preparation/nod-wave-units/huynh-de-w7-nod.json'},
+        {id:'phuthew7nod',palace:'phu_the',packetRef:'docs/engineering/release-preparation/nod-wave-units/phu-the-w7-nod.json'},
+        {id:'phumauw7nod',palace:'phu_mau',packetRef:'docs/engineering/release-preparation/nod-wave-units/phu-mau-w7-nod.json'},
+        {id:'tatachw7nod',palace:'tat_ach',packetRef:'docs/engineering/release-preparation/nod-wave-units/tat-ach-w7-nod.json'},
+        {id:'thiendiw7nod',palace:'thien_di',packetRef:'docs/engineering/release-preparation/nod-wave-units/thien-di-w7-nod.json'}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{

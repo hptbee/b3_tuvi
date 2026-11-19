@@ -1286,7 +1286,7 @@ test('SA-15 Test 8: Authority spoofing and simulated capability rejection across
 // ============================================================================
 // Test 9: Public Release Artifact & Importer Lock Immutability
 // ============================================================================
-test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-release.v1.json 221 records, supporting-star-release.v1.json 79/79, adoptionPins.v2.json)', () => {
+test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-release.v1.json 226 records, supporting-star-release.v1.json 79/79, adoptionPins.v2.json)', () => {
   const v3Release = JSON.parse(fs.readFileSync(V3_RELEASE_PATH, 'utf8'));
   const supRelease = JSON.parse(fs.readFileSync(SUPPORTING_RELEASE_PATH, 'utf8'));
   const adoptionPins = JSON.parse(fs.readFileSync(ADOPTION_PINS_PATH, 'utf8'));
@@ -1298,14 +1298,14 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   assert.equal(releasedSupStars.length, 79, 'All 79 general supporting star records must be RELEASED');
   const supStarIds = new Set(supRelease.stars.map((s) => s.starId));
 
-  // 9B. Verify v3-release.v1.json (221 records: 210 RELEASED / 11 WITHHELD;
+  // 9B. Verify v3-release.v1.json (226 records: 215 RELEASED / 11 WITHHELD;
   //     16 supporting contextual: 15 RELEASED across 14 cells, 1 WITHHELD P2:loc_ton:dien_trach:1).
   assert.equal(Array.isArray(v3Release.candidates), true);
-  assert.equal(v3Release.candidates.length, 221, 'v3-release.v1.json must contain exactly 221 records');
+  assert.equal(v3Release.candidates.length, 226, 'v3-release.v1.json must contain exactly 226 records');
 
   const v3Released = v3Release.candidates.filter((c) => c.publication === 'released');
   const v3Withheld = v3Release.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(v3Released.length, 210, 'v3-release.v1.json must have 210 RELEASED records');
+  assert.equal(v3Released.length, 215, 'v3-release.v1.json must have 215 RELEASED records');
   assert.equal(v3Withheld.length, 11, 'v3-release.v1.json must have 11 WITHHELD records');
 
   const v3SupportingContextual = v3Release.candidates.filter((c) => {

@@ -1,0 +1,329 @@
+{
+  "schema": "b3.p2-palace-units/1",
+  "about": "NOD wave 7 P2 units (thien-di-w7-nod.json), authored under active AUTHORITY_V2 decisions.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "inputs": {
+    "source": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "witnessInputs": "witness-inputs.json"
+  },
+  "counts": {
+    "units": 1,
+    "witnesses": 0,
+    "notAuthored": 0
+  },
+  "units": [
+    {
+      "unitId": "P2:tham_lang:thien_di:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "tham_lang",
+      "palace": "thien_di",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 696,
+        "lfLineSha256": "e054c94a6353b18cdb6599040f738a5f5f022d54b7c157c81a2318013cc419e0"
+      },
+      "clause": "廉貞同加四殺，在外艱難",
+      "gloss": "With Liêm Trinh and any of the Four Malefics (Tứ Sát) in Thiên Di: hardship while away from home.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "TRAVEL"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "thien_di",
+            "starId": "tham_lang"
+          },
+          {
+            "op": "same_palace",
+            "target": "thien_di",
+            "starIds": [
+              "tham_lang",
+              "liem_trinh"
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "linh_tinh"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "thien_di",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [
+        {
+          "id": "CO-1",
+          "side": "exclusion",
+          "path": "$.items[0]"
+        }
+      ],
+      "alternatives": [
+        {
+          "convention": "CO-1",
+          "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: co-present auspicious Thiên Di supporting-star entries J2:702-706 are shown separately)",
+          "path": "$.items[0]",
+          "exclusion": null
+        }
+      ],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[0].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        }
+      ],
+      "cohostStarId": "liem_trinh",
+      "engineObservedBranchIds": [
+        6,
+        12
+      ],
+      "exclusionArms": [
+        {
+          "path": "$.items[0]",
+          "lines": [
+            {
+              "line": 702,
+              "lfLineSha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c"
+            },
+            {
+              "line": 703,
+              "lfLineSha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714"
+            },
+            {
+              "line": 704,
+              "lfLineSha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e"
+            },
+            {
+              "line": 705,
+              "lfLineSha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe"
+            },
+            {
+              "line": 706,
+              "lfLineSha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088"
+            }
+          ],
+          "rule": "CO-1 auspicious supporting-star entries in Thiên Di (J2:702-706: Xương, Khúc, Tả, Hữu, Lộc)."
+        }
+      ],
+      "notes": "Pair + Four Malefics clause of the Tham Lang entry (J2:696). Tứ Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) in the host palace follows MDC-P2SETS/1#P2-SISHA (opposite/trine Tứ Sát and aggravating temporal tail 加羊陀火鈴空劫耗殺流年遭兵劫掠 remain outside scope and are disclosed). Reciprocal J2:693 Liêm Trinh (貪狼同鬧中立腳) is disclosed without netting.",
+      "witnesses": [],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2SETS/1#P2-SISHA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpodXluaF9kZTox",
+  "reviewedDigest": "3a96c8ffde9ea7326b15b0a4d25322f0e54836f6babb8b3f1a37a11930afe4a2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T07:36:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph accurately quotes and translates J2:561 clause 天機同二人 (Thiên Cơ đồng nhị nhân -> anh em hai người). exclusionVi, sourceExplanationVi, and relationNoticeVi accurately cite the J2:561 adverse limb (見火鈴羊陀空劫克害不和), the reciprocal J2:555 Thiên Cơ clauses (太陰同二三人 and 見羊陀火鈴雖有而克害), and the Huynh Đệ supporting-star entries J2:568-574.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi quotes “Thái Âm nhập miếu huynh đệ ngũ nhân, Thái Dương đồng diệc ngũ lục nhân, Khoa Quyền đồng tứ ngũ nhân” as a single contiguous quote from J2:561, eliding the served middle clause 天機同二人 without an ellipsis. Separating the pre-clause opener from the post-clause Khoa Quyền limb (or inserting an ellipsis) when revising will avoid implying uninterrupted adjacency in J2:561.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes star_present(huynh_de, thai_am) and same_palace(huynh_de, [thai_am, thien_co]) (structurally Dần/Thân [3, 9]), with no added brightness or branch filter. conditionVi and exclusionVi faithfully account for all encoded AST leaves across EX-1 (host presence of kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep under active KONG-A vs PAIR_LEVEL), B3-ADJ-v1-016 (opposite-palace UNRESOLVED for the same six malefics vs HOST_ONLY), and CO-1 (UNRESOLVED for van_xuong, van_khuc, ta_phu, huu_bat, loc_ton from J2:568-574 vs REPORT_BOTH).",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral-favourable classical sibling-count polarity of 天機同二人 is preserved without exaggeration, and the adverse J2:561 (khắc hại bất hòa) and J2:555 (tuy hữu nhi khắc hại) clauses are disclosed without softening.",
+          "locator": "paragraphs; exclusionVi; cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and Sino-Vietnamese terminology are natural and clear, with zero Han characters and zero raw internal identifiers in publicContent.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi misstates the KONG-B alternative under servedUnder MDC-P2SETS/1#P2-KONG (DECISION-RECORD:P2-SETS) as “công bố phương án KONG-B mở khả năng gộp Thiên Không”. Across the authoritative P2-SETS contract chain (P2_DECISION_CONTRACT_SETS.md S6, RECOMMENDED_DECISIONS.md, ID-HAO-KONG.md, P2-SETS.primary-analysis.md, P2-SETS.adversarial-review.md), KONG-B is specifically the Tuần/Triệt (Triệt Lộ Không Vong / Tuần Không) reading of 空亡, whereas reading Không Kiếp to include Thiên Không is a separate alternative (D-04 Option C in D-04-KONG-IDENTITIES.md from J2:92 天空地劫屬火). Describing KONG-B in served public prose as opening the inclusion of Thiên Không contradicts the cited P2-SETS decision record and misstates the open domain alternative.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Open conventions EX-1 (PAIR_LEVEL), B3-ADJ-v1-016 (HOST_ONLY), CO-1 (REPORT_BOTH), non-applied J2:561 limbs, and the separate reciprocal J2:555 Thiên Cơ clause (Thái Âm đồng nhị tam nhân) are otherwise disclosed transparently without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the two-sibling figure as a classical statement of traditional kin fortune rather than a literal demographic guarantee about the reader's family; no unsupported claims appear beyond the KONG-B misidentification flagged under disputes_and_gaps.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Huynh Đệ, J2:561, J2:555, J2:568-574) is accurate, unverified-transcription disclosure is present, no public rights/licensing claim appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected under disputes_and_gaps (MEDIUM). P2:thai_am:huynh_de:1 accurately translates J2:561 天機同二人, preserves polarity, and matches its AST condition and three exclusion arms, but publicContent.exclusionVi misstates KONG-B under MDC-P2SETS/1#P2-KONG as opening the inclusion of Thiên Không (“mở khả năng gộp Thiên Không”), whereas in DECISION-RECORD:P2-SETS KONG-B is the Tuần/Triệt (Triệt Lộ Không Vong / Tuần Không) alternative for 空亡 (Thiên Không belongs to D-04 Option C). Revise exclusionVi to either describe KONG-B accurately as the Tuần/Triệt alternative or name KONG-B without the erroneous Thiên Không gloss (and optionally separate the elided J2:561 quote in sourceExplanationVi).",
+  "provenanceEvidence": "Independent Antigravity swarm editorial review session (conversation a1cb2515-9a2f-4859-853b-50b92584d530, agent w7-editorial-reviewer, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpodXluaF9kZTox.json at digest 3a96c8ffde9ea7326b15b0a4d25322f0e54836f6babb8b3f1a37a11930afe4a2 against derived-juan2.txt (J2:555, J2:561, J2:568-574), P2-SETS.ai-delegated.v2.json, P2_DECISION_CONTRACT_SETS.md, ID-HAO-KONG.md, D-04-KONG-IDENTITIES.md, INTERPRETATION_EDITORIAL_POLICY.md, RELEASE_GOVERNANCE_V2.md, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

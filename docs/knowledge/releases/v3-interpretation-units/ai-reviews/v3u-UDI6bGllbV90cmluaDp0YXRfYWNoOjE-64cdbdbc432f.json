@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE",
+  "reviewedDigest": "64cdbdbc432f48b749134fb3f69770fe576529479258f40ae270ec4f144b1c03",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T07:36:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph accurately quotes and translates J2:670 clause 遇貪狼同，陷地眼疾災多 (ngộ Tham Lang đồng, hãm địa nhãn tật tai đa -> dễ có tật ở mắt và nhiều tai ách). sourceExplanationVi, exclusionVi, and relationNoticeVi accurately cite all sibling clauses in J2:670 (cưỡng bảo tai sang yêu túc chi tật; nhập miếu gia cát hòa bình; Thất Sát Phá Quân Thiên Phủ đồng tai thiểu), confirm against J2:664-685 that Tật Ách has no standalone Tham Lang entry, and cite the exact eight Tật Ách supporting-star entries in J2:678-685.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes star_present(tat_ach, liem_trinh), same_palace(tat_ach, [liem_trinh, tham_lang]), and brightness(tat_ach, liem_trinh, [\"H\"]). Verified against W2 J2:223 (巳亥宮陷地) and J2:219 (巳亥陷宮), with zero BR_CONTEST dispute and no J2:57-60 nhàn cung entry at Tị/Hợi (and Tham Lang likewise 陷地 at Tị/Hợi in J2:276). conditionVi faithfully binds hãm địa evaluation to Toàn Thư quyển 2 (W2) while keeping Tân Biên (T1) UI display grade separate per MDC-P2BR/1#P2-BR (BR-ATTRIBUTION/1). exclusionVi matches CO-1 UNRESOLVED vs REPORT_BOTH across the exact eight supporting stars present in J2:678-685 (van_xuong, van_khuc, ta_phu, huu_bat, loc_ton, kinh_duong, da_la, linh_tinh, noting Tật Ách has no standalone Hỏa Tinh entry).",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Full classical adverse polarity of 陷地眼疾災多 (dễ có tật ở mắt và nhiều tai ách) and the J2:670 opener (cưỡng bảo tai sang yêu túc chi tật) is preserved without euphemism or softening per OD-INTERP-02.",
+          "locator": "paragraphs; cautionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and classical terminology (Tật Ách, đồng cung, hãm địa, nhãn tật tai đa, cưỡng bảo tai sang yêu túc chi tật) are natural and accurate, with zero Han characters and zero raw internal identifiers in publicContent.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the W2 vs Tân Biên brightness-attribution separation under MDC-P2BR/1#P2-BR, the open CO-1 vs REPORT_BOTH convention across J2:678-685 (and the absence of a standalone Hỏa Tinh entry in Tật Ách), the absence of a standalone Tham Lang entry in Tật Ách J2:664-685, and the separate disputed Thất Sát clause between J2:670 and J2:676 (CSI-D-040 without raw ID).",
+          "locator": "conditionVi; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi quotes the unconditioned J2:670 entry opener (“Liêm Trinh cưỡng bảo tai sang yêu túc chi tật”) alongside conditioned sibling limbs under “thuộc những điều kiện khác” without explicitly naming the open entry-opener attachment convention, while cautionVi explicitly states that this unit does not erase other chart readings.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi strictly satisfies Rule G and OD-INTERP-01/02: it preserves classical meaning while explicitly stating that nhãn tật tai đa is a classical astrological statement, not a medical diagnosis or certain health prediction, and directs real eye or health concerns to qualified medical examination.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Tật Ách, J2:670, J2:223, J2:664-685) is accurate, unverified-transcription disclosure is present, no public rights/licensing claim appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:liem_trinh:tat_ach:1 faithfully renders J2:670 遇貪狼同，陷地眼疾災多 with full classical adverse polarity and strict medical non-diagnosis framing, binds hãm địa at Tị/Hợi to W2 J2:223 while keeping Tân Biên display grades separate under MDC-P2BR/1#P2-BR, encodes CO-1 across the exact eight Tật Ách supporting stars in J2:678-685 with REPORT_BOTH disclosed, and accurately documents the missing Tham Lang Tật Ách entry and separate Thất Sát J2:670/J2:676 dispute.",
+  "provenanceEvidence": "Independent Antigravity swarm editorial review session (conversation a1cb2515-9a2f-4859-853b-50b92584d530, agent w7-editorial-reviewer, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE.json at digest 64cdbdbc432f48b749134fb3f69770fe576529479258f40ae270ec4f144b1c03 against derived-juan2.txt (J2:57-60, J2:219-223, J2:276, J2:664-685), P2-BR.adoption.v2.json, OD-D1D6-P2-01.decision.md, INTERPRETATION_EDITORIAL_POLICY.md, RELEASE_GOVERNANCE_V2.md, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

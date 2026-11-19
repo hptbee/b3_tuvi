@@ -76,7 +76,12 @@
     "docs/engineering/release-preparation/nod-wave-units/huynh-de-w6-nod.json": "161cdf3d524010516fe0f2d695ef06f9baccc75aec36ea646d91b5d86ee57198",
     "docs/engineering/release-preparation/nod-wave-units/quan-loc-w6-nod.json": "34af877980a20a4c6e616cbfe1151afed81a2b7bd215c48fd0582171b4372ac9",
     "docs/engineering/release-preparation/nod-wave-units/tu-tuc-w6-nod.json": "7bc346e38e0eab8bd2051c0b9ed6872182573983339beb6b4a8cb60bfbd282f4",
-    "docs/engineering/release-preparation/nod-wave-units/dien-trach-w6-nod.json": "91d532fda3f6a71e03df8e64062e2af1bc774a74317f29d01a5019cffbcc9e40"
+    "docs/engineering/release-preparation/nod-wave-units/dien-trach-w6-nod.json": "91d532fda3f6a71e03df8e64062e2af1bc774a74317f29d01a5019cffbcc9e40",
+    "docs/engineering/release-preparation/nod-wave-units/huynh-de-w7-nod.json": "d7f2204c9879bec84c2f7164c50917b581bfe00d2177c12e59efe821bb818f39",
+    "docs/engineering/release-preparation/nod-wave-units/phu-the-w7-nod.json": "ec1dc076f708d2fd5e2e0966239f2a1e88065bc31b1712de14dd9bf13641e2d8",
+    "docs/engineering/release-preparation/nod-wave-units/phu-mau-w7-nod.json": "7024cc247eb39ed35b5fe59522fa896691f9505127b522984cf242fbb414d256",
+    "docs/engineering/release-preparation/nod-wave-units/tat-ach-w7-nod.json": "76420057a56726ae23b79741d355321ffadc3356f92741f7e9e989b786c37b55",
+    "docs/engineering/release-preparation/nod-wave-units/thien-di-w7-nod.json": "72e48174e6842d66b24c33a6311267c7fd246d9008c9e212006de1fa74ecfa81"
   },
   "families": [
     {
@@ -1186,6 +1191,81 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:thai_am:dien_trach:1": "27552014abca340fa95e7d93637fcc11576755bbdfdc26e1561e83f6502fac27"
+      }
+    },
+    {
+      "id": "huynhdew7nod",
+      "palace": "huynh_de",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/huynh-de-w7-nod.json",
+      "stars": [
+        "thai_am"
+      ],
+      "packet": "d73753b02709fdb010a99df0ee1e30c51ac55b15858d4094ece3cc48d713f55c",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_am:huynh_de:1": "8aa445cd83d753dadff14a02cdb97ae7bb901a561a90969ee35d2c362aa17dc1"
+      }
+    },
+    {
+      "id": "phuthew7nod",
+      "palace": "phu_the",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/phu-the-w7-nod.json",
+      "stars": [
+        "vu_khuc"
+      ],
+      "packet": "5b6ece4670f5704de0274a84194164b9ca56a106c565140539dd656b47be17be",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:vu_khuc:phu_the:1": "8ffb4b4795edb93aecb672e5b7b37258b25d7498bfb246af0952012c88f94df9"
+      }
+    },
+    {
+      "id": "phumauw7nod",
+      "palace": "phu_mau",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/phu-mau-w7-nod.json",
+      "stars": [
+        "thien_luong"
+      ],
+      "packet": "86dbb80b4538ff3e1a955ef2eb18859ce00a5134745c9814fdab4a5127c1a8c7",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_luong:phu_mau:1": "8899c6e93658f0006093160791180c4fcab5a2751a6fa365a12129894c5d4a55"
+      }
+    },
+    {
+      "id": "tatachw7nod",
+      "palace": "tat_ach",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/tat-ach-w7-nod.json",
+      "stars": [
+        "liem_trinh"
+      ],
+      "packet": "6343d787a1b7c584fde1ac499dd24d2b782d0361257a844c2c46c082e8408246",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:liem_trinh:tat_ach:1": "eaaea12fbae556dce46e8e2d36ddfb50e05dc61f1a0d0cb498e620d6a3b4c0ca"
+      }
+    },
+    {
+      "id": "thiendiw7nod",
+      "palace": "thien_di",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/thien-di-w7-nod.json",
+      "stars": [
+        "tham_lang"
+      ],
+      "packet": "a603f380f7ed5a2d4f01c8986dd2184e4937929c35d4054c00a47a8e35e1f269",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tham_lang:thien_di:1": "2ed271c24c13f1270136ff4938829ec9fcf6125f8ef774e357336859b3a84036"
       }
     }
   ]

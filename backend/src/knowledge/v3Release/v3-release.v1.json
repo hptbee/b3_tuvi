@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "27ed3f787c01b5d2b928f31e2d3b45d7857ba5530ef0a99ef23721d6e94e7bf2",
-    "aiLedgerSha256": "c1437686e5d7a32147e0f92b6556cf69d1697c563e32230bf2929ac2229540be",
+    "packetSha256": "feebe8444089e964334fe7c1e670dc1ce10e607e41fd6c83dcf0badd3abe2c36",
+    "aiLedgerSha256": "d7e749446aa422cc96518e2b0793d56564f7a6df7e9bc8d62f326e728f0d5f33",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "c4acb5f0ea9e65593285f79c4facaf9bb8a52872b281a63b9ed712267cf5cd5c"
+    "reportsSha256": "df05f6b9a9b49aab91f125a6ec71aa7d56a1c388e6ebcd1e6b0d1606977cf90e"
   },
   "candidates": [
     {
@@ -5458,6 +5458,141 @@
         "sourceExplanationVi": "Câu “Thiên Cơ đồng tự sáng trí” thuộc dòng J2:774 mục Thái Âm phần cung Điền Trạch. Câu mở đầu tùy độ sáng của mục Thái Âm (“Thái Âm nhập miếu điền đa”) và vế hội Tả Hữu Quyền Lộc, Lộc Tồn (“đồng Tả Hữu Quyền Lộc cập Lộc Tồn chủ đa điền sản”) được công bố minh bạch và không gộp vào điều kiện của vế đồng cung Thiên Cơ này.",
         "relationNoticeVi": "Mục Thiên Cơ (J2:767) trong phần cung Điền Trạch cũng có câu riêng cho cặp Thiên Cơ – Thái Âm (“Thái Âm đồng tự trí vượng tướng”); mỗi mục giữ văn cảnh riêng và không cộng trừ với nhau.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch, mục Thái Âm J2:774, mục Thiên Cơ J2:767 và các mục phụ tinh J2:780-787).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhhaV9hbTpodXluaF9kZTox",
+      "publication": "released",
+      "contentDigest": "8b7681569c2831a56d9dfbb9d174f595ae17394019d95014ffa7a6a78604901a",
+      "publicContent": {
+        "starId": "thai_am",
+        "palace": "huynh_de",
+        "cohostStarIds": [
+          "thien_co"
+        ],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, mục sao Thái Âm ghi câu “Thiên Cơ đồng nhị nhân”. Theo nghĩa chữ, Thái Âm đồng cung với Thiên Cơ tại cung Huynh Đệ thì sách luận là có hai anh chị em."
+        ],
+        "conditionVi": "Thái Âm và Thiên Cơ cùng đồng cung tại cung Huynh Đệ (hai sao này chỉ đồng cung ở Dần hoặc Thân). Chỉ điều kiện đồng cung hai sao này được mã hóa ở vế áp dụng; độ sáng và vị trí chi cung không được thêm vào vế điều kiện.",
+        "exclusionVi": "Bản đọc phân định rõ các quy ước dự án tách biệt với câu đồng cung J2:561: thứ nhất, theo quy ước EX-1 và P2-KIAN (chữ “kiến” ở vế cuối chỉ sự hiện diện tại chính cung), sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp từ vế cuối mục Thái Âm (J2:561 “kiến Dương Đà Hỏa Linh Không Kiếp giảm bán, thả khắc nghi phân cư tương bối”) và mục Thiên Cơ (J2:555 “kiến Dương Đà Hỏa Linh tuy hữu nhi khắc hại”) được xếp làm điều kiện loại trừ tại cung Huynh Đệ (phương án thay thế cấp từng vế giữ hai vế cuối mục độc lập, không tự động áp lên câu đồng cung); với chữ “Không” trong “Không Kiếp”, quy ước P2-KONG dùng cặp Địa Không – Địa Kiếp và công bố phương án KONG-B xét thêm khả năng đọc “Không Vong” là Tuần Không / Triệt Lộ Không Vong; thứ hai, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi sáu sát tinh chỉ ở cung đối diện (phương án thay thế chỉ xét chính cung không xét đối cung); thứ ba, quy ước CO-1 giữ trạng thái chưa phân giải khi có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn trong cung Huynh Đệ theo các dòng phụ tinh J2:568-574 (phương án thay thế trình bày song song các câu phụ tinh).",
+        "cautionVi": "Đây là con số truyền thống của sách cổ về cung Huynh Đệ, không phải lời khẳng định chắc chắn về số anh chị em thực tế.",
+        "sourceExplanationVi": "Câu “Thiên Cơ đồng nhị nhân” thuộc dòng J2:561 mục Thái Âm phần cung Huynh Đệ. Câu mở đầu và vế tiếp theo trong cùng mục Thái Âm (“Thái Âm nhập miếu huynh đệ ngũ nhân, Thái Dương đồng diệc ngũ lục nhân ... Khoa Quyền đồng tứ ngũ nhân”, tách riêng câu đồng cung Thiên Cơ ở giữa) được công bố minh bạch và không gộp vào điều kiện của vế đồng cung Thiên Cơ này.",
+        "relationNoticeVi": "Mục Thiên Cơ (J2:555) trong phần cung Huynh Đệ cũng có câu riêng cho cặp Thiên Cơ – Thái Âm (“Thái Âm đồng nhị tam nhân”); mỗi mục giữ văn cảnh riêng và không cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ, mục Thái Âm J2:561, mục Thiên Cơ J2:555 và các mục phụ tinh J2:568-574).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE",
+      "publication": "released",
+      "contentDigest": "6505cefb8f77b509eaed88664864881cfc973eb9e0829e09550f8de83f13ee22",
+      "publicContent": {
+        "starId": "vu_khuc",
+        "palace": "phu_the",
+        "cohostStarIds": [
+          "that_sat"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê, mục sao Vũ Khúc ghi câu “Thất Sát đồng khắc nhị tam thê”. Theo nghĩa chữ, Vũ Khúc đồng cung với Thất Sát tại cung Phu Thê thì sách luận là hình khắc hai đến ba đời vợ."
+        ],
+        "conditionVi": "Vũ Khúc và Thất Sát cùng đồng cung tại cung Phu Thê (hai sao này chỉ đồng cung ở Mão hoặc Dậu). Chỉ điều kiện đồng cung hai sao này được mã hóa ở vế áp dụng; độ sáng và vị trí chi cung không được thêm vào vế điều kiện.",
+        "exclusionVi": "Bản đọc phân định rõ hai quy ước đang mở tách biệt với câu đồng cung J2:581: thứ nhất, quy ước CO-1 giữ trạng thái chưa phân giải khi có các phụ tinh có mục riêng trong phần cung Phu Thê (J2:592-598: Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) ở ngay cung Phu Thê (phương án thay thế trình bày song song các câu phụ tinh); thứ hai, quy ước mở rộng cung đối diện và P2-KIAN giữ trạng thái chưa phân giải khi sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp chỉ ở cung đối diện theo vế gia tăng “gia Dương Đà Hỏa Linh Không Kiếp cánh khắc” (J2:581) và “khắc tam thê” ở mục Thất Sát (J2:590; với cặp Không – Kiếp dùng Địa Không – Địa Kiếp theo quy ước P2-KONG và công bố phương án KONG-B xét thêm khả năng đọc “Không Vong” là Tuần Không / Triệt Lộ Không Vong; phương án thay thế chỉ xét chính cung không xét đối cung). Riêng hai vế sát tinh cùng chiều bất lợi nêu trên và câu mở đầu mục Vũ Khúc (“Vũ Khúc bối khắc nghi trì thú, đồng niên phu phụ dã tương đương, gia cát tinh nhân thê đắc tài, hung thú nhân thê khứ sản, Tham Lang đồng chiêu trì vô hình”) được công bố nguyên vẹn, không làm mất hay nhẹ đi cực tính bất lợi của lời cổ văn.",
+        "cautionVi": "Đây là lời luận bất lợi truyền thống của sách cổ về cung Phu Thê, được giữ nguyên nghĩa để tra cứu trung thực, tuyệt đối không phải lời khẳng định hay dự đoán chắc chắn về hôn nhân thực tế.",
+        "sourceExplanationVi": "Câu “Thất Sát đồng khắc nhị tam thê” thuộc dòng J2:581 mục Vũ Khúc phần cung Phu Thê. Lời mở đầu trước các vế đồng cung và vế gia tăng sát tinh (“gia Dương Đà Hỏa Linh Không Kiếp cánh khắc”) ở J2:581 được giữ nguyên văn cảnh, không gộp hay cộng trừ với câu đồng cung này.",
+        "relationNoticeVi": "Mục Thất Sát (J2:590) trong phần cung Phu Thê cũng có câu riêng cho cặp Thất Sát – Vũ Khúc (“Vũ Khúc đồng diệc khắc, hoặc trì thú miễn hình ... gia Dương Đà Hỏa Linh Không Kiếp khắc tam thê”; xen giữa hai vế trong dòng là câu riêng cho cặp Liêm Trinh). Hai mục có lời luận độc lập và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phu Thê, mục Vũ Khúc J2:581, mục Thất Sát J2:590 và các mục phụ tinh J2:592-598).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox",
+      "publication": "released",
+      "contentDigest": "ec83b1ee8f744f1770c54614e1f3e759fa57a191f51f484ea444e2f6a347a685",
+      "publicContent": {
+        "starId": "thien_luong",
+        "palace": "phu_mau",
+        "cohostStarIds": [
+          "thien_co"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, mục sao Thiên Lương ghi câu “Thiên Cơ đồng vô hình”. Theo nghĩa chữ, Thiên Lương đồng cung với Thiên Cơ tại cung Phụ Mẫu thì sách luận là không có hình khắc cha mẹ."
+        ],
+        "conditionVi": "Thiên Lương và Thiên Cơ cùng đồng cung tại cung Phụ Mẫu (hai sao này chỉ đồng cung ở Thìn hoặc Tuất; trong bảng độ sáng quyển 2 cả hai vị trí này Thiên Lương đều nhập miếu). Chỉ điều kiện đồng cung hai sao này được mã hóa ở vế áp dụng.",
+        "exclusionVi": "Bản đọc phân định rõ ba quy ước tách biệt với câu đồng cung J2:833: thứ nhất, theo quy ước EX-1 và P2-SISHA / P2-SHA (Tứ Sát / chữ “sát” chỉ bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh tại chính cung; chữ “Không Kiếp” theo P2-KONG chỉ Địa Không – Địa Kiếp và công bố phương án KONG-B), sáu sát tinh từ vế mục Thiên Cơ (J2:821 “câu yếu vô sát, gia hữu sát, gia dã bất miễn hình thương”), vế J2:832 (“gia Dương Đà Hỏa Linh cô khắc”) và vế cuối J2:833 (“gia Tứ Sát Không Kiếp diệc khắc tảo”, đồng thời công bố rõ ràng phạm vi áp dụng câu cuối J2:833 vẫn còn bỏ ngỏ theo quy ước dự án) được xếp làm điều kiện loại trừ tại cung Phụ Mẫu (phương án thay thế cấp từng vế giữ các vế sát tinh gắn với từng câu riêng); thứ hai, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi sáu sát tinh chỉ ở cung đối diện (phương án thay thế chỉ xét chính cung); thứ ba, quy ước CO-1 giữ trạng thái chưa phân giải khi có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi hoặc Thiên Việt trong cung Phụ Mẫu theo J2:836-845 (phương án thay thế trình bày song song các câu phụ tinh).",
+        "cautionVi": "Đây là lời luận cát lợi truyền thống của sách cổ về cung Phụ Mẫu, không phải lời khẳng định chắc chắn về cha mẹ hay hoàn cảnh gia đình thực tế.",
+        "sourceExplanationVi": "Câu “Thiên Cơ đồng vô hình” thuộc dòng J2:833 mục Thiên Lương phần cung Phụ Mẫu. Vế mở đầu tùy độ sáng J2:832 (“Thiên Lương hãm địa...”) và các vế đồng cung Thiên Đồng, Thái Dương trong cùng đoạn J2:833 được công bố minh bạch, không gộp vào điều kiện đồng cung Thiên Cơ này.",
+        "relationNoticeVi": "Mục Thiên Cơ (J2:821) trong phần cung Phụ Mẫu có câu đối ứng cho cặp Thiên Cơ – Thiên Lương (“Thiên Lương đồng vô hình, câu yếu vô sát”), phù hợp với lời này nhưng vẫn giữ văn cảnh riêng và không gộp. Trong cùng mục J2:833 còn có câu đồng cung Thái Dương thuộc hai câu có tranh chấp giữa các mục trong sách cổ, được giữ tách biệt hoàn toàn với câu đồng cung Thiên Cơ này. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phụ Mẫu, lời tổng luận J2:818, mục Thiên Lương J2:832-833, mục Thiên Cơ J2:820-821 và các mục phụ tinh J2:836-845).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE",
+      "publication": "released",
+      "contentDigest": "64cdbdbc432f48b749134fb3f69770fe576529479258f40ae270ec4f144b1c03",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "tat_ach",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, mục sao Liêm Trinh ghi câu “ngộ Tham Lang đồng, hãm địa nhãn tật tai đa”. Theo nghĩa chữ, Liêm Trinh đồng cung với Tham Lang tại cung Tật Ách ở thế hãm địa thì sách luận là dễ có tật ở mắt và nhiều tai ách."
+        ],
+        "conditionVi": "Liêm Trinh và Tham Lang cùng đồng cung tại cung Tật Ách (hai sao này chỉ đồng cung ở Tị hoặc Hợi) và Liêm Trinh ở mức độ sáng hãm địa theo bảng độ sáng quyển 2 (tại cả Tị và Hợi bảng quyển 2 đều ghi Liêm Trinh hãm địa). Mức độ sáng hiển thị trên lá số theo Tân Biên chỉ dùng để chú thích đối chiếu, không dùng để xét điều kiện.",
+        "exclusionVi": "Bản đọc phân định rõ quy ước CO-1 tách biệt với câu đồng cung J2:670: khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Kình Dương, Đà La hoặc Linh Tinh (các phụ tinh có mục riêng ở phần cung Tật Ách J2:678-685) cùng ở cung Tật Ách thì lời luận giữ trạng thái chưa phân giải vì mỗi phụ tinh có lời luận riêng chưa được quy ước gộp (phương án thay thế trình bày song song các câu phụ tinh độc lập).",
+        "cautionVi": "Đây là hình ảnh truyền thống của sách cổ về tai ách, bệnh tật ở mắt, chỉ một khuynh hướng, không phải chẩn đoán y khoa và không dùng để đoán định sức khỏe thực tế của một người; mọi vấn đề sức khỏe cần hỏi ý kiến người có chuyên môn y tế. Câu này không xóa bỏ các lời luận khác trong lá số.",
+        "sourceExplanationVi": "Câu “ngộ Tham Lang đồng, hãm địa nhãn tật tai đa” thuộc dòng J2:670 mục Liêm Trinh phần cung Tật Ách. Các vế khác trong cùng mục (“cưỡng bảo tai sang yêu túc chi tật”, “nhập miếu gia cát hòa bình”, “Thất Sát Phá Quân Thiên Phủ đồng tai thiểu”) thuộc những điều kiện khác nên được công bố minh bạch và không gộp vào câu đồng cung Tham Lang hãm địa này.",
+        "relationNoticeVi": "Phần cung Tật Ách trong quyển 2 không có mục sao Tham Lang riêng nên không có câu đối ứng từ mục Tham Lang. Riêng vế “Thất Sát Phá Quân Thiên Phủ đồng tai thiểu” trong cùng dòng J2:670 có tranh chấp đối chiếu với mục Thất Sát (J2:676) ở một tổ hợp khác và được tách riêng khỏi lời luận đồng cung Tham Lang này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tật Ách, mục Liêm Trinh J2:670 và các mục phụ tinh J2:678-685; độ sáng hãm địa theo bảng độ sáng quyển 2).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOnRoaWVuX2RpOjE",
+      "publication": "released",
+      "contentDigest": "e9cde269845c7c0c9f3585036286ebef10d564357d58bd817c40e14fcd9aafcf",
+      "publicContent": {
+        "starId": "tham_lang",
+        "palace": "thien_di",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, mục sao Tham Lang ghi câu “Liêm Trinh đồng gia Tứ Sát, tại ngoại gian nan”. Theo nghĩa chữ, Tham Lang đồng cung với Liêm Trinh tại cung Thiên Di mà có thêm Tứ Sát thì khi ra ngoài gặp nhiều gian nan, vất vả."
+        ],
+        "conditionVi": "Tham Lang và Liêm Trinh cùng đồng cung tại cung Thiên Di (hai sao này chỉ đồng cung ở Tị hoặc Hợi) và trong cung Thiên Di có ít nhất một sao trong Tứ Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) theo quy ước hiện diện tại chính cung (trường hợp Tứ Sát chỉ ở cung đối diện hoặc tam hợp không thuộc điều kiện áp dụng này).",
+        "exclusionVi": "Bản đọc phân định rõ quy ước CO-1 tách biệt với câu J2:696: khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn (các cát tinh phụ có mục riêng ở J2:702-706) có mặt tại cung Thiên Di thì lời luận giữ trạng thái chưa phân giải vì các mục phụ tinh ấy được xét tách biệt (phương án thay thế trình bày song song các câu phụ tinh). Các mục riêng của Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (J2:707-710) được công bố minh bạch và không đưa vào nhánh loại trừ vì điều kiện chính của câu này đã đòi hỏi sự có mặt của Tứ Sát tại cung Thiên Di.",
+        "cautionVi": "Đây là lời luận bất lợi truyền thống của sách cổ về hoàn cảnh đi xa hay giao thiệp bên ngoài, không phải lời khẳng định hay dự đoán chắc chắn về cuộc sống thực tế.",
+        "sourceExplanationVi": "Câu “Liêm Trinh đồng gia Tứ Sát, tại ngoại gian nan” thuộc dòng J2:696 mục Tham Lang phần cung Thiên Di. Các vế khác trong cùng dòng (“Tham Lang độc thủ tại ngoại lao lục, náo trung hoành tiến tài”, “Vũ Khúc đồng tác cự thương”) và vế gia tăng hạn vận (“gia Dương Đà Hỏa Linh Không Kiếp Hao Sát lưu niên tao binh kiếp lược” liên quan tới lưu niên và Hao Sát ngoài phạm vi kích hoạt) được công bố minh bạch và không gộp vào điều kiện của câu này.",
+        "relationNoticeVi": "Mục Liêm Trinh (J2:693) trong phần cung Thiên Di có câu riêng cho cặp Liêm Trinh – Tham Lang (“Tham Lang đồng náo trung lập cước”); mỗi mục xét theo điều kiện riêng và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Thiên Di, mục Tham Lang J2:696, mục Liêm Trinh J2:693 và các mục phụ tinh J2:702-710).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {

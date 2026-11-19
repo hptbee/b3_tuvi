@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE",
+  "reviewedDigest": "6505cefb8f77b509eaed88664864881cfc973eb9e0829e09550f8de83f13ee22",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T07:45:31Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph accurately quotes and translates J2:581 clause 七殺同克二三妻 (Thất Sát đồng khắc nhị tam thê -> hình khắc hai đến ba đời vợ). relationNoticeVi cleanly elides the intervening Liêm Trinh clause in J2:590 with an ellipsis and explicit parenthetical note (“Vũ Khúc đồng diệc khắc, hoặc trì thú miễn hình ... gia Dương Đà Hỏa Linh Không Kiếp khắc tam thê”; xen giữa hai vế trong dòng là câu riêng cho cặp Liêm Trinh), resolving the Round-1 LOW quotation-scope finding. exclusionVi and sourceExplanationVi accurately cite the J2:581 opener, Tham Lang limb, aggravating tail, and J2:592-598 supporting-star entries.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes star_present(phu_the, vu_khuc) and same_palace(phu_the, [vu_khuc, that_sat]) (structurally Mão/Dậu [4, 10]), with no added brightness or branch filter. exclusionVi faithfully reflects both encoded UNRESOLVED arms: CO-1 across all 11 Phu Thê supporting stars in J2:592-598 vs REPORT_BOTH, and B3-ADJ-v1-016 / P2-KIAN opposite-palace UNRESOLVED for the six malefics vs HOST_ONLY, while explaining why the same-polarity aggravating tails in J2:581 (cánh khắc) and J2:590 (khắc tam thê) are non-excluding.",
+          "locator": "conditionVi; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Because Phu Thê J2:592-598 has standalone entries for the four sát stars (Kình, Đà, Hỏa, Linh) but not Địa Không / Địa Kiếp, host-palace Địa Không / Địa Kiếp alone do not withhold this adverse reading under CO-1, whereas opposite-palace Địa Không / Địa Kiếp withhold it as UNRESOLVED under $.items[1] (B3-ADJ-v1-016). exclusionVi accurately mirrors every AST leaf and fails closed on opposite-palace malefics.",
+          "locator": "definition.exclusion; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Full classical adverse polarity of 七殺同克二三妻 (hình khắc hai đến ba đời vợ), 兇娶因妻去產, 更克, and 克三妻 is preserved intact without euphemism or softening per OD-INTERP-02, while keeping the favourable Tham Lang limb (chiêu trì vô hình) and late-marriage mitigation limb (hoặc trì thú miễn hình) distinct.",
+          "locator": "paragraphs; exclusionVi; cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese translation and classical terminology (bối khắc, trì thú, nhân thê đắc tài, nhân thê khứ sản, hình khắc) are natural, accurate, and free of Han characters, markup, or raw internal identifiers.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves the Round-1 MEDIUM finding on baseDigest 9c844033fbdc: exclusionVi now accurately describes P2-KONG under MDC-P2SETS/1#P2-KONG as using Địa Không – Địa Kiếp while disclosing KONG-B as the option reading Không Vong as Tuần Không / Triệt Lộ Không Vong. Open conventions CO-1 (REPORT_BOTH) and B3-ADJ-v1-016 / P2-KIAN (HOST_ONLY), non-applied J2:581 limbs, aggravating malefic tails, and the separate reciprocal J2:590 Thất Sát reading are disclosed transparently without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the severe marital-affliction statement as traditional classical commentary rather than a deterministic prediction of marital outcome; no unsupported personal predictions appear.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Phu Thê, J2:581, J2:590, J2:592-598) and revision 1 traceability to the recorded Round-1 rejection (v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE-9c844033fbdc.json) are accurate; unverified-transcription disclosure is present, no public rights/licensing claim appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; editorialDefinition.revision"
+        }
+      ]
+    }
+  },
+  "summary": "Approved (Round 2, revision 1). P2:vu_khuc:phu_the:1 at digest 6505cefb8f77 cleanly resolves both findings from the recorded Round-1 rejection of 9c844033fbdc: exclusionVi now accurately states KONG-B under MDC-P2SETS/1#P2-KONG as reading Không Vong as Tuần Không / Triệt Lộ Không Vong, and relationNoticeVi elides and notes the intervening Liêm Trinh limb in J2:590. Source fidelity, adverse polarity preservation per OD-INTERP-02, AST condition/exclusion alignment, Vietnamese accuracy, Rule G framing, and provenance all pass.",
+  "provenanceEvidence": "Independent Antigravity swarm editorial review session Round 2 (conversation a1cb2515-9a2f-4859-853b-50b92584d530, agent w7-editorial-reviewer, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE.json (revision 1 from REVISIONS-29.json) at digest 6505cefb8f77b509eaed88664864881cfc973eb9e0829e09550f8de83f13ee22 against derived-juan2.txt (J2:581, J2:590, J2:592-598), P2-SETS.ai-delegated.v2.json, P2_DECISION_CONTRACT_SETS.md, ID-HAO-KONG.md, ai-release-ledger.json, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
