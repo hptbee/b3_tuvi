@@ -266,35 +266,32 @@ export function buildPhucTaiQuanLinkage(byFn) {
 }
 
 // ---- formationsV3 structural linkage ------------------------------------------------------------------------------
+import { prepareFormationChart } from '../knowledge/semantics/formationsV3/chartFacts.js';
+import { loadFormationSources } from '../knowledge/semantics/formationsV3/sources.js';
+import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../knowledge/semantics/formationsV3/evaluate.js';
+
 const LIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED', 'CONTESTED']);
 const D2_REQUIRED_KEYS = Object.freeze(['MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT']);
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-let cached = null;
-export const getCachedFormationEvaluator = () => cached;
-/** Default evaluator: the registered formationsV3 V1 definitions on an engine-cast chart. Loaded lazily and once. */
-export async function defaultFormationEvaluator() {
-    if (cached) return cached;
-    const [{ prepareFormationChart }, { loadFormationSources }, { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 }] = await Promise.all([
-        import('../knowledge/semantics/formationsV3/chartFacts.js'),
-        import('../knowledge/semantics/formationsV3/sources.js'),
-        import('../knowledge/semantics/formationsV3/evaluate.js'),
-    ]);
-    let sources = null;
-    cached = (chart) => {
-        if (!sources) sources = loadFormationSources(REPO_ROOT);
-        const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
-        if (!prepared.valid) return { status: 'NOT_EVALUABLE', reasonCodes: [prepared.errors?.[0]?.code ?? 'UNPREPARED_CHART'], results: [] };
-        const batch = evaluateFormationBatch(FORMATION_DEFINITIONS_V1.map((d) => d.definitionId), prepared.handle, { sources });
-        if (!batch.valid) return { status: 'NOT_EVALUABLE', reasonCodes: ['FORMATION_BATCH_INVALID'], results: [] };
-        return {
-            status: 'EVALUATED', reasonCodes: [],
-            results: batch.results.map((r) => {
-                const def = FORMATION_DEFINITIONS_V1.find((d) => d.definitionId === r.definitionId);
-                return { definitionId: r.definitionId, formationId: r.formationId ?? null, name: def?.name ?? null, usage: r.usage ?? def?.usage ?? null, status: r.status,
-                    anchors: [...(def?.anchors ?? [])], matchedAnchors: [...(r.matchedAnchors ?? [])], reasonCodes: [...(r.reasonCodes ?? [])] };
-            }),
-        };
+let formationSources = null;
+const cached = (chart) => {
+    if (!formationSources) formationSources = loadFormationSources(REPO_ROOT);
+    const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
+    if (!prepared.valid) return { status: 'NOT_EVALUABLE', reasonCodes: [prepared.errors?.[0]?.code ?? 'UNPREPARED_CHART'], results: [] };
+    const batch = evaluateFormationBatch(FORMATION_DEFINITIONS_V1.map((d) => d.definitionId), prepared.handle, { sources: formationSources });
+    if (!batch.valid) return { status: 'NOT_EVALUABLE', reasonCodes: ['FORMATION_BATCH_INVALID'], results: [] };
+    return {
+        status: 'EVALUATED', reasonCodes: [],
+        results: batch.results.map((r) => {
+            const def = FORMATION_DEFINITIONS_V1.find((d) => d.definitionId === r.definitionId);
+            return { definitionId: r.definitionId, formationId: r.formationId ?? null, name: def?.name ?? null, usage: r.usage ?? def?.usage ?? null, status: r.status,
+                anchors: [...(def?.anchors ?? [])], matchedAnchors: [...(r.matchedAnchors ?? [])], reasonCodes: [...(r.reasonCodes ?? [])] };
+        }),
     };
+};
+export const getCachedFormationEvaluator = () => cached;
+/** Default evaluator: the registered formationsV3 V1 definitions on an engine-cast chart. */
+export async function defaultFormationEvaluator() {
     return cached;
 }
 
@@ -592,7 +589,7 @@ export function buildEvidenceAttribution(evidenceIndex, sectionUnitIds = {}) {
  * Unresolved and countervailing conditions across Mệnh–Thân–Cục, Phúc–Tài–Quan, Tam Phương Tứ Chính, and all 12 palaces.
  * Surfaces both favourable and unfavourable/mixed polarities without netting or numerical scoring, plus unresolved/unreleased notices.
  */
-export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQuan, tamPhuongTuChinh) {
+export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQuan, tamPhuongTuChinh, active = null) {
     const mtcPairs = buildSectionCountervailingPairs('menhThanCuc', menhThanCuc?.citedUnits ?? []);
     const ptqFrameUnits = (phucTaiQuan?.palaces ?? []).flatMap((p) => p.citedUnits ?? []);
     const ptqPairs = buildSectionCountervailingPairs('phucTaiQuan', ptqFrameUnits);
@@ -621,6 +618,7 @@ export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQu
         textVi: GAP_TEXT_VI,
         voChinhDieu: Boolean(p.structure?.voChinhDieu),
     }));
+    const temporalBoundary = buildTemporalBoundaryDisclosure({ activeAuthorityKeys: active });
     return {
         hasCountervailingPairs: countervailingPairs.length > 0 || palaceCountervailingGroups.length > 0,
         countervailingPairs,
@@ -629,6 +627,7 @@ export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQu
         unresolvedConditions,
         undeterminedUnits,
         unreleasedPalaceNotices,
+        temporalBoundary,
         netting: false,
         polarityNetting: 'FORBIDDEN',
         numericScoring: 'FORBIDDEN',
@@ -662,8 +661,295 @@ export function buildD4ContractBoundary(active = null) {
     };
 }
 
+export const TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA = 'b3.m7-temporal-boundary-disclosure/1';
+export const FOUR_LAYER_ISOLATION_SCHEMA = 'b3.m6-four-layer-isolation/1';
+export const VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA = 'b3.m6-verified-structural-diagnostics/1';
+
+function normalizeAuthorityKeySet(input) {
+    if (!input) return null;
+    if (input instanceof Set) return input;
+    if (Array.isArray(input)) return new Set(input.filter((x) => typeof x === 'string'));
+    if (typeof input.has === 'function') return input;
+    if (typeof input === 'object') {
+        const candidate = input.activeAuthorityKeys ?? input.activeDecisions ?? input.active ?? null;
+        if (candidate && candidate !== input) return normalizeAuthorityKeySet(candidate);
+    }
+    return null;
+}
+
 /**
- * Wave 5 Minimal Controlled M6 Synthesis builder over authorized released units.
+ * M7 / Layer 3 Temporal Boundary Gate disclosure for synthesis responses.
+ * Explicitly reports temporal authority and withheld temporal prose / event prediction status.
+ */
+export function buildTemporalBoundaryDisclosure(options = {}) {
+    const keySet = normalizeAuthorityKeySet(options);
+    return {
+        schema: TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA,
+        d7AuthorityKey: 'MDC-D7/1#D7',
+        d7Adopted: Boolean(keySet && keySet.has('MDC-D7/1#D7')),
+        temporalProseAllowed: false,
+        activeCapabilities: ['PURE_STRUCTURAL_LIMIT_ANCHORS_ONLY'],
+        withheldCapabilities: ['DAI_HAN_PROSE', 'TIEU_HAN_PROSE', 'LUU_NIEN_PROSE', 'TEMPORAL_EVENT_PREDICTION'],
+        disclosureVi: 'Luận giải văn xuôi Đại Hạn, Tiểu Hạn, Lưu Niên và dự đoán sự kiện theo thời gian được giữ lại cho đến khi quy ước MDC-D7/1 được thông qua và thẩm định biên tập.',
+    };
+}
+
+/**
+ * 4-Layer Separation & API/Frontend Contract Summary.
+ */
+export function buildFourLayerIsolationSummary({ sections = null, evidenceUnits = null, activeAuthorityKeys = null } = {}) {
+    const keySet = normalizeAuthorityKeySet(activeAuthorityKeys);
+    const d2Adopted = Boolean(
+        keySet && (
+            keySet.has('MDC-D2/1#D2')
+            || keySet.has('MDC-D2/1')
+            || D2_REQUIRED_KEYS.every((k) => keySet.has(k))
+        )
+    );
+    const d7Adopted = Boolean(
+        keySet && (
+            keySet.has('MDC-D7/1#D7')
+            || keySet.has('MDC-D7/1')
+        )
+    );
+    const d4Adopted = Boolean(
+        keySet && (
+            keySet.has('MDC-D4/1#D4')
+            || keySet.has('MDC-D4/1#D4-A')
+            || keySet.has('MDC-D4/1')
+            || [...keySet].some((k) => typeof k === 'string' && k.startsWith('D4-SYNTHESIS-METHOD/'))
+        )
+    );
+    const mtc = sections?.menhThanCuc ?? null;
+    const menhObj = mtc?.menh ?? sections?.menh ?? null;
+    const thanObj = mtc?.than ?? sections?.than ?? null;
+    const menhAvailable = Boolean(
+        menhObj && (
+            menhObj.available === true
+            || menhObj.branchId != null
+            || menhObj.branchName != null
+            || (typeof menhObj.functionId === 'string' && menhObj.functionId.length > 0 && menhObj.branchId !== null)
+            || (Array.isArray(menhObj.hostedMajorStarIds) && menhObj.hostedMajorStarIds.length > 0)
+            || (Array.isArray(menhObj.citedUnitIds) && menhObj.citedUnitIds.length > 0)
+        )
+    );
+    const thanAvailable = Boolean(
+        thanObj && (
+            thanObj.available === true
+            || thanObj.branchId != null
+            || thanObj.branchName != null
+            || (typeof thanObj.functionId === 'string' && thanObj.functionId.length > 0)
+            || (typeof thanObj.thanCuFunctionId === 'string' && thanObj.thanCuFunctionId.length > 0)
+        )
+    );
+    const sourceUnits = Array.isArray(evidenceUnits)
+        ? evidenceUnits
+        : (Array.isArray(sections?.evidenceAttribution?.entries) ? sections.evidenceAttribution.entries : []);
+    const citedUnitIds = [];
+    const seenUnits = new Set();
+    for (const item of sourceUnits) {
+        const id = typeof item === 'string' ? item : (item?.unitId ?? item?.evidenceId ?? null);
+        if (typeof id === 'string' && id.length > 0 && !seenUnits.has(id)) {
+            seenUnits.add(id);
+            citedUnitIds.push(id);
+        }
+    }
+    const releasedUnitCount = Array.isArray(evidenceUnits)
+        ? (citedUnitIds.length > 0 ? citedUnitIds.length : evidenceUnits.filter(Boolean).length)
+        : citedUnitIds.length;
+    return {
+        schema: FOUR_LAYER_ISOLATION_SCHEMA,
+        layer1NatalFoundation: {
+            status: 'ACTIVE',
+            menhAvailable,
+            thanAvailable,
+        },
+        layer2ReleasedUnits: {
+            status: 'ACTIVE',
+            releasedUnitCount,
+            citedUnitIds,
+            polarityNetting: 'FORBIDDEN',
+            numericScoring: 'FORBIDDEN',
+        },
+        layer3FormationsAndTemporal: {
+            formationsStatus: d2Adopted ? 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS' : 'WITHHELD_PENDING_MDC_D2_1',
+            temporalStatus: d7Adopted ? 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS' : 'WITHHELD_PENDING_MDC_D7_1',
+            releasedFormationCount: 0,
+            releasedTemporalCount: 0,
+        },
+        layer4CrossSchoolExperimental: {
+            status: 'ISOLATED_NON_PUBLIC',
+            d4Adopted,
+            phiTinhServed: false,
+            trungChau60Served: false,
+            publicProseAllowed: false,
+        },
+    };
+}
+
+const FORBIDDEN_DIAGNOSTIC_PROSE_KEYS = Object.freeze(new Set([
+    'paragraphs',
+    'summaryVi',
+    'prose',
+    'interpretation',
+    'editorial',
+    'textVi',
+    'readingVi',
+    'narrativeVi',
+    'claimVi',
+    'generatedProse',
+    'temporalProse',
+    'formationProse',
+]));
+
+const FORBIDDEN_DIAGNOSTIC_SCORE_KEYS = Object.freeze(new Set([
+    'score',
+    'scores',
+    'numericScore',
+    'totalScore',
+    'netScore',
+    'polarityScore',
+    'verdict',
+    'rank',
+    'ranking',
+    'rating',
+    'weight',
+    'nettedPolarity',
+]));
+
+const SKIPPED_HEAVY_ENVELOPE_SUBTREES = Object.freeze(new Set([
+    'releasedEditorialEnvelope',
+    'releasedSynthesis',
+    'sections',
+    'evidenceUnits',
+    'palaces',
+    'wholeChart',
+    'wave5ControlledSynthesis',
+]));
+
+function deepFreezeValue(v, seen = new WeakSet()) {
+    if (v === null || typeof v !== 'object' || seen.has(v)) return v;
+    seen.add(v);
+    for (const k of Reflect.ownKeys(v)) {
+        const d = Object.getOwnPropertyDescriptor(v, k);
+        if (d && Object.hasOwn(d, 'value')) deepFreezeValue(d.value, seen);
+    }
+    return Object.freeze(v);
+}
+
+function scanAndSanitizeDiagnosticEnvelope(node, counters, depth = 0, seen = new WeakSet()) {
+    if (node === null || node === undefined) return node;
+    if (typeof node !== 'object') return node;
+    if (seen.has(node) || depth > 8) return null;
+    seen.add(node);
+    if (Array.isArray(node)) {
+        return node.map((item) => scanAndSanitizeDiagnosticEnvelope(item, counters, depth + 1, seen));
+    }
+    const out = {};
+    for (const key of Object.keys(node)) {
+        if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
+        const descriptor = Object.getOwnPropertyDescriptor(node, key);
+        if (!descriptor || !Object.hasOwn(descriptor, 'value') || descriptor.get || descriptor.set) continue;
+        const val = descriptor.value;
+        if (FORBIDDEN_DIAGNOSTIC_PROSE_KEYS.has(key)) {
+            if (key === 'interpretation' && val === null) {
+                out.interpretation = null;
+            } else {
+                counters.strippedProseCount += 1;
+            }
+            continue;
+        }
+        if (FORBIDDEN_DIAGNOSTIC_SCORE_KEYS.has(key)) {
+            counters.strippedScoreCount += 1;
+            continue;
+        }
+        if (depth === 0 && SKIPPED_HEAVY_ENVELOPE_SUBTREES.has(key)) {
+            // Still scan inside skipped subtrees in case an adversarial caller hid prose/scores there,
+            // but never copy editorial/synthesis subtrees into structural diagnostics.
+            scanAndSanitizeDiagnosticEnvelope(val, counters, depth + 1, seen);
+            continue;
+        }
+        out[key] = scanAndSanitizeDiagnosticEnvelope(val, counters, depth + 1, seen);
+    }
+    return out;
+}
+
+/**
+ * Pure optional adapter function that accepts a structural envelope (such as Anti 3's buildFourLayerEvidenceEnvelope /
+ * buildM6EvidenceBridgeSync output), strips/rejects any attempt to inject prose or numeric scores, and records only
+ * non-interpretive structural readiness diagnostics (`diagnosticsOnly: true`, `publicProseInjected: false`) while
+ * refusing to alter `sections` or `evidenceUnits`.
+ */
+export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelope) {
+    if (!synthesis || typeof synthesis !== 'object') {
+        return deepFreezeValue({
+            ok: false,
+            code: 'INVALID_SYNTHESIS_TARGET',
+            diagnosticsOnly: true,
+            publicProseInjected: false,
+            structuralDiagnostics: null,
+        });
+    }
+    const counters = { strippedProseCount: 0, strippedScoreCount: 0 };
+    const isValidEnvelope = Boolean(structuralEnvelope && typeof structuralEnvelope === 'object' && !Array.isArray(structuralEnvelope));
+    const sanitizedEnvelope = isValidEnvelope
+        ? scanAndSanitizeDiagnosticEnvelope(structuralEnvelope, counters)
+        : null;
+    const expEnv = isValidEnvelope
+        ? (structuralEnvelope.experimentalStructuralEnvelope ?? structuralEnvelope)
+        : null;
+    const structuralDiagnostics = {
+        schema: VERIFIED_STRUCTURAL_DIAGNOSTICS_SCHEMA,
+        diagnosticsOnly: true,
+        publicProseInjected: false,
+        numericScoringInjected: false,
+        sectionsAltered: false,
+        evidenceUnitsAltered: false,
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+        interpretation: null,
+        envelopeAccepted: isValidEnvelope,
+        sourceSchema: typeof structuralEnvelope?.schema === 'string'
+            ? structuralEnvelope.schema
+            : (typeof structuralEnvelope?.schemaVersion === 'string' ? structuralEnvelope.schemaVersion : null),
+        bridgeDigest: typeof structuralEnvelope?.bridgeDigest === 'string' ? structuralEnvelope.bridgeDigest : null,
+        authorityMode: typeof structuralEnvelope?.authorityMode === 'string' ? structuralEnvelope.authorityMode : 'CLOSED_DEFAULT',
+        schoolProfileId: typeof structuralEnvelope?.schoolProfileId === 'string' ? structuralEnvelope.schoolProfileId : null,
+        envelopeIsolationVerified: Boolean(structuralEnvelope?.envelopeIsolation?.valid && structuralEnvelope?.envelopeIsolation?.isolated),
+        linkageDimensionKeys: structuralEnvelope?.linkageDimensions && typeof structuralEnvelope.linkageDimensions === 'object'
+            ? Object.keys(structuralEnvelope.linkageDimensions)
+            : [],
+        experimentalEngines: {
+            formationsV3ExtStatus: typeof expEnv?.formationsV3Ext?.status === 'string' ? expEnv.formationsV3Ext.status : null,
+            trungChau60Status: typeof expEnv?.trungChau60?.status === 'string' ? expEnv.trungChau60.status : null,
+            phiTinhStatus: typeof expEnv?.phiTinh?.status === 'string' ? expEnv.phiTinh.status : null,
+            formationParityStatus: typeof expEnv?.formationParity?.status === 'string' ? expEnv.formationParity.status : null,
+            publicProseAllowed: false,
+        },
+        sanitization: {
+            proseInjectionDetected: counters.strippedProseCount > 0,
+            scoreInjectionDetected: counters.strippedScoreCount > 0,
+            strippedProseCount: counters.strippedProseCount,
+            strippedScoreCount: counters.strippedScoreCount,
+            totalStrippedCount: counters.strippedProseCount + counters.strippedScoreCount,
+            status: (counters.strippedProseCount > 0 || counters.strippedScoreCount > 0)
+                ? 'SANITIZED_INJECTION_STRIPPED'
+                : 'CLEAN_STRUCTURAL_ONLY',
+        },
+        sanitizedEnvelope,
+    };
+    return deepFreezeValue({
+        ...synthesis,
+        sections: synthesis.sections,
+        evidenceUnits: synthesis.evidenceUnits,
+        diagnosticsOnly: true,
+        publicProseInjected: false,
+        structuralDiagnostics,
+    });
+}
+
+/**
+ * Wave 5/6 Controlled M6 Synthesis builder over authorized released units.
  */
 export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, formationLinkage = null, evidenceIndex = [], active = null, releasedFormations = [] } = {}) {
     const menhThanCuc = buildMenhThanCuc(chart, byFn);
@@ -675,7 +961,24 @@ export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, 
         phucTaiQuan: phucTaiQuan.allFrameCitedUnitIds,
         tamPhuongTuChinh: tamPhuongTuChinh.citedUnitIds,
     });
-    const unresolvedAndCountervailing = buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQuan, tamPhuongTuChinh);
+    const unresolvedAndCountervailing = buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQuan, tamPhuongTuChinh, active);
+    const temporalBoundary = unresolvedAndCountervailing.temporalBoundary;
+    const unresolvedDisclosures = unresolvedAndCountervailing;
+    const sections = {
+        menhThanCuc,
+        phucTaiQuan,
+        tamPhuongTuChinh,
+        formationLinkage: controlledFormationLinkage,
+        evidenceAttribution,
+        unresolvedDisclosures,
+        unresolvedAndCountervailing,
+    };
+    const evidenceUnits = evidenceAttribution.entries;
+    const fourLayerIsolation = buildFourLayerIsolationSummary({
+        sections,
+        evidenceUnits,
+        activeAuthorityKeys: active,
+    });
     const d4GovernanceGuard = { ...D4_GOVERNANCE_GUARD };
     const d4ContractBoundary = buildD4ContractBoundary(active);
     return {
@@ -685,6 +988,11 @@ export function buildWave5ControlledSynthesis({ chart, palaces = [], byFn = {}, 
         formationLinkage: controlledFormationLinkage,
         evidenceAttribution,
         unresolvedAndCountervailing,
+        unresolvedDisclosures,
+        sections,
+        evidenceUnits,
+        temporalBoundary,
+        fourLayerIsolation,
         d4GovernanceGuard,
         d4ContractBoundary,
         controlledSynthesisPolicy: d4ContractBoundary,

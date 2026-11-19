@@ -830,6 +830,11 @@ function buildReleasedSynthesisSyncInternal(input, options = {}) {
             evidenceAttribution: wave5ControlledSynthesis.evidenceAttribution,
             countervailingGroups: palaces.flatMap((p) => p.groups.countervailing),
             unresolvedAndCountervailing: wave5ControlledSynthesis.unresolvedAndCountervailing,
+            unresolvedDisclosures: wave5ControlledSynthesis.unresolvedDisclosures,
+            sections: wave5ControlledSynthesis.sections,
+            evidenceUnits: wave5ControlledSynthesis.evidenceUnits,
+            temporalBoundary: wave5ControlledSynthesis.temporalBoundary,
+            fourLayerIsolation: wave5ControlledSynthesis.fourLayerIsolation,
             d4GovernanceGuard: wave5ControlledSynthesis.d4GovernanceGuard,
             d4ContractBoundary: wave5ControlledSynthesis.d4ContractBoundary,
             controlledSynthesisPolicy: wave5ControlledSynthesis.controlledSynthesisPolicy,
@@ -895,6 +900,10 @@ function buildReleasedSynthesisSyncInternal(input, options = {}) {
             palaces,
             wholeChart,
             wave5ControlledSynthesis,
+            sections: wave5ControlledSynthesis.sections,
+            evidenceUnits: wave5ControlledSynthesis.evidenceUnits,
+            temporalBoundary: wave5ControlledSynthesis.temporalBoundary,
+            fourLayerIsolation: wave5ControlledSynthesis.fourLayerIsolation,
         };
         return deepFreeze({ ...body, synthesisDigest: sha256Canonical(body) });
     } catch {
@@ -2424,3 +2433,27 @@ export async function buildM6EvidenceBridge(birthInput, options = {}) {
 
     return assembleBridgeFromResolvedComponents(birthInput, extracted, releasedSynthesis);
 }
+
+/**
+ * Convenience alias for building the M6 Four-Layer Evidence Envelope from a birth input or server-cast chart.
+ */
+export function buildFourLayerEvidenceEnvelope(birthOrChart, options = {}) {
+    const candidateInput = (
+        birthOrChart
+        && typeof birthOrChart === 'object'
+        && !types.isProxy(birthOrChart)
+        && Array.isArray(birthOrChart.palaces)
+        && birthOrChart.input
+        && typeof birthOrChart.input === 'object'
+    )
+        ? {
+            day: birthOrChart.input.day,
+            month: birthOrChart.input.month,
+            year: birthOrChart.input.year,
+            hour: birthOrChart.input.hour,
+            gender: birthOrChart.input.gender,
+        }
+        : birthOrChart;
+    return buildM6EvidenceBridgeSync(candidateInput, options);
+}
+
