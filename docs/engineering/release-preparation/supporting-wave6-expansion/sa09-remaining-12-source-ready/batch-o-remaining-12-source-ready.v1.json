@@ -1,0 +1,966 @@
+{
+  "schema": "b3.wave6-sa09-remaining-12-source-ready/1",
+  "subagentId": "SA-09",
+  "wave": "wave6-supporting-expansion",
+  "batchId": "batch-o-remaining-12-source-ready",
+  "status": "INVESTIGATED_AND_PACKAGED_PENDING_DECISIONS_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "odInterp01ClassicalPolarityPreserved": true,
+    "odInterp02UnsoftenedKinLongevityMoralityPreserved": true,
+    "odSrcTb01ZeroRawTanBienTextReproduced": true,
+    "thanNeverSilentlyConvertedToNatalPalaceProse": true,
+    "temporalDouJunNeverConvertedToNatalPalaceProse": true
+  },
+  "inputs": {
+    "thanAndW1LeadsAuditPath": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json",
+    "thanAndW1LeadsAuditLfSha256": "fa9dbd9b8291331c5259125fcb5b240e4ee9b70c452b99a6757f2e71ce239c77",
+    "qingHinhPath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+    "qingHinhLfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+    "qingDieuPath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+    "qingDieuLfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+    "derivedJuan2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "derivedJuan2LfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "sourceReady30DispositionPath": "docs/engineering/release-preparation/supporting-wave15-prepared-cohorts/source-ready-30-disposition.json",
+    "sourceReady30DispositionLfSha256": "d1274850c74241e8af226934b8e6a2cab2c2e8e6ebf7e5d60f1064d8782fbcd8",
+    "wave5ExtMenhCohortsPath": "docs/engineering/release-preparation/supporting-wave5-ext-menh-cohorts/wave5-ext-menh-cohorts.json",
+    "wave5ExtMenhCohortsLfSha256": "a10f026074e42830f1b2c8d96fd84da441d23d5eef7977b094b854199faa03ce",
+    "odSupThan01DraftPath": "docs/engineering/supporting-campaign/contextual-wave-2/OD-SUP-THAN-01.draft.md",
+    "odSupThan01DraftLfSha256": "bbfc3abe193afea370d32e6285554fc59e7c5ef5a1517ff9108dca19b1606d55"
+  },
+  "sourceReadyAccounting": {
+    "sourceReadyTotalCells": 99,
+    "priorPreparedCohortsThroughWave15": 99,
+    "priorPreparedDistinctCellsThroughWave15": 94,
+    "priorSourceReadyPreparedThroughWave15": 81,
+    "wave5BatchNPre553MenhCellsPrepared": 6,
+    "totalPreparedCohortsThroughWave5": 105,
+    "totalPreparedDistinctCellsThroughWave5": 100,
+    "sourceReadyPreparedCellsIn105Pool": 87,
+    "remainingSourceReadyCellsCount": 12,
+    "accountingEquation": "87 + 12 = 99",
+    "remaining12Breakdown": {
+      "odSupThan01Total": 11,
+      "group1ClassicalToanThuQaQ1bAuthoredCount": 2,
+      "group2TemporalNatalSplitDauQuanQuanLocCount": 1,
+      "group3TanBienMetadataOnlyFailClosedCount": 9,
+      "group3Q1aTanBienMenhCommaThanCount": 4,
+      "group3Q2TanBienChapterIntroCautionsCount": 5
+    },
+    "verifiedEngineCastControlsCount": 6,
+    "all12CellsAccountedFor": true
+  },
+  "cellsIndex": [
+    {
+      "cell": "thien_hinh:menh",
+      "starId": "thien_hinh",
+      "palace": "menh",
+      "group": "GROUP_1_AUTHORED_TOAN_THU_QA_Q1B_INERT",
+      "subQuestion": "Q1b",
+      "sourceTrack": "TOAN_THU_ZHU_XING_WEN_DA",
+      "authoredUnitId": "P2:thien_hinh:menh:1",
+      "disposition": "AUTHORED_INERT_CANDIDATE_PENDING_OD_SUP_THAN_01_Q1B_AND_MIAO_REVERSAL"
+    },
+    {
+      "cell": "thien_dieu:menh",
+      "starId": "thien_dieu",
+      "palace": "menh",
+      "group": "GROUP_1_AUTHORED_TOAN_THU_QA_Q1B_INERT",
+      "subQuestion": "Q1b",
+      "sourceTrack": "TOAN_THU_ZHU_XING_WEN_DA",
+      "authoredUnitId": "P2:thien_dieu:menh:1",
+      "disposition": "AUTHORED_INERT_CANDIDATE_PENDING_OD_SUP_THAN_01_Q1B"
+    },
+    {
+      "cell": "dau_quan:quan_loc",
+      "starId": "dau_quan",
+      "palace": "quan_loc",
+      "group": "GROUP_2_TEMPORAL_NATAL_SPLIT_DOSSIER",
+      "subQuestion": "D7_TEMPORAL_AND_TB_NATAL_SPLIT",
+      "sourceTrack": "J2_TEMPORAL_AND_TAN_BIEN_NATAL_SPLIT",
+      "authoredUnitId": null,
+      "disposition": "SPLIT_DOSSIER_TEMPORAL_MDC_D7_1_VS_NATAL_OD_SRC_TB_01_AND_UNDEFINED_SET"
+    },
+    {
+      "cell": "tue_pha:menh",
+      "starId": "tue_pha",
+      "palace": "menh",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q1a",
+      "sourceTrack": "TAN_BIEN",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q1A_AND_OD_SRC_TB_01"
+    },
+    {
+      "cell": "thien_ma:menh",
+      "starId": "thien_ma",
+      "palace": "menh",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q1a",
+      "sourceTrack": "TAN_BIEN",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q1A_AND_OD_SRC_TB_01"
+    },
+    {
+      "cell": "dao_hoa:menh",
+      "starId": "dao_hoa",
+      "palace": "menh",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q1a",
+      "sourceTrack": "TAN_BIEN",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q1A_AND_OD_SRC_TB_01"
+    },
+    {
+      "cell": "hong_loan:menh",
+      "starId": "hong_loan",
+      "palace": "menh",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q1a",
+      "sourceTrack": "TAN_BIEN",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q1A_AND_OD_SRC_TB_01"
+    },
+    {
+      "cell": "thai_tue:phu_the",
+      "starId": "thai_tue",
+      "palace": "phu_the",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH14",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q2_AND_OD_SRC_TB_01"
+    },
+    {
+      "cell": "tuong_quan:phu_the",
+      "starId": "tuong_quan",
+      "palace": "phu_the",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH14",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q2_AND_OD_SRC_TB_01"
+    },
+    {
+      "cell": "phuc_binh:phu_the",
+      "starId": "phuc_binh",
+      "palace": "phu_the",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH14",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q2_AND_OD_SRC_TB_01"
+    },
+    {
+      "cell": "thien_khoc:tat_ach",
+      "starId": "thien_khoc",
+      "palace": "tat_ach",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH11",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q2_AND_OD_SRC_TB_01"
+    },
+    {
+      "cell": "thien_hu:tat_ach",
+      "starId": "thien_hu",
+      "palace": "tat_ach",
+      "group": "GROUP_3_TAN_BIEN_OD_SUP_THAN_01_METADATA_ONLY",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH11",
+      "authoredUnitId": null,
+      "disposition": "METADATA_ONLY_FAIL_CLOSED_PENDING_OD_SUP_THAN_01_Q2_AND_OD_SRC_TB_01"
+    }
+  ],
+  "group1AuthoredToanThuQaQ1bCandidates": [
+    {
+      "unitId": "P2:thien_hinh:menh:1",
+      "candidateToken": "v3u-UDI6dGhpZW5faGluaDptZW5oOjE",
+      "wave2ProposalId": "SUP-CTX2:thien_hinh:menh:TT-QA",
+      "starId": "thien_hinh",
+      "palace": "menh",
+      "cell": "thien_hinh:menh",
+      "subQuestion": "Q1b",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "nativeSex": null,
+      "valence": "MIXED",
+      "domains": [
+        "CHARACTER",
+        "KIN",
+        "LONGEVITY",
+        "WEALTH",
+        "RELIGION"
+      ],
+      "requiredContracts": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q1b",
+        "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY",
+        "THIEN_HINH_MIAO_REVERSAL_UNRESOLVED"
+      ],
+      "extraBlockedOperands": [
+        "OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE",
+        "THIEN_HINH_MIAO_REVERSAL_UNRESOLVED"
+      ],
+      "sourceProvenance": {
+        "sourceKind": "TOAN_THU_ZHU_XING_WEN_DA",
+        "sourceId": "toan-thu-qing-qa-iztro-digital",
+        "editionId": "iztro-html-blob-a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "family": "TOAN_THU_QING_QA_DIGITAL",
+        "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+        "fileLfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+        "contextStartLine": 1,
+        "contextEndLine": 7,
+        "contextSpanLfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36",
+        "clauseLine": 3,
+        "clauseLfSha256": "5038ef9cbaa6454ed7c639838fd9dbe71d60ca967cf65009d04de53c5ffc9e69",
+        "clause": "天刑守命身，不為僧道定主孤刑，不夭則貧。父母兄弟不得全，二限逢之主出家，官事牢獄失財，入廟則吉。",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorialDigestSha256": "e5898f15b093525dc5fb537029dc1dcf34d46fab66d96f211fffe98f2a21840b",
+      "editorial": {
+        "paragraphs": [
+          "Theo đoạn hỏi–đáp về Thiên Hình trong Toàn Thư (bản đời Thanh), Thiên Hình giữ Mệnh, Thân thì nếu không đi tu (làm tăng hoặc đạo sĩ), sách cho là chủ cô độc, hình khắc, không yểu thì bần; cha mẹ, anh em không được toàn vẹn.",
+          "Cũng câu ấy kết rằng Thiên Hình nhập miếu thì cát."
+        ],
+        "conditionVi": "Thiên Hình tọa thủ tại cung Mệnh; câu nguồn nói Mệnh, Thân.",
+        "exclusionVi": "Câu nguồn chỉ nêu nhập miếu làm lời cát đối lại; không nêu điều kiện loại trừ khác.",
+        "cautionVi": "Sách không nói rõ lời “nhập miếu thì cát” thay thế hay chỉ giảm lời luận bất lợi, và bảng miếu của Thiên Hình khác nhau giữa các nguồn: bài ca trong Toàn Thư kể Dần, Dậu, Tuất, Mão, còn Tân Biên có Thân thay cho Tuất. Câu nguồn cũng không nói rõ cần cả Mệnh và Thân hay chỉ một. Vì vậy lời luận chưa xác định được trên một lá số, và không phải lời đoán chắc chắn cho một người.",
+        "detailVi": "Lời “không yểu thì bần” là cách nói của sách cổ về hai khả năng bất lợi, không phải dự báo về tuổi thọ hay tài sản của một cá nhân.",
+        "relationNoticeVi": "Câu tiếp theo nói về đại, tiểu hạn gặp Thiên Hình thuộc phần vận hạn, không gộp vào lời luận bản mệnh này. Các câu trong bài ca về Thiên Hình gặp Xương, Khúc, văn tinh hoặc Thiên Khốc là những điều kiện riêng.",
+        "attributionVi": "Theo lời Hy Di tiên sinh trong đoạn hỏi–đáp về Thiên Hình, Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, bản số hóa).",
+        "sourceDisclosureVi": "Diễn giải riêng câu Thiên Hình giữ Mệnh, Thân trong đoạn hỏi–đáp; giữ trọn đoạn và bài ca đi kèm làm ngữ cảnh."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "fe3467c99bcb4cfff13b63fb8b1710a5278e5dc67c18c9f822824dc7c7e6709b",
+        "conditionVi": "88d8eb5dd7f71b1f4a8f81e6f8a817e1d6fceb8368bde10dfabb7e129e1afb0a",
+        "exclusionVi": "c2577fa2e8b830a1a198df27f21355d5170088713b3da12b63a3fce65cb374ad",
+        "cautionVi": "202ae1c77cfd270f38edada7ff58ade9ffd9943ebe2a8103eebef7920c53b8ad",
+        "detailVi": "b1fc3b3132621d23aec2167b90dd19332aa838161f0801034956923d675e9f00",
+        "relationNoticeVi": "66c21664ae93f04d833a8a33aced25d27f81dcca207d51493d5a0c7e6385ada7",
+        "attributionVi": "9bbcac0be312188264d43dedd30c5a2ef608e52eb7547c480b27140e9bff159b",
+        "sourceDisclosureVi": "55b27468b8b15c7083f1b1f22030928b53e5dd480c4eee9fa4f0bba3f1e67f05"
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo đoạn hỏi–đáp về Thiên Hình trong Toàn Thư (bản đời Thanh), Thiên Hình giữ Mệnh, Thân thì nếu không đi tu (làm tăng hoặc đạo sĩ), sách cho là chủ cô độc, hình khắc, không yểu thì bần; cha mẹ, anh em không được toàn vẹn.",
+          "sourceLine": "qing-hinh.txt:3",
+          "sourceClause": "天刑守命身，不為僧道定主孤刑，不夭則貧。父母兄弟不得全，",
+          "valence": "UNFAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Cũng câu ấy kết rằng Thiên Hình nhập miếu thì cát.",
+          "sourceLine": "qing-hinh.txt:3",
+          "sourceClause": "入廟則吉。",
+          "valence": "FAVOURABLE"
+        }
+      ],
+      "thanScopeNonConflationProof": {
+        "compoundInSource": "守命身",
+        "pendingDecision": "OD-SUP-THAN-01#Q1b",
+        "thanNeverConvertedToNatalPalaceProse": true,
+        "menhAnchorTarget": "menh",
+        "thanOnlyChartBehavior": "Evaluates NO_MATCH (semantic DOES_NOT_APPLY) via HOST_ABSENT:thien_hinh@menh when Thiên Hình occupies Thân != Mệnh."
+      },
+      "p2Unit": {
+        "unitId": "P2:thien_hinh:menh:1",
+        "starId": "thien_hinh",
+        "palace": "menh",
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_OD_SUP_THAN_01_Q1B_AND_TOAN_THU_QA_SOURCE_FAMILY_AND_THIEN_HINH_MIAO_REVERSAL",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "thien_hinh"
+            },
+            {
+              "op": "unresolved",
+              "operand": "OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE"
+            },
+            {
+              "op": "unresolved",
+              "operand": "THIEN_HINH_MIAO_REVERSAL_UNRESOLVED"
+            }
+          ]
+        }
+      },
+      "engineCastControls": {
+        "unresolvedHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 10,
+            "gender": "nam"
+          },
+          "branchId": 8,
+          "branchName": "Mùi",
+          "hostPresent": true,
+          "thanBranchId": 6,
+          "thanBranchName": "Tị",
+          "thanFunctionId": "phu_the",
+          "starAtThan": false,
+          "palaceStars": [
+            "tau_thu",
+            "phong_cao",
+            "hoa_cai",
+            "bach_ho",
+            "thien_khoc",
+            "thien_hinh"
+          ],
+          "oppositeBranchId": 2,
+          "oppositeStars": [
+            "tham_lang",
+            "vu_khuc",
+            "kinh_duong",
+            "quan_phu_1ee7",
+            "tang_mon",
+            "hoa_ky"
+          ],
+          "expectedEvaluatorStatus": "UNRESOLVED",
+          "semanticDisposition": "UNRESOLVED",
+          "note": "Thiên Hình present at Mệnh (Mùi, branchId 8; Thân at Tị, branchId 6) -> fails closed UNRESOLVED on OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE and THIEN_HINH_MIAO_REVERSAL_UNRESOLVED."
+        },
+        "negativeAbsent": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": false,
+          "thanBranchId": 1,
+          "thanBranchName": "Tí",
+          "thanFunctionId": "menh",
+          "starAtThan": false,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "expectedEvaluatorStatus": "NO_MATCH",
+          "semanticDisposition": "DOES_NOT_APPLY",
+          "note": "Thiên Hình absent from Mệnh (and absent from Thân) -> evaluates NO_MATCH (semantic DOES_NOT_APPLY)."
+        },
+        "thanNotEqualMenhControl": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 14,
+            "gender": "nam"
+          },
+          "branchId": 6,
+          "branchName": "Tị",
+          "hostPresent": false,
+          "thanBranchId": 8,
+          "thanBranchName": "Mùi",
+          "thanFunctionId": "phuc_duc",
+          "starAtThan": true,
+          "thanStars": [
+            "tau_thu",
+            "hoa_cai",
+            "bach_ho",
+            "thien_khoc",
+            "thien_hinh"
+          ],
+          "palaceStars": [
+            "thien_co",
+            "hi_than",
+            "thien_viet",
+            "thien_ma",
+            "dia_giai",
+            "duong_phu",
+            "thien_phuc",
+            "tue_pha",
+            "linh_tinh",
+            "thien_hu"
+          ],
+          "oppositeBranchId": 12,
+          "oppositeStars": [
+            "thai_am",
+            "luc_si",
+            "van_khuc",
+            "phuong_cac",
+            "thien_y",
+            "giai_than",
+            "hoa_khoa",
+            "da_la",
+            "thai_tue",
+            "thien_dieu"
+          ],
+          "expectedEvaluatorStatus": "NO_MATCH",
+          "semanticDisposition": "DOES_NOT_APPLY",
+          "note": "Thiên Hình occupies Thân (Mùi, branchId 8, functionId phuc_duc) while Mệnh is at Tị (branchId 6) without Thiên Hình -> evaluates NO_MATCH (semantic DOES_NOT_APPLY), proving Thân occupancy NEVER matches a Mệnh unit."
+        }
+      },
+      "expectedStatuses": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "negativeAbsent": "NO_MATCH",
+        "thanNotEqualMenhControl": "NO_MATCH"
+      },
+      "expectedSemanticDispositions": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "negativeAbsent": "DOES_NOT_APPLY",
+        "thanNotEqualMenhControl": "DOES_NOT_APPLY"
+      }
+    },
+    {
+      "unitId": "P2:thien_dieu:menh:1",
+      "candidateToken": "v3u-UDI6dGhpZW5fZGlldTptZW5oOjE",
+      "wave2ProposalId": "SUP-CTX2:thien_dieu:menh:TT-QA",
+      "starId": "thien_dieu",
+      "palace": "menh",
+      "cell": "thien_dieu:menh",
+      "subQuestion": "Q1b",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "registrationStatus": "NOT_REGISTERED",
+      "nativeSex": null,
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHARACTER",
+        "MORALITY"
+      ],
+      "requiredContracts": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q1b",
+        "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY"
+      ],
+      "extraBlockedOperands": [
+        "OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE"
+      ],
+      "sourceProvenance": {
+        "sourceKind": "TOAN_THU_ZHU_XING_WEN_DA",
+        "sourceId": "toan-thu-qing-qa-iztro-digital",
+        "editionId": "iztro-html-blob-a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "family": "TOAN_THU_QING_QA_DIGITAL",
+        "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+        "fileLfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+        "contextStartLine": 1,
+        "contextEndLine": 10,
+        "contextSpanLfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53",
+        "clauseLine": 3,
+        "clauseLfSha256": "5775aed069e19c8d33062192081cac0411172cd5ea19d70cd6a81d0f8320ddc4",
+        "clause": "天姚守身命，心性陰毒，多疑恐、善顏色、風流多婢、主淫。",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorialDigestSha256": "74f25f5947d95f794cac7afd214c950701d9e2b3b2aa76216e9ffe7d7f7dfc89",
+      "editorial": {
+        "paragraphs": [
+          "Theo đoạn hỏi–đáp về Thiên Diêu trong Toàn Thư (bản đời Thanh), Thiên Diêu giữ Thân, Mệnh thì tâm tính âm độc, đa nghi, hay sợ, “thiện nhan sắc” (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ và chủ dâm."
+        ],
+        "conditionVi": "Thiên Diêu (Tân Biên gọi là Thiên Riêu) tọa thủ tại cung Mệnh; câu nguồn nói Thân, Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Câu nguồn không nói rõ cần cả Thân và Mệnh hay chỉ một, nên lời luận chưa được coi là áp dụng chỉ vì Thiên Diêu ở cung Mệnh. Đây là lời sách cổ về tính tình, không phải lời đoán chắc chắn cho một người.",
+        "detailVi": "Ngay sau câu này, sách ghi nhập miếu, vượng thì chủ phú quý, nhiều người hầu, ở Hợi thì có học thức; gặp ác tinh thì phá gia bại sản, vì sắc mà phạm hình; cùng các lời về gặp Tử Vi, cát tinh, Hồng Loan, Hình, Nhận, trong đó có lời về yểu chiết. Sách không nói rõ các câu tiếp theo ấy còn gắn với Thân, Mệnh hay là nghĩa chung, nên chúng không được dùng làm điều kiện hay loại trừ cho câu này.",
+        "relationNoticeVi": "Câu về khi vận hạn gặp Thiên Diêu thuộc phần vận hạn, không gộp vào lời luận bản mệnh này. Thiên Y an cùng cung với Thiên Riêu nhưng là sao riêng, không mang nghĩa này.",
+        "attributionVi": "Theo lời Hy Di tiên sinh trong đoạn hỏi–đáp về Thiên Diêu, Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, bản số hóa).",
+        "sourceDisclosureVi": "Diễn giải riêng câu Thiên Diêu giữ Thân, Mệnh trong đoạn hỏi–đáp; giữ trọn đoạn và bài ca đi kèm làm ngữ cảnh."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "ab2bd753cfe33b9fc1097209f739b6a293752904ad847e5c51ca47170928c955",
+        "conditionVi": "dc51148558314f84ed25861217bab14fb0cb44e6fa803f3616d86abb00988c17",
+        "exclusionVi": "b3930bc891a27d1ff8e0c7929fa447b8f62c2da3a42d0a9c8fcf454d68e225cf",
+        "cautionVi": "07b0f02c1d72aebddc83d506f57d312823d982eadc92cca928f112febd9e4326",
+        "detailVi": "28efa6cde9a6b15a043feeca564154babd7591a64b4132378c56c05a7adfca33",
+        "relationNoticeVi": "7c633fb99f7416cc12f1fb7f543fbc377cf6fcc5fddff45ef00ab5dbbd8e3714",
+        "attributionVi": "9d240d65794b9d93799e2393cc53cefb5dcf03bc47501ab65b62162c9ca432d9",
+        "sourceDisclosureVi": "beda2c33b02a875b688a197d1a73ffe3f648566748d6a44267ddf7a24b17ef72"
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo đoạn hỏi–đáp về Thiên Diêu trong Toàn Thư (bản đời Thanh), Thiên Diêu giữ Thân, Mệnh thì tâm tính âm độc, đa nghi, hay sợ, “thiện nhan sắc” (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ và chủ dâm.",
+          "sourceLine": "qing-dieu.txt:3",
+          "sourceClause": "天姚守身命，心性陰毒，多疑恐、善顏色、風流多婢、主淫。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "thanScopeNonConflationProof": {
+        "compoundInSource": "守身命",
+        "pendingDecision": "OD-SUP-THAN-01#Q1b",
+        "thanNeverConvertedToNatalPalaceProse": true,
+        "menhAnchorTarget": "menh",
+        "thanOnlyChartBehavior": "Evaluates NO_MATCH (semantic DOES_NOT_APPLY) via HOST_ABSENT:thien_dieu@menh when Thiên Diêu occupies Thân != Mệnh."
+      },
+      "p2Unit": {
+        "unitId": "P2:thien_dieu:menh:1",
+        "starId": "thien_dieu",
+        "palace": "menh",
+        "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+        "gate": "PENDING_OD_SUP_THAN_01_Q1B_AND_TOAN_THU_QA_SOURCE_FAMILY",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "thien_dieu"
+            },
+            {
+              "op": "unresolved",
+              "operand": "OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE"
+            }
+          ]
+        }
+      },
+      "engineCastControls": {
+        "unresolvedHostMatch": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 2,
+            "gender": "nam"
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hostPresent": true,
+          "thanBranchId": 2,
+          "thanBranchName": "Sửu",
+          "thanFunctionId": "phuc_duc",
+          "starAtThan": false,
+          "palaceStars": [
+            "vu_khuc",
+            "pha_quan",
+            "luc_si",
+            "phuong_cac",
+            "thien_y",
+            "giai_than",
+            "hoa_loc",
+            "da_la",
+            "thai_tue",
+            "linh_tinh",
+            "thien_dieu"
+          ],
+          "oppositeBranchId": 6,
+          "oppositeStars": [
+            "thien_tuong",
+            "hi_than",
+            "van_khuc",
+            "thien_viet",
+            "thien_ma",
+            "dia_giai",
+            "duong_phu",
+            "thien_phuc",
+            "tue_pha",
+            "thien_hu"
+          ],
+          "expectedEvaluatorStatus": "UNRESOLVED",
+          "semanticDisposition": "UNRESOLVED",
+          "note": "Thiên Diêu present at Mệnh (Hợi, branchId 12; Thân at Sửu, branchId 2) -> fails closed UNRESOLVED on OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE."
+        },
+        "negativeAbsent": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": "nam"
+          },
+          "branchId": 1,
+          "branchName": "Tí",
+          "hostPresent": false,
+          "thanBranchId": 1,
+          "thanBranchName": "Tí",
+          "thanFunctionId": "menh",
+          "starAtThan": false,
+          "palaceStars": [
+            "tham_lang",
+            "loc_ton",
+            "bac_si",
+            "thieu_duong",
+            "huu_bat",
+            "dao_hoa",
+            "thien_khong",
+            "hoa_ky"
+          ],
+          "oppositeBranchId": 7,
+          "oppositeStars": [
+            "tu_vi",
+            "long_duc",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_quan",
+            "phi_liem"
+          ],
+          "expectedEvaluatorStatus": "NO_MATCH",
+          "semanticDisposition": "DOES_NOT_APPLY",
+          "note": "Thiên Diêu absent from Mệnh (and absent from Thân) -> evaluates NO_MATCH (semantic DOES_NOT_APPLY)."
+        },
+        "thanNotEqualMenhControl": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 22,
+            "gender": "nam"
+          },
+          "branchId": 2,
+          "branchName": "Sửu",
+          "hostPresent": false,
+          "thanBranchId": 12,
+          "thanBranchName": "Hợi",
+          "thanFunctionId": "phu_the",
+          "starAtThan": true,
+          "thanStars": [
+            "thai_am",
+            "luc_si",
+            "van_xuong",
+            "phuong_cac",
+            "thien_y",
+            "giai_than",
+            "hoa_khoa",
+            "da_la",
+            "thai_tue",
+            "thien_dieu"
+          ],
+          "palaceStars": [
+            "cu_mon",
+            "thien_dong",
+            "phong_cao",
+            "hoa_quyen",
+            "kinh_duong",
+            "quan_phu_1ee7",
+            "tang_mon"
+          ],
+          "oppositeBranchId": 8,
+          "oppositeStars": [
+            "tau_thu",
+            "hoa_cai",
+            "bach_ho",
+            "thien_khoc",
+            "thien_hinh"
+          ],
+          "expectedEvaluatorStatus": "NO_MATCH",
+          "semanticDisposition": "DOES_NOT_APPLY",
+          "note": "Thiên Diêu occupies Thân (Hợi, branchId 12, functionId phu_the) while Mệnh is at Sửu (branchId 2) without Thiên Diêu -> evaluates NO_MATCH (semantic DOES_NOT_APPLY), proving Thân occupancy NEVER matches a Mệnh unit."
+        }
+      },
+      "expectedStatuses": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "negativeAbsent": "NO_MATCH",
+        "thanNotEqualMenhControl": "NO_MATCH"
+      },
+      "expectedSemanticDispositions": {
+        "unresolvedHostMatch": "UNRESOLVED",
+        "negativeAbsent": "DOES_NOT_APPLY",
+        "thanNotEqualMenhControl": "DOES_NOT_APPLY"
+      }
+    }
+  ],
+  "group2TemporalNatalSplitDauQuanQuanLoc": {
+    "cell": "dau_quan:quan_loc",
+    "starId": "dau_quan",
+    "palace": "quan_loc",
+    "strictNonConflationRule": "NEVER_CONVERT_TEMPORAL_J2_764_DOU_JUN_INTO_NATAL_QUAN_LOC_PROSE_AND_NEVER_REPRODUCE_RAW_TAN_BIEN_T1_3_51_TEXT",
+    "classicalTemporalWitness": {
+      "layer": "LAYER_3_TEMPORAL_ANNUAL_MONTHLY_POINTER",
+      "sourceKind": "J2",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "j2Line": 764,
+      "j2LineSha256": "c48007d509ec1822c43f5ebccb8c90b4f6310942052844e84ae5591053216bf2",
+      "verbatimClause": "鬥君遇吉其年月財官旺，逢兇忌財官不顯達，有勞祿奔波。",
+      "requiredContract": "MDC-D7/1",
+      "blockerOperand": "TEMPORAL_DOU_JUN_NOT_NATAL_PALACE",
+      "excludedFromNatalSupCtx": true,
+      "convertedToNatalPalaceProse": false,
+      "isolationNote": "J2:764 explicitly predicates annual/monthly transit prosperity and hardship ('其年月財官旺…') on the temporal 鬥君 pointer; it is strictly excluded from natal MDC-SUPCTX/1 and never rendered as ordinary natal Quan Lộc prose."
+    },
+    "tanBienNatalWitnessMetadataOnly": {
+      "layer": "LAYER_2_NATAL_PALACE_CANDIDATE_METADATA_ONLY",
+      "sourceTrack": "TAN_BIEN",
+      "evidencePath": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-51.txt",
+      "evidenceLfSha256": "1842af4e321bcd855befd2260e115be9adaeaaa842c4b86d9e58ab269cdedda5",
+      "sectionId": "T1-3.51",
+      "wave2ProposalId": "SUP-CTX2:dau_quan:quan_loc:T1-3.51",
+      "rawTanBienTextIncluded": false,
+      "requiredDecisions": [
+        "OD-SRC-TB-01",
+        "AUSPICIOUS_SET_AND_QUANTITY_THRESHOLD"
+      ],
+      "unresolvedOperands": [
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED",
+        "AUSPICIOUS_SET_AND_QUANTITY_THRESHOLD"
+      ],
+      "isolationNote": "Metadata-only pin per OD-SRC-TB-01 (zero raw Tân Biên text reproduced). Gated on OD-SRC-TB-01 local PDF page reproduction/acquisition replay and AUSPICIOUS_SET_AND_QUANTITY_THRESHOLD ruling."
+    }
+  },
+  "group3TanBienOdSupThan01MetadataDispositions": [
+    {
+      "cell": "tue_pha:menh",
+      "starId": "tue_pha",
+      "palace": "menh",
+      "subQuestion": "Q1a",
+      "sourceTrack": "TAN_BIEN",
+      "sectionId": "T1-3.62",
+      "evidencePath": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt",
+      "evidenceLfSha256": "d88ca3e9aa1d519fcd9904c62490678afa4985697664bb53f174e8addbd7ac03",
+      "wave2Proposals": [
+        "SUP-CTX2:tue_pha:menh:T1-3.62"
+      ],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q1a",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "THAN_SCOPE_MENH_COMMA_THAN",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q1a and OD-SRC-TB-01; Mệnh/Thân joint scope is never silently converted into ordinary Mệnh-only natal prose."
+    },
+    {
+      "cell": "thien_ma:menh",
+      "starId": "thien_ma",
+      "palace": "menh",
+      "subQuestion": "Q1a",
+      "sourceTrack": "TAN_BIEN",
+      "sectionId": "T1-3.30",
+      "evidencePath": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+      "evidenceLfSha256": "0c12cce3095a168f98d33040d33dabae6b41502b32c3f3fd4e2592e88d483ac1",
+      "wave2Proposals": [
+        "SUP-CTX2:thien_ma:menh:T1-3.30"
+      ],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q1a",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "THAN_SCOPE_MENH_COMMA_THAN",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q1a and OD-SRC-TB-01; unpunctuated Mệnh-Thân scope is never silently converted into ordinary Mệnh-only natal prose."
+    },
+    {
+      "cell": "dao_hoa:menh",
+      "starId": "dao_hoa",
+      "palace": "menh",
+      "subQuestion": "Q1a",
+      "sourceTrack": "TAN_BIEN",
+      "sectionId": "T1-3.36",
+      "evidencePath": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+      "evidenceLfSha256": "de12dbc85d3ef0b3f39f31a3007cf4d07a079539293425f389d02166e688bbdc",
+      "wave2Proposals": [
+        "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:male",
+        "SUP-CTX2:dao_hoa:menh:T1-3.36-L9:female",
+        "SUP-CTX2:dao_hoa:menh:T1-3.36-L11",
+        "SUP-CTX2:dao_hoa:menh:T1-3.36-L13:female"
+      ],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q1a",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "THAN_SCOPE_MENH_COMMA_THAN",
+        "UNDEFINED_SAT_TINH_SET",
+        "MEETING_RIEU_DA_KY",
+        "MEETING_BINH_TUONG_THAI",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q1a (plus L11/L13 set and meeting-zone rulings) and OD-SRC-TB-01; Mệnh/Thân clauses are never silently converted into ordinary Mệnh-only natal prose."
+    },
+    {
+      "cell": "hong_loan:menh",
+      "starId": "hong_loan",
+      "palace": "menh",
+      "subQuestion": "Q1a",
+      "sourceTrack": "TAN_BIEN",
+      "sectionId": "T1-3.36",
+      "evidencePath": "docs/engineering/release-preparation/supporting-tanbien-pairs-1/evidence/t1-3-36.txt",
+      "evidenceLfSha256": "de12dbc85d3ef0b3f39f31a3007cf4d07a079539293425f389d02166e688bbdc",
+      "wave2Proposals": [
+        "SUP-CTX2:hong_loan:menh:T1-3.36-L9:male",
+        "SUP-CTX2:hong_loan:menh:T1-3.36-L9:female",
+        "SUP-CTX2:hong_loan:menh:T1-3.36-L11",
+        "SUP-CTX2:hong_loan:menh:T1-3.36-L13:female"
+      ],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q1a",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "THAN_SCOPE_MENH_COMMA_THAN",
+        "UNDEFINED_SAT_TINH_SET",
+        "MEETING_RIEU_DA_KY",
+        "MEETING_BINH_TUONG_THAI",
+        "T1_HONG_LOAN_PLACEMENT_PROFILE_LIMIT",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q1a, Hồng Loan T1 placement ruling, and OD-SRC-TB-01; Mệnh/Thân clauses are never silently converted into ordinary Mệnh-only natal prose."
+    },
+    {
+      "cell": "thai_tue:phu_the",
+      "starId": "thai_tue",
+      "palace": "phu_the",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH14",
+      "sectionId": "T1-Ch14-Intro",
+      "evidencePath": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/chapter.txt",
+      "evidenceLfSha256": "1ac9ce129b2cb6f10415a99256804509cf758dd843faffe82b2f4c701319c182",
+      "wave2Proposals": [],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q2",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "T1_PHU_THE_CH14_CONTEXT",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q2 and OD-SRC-TB-01; Chapter 14 preface warning is never silently dropped or converted into unconditional Phu Thê natal prose."
+    },
+    {
+      "cell": "tuong_quan:phu_the",
+      "starId": "tuong_quan",
+      "palace": "phu_the",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH14",
+      "sectionId": "T1-14.27",
+      "evidencePath": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+      "evidenceLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499",
+      "wave2Proposals": [
+        "SUP-CTX2:tuong_quan:phu_the:T1-14.27:male",
+        "SUP-CTX2:tuong_quan:phu_the:T1-14.27:female"
+      ],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q2",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "T1_PHU_THE_CH14_CONTEXT",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q2 and OD-SRC-TB-01; Chapter 14 preface warning is never silently dropped or converted into unconditional Phu Thê natal prose."
+    },
+    {
+      "cell": "phuc_binh:phu_the",
+      "starId": "phuc_binh",
+      "palace": "phu_the",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH14",
+      "sectionId": "T1-14.26",
+      "evidencePath": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt",
+      "evidenceLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499",
+      "wave2Proposals": [],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q2",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "T1_PHU_THE_CH14_CONTEXT",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q2 and OD-SRC-TB-01; Chapter 14 preface warning is never silently dropped or converted into unconditional Phu Thê natal prose."
+    },
+    {
+      "cell": "thien_khoc:tat_ach",
+      "starId": "thien_khoc",
+      "palace": "tat_ach",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH11",
+      "sectionId": "T1-Ch11-Intro",
+      "evidencePath": null,
+      "evidenceLfSha256": null,
+      "wave2Proposals": [],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q2",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "T1_TAT_ACH_CH11_CONTEXT",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q2 and OD-SRC-TB-01 local PDF reproduction (PDF p.181); Chapter 11 preface warning is never silently dropped or converted into unconditional Tật Ách natal prose."
+    },
+    {
+      "cell": "thien_hu:tat_ach",
+      "starId": "thien_hu",
+      "palace": "tat_ach",
+      "subQuestion": "Q2",
+      "sourceTrack": "TAN_BIEN_CH11",
+      "sectionId": "T1-Ch11-Intro",
+      "evidencePath": null,
+      "evidenceLfSha256": null,
+      "wave2Proposals": [],
+      "requiredDecisions": [
+        "OD-SUP-THAN-01#Q2",
+        "OD-SRC-TB-01"
+      ],
+      "unresolvedOperands": [
+        "T1_TAT_ACH_CH11_CONTEXT",
+        "OD_SRC_TB_01_LOCAL_PDF_REBUILD_REQUIRED"
+      ],
+      "rawTanBienTextIncluded": false,
+      "convertedToNatalPalaceProse": false,
+      "failClosedProof": "Held metadata-only pending OD-SUP-THAN-01#Q2 and OD-SRC-TB-01 local PDF reproduction (PDF p.181); Chapter 11 preface warning is never silently dropped or converted into unconditional Tật Ách natal prose."
+    }
+  ]
+}
