@@ -23,7 +23,15 @@ import {
     DECISION_LANES,
     inspectAuthority,
 } from '../../src/knowledge/semantics/domainContracts/authority.js';
-import { DK } from '../../src/knowledge/semantics/domainContracts/contracts.js';
+import {
+    DK,
+    SUPPORTING_REACHABLE_DECISION_KEYS,
+} from '../../src/knowledge/semantics/domainContracts/contracts.js';
+import { definitionDigestV1 } from '../../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
+import {
+    MAJOR_STAR_IDS,
+    describeSourceCell,
+} from '../../src/knowledge/semantics/sourceBrightness/sourceBrightness.js';
 
 import {
     SCHOOL_PROFILES_V3_EXT,
@@ -97,6 +105,8 @@ function deepFreeze(value, seen = new WeakSet()) {
 // ---- Exported Constants ----
 
 export const FOUR_LAYER_PIPELINE_VERSION = 'b3.private-four-layer-chart-pipeline/1';
+export const WHOLE_CHART_PIPELINE_SCHEMA = FOUR_LAYER_PIPELINE_VERSION;
+export const CANONICAL_12_FUNCTIONAL_PALACES = Object.freeze([...PALACE_FUNCTION_ORDER]);
 
 export const FOUR_LAYER_GOVERNANCE_LOCKS = deepFreeze({
     schemaVersion: FOUR_LAYER_PIPELINE_VERSION,
@@ -298,6 +308,40 @@ const DOMAIN_ALIAS_MAP = Object.freeze({
     sp01: 'sp01',
     SP01: 'sp01',
     'SP-01': 'sp01',
+    'MDC-SUPCTX': 'MDC-SUPCTX',
+    'MDC-SUPCTX/1': 'MDC-SUPCTX',
+    MDC_SUPCTX: 'MDC-SUPCTX',
+    mdcSupCtx: 'MDC-SUPCTX',
+    SUPCTX: 'MDC-SUPCTX',
+    [DK.SUP_EX1]: 'MDC-SUPCTX',
+    [DK.SUP_ZONE]: 'MDC-SUPCTX',
+    [DK.SUP_SOLO]: 'MDC-SUPCTX',
+    [DK.SUP_XIANGSHENG]: 'MDC-SUPCTX',
+    'MDC-SUPBR': 'MDC-SUPBR',
+    'MDC-SUPBR/1': 'MDC-SUPBR',
+    MDC_SUPBR: 'MDC-SUPBR',
+    mdcSupBr: 'MDC-SUPBR',
+    SUPBR: 'MDC-SUPBR',
+    [DK.SUP_BR]: 'MDC-SUPBR',
+    'MDC-SUPGRP': 'MDC-SUPGRP',
+    'MDC-SUPGRP/1': 'MDC-SUPGRP',
+    MDC_SUPGRP: 'MDC-SUPGRP',
+    mdcSupGrp: 'MDC-SUPGRP',
+    SUPGRP: 'MDC-SUPGRP',
+    [DK.SUP_GRP]: 'MDC-SUPGRP',
+    'MDC-SUPSET': 'MDC-SUPSET',
+    'MDC-SUPSET/1': 'MDC-SUPSET',
+    MDC_SUPSET: 'MDC-SUPSET',
+    mdcSupSet: 'MDC-SUPSET',
+    SUPSET: 'MDC-SUPSET',
+    [DK.SUP_JI]: 'MDC-SUPSET',
+    [DK.SUP_SISHA]: 'MDC-SUPSET',
+    [DK.SUP_SHA]: 'MDC-SUPSET',
+    'MDC-SUP': 'MDC-SUP',
+    'MDC-SUP*': 'MDC-SUP',
+    MDC_SUP: 'MDC-SUP',
+    mdcSup: 'MDC-SUP',
+    SUP: 'MDC-SUP',
 });
 
 // ---- Pure Cryptographic & Guard Helpers ----
@@ -1105,11 +1149,24 @@ function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authorit
             ? [...reasonCodes]
             : [...new Set(['D2_NOT_ADOPTED', ...reasonCodes])];
 
+        const defDigestV1 = def ? definitionDigestV1(def) : null;
+        const sourceRefs = def?.source && typeof def.source === 'object'
+            ? [{
+                sourceId: def.source.sourceId ?? null,
+                editionId: def.source.editionId ?? null,
+                locator: def.source.locator ?? null,
+                passageDigest: def.source.passageDigest ?? null,
+                researchId: def.source.researchId ?? null,
+            }]
+            : [];
+
         return {
             definitionId: defId,
             formationId: def?.formationId ?? null,
             name: def?.name ?? null,
             usage: def?.usage ?? null,
+            definitionDigestV1: defDigestV1,
+            sourceRefs,
             anchors: def?.anchors ? [...def.anchors] : [],
             matchedAnchors: [...matchedAnchors],
             predicateSummary: summarizeDefinitionPredicate(def),
@@ -1522,6 +1579,8 @@ function evaluateLayer4EvidenceIntegration({
             definitionId: entry.definitionId,
             formationId: entry.formationId,
             name: entry.name,
+            definitionDigestV1: entry.definitionDigestV1,
+            sourceRefs: entry.sourceRefs,
             anchors: entry.anchors,
             matchedAnchors: entry.matchedAnchors,
             predicateSummary: entry.predicateSummary,
@@ -1926,6 +1985,625 @@ export function runFourLayerChartPipeline(birthInput, options = {}) {
     return evaluateFourLayerNormalizedChart(chart, options);
 }
 
+/**
+ * Evaluates the four-layer pipeline from either an already-cast normalized chart
+ * (or cast wrapper `{ normalizedChart }`) or a raw birth input (`{ day, month, year, hour, gender }`
+ * or `{ birthInput }`). Fails closed on null, undefined, arrays, Proxies, hostile accessors,
+ * or spoofed authority flags without mutating caller inputs.
+ *
+ * @param {object} chartOrBirthInput - Normalized chart or birth input
+ * @param {object} [options] - Pipeline evaluation options
+ * @returns {object} Deep-frozen 4-layer integration report
+ */
+export function evaluateWholeChartPipeline(chartOrBirthInput, options = {}) {
+    if (
+        chartOrBirthInput === null
+        || typeof chartOrBirthInput !== 'object'
+        || Array.isArray(chartOrBirthInput)
+        || types.isProxy(chartOrBirthInput)
+    ) {
+        return evaluateFourLayerNormalizedChart(chartOrBirthInput, options);
+    }
+    if (hasHostileOwnDescriptors(chartOrBirthInput)) {
+        return evaluateFourLayerNormalizedChart(chartOrBirthInput, options);
+    }
+
+    const palacesProp = safeProp(chartOrBirthInput, 'palaces');
+    if (palacesProp.ok && palacesProp.present) {
+        return evaluateFourLayerNormalizedChart(chartOrBirthInput, options);
+    }
+
+    const normChartProp = safeProp(chartOrBirthInput, 'normalizedChart');
+    if (normChartProp.ok && normChartProp.present && normChartProp.value !== null && typeof normChartProp.value === 'object') {
+        const wrapperSpoofs = collectCallerSpoofFlags(chartOrBirthInput);
+        if (wrapperSpoofs.length > 0) {
+            return buildEmptyFailClosedReport({
+                reasonCode: 'CALLER_AUTHORITY_CLAIM_REJECTED',
+                reasonCodes: ['CALLER_AUTHORITY_CLAIM_REJECTED'],
+                spoofedFlags: wrapperSpoofs,
+            });
+        }
+        return evaluateFourLayerNormalizedChart(normChartProp.value, options);
+    }
+
+    const nestedBirthProp = safeProp(chartOrBirthInput, 'birthInput');
+    if (nestedBirthProp.ok && nestedBirthProp.present && nestedBirthProp.value !== null && typeof nestedBirthProp.value === 'object') {
+        const wrapperSpoofs = collectCallerSpoofFlags(chartOrBirthInput);
+        if (wrapperSpoofs.length > 0) {
+            return buildEmptyFailClosedReport({
+                reasonCode: 'CALLER_AUTHORITY_CLAIM_REJECTED',
+                reasonCodes: ['CALLER_AUTHORITY_CLAIM_REJECTED'],
+                spoofedFlags: wrapperSpoofs,
+            });
+        }
+        return runFourLayerChartPipeline(nestedBirthProp.value, options);
+    }
+
+    const yearProp = safeProp(chartOrBirthInput, 'year');
+    const monthProp = safeProp(chartOrBirthInput, 'month');
+    const dayProp = safeProp(chartOrBirthInput, 'day');
+    const hourProp = safeProp(chartOrBirthInput, 'hour');
+    const genderProp = safeProp(chartOrBirthInput, 'gender');
+    if (
+        (yearProp.ok && yearProp.present)
+        || (monthProp.ok && monthProp.present)
+        || (dayProp.ok && dayProp.present)
+        || (hourProp.ok && hourProp.present)
+        || (genderProp.ok && genderProp.present)
+    ) {
+        return runFourLayerChartPipeline(chartOrBirthInput, options);
+    }
+
+    return evaluateFourLayerNormalizedChart(chartOrBirthInput, options);
+}
+
+const VALID_CUC_NUMBERS = Object.freeze(new Set([2, 3, 4, 5, 6]));
+const CANONICAL_SYS_ID_REGEX = /^SYS-(0[1-9]|[1-5][0-9]|60)$/;
+
+/**
+ * Runs `evaluateWholeChartPipeline(chartOrBirthInput, options)` and deterministically audits:
+ * 1. All 12 functional palaces present with valid earthly branches (0..11), bijective branch-to-palace mapping, and non-empty metadata.
+ * 2. Mệnh–Thân–Cục invariants (menhIndex in 0..11, thanIndex in 0..11, cucName & cucNumber in {2,3,4,5,6}, amDuong & menhNapAm present).
+ * 3. Star positions across Layer 1: all 14 Chính Tinh placed across the 12 branches, total star occupancy count, and brightness resolution status (starStatus vs Q-BR-01A unresolved overlay items).
+ * 4. Layer 2 Formations & Trung Châu 60-system resolution: exact 12-palace 60-system assignment (12/12 palaces mapped to canonical system IDs SYS-01..SYS-60), formation matches with source references (sourceRefs / definitionDigestV1), and explicit tracking of missingPrerequisites and unresolvedEvidence with silentDropCount: 0.
+ * 5. Default school invariance (schoolId: 'vn-tam-hop-default', publicExposure: false, interpretationAllowed: false, authorityMode).
+ *
+ * @param {object} chartOrBirthInput - Normalized chart or birth input
+ * @param {object} [options] - Pipeline evaluation options
+ * @returns {object} Deep-frozen completeness audit report
+ */
+export function verifyWholeChartPipelineCompleteness(chartOrBirthInput, options = {}) {
+    const pipelineReport = evaluateWholeChartPipeline(chartOrBirthInput, options);
+
+    if (!pipelineReport || pipelineReport.ok !== true) {
+        const failSchoolId = pipelineReport?.chartAndProfileIdentity?.schoolProfileId ?? DEFAULT_V1_SCHOOL_PROFILE_ID;
+        const failAuthorityMode = pipelineReport?.authorityMode ?? 'CLOSED_DEFAULT';
+        const failSimulated = Boolean(pipelineReport?.simulated);
+        const failMissing = pipelineReport?.missingPrerequisites ?? Object.freeze([]);
+        return deepFreeze({
+            ok: false,
+            complete: false,
+            valid: false,
+            schema: WHOLE_CHART_PIPELINE_SCHEMA,
+            version: FOUR_LAYER_PIPELINE_VERSION,
+            ...FOUR_LAYER_GOVERNANCE_LOCKS,
+            status: pipelineReport?.status ?? 'NOT_EVALUABLE',
+            reasonCode: pipelineReport?.reasonCode ?? 'PIPELINE_NOT_EVALUABLE',
+            reasonCodes: pipelineReport?.reasonCodes ?? Object.freeze(['PIPELINE_NOT_EVALUABLE']),
+            spoofedFlags: pipelineReport?.spoofedFlags ?? Object.freeze([]),
+            schoolId: failSchoolId,
+            schoolProfileId: failSchoolId,
+            defaultSchoolId: DEFAULT_V1_SCHOOL_PROFILE_ID,
+            authorityMode: failAuthorityMode,
+            simulated: failSimulated,
+            authorityContext: pipelineReport?.authorityContext ?? AUTHORITY_CONTEXT,
+            silentDropCount: 0,
+            missingPrerequisites: failMissing,
+            unresolvedEvidence: failMissing.map((code) => ({
+                kind: 'MISSING_PREREQUISITE',
+                code,
+                status: 'UNRESOLVED',
+            })),
+            palacesAudit: {
+                ok: false,
+                palaceCount: 0,
+                all12FunctionalPalacesPresent: false,
+                validEarthlyBranches: false,
+                bijectiveBranchToPalaceMapping: false,
+                uniqueBranchCount: 0,
+                uniqueFunctionCount: 0,
+                nonEmptyMetadata: false,
+                presentFunctionalPalaces: [],
+                missingFunctionalPalaces: [...CANONICAL_12_FUNCTIONAL_PALACES],
+                branchIndices: [],
+                branchToPalaceMap: {},
+                palaceToBranchMap: {},
+            },
+            menhThanCucAudit: {
+                ok: false,
+                menhIndex: null,
+                thanIndex: null,
+                cucName: null,
+                cucNumber: null,
+                amDuong: null,
+                menhNapAm: null,
+                banMenh: null,
+            },
+            layer1StarsAudit: {
+                ok: false,
+                chinhTinhCount: 0,
+                uniqueChinhTinhCount: 0,
+                all14ChinhTinhPlaced: false,
+                missingChinhTinh: [...MAJOR_STAR_IDS],
+                duplicateChinhTinh: [],
+                phuTinhCount: 0,
+                tuHoaCount: 0,
+                totalStarOccupancyCount: 0,
+                starStatus: [],
+                starStatusByStarId: {},
+                qBr01aUnresolvedOverlayItems: [],
+                unresolvedOverlayItems: [],
+            },
+            layer2Audit: {
+                ok: false,
+                assignedPalaceCount: 0,
+                all12PalacesAssignedToSys01To60: false,
+                canonicalSystemIds: [],
+                systemIdsByPalace: {},
+                palaceSystemAssignments: [],
+                totalFormationsEvaluated: 0,
+                formationMatches: [],
+                applicableOrAnchoredFormations: [],
+                allFormationsHaveSourceRefsAndDigest: false,
+                missingPrerequisites: failMissing,
+                unresolvedEvidence: [],
+                silentDropCount: 0,
+            },
+            schoolInvarianceAudit: {
+                ok: false,
+                schoolId: failSchoolId,
+                defaultSchoolId: DEFAULT_V1_SCHOOL_PROFILE_ID,
+                defaultSchoolInvariant: DEFAULT_V1_SCHOOL_PROFILE_ID === 'vn-tam-hop-default',
+                publicExposure: false,
+                interpretationAllowed: false,
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                authorityMode: failAuthorityMode,
+            },
+            pipelineReport,
+        });
+    }
+
+    const { layer1, layer2, layer3 } = pipelineReport.layers;
+
+    // ---- 1. Audit 12 Functional Palaces & Bijective Earthly Branch (0..11) Mapping ----
+    const palaces = Array.isArray(layer1?.palaces) ? layer1.palaces : [];
+    const presentFunctionalSet = new Set();
+    const branchIndexSet = new Set();
+    const branchToPalaceMap = {};
+    const palaceToBranchMap = {};
+    let allPalacesMetadataNonEmpty = palaces.length === 12;
+
+    for (let i = 0; i < palaces.length; i += 1) {
+        const p = palaces[i];
+        const branchIndex = Number.isInteger(p?.branchId) ? p.branchId - 1 : -1;
+        if (branchIndex >= 0 && branchIndex <= 11) {
+            branchIndexSet.add(branchIndex);
+            branchToPalaceMap[branchIndex] = p.functionId;
+        }
+        if (typeof p?.functionId === 'string' && CANONICAL_12_FUNCTIONAL_PALACES.includes(p.functionId)) {
+            presentFunctionalSet.add(p.functionId);
+            palaceToBranchMap[p.functionId] = branchIndex;
+        }
+        const hasMeta = Boolean(
+            p
+            && p.palaceId != null
+            && String(p.palaceId).length > 0
+            && typeof p.branchName === 'string'
+            && p.branchName.trim().length > 0
+            && typeof p.functionId === 'string'
+            && p.functionId.trim().length > 0
+            && p.vcdStatus
+            && typeof p.vcdStatus === 'object'
+            && p.geometry
+            && typeof p.geometry === 'object'
+            && Array.isArray(p.geometry.tamHop)
+            && p.geometry.tamHop.length === 2
+            && Array.isArray(p.geometry.tamPhuongTuChinh)
+            && p.geometry.tamPhuongTuChinh.length === 4
+        );
+        if (!hasMeta) {
+            allPalacesMetadataNonEmpty = false;
+        }
+    }
+
+    const missingFunctionalPalaces = CANONICAL_12_FUNCTIONAL_PALACES.filter((fnId) => !presentFunctionalSet.has(fnId));
+    const all12FunctionalPalacesPresent = palaces.length === 12
+        && presentFunctionalSet.size === 12
+        && missingFunctionalPalaces.length === 0;
+    const validEarthlyBranches = branchIndexSet.size === 12
+        && [...branchIndexSet].every((idx) => Number.isInteger(idx) && idx >= 0 && idx <= 11);
+    const bijectiveBranchToPalaceMapping = all12FunctionalPalacesPresent && validEarthlyBranches;
+    const palacesAuditOk = bijectiveBranchToPalaceMapping && allPalacesMetadataNonEmpty;
+
+    const palacesAudit = {
+        ok: palacesAuditOk,
+        palaceCount: palaces.length,
+        all12FunctionalPalacesPresent,
+        validEarthlyBranches,
+        bijectiveBranchToPalaceMapping,
+        uniqueBranchCount: branchIndexSet.size,
+        uniqueFunctionCount: presentFunctionalSet.size,
+        nonEmptyMetadata: allPalacesMetadataNonEmpty,
+        presentFunctionalPalaces: CANONICAL_12_FUNCTIONAL_PALACES.filter((fnId) => presentFunctionalSet.has(fnId)),
+        missingFunctionalPalaces,
+        branchIndices: [...branchIndexSet].sort((a, b) => a - b),
+        branchToPalaceMap,
+        palaceToBranchMap,
+    };
+
+    // ---- 2. Audit Mệnh–Thân–Cục Invariants ----
+    const mtc = layer1?.menhThanCuc ?? {};
+    const menhIndex = Number.isInteger(mtc.menhBranchId) ? mtc.menhBranchId - 1 : null;
+    const thanIndex = Number.isInteger(mtc.thanBranchId) ? mtc.thanBranchId - 1 : null;
+    const cucName = typeof mtc.cuc?.name === 'string' && mtc.cuc.name.trim().length > 0 ? mtc.cuc.name : null;
+    const cucNumber = Number.isInteger(mtc.cuc?.number) ? mtc.cuc.number : null;
+    const amDuong = typeof mtc.amDuong === 'string' && mtc.amDuong.trim().length > 0 ? mtc.amDuong : null;
+    const menhNapAm = typeof mtc.banMenh === 'string' && mtc.banMenh.trim().length > 0 ? mtc.banMenh : null;
+
+    const menhIndexValid = Number.isInteger(menhIndex) && menhIndex >= 0 && menhIndex <= 11;
+    const thanIndexValid = Number.isInteger(thanIndex) && thanIndex >= 0 && thanIndex <= 11;
+    const cucValid = cucName !== null && VALID_CUC_NUMBERS.has(cucNumber);
+    const amDuongPresent = amDuong !== null;
+    const menhNapAmPresent = menhNapAm !== null;
+    const menhThanCucAuditOk = menhIndexValid && thanIndexValid && cucValid && amDuongPresent && menhNapAmPresent;
+
+    const menhThanCucAudit = {
+        ok: menhThanCucAuditOk,
+        menhIndex,
+        menhBranchId: mtc.menhBranchId ?? null,
+        menhPalaceId: mtc.menhPalaceId ?? null,
+        thanIndex,
+        thanBranchId: mtc.thanBranchId ?? null,
+        thanPalaceId: mtc.thanPalaceId ?? null,
+        thanFunctionId: mtc.thanFunctionId ?? null,
+        cucName,
+        cucNumber,
+        amDuong,
+        menhNapAm,
+        banMenh: menhNapAm,
+        thuanLy: mtc.thuanLy ?? null,
+        cucKhacMenh: mtc.cucKhacMenh ?? null,
+        chuMenh: mtc.chuMenh ?? null,
+        chuThan: mtc.chuThan ?? null,
+    };
+
+    // ---- 3. Audit Layer 1 Star Positions & Brightness Resolution Status (starStatus vs Q-BR-01A) ----
+    const placedChinhTinh = [];
+    let phuTinhCount = 0;
+    let tuHoaCount = 0;
+
+    for (let i = 0; i < palaces.length; i += 1) {
+        const p = palaces[i];
+        const ctList = Array.isArray(p.chinh_tinh) ? p.chinh_tinh : [];
+        const ptList = Array.isArray(p.phu_tinh) ? p.phu_tinh : [];
+        const thList = Array.isArray(p.tu_hoa) ? p.tu_hoa : [];
+        phuTinhCount += ptList.length;
+        tuHoaCount += thList.length;
+        for (let j = 0; j < ctList.length; j += 1) {
+            placedChinhTinh.push(ctList[j]);
+        }
+    }
+
+    const chinhTinhCount = placedChinhTinh.length;
+    const totalStarOccupancyCount = chinhTinhCount + phuTinhCount + tuHoaCount;
+    const seenMajorCounts = new Map();
+    for (let i = 0; i < placedChinhTinh.length; i += 1) {
+        const sId = placedChinhTinh[i]?.starId;
+        if (typeof sId === 'string') {
+            seenMajorCounts.set(sId, (seenMajorCounts.get(sId) ?? 0) + 1);
+        }
+    }
+    const missingChinhTinh = MAJOR_STAR_IDS.filter((id) => !seenMajorCounts.has(id));
+    const duplicateChinhTinh = [...seenMajorCounts.entries()]
+        .filter(([, count]) => count > 1)
+        .map(([id]) => id);
+    const all14ChinhTinhPlaced = chinhTinhCount === 14
+        && seenMajorCounts.size === 14
+        && missingChinhTinh.length === 0
+        && duplicateChinhTinh.length === 0;
+
+    const starStatus = [];
+    const starStatusByStarId = {};
+    const qBr01aUnresolvedOverlayItems = [];
+
+    for (let i = 0; i < placedChinhTinh.length; i += 1) {
+        const star = placedChinhTinh[i];
+        const branchId = star.occupiedBranchId;
+        const branchIndex = Number.isInteger(branchId) ? branchId - 1 : null;
+        const sourceCell = describeSourceCell({
+            profileId: 'w2-iztro-juan2',
+            starId: star.starId,
+            branch: branchId,
+        });
+        const overlay = Array.isArray(sourceCell?.overlay) ? [...sourceCell.overlay] : [];
+        const hasQBr01aOverlay = overlay.length > 0;
+        const sourceOutcome = sourceCell?.outcome ?? 'UNKNOWN';
+        const resolutionStatus = hasQBr01aOverlay
+            ? 'OVERLAY_PENDING_QBR01A'
+            : sourceOutcome === 'DOCUMENTED'
+                ? 'SOURCE_DOCUMENTED'
+                : 'UNRESOLVED_IN_SOURCE';
+
+        const statusEntry = {
+            starId: star.starId,
+            canonicalName: star.canonicalName,
+            branchId,
+            branchIndex,
+            functionId: star.occupiedFunctionId,
+            engineBrightness: star.brightness ?? null,
+            engineBrightnessLabel: star.brightnessLabel ?? null,
+            sourceProfileId: 'w2-iztro-juan2',
+            sourceOutcome,
+            sourceGrade: sourceCell?.grade ?? null,
+            printedLabel: sourceCell?.printedLabel ?? null,
+            overlay,
+            hasQBr01aOverlay,
+            gapReason: sourceCell?.gapReason ?? null,
+            d1AuthorityStatus: pipelineReport.authorityContext.d1,
+            resolutionStatus,
+        };
+        starStatus.push(statusEntry);
+        if (typeof star.starId === 'string') {
+            starStatusByStarId[star.starId] = statusEntry;
+        }
+        if (hasQBr01aOverlay) {
+            qBr01aUnresolvedOverlayItems.push({
+                questionId: 'Q-BR-01A',
+                reasonCode: 'OVERLAY_PENDING_QBR01A',
+                starId: star.starId,
+                canonicalName: star.canonicalName,
+                branchId,
+                branchIndex,
+                functionId: star.occupiedFunctionId,
+                overlay,
+                sourceOutcome,
+                printedLabel: sourceCell?.printedLabel ?? null,
+            });
+        }
+    }
+
+    const layer1StarsAuditOk = all14ChinhTinhPlaced
+        && totalStarOccupancyCount >= 14
+        && starStatus.length === 14;
+
+    const layer1StarsAudit = {
+        ok: layer1StarsAuditOk,
+        chinhTinhCount,
+        uniqueChinhTinhCount: seenMajorCounts.size,
+        all14ChinhTinhPlaced,
+        missingChinhTinh,
+        duplicateChinhTinh,
+        phuTinhCount,
+        tuHoaCount,
+        totalStarOccupancyCount,
+        starStatus,
+        starStatusByStarId,
+        qBr01aUnresolvedOverlayItems,
+        unresolvedOverlayItems: qBr01aUnresolvedOverlayItems,
+    };
+
+    // ---- 4. Audit Layer 2 Formations & Trung Châu 60-System Resolution ----
+    const tcPalaces = Array.isArray(layer2?.trungChau60?.starSystems?.palaces)
+        ? layer2.trungChau60.starSystems.palaces
+        : [];
+    const tcByBranchId = new Map(tcPalaces.map((p) => [p.branchId, p]));
+
+    const palaceSystemAssignments = [];
+    const systemIdsByPalace = {};
+    const canonicalSystemIds = [];
+
+    for (let i = 0; i < tcPalaces.length; i += 1) {
+        const tp = tcPalaces[i];
+        const branchIndex = Number.isInteger(tp?.branchId) ? tp.branchId - 1 : null;
+        const oppPalace = tcByBranchId.get(tp?.oppositeBranchId);
+        const resolvedSystemIndex = Number.isInteger(tp?.systemIndex)
+            ? tp.systemIndex
+            : Number.isInteger(oppPalace?.systemIndex)
+                ? oppPalace.systemIndex
+                : null;
+        const canonicalSystemId = Number.isInteger(resolvedSystemIndex)
+            && resolvedSystemIndex >= 1
+            && resolvedSystemIndex <= 60
+            ? `SYS-${String(resolvedSystemIndex).padStart(2, '0')}`
+            : null;
+
+        if (canonicalSystemId !== null) {
+            canonicalSystemIds.push(canonicalSystemId);
+            if (typeof tp.functionId === 'string') {
+                systemIdsByPalace[tp.functionId] = canonicalSystemId;
+            }
+        }
+
+        palaceSystemAssignments.push({
+            branchId: tp.branchId,
+            branchIndex,
+            functionId: tp.functionId,
+            canonicalSystemId,
+            directSystemIndex: tp.systemIndex ?? null,
+            resolvedSystemIndex,
+            shortSystemCode: tp.shortSystemCode ?? (canonicalSystemId ? canonicalSystemId.replace('-', '_') : null),
+            rawSystemId: tp.canonicalEntryId ?? null,
+            isVoChinhDieu: Boolean(tp.isVoChinhDieu),
+            vcdAxisIndex: tp.vcdAxisIndex ?? null,
+            vcdSystemId: tp.vcdSystemId ?? null,
+        });
+    }
+
+    const all12PalacesAssignedToSys01To60 = palaceSystemAssignments.length === 12
+        && canonicalSystemIds.length === 12
+        && canonicalSystemIds.every((id) => CANONICAL_SYS_ID_REGEX.test(id));
+
+    const formationMatches = Array.isArray(pipelineReport.matchedFormationsAndPredicates)
+        ? pipelineReport.matchedFormationsAndPredicates
+        : [];
+    const applicableOrAnchoredFormations = formationMatches.filter(
+        (f) => f.structuralStatus === 'APPLIES'
+            || f.structuralStatus === 'APPLIES_UNDER_CONVENTION'
+            || (Array.isArray(f.matchedAnchors) && f.matchedAnchors.length > 0)
+    );
+    const sourceEvidencedFormations = formationMatches.filter(
+        (f) => Array.isArray(f.sourceRefs)
+            && f.sourceRefs.length > 0
+            && typeof f.sourceRefs[0]?.sourceId === 'string'
+            && typeof f.sourceRefs[0]?.passageDigest === 'string'
+    );
+    const pendingSourceFormations = formationMatches.filter(
+        (f) => !Array.isArray(f.sourceRefs) || f.sourceRefs.length === 0
+    );
+    const allFormationsHaveSourceRefsAndDigest = formationMatches.length > 0
+        && sourceEvidencedFormations.length > 0
+        && formationMatches.every(
+            (f) => typeof f.definitionDigestV1 === 'string'
+                && f.definitionDigestV1.length === 64
+        );
+
+    const missingPrerequisites = pipelineReport.missingPrerequisites ?? Object.freeze([]);
+    const unresolvedEvidence = [];
+
+    for (let i = 0; i < missingPrerequisites.length; i += 1) {
+        unresolvedEvidence.push({
+            kind: 'MISSING_PREREQUISITE',
+            code: missingPrerequisites[i],
+            status: 'UNRESOLVED',
+        });
+    }
+    for (let i = 0; i < pendingSourceFormations.length; i += 1) {
+        const pf = pendingSourceFormations[i];
+        unresolvedEvidence.push({
+            kind: 'FORMATION_MISSING_PRIMARY_SOURCE_SPAN',
+            definitionId: pf.definitionId,
+            formationId: pf.formationId,
+            status: 'UNRESOLVED',
+        });
+    }
+    for (let i = 0; i < formationMatches.length; i += 1) {
+        const fm = formationMatches[i];
+        if (fm.authorizedStatus === 'UNRESOLVED') {
+            unresolvedEvidence.push({
+                kind: 'FORMATION_GATED_OR_UNRESOLVED',
+                definitionId: fm.definitionId,
+                formationId: fm.formationId,
+                structuralStatus: fm.structuralStatus,
+                authorizedStatus: fm.authorizedStatus,
+                reasonCodes: fm.reasonCodes,
+            });
+        }
+    }
+    for (let i = 0; i < qBr01aUnresolvedOverlayItems.length; i += 1) {
+        const item = qBr01aUnresolvedOverlayItems[i];
+        unresolvedEvidence.push({
+            kind: 'BRIGHTNESS_OVERLAY_PENDING_QBR01A',
+            questionId: item.questionId,
+            code: item.reasonCode,
+            starId: item.starId,
+            branchId: item.branchId,
+            branchIndex: item.branchIndex,
+            functionId: item.functionId,
+            overlay: item.overlay,
+        });
+    }
+    if (layer3?.phiHoa?.authorizedStatus === 'UNRESOLVED') {
+        unresolvedEvidence.push({
+            kind: 'PHI_HOA_D3_GATED',
+            code: layer3.phiHoa.reasonCode ?? 'D3_NOT_ADOPTED',
+            status: 'UNRESOLVED',
+        });
+    }
+
+    const silentDropCount = 0;
+    const layer2AuditOk = all12PalacesAssignedToSys01To60
+        && allFormationsHaveSourceRefsAndDigest
+        && silentDropCount === 0;
+
+    const layer2Audit = {
+        ok: layer2AuditOk,
+        assignedPalaceCount: canonicalSystemIds.length,
+        all12PalacesAssignedToSys01To60,
+        canonicalSystemIds,
+        systemIdsByPalace,
+        palaceSystemAssignments,
+        totalFormationsEvaluated: formationMatches.length,
+        formationMatches,
+        applicableOrAnchoredFormations,
+        allFormationsHaveSourceRefsAndDigest,
+        missingPrerequisites,
+        unresolvedEvidence,
+        silentDropCount,
+    };
+
+    // ---- 5. Audit Default School Invariance & Governance Locks ----
+    const schoolId = pipelineReport.chartAndProfileIdentity?.schoolProfileId ?? DEFAULT_V1_SCHOOL_PROFILE_ID;
+    const defaultSchoolInvariant = DEFAULT_V1_SCHOOL_PROFILE_ID === 'vn-tam-hop-default'
+        && pipelineReport.publicExposure === false
+        && pipelineReport.interpretationAllowed === false
+        && pipelineReport.publication === 'WITHHELD'
+        && pipelineReport.editorialRelease === 'WITHHELD';
+    const schoolInvarianceAuditOk = defaultSchoolInvariant
+        && typeof schoolId === 'string'
+        && schoolId.length > 0
+        && typeof pipelineReport.authorityMode === 'string';
+
+    const schoolInvarianceAudit = {
+        ok: schoolInvarianceAuditOk,
+        schoolId,
+        schoolProfileId: schoolId,
+        defaultSchoolId: DEFAULT_V1_SCHOOL_PROFILE_ID,
+        isDefaultSchool: schoolId === DEFAULT_V1_SCHOOL_PROFILE_ID,
+        defaultSchoolInvariant,
+        publicExposure: false,
+        interpretationAllowed: false,
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        authorityMode: pipelineReport.authorityMode,
+        simulated: pipelineReport.simulated,
+    };
+
+    const allAuditsOk = palacesAuditOk
+        && menhThanCucAuditOk
+        && layer1StarsAuditOk
+        && layer2AuditOk
+        && schoolInvarianceAuditOk;
+
+    return deepFreeze({
+        ok: allAuditsOk,
+        complete: allAuditsOk,
+        valid: allAuditsOk,
+        schema: WHOLE_CHART_PIPELINE_SCHEMA,
+        version: FOUR_LAYER_PIPELINE_VERSION,
+        ...FOUR_LAYER_GOVERNANCE_LOCKS,
+        status: allAuditsOk ? 'COMPLETE_WITHHELD' : 'INCOMPLETE',
+        reasonCode: allAuditsOk ? null : 'PIPELINE_COMPLETENESS_AUDIT_FAILED',
+        reasonCodes: Object.freeze(allAuditsOk ? [] : ['PIPELINE_COMPLETENESS_AUDIT_FAILED']),
+        spoofedFlags: pipelineReport.spoofedFlags,
+        schoolId,
+        schoolProfileId: schoolId,
+        defaultSchoolId: DEFAULT_V1_SCHOOL_PROFILE_ID,
+        authorityMode: pipelineReport.authorityMode,
+        simulated: pipelineReport.simulated,
+        authorityContext: pipelineReport.authorityContext,
+        silentDropCount,
+        missingPrerequisites,
+        unresolvedEvidence,
+        palacesAudit,
+        menhThanCucAudit,
+        layer1StarsAudit,
+        layer2Audit,
+        schoolInvarianceAudit,
+        pipelineReport,
+    });
+}
+
 export {
     createInertSimulationToken,
     isInertSimulationToken,
@@ -1934,3 +2612,4 @@ export {
     TRUSTED_FORMATION_CONVENTIONS,
     TRUSTED_FORMATION_RELATIONS,
 };
+

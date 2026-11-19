@@ -61,9 +61,20 @@ import {
     DECISION_LANES,
     inspectAuthority,
 } from '../../src/knowledge/semantics/domainContracts/authority.js';
-import { DK } from '../../src/knowledge/semantics/domainContracts/contracts.js';
+import {
+    DK,
+    SUPPORTING_REACHABLE_DECISION_KEYS,
+} from '../../src/knowledge/semantics/domainContracts/contracts.js';
 import { castLocalChart, LOCAL_PROFILE } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
+
+// ---- Wave 5 / Wave 6 Integration Hub submodule imports ----
+import * as wholeChartPipelineMod from './wholeChartPipeline.js';
+import * as crossSchoolVerifierMod from './crossSchoolVerifier.js';
+import * as fdP328PilotMod from './fdP328Pilot.js';
+import * as temporalPilotMod from './temporalPilot.js';
+import * as m6EvidenceBridgeMod from './m6EvidenceBridge.js';
+import * as goldenChartCorpusMod from './goldenChartCorpus.js';
 
 // ---- Constants ----
 
@@ -110,8 +121,55 @@ export const INTEGRATION_HUB_GOVERNANCE_LOCKS = Object.freeze({
     defaultProfileOverrideAllowed: false,
 });
 
+export const INACTIVE_CONTRACTS = Object.freeze([
+    'D-1', 'D-2', 'D-3', 'D-4', 'D-5', 'D-7', 'SP-01',
+]);
+
+export const INACTIVE_SUPPORTING_CONTRACTS = Object.freeze([
+    'MDC-SUPCTX', 'MDC-SUPBR', 'MDC-SUPGRP', 'MDC-SUPSET',
+]);
+
+const SUPPORTING_DECISION_KEYS_BY_DOMAIN = Object.freeze({
+    'MDC-SUPCTX': Object.freeze(SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k.startsWith('MDC-SUPCTX/'))),
+    'MDC-SUPBR': Object.freeze(SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k.startsWith('MDC-SUPBR/'))),
+    'MDC-SUPGRP': Object.freeze(SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k.startsWith('MDC-SUPGRP/'))),
+    'MDC-SUPSET': Object.freeze(SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k.startsWith('MDC-SUPSET/'))),
+    'MDC-SUP': Object.freeze([...SUPPORTING_REACHABLE_DECISION_KEYS]),
+});
+
+const SUPPORTING_REACHABLE_DECISION_KEY_SET = Object.freeze(new Set(SUPPORTING_REACHABLE_DECISION_KEYS));
+
+function attachAuthorityContextMetadata(target, extraNonEnumerable = {}) {
+    const descriptors = {
+        inactiveContracts: {
+            value: INACTIVE_CONTRACTS,
+            writable: false,
+            enumerable: false,
+            configurable: false,
+        },
+        inactiveSupportingContracts: {
+            value: INACTIVE_SUPPORTING_CONTRACTS,
+            writable: false,
+            enumerable: false,
+            configurable: false,
+        },
+    };
+    const extraKeys = Object.keys(extraNonEnumerable);
+    for (let i = 0; i < extraKeys.length; i += 1) {
+        const k = extraKeys[i];
+        descriptors[k] = {
+            value: extraNonEnumerable[k],
+            writable: false,
+            enumerable: false,
+            configurable: false,
+        };
+    }
+    Object.defineProperties(target, descriptors);
+    return Object.freeze(target);
+}
+
 // Fail-closed authority context: all domain decisions default to NOT_ADOPTED.
-const AUTHORITY_CONTEXT = Object.freeze({
+const AUTHORITY_CONTEXT = attachAuthorityContextMetadata({
     d1: 'NOT_ADOPTED',
     d2: 'NOT_ADOPTED',
     d2Struct: 'NOT_ADOPTED',
@@ -127,11 +185,15 @@ const AUTHORITY_CONTEXT = Object.freeze({
     d8: 'NOT_ADOPTED',
     d8a: 'NOT_ADOPTED',
     sp01: 'NOT_ADOPTED',
+}, {
+    mdcSupCtx: 'NOT_ADOPTED',
+    mdcSupBr: 'NOT_ADOPTED',
+    mdcSupGrp: 'NOT_ADOPTED',
+    mdcSupSet: 'NOT_ADOPTED',
+    unlockedSupportingDecisionKeys: Object.freeze([]),
 });
 
-const VALID_DOMAIN_KEYS = Object.freeze(new Set(Object.keys(AUTHORITY_CONTEXT)));
-
-const DOMAIN_ALIAS_MAP = Object.freeze({
+export const DOMAIN_ALIAS_MAP = Object.freeze({
     d1: 'd1',
     D1: 'd1',
     'D-1': 'd1',
@@ -204,7 +266,55 @@ const DOMAIN_ALIAS_MAP = Object.freeze({
     sp01: 'sp01',
     SP01: 'sp01',
     'SP-01': 'sp01',
+    'MDC-SUPCTX': 'MDC-SUPCTX',
+    'MDC-SUPCTX/1': 'MDC-SUPCTX',
+    MDC_SUPCTX: 'MDC-SUPCTX',
+    mdcSupCtx: 'MDC-SUPCTX',
+    SUPCTX: 'MDC-SUPCTX',
+    [DK.SUP_EX1]: 'MDC-SUPCTX',
+    [DK.SUP_ZONE]: 'MDC-SUPCTX',
+    [DK.SUP_SOLO]: 'MDC-SUPCTX',
+    [DK.SUP_XIANGSHENG]: 'MDC-SUPCTX',
+    'MDC-SUPBR': 'MDC-SUPBR',
+    'MDC-SUPBR/1': 'MDC-SUPBR',
+    MDC_SUPBR: 'MDC-SUPBR',
+    mdcSupBr: 'MDC-SUPBR',
+    SUPBR: 'MDC-SUPBR',
+    [DK.SUP_BR]: 'MDC-SUPBR',
+    'MDC-SUPGRP': 'MDC-SUPGRP',
+    'MDC-SUPGRP/1': 'MDC-SUPGRP',
+    MDC_SUPGRP: 'MDC-SUPGRP',
+    mdcSupGrp: 'MDC-SUPGRP',
+    SUPGRP: 'MDC-SUPGRP',
+    [DK.SUP_GRP]: 'MDC-SUPGRP',
+    'MDC-SUPSET': 'MDC-SUPSET',
+    'MDC-SUPSET/1': 'MDC-SUPSET',
+    MDC_SUPSET: 'MDC-SUPSET',
+    mdcSupSet: 'MDC-SUPSET',
+    SUPSET: 'MDC-SUPSET',
+    [DK.SUP_JI]: 'MDC-SUPSET',
+    [DK.SUP_SISHA]: 'MDC-SUPSET',
+    [DK.SUP_SHA]: 'MDC-SUPSET',
+    'MDC-SUP': 'MDC-SUP',
+    'MDC-SUP*': 'MDC-SUP',
+    MDC_SUP: 'MDC-SUP',
+    mdcSup: 'MDC-SUP',
+    SUP: 'MDC-SUP',
 });
+
+const VALID_DOMAIN_KEYS = Object.freeze(new Set([
+    ...Object.keys(AUTHORITY_CONTEXT),
+    'MDC-SUPCTX',
+    'MDC-SUPBR',
+    'MDC-SUPGRP',
+    'MDC-SUPSET',
+    'MDC-SUP',
+    'mdcSupCtx',
+    'mdcSupBr',
+    'mdcSupGrp',
+    'mdcSupSet',
+    'mdcSup',
+]));
 
 const CARRIER_OPTION_KEYS = Object.freeze([
     'authorityCapability',
@@ -299,6 +409,31 @@ function collectCallerSpoofFlags(value) {
     return [...found].sort();
 }
 
+function recordSimulatedDomainAndDecisions(rawItem, domainSet, supportingDecisionKeySet) {
+    const mapped = DOMAIN_ALIAS_MAP[rawItem];
+    if (!mapped) return;
+    if (mapped === 'MDC-SUP') {
+        domainSet.add('MDC-SUP');
+        domainSet.add('MDC-SUPCTX');
+        domainSet.add('MDC-SUPBR');
+        domainSet.add('MDC-SUPGRP');
+        domainSet.add('MDC-SUPSET');
+        for (let i = 0; i < SUPPORTING_REACHABLE_DECISION_KEYS.length; i += 1) {
+            supportingDecisionKeySet.add(SUPPORTING_REACHABLE_DECISION_KEYS[i]);
+        }
+        return;
+    }
+    domainSet.add(mapped);
+    if (SUPPORTING_REACHABLE_DECISION_KEY_SET.has(rawItem)) {
+        supportingDecisionKeySet.add(rawItem);
+    } else if (Object.hasOwn(SUPPORTING_DECISION_KEYS_BY_DOMAIN, mapped)) {
+        const keys = SUPPORTING_DECISION_KEYS_BY_DOMAIN[mapped];
+        for (let i = 0; i < keys.length; i += 1) {
+            supportingDecisionKeySet.add(keys[i]);
+        }
+    }
+}
+
 /**
  * Mints an immutable, WeakSet-tracked inert simulation token for private testing.
  * Rejects any simSpec containing spoofed authority flags, accessors, or proxies.
@@ -312,6 +447,7 @@ export function createInertSimulationToken(simSpec = {}) {
     }
 
     const domainSet = new Set();
+    const supportingDecisionKeySet = new Set();
     const ownKeys = Object.getOwnPropertyNames(simSpec);
 
     for (let i = 0; i < ownKeys.length; i += 1) {
@@ -323,7 +459,7 @@ export function createInertSimulationToken(simSpec = {}) {
         if (!prop.ok) {
             throw new RangeError(`SPOOFED_AUTHORITY_FORBIDDEN:${key}`);
         }
-        if (key === 'domains' || key === 'decisions') {
+        if (key === 'domains' || key === 'decisions' || key === 'unlockedDomains' || key === 'unlockedDecisions') {
             const list = prop.value;
             if (!Array.isArray(list) || types.isProxy(list) || Object.getPrototypeOf(list) !== Array.prototype) {
                 throw new RangeError('INVALID_SIMULATION_DOMAINS');
@@ -337,7 +473,7 @@ export function createInertSimulationToken(simSpec = {}) {
                 if (typeof rawItem !== 'string' || !Object.hasOwn(DOMAIN_ALIAS_MAP, rawItem)) {
                     throw new RangeError(`INVALID_SIMULATION_DOMAIN:${String(rawItem)}`);
                 }
-                domainSet.add(DOMAIN_ALIAS_MAP[rawItem]);
+                recordSimulatedDomainAndDecisions(rawItem, domainSet, supportingDecisionKeySet);
             }
             continue;
         }
@@ -346,20 +482,29 @@ export function createInertSimulationToken(simSpec = {}) {
                 throw new RangeError(`INVALID_SIMULATION_DOMAIN_VALUE:${key}`);
             }
             if (prop.value === true) {
-                domainSet.add(key);
+                recordSimulatedDomainAndDecisions(key, domainSet, supportingDecisionKeySet);
             }
             continue;
         }
         throw new RangeError(`SPOOFED_AUTHORITY_FORBIDDEN:${key}`);
     }
 
+    const sortedDomains = Object.freeze([...domainSet].sort());
+    const sortedSupportingDecisionKeys = Object.freeze([...supportingDecisionKeySet].sort());
+
     const token = deepFreeze({
         __inertSimulationToken: true,
-        domains: Object.freeze([...domainSet].sort()),
+        domains: sortedDomains,
+        unlockedDomains: sortedDomains,
+        unlockedDecisionKeys: sortedSupportingDecisionKeys,
+        supportingDecisionKeys: sortedSupportingDecisionKeys,
+        decisions: sortedSupportingDecisionKeys,
         authorityMode: 'SIMULATED_PRIVATE_INERT',
         simulated: true,
         publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
         interpretationAllowed: false,
+        publicExposure: false,
     });
     MINTED_SIMULATION_TOKENS.add(token);
     return token;
@@ -426,7 +571,7 @@ export function deriveAuthorityScopeFromDecisions(keysInput, lanesInput) {
 
     const sp01 = 'NOT_ADOPTED';
 
-    return Object.freeze({
+    return attachAuthorityContextMetadata({
         d1,
         d2,
         d2Struct,
@@ -442,6 +587,12 @@ export function deriveAuthorityScopeFromDecisions(keysInput, lanesInput) {
         d8,
         d8a,
         sp01,
+    }, {
+        mdcSupCtx: 'NOT_ADOPTED',
+        mdcSupBr: 'NOT_ADOPTED',
+        mdcSupGrp: 'NOT_ADOPTED',
+        mdcSupSet: 'NOT_ADOPTED',
+        unlockedSupportingDecisionKeys: Object.freeze([]),
     });
 }
 
@@ -468,7 +619,25 @@ function buildSimulatedAuthorityContext(domainSet) {
     const d8a = has('d8a') ? 'SIMULATED_INERT' : 'NOT_ADOPTED';
     const sp01 = has('sp01') ? 'SIMULATED_INERT' : 'NOT_ADOPTED';
 
-    return Object.freeze({
+    const mdcSupCtx = (has('MDC-SUPCTX') || has('MDC-SUP')) ? 'SIMULATED_INERT' : 'NOT_ADOPTED';
+    const mdcSupBr = (has('MDC-SUPBR') || has('MDC-SUP')) ? 'SIMULATED_INERT' : 'NOT_ADOPTED';
+    const mdcSupGrp = (has('MDC-SUPGRP') || has('MDC-SUP')) ? 'SIMULATED_INERT' : 'NOT_ADOPTED';
+    const mdcSupSet = (has('MDC-SUPSET') || has('MDC-SUP')) ? 'SIMULATED_INERT' : 'NOT_ADOPTED';
+    const unlockedSupSet = new Set();
+    if (mdcSupCtx === 'SIMULATED_INERT') {
+        for (const k of SUPPORTING_DECISION_KEYS_BY_DOMAIN['MDC-SUPCTX']) unlockedSupSet.add(k);
+    }
+    if (mdcSupBr === 'SIMULATED_INERT') {
+        for (const k of SUPPORTING_DECISION_KEYS_BY_DOMAIN['MDC-SUPBR']) unlockedSupSet.add(k);
+    }
+    if (mdcSupGrp === 'SIMULATED_INERT') {
+        for (const k of SUPPORTING_DECISION_KEYS_BY_DOMAIN['MDC-SUPGRP']) unlockedSupSet.add(k);
+    }
+    if (mdcSupSet === 'SIMULATED_INERT') {
+        for (const k of SUPPORTING_DECISION_KEYS_BY_DOMAIN['MDC-SUPSET']) unlockedSupSet.add(k);
+    }
+
+    return attachAuthorityContextMetadata({
         d1,
         d2,
         d2Struct,
@@ -484,6 +653,12 @@ function buildSimulatedAuthorityContext(domainSet) {
         d8,
         d8a,
         sp01,
+    }, {
+        mdcSupCtx,
+        mdcSupBr,
+        mdcSupGrp,
+        mdcSupSet,
+        unlockedSupportingDecisionKeys: Object.freeze([...unlockedSupSet].sort()),
     });
 }
 
@@ -1264,4 +1439,121 @@ export {
     runE2eStructuralDemonstration,
 } from './e2eDemonstration.js';
 
+export {
+    SUPPORTING_REACHABLE_DECISION_KEYS,
+};
 
+// ---- Wave 5 / Wave 6 Integration Hub Barrel Exports ----
+
+// 1. wholeChartPipeline.js
+export {
+    WHOLE_CHART_PIPELINE_SCHEMA,
+    CANONICAL_12_FUNCTIONAL_PALACES,
+    evaluateWholeChartPipeline,
+    verifyWholeChartPipelineCompleteness,
+    FOUR_LAYER_PIPELINE_VERSION,
+    FOUR_LAYER_GOVERNANCE_LOCKS,
+    evaluateFourLayerNormalizedChart,
+    runFourLayerChartPipeline,
+} from './wholeChartPipeline.js';
+
+// 2. crossSchoolVerifier.js
+export {
+    CROSS_SCHOOL_VERIFIER_VERSION,
+    CROSS_SCHOOL_VERIFIER_VERSION as CROSS_SCHOOL_VERIFIER_SCHEMA,
+    FOUR_SCHOOL_IDS,
+    FOUR_SCHOOL_IDS as SUPPORTED_SCHOOL_IDS,
+    DIFFERENCE_TAXONOMY,
+    DIFFERENCE_TAXONOMY as DISPUTED_CROSS_SCHOOL_DIMENSIONS,
+    LEGITIMATE_SCHOOL_SCOPES,
+    verifyCrossSchoolChart,
+    verifyCrossSchoolChart as evaluateCrossSchoolComparison,
+    auditCrossSchoolCatalogDisputes,
+    auditCrossSchoolCatalogDisputes as verifySchoolIsolationAndQuarantine,
+    verifyImplementationParityWithProbe,
+} from './crossSchoolVerifier.js';
+
+// 3. fdP328Pilot.js
+export {
+    FD_P3_28_PILOT_VERSION,
+    FD_P3_28_PILOT_VERSION as FD_P3_28_PILOT_SCHEMA,
+    FD_P3_28_DEFINITION_ID,
+    FD_P3_28_DEFINITION_ID as FD_P3_28_PILOT_ID,
+    FD_P3_28_FORMATION_ID,
+    FD_P3_28_FORMATION_NAME,
+    FD_P3_28_LOCATOR,
+    FD_P3_28_CANDIDATE_ID,
+    FD_P3_28_SUPERSEDED_CANDIDATE_ID,
+    FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1,
+    FD_P3_28_EXPECTED_PASSAGE_DIGEST,
+    FD_P3_28_EXPECTED_DECISION_SHA256,
+    FD_P3_28_EXPECTED_DEFINITION_DIGEST_DRAFT,
+    FD_P3_28_SPAN_PATH,
+    FD_P3_28_DECISION_PATH,
+    FD_P3_28_CANDIDATE_PATH,
+    FD_P3_28_SUPERSEDED_CANDIDATE_PATH,
+    FD_P3_28_PILOT_GOVERNANCE_LOCKS,
+    FD_P3_28_PILOT_WITNESSES,
+    FD_P3_28_PILOT_WITNESSES as FD_P3_28_WITNESS_CATALOG,
+    inspectFdP328PilotArtifacts,
+    evaluateFdP328OnChart,
+    runFdP328PilotDemonstration,
+    runFdP328PilotDemonstration as verifyFdP328PilotReadiness,
+} from './fdP328Pilot.js';
+export const FD_P3_28_UNIT_ID = 'P3:formation:phiem_thuy_dao_hoa:1';
+export const FD_P3_28_PINNED_DIGESTS = Object.freeze({
+    definitionDigestV1: '3bfde274f7fa7a02ab8aa5e61e992978d8e878015ed7bfccbb78c05f9be27a0b',
+    passageDigest: '82b1bb7aa7a05543e069d5ba053ed8972c38f861175be356108b2cd2284c0435',
+    decisionSha256: 'f50e46fc166c55c927d03ed886b68115f0b3dd931838d9ff7048cc23965f2b63',
+});
+
+// 4. temporalPilot.js
+export {
+    TEMPORAL_PILOT_VERSION,
+    TEMPORAL_PILOT_VERSION as TEMPORAL_PILOT_SCHEMA,
+    TEMPORAL_VECTORS_SCHEMA,
+    TEMPORAL_PILOT_GOVERNANCE_LOCKS,
+    TEMPORAL_PILOT_GOVERNANCE_LOCKS as TEMPORAL_AUTHORITY_KEYS,
+    evaluateTemporalPilotOnChart,
+    evaluateTemporalPilotOnChart as evaluateFiveStageTemporalPilot,
+    runTemporalPilotVectorVerification,
+    runTemporalPilotVectorVerification as verifyTemporalBoundaryScenarios,
+    runTemporalVectorSuite,
+} from './temporalPilot.js';
+export const TEMPORAL_FORBIDDEN_CLAIMS = Object.freeze([
+    'datedEvents',
+    'exactTimestampPrediction',
+    'fatalisticCertainty',
+    'numericalScoring',
+]);
+
+// 5. m6EvidenceBridge.js
+export {
+    M6_EVIDENCE_BRIDGE_VERSION,
+    M6_EVIDENCE_BRIDGE_VERSION as M6_EVIDENCE_BRIDGE_SCHEMA,
+    M6_BRIDGE_GOVERNANCE_LOCKS,
+    REQUIRED_LINKAGE_DIMENSIONS,
+    propagateUnknowns,
+    verifyM6EnvelopeIsolation,
+    verifyM6EnvelopeIsolation as verifyM6BridgeIsolationInvariants,
+    buildM6EvidenceBridgeSync,
+    buildM6EvidenceBridgeSync as evaluateM6ControlledBridge,
+    buildM6EvidenceBridge,
+} from './m6EvidenceBridge.js';
+export const M6_ENVELOPE_KINDS = Object.freeze({
+    RELEASED_EDITORIAL_ENVELOPE: 'RELEASED_EDITORIAL_ENVELOPE',
+    EXPERIMENTAL_STRUCTURAL_ENVELOPE: 'EXPERIMENTAL_STRUCTURAL_ENVELOPE',
+});
+
+// 6. goldenChartCorpus.js
+export {
+    GOLDEN_CORPUS_VERSION,
+    GOLDEN_CORPUS_VERSION as GOLDEN_CORPUS_SCHEMA,
+    GOLDEN_CORPUS_GOVERNANCE_LOCKS,
+    GOLDEN_CORPUS_DIMENSIONS,
+    GOLDEN_CORPUS_DIMENSIONS as GOLDEN_CORPUS_CATEGORIES,
+    getGoldenChartCorpus,
+    getGoldenChartCorpus as GOLDEN_CHART_CORPUS_V1,
+    evaluateGoldenCorpusEntry,
+    verifyGoldenChartCorpus,
+} from './goldenChartCorpus.js';
