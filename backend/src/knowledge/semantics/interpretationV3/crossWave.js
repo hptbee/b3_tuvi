@@ -107,27 +107,65 @@ export function planCrossWave(members) {
             crossRegistryEdges: crossRegistry.length, missingPeers: missing.length, multiRegistryUnits: multi.length}});
 }
 
+const PLAN_CACHE_ROOT = { next: new WeakMap(), value: null };
+
 function planRegistries(registryHandles) {
     if (!Array.isArray(registryHandles) || registryHandles.length < 1 || registryHandles.length > CROSS_WAVE_LIMITS.registries
         || new Set(registryHandles).size !== registryHandles.length) fail('CROSS_WAVE_INVALID_REGISTRY_LIST');
+    const cacheable = registryHandles.every(h => h && typeof h === 'object');
+    if (cacheable) {
+        let cur = PLAN_CACHE_ROOT;
+        for (const h of registryHandles) {
+            cur = cur?.next.get(h);
+            if (!cur) break;
+        }
+        if (cur?.value) return cur.value;
+    }
     const registries = registryHandles.map(h => p2RegistryMembers(h)); // throws P2_UNREGISTERED_INTEGRATION for anything else
     if (new Set(registries.map(r => r.registryId)).size !== registries.length) fail('CROSS_WAVE_DUPLICATE_REGISTRY');
     const members = registries.flatMap(registry => registry.handles.map(handle => {
         const data = inspectPreparedP2Unit(handle); if (!data) fail('P2_UNPREPARED_UNIT');
         return {unitId: data.unit.unitId, registryId: registry.registryId, handle, relations: data.relations};
     }));
-    return {registries, plan: planCrossWave(members)};
+    const out = Object.freeze({registries: Object.freeze(registries), plan: planCrossWave(members)});
+    if (cacheable) {
+        let node = PLAN_CACHE_ROOT;
+        for (const h of registryHandles) {
+            let nextNode = node.next.get(h);
+            if (!nextNode) {
+                nextNode = { next: new WeakMap(), value: null };
+                node.next.set(h, nextNode);
+            }
+            node = nextNode;
+        }
+        node.value = out;
+    }
+    return out;
 }
 
-function evaluateFull(registryHandles, chartHandle, expectedRevision, domain = null) {
+function evaluateFull(registryHandles, chartHandle, expectedRevision, domain = null, targetCells = null) {
     const context = inspectV3Chart(chartHandle); if (!context) fail('P2_UNPREPARED_INTEGRATION');
     if (expectedRevision !== undefined && expectedRevision !== context.contextId) fail('CROSS_WAVE_REVISION_MISMATCH');
     const {registries, plan} = planRegistries(registryHandles);
     if (!plan.valid) return {context, registries, plan, valid: false, errors: plan.errors, results: new Map(), batches: 0};
     const byId = new Map(plan.units.map(u => [u.unitId, u]));
+    // Connected components of target cells stay self-contained under Rule E because every relation edge lies within one component.
+    const targetUnitIds = Array.isArray(targetCells) && targetCells.length > 0
+        ? new Set(registryHandles.flatMap(handle =>
+            p2IntegrationUnits(handle)
+                .filter(record => targetCells.some(c => c.palaceId === record.palaceId && c.starId === record.starId))
+                .map(record => record.unitId)))
+        : null;
+    let selectedComponents = targetUnitIds
+        ? plan.components.filter(component => component.unitIds.some(id => targetUnitIds.has(id)))
+        : plan.components;
+    if (targetUnitIds && selectedComponents.length === 0 && plan.components.length > 0) {
+        // Retain one non-empty component so capability/chart validation remains identical and fail-closed even for unmapped cells.
+        selectedComponents = plan.components.slice(0, 1);
+    }
     // Deterministic packing of whole components into <=512-handle batches; packing never splits a component.
     const bins = [];
-    for (const component of plan.components) {
+    for (const component of selectedComponents) {
         const last = bins.at(-1);
         if (last && last.size + component.size <= CROSS_WAVE_LIMITS.batch) {last.ids.push(...component.unitIds); last.size += component.size;}
         else bins.push({ids: [...component.unitIds], size: component.size});
@@ -212,7 +250,7 @@ export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {c
         seen.add(key);
     }
     // `capability` (optional): an owner domain-contract capability; undefined keeps the default evaluation byte for byte.
-    const run = evaluateFull(registryHandles, chartHandle, expectedRevision, capability === undefined ? null : {capability, calendarCertainty}), head = runHead(run);
+    const run = evaluateFull(registryHandles, chartHandle, expectedRevision, capability === undefined ? null : {capability, calendarCertainty}, cells), head = runHead(run);
     const projected = cells.map(c => projectCell(run, registryHandles, head, c.palaceId, c.starId, calendarCertainty));
     return freeze({schemaVersion: CROSS_WAVE_CELLS_SCHEMA, valid: run.valid, errors: run.errors, state: run.valid && calendarCertainty === 'COMPUTED' ? 'evaluated' : 'not_evaluable',
         ...head, cells: projected, method: 'NONE', publication: 'WITHHELD'});

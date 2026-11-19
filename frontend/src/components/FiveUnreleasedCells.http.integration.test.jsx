@@ -10,7 +10,7 @@ import userEvent from '@testing-library/user-event';
 import TuViChart from './TuViChart';
 import {mapChart} from '../tuvi/chartModel';
 import {functionPalaceId} from '../tuvi/contextualInterpretations';
-const cells=[['thai_duong','menh',1,2],['vu_khuc','quan_loc',1,14],['thai_am','tai_bach',2,0],['tham_lang','phu_the',1,0],['thien_co','no_boc',1,8]];
+const cells=[['thien_luong','phuc_duc',1,2],['that_sat','dien_trach',1,2],['tham_lang','tat_ach',2,18],['thien_luong','tat_ach',1,4],['that_sat','tai_bach',1,4]];
 const birth=(day,hour)=>({year:1993,month:3,day,hour,gender:1});
 const artifact=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
 let child,host;const exchanges=[];
@@ -38,6 +38,6 @@ it.each(cells)('canonical %s / %s stays unavailable on an actual host chart and 
  await waitFor(()=>expect(exchanges.slice(beforeRender).filter(x=>x.pathname==='/api/released-interpretations/v3').length).toBeGreaterThan(0));
  const sent=exchanges.slice(beforeRender).filter(x=>x.pathname==='/api/released-interpretations/v3').at(-1);expect(sent.request).toEqual({input,selection});expect(JSON.stringify(sent.request)).not.toContain('PRIVATE_SENTINEL');absent(sent.body,selection);
 },20000);
-// No registered record exists for these cells: no-match precedes calendar evaluation in this runtime.
-it.each(cells)('uncertain input cannot expose unregistered %s / %s content',async(starId,palaceId)=>{const selection={starId,palaceId},input={year:1967,month:7,day:20,hour:6,gender:1};const chart=await(await post('/api/charts/generate',input)).json();expect(chart.calendar.certainty).toBe('BOUNDARY_UNCERTAIN');absent(await(await post('/api/released-interpretations/v3',{input,selection})).json(),selection);});
+// Boundary-uncertain natal dates fail closed at calendar validation before reading selection evaluation.
+it.each(cells)('uncertain input cannot expose unregistered %s / %s content',async(starId,palaceId)=>{const selection={starId,palaceId},input={year:1967,month:7,day:20,hour:6,gender:1};const chart=await(await post('/api/charts/generate',input)).json();expect(chart.calendar.certainty).toBe('BOUNDARY_UNCERTAIN');absent(await(await post('/api/released-interpretations/v3',{input,selection})).json(),selection,'not_evaluable');});
 it('rejects forged private selectors instead of activating any unreleased cell',async()=>{const selection={starId:'thai_duong',palaceId:'menh'};for(const extra of [{unitId:'P2:thai_duong:menh:20a'},{registry:{}},{approved:true},{chart:{}}]){const res=await post('/api/released-interpretations/v3',{input:birth(1,2),selection,...extra});expect(res.status).toBe(400);expect(JSON.stringify(await res.json())).not.toMatch(/reviewer|sourceRevision|P2:|predicate/);}});

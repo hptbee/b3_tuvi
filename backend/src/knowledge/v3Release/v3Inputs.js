@@ -1704,8 +1704,23 @@ export const v3QaSpansOf=qaLines=>{
  }
  return out;
 };
+let activeTextMemo=null;
+function textMetaOf(memo,raw){
+ let m=memo?.get(raw);
+ if(!m){
+  const sha256=sha256Hex(raw),lf=raw.replaceAll('\r\n','\n'),lfSha256=lf===raw?sha256:sha256Hex(lf);
+  m={sha256,lf,lfSha256,lines:null,parsed:undefined,hasParsed:false};
+  if(memo&&raw.length>=256)memo.set(raw,m);
+ }
+ return m;
+}
 export function derivePreparedPalaceCohort(readRaw,cohort){
- const read=p=>{const text=readRaw(p);if(typeof text!=='string')throw Error('P2_COHORT_MISSING_SOURCE');return text.replaceAll('\r\n','\n');};
+ const memo=activeTextMemo??new Map();
+ const rawCache=new Map();
+ const readCachedRaw=p=>{if(!rawCache.has(p))rawCache.set(p,readRaw(p));return rawCache.get(p);};
+ const readMeta=p=>{const raw=readCachedRaw(p);if(typeof raw!=='string')throw Error('P2_COHORT_MISSING_SOURCE');return textMetaOf(memo,raw);};
+ const read=p=>readMeta(p).lf;
+ const parseJson=p=>{const m=readMeta(p);if(!m.hasParsed){m.parsed=parseStrictJson(m.lf);m.hasParsed=true;}return m.parsed;};
 
  const config=id=>{if(!Object.hasOwn(PREPARED_PALACE_SOURCES,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...PREPARED_PALACE_SOURCES[id],dir:'docs/engineering/release-preparation/'+id};};
  const sourcePath='docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',relationPath=V3_SOURCE_PATHS.relations;
@@ -1713,15 +1728,15 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  const semantic=semanticUnit;
  const selected=config(cohort);
  const qaSpans=v3QaSpansOf(selected.qaLines);
- const c=parseStrictJson(read(selected.dir+'/candidates.authored.json'));
+ const c=parseJson(selected.dir+'/candidates.authored.json');
  const unitsPin=selected.units??{path:V3_SOURCE_PATHS.units,sha256:V3_REF001_COHORTS[0].unitsSha256};
- const packet=parseStrictJson(read(unitsPin.path));
- const source=parseStrictJson(read(V3_SOURCE_PATHS.sourceDescriptor)).sources.J2;
+ const packet=parseJson(unitsPin.path);
+ const source=parseJson(V3_SOURCE_PATHS.sourceDescriptor).sources.J2;
  if(source.path!==sourcePath)fail('SOURCE_SCOPE');
- const context={source,sourceText:read(source.path),p1Conventions:parseStrictJson(read('docs/knowledge/research/v3-domain-rulings-p1/conventions.json')),p2Conventions:parseStrictJson(read('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json'))};
+ const context={source,sourceText:read(source.path),p1Conventions:parseJson('docs/knowledge/research/v3-domain-rulings-p1/conventions.json'),p2Conventions:parseJson('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json')};
  const v2=c.schema==='b3.v3-wave-editorial-candidates/2';
  if(!['b3.v3-wave-editorial-candidates/1','b3.v3-wave-editorial-candidates/2'].includes(c.schema)||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
- if(c.unitsRef.sha256!==unitsPin.sha256||c.unitsRef.path!==unitsPin.path||sha256Hex(read(c.unitsRef.path))!==c.unitsRef.sha256)fail('PACKET_PIN');
+ if(c.unitsRef.sha256!==unitsPin.sha256||c.unitsRef.path!==unitsPin.path||readMeta(c.unitsRef.path).lfSha256!==c.unitsRef.sha256)fail('PACKET_PIN');
  if(new Set(c.sources.map(s=>s.id)).size!==c.sources.length)fail('DUPLICATE_SOURCE');
  const allowedSources={'P2-PACKET':c.unitsRef.path,'P1-RELATIONS':relationPath,
   'P1-CONVENTIONS':'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
@@ -1737,20 +1752,21 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  if(c.sources.length!==Object.keys(allowedSources).length)fail('SOURCE_SCOPE');
  for(const ref of c.sources){
   if(!Object.hasOwn(allowedSources,ref.id)||allowedSources[ref.id]!==ref.path)fail('SOURCE_SCOPE');
-  const raw=readRaw(ref.path);
+  const raw=readCachedRaw(ref.path),m=typeof raw==='string'?textMetaOf(memo,raw):null;
   // A Q&A key is only ever an exact LF line span, never a whole-file citation.
   if(Object.hasOwn(qaSpans,ref.id)&&ref.hashMethod!=='LF_SPAN_NO_TERMINAL_LF')fail('SOURCE_METHOD');
-  if(ref.hashMethod==='FULL_FILE_BYTES'){if(sha256Hex(raw)!==ref.sha256)fail('SOURCE_PIN');}
+  if(ref.hashMethod==='FULL_FILE_BYTES'){if(!m||m.sha256!==ref.sha256)fail('SOURCE_PIN');}
   else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){
-   const lf=raw.replaceAll('\r\n','\n'),lines=lf.split('\n'),qa=Object.hasOwn(qaSpans,ref.id)?qaSpans[ref.id]:null;
+   if(!m)fail('SOURCE_SPAN');
+   const lines=(m.lines??=m.lf.split('\n')),qa=Object.hasOwn(qaSpans,ref.id)?qaSpans[ref.id]:null;
    // A Q&A span: the pinned path and line of its allowlist key, the same LF span hash method, the full LF text equal to the pin.
-   if(qa){if(ref.path!==qa.path||ref.startLine!==qa.line||ref.endLine!==qa.line||sha256Hex(lf)!==qa.fullFileSha256||ref.fullFileSha256!==qa.fullFileSha256||ref.witnessFamily!==qa.witnessFamily
+   if(qa){if(ref.path!==qa.path||ref.startLine!==qa.line||ref.endLine!==qa.line||m.lfSha256!==qa.fullFileSha256||ref.fullFileSha256!==qa.fullFileSha256||ref.witnessFamily!==qa.witnessFamily
     ||typeof ref.original!=='string'||!ref.original||lines[qa.line-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');}
-   else if(ref.path!==sourcePath||ref.startLine!==Number(ref.id.slice(3))||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||sha256Hex(lf)!==ref.fullFileSha256||lines[ref.startLine-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');
+   else if(ref.path!==sourcePath||ref.startLine!==Number(ref.id.slice(3))||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||m.lfSha256!==ref.fullFileSha256||lines[ref.startLine-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');
   }else fail('SOURCE_METHOD');
  }
  const relationRef=c.sources.find(s=>s.id==='P1-RELATIONS');if(relationRef?.path!==relationPath)fail('RELATION_PIN');
- const relations=parseStrictJson(read(relationPath));
+ const relations=parseJson(relationPath);
  let effectiveRelations=relations.relations;
  if(selected.relationSuccessors){
   const text=read(selected.relationSuccessors.path);
@@ -1812,7 +1828,11 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
 
 const ownPointer=(v,p)=>{if(typeof p!=='string'||!p.startsWith('/'))throw Error();for(const raw of p.slice(1).split('/')){const k=raw.replaceAll('~1','/').replaceAll('~0','~');if(/~(?![01])/u.test(raw)||['__proto__','constructor','prototype'].includes(k)||!v||!Object.hasOwn(v,k))throw Error();v=v[k];}return v;};
 /** All readers, including append-only CI, derive exactly the same current packet. Missing/tampered input fails closed. */
-export function deriveV3Packet(read){
+export function deriveV3Packet(readRaw){
+ const prevMemo=activeTextMemo;
+ activeTextMemo=new Map();
+ const readCache=new Map();
+ const read=p=>{if(!readCache.has(p))readCache.set(p,readRaw(p));return readCache.get(p);};
  try{
   const pilotText=read(V3_SOURCE_PATHS.pilot)?.replaceAll('\r\n','\n');if(sha256Hex(pilotText)!=='45346973dd5bb14dc1c3b85ba9f04511fcbe6e23f8589b2895fa5c6677dc42f6')throw Error();
   const pilot=parseStrictJson(pilotText),p2=parseStrictJson(read(V3_SOURCE_PATHS.units)),relations=parseStrictJson(read(V3_SOURCE_PATHS.relations));
@@ -1861,4 +1881,5 @@ export function deriveV3Packet(read){
   const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:applyPalaceSourceSuccessors(read,[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read),...deriveQuanLocBatch1Records(read),...deriveTaiBachBatch2Records(read),...deriveTaiBachBatch4Records(read),...deriveTaiBachBatch5Records(read),...deriveThienDiBatch1Records(read),...deriveNoBocBatch1Records(read),...derivePhucDucBatch1Records(read),...derivePhuTheBatch1Records(read),...derivePhucDucBatch2Records(read),...deriveDienTrachBatch1Records(read),...deriveTuTucBatch1Records(read),...derivePhuMauBatch1Records(read),...deriveDienTrachBatch3Records(read),...deriveHuynhDeBatch1Records(read),...deriveThienDiBatch2Records(read),...deriveQuanLocBatch3Records(read),...deriveNoBocBatch2Records(read),...deriveTatAchBatch1Records(read),...derivePhuTheBatch2Records(read),...derivePhuMauBatch2Records(read),...deriveDienTrachBatch4Records(read),...deriveHuynhDeBatch2Records(read),...deriveDienTrachD2Records(read),...deriveHuynhDeD2Records(read),...derivePhuTheD2Records(read),...derivePhucDucD2Records(read),...deriveTaiBachD2Records(read),...deriveTatAchD2Records(read),...deriveTuTucD2Records(read),...deriveTuTucERecords(read),...deriveNoBocERecords(read),...deriveDienTrachERecords(read),...deriveHuynhDeERecords(read),...derivePhuMauFRecords(read),...derivePhucDucFRecords(read),...deriveTaiBachFRecords(read),...derivePhuTheFRecords(read),...deriveTuTucFRecords(read),...deriveQuanLocGRecords(read),...deriveTuTucGRecords(read),...derivePhuMauHRecords(read),...deriveTuTucHRecords(read),...deriveTatAchG1Records(read),...deriveHuynhDeG2Records(read),...deriveTaiBachG2Records(read),...deriveTatAchG2Records(read),...deriveTuTucG2Records(read),...deriveDienTrachG2Records(read),...deriveNoBocG3Records(read),...deriveThienDiG3Records(read),...deriveTaiBachG3Records(read),...deriveHuynhDeG3Records(read),...derivePhucDucG3Records(read),...deriveHuynhDeBr1Records(read),...deriveNoBocBr1Records(read),...deriveTatAchBr1Records(read),...derivePhuMauWhbRecords(read),...deriveTuTucWhbRecords(read),...deriveTatAchWhbRecords(read),...deriveSupportingContextRecords(read),...deriveSupportingKhongDaoRecords(read),...deriveSupportingTueCaiTuongRecords(read),...deriveSupportingLuuPhaRecords(read),...deriveSupportingKiepSatRecords(read),...deriveSupportingToanThuWave3Records(read),...deriveDienTrachCm5Records(read),...deriveQuanLocG2Records(read),...deriveThienDiG2Records(read),...deriveQuanLocBr1Records(read),...deriveNoBocTdBr1Records(read),...deriveTaiBachTdBr1Records(read),...derivePhuMauNodRecords(read),...deriveQuanLocNodRecords(read),...deriveNoBocNodRecords(read),...deriveTaiBachNodRecords(read),...deriveNoBocThaiAmNodRecords(read),...deriveNoBocTlCmNodRecords(read),...deriveHuynhDeW6NodRecords(read),...deriveQuanLocW6NodRecords(read),...deriveTuTucW6NodRecords(read),...deriveDienTrachW6NodRecords(read),...deriveHuynhDeW7NodRecords(read),...derivePhuTheW7NodRecords(read),...derivePhuMauW7NodRecords(read),...deriveTatAchW7NodRecords(read),...deriveThienDiW7NodRecords(read),...deriveSupportingToanThuWave3BRecords(read),...deriveSupportingToanThuWave3CRecords(read)])};
   return {packet,packetText:JSON.stringify(packet),problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
+ finally{activeTextMemo=prevMemo;}
 }
