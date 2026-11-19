@@ -416,3 +416,48 @@ test('5: zero mutation of natal chart occupancy (palace.stars), deep-freeze, and
     assert.equal(run1.provenance.resultDigest, run2.provenance.resultDigest);
     assert.deepEqual(run1, run2);
 });
+
+test('6: Wave 6 WS-01 verifyWholeChartPipelineCompleteness and integrationHub barrel exports', async () => {
+    const hub = await import('../private/integrationHub/index.js');
+    assert.equal(typeof hub.verifyWholeChartPipelineCompleteness, 'function');
+    assert.equal(typeof hub.evaluateWholeChartPipeline, 'function');
+    assert.equal(typeof hub.verifyCrossSchoolChart, 'function');
+    assert.equal(typeof hub.evaluateFdP328OnChart, 'function');
+    assert.equal(typeof hub.evaluateTemporalPilotOnChart, 'function');
+    assert.equal(typeof hub.buildM6EvidenceBridgeSync, 'function');
+    assert.equal(typeof hub.verifyGoldenChartCorpus, 'function');
+    assert.deepEqual(hub.CANONICAL_12_FUNCTIONAL_PALACES.length, 12);
+    assert.deepEqual(
+        hub.AUTHORITY_CONTEXT.inactiveSupportingContracts,
+        ['MDC-SUPCTX', 'MDC-SUPBR', 'MDC-SUPGRP', 'MDC-SUPSET']
+    );
+
+    const supToken = hub.createInertSimulationToken({
+        unlockedDomains: ['MDC-SUPCTX', 'MDC-SUPBR', 'MDC-SUPGRP', 'MDC-SUPSET'],
+    });
+    assert.equal(hub.isInertSimulationToken(supToken), true);
+    assert.ok(supToken.unlockedDecisionKeys.length > 0, 'MDC-SUP* simulation token unlocks supporting keys in inert mode');
+
+    const audit = hub.verifyWholeChartPipelineCompleteness(REAL_CHART_COHORT[0].input);
+    assert.equal(audit.ok, true);
+    assert.equal(audit.complete, true);
+    assert.equal(audit.valid, true);
+    assert.equal(audit.status, 'COMPLETE_WITHHELD');
+    assert.equal(audit.publicExposure, false);
+    assert.equal(audit.interpretationAllowed, false);
+    assert.equal(audit.publication, 'WITHHELD');
+    assert.equal(audit.editorialRelease, 'WITHHELD');
+    assert.equal(audit.schoolId, 'vn-tam-hop-default');
+    assert.equal(audit.silentDropCount, 0);
+    assert.equal(audit.palacesAudit.ok, true);
+    assert.equal(audit.palacesAudit.palaceCount, 12);
+    assert.equal(audit.palacesAudit.bijectiveBranchToPalaceMapping, true);
+    assert.equal(audit.menhThanCucAudit.ok, true);
+    assert.equal(audit.layer1StarsAudit.ok, true);
+    assert.equal(audit.layer1StarsAudit.all14ChinhTinhPlaced, true);
+    assert.equal(audit.layer2Audit.ok, true);
+    assert.equal(audit.layer2Audit.all12PalacesAssignedToSys01To60, true);
+    assert.equal(audit.schoolInvarianceAudit.ok, true);
+    assert.equal(deepFrozen(audit), true);
+});
+
